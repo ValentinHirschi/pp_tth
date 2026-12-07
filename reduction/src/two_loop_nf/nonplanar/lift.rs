@@ -1,6 +1,7 @@
 //! A polynomial deformation of the two native momenta keeps all eight denominators fixed on the cut.
 //! Contracting the induced ordinary momentum-space IBPs retains all off-cut daughters.
 mod direct;
+pub(super) mod moments;
 use super::{GeneratedRows, Integral, Zp, monomial, top};
 use rug::Rational as Q;
 use serde_json::{Value, json};
@@ -221,28 +222,35 @@ impl Geometry {
         ])
     }
     fn polynomials(&self) -> Result<Poly, String> {
+        self.polynomial_velocity(4, |x, y, z| self.velocity(x, y, z))
+    }
+    fn polynomial_velocity(
+        &self,
+        degree: usize,
+        velocity: impl Fn(&Q, &Q, &Q) -> Result<[Q; 12], String>,
+    ) -> Result<Poly, String> {
         let mut xs = vec![];
         let mut values = vec![];
         let zero = Q::from(0);
         let one = Q::from(1);
         for i in 1..=14 {
             let z = Q::from(-i);
-            let Ok(c) = self.velocity(&zero, &zero, &z) else {
+            let Ok(c) = velocity(&zero, &zero, &z) else {
                 continue;
             };
-            let x = self.velocity(&one, &zero, &z)?;
-            let y = self.velocity(&zero, &one, &z)?;
+            let x = velocity(&one, &zero, &z)?;
+            let y = velocity(&zero, &one, &z)?;
             values.push([
                 c.clone(),
                 std::array::from_fn(|i| x[i].clone() - &c[i]),
                 std::array::from_fn(|i| y[i].clone() - &c[i]),
             ]);
             xs.push(z);
-            if xs.len() == 5 {
+            if xs.len() == degree + 1 {
                 break;
             }
         }
-        if xs.len() != 5 {
+        if xs.len() != degree + 1 {
             return Err("no regular velocity interpolation stencil".into());
         }
         let mut p = Poly::new();
@@ -251,8 +259,10 @@ impl Geometry {
                 let ys: Vec<_> = values.iter().map(|v| v[j][vector].clone()).collect();
                 for (k, q) in lagrange(&xs, &ys).into_iter().enumerate() {
                     if q != 0 {
-                        if i32::from(a) + i32::from(b) + k as i32 > 4 {
-                            return Err("velocity polynomial exceeded total degree four".into());
+                        if i32::from(a) + i32::from(b) + k as i32 > degree as i32 {
+                            return Err(format!(
+                                "velocity polynomial exceeded total degree {degree}"
+                            ));
                         }
                         p.insert((a, b, k as i16, vector), q);
                     }
@@ -264,7 +274,7 @@ impl Geometry {
             (Q::from((-3, 7)), Q::from((8, 3)), Q::from((-17, 11))),
             (Q::from(2), Q::from(-3), Q::from(-17)),
         ] {
-            let expected = self.velocity(&x, &y, &z)?;
+            let expected = velocity(&x, &y, &z)?;
             let mut actual: [Q; 12] = std::array::from_fn(|_| Q::from(0));
             for (&(a, b, c, i), value) in &p {
                 let mut term = value.clone();

@@ -23,7 +23,7 @@ fn main() -> Result<(), String> {
     let a: Vec<_> = std::env::args().skip(1).collect();
     let exact = a.len() == 5 && a[4] == "exact";
     if !exact && !(7..=8).contains(&a.len()) {
-        return Err("usage: two_loop_nonplanar family-classification.json archived-D0409-source.json published-points.json output.json (exact | undotted-rank dotted-rank pilot|verify|certificate [signed-targets.json])".into());
+        return Err("usage: two_loop_nonplanar family-classification.json archived-D0409-source.json published-points.json output.json (exact | undotted-rank dotted-rank pilot|verify|certificate|mixed-certificate [signed-targets.json])".into());
     }
     let classification = read(&a[0])?;
     let doc = read(&a[1])?;
@@ -61,7 +61,8 @@ fn main() -> Result<(), String> {
             "pilot" => nonplanar::Mode::Pilot,
             "verify" => nonplanar::Mode::Verify,
             "certificate" => nonplanar::Mode::Certificate,
-            _ => return Err("expected pilot, verify or certificate".into()),
+            "mixed-certificate" => nonplanar::Mode::MixedCertificate,
+            _ => return Err("expected pilot, verify, certificate or mixed-certificate".into()),
         };
         let input = a.get(7).map(|path| read(path)).transpose()?;
         let targets: Option<Vec<[i16; 11]>> = input

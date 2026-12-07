@@ -72,11 +72,11 @@ fn inverse(coords: &[Affine; 11]) -> Result<[Affine; 11], String> {
         std::array::from_fn(|j| matrix[i][11 + j].clone())
     }))
 }
-struct Derivatives {
+pub(super) struct Derivatives {
     linear: Vec<Vec<Affine>>,
 }
 impl Derivatives {
-    fn new(g: &Geometry, chords: &[Chord]) -> Result<Self, String> {
+    pub(super) fn new(g: &Geometry, chords: &[Chord]) -> Result<Self, String> {
         if chords.len() != 8 {
             return Err("eight quadratic forms required".into());
         }
@@ -122,7 +122,10 @@ impl Derivatives {
         }
         Ok(Self { linear: raw })
     }
-    fn row(&self, velocity: &Poly, n: i16) -> RawRow {
+    pub(super) fn row(&self, velocity: &Poly, n: i16) -> RawRow {
+        self.shifted(velocity, [0, 0, n])
+    }
+    pub(super) fn shifted(&self, velocity: &Poly, shift: [i16; 3]) -> RawRow {
         let mut row = RawRow::new();
         let mut add = |key: Integral, degree: usize, value: Q| {
             if value != 0 {
@@ -130,7 +133,7 @@ impl Derivatives {
             }
         };
         for (&(x, y, z, op), weight) in velocity {
-            let seed = monomial(x, y, z + n);
+            let seed = monomial(x + shift[0], y + shift[1], z + shift[2]);
             if op == 0 || op == 3 {
                 add(seed, 1, weight.clone());
             }

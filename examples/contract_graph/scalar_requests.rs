@@ -1,4 +1,6 @@
-//! A native numerator on its eight-line cut or with one propagator kept off its cut.
+//! Convert native Cartesian and transverse numerators to signed propagator and ISP powers.
+#[path = "scalar_requests/uncut.rs"]
+mod uncut;
 use super::*;
 use pp_tth::contraction::TwoLoopGraphInfo;
 use serde::Deserialize;
@@ -9,11 +11,14 @@ use std::{
 };
 use symbolica::domains::float::{DoubleFloat as F, FloatLike, RealLike};
 // The optional fourth variable is the physical inverse propagator itself.
-type P = BTreeMap<[u8; 4], F>;
+type Polynomial<const N: usize> = BTreeMap<[u8; N], F>;
+type P = Polynomial<4>;
 const ONE: [u8; 4] = [0; 4];
 
 #[derive(Deserialize)]
 struct Completion {
+    #[serde(default)]
+    native_id: Option<String>,
     edge_order: [usize; 8],
     /// Linear forms on [k²,l²,k·l,2k·p1,…,2k·ptbar,2l·p1,…,2l·ptbar].
     isp_forms: [[f64; 11]; 3],
@@ -24,17 +29,21 @@ struct Completion {
     #[serde(default)]
     retained_physical_slot: Option<usize>,
     #[serde(default)]
+    retain_all_propagators: bool,
+    #[serde(default)]
+    cartesian_probes: Vec<[f64; 11]>,
+    #[serde(default)]
     full_cut_reference: Option<String>,
     helicity: usize,
     colour: usize,
 }
-fn add(p: &mut P, q: &P, f: F) {
+fn add<const N: usize>(p: &mut Polynomial<N>, q: &Polynomial<N>, f: F) {
     for (&n, &v) in q {
         *p.entry(n).or_default() += v * f;
     }
 }
-fn mul(a: &P, b: &P) -> P {
-    let mut r = P::new();
+fn mul<const N: usize>(a: &Polynomial<N>, b: &Polynomial<N>) -> Polynomial<N> {
+    let mut r = Polynomial::new();
     for (&i, &x) in a {
         for (&j, &y) in b {
             let n = std::array::from_fn(|k| i[k] + j[k]);
@@ -43,9 +52,9 @@ fn mul(a: &P, b: &P) -> P {
     }
     r
 }
-fn evaluate(p: &P, u: [F; 4]) -> F {
+fn evaluate<const N: usize>(p: &Polynomial<N>, u: [F; N]) -> F {
     p.iter().fold(F::default(), |r, (key, v)| {
-        r + *v * (0..4).fold(F::from(1.), |c, i| c * u[i].pow(u64::from(key[i])))
+        r + *v * (0..N).fold(F::from(1.), |c, i| c * u[i].pow(u64::from(key[i])))
     })
 }
 fn solve(mut a: Vec<Vec<F>>, n: usize) -> Result<Vec<Vec<F>>, String> {
@@ -83,6 +92,55 @@ fn monomial<'a>(key: [u8; 11], variables: &[P; 11], cache: &'a mut BTreeMap<[u8;
         cache.insert(key, p);
     }
     &cache[&key]
+}
+
+fn coordinate_polynomials<const N: usize>(
+    sol: &[Vec<F>],
+    gram_inverse: &[Vec<F>],
+    inv: &[Vec<F>],
+    columns: [Option<usize>; N],
+) -> (Vec<Polynomial<N>>, [Polynomial<N>; 11]) {
+    let y: Vec<Polynomial<N>> = sol
+        .iter()
+        .map(|row| {
+            let mut p = Polynomial::from([([0; N], row[11])]);
+            for (i, column) in columns.iter().enumerate() {
+                if let Some(col) = column {
+                    let mut n = [0; N];
+                    n[i] = 1;
+                    p.insert(n, row[*col]);
+                }
+            }
+            p
+        })
+        .collect();
+    let mut variables: [Polynomial<N>; 11] = std::array::from_fn(|_| Polynomial::new());
+    for ell in 0..2 {
+        for mu in 0..4 {
+            for j in 0..4 {
+                add(
+                    &mut variables[4 * ell + mu],
+                    &y[3 + 4 * ell + j],
+                    inv[mu][4 + j],
+                );
+            }
+        }
+    }
+    for (m, (l, r)) in [(0, 0), (0, 1), (1, 1)].into_iter().enumerate() {
+        let mut pol = Polynomial::new();
+        for i in 0..4 {
+            for j in 0..4 {
+                add(
+                    &mut pol,
+                    &mul(&y[3 + 4 * l + i], &y[3 + 4 * r + j]),
+                    gram_inverse[i][4 + j] * F::from(0.25),
+                );
+            }
+        }
+        add(&mut pol, &y[[0, 2, 1][m]], F::from(-1.));
+        variables[8 + m] = pol;
+    }
+    (y, variables)
 }
 
 fn compare_face(
@@ -151,18 +209,47 @@ pub(super) fn run(
     {
         return Err("retained propagator is outside the supplied physical edge order".into());
     }
-    let line = BufReader::new(File::open(source).map_err(|e| e.to_string())?)
-        .lines()
-        .find_map(|l| {
-            l.ok()
-                .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
-                .filter(|v| {
-                    v["channel"] == "gg" && v["stage"] == "cartesian_and_transverse_polynomial"
-                })
-        })
-        .ok_or("missing native graph source row")?;
+    let weight_stem = std::path::Path::new(weights)
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .filter(|s| s.len() == 32 && s.bytes().all(|b| b.is_ascii_hexdigit()));
+    if let (Some(spec_id), Some(weight_id)) = (spec.native_id.as_deref(), weight_stem)
+        && spec_id != weight_id
+    {
+        return Err("scalar chart and native weight filename identify different graphs".into());
+    }
+    let expected = spec.native_id.as_deref().or(weight_stem);
+    let mut candidates = Vec::new();
+    for line in BufReader::new(File::open(source).map_err(|e| e.to_string())?).lines() {
+        let v: serde_json::Value =
+            serde_json::from_str(&line.map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+        if v["channel"] == "gg"
+            && v["stage"] == "cartesian_and_transverse_polynomial"
+            && expected.is_none_or(|id| v["native_graph"]["id"] == id)
+        {
+            candidates.push(v);
+        }
+    }
+    let [line] = candidates.as_slice() else {
+        return Err(format!(
+            "expected one matching native gluon tensor, found {}; supply its native_id for a multi-graph source",
+            candidates.len()
+        ));
+    };
+    let physical_point = point_identity(point);
+    if let Some(origin) = line.get("point") {
+        if origin != &physical_point {
+            return Err("the two-loop Cartesian source was generated at a different event".into());
+        }
+    } else if physical_point != point_identity(&super::physical_point(0)?) {
+        return Err("legacy Cartesian source without a recorded event is restricted to the first archived event".into());
+    }
     let g: TwoLoopGraphInfo =
         serde_json::from_value(line["native_graph"].clone()).map_err(|e| e.to_string())?;
+    let spin_bound = line["model_fingerprint"]
+        .as_str()
+        .and_then(|fingerprint| g.cubic_spin_degree(fingerprint));
+    let mut maximum_unconstrained = [0_f64; 3];
     let p: [[F; 4]; 4] =
         std::array::from_fn(|i| point.momenta()[i].map(|v| F::from(v / point.top_mass())));
     let dot = |v: [F; 4], w: [F; 4]| v[0] * w[0] - v[1] * w[1] - v[2] * w[2] - v[3] * w[3];
@@ -226,7 +313,7 @@ pub(super) fn run(
         aug[i][4 + i] = F::from(1.);
     }
     let gram_inverse = solve(aug, 4)?;
-    let mut a = vec![vec![F::default(); 16]; 11];
+    let mut a = vec![vec![F::default(); 23]; 11];
     for (i, id) in spec.edge_order.iter().enumerate() {
         let e = g
             .edges
@@ -256,9 +343,7 @@ pub(super) fn run(
             return Err("unsupported mass in gg eight-line chart".into());
         };
         a[i][11] = mass * mass - shift_square;
-        if spec.retained_physical_slot == Some(i) {
-            a[i][15] = F::from(1.);
-        }
+        a[i][15 + i] = F::from(1.);
     }
     for i in 0..3 {
         for j in 0..11 {
@@ -268,18 +353,6 @@ pub(super) fn run(
         a[8 + i][12 + i] = F::from(1.);
     }
     let sol = solve(a.clone(), 11)?;
-    let y: Vec<P> = sol
-        .iter()
-        .map(|row| {
-            let mut p = P::from([(ONE, row[11])]);
-            for i in 0..(3 + usize::from(spec.retained_physical_slot.is_some())) {
-                let mut n = ONE;
-                n[i] = 1;
-                p.insert(n, row[12 + i]);
-            }
-            p
-        })
-        .collect();
     let mut cart = vec![vec![F::default(); 8]; 4];
     for i in 0..4 {
         for j in 0..4 {
@@ -288,32 +361,32 @@ pub(super) fn run(
         cart[i][4 + i] = F::from(1.);
     }
     let inv = solve(cart, 4)?;
-    let mut variables: [P; 11] = std::array::from_fn(|_| P::new());
-    for ell in 0..2 {
-        for mu in 0..4 {
-            for j in 0..4 {
-                add(
-                    &mut variables[4 * ell + mu],
-                    &y[3 + 4 * ell + j],
-                    inv[mu][4 + j],
-                );
-            }
+    if spec.retain_all_propagators {
+        if spec.retained_physical_slot.is_some() || spec.full_cut_reference.is_some() {
+            return Err("the uncut chart already retains all eight propagators".into());
         }
+        let columns = std::array::from_fn(|i| Some(if i < 8 { 15 + i } else { 12 + i - 8 }));
+        let (y, variables) = coordinate_polynomials(&sol, &gram_inverse, &inv, columns);
+        return uncut::project(
+            &spec,
+            line,
+            spin_bound.as_ref(),
+            weights,
+            &g,
+            physical_point,
+            p,
+            &a,
+            &y,
+            &variables,
+        );
     }
-    for (m, (l, r)) in [(0, 0), (0, 1), (1, 1)].into_iter().enumerate() {
-        let mut pol = P::new();
-        for i in 0..4 {
-            for j in 0..4 {
-                add(
-                    &mut pol,
-                    &mul(&y[3 + 4 * l + i], &y[3 + 4 * r + j]),
-                    gram_inverse[i][4 + j] * F::from(0.25),
-                );
-            }
-        }
-        add(&mut pol, &y[[0, 2, 1][m]], F::from(-1.));
-        variables[8 + m] = pol;
-    }
+    let columns = [
+        Some(12),
+        Some(13),
+        Some(14),
+        spec.retained_physical_slot.map(|i| 15 + i),
+    ];
+    let (y, variables) = coordinate_polynomials(&sol, &gram_inverse, &inv, columns);
     let off_cut = spec.retained_physical_slot.is_some();
     let check_coordinates = [
         [0.31, -0.47, 0.91, 0.],
@@ -335,10 +408,21 @@ pub(super) fn run(
         let mapped = monomial(key, &variables, &mut cache);
         let direct_m =
             native_x.map(|v| (0..11).fold(F::from(1.), |c, i| c * v[i].pow(u64::from(key[i]))));
-        for eps in 0..3 {
+        let mut raw = [C64::default(); 3];
+        for (eps, value) in raw.iter_mut().enumerate() {
             let cell = &row["epsilon_coefficients"][eps][spec.helicity][spec.colour];
-            for (i, part) in ["re", "im"].into_iter().enumerate() {
-                let v = F::from(cell[part].as_f64().ok_or("missing complex coefficient")?);
+            *value = C64::new(
+                cell["re"].as_f64().ok_or("missing real coefficient")?,
+                cell["im"].as_f64().ok_or("missing imaginary coefficient")?,
+            );
+            maximum_unconstrained[eps] = maximum_unconstrained[eps].max(norm(*value));
+        }
+        let weights = spin_bound
+            .as_ref()
+            .map_or(raw, |b| b.constrained_epsilon(raw));
+        for (eps, z) in weights.into_iter().enumerate() {
+            for (i, part) in [z.re, z.im].into_iter().enumerate() {
+                let v = F::from(part);
                 add(&mut projected[eps * 2 + i], mapped, v);
                 for j in 0..check_u.len() {
                     direct[j][eps * 2 + i] += v * direct_m[j];
@@ -385,7 +469,9 @@ pub(super) fn run(
         let coordinates = y.iter().map(|pol| evaluate(pol, u)).collect::<Vec<_>>();
         for row in &a {
             let lhs = (0..11).fold(F::default(), |v, i| v + row[i] * coordinates[i]);
-            let rhs = (0..4).fold(row[11], |v, i| v + row[12 + i] * u[i]);
+            let rhs = columns.iter().zip(u).fold(row[11], |v, (col, x)| {
+                v + col.map_or(F::default(), |j| row[j] * x)
+            });
             equation_residual = equation_residual.max((lhs - rhs).to_f64().abs());
         }
     }
@@ -405,6 +491,29 @@ pub(super) fn run(
         json!({"scalar_coordinates":check_coordinates[i],"cartesian_and_mu":native_x[i].map(|v|v.to_f64()),"epsilon_coefficients":weights})
     }).collect::<Vec<_>>();
     output["witnesses"] = json!(witnesses);
+    output["point"] = physical_point;
+    output["helicities_beam1_beam2_top_antitop"] = json!(std::array::from_fn::<_, 4, _>(|j| {
+        if spec.helicity & (1 << (3 - j)) == 0 {
+            -1
+        } else {
+            1
+        }
+    }));
+    output["ordered_colour_tensor"] =
+        json!(["(T^a T^b)_ij", "(T^b T^a)_ij", "delta(a,b) delta(i,j)"][spec.colour]);
+    if let Some(bound) = spin_bound {
+        let residual = maximum_unconstrained
+            .iter()
+            .skip(1 + bound.maximum_degree)
+            .copied()
+            .fold(0., f64::max);
+        if residual > 1e-9 * maximum_unconstrained.into_iter().fold(1., f64::max) {
+            return Err(
+                "unconstrained spin-dimension terms disagree with exact cubic metric count".into(),
+            );
+        }
+        output["cubic_spin_degree_certificate"] = json!({"bound":bound,"maximum_unconstrained_cartesian_weight_by_epsilon_power":maximum_unconstrained,"construction":"At most one D_s per closed metric path, plus one when the two open-line gamma indices are contracted with each other. Fit the allowed epsilon degree to the native D_s=6 and 8 values."});
+    }
     if let Some(slot) = spec.retained_physical_slot {
         output["retained_physical_slot"] = json!(slot);
         output["retained_native_edge"] = json!(spec.edge_order[slot]);
@@ -438,7 +547,7 @@ pub(super) fn check_native(
 ) -> Result<(), String> {
     #[derive(Deserialize)]
     struct Witness {
-        scalar_coordinates: [f64; 4],
+        scalar_coordinates: Vec<f64>,
         cartesian_and_mu: [f64; 11],
         epsilon_coefficients: [[f64; 2]; 3],
     }

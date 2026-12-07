@@ -1,0 +1,253 @@
+{
+  "physical_graph_id": "9c3ea7907140e0a1bf78134d2919657a",
+  "source_sector": {
+    "closed_cycles": [
+      [
+        9,
+        10,
+        11,
+        12
+      ]
+    ],
+    "closed_light_flavour": 1,
+    "coefficient_flavour_multiplicity": 1,
+    "ghost_lines": 0,
+    "internal_gluon_edges": [
+      7,
+      8
+    ],
+    "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+    "one_light_catalogue": "D0937",
+    "open_top_internal_edges": [
+      5,
+      6
+    ]
+  },
+  "helicity": 11,
+  "ordered_colour": 2,
+  "chart_h_s_t13_t14_t23_t24_mt2_1": [
+    "2343056035488559/4503599627370496",
+    "2343056035488559/281474976710656",
+    "-3963452720962105/2251799813685248",
+    "-2978458279212177/2251799813685248",
+    "-4671626480743829/2251799813685248",
+    "-6149756259985921/2251799813685248"
+  ],
+  "source_sha256": {
+    "benchmarks/two-loop-D0937-scalar-requests.json": "30e1bd2b1bf1264dff9209737704d52496e2e1fe1b9e59a7f6ca9afd3224b271",
+    "benchmarks/two-loop-D0937-seven-line-contacts.json": "d439eea2ee28772367392d244f610fecd292d00e2aa22a69c7e80e35aa8347ef"
+  },
+  "sources": 84,
+  "native_contact_rows": 1008,
+  "nonzero_contact_rows": 760,
+  "maximum_physical_numerator_epsilon_degree": 1,
+  "ordinary_equations": 81,
+  "exact_affine_terms": 5393,
+  "transverse_ordinary_monomials_by_generator": [
+    10,
+    11
+  ],
+  "quartic_generator_monomials": 48,
+  "wall_seconds": 1.512151817,
+  "physical_period_weights_at_epsilon_zero": [
+    [
+      8.509484529720764e-08,
+      -6.094832210172982e-08
+    ],
+    [
+      1.2938944177162772e-08,
+      -1.166862556700159e-08
+    ],
+    [
+      1.1285164922320086e-09,
+      -8.539674803075881e-10
+    ]
+  ],
+  "nonexceptional_uncut_checks": [
+    {
+      "cohort": "first_uncut_control_overlap",
+      "epsilon": "3/20",
+      "proper_counts_by_sector_mask": {
+        "127": 62,
+        "191": 54,
+        "223": 97,
+        "239": 67,
+        "247": 86,
+        "251": 67,
+        "253": 114,
+        "254": 94
+      },
+      "proper_labels": 641,
+      "proper_provenance": {
+        "exact_cancellations": 0,
+        "induced_and_native": 0,
+        "induced_only": 641,
+        "native_nonzero": 0,
+        "native_only": 0
+      },
+      "source_count": 22
+    },
+    {
+      "cohort": "full_source",
+      "epsilon": "3/20",
+      "proper_counts_by_sector_mask": {
+        "127": 233,
+        "191": 187,
+        "223": 312,
+        "239": 267,
+        "247": 297,
+        "251": 267,
+        "253": 357,
+        "254": 327
+      },
+      "proper_labels": 2247,
+      "proper_provenance": {
+        "exact_cancellations": 0,
+        "induced_and_native": 160,
+        "induced_only": 1487,
+        "native_nonzero": 760,
+        "native_only": 600
+      },
+      "source_count": 1092
+    },
+    {
+      "cohort": "first_uncut_control_overlap",
+      "epsilon": "-3/10",
+      "proper_counts_by_sector_mask": {
+        "127": 62,
+        "191": 54,
+        "223": 97,
+        "239": 67,
+        "247": 86,
+        "251": 67,
+        "253": 114,
+        "254": 94
+      },
+      "proper_labels": 641,
+      "proper_provenance": {
+        "exact_cancellations": 0,
+        "induced_and_native": 0,
+        "induced_only": 641,
+        "native_nonzero": 0,
+        "native_only": 0
+      },
+      "source_count": 22
+    },
+    {
+      "cohort": "full_source",
+      "epsilon": "-3/10",
+      "proper_counts_by_sector_mask": {
+        "127": 233,
+        "191": 187,
+        "223": 312,
+        "239": 267,
+        "247": 297,
+        "251": 267,
+        "253": 357,
+        "254": 327
+      },
+      "proper_labels": 2247,
+      "proper_provenance": {
+        "exact_cancellations": 0,
+        "induced_and_native": 160,
+        "induced_only": 1487,
+        "native_nonzero": 760,
+        "native_only": 600
+      },
+      "source_count": 1092
+    }
+  ],
+  "uncut_laurent": {
+    "bounded_numerator_degree": 11,
+    "common_denominator_epsilon_low_to_high": [
+      "0",
+      "0",
+      "5760",
+      "-68544",
+      "328256",
+      "-831744",
+      "1222656",
+      "-1069056",
+      "543744",
+      "-147456",
+      "16384"
+    ],
+    "exact_training_dimensions": 12,
+    "fresh_exact_real_imaginary_cells": 13500,
+    "fresh_exact_regulator_values": [
+      "3/20",
+      "-3/10",
+      "1/11"
+    ],
+    "max_laurent_order": 4,
+    "min_laurent_order": -2,
+    "proper_leading_order_histogram": {
+      "-1": 430,
+      "0": 1817
+    },
+    "variable": "epsilon=(4-d)/2"
+  },
+  "independent_native_source_overlaps": [
+    {
+      "checked_independent_top_values": 66,
+      "closed_supplied_uncut_targets": 22,
+      "d": "37/10",
+      "epsilon": "3/20",
+      "event": "one-loop-probes-0",
+      "ordinary_candidate_rows": 1152,
+      "ordinary_rank": 1148,
+      "ordinary_seed_rank": 5,
+      "ordinary_table_seconds": 1.856825448,
+      "prime": 1000000007,
+      "proper_daughter_count": 1017,
+      "source_targets": 84,
+      "top_complex_residues": [
+        [
+          974804588,
+          945875912
+        ],
+        [
+          160481472,
+          186672939
+        ],
+        [
+          459705443,
+          353835899
+        ]
+      ]
+    },
+    {
+      "checked_independent_top_values": 66,
+      "closed_supplied_uncut_targets": 22,
+      "d": "23/5",
+      "epsilon": "-3/10",
+      "event": "one-loop-probes-0",
+      "ordinary_candidate_rows": 1152,
+      "ordinary_rank": 1148,
+      "ordinary_seed_rank": 5,
+      "ordinary_table_seconds": 1.856825448,
+      "prime": 1000000009,
+      "proper_daughter_count": 1017,
+      "source_targets": 84,
+      "top_complex_residues": [
+        [
+          299876617,
+          114089303
+        ],
+        [
+          165412239,
+          688214779
+        ],
+        [
+          138929287,
+          705723640
+        ]
+      ]
+    }
+  ],
+  "raw_sha256": "28001077fca59d6e7d471e18a85cc585cb185a9e9ceb66659a963ef2d960c8ec",
+  "compressed_sha256": "a314924cdca2b9235d0bab0f00d216f9c17c1950af97bebf4de167d7b38c1ea3",
+  "raw_bytes": 6518496,
+  "compressed_bytes": 516521,
+  "fixture": "two-loop-gg-d0937-uncut-physical.json.gz"
+}

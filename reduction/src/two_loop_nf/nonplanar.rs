@@ -2,6 +2,7 @@
 mod lift;
 use super::{GeneratedRows, Zp, image};
 use crate::routed::ROUTED_VARS;
+pub use lift::moments::project;
 use serde_json::{Value, json};
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
@@ -301,6 +302,7 @@ pub enum Mode {
     Pilot,
     Verify,
     Certificate,
+    MixedCertificate,
 }
 
 pub fn measure(
@@ -339,9 +341,10 @@ pub fn measure(
     };
     let setup = start.elapsed().as_secs_f64();
     let mut samples = vec![];
+    let certificate_only = matches!(mode, Mode::Certificate | Mode::MixedCertificate);
     let configurations = if mode == Mode::Pilot {
         vec![(0, "37/10", 1_000_000_007u64)]
-    } else if mode == Mode::Certificate {
+    } else if certificate_only {
         (0..2)
             .flat_map(|event| {
                 ["37/10", "23/5"]
@@ -365,6 +368,11 @@ pub fn measure(
             .chain(chart)
             .map(|v| image(&f, v))
             .collect::<Result<_, _>>()?;
+        if mode == Mode::MixedCertificate {
+            let proof = lift::moments::certificate(&templates, &f, &coords, chart, &chords)?;
+            samples.push(json!({"event":event,"chart":chart.iter().map(ToString::to_string).collect::<Vec<_>>(),"d":dim,"prime":p,"rank_six_uncut_certificate":proof}));
+            continue;
+        }
         let certificate = lift::certificate(&templates, &f, &coords, chart, &chords)?;
         if mode == Mode::Certificate {
             samples.push(json!({"event":event,"chart":chart.iter().map(ToString::to_string).collect::<Vec<_>>(),"d":dim,"prime":p,"quartic_uncut_certificate":certificate}));
@@ -443,6 +451,6 @@ pub fn measure(
         samples.push(json!({"event":event,"chart":chart.iter().map(ToString::to_string).collect::<Vec<_>>(),"d":dim,"prime":p,"candidate_rows":cells.len(),"terms":identities,"columns":cols.len(),"top_columns":top_cols,"proper_columns":cols.len()-top_cols,"rank":primary.rank,"top_rank":primary.top_pivots,"free_top_in_this_finite_box":top_cols-primary.top_pivots,"echelon_terms":primary.echelon_nonzeros,"basis_free":basis_free,"requested_closed_on_three_and_proper":closed,"unique_proper_daughters_in_requested_outputs":scope.len(),"top_vectors_matched_to_quartic_lift":quartic_checks,"row_generation_seconds":row_seconds,"reduction_seconds":primary.elapsed,"independent_reduction_seconds":check.elapsed,"outputs":outputs,"quartic_uncut_certificate":certificate}));
     }
     Ok(
-        json!({"schema":"pp-tth-D0937-D0939-uncut-ordinary-v1","denominators":chords,"source":source,"candidate_master_powers":three,"isp_names":["k.pt","k.ptbar","l.p2"],"graphs":selected["graphs"],"full_native_routings":maps,"undotted_seed_rank":rank,"one_dot_seed_rank":dotted_rank,"source_demand_count":physical_targets.map(<[_]>::len),"finite_laporta_box_run":mode!=Mode::Certificate,"seeds":if mode==Mode::Certificate{0}else{generated.len()},"one_line_pinched_seeds":if mode==Mode::Certificate{0}else{8},"scope":"All terms and all generated daughters of the seeded ordinary row system are retained. Unresolved top columns are explicitly identified.","setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
+        json!({"schema":"pp-tth-D0937-D0939-uncut-ordinary-v1","denominators":chords,"source":source,"candidate_master_powers":three,"isp_names":["k.pt","k.ptbar","l.p2"],"graphs":selected["graphs"],"full_native_routings":maps,"undotted_seed_rank":rank,"one_dot_seed_rank":dotted_rank,"source_demand_count":physical_targets.map(<[_]>::len),"finite_laporta_box_run":!certificate_only,"seeds":if certificate_only{0}else{generated.len()},"one_line_pinched_seeds":if certificate_only{0}else{8},"scope":"All terms and all generated daughters of the seeded ordinary row system are retained. Unresolved top columns are explicitly identified.","setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
     )
 }

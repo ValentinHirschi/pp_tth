@@ -12,6 +12,7 @@ symbolica = { version = "~3.0.0", default-features = false, features = ["integer
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 libm = "0.2"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 blake3 = "1"
 rug = { version = "1", default-features = false, features = ["rational"] }
 

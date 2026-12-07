@@ -45,7 +45,68 @@ The masks refer to the denominator order above, with bit 0 selecting the first l
 
 At two kinematic points, two prime fields and two regulator values, ordinary loop-momentum derivatives reproduce 6,432 signed coefficients of the exact equations. A separate evaluation of the divergence away from the cut passes all 96 point tests. The eight finite-field samples took 0.173 s locally. Rebuilding the exact equations at both events took 0.022 s. These timings cover the identities and their checks. [Kinematics, hashes and timings](fixtures/two-loop-gg-d0937-uncut-campaign.json) · [Signed finite-field certificates](fixtures/two-loop-gg-d0937-uncut-native.json.gz)
 
+## Mixed moments at rank six
+
+The physical numerator can also contain $x^a y^b z^c$. Write $u=w-w_*(z)$ and $C=-B_*H^{-1}$. Here $B=B_*+u^T H u$. The identity $\det H=-sQ/\det G$ makes each component of $C$ a polynomial of degree at most two in $z$. For either $i=x,y$, keep $l$ fixed and take
+
+$$
+\delta_i w_j=C_{ij}-u_i u_j,\qquad \delta_i z=0 .
+$$
+
+Then $\delta_iB=-2u_iB$. The transverse part of the first loop velocity is $\delta k_\perp=-u_i k_\perp+b \ell_\perp$, where $b$ follows from $\delta(k_\perp\cdot\ell_\perp)$ and the external components follow from $G^{-1}$. The resulting two full loop-momentum vectors have 10 and 11 ordinary monomial/operator coefficients. For a monomial $f$ the top numerator of their uncut divergence is
+
+$$
+(C_{ij}-u_i u_j)\,\partial_j f-(D-4)u_i f .
+$$
+
+Taking $f=x^{a-1}y^bz^c$ when $a>0$, or $y^{b-1}z^c$ otherwise, gives a single highest-$x,y$-degree term $-(D+a+b-5)x^a y^b z^c$. Every other eight-line numerator has lower $x,y$ degree. Direct differentiation of the original eight uncut inverse propagators supplies 49–56 nonzero seven-line daughters in each of the resulting 77 mixed equations. Combining those with the four pure-$z$ equations gives 81 triangular equations covering all 84 monomials through degree six, including the three period representatives. The complete system has 5,393 nonzero coefficients, each affine in $D$. [Exact physical coefficient table](fixtures/two-loop-gg-d0496-uncut-physical.json.gz).
+
+An independent integration of the two-dimensional quadratic fiber gives the homogeneous part directly. Odd centered moments vanish. Each pairing of $2r$ centered variables contributes its product of $C_{ij}$ divided by $(D-3)(D-1)\cdots(D-3+2r-2)$. Re-expanding the stationary centers gives a polynomial in $z$ to which the quartic recurrence applies. Both computations give identical complex coefficients on the three top integrals at $D=37/10$ and $23/5$.
+
+The original physical example uses the zero-closed-quark gg graph D0496, helicity 11 and ordered colour $\delta^{ab}\delta_{ij}$, at the archived 500 GeV event. It shares the signed scalar quadratics of the one-light-quark graphs D0937/D0939. The numerator includes all 84 monomials. Its source coefficients have degree one in $\epsilon$ and are read as their exact binary64 rational values. The 22 numerator rows in the initial 30-integral independent Laporta control comprise all 20 monomials through degree three plus $z^4,z^5$. Its eight single-dot controls are separate. [Native numerator, normalization and phase space](../benchmarks/two-loop-D0496-D0937-family-scalar-requests.json).
+
+| Numerator rows | $I[1]$ coefficient at $\epsilon=0$ | $I[z]$ coefficient | $I[z^2]$ coefficient | Seven-line integrals with nonzero summed weights at $D=37/10$ and $23/5$ |
+| --- | ---: | ---: | ---: | ---: |
+| First 22 overlapping controls | $1,634,723.072-352,241.782i$ | $-1,568,937.200+554,958.925i$ | $109,549.774-81,886.406i$ | 641 |
+| All 84 physical monomials | $-434,442.190-201,273.829i$ | $-9,812.541-22,482.120i$ | $-2,120.321-1,349.890i$ | 1,647 |
+
+All 84 eight-line sources are resolved at generic $D$. The 1,647 seven-line labels span masks 127, 191, 223, 239, 247, 251, 253 and 254, with 158, 112, 237, 192, 222, 192, 282 and 252 placements respectively. Their values require further seven-line reduction and master-integral transport. The three numbers in each row multiply eight-line Feynman integrals whose physical boundary values remain to be obtained.
+
+The eight native single-pinched numerator faces add 1,008 signed contact rows, of which 776 have a nonzero binary64 weight. At both sampled dimensions, 160 labels coincide with induced terms and 616 labels enter only from the native numerator. All 2,263 summed seven-line labels survive. The distributions by the eight masks above become 237, 191, 312, 267, 297, 267, 361 and 331. The next physical inputs are their integration master values, including their further IBP reductions, the three eight-line boundary values, and any native numerators with at least two pinched lines. [Native seven-line numerator faces](../benchmarks/two-loop-D0496-D0937-family-seven-line-contacts.json).
+
+Every triangular path can use each of the six $x,y$ pivots and four quartic pivots at most once. Their product bounds the common regulator denominator. Sampling the exact weighted uncut rows at twelve rational regulator values then gives rational coefficients for all 2,263 seven-line labels and three eight-line moments. Three further independent regulator values pass all 13,596 real and imaginary coefficient comparisons. Among the seven-line coefficients 430 have a simple pole and 1,833 are regular. The double pole allowed by the common denominator cancels in every coefficient. The fixture records the Laurent orders $-2$ through $+4$. A finite virtual term can require a master through $+1$ for a coefficient with a simple pole, and a coefficient through $+4$ for a master with a fourth-order pole. Generating the physical tables and validating them took 1.605 s in release. [Inputs, charts, timings and digests](fixtures/two-loop-gg-d0496-uncut-physical-campaign.json).
+
+## Single-light D0937 numerator
+
+The native D0937 H11 singlet source contains one closed massless quark loop. Its independent spin trace permits degree one in $D_s$, and its affine spin fit passed the independent $D_s=9$ check. Sixty-five of the 84 top slots and 760 of the 1,008 native single-pinched slots have nonzero binary64 weights. There are 2,247 surviving seven-line weights after the full top reduction and native face addition. Their regulator expansion contains 430 simple poles and 1,817 regular leading terms. At $D=37/10$ the coefficients of the three eight-line moments are $178.52202993+117.16113898i$, $81.21349313+31.92530172i$ and $-6.15031503-2.14048513i$. [Certified native source](../benchmarks/two-loop-D0937-scalar-requests.json) · [Physical reduction with seven-line contacts](fixtures/two-loop-gg-d0937-uncut-physical.json.gz).
+
+The coefficients nearly cancel at $D=4$. The magnitudes of the three residuals are $1.05\times10^{-7}$, $1.74\times10^{-8}$ and $1.42\times10^{-9}$, while the respective sums of the absolute contributions are $1.85\times10^6$, $9.82\times10^5$ and $1.14\times10^5$. The affine native spin refit changes the signs of two real residuals relative to the unconstrained numerator fit. Establishing exact vanishing would require additional control of the original spin and numerator arithmetic. The first-order $\epsilon$ coefficients are $1264.154369+864.936008i$, $-25.643146-80.698291i$ and $30.976935+14.260762i$.
+
+There is an exact test for a proposed four-dimensional numerator. Form its quadratic-fiber polynomial $P(z)$ at $D=4$, reduce it modulo $Q(z)$, and eliminate the remaining cubic with $Q'(z)$. Each of the 84 rational monomial responses agrees with the direct continuation of the generic-$D$ moment recurrence. The three coefficients vanish precisely when the remainder is a multiple of $Q'$, or equivalently when all four residues $P(r)/Q'(r)$ agree at the distinct quartic roots. This test applies to any independent high-precision or analytic numerator in these canonical coordinates.
+
+## Complete native numerator transfer
+
+The optional full-numerator input carries every signed monomial from the eleven-variable off-shell native expansion. The CLI reads its gzip directly and adds the high and low binary64 parts of every complex coefficient as exact rationals. Each maximal and single-pinched label is matched against the independent face expansions, including their zero padding. This step replaces those coefficients with the complete-source values. Every remaining native term enters once. The 81 uncut equations only create seven-line daughters. Consequently every native two- through six-line term is transferred with its original regulator polynomial, available alongside the induced seven-line weights in the final table.
+
+| Complete H11 singlet transfer | One-light D0937 | Pure-gluon D0496 |
+| --- | ---: | ---: |
+| Native nonzero signed monomials | 9,870 | 10,318 |
+| Nonzero native eight-line / seven-line monomials | 65 / 760 | 65 / 776 |
+| Native signed two- through six-line terms carried forward | 9,045 | 9,477 |
+| Final eight-line periods / seven-line signed integrals | 3 / 2,247 | 3 / 2,263 |
+| Final signed scalar weights across all sectors | 11,295 | 11,743 |
+| Real and imaginary weight checks at three fresh regulator values | 67,770 | 70,458 |
+| Release time, seconds | 3.433 | 3.471 |
+
+All coefficients are available from $\epsilon^{-2}$ through $\epsilon^4$. All signed labels below seven lines have also been compared component by component against the independent full-native polynomial, including the zero Laurent orders. The result expresses the complete selected graph numerator in scalar integrals. Numerical evaluation of the integrated graph requires their physical master values and the remaining lower-sector IBP reductions. [Complete D0937 weights](fixtures/two-loop-gg-d0937-complete-native-physical.json.gz) · [D0937 source hashes and coverage](fixtures/two-loop-gg-d0937-complete-native-physical-campaign.json) · [Complete D0496 weights](fixtures/two-loop-gg-d0496-complete-native-physical.json.gz) · [D0496 source hashes and coverage](fixtures/two-loop-gg-d0496-complete-native-physical-campaign.json).
+
+The uncut pure-$z$ certificate passed 6,432 coefficient comparisons with native RustRed ordinary rows and 96 direct differentiations at off-cut loop coordinates. This covers both physical events, both primes 1,000,000,007 and 1,000,000,009, and both dimensions $37/10$, $23/5$, in 0.173 s. [Native comparisons](fixtures/two-loop-gg-d0937-uncut-native.json.gz).
+
+The finite Laporta control generates 1,152 ordinary rows from 96 seeds (56 undotted monomials through degree five, 32 one-dot seeds and the eight unit one-line pinches). Across the four specified event/dimension/prime combinations it has rank 1,148 on 4,680 columns. All 30 control integrals reduce on the three proposed top moments and 1,021 distinct proper signed daughters with identical forward and reversed row selection. Forward solves range from 0.100 to 0.106 s, reverse solves from 0.311 to 0.321 s. Including row construction and all four numerical comparisons took 1.857 s. The finite seed box leaves 135 free top columns across its entire column space. The maximal-cut count applies to the generic sector. [Full finite Laporta rows](fixtures/two-loop-gg-d0937-uncut-laporta.json.gz).
+
 ## Reproduction
+
+The native regeneration script starts from the two stable HEPKit graph identifiers, rebuilds all sixteen single-pinch faces and the two full numerator polynomials, then checks the signed powers and coefficients against the archive. Run it from the repository root with a fresh output directory. [Native numerator replay](../benchmarks/reproduce-two-loop-nonplanar-numerators.sh)
 
 The exact mode writes a triangular coefficient table in `[constant, coefficient of D]` order. The finite-field mode generates the twelve ordinary momentum-space operators with RustRed and compares the resulting uncut coefficients directly. `verify` additionally constructs the finite Laporta seed matrix and repeats sparse elimination in reverse row order. `pilot` runs the first physical configuration. Use an existing writable output directory.
 
@@ -58,4 +119,19 @@ paper=benchmarks/oracle/two_loop/amplitude_points.json
 "$bin" "$classification" "$archive" "$paper" /tmp/d0937-exact.json exact
 flock "/tmp/pp-tth-symbolica-$UID.lock" "$bin" "$classification" "$archive" "$paper" \
   /tmp/d0937-native.json 5 1 certificate
+flock "/tmp/pp-tth-symbolica-$UID.lock" "$bin" "$classification" "$archive" "$paper" \
+  /tmp/d0937-laporta.json 5 1 verify
+flock "/tmp/pp-tth-symbolica-$UID.lock" "$bin" "$classification" "$archive" "$paper" \
+  /tmp/d0937-rank-six.json 6 1 mixed-certificate
+cargo build --release --locked --offline -j3 --manifest-path reduction/Cargo.toml --example two_loop_nonplanar_projection
+reduction/target/release/examples/two_loop_nonplanar_projection \
+  benchmarks/two-loop-D0496-D0937-family-scalar-requests.json /tmp/d0496-physical.json \
+  "$classification" /tmp/d0937-laporta.json \
+  benchmarks/two-loop-D0496-D0937-family-seven-line-contacts.json \
+  benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz
+reduction/target/release/examples/two_loop_nonplanar_projection \
+  benchmarks/two-loop-D0937-scalar-requests.json /tmp/d0937-physical.json \
+  "$classification" /tmp/d0937-laporta.json \
+  benchmarks/two-loop-D0937-seven-line-contacts.json \
+  benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz
 ```
