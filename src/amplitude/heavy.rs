@@ -174,12 +174,10 @@ impl QqHeavyQuarkProjection {
         // + V[4αβ+4β+1+4(p·r)l_perp²/((D−2)G)] }, where
         // U=J·L, V=(J·r)(L·p), l_parallel=αp+βr. There are two equal
         // traced colour orientations, and the closed fermion loop carries −1.
+        let polarization = super::massive_vacuum_coefficients(s)?;
         let coefficients = array::from_fn(|n| {
-            let inv = (2.0_f64 / 3.0).powi(n as i32) / 3.;
-            let dminus2_over_dminus1 = if n == 0 { 2. * inv } else { -inv };
             let mut vacuum = [0.; 5];
-            vacuum[0] = 4. * dminus2_over_dminus1 / s;
-            vacuum[1] = -2. * dminus2_over_dminus1 - 8. * inv / s;
+            vacuum[..2].copy_from_slice(&polarization[n]);
             let leading = f64::from(n == 0);
             let metric_weight =
                 array::from_fn(|i| -8. * (leading * metric[i] + 2. * perpendicular[i]));

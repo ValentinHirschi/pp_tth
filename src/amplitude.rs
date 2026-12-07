@@ -6,6 +6,7 @@
 
 mod born;
 mod external;
+mod fermion_coefficients;
 mod gg_light;
 mod gluon;
 mod heavy;
@@ -16,7 +17,9 @@ pub use external::{
     C64, ExternalStates, GG_COLOUR_GRAM, QQBAR_COLOUR_GRAM, colour_generator, colour_inner_product,
     gg_colour_components, qqbar_colour_components,
 };
+pub use fermion_coefficients::{massive_vacuum_coefficients,open_line_top_coefficients};
 pub use gg_light::{GgLightQuarkLoop, GgLightQuarkProjection, GgVirtualHelicity};
 pub use gluon::{GgBorn, GgBornHelicity};
+pub(crate) use gluon::evanescent_spin_states;
 pub use heavy::{ClosedTopScalars, HeavyVirtualHelicity, QqHeavyQuarkLoop, QqHeavyQuarkProjection};
 pub use light::{LightQuarkLoop, LightQuarkProjection, VirtualHelicity};

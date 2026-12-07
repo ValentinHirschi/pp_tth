@@ -125,6 +125,45 @@ pub fn reconstructed_coefficient(json: &str, label: &str, d: &Atom, s: &Atom) ->
     ReconstructedMap::parse(json, &["d", "s"])?.bind(label, &[d, s])
 }
 
+/// Expand a dimension-only coefficient from a modular reconstruction at
+/// D=4−2ε. This exact truncated polynomial operation needs no Atom context.
+pub(crate) fn reconstructed_dimension_taylor(json: &str, label: &str) -> Result<[f64; 5]> {
+    use rug::Rational as Q;
+    let map = ReconstructedMap::parse(json, &["d", "s"])?;
+    let weight = map.coefficients.iter().find(|w| w.label == label)
+        .ok_or_else(|| Error::IncompleteReduction(format!("coefficient map is missing {label}")))?;
+    let expand = |terms: &[Monomial]| -> Result<[Q; 5]> {
+        let mut sum: [Q; 5] = std::array::from_fn(|_| Q::new());
+        for term in terms {
+            let [d, 0] = term.powers.as_slice() else {
+                return Err(Error::InvalidInput(format!("invariant remains in {label}")));
+            };
+            let mut power: [Q; 5] = std::array::from_fn(|_| Q::new());
+            power[0] = term.coefficient.parse().map_err(|e| Error::InvalidInput(format!("invalid reconstructed rational: {e}")))?;
+            for _ in 0..*d {
+                for n in (1..5).rev() {
+                    power[n] = power[n].clone()*4 - power[n-1].clone()*2;
+                }
+                power[0] *= 4;
+            }
+            for (s,v) in sum.iter_mut().zip(power) { *s += v; }
+        }
+        Ok(sum)
+    };
+    let mut result = expand(&weight.numerator)?;
+    let denominator = expand(&weight.denominator)?;
+    if denominator[0] == 0 { return Err(Error::InvalidInput(format!("singular dimensional coefficient {label}"))); }
+    for n in 0..5 {
+        for j in 1..=n {
+            let lower = &denominator[j]*&result[n-j];
+            let lower = Q::from(lower);
+            result[n] -= lower;
+        }
+        result[n] /= &denominator[0];
+    }
+    Ok(result.map(|q| q.to_f64()))
+}
+
 /// A real segment or two segments with an exact upper-half-plane midpoint.
 /// Each family admits these routes in its stated physical sheet and chart.
 #[derive(Clone, Debug)]

@@ -81,3 +81,68 @@ pub fn closed_top_parameter_spectra(point: &ClosedTopPoint, n: usize) -> [Spectr
     );
     result
 }
+
+// Integrate the second Feynman parameter of C0(0,0,s) first. With
+// F=1−s x(1−x)−i0 this gives −Γ(1+ε)/(sε) ∫dx [F^{−ε}−1]/x.
+// The same one-dimensional contour independently integrates B0(s).
+pub fn on_shell_gluon_spectra(s: f64, n: usize) -> [[C; 3]; 5] {
+    let z2 = std::f64::consts::PI.powi(2) / 12.;
+    let z3 = 1.202_056_903_159_594_2;
+    let mut m = [[C::default(); 3]; 5];
+    for (t, w) in gauss_rule(n) {
+        let (x, dx, _, l) = deform(t, -s, s, s);
+        let log = C::new(-EULER, 0.) - l;
+        let b = dx * w;
+        let c = b / (x * s);
+        m[2][1] += b * l;
+        m[3][1] += b * (l * l * 0.5 + z2);
+        m[4][1] += b * (l * l * l / 6. + l * z2 - z3 / 3.);
+        m[2][2] += c * log;
+        m[3][2] += c * (-log * EULER - log * log / 2.);
+        m[4][2] +=
+            c * (log * (EULER * EULER / 2. + z2) + log * log * (EULER / 2.) + log * log * log / 6.);
+    }
+    let f = 1. - EULER;
+    let g = f + EULER * EULER / 2. + z2;
+    for (n, v) in [0., 1., f, g, g - EULER.powi(3) / 6. - EULER * z2 - z3 / 3.]
+        .into_iter()
+        .enumerate()
+    {
+        m[n][0] = C::new(v, 0.);
+    }
+    m[1][1] = C::new(1., 0.);
+    m
+}
+
+pub fn adaptive_closed_top_spectra(
+    point: &ClosedTopPoint,
+    inv: [f64; 3],
+) -> Result<pp_tth::amplitude::ClosedTopScalars, String> {
+    let mut prior = closed_top_parameter_spectra(point, 96);
+    let order = [4, 1, 2, 3, 0]; // parameter integral uses C0,Bs,Bu,Bh,A0
+    for n in [192, 384, 768, 1536] {
+        let fine = closed_top_parameter_spectra(point, n);
+        let mut solved = true;
+        let mut coefficients = Vec::new();
+        let mut absolute_errors = Vec::new();
+        for power in 0..5 {
+            let row = order.map(|i| fine[i][power]);
+            let errors = order.map(|i| (fine[i][power] - prior[i][power]).norm_squared().sqrt());
+            solved &= row
+                .iter()
+                .zip(&errors)
+                .all(|(v, e)| *e < 3e-12 * (1.0 + v.norm_squared().sqrt()));
+            coefficients.push(row);
+            absolute_errors.push(errors);
+        }
+        if solved {
+            return Ok(pp_tth::amplitude::ClosedTopScalars {
+                invariants: inv,
+                coefficients,
+                absolute_errors,
+            });
+        }
+        prior = fine;
+    }
+    Err("timelike parameter integral failed the nested quadrature check".into())
+}

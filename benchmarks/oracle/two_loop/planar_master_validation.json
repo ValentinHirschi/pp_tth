@@ -1,0 +1,111 @@
+{
+  "sources": [
+    "https://arxiv.org/src/2312.08131v2",
+    "https://arxiv.org/src/2611.12661v1"
+  ],
+  "counts": {
+    "T1": 111,
+    "T2": 19,
+    "ZT2": 19,
+    "independent_two_loop_masters": 127,
+    "2026_function_inputs": 211,
+    "weights_compared_against_2024_ancillary": 740,
+    "additional_weights_against_2026_numeric_missing_from_2024": 5
+  },
+  "weight_range": [
+    0,
+    4
+  ],
+  "points": {
+    "s1": {
+      "v12": "19/3",
+      "v23": "46/3",
+      "v34": "-24/7",
+      "v45": "383/5",
+      "v15": "-61/28",
+      "mTsq": "25/118",
+      "qsq": "97/896"
+    },
+    "s2": {
+      "v12": "124/3",
+      "v23": "34/3",
+      "v34": "-100/13",
+      "v45": "518/5",
+      "v15": "-36/5",
+      "mTsq": "176/255",
+      "qsq": "37/9"
+    },
+    "s3": {
+      "v12": "47",
+      "v23": "5",
+      "v34": "-25/12",
+      "v45": "96",
+      "v15": "-23/49",
+      "mTsq": "149/593",
+      "qsq": "62/61"
+    },
+    "s4": {
+      "v12": "73781",
+      "v23": "74098",
+      "v34": "-82315",
+      "v45": "307009",
+      "v15": "-76978",
+      "mTsq": "29929",
+      "qsq": "15625"
+    }
+  },
+  "chart": "all incoming p1=top,p2=H,p3=antitop,p4,p5=incoming partons; vij=2*pi.pj",
+  "measure": "one factor d^D l/(i*pi^(D/2)) per loop and +i0; published canonical numerator factors included; 2024 gives no exp(EulerGamma*epsilon) per loop",
+  "2026_normalization": "multiply its master series by exp(-2*EulerGamma*epsilon) before comparison with the 2024 two-loop raw measure",
+  "independent_2026": "arithmetic reconstruction from funcs.m and pentagonBasis_weight*.m; numeric/*.m repeats the 2024 input except ZT2 master 19 at s4, absent from the earlier v2 archive and reported separately",
+  "max_scaled": 1.4847053609306502e-12,
+  "max_absolute": 3.2267380651347504e-11,
+  "worst_locations": {
+    "scaled": [
+      "T1",
+      91,
+      3
+    ],
+    "absolute": [
+      "T1",
+      8,
+      4
+    ]
+  },
+  "maximum_scaled_by_family": {
+    "T1": 1.4847053609306502e-12,
+    "T2": 6.061708010170538e-14,
+    "ZT2": 6.061708010170538e-14
+  },
+  "denominator": "abs(z_2026-z_2024)/max(1,abs(z_2024))",
+  "analytic_sunset_all_4_points_all_5_weights_max_scaled": 1.6394488452258296e-40,
+  "analytic_sunset": "T2 master 1, rho2*rho5*rho6, times epsilon*(1-3eps)*(2-3eps)*(1-2eps)/v45. Equals -1/2*(-v45-i0)^(-2eps)*Gamma(1+2eps)*Gamma(1-eps)^3/Gamma(1-3eps).",
+  "sha256_archived_members": {
+    "anc/points.m": "aa09a397a11ea8bb9cf1ef005cca9606e5bd68035f9224f6bac6d6edd8f1085a",
+    "anc/T1/benchmarks/s1.m": "425731326712517c1d7c176f284b695b370e094d964b61a2036d74ebff508c1b",
+    "anc/T1/benchmarks/s2.m": "38138096956a83d677016d3f772a73be43579b7308ded5590ba545e87be36a7e",
+    "anc/T1/benchmarks/s3.m": "e96db1e2f09613ace57ae2fb7973e5a038bd6f348a06885fe34ba37276f55d61",
+    "anc/T1/benchmarks/s4.m": "272f63adc808e97e8b6a361b37dbe1b14b49c4bf2bc0f2745cf865202d2133e1",
+    "anc/T2/benchmarks/s1.m": "3bf82c3056c76cf95a3ee6bce3628ef6657acc3e4c299f75a6aae70a302af68a",
+    "anc/T2/benchmarks/s2.m": "2b85296595c04dd6940b14cf7a09de2fd667deba46922382833a9afb39ed3999",
+    "anc/T2/benchmarks/s3.m": "8c865c187073beb393c1803005c69ba14a158d1502cc35fc198094c3edc5499f",
+    "anc/T2/benchmarks/s4.m": "c334366504c420bdcdd27546fe63fe09eabe086d8630e236b4dd59701798a2f4",
+    "anc/ZT2/benchmarks/s1.m": "caf7863d744573655c27383fdc319f3018dc47c20d0682151a2df762688d9e73",
+    "anc/ZT2/benchmarks/s2.m": "02b7d12b94b3bbd188d3019b27fe7276ab51fa11362c596294128b8db4acc6bd",
+    "anc/ZT2/benchmarks/s3.m": "abe5c4b57799794e4c08d5de57a37036abf1c0c6be40a5dac0e2f6b26a72b71b",
+    "anc/ZT2/benchmarks/s4.m": "2017cbd5d865bb9495f56c2ea40634a8e96fe9dda1c65a448f67d25417c8caad",
+    "anc/T1/basis.m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+    "anc/T2/basis.m": "a281dee5a4b825bd43064f5fbaead77e140678298c3a3fd0cc575e3ee000f903",
+    "anc/ZT2/basis.m": "6a34495bca62532c05155127d459ef56daa7865bd21a03e8b9fd4a93f4924b0f",
+    "ancillary/funcs.m": "c659b64c6e9094e03700f0adc772e2aea0bdcf34323764df68d0385df07f38c7",
+    "ancillary/pentagonbasis_weight0.m": "9d90442eac7bd9ded6d41b09c2b997edbc97a60656f2660b694e47ff360dd819",
+    "ancillary/pentagonBasis_weight1.m": "e07d5c9086869988179aef00cd5942e7bd200b2262033fa172d9101261fdd699",
+    "ancillary/pentagonBasis_weight2.m": "731733b70f6759510b3b5e118baf3faffe21ac16d050b3b6d8fbaa75b0392645",
+    "ancillary/pentagonBasis_weight3.m": "94def598e1a4d2c71d4efa66638e8c910e2b7e385aa943b92821ddba1aec1784",
+    "ancillary/pentagonBasis_weight4.m": "8ac5828abce83c0922951c8aeb1383a8124d6ce02ccb9abe606cd292ff7d2974",
+    "ancillary/numeric/T1.m": "272f63adc808e97e8b6a361b37dbe1b14b49c4bf2bc0f2745cf865202d2133e1",
+    "ancillary/numeric/T2.m": "c334366504c420bdcdd27546fe63fe09eabe086d8630e236b4dd59701798a2f4",
+    "ancillary/numeric/ZT2.m": "89bc168167ca62d8d51c21784bbdac973a6d4808ddad5cd3190a3cdfe0c0638a",
+    "ancillary/benchmark.m": "e20ba7d29990cf57be6a03c6cf17d45355e928b0978761716e741f9878b6cf50"
+  }
+}

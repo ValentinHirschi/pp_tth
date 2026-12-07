@@ -4,6 +4,10 @@ This project computes the Born and complete one-loop QCD helicity amplitudes for
 
 The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. An index-parametric recurrence reduces new events to a shared scalar basis. At an event with a matching finite-field Laporta table the calculator can use its reconstructed rational functions of ε directly. RustFlow transports a physical auxiliary-mass-flow boundary, and all helicities use the same transported masters. The validation runs identify whether the source came from native AMF, the authors’ published AMFlow calculation, or independent scalar libraries. [Reduction workspace](reduction/README.md) · [Validation inputs](benchmarks/oracle/README.md)
 
+## Two-loop light-flavour calculation
+
+The two-loop calculation extracts the coefficient linear in the number of massless quark flavours, with one massive top. The physical result multiplies this coefficient by five. In quark annihilation the complete mixed light–top term, proportional to $n_l n_h$, has been checked through the finite part at three published points. The UV-renormalized poles of the full linear-light term have also been checked in both channels at four physical points. The other finite colour structures are in progress. [Two-loop results and conventions](TWO_LOOP_LIGHT_FLAVOUR.md)
+
 ## Evaluate a physical point
 
 Supply five positive-energy four-momenta in GeV in the order beam 1, beam 2, top, antitop, Higgs. Each vector is `[E,px,py,pz]`. For quark annihilation, put the quark first. The examples use unit strong and Higgs–top vertex couplings. Results sum over colour without averaging the incoming states. Divide the spin sum by 36 for quarks or 256 for gluons to obtain the unpolarized initial-state average.
@@ -102,7 +106,7 @@ The generated gluon channel has 87 scalar corners after local IBP reduction. Fiv
 | Validation | Result |
 |---|---|
 | Six events per channel, bare and UV-renormalized | 1,224 signed complex pole and finite coefficients. Largest difference from MadLoop divided by the corresponding Born value was 2.83 × 10⁻¹⁰. [Individual helicities and absolute errors](benchmarks/oneloop-full-amplitude.md) |
-| Published 1 TeV gluon benchmark | All five spin-summed coefficients agree within their printed rounding intervals. The finite coefficient is 8.2613667636 × 10⁻⁸ GeV⁻². [Source, normalization and ε-depth](benchmarks/full-virtual-buccioni.json) |
+| Published 1 TeV gluon benchmark | All five spin-summed central values agree within their printed rounding intervals. The finite coefficient is 8.2613667636 × 10⁻⁸ GeV⁻². The ε² propagated scalar uncertainty is much wider than its printed interval. [Source, normalization and ε-depth](benchmarks/full-virtual-buccioni.json) |
 | Three off-anchor events near 1 TeV | A single 82-master transport served both channels. The real path took 18–35 ms per event and the complex detour 254–353 ms with the same compiled kernel. [Per-event timings and physical-path check](benchmarks/full-virtual-transport.json) |
 
 To exercise the full native AMF calculation on the two 500 GeV quark events, run `cargo run --release --locked --example full_virtual -- qqbar checks/full-qqbar-bank 0 12`. The final arguments select the highest output power of ε and the requested source precision in digits. Nine reduced columns need one additional scalar order for the finite amplitude. For a faster independent replay using the bundled scalar reference tables, run `cargo run --release --locked --example full_oneloop -- both all`. [Full comparison and replay settings](benchmarks/oneloop-full-amplitude.md)

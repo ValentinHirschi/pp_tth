@@ -9,6 +9,9 @@ use super::{
 };
 use crate::{families::Channel, kinematics::PhaseSpacePoint};
 
+mod evanescent;
+pub(crate) use evanescent::evanescent_spin_states;
+
 #[derive(Clone, Debug, Serialize)]
 pub struct GgBornHelicity {
     pub helicities: [i8; 4],
@@ -80,13 +83,14 @@ impl<'a> Tree<'a> {
         Self { point, left, right }
     }
 
-    fn ordered_line(&self, [a, b, c]: [usize; 3], [e1, e2, ubar, v]: [&Spinor; 4]) -> (C64, C64) {
+    fn ordered_line(
+        &self,
+        [a, b, c]: [usize; 3],
+        ubar: &Spinor,
+        v: &Spinor,
+        vertex: impl Fn(usize, &Spinor) -> Spinor,
+    ) -> (C64, C64) {
         let m = self.point.top_mass();
-        let vertex = |i: usize, x: &Spinor| match i {
-            0 => slash_vector(e1, x),
-            1 => slash_vector(e2, x),
-            _ => *x,
-        };
         let last = vertex(c, v);
         let right = self.right[c].apply(&last, m);
         let dm_right = self.right[c].insertion(&last, &right, m);
@@ -132,7 +136,11 @@ impl<'a> Tree<'a> {
         let mut insertion = [s_channel_dm, -s_channel_dm];
         for (order, [first, second]) in [[0, 1], [1, 0]].into_iter().enumerate() {
             for vertices in [[2, first, second], [first, 2, second], [first, second, 2]] {
-                let (v, dm) = self.ordered_line(vertices, ext);
+                let (v, dm) = self.ordered_line(vertices, ubar, v, |i, x| match i {
+                    0 => slash_vector(e1, x),
+                    1 => slash_vector(e2, x),
+                    _ => *x,
+                });
                 amplitude[order] += v;
                 insertion[order] += dm;
             }

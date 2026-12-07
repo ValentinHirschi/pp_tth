@@ -1,0 +1,79 @@
+//! Continue the unaveraged gluon polarization sums into D=4−2ε at fixed
+//! four-dimensional external momenta. If N=D−4, a single evanescent index
+//! has multiplicity N, two equal indices N, and two unequal indices N(N−1).
+//! Their spin traces have tr(1)=4 independent of the spin dimension.
+use super::*;
+
+pub(crate) struct EvanescentState {
+    pub amplitudes: [C64; 2],
+    pub light_current: C64,
+    /// Coefficients of ε and ε² in this polarization multiplicity.
+    pub weights: [f64; 2],
+}
+
+fn axial(e: &Spinor, p: &[f64; 4], other: &[f64; 4]) -> Spinor {
+    let shift = contract(e, &other.map(|k| C64::new(k, 0.))) / dot(p, other);
+    array::from_fn(|i| e[i] - shift * p[i])
+}
+
+/// An evanescent slash is −iγ₅⊗τ_i. The Euclidean τ_i anticommute
+/// for different axes and commute with the four-dimensional Dirac matrices.
+/// Put τ₁τ₂ in canonical order; the reversed two-axis primitive changes sign.
+fn extra_slash(x: &Spinor) -> Spinor {
+    let i = C64::new(0., 1.);
+    [x[0] * i, x[1] * i, -x[2] * i, -x[3] * i]
+}
+
+pub(crate) fn evanescent_spin_states(
+    point: &PhaseSpacePoint,
+) -> Result<Vec<EvanescentState>, String> {
+    let tree = Tree::new(point);
+    let states = ExternalStates::from_point(Channel::Gg, point)?;
+    let [p1, p2, _, _, k] = point.momenta();
+    let beam = [
+        states.beam1.map(|e| axial(&e, p1, p2)),
+        states.beam2.map(|e| axial(&e, p2, p1)),
+    ];
+    let difference = array::from_fn(|i| C64::new(p1[i] - p2[i], 0.));
+    let mut rows = Vec::with_capacity(24);
+    for u in &states.top_bar {
+        for v in &states.antitop {
+            let (h, _) = heavy_currents(
+                u,
+                v,
+                k,
+                point.top_mass(),
+                tree.left[2].inverse_denominator,
+                tree.right[2].inverse_denominator,
+            );
+            let same_axis = -contract(&h, &difference) / (2. * dot(p1, p2));
+            // The common axial reference makes both physical vectors orthogonal
+            // to both beams. The three-gluon vertex survives for equal extra axes.
+            let mut add = |vectors: [Option<&Spinor>; 2], unequal: bool, current: C64| {
+                let mut amplitudes = [current, -current];
+                for (order, [first, second]) in [[0, 1], [1, 0]].into_iter().enumerate() {
+                    let sign = if unequal && order == 1 { -1. } else { 1. };
+                    for vertices in [[2, first, second], [first, 2, second], [first, second, 2]] {
+                        let (value, _) = tree.ordered_line(vertices, u, v, |i, x| match i {
+                            2 => *x,
+                            _ => vectors[i].map_or_else(|| extra_slash(x), |e| slash_vector(e, x)),
+                        });
+                        amplitudes[order] += value * sign;
+                    }
+                }
+                rows.push(EvanescentState {
+                    amplitudes,
+                    light_current: current,
+                    weights: if unequal { [2., 4.] } else { [-2., 0.] },
+                });
+            };
+            for i in 0..2 {
+                add([None, Some(&beam[1][i])], false, C64::default());
+                add([Some(&beam[0][i]), None], false, C64::default());
+            }
+            add([None, None], false, same_axis);
+            add([None, None], true, C64::default());
+        }
+    }
+    Ok(rows)
+}

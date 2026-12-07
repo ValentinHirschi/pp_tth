@@ -1,4 +1,4 @@
-//! One-loop QCD amplitudes for top-pair and Higgs production.
+//! QCD amplitudes and scalar integrals for top-pair and Higgs production.
 
 pub mod amplitude;
 pub mod calculator;
@@ -9,4 +9,6 @@ pub mod master_bank;
 pub mod numerator;
 pub mod renormalization;
 pub mod transport;
+pub mod two_loop;
+pub mod two_loop_ir;
 pub mod virtual_amplitude;
