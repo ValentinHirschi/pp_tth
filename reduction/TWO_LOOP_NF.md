@@ -40,16 +40,18 @@ A second control dresses a gluon inside an off-shell top-quark self energy. Its 
 
 For the qq̄ channel the native generator produces the complete dressed-top graph D144 (`ff3ff5e96c91ce73289846f6cf22159a`). Its two light-quark edges are 11 and 12, its two equal-momentum gluon edges are 8 and 9, and its top edge is 6. The full exchanged-gluon vacuum polarization is D101 (`cd515a2b764694bf161e389525c7cc96`), with D0 through D4 assigned to native edges 7, 8, 11, 12 and 10. Its self-energy partner D099 (`329007c0634c005f53afa9eec7950d02`) has D0 twice on edges 7 and 12, D1 on 8, D2 on 10 and D4 on 11. The verifier tests the signs of all routed momenta, the loop-basis determinant and membership in the closed quark trace.
 
-The fresh gluon-channel survey found corresponding complete graphs D0367 (`649e54037af8f7055eebf58504df24cc`) for the exchanged-gluon kite, D0370 (`0ad6dcfd70d5fae32b74ec984f41185a`) for its repeated-quark self-energy and D1072 (`169511db0e85e56568805eda76e25bd2`) for the dressed top. The surveyed coupled single-light-loop inventory has 56 quark-channel and 332 gluon-channel graphs. It includes alternative attachments on the external tree. The public source lists the eight representative graphs used for the four measurements in each channel. The complete and pinched matches are counted separately in the survey. [Graph sources](fixtures/two-loop-nf-source-graphs.jsonl) and [native momentum bindings](fixtures/two-loop-nf-graph-bindings.json).
+The fresh gluon-channel survey found corresponding complete graphs D0367 (`649e54037af8f7055eebf58504df24cc`) for the exchanged-gluon kite, D0370 (`0ad6dcfd70d5fae32b74ec984f41185a`) for its repeated-quark self-energy and D1072 (`169511db0e85e56568805eda76e25bd2`) for the dressed top. The surveyed coupled single-light-loop inventory has 56 quark-channel and 332 gluon-channel graphs. It includes alternative attachments on the external tree. The public source lists the nine representative graphs, including the crossed quark pentagon D109. The complete and pinched matches are counted separately in the survey. [Graph sources](fixtures/two-loop-nf-source-graphs.jsonl) and [native momentum bindings](fixtures/two-loop-nf-graph-bindings.json).
 
 The following timings are totals over eight samples. Each probe includes all targets. The last column covers eight independent new row and pivot selections and evaluations at fixed physical kinematics. The intervening basis-map cost includes multiplying both coefficient tables and checking the results. These runs used one worker.
 
 | Scalar targets | Targets | Native candidate rows / rank / selected | Index terminal integrals / rank | Laporta probes | Index probes | Basis map and comparison | Fresh selections and probes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Dressed off-shell top, including the double gluon | 9 | 360 / 208 / 49 | 2 / 2 | 2.061 ms | 0.332 ms | 2.564 ms | 38.93 ms |
+| Closed light-quark kite corner and five single dots | 6 | 480 / 314 / 91 | 2 / 2 | 3.518 ms | 0.497 ms | 5.052 ms | 84.66 ms |
+| Abelian transverse and Ward signed powers | 38 | 480 / 314 / 65 | 2 / 2 | 2.268 ms | 1.714 ms | 4.681 ms | 87.50 ms |
 | Closed massive-top kite corner and five single dots | 6 | 1,200 / 798 / 142 | 19 / 15 | 4.556 ms | 0.442 ms | 11.977 ms | 475.46 ms |
 
-The massive-top index probe ends on 19 labelled pinches. Their shared Laporta basis conversion gives a 15-dimensional span. The dressed-top recurrence independently reaches its two lower scalar integrals. Full signed coefficients, pivot counts and per-sample timings are recorded in [the dressed-top fixture](fixtures/two-loop-dressed-top-ibp.json) and [the heavy-kite fixture](fixtures/two-loop-heavy-kite-ibp.json).
+The massive-top index probe ends on 19 labelled pinches. Their shared Laporta basis conversion gives a 15-dimensional span. The dressed-top recurrence independently reaches its two lower scalar integrals. Full signed coefficients, pivot counts and per-sample timings are recorded in [the dressed-top fixture](fixtures/two-loop-dressed-top-ibp.json), [the light-kite fixture](fixtures/two-loop-light-kite-ibp.json) [the signed Abelian target fixture](fixtures/two-loop-signed-light-kite-ibp.json) and [the heavy-kite fixture](fixtures/two-loop-heavy-kite-ibp.json).
 
 ## Reproduction
 
@@ -97,6 +99,68 @@ for channel in qqbar gg; do
     checks/point-tables/event-0-qq-demand.json checks/point-tables/event-3-qq-demand.json \
     "checks/point-tables/$channel-pentagon-inner.json" "$channel"
 done
+```
+
+The measured inner tests used two physical events, two noninteger dimensions, two prime fields and two exact outer loop momenta per event. Each channel passed 1,440 full ∂k rows containing 7,312 terms. At the same 16 samples all 1,280 scalar, dotted and rank-one/two coefficient comparisons passed after 160 fresh conditional selections. The conditional system had 54 rows of rank 35, with 9 selected rows and one master. The full row and angular checks took 6.18 ms in qq̄ and 6.60 ms in gg; all conditional fresh selections and their probes took 0.214 s and 0.243 s. Total wall times were 0.246 s and 0.316 s. The compressed fixtures include each exact momentum, external direction and coefficient vector. [Quark-channel results](fixtures/two-loop-qqbar-pentagon-inner.json.gz) and [gluon-channel results](fixtures/two-loop-gg-pentagon-inner.json.gz).
+
+## Integrated outer recurrence
+
+Analytic integration of the scalar massless subloop gives a common bubble normalization and changes the exponent of X from integer c to α=c+2−D/2. Write U_c for the integral with all four spectator powers one. For the five outer momenta q+r_i, define Y_ij=m_i²+m_j²−(r_i−r_j)², with r₀=0 and m₀=0. Let C be the spectator block of Y, y_i=Y_i0 and 1 the four-component unit vector with all entries one. Define L=yᵀC⁻¹y, M=1ᵀC⁻¹y and N=1ᵀC⁻¹1. For each spectator j set
+
+```text
+R_j(c) = α I(c+1; a_j=0) + Σ_(i≠j) I(c; a_i=2, a_j=0).
+```
+
+The notation retains A=B=1 and every unspecified spectator power is one. The ordinary q+r_j IBPs first solve the four spectator dots. Substituting their solutions in the q-directed IBP gives
+
+```text
+α L U_(c+1) = −(D−2α−4)(1−M) U_c + (D−α−4) N U_(c−1)
+              − yᵀ C⁻¹ R(c) − 1ᵀ C⁻¹ R(c−1).
+```
+
+At c=0 and D=4−2ε, the coefficient of U₁ is εL. U₀ omits the doubled gluon line completely, and U₋₁ inserts X in that same lower sector. In D108, U₀ is the supplied T2 scalar, while U₋₁ needs a numerator reduction on T2. The c=0 relation expresses the ordinary unpinched scalar U₁ using these two integrals and explicit pinches with five or six physical denominators. The c=1 relation then expresses the actual doubled-gluon corner U₂ through the same basis and further explicit pinches. Obtaining a finite virtual contribution through this ε division requires an additional Laurent order in the lower-master combination.
+
+The direct finite-field elimination instantiates each of the five q,p1,p2,pt,ptbar contraction operators at four consecutive fractional-index seeds. It retains every proper spectator pinch as a separate column. The independent index method builds C directly from the physical external invariants and solves the four spectator-dot equations and the central recurrence. The crossed quark graph D109 (`e5b7ba44f2f025620a19cae1719f3aed`) interchanges p1 with p2 and pt with ptbar in the D108 shifts, and keeps native edges [9,10,8,11,5,6,7,12] in the same slot order.
+
+```sh
+for channel in qqbar gg qqbar-crossed; do
+  for mode in outer fit; do
+    flock "/tmp/pp-tth-symbolica-$UID.lock" reduction/target/release/examples/two_loop_pentagon_inner \
+      checks/point-tables/event-0-qq-demand.json checks/point-tables/event-3-qq-demand.json \
+      "checks/point-tables/$channel-$mode.json" "$channel" "$mode"
+  done
+done
+```
+
+At both the archived 500 and 750 GeV points, the D108, D109 and D1032 comparisons retained 89 columns over 20 generated rows with 220 terms. Rank 20 on the top-sector unknowns determined the 19 requested central powers and spectator dots. The final coefficient maps use 66 independent labels for this comparison, including U₋₁, U₀ and 64 proper spectator pinches. These lower labels can undergo additional reductions. The independently constructed Cayley recurrence, native row order and reversed pivot selection agreed on all eight combinations of event, dimension and prime. Coefficients and per-lane timings are in [the D108 results](fixtures/two-loop-qqbar-integrated-outer.json.gz), [the D109 results](fixtures/two-loop-qqbar-crossed-integrated-outer.json.gz) and [the D1032 results](fixtures/two-loop-gg-integrated-outer.json.gz).
+
+A separate native reconstruction fitted U₁ and U₂ in ε at each fixed external chart. At each archive point each graph needed 18 prime fields and 144 ε probes; the measured fit time ranged from 0.204 s to 0.231 s. The largest exact rational coefficient occupied 524 bits. The D108 and D109 fits also ran at publication s2 and s3 using five and six primes, respectively. Every fit passed 792 held-out finite-field entries, including zeros, and the independent exact evaluator cross-multiplied all 84 nonzero rational functions in Q[ε]. These ten geometry/event combinations compare scalar reduction coefficients. Physical numerical values additionally require the remaining integrals. [Fit and verification statistics](fixtures/two-loop-nf-campaign.json), [published D108 coefficients](fixtures/two-loop-published-qqbar-outer-reconstruction.json.gz) and [published D109 coefficients](fixtures/two-loop-published-qqbar-crossed-outer-reconstruction.json.gz).
+
+The independent `two_loop_outer_exact` example uses exact rational arithmetic to evaluate the displayed recurrence at an explicit ε and writes the complete rational-in-ε coefficients. At the generic s2 and s3 events, U₁ has 34 nonzero terms and U₂ has 50 for each of D108 and D109. For U₁ the numerator degree is at most one over the common denominator ε. For U₂ it is at most two over ε(1+ε). Additional rational regulators verify the numerator interpolation. Setting ε exactly to zero at the recurrence pivot returns an exceptional-point error. The point-specific RustRed fit can be supplied as the optional final argument to compare the two calculations by exact polynomial cross multiplication, including support. The publication points use the mass normalization in [the transformed external charts](fixtures/two-loop-outer-paper-points.json).
+
+```sh
+cargo build --release --locked --offline -j4 --manifest-path reduction/Cargo.toml --example two_loop_outer_exact
+for point in s2 s3; do
+  jq --arg point "$point" '.events[$point] | {point}' \
+    reduction/fixtures/two-loop-outer-paper-points.json > "checks/point-tables/$point.json"
+done
+for channel in qqbar qqbar-crossed; do
+  flock "/tmp/pp-tth-symbolica-$UID.lock" reduction/target/release/examples/two_loop_pentagon_inner \
+    checks/point-tables/s2.json checks/point-tables/s3.json "checks/point-tables/$channel-paper-fit.json" "$channel" fit
+  for point in s2 s3; do
+    reduction/target/release/examples/two_loop_outer_exact "checks/point-tables/$point.json" "$channel" -1/3 \
+      "checks/point-tables/$point-$channel-exact.json" "checks/point-tables/$channel-paper-fit.json"
+  done
+done
+```
+
+For the e9 pinch of gluon graph D0409 (`03d24d5e579365973675dfdb14728450`), choose k_inner=−l_native−p1 and q_outer=k_native. The remaining inner A,B are native e10,e11, and [X,T1,T2,T3,T4] correspond to [e8,e5,e6,e7,e12]. This scalar geometry interchanges pt and ptbar in D108 while retaining the two beam labels. For a negative central target, solve the same recurrence in the opposite direction. The pivot at c=−j is (j−3ε)N. The native top-induced and contact tensors require c=−4,−3,−2,−1,0,1,2; their corresponding exact scalar substitution rows have 66,50,34,1,1,34,50 terms. The two independent remaining undotted basis integrals are U₋₁ and U₀. The regulator and kinematics are stored alongside each complete rational-in-ε scalar coefficient. [D0409 e9 scalar maps at the archived 500 GeV point](fixtures/two-loop-d0409-e9-central-recurrence.json.gz).
+
+```sh
+jq '{point:(.physical_point|{id:(.id+"-D0409-e9-heavy-swap"),chart, coordinates:[.coordinates[0],.coordinates[1],.coordinates[3],.coordinates[2],.coordinates[5],.coordinates[4]]})}' \
+  reduction/fixtures/two-loop-gg-d0409-source.json > checks/point-tables/d0409-e9-crossed.json
+reduction/target/release/examples/two_loop_outer_exact checks/point-tables/d0409-e9-crossed.json qqbar -1/3 \
+  checks/point-tables/d0409-e9-all-signed.json --min-c -4 --max-c 2
 ```
 
 ## Abelian vector-current check

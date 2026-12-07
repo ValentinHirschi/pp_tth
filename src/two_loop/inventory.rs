@@ -37,7 +37,9 @@ pub enum FullGrouping {
     ScalarGrouping,
 }
 
-/// All amputated ordinary two-loop QCD graphs; no closed-line-count filter.
+/// Ordinary two-loop QCD graphs with native amputation filters and no closed
+/// line-count restriction. Use RoutedGraph::external_insertions to audit the
+/// residual external-leg graphs that survive the generator's filters.
 /// ScalarGrouping adds HEPKit's sampled numerator comparison to external
 /// symmetrization. Only Labelled keeps every assignment at fixed beam labels.
 pub fn generate_full_gg(

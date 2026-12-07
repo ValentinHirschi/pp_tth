@@ -9,6 +9,8 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 
+pub mod physical_pentagon;
+
 type Momentum = [i16; 6];
 
 fn momentum(edge: &TwoLoopEdge) -> Momentum {

@@ -4,12 +4,12 @@ use serde_json::Value;
 const SOURCES: &str = include_str!("../fixtures/two-loop-nf-source-graphs.jsonl");
 
 #[test]
-fn native_loop_momenta_reproduce_all_eight_graph_bindings() {
+fn native_loop_momenta_reproduce_all_nine_graph_bindings() {
     let actual = inventory_report(&[SOURCES.to_owned()]).unwrap();
     let expected: Value =
         serde_json::from_str(include_str!("../fixtures/two-loop-nf-graph-bindings.json")).unwrap();
     assert_eq!(actual, expected);
-    assert_eq!(actual["checked_unique_graphs"], 8);
+    assert_eq!(actual["checked_unique_graphs"], 9);
     for (key, channel, id) in [
         (
             "qqbar-five-point-pentagon-bubble",
@@ -23,6 +23,11 @@ fn native_loop_momenta_reproduce_all_eight_graph_bindings() {
         ),
         ("light-kite", "qqbar", "cd515a2b764694bf161e389525c7cc96"),
         ("light-kite", "gg", "649e54037af8f7055eebf58504df24cc"),
+        (
+            "qqbar-crossed-five-point-pentagon-bubble",
+            "qqbar",
+            "e5b7ba44f2f025620a19cae1719f3aed",
+        ),
     ] {
         assert!(
             actual["matches"][key]

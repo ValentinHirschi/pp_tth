@@ -9,6 +9,7 @@ type Pair = [[ComplexFloat; 2]; 2];
 
 pub(super) struct Auxiliary {
     pub kernel: AlgebraicKernel,
+    pub waypoints: Vec<BTreeMap<Symbol, Atom>>,
     start_inverse: Pair,
     end_forward: Pair,
     precision: Precision,
@@ -28,6 +29,67 @@ struct Reader {
 }
 
 impl Reader {
+    fn new(t: Symbol, start: &Coordinates, delta: &Coordinates) -> Self {
+        let vars = VARIABLES
+            .into_iter()
+            .enumerate()
+            .map(|(i, k)| (k, format!("(({})+({})*t)", start[i], delta[i])))
+            .collect();
+        Self {
+            vars,
+            t,
+            root_text: HashMap::new(),
+            root_polynomials: HashMap::new(),
+            roots: Vec::new(),
+            logs: HashMap::new(),
+            log_formulas: HashMap::new(),
+            derivatives: HashMap::new(),
+        }
+    }
+
+    /// Identify both split and compressed square roots by their exact
+    /// radicands on this line. The published auxiliary equations use the split
+    /// pairs; the canonical representation uses their compressed products.
+    fn physical_germ(&mut self, start: &Coordinates) -> Result<(RootGerm, Vec<String>)> {
+        let mut labels = (0..self.roots.len())
+            .map(|i| format!("auxRoot{i}"))
+            .collect::<Vec<_>>();
+        let mut sheets = self
+            .roots
+            .iter()
+            .map(|r| (r.symbol, RootSheet::Principal))
+            .collect::<BTreeMap<_, _>>();
+        let (ca, cb) = cayley_factors(start);
+        let h = &start[6] - &(&start[5] * &Rational::from(4));
+        for (left, right, name, compressed) in [
+            ("qsq", "qsq-4*mTsq", "C1", product_root_sheet(&start[6], &h)),
+            (
+                "(qsq+v12)*(qsq+v23)-qsq*v45",
+                "(qsq+v12)*(qsq+v23)-(qsq-4*mTsq)*v45",
+                "C2",
+                product_root_sheet(&ca, &cb),
+            ),
+        ] {
+            let a = self.expression(left)?;
+            let b = self.expression(right)?;
+            let normalized = |x: &Atom| {
+                x.to_rational_polynomial::<_, _, u16>(&Q, &Z, None)
+                    .to_expression()
+            };
+            for (x, tag, sheet) in [
+                (&a, "first factor", RootSheet::Principal),
+                (&b, "second factor", RootSheet::Principal),
+                (&(&a * &b), "product", compressed),
+            ] {
+                if let Some(&i) = self.root_polynomials.get(&normalized(x)) {
+                    labels[i].push_str(&format!(" sqrt({name} {tag})"));
+                    sheets.insert(self.roots[i].symbol, sheet);
+                }
+            }
+        }
+        Ok((RootGerm { sheets }, labels))
+    }
+
     fn expression(&mut self, src: &str) -> Result<Atom> {
         let mut s = String::new();
         let mut i = 0;
@@ -267,26 +329,26 @@ pub(super) fn prepare(
     dir: &Path,
     start: &Coordinates,
     end: &Coordinates,
+    height: &Rational,
 ) -> Result<CanonicalMasterRay> {
     let timer = Instant::now();
     let t = variable("t")?;
     let epsilon = variable("epsilon")?;
     let delta = std::array::from_fn::<_, 7, _>(|i| &end[i] - &start[i]);
-    let vars = VARIABLES
-        .into_iter()
-        .enumerate()
-        .map(|(i, k)| (k, format!("(({})+({})*t)", start[i], delta[i])))
-        .collect();
-    let mut reader = Reader {
-        vars,
-        t,
-        root_text: HashMap::new(),
-        root_polynomials: HashMap::new(),
-        roots: vec![],
-        logs: HashMap::new(),
-        log_formulas: HashMap::new(),
-        derivatives: HashMap::new(),
+    let waypoints = if height == &Rational::from(0) {
+        Vec::new()
+    } else {
+        let change = &delta[6] - &(&delta[5] * &Rational::from(4));
+        if change == Rational::from(0) {
+            return Err(bad(
+                "the affine T1 contour cannot lift a constant Higgs threshold variable",
+            ));
+        }
+        let im = height / &(change * Rational::from(4));
+        let middle = Atom::num(Rational::from((1, 2))) + Atom::i() * Atom::num(im);
+        vec![BTreeMap::from([(t, middle)])]
     };
+    let mut reader = Reader::new(t, start, &delta);
     let path = dir.join("T1/deq");
     let mut matrix = vec![vec![Atom::zero(); 111]; 111];
     reader.matrix(&path.join("d_1.m"), &Atom::var(epsilon), &mut matrix)?;
@@ -303,14 +365,7 @@ pub(super) fn prepare(
         )?;
     }
     let logarithms = reader.log_formulas.len();
-    let germs = reader
-        .roots
-        .iter()
-        .map(|r| (r.symbol, RootSheet::Principal))
-        .collect();
-    let labels = (0..reader.roots.len())
-        .map(|i| format!("auxRoot{i}"))
-        .collect();
+    let (germ, labels) = reader.physical_germ(start)?;
     let system = AlgebraicKinematicSystem {
         epsilon,
         derivatives: BTreeMap::from([(t, matrix)]),
@@ -324,12 +379,13 @@ pub(super) fn prepare(
     Ok(CanonicalMasterRay {
         kernel: RayKernel::Auxiliary(Box::new(Auxiliary {
             kernel,
+            waypoints,
             start_inverse,
             end_forward,
             precision: p,
         })),
         parameter: t,
-        germ: RootGerm { sheets: germs },
+        germ,
         nonzero_letters: logarithms,
         square_roots: labels,
         preparation: timer.elapsed(),
@@ -381,5 +437,39 @@ impl Auxiliary {
                     .min((-ratio.log10()).floor().clamp(0., 100.) as u32);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn split_and_compressed_cayley_roots_agree_in_the_two_negative_chamber() {
+        let start = [-4, -5, -2, 10, -3, 1, 5].map(Rational::from);
+        let delta = [1, 2, 3, 4, 5, 1, 1].map(Rational::from);
+        let mut reader = Reader::new(variable("t").unwrap(), &start, &delta);
+        let first = "(qsq+v12)*(qsq+v23)-qsq*v45";
+        let second = "(qsq+v12)*(qsq+v23)-(qsq-4*mTsq)*v45";
+        let ia = reader.root(first).unwrap();
+        let ib = reader.root(second).unwrap();
+        let iab = reader.root(&format!("({first})*({second})")).unwrap();
+        let (germ, _) = reader.physical_germ(&start).unwrap();
+        for i in [ia, ib] {
+            assert_eq!(germ.sheets[&reader.roots[i].symbol], RootSheet::Principal);
+        }
+        assert_eq!(germ.sheets[&reader.roots[iab].symbol], RootSheet::Opposite);
+        let (a, b) = cayley_factors(&start);
+        assert_eq!(
+            (a.clone(), b.clone()),
+            (Rational::from(-50), Rational::from(-10))
+        );
+        let p = Precision::decimal(90).unwrap();
+        let power = p.scale(&p.i(1), 1, 2);
+        let root = |x: &Rational| p.pow(&p.rational(x), &power);
+        let split = p.mul(&root(&a), &root(&b));
+        let compressed = p.neg(&root(&(a * b)));
+        assert!(split.re.to_f64() < -22.);
+        assert!(p.norm(&p.sub(&split, &compressed)).to_f64() < 1e-80);
     }
 }

@@ -50,6 +50,14 @@ pub struct VirtualHelicity {
     pub bare_interference: Vec<C64>,
     pub renormalized_interference: Vec<C64>,
     pub hard_interference: Vec<C64>,
+    /// Scaled scalar uncertainty of each complex colour amplitude, indexed
+    /// [epsilon power][ordered colour]. The same scalar contribution enters
+    /// the bare, renormalized and hard amplitudes.
+    pub colour_master_abs_error: Vec<Vec<f64>>,
+    /// Final scalar-convolution/float-conversion estimate in the same slots.
+    pub colour_projection_roundoff_estimate: Vec<Vec<f64>>,
+    /// Binary64 numerator-conditioning sensitivity in the same slots.
+    pub colour_numerator_roundoff_sensitivity: Vec<Vec<f64>>,
     /// Absolute propagated scalar error bound on 2 <Born|loop> per epsilon power.
     pub master_abs_error: Vec<f64>,
     /// Estimate for the final master convolution and conversion to binary64.
@@ -658,6 +666,11 @@ fn finalize_row<const N: usize>(
     }
     let physical = project(&bare);
     let colours = |a: &[[C64; N]; 5]| a[..n].iter().map(|v| v.to_vec()).collect();
+    let colour_errors = |a: &[[[f64; 3]; 16]]| {
+        (FIRST..=last)
+            .map(|power| a[(power - raw.first) as usize][index][..N].to_vec())
+            .collect()
+    };
     VirtualHelicity {
         helicities,
         born: colour_inner_product(&born, gram, &born).re,
@@ -667,6 +680,9 @@ fn finalize_row<const N: usize>(
         bare_interference: physical.bare_interference[..n].to_vec(),
         renormalized_interference: physical.renormalized_interference[..n].to_vec(),
         hard_interference: physical.hard_interference[..n].to_vec(),
+        colour_master_abs_error: colour_errors(&raw.scalar_abs_error),
+        colour_projection_roundoff_estimate: colour_errors(&raw.projection_roundoff_estimate),
+        colour_numerator_roundoff_sensitivity: colour_errors(&raw.numerator_roundoff_sensitivity),
         master_abs_error,
         projection_roundoff_estimate: roundoff,
         numerator_roundoff_sensitivity: numerator_sensitivity,

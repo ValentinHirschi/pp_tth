@@ -27,10 +27,11 @@ fn dot(c: i16, i: usize) -> Powers {
     n[i] += 1;
     n
 }
-fn targets() -> Vec<Powers> {
+fn targets(floor: i16) -> Vec<Powers> {
     [corner(1), corner(2), corner(3)]
         .into_iter()
-        .chain((-1..=2).flat_map(|c| (1..5).map(move |i| dot(c, i))))
+        .chain((floor..-1).map(corner))
+        .chain((floor..=2).flat_map(|c| (1..5).map(move |i| dot(c, i))))
         .collect()
 }
 fn add(f: &Zp64, r: &mut Row, n: Powers, v: Zp) {
@@ -144,14 +145,17 @@ impl<'a> Chords<'a> {
             row
         })
     }
-    fn solve(&self) -> Result<Vec<Row>, String> {
+    fn solve(&self, floor: i16) -> Result<Vec<Row>, String> {
         let f = self.f;
-        let dots = [self.dots(-1), self.dots(0), self.dots(1), self.dots(2)];
+        let dots: BTreeMap<_, _> = (floor..=2).map(|c| (c, self.dots(c))).collect();
         let mut routine = BTreeMap::from([
             (corner(0), unit(f, corner(0))),
             (corner(-1), unit(f, corner(-1))),
         ]);
-        for c in [0i16, 1, 2] {
+        let pivots = (0..=2)
+            .map(|c| (c, c + 1))
+            .chain((floor..-1).rev().map(|target| (target + 1, target)));
+        for (c, target) in pivots {
             let a = self.alpha(c);
             let mut equation = Row::new();
             add(
@@ -164,16 +168,11 @@ impl<'a> Chords<'a> {
                 ),
             );
             for i in 1..5 {
-                add_row(
-                    f,
-                    &mut equation,
-                    &dots[(c + 1) as usize][i - 1],
-                    f.neg(&self.y[i][0]),
-                );
-                add_row(f, &mut equation, &dots[c as usize][i - 1], f.neg(&f.one()));
+                add_row(f, &mut equation, &dots[&c][i - 1], f.neg(&self.y[i][0]));
+                add_row(f, &mut equation, &dots[&(c - 1)][i - 1], f.neg(&f.one()));
             }
             let v = equation
-                .remove(&corner(c + 1))
+                .remove(&corner(target))
                 .filter(|v| !f.is_zero(v))
                 .ok_or("central-power recurrence has an exceptional pivot")?;
             let inv = f.neg(&f.inv(&v));
@@ -187,12 +186,12 @@ impl<'a> Chords<'a> {
                 }
             }
             compact(f, &mut solved);
-            routine.insert(corner(c + 1), solved);
+            routine.insert(corner(target), solved);
         }
-        for c in -1..=2i16 {
+        for c in floor..=2i16 {
             for i in 1..5 {
                 let mut solved = Row::new();
-                for (&n, &v) in &dots[(c + 1) as usize][i - 1] {
+                for (&n, &v) in &dots[&c][i - 1] {
                     if let Some(previous) = routine.get(&n) {
                         add_row(f, &mut solved, previous, v);
                     } else {
@@ -203,7 +202,7 @@ impl<'a> Chords<'a> {
                 routine.insert(dot(c, i), solved);
             }
         }
-        targets()
+        targets(floor)
             .iter()
             .map(|n| routine.get(n).cloned().ok_or("outer target missing".into()))
             .collect()
@@ -216,10 +215,11 @@ fn native(
     templates: &GeneratedRows<5>,
     beta: Zp,
     reverse: bool,
+    floor: i16,
 ) -> Result<(Vec<Row>, Value), String> {
-    let inputs = targets();
+    let inputs = targets(floor);
     let mut rows = vec![];
-    for c in -1..=2i16 {
+    for c in floor..=2i16 {
         let n = corner(c);
         let mut vals = n.map(|v| signed(f, v));
         vals[0] = f.add(&vals[0], &beta);
@@ -287,6 +287,16 @@ fn native(
 }
 
 pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Result<Value, String> {
+    measure_range(route, events, -1)
+}
+pub fn measure_range(
+    route: PentagonRoute,
+    events: &[(String, [Rational; 6])],
+    floor: i16,
+) -> Result<Value, String> {
+    if floor > -1 || floor == i16::MIN {
+        return Err("outer seed floor must include c=-1 and a predecessor".into());
+    }
     if events.len() < 2 {
         return Err("two physical points are required".into());
     }
@@ -307,19 +317,19 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
                 }
                 let timer = Instant::now();
                 let chords = Chords::new(&f, point, route)?;
-                let analytic = chords.solve()?;
+                let analytic = chords.solve(floor)?;
                 let index_seconds = timer.elapsed().as_secs_f64();
                 let timer = Instant::now();
-                let (laporta, stats) = native(&f, point, &generated, chords.beta, false)?;
+                let (laporta, stats) = native(&f, point, &generated, chords.beta, false, floor)?;
                 let laporta_seconds = timer.elapsed().as_secs_f64();
                 let timer = Instant::now();
-                let (independent, _) = native(&f, point, &generated, chords.beta, true)?;
+                let (independent, _) = native(&f, point, &generated, chords.beta, true, floor)?;
                 let alternate_seconds = timer.elapsed().as_secs_f64();
                 for (k, (ibp, rule)) in laporta.iter().zip(&analytic).enumerate() {
                     if ibp != rule || ibp != &independent[k] {
                         return Err(format!(
                             "integrated outer reduction mismatch for {:?}, {event}, d={dim}, prime={p}",
-                            targets()[k]
+                            targets(floor)[k]
                         ));
                     }
                 }
@@ -343,6 +353,6 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
         }
     }
     Ok(
-        json!({"schema":"pp-tth-two-loop-integrated-fractional-outer-v1","sector":route.name(),"source":source,"first_integer_label":"c in I(A,B,X^c,T1^a1,...,T4^a4); after integrating k, the outer X exponent is c+2-d/2.","undotted_top_basis":[corner(-1),corner(0)],"all_proper_spectator_pinches_retained":true,"targets":targets(),"setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
+        json!({"schema":"pp-tth-two-loop-integrated-fractional-outer-v1","sector":route.name(),"source":source,"first_integer_label":"c in I(A,B,X^c,T1^a1,...,T4^a4); after integrating k, the outer X exponent is c+2-d/2.","undotted_top_basis":[corner(-1),corner(0)],"all_proper_spectator_pinches_retained":true,"targets":targets(floor),"setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
     )
 }

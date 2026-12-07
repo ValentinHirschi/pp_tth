@@ -1,5 +1,5 @@
 {
-  "checked_unique_graphs": 8,
+  "checked_unique_graphs": 9,
   "matches": {
     "bubble-insertion": [
       {
@@ -492,6 +492,196 @@
               0,
               1,
               1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "canonical_loop_basis_in_native_coordinates": [
+          [
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "channel": "qqbar",
+        "closed_quark_flavours": [
+          1
+        ],
+        "closed_trace_edge_ids": [
+          9,
+          10
+        ],
+        "complete_loop_dependent_denominators": false,
+        "edges": [
+          {
+            "absolute_pdg": 1,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "canonical_slot": 0,
+            "edge_id": 9,
+            "native_momentum": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 1,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "canonical_slot": 1,
+            "edge_id": 10,
+            "native_momentum": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "canonical_slot": 2,
+            "edge_id": 8,
+            "native_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "canonical_slot": 2,
+            "edge_id": 11,
+            "native_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 6,
+            "canonical_equals_native_times": 1,
+            "canonical_momentum": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "canonical_slot": 3,
+            "edge_id": 5,
+            "native_momentum": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "external_q": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          -1
+        ],
+        "loop_determinant": 1,
+        "native_graph": "D109",
+        "native_id": "e5b7ba44f2f025620a19cae1719f3aed",
+        "pinched_loop_edges": [
+          {
+            "absolute_pdg": 6,
+            "edge_id": 6,
+            "native_momentum": [
+              1,
+              0,
+              1,
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "edge_id": 7,
+            "native_momentum": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 1,
+            "edge_id": 12,
+            "native_momentum": [
+              1,
+              0,
+              1,
+              0,
               0,
               0
             ]
@@ -1334,6 +1524,220 @@
         "loop_determinant": 1,
         "native_graph": "D101",
         "native_id": "cd515a2b764694bf161e389525c7cc96",
+        "pinched_loop_edges": []
+      }
+    ],
+    "qqbar-crossed-five-point-pentagon-bubble": [
+      {
+        "canonical_loop_basis_in_native_coordinates": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        "channel": "qqbar",
+        "closed_quark_flavours": [
+          1
+        ],
+        "closed_trace_edge_ids": [
+          9,
+          10
+        ],
+        "complete_loop_dependent_denominators": true,
+        "edges": [
+          {
+            "absolute_pdg": 1,
+            "canonical_equals_native_times": 1,
+            "canonical_momentum": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "canonical_slot": 0,
+            "edge_id": 9,
+            "native_momentum": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 1,
+            "canonical_equals_native_times": 1,
+            "canonical_momentum": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "canonical_slot": 1,
+            "edge_id": 10,
+            "native_momentum": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "canonical_equals_native_times": 1,
+            "canonical_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "canonical_slot": 2,
+            "edge_id": 8,
+            "native_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "canonical_equals_native_times": 1,
+            "canonical_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "canonical_slot": 2,
+            "edge_id": 11,
+            "native_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 6,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "canonical_slot": 3,
+            "edge_id": 5,
+            "native_momentum": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "absolute_pdg": 6,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              -1,
+              0,
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "canonical_slot": 4,
+            "edge_id": 6,
+            "native_momentum": [
+              1,
+              0,
+              1,
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 21,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "canonical_slot": 5,
+            "edge_id": 7,
+            "native_momentum": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "absolute_pdg": 1,
+            "canonical_equals_native_times": -1,
+            "canonical_momentum": [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "canonical_slot": 6,
+            "edge_id": 12,
+            "native_momentum": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "external_q": null,
+        "loop_determinant": 1,
+        "native_graph": "D109",
+        "native_id": "e5b7ba44f2f025620a19cae1719f3aed",
         "pinched_loop_edges": []
       }
     ],

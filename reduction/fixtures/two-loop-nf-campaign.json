@@ -8,7 +8,7 @@
     },
     "input_sha256": {
       "two-loop-qq-inventory.jsonl": "eedd4e4e28fd0e3fef0d6c6982cd46d9178ce459fd1b8be3667169d93d290a6f",
-      "two-loop-gg-inventory.jsonl": "a9eec31d8974dc992c49b03113fe81d448bb8fc272800095d1572a7c51f8533e"
+      "two-loop-gg-inventory.jsonl": "ab7fb6ffbe3b5b7e3a5218549cf278d66b1995c36c7837fa78aa27c39b90a686"
     },
     "matches_in_the_survey": {
       "bubble-insertion": {
@@ -54,6 +54,13 @@
           "published_native_id": "cd515a2b764694bf161e389525c7cc96"
         }
       },
+      "qqbar-crossed-five-point-pentagon-bubble": {
+        "qqbar": {
+          "complete": 1,
+          "with_listed_extra_pinches": 0,
+          "published_native_id": "e5b7ba44f2f025620a19cae1719f3aed"
+        }
+      },
       "qqbar-five-point-pentagon-bubble": {
         "qqbar": {
           "complete": 1,
@@ -92,6 +99,60 @@
         "independent_reselection_and_probe_seconds": 0.038932919999999996
       },
       "index_scope": "complete scalar target reduction to two sunrise integrals; independent lower-master basis conversion"
+    },
+    "light-kite": {
+      "artifact": "two-loop-light-kite-ibp.json",
+      "samples": 8,
+      "targets": 6,
+      "primary_laporta": {
+        "candidate_rows": 480,
+        "closure_pivots": 37,
+        "columns": 346,
+        "master_count": 3,
+        "nonzero_terms": 2288,
+        "rank": 314,
+        "seeds": 80,
+        "selected_rows": 91,
+        "selection_wall_seconds": 0.01201321,
+        "zero_targets": 0
+      },
+      "index_terminal_count": 2,
+      "raw_normalized_labelled_master_count": 3,
+      "final_comparison_basis_size": 2,
+      "probe_totals": {
+        "laporta_primary_seconds": 0.003518004,
+        "index_seconds": 0.000497384,
+        "terminal_mapping_and_comparison_seconds": 0.005051583,
+        "independent_reselection_and_probe_seconds": 0.084663457
+      },
+      "index_scope": "complete independent triangle and arbitrary-index massless bubble recurrences to a disconnected bubble-square and a connected massless sunrise"
+    },
+    "light-kite-signed": {
+      "artifact": "two-loop-signed-light-kite-ibp.json",
+      "samples": 8,
+      "targets": 38,
+      "primary_laporta": {
+        "candidate_rows": 480,
+        "closure_pivots": 26,
+        "columns": 346,
+        "master_count": 3,
+        "nonzero_terms": 2288,
+        "rank": 314,
+        "seeds": 80,
+        "selected_rows": 65,
+        "selection_wall_seconds": 0.013162454,
+        "zero_targets": 24
+      },
+      "index_terminal_count": 2,
+      "raw_normalized_labelled_master_count": 3,
+      "final_comparison_basis_size": 2,
+      "probe_totals": {
+        "laporta_primary_seconds": 0.002268168,
+        "index_seconds": 0.001713905,
+        "terminal_mapping_and_comparison_seconds": 0.004680742,
+        "independent_reselection_and_probe_seconds": 0.087502739
+      },
+      "index_scope": "complete independent triangle and arbitrary-index massless bubble recurrences to a disconnected bubble-square and a connected massless sunrise"
     },
     "top-kite": {
       "artifact": "two-loop-heavy-kite-ibp.json",
@@ -151,5 +212,368 @@
     "artifact": "two-loop-abelian-current.json",
     "total_signed_targets": 38,
     "independent_selections": 12
+  },
+  "pentagon_inner": {
+    "gg": {
+      "artifact": "two-loop-gg-pentagon-inner.json.gz",
+      "uncompressed_sha256": "ee5d8e6df7a26092009d454f93b7d776af24c9b727d47e35b5cbd0a3e8af99f6",
+      "compressed_sha256": "29ae8fe778777410221b72a35fbfd0551f8c6c684cbbb9b17089f037b229c3e3",
+      "outer_samples": 16,
+      "parameterized_full_family": "I(name(embedded_nf),loops(k,q),externals(p1,p2,t,tb),parameters(d,h,s,t13,t14,t23,t24),dimension(d),prop(A,k^2,1),prop(B,(k-q)^2,1),prop(X,q^2,1),prop(T1,(q-tb)^2-1,1),prop(T2,(q+t)^2-1,1),prop(T3,(q+p2-tb)^2-1,1),prop(T4,(q+p1+p2-tb)^2-1,1),prop(Z1,2*sp(k,p1),0),prop(Z2,2*sp(k,p2),0),prop(Z3,2*sp(k,t),0),prop(Z4,2*sp(k,tb),0),gram(p1,p1,0),gram(p2,p2,0),gram(t,t,1),gram(tb,tb,1),gram(p1,p2,s/2),gram(p1,t,(1-t13)/2),gram(p1,tb,(1-t14)/2),gram(p2,t,(1-t23)/2),gram(p2,tb,(1-t24)/2),gram(t,tb,(h+2-s-t13-t14-t23-t24)/2))",
+      "full_ibp_rows_checked": 1440,
+      "full_row_terms_before_discarding_scaleless_integrals": 7312,
+      "conditional_reselections": 160,
+      "individual_fresh_laporta_signed_target_checks": 1280,
+      "conditional_selection": {
+        "candidate_rows": 54,
+        "closure_pivots": 8,
+        "columns": 39,
+        "master_count": 1,
+        "nonzero_terms": 189,
+        "rank": 35,
+        "seeds": 18,
+        "selected_rows": 9,
+        "selection_wall_seconds": 0.005414212,
+        "zero_targets": 0
+      },
+      "total_seconds": 0.316466409,
+      "scope": "Full embedded inner IBPs at sampled outer momentum; the q integral and its outer master reduction are unevaluated.",
+      "full_row_and_angular_seconds": 0.006596864,
+      "conditional_laporta_probe_seconds": 0.012543264,
+      "conditional_fresh_selections_and_probes_seconds": 0.24252110500000001
+    },
+    "qqbar": {
+      "artifact": "two-loop-qqbar-pentagon-inner.json.gz",
+      "uncompressed_sha256": "cc43fc3e000a2b5f55d0c4a9dbe4d26c104b1932c8b2bf746cb7e6ca40eebadc",
+      "compressed_sha256": "2f18452c9408d03c8bee53535952fe2d13d57b73ca880bb2bbdc041c128dc8f1",
+      "outer_samples": 16,
+      "parameterized_full_family": "I(name(embedded_nf),loops(k,q),externals(p1,p2,t,tb),parameters(d,h,s,t13,t14,t23,t24),dimension(d),prop(A,k^2,1),prop(B,(k-q)^2,1),prop(X,q^2,1),prop(T1,(q+p1+p2-t)^2-1,1),prop(T2,(q+tb)^2-1,1),prop(T3,(q+p1+p2)^2,1),prop(T4,(q+p1)^2,1),prop(Z1,2*sp(k,p1),0),prop(Z2,2*sp(k,p2),0),prop(Z3,2*sp(k,t),0),prop(Z4,2*sp(k,tb),0),gram(p1,p1,0),gram(p2,p2,0),gram(t,t,1),gram(tb,tb,1),gram(p1,p2,s/2),gram(p1,t,(1-t13)/2),gram(p1,tb,(1-t14)/2),gram(p2,t,(1-t23)/2),gram(p2,tb,(1-t24)/2),gram(t,tb,(h+2-s-t13-t14-t23-t24)/2))",
+      "full_ibp_rows_checked": 1440,
+      "full_row_terms_before_discarding_scaleless_integrals": 7312,
+      "conditional_reselections": 160,
+      "individual_fresh_laporta_signed_target_checks": 1280,
+      "conditional_selection": {
+        "candidate_rows": 54,
+        "closure_pivots": 8,
+        "columns": 39,
+        "master_count": 1,
+        "nonzero_terms": 189,
+        "rank": 35,
+        "seeds": 18,
+        "selected_rows": 9,
+        "selection_wall_seconds": 0.000947074,
+        "zero_targets": 0
+      },
+      "total_seconds": 0.24636362,
+      "scope": "Full embedded inner IBPs at sampled outer momentum; the q integral and its outer master reduction are unevaluated.",
+      "full_row_and_angular_seconds": 0.006175976,
+      "conditional_laporta_probe_seconds": 0.010938187,
+      "conditional_fresh_selections_and_probes_seconds": 0.21391905
+    }
+  },
+  "integrated_outer": {
+    "qqbar": {
+      "artifact": "two-loop-qqbar-integrated-outer.json.gz",
+      "uncompressed_sha256": "f5c63c8dc19f48a6a8c483193bd24f46682612757d95846845f7b876559a52f2",
+      "compressed_sha256": "282e5d5fb0c7f13b1a3fbd400dc1db39b495793140d78c20d26cac93d0f84dbd",
+      "times": {
+        "index_seconds": 0.002165798,
+        "laporta_seconds": 0.001432456,
+        "reverse_reselection_seconds": 0.001377295
+      },
+      "targets": 19,
+      "physical_samples": 8,
+      "first_sample_matrix": {
+        "columns": 89,
+        "nuisance_top_columns": 4,
+        "ordered_boundary_columns": 66,
+        "rank_on_top_unknowns": 20,
+        "rows": 20,
+        "terms": 220
+      },
+      "boundary_top": [
+        [
+          -1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "first_sample_labels": 66,
+      "total_seconds": 0.035199364
+    },
+    "gg": {
+      "artifact": "two-loop-gg-integrated-outer.json.gz",
+      "uncompressed_sha256": "d66dd80b0ab274f75ad25fbaef840b94a61ba0d7c9e14aacf7aa1078e4e706fa",
+      "compressed_sha256": "1618acc98de9b8ce701674e2c84b5f56f01d615f9131665da816d88d5b38bad3",
+      "times": {
+        "index_seconds": 0.000939704,
+        "laporta_seconds": 0.001253556,
+        "reverse_reselection_seconds": 0.001367557
+      },
+      "targets": 19,
+      "physical_samples": 8,
+      "first_sample_matrix": {
+        "columns": 89,
+        "nuisance_top_columns": 4,
+        "ordered_boundary_columns": 66,
+        "rank_on_top_unknowns": 20,
+        "rows": 20,
+        "terms": 220
+      },
+      "boundary_top": [
+        [
+          -1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "first_sample_labels": 66,
+      "total_seconds": 0.007325259
+    },
+    "qqbar-crossed": {
+      "artifact": "two-loop-qqbar-crossed-integrated-outer.json.gz",
+      "uncompressed_sha256": "322f1786ffc388c19e0e81f2cd67ef95c3abe92bb3b4be54dae41423674e838d",
+      "compressed_sha256": "ff031efa2ef392a8d9ff6fabb86ad68ca6a632601f2adf7c1a8e97f7b2d6fd6c",
+      "times": {
+        "index_seconds": 0.001072403,
+        "laporta_seconds": 0.0012803860000000001,
+        "reverse_reselection_seconds": 0.001399346
+      },
+      "targets": 19,
+      "physical_samples": 8,
+      "first_sample_matrix": {
+        "columns": 89,
+        "nuisance_top_columns": 4,
+        "ordered_boundary_columns": 66,
+        "rank_on_top_unknowns": 20,
+        "rows": 20,
+        "terms": 220
+      },
+      "boundary_top": [
+        [
+          -1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "first_sample_labels": 66,
+      "total_seconds": 0.008199714
+    }
+  },
+  "outer_reconstruction": {
+    "qqbar": {
+      "artifact": "two-loop-qqbar-outer-reconstruction.json.gz",
+      "uncompressed_sha256": "c1a30aefd7cf6d278310601bbd394087d583925b88327d0aa1616ad866e40311",
+      "compressed_sha256": "9f8b0d0bd0c43ba62829d89df3058ae2b999d20a8a1ae6047db24d6ca30b41ad",
+      "variable": "epsilon",
+      "events": {
+        "one-loop-probes-0": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 504,
+          "total_seconds": 0.203719535,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        },
+        "one-loop-probes-3": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 519,
+          "total_seconds": 0.20724726,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        }
+      }
+    },
+    "gg": {
+      "artifact": "two-loop-gg-outer-reconstruction.json.gz",
+      "uncompressed_sha256": "d2e8bdc57a8b3b3bf046e8972a1d416cf8d3e74c53ccc50681b42f16033b66a3",
+      "compressed_sha256": "a066296f06dca5ecd5778461be487a74be2e41c2c9e05abc4649d15a8be4305c",
+      "variable": "epsilon",
+      "events": {
+        "one-loop-probes-0": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 515,
+          "total_seconds": 0.230505685,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        },
+        "one-loop-probes-3": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 524,
+          "total_seconds": 0.228235676,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        }
+      }
+    },
+    "qqbar-crossed": {
+      "artifact": "two-loop-qqbar-crossed-outer-reconstruction.json.gz",
+      "uncompressed_sha256": "5af09c63677616c340d65efb30bd03fa6161bd4dd000017c100e9243cc1092f9",
+      "compressed_sha256": "677f6797f8187c69d89b4794a68b47be91a0afab64f7c631bc97e457a90d5227",
+      "variable": "epsilon",
+      "events": {
+        "one-loop-probes-0": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 508,
+          "total_seconds": 0.220844915,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        },
+        "one-loop-probes-3": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 18,
+          "training_epsilons": 144,
+          "held_out_cell_checks": 792,
+          "max_height_bits": 519,
+          "total_seconds": 0.221478458,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        }
+      }
+    }
+  },
+  "published_outer_reconstruction": {
+    "qqbar": {
+      "artifact": "two-loop-published-qqbar-outer-reconstruction.json.gz",
+      "uncompressed_sha256": "ec79cfed807625f5450a06617bc3fb60be49e1dbf217d532bcdc572458122963",
+      "compressed_sha256": "20b63a80d9668f897c3e79d28076299230bc0c96fd1d578c7bd63c6b20d46515",
+      "variable": "epsilon",
+      "events": {
+        "published-s2": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 5,
+          "training_epsilons": 40,
+          "held_out_cell_checks": 792,
+          "total_seconds": 0.02679786,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        },
+        "published-s3": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 6,
+          "training_epsilons": 48,
+          "held_out_cell_checks": 792,
+          "total_seconds": 0.02948392,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        }
+      }
+    },
+    "qqbar-crossed": {
+      "artifact": "two-loop-published-qqbar-crossed-outer-reconstruction.json.gz",
+      "uncompressed_sha256": "0a578c985631a1851000eff06bc4260807ee06a1c7b5686ca2a16149afa0497c",
+      "compressed_sha256": "e7585b30ef636960104444c1f63a24874dec31950422321438c0f3fd15bdd890",
+      "variable": "epsilon",
+      "events": {
+        "published-s2": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 5,
+          "training_epsilons": 40,
+          "held_out_cell_checks": 792,
+          "total_seconds": 0.029789692,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        },
+        "published-s3": {
+          "nonzero_terms_by_integer_c": [
+            34,
+            50
+          ],
+          "training_primes": 6,
+          "training_epsilons": 48,
+          "held_out_cell_checks": 792,
+          "total_seconds": 0.040398865,
+          "exact_Q_epsilon_coefficients_cross_multiplied_against_independent_closed_recurrence": 84
+        }
+      }
+    }
+  },
+  "D0409_e9_signed_outer": {
+    "source_graph_id": "03d24d5e579365973675dfdb14728450",
+    "pinched_edge": 9,
+    "inner_AB": [
+      10,
+      11
+    ],
+    "outer_slot_order": [
+      8,
+      5,
+      6,
+      7,
+      12
+    ],
+    "external_crossing_relative_to_D108": "pt <-> ptbar",
+    "artifact": "two-loop-d0409-e9-central-recurrence.json.gz",
+    "raw_sha256": "254891a9fd8cfa806a6b80702baa363dc7d4ca39150de9f3d16b5d7db989c21d",
+    "compressed_sha256": "92408ec6f84407c6cb52c1cf7db0195bf98b4613a44ba26aa22f62638554bc0e",
+    "target_supports": {
+      "-4": 66,
+      "-3": 50,
+      "-2": 34,
+      "-1": 1,
+      "0": 1,
+      "1": 34,
+      "2": 50
+    },
+    "regulator_sample": "-1/3"
   }
 }

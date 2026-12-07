@@ -5,9 +5,9 @@ use std::{fs, path::PathBuf};
 use symbolica::prelude::Rational;
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if !(3..=4).contains(&args.len()) {
+    if !(3..=5).contains(&args.len()) {
         return Err(
-            "usage: two_loop_pentagon_inner event0-demand event3-demand output.json [gg|qqbar]"
+            "usage: two_loop_pentagon_inner event0-demand event3-demand output.json [gg|qqbar|qqbar-crossed] [inner|outer|outer-signed|fit]"
                 .into(),
         );
     }
@@ -40,9 +40,18 @@ fn main() -> Result<(), String> {
     let route = match args.get(3).and_then(|r| r.to_str()).unwrap_or("gg") {
         "gg" => pentagon::PentagonRoute::Gg,
         "qqbar" => pentagon::PentagonRoute::Quark,
-        _ => return Err("expected gg or qqbar".into()),
+        "qqbar-crossed" => pentagon::PentagonRoute::QuarkCrossed,
+        _ => return Err("expected gg, qqbar or qqbar-crossed".into()),
     };
-    let report = pentagon::measure(route, &events)?;
+    let report = match args.get(4).and_then(|r| r.to_str()).unwrap_or("inner") {
+        "inner" => pentagon::measure(route, &events)?,
+        "outer" => pp_tth_reduction::two_loop_nf::fractional::measure(route, &events)?,
+        "outer-signed" => {
+            pp_tth_reduction::two_loop_nf::fractional::measure_range(route, &events, -4)?
+        }
+        "fit" => pp_tth_reduction::two_loop_nf::fractional::fit(route, &events)?,
+        _ => return Err("expected inner, outer or fit".into()),
+    };
     let out = PathBuf::from(&args[2]);
     let tmp = out.with_extension(format!("tmp-{}", std::process::id()));
     fs::write(

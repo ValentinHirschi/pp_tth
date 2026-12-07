@@ -19,33 +19,7 @@ pub fn gamma(x: f64) -> f64 {
     rug::Float::with_val(100, x).gamma().to_f64()
 }
 
-/// Interior Gauss-Legendre nodes on [0,1].
-pub fn gauss(order: usize) -> Vec<(f64, f64)> {
-    (0..order)
-        .map(|i| {
-            let mut x = (std::f64::consts::PI * (i as f64 + 0.75) / (order as f64 + 0.5)).cos();
-            let mut derivative;
-            loop {
-                let (mut a, mut b) = (1., x);
-                for k in 2..=order {
-                    let c = ((2 * k - 1) as f64 * x * b - (k - 1) as f64 * a) / (k as f64);
-                    a = b;
-                    b = c;
-                }
-                derivative = order as f64 * (a - x * b) / (1. - x * x);
-                let change = b / derivative;
-                x -= change;
-                if change.abs() < 2.0e-16 {
-                    break;
-                }
-            }
-            (
-                (1. + x) * 0.5,
-                1. / ((1. - x * x) * derivative * derivative),
-            )
-        })
-        .collect()
-}
+pub use pp_tth::two_loop::bubble_insertion::physical_pentagon::gauss_legendre as gauss;
 
 // x(t), 1-x(t), and dx/dt for a symmetric endpoint power map.
 fn power_map(t: f64, k: f64) -> (f64, f64, f64) {

@@ -1,7 +1,11 @@
+use core_calculation::amplitude::C64;
 use core_calculation::calculator::{
     ComplexWaypoint, FULL_VIRTUAL_COUPLING_SCHEME, FULL_VIRTUAL_N_LIGHT,
     FullVirtualCalculator as NativeFullVirtual, FullVirtualEvaluation, FullVirtualOptions,
     FullVirtualSource, LightQuarkCalculator,
+};
+use core_calculation::two_loop_ir::full_gluon::{
+    SuppliedGluonHard, full_gluon_poles_from_virtual, full_gluon_poles_with_input,
 };
 use core_calculation::{
     contraction::PointReductionTable, families::Channel, kinematics::PhaseSpacePoint,
@@ -68,6 +72,37 @@ fn two_loop_light_poles<'py>(
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
     let result = py
         .detach(|| two_loop_ir::light_poles_for_flavours(channel, &p, mu_squared, n_light, None))
+        .map_err(PyValueError::new_err)?;
+    as_python(py, &result)
+}
+
+/// Full five-flavour gg two-loop poles. External momenta are in GeV and
+/// mu_squared in GeV². Finite one-loop input determines the two double poles.
+/// A colour_amplitudes input through epsilon_one also determines the HV single.
+/// cdr_hard_epsilon_one=(real,imag) is the inclusive CDR hard projection 2<B|H1>[+1].
+#[pyfunction]
+#[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None))]
+fn full_gluon_poles<'py>(
+    py: Python<'py>,
+    momenta: [[f64; 4]; 5],
+    top_mass: f64,
+    higgs_mass: f64,
+    mu_squared: f64,
+    one_loop_hard: Option<&Bound<'py, PyAny>>,
+    cdr_hard_epsilon_one: Option<[f64; 2]>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let hard = one_loop_hard
+        .map(|h| -> PyResult<SuppliedGluonHard> {
+            let wire: String = py.import("json")?.call_method1("dumps", (h,))?.extract()?;
+            serde_json::from_str(&wire)
+                .map_err(|e| PyValueError::new_err(format!("invalid one_loop_hard: {e}")))
+        })
+        .transpose()?;
+    let cdr = cdr_hard_epsilon_one.map(|[r, i]| C64::new(r, i));
+    let result = py
+        .detach(|| full_gluon_poles_with_input(&p, mu_squared, hard.as_ref(), cdr))
         .map_err(PyValueError::new_err)?;
     as_python(py, &result)
 }
@@ -204,6 +239,53 @@ impl FullCalculator {
         as_python(py, self.0.preparation())
     }
 
+    /// Full five-flavour gg two-loop poles from the prepared native one-loop
+    /// colours. Prepare through epsilon^1 for the HV simple pole. The CDR
+    /// simple pole additionally takes the inclusive hard projection (real,imag).
+    #[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,waypoints=None,reduction_table=None,warm_digits=None,causal_height=None,cdr_hard_epsilon_one=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn full_gluon_poles<'py>(
+        &self,
+        py: Python<'py>,
+        momenta: [[f64; 4]; 5],
+        top_mass: f64,
+        higgs_mass: f64,
+        mu_squared: f64,
+        waypoints: Option<Vec<ComplexWaypoint>>,
+        reduction_table: Option<PathBuf>,
+        warm_digits: Option<u32>,
+        causal_height: Option<f64>,
+        cdr_hard_epsilon_one: Option<[f64; 2]>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        if self.0.preparation().channel != Channel::Gg
+            || self.0.preparation().last_epsilon_power < 0
+        {
+            return Err(PyValueError::new_err(
+                "full_gluon_poles requires a gg calculator prepared through at least the one-loop finite order",
+            ));
+        }
+        let cdr = cdr_hard_epsilon_one.map(|[r, i]| C64::new(r, i));
+        let result = py
+            .detach(|| {
+                let table = read_table(reduction_table.as_deref())?;
+                let full = self.0.evaluate_with(
+                    &p,
+                    mu_squared,
+                    FullVirtualEvaluation {
+                        waypoints: waypoints.as_deref().unwrap_or(&[]),
+                        causal_height,
+                        reduction_table: table.as_ref(),
+                        warm_digits,
+                    },
+                )?;
+                full_gluon_poles_from_virtual(&p, &full, cdr)
+            })
+            .map_err(PyRuntimeError::new_err)?;
+        as_python(py, &result)
+    }
+
     /// Evaluate every two-loop gluon-channel light-flavour pole in the
     /// five-flavour decoupled-top MS-bar scheme at mu_squared, using the
     /// prepared full one-loop amplitude's finite hard term at this event.
@@ -293,6 +375,7 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Calculator>()?;
     module.add_class::<FullCalculator>()?;
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
+    module.add_function(wrap_pyfunction!(full_gluon_poles, module)?)?;
     module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)
 }

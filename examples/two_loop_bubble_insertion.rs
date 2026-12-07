@@ -28,6 +28,8 @@ struct Witness {
     bubble_graphs_by_outer_propagator_count: BTreeMap<usize, usize>,
     five_point_pentagon_graphs: usize,
     graph: TwoLoopGraphInfo,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    opposite_insertion: Option<TwoLoopGraphInfo>,
 }
 
 fn load_graphs(path: &str) -> Result<(String, Vec<TwoLoopGraphInfo>), String> {
@@ -123,8 +125,12 @@ fn select(channel: &str, path: &str) -> Result<Witness, String> {
     let (scope, graphs) = load_graphs(path)?;
     let (mut total, mut by_tail, mut five_point) = (0, BTreeMap::<usize, usize>::new(), 0);
     let mut chosen = None;
+    let mut opposite_insertion = None;
     let mut seen = BTreeSet::new();
     for graph in graphs {
+        if channel == "qqbar" && graph.id == "e5b7ba44f2f025620a19cae1719f3aed" {
+            opposite_insertion = Some(graph.clone());
+        }
         if !seen.insert(graph.id.clone()) {
             return Err(format!("duplicate graph {}", graph.id));
         }
@@ -187,6 +193,7 @@ fn select(channel: &str, path: &str) -> Result<Witness, String> {
         bubble_graphs_by_outer_propagator_count: by_tail,
         five_point_pentagon_graphs: five_point,
         graph,
+        opposite_insertion,
     })
 }
 

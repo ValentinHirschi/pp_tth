@@ -251,6 +251,7 @@ pub fn inventory_report(inputs: &[String]) -> Result<Value, String> {
             Geometry::LightSelfEnergy,
             Geometry::PentagonBubble(PentagonRoute::Gg),
             Geometry::PentagonBubble(PentagonRoute::Quark),
+            Geometry::PentagonBubble(PentagonRoute::QuarkCrossed),
             Geometry::Reduction(Sector::Kite { massive: true }),
         ] {
             if let Some(m) = match_graph(geom, channel, &g) {

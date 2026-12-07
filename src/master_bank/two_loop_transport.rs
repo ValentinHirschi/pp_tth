@@ -25,6 +25,23 @@ const NAMESPACE: &str = "pp_tth_penta_bubble";
 const VARIABLES: [&str; 7] = ["v12", "v23", "v34", "v45", "v15", "mTsq", "qsq"];
 pub type Coordinates = [Rational; 7];
 
+fn cayley_factors(x: &Coordinates) -> (Rational, Rational) {
+    let [a, b, _, s, _, m, q] = x;
+    let first = (q + a) * (q + b) - q * s;
+    let second = &first + &((m * s) * Rational::from(4));
+    (first, second)
+}
+
+// The ancillary product of two principal real-axis square roots equals
+// minus the principal root of their product precisely on this sign chamber.
+fn product_root_sheet(a: &Rational, b: &Rational) -> RootSheet {
+    if a < &Rational::from(0) && b < &Rational::from(0) {
+        RootSheet::Opposite
+    } else {
+        RootSheet::Principal
+    }
+}
+
 /// Convert from the process's ordered (s,t13,t14,t23,t24)/mt² chart.
 /// Published incoming momenta (p1,p2,p3,p4,p5) are
 /// (−pt,−pH,−ptbar,pbeam1,pbeam2). The dimensionful invariant mt²/μ²
@@ -231,9 +248,10 @@ impl CanonicalMasterRay {
         Self::prepare_with_prescription(directory, family, start, end, Rational::from(0))
     }
 
-    /// Lift the Higgs invariant by +i*height*t*(1−t). This is exactly the
-    /// ancillary prescription for the threshold q²−4mt². The source and
-    /// destination remain the original real, dimensionful coordinates.
+    /// Approach the Higgs threshold q²−4mt² on its positive-imaginary side.
+    /// The canonical dlog adapter lifts q² by +i*height*t*(1−t).
+    /// The auxiliary T1 adapter continues the exact affine parameter through
+    /// a complex midpoint with Im(q²−4mt²)=height/4. Both endpoints remain real.
     pub fn prepare_with_prescription(
         directory: &Path,
         family: &str,
@@ -248,12 +266,7 @@ impl CanonicalMasterRay {
             ));
         }
         if matches!(family, "T1" | "T1-255" | "T1-aux") {
-            if height != Rational::from(0) {
-                return Err(Error::Unsupported(
-                    "the auxiliary-system adapter requires a real regular line".into(),
-                ));
-            }
-            return auxiliary::prepare(directory, start, end);
+            return auxiliary::prepare(directory, start, end, &height);
         }
         let (family, rank, highest_sector_rows) = selection(family)?;
         let initial = if rank <= 19 {
@@ -319,13 +332,8 @@ impl CanonicalMasterRay {
             // of the two Cayley factors in C2. When both are negative this
             // equals minus the principal root of their positive product.
             let sheet = if name == "sqrtC2" {
-                let a = (&start[6] + &start[0]) * (&start[6] + &start[1]) - &start[6] * &start[3];
-                let b = &a + &((&start[5] * &start[3]) * Rational::from(4));
-                if a < Rational::from(0) && b < Rational::from(0) {
-                    RootSheet::Opposite
-                } else {
-                    RootSheet::Principal
-                }
+                let (a, b) = cayley_factors(start);
+                product_root_sheet(&a, &b)
             } else {
                 RootSheet::Principal
             };
@@ -357,6 +365,18 @@ impl CanonicalMasterRay {
     /// when the result of a previous ray supplies the boundary.
     pub fn source_germ(&self) -> &RootGerm {
         &self.germ
+    }
+
+    /// Exact intermediate affine parameters used by the auxiliary T1 adapter.
+    pub fn parameter_waypoints(&self) -> Vec<Atom> {
+        match &self.kernel {
+            RayKernel::Dlog(_) => Vec::new(),
+            RayKernel::Auxiliary(aux) => aux
+                .waypoints
+                .iter()
+                .map(|p| p[&self.parameter].clone())
+                .collect(),
+        }
     }
 
     pub fn evaluate(
@@ -418,7 +438,9 @@ impl CanonicalMasterRay {
         match &self.kernel {
             RayKernel::Dlog(k) => k.transport(&req, options, context),
             RayKernel::Auxiliary(aux) => {
-                let mut solution = aux.kernel.transport(&req, options, context)?;
+                let mut solution =
+                    aux.kernel
+                        .transport_path(&req, &aux.waypoints, options, context)?;
                 aux.canonical_end(&mut solution);
                 if solution.verified_digits < options.digits {
                     return Err(Error::Numerical(

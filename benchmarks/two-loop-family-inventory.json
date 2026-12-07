@@ -1,0 +1,667 @@
+{
+  "hepkit_revision": "cd79757a5285b44dbe29feed37040a731ace795e",
+  "convention": "One representative per explicit closed down trace. Five equivalent light species give 5 times this coefficient. The top multiplicity is one.",
+  "selection": "QCD^6 times one top Yukawa, zero widths, fixed positive-energy external labels. Native labelled graph generation requires one or two closed quark traces, and the reported linear subset has exactly one light trace.",
+  "generation_filters": "The generator requests the self-loop, zero-flow and external-self-energy vetoes. An independent on-shell bridge cut tests any surviving external insertions. External labels stay fixed and numerator grouping is disabled.",
+  "denominator_rank_order": [
+    "k^2",
+    "2k.l",
+    "l^2",
+    "2k.p1",
+    "2k.p2",
+    "2k.pt",
+    "2k.ptbar",
+    "2l.p1",
+    "2l.p2",
+    "2l.pt",
+    "2l.ptbar"
+  ],
+  "counts_are": "Distinct affine propagator geometries and linear ranks; no two-loop IBP master-rank inference.",
+  "gg": {
+    "labelled_graphs": 443,
+    "canonical_families": 203,
+    "non_scaleless_graphs": 413,
+    "non_scaleless_families": 196,
+    "graph_denominator_count_and_rank": {
+      "3_rank3": 18,
+      "4_rank4": 46,
+      "5_rank5": 136,
+      "6_rank6": 149,
+      "7_rank7": 72,
+      "8_rank8": 22
+    },
+    "family_denominator_count_and_rank": {
+      "3_rank3": 1,
+      "4_rank4": 15,
+      "5_rank5": 57,
+      "6_rank6": 73,
+      "7_rank7": 46,
+      "8_rank8": 11
+    },
+    "graph_loop_coupling": {
+      "factorized": 111,
+      "coupled": 332
+    },
+    "family_loop_coupling": {
+      "factorized": 41,
+      "coupled": 162
+    },
+    "native_total_closed_quark_classes": {
+      "light0_top1": 1019,
+      "light0_top2": 44,
+      "light1_top0": 393,
+      "light1_top1": 50,
+      "light2_top0": 6
+    },
+    "gluon_and_vacuum_support": {
+      "scale_present": 413,
+      "detected_scaleless": 30
+    },
+    "bridge_poles": {
+      "ordinary": 427,
+      "identically_on_shell": 16
+    },
+    "amputation_and_scale": {
+      "graph_partition": {
+        "amputated_scale_present": 413,
+        "amputated_proven_scaleless": 14,
+        "external_insertion_proven_scaleless": 16
+      },
+      "amputated_scale_present_families": 196,
+      "external_leg_and_loop_count": {
+        "leg1_loops2": 8,
+        "leg0_loops2": 8
+      },
+      "examples": {
+        "amputated_proven_scaleless": {
+          "name": "D0302",
+          "id": "0f9793cfa2c764230b138af38e29ccbc",
+          "external_insertions": []
+        },
+        "external_insertion_proven_scaleless": {
+          "name": "D0306",
+          "id": "1c9ab080922722cb2d9f252e51ddc4b8",
+          "external_insertions": [
+            [
+              11,
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "higgs_yukawa_location": {
+      "open_top": 405,
+      "closed_top": 38
+    },
+    "generation": {
+      "completed": true,
+      "interaction_assignment_count": 7656,
+      "retained_count": 1512,
+      "topology_count": 7656,
+      "zero_numerator_count": 0
+    },
+    "example_graphs": {
+      "massless_two_loop_vacuum": {
+        "name": "D0302",
+        "id": "0f9793cfa2c764230b138af38e29ccbc",
+        "native_loop_edges": [
+          {
+            "edge": 7,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 8,
+            "pdg": 1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 9,
+            "pdg": 21,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 21,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "massless_exchanged_gluon_kite": {
+        "name": "D0367",
+        "id": "649e54037af8f7055eebf58504df24cc",
+        "native_loop_edges": [
+          {
+            "edge": 7,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 8,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 21,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 12,
+            "pdg": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "heavy_and_light_double_bubble": {
+        "name": "D0435",
+        "id": "34a2df0bd0674c8f9b830a03acd91996",
+        "native_loop_edges": [
+          {
+            "edge": 6,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 7,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "light_bubble_closed_higgs_top_triangle": {
+        "name": "D0436",
+        "id": "9c95745f62aa3d4a3d7478a4371fda6b",
+        "native_loop_edges": [
+          {
+            "edge": 5,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              -1,
+              -1,
+              1,
+              1
+            ]
+          },
+          {
+            "edge": 6,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 7,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "qqbar": {
+    "labelled_graphs": 87,
+    "canonical_families": 52,
+    "non_scaleless_graphs": 85,
+    "non_scaleless_families": 51,
+    "graph_denominator_count_and_rank": {
+      "3_rank3": 2,
+      "4_rank4": 22,
+      "5_rank5": 34,
+      "6_rank6": 23,
+      "7_rank7": 6
+    },
+    "family_denominator_count_and_rank": {
+      "3_rank3": 1,
+      "4_rank4": 7,
+      "5_rank5": 21,
+      "6_rank6": 18,
+      "7_rank7": 5
+    },
+    "graph_loop_coupling": {
+      "factorized": 31,
+      "coupled": 56
+    },
+    "family_loop_coupling": {
+      "factorized": 16,
+      "coupled": 36
+    },
+    "native_total_closed_quark_classes": {
+      "light0_top1": 156,
+      "light0_top2": 6,
+      "light1_top0": 79,
+      "light1_top1": 8,
+      "light2_top0": 2
+    },
+    "gluon_and_vacuum_support": {
+      "scale_present": 85,
+      "detected_scaleless": 2
+    },
+    "bridge_poles": {
+      "ordinary": 87
+    },
+    "amputation_and_scale": {
+      "graph_partition": {
+        "amputated_scale_present": 85,
+        "amputated_proven_scaleless": 2
+      },
+      "amputated_scale_present_families": 51,
+      "external_leg_and_loop_count": {},
+      "examples": {
+        "amputated_proven_scaleless": {
+          "name": "D086",
+          "id": "1df2413a8f3d1838e101463ea843a32b",
+          "external_insertions": []
+        }
+      }
+    },
+    "higgs_yukawa_location": {
+      "open_top": 83,
+      "closed_top": 4
+    },
+    "generation": {
+      "completed": true,
+      "interaction_assignment_count": 1265,
+      "retained_count": 251,
+      "topology_count": 1265,
+      "zero_numerator_count": 0
+    },
+    "example_graphs": {
+      "massless_two_loop_vacuum": {
+        "name": "D086",
+        "id": "1df2413a8f3d1838e101463ea843a32b",
+        "native_loop_edges": [
+          {
+            "edge": 7,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 8,
+            "pdg": 1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 9,
+            "pdg": 21,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 21,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "massless_exchanged_gluon_kite": {
+        "name": "D093",
+        "id": "e210d68e707279af76684148dbf1f43a",
+        "native_loop_edges": [
+          {
+            "edge": 7,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 8,
+            "pdg": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 21,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 12,
+            "pdg": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "heavy_and_light_double_bubble": {
+        "name": "D140",
+        "id": "5c5cf82fff8e676fde9e154856b113de",
+        "native_loop_edges": [
+          {
+            "edge": 6,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 7,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "light_bubble_closed_higgs_top_triangle": {
+        "name": "D141",
+        "id": "58cd703ee5963c2a78dc91d51f7e2c13",
+        "native_loop_edges": [
+          {
+            "edge": 5,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              -1,
+              -1,
+              1,
+              1
+            ]
+          },
+          {
+            "edge": 6,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 7,
+            "pdg": 6,
+            "coeff": [
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 10,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 11,
+            "pdg": 1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "shared_canonical_families": 52,
+  "shared_non_scaleless_families": 51,
+  "shared_family_denominator_count_and_rank": {
+    "3_rank3": 1,
+    "4_rank4": 7,
+    "5_rank5": 21,
+    "6_rank6": 18,
+    "7_rank7": 5
+  }
+}

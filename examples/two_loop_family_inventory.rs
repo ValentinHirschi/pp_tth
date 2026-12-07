@@ -1,19 +1,86 @@
-//! Generate the labelled linear closed-light-flavour sector and native edge maps.
-//! two_loop_family_inventory qqbar 1 /tmp/qqbar.json
+//! Generate labelled two-loop ttH graphs and native edge maps. The default
+//! selection is linear in the number of closed light flavours. The full gg
+//! modes also keep purely gauge, ghost, heavy and two-light-trace graphs.
+//! `audit INPUT.json OUTPUT.json` repeats the integer graph cuts without a model.
+//! `a6 INPUT.json OUTPUT.json` searches both beam assignments of massless A6.
+//! `crossings INPUT.json OUTPUT.json` tests T1/T2 and all eight-line daughters.
+//! `orbits LABELLED.json SYMMETRIZED.json OUTPUT.json` checks beam/top label recovery.
+#[path = "two_loop_family_inventory/a6.rs"]
+mod a6;
+#[path = "two_loop_family_inventory/crossings.rs"]
+mod crossings;
 use pp_tth::{
     families::{Channel, tt_h_model},
     two_loop::{
         inventory::{FullGrouping, fermion_components, generate_flavours, generate_full_gg},
-        routing::{Family, route_diagram},
+        routing::{Family, RoutedGraph, route_diagram},
     },
 };
 use serde_json::json;
 use std::collections::BTreeMap;
 use std::time::Instant;
+
+// This field was first introduced with the full-gg modes. Earlier on-disk
+// inventories contain only the linear-in-closed-light-flavour selection.
+fn legacy_selection() -> String {
+    "linear".into()
+}
+
+#[derive(serde::Deserialize)]
+struct SavedInventory {
+    channel: String,
+    #[serde(default = "legacy_selection")]
+    selection: String,
+    routes: Vec<RoutedGraph>,
+}
+
+fn read_inventory(input: &str) -> Result<SavedInventory, String> {
+    let file = std::fs::File::open(input).map_err(|e| e.to_string())?;
+    serde_json::from_reader(std::io::BufReader::new(file)).map_err(|e| e.to_string())
+}
+
+fn audit(routes: &[RoutedGraph]) -> serde_json::Value {
+    let mut scaleless = Vec::new();
+    let mut insertions = BTreeMap::new();
+    for g in routes {
+        if g.family.proven_scaleless() {
+            scaleless.push(&g.id);
+        }
+        let legs = g.external_insertions();
+        if !legs.is_empty() {
+            insertions.insert(&g.id, legs);
+        }
+    }
+    json!({"proven_scaleless_ids":scaleless,"external_insertions":insertions})
+}
+
 fn main() -> Result<(), String> {
     let a = std::env::args().skip(1).collect::<Vec<_>>();
     if !(3..=4).contains(&a.len()) {
-        return Err("usage: two_loop_family_inventory gg|qqbar N_ACTIVE OUTPUT.json [full-labelled|full-symmetrized|full-grouped]".into());
+        return Err("usage: two_loop_family_inventory gg|qqbar N_ACTIVE OUTPUT.json [full-labelled|full-symmetrized|full-grouped], or audit INPUT.json OUTPUT.json".into());
+    }
+    if a[0] == "audit" && a.len() == 3 {
+        #[derive(serde::Deserialize)]
+        struct Saved {
+            routes: Vec<RoutedGraph>,
+        }
+        let file = std::fs::File::open(&a[1]).map_err(|e| e.to_string())?;
+        let data: Saved =
+            serde_json::from_reader(std::io::BufReader::new(file)).map_err(|e| e.to_string())?;
+        return std::fs::write(
+            &a[2],
+            serde_json::to_vec(&audit(&data.routes)).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string());
+    }
+    if a[0] == "a6" && a.len() == 3 {
+        return a6::run(&a[1], &a[2]);
+    }
+    if a[0] == "crossings" && a.len() == 3 {
+        return crossings::run(&a[1], &a[2]);
+    }
+    if a[0] == "orbits" && a.len() == 4 {
+        return crossings::orbits(&a[1], &a[2], &a[3]);
     }
     let channel = match a[0].as_str() {
         "gg" => Channel::Gg,
@@ -25,7 +92,7 @@ fn main() -> Result<(), String> {
     let mode = a.get(3).map(String::as_str).unwrap_or("linear");
     let model = tt_h_model()?;
     let result = match (channel, mode) {
-        (_, "linear") => generate_flavours(channel, model, nl),
+        (_, "linear" | "quadratic") => generate_flavours(channel, model, nl),
         (Channel::Gg, "full-labelled") => generate_full_gg(model, nl, FullGrouping::Labelled),
         (Channel::Gg, "full-symmetrized") => {
             generate_full_gg(model, nl, FullGrouping::ExternalSymmetry)
@@ -62,7 +129,7 @@ fn main() -> Result<(), String> {
         *traces
             .entry(format!("light{light}_top{heavy}"))
             .or_insert(0usize) += 1;
-        if mode == "linear" && light != 1 {
+        if (mode == "linear" && light != 1) || (mode == "quadratic" && light != 2) {
             continue;
         }
         let route = route_diagram(g)?;
@@ -95,7 +162,22 @@ fn main() -> Result<(), String> {
         .filter(|(k, _)| k.starts_with("light1_"))
         .map(|(_, v)| v)
         .sum();
-    let doc = json!({"channel":a[0],"selection":mode,"active_light_flavours":nl,"trace_multiplicities":traces,"quark_and_ghost_traces":by_ghosts,"generation":result.report,"linear_graph_count":linear,"selected_count":routes.len(),"group_source_count":result.groups.iter().map(|g|g.members.len()).sum::<usize>(),"family_count":families.len(),"graphs_by_denominators_rank":hist,"families_by_denominators_rank":distinct,"routes":routes});
+    let doc = json!({
+        "channel": a[0],
+        "selection": mode,
+        "active_light_flavours": nl,
+        "trace_multiplicities": traces,
+        "quark_and_ghost_traces": by_ghosts,
+        "generation": result.report,
+        "linear_graph_count": linear,
+        "selected_count": routes.len(),
+        "group_source_count": result.groups.iter().map(|g|g.members.len()).sum::<usize>(),
+        "family_count": families.len(),
+        "graphs_by_denominators_rank": hist,
+        "families_by_denominators_rank": distinct,
+        "singular_sectors": audit(&routes),
+        "routes": routes
+    });
     std::fs::write(&a[2], serde_json::to_vec(&doc).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
     Ok(())

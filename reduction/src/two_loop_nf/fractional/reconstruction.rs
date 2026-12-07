@@ -38,8 +38,8 @@ fn sample(
     for (var, v) in point[1..].iter_mut().zip(chart) {
         *var = image(&f, v)?;
     }
-    let (table, _) = native(&f, point, ops, eps, audit)?;
-    if audit && table != Chords::new(&f, point, route)?.solve()? {
+    let (table, _) = native(&f, point, ops, eps, audit, -1)?;
+    if audit && table != Chords::new(&f, point, route)?.solve(-1)? {
         return Err("fresh signed chord check failed".into());
     }
     let mut result = vec![];

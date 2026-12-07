@@ -1,23 +1,19 @@
 {
-  "calculation": "Transport of the published two-loop light-quark five-point master-integral equations with the native RustFlow canonical algebraic kernel.",
+  "calculation": "Native RustFlow transport of the canonical light-quark penta-bubble and auxiliary penta-box equations, with the one-loop T0 pentagon as an independent signed two-loop scalar control.",
   "equations_and_original_AMFlow_boundaries": {
     "source": "https://arxiv.org/abs/2312.08131v2",
     "ancillary_directory": "anc",
     "sha256": {
-      "oneForms.m": "6fca8250e8c7cc6d91f4dad57e19a61b467179aa4de77329a2b055d983eb4c31",
-      "roots.m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
-      "points.m": "aa09a397a11ea8bb9cf1ef005cca9606e5bd68035f9224f6bac6d6edd8f1085a",
-      "T2/M_alpha.m": "f9e222bd6095c8a11db1af9bf8cd345c2a9d0d84dabcef83848228173216d59d",
-      "T2/basis.m": "a281dee5a4b825bd43064f5fbaead77e140678298c3a3fd0cc575e3ee000f903",
-      "T2/boundaries.m": "2711a27d5e3cdbaba012627b5778ecbfa87dfd20ccd0249e450f24e0c79720e0",
-      "T2/benchmarks/s2.m": "2b85296595c04dd6940b14cf7a09de2fd667deba46922382833a9afb39ed3999",
-      "T2/benchmarks/s3.m": "8c865c187073beb393c1803005c69ba14a158d1502cc35fc198094c3edc5499f",
-      "T2/benchmarks/s1.m": "3bf82c3056c76cf95a3ee6bce3628ef6657acc3e4c299f75a6aae70a302af68a",
-      "T2/benchmarks/s4.m": "c334366504c420bdcdd27546fe63fe09eabe086d8630e236b4dd59701798a2f4",
+      "T0/M_alpha.m": "2279b1341431a663e38f3edb783c5e7d29c65708b013c9d0414ec5a6d329ac0e",
+      "T0/basis.m": "6e895b2a50268bbb4acfd67090a761deb41ae12ad3b03f4fb9c9cdb27e947af8",
+      "T0/benchmarks/s2.m": "0bc110d4308be865edce23f299b74795252000b91226efd7821f18dd8ae90530",
+      "T0/boundaries.m": "e1c8c7bd787b645df232dcb62481eb1de00743b822193cbea2cfce53013fddfc",
       "T1/M_alpha.m": "1ca418cf0a3d6ac410586444cfd4c25363d17e4c8d048f6fcd1616b65e4e72e5",
       "T1/basis.m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
-      "T1/boundaries.m": "55c0e6432815c09207e4bd6684b4fd2375a4453653ba90e20b71309e222a7139",
+      "T1/benchmarks/s1.m": "425731326712517c1d7c176f284b695b370e094d964b61a2036d74ebff508c1b",
       "T1/benchmarks/s2.m": "38138096956a83d677016d3f772a73be43579b7308ded5590ba545e87be36a7e",
+      "T1/benchmarks/s4.m": "272f63adc808e97e8b6a361b37dbe1b14b49c4bf2bc0f2745cf865202d2133e1",
+      "T1/boundaries.m": "55c0e6432815c09207e4bd6684b4fd2375a4453653ba90e20b71309e222a7139",
       "T1/deq/d_1.m": "1fd53003f64cc830b6baf2905f1cc571a41a92ef56354aebb148bd367124ff19",
       "T1/deq/dmTsq_0.m": "f4bf7e3b4d608a06aee16a5fa05de1989dbe1f12bff0e4a9b27ba9be61e0d995",
       "T1/deq/dmTsq_1.m": "dc21bc63e4d407a3bdfa600fc6d49907bff52d7bbef96b236fe6d67eec4ece41",
@@ -32,7 +28,22 @@
       "T1/deq/dv34_0.m": "18d3ed9ff6be0edc91b23a484918fe1f097d78d098167668096543b932786b55",
       "T1/deq/dv34_1.m": "6f4cc50ebdf7498bb4313ee8eb214df46d5bb8c3b1e322846c095925e628020e",
       "T1/deq/dv45_0.m": "4b50e4287936b5170fd309bab1de25d42a0a70003cc72af186e3a771fe4a37a6",
-      "T1/deq/dv45_1.m": "f0f9ea25123723ebb97028982584ea4b5be50cdb2eee8c6c651775007e687de2"
+      "T1/deq/dv45_1.m": "f0f9ea25123723ebb97028982584ea4b5be50cdb2eee8c6c651775007e687de2",
+      "T2/M_alpha.m": "f9e222bd6095c8a11db1af9bf8cd345c2a9d0d84dabcef83848228173216d59d",
+      "T2/basis.m": "a281dee5a4b825bd43064f5fbaead77e140678298c3a3fd0cc575e3ee000f903",
+      "T2/benchmarks/s1.m": "3bf82c3056c76cf95a3ee6bce3628ef6657acc3e4c299f75a6aae70a302af68a",
+      "T2/benchmarks/s2.m": "2b85296595c04dd6940b14cf7a09de2fd667deba46922382833a9afb39ed3999",
+      "T2/benchmarks/s3.m": "8c865c187073beb393c1803005c69ba14a158d1502cc35fc198094c3edc5499f",
+      "T2/benchmarks/s4.m": "c334366504c420bdcdd27546fe63fe09eabe086d8630e236b4dd59701798a2f4",
+      "T2/boundaries.m": "2711a27d5e3cdbaba012627b5778ecbfa87dfd20ccd0249e450f24e0c79720e0",
+      "ZT2/M_alpha.m": "41ec3005dcdc83d2584bd1f86eab65e1c410ae475b2c6f8a0a3109028c527a57",
+      "ZT2/basis.m": "6a34495bca62532c05155127d459ef56daa7865bd21a03e8b9fd4a93f4924b0f",
+      "ZT2/benchmarks/s2.m": "02b7d12b94b3bbd188d3019b27fe7276ab51fa11362c596294128b8db4acc6bd",
+      "ZT2/boundaries.m": "c707ad180a759b54d0e4e9529338e3acb8cac5099cb1555cc3c67dd73f34f241",
+      "oneForms.m": "6fca8250e8c7cc6d91f4dad57e19a61b467179aa4de77329a2b055d983eb4c31",
+      "points.m": "aa09a397a11ea8bb9cf1ef005cca9606e5bd68035f9224f6bac6d6edd8f1085a",
+      "roots.m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
+      "transport.wl": "0ca2ee0252a14c2806edd8c200a1e6189c594c9a68a5a272f8da045915533888"
     }
   },
   "coordinate_order": [
@@ -1446,9 +1457,487 @@
       ],
       "distinct_printed_logarithmic_expressions_in_timed_build": 357,
       "unique_logarithmic_formulas_after_removing_layout_whitespace": 131
+    },
+    "T0_18_s0_s2": {
+      "accepted_charts": 7,
+      "checked_complex_entries": 90,
+      "closed_system_rank": 18,
+      "destination_coordinates": [
+        "124/3",
+        "34/3",
+        "-100/13",
+        "518/5",
+        "-36/5",
+        "176/255",
+        "37/9"
+      ],
+      "family": "T0",
+      "highest_sector_master_rows": [
+        18
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 18,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "5.2965588625662408905577169840213e-26",
+          "im": "-5.1219341659908160095806991521620e-33",
+          "master": 18,
+          "re": "0",
+          "reference_absolute_difference": 5.121934165990816e-33,
+          "weight": 1
+        },
+        {
+          "absolute_error": "5.2516019495289436181936976966246e-25",
+          "im": "1.0062084958144156897493748015498e-32",
+          "master": 18,
+          "re": "7.9661354845175500715176970300279e-33",
+          "reference_absolute_difference": 1.2833739449692773e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.0693703820609134797428964602039e-24",
+          "im": "2.7429014931378391369201102903040",
+          "master": 18,
+          "re": "-2.7239237037733587419217537756479",
+          "reference_absolute_difference": 2.12795011766247e-28,
+          "weight": 3
+        },
+        {
+          "absolute_error": "5.2073884784618956892653720055233e-24",
+          "im": "-4.6654736031613826336706761125011",
+          "master": 18,
+          "re": "-2.2943830564738980806228593901394",
+          "reference_absolute_difference": 3.2563354433153245e-28,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.004098695043832647,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        6.340881759537568e-29,
+        2.406139337140532e-28,
+        4.509509165583425e-28,
+        5.546151215585944e-28
+      ],
+      "nonzero_dlog_letters": 65,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.899284438,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T0/benchmarks/s2.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T0/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "transport_seconds": 0.063076399,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ZT2_19_s0_s2": {
+      "accepted_charts": 7,
+      "affine_parameter_waypoints": [],
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "124/3",
+        "34/3",
+        "-100/13",
+        "518/5",
+        "-36/5",
+        "176/255",
+        "37/9"
+      ],
+      "family": "ZT2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "1.1044052673094175084853450187679e-29",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "7.9653189906302987307849350186073e-27",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-5.8862632631733787643654007828145",
+          "reference_absolute_difference": 3.187168929349885e-29,
+          "weight": 1
+        },
+        {
+          "absolute_error": "4.4538972210170652371984793574448e-26",
+          "im": "-1.0848096953850413178166943342988e-34",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 1.0848096953850413e-34,
+          "weight": 1
+        },
+        {
+          "absolute_error": "2.3739753617915802732538695099046e-25",
+          "im": "-40.460892982859731618401564500906",
+          "master": 18,
+          "re": "20.041553757168365445241266904836",
+          "reference_absolute_difference": 1.9912911972139244e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "8.9378186831450340133998308511179e-25",
+          "im": "-3.3879927138022803643181621085120e-32",
+          "master": 19,
+          "re": "-5.6466257027559786298681895768487e-33",
+          "reference_absolute_difference": 3.4347253816058696e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "3.2952025956911334915417976445631e-24",
+          "im": "158.26673317429679619629331739097",
+          "master": 18,
+          "re": "17.697507772609796870338503598563",
+          "reference_absolute_difference": 6.111843373571051e-28,
+          "weight": 3
+        },
+        {
+          "absolute_error": "6.6344570931462895104125652901686e-24",
+          "im": "-2.7429014931378391369201102903042",
+          "master": 19,
+          "re": "2.7239237037733587419217537756480",
+          "reference_absolute_difference": 2.126358662518502e-28,
+          "weight": 3
+        },
+        {
+          "absolute_error": "2.1248640728723017215075270803470e-23",
+          "im": "-275.33257284379846676436958373284",
+          "master": 18,
+          "re": "-256.28692694122903856229730324081",
+          "reference_absolute_difference": 8.470546756099927e-28,
+          "weight": 4
+        },
+        {
+          "absolute_error": "3.0468694301264907410623264423335e-23",
+          "im": "20.997792821674713562413423461654",
+          "master": 19,
+          "re": "-1.0186577721104952372556164593730",
+          "reference_absolute_difference": 1.194820489123821e-27,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.0040988275162920276,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        1.2681763519075136e-28,
+        1.1583445678147275e-28,
+        7.829133320922583e-28,
+        1.9163565993000106e-28
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_threshold_height": "0",
+      "preparation_seconds": 0.896495321,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "ZT2/benchmarks/s2.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary ZT2/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "threshold_prescription": "q² receives +i*height*t*(1−t)",
+      "transport_seconds": 0.052746377,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "T2_19_s0_via_s1_to_s4": {
+      "accepted_charts": 54,
+      "affine_parameter_waypoints": [],
+      "all_radical_sheets_match_at_intermediate_point": true,
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "73781",
+        "74098",
+        "-82315",
+        "307009",
+        "-76978",
+        "29929",
+        "15625"
+      ],
+      "family": "T2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "1.4041724112934028072949111819692e-28",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "3.4298792349413853405737332428562e-25",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-13.075149630101421770837220880975",
+          "reference_absolute_difference": 2.2224569025995427e-27,
+          "weight": 1
+        },
+        {
+          "absolute_error": "6.1161055539132527699049716513885e-25",
+          "im": "2.9770551026052199769913744898100e-33",
+          "master": 19,
+          "re": "-3.4013440567239485209605014247782e-37",
+          "reference_absolute_difference": 2.9770551220357325e-33,
+          "weight": 1
+        },
+        {
+          "absolute_error": "1.3113207957798967790969580098611e-23",
+          "im": "-116.30017586670441288636741447194",
+          "master": 18,
+          "re": "153.25893156918925017264371616408",
+          "reference_absolute_difference": 2.919965121044806e-26,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.4226734079707082858060256431114e-23",
+          "im": "-9.4264258410393993136582365073099e-32",
+          "master": 19,
+          "re": "3.3170604237785077304621881446623e-32",
+          "reference_absolute_difference": 9.993017261648907e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.7084754770181814119237828108491e-22",
+          "im": "1393.4895474596527897160623700654",
+          "master": 18,
+          "re": "-1060.2024853642309400155359699824",
+          "reference_absolute_difference": 3.3033944554415594e-25,
+          "weight": 3
+        },
+        {
+          "absolute_error": "4.6584014626472135050164143223443e-22",
+          "im": "-6.1494426505280655502677001314877e-1",
+          "master": 19,
+          "re": "-3.3004661082456664625286909510926e-3",
+          "reference_absolute_difference": 1.4523413547019073e-26,
+          "weight": 3
+        },
+        {
+          "absolute_error": "3.9066532449941959415870490093594e-21",
+          "im": "-10821.264772941724648042044249052",
+          "master": 18,
+          "re": "4602.5920373602756466306358301889",
+          "reference_absolute_difference": 3.328884138424863e-24,
+          "weight": 4
+        },
+        {
+          "absolute_error": "6.0139189061644271133450211072356e-21",
+          "im": "12.881187328805428039426902173142",
+          "master": 19,
+          "re": "2.4125768274080827739159365765739",
+          "reference_absolute_difference": 2.569362849986567e-25,
+          "weight": 4
+        }
+      ],
+      "independent_pentagon_functions": {
+        "complex_coefficients": 95,
+        "maximum_difference_over_2024_to_2026_spread_plus_transport_error": 0.9445850114932217,
+        "maximum_scaled_difference": 6.055835472630382e-14,
+        "source": "arXiv:2611.12661v1, independently recombined numeric pentagon functions"
+      },
+      "intermediate_transport": {
+        "affine_parameter_waypoints": [],
+        "charts": 35,
+        "point": "s1",
+        "positive_imaginary_threshold_height": "1/8",
+        "preparation_seconds": 1.610073549,
+        "source": "numerical transport of the original AMFlow s0 values",
+        "transport_seconds": 2.449879752,
+        "verified_digits": 20
+      },
+      "max_error_over_combined_allowance": 0.02315030252731486,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        2.205602011735619e-27,
+        1.1649113621538634e-26,
+        1.4523413547019073e-26,
+        1.9605717449704383e-26
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_threshold_height": "0",
+      "preparation_seconds": 0.791038566,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T2/benchmarks/s4.m; held-out published DiffExp solution",
+      "reference_at_intermediate_point_loaded": false,
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T2/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "threshold_prescription": "q² receives +i*height*t*(1−t)",
+      "transport_seconds": 0.463891039,
+      "transport_verified_digits": 18,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
     }
   },
-  "command": "cargo run --locked --offline --release --example master_bank -- penta-bubble ANCILLARY_DIRECTORY SELECTOR ENDPOINT_NUMBER ORIGIN_NUMBER [POSITIVE_QSQ_LIFT] [INDEPENDENT_CSV]",
+  "command": "cargo run --locked --offline --release --example master_bank -- penta-bubble ANCILLARY_DIRECTORY SELECTOR ENDPOINT_NUMBER ORIGIN_NUMBER [POSITIVE_THRESHOLD_LIFT] [INDEPENDENT_REFERENCE_CSV_OR_JSON]",
   "historical_gluon_graph_match": {
     "source": "407 historical HEP-generated gg graphs with one closed light loop, grouped by native ID; the T2/ZT2 matches below are strict six-of-eight propagator pinches.",
     "match": "Exact, integral loop rebasing and external shifts into the six denominators of the penta-bubble. Historical generated GL graph IDs and native edge IDs are given before any contraction of the other two propagators.",
@@ -2063,7 +2552,7 @@
     }
   },
   "T1_eight_propagator_canonical_representation": "The canonical 109–111 derivative closure uses all 111 masters and all 152 one-forms, including nested radicals outside the ordinary dlog kernel. T1 and T1-255 automatically evaluate the complete auxiliary equations; T1-255-canonical exposes the raw canonical representation for diagnostics.",
-  "physical_threshold": "For s0→s1, q²−4mt² changes sign. The rational contour raises q² by +i t(1−t)/8 and returns to the real physical endpoint, implementing the published +i0 threshold prescription.",
+  "physical_threshold": "For the T2 s0→s1 crossing, q²−4mt² changes sign. The contour raises q² by +i t(1−t)/8 between real physical endpoints, implementing the positive-imaginary prescription in the authors’ transport.wl.",
   "T1_complete_auxiliary_basis": {
     "selector": "T1, T1-255, or T1-aux",
     "rank": 111,
@@ -2074,6 +2563,35 @@
     ],
     "ordinary_square_root_radicands": 13,
     "differential_equation": "The general RustFlow algebraic kernel integrates the full dlog derivative plus the published fourteen rational/algebraic partial matrices of epsilon powers zero and one. Both exceptional canonical integrals, rows 64 and 65, are rotated to the auxiliary basis at the source and back at the target, including their measured errors.",
-    "outcome": "Every one of the 555 complex weights 0 through 4 passes the independent DiffExp endpoint within its combined uncertainty."
+    "outcome": "Every one of the 555 complex weights 0 through 4 passes the independent DiffExp endpoint within its combined uncertainty.",
+    "root_conventions": {
+      "ancillary": "T1/deq contains 13 distinct square-root arguments. The C1 and C2 radicals in d_1.m are products of separate Sqrt[...] factors; the endpoint conversion of rows 64 and 65 follows Tcan in transport.wl.",
+      "C2_factors": [
+        "A=(q²+v12)(q²+v23)−q²v45",
+        "B=A+4mt²v45"
+      ],
+      "physical_domain": "In the Higgs rest frame A=2q²(E_t E_tbar+p⃗_t·p⃗_tbar−mt²)≥0 by the timelike Cauchy inequality, and B>0. The both-negative case tests analytic continuation.",
+      "source_sheet": "Each split factor takes its principal square root. For a compressed sqrt(A B) the product of those roots has the opposite sign when both factors are negative.",
+      "two_negative_analytic_point": {
+        "coordinates_in_paper_order": [
+          "-4",
+          "-5",
+          "-2",
+          "10",
+          "-3",
+          "1",
+          "5"
+        ],
+        "A": "-50",
+        "B": "-10",
+        "split_and_compressed_physical_root": "−√500",
+        "test": "split_and_compressed_cayley_roots_agree_in_the_two_negative_chamber"
+      }
+    },
+    "s0_to_s2_mass_ratios": {
+      "source_mH_over_mt": "sqrt(2240/197)",
+      "destination_mH_over_mt": "sqrt(3145/528)",
+      "threshold": "Both endpoints have q²>4mt²."
+    }
   }
 }

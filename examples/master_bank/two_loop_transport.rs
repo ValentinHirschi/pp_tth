@@ -16,10 +16,10 @@ pub fn run(
     height: Option<Rational>,
     reference_csv: Option<&Path>,
 ) -> Result<Value, String> {
-    let via = family == "T2-through-s1";
-    let family = if via { "T2" } else { family };
+    let via = matches!(family, "T2-through-s1" | "T1-through-s1");
+    let family = family.strip_suffix("-through-s1").unwrap_or(family);
     if via && (origin != 0 || point != 4) {
-        return Err("T2-through-s1 transports the AMFlow s0 source to s4 via s1".into());
+        return Err("the chained benchmark transports the AMFlow s0 source to s4 via s1".into());
     }
     let p = Precision::decimal(105).map_err(|e| e.to_string())?;
     let destinations = benchmark_points(directory).map_err(|e| e.to_string())?;
@@ -94,8 +94,13 @@ pub fn run(
         let result = first
             .evaluate(Rational::from(1), &source, &options, &RunContext::default())
             .map_err(|e| e.to_string())?;
+        let first_path = first
+            .parameter_waypoints()
+            .into_iter()
+            .map(|x| x.to_string())
+            .collect::<Vec<_>>();
         intermediate = Some(
-            json!({"point":"s1","positive_imaginary_qsq_height":"1/8","preparation_seconds":first.preparation.as_secs_f64(),"transport_seconds":timer.elapsed().as_secs_f64(),"charts":result.diagnostics.steps,"verified_digits":result.verified_digits,"source":"numerical transport of the original AMFlow s0 values"}),
+            json!({"point":"s1","positive_imaginary_threshold_height":"1/8","affine_parameter_waypoints":first_path,"preparation_seconds":first.preparation.as_secs_f64(),"transport_seconds":timer.elapsed().as_secs_f64(),"charts":result.diagnostics.steps,"verified_digits":result.verified_digits,"source":"numerical transport of the original AMFlow s0 values"}),
         );
         transported_germ = result.germ;
         source = CanonicalValues {
@@ -160,7 +165,8 @@ pub fn run(
         "reference":format!("{folder}/benchmarks/s{point}.m; held-out published DiffExp solution"),
         "closed_system_rank":ray.master_rows.len(),"published_rows_in_closure":ray.master_rows,"highest_sector_master_rows":ray.highest_sector_rows,"nonzero_dlog_letters":ray.nonzero_letters,
         "registered_roots":ray.square_roots,"source_verified_digits":original_digits,"reference_digits":reference.verified_digits,
-        "positive_imaginary_qsq_height":height.to_string(),
+        "positive_imaginary_threshold_height":height.to_string(),
+        "affine_parameter_waypoints":ray.parameter_waypoints().into_iter().map(|x|x.to_string()).collect::<Vec<_>>(),
         "real_on_shell_endpoints_checked":true,
         "source_coordinates":start.map(|r|r.to_string()),"destination_coordinates":end.clone().map(|r|r.to_string()),
         "preparation_seconds":ray.preparation.as_secs_f64(),"transport_seconds":transport,"transport_verified_digits":solution.verified_digits,
@@ -181,6 +187,11 @@ pub fn run(
         report["data_representation"] = json!(
             "published auxiliary differential equations with epsilon powers zero and one, transformed back to the canonical basis at the endpoint"
         );
+        report["threshold_prescription"] = json!(
+            "piecewise-linear complex affine parameter, with positive imaginary q²−4mt² reaching height/4 at its midpoint when height is positive"
+        );
+    } else {
+        report["threshold_prescription"] = json!("q² receives +i*height*t*(1−t)");
     }
     if folder == "T0"
         && let Some(file) = reference_csv

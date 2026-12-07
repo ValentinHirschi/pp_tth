@@ -1,3 +1,4 @@
+use pp_tth::amplitude::C64;
 use pp_tth::calculator::{
     ComplexWaypoint, FULL_VIRTUAL_N_LIGHT, FullVirtualCalculator, FullVirtualEvaluation,
     FullVirtualOptions, FullVirtualSource, LightQuarkCalculator,
@@ -7,6 +8,9 @@ use pp_tth::families::Channel;
 use pp_tth::kinematics::PhaseSpacePoint;
 use pp_tth::master_bank::BankPoint;
 use pp_tth::renormalization::born_and_poles;
+use pp_tth::two_loop_ir::full_gluon::{
+    SuppliedGluonHard, full_gluon_poles_from_virtual, full_gluon_poles_with_input,
+};
 use pp_tth::two_loop_ir::{light_poles_for_flavours, light_poles_from_full};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -21,6 +25,7 @@ enum Contribution {
     BornAndPoles,
     FullVirtual,
     TwoLoopLightPoles,
+    FullGluonPoles,
 }
 
 fn quark_channel() -> Channel {
@@ -45,6 +50,8 @@ struct FullPoint {
     waypoints: Vec<ComplexWaypoint>,
     reduction_table: Option<PathBuf>,
     warm_digits: Option<u32>,
+    one_loop_hard: Option<SuppliedGluonHard>,
+    cdr_hard_epsilon_one: Option<C64>,
 }
 
 struct Event {
@@ -53,6 +60,8 @@ struct Event {
     waypoints: Vec<ComplexWaypoint>,
     reduction_table: Option<PathBuf>,
     warm_digits: Option<u32>,
+    one_loop_hard: Option<SuppliedGluonHard>,
+    cdr_hard_epsilon_one: Option<C64>,
 }
 
 #[derive(Deserialize)]
@@ -88,7 +97,14 @@ fn evaluate_request(request: Request) -> Result<(), String> {
     if !(mu_squared.is_finite() && mu_squared > 0.) {
         return Err("μ² must be finite and positive".into());
     }
-    let two_loop = matches!(request.contribution, Contribution::TwoLoopLightPoles);
+    let all_gluon = matches!(request.contribution, Contribution::FullGluonPoles);
+    let two_loop = matches!(request.contribution, Contribution::TwoLoopLightPoles) || all_gluon;
+    if all_gluon && (request.channel != Channel::Gg || request.n_light != 5) {
+        return Err(
+            "full_gluon_poles requires channel gg and n_light = 5 with one decoupled massive top"
+                .into(),
+        );
+    }
     let native_gluon_hard = two_loop && request.channel == Channel::Gg && request.anchor.is_some();
     let full = matches!(request.contribution, Contribution::FullVirtual) || native_gluon_hard;
     let point = |p| PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass);
@@ -97,15 +113,27 @@ fn evaluate_request(request: Request) -> Result<(), String> {
         .into_iter()
         .enumerate()
         .map(|(i, input)| {
-            let (momenta, waypoints, reduction_table, warm_digits, causal_height) = match input {
-                InputPoint::Plain(momenta) => (momenta, Vec::new(), None, None, None),
-                InputPoint::WithOptions(event) if full => (
+            let (momenta, waypoints, reduction_table, warm_digits, causal_height, one_loop_hard, cdr_hard_epsilon_one) = match input {
+                InputPoint::Plain(momenta) => (momenta, Vec::new(), None, None, None, None, None),
+                InputPoint::WithOptions(event) if full || all_gluon => {
+                    if event.one_loop_hard.is_some() && (!all_gluon || full) {
+                        return Err("a per-point one_loop_hard is supported by full_gluon_poles without a native anchor".into());
+                    }
+                    if event.cdr_hard_epsilon_one.is_some() && !all_gluon {
+                        return Err("a per-point cdr_hard_epsilon_one is supported by full_gluon_poles".into());
+                    }
+                    if !full && (!event.waypoints.is_empty() || event.reduction_table.is_some() || event.warm_digits.is_some() || event.causal_height.is_some()) {
+                        return Err("per-point transport options require a native one-loop anchor".into());
+                    }
+                    (
                     event.momenta,
                     event.waypoints,
                     event.reduction_table,
                     event.warm_digits,
                     event.causal_height,
-                ),
+                    event.one_loop_hard,
+                    event.cdr_hard_epsilon_one,
+                )},
                 InputPoint::WithOptions(_) => {
                     return Err("per-point options require contribution full_virtual".into());
                 }
@@ -117,6 +145,8 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                 waypoints,
                 reduction_table,
                 warm_digits,
+                one_loop_hard,
+                cdr_hard_epsilon_one,
             })
         })
         .collect::<Result<Vec<_>, String>>()?;
@@ -125,7 +155,7 @@ fn evaluate_request(request: Request) -> Result<(), String> {
         return write_empty_batch();
     }
     match request.contribution {
-        Contribution::TwoLoopLightPoles if !native_gluon_hard => {
+        Contribution::TwoLoopLightPoles | Contribution::FullGluonPoles if !native_gluon_hard => {
             if request.anchor.is_some()
                 || request.anchor_reduction_table.is_some()
                 || request.published_boundary.is_some()
@@ -135,13 +165,25 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                 || request.boundary_cache.is_some()
                 || !request.extra.is_empty()
             {
-                return Err("two_loop_light_poles uses full-virtual preparation options only when a gg anchor is supplied".into());
+                return Err("two-loop poles use full-virtual preparation options only when a gg anchor is supplied".into());
+            }
+            if all_gluon {
+                return write_batch(&points, |e| {
+                    full_gluon_poles_with_input(
+                        &e.point,
+                        mu_squared,
+                        e.one_loop_hard.as_ref(),
+                        e.cdr_hard_epsilon_one,
+                    )
+                });
             }
             write_batch(&points, |event| {
                 light_poles_for_flavours(request.channel, &event.point, mu_squared, n_light, None)
             })
         }
-        Contribution::FullVirtual | Contribution::TwoLoopLightPoles => {
+        Contribution::FullVirtual
+        | Contribution::TwoLoopLightPoles
+        | Contribution::FullGluonPoles => {
             if let Some(key) = request.extra.keys().next() {
                 return Err(format!(
                     "unknown full_virtual batch field {key:?}. The reduction_table and waypoints fields belong to a point"
@@ -157,14 +199,17 @@ fn evaluate_request(request: Request) -> Result<(), String> {
             )
             .map_err(|e| format!("anchor: {e}"))?;
             let options = FullVirtualOptions::for_source(
-                request.last_epsilon_power.unwrap_or(0),
+                request.last_epsilon_power.unwrap_or(i32::from(all_gluon)),
                 request.source_digits,
                 request.warm_digits,
                 request.published_boundary.is_some(),
             );
             options.validate()?;
             if two_loop && options.last_epsilon_power < 0 {
-                return Err("two_loop_light_poles needs the one-loop finite coefficient for the gg single pole".into());
+                return Err(
+                    "two-loop gluon pole projection needs at least the one-loop finite coefficient"
+                        .into(),
+                );
             }
             let source = FullVirtualSource::from_paths(
                 request.boundary_cache.as_deref(),
@@ -230,7 +275,11 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                     },
                 )
             };
-            if two_loop {
+            if all_gluon {
+                write_batch(&points, |e| {
+                    full_gluon_poles_from_virtual(&e.point, &evaluate(e)?, e.cdr_hard_epsilon_one)
+                })
+            } else if two_loop {
                 write_batch(&points, |event| {
                     light_poles_from_full(&event.point, &evaluate(event)?, n_light)
                 })
@@ -285,8 +334,12 @@ fn main() -> std::process::ExitCode {
                 "pp_tth reads a JSON batch on stdin and writes one result per point as a JSON array.\n",
                 "Supply top_mass, higgs_mass, mu_squared, n_light and points. Each point lists (E,px,py,pz) ",
                 "for the two incoming beams, top, antitop and Higgs in GeV.\n",
-                "Choose channel qqbar or gg and contribution light_quark, born_and_poles, full_virtual, or two_loop_light_poles. ",
+                "Choose channel qqbar or gg and contribution light_quark, born_and_poles, full_virtual, two_loop_light_poles or full_gluon_poles. ",
                 "For two_loop_light_poles, n_light selects the multiplicity. A gg anchor enables the native one-loop hard input for its two-loop single pole. ",
+                "full_gluon_poles requires gg, n_light=5 and one massive top. The Born fixes powers -4 and -3. ",
+                "An anchor supplies native one-loop colours (default last_epsilon_power=1), or pass per-point one_loop_hard ",
+                "with kind finite_interference or colour_amplitudes, finite and optional epsilon_one rows. ",
+                "The CDR single requires per-point cdr_hard_epsilon_one, the signed inclusive order-one CDR hard projection. ",
                 "Set boundary_cache to persist scalar sources.\n",
                 "full_virtual requires anchor (five external momenta) and n_light = 5. ",
                 "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",

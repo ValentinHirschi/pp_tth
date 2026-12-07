@@ -1,0 +1,120 @@
+{
+  "sources_sha256": {
+    "hep-ph/0507061v3": "67950d4c6b16155a9e6bd2948836f5f843762dddde4ef9b98e3ba171988dc7d8",
+    "2107.14180v1": "45a0b70017bf29f00918854890005c17c5880750ccebe8f0c6596392f850f49b"
+  },
+  "hexa_box_basis_ranks": {
+    "mzz": 86,
+    "zmz": 86,
+    "zzz": 135
+  },
+  "hexa_box_points": {
+    "ph-1": {
+      "p1s": "137/50",
+      "s12": "-22/5",
+      "s23": "241/25",
+      "s34": "-377/100",
+      "s45": "13/50",
+      "s15": "249/50"
+    },
+    "ph-2": {
+      "p1s": "137/50",
+      "s12": "-22/5",
+      "s23": "-91/100",
+      "s34": "-377/100",
+      "s45": "-9/10",
+      "s15": "249/50"
+    },
+    "ph-3": {
+      "p1s": "137/50",
+      "s12": "-22/5",
+      "s23": "-91/100",
+      "s34": "13/50",
+      "s45": "-9/10",
+      "s15": "-9/4"
+    },
+    "ph-4": {
+      "p1s": "137/50",
+      "s12": "357/50",
+      "s23": "-91/100",
+      "s34": "241/25",
+      "s45": "-9/10",
+      "s15": "249/50"
+    },
+    "ph-5": {
+      "p1s": "137/50",
+      "s12": "357/50",
+      "s23": "-91/100",
+      "s34": "-161/100",
+      "s45": "-9/10",
+      "s15": "-9/4"
+    },
+    "ph-6": {
+      "p1s": "137/50",
+      "s12": "357/50",
+      "s23": "13/50",
+      "s34": "-161/100",
+      "s45": "241/25",
+      "s15": "-9/4"
+    },
+    "eu-mzz": {
+      "p1s": "-13",
+      "s12": "-7",
+      "s23": "-21",
+      "s34": "-2",
+      "s45": "-4",
+      "s15": "-10"
+    },
+    "eu-zmz": {
+      "p1s": "-13",
+      "s12": "-7",
+      "s23": "-21",
+      "s34": "-2",
+      "s45": "-4",
+      "s15": "-30"
+    },
+    "eu-zzz": {
+      "p1s": "-13",
+      "s12": "-7",
+      "s23": "-31",
+      "s34": "-22",
+      "s45": "-4",
+      "s15": "-17"
+    }
+  },
+  "hexa_box_members_sha256": {
+    "anc/mzz/mzz_pure_basis.m": "f02f1ca6fe536f762949071996bc63e27961826912aa990607d7907f0c7e9cb2",
+    "anc/mzz/mzz_input.m": "6e58fbd23746ae810e3ed149a20e2dfe0d71df49a6090956dddb54af586ae60a",
+    "anc/mzz/mzz_connection.m": "50c4ad1f6cfa64eb374687187e0d68840cefd23109f268d27bcd4c82ee82a201",
+    "anc/mzz/mzz_numerics.m": "ee935852f12c82ddea4ea057509259bb9cbe10ef0fb749d93eb55eea7cd2d8bc",
+    "anc/zmz/zmz_pure_basis.m": "022e2ffa504e5192377f2d426f3ceb0a2c32972a6eaed28d2f7c8bad3b3bf004",
+    "anc/zmz/zmz_input.m": "22408be11e5e4e66022fac217b8f3e96fb97e644b8c8dcf732b303d8bdeb3b95",
+    "anc/zmz/zmz_connection.m": "63b32796b7822d70b033901a84765a950ffcbeac6edd627bb96e9c95886cfc0e",
+    "anc/zmz/zmz_numerics.m": "250a3857ba1c4c617a674a90799b1df95bb142469337df6c341fa50406d2e79e",
+    "anc/zzz/zzz_pure_basis.m": "29f6b2aed8b74b4f516fee4789cac26ff78a273314c108cb8e1b05bb78bfa0ee",
+    "anc/zzz/zzz_input.m": "3ae91eb2c74fa6c29351f4c74d8b86fa8a4e70f2770f74e45b3351ff028e6825",
+    "anc/zzz/zzz_connection.m": "01bb8d73f840eb1ff1aad5e45f2bd9c689af05ead98216a981ec1c9bcb0b7f14",
+    "anc/zzz/zzz_numerics.m": "5731706b332a79140d2fb15ff92f52360ac2cb39fec0573aea0f9cb94a1e6bc2"
+  },
+  "hexa_box_sample_entries": 315,
+  "A6_measure": "raw d^Dk/(i*pi^(D/2)) per loop; six massless denominators with +i0; unit top mass",
+  "A6_hypergeometric_test": "abs(epsilon^4*s^2*(exact_hypergeometric - Laurent_through_epsilon^2)) at timelike s=7",
+  "A6_hypergeometric_differences": [
+    {
+      "epsilon": "-0.01",
+      "scaled_difference": 3.263809692072786e-12
+    },
+    {
+      "epsilon": "-0.005",
+      "scaled_difference": 2.5794576434915917e-14
+    },
+    {
+      "epsilon": "-0.0025",
+      "scaled_difference": 2.0269736419566105e-16
+    }
+  ],
+  "A6_halving_ratios_expected_128": [
+    126.53085040213513,
+    127.25659525605255
+  ]
+}

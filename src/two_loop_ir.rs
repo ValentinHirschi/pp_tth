@@ -24,6 +24,7 @@ use crate::{
 use serde::Serialize;
 use std::{array, f64::consts::PI};
 
+pub mod full_gluon;
 #[cfg(test)]
 mod tests;
 mod uv;

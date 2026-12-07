@@ -112,8 +112,8 @@ pub(crate) fn generate_qcd(
         ("QCD".into(), (qcd, Some(qcd))),
         ("QED".into(), (1, Some(1))),
     ]);
-    // External labels and individual numerator assignments are retained.
-    // External self energies are supplied by field renormalization.
+    // Field renormalization supplies external self energies. At two loops
+    // the routing inventory also cuts surviving on-shell bridges explicitly.
     let options = options
         .with_loop_count(loops, loops)
         .map_err(|e| e.to_string())?

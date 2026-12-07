@@ -4,7 +4,10 @@
 //! translations between such families, while keeping the external labels fixed.
 
 use super::inventory::{FermionComponent, fermion_components, ghost_components};
-use crate::{contraction::TwoLoopGraphInfo, families::Mass};
+use crate::{
+    contraction::TwoLoopGraphInfo,
+    families::{Mass, Shift, square},
+};
 use feynkit_graph::FeynmanDiagram;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -76,6 +79,46 @@ fn oriented(c: Coeff) -> (Coeff, i16) {
 }
 
 impl Family {
+    /// A sufficient scale-free test in dimensional regularization. Two
+    /// independent loop directions factor into one-loop integrals. With three
+    /// directions, an all-massless family has no invariant scale if every
+    /// shift and every shift difference has zero square after fixing the two
+    /// momentum origins. This accepts either native or canonical line signs.
+    pub fn proven_scaleless(&self) -> bool {
+        let Some(basis) = self.propagators.iter().find_map(|x| {
+            self.propagators.iter().find_map(|y| {
+                let det = x.coeff[0] * y.coeff[1] - x.coeff[1] * y.coeff[0];
+                (det.abs() == 1).then_some(Transform {
+                    new_from_native: [x.coeff, y.coeff],
+                })
+            })
+        }) else {
+            return false;
+        };
+        let mut groups: BTreeMap<[i16; 2], Vec<(Mass, Shift)>> = BTreeMap::new();
+        for p in &self.propagators {
+            let [a, b, r, s, t, u] = oriented(basis.apply(p.coeff)).0;
+            groups
+                .entry([a, b])
+                .or_default()
+                .push((p.mass, [r, s, t, u]));
+        }
+        let no_scale = |points: &[(Mass, Shift)]| {
+            points.iter().all(|(m, _)| *m == Mass::Zero)
+                && points.iter().enumerate().all(|(i, (_, a))| {
+                    points[i + 1..]
+                        .iter()
+                        .all(|(_, b)| square(std::array::from_fn(|j| a[j] - b[j])) == [0; 7])
+                })
+        };
+        if groups.len() == 2 {
+            return groups.values().any(|lines| no_scale(lines));
+        }
+        let mut points = vec![(Mass::Zero, [0; 4])];
+        points.extend(groups.into_values().flatten());
+        no_scale(&points)
+    }
+
     pub fn canonicalize(props: &[Propagator]) -> Result<(Self, Transform), String> {
         if props.iter().any(|p| p.coeff[..2] == [0, 0]) {
             return Err("loop-independent bridges must be kept outside the two-loop family".into());
@@ -182,6 +225,95 @@ pub struct RoutedGraph {
     pub powers: Vec<usize>,
     pub rank: usize,
     pub weight: String,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExternalInsertion {
+    pub bridge: usize,
+    /// 0,1,2,3,4 represent the beams, top, antitop and Higgs.
+    pub external_index: usize,
+    pub loops: usize,
+}
+
+impl RoutedGraph {
+    /// Find genuine external-leg insertions left by the generator filters.
+    /// A cut must isolate one labelled external, a positive loop number and
+    /// exactly the same particle as the on-shell bridge (up to conjugation).
+    pub fn external_insertions(&self) -> Vec<ExternalInsertion> {
+        let mut external_pdgs = [21, 21, 6, 6, 25];
+        for c in &self.fermions {
+            for &i in &c.external {
+                external_pdgs[i] = c.pdg;
+            }
+        }
+        let all = self.vertices.keys().copied().collect::<BTreeSet<_>>();
+        let mut found = Vec::new();
+        for e in self.edges.iter().filter(|e| e.slot.is_none()) {
+            let [_, _, a, b, c, d] = e.coeff;
+            let mut invariant = square([a, b, c, d]);
+            match e.mass {
+                Mass::Top => invariant[0] -= 1,
+                Mass::Higgs => invariant[1] -= 1,
+                Mass::Zero => (),
+            }
+            if invariant != [0; 7] {
+                continue;
+            }
+            let mut side = BTreeSet::new();
+            let mut pending = vec![e.source];
+            while let Some(v) = pending.pop() {
+                if !side.insert(v) {
+                    continue;
+                }
+                for edge in self.edges.iter().filter(|edge| edge.edge != e.edge) {
+                    if edge.source == v {
+                        pending.push(edge.target);
+                    }
+                    if edge.target == v {
+                        pending.push(edge.source);
+                    }
+                }
+            }
+            if side.contains(&e.target) {
+                continue;
+            }
+            let mut labels = self
+                .external_vertices
+                .iter()
+                .enumerate()
+                .filter(|(_, v)| side.contains(v))
+                .map(|(i, _)| i)
+                .collect::<Vec<_>>();
+            if labels.len() == 4 {
+                side = all.difference(&side).copied().collect();
+                labels = self
+                    .external_vertices
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, v)| side.contains(v))
+                    .map(|(i, _)| i)
+                    .collect();
+            }
+            if let [i] = labels.as_slice()
+                && e.pdg.abs() == external_pdgs[*i]
+            {
+                let edges = self
+                    .edges
+                    .iter()
+                    .filter(|inside| side.contains(&inside.source) && side.contains(&inside.target))
+                    .count();
+                let loops = edges + 1 - side.len();
+                if loops > 0 {
+                    found.push(ExternalInsertion {
+                        bridge: e.edge,
+                        external_index: *i,
+                        loops,
+                    });
+                }
+            }
+        }
+        found
+    }
 }
 
 pub fn route_diagram(g: &FeynmanDiagram) -> Result<RoutedGraph, String> {
@@ -369,6 +501,49 @@ pub fn embed_subset(required: &[Propagator], available: &[Propagator]) -> Option
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn scaleless_factor_and_vacuum_are_invariant_under_loop_shifts() {
+        let source = |mass, coeff| Propagator { mass, coeff };
+        let gauge = |c| source(Mass::Zero, c);
+        let map = Transform {
+            new_from_native: [[0, 1, 0, 0, 0, 1], [1, 1, -1, 0, 1, 0]],
+        };
+        let check = |props: &[Propagator], scaleless| {
+            let routed = Family {
+                propagators: props
+                    .iter()
+                    .enumerate()
+                    .map(|(i, p)| {
+                        let coeff = map.apply(p.coeff);
+                        source(p.mass, if i % 2 == 0 { coeff.map(|c| -c) } else { coeff })
+                    })
+                    .collect(),
+            };
+            assert_eq!(routed.proven_scaleless(), scaleless);
+            assert_eq!(
+                Family::canonicalize(props).unwrap().0.proven_scaleless(),
+                scaleless
+            );
+        };
+        let vacuum = [
+            gauge([1, 0, 0, 0, 0, 0]),
+            gauge([0, 1, 0, 0, 0, 0]),
+            gauge([1, -1, 0, 0, 0, 0]),
+        ];
+        check(&vacuum, true);
+        let mut bubble = vacuum.to_vec();
+        bubble.push(gauge([1, 0, 1, 0, 0, 0]));
+        check(&bubble, true); // p1 is lightlike.
+        bubble.push(gauge([1, 0, 1, 1, 0, 0]));
+        check(&bubble, false); // (p1+p2)^2 sets a scale.
+        let mixed = [
+            vacuum[0],
+            gauge([1, 0, 1, 0, 0, 0]),
+            source(Mass::Top, [0, 1, 0, 0, 0, 0]),
+        ];
+        check(&mixed, true); // A massive second factor cannot lift the scaleless first factor.
+    }
+
     #[test]
     fn exact_embedding_recovers_shift_shear_reflection_and_pinch() {
         let prop = |c| Propagator {

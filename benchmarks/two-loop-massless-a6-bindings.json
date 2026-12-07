@@ -1,0 +1,405 @@
+{
+  "process": "two-loop ttbar H at fixed physical labels p1,p2,pt,ptbar",
+  "target": "Massless nonplanar form-factor A6, K\u00b2, L\u00b2, (K\u2212p1\u2212p2)\u00b2, (K\u2212L)\u00b2, (K\u2212L\u2212p2)\u00b2, (L\u2212p1)\u00b2. All masses vanish.",
+  "replay": "two_loop_family_inventory a6 INPUT.json OUTPUT.json; target and beam-exchanged target are solved independently on signed native edges.",
+  "beam_exchange": "K\u2032=K, L\u2032=K\u2212L maps the exchanged target to the ordered original slots (1,4,3,2,6,5) with fixed physical external momenta.",
+  "channels": {
+    "gg_one_light": {
+      "examined": 443,
+      "direct_graphs": 6,
+      "native_graphs_with_A6_as_proper_pinch": 6,
+      "native_exact_lower_A6_sectors_by_rank": {
+        "3": 18,
+        "4": 16
+      },
+      "direct": [
+        {
+          "name": "D0374",
+          "id": "f194bd0d6ba4a38ed0e91790151f30d3",
+          "pinched_edges": []
+        },
+        {
+          "name": "D0377",
+          "id": "11625f30b70fe9fa4dc577da4983d853",
+          "pinched_edges": []
+        },
+        {
+          "name": "D0380",
+          "id": "592402e612b71fb635efec9c879e891b",
+          "pinched_edges": []
+        },
+        {
+          "name": "D0383",
+          "id": "a0a0b4eed2433962eda8af700eb60d9b",
+          "pinched_edges": []
+        },
+        {
+          "name": "D0387",
+          "id": "cadf8f0bc6b493baa785d67ce6f73daf",
+          "pinched_edges": []
+        },
+        {
+          "name": "D0390",
+          "id": "6a958658108a6c1692c65a19eccb58bf",
+          "pinched_edges": []
+        }
+      ],
+      "native_to_complete_a6_pinches": [
+        {
+          "name": "D0937",
+          "id": "9c3ea7907140e0a1bf78134d2919657a",
+          "pinched_edges": [
+            5,
+            6
+          ]
+        },
+        {
+          "name": "D0939",
+          "id": "93d3e33e72a58a17083dcf44f8afdd64",
+          "pinched_edges": [
+            5,
+            6
+          ]
+        },
+        {
+          "name": "D0943",
+          "id": "e718a490bd0577776e247bc5fbbbf000",
+          "pinched_edges": [
+            6
+          ]
+        },
+        {
+          "name": "D0945",
+          "id": "fd4cd0f5e010d5c5172f97a495f6451a",
+          "pinched_edges": [
+            6
+          ]
+        },
+        {
+          "name": "D0949",
+          "id": "64062692809c7d4f781d9583356b8b08",
+          "pinched_edges": [
+            6
+          ]
+        },
+        {
+          "name": "D0951",
+          "id": "bff6d6ea973c3fd55748a9f99fb351d2",
+          "pinched_edges": [
+            6
+          ]
+        }
+      ],
+      "signed_examples": {
+        "direct_D0374": {
+          "fixed_beams": {
+            "direct": true,
+            "id": "f194bd0d6ba4a38ed0e91790151f30d3",
+            "name": "D0374",
+            "pinched_edges": [],
+            "powers": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "retained_edges": [
+              {
+                "denominator": 4,
+                "edge": 7,
+                "sign": -1
+              },
+              {
+                "denominator": 5,
+                "edge": 8,
+                "sign": -1
+              },
+              {
+                "denominator": 1,
+                "edge": 9,
+                "sign": -1
+              },
+              {
+                "denominator": 2,
+                "edge": 10,
+                "sign": -1
+              },
+              {
+                "denominator": 3,
+                "edge": 11,
+                "sign": -1
+              },
+              {
+                "denominator": 6,
+                "edge": 12,
+                "sign": 1
+              }
+            ],
+            "target_loops_in_native": {
+              "new_from_native": [
+                [
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "exchanged_beams": {
+            "direct": true,
+            "id": "f194bd0d6ba4a38ed0e91790151f30d3",
+            "name": "D0374",
+            "pinched_edges": [],
+            "powers": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "retained_edges": [
+              {
+                "denominator": 2,
+                "edge": 7,
+                "sign": -1
+              },
+              {
+                "denominator": 6,
+                "edge": 8,
+                "sign": -1
+              },
+              {
+                "denominator": 1,
+                "edge": 9,
+                "sign": -1
+              },
+              {
+                "denominator": 4,
+                "edge": 10,
+                "sign": -1
+              },
+              {
+                "denominator": 3,
+                "edge": 11,
+                "sign": -1
+              },
+              {
+                "denominator": 5,
+                "edge": 12,
+                "sign": 1
+              }
+            ],
+            "target_loops_in_native": {
+              "new_from_native": [
+                [
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  -1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "pinch_D0937": {
+          "fixed_beams": {
+            "direct": false,
+            "id": "9c3ea7907140e0a1bf78134d2919657a",
+            "name": "D0937",
+            "pinched_edges": [
+              5,
+              6
+            ],
+            "powers": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "retained_edges": [
+              {
+                "denominator": 1,
+                "edge": 7,
+                "sign": -1
+              },
+              {
+                "denominator": 3,
+                "edge": 8,
+                "sign": 1
+              },
+              {
+                "denominator": 5,
+                "edge": 9,
+                "sign": 1
+              },
+              {
+                "denominator": 4,
+                "edge": 10,
+                "sign": 1
+              },
+              {
+                "denominator": 6,
+                "edge": 11,
+                "sign": -1
+              },
+              {
+                "denominator": 2,
+                "edge": 12,
+                "sign": -1
+              }
+            ],
+            "target_loops_in_native": {
+              "new_from_native": [
+                [
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "exchanged_beams": {
+            "direct": false,
+            "id": "9c3ea7907140e0a1bf78134d2919657a",
+            "name": "D0937",
+            "pinched_edges": [
+              5,
+              6
+            ],
+            "powers": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "retained_edges": [
+              {
+                "denominator": 1,
+                "edge": 7,
+                "sign": -1
+              },
+              {
+                "denominator": 3,
+                "edge": 8,
+                "sign": 1
+              },
+              {
+                "denominator": 6,
+                "edge": 9,
+                "sign": 1
+              },
+              {
+                "denominator": 2,
+                "edge": 10,
+                "sign": 1
+              },
+              {
+                "denominator": 5,
+                "edge": 11,
+                "sign": -1
+              },
+              {
+                "denominator": 4,
+                "edge": 12,
+                "sign": -1
+              }
+            ],
+            "target_loops_in_native": {
+              "new_from_native": [
+                [
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  -1,
+                  1,
+                  -1,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "qqbar_one_light": {
+      "examined": 87,
+      "direct_graphs": 0,
+      "native_graphs_with_A6_as_proper_pinch": 0,
+      "native_exact_lower_A6_sectors_by_rank": {
+        "3": 2,
+        "4": 6
+      },
+      "direct": [],
+      "native_to_complete_a6_pinches": [],
+      "signed_examples": {}
+    },
+    "gg_five_all": {
+      "examined": 5678,
+      "direct_graphs": 38,
+      "native_graphs_with_A6_as_proper_pinch": 39,
+      "native_exact_lower_A6_sectors_by_rank": {
+        "3": 128,
+        "4": 124,
+        "5": 6
+      },
+      "complete_match_trace_classes": {
+        "direct": {
+          "light0_top0_ghost1": 6,
+          "light0_top0_ghost0": 2,
+          "light1_top0_ghost0": 30
+        },
+        "native_to_complete_a6_pinches": {
+          "light0_top0_ghost1": 6,
+          "light0_top0_ghost0": 3,
+          "light1_top0_ghost0": 30
+        }
+      }
+    }
+  }
+}

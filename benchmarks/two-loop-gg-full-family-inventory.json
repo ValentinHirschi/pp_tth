@@ -1,0 +1,2095 @@
+{
+  "hepkit_revision": "cd79757a5285b44dbe29feed37040a731ace795e",
+  "physics": "Full gg to ttbar H ordinary two-loop QCD, six strong powers and one top Yukawa, five massless flavours and one massive top. Fixed-label generation retains each flavour without an additional multiplicity.",
+  "zero_test": "Only a scale-free massless whole integral or an independent scale-free massless one-loop factor is classified as a proven zero. Ordinary finite-scale sectors may have additional numerator or colour cancellations.",
+  "geometry": "Integral families quotient common unimodular loop changes and external translations, at fixed labelled momenta. Their rank counts independent scalar products in the denominators, not IBP masters.",
+  "grouping": "External symmetrization enables initial/final/left-right plus allowed external fermion permutations; optional scalar grouping also samples numerator equivalence. Symmetry representatives are not a fixed-label amplitude sum without their weights and permutations.",
+  "modes": {
+    "full-labelled": {
+      "selection": "full-labelled",
+      "active_light_flavours": 5,
+      "generation": {
+        "completed": true,
+        "interaction_assignment_count": 9716,
+        "retained_count": 5678,
+        "topology_count": 9716,
+        "zero_numerator_count": 0
+      },
+      "group_source_count": 5678,
+      "graph_representatives": 5678,
+      "canonical_families": 1915,
+      "proven_scaleless_graphs": 292,
+      "proven_scaleless_families": 71,
+      "field_classes_on_loop_edges": {
+        "closed_matter_or_ghost_without_open_top_on_loop_edges": 1718,
+        "open_top_line_on_loop_edges": 3852,
+        "only_gluons_on_loop_edges": 108
+      },
+      "amputation_and_scale": {
+        "graph_partition": {
+          "amputated_scale_present": 5370,
+          "amputated_proven_scaleless": 180,
+          "external_insertion_proven_scaleless": 112,
+          "external_insertion_scale_present": 16
+        },
+        "amputated_scale_present_families": 1844,
+        "external_leg_and_loop_count": {
+          "leg1_loops2": 64,
+          "leg0_loops2": 64
+        },
+        "examples": {
+          "amputated_proven_scaleless": {
+            "name": "D0128",
+            "id": "52bf2b72e22ec6afa0b2b0eeb06b83f8",
+            "external_insertions": []
+          },
+          "external_insertion_proven_scaleless": {
+            "name": "D0277",
+            "id": "13f1bdfd2fa5c4f3af25aa48d724f888",
+            "external_insertions": [
+              [
+                11,
+                1,
+                2
+              ]
+            ]
+          },
+          "external_insertion_scale_present": {
+            "name": "D1780",
+            "id": "2caec4316b98f8710eceff357dfdf202",
+            "external_insertions": [
+              [
+                11,
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "graph_denominator_count_and_rank": {
+        "3_rank3": 146,
+        "4_rank4": 460,
+        "5_rank5": 1469,
+        "6_rank6": 1810,
+        "7_rank7": 1248,
+        "8_rank8": 545
+      },
+      "family_denominator_count_and_rank": {
+        "3_rank3": 3,
+        "4_rank4": 57,
+        "5_rank5": 277,
+        "6_rank6": 562,
+        "7_rank7": 656,
+        "8_rank8": 360
+      },
+      "closed_trace_classes": {
+        "light0_top0_ghost0": {
+          "graph_representatives": 1863,
+          "canonical_families": 1469,
+          "proven_scaleless_graphs": 100,
+          "proven_scaleless_families": 65,
+          "identically_on_shell_bridges": 16,
+          "amputation_and_scale": {
+            "amputated_scale_present": 1763,
+            "amputated_proven_scaleless": 84,
+            "external_insertion_proven_scaleless": 16
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 20,
+            "4_rank4": 96,
+            "5_rank5": 338,
+            "6_rank6": 554,
+            "7_rank7": 548,
+            "8_rank8": 307
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 2,
+            "4_rank4": 41,
+            "5_rank5": 192,
+            "6_rank6": 413,
+            "7_rank7": 514,
+            "8_rank8": 307
+          }
+        },
+        "light0_top0_ghost1": {
+          "graph_representatives": 381,
+          "canonical_families": 188,
+          "proven_scaleless_graphs": 30,
+          "proven_scaleless_families": 7,
+          "identically_on_shell_bridges": 16,
+          "amputation_and_scale": {
+            "amputated_scale_present": 351,
+            "amputated_proven_scaleless": 14,
+            "external_insertion_proven_scaleless": 16
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 18,
+            "4_rank4": 38,
+            "5_rank5": 100,
+            "6_rank6": 131,
+            "7_rank7": 72,
+            "8_rank8": 22
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 14,
+            "5_rank5": 49,
+            "6_rank6": 67,
+            "7_rank7": 46,
+            "8_rank8": 11
+          }
+        },
+        "light0_top0_ghost2": {
+          "graph_representatives": 6,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 6
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 2,
+            "5_rank5": 4
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        },
+        "light0_top1_ghost0": {
+          "graph_representatives": 969,
+          "canonical_families": 432,
+          "proven_scaleless_graphs": 12,
+          "proven_scaleless_families": 6,
+          "identically_on_shell_bridges": 16,
+          "amputation_and_scale": {
+            "amputated_scale_present": 941,
+            "amputated_proven_scaleless": 12,
+            "external_insertion_scale_present": 16
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 18,
+            "4_rank4": 38,
+            "5_rank5": 195,
+            "6_rank6": 344,
+            "7_rank7": 268,
+            "8_rank8": 106
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 15,
+            "5_rank5": 78,
+            "6_rank6": 143,
+            "7_rank7": 142,
+            "8_rank8": 53
+          }
+        },
+        "light0_top1_ghost1": {
+          "graph_representatives": 50,
+          "canonical_families": 15,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 50
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 4,
+            "5_rank5": 28,
+            "6_rank6": 18
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 8,
+            "6_rank6": 6
+          }
+        },
+        "light0_top2_ghost0": {
+          "graph_representatives": 44,
+          "canonical_families": 14,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 44
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 2,
+            "5_rank5": 24,
+            "6_rank6": 18
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 7,
+            "6_rank6": 6
+          }
+        },
+        "light1_top0_ghost0": {
+          "graph_representatives": 1905,
+          "canonical_families": 188,
+          "proven_scaleless_graphs": 150,
+          "proven_scaleless_families": 7,
+          "identically_on_shell_bridges": 80,
+          "amputation_and_scale": {
+            "amputated_scale_present": 1755,
+            "amputated_proven_scaleless": 70,
+            "external_insertion_proven_scaleless": 80
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 90,
+            "4_rank4": 190,
+            "5_rank5": 500,
+            "6_rank6": 655,
+            "7_rank7": 360,
+            "8_rank8": 110
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 14,
+            "5_rank5": 49,
+            "6_rank6": 67,
+            "7_rank7": 46,
+            "8_rank8": 11
+          }
+        },
+        "light1_top0_ghost1": {
+          "graph_representatives": 60,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 60
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 20,
+            "5_rank5": 40
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        },
+        "light1_top1_ghost0": {
+          "graph_representatives": 250,
+          "canonical_families": 15,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 250
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 20,
+            "5_rank5": 140,
+            "6_rank6": 90
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 8,
+            "6_rank6": 6
+          }
+        },
+        "light2_top0_ghost0": {
+          "graph_representatives": 150,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 150
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 50,
+            "5_rank5": 100
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        }
+      },
+      "two_light_trace_edge_counts": {
+        "[2, 2]": 50,
+        "[2, 3]": 100
+      },
+      "examples": {
+        "light0_top0_ghost1": {
+          "name": "D0000",
+          "id": "b6687b70e5496baeedf40f64cbb6455b",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                -1,
+                1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top0_ghost2": {
+          "name": "D0004",
+          "id": "de83ada8322a489ec2f8a557391f16a7",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top0_ghost1": {
+          "name": "D0134",
+          "id": "e46700c50c567330e1db9f70f762903d",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top1_ghost1": {
+          "name": "D0162",
+          "id": "bfc190192bb2c222e760e7652c9bc7bb",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                -1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top0_ghost0": {
+          "name": "D0497",
+          "id": "c831a42219b6372f83fc78c05ae0fede",
+          "loop_edge_field_class": "only_gluons_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 8,
+              "pdg": 21,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 21,
+              "coeff": [
+                -1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top0_ghost0": {
+          "name": "D0627",
+          "id": "d352311e180c2aff0565ec8e70086e86",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top1_ghost0": {
+          "name": "D0711",
+          "id": "bde231b11a6c04a91ecb73acfee36fcc",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light2_top0_ghost0": {
+          "name": "D1937",
+          "id": "052d644dc5cdad7fe7ee71adb6650c82",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top1_ghost0": {
+          "name": "D2020",
+          "id": "34a2df0bd0674c8f9b830a03acd91996",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top2_ghost0": {
+          "name": "D2756",
+          "id": "d0d3084e51f1385fcb13d1eba4801c62",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 6,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 6,
+              "coeff": [
+                0,
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "independent_grouped_one_flavour_geometry_check": {
+        "reference_families": 1913,
+        "common_fixed_label_families": 1913,
+        "reference_only": 0,
+        "reference_only_proven_scaleless": 0,
+        "native_only": 2,
+        "native_only_proven_scaleless": 1,
+        "native_only_families": [
+          {
+            "propagators": [
+              [
+                "zero",
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "top",
+                [
+                  1,
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "top",
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "graph_representatives": 18,
+            "with_external_insertions": 16,
+            "proven_scaleless": false,
+            "example": {
+              "name": "D1755",
+              "id": "02fa1e9019f881c3edea91f0c96cf260"
+            }
+          },
+          {
+            "propagators": [
+              [
+                "zero",
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "zero",
+                [
+                  1,
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "zero",
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "graph_representatives": 126,
+            "with_external_insertions": 112,
+            "proven_scaleless": true,
+            "example": {
+              "name": "D0275",
+              "id": "a400704a640f0fc1946bb36a51a18a46"
+            }
+          }
+        ]
+      }
+    },
+    "full-symmetrized": {
+      "selection": "full-symmetrized",
+      "active_light_flavours": 5,
+      "generation": {
+        "completed": true,
+        "interaction_assignment_count": 5592,
+        "retained_count": 3300,
+        "topology_count": 5592,
+        "zero_numerator_count": 0
+      },
+      "group_source_count": 3300,
+      "graph_representatives": 3300,
+      "canonical_families": 1162,
+      "proven_scaleless_graphs": 153,
+      "proven_scaleless_families": 37,
+      "field_classes_on_loop_edges": {
+        "closed_matter_or_ghost_without_open_top_on_loop_edges": 1044,
+        "open_top_line_on_loop_edges": 2182,
+        "only_gluons_on_loop_edges": 74
+      },
+      "amputation_and_scale": {
+        "graph_partition": {
+          "amputated_scale_present": 3139,
+          "amputated_proven_scaleless": 97,
+          "external_insertion_proven_scaleless": 56,
+          "external_insertion_scale_present": 8
+        },
+        "amputated_scale_present_families": 1125,
+        "external_leg_and_loop_count": {
+          "leg1_loops2": 16,
+          "leg0_loops2": 48
+        },
+        "examples": {
+          "amputated_proven_scaleless": {
+            "name": "D0076",
+            "id": "a43d4b7148beda7b4a908b8fa049f274",
+            "external_insertions": []
+          },
+          "external_insertion_proven_scaleless": {
+            "name": "D0160",
+            "id": "13f1bdfd2fa5c4f3af25aa48d724f888",
+            "external_insertions": [
+              [
+                11,
+                1,
+                2
+              ]
+            ]
+          },
+          "external_insertion_scale_present": {
+            "name": "D1125",
+            "id": "2caec4316b98f8710eceff357dfdf202",
+            "external_insertions": [
+              [
+                11,
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "graph_denominator_count_and_rank": {
+        "3_rank3": 82,
+        "4_rank4": 357,
+        "5_rank5": 896,
+        "6_rank6": 1021,
+        "7_rank7": 671,
+        "8_rank8": 273
+      },
+      "family_denominator_count_and_rank": {
+        "3_rank3": 3,
+        "4_rank4": 42,
+        "5_rank5": 189,
+        "6_rank6": 356,
+        "7_rank7": 381,
+        "8_rank8": 191
+      },
+      "closed_trace_classes": {
+        "light0_top0_ghost0": {
+          "graph_representatives": 1066,
+          "canonical_families": 839,
+          "proven_scaleless_graphs": 51,
+          "proven_scaleless_families": 33,
+          "identically_on_shell_bridges": 8,
+          "amputation_and_scale": {
+            "amputated_scale_present": 1015,
+            "amputated_proven_scaleless": 43,
+            "external_insertion_proven_scaleless": 8
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 12,
+            "4_rank4": 63,
+            "5_rank5": 205,
+            "6_rank6": 326,
+            "7_rank7": 306,
+            "8_rank8": 154
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 2,
+            "4_rank4": 29,
+            "5_rank5": 123,
+            "6_rank6": 248,
+            "7_rank7": 283,
+            "8_rank8": 154
+          }
+        },
+        "light0_top0_ghost1": {
+          "graph_representatives": 224,
+          "canonical_families": 126,
+          "proven_scaleless_graphs": 16,
+          "proven_scaleless_families": 4,
+          "identically_on_shell_bridges": 8,
+          "amputation_and_scale": {
+            "amputated_scale_present": 208,
+            "amputated_proven_scaleless": 8,
+            "external_insertion_proven_scaleless": 8
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 10,
+            "4_rank4": 28,
+            "5_rank5": 65,
+            "6_rank6": 73,
+            "7_rank7": 37,
+            "8_rank8": 11
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 11,
+            "5_rank5": 36,
+            "6_rank6": 43,
+            "7_rank7": 28,
+            "8_rank8": 7
+          }
+        },
+        "light0_top0_ghost2": {
+          "graph_representatives": 4,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 4
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 2,
+            "5_rank5": 2
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        },
+        "light0_top1_ghost0": {
+          "graph_representatives": 547,
+          "canonical_families": 293,
+          "proven_scaleless_graphs": 6,
+          "proven_scaleless_families": 3,
+          "identically_on_shell_bridges": 8,
+          "amputation_and_scale": {
+            "amputated_scale_present": 533,
+            "amputated_proven_scaleless": 6,
+            "external_insertion_scale_present": 8
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 10,
+            "4_rank4": 28,
+            "5_rank5": 119,
+            "6_rank6": 194,
+            "7_rank7": 143,
+            "8_rank8": 53
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 12,
+            "5_rank5": 59,
+            "6_rank6": 99,
+            "7_rank7": 90,
+            "8_rank8": 32
+          }
+        },
+        "light0_top1_ghost1": {
+          "graph_representatives": 29,
+          "canonical_families": 13,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 29
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 4,
+            "5_rank5": 16,
+            "6_rank6": 9
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 7,
+            "6_rank6": 5
+          }
+        },
+        "light0_top2_ghost0": {
+          "graph_representatives": 25,
+          "canonical_families": 12,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 25
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 2,
+            "5_rank5": 14,
+            "6_rank6": 9
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 6,
+            "6_rank6": 5
+          }
+        },
+        "light1_top0_ghost0": {
+          "graph_representatives": 1120,
+          "canonical_families": 132,
+          "proven_scaleless_graphs": 80,
+          "proven_scaleless_families": 4,
+          "identically_on_shell_bridges": 40,
+          "amputation_and_scale": {
+            "amputated_scale_present": 1040,
+            "amputated_proven_scaleless": 40,
+            "external_insertion_proven_scaleless": 40
+          },
+          "graph_denominator_count_and_rank": {
+            "3_rank3": 50,
+            "4_rank4": 140,
+            "5_rank5": 325,
+            "6_rank6": 365,
+            "7_rank7": 185,
+            "8_rank8": 55
+          },
+          "family_denominator_count_and_rank": {
+            "3_rank3": 1,
+            "4_rank4": 11,
+            "5_rank5": 36,
+            "6_rank6": 45,
+            "7_rank7": 30,
+            "8_rank8": 9
+          }
+        },
+        "light1_top0_ghost1": {
+          "graph_representatives": 40,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 40
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 20,
+            "5_rank5": 20
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        },
+        "light1_top1_ghost0": {
+          "graph_representatives": 145,
+          "canonical_families": 14,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 145
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 20,
+            "5_rank5": 80,
+            "6_rank6": 45
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 7,
+            "6_rank6": 6
+          }
+        },
+        "light2_top0_ghost0": {
+          "graph_representatives": 100,
+          "canonical_families": 2,
+          "proven_scaleless_graphs": 0,
+          "proven_scaleless_families": 0,
+          "identically_on_shell_bridges": 0,
+          "amputation_and_scale": {
+            "amputated_scale_present": 100
+          },
+          "graph_denominator_count_and_rank": {
+            "4_rank4": 50,
+            "5_rank5": 50
+          },
+          "family_denominator_count_and_rank": {
+            "4_rank4": 1,
+            "5_rank5": 1
+          }
+        }
+      },
+      "two_light_trace_edge_counts": {
+        "[2, 2]": 50,
+        "[2, 3]": 50
+      },
+      "examples": {
+        "light0_top0_ghost1": {
+          "name": "D0000",
+          "id": "b6687b70e5496baeedf40f64cbb6455b",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                -1,
+                1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top0_ghost2": {
+          "name": "D0003",
+          "id": "de83ada8322a489ec2f8a557391f16a7",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top0_ghost1": {
+          "name": "D0078",
+          "id": "e46700c50c567330e1db9f70f762903d",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 9000005,
+              "coeff": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top1_ghost1": {
+          "name": "D0092",
+          "id": "bfc190192bb2c222e760e7652c9bc7bb",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 5,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 9000005,
+              "coeff": [
+                0,
+                1,
+                0,
+                -1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top0_ghost0": {
+          "name": "D0297",
+          "id": "c831a42219b6372f83fc78c05ae0fede",
+          "loop_edge_field_class": "only_gluons_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 8,
+              "pdg": 21,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 21,
+              "coeff": [
+                -1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top0_ghost0": {
+          "name": "D0387",
+          "id": "d352311e180c2aff0565ec8e70086e86",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top1_ghost0": {
+          "name": "D0461",
+          "id": "bde231b11a6c04a91ecb73acfee36fcc",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 21,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 21,
+              "coeff": [
+                0,
+                -1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light2_top0_ghost0": {
+          "name": "D1209",
+          "id": "052d644dc5cdad7fe7ee71adb6650c82",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 7,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 8,
+              "pdg": 1,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 12,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light1_top1_ghost0": {
+          "name": "D1269",
+          "id": "34a2df0bd0674c8f9b830a03acd91996",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 11,
+              "pdg": 1,
+              "coeff": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "light0_top2_ghost0": {
+          "name": "D1773",
+          "id": "d0d3084e51f1385fcb13d1eba4801c62",
+          "loop_edge_field_class": "closed_matter_or_ghost_without_open_top_on_loop_edges",
+          "denominator_rank": 4,
+          "native_loop_edges": [
+            {
+              "edge": 6,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 7,
+              "pdg": 6,
+              "coeff": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 9,
+              "pdg": 6,
+              "coeff": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "edge": 10,
+              "pdg": 6,
+              "coeff": [
+                0,
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "independent_grouped_one_flavour_geometry_check": {
+        "reference_families": 1913,
+        "common_fixed_label_families": 1160,
+        "reference_only": 753,
+        "reference_only_proven_scaleless": 34,
+        "native_only": 2,
+        "native_only_proven_scaleless": 1,
+        "native_only_families": [
+          {
+            "propagators": [
+              [
+                "zero",
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "top",
+                [
+                  1,
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "top",
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "graph_representatives": 10,
+            "with_external_insertions": 8,
+            "proven_scaleless": false,
+            "example": {
+              "name": "D1100",
+              "id": "02fa1e9019f881c3edea91f0c96cf260"
+            }
+          },
+          {
+            "propagators": [
+              [
+                "zero",
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "zero",
+                [
+                  1,
+                  -1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                "zero",
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "graph_representatives": 70,
+            "with_external_insertions": 56,
+            "proven_scaleless": true,
+            "example": {
+              "name": "D0158",
+              "id": "a400704a640f0fc1946bb36a51a18a46"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
