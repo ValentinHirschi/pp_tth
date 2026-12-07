@@ -1,0 +1,153 @@
+{
+  "schema": "pp-tth-D0409-T1-sector95-outer-v1",
+  "native_id": "03d24d5e579365973675dfdb14728450",
+  "parent_pinches": [
+    12,
+    10
+  ],
+  "paper_sector_mask": 95,
+  "native_inner_edges": [
+    9,
+    11
+  ],
+  "native_outer_slots": [
+    12,
+    5,
+    6,
+    7,
+    8
+  ],
+  "loop_definitions": [
+    "K=k+p1",
+    "A=l²",
+    "B=(l+K)²",
+    "X=K²"
+  ],
+  "central_integer_powers": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "central_basis": [
+    -1,
+    0
+  ],
+  "regulator_relation": "d=4−2ε",
+  "independent_labelled_momenta": "p1,p2,pt,ptbar",
+  "archive_examples": {
+    "archived": {
+      "artifact": "two-loop-d0409-paper95-archived-recurrence.json.gz",
+      "raw_bytes": 236119,
+      "compressed_bytes": 26945,
+      "raw_sha256": "f9be0366f6bc37a1e8389170b95d5e1148af95bbb71970d4073bde47bc117112",
+      "compressed_sha256": "2f893712afa62f4c5c69069370b0fde59d89c4d9d247f774f0ae86febb6a06a5",
+      "event": {
+        "chart": [
+          "h",
+          "s",
+          "t13",
+          "t14",
+          "t23",
+          "t24"
+        ],
+        "coordinates": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "id": "one-loop-probes-0"
+      },
+      "L": "4820710172303104499332062717900805928256515602727451099676488740418367115641/2299091605927195024623440265709310899912642567338720813219599617312946126848",
+      "M": "2111707809725376751037446401131605281458419683602772836049366/2042003549298239150842917646952399923698922072768909442092777",
+      "N": "5692195208654783863039962536658555877786818717085719330816/2042003549298239150842917646952399923698922072768909442092777",
+      "nonzero_terms_by_c": {
+        "-4": 66,
+        "-3": 50,
+        "-2": 34,
+        "-1": 1,
+        "0": 1,
+        "1": 34,
+        "2": 50
+      },
+      "exact_vs_ordinary_modular": {
+        "cells_including_basis_identities": 3192,
+        "samples": 4,
+        "target_rows": 7
+      }
+    },
+    "750": {
+      "artifact": "two-loop-d0409-paper95-750-recurrence.json.gz",
+      "raw_bytes": 242424,
+      "compressed_bytes": 29753,
+      "raw_sha256": "219fca1167e766b8e9bde1f29b0f0ca86565a8d92fc240febbb444efe1f58dc1",
+      "compressed_sha256": "357b1ab668bb0f0b31d1c7b51c880e53bd71d22eaf8c822f1375156b92a6e8ea",
+      "event": {
+        "chart": [
+          "h",
+          "s",
+          "t13",
+          "t14",
+          "t23",
+          "t24"
+        ],
+        "coordinates": [
+          "2343056035488559/4503599627370496",
+          "2635938039924629/140737488355328",
+          "-4041318281743353/1125899906842624",
+          "-4702471626796835/562949953421312",
+          "-7275557875642155/1125899906842624",
+          "-5400120030034339/2251799813685248"
+        ],
+        "id": "one-loop-probes-3"
+      },
+      "L": "134351257096838292547233960420299887586046706108200769603086847975483899335027/25616515859478901493904918205025310342753236667166681285181680921457952030720",
+      "M": "116048396765075369561860461017795332632256496940093920225265397/121344195062907552056235347043039071682117635320076380315781160",
+      "N": "1735913401477852287356558008260634834843959725378975555387392/35392056893348036016401976220886395907284310301688944258769505",
+      "nonzero_terms_by_c": {
+        "-4": 66,
+        "-3": 50,
+        "-2": 34,
+        "-1": 1,
+        "0": 1,
+        "1": 34,
+        "2": 50
+      },
+      "exact_vs_ordinary_modular": {
+        "cells_including_basis_identities": 3192,
+        "samples": 4,
+        "target_rows": 7
+      }
+    }
+  },
+  "native_finite_fields": {
+    "artifact": "two-loop-d0409-paper95-signed-ibp.json.gz",
+    "raw_bytes": 598877,
+    "compressed_bytes": 55192,
+    "raw_sha256": "a6b6457043a8160ecfb52d4b334f5ca88fc8bfe7a130a92ea3bb6033a82e8d33",
+    "compressed_sha256": "581e8bdfacb326f4f7d163e9d19f7b871d8e31c7119448904f9dcadfc74716ae",
+    "source": "I(name(embedded_nf),loops(q),externals(p1,p2,t,tb),parameters(d,h,s,t13,t14,t23,t24),dimension(d),prop(X,q^2,1),prop(T1,(q+p2-tb)^2-1,1),prop(T2,(q-p1+t)^2-1,1),prop(T3,(q+p2)^2,1),prop(T4,(q-p1)^2,1),gram(p1,p1,0),gram(p2,p2,0),gram(t,t,1),gram(tb,tb,1),gram(p1,p2,s/2),gram(p1,t,(1-t13)/2),gram(p1,tb,(1-t14)/2),gram(p2,t,(1-t23)/2),gram(p2,tb,(1-t24)/2),gram(t,tb,(h+2-s-t13-t14-t23-t24)/2))",
+    "target_count": 34,
+    "samples": 8,
+    "first_sample_counts": {
+      "columns": 152,
+      "nuisance_top_columns": 4,
+      "ordered_boundary_columns": 114,
+      "rank_on_top_unknowns": 35,
+      "rows": 35,
+      "terms": 385
+    },
+    "wall_seconds": 0.087882934,
+    "probe_times": {
+      "index_seconds": 0.0026494319999999997,
+      "laporta_seconds": 0.0033443839999999997,
+      "reverse_reselection_seconds": 0.002964032
+    }
+  }
+}

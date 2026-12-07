@@ -620,3 +620,7 @@ pub(super) fn tails(args: &[String]) -> Result<(), String> {
     );
     write(&args[2], &report)
 }
+
+#[path = "proper_lift.rs"]
+mod proper_lift;
+pub(super) use proper_lift::exact as exact_tails;

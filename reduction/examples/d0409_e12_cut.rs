@@ -359,6 +359,9 @@ fn main() -> Result<(), String> {
     if args.first().is_some_and(|s| s == "tails") {
         return fit215::tails(&args[1..]);
     }
+    if args.first().is_some_and(|s| s == "exact-tails") {
+        return fit215::exact_tails(&args[1..]);
+    }
     if !(7..=8).contains(&args.len()) {
         return Err("usage: d0409_e12_cut weighted.json max-dots max-isp-degree prime epsilon nnz-cap report.json [source-plan.json]".into());
     }

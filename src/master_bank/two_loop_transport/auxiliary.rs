@@ -305,6 +305,9 @@ pub(super) fn numerator_root(raw: &str, x: &Coordinates) -> Result<Rational> {
 
 fn rotation(x: &Coordinates, roots: &BTreeMap<String, String>, p: Precision) -> Result<Pair> {
     let [a, b, _, s, _, _, q] = x;
+    if q == &Rational::from(0) {
+        return Err(bad("singular auxiliary penta-box rotation at q²=0"));
+    }
     let n1 = roots
         .get("sqrtN1")
         .ok_or_else(|| bad("missing nested basis rotation"))?;
@@ -324,10 +327,18 @@ fn rotation(x: &Coordinates, roots: &BTreeMap<String, String>, p: Precision) -> 
     )?;
     let half = p.scale(&p.i(1), 1, 2);
     let root = |z: &ComplexFloat| p.pow(z, &half);
+    // N1² = real + q sqrt(R4). Test exact cancellation before rounding
+    // irrational pieces separately; N2 is defined by division by N1.
+    if r4 >= Rational::from(0) && &real * q <= Rational::from(0) && &real * &real == q * q * &r4 {
+        return Err(bad("singular auxiliary penta-box rotation at sqrtN1=0"));
+    }
     let n = root(&p.add(
         &p.rational(&real),
         &p.mul(&p.rational(q), &root(&p.rational(&r4))),
     ));
+    if p.norm(&n).is_zero() {
+        return Err(bad("singular auxiliary penta-box rotation at sqrtN1=0"));
+    }
     let c = root(&p.rational(&c1));
     let pq = p.rational(q);
     let h = p.rational(&(q.clone() * (a - b) * (q + q + a + b - s - s)));
@@ -478,6 +489,30 @@ impl Auxiliary {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn zero_nested_root_is_rejected_before_rotation_division() {
+        let mut x = [1, 2, 3, 10, 5, 1, 1].map(Rational::from);
+        let roots = BTreeMap::from([
+            ("sqrtN1".into(), "(-2+sqrtR4)".into()),
+            ("sqrtR4".into(), "4".into()),
+            ("sqrtC1".into(), "1".into()),
+        ]);
+        let p = Precision::decimal(50).unwrap();
+        assert!(
+            rotation(&x, &roots, p)
+                .unwrap_err()
+                .to_string()
+                .contains("sqrtN1=0")
+        );
+        x[6] = Rational::from(0);
+        assert!(
+            rotation(&x, &roots, p)
+                .unwrap_err()
+                .to_string()
+                .contains("q²=0")
+        );
+    }
 
     #[test]
     fn split_and_compressed_cayley_roots_agree_in_the_two_negative_chamber() {

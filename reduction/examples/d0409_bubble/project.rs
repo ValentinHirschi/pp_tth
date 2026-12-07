@@ -121,6 +121,10 @@ impl Projector {
                 let mut poly = match (a, b) {
                     (1, 1) => vec![c.clone()],
                     (2, 1) | (1, 2) => vec![c.clone() * 3, -c.clone()],
+                    (2, 2) => vec![c.clone() * 18, c.clone() * -9, c.clone()],
+                    (3, 1) | (1, 3) => {
+                        vec![c.clone() * 6, c.clone() * Q::from((-7, 2)), c.clone() / 2]
+                    }
                     _ => unreachable!(),
                 };
                 for j in m..max {
@@ -130,7 +134,7 @@ impl Projector {
                 outer[0] += a + b - 2;
                 let target = result
                     .entry(outer)
-                    .or_insert_with(|| vec![Q::new(); max + 2]);
+                    .or_insert_with(|| vec![Q::new(); max + 3]);
                 for (i, v) in poly.into_iter().enumerate() {
                     target[i] += v;
                 }

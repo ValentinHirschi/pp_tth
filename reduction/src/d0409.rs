@@ -1,4 +1,5 @@
 //! Fixed-prime, ordinary momentum-space IBP for the eight-line native gg graph D0409.
+pub mod e12;
 mod extension;
 mod reference;
 mod top_sector;

@@ -382,12 +382,13 @@ fn main() -> Result<(), String> {
         return Err("empty central power range".into());
     }
     if !(4..=5).contains(&a.len()) {
-        return Err("usage: two_loop_outer_exact input-manifest qqbar|qqbar-crossed|gg regulator output.json [native-fit.json] [--min-c N] [--max-c N] [--finite-ibp output.json]".into());
+        return Err("usage: two_loop_outer_exact input-manifest qqbar|qqbar-crossed|gg|d0409-95 regulator output.json [native-fit.json] [--min-c N] [--max-c N] [--finite-ibp output.json]".into());
     }
     let route = match a[1].as_str() {
         "qqbar" => PentagonRoute::Quark,
         "qqbar-crossed" => PentagonRoute::QuarkCrossed,
         "gg" => PentagonRoute::Gg,
+        "d0409-95" => PentagonRoute::D0409Paper95,
         _ => return Err("unknown outer channel".into()),
     };
     let doc: Value = serde_json::from_slice(&fs::read(&a[0]).map_err(|e| e.to_string())?)

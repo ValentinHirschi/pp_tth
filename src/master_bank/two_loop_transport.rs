@@ -92,6 +92,30 @@ fn bad(message: impl Into<String>) -> Error {
     Error::InvalidInput(message.into())
 }
 
+/// The prepared physical endpoint fixes the branch of every radical needed by
+/// the equations. Check the transported germ before using its boundary basis.
+fn require_endpoint_sheets(expected: &RootGerm, arrived: Option<&RootGerm>) -> Result<()> {
+    if expected.sheets.is_empty() && arrived.is_none_or(|g| g.sheets.is_empty()) {
+        return Ok(());
+    }
+    let arrived = arrived
+        .ok_or_else(|| bad("transport did not return the physical endpoint radical sheets"))?;
+    for (label, sheet) in &expected.sheets {
+        if arrived.sheets.get(label) != Some(sheet) {
+            return Err(bad(format!(
+                "physical endpoint radical {label} arrived on {:?}, expected {sheet:?}",
+                arrived.sheets.get(label)
+            )));
+        }
+    }
+    if arrived.sheets.len() != expected.sheets.len() {
+        return Err(bad(
+            "transport returned unknown physical endpoint radical sheets",
+        ));
+    }
+    Ok(())
+}
+
 /// Values are ordered by weight zero through four, then by published master.
 pub struct CanonicalValues {
     pub coefficients: Vec<Vec<ComplexFloat>>,
@@ -129,9 +153,10 @@ pub fn selection(name: &str) -> Result<(&'static str, usize, Vec<usize>)> {
         "ZT2" => Ok(("ZT2", 19, vec![18, 19])),
         "T1-251" => Ok(("T1", 111, (99..=101).collect())),
         "T1-253" => Ok(("T1", 111, (102..=104).collect())),
+        "T1-95-215" => Ok(("T1", 111, vec![78, 79, 85, 86])),
         "T1" | "T1-255" | "T1-aux" | "T1-255-canonical" => Ok(("T1", 111, (109..=111).collect())),
         _ => Err(bad(
-            "expected T0, T1, T2, ZT2, T1-251, T1-253, T1-255, T1-aux, or T1-255-canonical",
+            "expected T0, T1, T2, ZT2, T1-95-215, T1-251, T1-253, T1-255, T1-aux, or T1-255-canonical",
         )),
     }
 }
@@ -157,16 +182,38 @@ pub fn benchmark_points(directory: &Path) -> Result<Vec<Coordinates>> {
 /// Principal four-momentum Gram square root of the published five-point
 /// basis. At a real physical event its imaginary part is positive.
 pub fn pentagon_gram_root(directory: &Path, x: &Coordinates, p: Precision) -> Result<ComplexFloat> {
+    ordinary_root(directory, "sqrtD5", x, p)
+}
+
+/// Evaluate one published ordinary radical at a real endpoint. C2 carries
+/// the product of the principal roots of its two individual Cayley factors.
+pub fn ordinary_root(
+    directory: &Path,
+    name: &str,
+    x: &Coordinates,
+    p: Precision,
+) -> Result<ComplexFloat> {
+    let principal = |v: Rational| {
+        if v < Rational::from(0) {
+            ComplexFloat::new(p.real(0), p.rational(&(-v)).re.sqrt())
+        } else {
+            ComplexFloat::new(p.rational(&v).re.sqrt(), p.real(0))
+        }
+    };
+    if name == "sqrtC2" {
+        let (a, b) = cayley_factors(x);
+        return Ok(p.mul(&principal(a), &principal(b)));
+    }
     let definitions = input::roots(&std::fs::read_to_string(directory.join("roots.m"))?)?;
     let formula = definitions
-        .get("sqrtD5")
-        .ok_or_else(|| bad("missing five-point Gram discriminant"))?;
-    let v = auxiliary::numerator_root(formula, x)?;
-    if v < Rational::from(0) {
-        Ok(ComplexFloat::new(p.real(0), p.rational(&(-v)).re.sqrt()))
-    } else {
-        Ok(ComplexFloat::new(p.rational(&v).re.sqrt(), p.real(0)))
+        .get(name)
+        .ok_or_else(|| bad(format!("missing published ordinary radical {name}")))?;
+    if formula.contains("sqrt") {
+        return Err(bad(format!(
+            "nested radical {name} is not an ordinary square root"
+        )));
     }
+    Ok(principal(auxiliary::numerator_root(formula, x)?))
 }
 
 fn variable(name: &str) -> Result<Symbol> {
@@ -402,7 +449,8 @@ impl CanonicalMasterRay {
         context: &RunContext,
     ) -> Result<KernelSolution> {
         let start = BTreeMap::from([(self.parameter, Atom::zero())]);
-        if matches!(&self.kernel, RayKernel::Auxiliary(_)) && parameter != Rational::from(1) {
+        let at_endpoint = parameter == Rational::from(1);
+        if matches!(&self.kernel, RayKernel::Auxiliary(_)) && !at_endpoint {
             return Err(bad(
                 "the auxiliary change of basis is bound at the prepared endpoint t=1",
             ));
@@ -450,20 +498,101 @@ impl CanonicalMasterRay {
             source.verified_digits,
         );
         req.errors_are_complete = true;
-        match &self.kernel {
-            RayKernel::Dlog(k) => k.transport(&req, options, context),
+        let mut solution = match &self.kernel {
+            RayKernel::Dlog(k) => k.transport(&req, options, context)?,
             RayKernel::Auxiliary(aux) => {
-                let mut solution =
-                    aux.kernel
-                        .transport_path(&req, &aux.waypoints, options, context)?;
-                aux.canonical_end(&mut solution);
-                if solution.verified_digits < options.digits {
-                    return Err(Error::Numerical(
-                        "canonical penta-box endpoint rotation lost the requested precision".into(),
-                    ));
-                }
-                Ok(solution)
+                aux.kernel
+                    .transport_path(&req, &aux.waypoints, options, context)?
             }
+        };
+        if at_endpoint {
+            require_endpoint_sheets(&self.physical_destination_germ, solution.germ.as_ref())?;
+        }
+        if let RayKernel::Auxiliary(aux) = &self.kernel {
+            aux.canonical_end(&mut solution);
+            if solution.verified_digits < options.digits {
+                return Err(Error::Numerical(
+                    "canonical penta-box endpoint rotation lost the requested precision".into(),
+                ));
+            }
+        }
+        Ok(solution)
+    }
+}
+
+#[cfg(test)]
+mod endpoint_tests {
+    use super::*;
+
+    #[test]
+    fn physical_solver_rejects_a_contour_arriving_below_the_square_root_cut() {
+        let t = variable("test_wrong_endpoint_parameter").unwrap();
+        let root = variable("test_wrong_endpoint_root").unwrap();
+        let z = Atom::var(t);
+        let below = Atom::one() - &z * 2 - Atom::i() * &z * (Atom::one() - &z);
+        let eps = variable("test_wrong_endpoint_epsilon").unwrap();
+        let system = CanonicalAlgebraicSystem::new(
+            eps,
+            &[t],
+            &[Atom::var(root) + 3],
+            &[vec![vec![Atom::one()]]],
+            vec![SquareRoot {
+                symbol: root,
+                radicand: below,
+            }],
+        )
+        .unwrap();
+        let physical = RootGerm {
+            sheets: BTreeMap::from([(root, RootSheet::Principal)]),
+        };
+        let ray = CanonicalMasterRay {
+            kernel: RayKernel::Dlog(system.kernel().unwrap()),
+            parameter: t,
+            germ: physical.clone(),
+            physical_destination_germ: physical,
+            nonzero_letters: 1,
+            square_roots: vec!["test_wrong_endpoint_root".into()],
+            preparation: Duration::ZERO,
+            master_rows: vec![1],
+            highest_sector_rows: vec![1],
+            family: "toy_square_root",
+        };
+        let p = Precision::decimal(50).unwrap();
+        let source = CanonicalValues {
+            coefficients: (0..5).map(|w| vec![p.i(i64::from(w == 0))]).collect(),
+            errors: vec![vec![p.real(0)]; 5],
+            verified_digits: 40,
+        };
+        let options = FlowOptions {
+            digits: 7,
+            guard_digits: 10,
+            workers: 1,
+            ..Default::default()
+        };
+        let err = ray
+            .evaluate(1.into(), &source, &options, &RunContext::default())
+            .err()
+            .expect("path arriving on the opposite physical sheet must fail");
+        assert!(
+            err.to_string().contains("physical endpoint radical"),
+            "{err}"
+        );
+    }
+    #[test]
+    fn endpoint_rejects_an_opposite_omitted_or_extra_physical_radical() {
+        let s = variable("test_endpoint_sheet").unwrap();
+        let extra = variable("test_endpoint_extra").unwrap();
+        let expected = RootGerm {
+            sheets: BTreeMap::from([(s, RootSheet::Opposite)]),
+        };
+        assert!(require_endpoint_sheets(&expected, Some(&expected)).is_ok());
+        assert!(require_endpoint_sheets(&expected, None).is_err());
+        for sheets in [
+            BTreeMap::new(),
+            BTreeMap::from([(s, RootSheet::Principal)]),
+            BTreeMap::from([(s, RootSheet::Opposite), (extra, RootSheet::Principal)]),
+        ] {
+            assert!(require_endpoint_sheets(&expected, Some(&RootGerm { sheets })).is_err());
         }
     }
 }

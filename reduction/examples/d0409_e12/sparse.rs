@@ -110,9 +110,6 @@ impl Echelon {
             self.order.push(j);
         }
     }
-    pub fn normal(&mut self, input: &Row) -> Row {
-        self.run(input, false, &mut vec![])
-    }
     pub fn normal_trace(&mut self, input: &Row) -> (Row, Row) {
         let mut trace = vec![];
         let out = self.run(input, false, &mut trace);

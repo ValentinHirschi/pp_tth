@@ -14,8 +14,17 @@ pub enum PentagonRoute {
     Gg,
     Quark,
     QuarkCrossed,
+    /// After pinching D0409 edges 12 and 10, the remaining inner bubble carries K=k+p1.
+    D0409Paper95,
 }
 impl PentagonRoute {
+    fn physical_corner(self) -> [i16; 11] {
+        let central = match self {
+            Self::D0409Paper95 => 0,
+            Self::Gg | Self::Quark | Self::QuarkCrossed => 2,
+        };
+        [1, 1, central, 1, 1, 1, 1, 0, 0, 0, 0]
+    }
     pub fn lines(self) -> [([i16; 4], i64); 4] {
         match self {
             Self::Gg => [
@@ -33,6 +42,12 @@ impl PentagonRoute {
                 ([1, 1, 0, 0], 21),
                 ([1, 0, 0, 0], 1),
             ],
+            Self::D0409Paper95 => [
+                ([0, 1, 0, -1], 6),
+                ([-1, 0, 1, 0], 6),
+                ([0, 1, 0, 0], 21),
+                ([-1, 0, 0, 0], 21),
+            ],
         }
     }
     pub(super) fn name(self) -> &'static str {
@@ -40,6 +55,7 @@ impl PentagonRoute {
             Self::Gg => "gg-five-point-pentagon-bubble",
             Self::Quark => "qqbar-five-point-pentagon-bubble",
             Self::QuarkCrossed => "qqbar-crossed-five-point-pentagon-bubble",
+            Self::D0409Paper95 => "gg-D0409-e12-e10-T1-mask95-bubble",
         }
     }
     pub(super) fn source(self) -> String {
@@ -52,6 +68,9 @@ impl PentagonRoute {
             }
             Self::Quark => {
                 "prop(T1,(q+p1+p2-t)^2-1,1),prop(T2,(q+tb)^2-1,1),prop(T3,(q+p1+p2)^2,1),prop(T4,(q+p1)^2,1),"
+            }
+            Self::D0409Paper95 => {
+                "prop(T1,(q+p2-tb)^2-1,1),prop(T2,(q-p1+t)^2-1,1),prop(T3,(q+p2)^2,1),prop(T4,(q-p1)^2,1),"
             }
         };
         format!(
@@ -78,7 +97,6 @@ const FIBRE_TARGETS: [[i16; 3]; 8] = [
     [2, 1, -1],
     [1, 2, -2],
 ];
-const CORNER: [i16; 11] = [1, 1, 2, 1, 1, 1, 1, 0, 0, 0, 0];
 
 fn fibre_source(fixed: Option<[u64; 4]>) -> String {
     let (decl, vals) = if let Some(v) = fixed {
@@ -242,7 +260,7 @@ impl<'a> Fibre<'a> {
         );
         Ok(f.add(&parallel, &perp))
     }
-    fn integral(&self, n: [i16; 11]) -> Result<Zp, String> {
+    fn integral(&self, n: [i16; 11], corner: &[i16; 11]) -> Result<Zp, String> {
         if n[7..].iter().any(|i| *i > 0) {
             return Err("unexpected positive ISP power".into());
         }
@@ -261,7 +279,7 @@ impl<'a> Fibre<'a> {
         for j in 0..5 {
             m = self
                 .f
-                .mul(&m, &power(self.f, self.outer[j], CORNER[j + 2] - n[j + 2])?);
+                .mul(&m, &power(self.f, self.outer[j], corner[j + 2] - n[j + 2])?);
         }
         Ok(m)
     }
@@ -272,6 +290,7 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
         return Err("two real external charts required".into());
     }
     let start = Instant::now();
+    let corner = route.physical_corner();
     let source = route.source();
     let full = GeneratedRows::<11>::compile(&source, &ROUTED_VARS, 12)?;
     let native = Laporta::new(&fibre_source(None), &FIBRE_VARS, &FIBRE_TARGETS)?;
@@ -295,7 +314,7 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
                     let mut nonempty = 0;
                     for (a, b) in [(1, 1), (2, 1), (1, 2)] {
                         for axis in [None, Some(0), Some(1), Some(2), Some(3)] {
-                            let mut seed = CORNER;
+                            let mut seed = corner;
                             seed[0] = a;
                             seed[1] = b;
                             if let Some(i) = axis {
@@ -306,7 +325,7 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
                                 let mut sum = f.zero();
                                 let mut live = 0;
                                 for (&n, c) in &row {
-                                    let value = fibre.integral(n)?;
+                                    let value = fibre.integral(n, &corner)?;
                                     f.add_mul_assign(&mut sum, c, &value);
                                     live += usize::from(!f.is_zero(&value));
                                 }
@@ -383,7 +402,49 @@ pub fn measure(route: PentagonRoute, events: &[(String, [Rational; 6])]) -> Resu
         }
     }
     Ok(
-        json!({"schema":"pp-tth-two-loop-five-point-inner-ibp-v1","sector":route.name(),"source":source,"conditional_master":"I_inner(1,1,0)","conditional_targets":FIBRE_TARGETS,"full_corner":CORNER,
+        json!({"schema":"pp-tth-two-loop-five-point-inner-ibp-v1","sector":route.name(),"source":source,"conditional_master":"I_inner(1,1,0)","conditional_targets":FIBRE_TARGETS,"full_corner":corner,
         "full_ordinary_templates":12,"tested_inner_differentiation_ordinals":[0,2,4,6,8,10],"conditional_selection":native.stats,"scope":"Full embedded inner IBPs at sampled outer momentum; the q integral and its outer master reduction are unevaluated.","setup_seconds":setup_seconds,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn d0409_paper95_matches_native_shifted_outer_and_remaining_bubble_edges() {
+        let source: Value =
+            serde_json::from_str(include_str!("../../fixtures/two-loop-gg-d0409-source.json"))
+                .unwrap();
+        let graph = &source["native_graph"];
+        assert_eq!(graph["id"], "03d24d5e579365973675dfdb14728450");
+        assert_eq!(graph["closed_quark_edges"], json!([[9, 10, 11]]));
+        let check = |id: usize, species: i64, loops: [i16; 2], shift: [i16; 4]| {
+            let edge = graph["edges"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|v| v["edge"].as_u64() == Some(id as u64))
+                .unwrap();
+            assert_eq!(edge["pdg"].as_i64().unwrap().abs(), species);
+            let native_loops: [i16; 2] = serde_json::from_value(edge["loops"].clone()).unwrap();
+            let native_shift: [i16; 4] = serde_json::from_value(edge["shift"].clone()).unwrap();
+            assert!(
+                (native_loops == loops && native_shift == shift)
+                    || (native_loops == loops.map(|v| -v) && native_shift == shift.map(|v| -v)),
+                "wrong native momentum on edge {id}"
+            );
+        };
+        // K=k+p1. The trace is pinched on edge 10, leaving l² and (l+K)².
+        check(9, 1, [0, 1], [0; 4]);
+        check(10, 1, [0, 1], [1, 0, 0, 0]);
+        check(11, 1, [1, 1], [1, 0, 0, 0]);
+        check(12, 21, [1, 0], [1, 0, 0, 0]);
+        let route = PentagonRoute::D0409Paper95;
+        for (id, (mut shift, pdg)) in [5, 6, 7, 8].into_iter().zip(route.lines()) {
+            shift[0] += 1;
+            check(id, pdg, [1, 0], shift);
+        }
+        assert_eq!(route.physical_corner()[2], 0);
+    }
 }

@@ -107,11 +107,21 @@ impl Test {
                 result += c.clone() * &gaussian * beta_integral;
             }
         }
-        match indices {
-            [1, 1] => result,
-            [2, 1] | [1, 2] => result * (Q::from(3) - &self.d) / &self.outer[0],
-            _ => unreachable!(),
+        // Raise the scalar bubble powers through Gamma(z+1)=z Gamma(z), independent of the
+        // explicit integer polynomials in the transverse-projection implementation.
+        let mut actual = [1i8, 1i8];
+        for side in 0..2 {
+            while actual[side] < indices[side] {
+                let n = Q::from(actual[0] + actual[1]);
+                let a = Q::from(actual[side]);
+                result *= n.clone() - &half;
+                result *= self.d.clone() - &n - 1;
+                result /= a.clone() * (half.clone() - a - 1);
+                result /= &self.outer[0];
+                actual[side] += 1;
+            }
         }
+        result
     }
     pub fn actual(&mut self, row: &Expansion, rank: usize) -> Q {
         let mut weight = Q::new();
