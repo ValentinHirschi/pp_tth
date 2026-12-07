@@ -136,7 +136,7 @@ fn scalar_parameter_integral(
                 k += 1;
             }
         }
-        assert!(f > 0., "sample left the Euclidean parameter region");
+        assert!(f > 0., "nonpositive F={f} for {key:?} at {v:?}");
         f.powf(dimension / 2. - n as f64)
     };
     for &(z, wz) in nodes {
@@ -164,13 +164,17 @@ fn scalar_parameter_integral(
 #[test]
 fn five_cross_family_integration_constants_vanish_in_a_common_euclidean_region() {
     // Common Γ(n-D/2)(−1)^n cancels within each equal-rank relation.
-    let nodes = gauss_legendre(36);
-    let x = [1., 12. / 23., -7.2, -2.9, -5.1, -3.7, -2.6];
+    // D=7 is away from the gamma poles and its parameter integrands are
+    // integrable even at the lightlike corners of the boxes.
+    let nodes = gauss_legendre(64);
+    // Keeping the timelike top-pair recoil below 4 also places the all-heavy
+    // triangles of the fifth relation on the real, subthreshold branch.
+    let x = [1., 12. / 23., -0.07, 0.75, 0.81, 0.73, 0.78];
     for (i, relation) in super::symmetries::relations().into_iter().enumerate() {
         let mut sum = 0.;
         let mut scale = 0.;
         for (sector, coefficient) in relation {
-            let value = scalar_parameter_integral(&sector, &x, 5., &nodes);
+            let value = scalar_parameter_integral(&sector, &x, 7., &nodes);
             let c: f64 = coefficient
                 .iter()
                 .zip(&x)

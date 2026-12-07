@@ -125,9 +125,37 @@ fn sparse_geometric_support_keeps_only_the_three_nonzero_terms() {
         &[Factor::new("y", [(1, vec![0, 1])])],
         &[vec![6, 3]],
         &primes,
+        10_000,
+        100,
     )
     .unwrap();
     assert_eq!(supports[0], vec![vec![0, 0], vec![0, 3], vec![6, 0]]);
     assert_eq!(runs.len(), 2);
     assert_eq!(runs[0]["max_recurrence_order"], 3);
+}
+
+#[test]
+fn independently_recovers_two_outputs_with_crossed_unlucky_denominator_pivots() {
+    let listed = reconstruction_primes(6);
+    let primes = [listed[4], listed[5]];
+    let (map, report) = compare(&["x"], &["f", "g"], &[], |p, x| {
+        let f = Zp64::new(p);
+        primes
+            .iter()
+            .map(|k| {
+                let den = f.add(&f.to_element(k % p), &f.to_element(x[0]));
+                Ok(f.from_element(&f.try_inv(&den).ok_or("test pole")?))
+            })
+            .collect()
+    })
+    .unwrap();
+    let run = &report["dense_total_degree"]["prime_runs"][1];
+    assert_eq!(run["outputs_restarted_for_earlier_pivot"], json!(["f"]));
+    assert_eq!(run["outputs_skipped_for_later_pivot"], json!(["g"]));
+    for (i, p) in primes.iter().enumerate() {
+        assert_eq!(
+            map["coefficients"][i]["numerator"][0]["coefficient"],
+            format!("1/{p}")
+        );
+    }
 }

@@ -187,7 +187,7 @@ impl ClosedTopPoint {
         {
             let cc = &gap * &gap - h * &self.u * Rational::from(4);
             if aa * cc * Rational::from(4) <= &bb * &bb {
-                return Err(Error::InvalidInput("the real closed-top path meets a Gram threshold; use the upper-half-plane route".into()));
+                return Err(Error::InvalidInput("the real closed-top path meets a Gram threshold. Use the upper-half-plane route".into()));
             }
         }
         Ok(())
@@ -230,18 +230,26 @@ impl ClosedTopFlow {
         context: &RunContext,
     ) -> Result<(Self, bool)> {
         anchor.bulk()?;
-        if anchor.h != Rational::from((1_562_500, 3_003_289)) {
-            return Err(Error::InvalidInput(
-                "the reconstructed closed-top triangle requires mH/mt=1250/1733".into(),
-            ));
-        }
+        let (map, domain) = if anchor.h == Rational::from((1_562_500, 3_003_289)) {
+            (
+                include_str!("../../data/reductions/closed-top-triangle-de-reconstruction.json"),
+                "closed-top triangle, u>4, sqrt(s)>sqrt(u)+sqrt(h), mH/mt=1250/1733",
+            )
+        } else if anchor.h == Rational::from((12, 23)) {
+            (
+                include_str!(
+                    "../../data/reductions/closed-top-paper-triangle-de-reconstruction.json"
+                ),
+                "closed-top triangle, u>4, sqrt(s)>sqrt(u)+sqrt(h), h=12/23",
+            )
+        } else {
+            return Err(Error::Unsupported(format!(
+                "no closed-top physical DE at h={}. Direct AMF supports this mass ratio.",
+                anchor.h
+            )));
+        };
         let (s, u, family) = family(&anchor.h)?;
-        let (basis, system) = five_master_system(
-            include_str!("../../reduction/fixtures/closed-top-triangle-de-reconstruction.json"),
-            family.epsilon,
-            s,
-            u,
-        )?;
+        let (basis, system) = five_master_system(map, family.epsilon, s, u)?;
         let source = anchor.coordinates(s, u);
         let solve = || {
             SharedMasters::prepare(
@@ -268,7 +276,7 @@ impl ClosedTopFlow {
                 &basis_labels,
                 &Atom::var(symbol!("pp_tth::dDk_over_i_pi_D_over_2")),
                 Prescription::PlusI0,
-                "closed-top triangle, u>4, sqrt(s)>sqrt(u)+sqrt(h), mH/mt=1250/1733",
+                domain,
                 &[sv - 4, uv - 4, kallen],
             )?;
             SharedMasters::cached_or_prepare(

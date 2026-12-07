@@ -109,7 +109,7 @@ fn check_point(map: &Map, a: f64, b: f64, eps: f64) {
 #[test]
 fn fitted_triangle_matrices_obey_parameter_derivatives() {
     let map: Map = serde_json::from_str(include_str!(
-        "../reduction/fixtures/triangle-de-reconstruction.json"
+        "../data/reductions/triangle-de-reconstruction.json"
     ))
     .unwrap();
     for (a, b, eps) in [

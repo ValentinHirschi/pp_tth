@@ -14,7 +14,7 @@ use symbolica::prelude::*;
 use symbolica_amflow::Prescription;
 use symbolica_amflow::algebraic::{AlgebraicKinematicSystem, KernelSolution};
 use symbolica_amflow::transport_cache::BoundaryIdentity;
-use symbolica_amflow::{Error, FlowOptions, Precision, Result, RunContext};
+use symbolica_amflow::{Error, FlowOptions, LaurentExpansion, Precision, Result, RunContext};
 
 type Poly = RationalPolynomial<IntegerRing, u16>;
 type RatField = RationalPolynomialField<IntegerRing, u16>;
@@ -53,7 +53,7 @@ impl<'a> CommonBank<'a, RationalPolynomialField<IntegerRing, u16>> {
 }
 
 /// Exact physical data in units of mt², including the specified mass ratio.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BankPoint {
     pub higgs_mass_squared: Rational,
     pub coordinates: [Rational; 5],
@@ -329,6 +329,115 @@ impl PhysicalConnection {
         self.prepare_inner(Some(directory), last, options, ctx)
     }
 
+    fn padded(&self, last: i32) -> Result<i32> {
+        if last < -2 {
+            return Err(Error::InvalidInput(
+                "one-loop window ends below ε^-2".into(),
+            ));
+        }
+        let shear_max = self.epsilon_shear.iter().copied().max().unwrap_or(0);
+        last.checked_add(shear_max)
+            .ok_or_else(|| Error::Limit("Laurent depth overflow".into()))
+    }
+
+    fn source(&self) -> BTreeMap<Symbol, Atom> {
+        self.parameters
+            .iter()
+            .zip(&self.parameter_origins)
+            .map(|(&z, z0)| (z, Atom::num(z0.clone())))
+            .collect()
+    }
+
+    fn bind_series(
+        &self,
+        mut series: Vec<LaurentExpansion>,
+        padded: i32,
+        source_seconds: Duration,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<SharedMasters> {
+        let source = self.source();
+        for (src, &power) in series.iter_mut().zip(&self.epsilon_shear) {
+            if power == 0 {
+                continue;
+            }
+            let precision = Precision {
+                bits: src.working_bits,
+            };
+            let mut coeffs = BTreeMap::new();
+            let mut errors = BTreeMap::new();
+            for k in -2..=padded {
+                let base = k - power;
+                if base < -2 {
+                    coeffs.insert(k, precision.zero());
+                    errors.insert(k, precision.real(0));
+                } else {
+                    coeffs.insert(
+                        k,
+                        src.coefficients
+                            .get(&base)
+                            .ok_or_else(|| {
+                                Error::IncompleteReduction(format!(
+                                    "missing AMF coefficient ε^{base}"
+                                ))
+                            })?
+                            .clone(),
+                    );
+                    errors.insert(
+                        k,
+                        src.comparison_errors
+                            .get(&base)
+                            .ok_or_else(|| {
+                                Error::IncompleteReduction(format!(
+                                    "missing AMF uncertainty ε^{base}"
+                                ))
+                            })?
+                            .clone(),
+                    );
+                }
+            }
+            src.coefficients = coeffs;
+            src.comparison_errors = errors;
+        }
+        SharedMasters::from_boundary_window(
+            source.clone(),
+            &self.system,
+            &series,
+            source_seconds,
+            options,
+            ctx,
+            -2,
+            padded,
+        )
+    }
+
+    /// Bind an explicitly supplied physical source in this exact order and
+    /// chart, preserving its fitted errors. It does not enter the native AMF cache.
+    pub fn prepare_supplied(
+        self,
+        point: &BankPoint,
+        order: &[ScalarSector],
+        series: Vec<LaurentExpansion>,
+        last: i32,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<PreparedBank> {
+        if point != &self.anchor || order != self.masters.as_slice() || series.len() != order.len()
+        {
+            return Err(Error::InvalidInput(
+                "supplied scalar source does not match this physical point or ordered basis".into(),
+            ));
+        }
+        let padded = self.padded(last)?;
+        let runtime = self.bind_series(series, padded, Duration::ZERO, options, ctx)?;
+        Ok(PreparedBank {
+            connection: self,
+            runtime,
+            groups: vec![],
+            last,
+        })
+    }
+
     fn prepare_inner(
         self,
         directory: Option<&Path>,
@@ -336,21 +445,8 @@ impl PhysicalConnection {
         options: &FlowOptions,
         ctx: &RunContext,
     ) -> Result<(PreparedBank, bool)> {
-        if last < -2 {
-            return Err(Error::InvalidInput(
-                "one-loop window ends below ε^-2".into(),
-            ));
-        }
-        let shear_max = self.epsilon_shear.iter().copied().max().unwrap_or(0);
-        let padded = last
-            .checked_add(shear_max)
-            .ok_or_else(|| Error::Limit("Laurent depth overflow".into()))?;
-        let source = self
-            .parameters
-            .iter()
-            .zip(&self.parameter_origins)
-            .map(|(&z, z0)| (z, Atom::num(z0.clone())))
-            .collect::<BTreeMap<_, _>>();
+        let padded = self.padded(last)?;
+        let source = self.source();
         let mut groups = Vec::new();
         let mut solve = || {
             let mut opts = options.clone();
@@ -368,59 +464,7 @@ impl PhysicalConnection {
                 ctx,
             )?;
             groups = boundary.groups;
-            let mut series = boundary.ordered;
-            for (src, &power) in series.iter_mut().zip(&self.epsilon_shear) {
-                if power == 0 {
-                    continue;
-                }
-                let precision = Precision {
-                    bits: src.working_bits,
-                };
-                let mut coeffs = BTreeMap::new();
-                let mut errors = BTreeMap::new();
-                for k in -2..=padded {
-                    let base = k - power;
-                    if base < -2 {
-                        coeffs.insert(k, precision.zero());
-                        errors.insert(k, precision.real(0));
-                    } else {
-                        coeffs.insert(
-                            k,
-                            src.coefficients
-                                .get(&base)
-                                .ok_or_else(|| {
-                                    Error::IncompleteReduction(format!(
-                                        "missing AMF coefficient ε^{base}"
-                                    ))
-                                })?
-                                .clone(),
-                        );
-                        errors.insert(
-                            k,
-                            src.comparison_errors
-                                .get(&base)
-                                .ok_or_else(|| {
-                                    Error::IncompleteReduction(format!(
-                                        "missing AMF uncertainty ε^{base}"
-                                    ))
-                                })?
-                                .clone(),
-                        );
-                    }
-                }
-                src.coefficients = coeffs;
-                src.comparison_errors = errors;
-            }
-            SharedMasters::from_boundary_window(
-                source.clone(),
-                &self.system,
-                &series,
-                boundary.wall,
-                options,
-                ctx,
-                -2,
-                padded,
-            )
+            self.bind_series(boundary.ordered, padded, boundary.wall, options, ctx)
         };
         let (runtime, hit) = if let Some(dir) = directory {
             let labels: Vec<_> = self

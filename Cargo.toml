@@ -26,6 +26,9 @@ rug = { version = "1.28", default-features = false, features = ["float", "intege
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
+[dev-dependencies]
+sha2 = "0.10.9"
+
 [patch.crates-io]
 symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
 numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }

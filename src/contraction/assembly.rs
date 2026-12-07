@@ -1,6 +1,8 @@
 //! Exact univariate-in-ε scalar reductions and numerical helicity assembly.
 
-use super::{ColourHelicities, HelicityTargets};
+use super::{
+    ColourHelicities, HelicityTargets, MissingTableRows, PointReductionTable, table::coordinate_key,
+};
 use crate::{
     amplitude::C64,
     families::{Family, ScalarSector},
@@ -12,8 +14,9 @@ use std::collections::BTreeMap;
 use symbolica::{domains::integer::IntegerRing, prelude::*};
 use symbolica_amflow::algebraic::KernelSolution;
 
-type Field = RationalPolynomialField<IntegerRing, u16>;
-type Function = RationalPolynomial<IntegerRing, u16>;
+pub(super) type TargetKey = (Family, [isize; 5], Vec<i16>);
+pub(super) type Field = RationalPolynomialField<IntegerRing, u16>;
+pub(super) type Function = RationalPolynomial<IntegerRing, u16>;
 type Row = BTreeMap<usize, Vec<(i32, f64)>>;
 const ZERO: ColourHelicities = [[C64 { re: 0., im: 0. }; 3]; 16];
 
@@ -79,11 +82,14 @@ mod tests {
     use super::*;
     #[test]
     fn rational_ibp_weights_keep_poles_and_empty_laurent_orders() {
-        let e=Atom::var(symbol!("pp_tth::test_contraction_epsilon"));
-        let f=(Atom::num(1)+&e*2)/(&e*(Atom::num(1)-&e*3));
-        assert_eq!(laurent(&f.to_rational_polynomial(&Q,&Z,None),2).unwrap(),vec![(-1,1.),(0,5.),(1,15.),(2,45.)]);
-        let g=(&e*&e+1).to_rational_polynomial(&Q,&Z,None);
-        assert_eq!(laurent(&g,4).unwrap(),vec![(0,1.),(2,1.)]);
+        let e = Atom::var(symbol!("pp_tth::test_contraction_epsilon"));
+        let f = (Atom::num(1) + &e * 2) / (&e * (Atom::num(1) - &e * 3));
+        assert_eq!(
+            laurent(&f.to_rational_polynomial(&Q, &Z, None), 2).unwrap(),
+            vec![(-1, 1.), (0, 5.), (1, 15.), (2, 45.)]
+        );
+        let g = (&e * &e + 1).to_rational_polynomial(&Q, &Z, None);
+        assert_eq!(laurent(&g, 4).unwrap(), vec![(0, 1.), (2, 1.)]);
     }
 }
 
@@ -91,25 +97,25 @@ mod tests {
 struct Sum {
     value: ColourHelicities,
     residual: ColourHelicities,
+    absolute_terms: [[f64; 3]; 16],
 }
 impl Default for Sum {
     fn default() -> Self {
         Self {
             value: ZERO,
             residual: ZERO,
+            absolute_terms: [[0.; 3]; 16],
         }
     }
 }
 impl Sum {
     fn add(&mut self, x: &ColourHelicities, w: f64) {
-        for ((v, r), z) in self
-            .value
-            .iter_mut()
-            .flatten()
-            .zip(self.residual.iter_mut().flatten())
-            .zip(x.iter().flatten())
-        {
-            compensated_add(v, r, *z * w);
+        for h in 0..16 {
+            for c in 0..3 {
+                let term = x[h][c] * w;
+                compensated_add(&mut self.value[h][c], &mut self.residual[h][c], term);
+                self.absolute_terms[h][c] += term.re.hypot(term.im);
+            }
         }
     }
 }
@@ -121,6 +127,22 @@ fn compensated_add(value: &mut C64, residual: &mut C64, term: C64) {
     *value = next;
 }
 
+/// Ordered Laurent coefficients and absolute uncertainties supplied by a
+/// scalar solver. Both arrays are indexed by epsilon power and master column.
+pub trait MasterValues {
+    fn coefficients(&self) -> &[Vec<symbolica_amflow::ComplexFloat>];
+    fn errors(&self) -> &[Vec<Float>];
+}
+
+impl MasterValues for KernelSolution {
+    fn coefficients(&self) -> &[Vec<symbolica_amflow::ComplexFloat>] {
+        &self.coefficients
+    }
+    fn errors(&self) -> &[Vec<Float>] {
+        &self.errors
+    }
+}
+
 /// Coefficient matrix for an ordered shared vector of scalar masters.
 /// Values include the native graph and tree-propagator factors. The common
 /// overall one-loop normalization is applied when converting the raw result
@@ -129,8 +151,12 @@ pub struct MasterProjection<'a> {
     bank: CommonBank<'a, Field>,
     momenta_top_units: [[f64; 4]; 5],
     pub masters: Vec<ScalarSector>,
+    point: BankPoint,
+    table: Option<(PointReductionTable, MissingTableRows)>,
+    table_master_maps: BTreeMap<TargetKey, BTreeMap<usize, Function>>,
+    table_matches: usize,
     last: i32,
-    rows: BTreeMap<(Family, [isize; 5], Vec<i16>), Row>,
+    rows: BTreeMap<TargetKey, Row>,
     coefficients: BTreeMap<(i32, usize), Sum>,
     pub graphs: usize,
     pub largest_numerator_check: f64,
@@ -161,10 +187,10 @@ impl<'a> MasterProjection<'a> {
         last_weight_power: i32,
     ) -> Result<Self, String> {
         let point = BankPoint::from_point(p).map_err(|e| e.to_string())?;
-        let [s, t13, t14, t23, t24] = point.coordinates;
+        let [s, t13, t14, t23, t24] = point.coordinates.clone();
         let x = [
             Rational::from(1),
-            point.higgs_mass_squared,
+            point.higgs_mass_squared.clone(),
             s,
             t13,
             t14,
@@ -175,7 +201,7 @@ impl<'a> MasterProjection<'a> {
         let eps = DimensionalBank::epsilon();
         let dimension = (Atom::num(4) - Atom::var(eps) * 2).to_rational_polynomial(&Q, &Z, None);
         let bank = CommonBank::new(catalog, Field::new(Z), x, dimension)?;
-        Ok(Self::from_bank(bank, p, last_weight_power))
+        Ok(Self::from_bank(bank, point, p, last_weight_power))
     }
 
     /// Prepare against a known physical transport basis at the same point.
@@ -188,13 +214,22 @@ impl<'a> MasterProjection<'a> {
         let point = BankPoint::from_point(p).map_err(|e| e.to_string())?;
         let bank =
             DimensionalBank::at_point(catalog, &point, expected).map_err(|e| e.to_string())?;
-        Ok(Self::from_bank(bank, p, last_weight_power))
+        Ok(Self::from_bank(bank, point, p, last_weight_power))
     }
 
-    fn from_bank(bank: DimensionalBank<'a>, p: &PhaseSpacePoint, last_weight_power: i32) -> Self {
+    fn from_bank(
+        bank: DimensionalBank<'a>,
+        point: BankPoint,
+        p: &PhaseSpacePoint,
+        last_weight_power: i32,
+    ) -> Self {
         let masters = bank.masters().cloned().collect();
         Self {
             bank,
+            point,
+            table: None,
+            table_master_maps: BTreeMap::new(),
+            table_matches: 0,
             momenta_top_units: p.momenta().map(|v| v.map(|c| c / p.top_mass())),
             masters,
             last: last_weight_power,
@@ -205,25 +240,128 @@ impl<'a> MasterProjection<'a> {
         }
     }
 
+    /// Use reconstructed target rows at this exact event. The normal ordered
+    /// basis maps each local RustRed master to the shared transport columns
+    /// once. MissingTableRows specifies how to treat incomplete exports.
+    pub fn with_table(
+        mut self,
+        table: &PointReductionTable,
+        missing: MissingTableRows,
+    ) -> Result<Self, String> {
+        if self.point != table.point {
+            return Err(
+                "point reduction table belongs to different exact event coordinates".into(),
+            );
+        }
+        if !self.rows.is_empty() || self.graphs != 0 || self.table.is_some() {
+            return Err("attach a point reduction table before adding graph weights".into());
+        }
+        self.table = Some((table.clone(), missing));
+        Ok(self)
+    }
+
+    pub fn table_target_count(&self) -> usize {
+        self.table_matches
+    }
+    pub fn exact_target_count(&self) -> usize {
+        self.rows.len() - self.table_matches
+    }
+    pub fn table_local_master_count(&self) -> usize {
+        self.table_master_maps.len()
+    }
+
+    fn reduce_row(
+        &mut self,
+        key: &TargetKey,
+        coordinates: &[Coordinate; 5],
+    ) -> Result<(BTreeMap<usize, Function>, bool), String> {
+        if let Some((table, missing)) = &self.table {
+            if let Some(terms) = table.rows.get(key) {
+                let f = Field::new(Z);
+                let mut row = BTreeMap::new();
+                for (powers, multiplier) in terms {
+                    let master = (key.0.clone(), key.1, powers.clone());
+                    if !self.table_master_maps.contains_key(&master) {
+                        let columns = self.bank.reduce_target(&key.0, coordinates, powers)?;
+                        self.table_master_maps.insert(master.clone(), columns);
+                    }
+                    for (&column, v) in &self.table_master_maps[&master] {
+                        f.add_mul_assign(
+                            row.entry(column).or_insert_with(|| f.zero()),
+                            multiplier,
+                            v,
+                        );
+                    }
+                }
+                row.retain(|_, v| !f.is_zero(v));
+                return Ok((row, true));
+            }
+            if *missing == MissingTableRows::Error {
+                return Err(format!(
+                    "reconstructed reduction missing for family {:?}, slots {:?}, powers {:?}",
+                    key.0, key.1, key.2
+                ));
+            }
+        }
+        Ok((self.bank.reduce_target(&key.0, coordinates, &key.2)?, false))
+    }
+
+    /// Cross-check every supplied reconstructed target row, including
+    /// explicit zero rows, against a separate dimensional reduction. This is
+    /// an optional diagnostic and never runs while using the table normally.
+    pub fn verify_table(&mut self) -> Result<usize, String> {
+        let keys = self
+            .table
+            .as_ref()
+            .ok_or("no point reduction table is attached")?
+            .0
+            .rows
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>();
+        let field = Field::new(Z);
+        for key in &keys {
+            let coordinates = key.1.map(|i| {
+                if i >= 0 {
+                    Coordinate::Propagator(i as usize)
+                } else {
+                    Coordinate::Isp((-1 - i) as usize)
+                }
+            });
+            let (reconstructed, _) = self.reduce_row(key, &coordinates)?;
+            let mut exact = self.bank.reduce_target(&key.0, &coordinates, &key.2)?;
+            exact.retain(|_, v| !field.is_zero(v));
+            if exact.len() != reconstructed.len()
+                || exact.iter().any(|(m, a)| {
+                    reconstructed
+                        .get(m)
+                        .is_none_or(|b| !field.is_zero(&field.sub(a, b)))
+                })
+            {
+                return Err(format!(
+                    "exact row mismatch for family {:?}, slots {:?}, powers {:?}",
+                    key.0, key.1, key.2
+                ));
+            }
+        }
+        Ok(keys.len())
+    }
+
     pub fn add(&mut self, weights: &HelicityTargets) -> Result<(), String> {
         if self.momenta_top_units != weights.momenta_top_units {
             return Err("graph weights belong to a different external state".into());
         }
-        let coordinate_key = weights.coordinates.map(|c| match c {
-            Coordinate::Propagator(i) => i as isize,
-            Coordinate::Isp(i) => -1 - i as isize,
-        });
+        let coordinate_key = coordinate_key(&weights.coordinates);
         for powers in weights.terms.keys() {
             let key = (weights.family.clone(), coordinate_key, powers.clone());
             if !self.rows.contains_key(&key) {
-                let reduction =
-                    self.bank
-                        .reduce_target(&weights.family, &weights.coordinates, powers)?;
+                let (reduction, matched) = self.reduce_row(&key, &weights.coordinates)?;
                 let reduced = reduction
                     .into_iter()
                     .map(|(column, f)| Ok((column, laurent(&f, self.last)?)))
                     .collect::<Result<Row, String>>()?;
-                self.rows.insert(key.clone(), reduced);
+                self.rows.insert(key, reduced);
+                self.table_matches += usize::from(matched);
             }
         }
         for (powers, row) in &weights.terms {
@@ -261,10 +399,29 @@ impl<'a> MasterProjection<'a> {
             .next()
     }
 
+    /// Lowest observed Laurent power among the 16 helicities and ordered
+    /// colours for one master. At a floating-point cancellation a small
+    /// residual counts as present, so inspect the corresponding row as needed.
+    pub fn first_power_for_master(&self, master: usize) -> Option<i32> {
+        self.coefficients
+            .iter()
+            .find_map(|(&(power, column), row)| {
+                (column == master && row.value != ZERO).then_some(power)
+            })
+    }
+
     /// Expose the frozen coefficient layout for checks against separately
     /// generated IBP maps and for repeated scalar transport evaluations.
     pub fn row(&self, power: i32, column: usize) -> Option<&ColourHelicities> {
         self.coefficients.get(&(power, column)).map(|v| &v.value)
+    }
+
+    /// Sum of absolute graph/target contributions to this numerical master
+    /// weight before cancellation, per physical helicity and colour.
+    pub fn weight_term_sum(&self, power: i32, column: usize) -> Option<&[[f64; 3]; 16]> {
+        self.coefficients
+            .get(&(power, column))
+            .map(|v| &v.absolute_terms)
     }
 
     /// Contract complex RustFlow masters in the ordering used at preparation.
@@ -272,18 +429,39 @@ impl<'a> MasterProjection<'a> {
     pub fn project(
         &self,
         solver_order: &[ScalarSector],
-        masters: &KernelSolution,
+        masters: &impl MasterValues,
+        first_master: i32,
+        first: i32,
+        last: i32,
+    ) -> Result<RawAmplitude, String> {
+        self.project_values(
+            solver_order,
+            masters.coefficients(),
+            masters.errors(),
+            first_master,
+            first,
+            last,
+        )
+    }
+
+    /// Apply the same ordered helicity projection to independently supplied
+    /// scalar coefficients and absolute errors. The outer index is the
+    /// Laurent power offset from `first_master`.
+    pub fn project_values(
+        &self,
+        solver_order: &[ScalarSector],
+        master_coefficients: &[Vec<symbolica_amflow::ComplexFloat>],
+        master_errors: &[Vec<Float>],
         first_master: i32,
         first: i32,
         last: i32,
     ) -> Result<RawAmplitude, String> {
         if solver_order != self.masters
-            || masters
-                .coefficients
+            || master_coefficients
                 .iter()
                 .any(|r| r.len() != self.masters.len())
-            || masters.errors.len() != masters.coefficients.len()
-            || masters.errors.iter().any(|r| r.len() != self.masters.len())
+            || master_errors.len() != master_coefficients.len()
+            || master_errors.iter().any(|r| r.len() != self.masters.len())
         {
             return Err("scalar values/errors do not match the ordered projection basis".into());
         }
@@ -303,11 +481,11 @@ impl<'a> MasterProjection<'a> {
                     continue;
                 }
                 let j = (out - n - first_master) as usize;
-                let c = masters.coefficients.get(j).ok_or_else(|| {
+                let c = master_coefficients.get(j).ok_or_else(|| {
                     format!("master {m} requires ε^{} for output ε^{out}", out - n)
                 })?;
                 let z = C64::new(c[m].re.to_f64(), c[m].im.to_f64());
-                let e = masters.errors[j][m].to_f64();
+                let e = master_errors[j][m].to_f64();
                 if !(z.re.is_finite() && z.im.is_finite() && e.is_finite() && e >= 0.) {
                     return Err("nonfinite scalar master or uncertainty".into());
                 }

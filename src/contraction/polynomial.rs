@@ -9,7 +9,6 @@ use crate::{
 };
 use feynkit_graph::FeynmanDiagram;
 use std::collections::BTreeMap;
-use symbolica::{atom::Atom, prelude::Rational};
 
 /// The raw one-loop HV numerator is affine in the spin dimension.
 #[derive(Clone)]
@@ -236,27 +235,6 @@ fn top_units(p: &PhaseSpacePoint) -> Result<PhaseSpacePoint, String> {
     .map_err(|e| e.to_string())
 }
 
-fn frame(family: &Family, p: &PhaseSpacePoint) -> Result<ProjectionFrame, String> {
-    let inv = p.invariants();
-    let v = [
-        1.,
-        inv.higgs_mass_squared,
-        inv.s12,
-        inv.t13,
-        inv.t14,
-        inv.t23,
-        inv.t24,
-    ];
-    ProjectionFrame::new(
-        family,
-        v.map(|x| {
-            Atom::num(Rational::from(
-                rug::Rational::from_f64(x).expect("finite validated phase-space sample"),
-            ))
-        }),
-    )
-}
-
 /// Four physical Cartesian components and μ² as polynomials in the
 /// denominator/ISP chart. Every coordinate has dimensions of mt² before
 /// normalization. The explicit signed momentum components retain orientation.
@@ -354,17 +332,25 @@ pub struct DiagramProjector {
     high: GraphContraction,
     verify: GraphContraction,
     sites: Vec<Index>,
+    coordinates: [Coordinate; 5],
+    coordinate_slots: [usize; 5],
+    scalar_slots: usize,
 }
 
 impl DiagramProjector {
     pub fn new(g: &FeynmanDiagram, ch: Channel) -> Result<Self, String> {
         let low = GraphContraction::new(g, ch, 5)?;
         let sites = bounded(low.rank());
+        let (coordinates, coordinate_slots, scalar_slots) =
+            ProjectionFrame::coordinate_layout(&low.family)?;
         Ok(Self {
             low,
             high: GraphContraction::new(g, ch, 6)?,
             verify: GraphContraction::new(g, ch, 7)?,
             sites,
+            coordinates,
+            coordinate_slots,
+            scalar_slots,
         })
     }
 
@@ -376,15 +362,14 @@ impl DiagramProjector {
         let sites = &self.sites;
         let lo = interpolate(&low.prepare(&p)?, &sites, 5)?;
         let hi = interpolate(&high.prepare(&p)?, &sites, 6)?;
-        let frame = frame(&low.family, &p)?;
-        let coordinates = frame.coordinates;
+        let coordinates = self.coordinates;
         let substitution = cartesian(&low.family, coordinates, &p)?;
         let mut base = low
             .powers
             .iter()
             .map(|&i| i16::try_from(i).map_err(|e| e.to_string()))
             .collect::<Result<Vec<_>, _>>()?;
-        base.resize(frame.slots(), 0);
+        base.resize(self.scalar_slots, 0);
         let mut terms = BTreeMap::new();
         let mut monomials = BTreeMap::from([([0_u8; 5], constant(1.))]);
         for &site in sites {
@@ -419,7 +404,7 @@ impl DiagramProjector {
             for (monomial, c) in &monomials[&site] {
                 let mut powers = base.clone();
                 for i in 0..5 {
-                    powers[frame.coordinate_slots[i]] -= i16::from(monomial[i]);
+                    powers[self.coordinate_slots[i]] -= i16::from(monomial[i]);
                 }
                 let row = terms
                     .entry(powers)

@@ -286,5 +286,221 @@
     "lowest_weight_power": 0,
     "masters": 1,
     "scalar_targets": 21
+  },
+  "native_tree_checks": [
+    {
+      "channel": "qqbar",
+      "gluon_ward_residuals": null,
+      "graphs": 2,
+      "helicities": 16,
+      "per_graph_fixed_colour_residual": 8.439470021895086e-17,
+      "scaled_tree_residual": 5.625757313157041e-16,
+      "seconds": 0.004445488,
+      "tree_phase": "-i"
+    },
+    {
+      "channel": "gg",
+      "gluon_ward_residuals": [
+        8.905743000317053e-16,
+        6.68168272611006e-16
+      ],
+      "graphs": 8,
+      "helicities": 16,
+      "per_graph_fixed_colour_residual": 0.0,
+      "scaled_tree_residual": 1.2309144807339587e-15,
+      "seconds": 0.01980248,
+      "tree_phase": "-i"
+    }
+  ],
+  "qq_master_matrix": [
+    {
+      "D5_D6_training_sites": 1540,
+      "D7_validation_sites": 78,
+      "channel": "qqbar",
+      "diagrams": 39,
+      "generation_seconds": 0.161910669,
+      "ibp_setup_seconds": 0.006996759,
+      "last_weight_power": 4,
+      "lowest_weight_power": -1,
+      "masters": 33,
+      "offline_networks_and_catalog_seconds": 0.44151768,
+      "point_helicity_target_seconds": 0.3740441910000001,
+      "point_ibp_and_master_weight_seconds": 0.8812060479999998,
+      "point_index": 0,
+      "unique_targets": 621,
+      "worst_numerator_residual": 1.5045741602104748e-12
+    },
+    {
+      "D5_D6_training_sites": 1540,
+      "D7_validation_sites": 78,
+      "channel": "qqbar",
+      "diagrams": 39,
+      "generation_seconds": 0.161910669,
+      "ibp_setup_seconds": 0.003763135,
+      "last_weight_power": 4,
+      "lowest_weight_power": -1,
+      "masters": 33,
+      "offline_networks_and_catalog_seconds": 0.44151768,
+      "point_helicity_target_seconds": 0.40726404600000005,
+      "point_ibp_and_master_weight_seconds": 0.8900120779999999,
+      "point_index": 1,
+      "unique_targets": 621,
+      "worst_numerator_residual": 1.4429563338797498e-12
+    }
+  ],
+  "full_pentagon_signed_weights_check": {
+    "channel": "gg",
+    "graph": "D099",
+    "id": "e45e8e7ec872053898337745462053ed",
+    "raw_scalar_targets": 126,
+    "rank": 4,
+    "complex_components_checked": 12096,
+    "interpolation_fresh_point_error": 2.971642868524186e-13,
+    "largest_absolute_error": 1.2645493081000495e-12,
+    "largest_scaled_error": 9.345167972248077e-14,
+    "targets_checked": 126,
+    "sample_invariants_mt2_mh2_s12_t13_t14_t23_t24": [
+      "1",
+      "11/30",
+      "20",
+      "-22/3",
+      "-3",
+      "-17/3",
+      "-29/5"
+    ],
+    "operators": "Independent covariant tensor projection compared with Cartesian interpolation at all signed powers, 16 helicities, three colours, spin dimensions 5 and 6."
+  },
+  "qq_master_weight_valuations": {
+    "columns": "zero-based ordered shared master index, lowest epsilon power, maximum absolute leading coefficient, maximum absolute target sum at the leading power",
+    "points": [
+      {
+        "channel": "qqbar",
+        "point_index": 0,
+        "negative_weight_power_columns": [
+          [
+            0,
+            -1,
+            118.28527178155399,
+            1967.727278777525
+          ],
+          [
+            1,
+            -1,
+            32.73343174420283,
+            1670.3259426703178
+          ],
+          [
+            2,
+            -1,
+            112.91624549363077,
+            1270.9408222356258
+          ],
+          [
+            3,
+            -1,
+            156.9242837531442,
+            1072.037794341296
+          ],
+          [
+            4,
+            -1,
+            106.14690290389785,
+            1211.8520726396603
+          ],
+          [
+            5,
+            -1,
+            43.97438582783751,
+            250.97992119904004
+          ],
+          [
+            6,
+            -1,
+            7.075062923192526,
+            173.19824037525302
+          ],
+          [
+            7,
+            -1,
+            95.61399221737317,
+            602.8004803104502
+          ],
+          [
+            10,
+            -1,
+            88.38579657355986,
+            469.6665903477389
+          ]
+        ],
+        "other_columns_start_at": 0,
+        "unique_scalar_targets": 621,
+        "helicity_projection_s": 0.30284909300000007,
+        "exact_master_weights_s": 0.845653269
+      },
+      {
+        "channel": "qqbar",
+        "point_index": 1,
+        "negative_weight_power_columns": [
+          [
+            0,
+            -1,
+            118.1142600071326,
+            1969.3687017770083
+          ],
+          [
+            1,
+            -1,
+            32.365098598122735,
+            1672.036749531172
+          ],
+          [
+            2,
+            -1,
+            113.11659312834557,
+            1273.5809713659037
+          ],
+          [
+            3,
+            -1,
+            156.72734713704787,
+            1073.7670302603694
+          ],
+          [
+            4,
+            -1,
+            106.36062414263431,
+            1212.243800257508
+          ],
+          [
+            5,
+            -1,
+            43.905491256904774,
+            251.0493227650106
+          ],
+          [
+            6,
+            -1,
+            7.085150384190557,
+            173.24680589517322
+          ],
+          [
+            7,
+            -1,
+            95.54508168591443,
+            603.888762298487
+          ],
+          [
+            10,
+            -1,
+            88.47968410169075,
+            469.37315492972454
+          ]
+        ],
+        "other_columns_start_at": 0,
+        "unique_scalar_targets": 621,
+        "helicity_projection_s": 0.297620625,
+        "exact_master_weights_s": 0.830195999
+      }
+    ]
   }
 }

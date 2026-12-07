@@ -67,11 +67,33 @@ pub fn compare_verified(
             ));
         }
     }
-    const MATRIX_CAP: usize = 1300;
-    let primes = reconstruction_primes(48);
-    let training_primes: Vec<_> = primes[4..12]
+    let budget = |name: &str, default: usize| -> Result<usize, String> {
+        match std::env::var(name) {
+            Err(std::env::VarError::NotPresent) => Ok(default),
+            Ok(v) => v
+                .parse::<usize>()
+                .ok()
+                .filter(|x| *x > 0)
+                .ok_or_else(|| format!("{name} must be a positive integer")),
+            Err(e) => Err(e.to_string()),
+        }
+    };
+    let matrix_cap = budget("PP_TTH_DENSE_UNKNOWNS", 1300)?;
+    let sparse_cap = budget("PP_TTH_SPARSE_CANDIDATES", 100_000)?;
+    let sequence_cap = budget("PP_TTH_SPARSE_SAMPLES", 8192)?;
+    let lift_budget = budget("PP_TTH_LIFT_PRIMES", 32)?;
+    if !(2..=4096).contains(&lift_budget) {
+        return Err("PP_TTH_LIFT_PRIMES must be between 2 and 4096".into());
+    }
+    let extra = lift_budget.saturating_sub(8);
+    // Reserve 12..24 for validation, variable-degree and sparse-support
+    // discovery. 48..50 are reserved for the modular connection curvature.
+    let tail = extra.saturating_sub(24);
+    let primes = reconstruction_primes(50 + tail);
+    let training_primes: Vec<_> = primes[4..4 + lift_budget.min(8)]
         .iter()
-        .chain(&primes[24..48])
+        .chain(&primes[24..24 + extra.min(24)])
+        .chain(&primes[50..50 + tail])
         .copied()
         .collect();
     let discovery_start = Instant::now();
@@ -87,7 +109,7 @@ pub fn compare_verified(
     let bases = |guided| {
         degrees
             .iter()
-            .map(|d| Basis::from_degrees(dims, d, factors, guided, MATRIX_CAP, None))
+            .map(|d| Basis::from_degrees(dims, d, factors, guided, matrix_cap, None))
             .collect::<Result<Vec<_>, _>>()
     };
     let (blind, blind_metrics) = match bases(false) {
@@ -119,7 +141,7 @@ pub fn compare_verified(
                         d,
                         factors,
                         true,
-                        MATRIX_CAP,
+                        matrix_cap,
                         Some((&num[i], &den[i])),
                     )
                     .map_err(|e| {
@@ -135,13 +157,28 @@ pub fn compare_verified(
                 Err(reason) => {
                     coordinate_limit = json!(reason);
                     let sparse_start = Instant::now();
-                    let (support, runs) =
-                        discover_support(&oracle, dims, &degrees, factors, &num, &primes[20..24])?;
+                    let (support, runs) = discover_support(
+                        &oracle,
+                        dims,
+                        &degrees,
+                        factors,
+                        &num,
+                        &primes[20..24],
+                        sparse_cap,
+                        sequence_cap,
+                    ).map_err(|e|{
+                        let sparse=serde_json::from_str::<Value>(&e).unwrap_or_else(|_|json!({"reason":e}));
+                        json!({"schema":"pp-tth-sparse-attempt-v1","variables":variables,"labels":labels,"degree_profiles":degrees,
+                            "dense_unknown_limit":matrix_cap,"coordinate_dense_rejection":coordinate_limit,
+                            "sparse_candidate_limit":sparse_cap,"sequence_limit":sequence_cap,
+                            "affine_line_probes":slices,"coordinate_line_probes":axis_runs,"sparse_support":sparse,
+                            "elapsed_discovery_seconds":discovery_start.elapsed().as_secs_f64()}).to_string()
+                    })?;
                     sparse_wall = sparse_start.elapsed().as_secs_f64();
                     sparse_runs = runs;
                     degrees.iter().zip(support).enumerate().map(|(i,(d,m))|{
                         if d.remaining_denominator==0 {Basis::with_support(dims,d,factors,m)}
-                        else{Basis::from_degrees(dims,d,factors,true,MATRIX_CAP,Some((&num[i],&den[i]))).map_err(|err|format!("{} has unmatched residual denominator and an oversized rational fit: {err}",labels[i]))}
+                        else{Basis::from_degrees(dims,d,factors,true,matrix_cap,Some((&num[i],&den[i]))).map_err(|err|format!("{} has unmatched residual denominator and an oversized rational fit: {err}",labels[i]))}
                     }).collect::<Result<Vec<_>,_>>()?
                 }
             }
@@ -211,7 +248,7 @@ pub fn compare_verified(
              "guided_sparse_numerator_support":{"prime_runs":sparse_runs,"wall_seconds":sparse_wall,"coordinate_dense_limit":coordinate_limit},
              "dense_total_degree":blind_metrics,"denominator_guided":guided_metrics,
              "exact_dense_guided_agreement":blind.is_some(),
-             "limits":{"dense_independent_unknowns":MATRIX_CAP,"training_prime_budget":training_primes.len(),"sparse_candidate_monomials_per_output":100_000},
+             "limits":{"dense_independent_unknowns":matrix_cap,"training_prime_budget":training_primes.len(),"sparse_candidate_monomials_per_output":sparse_cap,"sparse_sequence_budget_per_prime":sequence_cap},
              "shared_off_slice_validation":{"verifier":verifier_description,"prime_runs":validation,"wall_seconds":validation_wall},
              "attempted_oracle_calls":{"standalone_dense":dense_calls.map(|v|v+common_calls),"standalone_guided":guided_calls+common_calls+axis_calls+sparse_calls,
                  "comparison_actual_including_repeated_training_inputs":dense_calls.unwrap_or(0)+guided_calls+common_calls+axis_calls+sparse_calls},

@@ -132,37 +132,72 @@ impl RoutedFamily {
     }
 }
 
-impl RoutedProbe {
-    /// Reselect rows at a user point when the generic learning minor happens to vanish there.
-    /// Only the original denominators and external Gram are specialized before new modular IBP rows are generated.
-    pub fn fresh_at_point(&self, prime: u64, point: &[Rational]) -> Result<Laporta<5>, String> {
-        if point.len() != ROUTED_VARS.len() {
-            return Err("wrong fixed point dimension".into());
-        }
-        let original = self
-            .family
-            .source(self.coordinates)
-            .replace("parameters(d,h,s,t13,t14,t23,t24),", "");
-        let mut fixed = String::new();
-        let mut chars = original.chars().peekable();
-        while let Some(c) = chars.next() {
-            if c.is_ascii_alphabetic() || c == '_' {
-                let mut token = String::from(c);
-                while chars
-                    .peek()
-                    .is_some_and(|c| c.is_ascii_alphanumeric() || *c == '_')
-                {
-                    token.push(chars.next().unwrap());
-                }
-                if let Some(i) = ROUTED_VARS.iter().position(|&v| v == token) {
-                    fixed.push_str(&format!("({})", point[i]));
-                } else {
-                    fixed.push_str(&token);
-                }
-            } else {
-                fixed.push(c);
+fn specialize(
+    source: &str,
+    names: &[&str],
+    point: &[Rational],
+    declaration: &str,
+) -> Result<String, String> {
+    if names.len() != point.len() {
+        return Err("wrong fixed point dimension".into());
+    }
+    let original = source.replace("parameters(d,h,s,t13,t14,t23,t24),", declaration);
+    let mut fixed = String::new();
+    let mut chars = original.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c.is_ascii_alphabetic() || c == '_' {
+            let mut token = String::from(c);
+            while chars
+                .peek()
+                .is_some_and(|c| c.is_ascii_alphanumeric() || *c == '_')
+            {
+                token.push(chars.next().unwrap());
             }
+            if let Some(i) = names.iter().position(|&v| v == token) {
+                fixed.push_str(&format!("({})", point[i]));
+            } else {
+                fixed.push_str(&token);
+            }
+        } else {
+            fixed.push(c);
         }
+    }
+    Ok(fixed)
+}
+
+impl RoutedFamily {
+    /// Keep d free while fixing the complete physical point in the original IBP family.
+    pub fn at_kinematics(
+        &self,
+        targets: &[[i16; 5]],
+        point: &[Rational],
+    ) -> Result<Laporta<5>, String> {
+        let coords = self.coordinates()?;
+        if targets
+            .iter()
+            .any(|t| t[self.propagators.len()..].iter().any(|&x| x > 0))
+        {
+            return Err("an ISP has a positive denominator power".into());
+        }
+        let source = specialize(
+            &self.source(coords),
+            &ROUTED_VARS[1..],
+            point,
+            "parameters(d),",
+        )?;
+        Laporta::new(&source, &["d"], targets)
+    }
+}
+
+impl RoutedProbe {
+    /// Reselect rows at a user point after a generic minor vanishes.
+    pub fn fresh_at_point(&self, prime: u64, point: &[Rational]) -> Result<Laporta<5>, String> {
+        let fixed = specialize(
+            &self.family.source(self.coordinates),
+            &ROUTED_VARS,
+            point,
+            "",
+        )?;
         Laporta::fixed_point(&fixed, &self.laporta.targets, prime)
     }
 }

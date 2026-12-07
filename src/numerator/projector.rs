@@ -20,6 +20,15 @@ pub enum Coordinate {
     Isp(usize),
 }
 
+impl Coordinate {
+    fn coefficients(self, family: &Family) -> ([i16; 5], Interval) {
+        match self {
+            Self::Propagator(i) => family.propagators[i].coefficients(),
+            Self::Isp(i) => (std::array::from_fn(|j| i16::from(i == j)), [0; 7]),
+        }
+    }
+}
+
 fn constant(x: Atom) -> ScalarPolynomial {
     BTreeMap::from([([0; 5], x)])
 }
@@ -186,6 +195,55 @@ impl ProjectionFrame {
         Self::build(family, invariants, true)
     }
 
+    /// Independent loop scalar coordinates, their signed-target slots, and the
+    /// full target width. The row rank depends only on integer momentum shifts.
+    pub fn coordinate_layout(
+        family: &Family,
+    ) -> Result<([Coordinate; 5], [usize; 5], usize), String> {
+        let mut rows = Vec::new();
+        let mut coordinates = Vec::new();
+        let mut coordinate_slots = Vec::new();
+        let mut slots = family.propagators.len();
+        let candidates = (0..slots)
+            .map(Coordinate::Propagator)
+            .chain((0..5).map(Coordinate::Isp));
+        for key in candidates {
+            let row: Vec<_> = key
+                .coefficients(family)
+                .0
+                .into_iter()
+                .map(|v| Atom::num(i64::from(v)))
+                .collect();
+            let mut check = rows.clone();
+            check.push(row.clone());
+            if row_reduce(&mut check, 5) <= rows.len() {
+                continue;
+            }
+            coordinate_slots.push(match key {
+                Coordinate::Propagator(i) => i,
+                Coordinate::Isp(_) => {
+                    let next = slots;
+                    slots += 1;
+                    next
+                }
+            });
+            coordinates.push(key);
+            rows.push(row);
+            if rows.len() == 5 {
+                break;
+            }
+        }
+        Ok((
+            coordinates
+                .try_into()
+                .map_err(|_| "incomplete scalar basis")?,
+            coordinate_slots
+                .try_into()
+                .map_err(|_| "incomplete scalar slot map")?,
+            slots,
+        ))
+    }
+
     fn build(family: &Family, invariants: [Atom; 7], minimal: bool) -> Result<Self, String> {
         if invariants
             .iter()
@@ -212,51 +270,17 @@ impl ProjectionFrame {
             })
             .collect();
         let (external_rank, inverse_gram) = projection_matrix(family, &gram, minimal)?;
-        let mut rows = Vec::new();
-        let mut offsets = Vec::new();
-        let mut coordinates = Vec::new();
-        let mut coordinate_slots = Vec::new();
-        let mut slots = family.propagators.len();
-        let physical = family.propagators.iter().enumerate().map(|(i, p)| {
-            let (row, interval) = p.coefficients();
-            (
-                Coordinate::Propagator(i),
-                row,
-                linear(interval, &invariants),
-            )
-        });
-        let isps = (0..5).map(|i| {
-            (
-                Coordinate::Isp(i),
-                std::array::from_fn(|j| i16::from(i == j)),
-                Atom::new(),
-            )
-        });
-        for (key, row, offset) in physical.chain(isps) {
-            let row = row
-                .into_iter()
-                .map(|v| Atom::num(i64::from(v)))
-                .collect::<Vec<_>>();
-            let mut check = rows.clone();
-            check.push(row.clone());
-            if row_reduce(&mut check, 5) <= rows.len() {
-                continue;
-            }
-            coordinate_slots.push(match key {
-                Coordinate::Propagator(i) => i,
-                Coordinate::Isp(_) => {
-                    let next = slots;
-                    slots += 1;
-                    next
-                }
-            });
-            coordinates.push(key);
-            rows.push(row);
-            offsets.push(offset);
-            if rows.len() == 5 {
-                break;
-            }
-        }
+        let (coordinates, coordinate_slots, slots) = Self::coordinate_layout(family)?;
+        let (rows, offsets): (Vec<Vec<Atom>>, Vec<Atom>) = coordinates
+            .iter()
+            .map(|key| {
+                let (row, offset) = key.coefficients(family);
+                (
+                    row.into_iter().map(|v| Atom::num(i64::from(v))).collect(),
+                    linear(offset, &invariants),
+                )
+            })
+            .unzip();
         let inv = inverse(&rows)?;
         let canonical: Vec<ScalarPolynomial> = inv
             .iter()
@@ -293,12 +317,8 @@ impl ProjectionFrame {
         transverse_square.retain(|_, x| !x.is_zero());
         Ok(Self {
             family: family.clone(),
-            coordinates: coordinates
-                .try_into()
-                .map_err(|_| "incomplete scalar basis")?,
-            coordinate_slots: coordinate_slots
-                .try_into()
-                .map_err(|_| "incomplete scalar slot map")?,
+            coordinates,
+            coordinate_slots,
             invariants,
             slots,
             external_rank,

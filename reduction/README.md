@@ -32,11 +32,11 @@ From this directory, build and run the comparison and its independent tests with
 
 ```sh
 cargo build --locked --offline -j4 --example ibp
-flock "/tmp/pp-tth-symbolica-$UID.lock" target/debug/examples/ibp fixtures/ibp-comparison.json
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/debug/examples/ibp ../data/reductions/ibp-comparison.json
 flock "/tmp/pp-tth-symbolica-$UID.lock" cargo test --locked --offline -j4 --test ibp -- --test-threads=1
 ```
 
-Omit Cargo's offline switch on a first checkout that needs to download the pinned sources. The example samples two published rational physical events at three rational dimensions in two primes, checks all full and cut coefficients between the lanes, and repeats pivot selection for four samples per family. It saves rational coordinates, residues, all sampled columns at those four points, candidate and selected row counts, ranks, and wall times. [Published events](../benchmarks/oracle/published.csv) · [Recorded comparison](fixtures/ibp-comparison.json)
+Omit Cargo's offline switch on a first checkout that needs to download the pinned sources. The example samples two published rational physical events at three rational dimensions in two primes, checks all full and cut coefficients between the lanes, and repeats pivot selection for four samples per family. It saves rational coordinates, residues, all sampled columns at those four points, candidate and selected row counts, ranks, and wall times. [Published events](../benchmarks/oracle/published.csv) · [Recorded comparison](../data/reductions/ibp-comparison.json)
 
 | Family | Full targets × columns | Candidate rows / rank | Full selected rows / index pivots | Median full Laporta / index rules, ms |
 | --- | ---: | ---: | ---: | ---: |
@@ -47,9 +47,9 @@ Omit Cargo's offline switch on a first checkout that needs to download the pinne
 
 These measurements use a single RustRed row-generation worker and an unoptimized Rust development build. Each count of columns belongs to the reductions of the stated targets in one labelled family. The pentagon's 23 include separate lower-sector representatives. Constructing a channel basis requires combining additional diagrams and momentum routings and identifying equivalent integrals. For the triangle DE alone the two shifted massive tadpoles coincide, giving five physical basis elements.
 
-The massless vacuum-polarization projector evaluates the d-dimensional transverse quark trace on modular scalar integrals including the scaleless pinches. Its two dotted propagators and the physical derivative dB/ds are sampled alongside that projector. The standalone tests compare all four results to independent expressions and exercise I(3,1), I(2,2), I(1,3), so the same index identities are tested at distinct powers. The `TriangleConnection` module differentiates the propagators and reduces all shifted integrals at each sample. Its matrices are ordered by (a,b), then physical basis row and column in [111,110,101,011,010]. Independent analytic tests verify the four lower-sector derivative rows at fixed h. [IBP tests](tests/ibp.rs) · [Triangle DE fixture](fixtures/triangle-de-reconstruction.json)
+The massless vacuum-polarization projector evaluates the d-dimensional transverse quark trace on modular scalar integrals including the scaleless pinches. Its two dotted propagators and the physical derivative dB/ds are sampled alongside that projector. The standalone tests compare all four results to independent expressions and exercise I(3,1), I(2,2), I(1,3), so the same index identities are tested at distinct powers. The `TriangleConnection` module differentiates the propagators and reduces all shifted integrals at each sample. Its matrices are ordered by (a,b), then physical basis row and column in [111,110,101,011,010]. Independent analytic tests verify the four lower-sector derivative rows at fixed h. [IBP tests](tests/ibp.rs) · [Triangle DE fixture](../data/reductions/triangle-de-reconstruction.json)
 
-An independent Feynman-parameter check integrates the scalar triangle and its two derivatives directly by 64-point Gauss–Legendre quadrature on each parameter. It compares the products of the fitted top differential rows with the numerical masters at six spacelike points for d=5/2 and 7/2. The largest absolute difference was 1.5e-15. Run `cargo run --locked --offline -j4 --example triangle_quadrature -- fixtures/triangle-de-reconstruction.json`. [Quadrature values](fixtures/triangle-quadrature.json)
+An independent Feynman-parameter check integrates the scalar triangle and its two derivatives directly by 64-point Gauss–Legendre quadrature on each parameter. It compares the products of the fitted top differential rows with the numerical masters at six spacelike points for d=5/2 and 7/2. The largest absolute difference was 1.5e-15. Run `cargo run --locked --offline -j4 --example triangle_quadrature -- ../data/reductions/triangle-de-reconstruction.json`. [Quadrature values](fixtures/triangle-quadrature.json)
 
 ## Complete native numerator support
 
@@ -74,7 +74,24 @@ reduction/target/release/examples/routed_report checks/routed checks/routed/bank
 
 The separate channel-wide covariant tensor and parametric-index reduction compares each local master and every one of the 13,944 target rows in a common scalar basis. The unoptimized Laporta probes took 11.136 seconds in total after 22.226 seconds of setup. The independent reduction and local-column projection took 2.492 seconds. For the four dotted-sector comparisons in the optimized build, full Laporta and index-rule median milliseconds were 0.047 and 0.007 for the bubble, 0.083 and 0.025 for the triangle, 0.222 and 0.084 for the box, and 0.597 and 0.301 for the pentagon. [Optimized dotted-sector data](fixtures/ibp-comparison-release.json)
 
-The closed-top qq triangle takes a=s, b=u, (q1−q2)²=h and three equal internal masses. It shares the two-coordinate physical basis and merges all three translated one-mass tadpoles. The fitted top row agrees with direct differentiated Feynman-parameter quadrature at six spacelike points to 7.53×10⁻¹⁶ in absolute value. Run `cargo run --locked --offline --example triangle_quadrature -- --closed-top fixtures/closed-top-triangle-de-reconstruction.json` inside the reduction directory. [Closed-top fit](fixtures/closed-top-triangle-de-reconstruction.json) · [Independent integrals](fixtures/closed-top-quadrature.json)
+The closed-top qq triangle takes a=s, b=u, (q1−q2)²=h and three equal internal masses. It shares the two-coordinate physical basis and merges all three translated one-mass tadpoles. The fitted top row agrees with direct differentiated Feynman-parameter quadrature at six spacelike points to 7.53×10⁻¹⁶ in absolute value. Run `cargo run --locked --offline --example triangle_quadrature -- --closed-top ../data/reductions/closed-top-triangle-de-reconstruction.json` inside the reduction directory. [Closed-top fit](../data/reductions/closed-top-triangle-de-reconstruction.json) · [Independent integrals](fixtures/closed-top-quadrature.json)
 
 
 The optimized complete-channel replay gave identical values in every table. Preparing all 81 local selections took 2.288 seconds in aggregate. The 324 full primary tables took 1.112 seconds, and their independent pivot replays took 1.295 seconds. The independent optimized covariant reduction and local-to-global coefficient validation took 0.225 seconds on the same rows. The twelve five-propagator families accounted for 1,512 of the 3,049 native targets and 0.848 seconds of primary sampling. [Optimized full-channel metrics](fixtures/routed-numerator-release-metrics.json)
+
+## Point-specific production reductions
+
+`point_table` reads the signed target list produced by the numerical helicity projector. It freezes h,s,t13,t14,t23,t24 in the unreduced RustRed family, leaving the dimension free, and samples d=4−2ε over prime fields. RustRed's univariate reconstruction driver interpolates the ε dependence, lifts coefficients through as many primes as needed up to the selected budget, and verifies at fresh ε values and a new prime with another pivot search. A further two unused primes each check three dimension samples across the entire dense table, including zero and shared-function entries identified in a preliminary survey.
+
+The manifest contains `channel`, a `point` object with the exact six `coordinates`, and a `families` array. Each family has `family.propagators`, the five-slot `coordinates` and its ordered `targets`. Integral powers are signed. A coordinate string such as `"7/19"` denotes an exact rational. A JSON floating-point number is converted to its exact binary64 rational. The point hash is BLAKE3 over UTF-8 text beginning with `pp-tth-point-v1` and a newline, followed by the six normalized rationals with a newline after each one. All scalar kinematics are in units of mt².
+
+From the reduction workspace, build once and reconstruct a manifest with:
+
+```sh
+cargo build --release --locked --offline -j4 --example point_table
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/point_table signed-manifest.json point-table.json
+```
+
+For a long channel run, write one family per file using the optional `--family I` and the output name `family-I.json`. Merge those files with `point_table signed-manifest.json point-table.json --merge DIRECTORY`. The merge checks the complete chart, family, target ordering and exporter source digest before publishing the file atomically. Set `--max-primes N` to change the CRT budget. The default ceiling is 256 primes. The output lists each family's actual primes and dimensions sampled, numerical failures and verification totals.
+
+The output schema is `pp-tth-point-reduction-v1`. For each signed integral, the sparse row lists local master indices with dense low-degree-first numerator and denominator coefficients in ε. Coefficients are normalized rational strings. The runtime maps each local master to the fixed channel basis once and combines those columns with the explicitly reconstructed rows. An independent amplitude comparison must include the tensor projection, master data and their error budgets. This artifact supplies the scalar reduction step.

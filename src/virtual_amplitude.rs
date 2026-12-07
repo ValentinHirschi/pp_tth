@@ -3,7 +3,9 @@
 use crate::amplitude::{
     C64, GG_COLOUR_GRAM, GgBorn, QQBAR_COLOUR_GRAM, QqBorn, colour_inner_product,
 };
-use crate::contraction::{DiagramProjector, MasterProjection, RawAmplitude};
+use crate::contraction::{
+    DiagramProjector, MasterProjection, MissingTableRows, PointReductionTable, RawAmplitude,
+};
 use crate::families::{
     Channel, Inventory, ScalarSector, generate_diagrams, route_diagram, tt_h_model,
 };
@@ -13,7 +15,7 @@ use crate::renormalization::{TopCoupling, VirtualProjection as Subtracted, Virtu
 use serde::Serialize;
 use std::{array, f64::consts::PI, time::Instant};
 use symbolica_amflow::algebraic::KernelSolution;
-use symbolica_amflow::{FlowOptions, RunContext};
+use symbolica_amflow::{FlowOptions, LaurentExpansion, Precision, RunContext};
 
 const FIRST: i32 = -2;
 const ZERO: C64 = C64::new(0., 0.);
@@ -74,6 +76,9 @@ pub struct FullVirtual {
 pub struct VirtualDiagnostics {
     pub graphs: usize,
     pub scalar_targets: usize,
+    pub modular_table_targets: usize,
+    pub exact_recurrence_targets: usize,
+    pub modular_local_masters: usize,
     pub masters: usize,
     pub first_weight_power: i32,
     /// Maximum raw amplitude below the physical ε⁻² leading power, after the common loop factor.
@@ -84,6 +89,8 @@ pub struct VirtualDiagnostics {
     pub reduction_seconds: f64,
     pub master_transport_seconds: f64,
     pub projection_seconds: f64,
+    /// Scalar source used for this result.
+    pub master_source: String,
     pub master_verified_digits: u32,
     pub charts: usize,
 }
@@ -121,10 +128,34 @@ impl VirtualProcess {
         point: &'a PhaseSpacePoint,
         last: i32,
     ) -> Result<VirtualProjection<'a>, String> {
+        self.project_inner(point, last, None)
+    }
+
+    /// Use a point-specialized reconstruction of every signed scalar target.
+    /// A missing row or a mismatched point is an error.
+    pub fn project_at_with_table<'a>(
+        &'a self,
+        point: &'a PhaseSpacePoint,
+        last: i32,
+        table: &PointReductionTable,
+    ) -> Result<VirtualProjection<'a>, String> {
+        self.project_inner(point, last, Some(table))
+    }
+
+    fn project_inner<'a>(
+        &'a self,
+        point: &'a PhaseSpacePoint,
+        last: i32,
+        table: Option<&PointReductionTable>,
+    ) -> Result<VirtualProjection<'a>, String> {
         if !(FIRST..=2).contains(&last) {
             return Err("supported output orders are ε⁻² through ε²".into());
         }
-        let mut weights = MasterProjection::new(&self.catalog, point, last - FIRST)?;
+        let weights = MasterProjection::new(&self.catalog, point, last - FIRST)?;
+        let mut weights = match table {
+            Some(rows) => weights.with_table(rows, MissingTableRows::Error)?,
+            None => weights,
+        };
         let mut numerator_seconds = 0.;
         let mut reduction_seconds = 0.;
         for (name, program) in &self.diagrams {
@@ -158,6 +189,18 @@ impl VirtualProjection<'_> {
         self.last - self.weights.first_weight_power().unwrap_or(0).min(0)
     }
 
+    /// Highest scalar order consumed by each ordered column, including negative powers
+    /// in the exact dimensional reductions. A column with no weight is unused.
+    pub fn required_master_orders(&self) -> Vec<Option<i32>> {
+        (0..self.master_order().len())
+            .map(|j| {
+                self.weights
+                    .first_power_for_master(j)
+                    .map(|p| self.last - p)
+            })
+            .collect()
+    }
+
     /// Transport a prepared bank to the same physical event as the numerator weights.
     pub fn evaluate(
         &self,
@@ -184,18 +227,121 @@ impl VirtualProjection<'_> {
         masters: &KernelSolution,
         mu_squared: f64,
     ) -> Result<FullVirtual, String> {
-        if !mu_squared.is_finite() || mu_squared <= 0. {
-            return Err("μ² must be finite and positive".into());
-        }
-        let t = Instant::now();
-        let first_weight = self.weights.first_weight_power().unwrap_or(0);
+        let start = Instant::now();
         let raw = self.weights.project(
             ordered,
             masters,
             FIRST,
-            FIRST + first_weight.min(0),
+            FIRST + self.weights.first_weight_power().unwrap_or(0).min(0),
             self.last,
         )?;
+        self.finish(
+            raw,
+            mu_squared,
+            "RustFlow transport",
+            masters.verified_digits,
+            masters.diagnostics.steps,
+            start,
+        )
+    }
+
+    /// Assemble independent scalar measurements in the raw d^Dk/(iπ^(D/2)) measure.
+    /// The supplied point and master order must identify the same physical scalar bank.
+    /// The tolerance permits a published rational source to be represented by reconstructed
+    /// binary64 momenta. Every scalar coefficient used by a helicity must have an uncertainty.
+    pub fn assemble_supplied(
+        &self,
+        at: &BankPoint,
+        ordered: &[ScalarSector],
+        series: &[LaurentExpansion],
+        source: &str,
+        mu_squared: f64,
+    ) -> Result<FullVirtual, String> {
+        let start = Instant::now();
+        if ordered != self.master_order() || series.len() != ordered.len() || source.is_empty() {
+            return Err(
+                "supplied measurements require a source and the full ordered scalar basis".into(),
+            );
+        }
+        let inv = self.point.invariants();
+        let coordinates = inv.coordinates();
+        for (a, b) in at
+            .coordinates
+            .iter()
+            .zip(coordinates)
+            .chain(std::iter::once((
+                &at.higgs_mass_squared,
+                inv.higgs_mass_squared,
+            )))
+        {
+            let a = a.to_f64();
+            if !a.is_finite() || (a - b).abs() > 64.0 * f64::EPSILON * a.abs().max(b.abs()).max(1.)
+            {
+                return Err("supplied scalar values belong to a different kinematic point".into());
+            }
+        }
+        let required = self.required_master_orders();
+        let highest = required
+            .iter()
+            .flatten()
+            .copied()
+            .max()
+            .unwrap_or(FIRST)
+            .max(FIRST);
+        let precision = Precision::decimal(32).map_err(|e| e.to_string())?;
+        let mut coefficients = Vec::new();
+        let mut errors = Vec::new();
+        let mut digits = None;
+        for order in FIRST..=highest {
+            let mut values = Vec::with_capacity(ordered.len());
+            let mut bounds = Vec::with_capacity(ordered.len());
+            for (j, (row, needed)) in series.iter().zip(&required).enumerate() {
+                if needed.is_some_and(|n| order <= n) {
+                    let value = row.coefficients.get(&order).ok_or_else(|| {
+                        format!("missing scalar from {source}: column {j} requires epsilon^{order}")
+                    })?;
+                    let error = row.comparison_errors.get(&order).ok_or_else(|| {
+                        format!(
+                            "missing scalar uncertainty from {source}: column {j}, epsilon^{order}"
+                        )
+                    })?;
+                    values.push(value.clone());
+                    bounds.push(error.clone());
+                    let d = row.verified_digits.unwrap_or(0);
+                    digits = Some(digits.map_or(d, |prior: u32| prior.min(d)));
+                } else {
+                    // This cell cannot enter a requested Laurent coefficient.
+                    values.push(precision.zero());
+                    bounds.push(precision.real(0));
+                }
+            }
+            coefficients.push(values);
+            errors.push(bounds);
+        }
+        let raw = self.weights.project_values(
+            ordered,
+            &coefficients,
+            &errors,
+            FIRST,
+            FIRST + self.weights.first_weight_power().unwrap_or(0).min(0),
+            self.last,
+        )?;
+        self.finish(raw, mu_squared, source, digits.unwrap_or(0), 0, start)
+    }
+
+    fn finish(
+        &self,
+        raw: RawAmplitude,
+        mu_squared: f64,
+        source: &str,
+        verified_digits: u32,
+        charts: usize,
+        start: Instant,
+    ) -> Result<FullVirtual, String> {
+        if !mu_squared.is_finite() || mu_squared <= 0. {
+            return Err("μ² must be finite and positive".into());
+        }
+        let first_weight = self.weights.first_weight_power().unwrap_or(0);
         // HEPKit's native trees are −i times the helicity trees in both channels.
         // The conversion of the real-axis loop measure contributes +i/(16 π²).
         // The numerator was evaluated with all external momenta and mt in units of mt.
@@ -293,7 +439,10 @@ impl VirtualProjection<'_> {
             diagnostics: VirtualDiagnostics {
                 graphs: self.weights.graphs,
                 scalar_targets: self.weights.unique_target_count(),
-                masters: ordered.len(),
+                modular_table_targets: self.weights.table_target_count(),
+                exact_recurrence_targets: self.weights.exact_target_count(),
+                modular_local_masters: self.weights.table_local_master_count(),
+                masters: self.master_order().len(),
                 first_weight_power: first_weight,
                 largest_spurious_pole: raw
                     .coefficients
@@ -308,9 +457,10 @@ impl VirtualProjection<'_> {
                 numerator_seconds: self.numerator_seconds,
                 reduction_seconds: self.reduction_seconds,
                 master_transport_seconds: 0.,
-                projection_seconds: t.elapsed().as_secs_f64(),
-                master_verified_digits: masters.verified_digits,
-                charts: masters.diagnostics.steps,
+                projection_seconds: start.elapsed().as_secs_f64(),
+                master_source: source.to_owned(),
+                master_verified_digits: verified_digits,
+                charts,
             },
         })
     }

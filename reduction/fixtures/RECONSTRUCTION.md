@@ -8,6 +8,18 @@ flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/reconstruct box-
   fixtures/box-full-reconstruction.json fixtures/box-full-reconstruction-metrics.json 12/23
 ```
 
+The runtime reads five maps from the package's `data/reductions/` directory. From `reduction/`, a paper-mass replay uses the following paths. Its metrics remain with the other benchmark measurements.
+
+```sh
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/reconstruct closed-top-triangle-de \
+  ../data/reductions/closed-top-paper-triangle-de-reconstruction.json \
+  fixtures/closed-top-paper-triangle-de-reconstruction-metrics.json 12/23
+```
+
+The other packaged maps are `bubble-reconstruction.json`, `gluon-triangle-reconstruction.json`, `triangle-de-reconstruction.json` and `closed-top-triangle-de-reconstruction.json`. The remaining maps and all probe reports are in `reduction/fixtures/`. Build the independent box verifier from the parent workspace with `cargo build --release --locked --example master_bank`. The `PP_TTH_BOX_ORACLE` environment variable accepts an alternate path to that executable.
+
+The reduction workspace pins RustRed to `af92d53d7db0a6c53e1b14c98bbce10569c8edd4` and Symbolica to `394f6e16d97823ac3920e95a5537741a26622dcd`. RustRed supplies the numerical IBP rows, prime and point streams, Newton/Thiele interpolation and CRT/Wang/MQRR lifting. The dense linear solves use Symbolica's finite-field matrix arithmetic. The on-shell external constraints and the fixed mass ratio enter the numerical IBP family. Its independent invariants are sampled at generic finite-field points. [Pinned Cargo manifest](../Cargo.toml)
+
 The compact massive families fix $m_H^2/m_t^2=12/23$. The physical five-master triangle connections default to $1562500/3003289$. All scalar products use units of $m_t^2$. The first variable $d$ is the spacetime dimension. Each coefficient is a pair of sparse polynomials with ordered exponent vectors and exact rational strings. The first nonzero denominator term in lexicographic exponent order has coefficient one.
 
 | Example | Variables after $d$ | Reconstructed quantities |
@@ -21,7 +33,7 @@ The compact massive families fix $m_H^2/m_t^2=12/23$. The physical five-master t
 | `box-de` | $s,a,b$ | Three full derivative matrices for the nine physical heavy-box masters |
 | `pentagon` and `pentagon-boxes` | $s,x_{13},x_{14},x_{23},x_{24}$ | Five dotted pentagon targets onto the top master and all five four-line masters, respectively. Each $x_{ij}$ is twice an incoming momentum dotted with the outgoing top or antitop |
 | `pentagon-survey` | Same five pentagon invariants | Measured scalar and coordinate degrees of all 115 coefficients across the twenty-three RustRed masters |
-| `rank-three` and `rank-three-survey` | $s,t_{13},t_{14},t_{23},t_{24}$ | The three genuinely projected $D_j^3$ targets of the $gg$ graph D099, $t_{ij}=1-x_{ij}$. The first run takes the four-line master left after each pinch. The survey requests every master coefficient of all three targets |
+| `rank-three` and `rank-three-survey` | $s,t_{13},t_{14},t_{23},t_{24}$ | The five genuinely projected $D_j^3$ targets of the $gg$ graph D099, $t_{ij}=1-x_{ij}$. The first run takes the four-line master left after each pinch. The survey requests every master coefficient of all five targets |
 
 ## How probes are counted
 
@@ -32,3 +44,10 @@ After clearing matched denominators, outputs with identical candidate numerator 
 When the total-degree ansatz exceeds the matrix limit, separate coordinate-line probes bound each variable’s degree. If the cleared numerator still has too many candidate monomials, multiplicative progressions identify its nonzero monomials from the characteristic roots of a Berlekamp–Massey recurrence. The code checks that the candidate monomial images are distinct, demands the same support on two unused primes and fits the coefficients on independent multivariate points. The candidate set and the sequence length have finite bounds, and a large residual denominator can still make a fit impractical. [Ben-Or and Tiwari](https://doi.org/10.1145/62212.62241)
 
 The report counts attempts, successful samples, oracle errors, fitting primes, prime restarts, validation and elapsed time. Both methods use the same prefix of each training-point stream for a matched comparison. Discovery and held-out verification are executed once. The standalone totals charge those phases to each method. The comparison total counts every oracle invocation actually executed, including repeated training inputs between methods. Fixture timings include selection, reduction, interpolation and verification wherever indicated by their field names.
+
+
+## Resource settings
+
+The reference run permits 1,300 independent unknowns in each dense linear fit, 100,000 candidate monomials per output for sparse root identification, 8,192 consecutive samples per geometric progression, and 32 training primes. The environment variables `PP_TTH_DENSE_UNKNOWNS`, `PP_TTH_SPARSE_CANDIDATES`, `PP_TTH_SPARSE_SAMPLES` and `PP_TTH_LIFT_PRIMES` override these budgets. The training-prime budget accepts 2 through 4,096. Held-out primes remain disjoint for all supported training budgets. Each metric file records the settings actually used. A smaller budget provides a repeatable way to measure failure and measure the linear complexity of a difficult coefficient on a genuine geometric sequence. For a polynomial numerator over the tested denominator, this complexity bounds the number of its nonzero monomials from below.
+
+For the heavy box, the momentum-space solver differentiates the external chord Gram matrix and reduces the resulting signed integrals in RustRed. Opposite orientations of the equal-mass tadpole coincide. The four equal-mass triangles with one null chord are divided differences on four squared-momentum arguments. This gives the exact relation $aI_{1110}=(s-b)I_{1011}+(a-s)I_{1101}+bI_{0111}$ used to project the raw Laporta columns onto nine physical masters. The final 16 checks use a separately compiled projective Feynman-parameter solver on the same physical basis.

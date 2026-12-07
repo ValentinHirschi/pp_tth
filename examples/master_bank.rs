@@ -5,6 +5,8 @@ mod box_oracle;
 mod campaign;
 #[path = "master_bank/physical.rs"]
 mod physical;
+#[path = "master_bank/published.rs"]
+mod published;
 use pp_tth::{
     families::{Family, Inventory, Mass, Propagator},
     master_bank::{CommonBank, ScalarBank, SectorCatalog},
@@ -28,14 +30,28 @@ fn main() -> Result<(), String> {
         return box_oracle::stream();
     }
     let is_physical = first == "physical";
+    let is_published = first == "published";
     let is_campaign = first == "campaign";
-    let path = if is_campaign || is_physical {
+    let path = if is_campaign || is_physical || is_published {
         "benchmarks/one-loop-families.json".to_owned()
     } else {
         first
     };
     let input: Value = serde_json::from_slice(&std::fs::read(path).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
+    if is_published {
+        let channel = args.next().ok_or("published requires gg or qqbar")?;
+        let directory = args
+            .next()
+            .ok_or("published requires the authors' data directory")?;
+        let mode = args.next().unwrap_or_else(|| "source".into());
+        let out = published::run(&input, &channel, std::path::Path::new(&directory), &mode)?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
     if is_physical {
         let kind = args.next().ok_or("physical requires a selection")?;
         let mode = args.next().unwrap_or_else(|| "connection".into());
@@ -175,7 +191,7 @@ struct Oracle {
 
 fn d099() -> Result<Value, String> {
     let fixture: Tables =
-        serde_json::from_str(include_str!("../reduction/fixtures/ibp-comparison.json"))
+        serde_json::from_str(include_str!("../data/reductions/ibp-comparison.json"))
             .map_err(|e| e.to_string())?;
     let raw = fixture
         .families
@@ -253,7 +269,7 @@ struct TriangleDe {
 
 fn triangle_de() -> Result<Value, String> {
     let fixture: Value =
-        serde_json::from_str(include_str!("../reduction/fixtures/ibp-comparison.json"))
+        serde_json::from_str(include_str!("../data/reductions/ibp-comparison.json"))
             .map_err(|e| e.to_string())?;
     let reference: TriangleDe =
         serde_json::from_value(fixture["physical_ratio_triangle_de_probe"].clone())

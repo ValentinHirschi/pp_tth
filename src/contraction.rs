@@ -9,8 +9,10 @@ mod algebra;
 mod assembly;
 mod network;
 mod polynomial;
-pub use assembly::{MasterProjection, RawAmplitude};
+mod table;
+pub use assembly::{MasterProjection, MasterValues, RawAmplitude};
 pub use polynomial::{DiagramProjector, DimensionalCoefficient, HelicityTargets, SamplingCheck};
+pub use table::{MissingTableRows, PointReductionTable};
 
 use crate::amplitude::{C64, ExternalStates};
 use crate::families::{Channel, Family, Shift, external_carriers, route_diagram};

@@ -107,7 +107,7 @@ impl ReconstructedMap {
 /// arbitrary exact expressions. Call once when preparing a projection or DE.
 pub fn bubble_coefficient(label: &str, d: &Atom, s: &Atom) -> Result<Atom> {
     reconstructed_coefficient(
-        include_str!("../reduction/fixtures/bubble-reconstruction.json"),
+        include_str!("../data/reductions/bubble-reconstruction.json"),
         label,
         d,
         s,

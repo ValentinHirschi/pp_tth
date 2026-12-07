@@ -12,6 +12,8 @@ mod connection;
 mod moments;
 mod physical;
 pub use physical::{BankPoint, DimensionalBank, PhysicalConnection, PreparedBank};
+mod published;
+pub use published::PublishedBoundary;
 mod reduction;
 mod symmetries;
 #[cfg(test)]

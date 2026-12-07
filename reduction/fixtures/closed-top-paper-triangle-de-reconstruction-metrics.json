@@ -1,0 +1,2214 @@
+{
+  "additional_guided_axis_discovery": {
+    "bounds": null,
+    "prime_runs": [],
+    "wall_seconds": 0.000113451
+  },
+  "attempted_oracle_calls": {
+    "comparison_actual_including_repeated_training_inputs": 298,
+    "standalone_dense": 226,
+    "standalone_guided": 116
+  },
+  "build_profile": "release",
+  "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
+  "curvature": {
+    "axes": [
+      "a",
+      "b"
+    ],
+    "basis": [
+      "111",
+      "110",
+      "101",
+      "011",
+      "010"
+    ],
+    "entries_proved_zero": 25,
+    "ibp_probes": 0,
+    "method": "exact sparse polynomial identity over Q, after reading exported terms and clearing denominators",
+    "wall_seconds": 0.31600967
+  },
+  "denominator_guided": {
+    "accepted_primes_for_stable_lift": 2,
+    "outputs": [
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 14,
+        "independent_unknowns": 35,
+        "label": "d111_da_from_111",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 20,
+        "fitted_numerator_terms": 20,
+        "independent_unknowns": 35,
+        "label": "d111_da_from_110",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 20,
+        "label": "d111_da_from_101",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 20,
+        "label": "d111_da_from_011",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 9,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 10,
+        "label": "d111_da_from_010",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 3,
+        "independent_unknowns": 10,
+        "label": "d110_da_from_110",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 2,
+        "independent_unknowns": 4,
+        "label": "d110_da_from_010",
+        "numerator_monomials": 4,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 14,
+        "independent_unknowns": 35,
+        "label": "d111_db_from_111",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 20,
+        "label": "d111_db_from_110",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 20,
+        "fitted_numerator_terms": 20,
+        "independent_unknowns": 35,
+        "label": "d111_db_from_101",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 20,
+        "label": "d111_db_from_011",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 9,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 10,
+        "label": "d111_db_from_010",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 3,
+        "independent_unknowns": 10,
+        "label": "d101_db_from_101",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 2,
+        "independent_unknowns": 4,
+        "label": "d101_db_from_010",
+        "numerator_monomials": 4,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      }
+    ],
+    "per_output_kept_primes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "prime_runs": [
+      {
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000180581,
+        "matrix_seconds": 0.000430002,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
+        "phase": "fit",
+        "samples": {
+          "accepted": 36,
+          "attempted": 36,
+          "first_rejection": null,
+          "oracle_seconds": 0.0038673759999999996,
+          "prime": 4611686018427387751,
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
+        }
+      },
+      {
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000744353,
+        "matrix_seconds": 0.000505313,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
+        "phase": "crt_lift",
+        "samples": {
+          "accepted": 36,
+          "attempted": 36,
+          "first_rejection": null,
+          "oracle_seconds": 0.0038100840000000005,
+          "prime": 4611686018427387737,
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
+        }
+      }
+    ],
+    "samples_per_fit_prime_target": 36,
+    "training_wall_seconds": 0.00999491
+  },
+  "denominator_hypotheses": [
+    "a",
+    "b",
+    "d-1",
+    "d-2",
+    "d-3",
+    "d-4",
+    "d-5",
+    "triangle_modified_Cayley",
+    "triangle_external_Gram",
+    "a-4",
+    "b-4"
+  ],
+  "dense_total_degree": {
+    "accepted_primes_for_stable_lift": 2,
+    "outputs": [
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 14,
+        "independent_unknowns": 69,
+        "label": "d111_da_from_111",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 20,
+        "fitted_numerator_terms": 20,
+        "independent_unknowns": 90,
+        "label": "d111_da_from_110",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 56
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 54,
+        "label": "d111_da_from_101",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 54,
+        "label": "d111_da_from_011",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 9,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 29,
+        "label": "d111_da_from_010",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 20
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 3,
+        "independent_unknowns": 19,
+        "label": "d110_da_from_110",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 2,
+        "independent_unknowns": 13,
+        "label": "d110_da_from_010",
+        "numerator_monomials": 4,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_da_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 14,
+        "independent_unknowns": 69,
+        "label": "d111_db_from_111",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 54,
+        "label": "d111_db_from_110",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 20,
+        "fitted_numerator_terms": 20,
+        "independent_unknowns": 90,
+        "label": "d111_db_from_101",
+        "numerator_monomials": 35,
+        "residual_denominator_monomials": 56
+      },
+      {
+        "fitted_denominator_terms": 15,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 54,
+        "label": "d111_db_from_011",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 35
+      },
+      {
+        "fitted_denominator_terms": 9,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 29,
+        "label": "d111_db_from_010",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 20
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d110_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 3,
+        "independent_unknowns": 19,
+        "label": "d101_db_from_101",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d101_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 2,
+        "fitted_numerator_terms": 2,
+        "independent_unknowns": 13,
+        "label": "d101_db_from_010",
+        "numerator_monomials": 4,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d011_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_111",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_110",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_101",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_011",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 1,
+        "fitted_numerator_terms": 0,
+        "independent_unknowns": 1,
+        "label": "d010_db_from_010",
+        "numerator_monomials": 1,
+        "residual_denominator_monomials": 1
+      }
+    ],
+    "per_output_kept_primes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "prime_runs": [
+      {
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000811633,
+        "matrix_seconds": 0.018297815,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
+        "phase": "fit",
+        "samples": {
+          "accepted": 91,
+          "attempted": 91,
+          "first_rejection": null,
+          "oracle_seconds": 0.009631063999999998,
+          "prime": 4611686018427387751,
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
+        }
+      },
+      {
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.003081862,
+        "matrix_seconds": 0.017776842,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
+        "phase": "crt_lift",
+        "samples": {
+          "accepted": 91,
+          "attempted": 91,
+          "first_rejection": null,
+          "oracle_seconds": 0.009543678999999998,
+          "prime": 4611686018427387737,
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
+        }
+      }
+    ],
+    "samples_per_fit_prime_target": 91,
+    "training_wall_seconds": 0.060265486
+  },
+  "exact_dense_guided_agreement": true,
+  "family": "closed-top-triangle-de",
+  "flattening": [
+    "axis (a, b)",
+    "master row",
+    "master column"
+  ],
+  "guided_sparse_numerator_support": {
+    "coordinate_dense_limit": null,
+    "prime_runs": [],
+    "wall_seconds": 0.0
+  },
+  "limits": {
+    "dense_independent_unknowns": 1300,
+    "sparse_candidate_monomials_per_output": 100000,
+    "sparse_sequence_budget_per_prime": 8192,
+    "training_prime_budget": 32
+  },
+  "mH2_over_mt2": "12/23",
+  "physical_master_basis": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "schema": "pp-tth-reconstruction-benchmark-v1",
+  "selection": {
+    "candidate_rows": 120,
+    "closure_pivots": 27,
+    "columns": 106,
+    "master_count": 7,
+    "nonzero_terms": 649,
+    "rank": 93,
+    "seeds": 40,
+    "selected_rows": 28,
+    "selection_wall_seconds": 0.008700315,
+    "zero_targets": 0
+  },
+  "selection_and_reconstruction_wall_seconds": 0.451881425,
+  "shapes": [
+    {
+      "label": "d111_da_from_111",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 4,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_da_from_110",
+      "shape": {
+        "denominator": 5,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "numerator": 4,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_da_from_101",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_da_from_011",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_da_from_010",
+      "shape": {
+        "denominator": 3,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "numerator": 2,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_da_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_da_from_110",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "numerator": 2,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_da_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_da_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_da_from_010",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "numerator": 1,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_da_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_da_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_da_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_da_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_da_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_da_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_da_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_da_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_da_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_da_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_da_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_da_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_da_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_da_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_da_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_db_from_111",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 4,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_db_from_110",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_db_from_101",
+      "shape": {
+        "denominator": 5,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "numerator": 4,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_db_from_011",
+      "shape": {
+        "denominator": 4,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d111_db_from_010",
+      "shape": {
+        "denominator": 3,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "numerator": 2,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_db_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_db_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_db_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_db_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d110_db_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_db_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_db_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_db_from_101",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "numerator": 2,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_db_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d101_db_from_010",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "numerator": 1,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_db_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_db_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_db_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_db_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d011_db_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_db_from_111",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_db_from_110",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_db_from_101",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_db_from_011",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "d010_db_from_010",
+      "shape": {
+        "denominator": 0,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "numerator": 0,
+        "remaining_denominator": 0
+      }
+    }
+  ],
+  "shared_discovery": {
+    "prime_runs": [
+      {
+        "accepted": 14,
+        "attempted": 14,
+        "first_rejection": null,
+        "oracle_seconds": 0.0025227509999999997,
+        "prime": 4611686018427387847,
+        "rejected": 0,
+        "seed": 67807022317036,
+        "unusable_profile": null
+      },
+      {
+        "accepted": 14,
+        "attempted": 14,
+        "first_rejection": null,
+        "oracle_seconds": 0.0017416969999999997,
+        "prime": 4611686018427387817,
+        "rejected": 0,
+        "seed": 67807022317037,
+        "unusable_profile": null
+      }
+    ],
+    "wall_seconds": 0.005367221
+  },
+  "shared_off_slice_validation": {
+    "prime_runs": [
+      {
+        "fitted_denominator_undefined": 0,
+        "samples": {
+          "accepted": 8,
+          "attempted": 8,
+          "first_rejection": null,
+          "oracle_seconds": 0.0003979719999999999,
+          "prime": 4611686018427387461,
+          "rejected": 0,
+          "seed": 155916691354739,
+          "unusable_profile": null
+        },
+        "verified": 8
+      },
+      {
+        "fitted_denominator_undefined": 0,
+        "samples": {
+          "accepted": 8,
+          "attempted": 8,
+          "first_rejection": null,
+          "oracle_seconds": 0.00031254,
+          "prime": 4611686018427387421,
+          "rejected": 0,
+          "seed": 155916691354740,
+          "unusable_profile": null
+        },
+        "verified": 8
+      }
+    ],
+    "verifier": "independent parametric index shift reductions and derivative of each off-shell two-line master",
+    "wall_seconds": 0.001152815
+  },
+  "variables": [
+    "d",
+    "a",
+    "b"
+  ]
+}

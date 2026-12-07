@@ -149,7 +149,7 @@ impl GluonTriangle {
         };
         let start = Instant::now();
         let (basis, system) = five_master_system(
-            include_str!("../../reduction/fixtures/triangle-de-reconstruction.json"),
+            include_str!("../../data/reductions/triangle-de-reconstruction.json"),
             epsilon,
             a,
             b,

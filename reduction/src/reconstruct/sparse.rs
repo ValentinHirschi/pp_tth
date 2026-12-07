@@ -87,11 +87,13 @@ pub(super) fn discover_support(
     factors: &[Factor],
     bounds: &[Vec<usize>],
     primes: &[u64],
+    candidate_limit: usize,
+    sample_limit: usize,
 ) -> Result<(Vec<Vec<Powers>>, Vec<Value>), String> {
     let candidates: Vec<_> = shapes
         .iter()
         .zip(bounds)
-        .map(|(s, b)| monomials(dims, s.numerator, 100_000, Some(b)))
+        .map(|(s, b)| monomials(dims, s.numerator, candidate_limit, Some(b)))
         .collect::<Result<_, _>>()?;
     let union: BTreeSet<_> = candidates.iter().flat_map(|m| m.iter().cloned()).collect();
     let mut diagnostics = Vec::new();
@@ -145,7 +147,7 @@ pub(super) fn discover_support(
             continue;
         };
         let mut profile = None;
-        for _ in 0..8192 {
+        for _ in 0..sample_limit {
             let raw: Vec<_> = point.iter().map(|v| f.from_element(v)).collect();
             let Some(ys) = count.sample(oracle, &raw, shapes.len())? else {
                 break;
@@ -206,7 +208,15 @@ pub(super) fn discover_support(
                 f.mul_assign(x, base);
             }
         }
-        diagnostics.push(json!({"samples":count,"candidate_union":union.len(),"max_recurrence_order":rec.iter().map(|r|r.len).max(),"complete":profile.is_some()}));
+        let orders = rec.iter().map(|r| r.len).collect::<Vec<_>>();
+        let maximum = orders.iter().copied().max().unwrap_or(0);
+        let too_short =
+            profile.is_none() && count.accepted == sample_limit && 2 * maximum + 4 > sample_limit;
+        diagnostics.push(json!({"samples":count,"candidate_union":union.len(),"max_recurrence_order":maximum,"observed_prefix_linear_complexities":orders,"complete":profile.is_some()}));
+        if too_short {
+            return Err(json!({"reason":"geometric sequence budget exhausted","configured_sequence_length":sample_limit,
+                "observed_lower_bound_on_largest_numerator_support":maximum,"prime_runs":diagnostics}).to_string());
+        }
         if let Some(shape) = profile {
             if old.contains(&shape) {
                 return Ok((shape, diagnostics));

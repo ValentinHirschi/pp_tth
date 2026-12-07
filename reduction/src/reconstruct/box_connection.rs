@@ -233,6 +233,11 @@ impl BoxVerifier {
             .stdout(Stdio::piped())
             .spawn()
             .map_err(|e| format!("{}: {e}", path.display()))?;
+        // Keep the actual process image open. Concurrent Cargo relinking can
+        // replace the pathname while the independent solver is running.
+        let image = std::fs::File::open(format!("/proc/{}/exe", child.id()))
+            .or_else(|_| std::fs::File::open(path))
+            .ok();
         let mut inp = child.stdin.take().ok_or("no oracle stdin")?;
         let mut lines = BufReader::new(child.stdout.take().ok_or("no oracle stdout")?).lines();
         let mut samples = BTreeMap::new();
@@ -294,10 +299,13 @@ impl BoxVerifier {
             return Err(format!("box oracle exited {status}"));
         }
         let wall_seconds = start.elapsed().as_secs_f64();
-        let digest = Command::new("sha256sum")
-            .arg(path)
-            .output()
-            .ok()
+        let digest = image
+            .and_then(|file| {
+                Command::new("sha256sum")
+                    .stdin(Stdio::from(file))
+                    .output()
+                    .ok()
+            })
             .and_then(|o| {
                 let text = std::str::from_utf8(&o.stdout).ok()?;
                 let hex = text.split_whitespace().next()?;

@@ -53,7 +53,7 @@ impl GgLightQuarkProjection {
             let bubble =
                 bubble_coefficient("vacuum_polarization", d, s).map_err(|e| e.to_string())?;
             let triangle = reconstructed_coefficient(
-                include_str!("../../reduction/fixtures/gluon-triangle-reconstruction.json"),
+                include_str!("../../data/reductions/gluon-triangle-reconstruction.json"),
                 "gluon_triangle",
                 d,
                 s,
