@@ -13,9 +13,10 @@ use symbolica::prelude::Rational;
 pub enum PentagonRoute {
     Gg,
     Quark,
+    QuarkCrossed,
 }
 impl PentagonRoute {
-    pub(super) fn lines(self) -> [([i16; 4], i64); 4] {
+    pub fn lines(self) -> [([i16; 4], i64); 4] {
         match self {
             Self::Gg => [
                 ([0, 0, 0, -1], 6),
@@ -23,6 +24,9 @@ impl PentagonRoute {
                 ([0, 1, 0, -1], 6),
                 ([1, 1, 0, -1], 6),
             ],
+            Self::QuarkCrossed => Self::Quark
+                .lines()
+                .map(|([a, b, c, d], pdg)| ([b, a, d, c], pdg)),
             Self::Quark => [
                 ([1, 1, -1, 0], 6),
                 ([0, 0, 0, 1], 6),
@@ -35,12 +39,16 @@ impl PentagonRoute {
         match self {
             Self::Gg => "gg-five-point-pentagon-bubble",
             Self::Quark => "qqbar-five-point-pentagon-bubble",
+            Self::QuarkCrossed => "qqbar-crossed-five-point-pentagon-bubble",
         }
     }
-    fn source(self) -> String {
+    pub(super) fn source(self) -> String {
         let specs = match self {
             Self::Gg => {
                 "prop(T1,(q-tb)^2-1,1),prop(T2,(q+t)^2-1,1),prop(T3,(q+p2-tb)^2-1,1),prop(T4,(q+p1+p2-tb)^2-1,1),"
+            }
+            Self::QuarkCrossed => {
+                "prop(T1,(q+p1+p2-tb)^2-1,1),prop(T2,(q+t)^2-1,1),prop(T3,(q+p1+p2)^2,1),prop(T4,(q+p2)^2,1),"
             }
             Self::Quark => {
                 "prop(T1,(q+p1+p2-t)^2-1,1),prop(T2,(q+tb)^2-1,1),prop(T3,(q+p1+p2)^2,1),prop(T4,(q+p1)^2,1),"
@@ -100,6 +108,30 @@ fn power(f: &Zp64, v: Zp, n: i16) -> Result<Zp, String> {
         f.pow(&v, n as u64)
     })
 }
+pub(super) fn external_gram(f: &Zp64, point: [Zp; 7]) -> [[Zp; 4]; 4] {
+    let [_, h, s, t13, t14, t23, t24] = point;
+    let one = f.one();
+    let two = f.to_element(2);
+    let half = f.inv(&two);
+    let mut g = [[f.zero(); 4]; 4];
+    let tt = [s, t13, t14, t23, t24]
+        .iter()
+        .fold(f.add(&h, &two), |a, b| f.sub(&a, b));
+    for (i, j, dot2) in [
+        (0, 1, s),
+        (0, 2, f.sub(&one, &t13)),
+        (0, 3, f.sub(&one, &t14)),
+        (1, 2, f.sub(&one, &t23)),
+        (1, 3, f.sub(&one, &t24)),
+        (2, 3, tt),
+        (2, 2, two),
+        (3, 3, two),
+    ] {
+        g[i][j] = f.mul(&half, &dot2);
+        g[j][i] = g[i][j];
+    }
+    g
+}
 struct Fibre<'a> {
     f: &'a Zp64,
     d: Zp,
@@ -110,27 +142,10 @@ struct Fibre<'a> {
 }
 impl<'a> Fibre<'a> {
     fn new(f: &'a Zp64, point: [Zp; 7], q: [i16; 4], route: PentagonRoute) -> Result<Self, String> {
-        let [d, h, s, t13, t14, t23, t24] = point;
+        let d = point[0];
         let one = f.one();
         let two = f.to_element(2);
-        let half = f.inv(&two);
-        let mut g = [[f.zero(); 4]; 4];
-        let tt = [s, t13, t14, t23, t24]
-            .iter()
-            .fold(f.add(&h, &two), |a, b| f.sub(&a, b));
-        for (i, j, dot2) in [
-            (0, 1, s),
-            (0, 2, f.sub(&one, &t13)),
-            (0, 3, f.sub(&one, &t14)),
-            (1, 2, f.sub(&one, &t23)),
-            (1, 3, f.sub(&one, &t24)),
-            (2, 3, tt),
-            (2, 2, two),
-            (3, 3, two),
-        ] {
-            g[i][j] = f.mul(&half, &dot2);
-            g[j][i] = g[i][j];
-        }
+        let g = external_gram(f, point);
         let bilinear = |a: [i16; 4], b: [i16; 4]| {
             let mut r = f.zero();
             for i in 0..4 {

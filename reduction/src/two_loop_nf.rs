@@ -1,6 +1,7 @@
 //! Two-loop scalar controls for a quark bubble on an off-shell heavy-quark line
 //! and an exchanged gluon inside a quark vacuum polarization.
 pub mod abelian;
+pub mod fractional;
 pub mod graph;
 mod massless;
 pub mod pentagon;
@@ -90,7 +91,7 @@ impl Sector {
 
 /// Ordinary RustRed identities keep every index symbolic until it is used.
 type IndexRules = GeneratedRows<5>;
-struct GeneratedRows<const N: usize> {
+pub(crate) struct GeneratedRows<const N: usize> {
     terms: Vec<Vec<([i16; N], Coefficient)>>,
     parameter_order: Vec<usize>,
 }
@@ -100,7 +101,11 @@ impl GeneratedRows<5> {
     }
 }
 impl<const N: usize> GeneratedRows<N> {
-    fn compile(source: &str, names: &[&str], ordinary_count: usize) -> Result<Self, String> {
+    pub(crate) fn compile(
+        source: &str,
+        names: &[&str],
+        ordinary_count: usize,
+    ) -> Result<Self, String> {
         let compiler = Compiler::new(Limits::default()).map_err(|e| e.to_string())?;
         let family = compiler
             .compile_compact(source, None)
@@ -155,21 +160,29 @@ impl<const N: usize> GeneratedRows<N> {
         })
     }
     /// RustRed ordinals order the contraction momentum first, differentiated loop second.
-    fn row(
+    pub(crate) fn row(
         &self,
         f: &Zp64,
         point: &[Zp],
         seed: [i16; N],
         combination: &[(usize, i64)],
     ) -> Result<BTreeMap<[i16; N], Zp>, String> {
+        let indices = seed.map(|n| Integer::from(i64::from(n)).to_finite_field(f));
+        self.row_at(f, point, seed, indices, combination)
+    }
+    pub(crate) fn row_at(
+        &self,
+        f: &Zp64,
+        point: &[Zp],
+        seed: [i16; N],
+        indices: [Zp; N],
+        combination: &[(usize, i64)],
+    ) -> Result<BTreeMap<[i16; N], Zp>, String> {
         let variables: Vec<_> = self
             .parameter_order
             .iter()
             .map(|&i| point[i])
-            .chain(
-                seed.iter()
-                    .map(|&n| Integer::from(i64::from(n)).to_finite_field(f)),
-            )
+            .chain(indices)
             .collect();
         let mut out = BTreeMap::new();
         for &(ordinal, n) in combination {
