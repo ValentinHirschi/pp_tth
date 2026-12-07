@@ -137,13 +137,17 @@ impl FullVirtualOptions {
         warm_digits: Option<u32>,
         published: bool,
     ) -> Self {
+        // The ancillary fits verify five digits at scalar ε² and two at
+        // scalar ε³. The virtual numerator can require one additional order.
+        let default_digits = match (published, last_epsilon_power) {
+            (false, _) => Self::default().source_digits,
+            (true, 1) => 5,
+            (true, 2) => 2,
+            (true, _) => 6,
+        };
         Self {
             last_epsilon_power,
-            source_digits: source_digits.unwrap_or(if published {
-                6
-            } else {
-                Self::default().source_digits
-            }),
+            source_digits: source_digits.unwrap_or(default_digits),
             warm_digits,
         }
     }
@@ -796,10 +800,19 @@ mod tests {
     fn validates_requested_orders_and_precision_before_preparation() {
         let mut options = FullVirtualOptions::default();
         assert_eq!(options.profiles().unwrap().1.digits, 9);
-        assert_eq!(
-            FullVirtualOptions::for_source(0, None, None, true).source_digits,
-            6
-        );
+        let measured: serde_json::Value =
+            serde_json::from_str(include_str!("../../benchmarks/master-bank.json")).unwrap();
+        let fit = &measured["independent_published_82_master_source"]["minimum_digits_by_order"];
+        for (power, expected) in [(-2, 6), (-1, 6), (0, 6), (1, 5), (2, 2)] {
+            let implicit = FullVirtualOptions::for_source(power, None, None, true);
+            assert_eq!(implicit.source_digits, expected);
+            assert!(u64::from(implicit.source_digits) <= fit[(power + 3) as usize].as_u64().unwrap());
+            implicit.validate().unwrap();
+            assert_eq!(
+                FullVirtualOptions::for_source(power, Some(12), None, true).source_digits,
+                12
+            );
+        }
         assert_eq!(
             FullVirtualOptions::for_source(0, None, None, false).source_digits,
             12
