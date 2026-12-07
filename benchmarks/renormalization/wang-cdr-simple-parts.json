@@ -1,0 +1,68 @@
+{
+  "observable": "CDR spin-summed, unaveraged 2<B|M2> simple pole, five active light flavours and one decoupled top, mt=mu=1, a\u00b2 stripped",
+  "formula": "V[-1]=U_CDR+2<B|Gamma0 H[0]>/2-6*H1_CDR[+1]. The 2x2 trace is independent of the native amplitude; finite colour comes from MadLoop.",
+  "light_flavour_degrees": "These are sums at n_l=5, n_h=1. Per-degree tests for n_l\u00b2, n_l\u00b9 and the inferred n_l\u2070 at 2 TeV are in wang-light-flavour-simple.json.",
+  "references": [
+    "https://arxiv.org/abs/2202.02913",
+    "https://arxiv.org/abs/2402.00431"
+  ],
+  "events": [
+    {
+      "point": "boost1",
+      "born": 1.837548395958251,
+      "physical_born_colour_residual_over_born": 1.8457916094449238e-14,
+      "born_epsilon_one": -2.173658995568537,
+      "born_epsilon_two": 2.0011627161710233,
+      "universal_cdr_born_part": {
+        "re": -809.6164544891549,
+        "im": 1405.935869532469
+      },
+      "finite_colour_mixing": {
+        "re": -1773.5031038449051,
+        "im": 7884.04131897185
+      },
+      "published_converted_real": -3977.3238161504796,
+      "cdr_hard_epsilon_one_real_required_by_table": 232.3673763027366,
+      "native_inclusive_hard_epsilon_one": {
+        "im": -654.294506295696,
+        "re": 291.1179819700229
+      },
+      "native_minus_required_hard_real": 58.75060566728632,
+      "native_Soft_and_mixing_reconstruction_residual_over_born": 2.47128325608535e-10
+    },
+    {
+      "point": "boost2",
+      "born": 0.6645448770189752,
+      "physical_born_colour_residual_over_born": 4.209132676813957e-17,
+      "born_epsilon_one": -1.09630237396577,
+      "born_epsilon_two": 0.8793084780446538,
+      "universal_cdr_born_part": {
+        "re": -1194.0670666088809,
+        "im": 878.7867484255045
+      },
+      "finite_colour_mixing": {
+        "re": -4196.5678872415465,
+        "im": 4632.769114358344
+      },
+      "published_converted_real": -7775.293231785383,
+      "cdr_hard_epsilon_one_real_required_by_table": 397.4430463224926
+    },
+    {
+      "point": "boost3",
+      "born": 0.17122682177359058,
+      "physical_born_colour_residual_over_born": 3.647938443676842e-16,
+      "born_epsilon_one": -0.2799597546666782,
+      "born_epsilon_two": 0.22514949795779446,
+      "universal_cdr_born_part": {
+        "re": -585.8803307899939,
+        "im": 297.54911238986773
+      },
+      "finite_colour_mixing": {
+        "re": -2687.9168465994635,
+        "im": 1985.795615473002
+      },
+      "published_converted_real": -4539.364587757522,
+      "cdr_hard_epsilon_one_real_required_by_table": 210.92790172801074
+    }
+  ]
+}

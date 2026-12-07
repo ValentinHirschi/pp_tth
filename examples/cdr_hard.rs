@@ -12,6 +12,8 @@ use serde_json::json;
 use std::{error::Error, path::PathBuf, time::Instant};
 #[path = "cdr_hard/batches.rs"]
 mod batches;
+#[path = "cdr_hard/dotted.rs"]
+mod dotted;
 #[allow(dead_code)]
 #[path = "support/full_comparison.rs"]
 mod full_comparison;
@@ -26,17 +28,25 @@ mod transported;
 fn main() -> Result<(), Box<dyn Error>> {
     let mut args = std::env::args().skip(1);
     let dir = PathBuf::from(args.next().ok_or(
-        "usage: cdr_hard <ancillary-directory> <light|closed-higgs|full|labels|range|counterterms> [labels or offsets]; cdr_hard <ordered-scalar-solution.json> transported <event>",
+        "usage: cdr_hard <ancillary-directory> <light|closed-higgs|full|labels|range|counterterms> [labels or offsets]; cdr_hard <ordered-scalar-solution.json> <transported|transported-mirror> <event>",
     )?);
     let mode = args
         .next()
         .ok_or("an explicit graph selection is required")?;
-    if mode == "transported" {
+    if mode == "dotted-samples" {
+        let authors = PathBuf::from(
+            args.next()
+                .ok_or("dotted-samples needs the directory containing the authors' calc.wl")?,
+        );
+        return dotted::run(&dir, &authors);
+    }
+    if matches!(mode.as_str(), "transported" | "transported-mirror") {
         return transported::run(
             &dir,
             &args
                 .next()
                 .ok_or("transported requires a Chen or Wang point label")?,
+            mode == "transported-mirror",
         );
     }
     if mode == "massive-finite" {

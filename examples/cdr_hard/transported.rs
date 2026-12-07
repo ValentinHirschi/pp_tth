@@ -1,10 +1,15 @@
 //! Apply transported ordered masters at a published event. The reported full
 //! amplitude is formed before the published two-loop pole is read.
 use pp_tth::{
+    amplitude::C64,
     families::Channel,
     kinematics::{Orientation, PhaseSpacePoint},
     ordered_solution::OrderedPhysicalSolution,
-    two_loop_ir::full_gluon::full_gluon_poles_from_amplitude,
+    two_loop_ir::{
+        GluonHardInput,
+        full_gluon::{full_gluon_poles_from_amplitude, gluon_flavour_components},
+        light_poles,
+    },
     virtual_amplitude::{FullVirtual, VirtualProcess},
 };
 use serde_json::{Value, json};
@@ -12,6 +17,37 @@ use std::{collections::BTreeMap, error::Error, path::Path, time::Instant};
 use symbolica::prelude::Rational;
 
 type Check<T> = Result<T, Box<dyn Error>>;
+
+/// Resolve powers of the light flavour count at fixed n_h=1. The finite
+/// signed native one-loop helicities fix the linear term. Only the constant
+/// term is inferred by subtracting the two resolved coefficients from the
+/// complete signed inclusive simple pole.
+fn light_powers(point: &PhaseSpacePoint, full: &FullVirtual, inclusive: C64) -> Check<Value> {
+    let j = full
+        .epsilon_powers
+        .iter()
+        .position(|&p| p == 0)
+        .ok_or("missing native finite input")?;
+    let rows = full
+        .helicities
+        .iter()
+        .map(|h| (h.helicities, h.born, h.hard_interference[j]))
+        .collect::<Vec<_>>()
+        .try_into()
+        .map_err(|_| "sixteen physical gluon helicities required")?;
+    let hard = GluonHardInput::from_five_flavour_finite(point, full.mu_squared, rows)?;
+    let light = light_poles(Channel::Gg, point, full.mu_squared, Some(&hard))?
+        .cdr_spin_sum
+        .single
+        .ok_or("missing single-light result")?;
+    let components = gluon_flavour_components(point, full.mu_squared, None, None)?;
+    let quadratic = components.cdr_spin_sum[3][3].ok_or("missing light-squared result")?;
+    Ok(
+        json!({"n_light_squared":quadratic,"n_light_linear_at_one_top":light,
+        "n_light_constant_at_one_top_inferred":inclusive-light*5.-quadratic*25.,
+        "physical_multiplicities":[1,5,25],"power_order_for_multiplicities":[0,1,2]}),
+    )
+}
 
 fn depth_counts(
     masters: &[pp_tth::families::ScalarSector],
@@ -32,7 +68,7 @@ fn depth_counts(
 
 /// Every fixed helicity and the spin sum have independent signed MadLoop
 /// interferences through the finite coefficient at the same physical event.
-fn signed_lower_control(name: &str, amplitude: &FullVirtual) -> Check<(usize, f64)> {
+fn signed_lower_control(name: &str, amplitude: &FullVirtual, reflected: bool) -> Check<(usize, f64)> {
     let table = if name.starts_with("chen") {
         include_str!("../../benchmarks/oracle/two_loop/chen_gg_one_loop.csv")
     } else {
@@ -44,6 +80,9 @@ fn signed_lower_control(name: &str, amplitude: &FullVirtual) -> Check<(usize, f6
         .ok_or("missing lower-loop controls")?
         .split(',')
         .collect::<Vec<_>>();
+    // A spatial reflection reverses every helicity and preserves the signed
+    // Born-loop interference, including its absorptive part.
+    let parity_sign = if reflected { -1 } else { 1 };
     let mut count = 0;
     let mut worst = 0_f64;
     for row in lines
@@ -59,7 +98,7 @@ fn signed_lower_control(name: &str, amplitude: &FullVirtual) -> Check<(usize, f6
                 .find(|h| {
                     h.helicities
                         .into_iter()
-                        .map(|s| if s < 0 { '-' } else { '+' })
+                        .map(|s| if parity_sign * s < 0 { '-' } else { '+' })
                         .eq(row[1].chars())
                 })
                 .ok_or("missing native helicity")?;
@@ -103,7 +142,7 @@ fn signed_lower_control(name: &str, amplitude: &FullVirtual) -> Check<(usize, f6
     Ok((count, worst))
 }
 
-pub fn run(path: &Path, name: &str) -> Check<()> {
+pub fn run(path: &Path, name: &str, reflected: bool) -> Check<()> {
     let start = Instant::now();
     let bank = OrderedPhysicalSolution::load(path)?;
     if bank.event.as_deref().is_some_and(|s| s != name)
@@ -154,10 +193,15 @@ pub fn run(path: &Path, name: &str) -> Check<()> {
     {
         return Err("the ordered solution is at a different published event".into());
     }
-    let orientation = if name.starts_with("chen") {
+    let original_orientation = if name.starts_with("chen") {
         Orientation::Negative
     } else {
         Orientation::Positive
+    };
+    let orientation = match (original_orientation, reflected) {
+        (Orientation::Positive, true) => Orientation::Negative,
+        (Orientation::Negative, true) => Orientation::Positive,
+        (original, false) => original,
     };
     let point = PhaseSpacePoint::from_invariants(x, 1., h.sqrt(), orientation)?;
     let source =
@@ -165,7 +209,7 @@ pub fn run(path: &Path, name: &str) -> Check<()> {
     let physical = VirtualProcess::new(Channel::Gg)?;
     let hw = physical.project_at(&point, 1)?;
     let hv = hw.assemble_shared(chart, &bank.masters, &bank, source, 1.)?;
-    let (lower_count, lower_error) = signed_lower_control(name, &hv)?;
+    let (lower_count, lower_error) = signed_lower_control(name, &hv, reflected)?;
     let ew = physical.project_cdr_at(&point, None)?;
     let hard = ew.hard_from_solution(chart, &bank.masters, &bank, source, &hv)?;
     let poles = full_gluon_poles_from_amplitude(&point, &hv, Some(hard.cdr_hard_epsilon_one))?;
@@ -284,6 +328,7 @@ pub fn run(path: &Path, name: &str) -> Check<()> {
         let (expected, allowance) = expected_scale.ok_or("missing an independent scale control")?;
         let allowed = allowance + scalar_error + roundoff;
         scale_checks.push(json!({"mu_over_mt":mu_over_mt,"mu_squared":mu_squared,"signed":s,
+            "signed_simple_light_flavour_coefficients":light_powers(&point,&a,s)?,
             "reference_real":expected,"source_and_geometry_allowance":allowance,"real_difference":s.re-expected,
             "scalar_abs_error":scalar_error,"projection_roundoff_estimate":roundoff,"numerator_roundoff_sensitivity":fit_sensitivity,
             "within_allowance":(s.re-expected).abs()<=allowed,
@@ -295,23 +340,26 @@ pub fn run(path: &Path, name: &str) -> Check<()> {
         2e-6
     } * expected.abs().max(hv.born);
     let allowed = last_digit + scalar_error + roundoff + geometry_error;
-    println!(
-        "{}",
-        serde_json::to_string_pretty(
-            &json!({"point":name,"seconds":start.elapsed().as_secs_f64(),
+    let mut report = json!({"point":name,"seconds":start.elapsed().as_secs_f64(),
         "scalar_source":{"h":chart.higgs_mass_squared.to_string(),"coordinates":chart.coordinates.each_ref().map(ToString::to_string),
             "masters":bank.masters.len(),"epsilon_range":[bank.first_power,bank.last_power],"accepted_charts":bank.accepted_charts,
             "working_bits":bank.working_bits,"verified_digits":bank.verified_digits,
             "hv_master_counts_by_propagators_and_highest_power":depth_counts(hw.master_order(),&hw.required_master_orders()),
             "extra_spin_master_counts_by_propagators_and_highest_power":depth_counts(ew.master_order(),&ew.required_master_orders())},
         "hard":hard,"hv":poles.hv_spin_sum,"cdr":poles.cdr_spin_sum,"paper_5F":expected,"printed_rounding":last_digit,"off_scale_direct_assemblies":scale_checks,
+        "signed_simple_light_flavour_coefficients":light_powers(&point,&hv,single)?,
         "real_difference":single.re-expected,"difference_over_born":(single.re-expected)/hv.born,
         "independent_signed_lower_loop_coefficients":lower_count,"lower_loop_max_component_difference_over_its_born":lower_error,
         "scalar_abs_error":scalar_error,"projection_roundoff_estimate":roundoff,"numerator_roundoff_sensitivity":sensitivity,
         "published_geometry_allowance":geometry_error,"within_numerical_and_printing_allowance":(single.re-expected).abs()<=allowed,
-        "scheme":"five light, one decoupled massive top; central mu=mt=1; 2<B|M2> unaveraged, a^2 stripped; publication supplies the real interference"})
-        )?
-    );
+        "scheme":"five light, one decoupled massive top; central mu=mt=1; 2<B|M2> unaveraged, a^2 stripped; publication supplies the real interference"});
+    if reflected {
+        report["parity_reflection"] = json!({
+            "signed_four_volume_over_mt4": point.invariants().signed_volume,
+            "heldout_helicities_reversed": true
+        });
+    }
+    println!("{}", serde_json::to_string_pretty(&report)?);
     if lower_error > 1e-6 {
         return Err("a signed lower-loop control exceeds the comparison tolerance of 10^-6 times its helicity Born".into());
     }

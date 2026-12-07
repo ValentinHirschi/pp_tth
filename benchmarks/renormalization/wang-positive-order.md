@@ -1,0 +1,37 @@
+# Wang 2 TeV positive-order hard interference
+
+The native real simple pole in conventional dimensional regularization (CDR) differs from Wang et al. by −352.5036340 at `μ=mt`. All numbers below use the unaveraged interference, unit couplings and top-mass units, with the appropriate power of `a=αs⁽⁵⁾/(4π)` stripped. The physical flavour counts are five light flavours and one decoupled top. The quadratic and linear coefficients of the light-flavour count agree with the paper at 2, 5 and 10 TeV. Subtraction places the 2 TeV discrepancy in the coefficient independent of that count, which includes closed-top terms. [Flavour controls](wang-light-flavour-simple.json) · [Wang et al., Table 2](https://arxiv.org/html/2402.00431v1#S6.T2)
+
+| 2 TeV observable | Independent evaluation | Native |
+| --- | ---: | ---: |
+| Universal CDR Born contribution to the simple pole | −809.616454489155 + 1405.935869532469i | −809.616454489154 + 1405.935869532468i |
+| Finite colour mixing | −1773.503103844905 + 7884.041318971850i | −1773.503103844939 + 7884.041318972304i |
+| Four-dimensional external polarizations (HV), hard interference at ε¹ | +74.886621778422 − 367.321796355500i | +74.886621778366 − 367.321796355474i |
+
+An explicit eight-component Dirac trace in six dimensions evaluates the tree interference with zero, one and two extra gluon polarizations. Interpolation at `D−4=−2ε` gives the complete CDR Born density through ε². The finite mixing uses six signed MadLoop colour bilinears and the published singlet/octet anomalous dimension. The finite-regulator decoupling relation at `μ=mt` gives a simple-pole shift of `−4π²B/3 = −24.18116765`, with `B=1.83754839595825`. After this conversion Wang’s real simple pole is −3977.32381615. The native result is −4329.82745015. [Table conversion and conventions](../oracle/two_loop_gg/cdr_direct_scales.md#open-discrepancy-at-the-wang-2-tev-point)
+
+The Born and finite colour terms enter additively. The coefficient of the remaining one-loop hard interference at ε¹ is −6. The table therefore requires `Re 2⟨B|H¹⟩_CDR[+1] = 232.367376302737`. The native value of 291.117981970023 exceeds it by 58.750605667286, accounting for the full −352.5036340 in the simple pole. The published table constrains the real part. [Trace and inferred hard values](wang-cdr-simple-parts.json) · [Native complex result](full-gluon-cdr-boost1.json)
+
+The HV comparison uses the authors’ unmodified one-loop tensors, helicity and colour projectors, and UV counterterms. Both calculations use the same physical scalar solution. Its 82 ordinary masters are transformed exactly into the authors’ dotted basis at eight regulator values `ε=±{1,2,3,4}/10000`. The fitted complex HV coefficient differs by `3.37×10⁻¹¹ B`. This check constrains the four-dimensional numerator. The scalar input and CDR extra-polarization interference require separate controls. [Authors’ package](https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748) · [Fitted comparison and variation](boost1-ancillary-hv-comparison.json)
+
+From the crate directory, replay the two independent comparisons with
+
+```sh
+uv run --offline --with numpy python -B benchmarks/renormalization/wang_cdr_simple_parts.py
+uv run --offline --with mpmath python -B tests/check_buccioni_transported.py \
+    benchmarks/renormalization/boost1-ancillary-hv-samples.json \
+    benchmarks/renormalization/full-gluon-cdr-boost1.json \
+    benchmarks/oracle/two_loop_gg/boosted_gg_one_loop.csv
+```
+
+To regenerate the eight samples, set `TTH_PUBLIC_DIRECTORY` to the directory containing the authors’ `TTH.wl` and `input_files`. Set `TTH_SCALAR_DEFINITIONS` to their `one_loop_amflow` directory containing `calc.wl`. The kernel uses the locally configured Wolfram license.
+
+```sh
+export TTH_DOTTED_SAMPLES="$PWD/checks/wang-dotted-samples.json"
+export TTH_COMPLEX_OUTPUT="$PWD/checks/wang-helicity-samples.json"
+cargo build --release --offline --locked --example cdr_hard
+flock /tmp/pp-tth-symbolica-$UID.lock env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
+    target/release/examples/cdr_hard benchmarks/transport/one-loop-boost1-solution.json \
+    dotted-samples "$TTH_SCALAR_DEFINITIONS" > "$TTH_DOTTED_SAMPLES"
+WolframKernel -script benchmarks/renormalization/buccioni-transported.wls
+```

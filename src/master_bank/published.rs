@@ -85,6 +85,104 @@ impl PublishedBoundary {
     pub fn top_mass_squared() -> Rational {
         dimensionful()[6].clone()
     }
+
+    /// Evaluate the authors' dotted master basis from a supplied solution, at
+    /// its own physical point, for independent finite-regulator form-factor
+    /// checks. Each ordinary scalar is truncated at its recorded last power.
+    /// The dotted reductions and both master bases are matched exactly before
+    /// applying the finite-regulator weights. Values use mt²=1 and the raw
+    /// dᴰk/(iπᴰ⁄²) measure, without an integration-prefactor conversion.
+    pub fn dotted_samples(
+        directory: &Path,
+        source: &crate::ordered_solution::OrderedPhysicalSolution,
+        regulators: &[Rational],
+    ) -> Result<Vec<Vec<ComplexFloat>>> {
+        let targets = input::targets(&std::fs::read_to_string(directory.join("calc.wl"))?)?;
+        let n = targets.len();
+        if n != source.masters.len() || regulators.is_empty() {
+            return Err(bad(
+                "the dotted conversion requires the complete scalar basis and regulators",
+            ));
+        }
+        let catalog = SectorCatalog::from_families(targets.iter().map(|(f, _)| f.clone()));
+        let at = &source.point;
+        let x = std::array::from_fn(|i| match i {
+            0 => Rational::from(1),
+            1 => at.higgs_mass_squared.clone(),
+            _ => at.coordinates[i - 2].clone(),
+        });
+        let p = Precision::decimal(75)?;
+        let mut samples = Vec::new();
+        for e in regulators {
+            if e == &Rational::from(0) {
+                return Err(bad("the finite-regulator test requires nonzero epsilon"));
+            }
+            let mut common = CommonBank::new(
+                &catalog,
+                Q,
+                x.clone(),
+                Rational::from(4) - e * &Rational::from(2),
+            )
+            .map_err(bad)?;
+            if common.masters().count() != n {
+                return Err(bad(
+                    "dotted and ordinary scalar bases have different ranks at this event",
+                ));
+            }
+            // R maps common corners to input corners. A maps common corners
+            // to the authors' dotted targets. The wanted matrix is A R^-1.
+            let mut r = Vec::with_capacity(n);
+            for (i, key) in source.masters.iter().enumerate() {
+                let mut row = vec![Rational::from(0); 2 * n];
+                for (j, c) in common.reduce_corner(key).map_err(bad)? {
+                    row[j] = c;
+                }
+                row[n + i] = Rational::from(1);
+                r.push(row);
+            }
+            if eliminate(&Q, &mut r, n).len() != n {
+                return Err(bad(
+                    "ordinary source corners are dependent in the authors' chart",
+                ));
+            }
+            let powers = (source.first_power..=source.last_power)
+                .map(|k| p.rational(&signed_power(e, k)))
+                .collect::<Vec<_>>();
+            let ordinary = (0..n)
+                .map(|i| {
+                    source
+                        .coefficients
+                        .iter()
+                        .zip(&powers)
+                        .fold(p.zero(), |sum, (coeff, power)| {
+                            p.add(&sum, &p.mul(power, &coeff[i]))
+                        })
+                })
+                .collect::<Vec<_>>();
+            let mut values = Vec::with_capacity(n);
+            for (family, powers) in &targets {
+                let mut weights = vec![Rational::from(0); n];
+                for (j, a) in common.reduce(family, powers).map_err(bad)? {
+                    for (w, v) in weights.iter_mut().zip(&r[j][n..]) {
+                        if v != &Rational::from(0) {
+                            *w += &a * v;
+                        }
+                    }
+                }
+                values.push(
+                    weights
+                        .iter()
+                        .zip(&ordinary)
+                        .filter(|(w, _)| **w != Rational::from(0))
+                        .fold(p.zero(), |sum, (w, v)| {
+                            p.add(&sum, &p.mul(&p.rational(w), v))
+                        }),
+                );
+            }
+            samples.push(values);
+        }
+        Ok(samples)
+    }
     pub fn point() -> BankPoint {
         let row = dimensionful();
         let coordinates = std::array::from_fn(|i| &row[i] / &row[6]);

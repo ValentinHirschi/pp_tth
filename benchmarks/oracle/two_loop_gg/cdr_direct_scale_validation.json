@@ -23,10 +23,12 @@
   },
   "direct_native_simple_comparison": {
     "input_sha256": {
-      "chen1": "60a52e7bd6e3c3eb64365bb512313ab647c0d91b0a90ed6cf958cffc287c7bd2"
+      "chen1": "60a52e7bd6e3c3eb64365bb512313ab647c0d91b0a90ed6cf958cffc287c7bd2",
+      "chen2": "c3aa6092fdc851f8c053681a7a1210b1244fc115947ba9279fdee8b55d7fcda8"
     },
     "native_evaluation_seconds": {
-      "chen1": 138.388187332
+      "chen1": 138.388187332,
+      "chen2": 143.393203934
     },
     "real_comparisons": [
       {
@@ -67,6 +69,45 @@
         "native_scalar_and_projection_error": 0.10152719569641941,
         "combined_allowance_fraction": 0.0004398922772355997,
         "scaled_difference": 3.552306985888771e-10
+      },
+      {
+        "point": "chen2",
+        "mu_over_mt": 1.0,
+        "reference_real": -4193.5388169305725,
+        "native_real": -4193.538817359654,
+        "native_imaginary_without_absolute_paper_reference": 10977.95800639622,
+        "real_difference": -4.290814104024321e-07,
+        "absolute_reference_allowance": 1.845365649313868e-06,
+        "independent_reference_allowance_fraction": 0.2325183686831769,
+        "native_scalar_and_projection_error": 6.574468770880863e-05,
+        "combined_allowance_fraction": 0.006348292227688678,
+        "scaled_difference": 1.0231964675517058e-10
+      },
+      {
+        "point": "chen2",
+        "mu_over_mt": 0.5,
+        "reference_real": -17499.87681416156,
+        "native_real": -17499.876811848106,
+        "native_imaginary_without_absolute_paper_reference": 19847.518687575743,
+        "real_difference": 2.313452569069341e-06,
+        "absolute_reference_allowance": 8.015567144827804e-06,
+        "independent_reference_allowance_fraction": 0.2886199475681692,
+        "native_scalar_and_projection_error": 6.575396754250103e-05,
+        "combined_allowance_fraction": 0.03136054170430759,
+        "scaled_difference": 1.321982202295966e-10
+      },
+      {
+        "point": "chen2",
+        "mu_over_mt": 2.0,
+        "reference_real": 1869.1042359412713,
+        "native_real": 1869.1042342930775,
+        "native_imaginary_without_absolute_paper_reference": 4372.364690694753,
+        "real_difference": -1.6481938018841902e-06,
+        "absolute_reference_allowance": 8.015567144827804e-06,
+        "independent_reference_allowance_fraction": 0.20562410271214787,
+        "native_scalar_and_projection_error": 6.574103302107293e-05,
+        "combined_allowance_fraction": 0.0223463906711658,
+        "scaled_difference": 8.81809462624308e-10
       }
     ],
     "imaginary_change_comparisons": [
@@ -89,6 +130,26 @@
         "propagated_lower_backend_spread": 1.8767375335171757e-06,
         "propagated_upper_assembly_spread": 3.1323649766636796e-08,
         "combined_empirical_allowance": 0.20304714952398895
+      },
+      {
+        "point": "chen2",
+        "mu_over_mt": 0.5,
+        "predicted_change": 8869.560681232633,
+        "assembled_change": 8869.560681179522,
+        "scaled_difference": 5.987991346303177e-12,
+        "propagated_lower_backend_spread": 1.3235235689305724e-08,
+        "propagated_upper_assembly_spread": 2.846106541860954e-10,
+        "combined_empirical_allowance": 0.00013151240792829682
+      },
+      {
+        "point": "chen2",
+        "mu_over_mt": 2.0,
+        "predicted_change": -6605.593315794945,
+        "assembled_change": -6605.593315701467,
+        "scaled_difference": 1.4151320097878604e-11,
+        "propagated_lower_backend_spread": 1.3235235689305724e-08,
+        "propagated_upper_assembly_spread": 2.846106541860954e-10,
+        "combined_empirical_allowance": 0.0001314993569915469
       }
     ],
     "central_imaginary_double_input": "Separate native upper-pole run with the independent central MadLoop finite input",
