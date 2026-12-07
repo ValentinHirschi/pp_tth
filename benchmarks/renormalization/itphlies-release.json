@@ -1,0 +1,262 @@
+{
+  "date_utc": "2026-12-07",
+  "host": "itphlies",
+  "cpu": "AMD EPYC 9754 128-Core Processor",
+  "command": "cargo run --release --example pole_check",
+  "comparison": "complex absolute errors; coefficient-relative entries require |reference| > 1e-10 Born",
+  "debug_assertions": false,
+  "errors": {
+    "gg": {
+      "born": {
+        "max_absolute": 3.0357660829594124e-18,
+        "max_over_born": 3.4915869544670875e-15,
+        "max_relative_nonzero": 3.4915869544670875e-15
+      },
+      "ir_double": {
+        "max_absolute": 6.706198244658104e-19,
+        "max_over_born": 2.1719777770418348e-13,
+        "max_relative_nonzero": 2.858208190317883e-12
+      },
+      "ir_single": {
+        "max_absolute": 3.488250947633605e-17,
+        "max_over_born": 1.048340484793608e-11,
+        "max_relative_nonzero": 1.2492640305454486e-11
+      },
+      "uv_double": {
+        "max_absolute": 0.0,
+        "max_over_born": 0.0,
+        "max_relative_nonzero": 0.0
+      },
+      "uv_finite": {
+        "max_absolute": 1.3923375398358212e-16,
+        "max_over_born": 9.719066431873979e-11,
+        "max_relative_nonzero": 7.573136308112067e-11
+      },
+      "uv_single": {
+        "max_absolute": 1.7998075018287513e-17,
+        "max_over_born": 4.9175484452734055e-14,
+        "max_relative_nonzero": 1.7936279669201103e-13
+      }
+    },
+    "qqbar": {
+      "born": {
+        "max_absolute": 2.3852447794681098e-18,
+        "max_over_born": 2.076575415207306e-15,
+        "max_relative_nonzero": 2.076575415207306e-15
+      },
+      "ir_double": {
+        "max_absolute": 2.602042809916962e-19,
+        "max_over_born": 1.9353490022969775e-15,
+        "max_relative_nonzero": 5.730338709214561e-14
+      },
+      "ir_single": {
+        "max_absolute": 2.918422734231067e-18,
+        "max_over_born": 2.7149596361226474e-14,
+        "max_relative_nonzero": 7.953086615579225e-14
+      },
+      "uv_double": {
+        "max_absolute": 0.0,
+        "max_over_born": 0.0,
+        "max_relative_nonzero": 0.0
+      },
+      "uv_finite": {
+        "max_absolute": 9.649410679839786e-18,
+        "max_over_born": 5.325858672751764e-14,
+        "max_relative_nonzero": 3.9043082969087334e-14
+      },
+      "uv_single": {
+        "max_absolute": 1.741502528684634e-18,
+        "max_over_born": 9.772129631644072e-15,
+        "max_relative_nonzero": 3.903961544796004e-14
+      }
+    }
+  },
+  "normalization": "unit gs, unit Htt, HV, five light flavours, decoupled top, OS mass and Yukawa, mu=1 GeV; complex 2<B|V>, no incoming average",
+  "published_gluon_point": {
+    "alpha_s": "59/500",
+    "ancillary_Eq8_1": {
+      "authors_TTHAmplitudeTreeTree": 1.337375507344218e-06,
+      "authors_TTHUVCounter": [
+        -1.071673165871419e-53,
+        1.847583945090878e-07,
+        1.179723725940891e-07,
+        2.359447451881782e-07,
+        4.718894903763565e-07
+      ],
+      "native_bare_minus_ren_counterterm": [
+        -0.0,
+        1.8475839450908747e-07,
+        1.1797237259408886e-07,
+        2.3594474518817773e-07,
+        4.7188949037635556e-07
+      ],
+      "native_physical_born": 6.686877536721074e-07
+    },
+    "ancillary_gg_at_agarwal_point1": {
+      "authors_TTHAmplitudeTreeTree": 0.695605905096517,
+      "authors_TTHUVCounter": [
+        -9.39050798704979e-48,
+        0.1276071607788108,
+        0.1033729817265431,
+        0.2067459634530862,
+        0.4134919269061723
+      ],
+      "native_bare_minus_ren_counterterm": [
+        -0.0,
+        0.12760716077881104,
+        0.10337298172654323,
+        0.20674596345308646,
+        0.4134919269061731
+      ],
+      "native_physical_born": 0.3478029525482591
+    },
+    "benchmark_options": "https://github.com/Philipp-Alexander-Kreer/TTH/blob/13118efec74c5bfc81fba7c3df6194fea185f748/tutorial.wl",
+    "independent_madloop_through_finite": [
+      -7.534887265840747e-08,
+      1.369145578261322e-07,
+      8.261366763595784e-08
+    ],
+    "mt_GeV": 175.0,
+    "mu_GeV": 175.0,
+    "native_real_poles": [
+      -7.534887265840756e-08,
+      1.3691455782615212e-07
+    ],
+    "published_orders_minus2_through_plus2": [
+      -7.5348873e-08,
+      1.3691456e-07,
+      8.2613668e-08,
+      -4.9282871e-07,
+      1.5817369e-07
+    ],
+    "source": "https://arxiv.org/abs/2312.10015",
+    "yt": "82979727/120018599"
+  },
+  "published_quark_points": {
+    "points": [
+      {
+        "isolated_heavy_madloop_bare_cdr_through_finite": [
+          0.0,
+          -4.023889751167887,
+          2.1999082022702865
+        ],
+        "isolated_heavy_madloop_ren_cdr_finite": 5.048942319980179,
+        "madloop_bare_cdr_through_finite": [
+          -8.047779502335784,
+          75.63501113912642,
+          37.7445333216528
+        ],
+        "madloop_msbar_hard_imaginary": -22.708773960235906,
+        "madloop_msbar_hard_real": 13.3728137956491,
+        "madloop_ren_cdr_finite": 5.710178107105457,
+        "native_bare_cdr_poles": [
+          -8.047779502335835,
+          75.63501113912699
+        ],
+        "point": "paper1",
+        "published_bare_cdr_orders_minus2_through_plus1": [
+          -8.047779502335999,
+          75.63501113912017,
+          37.74453275853166,
+          190.19274880717498
+        ],
+        "published_ren_cdr_finite": 5.710177692994989
+      },
+      {
+        "isolated_heavy_madloop_bare_cdr_through_finite": [
+          0.0,
+          -3.4968762559919524,
+          -0.2888387778464107
+        ],
+        "isolated_heavy_madloop_ren_cdr_finite": 1.8992346360781869,
+        "madloop_bare_cdr_through_finite": [
+          -6.993752511983901,
+          56.39330500119154,
+          38.88260504880577
+        ],
+        "madloop_msbar_hard_imaginary": -18.659369819831905,
+        "madloop_msbar_hard_real": 5.620134516110046,
+        "madloop_ren_cdr_finite": 5.943204229899205,
+        "native_bare_cdr_poles": [
+          -6.9937525119838915,
+          56.39330500119144
+        ],
+        "point": "paper2",
+        "published_bare_cdr_orders_minus2_through_plus1": [
+          -6.993752511984,
+          56.3933050011965,
+          38.88260501483665,
+          132.41907421000832
+        ],
+        "published_ren_cdr_finite": 5.943204176951664
+      },
+      {
+        "isolated_heavy_madloop_bare_cdr_through_finite": [
+          0.0,
+          -3.1915292364342704,
+          -2.8722490459546703
+        ],
+        "isolated_heavy_madloop_ren_cdr_finite": -0.5380429028327885,
+        "madloop_bare_cdr_through_finite": [
+          -6.383058472868559,
+          44.9243858493046,
+          39.92980414473678
+        ],
+        "madloop_msbar_hard_imaginary": -24.050179374250597,
+        "madloop_msbar_hard_real": -0.8285768728600144,
+        "madloop_ren_cdr_finite": 3.9057669656741605,
+        "native_bare_cdr_poles": [
+          -6.38305847286855,
+          44.924385849304585
+        ],
+        "point": "paper3",
+        "published_bare_cdr_orders_minus2_through_plus1": [
+          -6.383058472867999,
+          44.92438584930299,
+          39.92980420075583,
+          139.29264710189503
+        ],
+        "published_ren_cdr_finite": 3.905766947982495
+      }
+    ],
+    "source": "https://arxiv.org/abs/2402.03301",
+    "tables": [
+      1,
+      2
+    ]
+  },
+  "rows": {
+    "gg": 85,
+    "qqbar": 85
+  },
+  "tree_and_operator_seconds_per_point": {
+    "gg": [
+      0.000920524,
+      3.1729e-05,
+      3.118e-05,
+      3.135e-05,
+      3.1429e-05
+    ],
+    "qqbar": [
+      9.641e-05,
+      5.14e-06,
+      5.02e-06,
+      4.8e-06,
+      5.56e-06
+    ]
+  },
+  "warm_tree_and_operator": {
+    "gg": {
+      "calls": 160,
+      "max_seconds": 4.183e-05,
+      "median_seconds": 3.058e-05,
+      "p95_seconds": 3.096e-05
+    },
+    "qqbar": {
+      "calls": 160,
+      "max_seconds": 1.194e-05,
+      "median_seconds": 4.57e-06,
+      "p95_seconds": 4.78e-06
+    }
+  }
+}

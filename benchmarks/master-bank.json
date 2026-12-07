@@ -1,0 +1,110 @@
+{
+  "host": "itphlies",
+  "profile": "release, single-threaded finite-field evaluation",
+  "measurement": "Three independent generic prime/kinematic samples for per-channel ranks, sparse physical connection, signed powers and the differentiated five gg identities. Independent RustRed cross-checks specify their own physical points below. Timings exclude building, I/O and physical AMF/transport unless stated.",
+  "replay": "cargo run --release --example master_bank; cargo run --release --example master_bank -- campaign DIR, with one actual-<family_index>.json from reduction/examples/routed_probe.rs per native family and targets from benchmarks/numerator-targets.jsonl.",
+  "channel_reduction_and_differential_equations": {
+    "D099_RustRed": {
+      "common_rank": 22,
+      "independent_physical_event_prime_pairs": 4,
+      "laporta_basis": 23,
+      "original_laporta_coefficients": 460,
+      "target_rows_checked": 20
+    },
+    "gg": {
+      "catalog_seconds": 0.001012003,
+      "connection_nonzero_per_axis": [
+        631,
+        545,
+        545,
+        542,
+        542
+      ],
+      "independent_master_count": 82,
+      "nonzero_coefficients": 3036,
+      "pre_symmetry_IBP_rank": 87,
+      "rank_by_sector": {
+        "cayley_null": {
+          "2": 1,
+          "3": 10
+        },
+        "masters": {
+          "1": 1,
+          "2": 12,
+          "3": 26,
+          "4": 36,
+          "5": 12
+        },
+        "scaleless": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "translation": {
+          "2": 1
+        },
+        "vanishing_gram": {}
+      },
+      "rational_basis_check_seconds": 0.001756035,
+      "routed_unit_and_single_dot_targets": 455,
+      "scalar_sectors": 102,
+      "three_prime_reduction_and_connection_seconds": 0.011038132
+    },
+    "qqbar": {
+      "catalog_seconds": 0.000289201,
+      "connection_nonzero_per_axis": [
+        154,
+        127,
+        127,
+        127,
+        127
+      ],
+      "independent_master_count": 33,
+      "nonzero_coefficients": 771,
+      "pre_symmetry_IBP_rank": 33,
+      "rank_by_sector": {
+        "cayley_null": {
+          "2": 1,
+          "3": 10
+        },
+        "masters": {
+          "1": 1,
+          "2": 10,
+          "3": 9,
+          "4": 11,
+          "5": 2
+        },
+        "scaleless": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "translation": {},
+        "vanishing_gram": {}
+      },
+      "rational_basis_check_seconds": 0.00028558,
+      "routed_unit_and_single_dot_targets": 190,
+      "scalar_sectors": 47,
+      "three_prime_reduction_and_connection_seconds": 0.002878168
+    },
+    "triangle_DE_RustRed": {
+      "common_masters": 5,
+      "full_matrix_entries_checked": 50,
+      "independent_physical_derivatives": 2
+    }
+  },
+  "native_target_campaign": {
+    "channel_graphs": 203,
+    "covariant_validation_seconds_including_column_projection": 0.22515742999999983,
+    "distinct_prime_kinematic_points": 4,
+    "families": 81,
+    "laporta_matrix_elements_before_projection": 195368,
+    "laporta_selected_row_elimination_seconds": 1.1119933189999998,
+    "largest_covariant_table_family": 19,
+    "largest_covariant_table_seconds": 0.005326666,
+    "native_unique_per_family_targets": 3049,
+    "target_rows_validated": 13944,
+    "target_rows_with_controls": 3486
+  },
+  "campaign_sampling": "Two shared primes and two rational coordinate points. Both timed executables use the release profile. The covariant timer includes applying the independent Laporta-to-common-basis map and testing every row. The RustRed timer is the sum of the prepared selected-row elimination timers reported by each independent probe. Setup, full rank discovery and numerical integrals are separate."
+}

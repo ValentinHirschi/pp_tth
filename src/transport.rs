@@ -1,8 +1,14 @@
 //! RustFlow auxiliary-mass boundaries and physical differential-equation transport.
 //! All invariants are in units of the fixed top mass squared. The loop measure
-//! is d^(4−2ε)l/(iπ^(2−ε)); no MS-bar, coupling, or scale factor is included.
+//! is d^(4−2ε)l/(iπ^(2−ε)). For denominator powers summing to N, restore
+//! dimensions by multiplying by (mt²)^(2−ε−N). Couplings, μ^(2ε) and
+//! the MS-bar normalization belong to the amplitude projection.
 
 mod boundary;
+mod closed_top;
+pub use closed_top::{
+    ClosedTopFlow, ClosedTopMaster, ClosedTopMasters, ClosedTopPoint, ClosedTopTransport,
+};
 mod triangle;
 pub use triangle::{GluonTriangle, TrianglePoint};
 
@@ -22,7 +28,6 @@ use symbolica_amflow::{
 
 const FIRST: i32 = -2;
 const LAST: i32 = 2;
-const ORDERS: usize = (LAST - FIRST + 1) as usize;
 
 pub(crate) type Coordinates = BTreeMap<Symbol, Atom>;
 
@@ -141,6 +146,7 @@ pub struct Preparation {
 /// An ordered set of masters, solved together at one point. Each coefficient
 /// row is a Laurent power; its columns have exactly the supplied target order.
 pub(crate) struct SharedMasters {
+    window: (i32, i32),
     kernel: AlgebraicKernel,
     source: Coordinates,
     values: Vec<Vec<ComplexFloat>>,
@@ -294,6 +300,7 @@ impl SharedMasters {
             errors.push(uncertainties);
         }
         Ok(Self {
+            window: (first, last),
             kernel,
             source,
             values,

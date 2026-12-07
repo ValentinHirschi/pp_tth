@@ -12,6 +12,13 @@ pub struct PhaseSpacePoint {
     invariants: Invariants,
 }
 
+/// Sign of det(p1,p2,pt,ptbar) in the (E,px,py,pz) convention.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Orientation {
+    Positive,
+    Negative,
+}
+
 /// Five independent invariants and the fixed Higgs mass, all in units of mt².
 /// The signed four-volume distinguishes the two orientations of the same Gram matrix.
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -50,6 +57,7 @@ impl Invariants {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum KinematicsError {
+    OutsidePhysicalRegion(&'static str),
     Masses,
     Momentum {
         leg: usize,
@@ -69,6 +77,9 @@ pub enum KinematicsError {
 impl fmt::Display for KinematicsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::OutsidePhysicalRegion(reason) => {
+                write!(f, "invariants outside the physical region: {reason}")
+            }
             Self::Masses => write!(f, "the top and Higgs masses must be finite and positive"),
             Self::Momentum { leg } => write!(
                 f,
@@ -100,6 +111,86 @@ impl fmt::Display for KinematicsError {
 impl Error for KinematicsError {}
 
 impl PhaseSpacePoint {
+    /// Construct a partonic centre-of-mass frame for five dimensionless invariants.
+    /// The beam quark or first gluon moves along +z. One transverse azimuth is arbitrary.
+    pub fn from_invariants(
+        coordinates: [f64; 5],
+        mt: f64,
+        mh: f64,
+        orientation: Orientation,
+    ) -> Result<Self, KinematicsError> {
+        use KinematicsError::OutsidePhysicalRegion;
+        if !(mt.is_finite() && mt > 0.0 && mh.is_finite() && mh > 0.0) {
+            return Err(KinematicsError::Masses);
+        }
+        let [s, t13, t14, t23, t24] = coordinates;
+        if !coordinates.iter().all(|x| x.is_finite()) || s <= 0.0 {
+            return Err(OutsidePhysicalRegion(
+                "finite invariants and positive beam energy required",
+            ));
+        }
+        let root_s = s.sqrt();
+        let threshold = 2.0 + mh / mt;
+        if root_s < threshold - 64.0 * f64::EPSILON * threshold {
+            return Err(OutsidePhysicalRegion(
+                "centre-of-mass energy below ttH threshold",
+            ));
+        }
+        let longitudinal = |t1: f64, t2: f64| {
+            let minus = (1.0 - t1) / root_s;
+            let plus = (1.0 - t2) / root_s;
+            (
+                (plus + minus) / 2.0,
+                (plus - minus) / 2.0,
+                plus.mul_add(minus, -1.0),
+            )
+        };
+        let (et, zt, rt2) = longitudinal(t13, t23);
+        let (eu, zu, ru2) = longitudinal(t14, t24);
+        let dot_tu = ((mh / mt).powi(2) + 2.0 - s - t13 - t14 - t23 - t24) / 2.0;
+        let transverse_dot = et.mul_add(eu, -zt * zu) - dot_tu;
+        // Integrands may be evaluated right on a coplanar or collinear boundary.
+        // Allow roundoff in the transverse Gram matrix at the input energy scale.
+        let tol = 64.0 * f64::EPSILON * s.max(1.0);
+        let radius = |squared: f64| {
+            if squared.is_finite() && squared >= -tol {
+                Ok(squared.max(0.0).sqrt())
+            } else {
+                Err(OutsidePhysicalRegion(
+                    "transverse Gram matrix is not positive semidefinite",
+                ))
+            }
+        };
+        let rt = radius(rt2)?;
+        let ru = radius(ru2)?;
+        let sign = match orientation {
+            Orientation::Positive => 1.0,
+            Orientation::Negative => -1.0,
+        };
+        let (xt, yt, xu, yu) = if rt == 0.0 && ru == 0.0 {
+            if !transverse_dot.is_finite() || transverse_dot.abs() > tol {
+                return Err(OutsidePhysicalRegion("inconsistent collinear top pair"));
+            }
+            (0., 0., 0., 0.)
+        } else if rt >= ru {
+            let xu = transverse_dot / rt;
+            (rt, 0.0, xu, -sign * radius((-xu).mul_add(xu, ru2))?)
+        } else {
+            let xt = transverse_dot / ru;
+            (xt, sign * radius((-xt).mul_add(xt, rt2))?, ru, 0.0)
+        };
+        let beam = root_s / 2.0;
+        let momenta = [
+            [beam, 0., 0., beam],
+            [beam, 0., 0., -beam],
+            [et, xt, yt, zt],
+            [eu, xu, yu, zu],
+            [root_s - et - eu, -xt - xu, -yt - yu, -zt - zu],
+        ]
+        .map(|p| p.map(|x| x * mt));
+        Self::new(momenta, mt, mh)
+    }
+
     /// Validate external mass shells and momentum conservation to 10⁻¹⁰ of the energy scale.
     pub fn new(momenta: [[f64; 4]; 5], mt: f64, mh: f64) -> Result<Self, KinematicsError> {
         const TOL: f64 = 1e-10;

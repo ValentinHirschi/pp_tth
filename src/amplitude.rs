@@ -8,6 +8,7 @@ mod born;
 mod external;
 mod gg_light;
 mod gluon;
+mod heavy;
 mod light;
 
 pub use born::{BornHelicity, QqBorn};
@@ -17,4 +18,5 @@ pub use external::{
 };
 pub use gg_light::{GgLightQuarkLoop, GgLightQuarkProjection, GgVirtualHelicity};
 pub use gluon::{GgBorn, GgBornHelicity};
+pub use heavy::{ClosedTopScalars, HeavyVirtualHelicity, QqHeavyQuarkLoop, QqHeavyQuarkProjection};
 pub use light::{LightQuarkLoop, LightQuarkProjection, VirtualHelicity};

@@ -2,6 +2,53 @@ use super::*;
 use crate::amplitude::{colour_generator, gg_colour_components, qqbar_colour_components};
 
 #[test]
+fn hard_amplitude_subtracts_every_colour_component_before_interference() {
+    use crate::amplitude::GgBorn;
+    let k: f64 = 0.4;
+    let et = k.hypot(1.);
+    let beam = et + 0.35;
+    let p = PhaseSpacePoint::new(
+        [
+            [beam, 0., 0., beam],
+            [beam, 0., 0., -beam],
+            [et, k, 0., 0.],
+            [et, -k, 0., 0.],
+            [0.7, 0., 0., 0.],
+        ],
+        1.,
+        0.7,
+    )
+    .unwrap();
+    let v = VirtualProjector::new(&p, 1., 5, TopCoupling::Decoupled).unwrap();
+    let h = &GgBorn::from_point(&p).unwrap().helicities[0];
+    let [a, b] = h.amplitudes;
+    let [da, db] = h.internal_mass_insertion;
+    let ir = v.infrared.gg([a, b]);
+    let uv = UvCounterterms::new(Channel::Gg, 1., 1., 5, TopCoupling::Decoupled).unwrap();
+    let ct = uv.renormalize(&[[ZERO; 3]; 5], &[a, b, ZERO], &[da, db, ZERO]);
+    // A complex finite remainder in all three gluon colour tensors.
+    let hard: [[_; 3]; 5] = array::from_fn(|k| {
+        array::from_fn(|c| {
+            if k < 2 {
+                ZERO
+            } else {
+                C64::new((2 * k + c) as f64, (k + 3 * c) as f64) * 0.01
+            }
+        })
+    });
+    let expected = [ir.double, ir.single, hard[2], hard[3], hard[4]];
+    let bare = array::from_fn(|k| array::from_fn(|c| expected[k][c] - ct[k][c]));
+    let result = v.gg(h, &bare);
+    for k in 0..5 {
+        for c in 0..3 {
+            assert!((result.hard_amplitude[k][c] - hard[k][c]).norm_squared() < 1e-26);
+        }
+        let cross = colour_inner_product(&[a, b, ZERO], &GG_COLOUR_GRAM, &hard[k]) * 2.;
+        assert!((cross - result.hard_interference[k]).norm_squared() < 1e-26);
+    }
+}
+
+#[test]
 fn massive_phase_is_resolved_near_threshold() {
     let point = |k: f64| {
         let et = k.hypot(1.);

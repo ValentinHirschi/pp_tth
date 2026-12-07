@@ -1,0 +1,459 @@
+//! Open native graph numerators contracted with physical helicities and an
+//! SU(3) colour basis. Momenta and the top mass use the units of the supplied
+//! phase-space point. The canonical loop argument is contravariant; its
+//! extra components are spacelike. Unit couplings mean g_s = |Htt| = 1.
+//! The normalized spinor partial trace follows
+//! [Anger and Sotnikov](https://arxiv.org/abs/1803.11127).
+
+mod algebra;
+mod assembly;
+mod network;
+mod polynomial;
+pub use assembly::{MasterProjection, RawAmplitude};
+pub use polynomial::{DiagramProjector, DimensionalCoefficient, HelicityTargets, SamplingCheck};
+
+use crate::amplitude::{C64, ExternalStates};
+use crate::families::{Channel, Family, Shift, external_carriers, route_diagram};
+use crate::kinematics::PhaseSpacePoint;
+use crate::numerator::{Coordinate, WeightedTargets};
+use feynkit_graph::{FeynmanDiagram, NumeratorInterface, expressions::evaluate_overall_factor};
+use network::{Inputs, Network};
+use std::collections::BTreeMap;
+use symbolica::atom::AtomView;
+
+/// Each row follows lexicographic helicity order, minus before plus.
+/// QQ entries are [octet, singlet, 0]; GG entries are [TᵃTᵇ,TᵇTᵃ,δᵃᵇI].
+pub type ColourHelicities = [[C64; 3]; 16];
+
+fn pivots(channel: Channel) -> Vec<[usize; 4]> {
+    match channel {
+        Channel::Qqbar => vec![[0, 1, 0, 1], [0, 0, 1, 1]],
+        Channel::Gg => vec![[0, 3, 1, 2], [3, 0, 1, 2], [0, 0, 2, 2]],
+    }
+}
+
+fn decompose(channel: Channel, rows: &[[C64; 16]]) -> ColourHelicities {
+    std::array::from_fn(|h| match channel {
+        Channel::Qqbar => {
+            let octet = rows[0][h] * 2.;
+            [octet, rows[1][h] + octet / 6., C64::default()]
+        }
+        Channel::Gg => [rows[0][h] * 4., rows[1][h] * 4., rows[2][h]],
+    })
+}
+
+fn spin_states(channel: Channel, p: &PhaseSpacePoint) -> Result<[[[C64; 4]; 2]; 4], String> {
+    let s = ExternalStates::from_point(channel, p)?;
+    Ok([s.beam1, s.beam2, s.top_bar, s.antitop])
+}
+
+fn external_hedges(diagram: &FeynmanDiagram) -> Result<BTreeMap<usize, usize>, String> {
+    let external: BTreeMap<_, _> = diagram
+        .edges()
+        .filter_map(|(id, _, edge)| edge.external.as_ref().map(|e| (id, e.index)))
+        .collect();
+    diagram
+        .half_edges()
+        .filter_map(|h| external.get(&h.edge).map(|leg| (h, leg)))
+        .map(|(h, leg)| {
+            diagram
+                .half_edge_id(h)
+                .map(|i| (i.0, *leg))
+                .ok_or_else(|| "invalid native half-edge".into())
+        })
+        .collect()
+}
+
+fn input_indices(x: AtomView<'_>, net: &mut Network, vec: &mut Vec<usize>) -> Result<(), String> {
+    // Keep top-level primitive tensors available to the contraction planner.
+    // For example the two colours and two polarizations of a quartic
+    // interaction need not form one dense tensor before meeting other edges.
+    if let AtomView::Mul(m) = x {
+        for v in m.iter() {
+            input_indices(v, net, vec)?;
+        }
+    } else {
+        vec.push(net.compile(x)?);
+    }
+    Ok(())
+}
+
+struct Edge {
+    edge: usize,
+    loop_sign: i16,
+    shift: Shift,
+    tree_mass: Option<i64>,
+}
+
+/// A graph evaluated before scalar-target reduction. It retains the native
+/// i factors of UFO propagators and vertices. All tree denominators and the
+/// native graph weight are included; loop denominators are carried by the family.
+pub struct GraphContraction {
+    channel: Channel,
+    net: Network,
+    root: usize,
+    degrees: Vec<u8>,
+    routed: Vec<Edge>,
+    closed_fermion: bool,
+    pub family: Family,
+    pub powers: Vec<usize>,
+    pub name: String,
+}
+
+impl GraphContraction {
+    pub fn new(
+        diagram: &FeynmanDiagram,
+        channel: Channel,
+        spin_dimension: usize,
+    ) -> Result<Self, String> {
+        let basis = diagram.loop_momentum_basis();
+        if basis.loop_edges.len() > 1 {
+            return Err("expected a tree or one-loop graph".into());
+        }
+        let carriers = external_carriers(diagram)?;
+        let columns = basis
+            .external_edges
+            .iter()
+            .map(|e| carriers.get(e).ok_or("unlabelled external carrier"))
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut family = Family {
+            propagators: vec![],
+        };
+        let mut powers = vec![];
+        let (mut sign, mut origin, mut closed_fermion) = (1, [0; 4], false);
+        if !basis.loop_edges.is_empty() {
+            let r = route_diagram(diagram)?;
+            sign = r.transform.sign;
+            origin = r.transform.origin;
+            closed_fermion = r
+                .edges
+                .iter()
+                .filter(|x| x.slot.is_some())
+                .all(|x| (1..=6).contains(&x.pdg.abs()));
+            family = r.family;
+            powers = r.powers;
+        }
+        let mut routed = vec![];
+        for (id, _, edge) in diagram.edges() {
+            let sig = basis
+                .edge_signatures
+                .get(&id)
+                .ok_or("missing native graph routing")?;
+            let (loops, external) = sig.integer_coefficients();
+            let l = loops.first().copied().unwrap_or(0) as i16;
+            if external.len() != columns.len() {
+                return Err("mismatched external routing width".into());
+            }
+            let shift = std::array::from_fn(|i| {
+                external
+                    .iter()
+                    .zip(&columns)
+                    .map(|(&a, b)| a as i16 * b[i])
+                    .sum::<i16>()
+                    - l * origin[i]
+            });
+            let tree_mass = if l == 0 && edge.external.is_none() {
+                let particle = diagram
+                    .model()
+                    .particle_by_id(edge.particle)
+                    .map_err(|e| e.to_string())?;
+                Some(if particle.is_massless(diagram.model()) {
+                    0
+                } else {
+                    particle.pdg_code.abs()
+                })
+            } else {
+                None
+            };
+            routed.push(Edge {
+                edge: id.0,
+                loop_sign: sign * l,
+                shift,
+                tree_mass,
+            });
+        }
+        let mut net = Network::new(spin_dimension, external_hedges(diagram)?)?;
+        let mut factors = vec![];
+        for fragment in diagram
+            .vertices()
+            .map(|(_, v)| &v.numerator)
+            .chain(diagram.edges().map(|(_, _, e)| &e.numerator))
+            .chain([diagram.numerator_prefactor(), diagram.projector()])
+        {
+            let (a, _) = NumeratorInterface::export(fragment);
+            input_indices(a.as_view(), &mut net, &mut factors)?;
+        }
+        factors.push(
+            net.compile(evaluate_overall_factor(diagram.overall_factor().as_view()).as_view())?,
+        );
+        factors.extend(net.external(channel == Channel::Gg)?);
+        let root = net.product(factors)?;
+        let loop_edges = routed
+            .iter()
+            .filter(|e| e.loop_sign != 0)
+            .map(|e| e.edge)
+            .collect();
+        let degrees = net.degrees(&loop_edges)?;
+        Ok(Self {
+            channel,
+            net,
+            root,
+            degrees,
+            routed,
+            closed_fermion,
+            family,
+            powers,
+            name: diagram.name().to_owned(),
+        })
+    }
+
+    pub fn rank(&self) -> usize {
+        usize::from(self.degrees[self.root])
+    }
+
+    /// Freeze external waves, colour pivots and all loop-independent partial
+    /// contractions once for a batch of samples at the same phase-space point.
+    pub fn prepare<'a>(&'a self, p: &'a PhaseSpacePoint) -> Result<PreparedGraph<'a>, String> {
+        let states = spin_states(self.channel, p)?;
+        let (edges, _) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
+        let mut fixed = vec![];
+        for colours in pivots(self.channel) {
+            let input = Inputs {
+                momenta: p.momenta(),
+                edges: &edges,
+                states: &states,
+                colours,
+                top_mass: p.top_mass(),
+            };
+            fixed.push((colours, self.net.prepare(self.root, &input, &self.degrees)?));
+        }
+        Ok(PreparedGraph {
+            graph: self,
+            p,
+            states,
+            fixed,
+        })
+    }
+
+    fn edges(&self, p: &PhaseSpacePoint, k: &[f64]) -> Result<(Vec<Vec<f64>>, f64), String> {
+        let d = self.net.clifford.dim;
+        if !(k.len() == d && k.iter().all(|x| x.is_finite())) {
+            return Err(format!(
+                "expected {d} finite components of the canonical loop momentum"
+            ));
+        }
+        let size = self.routed.iter().map(|e| e.edge + 1).max().unwrap_or(0);
+        let mut edges = vec![vec![]; size];
+        let mut factor = if self.closed_fermion {
+            1. / self.net.clifford.copies as f64
+        } else {
+            1.
+        };
+        for e in &self.routed {
+            let q: Vec<_> = (0..d)
+                .map(|mu| {
+                    f64::from(e.loop_sign) * k[mu]
+                        + if mu < 4 {
+                            e.shift
+                                .iter()
+                                .zip(p.momenta())
+                                .map(|(&a, p)| f64::from(a) * p[mu])
+                                .sum::<f64>()
+                        } else {
+                            0.
+                        }
+                })
+                .collect();
+            if let Some(pdg) = e.tree_mass {
+                let m = match pdg {
+                    0 => 0.,
+                    6 => p.top_mass(),
+                    25 => p.higgs_mass(),
+                    _ => return Err(format!("unexpected mass for PDG {pdg}")),
+                };
+                let den = q[0] * q[0] - q[1..].iter().map(|x| x * x).sum::<f64>() - m * m;
+                if den == 0. || !den.is_finite() {
+                    return Err(format!("singular tree denominator on edge {}", e.edge));
+                }
+                factor /= den;
+            }
+            edges[e.edge] = q;
+        }
+        Ok((edges, factor))
+    }
+
+    pub fn at_colour(
+        &self,
+        p: &PhaseSpacePoint,
+        k: &[f64],
+        colours: [usize; 4],
+    ) -> Result<[C64; 16], String> {
+        let sizes = match self.channel {
+            Channel::Qqbar => [3; 4],
+            Channel::Gg => [8, 8, 3, 3],
+        };
+        if colours.into_iter().zip(sizes).any(|(i, n)| i >= n) {
+            return Err("external colour index exceeds its representation".into());
+        }
+        let states = spin_states(self.channel, p)?;
+        let (edges, factor) = self.edges(p, k)?;
+        self.net
+            .evaluate(
+                self.root,
+                &Inputs {
+                    momenta: p.momenta(),
+                    edges: &edges,
+                    states: &states,
+                    colours,
+                    top_mass: p.top_mass(),
+                },
+            )
+            .map(|v| v.map(|x| x * factor))
+    }
+
+    pub fn evaluate(&self, p: &PhaseSpacePoint, k: &[f64]) -> Result<ColourHelicities, String> {
+        let states = spin_states(self.channel, p)?;
+        self.evaluate_with_states(p, k, &states)
+    }
+
+    /// Contract caller-supplied wavefunctions in the same ordering as
+    /// ExternalStates. This permits single-leg gluon Ward tests.
+    pub fn evaluate_with_states(
+        &self,
+        p: &PhaseSpacePoint,
+        k: &[f64],
+        states: &[[[C64; 4]; 2]; 4],
+    ) -> Result<ColourHelicities, String> {
+        let (edges, factor) = self.edges(p, k)?;
+        let rows = pivots(self.channel)
+            .into_iter()
+            .map(|colours| {
+                self.net
+                    .evaluate(
+                        self.root,
+                        &Inputs {
+                            momenta: p.momenta(),
+                            edges: &edges,
+                            states,
+                            colours,
+                            top_mass: p.top_mass(),
+                        },
+                    )
+                    .map(|v| v.map(|x| x * factor))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(decompose(self.channel, &rows))
+    }
+}
+
+pub struct PreparedGraph<'a> {
+    graph: &'a GraphContraction,
+    p: &'a PhaseSpacePoint,
+    states: [[[C64; 4]; 2]; 4],
+    fixed: Vec<([usize; 4], network::StaticCache)>,
+}
+
+impl PreparedGraph<'_> {
+    pub fn evaluate(&self, k: &[f64]) -> Result<ColourHelicities, String> {
+        let (edges, factor) = self.graph.edges(self.p, k)?;
+        let mut values = vec![];
+        for (colours, cache) in &self.fixed {
+            let input = Inputs {
+                momenta: self.p.momenta(),
+                edges: &edges,
+                states: &self.states,
+                colours: *colours,
+                top_mass: self.p.top_mass(),
+            };
+            values.push(
+                self.graph
+                    .net
+                    .evaluate_cached(self.graph.root, &input, Some(cache))?
+                    .map(|x| x * factor),
+            );
+        }
+        Ok(decompose(self.graph.channel, &values))
+    }
+}
+
+/// Numerical HV contraction of the exact D-dimensional scalar-target map.
+/// For an unsimplified closed fermion trace set `closed_fermion` to true,
+/// preserving Tr(1)=4 at every integer spin dimension.
+pub struct WeightContraction {
+    pub family: Family,
+    pub coordinates: [Coordinate; 5],
+    channel: Channel,
+    net: Network,
+    roots: BTreeMap<Vec<i16>, usize>,
+    closed_fermion: bool,
+}
+
+impl WeightContraction {
+    pub fn new(
+        weights: &WeightedTargets,
+        channel: Channel,
+        spin_dimension: usize,
+        closed_fermion: bool,
+    ) -> Result<Self, String> {
+        let mut net = Network::new(spin_dimension, BTreeMap::new())?;
+        let common = net.compile(weights.common_factor.as_view())?;
+        let mut root_inputs = BTreeMap::new();
+        for (key, weight) in &weights.terms {
+            let mut factors = vec![common];
+            input_indices(weight.as_view(), &mut net, &mut factors)?;
+            root_inputs.insert(key.clone(), factors);
+        }
+        let ext = net.external(channel == Channel::Gg)?;
+        let mut roots = BTreeMap::new();
+        for (key, mut parts) in root_inputs {
+            parts.extend_from_slice(&ext);
+            roots.insert(key, net.product(parts)?);
+        }
+        Ok(Self {
+            family: weights.family.clone(),
+            coordinates: weights.coordinates,
+            channel,
+            net,
+            roots,
+            closed_fermion,
+        })
+    }
+
+    pub fn evaluate(
+        &self,
+        p: &PhaseSpacePoint,
+    ) -> Result<BTreeMap<Vec<i16>, ColourHelicities>, String> {
+        let states = spin_states(self.channel, p)?;
+        let factor = if self.closed_fermion {
+            1. / self.net.clifford.copies as f64
+        } else {
+            1.
+        };
+        let ids = self.roots.values().copied().collect::<Vec<_>>();
+        let values = pivots(self.channel)
+            .into_iter()
+            .map(|colours| {
+                let input = Inputs {
+                    momenta: p.momenta(),
+                    edges: &[],
+                    states: &states,
+                    colours,
+                    top_mass: p.top_mass(),
+                };
+                self.net.evaluate_many(&ids, &input, None)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(self
+            .roots
+            .keys()
+            .enumerate()
+            .map(|(i, key)| {
+                let row: Vec<_> = values
+                    .iter()
+                    .map(|at_pivot| at_pivot[i].map(|c| c * factor))
+                    .collect();
+                (key.clone(), decompose(self.channel, &row))
+            })
+            .collect())
+    }
+}

@@ -1,0 +1,578 @@
+//! Reusable physical connection for a chosen affine chart through an AMF
+//! anchor. A chart direction is a displacement in (s12,t13,t14,t23,t24).
+//! The unit coordinate directions give the full five-dimensional connection;
+//! a single fixed direction gives an exact one-dimensional path.
+
+use super::{BoundaryMeasurement, BoundaryPlan, CommonBank, ScalarBank, SectorCatalog};
+use crate::families::ScalarSector;
+use crate::transport::{Preparation, SharedMasters};
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::time::{Duration, Instant};
+use symbolica::domains::integer::IntegerRing;
+use symbolica::prelude::*;
+use symbolica_amflow::Prescription;
+use symbolica_amflow::algebraic::{AlgebraicKinematicSystem, KernelSolution};
+use symbolica_amflow::transport_cache::BoundaryIdentity;
+use symbolica_amflow::{Error, FlowOptions, Precision, Result, RunContext};
+
+type Poly = RationalPolynomial<IntegerRing, u16>;
+type RatField = RationalPolynomialField<IntegerRing, u16>;
+
+/// Exact rational coefficient functions of ε at a fixed physical point.
+pub type DimensionalBank<'a> = CommonBank<'a, RationalPolynomialField<IntegerRing, u16>>;
+
+impl<'a> CommonBank<'a, RationalPolynomialField<IntegerRing, u16>> {
+    /// Bind D=4−2ε and verify precisely the column order of a prepared master
+    /// vector. The check also rejects accidental degeneracies in a sample.
+    pub fn at_point(
+        catalog: &'a SectorCatalog,
+        point: &BankPoint,
+        expected: &[ScalarSector],
+    ) -> Result<Self> {
+        let x = std::array::from_fn(|i| {
+            poly(Atom::num(match i {
+                0 => Rational::from(1),
+                1 => point.higgs_mass_squared.clone(),
+                _ => point.coordinates[i - 2].clone(),
+            }))
+        });
+        let d = poly(Atom::num(4) - Atom::var(Self::epsilon()) * 2);
+        let bank = Self::new(catalog, RatField::new(Z), x, d).map_err(Error::InvalidInput)?;
+        if !bank.masters().eq(expected.iter()) {
+            return Err(Error::IncompleteReduction(
+                "physical reduction basis differs from the supplied master vector".into(),
+            ));
+        }
+        Ok(bank)
+    }
+
+    pub fn epsilon() -> Symbol {
+        symbol!("pp_tth::bank_epsilon")
+    }
+}
+
+/// Exact physical data in units of mt², including the specified mass ratio.
+#[derive(Clone, Debug)]
+pub struct BankPoint {
+    pub higgs_mass_squared: Rational,
+    pub coordinates: [Rational; 5],
+}
+
+impl BankPoint {
+    /// Convert the validated binary64 chart exactly, without decimal rounding.
+    pub fn from_point(point: &crate::kinematics::PhaseSpacePoint) -> Result<Self> {
+        let x = point.invariants();
+        let exact = |v: f64| {
+            rug::Rational::from_f64(v)
+                .map(Rational::from)
+                .ok_or_else(|| Error::InvalidInput("non-finite physical coordinate".into()))
+        };
+        let [s, a, b, c, d] = x.coordinates();
+        Ok(Self {
+            higgs_mass_squared: exact(x.higgs_mass_squared)?,
+            coordinates: [exact(s)?, exact(a)?, exact(b)?, exact(c)?, exact(d)?],
+        })
+    }
+
+    pub fn displaced(&self, directions: &[[Rational; 5]], z: &[Rational]) -> Result<Self> {
+        if directions.len() != z.len() {
+            return Err(Error::InvalidInput(
+                "wrong affine displacement dimension".into(),
+            ));
+        }
+        let coordinates = std::array::from_fn(|i| {
+            directions
+                .iter()
+                .zip(z)
+                .fold(self.coordinates[i].clone(), |v, (d, t)| v + &d[i] * t)
+        });
+        Ok(Self {
+            higgs_mass_squared: self.higgs_mass_squared.clone(),
+            coordinates,
+        })
+    }
+}
+
+fn parameters() -> [Symbol; 5] {
+    [
+        symbol!("pp_tth::bank_z1"),
+        symbol!("pp_tth::bank_z2"),
+        symbol!("pp_tth::bank_z3"),
+        symbol!("pp_tth::bank_z4"),
+        symbol!("pp_tth::bank_z5"),
+    ]
+}
+
+fn poly(a: Atom) -> Poly {
+    a.to_rational_polynomial(&Q, &Z, None)
+}
+fn epsilon_order(p: &Poly, eps: Symbol) -> i32 {
+    let min = |q: &MultivariatePolynomial<IntegerRing, u16>| -> i32 {
+        q.get_vars_ref()
+            .iter()
+            .position(|v| *v == PolyVariable::Symbol(eps))
+            .map(|index| {
+                q.exponents_iter()
+                    .map(|term| i32::from(term[index]))
+                    .min()
+                    .unwrap_or(0)
+            })
+            .unwrap_or(0)
+    };
+    min(&p.numerator) - min(&p.denominator)
+}
+
+pub struct PhysicalConnection {
+    pub masters: Vec<ScalarSector>,
+    pub anchor: BankPoint,
+    pub directions: Vec<[Rational; 5]>,
+    /// Kernel transports J_i = ε^shear_i I_i. The public result undoes this.
+    pub epsilon_shear: Vec<i32>,
+    pub construction: Duration,
+    pub source_plan: BoundaryPlan,
+    system: AlgebraicKinematicSystem,
+    parameters: Vec<Symbol>,
+    parameter_origins: Vec<Rational>,
+}
+
+impl PhysicalConnection {
+    pub fn standard(catalog: &SectorCatalog, anchor: BankPoint) -> Result<Self> {
+        let directions = (0..5)
+            .map(|i| std::array::from_fn(|j| Rational::from(i64::from(i == j))))
+            .collect();
+        Self::new(catalog, anchor, directions)
+    }
+
+    pub fn new(
+        catalog: &SectorCatalog,
+        anchor: BankPoint,
+        directions: Vec<[Rational; 5]>,
+    ) -> Result<Self> {
+        let start = Instant::now();
+        if directions.is_empty()
+            || directions.len() > 5
+            || directions
+                .iter()
+                .any(|d| d.iter().all(|v| *v == Rational::from(0)))
+        {
+            return Err(Error::InvalidInput(
+                "a physical chart requires one to five nonzero directions".into(),
+            ));
+        }
+        let mut rank_check = directions.iter().map(|r| r.to_vec()).collect::<Vec<_>>();
+        if super::algebra::eliminate(&Q, &mut rank_check, 5).len() != directions.len() {
+            return Err(Error::InvalidInput("dependent affine directions".into()));
+        }
+        if anchor.higgs_mass_squared <= Rational::from(0) {
+            return Err(Error::InvalidInput(
+                "the Higgs mass squared must be positive".into(),
+            ));
+        }
+        let parameters = parameters()[..directions.len()].to_vec();
+        // An absolute Mandelstam coordinate avoids expanding every polynomial
+        // around a large rational anchor. General path parameters start at zero.
+        let parameter_origins = directions
+            .iter()
+            .map(|r| {
+                let nonzero: Vec<_> = r
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, v)| **v != Rational::from(0))
+                    .collect();
+                match nonzero.as_slice() {
+                    [(i, v)] if **v == Rational::from(1) => anchor.coordinates[*i].clone(),
+                    _ => Rational::from(0),
+                }
+            })
+            .collect::<Vec<_>>();
+        let coords: [Poly; 5] = std::array::from_fn(|i| {
+            poly(
+                directions
+                    .iter()
+                    .zip(parameters.iter().zip(&parameter_origins))
+                    .fold(
+                        Atom::num(anchor.coordinates[i].clone()),
+                        |v, (row, (&z, z0))| {
+                            v + (Atom::var(z) - Atom::num(z0.clone())) * Atom::num(row[i].clone())
+                        },
+                    ),
+            )
+        });
+        let x = [
+            poly(Atom::one()),
+            poly(Atom::num(anchor.higgs_mass_squared.clone())),
+            coords[0].clone(),
+            coords[1].clone(),
+            coords[2].clone(),
+            coords[3].clone(),
+            coords[4].clone(),
+        ];
+        let eps = symbol!("pp_tth::bank_epsilon");
+        let field = RatField::new(Z);
+        let local = ScalarBank::new(
+            catalog,
+            field.clone(),
+            x,
+            poly(Atom::num(4) - Atom::var(eps) * 2),
+        )
+        .map_err(Error::InvalidInput)?;
+        let mut common = CommonBank::from_local(local).map_err(Error::InvalidInput)?;
+        let masters = common.masters().cloned().collect::<Vec<_>>();
+        let n = masters.len();
+        let connection = common.connection().map_err(Error::IncompleteReduction)?;
+        let mut sparse = Vec::new();
+        let mut constraints = Vec::new();
+        for dir in &directions {
+            let mut matrix = vec![BTreeMap::new(); n];
+            for (i, dx) in dir
+                .iter()
+                .enumerate()
+                .filter(|(_, dx)| **dx != Rational::from(0))
+            {
+                let weight = poly(Atom::num(dx.clone()));
+                for (row, coeff) in matrix.iter_mut().zip(&connection[i]) {
+                    super::algebra::add_scaled(&field, row, coeff, &weight);
+                }
+            }
+            for (i, row) in matrix.iter_mut().enumerate() {
+                row.retain(|_, v| !field.is_zero(v));
+                for (&j, v) in row.iter() {
+                    constraints.push((i, j, epsilon_order(v, eps)));
+                }
+            }
+            sparse.push(matrix);
+        }
+        // Since each master differentiates to itself and lower sectors,
+        // this normally converges after one increasing-sector pass.
+        let mut shear = vec![0; n];
+        for k in 0..=n {
+            let mut changed = false;
+            for &(i, j, valuation) in &constraints {
+                let needed = shear[j] - valuation;
+                if shear[i] < needed {
+                    shear[i] = needed;
+                    changed = true;
+                }
+            }
+            if !changed {
+                break;
+            }
+            if k == n {
+                return Err(Error::Unsupported(
+                    "no diagonal ε shear regularizes the physical connection".into(),
+                ));
+            }
+        }
+        let derivatives = parameters
+            .iter()
+            .zip(sparse)
+            .map(|(&z, m)| {
+                let mut out = vec![vec![Atom::new(); n]; n];
+                for (i, row) in m.into_iter().enumerate() {
+                    for (j, value) in row {
+                        let exp = shear[i] - shear[j];
+                        let value = if exp == 0 {
+                            value
+                        } else {
+                            field.mul(&value, &poly(Atom::var(eps).pow(i64::from(exp))))
+                        };
+                        if epsilon_order(&value, eps) < 0 {
+                            return Err(Error::InvalidInput("irregular sheared connection".into()));
+                        }
+                        out[i][j] = value.to_expression();
+                    }
+                }
+                Ok((z, out))
+            })
+            .collect::<Result<_>>()?;
+        let source_plan = BoundaryPlan::new(catalog, &masters).map_err(Error::InvalidInput)?;
+        let system = AlgebraicKinematicSystem {
+            epsilon: eps,
+            derivatives,
+            roots: vec![],
+        };
+        Ok(Self {
+            masters,
+            anchor,
+            directions,
+            epsilon_shear: shear,
+            construction: start.elapsed(),
+            source_plan,
+            system,
+            parameters,
+            parameter_origins,
+        })
+    }
+
+    /// Evaluate the native AMF source and compile the chart once. Internal
+    /// positive orders include the padding required by the ε-sheared system.
+    pub fn prepare(
+        self,
+        last: i32,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<PreparedBank> {
+        self.prepare_inner(None, last, options, ctx)
+            .map(|(bank, _)| bank)
+    }
+
+    /// Load a verified source or checkpoint each native AMF sample and persist
+    /// the final ordered vector in RustFlow's source-fingerprinted bank format.
+    pub fn prepare_cached(
+        self,
+        directory: &Path,
+        last: i32,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<(PreparedBank, bool)> {
+        self.prepare_inner(Some(directory), last, options, ctx)
+    }
+
+    fn prepare_inner(
+        self,
+        directory: Option<&Path>,
+        last: i32,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<(PreparedBank, bool)> {
+        if last < -2 {
+            return Err(Error::InvalidInput(
+                "one-loop window ends below ε^-2".into(),
+            ));
+        }
+        let shear_max = self.epsilon_shear.iter().copied().max().unwrap_or(0);
+        let padded = last
+            .checked_add(shear_max)
+            .ok_or_else(|| Error::Limit("Laurent depth overflow".into()))?;
+        let source = self
+            .parameters
+            .iter()
+            .zip(&self.parameter_origins)
+            .map(|(&z, z0)| (z, Atom::num(z0.clone())))
+            .collect::<BTreeMap<_, _>>();
+        let mut groups = Vec::new();
+        let mut solve = || {
+            let mut opts = options.clone();
+            if let Some(dir) = directory {
+                opts.cache_directory
+                    .get_or_insert_with(|| dir.join("amf-systems"));
+                opts.sample_cache_directory
+                    .get_or_insert_with(|| dir.join("amf-samples"));
+            }
+            let boundary = self.source_plan.solve(
+                &self.anchor.higgs_mass_squared,
+                &self.anchor.coordinates,
+                padded,
+                &opts,
+                ctx,
+            )?;
+            groups = boundary.groups;
+            let mut series = boundary.ordered;
+            for (src, &power) in series.iter_mut().zip(&self.epsilon_shear) {
+                if power == 0 {
+                    continue;
+                }
+                let precision = Precision {
+                    bits: src.working_bits,
+                };
+                let mut coeffs = BTreeMap::new();
+                let mut errors = BTreeMap::new();
+                for k in -2..=padded {
+                    let base = k - power;
+                    if base < -2 {
+                        coeffs.insert(k, precision.zero());
+                        errors.insert(k, precision.real(0));
+                    } else {
+                        coeffs.insert(
+                            k,
+                            src.coefficients
+                                .get(&base)
+                                .ok_or_else(|| {
+                                    Error::IncompleteReduction(format!(
+                                        "missing AMF coefficient ε^{base}"
+                                    ))
+                                })?
+                                .clone(),
+                        );
+                        errors.insert(
+                            k,
+                            src.comparison_errors
+                                .get(&base)
+                                .ok_or_else(|| {
+                                    Error::IncompleteReduction(format!(
+                                        "missing AMF uncertainty ε^{base}"
+                                    ))
+                                })?
+                                .clone(),
+                        );
+                    }
+                }
+                src.coefficients = coeffs;
+                src.comparison_errors = errors;
+            }
+            SharedMasters::from_boundary_window(
+                source.clone(),
+                &self.system,
+                &series,
+                boundary.wall,
+                options,
+                ctx,
+                -2,
+                padded,
+            )
+        };
+        let (runtime, hit) = if let Some(dir) = directory {
+            let labels: Vec<_> = self
+                .epsilon_shear
+                .iter()
+                .enumerate()
+                .map(|(i, &w)| {
+                    symbol!("pp_tth::ordered_scalar_corner").call(i)
+                        * Atom::var(self.system.epsilon).pow(i64::from(w))
+                })
+                .collect();
+            // General affine parameters can share an origin between distinct
+            // physical points. Include the complete physical identity.
+            let domain=serde_json::json!({"schema":"ttH-physical-bank-v1","anchor":self.anchor.coordinates.clone().map(|x|x.to_string()),
+                "h":self.anchor.higgs_mass_squared.to_string(),"directions":self.directions.iter().map(|r|r.clone().map(|x|x.to_string())).collect::<Vec<_>>(),
+                "ordered_scalar_keys":self.masters}).to_string();
+            let identity = BoundaryIdentity::with_algebraic_conditions(
+                &self.system,
+                &labels,
+                &Atom::var(symbol!("pp_tth::dDk_over_i_pi_D_over_2")),
+                Prescription::PlusI0,
+                &domain,
+                &[],
+            )?;
+            SharedMasters::cached_or_prepare_window(
+                dir,
+                identity,
+                &source,
+                &self.system,
+                options,
+                ctx,
+                -2,
+                padded,
+                solve,
+            )?
+        } else {
+            (solve()?, false)
+        };
+        Ok((
+            PreparedBank {
+                connection: self,
+                runtime,
+                groups,
+                last,
+            },
+            hit,
+        ))
+    }
+}
+
+pub struct PreparedBank {
+    pub connection: PhysicalConnection,
+    pub groups: Vec<BoundaryMeasurement>,
+    runtime: SharedMasters,
+    last: i32,
+}
+
+impl PreparedBank {
+    pub fn preparation(&self) -> &Preparation {
+        self.runtime.preparation()
+    }
+
+    /// Evaluate a physical point on this affine chart by solving for its
+    /// exact displacements. A point outside the chart is rejected.
+    pub fn evaluate_at(
+        &self,
+        target: &BankPoint,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<KernelSolution> {
+        if target.higgs_mass_squared != self.connection.anchor.higgs_mass_squared {
+            return Err(Error::InvalidInput(
+                "target Higgs mass differs from its anchor".into(),
+            ));
+        }
+        let n = self.connection.directions.len();
+        let mut block = (0..5)
+            .map(|i| {
+                let mut row = self
+                    .connection
+                    .directions
+                    .iter()
+                    .map(|r| r[i].clone())
+                    .collect::<Vec<_>>();
+                row.push(&target.coordinates[i] - &self.connection.anchor.coordinates[i]);
+                row
+            })
+            .collect::<Vec<_>>();
+        if super::algebra::eliminate(&Q, &mut block, n).len() != n
+            || block[n..].iter().any(|r| r[n] != Rational::from(0))
+        {
+            return Err(Error::InvalidInput(
+                "destination lies outside the prepared affine chart".into(),
+            ));
+        }
+        let end = (0..n).map(|i| block[i][n].clone()).collect::<Vec<_>>();
+        self.evaluate(&end, &[], options, ctx)
+    }
+
+    /// For a real chart segment the caller supplies its affine displacements.
+    /// The kernel rejects singular steps. Explicit complex waypoints allow
+    /// application-specific continuations with a known causal path.
+    pub fn evaluate(
+        &self,
+        end: &[Rational],
+        waypoints: &[Vec<Complex<Rational>>],
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<KernelSolution> {
+        let z = &self.connection.parameters;
+        if end.len() != z.len() || waypoints.iter().any(|p| p.len() != z.len()) {
+            return Err(Error::InvalidInput(
+                "wrong number of chart coordinates".into(),
+            ));
+        }
+        let target = z
+            .iter()
+            .zip(end.iter().zip(&self.connection.parameter_origins))
+            .map(|(&s, (v, z0))| (s, Atom::num(v + z0)))
+            .collect();
+        let waypoints = waypoints
+            .iter()
+            .map(|p| {
+                z.iter()
+                    .zip(p.iter().zip(&self.connection.parameter_origins))
+                    .map(|(&s, (v, z0))| (s, Atom::num(Complex::new(&v.re + z0, v.im.clone()))))
+                    .collect()
+            })
+            .collect::<Vec<_>>();
+        let mut result = self.runtime.evaluate(&target, &waypoints, options, ctx)?;
+        fn undo<T: Clone>(series: &[Vec<T>], last: i32, shear: &[i32]) -> Vec<Vec<T>> {
+            (-2..=last)
+                .map(|order| {
+                    shear
+                        .iter()
+                        .enumerate()
+                        .map(|(c, s)| series[(order + 2 + s) as usize][c].clone())
+                        .collect()
+                })
+                .collect()
+        }
+        result.coefficients = undo(
+            &result.coefficients,
+            self.last,
+            &self.connection.epsilon_shear,
+        );
+        result.errors = undo(&result.errors, self.last, &self.connection.epsilon_shear);
+        result.transport_errors = undo(
+            &result.transport_errors,
+            self.last,
+            &self.connection.epsilon_shear,
+        );
+        Ok(result)
+    }
+}

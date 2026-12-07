@@ -12,9 +12,11 @@
 //! of <https://arxiv.org/abs/2312.10015>.
 
 mod api;
+mod finite;
 #[cfg(test)]
 mod tests;
 pub use api::{BornAndPoles, HelicityPoles, PoleInterference, born_and_poles};
+pub use finite::{VirtualProjection, VirtualProjector, gluon_publication, madloop_to_msbar};
 
 use crate::amplitude::{C64, GG_COLOUR_GRAM, QQBAR_COLOUR_GRAM, colour_inner_product};
 use crate::families::Channel;
@@ -180,6 +182,50 @@ pub struct UvCounterterms {
     pub mass_insertion: [f64; 5],
 }
 
+fn on_shell_factor(mt: f64, mu_squared: f64) -> Result<[f64; 4], String> {
+    if !(mt.is_finite() && mt > 0. && mu_squared.is_finite() && mu_squared > 0.) {
+        return Err("the UV scale μ² and top mass must be finite and positive".into());
+    }
+    let l = mu_squared.ln() - 2. * mt.ln();
+    // A=exp(γε)Γ(1+ε)(μ²/m²)^ε through ε³ for a simple pole.
+    Ok([
+        1.,
+        l,
+        l * l / 2. + PI * PI / 12.,
+        l.powi(3) / 6. + l * PI * PI / 12. - ZETA_3 / 3.,
+    ])
+}
+
+fn closed_top_weights(channel: Channel, a: [f64; 4], coupling: TopCoupling) -> [f64; 4] {
+    array::from_fn(|k| {
+        let za = match coupling {
+            TopCoupling::Decoupled => a[k],
+            TopCoupling::Active => f64::from(k == 0),
+        };
+        let zg = if channel == Channel::Gg { a[k] } else { 0. };
+        (4. / 3.) * TF * (za - zg)
+    })
+}
+
+/// Complete coefficient of n_h=1 in the UV addition to the *amplitude*,
+/// including 1/(16π²), multiplying the Born at orders ε⁻² through ε².
+/// The heavy gluon residue cancels top decoupling in the gg channel.
+pub fn closed_top_counterterm(
+    channel: Channel,
+    mt: f64,
+    mu_squared: f64,
+    coupling: TopCoupling,
+) -> Result<[f64; 5], String> {
+    let h = closed_top_weights(channel, on_shell_factor(mt, mu_squared)?, coupling);
+    Ok([
+        0.,
+        h[0] * LOOP_FACTOR,
+        h[1] * LOOP_FACTOR,
+        h[2] * LOOP_FACTOR,
+        h[3] * LOOP_FACTOR,
+    ])
+}
+
 impl UvCounterterms {
     pub fn new(
         channel: Channel,
@@ -188,17 +234,8 @@ impl UvCounterterms {
         n_light: u32,
         coupling: TopCoupling,
     ) -> Result<Self, String> {
-        if !(mt.is_finite() && mt > 0. && mu_squared.is_finite() && mu_squared > 0.) {
-            return Err("the UV scale μ² and top mass must be finite and positive".into());
-        }
-        let l = mu_squared.ln() - 2. * mt.ln();
-        // A = exp(γε)Γ(1+ε)(μ²/m²)^ε, required through ε³ for a simple pole.
-        let a = [
-            1.,
-            l,
-            l * l / 2. + PI * PI / 12.,
-            l.powi(3) / 6. + l * PI * PI / 12. - ZETA_3 / 3.,
-        ];
+        let a = on_shell_factor(mt, mu_squared)?;
+        let heavy = closed_top_weights(channel, a, coupling);
         let mut born = [0.; 5];
         let mut mass_insertion = [0.; 5];
         for k in 0..4 {
@@ -209,19 +246,8 @@ impl UvCounterterms {
                     .sum::<f64>();
             // The two Yukawa and external-top-field contributions add. The
             // product of two external √Zg contributes δZg once in gg.
-            let external_gluons = if channel == Channel::Gg {
-                -4. / 3. * TF * a[k]
-            } else {
-                0.
-            };
-            let heavy_coupling = match coupling {
-                TopCoupling::Decoupled => 4. / 3. * TF * a[k],
-                TopCoupling::Active if k == 0 => 4. / 3. * TF,
-                TopCoupling::Active => 0.,
-            };
             let light_coupling = if k == 0 { -beta_0(n_light) } else { 0. };
-            born[k + 1] =
-                LOOP_FACTOR * (2. * mass + external_gluons + heavy_coupling + light_coupling);
+            born[k + 1] = LOOP_FACTOR * (2. * mass + heavy[k] + light_coupling);
             mass_insertion[k + 1] = LOOP_FACTOR * mass;
         }
         Ok(Self {

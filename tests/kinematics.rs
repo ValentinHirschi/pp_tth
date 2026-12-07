@@ -1,4 +1,4 @@
-use pp_tth::kinematics::{KinematicsError, PhaseSpacePoint};
+use pp_tth::kinematics::{KinematicsError, Orientation, PhaseSpacePoint};
 use serde::Deserialize;
 use std::array;
 
@@ -74,6 +74,21 @@ fn reconstructs_gram_and_preserves_orientation_at_madloop_points() {
                 .all(|(a, b)| close(a, b))
         );
         assert!(close(inv.signed_volume, moving.signed_volume));
+        for (sheet, sign) in [(Orientation::Positive, 1.0), (Orientation::Negative, -1.0)] {
+            let rebuilt = PhaseSpacePoint::from_invariants(inv.coordinates(), 173.3, 125.0, sheet)
+                .unwrap_or_else(|e| panic!("{id}: {e}"))
+                .invariants();
+            assert!(
+                inv.coordinates()
+                    .into_iter()
+                    .zip(rebuilt.coordinates())
+                    .all(|(a, b)| close(a, b))
+            );
+            assert!(
+                close(rebuilt.signed_volume, sign * volume.abs()),
+                "{id} {sheet:?}"
+            );
+        }
         let rescaled = p.map(|v| v.map(|x| x / 1000.0));
         let tev = PhaseSpacePoint::new(rescaled, 0.1733, 0.125)
             .unwrap()
@@ -85,6 +100,22 @@ fn reconstructs_gram_and_preserves_orientation_at_madloop_points() {
                 .all(|(a, b)| close(a, b))
         );
         assert!(close(inv.signed_volume, tev.signed_volume));
+    }
+}
+
+#[test]
+fn inverse_accepts_threshold_and_rejects_nonphysical_grams() {
+    // All final-state particles at rest, mt=1, mH=1. Both orientation choices coincide.
+    let threshold =
+        PhaseSpacePoint::from_invariants([9., -2., -2., -2., -2.], 1., 1., Orientation::Positive)
+            .unwrap();
+    assert_eq!(threshold.momenta()[4], [1., 0., 0., 0.]);
+    assert_eq!(threshold.invariants().signed_volume, 0.);
+    for coords in [[4., -2., -2., -2., -2.], [10., 0., -2., 0., -2.]] {
+        assert!(matches!(
+            PhaseSpacePoint::from_invariants(coords, 1., 1., Orientation::Negative),
+            Err(KinematicsError::OutsidePhysicalRegion(_))
+        ));
     }
 }
 

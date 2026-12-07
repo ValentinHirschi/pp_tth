@@ -3,129 +3,20 @@
 //! Run `SYMBOLICA_HIDE_BANNER=1 cargo run --release --example amplitude_probe`.
 //! Pass `--born` for the fast tree and analytic finite gg check, or
 //! `--boundary-cache=DIRECTORY` to reuse the verified x=16 boundary.
-use std::{array, collections::BTreeMap, error::Error, f64::consts::PI, fs, time::Instant};
+use std::{array, collections::BTreeMap, f64::consts::PI, time::Instant};
 
 use pp_tth::{
     amplitude::{GgBorn, GgLightQuarkProjection, LightQuarkLoop, LightQuarkProjection, QqBorn},
-    kinematics::PhaseSpacePoint,
     transport::{BubbleRoute, MasslessBubble},
 };
-use serde::Deserialize;
 use serde_json::{Value, json};
 use symbolica::{domains::float::Complex, prelude::Rational};
 use symbolica_amflow::{FlowOptions, RunContext};
 
-type Result<T> = std::result::Result<T, Box<dyn Error>>;
-type Row = BTreeMap<String, String>;
+#[path = "support/amplitude_points.rs"]
+mod controls;
+use controls::{Event, Result, Row, check, events, read_csv};
 const EULER: f64 = 0.577_215_664_901_532_9;
-
-struct Event {
-    name: String,
-    point: PhaseSpacePoint,
-    mu_squared: f64,
-    paper: Option<Row>,
-}
-
-fn read_csv(name: &str) -> Result<Vec<Row>> {
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("benchmarks")
-        .join(name);
-    let contents = fs::read_to_string(path)?;
-    let mut lines = contents.lines();
-    let columns = lines
-        .next()
-        .ok_or("CSV missing header")?
-        .split(',')
-        .collect::<Vec<_>>();
-    lines
-        .map(|line| {
-            let values = line.split(',').collect::<Vec<_>>();
-            if values.len() != columns.len() {
-                return Err("invalid CSV field count".into());
-            }
-            Ok(columns
-                .iter()
-                .zip(values)
-                .map(|(k, v)| (k.to_string(), v.to_string()))
-                .collect())
-        })
-        .collect()
-}
-
-// All-incoming invariants in Eq. (4); outgoing momenta here are positive energy.
-fn paper_event(row: Row) -> Result<Event> {
-    let fraction = |key: &str| -> Result<f64> { Ok(row[key].parse::<rug::Rational>()?.to_f64()) };
-    let s = fraction("x12")?;
-    let root = s.sqrt();
-    let k2: f64 = 12.0 / 23.0;
-    let e3 = (s - fraction("x45")?) / (2.0 * root);
-    let e4 = (s - fraction("x35")?) / (2.0 * root);
-    let z3 = -fraction("x23")? / root - e3;
-    let z4 = e4 + fraction("x14")? / root;
-    let x3 = (e3 * e3 - 1.0 - z3 * z3).sqrt();
-    let tt = (k2 - s - 2.0 + 2.0 * root * (e3 + e4)) / 2.0;
-    let x4 = (e3 * e4 - z3 * z4 - tt) / x3;
-    let y4 = (e4 * e4 - 1.0 - z4 * z4 - x4 * x4).sqrt();
-    let momenta = [
-        [root / 2.0, 0.0, 0.0, root / 2.0],
-        [root / 2.0, 0.0, 0.0, -root / 2.0],
-        [e3, x3, 0.0, z3],
-        [e4, x4, y4, z4],
-        [root - e3 - e4, -x3 - x4, -y4, -z3 - z4],
-    ];
-    Ok(Event {
-        name: row["point"].clone(),
-        point: PhaseSpacePoint::new(momenta, 1.0, k2.sqrt())?,
-        mu_squared: s / 4.0,
-        paper: Some(row),
-    })
-}
-
-#[derive(Deserialize)]
-struct Input {
-    #[serde(rename = "ttH_MadLoop")]
-    madloop: MadLoop,
-}
-#[derive(Deserialize)]
-struct MadLoop {
-    runs: Vec<MomentumRow>,
-}
-#[derive(Deserialize)]
-struct MomentumRow {
-    id: String,
-    #[serde(rename = "momenta_E_px_py_pz_GeV")]
-    p: [[String; 4]; 5],
-}
-
-fn events() -> Result<Vec<Event>> {
-    let file = include_str!("../benchmarks/one-loop-probes.json");
-    let input: Input = serde_json::from_str(file)?;
-    let mut events = Vec::new();
-    for row in input.madloop.runs {
-        let mut p = [[0.0; 4]; 5];
-        for (output, input) in p.iter_mut().flatten().zip(row.p.iter().flatten()) {
-            *output = input.parse()?;
-        }
-        events.push(Event {
-            name: row.id,
-            point: PhaseSpacePoint::new(p, 173.3, 125.0)?,
-            mu_squared: 1.0,
-            paper: None,
-        });
-    }
-    for row in read_csv("oracle/published.csv")? {
-        events.push(paper_event(row)?);
-    }
-    Ok(events)
-}
-
-fn check(label: &str, got: f64, expected: f64, abs_tol: f64, rel_tol: f64) -> Result<f64> {
-    let delta = (got - expected).abs();
-    if !got.is_finite() || delta > abs_tol + rel_tol * expected.abs() {
-        return Err(format!("{label}: got {got:.16e}, reference {expected:.16e}").into());
-    }
-    Ok(delta)
-}
 
 /// Independent expansion of Γ(ε)Γ(1−ε)²/Γ(2−2ε) with scale and the
 /// analytic fermion trace. Tests the real and imaginary parts through ε².
@@ -296,6 +187,7 @@ fn validate_gg_light(
     born: &GgBorn,
     values: &[[Complex<f64>; 5]; 16],
     data: &[Row],
+    scheme: &str,
 ) -> Result<Value> {
     let mut count = 0;
     let mut max_rel = 0.0_f64;
@@ -313,13 +205,13 @@ fn validate_gg_light(
         };
         for (i, power) in ["m2", "m1", "0"].into_iter().enumerate() {
             for (part, got) in [("re", v[i].re), ("im", v[i].im)] {
-                let col = format!("light_bare_{part}_eps_{power}");
+                let col = format!("light_{scheme}_{part}_eps_{power}");
                 let expected: f64 = row[&col].parse()?;
                 let delta = check(
                     &format!("gg {name} {sign} {col}"),
                     got,
                     expected,
-                    2e-13 * norm,
+                    (if scheme == "ren" { 3e-12 } else { 2e-13 }) * norm,
                     2e-8,
                 )?;
                 max_abs = max_abs.max(delta);
@@ -355,6 +247,7 @@ fn main() -> Result<()> {
     let madloop = read_csv("oracle/qqbar_madloop.csv")?;
     let gg_reference = read_csv("madloop-helicities.csv")?;
     let gg_light_reference = read_csv("oracle/gg_light.csv")?;
+    let gg_ren_reference = read_csv("oracle/gg_light_ren.csv")?;
     let ctx = RunContext::default();
     let options = FlowOptions {
         digits: 16,
@@ -472,12 +365,16 @@ fn main() -> Result<()> {
         };
         let gg_reference = if event.paper.is_none() {
             let direct = gg_analytic_finite(&gg);
+            let renormalized = gg_virt
+                .as_ref()
+                .map(|v| array::from_fn(|i| v.helicities[i].renormalized_interference));
             let transported = gg_virt
                 .as_ref()
                 .map(|v| array::from_fn(|i| v.helicities[i].bare_interference));
             Some(json!({"born":validate_gg(&event.name, &gg, &gg_reference)?,
-                "analytic_light_finite":validate_gg_light(&event.name,&gg,&direct,&gg_light_reference)?,
-                "transported_light":transported.as_ref().map(|values|validate_gg_light(&event.name,&gg,values,&gg_light_reference)).transpose()?}))
+                "analytic_light_finite":validate_gg_light(&event.name,&gg,&direct,&gg_light_reference,"bare")?,
+                "transported_light":transported.as_ref().map(|values|validate_gg_light(&event.name,&gg,values,&gg_light_reference,"bare")).transpose()?,
+                "transported_renormalized":renormalized.as_ref().map(|values|validate_gg_light(&event.name,&gg,values,&gg_ren_reference,"ren")).transpose()?}))
         } else {
             None
         };

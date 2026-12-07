@@ -91,6 +91,24 @@ impl SharedMasters {
         context: &RunContext,
         solve: impl FnOnce() -> Result<Self>,
     ) -> Result<(Self, bool)> {
+        Self::cached_or_prepare_window(
+            directory, identity, source, system, options, context, FIRST, LAST, solve,
+        )
+    }
+
+    /// Persist an explicitly sheared basis with its actual epsilon range.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn cached_or_prepare_window(
+        directory: &Path,
+        identity: BoundaryIdentity,
+        source: &Coordinates,
+        system: &AlgebraicKinematicSystem,
+        options: &FlowOptions,
+        context: &RunContext,
+        first: i32,
+        last: i32,
+        solve: impl FnOnce() -> Result<Self>,
+    ) -> Result<(Self, bool)> {
         if options.digits == 0
             || options.recursion != RecursionMode::Amf
             || options.prescription != Prescription::PlusI0
@@ -100,7 +118,8 @@ impl SharedMasters {
                 "ttH AMF cache requires +i0 and D=4−2ε".into(),
             ));
         }
-        let range = EpsilonRange::new(FIRST, LAST)?;
+        let range = EpsilonRange::new(first, last)?;
+        let orders = (i64::from(last) - i64::from(first) + 1) as usize;
         let restore = || -> Result<Option<Self>> {
             let bank = RustFlowCache::load(directory)?;
             let Some(record) = bank.entries().iter().find(|record| {
@@ -113,8 +132,9 @@ impl SharedMasters {
                 return Ok(None);
             };
             let start = Instant::now();
-            let kernel = AlgebraicKernel::new(system, ORDERS, options.workers, context)?;
+            let kernel = AlgebraicKernel::new(system, orders, options.workers, context)?;
             Ok(Some(Self {
+                window: (first, last),
                 kernel,
                 source: source.clone(),
                 values: record.coefficients.clone(),
@@ -140,9 +160,13 @@ impl SharedMasters {
         }
         let masters = solve()?;
         let prep = masters.preparation();
-        if &masters.source != source || prep.source_verified_digits < options.digits {
+        if &masters.source != source
+            || masters.window != (first, last)
+            || prep.source_verified_digits < options.digits
+        {
             return Err(Error::Accuracy(
-                "AMF returned a different anchor or insufficient verified digits".into(),
+                "AMF returned a different anchor, Laurent range, or insufficient verified digits"
+                    .into(),
             ));
         }
         let accuracy = BoundaryAccuracy::supplied(

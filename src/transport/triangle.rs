@@ -50,6 +50,40 @@ pub struct GluonTriangle {
     pub bind_reconstruction: Duration,
 }
 
+pub(super) fn five_master_system(
+    json: &str,
+    epsilon: Symbol,
+    a: Symbol,
+    b: Symbol,
+) -> Result<(Vec<Integral>, AlgebraicKinematicSystem)> {
+    // The two massive tadpoles agree by a loop shift. Keep the 010 representative.
+    let powers = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [0, 1, 0]];
+    let basis: Vec<_> = powers.iter().map(|row| Integral(row.to_vec())).collect();
+    let names = powers.map(|row| format!("{}{}{}", row[0], row[1], row[2]));
+    let map = ReconstructedMap::parse(json, &["d", "a", "b"])?;
+    let d = Atom::num(4) - Atom::var(epsilon) * 2;
+    let av = Atom::var(a);
+    let bv = Atom::var(b);
+    let mut derivatives = BTreeMap::new();
+    for (symbol, axis) in [(a, "a"), (b, "b")] {
+        let mut matrix = Vec::with_capacity(basis.len());
+        for row in &names {
+            let coefficients = names
+                .iter()
+                .map(|col| map.bind(&format!("d{row}_d{axis}_from_{col}"), &[&d, &av, &bv]))
+                .collect::<Result<Vec<_>>>()?;
+            matrix.push(coefficients);
+        }
+        derivatives.insert(symbol, matrix);
+    }
+    let system = AlgebraicKinematicSystem {
+        epsilon,
+        derivatives,
+        roots: Vec::new(),
+    };
+    Ok((basis, system))
+}
+
 impl GluonTriangle {
     /// Build the physical derivative closure and obtain its common AMF boundary.
     pub fn prepare(
@@ -113,35 +147,13 @@ impl GluonTriangle {
             epsilon,
             dimension: 4,
         };
-        // The two massive tadpoles agree by a loop shift. Keep the 010 representative.
-        let powers = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [0, 1, 0]];
-        let basis: Vec<_> = powers.iter().map(|row| Integral(row.to_vec())).collect();
-        let names = powers.map(|row| format!("{}{}{}", row[0], row[1], row[2]));
         let start = Instant::now();
-        let map = ReconstructedMap::parse(
+        let (basis, system) = five_master_system(
             include_str!("../../reduction/fixtures/triangle-de-reconstruction.json"),
-            &["d", "a", "b"],
-        )?;
-        let d = Atom::num(4) - Atom::var(epsilon) * 2;
-        let av = Atom::var(a);
-        let bv = Atom::var(b);
-        let mut derivatives = BTreeMap::new();
-        for (symbol, axis) in [(a, "a"), (b, "b")] {
-            let mut matrix = Vec::with_capacity(basis.len());
-            for row in &names {
-                let coefficients = names
-                    .iter()
-                    .map(|col| map.bind(&format!("d{row}_d{axis}_from_{col}"), &[&d, &av, &bv]))
-                    .collect::<Result<Vec<_>>>()?;
-                matrix.push(coefficients);
-            }
-            derivatives.insert(symbol, matrix);
-        }
-        let system = AlgebraicKinematicSystem {
             epsilon,
-            derivatives,
-            roots: Vec::new(),
-        };
+            a,
+            b,
+        )?;
         let bind_reconstruction = start.elapsed();
         let source = anchor.coordinates(a, b);
         let solve = || {

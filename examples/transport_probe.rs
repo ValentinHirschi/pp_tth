@@ -1,6 +1,12 @@
 //! Measure native AMF preparation separately from unseen physical endpoints.
 //! Run with `SYMBOLICA_HIDE_BANNER=1` in release mode for JSON on standard output.
 //! `bubble [cache-directory]` can persist the verified AMF source.
+#[path = "support/closed_top_integrals.rs"]
+mod parameter_integrals;
+use parameter_integrals::gauss_rule;
+#[path = "transport_probe/closed_top.rs"]
+mod closed_top;
+
 use pp_tth::transport::{BubbleRoute, GluonTriangle, MasslessBubble, TrianglePoint};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -47,8 +53,11 @@ fn stages(timings: &StageTimes) -> Value {
 fn main() -> Result<()> {
     match std::env::args().nth(1).as_deref() {
         Some("triangle") => triangle_benchmark(),
+        Some("closed-top") => closed_top::benchmark(),
         None | Some("bubble") => bubble_benchmark(),
-        _ => Err(Error::InvalidInput("expected bubble or triangle".into())),
+        _ => Err(Error::InvalidInput(
+            "expected bubble, triangle or closed-top".into(),
+        )),
     }
 }
 
@@ -236,30 +245,6 @@ fn physical_triangle_point(
     let a = mt.clone() - &two * &e * (&e_t - &kz);
     let b = mt - two * ((&p0 - &e) * &e_t - &e * &kz);
     TrianglePoint { a, b }
-}
-
-// Gauss-Legendre quadrature on [0,1]. The independently parameterized
-// triangle has a smooth integrand after x1=r(1-z), x2=r z, r=y^8.
-fn gauss_rule(n: usize) -> Vec<(f64, f64)> {
-    let mut rule = Vec::with_capacity(n);
-    for root in 0..n {
-        let mut x = (std::f64::consts::PI * (root as f64 + 0.75) / (n as f64 + 0.5)).cos();
-        loop {
-            let (mut prev, mut curr) = (1.0, x);
-            for j in 2..=n {
-                let next = ((2 * j - 1) as f64 * x * curr - (j - 1) as f64 * prev) / j as f64;
-                (prev, curr) = (curr, next);
-            }
-            let deriv = n as f64 * (prev - x * curr) / (1. - x * x);
-            let step = curr / deriv;
-            if step.abs() < 4. * f64::EPSILON {
-                rule.push(((1. + x) * 0.5, 1. / ((1. - x * x) * deriv * deriv)));
-                break;
-            }
-            x -= step;
-        }
-    }
-    rule
 }
 
 fn parameter_triangle(target: &TrianglePoint, h: &Rational, n: usize) -> [f64; 5] {
@@ -473,6 +458,7 @@ fn triangle_benchmark() -> Result<()> {
     let report = json!({
         "process": "two-variable [0,2,3] pinch of genuine gg -> ttH pentagon",
         "derivatives": "50 rational coefficients from reconstructed finite-field RustRed a and b matrices",
+        "basis_measure": "d^D l/(i pi^(D/2)), internal mt=1, propagators +i0. Restore (mt^2)^(2-eps-sum powers) for a dimensionful integral.",
         "invariants": "u=pt-p1, v=p2-ptbar, a=u^2/mt^2, b=v^2/mt^2, h=(u-v)^2/mt^2",
         "h": h.to_string(),
         "anchor": {

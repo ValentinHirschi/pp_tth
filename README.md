@@ -46,3 +46,9 @@ gluon = calc.evaluate(momenta, 173.3, 125.0, 1.0, 1, channel="gg")
 ```
 
 The [scouting report](SCOUTING.md) records graph-count conventions and published comparisons. The [performance report](ONE_LOOP_PERFORMANCE.md) documents the earlier graph-by-graph calculation and the H+jet transport controls.
+
+## Complete-channel calculation
+
+The generated gluon channel has 87 scalar corners after local IBP reduction. Five additional identities between different routed sectors reduce that to **82 ordered masters**. Quark annihilation has **33**. These ranks include all pinches in the labelled one-loop graph inventory. The complete signed numerator targets from 203 labelled diagrams were cross-checked by independent modular reductions. [Master counting and timings](benchmarks/master-bank.json) · [Numerator targets and validation](benchmarks/numerator-projection.md)
+
+The full-amplitude validation executable compiles the spin and colour contractions, reduces their weights to that common basis, prepares a causal AMF anchor, and transports it to a nearby physical point. It compares the signed bare and renormalized interferences with MadLoop through the finite term. To run the quark channel on the two 500 GeV reference events, use `cargo run --release --locked --example full_virtual -- qqbar checks/full-qqbar-bank 0 12`. The last two arguments select the highest output power of ε and the requested source precision in decimal digits. The first evaluation may require additional master orders when the reduction weights contain poles.

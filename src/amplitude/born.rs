@@ -19,6 +19,10 @@ pub struct BornHelicity {
     /// m∂/∂m on the internal top propagators, keeping external states,
     /// momenta and the Htt vertex fixed.
     pub internal_mass_insertion: C64,
+    /// Two colour-stripped currents for the g*(p) g*(r) H triangle, with
+    /// r=−pt−ptbar. Dot products use momenta and fermion currents in mt units.
+    /// Includes the gluon propagators and the common physical factor 1/mt.
+    pub heavy_triangle_currents: [C64; 2],
     /// Sum over external colours at fixed external helicities.
     pub colour_sum: f64,
 }
@@ -27,11 +31,17 @@ pub struct BornHelicity {
 pub struct QqBorn {
     pub s_hat: f64,
     pub top_mass: f64,
+    /// Dimensionless s, tt̄ invariant u, and Higgs mass squared.
+    pub closed_top_invariants: [f64; 3],
     pub helicities: [BornHelicity; 16],
     pub spin_colour_sum: f64,
     /// Coefficient of ε in the CDR spin- and colour-summed Born. The
     /// four-dimensional helicity rows themselves are in the HV scheme.
     pub cdr_spin_colour_sum_eps: f64,
+    /// Coefficient of ε in Re⟨Born|m ∂_internal Born⟩ (spin/colour sum).
+    pub cdr_mass_interference_eps: f64,
+    /// Coefficient of ε in the CDR spin/colour sum ⟨Born|triangle metric current⟩.
+    pub cdr_born_triangle_metric_eps: f64,
 }
 
 pub(super) fn dot(a: &[f64; 4], b: &[f64; 4]) -> f64 {
@@ -107,6 +117,13 @@ impl QqBorn {
         let mt = point.top_mass();
         let k2 = point.higgs_mass().powi(2);
         let s_hat = 2.0 * dot(p1, p2);
+        let mt2 = mt * mt;
+        let q = array::from_fn(|i| C64::new((p1[i] + p2[i]) / mt, 0.));
+        let recoil = array::from_fn(|i| C64::new(-(pt[i] + ptbar[i]) / mt, 0.));
+        let s = point.invariants().s12;
+        let tt = dot(pt, ptbar);
+        let pair_s = 2.0 + 2.0 * tt / mt2;
+        let triangle_factor = 1.0 / (mt * mt2 * s * pair_s);
         let tk = dot(pt, k);
         let tbk = dot(ptbar, k);
         let a = 1.0 / (2.0 * tk + k2);
@@ -131,15 +148,25 @@ impl QqBorn {
         let heavy = array::from_fn::<_, 2, _>(|i| {
             array::from_fn::<_, 2, _>(|j| heavy_currents(&ubar[i], &v[j], k, mt, a, b))
         });
+        let top_vector = array::from_fn::<_, 2, _>(|i| {
+            array::from_fn::<_, 2, _>(|j| {
+                array::from_fn::<_, 4, _>(|mu| bilinear(&ubar[i], &gamma(mu, &v[j])))
+            })
+        });
         let helicities = array::from_fn(|index| {
             let spins = [index >> 3, (index >> 2) & 1, (index >> 1) & 1, index & 1];
             let (h, dm) = &heavy[spins[2]][spins[3]];
             let j = &light[spins[0]][spins[1]];
             let amplitude = contract(j, h) / s_hat;
+            let l = &top_vector[spins[2]][spins[3]];
             BornHelicity {
                 helicities: spins.map(|i| SPINS[i].integer()),
                 amplitude,
                 internal_mass_insertion: contract(j, dm) / s_hat,
+                heavy_triangle_currents: [
+                    contract(j, l) * triangle_factor,
+                    contract(j, &recoil) * contract(l, &q) * triangle_factor,
+                ],
                 colour_sum: COLOUR_NORM * amplitude.norm_squared(),
             }
         });
@@ -148,24 +175,36 @@ impl QqBorn {
         // CDR contributes D−4 = −2ε additional exchanged-gluon directions.
         // For each such a, L_aa=4p1·p2 and H_aa is the single Dirac trace
         // (A+B)^2 Tr[(pt/−m)(2m−k/)(ptbar/−m)(2m−k/)].
-        let tt = dot(pt, ptbar);
-        let mt2 = mt * mt;
-        let heavy_aa = 4.0
-            * (a + b).powi(2)
-            * (4.0 * mt2 * (tt + mt2 + tk + tbk) + 2.0 * tk * tbk - (tt - mt2) * k2);
+        let trace = 4.0 * mt2 * (tt + mt2 + tk + tbk) + 2.0 * tk * tbk - (tt - mt2) * k2;
+        let heavy_aa = 4.0 * (a + b).powi(2) * trace;
         let cdr_spin_colour_sum_eps = -2.0 * COLOUR_NORM * (2.0 * s_hat) * heavy_aa / s_hat.powi(2);
-        if ![s_hat, spin_colour_sum, cdr_spin_colour_sum_eps]
-            .into_iter()
-            .all(f64::is_finite)
+        // Half the internal-mass derivative of the extra-dimensional square:
+        // the propagator denominators vary with M² and its Dirac numerator
+        // contains (m_external + M_internal − k/) at fixed external spinors.
+        let cdr_mass_interference_eps = -16. * COLOUR_NORM * (a + b).powi(2) / s_hat
+            * (2. * mt2 * (a * a + b * b) / (a + b) * trace + mt2 * (2. * (tt + mt2) + tk + tbk));
+        let mixed_aa = (a + b) * 4.0 * mt * (2.0 * (tt + mt2) + tk + tbk);
+        let cdr_born_triangle_metric_eps = -4.0 * COLOUR_NORM * mixed_aa * triangle_factor;
+        if ![
+            s_hat,
+            spin_colour_sum,
+            cdr_spin_colour_sum_eps,
+            cdr_mass_interference_eps,
+        ]
+        .into_iter()
+        .all(f64::is_finite)
         {
             return Err("non-finite q qbar Born at supplied physical kinematics".into());
         }
         Ok(Self {
             s_hat,
             top_mass: mt,
+            closed_top_invariants: [s, pair_s, k2 / mt2],
             helicities,
             spin_colour_sum,
             cdr_spin_colour_sum_eps,
+            cdr_mass_interference_eps,
+            cdr_born_triangle_metric_eps,
         })
     }
 }
