@@ -413,24 +413,7 @@ impl VirtualProjection<'_> {
     /// Check that source coordinates describe this physical event, to the
     /// precision of the supplied four-momenta and reconstructed invariants.
     pub fn check_scalar_point(&self, at: &BankPoint) -> Result<(), String> {
-        let inv = self.point.invariants();
-        let coordinates = inv.coordinates();
-        for (a, b) in at
-            .coordinates
-            .iter()
-            .zip(coordinates)
-            .chain(std::iter::once((
-                &at.higgs_mass_squared,
-                inv.higgs_mass_squared,
-            )))
-        {
-            let a = a.to_f64();
-            if !a.is_finite() || (a - b).abs() > 64.0 * f64::EPSILON * a.abs().max(b.abs()).max(1.)
-            {
-                return Err("scalar solution belongs to a different kinematic point".into());
-            }
-        }
-        Ok(())
+        check_scalar_point(self.point, at)
     }
 
     /// Assemble independent scalar measurements in the raw d^Dk/(iπ^(D/2)) measure.
@@ -446,60 +429,17 @@ impl VirtualProjection<'_> {
         mu_squared: f64,
     ) -> Result<FullVirtual, String> {
         let start = Instant::now();
-        if ordered != self.master_order() || series.len() != ordered.len() || source.is_empty() {
-            return Err(
-                "supplied measurements require a source and the full ordered scalar basis".into(),
-            );
-        }
         self.check_scalar_point(at)?;
-        let required = self.required_master_orders();
-        let highest = required
-            .iter()
-            .flatten()
-            .copied()
-            .max()
-            .unwrap_or(FIRST)
-            .max(FIRST);
-        let precision = Precision::decimal(32).map_err(|e| e.to_string())?;
-        let mut coefficients = Vec::new();
-        let mut errors = Vec::new();
-        let mut digits = None;
-        for order in FIRST..=highest {
-            let mut values = Vec::with_capacity(ordered.len());
-            let mut bounds = Vec::with_capacity(ordered.len());
-            for (j, (row, needed)) in series.iter().zip(&required).enumerate() {
-                if needed.is_some_and(|n| order <= n) {
-                    let value = row.coefficients.get(&order).ok_or_else(|| {
-                        format!("missing scalar from {source}: column {j} requires epsilon^{order}")
-                    })?;
-                    let error = row.comparison_errors.get(&order).ok_or_else(|| {
-                        format!(
-                            "missing scalar uncertainty from {source}: column {j}, epsilon^{order}"
-                        )
-                    })?;
-                    values.push(value.clone());
-                    bounds.push(error.clone());
-                    let d = row.verified_digits.unwrap_or(0);
-                    digits = Some(digits.map_or(d, |prior: u32| prior.min(d)));
-                } else {
-                    // This cell cannot enter a requested Laurent coefficient.
-                    values.push(precision.zero());
-                    bounds.push(precision.real(0));
-                }
-            }
-            coefficients.push(values);
-            errors.push(bounds);
-        }
-        let raw = self.weights.project_scaled_values(
+        let (raw, digits) = project_supplied(
+            &self.weights,
             ordered,
-            &coefficients,
-            &errors,
-            FIRST,
+            series,
+            source,
             self.first_output(),
             self.last,
             &self.physical_scale(mu_squared)?,
         )?;
-        self.finish(raw, mu_squared, source, digits.unwrap_or(0), 0, start)
+        self.finish(raw, mu_squared, source, digits, 0, start)
     }
 
     fn finish(
@@ -687,4 +627,90 @@ fn finalize_row<const N: usize>(
         projection_roundoff_estimate: roundoff,
         numerator_roundoff_sensitivity: numerator_sensitivity,
     }
+}
+
+/// Compare a measured scalar chart with its physical numerator event.
+pub(crate) fn check_scalar_point(point: &PhaseSpacePoint, at: &BankPoint) -> Result<(), String> {
+    let inv = point.invariants();
+    let coordinates = inv.coordinates();
+    for (a, b) in at
+        .coordinates
+        .iter()
+        .zip(coordinates)
+        .chain(std::iter::once((
+            &at.higgs_mass_squared,
+            inv.higgs_mass_squared,
+        )))
+    {
+        let a = a.to_f64();
+        if !a.is_finite() || (a - b).abs() > 64.0 * f64::EPSILON * a.abs().max(b.abs()).max(1.) {
+            return Err("scalar solution belongs to a different kinematic point".into());
+        }
+    }
+    Ok(())
+}
+
+/// Consume each column only through the order required by its actual valuation.
+pub(crate) fn project_supplied(
+    weights: &MasterProjection<'_>,
+    ordered: &[ScalarSector],
+    series: &[LaurentExpansion],
+    source: &str,
+    first_output: i32,
+    last: i32,
+    scale: &[f64],
+) -> Result<(RawAmplitude, u32), String> {
+    if ordered != weights.masters.as_slice() || series.len() != ordered.len() || source.is_empty() {
+        return Err(
+            "supplied measurements require a source and the full ordered scalar basis".into(),
+        );
+    }
+    let required: Vec<_> = (0..ordered.len())
+        .map(|j| weights.first_power_for_master(j).map(|p| last - p))
+        .collect();
+    let highest = required
+        .iter()
+        .flatten()
+        .copied()
+        .max()
+        .unwrap_or(FIRST)
+        .max(FIRST);
+    let precision = Precision::decimal(32).map_err(|e| e.to_string())?;
+    let mut coefficients = Vec::new();
+    let mut errors = Vec::new();
+    let mut digits = None;
+    for order in FIRST..=highest {
+        let mut values = Vec::with_capacity(ordered.len());
+        let mut bounds = Vec::with_capacity(ordered.len());
+        for (j, (row, needed)) in series.iter().zip(&required).enumerate() {
+            if needed.is_some_and(|n| order <= n) {
+                let value = row.coefficients.get(&order).ok_or_else(|| {
+                    format!("missing scalar from {source}: column {j} requires epsilon^{order}")
+                })?;
+                let error = row.comparison_errors.get(&order).ok_or_else(|| {
+                    format!("missing scalar uncertainty from {source}: column {j}, epsilon^{order}")
+                })?;
+                values.push(value.clone());
+                bounds.push(error.clone());
+                let d = row.verified_digits.unwrap_or(0);
+                digits = Some(digits.map_or(d, |prior: u32| prior.min(d)));
+            } else {
+                // This cell cannot enter a requested Laurent coefficient.
+                values.push(precision.zero());
+                bounds.push(precision.real(0));
+            }
+        }
+        coefficients.push(values);
+        errors.push(bounds);
+    }
+    let raw = weights.project_scaled_values(
+        ordered,
+        &coefficients,
+        &errors,
+        FIRST,
+        first_output,
+        last,
+        scale,
+    )?;
+    Ok((raw, digits.unwrap_or(0)))
 }

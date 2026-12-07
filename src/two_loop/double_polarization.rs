@@ -6,6 +6,7 @@
 //! the light bubble dresses either gluon entering that triangle.
 mod bank;
 pub mod closed_higgs;
+pub mod complete_gg;
 pub mod light_squared;
 mod uncertainty;
 use crate::{
@@ -194,6 +195,17 @@ pub struct GgHelicity {
     pub bare_interference: [C64; 6],
 }
 #[derive(Debug, Serialize)]
+pub struct GgOpenProjection {
+    pub weight_per_light_flavour: [C64; 6],
+    pub hv_interference: [C64; 6],
+    pub cdr_interference: [C64; 6],
+    pub scalar_abs_errors: ScalarErrorBounds,
+    /// A single coefficient of [T^a,T^b] for each physical helicity.
+    pub helicity_amplitudes: [[C64; 6]; 16],
+    pub helicity_interferences: [[C64; 6]; 16],
+}
+
+#[derive(Debug, Serialize)]
 pub struct GgOpenLineMixedFermions {
     pub epsilon_powers: [i32; 6],
     pub n_light: u32,
@@ -202,6 +214,13 @@ pub struct GgOpenLineMixedFermions {
     pub cdr_bare_interference: [C64; 6],
     pub bare_scalar_abs_errors: ScalarErrorBounds,
     pub helicities: [GgHelicity; 16],
+    /// Five-flavour UV scheme, with on-shell top mass and decoupled top in α_s.
+    pub uv_renormalized: GgOpenProjection,
+    /// Minimal infrared subtraction, performed on amplitudes before spin sums.
+    pub hard_ms: GgOpenProjection,
+    /// W_h multiplying the commutator at ε powers −1,0,1,2. Includes
+    /// T_F and 1/(16π²). This is the one-loop mixed simple-pole residue divided by c_l.
+    pub one_loop_heavy_open_weight: [C64; 4],
 }
 
 fn same(x: f64, y: f64) -> bool {
@@ -500,55 +519,69 @@ impl MixedFermionProjection {
             k,
         );
         let w_h = factor(&array::from_fn(|i| vertex[i]), &heavy.coefficients, k);
-        let a = product(w_l, p_h);
-        let b = product(w_h, p_l);
-        let weight = array::from_fn(|n| a[n] + b[n]);
-        let helicities = array::from_fn(|i| {
-            let h = &born.helicities[i];
-            let tree = [h.amplitudes[0], h.amplitudes[1], ZERO];
-            let z = weight.map(|t| t * h.light_quark_current * f64::from(n_light));
-            let bare_amplitudes = z.map(|v| [v, -v]);
-            let bare_interference =
-                z.map(|v| colour_inner_product(&tree, &GG_COLOUR_GRAM, &[v, -v, ZERO]) * 2.);
-            GgHelicity {
-                helicities: h.helicities,
-                bare_amplitudes,
-                bare_interference,
-            }
-        });
-        let bare_interference = array::from_fn(|n| {
-            helicities
-                .iter()
-                .fold(ZERO, |a, h| a + h.bare_interference[n])
-        });
-        if !bare_interference.iter().all(finite) {
-            return Err("non-finite mixed gg interference".into());
-        }
         let spin = SpinBasis::gg(born)?;
         let count = f64::from(n_light);
-        let cdr_bare_interference = spin.cdr_sum(&weight.map(|v| [v]), count);
         let dl = light_variations([light, light], [&self.light_gluon, &self.light], k);
         let dimensions = array::from_fn(|n| [[polar[n][0], polar[n][1], 0.], vertex[n]]);
         let dh = heavy_variations(&dimensions, &heavy.absolute_errors, k);
-        let bare_scalar_abs_errors = spin.bounds(
-            [w_l, p_l],
-            [p_h, w_h],
-            &dl,
-            &dh,
-            count,
-            |[wl, pl], [ph, wh]| {
-                let v = product(wl, ph);
-                let u = product(pl, wh);
-                array::from_fn(|i| [v[i] + u[i]])
-            },
-        );
+        // In gg the heavy field and coupling counterterms cancel in the
+        // Born. At mixed order 2 c_l W_h + c_h W_l remains. c_h is the
+        // heavy coupling counterterm alone, also the heavy qq Born shift.
+        let c_h = closed_top_counterterm(
+            Channel::Qqbar,
+            born.top_mass,
+            mu_squared,
+            TopCoupling::Decoupled,
+        )?;
+        let combine = |[wl, pl]: [Simple; 2], [ph, wh]: [Simple; 2]| {
+            let a = product(wl, ph);
+            let b = product(pl, wh);
+            array::from_fn(|i| [a[i] + b[i]])
+        };
+        let project = |light_ct: f64, heavy_ct: f64| -> Result<GgOpenProjection, String> {
+            let mut pl = p_l;
+            pl[0].re += light_ct * LOOP * 4. / 3.;
+            let ph = array::from_fn(|n| p_h[n] + c_h[n + 1] * heavy_ct);
+            let weight = combine([w_l, pl], [ph, w_h]);
+            let amplitudes: [[C64; 6]; 16] = array::from_fn(|i| {
+                weight.map(|[z]| z * born.helicities[i].light_quark_current * count)
+            });
+            let interference: [[C64; 6]; 16] = array::from_fn(|i| {
+                let [a, b] = born.helicities[i].amplitudes;
+                amplitudes[i].map(|z| {
+                    colour_inner_product(&[a, b, ZERO], &GG_COLOUR_GRAM, &[z, -z, ZERO]) * 2.
+                })
+            });
+            let hv = array::from_fn(|n| interference.iter().fold(ZERO, |z, h| z + h[n]));
+            if !hv.iter().all(finite) {
+                return Err("non-finite mixed gg interference".into());
+            }
+            Ok(GgOpenProjection {
+                weight_per_light_flavour: weight.map(|[z]| z),
+                hv_interference: hv,
+                cdr_interference: spin.cdr_sum(&weight, count),
+                scalar_abs_errors: spin.bounds([w_l, pl], [ph, w_h], &dl, &dh, count, combine),
+                helicity_amplitudes: amplitudes,
+                helicity_interferences: interference,
+            })
+        };
+        let bare = project(0., 0.)?;
+        let helicities = array::from_fn(|i| GgHelicity {
+            helicities: born.helicities[i].helicities,
+            bare_amplitudes: bare.helicity_amplitudes[i].map(|z| [z, -z]),
+            bare_interference: bare.helicity_interferences[i],
+        });
         Ok(GgOpenLineMixedFermions {
-            cdr_bare_interference,
-            bare_scalar_abs_errors,
+            cdr_bare_interference: bare.cdr_interference,
+            bare_scalar_abs_errors: bare.scalar_abs_errors,
+            uv_renormalized: project(2., 1.)?,
+            // Γ₀,l/(2ε) = 4 T_F/(3ε) on an amplitude with two external gluons.
+            hard_ms: project(1., 1.)?,
+            one_loop_heavy_open_weight: w_h,
             epsilon_powers: POWERS,
             n_light,
-            bare_weight_per_light_flavour: weight,
-            bare_interference,
+            bare_weight_per_light_flavour: bare.weight_per_light_flavour,
+            bare_interference: bare.hv_interference,
             helicities,
         })
     }

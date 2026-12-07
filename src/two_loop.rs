@@ -4,6 +4,7 @@
 
 pub mod abelian_vector_current;
 pub mod bubble_insertion;
+pub mod closed_higgs_three_gluon;
 pub mod double_polarization;
 pub mod incoming_quark_vertex;
 pub mod inventory;

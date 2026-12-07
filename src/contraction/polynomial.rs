@@ -502,6 +502,23 @@ impl DiagramProjector {
         self.at_states(&p, &states)
     }
 
+    /// Supply the two incoming gluon polarization pairs in minus/plus order.
+    /// Each four-vector is contravariant and dimensionless. The top and
+    /// antitop retain the standard native helicity states.
+    pub fn gluon_polarizations(
+        &self,
+        point: &PhaseSpacePoint,
+        beams: [[[C64; 4]; 2]; 2],
+    ) -> Result<HelicityTargets, String> {
+        if self.low.channel != Channel::Gg {
+            return Err("external gluon polarizations require the gg channel".into());
+        }
+        let p = top_units(point)?;
+        let mut states = super::spin_states(self.low.channel, &p)?;
+        states[..2].copy_from_slice(&beams);
+        self.at_states(&p, &states)
+    }
+
     fn at_states(
         &self,
         p: &PhaseSpacePoint,
