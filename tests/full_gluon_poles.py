@@ -2,6 +2,7 @@
 
 python -B tests/full_gluon_poles.py target/debug/pp_tth target/debug/libpp_tth.so
 """
+import csv
 import importlib.util
 import json
 import math
@@ -36,9 +37,22 @@ def main():
         reduced(h["hard_interference"][source["epsilon_powers"].index(0)])
         for h in source["helicities"]])
     arrays = dict(kind="colour_amplitudes", finite=colour(0), epsilon_one=colour(1))
+    external = {}
+    colours = ("TaTb", "TbTa", "delta")
+    with (root / "benchmarks/oracle/two_loop_gg/gg_one_loop_colour_bilinears.csv").open() as rows:
+        for row in csv.DictReader(rows):
+            if row["point"] == "authors" and row["helicity"] != "sum":
+                key = row["helicity"], row["born_colour"], row["loop_colour"]
+                external[key] = {k: float(row["stripped_ms_H1_0_"+k]) for k in ("re", "im")}
+    labels = ["".join("+" if s > 0 else "-" for s in h["helicities"]) for h in source["helicities"]]
+    bilinears = dict(kind="colour_bilinears", finite=[
+        [[external[h, i, j] for j in colours] for i in colours[:2]] for h in labels
+    ])
     cases = [(None, None, -3, -3), (finite, None, -2, -2), (arrays, None, -1, -2),
-             (arrays, (0.25, -0.125), -1, -1)]  # Last input checks algebraic linearity only.
+             (arrays, (0.25, -0.125), -1, -1), (bilinears, None, -2, -2)]
+    # The supplied CDR scalar in case 4 checks algebraic linearity.
     report = []
+    native_helicities = None
     for hard, cdr, hv_order, cdr_order in cases:
         event = dict(momenta=args[0])
         if hard is not None:
@@ -54,6 +68,14 @@ def main():
         assert py["cdr_spin_sum"]["highest_complete_epsilon_power"] == cdr_order
         assert (py["cdr_spin_sum"]["single"] is not None) == (cdr_order == -1)
         assert len(py["helicities"]) == 16 and py["n_light"] == 5 and py["n_heavy"] == 1
+        if hard is arrays:
+            native_helicities = py["helicities"]
+        if hard is bilinears:
+            for supplied, native in zip(py["helicities"], native_helicities, strict=True):
+                a = supplied["interference"]["double"]
+                b = native["interference"]["double"]
+                delta = complex(a["re"]-b["re"], a["im"]-b["im"])
+                assert abs(delta) < 5e-8 * max(native["born"], math.hypot(b["re"], b["im"]))
         report.append((py["hv_spin_sum"]["single"], py["cdr_spin_sum"]["single"]))
     assert abs(report[2][0]["re"] - 0.1961818816192741) < 2e-11
     assert abs(report[2][0]["im"] - 0.1546216941879279) < 2e-11

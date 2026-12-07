@@ -338,7 +338,7 @@ fn main() -> std::process::ExitCode {
                 "For two_loop_light_poles, n_light selects the multiplicity. A gg anchor enables the native one-loop hard input for its two-loop single pole. ",
                 "full_gluon_poles requires gg, n_light=5 and one massive top. The Born fixes powers -4 and -3. ",
                 "An anchor supplies native one-loop colours (default last_epsilon_power=1), or pass per-point one_loop_hard ",
-                "with kind finite_interference or colour_amplitudes, finite and optional epsilon_one rows. ",
+                "with kind finite_interference, colour_amplitudes or colour_bilinears, finite and optional epsilon_one rows. ",
                 "The CDR single requires per-point cdr_hard_epsilon_one, the signed inclusive order-one CDR hard projection. ",
                 "Set boundary_cache to persist scalar sources.\n",
                 "full_virtual requires anchor (five external momenta) and n_light = 5. ",

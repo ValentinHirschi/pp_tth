@@ -78,7 +78,7 @@ fn two_loop_light_poles<'py>(
 
 /// Full five-flavour gg two-loop poles. External momenta are in GeV and
 /// mu_squared in GeV². Finite one-loop input determines the two double poles.
-/// A colour_amplitudes input through epsilon_one also determines the HV single.
+/// Ordered colour_amplitudes or phase-invariant colour_bilinears through epsilon_one determine the HV single.
 /// cdr_hard_epsilon_one=(real,imag) is the inclusive CDR hard projection 2<B|H1>[+1].
 #[pyfunction]
 #[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None))]

@@ -2,6 +2,53 @@ use super::*;
 use crate::{calculator::published_anchor, renormalization::PoleOperator};
 
 #[test]
+fn external_bilinears_recover_native_colours_with_independent_helicity_phases() {
+    let p = published_anchor().unwrap();
+    let mu = p.top_mass().powi(2);
+    let born = GgBorn::from_point(&p).unwrap();
+    let colours: [Vector; 16] = array::from_fn(|i| {
+        array::from_fn(|j| C64::new((1 + i + j) as f64 / 31., (2 * i + j) as f64 / 17.))
+    });
+    let positive = colours.map(|row| row.map(|h| h * C64::new(-0.4, 0.7)));
+    let products = |colours: &[Vector; 16]| {
+        array::from_fn(|i| {
+            let theta = 0.37 * (i + 1) as f64;
+            let phase = C64::new(theta.cos(), theta.sin());
+            born.helicities[i]
+                .amplitudes
+                .map(|b| colours[i].map(|h| (phase * b).conj() * (phase * h) * 2.))
+        })
+    };
+    let bilinears = products(&colours);
+    let hard = SuppliedGluonHard::ColourBilinears {
+        finite: Box::new(bilinears),
+        epsilon_one: Some(Box::new(products(&positive))),
+    }
+    .bind(&p, mu)
+    .unwrap();
+    let aligned = hard.colours.as_ref().unwrap();
+    for (got, want) in [
+        (&aligned.finite, &colours),
+        (aligned.epsilon_one.as_ref().unwrap(), &positive),
+    ] {
+        for (a, b) in got.iter().flatten().zip(want.iter().flatten()) {
+            let d = *a - *b;
+            assert!(d.re.hypot(d.im) < 2e-15);
+        }
+    }
+    let mut inconsistent = bilinears;
+    inconsistent[3][0][2] = -inconsistent[3][0][2];
+    assert!(
+        SuppliedGluonHard::ColourBilinears {
+            finite: Box::new(inconsistent),
+            epsilon_one: None,
+        }
+        .bind(&p, mu)
+        .is_err()
+    );
+}
+
+#[test]
 fn timelike_functions_match_independent_120_digit_direct_polylogs() {
     // mpmath.polylog and the original coth polynomial, evaluated at 120
     // decimals across the threshold, both Li3 algorithms and the boosted tail.

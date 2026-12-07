@@ -208,12 +208,42 @@ impl CausalDomain {
         anchor: &BankPoint,
         target: &BankPoint,
     ) -> Result<CertifiedCausalRoute> {
+        fixed_mass_ratio(anchor, target)?;
+        self.real_segment(anchor, target, false)
+    }
+
+    /// Certify a real segment linear in all six dimensionless physical
+    /// variables [mH²/mt², s12, t13, t14, t23, t24]. The positive-energy
+    /// endpoints use their own Higgs masses and a common unit top mass.
+    /// Nonvanishing Gram and modified Cayley determinants continue the
+    /// supplied Feynman boundary throughout the same open physical chamber.
+    pub fn certify_varying_mass_real(
+        &self,
+        anchor: &BankPoint,
+        target: &BankPoint,
+    ) -> Result<CertifiedCausalRoute> {
+        self.real_segment(anchor, target, true)
+    }
+
+    fn real_segment(
+        &self,
+        anchor: &BankPoint,
+        target: &BankPoint,
+        bernstein: bool,
+    ) -> Result<CertifiedCausalRoute> {
         let (start, end) = physical_endpoints(anchor, target)?;
         if anchor == target {
             return Ok(CertifiedCausalRoute::stationary());
         }
         let mut pieces = 0;
-        self.certify(&start, &end, &array::from_fn(|_| R::new()), 0, &mut pieces)?;
+        self.certify(
+            &start,
+            &end,
+            &array::from_fn(|_| R::new()),
+            bernstein,
+            0,
+            &mut pieces,
+        )?;
         Ok(CertifiedCausalRoute {
             waypoints: vec![],
             checked_surfaces: self.surfaces.len(),
@@ -235,6 +265,7 @@ impl CausalDomain {
                 "the causal height must be finite and positive".into(),
             ));
         }
+        fixed_mass_ratio(anchor, target)?;
         let (start, end) = physical_endpoints(anchor, target)?;
         if anchor == target {
             return Ok(CertifiedCausalRoute::stationary());
@@ -262,7 +293,7 @@ impl CausalDomain {
         }
         let mut pieces = 0;
         for (a, b) in [(&start, &midpoint), (&midpoint, &end)] {
-            self.certify(a, b, &lift, 0, &mut pieces)?;
+            self.certify(a, b, &lift, false, 0, &mut pieces)?;
         }
         Ok(CertifiedCausalRoute {
             waypoints: vec![waypoint],
@@ -276,6 +307,7 @@ impl CausalDomain {
         start: &[R; 6],
         end: &[R; 6],
         lift: &[R; 6],
+        bernstein: bool,
         depth: u32,
         pieces: &mut usize,
     ) -> Result<()> {
@@ -306,18 +338,23 @@ impl CausalDomain {
                     }
                 }
             }
-            let constant = real.remove(&0).unwrap_or_default().abs();
-            // Only absolute excursions are needed; the signs of i^(2m) cancel here.
-            let excursion = real.into_values().fold(R::new(), |a, b| a + b.abs());
+            let constant = real.get(&0).cloned().unwrap_or_default().abs();
+            // Absolute excursions remove the signs of i^(2m) in a homotopy.
+            let excursion = real
+                .range(1..)
+                .fold(R::new(), |a, (_, b)| a + b.clone().abs());
             if constant <= excursion {
+                if bernstein && real_bernstein_separates_zero(&real) {
+                    continue;
+                }
                 if depth >= 9 || *pieces >= 512 {
                     return Err(Error::Accuracy(format!(
                         "cannot exclude a zero of the {} on the physical +i0 route. Use a closer verified physical anchor or an independently established explicit contour",
                         surface.description
                     )));
                 }
-                self.certify(start, &center, lift, depth + 1, pieces)?;
-                return self.certify(&center, end, lift, depth + 1, pieces);
+                self.certify(start, &center, lift, bernstein, depth + 1, pieces)?;
+                return self.certify(&center, end, lift, bernstein, depth + 1, pieces);
             }
         }
         *pieces += 1;
@@ -325,13 +362,59 @@ impl CausalDomain {
     }
 }
 
-fn physical_endpoints(anchor: &BankPoint, target: &BankPoint) -> Result<([R; 6], [R; 6])> {
+/// For an exactly real interval t ∈ [−1,1], enclose the pullback by its
+/// Bernstein control points on u=(t+1)/2. A common nonzero sign excludes
+/// any crossing or tangency, including near a boundary of the physical cone.
+fn real_bernstein_separates_zero(real: &BTreeMap<u8, R>) -> bool {
+    const CHOOSE: [[i64; 6]; 6] = [
+        [1, 0, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0, 0],
+        [1, 2, 1, 0, 0, 0],
+        [1, 3, 3, 1, 0, 0],
+        [1, 4, 6, 4, 1, 0],
+        [1, 5, 10, 10, 5, 1],
+    ];
+    const FACTORIAL: [i64; 6] = [1, 1, 2, 6, 24, 120];
+    let n = real
+        .last_key_value()
+        .map_or(0, |(&p, _)| usize::from(p / 8));
+    let mut powers = vec![R::new(); n + 1];
+    for (&key, c) in real {
+        debug_assert_eq!(key % 8, 0);
+        let p = usize::from(key / 8);
+        for (k, a) in powers[..=p].iter_mut().enumerate() {
+            let factor = CHOOSE[p][k] * (1i64 << k);
+            *a += R::from(c * if (p - k) % 2 == 0 { factor } else { -factor });
+        }
+    }
+    let positive = powers[0] > 0;
+    if powers[0] == 0 {
+        return false;
+    }
+    (1..=n).all(|j| {
+        // Converting power to Bernstein coefficients gives binom(j,k)/binom(n,k).
+        // The common positive n! makes these rational combination weights integers.
+        let coefficient = powers[..=j].iter().enumerate().fold(R::new(), |a, (k, c)| {
+            a + R::from(c * (CHOOSE[j][k] * (FACTORIAL[n] / CHOOSE[n][k])))
+        });
+        if positive {
+            coefficient > 0
+        } else {
+            coefficient < 0
+        }
+    })
+}
+
+fn fixed_mass_ratio(anchor: &BankPoint, target: &BankPoint) -> Result<()> {
     if anchor.higgs_mass_squared != target.higgs_mass_squared {
         return Err(Error::InvalidInput(
             "physical transport requires one fixed squared mass ratio".into(),
         ));
     }
-    let h = exact(&anchor.higgs_mass_squared)?;
+    Ok(())
+}
+
+fn physical_endpoints(anchor: &BankPoint, target: &BankPoint) -> Result<([R; 6], [R; 6])> {
     let coordinates = |p: &BankPoint| -> Result<[R; 6]> {
         PhaseSpacePoint::from_invariants(
             p.coordinates.clone().map(|v| v.to_f64()),
@@ -343,7 +426,7 @@ fn physical_endpoints(anchor: &BankPoint, target: &BankPoint) -> Result<([R; 6],
             Error::InvalidInput(format!("physical endpoint reconstruction failed ({e})"))
         })?;
         let mut values = array::from_fn(|_| R::new());
-        values[0] = h.clone();
+        values[0] = exact(&p.higgs_mass_squared)?;
         for (out, x) in values[1..].iter_mut().zip(&p.coordinates) {
             *out = exact(x)?;
         }
@@ -407,6 +490,60 @@ mod tests {
                 && error.contains("closer verified physical anchor")
                 && error.contains("independently established explicit contour"),
             "{error}"
+        );
+    }
+
+    #[test]
+    fn real_bernstein_bounds_distinguish_an_endpoint_near_a_zero_from_a_tangency() {
+        let tiny = R::from((1, 1_000_000_000));
+        // tiny + (1+t)^2 stays positive. Its centred triangle inequality
+        // fails until a very fine splitting near the t=-1 endpoint.
+        let positive = BTreeMap::from([(0, R::from(1) + tiny), (8, R::from(2)), (16, R::from(1))]);
+        assert!(real_bernstein_separates_zero(&positive));
+        let negative = positive.into_iter().map(|(p, c)| (p, -c)).collect();
+        assert!(real_bernstein_separates_zero(&negative));
+        assert!(!real_bernstein_separates_zero(&BTreeMap::from([(
+            16,
+            R::from(1)
+        )])));
+        let touches = BTreeMap::from([(0, R::from(1)), (8, R::from(2)), (16, R::from(1))]);
+        assert!(!real_bernstein_separates_zero(&touches));
+    }
+
+    #[test]
+    fn moving_higgs_mass_exposes_its_internal_heavy_pair_threshold() {
+        use crate::families::{Family, Propagator};
+        // The momentum between these two top lines is pH. Its determinant
+        // changes sign at h=4 even when all five scattering invariants stay fixed.
+        let family = Family {
+            propagators: [[0; 4], [1, 1, -1, -1]]
+                .map(|shift| Propagator {
+                    mass: Mass::Top,
+                    shift,
+                })
+                .to_vec(),
+        };
+        let domain = CausalDomain::new(&SectorCatalog::from_families([family])).unwrap();
+        let exterior = CausalDomain::new(&SectorCatalog::from_families([])).unwrap();
+        let point = |num: i64| BankPoint {
+            higgs_mass_squared: Rational::from((num, 100)),
+            coordinates: [36, -10, -10, -10, -10].map(Rational::from),
+        };
+        let anchor = point(390);
+        let close = point(395);
+        let far = point(410);
+        assert!(domain.certify_real(&anchor, &close).is_err());
+        assert!(domain.route(&anchor, &close, 0.001).is_err());
+        let same_chamber = domain.certify_varying_mass_real(&anchor, &close).unwrap();
+        assert!(same_chamber.waypoints.is_empty() && same_chamber.checked_surfaces >= 3);
+        exterior.certify_varying_mass_real(&anchor, &far).unwrap();
+        let rejected = domain
+            .certify_varying_mass_real(&anchor, &far)
+            .unwrap_err()
+            .to_string();
+        assert!(
+            rejected.contains("modified Cayley determinant"),
+            "{rejected}"
         );
     }
 

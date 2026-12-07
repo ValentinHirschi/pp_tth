@@ -18,6 +18,11 @@ pub enum SuppliedGluonHard {
         finite: Box<[GluonColourVector; 16]>,
         epsilon_one: Option<Box<[GluonColourVector; 16]>>,
     },
+    /// Per helicity, supply 2 B_i* H_j before the colour Gram contraction.
+    ColourBilinears {
+        finite: Box<[[GluonColourVector; 2]; 16]>,
+        epsilon_one: Option<Box<[[GluonColourVector; 2]; 16]>>,
+    },
 }
 use super::GluonColourVector;
 
@@ -34,6 +39,21 @@ impl SuppliedGluonHard {
                 **finite,
                 epsilon_one.as_deref().copied(),
             ),
+            Self::ColourBilinears {
+                finite,
+                epsilon_one,
+            } => {
+                let born = GgBorn::from_point(p)?;
+                let finite = aligned_colours(&born, finite)?;
+                let positive = epsilon_one
+                    .as_deref()
+                    .map(|rows| aligned_colours(&born, rows))
+                    .transpose()?;
+                let mut hard =
+                    ProjectedGluonHard::from_born_colours(p, mu_squared, &born, finite, positive)?;
+                hard.source = "supplied phase-invariant 5F MS-bar hard colour bilinears, alpha_s/(4pi) stripped";
+                Ok(hard)
+            }
         }
     }
 }
@@ -64,6 +84,41 @@ fn size(v: C64) -> f64 {
     v.re.hypot(v.im)
 }
 
+fn aligned_colours(
+    born: &GgBorn,
+    bilinears: &[[GluonColourVector; 2]; 16],
+) -> Result<[Vector; 16], String> {
+    let mut result = [[ZERO; 3]; 16];
+    for (i, (h, products)) in born.helicities.iter().zip(bilinears).enumerate() {
+        let b = h.amplitudes;
+        let ref_row = usize::from(size(b[1]) > size(b[0]));
+        if size(b[ref_row]) == 0. {
+            return Err(format!(
+                "helicity {i} has zero Born amplitudes in both colour orders; its hard colour vector requires a direct amplitude"
+            ));
+        }
+        for j in 0..3 {
+            let values = [products[0][j], products[1][j]];
+            if !values.iter().all(finite) {
+                return Err(format!(
+                    "nonfinite Born–hard colour bilinear for helicity {i}, colour {j}"
+                ));
+            }
+            let h_j = values[ref_row] / (b[ref_row].conj() * 2.);
+            let other = 1 - ref_row;
+            let residual = b[other].conj() * h_j * 2. - values[other];
+            let scale = size(values[0]).max(size(values[1]));
+            if !finite(&h_j) || !finite(&residual) || size(residual) > 1e-8 * scale {
+                return Err(format!(
+                    "the two Born–hard bilinears disagree for helicity {i}, colour {j} in the supplied event and ordered colour basis"
+                ));
+            }
+            result[i][j] = h_j;
+        }
+    }
+    Ok(result)
+}
+
 impl ProjectedGluonHard {
     /// An interference-only finite input suffices for both double poles.
     pub fn new(p: &PhaseSpacePoint, mu_squared: f64, rows: [C64; 16]) -> Result<Self, String> {
@@ -90,6 +145,22 @@ impl ProjectedGluonHard {
         finite_colour: [Vector; 16],
         epsilon_one: Option<[Vector; 16]>,
     ) -> Result<Self, String> {
+        Self::from_born_colours(
+            p,
+            mu_squared,
+            &GgBorn::from_point(p)?,
+            finite_colour,
+            epsilon_one,
+        )
+    }
+
+    fn from_born_colours(
+        p: &PhaseSpacePoint,
+        mu_squared: f64,
+        born: &GgBorn,
+        finite_colour: [Vector; 16],
+        epsilon_one: Option<[Vector; 16]>,
+    ) -> Result<Self, String> {
         if !finite_colour.iter().flatten().all(finite)
             || epsilon_one
                 .as_ref()
@@ -97,7 +168,6 @@ impl ProjectedGluonHard {
         {
             return Err("all supplied one-loop hard colour components must be finite".into());
         }
-        let born = GgBorn::from_point(p)?;
         let rows = array::from_fn(|i| {
             let [a, b] = born.helicities[i].amplitudes;
             dot(&[a, b, ZERO], &finite_colour[i])
