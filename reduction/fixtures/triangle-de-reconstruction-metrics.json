@@ -1,5 +1,33 @@
 {
+  "additional_guided_axis_discovery": {
+    "bounds": null,
+    "prime_runs": [],
+    "wall_seconds": 0.00011137
+  },
+  "attempted_oracle_calls": {
+    "comparison_actual_including_repeated_training_inputs": 516,
+    "standalone_dense": 408,
+    "standalone_guided": 152
+  },
+  "build_profile": "release",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
+  "curvature": {
+    "axes": [
+      "a",
+      "b"
+    ],
+    "basis": [
+      "111",
+      "110",
+      "101",
+      "011",
+      "010"
+    ],
+    "entries_proved_zero": 25,
+    "ibp_probes": 0,
+    "method": "exact sparse polynomial identity over Q, after reading exported terms and clearing denominators",
+    "wall_seconds": 1.841114876
+  },
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 3,
     "outputs": [
@@ -404,49 +432,116 @@
         "residual_denominator_monomials": 1
       }
     ],
+    "per_output_kept_primes": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
     "prime_runs": [
       {
-        "lift_seconds": 0.017024544,
-        "matrix_seconds": 0.016594852,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000273891,
+        "matrix_seconds": 0.000432642,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
         "samples": {
           "accepted": 36,
           "attempted": 36,
           "first_rejection": null,
-          "oracle_seconds": 0.052121233999999995,
+          "oracle_seconds": 0.0035172960000000005,
           "prime": 4611686018427387751,
-          "seed": 58263317081
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.015961489,
-        "matrix_seconds": 0.012368654,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000773863,
+        "matrix_seconds": 0.000417282,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 36,
           "attempted": 36,
           "first_rejection": null,
-          "oracle_seconds": 0.056964505000000006,
+          "oracle_seconds": 0.003372833999999999,
           "prime": 4611686018427387737,
-          "seed": 58263317082
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.022491607,
-        "matrix_seconds": 0.015506927,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000982674,
+        "matrix_seconds": 0.000427522,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 36,
           "attempted": 36,
           "first_rejection": null,
-          "oracle_seconds": 0.036129715,
+          "oracle_seconds": 0.0034999429999999997,
           "prime": 4611686018427387733,
-          "seed": 58263317083
+          "rejected": 0,
+          "seed": 58263317083,
+          "unusable_profile": null
         }
       }
     ],
     "samples_per_fit_prime_target": 36,
-    "training_wall_seconds": 0.248875496
+    "training_wall_seconds": 0.014314132
   },
   "denominator_hypotheses": [
     "a",
@@ -865,62 +960,134 @@
         "residual_denominator_monomials": 1
       }
     ],
+    "per_output_kept_primes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
     "prime_runs": [
       {
-        "lift_seconds": 0.034180758,
-        "matrix_seconds": 0.127275001,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000816423,
+        "matrix_seconds": 0.017798267,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
         "samples": {
           "accepted": 91,
           "attempted": 91,
           "first_rejection": null,
-          "oracle_seconds": 0.10979934100000002,
+          "oracle_seconds": 0.013979332999999998,
           "prime": 4611686018427387751,
-          "seed": 58263317081
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.047231604,
-        "matrix_seconds": 0.145133098,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.002531521,
+        "matrix_seconds": 0.017939988,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 91,
           "attempted": 91,
           "first_rejection": null,
-          "oracle_seconds": 0.11050094899999997,
+          "oracle_seconds": 0.014040252000000005,
           "prime": 4611686018427387737,
-          "seed": 58263317082
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.069723432,
-        "matrix_seconds": 0.147361358,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.00463418,
+        "matrix_seconds": 0.017825447,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 91,
           "attempted": 91,
           "first_rejection": null,
-          "oracle_seconds": 0.129032682,
+          "oracle_seconds": 0.013807391,
           "prime": 4611686018427387733,
-          "seed": 58263317083
+          "rejected": 0,
+          "seed": 58263317083,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.046754062,
-        "matrix_seconds": 0.129453791,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.004676731,
+        "matrix_seconds": 0.017886258,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 91,
           "attempted": 91,
           "first_rejection": null,
-          "oracle_seconds": 0.144571117,
+          "oracle_seconds": 0.008554477000000003,
           "prime": 4611686018427387709,
-          "seed": 58263317084
+          "rejected": 0,
+          "seed": 58263317084,
+          "unusable_profile": null
         }
       }
     ],
     "samples_per_fit_prime_target": 91,
-    "training_wall_seconds": 1.249146465
+    "training_wall_seconds": 0.135909538
   },
   "exact_dense_guided_agreement": true,
   "family": "triangle-de",
@@ -929,6 +1096,16 @@
     "master row",
     "master column"
   ],
+  "guided_sparse_numerator_support": {
+    "coordinate_dense_limit": null,
+    "prime_runs": [],
+    "wall_seconds": 0.0
+  },
+  "limits": {
+    "dense_independent_unknowns": 1300,
+    "sparse_candidate_monomials_per_output": 100000,
+    "training_prime_budget": 32
+  },
   "mH2_over_mt2": "1562500/3003289",
   "physical_master_basis": [
     [
@@ -967,10 +1144,10 @@
     "rank": 79,
     "seeds": 34,
     "selected_rows": 25,
-    "selection_wall_seconds": 0.057942211,
+    "selection_wall_seconds": 0.002501671,
     "zero_targets": 0
   },
-  "selection_and_reconstruction_wall_seconds": 1.8119270090000001,
+  "selection_and_reconstruction_wall_seconds": 2.01325184,
   "shapes": [
     {
       "label": "d111_da_from_111",
@@ -2029,20 +2206,24 @@
         "accepted": 14,
         "attempted": 14,
         "first_rejection": null,
-        "oracle_seconds": 0.024718696999999998,
+        "oracle_seconds": 0.002250321,
         "prime": 4611686018427387847,
-        "seed": 67807022317036
+        "rejected": 0,
+        "seed": 67807022317036,
+        "unusable_profile": null
       },
       {
         "accepted": 14,
         "attempted": 14,
         "first_rejection": null,
-        "oracle_seconds": 0.023299882,
+        "oracle_seconds": 0.0020308770000000004,
         "prime": 4611686018427387817,
-        "seed": 67807022317037
+        "rejected": 0,
+        "seed": 67807022317037,
+        "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.054403345
+    "wall_seconds": 0.005412443
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -2052,9 +2233,11 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.012731056,
+          "oracle_seconds": 0.00035367100000000006,
           "prime": 4611686018427387461,
-          "seed": 155916691354739
+          "rejected": 0,
+          "seed": 155916691354739,
+          "unusable_profile": null
         },
         "verified": 8
       },
@@ -2064,14 +2247,17 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.014296652,
+          "oracle_seconds": 0.00027726,
           "prime": 4611686018427387421,
-          "seed": 155916691354740
+          "rejected": 0,
+          "seed": 155916691354740,
+          "unusable_profile": null
         },
         "verified": 8
       }
     ],
-    "wall_seconds": 0.031364735
+    "verifier": "independent parametric index shift reductions and derivative of each off-shell two-line master",
+    "wall_seconds": 0.001388346
   },
   "variables": [
     "d",

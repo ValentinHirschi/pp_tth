@@ -14,6 +14,7 @@ pub(super) type Polynomial = BTreeMap<Powers, Rational>;
 
 /// Candidate kinematic or dimension factor, supplied independently of the IBP values.
 /// Positive multiplicities in the final denominator are inferred from the numerical slices.
+#[derive(Clone)]
 pub struct Factor {
     pub name: String,
     pub(super) polynomial: Polynomial,
@@ -45,6 +46,9 @@ impl Factor {
             PolyVariable, factor::Factorize, polynomial::MultivariatePolynomial,
         };
         use symbolica::prelude::{IntegerRing, Z};
+        if !self.polynomial.keys().any(|v| v.iter().any(|p| *p > 0)) {
+            return Ok(Vec::new());
+        }
         let dims = self
             .polynomial
             .keys()
@@ -101,6 +105,24 @@ impl Factor {
                 polynomial,
             })
             .collect())
+    }
+
+    /// Merge associates such as two subsectors carrying the same threshold.
+    pub fn deduplicate(factors: Vec<Self>) -> Vec<Self> {
+        let mut seen = std::collections::BTreeSet::new();
+        let mut result = Vec::new();
+        for mut factor in factors {
+            let Some(first) = factor.polynomial.values().next().cloned() else {
+                continue;
+            };
+            for c in factor.polynomial.values_mut() {
+                *c = &*c / &first;
+            }
+            if seen.insert(factor.polynomial.clone()) {
+                result.push(factor);
+            }
+        }
+        result
     }
 
     /// Form a candidate from a determinant of kinematic polynomials. This
@@ -266,32 +288,41 @@ pub(super) fn monomials(
     variables: usize,
     degree: usize,
     limit: usize,
+    bounds: Option<&[usize]>,
 ) -> Result<Vec<Powers>, String> {
     fn compositions(
         rest: usize,
         pos: usize,
         powers: &mut [usize],
-        result: &mut Vec<Powers>,
+        out: &mut Vec<Powers>,
         limit: usize,
+        bounds: &[usize],
     ) -> Result<(), String> {
         if pos + 1 == powers.len() {
-            if result.len() >= limit {
-                return Err(format!("dense monomial count exceeds {limit}"));
+            if rest <= bounds[pos] {
+                if out.len() >= limit {
+                    return Err(format!("degree-bounded monomial count exceeds {limit}"));
+                }
+                powers[pos] = rest;
+                out.push(powers.to_vec());
             }
-            powers[pos] = rest;
-            result.push(powers.to_vec());
         } else {
-            for k in 0..=rest {
+            for k in 0..=rest.min(bounds[pos]) {
                 powers[pos] = k;
-                compositions(rest - k, pos + 1, powers, result, limit)?;
+                compositions(rest - k, pos + 1, powers, out, limit, bounds)?;
             }
         }
         Ok(())
     }
-    let mut result = Vec::new();
+    let default = vec![degree; variables];
+    let bounds = bounds.unwrap_or(&default);
+    if bounds.len() != variables {
+        return Err("wrong number of coordinate degree bounds".into());
+    }
+    let mut out = Vec::new();
     let mut powers = vec![0; variables];
     for d in 0..=degree {
-        compositions(d, 0, &mut powers, &mut result, limit)?;
+        compositions(d, 0, &mut powers, &mut out, limit, bounds)?;
     }
-    Ok(result)
+    Ok(out)
 }

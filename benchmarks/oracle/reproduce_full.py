@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -63,6 +64,23 @@ def check_soft_phase(point, channel, born, singlet, imag_single):
     expected = born/(8*math.pi) * (c_pair-2*c_in + kappa*(c_pair-8/3))
     close(imag_single, expected, tol=3e-9)
 
+
+
+def four_flavour_model(mg5, work):
+    source = mg5.parent.parent / 'models' / 'loop_sm'
+    model = work / 'oracle_no_up'
+    model.mkdir()
+    for path in [*source.glob('*.py'), source/'restrict_no_b_mass.dat']:
+        shutil.copyfile(path, model/path.name)
+    # MG5 attaches coupling renormalization to tree vertices independently of the loop filter.
+    # In this UFO u,d,s share a counterterm coupling, with one occurrence per listed species.
+    with (model/'CT_vertices.py').open('a') as output:
+        output.write("\nfor vertex in all_CTvertices:\n"
+                     "    if vertex.type == 'UV':\n"
+                     "        for group in vertex.loop_particles:\n"
+                     "            if [P.u] in group and len(group)>1:\n"
+                     "                group.remove([P.u])\n")
+    return str(model)+'-no_b_mass'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -126,6 +144,25 @@ def main():
     write_table(work/'full_laurent.csv', ['channel',*KINEMATICS,'born',*full_columns], full, ('channel',*KINEMATICS))
     light_columns = [f'light_bare_{part}_eps_{k}' for part in ('re','im') for k in POWERS]
     write_table(work/'gg_light.csv', [*KINEMATICS,'born',*light_columns], light)
+    # A second complete amplitude isolates the UV-renormalized up contribution by subtraction.
+    mg5 = args.mg5.resolve()
+    sub = generate(mg5, work, 'four', 'g g', 'loop_pdgs.count(2)==0', args.jobs,
+                   model=four_flavour_model(mg5, work))
+    install_projections(sub, True, args.jobs, work/'four-projectors-build.log')
+    four_quarks = [evaluate(sub, points, 173.3, 125., work/f'four-{mode}.log', 64, projector=mode)
+                   for mode in (0,1)]
+    ren_light = {}
+    for key, bare in light.items():
+        five = full['gg',*key]
+        four = (*four_quarks[0][key][1:], *four_quarks[1][key][1:])
+        diff = [v-w for v,w in zip(five[7:], four)]
+        expected = list(bare[1:])
+        expected[1] += bare[0]/(12*math.pi**2)
+        for measured, target in zip(diff, expected):
+            close(measured, target, bare[0], tol=1e-10)
+        ren_light[key] = (bare[0], *diff)
+    columns = [f'light_ren_{part}_eps_{k}' for part in ('re','im') for k in POWERS]
+    write_table(work/'gg_light_ren.csv', [*KINEMATICS,'born',*columns], ren_light)
     print('Verified full complex Laurent series, soft phases and the gg light-flavour projection.')
 
 

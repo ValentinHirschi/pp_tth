@@ -34,7 +34,9 @@ The renormalized imaginary single-pole cross-check uses the final-pair velocity 
 
 [Single-flavour gluon channel](gg_light.csv) contains the six diagrams with a spectator up-quark loop and their four matched rational terms, with every UV coupling off. There are two vacuum-polarization diagrams and four triangles. Both poles vanish. The eight opposite-helicity gluon configurations also have a zero finite term, and the spin-summed imaginary finite term vanishes. All nonzero components of the one-flavour run passed MadLoop's double-precision stability check. A relative-only check on a cancellation can return code 420. For this sector the replay accepts code 420 only when every loop coefficient is smaller than $10^{-25}B$ after quadruple-precision rescue. The separate five-flavour generation has 30 loops and 20 rational terms. Its difference from five times the one-flavour result never exceeds $1.2\times 10^{-12}B$. The table keeps the numerical residuals on zero entries.
 
-The following command regenerates the additional two tables, verifies the 80 archived bare gluon helicities, checks the imaginary single poles against the singlet/octet colour prediction, and checks the gluon flavour multiplicity. [Reproduction script](reproduce_full.py)
+[Renormalized one-light-flavour gluon channel](gg_light_ren.csv) comes from the difference between two complete UV-renormalized amplitudes. The four-flavour comparison removes closed up-quark loop topologies and the corresponding flavour entry from the UFO's UV vertices. This changes 164 virtual diagrams to 158, 71 rational terms to 67, and 236 UV diagrams to 220. The one-flavour UV contribution adds $B/(12\pi^2)$ to the real single pole. All other coefficients reproduce the bare projected result within $1.8\times10^{-12}B$ across 85 entries. This subtraction provides direct numerical targets for renormalized real and imaginary terms.
+
+The following command regenerates the three supplementary tables, verifies the 80 archived bare gluon helicities, checks the imaginary single poles against the singlet/octet colour prediction, and checks the gluon flavour multiplicity. [Reproduction script](reproduce_full.py)
 
 ```sh
 python3 benchmarks/oracle/reproduce_full.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/replay-full
@@ -55,4 +57,20 @@ Reading and initializing the model took 1.80–2.08 ms. The first summed calls t
 
 ```sh
 python3 benchmarks/oracle/time_madloop.py checks/oracle/replay checks/oracle/replay-full checks/oracle/timing --cpu 0
+```
+
+## Closed-top quark channel and published full amplitudes
+
+[Closed-top quark channel](qq_heavy.csv) contains 136 colour-summed helicity and spin-sum rows at the five physical points and the three `paper` points. Both topologies contribute. A massive top bubble corrects each of the two Born diagrams, and two fermion-flow orientations generate the off-shell $ggH$ triangle. The top-only selector retains two massive gluon rational terms and one $ggH$ rational term. `heavy_bare` zeros all UV couplings. `heavy_ren` is the difference of two complete UV-renormalized runs. The comparison run removes the closed-top topologies and the top contribution `G_UVt` to strong-coupling renormalization while preserving the external top, the tree couplings and the top mass, wave-function and Yukawa counterterms.
+
+The decoupling counterterm adds $B/(12\pi^2)$ to the real single pole and $B\ln(\mu^2/m_t^2)/(12\pi^2)$ to the real finite term. The maximum real finite difference between this prediction and the five-plus-top minus top-excluded run was $3.0\times10^{-15}B$. With the CDR conversion above, the three spin-summed bare finite $B_h$ coefficients are 2.199908202270, −0.288838777846 and −2.872249045955. The three renormalized finite coefficients are 5.048942319980, 1.899234636078 and −0.538042902833. They agree with the published one-loop entries at their stated precision. [Tables 1 and 2](https://arxiv.org/html/2402.03301v3)
+
+[Independent massive scalar integrals](closed-top-scalars.csv) gives the complex finite parts of $A_0(1)$, $B_0(s)$, $B_0(u)$, $B_0(h)$ and $C_0(s,u,h)$ from OneLOop at the same eight points. Here $s=(p_1+p_2)^2/m_t^2$, $u=(p_t+p_{\bar t})^2/m_t^2$ and $h=m_H^2/m_t^2$. Internal masses and the scale are one. The convention is the Minkowski $+i0$ prescription with $d^Dl/(i\pi^{D/2})$ and the $e^{\gamma_E\epsilon}$ measure through the finite term. Thus $A_0(1)=1/\epsilon+1$, the three bubbles have pole $+1$, and the triangle is finite. [Scalar driver](massive_scalars.f90) · [OneLOop](https://arxiv.org/abs/1007.4716)
+
+[Full amplitudes at literature points](literature_madloop.csv) gives the signed complex bare and UV-renormalized series for three quark-channel points and the gluon-channel point in Eq. (8.1) of Buccioni et al. For the gluon point the fixture uses $m_t=\mu_R=175$ GeV, $m_H=125$ GeV and unit couplings. To compare the spin sum with Eq. (8.2), multiply by $(4\pi\alpha_s)^3 y_t^2/256$ with $\alpha_s=59/500$ and $y_t=82979727/120018599$. Their extracted prefactor is $(4\pi)^\epsilon\Gamma(1+\epsilon)$, so the converted finite term is $V_0^{\rm MG}-(\pi^2/6)V_{-2}$. The converted double pole, single pole and finite part are $(-0.7534887266,1.3691455783,0.8261366764)\times10^{-7}$. [Buccioni et al., Eqs. (4.1), (8.1) and (8.2)](https://doi.org/10.1007/JHEP03(2024)093) · [Authors’ exact benchmark parameters](https://github.com/p-a-kreer/TTH/blob/13118efec74c5bfc81fba7c3df6194fea185f748/tutorial.wl)
+
+The script reuses the generated full-channel processes from the previous complex validation and generates both closed-top comparison processes afresh. It verifies all three tables and the published coefficients. [Reproduction script](reproduce_heavy.py)
+
+```sh
+python3 benchmarks/oracle/reproduce_heavy.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/replay-full checks/oracle/heavy
 ```

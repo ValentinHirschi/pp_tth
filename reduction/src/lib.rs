@@ -3,3 +3,4 @@ pub mod ibp;
 pub mod reconstruct;
 pub mod parametric;
 pub mod triangle_de;
+pub mod routed;

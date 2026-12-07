@@ -17,6 +17,17 @@ use symbolica::tensors::matrix::Matrix;
 type Zp = FiniteFieldElement<u64>;
 type IndexRule<const N: usize> = Vec<([i16; N], Coefficient)>;
 
+fn coefficient_image(coefficient: &Coefficient, point: &[Zp], f: &Zp64) -> Result<Zp, String> {
+    let evaluate = |p: &rustred::algebra::CoefficientPolynomial| {
+        p.evaluate_with_coeff_map(|c| c.to_finite_field(f), &point[..p.nvars()], f)
+    };
+    let denominator = evaluate(&coefficient.denominator);
+    if f.is_zero(&denominator) {
+        return Err("singular input IBP coefficient".into());
+    }
+    Ok(f.div(&evaluate(&coefficient.numerator), &denominator))
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Projection {
     Full,
@@ -291,24 +302,13 @@ impl<const N: usize> AtPoint<'_, N> {
         for rule in &self.generator.rules {
             let mut row = Vec::new();
             for (shift, coefficient) in rule {
-                let evaluate = |p: &rustred::algebra::CoefficientPolynomial| {
-                    p.evaluate_with_coeff_map(
-                        |c| c.to_finite_field(&f),
-                        &variables[..p.nvars()],
-                        &f,
-                    )
-                };
-                let numerator = evaluate(&coefficient.numerator);
-                if f.is_zero(&numerator) {
+                let value = coefficient_image(coefficient, &variables, &f)?;
+                if f.is_zero(&value) {
                     continue;
-                }
-                let denominator = evaluate(&coefficient.denominator);
-                if f.is_zero(&denominator) {
-                    return Err("singular input IBP coefficient".into());
                 }
                 row.push((
                     std::array::from_fn::<_, N, _>(|i| seed[i] + shift[i]),
-                    f.div(&numerator, &denominator),
+                    value,
                 ));
             }
             raw_rows.push(row);
@@ -361,5 +361,29 @@ impl<const N: usize> AtPoint<'_, N> {
             );
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rustred::algebra::{CoefficientContext, ExactAlgebraLimits};
+    #[test]
+    fn simultaneous_zero_numerator_and_denominator_is_unlucky() {
+        let c = CoefficientContext::try_new(["n", "a"]).unwrap();
+        let coef = c
+            .try_div(
+                &c.parameter("n").unwrap(),
+                &c.parameter("a").unwrap(),
+                ExactAlgebraLimits::default(),
+            )
+            .unwrap();
+        let f = Zp64::new(101);
+        assert_eq!(
+            coefficient_image(&coef, &[f.zero(), f.one()], &f).unwrap(),
+            f.zero()
+        );
+        assert!(coefficient_image(&coef, &[f.zero(), f.zero()], &f).is_err());
+        assert!(coefficient_image(&coef, &[f.one(), f.zero()], &f).is_err());
     }
 }

@@ -1,4 +1,15 @@
 {
+  "additional_guided_axis_discovery": {
+    "bounds": null,
+    "prime_runs": [],
+    "wall_seconds": 0.00001198
+  },
+  "attempted_oracle_calls": {
+    "comparison_actual_including_repeated_training_inputs": 48,
+    "standalone_dense": 40,
+    "standalone_guided": 36
+  },
+  "build_profile": "release",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 2,
@@ -36,36 +47,52 @@
         "residual_denominator_monomials": 1
       }
     ],
+    "per_output_kept_primes": [
+      2,
+      2,
+      2,
+      2
+    ],
     "prime_runs": [
       {
-        "lift_seconds": 0.000445193,
-        "matrix_seconds": 0.00005486,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.00001222,
+        "matrix_seconds": 3.54e-6,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
         "samples": {
           "accepted": 4,
           "attempted": 4,
           "first_rejection": null,
-          "oracle_seconds": 0.000806312,
+          "oracle_seconds": 0.00017893000000000002,
           "prime": 4611686018427387751,
-          "seed": 58263317081
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.000606253,
-        "matrix_seconds": 0.00004504,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.00004064,
+        "matrix_seconds": 2.58e-6,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 4,
           "attempted": 4,
           "first_rejection": null,
-          "oracle_seconds": 0.000730312,
+          "oracle_seconds": 0.00017013,
           "prime": 4611686018427387737,
-          "seed": 58263317082
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
         }
       }
     ],
     "samples_per_fit_prime_target": 4,
-    "training_wall_seconds": 0.003013293
+    "training_wall_seconds": 0.000465762
   },
   "denominator_hypotheses": [
     "s",
@@ -111,39 +138,65 @@
         "residual_denominator_monomials": 3
       }
     ],
+    "per_output_kept_primes": [
+      2,
+      2,
+      2,
+      2
+    ],
     "prime_runs": [
       {
-        "lift_seconds": 0.000744773,
-        "matrix_seconds": 0.000212091,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000120661,
+        "matrix_seconds": 0.00002211,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
         "samples": {
           "accepted": 6,
           "attempted": 6,
           "first_rejection": null,
-          "oracle_seconds": 0.001103936,
+          "oracle_seconds": 0.00027777000000000005,
           "prime": 4611686018427387751,
-          "seed": 58263317081
+          "rejected": 0,
+          "seed": 58263317081,
+          "unusable_profile": null
         }
       },
       {
-        "lift_seconds": 0.002835592,
-        "matrix_seconds": 0.00008121,
+        "additional_rows_at_known_poles": 0,
+        "lift_seconds": 0.000729213,
+        "matrix_seconds": 0.00001189,
+        "outputs_restarted_for_earlier_pivot": [],
+        "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
         "samples": {
           "accepted": 6,
           "attempted": 6,
           "first_rejection": null,
-          "oracle_seconds": 0.001099105,
+          "oracle_seconds": 0.000263551,
           "prime": 4611686018427387737,
-          "seed": 58263317082
+          "rejected": 0,
+          "seed": 58263317082,
+          "unusable_profile": null
         }
       }
     ],
     "samples_per_fit_prime_target": 6,
-    "training_wall_seconds": 0.006739449
+    "training_wall_seconds": 0.001674348
   },
   "exact_dense_guided_agreement": true,
   "family": "bubble",
+  "guided_sparse_numerator_support": {
+    "coordinate_dense_limit": null,
+    "prime_runs": [],
+    "wall_seconds": 0.0
+  },
+  "limits": {
+    "dense_independent_unknowns": 1300,
+    "sparse_candidate_monomials_per_output": 100000,
+    "training_prime_budget": 32
+  },
   "schema": "pp-tth-reconstruction-benchmark-v1",
   "selection": {
     "candidate_rows": 6,
@@ -154,10 +207,10 @@
     "rank": 5,
     "seeds": 3,
     "selected_rows": 2,
-    "selection_wall_seconds": 0.10175828,
+    "selection_wall_seconds": 0.004618529,
     "zero_targets": 6
   },
-  "selection_and_reconstruction_wall_seconds": 0.123226444,
+  "selection_and_reconstruction_wall_seconds": 0.016984454,
   "shapes": [
     {
       "label": "raised_first",
@@ -230,20 +283,24 @@
         "accepted": 6,
         "attempted": 6,
         "first_rejection": null,
-        "oracle_seconds": 0.0029670430000000004,
+        "oracle_seconds": 0.0007234229999999998,
         "prime": 4611686018427387847,
-        "seed": 67807022317036
+        "rejected": 0,
+        "seed": 67807022317036,
+        "unusable_profile": null
       },
       {
         "accepted": 6,
         "attempted": 6,
         "first_rejection": null,
-        "oracle_seconds": 0.001112126,
+        "oracle_seconds": 0.000272162,
         "prime": 4611686018427387817,
-        "seed": 67807022317037
+        "rejected": 0,
+        "seed": 67807022317037,
+        "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.005310663
+    "wall_seconds": 0.001209695
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -253,9 +310,11 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.0014693570000000001,
+          "oracle_seconds": 0.00014696100000000003,
           "prime": 4611686018427387461,
-          "seed": 155916691354739
+          "rejected": 0,
+          "seed": 155916691354739,
+          "unusable_profile": null
         },
         "verified": 8
       },
@@ -265,14 +324,17 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.001674686,
+          "oracle_seconds": 0.000063969,
           "prime": 4611686018427387421,
-          "seed": 155916691354740
+          "rejected": 0,
+          "seed": 155916691354740,
+          "unusable_profile": null
         },
         "verified": 8
       }
     ],
-    "wall_seconds": 0.003499475
+    "verifier": "independent RustRed parametric index-shift IBP recursion",
+    "wall_seconds": 0.000254961
   },
   "variables": [
     "d",

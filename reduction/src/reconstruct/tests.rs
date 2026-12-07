@@ -72,3 +72,62 @@ fn independent_fresh_prime_detects_spurious_stable_lift() {
     .unwrap_err();
     assert!(err.contains("held-out mismatch for mixed"));
 }
+
+#[test]
+fn exact_curvature_detects_mismatched_exported_derivative() {
+    let entry = |label: &str, powers: Vec<usize>| {
+        json!({
+            "label":label,"numerator":[{"powers":powers,"coefficient":"3/7"}],
+            "denominator":[{"powers":[0,0],"coefficient":"1"}]
+        })
+    };
+    let mut map = json!({"schema":"pp-tth-rational-map-v1","variables":["a","b"],
+        "coefficients":[entry("dT_da_from_T",vec![0,1]),entry("dT_db_from_T",vec![1,0])]});
+    assert_eq!(
+        check_connection_curvature(&map, &["T"], ["a", "b"]).unwrap()["entries_proved_zero"],
+        1
+    );
+    map["coefficients"][0]["numerator"][0]["coefficient"] = json!("-3/7");
+    assert!(
+        check_connection_curvature(&map, &["T"], ["a", "b"])
+            .unwrap_err()
+            .contains("nonzero numerator")
+    );
+}
+
+#[test]
+fn sparse_geometric_support_keeps_only_the_three_nonzero_terms() {
+    use super::sampling::Degrees;
+    let primes = reconstruction_primes(4);
+    let oracle = |p, u: &[u64]| {
+        let f = Zp64::new(p);
+        let x = f.to_element(u[0]);
+        let y = f.to_element(u[1]);
+        let yt = f.pow(&y, 3);
+        let numerator = f.add(
+            &f.add(&f.pow(&x, 6), &f.mul(&f.to_element(19), &yt)),
+            &f.to_element(3),
+        );
+        Ok(vec![f.from_element(
+            &f.mul(&numerator, &f.try_inv(&y).ok_or("pole")?),
+        )])
+    };
+    let shape = Degrees {
+        numerator: 6,
+        denominator: 1,
+        multiplicities: vec![1],
+        remaining_denominator: 0,
+    };
+    let (supports, runs) = discover_support(
+        &oracle,
+        2,
+        &[shape],
+        &[Factor::new("y", [(1, vec![0, 1])])],
+        &[vec![6, 3]],
+        &primes,
+    )
+    .unwrap();
+    assert_eq!(supports[0], vec![vec![0, 0], vec![0, 3], vec![6, 0]]);
+    assert_eq!(runs.len(), 2);
+    assert_eq!(runs[0]["max_recurrence_order"], 3);
+}

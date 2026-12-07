@@ -133,7 +133,15 @@ impl<const N: usize> Laporta<N> {
         coordinates: &'static [&'static str],
         targets: &[[i16; N]],
     ) -> Result<Self, String> {
-        Self::prepare(family(source)?, coordinates, targets, false)
+        Self::prepare(family(source)?, coordinates, targets, false, None)
+    }
+
+    pub(crate) fn fixed_point(
+        source: &str,
+        targets: &[[i16; N]],
+        prime: u64,
+    ) -> Result<Self, String> {
+        Self::prepare(family(source)?, &[], targets, false, Some(prime))
     }
 
     /// Restrict an unchanged IBP system to its top-sector quotient (all proper pinches vanish).
@@ -143,6 +151,7 @@ impl<const N: usize> Laporta<N> {
             self.coordinates,
             &self.targets,
             true,
+            None,
         )
     }
 
@@ -152,6 +161,7 @@ impl<const N: usize> Laporta<N> {
             self.coordinates,
             targets,
             false,
+            None,
         )
     }
 
@@ -160,6 +170,7 @@ impl<const N: usize> Laporta<N> {
         coordinates: &'static [&'static str],
         targets: &[[i16; N]],
         cut: bool,
+        learning_prime: Option<u64>,
     ) -> Result<Self, String> {
         let start = Instant::now();
         let identity = IdentityRouter::shared(&family).map_err(|e| e.to_string())?;
@@ -187,15 +198,31 @@ impl<const N: usize> Laporta<N> {
             .unwrap_or(0)
             .max(1);
         let dots = u8::try_from(dots).map_err(|_| "too many dots for the Kira seed box")?;
-        let options = BoxOptions {
+        let numerator_rank = targets
+            .iter()
+            .map(|n| {
+                n.iter()
+                    .filter(|&&v| v < 0)
+                    .map(|v| usize::from(v.unsigned_abs()))
+                    .sum::<usize>()
+            })
+            .max()
+            .unwrap_or(0)
+            .max(1);
+        let numerator_rank =
+            u8::try_from(numerator_rank).map_err(|_| "numerator rank exceeds the Kira seed box")?;
+        let mut options = BoxOptions {
             workers: 1,
             seeding: Seeding::KiraBox {
                 r: (N as u8).checked_add(dots).ok_or("seed box exceeds u8")?,
-                s: 1,
+                s: numerator_rank,
                 d: dots,
             },
             ..BoxOptions::default()
         };
+        if let Some(prime) = learning_prime {
+            options.sample.prime = prime;
+        }
         let cuts = CutConstraint::none(N).map_err(|e| e.to_string())?;
         let mut session =
             BoxLaportaSession::new(family, &cuts, router, options).map_err(|e| e.to_string())?;
@@ -257,6 +284,14 @@ impl<const N: usize> Laporta<N> {
     }
 
     pub fn table(&self, prime: u64, coordinates: &[u64]) -> Result<ExplicitTable<N>, String> {
+        self.residue_table(prime, coordinates, false)
+    }
+    pub fn residue_table(
+        &self,
+        prime: u64,
+        coordinates: &[u64],
+        reference: bool,
+    ) -> Result<ExplicitTable<N>, String> {
         if coordinates.iter().any(|x| *x >= prime) {
             return Err("expected canonical field residues".into());
         }
@@ -264,7 +299,7 @@ impl<const N: usize> Laporta<N> {
             .iter()
             .map(|&x| Rational::from(Integer::from(x)))
             .collect();
-        self.rational_table(prime, &point, false)
+        self.rational_table(prime, &point, reference)
     }
 
     pub fn top(&self, prime: u64, coordinates: &[u64]) -> Result<Vec<u64>, String> {
@@ -345,10 +380,14 @@ fn ratio(h: (i64, i64)) -> Result<String, String> {
 }
 
 pub(crate) fn triangle_source(h: (i64, i64)) -> Result<String, String> {
+    triangle_source_masses(h, false)
+}
+pub(crate) fn triangle_source_masses(h: (i64, i64), heavy_origin: bool) -> Result<String, String> {
     let h = ratio(h)?;
+    let mass = if heavy_origin { "-1" } else { "" };
     // u=pt-p1, v=p2-ptbar. The omitted top chords are adjacent to the gluon line.
     Ok(format!(
-        "I(name(triangle),loops(k),externals(u,v),parameters(d,a,b),dimension(d),prop(D0,k^2,1),prop(D1,(k+u)^2-1,1),prop(D2,(k+v)^2-1,1),gram(u,u,a),gram(v,v,b),gram(u,v,(a+b-{h})/2))"
+        "I(name(triangle),loops(k),externals(u,v),parameters(d,a,b),dimension(d),prop(D0,k^2{mass},1),prop(D1,(k+u)^2-1,1),prop(D2,(k+v)^2-1,1),gram(u,u,a),gram(v,v,b),gram(u,v,(a+b-{h})/2))"
     ))
 }
 
@@ -411,7 +450,7 @@ impl PentagonProbe {
 }
 
 impl<const N: usize> Laporta<N> {
-    fn index_rules(
+    pub(crate) fn index_rules(
         &self,
         chords: [[i16; N]; N],
     ) -> Result<crate::parametric::ParametricProbe<N>, String> {
@@ -466,5 +505,63 @@ impl PentagonProbe {
                 [1, 0, 0, 0, -1],
             ])
             .map(|p| p.boundary_sectors(&[(1, 2), (3, 4)], Some((0, 0b1_0011))))
+    }
+}
+
+pub const GLUON_TRIANGLE_OUTPUTS: [&str; 3] = ["gluon_triangle", "first_moment", "second_moment"];
+pub const GLUON_TRIANGLE_TARGETS: [[i16; 3]; 5] =
+    [[1, 0, 1], [1, -1, 1], [1, -2, 1], [1, 1, 0], [0, 1, 1]];
+
+/// Massless fermion triangle between two real gluons and a conserved off-shell current.
+pub struct GluonTriangleProbe(pub Laporta<3>);
+impl GluonTriangleProbe {
+    pub fn new() -> Result<Self, String> {
+        let source = "I(name(gluon_triangle),loops(k),externals(p1,p2),parameters(d,s),dimension(d),prop(D0,k^2,1),prop(D1,(k+p1)^2,1),prop(D2,(k+p1+p2)^2,1),gram(p1,p1,0),gram(p2,p2,0),gram(p1,p2,s/2))";
+        Ok(Self(Laporta::new(
+            source,
+            &BUBBLE_VARS,
+            &GLUON_TRIANGLE_TARGETS,
+        )?))
+    }
+    pub fn sample(&self, prime: u64, point: &[u64]) -> Result<Vec<u64>, String> {
+        self.sample_lane(prime, point, false)
+    }
+    pub fn sample_reference(&self, prime: u64, point: &[u64]) -> Result<Vec<u64>, String> {
+        self.sample_lane(prime, point, true)
+    }
+    fn sample_lane(&self, prime: u64, point: &[u64], reference: bool) -> Result<Vec<u64>, String> {
+        let tab = self.0.residue_table(prime, point, reference)?;
+        if tab.masters != [[1, 0, 1]] || tab.values[3][0] != 0 || tab.values[4][0] != 0 {
+            return Err("unexpected tensor bubble basis or on-shell pinches".into());
+        }
+        let f = Zp64::new(prime);
+        let (d, s) = (f.to_element(point[0]), f.to_element(point[1]));
+        let one = f.one();
+        let two = f.to_element(2);
+        let four = f.to_element(4);
+        let sixteen = f.to_element(16);
+        let (b, z, z2) = (
+            f.to_element(tab.values[0][0]),
+            f.to_element(tab.values[1][0]),
+            f.to_element(tab.values[2][0]),
+        );
+        let dm = f.sub(&d, &two);
+        if f.is_zero(&dm) || f.is_zero(&s) || d == one {
+            return Err("singular transverse gluon-triangle projector".into());
+        }
+        let first = f.div(&f.mul(&four, &f.add(&z, &f.mul(&s, &b))), &s);
+        let s2 = f.mul(&s, &s);
+        let quadratic = f.add(
+            &z2,
+            &f.div(
+                &f.add(&f.mul(&f.to_element(3), &f.mul(&s, &z)), &f.mul(&s2, &b)),
+                &two,
+            ),
+        );
+        let second = f.div(&f.mul(&sixteen, &quadratic), &f.mul(&dm, &s2));
+        Ok([f.sub(&first, &second), z, z2]
+            .iter()
+            .map(|x| f.from_element(x))
+            .collect())
     }
 }

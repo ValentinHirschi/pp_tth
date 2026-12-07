@@ -1,0 +1,34 @@
+# One-loop rational reconstruction
+
+Run the example from the isolated reduction workspace. It accepts a family name, a rational-map path, a probe-report path and an optional exact mass ratio. The following commands replay the full four-line coefficient table on the shared Linux host.
+
+```sh
+cargo build --release --locked --offline -j4 --example reconstruct
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/reconstruct box-full \
+  fixtures/box-full-reconstruction.json fixtures/box-full-reconstruction-metrics.json 12/23
+```
+
+The compact massive families fix $m_H^2/m_t^2=12/23$. The physical five-master triangle connections default to $1562500/3003289$. All scalar products use units of $m_t^2$. The first variable $d$ is the spacetime dimension. Each coefficient is a pair of sparse polynomials with ordered exponent vectors and exact rational strings. The first nonzero denominator term in lexicographic exponent order has coefficient one.
+
+| Example | Variables after $d$ | Reconstructed quantities |
+| --- | --- | --- |
+| `bubble` | $s$ | Two dots, scalar-bubble derivative and fermion vacuum polarization |
+| `gluon-triangle` | $s$ | Transverse massless-fermion vertex and its first two tensor moments |
+| `triangle` | $a,b$ | Three dotted triangle top coefficients at $a=(p_t-p_1)^2$ and $b=(p_2-p_{\bar t})^2$ |
+| `triangle-de` | $a,b$ | Both full derivative matrices for masters $111,110,101,011,010$, internal masses $0,1,1$ |
+| `closed-top-triangle-de` | $a,b$ | Both matrices in the same physical ordering with three unit internal masses |
+| `box` and `box-full` | $s,a,b$ | Four dotted heavy-box targets, $a=2p_1\cdot p_H$ and $b=2p_2\cdot p_H$. The full table retains all eleven RustRed masters |
+| `box-de` | $s,a,b$ | Three full derivative matrices for the nine physical heavy-box masters |
+| `pentagon` and `pentagon-boxes` | $s,x_{13},x_{14},x_{23},x_{24}$ | Five dotted pentagon targets onto the top master and all five four-line masters, respectively. Each $x_{ij}$ is twice an incoming momentum dotted with the outgoing top or antitop |
+| `pentagon-survey` | Same five pentagon invariants | Measured scalar and coordinate degrees of all 115 coefficients across the twenty-three RustRed masters |
+| `rank-three` and `rank-three-survey` | $s,t_{13},t_{14},t_{23},t_{24}$ | The three genuinely projected $D_j^3$ targets of the $gg$ graph D099, $t_{ij}=1-x_{ij}$. The first run takes the four-line master left after each pinch. The survey requests every master coefficient of all three targets |
+
+## How probes are counted
+
+A probe evaluates every requested target and master coefficient at one prime and one coordinate vector. The degree survey uses RustRed’s Newton/Thiele interpolation on independent affine lines at two primes. The dense fit uses all monomials through the observed numerator and denominator total degrees. The guided fit tests the irreducible factors of propagator-based modified Cayley and Gram determinants against each sampled denominator. Each unknown residual denominator retains unrestricted dependence on dimension and kinematics within the observed degree bound. This adaptation follows the univariate denominator tests used in massless five-point amplitude reconstruction. [Abreu et al.](https://arxiv.org/abs/1904.00945)
+
+After clearing matched denominators, outputs with identical candidate numerator supports share one Vandermonde matrix and use separate right-hand sides. RustRed accumulates CRT residues and races rational reconstruction methods for each normalized coefficient. A fit becomes eligible for export after stabilization across primes and verification at eight off-slice points on each of two unused primes. The report identifies the independent implementation used for those final samples. Each of the two physical triangle connections additionally satisfies the exact rational zero-curvature identity for all 25 matrix entries.
+
+When the total-degree ansatz exceeds the matrix limit, separate coordinate-line probes bound each variable’s degree. If the cleared numerator still has too many candidate monomials, multiplicative progressions identify its nonzero monomials from the characteristic roots of a Berlekamp–Massey recurrence. The code checks that the candidate monomial images are distinct, demands the same support on two unused primes and fits the coefficients on independent multivariate points. The candidate set and the sequence length have finite bounds, and a large residual denominator can still make a fit impractical. [Ben-Or and Tiwari](https://doi.org/10.1145/62212.62241)
+
+The report counts attempts, successful samples, oracle errors, fitting primes, prime restarts, validation and elapsed time. Both methods use the same prefix of each training-point stream for a matched comparison. Discovery and held-out verification are executed once. The standalone totals charge those phases to each method. The comparison total counts every oracle invocation actually executed, including repeated training inputs between methods. Fixture timings include selection, reduction, interpolation and verification wherever indicated by their field names.

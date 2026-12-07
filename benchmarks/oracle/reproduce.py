@@ -31,13 +31,13 @@ def edit_once(src, pattern, new, expected=1):
     return result
 
 
-def generate(mg5, work, name, initial, selector, jobs):
+def generate(mg5, work, name, initial, selector, jobs, model='loop_sm-no_b_mass'):
     process = work / name
     card = work / (name + '.mg5')
     filtered = f' --loop_filter={selector}' if selector else ''
     card.write_text('set automatic_html_opening False --no_save\nset auto_update 0 --no_save\n'
                     'set output_dependencies external --no_save\nset fortran_compiler gfortran --no_save\n'
-                    'import model loop_sm-no_b_mass\n'
+                    f'import model {model}\n'
                     f'generate {initial} > t t~ h QCD=2 QED=1 [virt=QCD]{filtered}\n'
                     f'output standalone {name}\n')
     with (work / (name + '-generation.log')).open('w') as log:
@@ -51,7 +51,7 @@ def generate(mg5, work, name, initial, selector, jobs):
                          UseLoopFilter='.false.', CTModeRun='-1').items():
         text = edit_once(text, rf'^(#{key}\n)[^\n]+', lambda m: m[1] + val)
     settings.write_text(text)
-    if selector and initial == 'd d~':
+    if selector in (LIGHT, FIVE) and initial == 'd d~':
         for prefix in ('', 'mp_'):
             uv = sub / (prefix + 'helas_calls_uvct_1.f')
             text = uv.read_text()

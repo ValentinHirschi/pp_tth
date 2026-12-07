@@ -87,3 +87,53 @@ fn triangle_connection_obeys_independent_two_point_derivative() -> Result<(), St
     }
     Ok(())
 }
+
+#[test]
+fn physical_gluon_triangle_rank_two_moments() -> Result<(), String> {
+    let probe = pp_tth_reduction::ibp::GluonTriangleProbe::new()?;
+    let bubble = BubbleProbe::new()?;
+    let p = 1_000_000_007;
+    let f = Zp64::new(p);
+    let s = f.to_element(19);
+    let (one, two, three, four) = (f.one(), f.to_element(2), f.to_element(3), f.to_element(4));
+    for dim in [4, 11] {
+        let d = f.to_element(dim);
+        let den = f.mul(&f.sub(&d, &two), &f.sub(&d, &one));
+        let want = f.div(&f.mul(&two, &f.mul(&d, &f.sub(&d, &three))), &den);
+        let mom1 = f.div(&f.neg(&s), &two);
+        let mom2 = f.div(&f.mul(&d, &f.mul(&s, &s)), &f.mul(&four, &f.sub(&d, &one)));
+        let actual = probe.sample(p, &[dim, 19])?;
+        assert_eq!(actual, [want, mom1, mom2].map(|x| f.from_element(&x)));
+        let vp = bubble.sample(p, &[dim, 19])?[3];
+        let sum = f.add(&want, &f.to_element(vp));
+        assert_eq!(sum, f.div(&f.mul(&two, &f.sub(&d, &four)), &den));
+    }
+    Ok(())
+}
+
+#[test]
+fn routed_linear_isp_matches_tensor_triangle() -> Result<(), String> {
+    use pp_tth_reduction::ibp::GluonTriangleProbe;
+    use pp_tth_reduction::routed::{Coordinate, Line, Mass, RoutedFamily};
+    let family = RoutedFamily {
+        propagators: vec![
+            Line {
+                mass: Mass::Zero,
+                shift: [0; 4],
+            },
+            Line {
+                mass: Mass::Zero,
+                shift: [1, 1, 0, 0],
+            },
+        ],
+    };
+    let targets = [[1, 1, 0, 0, 0], [1, 1, -1, 0, 0], [1, 1, -2, 0, 0]];
+    let probe = family.probe(&targets)?;
+    assert_eq!(probe.coordinates[2], Coordinate::Isp(1));
+    let p = 1_000_000_007;
+    let full = probe.laporta.table(p, &[11, 17, 19, 7, 23, 31, 37])?;
+    assert_eq!(full.masters, [[1, 1, 0, 0, 0]]);
+    let moments = GluonTriangleProbe::new()?.sample(p, &[11, 19])?;
+    assert_eq!(full.values, [vec![1], vec![moments[1]], vec![moments[2]]]);
+    Ok(())
+}

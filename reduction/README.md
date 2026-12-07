@@ -48,3 +48,33 @@ Omit Cargo's offline switch on a first checkout that needs to download the pinne
 These measurements use a single RustRed row-generation worker and an unoptimized Rust development build. Each count of columns belongs to the reductions of the stated targets in one labelled family. The pentagon's 23 include separate lower-sector representatives. Constructing a channel basis requires combining additional diagrams and momentum routings and identifying equivalent integrals. For the triangle DE alone the two shifted massive tadpoles coincide, giving five physical basis elements.
 
 The massless vacuum-polarization projector evaluates the d-dimensional transverse quark trace on modular scalar integrals including the scaleless pinches. Its two dotted propagators and the physical derivative dB/ds are sampled alongside that projector. The standalone tests compare all four results to independent expressions and exercise I(3,1), I(2,2), I(1,3), so the same index identities are tested at distinct powers. The `TriangleConnection` module differentiates the propagators and reduces all shifted integrals at each sample. Its matrices are ordered by (a,b), then physical basis row and column in [111,110,101,011,010]. Independent analytic tests verify the four lower-sector derivative rows at fixed h. [IBP tests](tests/ibp.rs) · [Triangle DE fixture](fixtures/triangle-de-reconstruction.json)
+
+An independent Feynman-parameter check integrates the scalar triangle and its two derivatives directly by 64-point Gauss–Legendre quadrature on each parameter. It compares the products of the fitted top differential rows with the numerical masters at six spacelike points for d=5/2 and 7/2. The largest absolute difference was 1.5e-15. Run `cargo run --locked --offline -j4 --example triangle_quadrature -- fixtures/triangle-de-reconstruction.json`. [Quadrature values](fixtures/triangle-quadrature.json)
+
+## Complete native numerator support
+
+The routed probe builds the actual HEPKit denominators in physical slot order. It completes their independent loop products with K²,2K·p1,2K·p2,2K·pt,2K·ptbar in the same exact rank order as the native numerator projector. It accepts signed powers, keeps ISPs in separate slots, and sets the seed-box rank and dot limits from the demand.
+
+The committed bank covers all 81 distinct routed families of the 164 gg and 39 q-qbar graphs. Across families these supply 3,049 distinct open-numerator targets. Scalar, dotted and signed stress controls raise the total to 3,486. Two prime fields and two rational physical events give 13,944 checked rows and 195,368 coefficients before channel-basis equivalences. At four family/event/prime combinations a generic selected minor vanished. RustRed regenerated its modular selection from the original, point-specialized propagators and Gram matrix at exactly the requested dimensions, masses, kinematics and primes. All four retained the generic basis. The full raw bank stores target powers, master powers, graph identities, rational coordinates, field images and measured residues. A separate rank envelope tests all 8,638 distinct family targets induced by unrestricted scalar monomials through the number of physical propagators. [Native projected targets](../benchmarks/numerator-targets.jsonl) · [Complete numerical bank](fixtures/routed-numerator-bank.json) · [Campaign metrics](fixtures/routed-numerator-metrics.json)
+
+From the process workspace, reproduce the two campaigns with the following shell commands. The generator and reducers execute native Rust code. Cargo's locked sources are available online for fresh checkouts.
+
+```sh
+mkdir -p checks/routed
+cargo run --locked --offline -j4 --example family_inventory -- both --routes --verify-routings --output checks/routed/families.json
+cargo build --locked --offline --release --manifest-path reduction/Cargo.toml -j4 --example routed_probe --example routed_report
+probe=reduction/target/release/examples/routed_probe
+"$probe" checks/routed/families.json list > checks/routed/family-list.tsv
+while read -r index physical_slots graph_count first_graph; do
+  flock "/tmp/pp-tth-symbolica-$UID.lock" "$probe" checks/routed/families.json "$index" benchmarks/numerator-targets.jsonl "checks/routed/actual-$index.json"
+  flock "/tmp/pp-tth-symbolica-$UID.lock" "$probe" checks/routed/families.json "$index" envelope "checks/routed/envelope-$index.json"
+done < checks/routed/family-list.tsv
+reduction/target/release/examples/routed_report checks/routed checks/routed/bank.json checks/routed/metrics.json --release reduction/fixtures/routed-numerator-bank.json
+```
+
+The separate channel-wide covariant tensor and parametric-index reduction compares each local master and every one of the 13,944 target rows in a common scalar basis. The unoptimized Laporta probes took 11.136 seconds in total after 22.226 seconds of setup. The independent reduction and local-column projection took 2.492 seconds. For the four dotted-sector comparisons in the optimized build, full Laporta and index-rule median milliseconds were 0.047 and 0.007 for the bubble, 0.083 and 0.025 for the triangle, 0.222 and 0.084 for the box, and 0.597 and 0.301 for the pentagon. [Optimized dotted-sector data](fixtures/ibp-comparison-release.json)
+
+The closed-top qq triangle takes a=s, b=u, (q1−q2)²=h and three equal internal masses. It shares the two-coordinate physical basis and merges all three translated one-mass tadpoles. The fitted top row agrees with direct differentiated Feynman-parameter quadrature at six spacelike points to 7.53×10⁻¹⁶ in absolute value. Run `cargo run --locked --offline --example triangle_quadrature -- --closed-top fixtures/closed-top-triangle-de-reconstruction.json` inside the reduction directory. [Closed-top fit](fixtures/closed-top-triangle-de-reconstruction.json) · [Independent integrals](fixtures/closed-top-quadrature.json)
+
+
+The optimized complete-channel replay gave identical values in every table. Preparing all 81 local selections took 2.288 seconds in aggregate. The 324 full primary tables took 1.112 seconds, and their independent pivot replays took 1.295 seconds. The independent optimized covariant reduction and local-to-global coefficient validation took 0.225 seconds on the same rows. The twelve five-propagator families accounted for 1,512 of the 3,049 native targets and 0.848 seconds of primary sampling. [Optimized full-channel metrics](fixtures/routed-numerator-release-metrics.json)

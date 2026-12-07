@@ -13,8 +13,10 @@ pub(super) struct Count {
     pub seed: u64,
     pub attempted: usize,
     pub accepted: usize,
+    pub rejected: usize,
     pub oracle_seconds: f64,
     pub first_rejection: Option<String>,
+    pub unusable_profile: Option<String>,
 }
 
 impl Count {
@@ -24,8 +26,10 @@ impl Count {
             seed,
             attempted: 0,
             accepted: 0,
+            rejected: 0,
             oracle_seconds: 0.0,
             first_rejection: None,
+            unusable_profile: None,
         }
     }
 
@@ -46,6 +50,7 @@ impl Count {
             }
             Ok(_) => Err("oracle returned wrong output count or a noncanonical residue".into()),
             Err(reason) => {
+                self.rejected += 1;
                 self.first_rejection.get_or_insert(reason);
                 Ok(None)
             }
@@ -104,6 +109,28 @@ fn slice(
             Ok(curve)
         })
         .collect::<Result<_, String>>()?;
+    for (i, curve) in factor_curves.iter().enumerate() {
+        let expected = factors[i]
+            .polynomial
+            .keys()
+            .map(|m| m.iter().sum::<usize>())
+            .max()
+            .unwrap_or(0);
+        if curve.len() != expected + 1 {
+            return Err(format!(
+                "degree loss for candidate {} on this line",
+                factors[i].name
+            ));
+        }
+        for (j, other) in factor_curves.iter().enumerate().take(i) {
+            if poly::gcd(&field, curve, other).len() > 1 {
+                return Err(format!(
+                    "candidate images {} and {} share a root on this line",
+                    factors[i].name, factors[j].name
+                ));
+            }
+        }
+    }
     let mut interpolators = vec![Interpolator::new(3); outputs];
     let parameters = probe_points(count.seed ^ 0x456a39d341be, count.prime, 192);
     for t in parameters {
@@ -168,6 +195,9 @@ pub(super) fn discover(
     for (i, &p) in primes.iter().enumerate() {
         let mut count = Count::new(p, seed.wrapping_add(i as u64));
         let result = slice(oracle, variables, outputs, factors, &mut count);
+        if let Err(err) = &result {
+            count.unusable_profile = Some(err.clone());
+        }
         counts.push(count);
         match result {
             Ok(shape) if candidates.contains(&shape) => return Ok((shape, counts)),
@@ -177,5 +207,75 @@ pub(super) fn discover(
     }
     Err(format!(
         "degrees and denominator factors failed to agree on two distinct primes/lines: {last_error:?}"
+    ))
+}
+
+/// Bound each numerator/residual denominator degree in a single coordinate,
+/// holding the other coordinates at independent generic field values. Two
+/// backgrounds on different unused primes must reproduce the complete shape.
+pub(super) fn discover_axes(
+    oracle: &Oracle<'_>,
+    dims: usize,
+    shapes: &[Degrees],
+    factors: &[Factor],
+    primes: &[u64],
+) -> Result<(Vec<Vec<usize>>, Vec<Vec<usize>>, Vec<serde_json::Value>), String> {
+    let mut observations = Vec::new();
+    let mut diagnostics = Vec::new();
+    for (run, &p) in primes.iter().enumerate() {
+        let f = Zp64::new(p);
+        let mut num = vec![vec![0; dims]; shapes.len()];
+        let mut den = num.clone();
+        let mut ok = true;
+        for axis in 0..dims {
+            let seed = 0xf810c4e5092bu64.wrapping_add((run * dims + axis) as u64);
+            let mut count = Count::new(p, seed);
+            let mut point = random_points(dims, 1, p, seed).pop().unwrap();
+            let mut curves = vec![Interpolator::new(3); shapes.len()];
+            for t in probe_points(seed ^ 0xdab6f5532c, p, 192) {
+                point[axis] = t;
+                if let Some(values) = count.sample(oracle, &point, shapes.len())? {
+                    for (curve, y) in curves.iter_mut().zip(values) {
+                        curve.feed(&f, &f.to_element(t), &f.to_element(y));
+                    }
+                    if curves.iter().all(Interpolator::done) {
+                        break;
+                    }
+                }
+            }
+            for (j, (curve, shape)) in curves.iter().zip(shapes).enumerate() {
+                let Some((n, d)) = curve.rational(&f).filter(|_| curve.done()) else {
+                    ok = false;
+                    break;
+                };
+                let known_degree: usize = factors
+                    .iter()
+                    .zip(&shape.multiplicities)
+                    .map(|(factor, power)| {
+                        power * factor.polynomial.keys().map(|k| k[axis]).max().unwrap_or(0)
+                    })
+                    .sum();
+                let Some(residual) = (d.len() - 1).checked_sub(known_degree) else {
+                    ok = false;
+                    break;
+                };
+                num[j][axis] = n.len() - 1;
+                den[j][axis] = residual;
+            }
+            diagnostics.push(serde_json::json!({"axis":axis,"samples":count,"profile_valid":ok}));
+            if !ok {
+                break;
+            }
+        }
+        if ok {
+            if observations.iter().any(|(n, d)| n == &num && d == &den) {
+                return Ok((num, den, diagnostics));
+            }
+            observations.push((num, den));
+        }
+    }
+    Err(format!(
+        "could not confirm individual-variable degree bounds: {}",
+        serde_json::json!(diagnostics)
     ))
 }
