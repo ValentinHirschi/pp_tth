@@ -1,0 +1,172 @@
+{
+  "graphs_sharing_nonplanar_cut": [
+    "D0937",
+    "D0939"
+  ],
+  "events": {
+    "archived_500": [
+      "2343056035488559/4503599627370496",
+      "2343056035488559/281474976710656",
+      "-3963452720962105/2251799813685248",
+      "-2978458279212177/2251799813685248",
+      "-4671626480743829/2251799813685248",
+      "-6149756259985921/2251799813685248"
+    ],
+    "Agarwal_paper1": [
+      "12/23",
+      "778/21",
+      "-376063/14448",
+      "-159/25",
+      "-103/16",
+      "-134237/8925"
+    ]
+  },
+  "measure_in_z": "Q(z)^((D-6)/2) dz, up to z-independent normalization",
+  "maximal_cut_basis": [
+    "1",
+    "l2.p2",
+    "(l2.p2)^2"
+  ],
+  "scope": "Generic dimension and nonsingular on-shell kinematics. Unit undotted cut propagators. Lower sectors and physical graph numerators enter the uncut amplitude.",
+  "seconds_for_all_tests": 9.745461544021964,
+  "results": [
+    {
+      "event": "archived_500",
+      "graph": "D0409",
+      "free_dot_products": [
+        "l1.p2",
+        "l1.t",
+        "l1.tbar"
+      ],
+      "cut_gram_polynomial_degree": 2,
+      "cut_gram_monomials": 6,
+      "nondegenerate_proper_critical_points": {
+        "Q": 0,
+        "1000000007": 0,
+        "1000000009": 0
+      }
+    },
+    {
+      "event": "archived_500",
+      "graph": "D0934",
+      "free_dot_products": [
+        "l1.p2",
+        "l2.t",
+        "l2.tbar"
+      ],
+      "cut_gram_polynomial_degree": 4,
+      "cut_gram_monomials": 18,
+      "nondegenerate_proper_critical_points": {
+        "Q": 3,
+        "1000000007": 3,
+        "1000000009": 3
+      }
+    },
+    {
+      "event": "archived_500",
+      "graph": "D0937",
+      "free_dot_products": [
+        "l1.t",
+        "l1.tbar",
+        "l2.p2"
+      ],
+      "cut_gram_polynomial_degree": 4,
+      "cut_gram_monomials": 18,
+      "nondegenerate_proper_critical_points": {
+        "Q": 3,
+        "1000000007": 3,
+        "1000000009": 3
+      },
+      "monic_quartic_in_ascending_powers": [
+        "0",
+        "-3091448815529896025998465548791047432757220482407689062422313075321058318714360508282326041/4810476448578325508351072850789038216148292890572345207725654167803043606791328622444544",
+        "3539827003717088495235368704230697823859744472169282079880786510294316535317/25635368220617807333378157168310300037541222678280369292695017874822004736",
+        "-2740516633994733408967764687298999652166576296742171749219/11384390417309567726079925073317111755573637434171438661632",
+        "1"
+      ],
+      "period_checks": [
+        {
+          "dimension": "44/7",
+          "normalized_three_period_determinant_abs": "0.050441522502042",
+          "reduction_moments_checked": 15,
+          "largest_relative_recurrence_residual": "1.04128e-57"
+        },
+        {
+          "dimension": "17/3",
+          "normalized_three_period_determinant_abs": "0.050082134420309",
+          "reduction_moments_checked": 15,
+          "largest_relative_recurrence_residual": "1.00852e-51"
+        }
+      ]
+    },
+    {
+      "event": "Agarwal_paper1",
+      "graph": "D0409",
+      "free_dot_products": [
+        "l1.p2",
+        "l1.t",
+        "l1.tbar"
+      ],
+      "cut_gram_polynomial_degree": 2,
+      "cut_gram_monomials": 6,
+      "nondegenerate_proper_critical_points": {
+        "Q": 0,
+        "1000000007": 0,
+        "1000000009": 0
+      }
+    },
+    {
+      "event": "Agarwal_paper1",
+      "graph": "D0934",
+      "free_dot_products": [
+        "l1.p2",
+        "l2.t",
+        "l2.tbar"
+      ],
+      "cut_gram_polynomial_degree": 4,
+      "cut_gram_monomials": 18,
+      "nondegenerate_proper_critical_points": {
+        "Q": 3,
+        "1000000007": 3,
+        "1000000009": 3
+      }
+    },
+    {
+      "event": "Agarwal_paper1",
+      "graph": "D0937",
+      "free_dot_products": [
+        "l1.t",
+        "l1.tbar",
+        "l2.p2"
+      ],
+      "cut_gram_polynomial_degree": 4,
+      "cut_gram_monomials": 18,
+      "nondegenerate_proper_critical_points": {
+        "Q": 3,
+        "1000000007": 3,
+        "1000000009": 3
+      },
+      "monic_quartic_in_ascending_powers": [
+        "0",
+        "-62527290300746413488379/64193834913032160000",
+        "2154369921036151022259/7132648323670240000",
+        "-855672355470392197/26747431213763400",
+        "1"
+      ],
+      "period_checks": [
+        {
+          "dimension": "44/7",
+          "normalized_three_period_determinant_abs": "0.0037262609351281",
+          "reduction_moments_checked": 15,
+          "largest_relative_recurrence_residual": "1.4311e-57"
+        },
+        {
+          "dimension": "17/3",
+          "normalized_three_period_determinant_abs": "0.0037085659620518",
+          "reduction_moments_checked": 15,
+          "largest_relative_recurrence_residual": "1.91365e-52"
+        }
+      ]
+    }
+  ]
+}
