@@ -15,61 +15,94 @@ impl<F: Field> ScalarBank<'_, F> {
         let mut all: [Vec<Expansion<F::Element>>; 5] =
             std::array::from_fn(|_| Vec::with_capacity(self.masters.len()));
         for column in 0..self.masters.len() {
-            let id = self.masters[column];
-            let n = self.catalog.sectors[id].key.masses.len();
-            let inv = self.geometry[id]
-                .inverse
-                .as_ref()
-                .ok_or("singular physical master")?
-                .clone();
-            let b: Vec<_> = inv
-                .iter()
-                .map(|r| self.field.sum(r.iter().cloned()))
-                .collect();
-            let big_b = self.field.sum(b.iter().cloned());
-            let mut derivative: [Expansion<F::Element>; 5] =
-                std::array::from_fn(|_| Expansion::new());
-            let mut pair = 0;
-            for i in 0..n {
-                let mut a = vec![1; n];
-                a[i] += 1;
-                for j in (i + 1)..n {
-                    let interval = self.catalog.sectors[id].key.intervals[pair];
-                    pair += 1;
-                    if interval[2..].iter().all(|&n| n == 0) {
-                        continue;
-                    }
-                    let base = self.reduce_id(0, id, a.clone())?;
-                    let bj = self.field.div(&b[j], &big_b);
-                    let mut row = Expansion::new();
-                    add_scaled(&self.field, &mut row, &base, &self.field.neg(&bj));
-                    for k in 0..n {
-                        let weight = self.field.sub(&inv[j][k], &self.field.mul(&bj, &b[k]));
-                        if self.field.is_zero(&weight) {
-                            continue;
-                        }
-                        let mut lowered = a.clone();
-                        lowered[k] -= 1;
-                        let rhs = self.reduce_id(0, id, lowered)?;
-                        add_scaled(&self.field, &mut row, &rhs, &weight);
-                    }
-                    for (axis, &n) in interval[2..].iter().enumerate() {
-                        if n != 0 {
-                            add_scaled(
-                                &self.field,
-                                &mut derivative[axis],
-                                &row,
-                                &self.field.nth(n.into()),
-                            );
-                        }
+            for (axis,row) in self.connection_row(column)?.into_iter().enumerate(){all[axis].push(row);}
+        }
+        Ok(all)
+    }
+
+    pub(super) fn connection_row(&mut self,column:usize)->Result<[Expansion<F::Element>;5],String>{
+        let id = self.masters[column];
+        let n = self.catalog.sectors[id].key.masses.len();
+        let inv = self.geometry[id]
+            .inverse
+            .as_ref()
+            .ok_or("singular physical master")?
+            .clone();
+        let b: Vec<_> = inv
+            .iter()
+            .map(|r| self.field.sum(r.iter().cloned()))
+            .collect();
+        let big_b = self.field.sum(b.iter().cloned());
+        // This symmetric projective matrix depends only on the sector. A
+        // multivariate polynomial GCD can be expensive, so form it once.
+        let normalized_b = b
+            .iter()
+            .map(|v| self.field.div(v, &big_b))
+            .collect::<Vec<_>>();
+        let projective = (0..n)
+            .map(|j| {
+                (0..n)
+                    .map(|k| {
+                        self.field
+                            .sub(&inv[j][k], &self.field.mul(&normalized_b[j], &b[k]))
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        let mut derivative: [Expansion<F::Element>; 5] =
+            std::array::from_fn(|_| Expansion::new());
+        let mut pair = 0;
+        for i in 0..n {
+            let mut pairs = Vec::new();
+            for j in i + 1..n {
+                let interval = self.catalog.sectors[id].key.intervals[pair];
+                pair += 1;
+                if interval[2..].iter().any(|&w| w != 0) {
+                    pairs.push((j, interval));
+                }
+            }
+            if pairs.is_empty() {
+                continue;
+            }
+            let mut raised = vec![1; n];
+            raised[i] += 1;
+            let base = self.reduce_id(0, id, raised.clone())?;
+            let mut lowers = Vec::new();
+            for k in 0..n {
+                if pairs
+                    .iter()
+                    .all(|&(j, _)| self.field.is_zero(&projective[j][k]))
+                {
+                    continue;
+                }
+                let mut powers = raised.clone();
+                powers[k] -= 1;
+                lowers.push((k, self.reduce_id(0, id, powers)?));
+            }
+            for (j, interval) in pairs {
+                let mut row = Expansion::new();
+                add_scaled(
+                    &self.field,
+                    &mut row,
+                    &base,
+                    &self.field.neg(&normalized_b[j]),
+                );
+                for (k, lower) in &lowers {
+                    add_scaled(&self.field, &mut row, lower, &projective[j][*k]);
+                }
+                for (axis, &weight) in interval[2..].iter().enumerate() {
+                    if weight != 0 {
+                        add_scaled(
+                            &self.field,
+                            &mut derivative[axis],
+                            &row,
+                            &self.field.nth(weight.into()),
+                        );
                     }
                 }
             }
-            for (axis, mut row) in derivative.into_iter().enumerate() {
-                row.retain(|_, v| !self.field.is_zero(v));
-                all[axis].push(row);
-            }
         }
-        Ok(all)
+        for row in &mut derivative {row.retain(|_,v|!self.field.is_zero(v));}
+        Ok(derivative)
     }
 }

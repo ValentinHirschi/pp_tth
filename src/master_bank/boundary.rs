@@ -1,7 +1,7 @@
 //! Pack shared scalar source values into native auxiliary-mass solves. Each
 //! requested scalar occurs in one solve, even if many graphs use its pinch.
 
-use super::{CommonBank, SectorCatalog};
+use super::{CommonBank, SectorCatalog, source_cache::SourceCache};
 use crate::families::{Family, Mass, ScalarSector};
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::{Duration, Instant};
@@ -21,13 +21,15 @@ pub struct BoundaryFamily {
 
 pub struct BoundaryPlan {
     pub groups: Vec<BoundaryFamily>,
-    master_count: usize,
+    masters: Vec<ScalarSector>,
 }
 
 #[derive(Debug)]
 pub struct BoundaryMeasurement {
     pub parent: ScalarSector,
     pub master_count: usize,
+    /// Columns restored from a native scalar checkpoint.
+    pub reused_columns: usize,
     pub wall: Duration,
 }
 
@@ -99,7 +101,7 @@ impl BoundaryPlan {
         groups.sort_by_key(|g| (g.parent.masses.len(), g.targets.len()));
         Ok(Self {
             groups,
-            master_count: keys.len(),
+            masters: keys.to_vec(),
         })
     }
 
@@ -131,49 +133,59 @@ impl BoundaryPlan {
             x[3].clone(),
             x[4].clone(),
         ];
-        let mut data: Vec<Option<LaurentExpansion>> =
-            (0..self.master_count).map(|_| None).collect();
+        let cache = options
+            .cache_directory
+            .as_deref()
+            .map(|dir| SourceCache::new(dir, &self.masters, &inv, last, options.digits))
+            .transpose()?;
+        let mut data = match &cache {
+            Some(cache) if options.reuse_samples => cache.restore()?,
+            _ => (0..self.masters.len()).map(|_| None).collect(),
+        };
         let mut groups = Vec::new();
         for (group_id, group) in self.groups.iter().enumerate() {
-            ctx.emit(symbolica_amflow::Progress::Stage {
-                name: format!(
-                    "ttH native AMF group {}/{}: {}-line parent, {} shared columns",
-                    group_id + 1,
-                    self.groups.len(),
-                    group.parent.masses.len(),
-                    group.targets.len()
-                ),
-            })?;
-            let family = numeric_family(&group.parent, &inv, group_id)?;
-            let rows: Vec<_> = group
+            let group_start = Instant::now();
+            let missing = group
                 .targets
                 .iter()
-                .map(|(_, a)| BTreeMap::from([(Integral(a.clone()), Atom::one())]))
-                .collect();
-            let group_start = Instant::now();
-            // Native projections checkpoint each completed finite-ε solve.
-            // An identity row preserves every target and fixes its output slot.
-            let ordered = solve_integral_projections(
-                &[(family, rows)],
-                &KinematicPoint::default(),
-                last,
-                options,
-                &RustRedBackend::default(),
-                ctx,
-            )?;
-            if ordered.len() != group.targets.len() {
-                return Err(Error::IncompleteReduction(
-                    "missing grouped AMF targets".into(),
-                ));
+                .filter(|(c, _)| data[*c].is_none())
+                .collect::<Vec<_>>();
+            let reused_columns = group.targets.len() - missing.len();
+            ctx.emit(symbolica_amflow::Progress::Stage {name:format!(
+                "ttH native AMF group {}/{}: {}-line parent, {} shared columns, {} in scalar cache",group_id+1,self.groups.len(),group.parent.masses.len(),group.targets.len(),reused_columns)})?;
+            if !missing.is_empty() {
+                let family = numeric_family(&group.parent, &inv, group_id)?;
+                // Each native identity projection checkpoints its completed finite-ε samples.
+                let rows = missing
+                    .iter()
+                    .map(|(_, a)| BTreeMap::from([(Integral(a.clone()), Atom::one())]))
+                    .collect();
+                let ordered = solve_integral_projections(
+                    &[(family, rows)],
+                    &KinematicPoint::default(),
+                    last,
+                    options,
+                    &RustRedBackend::default(),
+                    ctx,
+                )?;
+                if ordered.len() != missing.len() {
+                    return Err(Error::IncompleteReduction(
+                        "missing grouped AMF targets".into(),
+                    ));
+                }
+                if let Some(cache) = &cache {
+                    cache.save_group(missing.iter().map(|(c, _)| *c), &ordered)?;
+                }
+                for ((c, _), series) in missing.into_iter().zip(ordered) {
+                    data[*c] = Some(series);
+                }
             }
             groups.push(BoundaryMeasurement {
                 parent: group.parent.clone(),
                 master_count: group.targets.len(),
+                reused_columns,
                 wall: group_start.elapsed(),
             });
-            for ((c, _), series) in group.targets.iter().zip(ordered) {
-                data[*c] = Some(series);
-            }
         }
         let ordered = data
             .into_iter()
@@ -189,6 +201,21 @@ impl BoundaryPlan {
     }
 }
 
+pub(super) fn squared_intervals(key: &ScalarSector, values: &[Rational; 7]) -> Vec<Rational> {
+    key.intervals
+        .iter()
+        .map(|interval| {
+            interval
+                .iter()
+                .zip(values)
+                .filter(|(w, _)| **w != 0)
+                .fold(Rational::from(0), |a, (&w, v)| {
+                    a + v * &Rational::from(i64::from(w))
+                })
+        })
+        .collect()
+}
+
 fn numeric_family(key: &ScalarSector, values: &[Rational; 7], id: usize) -> Result<IntegralFamily> {
     let n = key.masses.len();
     if n == 0 {
@@ -197,19 +224,13 @@ fn numeric_family(key: &ScalarSector, values: &[Rational; 7], id: usize) -> Resu
         ));
     }
     let mut distance = vec![vec![Rational::from(0); n]; n];
-    let mut k = 0;
+    let values_by_pair = squared_intervals(key, values);
+    let mut pairs = values_by_pair.into_iter();
     for i in 0..n {
         for j in i + 1..n {
-            let s = key.intervals[k]
-                .iter()
-                .zip(values)
-                .filter(|(w, _)| **w != 0)
-                .fold(Rational::from(0), |a, (&w, v)| {
-                    a + v * &Rational::from(i64::from(w))
-                });
+            let s = pairs.next().unwrap();
             distance[i][j] = s.clone();
             distance[j][i] = s;
-            k += 1;
         }
     }
     // qi=ri−r0. An n-line corner has n−1 local external vectors.

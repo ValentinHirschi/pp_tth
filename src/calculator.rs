@@ -1,4 +1,11 @@
-//! Reusable one-loop calculators for individual partonic contributions.
+//! Reusable one-loop calculators for the full virtual and individual contributions.
+
+mod full;
+pub use full::{
+    ComplexWaypoint, FULL_VIRTUAL_COUPLING_SCHEME, FULL_VIRTUAL_N_LIGHT, FullVirtualCalculator,
+    FullVirtualEvaluation, FullVirtualOptions, FullVirtualPreparation, FullVirtualResult,
+    FullVirtualRoute, FullVirtualSource, published_anchor,
+};
 
 use std::{path::Path, time::Instant};
 

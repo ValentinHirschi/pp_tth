@@ -5,11 +5,12 @@
   "replay": "cargo run --release --example master_bank; cargo run --release --example master_bank -- campaign DIR, with one actual-<family_index>.json from reduction/examples/routed_probe.rs per native family and targets from benchmarks/numerator-targets.jsonl.",
   "channel_reduction_and_differential_equations": {
     "D099_RustRed": {
-      "common_rank": 22,
       "independent_physical_event_prime_pairs": 4,
       "laporta_basis": 23,
       "original_laporta_coefficients": 460,
-      "target_rows_checked": 20
+      "target_rows_checked": 20,
+      "local_cayley_rank": 22,
+      "independent_physical_rank": 21
     },
     "gg": {
       "catalog_seconds": 0.001012003,
@@ -91,6 +92,12 @@
       "common_masters": 5,
       "full_matrix_entries_checked": 50,
       "independent_physical_derivatives": 2
+    },
+    "cross_channel_basis": {
+      "gg": 82,
+      "identical_common_columns": 33,
+      "qqbar": 33,
+      "quark_columns_requiring_a_gluon_basis_relation": 0
     }
   },
   "native_target_campaign": {
@@ -106,5 +113,393 @@
     "target_rows_validated": 13944,
     "target_rows_with_controls": 3486
   },
-  "campaign_sampling": "Two shared primes and two rational coordinate points. Both timed executables use the release profile. The covariant timer includes applying the independent Laporta-to-common-basis map and testing every row. The RustRed timer is the sum of the prepared selected-row elimination timers reported by each independent probe. Setup, full rank discovery and numerical integrals are separate."
+  "campaign_sampling": "Two shared primes and two rational coordinate points. Both timed executables use the release profile. The covariant timer includes applying the independent Laporta-to-common-basis map and testing every row. The RustRed timer is the sum of the prepared selected-row elimination timers reported by each independent probe. Setup, full rank discovery and numerical integrals are separate.",
+  "ordered_sector_keys": {
+    "file": "master-bank-keys.json",
+    "sha256": "5827e29558302a59cf3246a0de64ec0bd445cb9e9f36c537e826c8e2628faedc"
+  },
+  "rational_physical_connection": {
+    "gg": {
+      "axes": 1,
+      "masters": 82,
+      "construction_seconds": 1.163225686,
+      "maximum_epsilon_shear": 0,
+      "h": "12/23"
+    },
+    "qqbar": {
+      "axes": 1,
+      "masters": 33,
+      "construction_seconds": 0.234376918,
+      "maximum_epsilon_shear": 0,
+      "h": "12/23"
+    },
+    "qqbar_five_coordinates": {
+      "axes": 5,
+      "masters": 33,
+      "construction_seconds": 41.057894124,
+      "maximum_epsilon_shear": 0,
+      "h": "12/23"
+    }
+  },
+  "native_five_master_triangle": {
+    "connection_seconds": 0.006058296,
+    "coordinates": [
+      "778/21",
+      "-376063/14448",
+      "-159/25",
+      "-103/16",
+      "-134237/8925"
+    ],
+    "directions": [
+      [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "fresh_amf_seconds": 227.466087929,
+    "h": "12/23",
+    "masters": 5,
+    "max_complex_abs_difference": 6.619411712050026e-31,
+    "max_scaled_difference": 2.9606149766913997e-31,
+    "selection": "mixed-triangle",
+    "source_cache_hit": true,
+    "source_digits": 12,
+    "source_seconds": 0.066637304,
+    "warm_charts": 1,
+    "warm_digits": 9,
+    "warm_seconds": 0.009582049,
+    "complex_coefficients_checked": 25
+  },
+  "independent_published_82_master_source": {
+    "all_sample_count": 8,
+    "analytic_finite_epsilon_checks": {
+      "checked": 16,
+      "integrals": [
+        "massive tadpole",
+        "timelike massless bubble"
+      ],
+      "max_scaled_residual": 3.5422408629676604e-38
+    },
+    "coordinates": [
+      "17179869184000000/526133493760001",
+      "-16528864898776563712/1550515406110722947",
+      "-171153097013472526336/122712745417113833235",
+      "-23069586232107335680/2540698641367044829",
+      "-830513768400116776960/58942209172439152029"
+    ],
+    "dimensionful_to_unit_mass": "(mt^2)^(sum(powers)-2+epsilon) per published target",
+    "fit_highest_power": 3,
+    "fit_lowest_power": -2,
+    "h": "6382818884473135049587010738090955652/12510325013567478685939866244544916255",
+    "leave_one_out_fits": 8,
+    "load_seconds": 0.151967582,
+    "mass_difference_from_eq_8_2": {
+      "ancillary_minus_paper_mt_squared_GeV2": "1/17179869184",
+      "paper_top_mass_GeV": 175,
+      "relative_difference_in_squared_mass": 1.9006583155417927e-15
+    },
+    "matrix_inverse_largest_row_sum": 32.66011580950459,
+    "max_relative_uncertainty_by_order": [
+      3.89076650809166e-24,
+      2.607687413639482e-19,
+      7.48966881754848e-15,
+      1.1949801871690775e-10,
+      1.1438618190192044e-06,
+      0.006569029295858557
+    ],
+    "minimum_digits_by_order": [
+      23,
+      18,
+      14,
+      9,
+      5,
+      2
+    ],
+    "mt_squared_GeV2": "526133493760001/17179869184",
+    "original_sha256": {
+      "calc.wl": "707cee2bd37a045b1f4bf8166c17b8dabd094d094d6a1b1ff8f582eb75634e98",
+      "config": "a9d3d7f9a4f0fb16c3de3db853dbf9c797408d6c0229cc47fe102b55024f667c",
+      "results": "73c95118b0c3c38257227be57857bf76d55e948b3820b8b145c9c391b2b5aeef"
+    },
+    "power_counting": {
+      "leading_epsilon_power": [
+        -2,
+        -1,
+        0
+      ],
+      "masters_by_leading_bound": [
+        18,
+        25,
+        39
+      ],
+      "max_unconstrained_absent_pole_to_allowance": 0.00014168608492670174
+    },
+    "published_targets": 82,
+    "regulators": [
+      "101/1000000",
+      "51/500000",
+      "103/1000000",
+      "13/125000",
+      "21/200000",
+      "53/500000",
+      "107/1000000",
+      "27/250000"
+    ],
+    "repository": "https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748/one_loop_amflow",
+    "requested_masters": 82,
+    "scheme": "d^Dk/(i pi^(D/2)), D=4-2epsilon, Feynman +i0; invariant and mass arguments in units of mt^2",
+    "source": "Buccioni, Kreer, Liu and Tancredi, arXiv:2312.10015, one_loop_amflow/results",
+    "source_print_precision": 36,
+    "tadpole_checked_orders": [
+      -2,
+      -1,
+      0
+    ],
+    "uncertainty": "input decimal roundoff transformed by absolute matrix and interpolation weights, plus twice the maximum coefficient change over all leave-one-out fits; normalized by max(1,abs(value))",
+    "worst_held_out_relative_sample_residual": 6.962033752709432e-35,
+    "replay": "Download config, calc.wl and results from the pinned one_loop_amflow directory. Run cargo run --release --example master_bank -- published gg DIRECTORY values. The reader treats all files as data.",
+    "independent_quadruple_precision_oneloop": {
+      "orders": [
+        -2,
+        -1,
+        0
+      ],
+      "checked_complex_coefficients": 246,
+      "maximum_scaled_component_differences": [
+        1.984e-31,
+        1.547e-26,
+        5.181e-22
+      ],
+      "data": "oracle/ordered_scalar_bank.csv, point authors"
+    }
+  },
+  "physical_directional_transport": {
+    "source": "authors 1 TeV physical Feynman +i0 anchor above",
+    "displacements": "Only s12/mt² is increased by 0.001, 0.002 and 0.003. Every external momentum set is reconstructed and verified on shell.",
+    "reference": "oracle/ordered_scalar_authors_physical.csv with the independent absolute errors in oracle/ordered_scalar_authors_physical_errors.csv; triple Laurent coefficients compared at each target.",
+    "profile": "release, RustFlow algebraic kernel, one worker, four requested decimal digits with eight guard digits",
+    "channels": {
+      "qqbar": {
+        "masters": 33,
+        "source_provenance": {
+          "kind": "supplied_measurements"
+        },
+        "source_load_seconds": 0.115410617,
+        "directional_connection_and_kernel_seconds": 0.789553397,
+        "epsilon_window": [
+          -2,
+          2
+        ],
+        "events": [
+          {
+            "charts": 1,
+            "four_volume_over_mt4": 0.9812743547774367,
+            "independent_scalar_check": {
+              "complex_coefficients": 99,
+              "maximum_difference_over_combined_allowance": 7.295069891971998e-18,
+              "maximum_scaled_absolute_difference_by_order": [
+                2.6274099452612316e-32,
+                2.1777373535119903e-27,
+                7.296623630064816e-23
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.7585018731962667,
+            "max_abs_finite_part_error": 3.758515687315419e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "1/1000",
+            "transport_seconds": 0.00910097,
+            "verified_digits": 4
+          },
+          {
+            "charts": 2,
+            "four_volume_over_mt4": 0.907194632034215,
+            "independent_scalar_check": {
+              "complex_coefficients": 99,
+              "maximum_difference_over_combined_allowance": 7.292849367806249e-18,
+              "maximum_scaled_absolute_difference_by_order": [
+                2.852052317519993e-32,
+                2.177537728077831e-27,
+                7.295955104382302e-23
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.758518683740697,
+            "max_abs_finite_part_error": 3.758546312315753e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "1/500",
+            "transport_seconds": 0.008358077,
+            "verified_digits": 4
+          },
+          {
+            "charts": 2,
+            "four_volume_over_mt4": 0.8264391981506706,
+            "independent_scalar_check": {
+              "complex_coefficients": 99,
+              "maximum_difference_over_combined_allowance": 7.290630698142745e-18,
+              "maximum_scaled_absolute_difference_by_order": [
+                2.561876633579075e-32,
+                2.1773355958037907e-27,
+                7.295286701394219e-23
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.758535493944661,
+            "max_abs_finite_part_error": 3.7585769373156716e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "3/1000",
+            "transport_seconds": 0.009830712,
+            "verified_digits": 4
+          }
+        ]
+      },
+      "gg": {
+        "masters": 82,
+        "source_provenance": {
+          "kind": "supplied_measurements"
+        },
+        "source_load_seconds": 0.116917441,
+        "directional_connection_and_kernel_seconds": 4.653105756,
+        "epsilon_window": [
+          -2,
+          2
+        ],
+        "events": [
+          {
+            "charts": 1,
+            "four_volume_over_mt4": 0.9812743547774367,
+            "independent_scalar_check": {
+              "complex_coefficients": 246,
+              "maximum_difference_over_combined_allowance": 4.163929331119476e-17,
+              "maximum_scaled_absolute_difference_by_order": [
+                1.977400435591015e-31,
+                1.5460676375856837e-26,
+                5.180202972661048e-22
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.7585018731962667,
+            "max_abs_finite_part_error": 3.758515687315419e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "1/1000",
+            "transport_seconds": 0.017295716,
+            "verified_digits": 4
+          },
+          {
+            "charts": 2,
+            "four_volume_over_mt4": 0.907194632034215,
+            "independent_scalar_check": {
+              "complex_coefficients": 246,
+              "maximum_difference_over_combined_allowance": 3.3120541381861765e-17,
+              "maximum_scaled_absolute_difference_by_order": [
+                1.977400435591015e-31,
+                1.5460707190735947e-26,
+                5.180226999497234e-22
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.758518683740697,
+            "max_abs_finite_part_error": 3.758546312315869e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "1/500",
+            "transport_seconds": 0.030796291,
+            "verified_digits": 4
+          },
+          {
+            "charts": 2,
+            "four_volume_over_mt4": 0.8264391981506706,
+            "independent_scalar_check": {
+              "complex_coefficients": 246,
+              "maximum_difference_over_combined_allowance": 2.595506668435901e-17,
+              "maximum_scaled_absolute_difference_by_order": [
+                1.977400435591015e-31,
+                1.546074416859088e-26,
+                5.180255433131159e-22
+              ],
+              "orders": [
+                -2,
+                -1,
+                0
+              ],
+              "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+            },
+            "max_abs_finite_part": 3.758535493944661,
+            "max_abs_finite_part_error": 3.758576937315788e-05,
+            "real_momenta_validated": true,
+            "s_displacement": "3/1000",
+            "transport_seconds": 0.036217079,
+            "verified_digits": 4
+          }
+        ]
+      }
+    },
+    "replay": "cargo run --release --example master_bank -- published CHANNEL AUTHORS_DIRECTORY warm benchmarks/oracle/ordered_scalar_authors_physical.csv"
+  },
+  "native_scalar_checkpoint": {
+    "selection": "massive tadpole; the changed physical point leaves this scalar polynomial exactly invariant",
+    "initial_native_seconds": 5.259834837,
+    "previously_cached_source_columns": [
+      0
+    ],
+    "endpoint_seconds": 0.00291281,
+    "endpoint_reused_scalar_columns": 1,
+    "retained_scaled_error": 8.498082175250472e-33
+  },
+  "fixed_symbolic_master_validation": {
+    "genericity": "Every vanishing numerical Cayley/Gram witness gets a symbolic determinant test. Crossing pivot columns are fixed over Q(h,s12,t13,t14,t23,t24). A zero event-specific minor is rejected.",
+    "regressions": [
+      "exact s12=0 massless bubble rejects the changed basis",
+      "all 5 weighted identities independently integrated at a common D=7 subthreshold point",
+      "momentum-shift and dimensional tensor identities",
+      "complete qq and gg physical rank and boundary coverage"
+    ],
+    "replayed_actual_signed_rows": {
+      "channel_graphs": 203,
+      "covariant_validation_seconds_including_column_projection": 0.23635269000000017,
+      "distinct_prime_kinematic_points": 4,
+      "families": 81,
+      "laporta_matrix_elements_before_projection": 195368,
+      "laporta_selected_row_elimination_seconds": 1.1119933189999998,
+      "largest_covariant_table_family": 39,
+      "largest_covariant_table_seconds": 0.005148738,
+      "native_unique_per_family_targets": 3049,
+      "target_rows_validated": 13944,
+      "target_rows_with_controls": 3486
+    }
+  }
 }

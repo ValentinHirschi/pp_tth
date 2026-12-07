@@ -190,3 +190,26 @@ fn five_cross_family_integration_constants_vanish_in_a_common_euclidean_region()
         );
     }
 }
+
+#[test]
+fn a_singular_physical_sample_cannot_change_the_symbolic_master_order() {
+    let family = Family {
+        propagators: [[0; 4], [1, 1, 0, 0]]
+            .into_iter()
+            .map(|shift| Propagator {
+                mass: Mass::Zero,
+                shift,
+            })
+            .collect(),
+    };
+    let catalog = SectorCatalog::from_families([family]);
+    let x = [1, 2, 15, -3, -5, -7, -11].map(Rational::from);
+    let generic = CommonBank::new(&catalog, Q, x.clone(), Rational::from(9)).unwrap();
+    assert_eq!(generic.masters().count(), 1);
+    let mut special = x;
+    special[2] = Rational::from(0);
+    let error = CommonBank::new(&catalog, Q, special, Rational::from(9))
+        .err()
+        .unwrap();
+    assert!(error.contains("fixed physical master basis is singular") && error.contains("Cayley"));
+}

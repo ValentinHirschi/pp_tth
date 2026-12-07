@@ -10,7 +10,9 @@ use std::time::Instant;
 use symbolica::prelude::*;
 use symbolica_amflow::{ComplexFloat, Error, LaurentExpansion, Precision, Result};
 
+mod condition;
 mod input;
+pub use condition::LowerControls;
 use input::Sample;
 
 fn bad(s: impl Into<String>) -> Error {
@@ -34,9 +36,52 @@ pub struct PublishedBoundary {
     pub masters: Vec<ScalarSector>,
     pub ordered: Vec<LaurentExpansion>,
     pub report: Value,
+    regulators: Vec<Rational>,
+    samples: Vec<Vec<Sample>>,
 }
 
 impl PublishedBoundary {
+    /// Refit the complete vector after withholding the same regulator in
+    /// every master. Contract these eight vectors with unchanged amplitude
+    /// weights to measure coherent fit variation. Each returned uncertainty
+    /// also covers the displacement from the supplied full-data estimate.
+    pub fn leave_one_out_series(&self, omitted: usize) -> Result<Vec<LaurentExpansion>> {
+        if omitted >= self.regulators.len() {
+            return Err(bad("withheld regulator index is out of range"));
+        }
+        let eps = &self.regulators;
+        let xs = eps
+            .iter()
+            .enumerate()
+            .filter_map(|(j, e)| (j != omitted).then_some(e.clone()))
+            .collect::<Vec<_>>();
+        let p = Precision::decimal(95)?;
+        let orders = self.ordered[0].coefficients.len();
+        let stencils = (-2..=0)
+            .map(|leading| weights(&xs, eps, orders, leading))
+            .collect::<Vec<_>>();
+        let mut out = self.ordered.clone();
+        for (c, series) in out.iter_mut().enumerate() {
+            let input = self.samples.iter().map(|r| &r[c]).collect::<Vec<_>>();
+            let stencil = &stencils[(pole_bound(&self.masters[c]) + 2) as usize];
+            let mut verified = 90;
+            for (k, w) in stencil.iter().enumerate() {
+                let power = k as i32 - 2;
+                let (value, _) = combine_refs(p, w, &input);
+                let diff = p.norm(&p.sub(&value, &series.coefficients[&power]));
+                let error = series.comparison_errors[&power].clone() + diff;
+                let relative = error.to_f64() / p.norm(&value).to_f64().max(1.);
+                verified = verified.min((-relative.log10()).floor().clamp(0., 90.) as u32);
+                series.coefficients.insert(power, value);
+                series.comparison_errors.insert(power, error);
+            }
+            series.samples = xs.len();
+            series.validation_samples = 1;
+            series.verified_digits = Some(verified);
+        }
+        Ok(out)
+    }
+
     pub fn top_mass_squared() -> Rational {
         dimensionful()[6].clone()
     }
@@ -185,6 +230,8 @@ impl PublishedBoundary {
         let mut result = Vec::new();
         let mut max_withheld_relative = 0f64;
         let mut worst_order_error = vec![0f64; orders];
+        let mut input_error_by_order = vec![0f64; orders];
+        let mut fit_change_by_order = vec![0f64; orders];
         let mut minimum_order_digits = vec![90u32; orders];
         for col in 0..ordered.len() {
             let values = samples.iter().map(|r| &r[col]).collect::<Vec<_>>();
@@ -245,8 +292,11 @@ impl PublishedBoundary {
                 }
                 // Input rounding propagated by |M^-1| and the interpolation
                 // weights, plus the largest change across all eight 7-point fits.
-                error += difference * p.real(2);
                 let scale = p.norm(&value).to_f64().max(1.);
+                input_error_by_order[k] = input_error_by_order[k].max(error.to_f64() / scale);
+                fit_change_by_order[k] =
+                    fit_change_by_order[k].max(difference.to_f64() * 2. / scale);
+                error += difference * p.real(2);
                 let relative = error.to_f64() / scale;
                 let digits = (-relative.log10()).floor().clamp(0., 90.) as u32;
                 minimum_order_digits[k] = minimum_order_digits[k].min(digits);
@@ -259,6 +309,8 @@ impl PublishedBoundary {
         }
         let report = json!({"source":"Buccioni, Kreer, Liu and Tancredi, arXiv:2312.10015, one_loop_amflow/results","repository":"https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748/one_loop_amflow","scheme":"d^Dk/(i pi^(D/2)), D=4-2epsilon, Feynman +i0; invariant and mass arguments in units of mt^2","dimensionful_to_unit_mass":"(mt^2)^(sum(powers)-2+epsilon) per published target","coordinates":point.coordinates.clone().map(|v|v.to_string()),"h":point.higgs_mass_squared.to_string(),"mt_squared_GeV2":mt2.to_string(),"regulators":eps.iter().map(|v|v.to_string()).collect::<Vec<_>>(),"published_targets":targets.len(),"requested_masters":ordered.len(),"fit_lowest_power":-2,"fit_highest_power":last,"source_print_precision":36,"matrix_inverse_largest_row_sum":maximum_inverse_row_sum,"all_sample_count":eps.len(),"leave_one_out_fits":eps.len(),"worst_held_out_relative_sample_residual":max_withheld_relative,"minimum_digits_by_order":minimum_order_digits,"max_relative_uncertainty_by_order":worst_order_error,"uncertainty":"input decimal roundoff transformed by absolute matrix and interpolation weights, plus twice the maximum coefficient change over all leave-one-out fits; normalized by max(1,abs(value))","load_seconds":start.elapsed().as_secs_f64()});
         let mut report = report;
+        report["max_propagated_input_uncertainty_by_order"] = json!(input_error_by_order);
+        report["max_twice_leave_one_out_change_by_order"] = json!(fit_change_by_order);
         report["power_counting"] = json!({"leading_epsilon_power":[-2,-1,0],"masters_by_leading_bound":pole_counts,"max_unconstrained_absent_pole_to_allowance":largest_absent_pole_ratio});
         let mass_delta = &mt2 - &Rational::from(175 * 175);
         report["mass_difference_from_eq_8_2"] = json!({
@@ -274,6 +326,8 @@ impl PublishedBoundary {
             masters: ordered.to_vec(),
             ordered: result,
             report,
+            regulators: eps,
+            samples,
         })
     }
 }
@@ -376,6 +430,14 @@ fn pole_bound(key: &ScalarSector) -> i32 {
     }
 }
 
+fn signed_power(x: &Rational, n: i32) -> Rational {
+    if n < 0 {
+        Rational::from(1) / x.pow(n.unsigned_abs().into())
+    } else {
+        x.pow(n as u64)
+    }
+}
+
 fn weights(
     xs: &[Rational],
     columns: &[Rational],
@@ -389,7 +451,7 @@ fn weights(
         for (k, row) in out.iter_mut().enumerate() {
             let power = k as i32 - 2 - leading;
             if power >= 0 {
-                row[j] = &basis[power as usize] * &x.pow((-leading) as u64);
+                row[j] = &basis[power as usize] * &signed_power(x, -leading);
             }
         }
     }
@@ -406,7 +468,7 @@ fn prediction(xs: &[Rational], columns: &[Rational], at: &Rational, leading: i32
                 .iter()
                 .filter(|y| *y != x)
                 .fold(Rational::from(1), |a, y| a * (at - y) / (x - y));
-            l * (x / at).pow((-leading) as u64)
+            l * signed_power(&(x / at), -leading)
         })
         .collect()
 }

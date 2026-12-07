@@ -1,0 +1,251 @@
+{
+  "analytic_denominator": "abs(component_OneLOop_quad-component_analytic) / max(1,abs(component_analytic))",
+  "analytic_timelike_checks": {
+    "timelike_massless_bubble": {
+      "at": "archived",
+      "value": "1.25106353573576543053433092746834597020550E-34"
+    },
+    "two_on_shell_gluon_massive_triangle": {
+      "at": "archived",
+      "value": "2.10280603701402721438555856863857382185990E-34"
+    }
+  },
+  "authors_ancillary": {
+    "normalization": "abs(z_oracle-z_ancillary) / max(1, abs(Re z_ancillary), abs(Im z_ancillary))",
+    "orders": {
+      "-1": {
+        "columns": 82,
+        "largest": {
+          "absolute_complex": {
+            "at": 47,
+            "value": "1.54606478755474232271590036958004768088526969146648992026824694985841721040E-26"
+          },
+          "normalized_complex": {
+            "at": 47,
+            "value": "1.54606478755474232271590036958004768088526969146648992026824694985841721040E-26"
+          }
+        },
+        "maximum_ancillary_absolute_error": "2.60768741363948194128663554291599044733932082922368327430328233784558420345529918212268688449806740E-19",
+        "outliers": []
+      },
+      "-2": {
+        "columns": 82,
+        "largest": {
+          "absolute_complex": {
+            "at": 47,
+            "value": "1.98302706833340123916562709660601663028268303421618532551428162657315400000E-31"
+          },
+          "normalized_complex": {
+            "at": 47,
+            "value": "1.98302706833340123916562709660601663028268303421618532551428162657315400000E-31"
+          }
+        },
+        "maximum_ancillary_absolute_error": "3.89076650809165970134538305756073160995763367584975173966393312120079383457836977311016138172989409E-24",
+        "outliers": []
+      },
+      "0": {
+        "columns": 82,
+        "largest": {
+          "absolute_complex": {
+            "at": 47,
+            "value": "5.18018216680720074991708787547848902447280344306261980377864898606111418824E-22"
+          },
+          "normalized_complex": {
+            "at": 47,
+            "value": "5.18018216680720074991708787547848902447280344306261980377864898606111418824E-22"
+          }
+        },
+        "maximum_ancillary_absolute_error": "7.48966881754847961990073962419258344750215873049698078295485939479616982967481660055085181595094827E-15",
+        "outliers": []
+      },
+      "1": {
+        "columns": 13,
+        "largest": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "2.03029840378167977378855831332046505594417754570033203301200932873282012990E-22"
+          },
+          "normalized_complex": {
+            "at": 10,
+            "value": "5.36651383664688779346970655818679749041903859698316649122111295784601600647E-23"
+          }
+        },
+        "maximum_ancillary_absolute_error": "7.64277780827007614922506228101038341913553328911896792642947608562313112457277530984534893144966482E-14",
+        "nine_epsilon_minus_one_weight_columns": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "2.03029840378167977378855831332046505594417754570033203301200932873282012990E-22"
+          },
+          "normalized_complex": {
+            "at": 4,
+            "value": "4.89733973840065256619944757370492631182355117390614203342904615317110775960E-23"
+          }
+        },
+        "outliers": []
+      },
+      "2": {
+        "columns": 13,
+        "largest": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "3.88715825045932722715458525337072018217489271779626766628987448559080986761E-18"
+          },
+          "normalized_complex": {
+            "at": 0,
+            "value": "1.04589263911698549292045020744770826118341637344687780804970770632652509873E-18"
+          }
+        },
+        "maximum_ancillary_absolute_error": "1.21938107798265726586846389159854963561954887645840171986582349422836992566280072143513935118866277E-9",
+        "nine_epsilon_minus_one_weight_columns": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "3.88715825045932722715458525337072018217489271779626766628987448559080986761E-18"
+          },
+          "normalized_complex": {
+            "at": 0,
+            "value": "1.04589263911698549292045020744770826118341637344687780804970770632652509873E-18"
+          }
+        },
+        "outliers": []
+      },
+      "3": {
+        "columns": 13,
+        "largest": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "4.65113039043025755323729205067491577949669599557390900477792207606316946454E-14"
+          },
+          "normalized_complex": {
+            "at": 10,
+            "value": "9.26939618217696291074968798683871152916698229040538010597023523126737682050E-15"
+          }
+        },
+        "maximum_ancillary_absolute_error": "0.0000116719236273472403543698069461822194004200233205744936897991544455511518132162823457863132079720765",
+        "nine_epsilon_minus_one_weight_columns": {
+          "absolute_complex": {
+            "at": 1,
+            "value": "4.65113039043025755323729205067491577949669599557390900477792207606316946454E-14"
+          },
+          "normalized_complex": {
+            "at": 4,
+            "value": "9.02486720023383596868909680158658089614705941184680756616517827702906277308E-15"
+          }
+        },
+        "outliers": []
+      }
+    },
+    "outlier": "absolute complex difference exceeds supplied ancillary absolute fit error",
+    "repository": "https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748/one_loop_amflow",
+    "source_sha256": {
+      "calc.wl": "707cee2bd37a045b1f4bf8166c17b8dabd094d094d6a1b1ff8f582eb75634e98",
+      "config": "a9d3d7f9a4f0fb16c3de3db853dbf9c797408d6c0229cc47fe102b55024f667c",
+      "results": "73c95118b0c3c38257227be57857bf76d55e948b3820b8b145c9c391b2b5aeef"
+    }
+  },
+  "collier_maximum_by_propagator_count": {
+    "1": {
+      "at": "archived/qqbar/0/raw_m2_re",
+      "value": "0E-36"
+    },
+    "2": {
+      "at": "archived/qqbar/10/raw_0_im",
+      "value": "6.59256131450521767254800000000000000000000000000000000000000E-16"
+    },
+    "3": {
+      "at": "archived/qqbar/12/raw_0_im",
+      "value": "5.714112406204882914146200000000000000000000000000000000000000E-15"
+    },
+    "4": {
+      "at": "sqrt490/gg/69/raw_0_im",
+      "value": "2.21828976698344877055394400000000000000000000000000000000000000E-14"
+    },
+    "5": {
+      "at": "archived/gg/80/raw_0_re",
+      "value": "5.93495573376721681179730316660733395068274757946968822179742121117259718975E-14"
+    }
+  },
+  "columns": {
+    "gg": 82,
+    "qqbar": 33
+  },
+  "complex_comparisons_per_method": 2070,
+  "maximum_scaled_component_difference": {
+    "collier_binary64": {
+      "at": "archived/gg/80/raw_0_re",
+      "value": "5.93495573376721681179730316660733395068274757946968822179742121117259718975E-14"
+    },
+    "oneloop_binary64": {
+      "at": "nearby2/gg/54/raw_0_re",
+      "value": "1.7334132801343715643583600000000000000000000000000000000000000E-14"
+    },
+    "oneloop_permuted_binary128": {
+      "at": "archived/gg/49/raw_0_re",
+      "value": "1.8440800000000000000000000000000000000000000E-32"
+    }
+  },
+  "one_loop_libraries": {
+    "COLLIER": "version 1.2.9",
+    "OneLOop": {
+      "source": "vendor/CutTools/src/avh/avh_olo.f90",
+      "source_sha256": "b0e21434eff597be04f055f3b2818ccdc70a974555ed8626b4290ffa8d7129a9",
+      "version": "3.6"
+    },
+    "calls": "OneLOop binary64 and binary128; COLLIER DD binary64, direct E_cll for pentagons"
+  },
+  "per_row_absolute_complex_errors": "max of three comparison distances and 1e-28*max(1,abs(z_OneLOop_quad)); empirical",
+  "points": [
+    "archived",
+    "nearby2",
+    "sqrt490",
+    "sqrt750",
+    "sqrt1200",
+    "authors"
+  ],
+  "positive_elementary": {
+    "absolute_error": "max(order-doubling absolute complex difference, 1e-43*max(1,abs(z))); empirical",
+    "physical_coefficient_epsilon_minus_one_columns": {
+      "gg": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12
+      ],
+      "qqbar": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ]
+    },
+    "powers": [
+      1,
+      2,
+      3
+    ],
+    "quadrature": "split at all real parameter roots, tanh-sinh, nested step-halving",
+    "rows": 144,
+    "working_decimal_digits": 75
+  },
+  "raw_measure": "d^D k/(i*pi^(D/2)); D=4-2*epsilon; unit mt=mu; Feynman +i0",
+  "relative_component_denominator": "abs(component_trial-component_OneLOop_quad) / max(1,abs(component_OneLOop_quad))",
+  "rows": 690,
+  "scope": "complete independent complex Laurent orders -2 through 0 at each point",
+  "transverse_gram_in_mt_units": {
+    "archived": "0.000772381770808513459795522007199787668970603625698329361061468225642304116910",
+    "authors": "0.00413682375531989110363345411068158291448245812244077116194080856866543793908",
+    "nearby2": "0.000770951746101027082734572792889520873134642957813805545540117897257369795891",
+    "sqrt1200": "2.44837255450396203591814353015028754197439175670715874095626543192400225861",
+    "sqrt490": "0.000661267274099660897882479320652956939121178471537888869178586777102826798202",
+    "sqrt750": "0.577131405330518356740864802310611355728360042888478227275238715425135139859"
+  }
+}

@@ -1,7 +1,10 @@
 //! Rational maps of multiscale IBP coefficients from prime-field numerical reductions.
 pub mod box_connection;
 mod curvature;
-pub use curvature::{check_connection_curvature, check_connection_curvature_modular};
+pub use curvature::{
+    check_connection_curvature, check_connection_curvature_exact,
+    check_connection_curvature_modular,
+};
 const VERIFICATION_SEED: u64 = 0x8dce2f00b473;
 mod fit;
 mod polynomial;

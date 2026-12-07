@@ -2,7 +2,7 @@
   "additional_guided_axis_discovery": {
     "bounds": null,
     "prime_runs": [],
-    "wall_seconds": 0.00001198
+    "wall_seconds": 5.3e-06
   },
   "attempted_oracle_calls": {
     "comparison_actual_including_repeated_training_inputs": 48,
@@ -10,6 +10,7 @@
     "standalone_guided": 36
   },
   "build_profile": "release",
+  "campaign_reconstruction_binary_sha256": "63af14b0e5628ca461c3c3bb182e094acfc5cbfd1ec02233d7288d0adc5925e9",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 2,
@@ -56,8 +57,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.00001222,
-        "matrix_seconds": 3.54e-6,
+        "lift_seconds": 1.299e-05,
+        "matrix_seconds": 3.6e-06,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -65,7 +66,7 @@
           "accepted": 4,
           "attempted": 4,
           "first_rejection": null,
-          "oracle_seconds": 0.00017893000000000002,
+          "oracle_seconds": 0.000176061,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -74,8 +75,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.00004064,
-        "matrix_seconds": 2.58e-6,
+        "lift_seconds": 4.173e-05,
+        "matrix_seconds": 2.42e-06,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -83,7 +84,7 @@
           "accepted": 4,
           "attempted": 4,
           "first_rejection": null,
-          "oracle_seconds": 0.00017013,
+          "oracle_seconds": 0.00016660200000000002,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -92,7 +93,7 @@
       }
     ],
     "samples_per_fit_prime_target": 4,
-    "training_wall_seconds": 0.000465762
+    "training_wall_seconds": 0.000452462
   },
   "denominator_hypotheses": [
     "s",
@@ -147,8 +148,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000120661,
-        "matrix_seconds": 0.00002211,
+        "lift_seconds": 0.000112631,
+        "matrix_seconds": 3.755e-05,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -156,7 +157,7 @@
           "accepted": 6,
           "attempted": 6,
           "first_rejection": null,
-          "oracle_seconds": 0.00027777000000000005,
+          "oracle_seconds": 0.00025382100000000005,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -165,8 +166,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000729213,
-        "matrix_seconds": 0.00001189,
+        "lift_seconds": 0.000307751,
+        "matrix_seconds": 1.081e-05,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -174,7 +175,7 @@
           "accepted": 6,
           "attempted": 6,
           "first_rejection": null,
-          "oracle_seconds": 0.000263551,
+          "oracle_seconds": 0.000251562,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -183,7 +184,7 @@
       }
     ],
     "samples_per_fit_prime_target": 6,
-    "training_wall_seconds": 0.001674348
+    "training_wall_seconds": 0.001231005
   },
   "exact_dense_guided_agreement": true,
   "family": "bubble",
@@ -195,6 +196,7 @@
   "limits": {
     "dense_independent_unknowns": 1300,
     "sparse_candidate_monomials_per_output": 100000,
+    "sparse_sequence_budget_per_prime": 8192,
     "training_prime_budget": 32
   },
   "schema": "pp-tth-reconstruction-benchmark-v1",
@@ -207,10 +209,10 @@
     "rank": 5,
     "seeds": 3,
     "selected_rows": 2,
-    "selection_wall_seconds": 0.004618529,
+    "selection_wall_seconds": 0.003038493,
     "zero_targets": 6
   },
-  "selection_and_reconstruction_wall_seconds": 0.016984454,
+  "selection_and_reconstruction_wall_seconds": 0.013153015,
   "shapes": [
     {
       "label": "raised_first",
@@ -283,7 +285,7 @@
         "accepted": 6,
         "attempted": 6,
         "first_rejection": null,
-        "oracle_seconds": 0.0007234229999999998,
+        "oracle_seconds": 0.000671554,
         "prime": 4611686018427387847,
         "rejected": 0,
         "seed": 67807022317036,
@@ -293,14 +295,14 @@
         "accepted": 6,
         "attempted": 6,
         "first_rejection": null,
-        "oracle_seconds": 0.000272162,
+        "oracle_seconds": 0.000245881,
         "prime": 4611686018427387817,
         "rejected": 0,
         "seed": 67807022317037,
         "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.001209695
+    "wall_seconds": 0.001132354
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -310,7 +312,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.00014696100000000003,
+          "oracle_seconds": 0.000137571,
           "prime": 4611686018427387461,
           "rejected": 0,
           "seed": 155916691354739,
@@ -324,7 +326,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.000063969,
+          "oracle_seconds": 6.355e-05,
           "prime": 4611686018427387421,
           "rejected": 0,
           "seed": 155916691354740,
@@ -334,7 +336,7 @@
       }
     ],
     "verifier": "independent RustRed parametric index-shift IBP recursion",
-    "wall_seconds": 0.000254961
+    "wall_seconds": 0.000244011
   },
   "variables": [
     "d",

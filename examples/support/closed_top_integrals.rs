@@ -33,7 +33,7 @@ const ZETA3: f64 = 1.202_056_903_159_594_2;
 
 // F=1+linear*x+quad*x². The deformation x=t−iκ t(1−t) F'(t)/scale
 // gives Im F=−κ t(1−t) F'(t)^2/scale exactly for a quadratic F.
-fn deform(t: f64, linear: f64, quad: f64, scale: f64) -> (C, C, C, C) {
+pub(super) fn deform(t: f64, linear: f64, quad: f64, scale: f64) -> (C, C, C, C) {
     let k = 1.7 / scale;
     let slope = linear + 2. * quad * t;
     let im = -k * t * (1. - t) * slope;

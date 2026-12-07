@@ -2,7 +2,7 @@
   "additional_guided_axis_discovery": {
     "bounds": null,
     "prime_runs": [],
-    "wall_seconds": 8.06e-6
+    "wall_seconds": 4.532e-05
   },
   "attempted_oracle_calls": {
     "comparison_actual_including_repeated_training_inputs": 124,
@@ -10,6 +10,7 @@
     "standalone_guided": 64
   },
   "build_profile": "release",
+  "campaign_reconstruction_binary_sha256": "63af14b0e5628ca461c3c3bb182e094acfc5cbfd1ec02233d7288d0adc5925e9",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 2,
@@ -56,8 +57,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.00003714,
-        "matrix_seconds": 0.00003386,
+        "lift_seconds": 3.836e-05,
+        "matrix_seconds": 3.3651e-05,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -65,7 +66,7 @@
           "accepted": 16,
           "attempted": 16,
           "first_rejection": null,
-          "oracle_seconds": 0.0026398030000000005,
+          "oracle_seconds": 0.002639481,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -74,8 +75,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000133611,
-        "matrix_seconds": 0.00003106,
+        "lift_seconds": 0.000172031,
+        "matrix_seconds": 3.566e-05,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -83,7 +84,7 @@
           "accepted": 16,
           "attempted": 16,
           "first_rejection": null,
-          "oracle_seconds": 0.002618702,
+          "oracle_seconds": 0.002718862,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -92,7 +93,7 @@
       }
     ],
     "samples_per_fit_prime_target": 16,
-    "training_wall_seconds": 0.005596104
+    "training_wall_seconds": 0.005759154
   },
   "denominator_hypotheses": [
     "s",
@@ -152,8 +153,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.00008493,
-        "matrix_seconds": 0.000547443,
+        "lift_seconds": 0.000119971,
+        "matrix_seconds": 0.000504112,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -161,7 +162,7 @@
           "accepted": 30,
           "attempted": 30,
           "first_rejection": null,
-          "oracle_seconds": 0.0049448819999999985,
+          "oracle_seconds": 0.005035649999999999,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -170,8 +171,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000276541,
-        "matrix_seconds": 0.000528622,
+        "lift_seconds": 0.000276721,
+        "matrix_seconds": 0.000519672,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -179,7 +180,7 @@
           "accepted": 30,
           "attempted": 30,
           "first_rejection": null,
-          "oracle_seconds": 0.006554258000000001,
+          "oracle_seconds": 0.005349900999999999,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -188,7 +189,7 @@
       }
     ],
     "samples_per_fit_prime_target": 30,
-    "training_wall_seconds": 0.013141437
+    "training_wall_seconds": 0.01202475
   },
   "exact_dense_guided_agreement": true,
   "family": "box",
@@ -200,6 +201,7 @@
   "limits": {
     "dense_independent_unknowns": 1300,
     "sparse_candidate_monomials_per_output": 100000,
+    "sparse_sequence_budget_per_prime": 8192,
     "training_prime_budget": 32
   },
   "mH2_over_mt2": "12/23",
@@ -221,10 +223,10 @@
     "rank": 354,
     "seeds": 123,
     "selected_rows": 57,
-    "selection_wall_seconds": 0.009591202,
+    "selection_wall_seconds": 0.008864527,
     "zero_targets": 0
   },
-  "selection_and_reconstruction_wall_seconds": 0.035746445,
+  "selection_and_reconstruction_wall_seconds": 0.034094672,
   "shapes": [
     {
       "label": "raised_0_top",
@@ -317,7 +319,7 @@
         "accepted": 8,
         "attempted": 8,
         "first_rejection": null,
-        "oracle_seconds": 0.001643887,
+        "oracle_seconds": 0.001731596,
         "prime": 4611686018427387847,
         "rejected": 0,
         "seed": 67807022317036,
@@ -327,14 +329,14 @@
         "accepted": 8,
         "attempted": 8,
         "first_rejection": null,
-        "oracle_seconds": 0.0013585049999999999,
+        "oracle_seconds": 0.001383395,
         "prime": 4611686018427387817,
         "rejected": 0,
         "seed": 67807022317037,
         "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.003229774
+    "wall_seconds": 0.003353154
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -344,7 +346,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.000166762,
+          "oracle_seconds": 0.000205962,
           "prime": 4611686018427387461,
           "rejected": 0,
           "seed": 155916691354739,
@@ -358,7 +360,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.00010388000000000002,
+          "oracle_seconds": 0.000105129,
           "prime": 4611686018427387421,
           "rejected": 0,
           "seed": 155916691354740,
@@ -368,7 +370,7 @@
       }
     ],
     "verifier": "independent RustRed parametric index-shift IBP recursion, with a fresh finite-field solve at each coordinate tuple",
-    "wall_seconds": 0.000317581
+    "wall_seconds": 0.000360871
   },
   "target_order": [
     [

@@ -155,7 +155,28 @@ pub fn madloop_to_msbar(mut mg: [C64; 3]) -> [C64; 3] {
 /// Couplings and incoming-state averages remain the caller's responsibility.
 /// Besides the bare measure, Eq. (4.2) defines αs using Cε; the difference
 /// in its pure-pole counterterm first contributes at ε¹.
-pub fn gluon_publication(native: [C64; 5], born: f64, n_light: u32) -> [C64; 5] {
+/// The scale check admits only binary64 roundoff in the published parameters
+/// (16 machine epsilons relative in μ²), including their ancillary mass input.
+pub fn gluon_publication(
+    native: [C64; 5],
+    born: f64,
+    n_light: u32,
+    mu_squared: f64,
+    top_mass: f64,
+) -> Result<[C64; 5], String> {
+    let mt_squared = top_mass * top_mass;
+    if !mu_squared.is_finite()
+        || mu_squared <= 0.0
+        || !mt_squared.is_finite()
+        || mt_squared <= 0.0
+        || top_mass <= 0.0
+        || (mu_squared - mt_squared).abs() > 16.0 * f64::EPSILON * mt_squared.max(mu_squared)
+    {
+        return Err(
+            "the Buccioni publication conversion requires μ = mt (positive finite μ² and mt)"
+                .into(),
+        );
+    }
     let zeta2 = PI * PI / 6.;
     let zeta4 = PI.powi(4) / 90.;
     // R = exp(−γ_E ε)/Γ(1+ε).
@@ -173,5 +194,5 @@ pub fn gluon_publication(native: [C64; 5], born: f64, n_light: u32) -> [C64; 5] 
     let shift = 2. * LOOP_FACTOR * born * beta_0(n_light);
     paper[3].re += shift * r[2];
     paper[4].re += shift * r[3];
-    paper
+    Ok(paper)
 }

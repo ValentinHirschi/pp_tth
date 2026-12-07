@@ -22,6 +22,7 @@ struct Axis {
     leg: Option<usize>,
 }
 
+#[derive(Clone, Copy)]
 pub(super) struct Inputs<'a> {
     pub momenta: &'a [[f64; 4]; 5],
     pub edges: &'a [Vec<f64>],
@@ -74,6 +75,20 @@ type Values = Arc<[C64]>;
 
 pub(super) struct StaticCache {
     cells: Vec<Values>,
+}
+
+struct Step {
+    node: NodeId,
+    release: Vec<NodeId>,
+}
+
+/// Topological contractions shared by all colour pivots, followed by the
+/// operations whose inputs actually depend on an external SU(3) index.
+pub(super) struct SamplingPlan {
+    shared: Vec<Step>,
+    per_colour: Vec<Step>,
+    shared_inputs: Vec<NodeId>,
+    root: NodeId,
 }
 
 /// Offsets for free-index coordinates and for summed coordinates. Each
@@ -490,6 +505,132 @@ impl Network {
             degrees.push(degree);
         }
         Ok(degrees)
+    }
+
+    pub fn sampling_plan(&self, root: NodeId, degrees: &[u8]) -> SamplingPlan {
+        let mut live = vec![false; self.nodes.len()];
+        live[root] = true;
+        for (i, n) in self.nodes.iter().enumerate().rev() {
+            if live[i] {
+                n.op.sources(|j| live[j] = true);
+            }
+        }
+        let mut coloured = vec![false; self.nodes.len()];
+        let mut shared_nodes = Vec::new();
+        let mut colour_nodes = Vec::new();
+        let mut shared_inputs = BTreeSet::new();
+        for (i, n) in self.nodes.iter().enumerate() {
+            if !live[i] {
+                continue;
+            }
+            let mut depends = matches!(&n.op,Op::Leaf(_,slots) if slots.iter().any(|&j|{
+                let axis=self.axes[j];axis.leg.is_some() && matches!(axis.space,Space::Fund|Space::Adj)
+            }));
+            n.op.sources(|j| depends |= coloured[j]);
+            coloured[i] = depends;
+            if degrees[i] == 0 {
+                continue;
+            }
+            if depends {
+                colour_nodes.push(i);
+                n.op.sources(|j| {
+                    if degrees[j] > 0 && !coloured[j] {
+                        shared_inputs.insert(j);
+                    }
+                });
+            } else {
+                shared_nodes.push(i);
+            }
+        }
+        if degrees[root] > 0 && !coloured[root] {
+            shared_inputs.insert(root);
+        }
+        let schedule = |nodes: Vec<NodeId>, keep: &BTreeSet<NodeId>| {
+            let mut uses = vec![0_usize; self.nodes.len()];
+            for &i in &nodes {
+                self.nodes[i].op.sources(|j| uses[j] += 1);
+            }
+            nodes
+                .into_iter()
+                .map(|i| {
+                    let mut release = Vec::new();
+                    self.nodes[i].op.sources(|j| {
+                        uses[j] -= 1;
+                        if uses[j] == 0 && degrees[j] > 0 && !keep.contains(&j) {
+                            release.push(j);
+                        }
+                    });
+                    Step { node: i, release }
+                })
+                .collect()
+        };
+        SamplingPlan {
+            shared: schedule(shared_nodes, &shared_inputs),
+            per_colour: schedule(colour_nodes, &BTreeSet::from([root])),
+            shared_inputs: shared_inputs.into_iter().collect(),
+            root,
+        }
+    }
+
+    fn run_stage(
+        &self,
+        steps: &[Step],
+        input: &Inputs<'_>,
+        data: &mut [Values],
+    ) -> Result<(), String> {
+        for step in steps {
+            data[step.node] = self.cell(&self.nodes[step.node], input, data)?;
+            for &j in &step.release {
+                data[j] = Arc::from([]);
+            }
+        }
+        Ok(())
+    }
+
+    pub fn sample(
+        &self,
+        plan: &SamplingPlan,
+        input: &Inputs<'_>,
+        pivots: &[([usize; 4], StaticCache)],
+    ) -> Result<Vec<[C64; 16]>, String> {
+        if self.nodes[plan.root].axes != self.helicity_axes {
+            return Err(format!(
+                "uncontracted tensor ports {:?}",
+                self.nodes[plan.root].axes
+            ));
+        }
+        let (first, cache) = pivots.first().ok_or("missing sampled external colours")?;
+        let mut shared = cache.cells.clone();
+        self.run_stage(
+            &plan.shared,
+            &Inputs {
+                colours: *first,
+                ..*input
+            },
+            &mut shared,
+        )?;
+        let mut out = Vec::with_capacity(pivots.len());
+        for (colours, cache) in pivots {
+            let mut data = cache.cells.clone();
+            for &j in &plan.shared_inputs {
+                data[j] = shared[j].clone();
+            }
+            self.run_stage(
+                &plan.per_colour,
+                &Inputs {
+                    colours: *colours,
+                    ..*input
+                },
+                &mut data,
+            )?;
+            out.push(
+                data[plan.root]
+                    .as_ref()
+                    .try_into()
+                    .map_err(|_| "invalid sampled helicity tensor shape")?,
+            );
+        }
+        Ok(out)
     }
 
     /// Keep loop-independent tensors only where they enter a loop-dependent operation.

@@ -5,25 +5,31 @@
 //! the MS-bar normalization belong to the amplitude projection.
 
 mod boundary;
+mod physical_route;
+pub use physical_route::{CausalDomain, CertifiedCausalRoute};
 mod closed_top;
 pub use closed_top::{
     ClosedTopFlow, ClosedTopMaster, ClosedTopMasters, ClosedTopPoint, ClosedTopTransport,
 };
 mod triangle;
 pub use triangle::{GluonTriangle, TrianglePoint};
+#[cfg(test)]
+mod tests;
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
 use serde::Deserialize;
-use symbolica::domains::float::Complex;
+use symbolica::domains::float::{Complex, RoundingDirection};
 use symbolica::prelude::*;
 use symbolica_amflow::algebraic::{
-    AlgebraicKernel, AlgebraicKinematicSystem, KernelRequest, KernelSolution,
+    AlgebraicKernel, AlgebraicKinematicSystem, KernelDiagnostics, KernelRequest, KernelSolution,
 };
+use symbolica_amflow::transport_cache::RootGerm;
 use symbolica_amflow::{
     ComplexFloat, Error, FlowOptions, Integral, IntegralFamily, KinematicPoint, LaurentExpansion,
-    Prescription, Propagator, RecursionMode, Result, RunContext, RustRedBackend, solve_integrals,
+    Precision, Prescription, Propagator, RecursionMode, Result, RunContext, RustRedBackend,
+    solve_integrals,
 };
 
 const FIRST: i32 = -2;
@@ -141,6 +147,33 @@ pub struct Preparation {
     pub fit_samples: usize,
     pub validation_samples: usize,
     pub refinements: usize,
+}
+
+/// A physical master vector at the requested endpoint, indexed by Laurent power and master.
+/// For an exact source lookup the uncertainties and values are those supplied at the boundary.
+#[derive(Clone, Debug)]
+pub struct MasterSolution {
+    pub coefficients: Vec<Vec<ComplexFloat>>,
+    pub errors: Vec<Vec<Float>>,
+    pub transport_errors: Vec<Vec<Float>>,
+    pub germ: Option<RootGerm>,
+    pub verified_digits: u32,
+    pub working_bits: u32,
+    pub diagnostics: KernelDiagnostics,
+}
+
+impl From<KernelSolution> for MasterSolution {
+    fn from(solution: KernelSolution) -> Self {
+        Self {
+            coefficients: solution.coefficients,
+            errors: solution.errors,
+            transport_errors: solution.transport_errors,
+            germ: solution.germ,
+            verified_digits: solution.verified_digits,
+            working_bits: solution.working_bits,
+            diagnostics: solution.diagnostics,
+        }
+    }
 }
 
 /// An ordered set of masters, solved together at one point. Each coefficient
@@ -319,11 +352,16 @@ impl SharedMasters {
         waypoints: &[Coordinates],
         options: &FlowOptions,
         context: &RunContext,
-    ) -> Result<KernelSolution> {
+    ) -> Result<MasterSolution> {
         if options.prescription != Prescription::PlusI0 || options.dimension != 4 {
             return Err(Error::InvalidInput(
                 "physical transport requires D=4−2 epsilon and Feynman +i0".into(),
             ));
+        }
+        if end == &self.source && waypoints.iter().all(|point| point == end) {
+            options.validate()?;
+            context.cancellation.check()?;
+            return self.at_source(options.digits);
         }
         let request = KernelRequest::new(
             &self.source,
@@ -335,6 +373,71 @@ impl SharedMasters {
         );
         self.kernel
             .transport_path(&request, waypoints, options, context)
+            .map(MasterSolution::from)
+    }
+
+    fn at_source(&self, requested_digits: u32) -> Result<MasterSolution> {
+        let precision = Precision {
+            bits: self.prep.source_bits,
+        };
+        let unit = precision.real(1);
+        let zero = precision.real(0);
+        let mut relative_error = zero.clone();
+        for (value, error) in self
+            .values
+            .iter()
+            .flatten()
+            .zip(self.errors.iter().flatten())
+        {
+            if !precision.finite(value) || !error.is_finite() || error < &zero {
+                return Err(Error::Accuracy(
+                    "invalid scalar boundary value or uncertainty".into(),
+                ));
+            }
+            let norm = precision.norm(value);
+            let weight = if norm > unit { &norm } else { &unit };
+            let ratio = error.div_round(weight, precision.bits, RoundingDirection::Up);
+            if ratio > relative_error {
+                relative_error = ratio;
+            }
+        }
+        // floor(bits * log10(2)), with a conservative integer approximation.
+        let precision_digits = (u64::from(precision.bits) * 30_102 / 100_000) as u32;
+        let mut digits = self.prep.source_verified_digits.min(precision_digits);
+        if relative_error > precision.tolerance(digits) {
+            let mut upper = digits;
+            digits = 0;
+            while upper - digits > 1 {
+                let middle = digits + (upper - digits) / 2;
+                if relative_error <= precision.tolerance(middle) {
+                    digits = middle;
+                } else {
+                    upper = middle;
+                }
+            }
+        }
+        if digits < requested_digits {
+            return Err(Error::Accuracy(format!(
+                "scalar boundary supports {digits} digits, {requested_digits} requested"
+            )));
+        }
+        let mut diagnostics = KernelDiagnostics::default();
+        diagnostics.working_bits = precision.bits;
+        diagnostics.amplification = 1.;
+        diagnostics.inherited_error = relative_error.to_f64();
+        Ok(MasterSolution {
+            coefficients: self.values.clone(),
+            errors: self.errors.clone(),
+            transport_errors: self
+                .errors
+                .iter()
+                .map(|row| vec![zero.clone(); row.len()])
+                .collect(),
+            germ: None,
+            verified_digits: digits,
+            working_bits: precision.bits,
+            diagnostics,
+        })
     }
 }
 
@@ -450,7 +553,7 @@ impl MasslessBubble {
 /// Numerical Laurent coefficients including the uncertainties of the AMF source.
 pub struct BubbleValues {
     pub x: Rational,
-    pub solution: KernelSolution,
+    pub solution: MasterSolution,
     pub path_setup: Duration,
     pub integration: Duration,
 }

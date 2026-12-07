@@ -1,13 +1,15 @@
 //! The [0,2,3] pinch of the gluon-channel pentagon. The parent chords are
 //! (0,pt,pt−p1,p2−ptbar,−ptbar); the first line is massless and the others
 //! have the top mass. Both independent virtualities vary at fixed mH/mt.
-use super::{Coordinates, Preparation, ReconstructedMap, SharedMasters, TransportRoute};
+use super::{
+    Coordinates, MasterSolution, Preparation, ReconstructedMap, SharedMasters, TransportRoute,
+};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::time::{Duration, Instant};
 use symbolica::domains::float::Complex;
 use symbolica::prelude::*;
-use symbolica_amflow::algebraic::{AlgebraicKinematicSystem, KernelSolution};
+use symbolica_amflow::algebraic::AlgebraicKinematicSystem;
 use symbolica_amflow::transport_cache::BoundaryIdentity;
 use symbolica_amflow::{
     Error, FlowOptions, Integral, IntegralFamily, KinematicPoint, LaurentExpansion, Propagator,
@@ -220,7 +222,7 @@ impl GluonTriangle {
         route: &TransportRoute,
         options: &FlowOptions,
         context: &RunContext,
-    ) -> Result<KernelSolution> {
+    ) -> Result<MasterSolution> {
         target.check()?;
         let waypoints = match route {
             TransportRoute::Real => Vec::new(),

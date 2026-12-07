@@ -2,7 +2,11 @@
 //! layout are checked before using a row in the physical master projection.
 
 use super::assembly::{Field, Function, TargetKey};
-use crate::{families::Family, master_bank::BankPoint, numerator::Coordinate};
+use crate::{
+    families::{Channel, Family},
+    master_bank::BankPoint,
+    numerator::Coordinate,
+};
 use serde::Deserialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -25,20 +29,29 @@ pub enum MissingTableRows {
 
 #[derive(Clone)]
 pub struct PointReductionTable {
+    channel: Channel,
     pub(super) point: BankPoint,
     pub(super) rows: Arc<BTreeMap<TargetKey, Vec<(Vec<i16>, Function)>>>,
 }
 
 #[derive(Deserialize)]
 struct Wire {
-    schema: String,
-    variable: String,
-    point: Point,
+    #[serde(flatten)]
+    header: Header,
     families: Vec<Block>,
 }
 
 #[derive(Deserialize)]
+struct Header {
+    channel: Channel,
+    schema: String,
+    variable: String,
+    point: Point,
+}
+
+#[derive(Deserialize)]
 struct Point {
+    hash: String,
     chart: [String; 6],
     coordinates: [String; 6],
 }
@@ -93,29 +106,54 @@ pub(super) fn coordinate_key(c: &[Coordinate; 5]) -> [isize; 5] {
     })
 }
 
-impl PointReductionTable {
-    /// Read the versioned RustRed export. Coefficient polynomials are ordered
-    /// by ascending powers of ε with d=4−2ε; chart entries are exact rationals.
-    pub fn read(input: impl Read) -> Result<Self, String> {
-        let wire: Wire = serde_json::from_reader(input).map_err(|e| e.to_string())?;
-        if wire.schema != "pp-tth-point-reduction-v1"
-            || wire.variable != "epsilon"
-            || wire.point.chart != CHART
+impl Header {
+    fn validate(&self) -> Result<BankPoint, String> {
+        if self.schema != "pp-tth-point-reduction-v1"
+            || self.variable != "epsilon"
+            || self.point.chart != CHART
         {
             return Err(
                 "reduction table schema, dimension variable, or chart is incompatible".into(),
             );
         }
-        let x: Vec<_> = wire
+        let x: Vec<_> = self
             .point
             .coordinates
             .iter()
             .map(|v| rational(v))
             .collect::<Result<_, _>>()?;
-        let point = BankPoint {
+        let mut hasher = blake3::Hasher::new();
+        hasher.update(b"pp-tth-point-v1\n");
+        for value in &x {
+            hasher.update(value.to_string().as_bytes());
+            hasher.update(b"\n");
+        }
+        if self.point.hash != hasher.finalize().to_hex().as_str() {
+            return Err("reduction table point hash does not match its exact coordinates".into());
+        }
+        Ok(BankPoint {
             higgs_mass_squared: x[0].clone(),
             coordinates: std::array::from_fn(|i| x[i + 1].clone()),
-        };
+        })
+    }
+}
+
+fn check_channel(received: Channel, expected: Channel) -> Result<(), String> {
+    if received == expected {
+        Ok(())
+    } else {
+        Err(format!(
+            "expected a {expected:?} point reduction table; received {received:?}"
+        ))
+    }
+}
+
+impl PointReductionTable {
+    /// Read the versioned RustRed export. Coefficient polynomials are ordered
+    /// by ascending powers of ε with d=4−2ε; chart entries are exact rationals.
+    pub fn read(input: impl Read) -> Result<Self, String> {
+        let wire: Wire = serde_json::from_reader(input).map_err(|e| e.to_string())?;
+        let point = wire.header.validate()?;
         let epsilon = Atom::var(crate::master_bank::DimensionalBank::epsilon());
         let field = Field::new(Z);
         let mut rows = BTreeMap::new();
@@ -191,6 +229,7 @@ impl PointReductionTable {
             }
         }
         Ok(Self {
+            channel: wire.header.channel,
             point,
             rows: Arc::new(rows),
         })
@@ -200,6 +239,33 @@ impl PointReductionTable {
         Self::read(std::io::BufReader::new(
             std::fs::File::open(path).map_err(|e| e.to_string())?,
         ))
+    }
+
+    /// Check that a complete export was generated for the requested channel.
+    pub fn check_channel(&self, expected: Channel) -> Result<(), String> {
+        check_channel(self.channel, expected)
+    }
+
+    /// Validate a strict table's event and channel while streaming past the
+    /// reductions. This checks the identity without constructing symbolic
+    /// coefficients for an entire batch before scalar transport.
+    pub fn check_file(
+        path: impl AsRef<Path>,
+        at: &BankPoint,
+        expected: Channel,
+    ) -> Result<(), String> {
+        let input = std::io::BufReader::new(std::fs::File::open(path).map_err(|e| e.to_string())?);
+        let header: Header = serde_json::from_reader(input).map_err(|e| e.to_string())?;
+        if header.validate()? != *at {
+            return Err(
+                "point reduction table belongs to different exact event coordinates".into(),
+            );
+        }
+        check_channel(header.channel, expected)
+    }
+
+    pub fn point(&self) -> &BankPoint {
+        &self.point
     }
 
     pub fn target_count(&self) -> usize {
@@ -222,8 +288,8 @@ mod tests {
             }],
         };
         let mut wire = json!({
-            "schema":"pp-tth-point-reduction-v1", "variable":"epsilon",
-            "point":{"chart":CHART,"coordinates":["1/2","9","-1","-2","-3","-4"]},
+            "schema":"pp-tth-point-reduction-v1", "channel":"qqbar", "variable":"epsilon",
+            "point":{"hash":blake3::hash(b"pp-tth-point-v1\n1/2\n9\n-1\n-2\n-3\n-4\n").to_hex().to_string(),"chart":CHART,"coordinates":["1/2","9","-1","-2","-3","-4"]},
             "families":[{"family":family, "coordinates":[{"propagator":0},{"isp":1},{"isp":2},{"isp":3},{"isp":4}],
                 "masters":[[1,0,0,0,0]], "rows":[{"powers":[2,0,0,0,0],"terms":[{"master":0,"numerator":["3/2","-4"],"denominator":["0","1/3"]}]}]}]
         });
@@ -233,6 +299,10 @@ mod tests {
         let e = Atom::var(crate::master_bank::DimensionalBank::epsilon());
         let expected = ((Atom::num((3, 2)) - &e * 4) * 3 / &e).to_rational_polynomial(&Q, &Z, None);
         assert!(Field::new(Z).is_zero(&Field::new(Z).sub(&terms[0].1, &expected)));
+        assert!(table.check_channel(Channel::Gg).is_err());
+        let mut stale = wire.clone();
+        stale["point"]["coordinates"][2] = json!("-5");
+        assert!(PointReductionTable::read(serde_json::to_vec(&stale).unwrap().as_slice()).is_err());
         let mut other = wire.clone();
         other["variable"] = json!("d");
         assert!(PointReductionTable::read(serde_json::to_vec(&other).unwrap().as_slice()).is_err());

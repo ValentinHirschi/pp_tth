@@ -6,6 +6,8 @@ mod parameter_integrals;
 use parameter_integrals::gauss_rule;
 #[path = "transport_probe/closed_top.rs"]
 mod closed_top;
+#[path = "transport_probe/pentagon.rs"]
+mod pentagon;
 
 use pp_tth::transport::{BubbleRoute, GluonTriangle, MasslessBubble, TrianglePoint};
 use serde_json::{Value, json};
@@ -54,9 +56,11 @@ fn main() -> Result<()> {
     match std::env::args().nth(1).as_deref() {
         Some("triangle") => triangle_benchmark(),
         Some("closed-top") => closed_top::benchmark(),
+        Some("pentagon") => pentagon::benchmark(false),
+        Some("pentagon5d") => pentagon::benchmark(true),
         None | Some("bubble") => bubble_benchmark(),
         _ => Err(Error::InvalidInput(
-            "expected bubble, triangle or closed-top".into(),
+            "expected bubble, triangle, closed-top or pentagon".into(),
         )),
     }
 }

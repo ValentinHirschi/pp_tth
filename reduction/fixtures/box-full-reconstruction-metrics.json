@@ -2,7 +2,7 @@
   "additional_guided_axis_discovery": {
     "bounds": null,
     "prime_runs": [],
-    "wall_seconds": 0.000135841
+    "wall_seconds": 0.000140981
   },
   "attempted_oracle_calls": {
     "comparison_actual_including_repeated_training_inputs": 462,
@@ -10,6 +10,7 @@
     "standalone_guided": 182
   },
   "build_profile": "release",
+  "campaign_reconstruction_binary_sha256": "63af14b0e5628ca461c3c3bb182e094acfc5cbfd1ec02233d7288d0adc5925e9",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 2,
@@ -416,8 +417,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000849474,
-        "matrix_seconds": 0.003251814,
+        "lift_seconds": 0.000633963,
+        "matrix_seconds": 0.002818332,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -425,7 +426,7 @@
           "accepted": 71,
           "attempted": 71,
           "first_rejection": null,
-          "oracle_seconds": 0.012873026000000001,
+          "oracle_seconds": 0.012579312000000002,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -434,8 +435,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.003627266,
-        "matrix_seconds": 0.003258564,
+        "lift_seconds": 0.002604041,
+        "matrix_seconds": 0.002803952,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -443,7 +444,7 @@
           "accepted": 71,
           "attempted": 71,
           "first_rejection": null,
-          "oracle_seconds": 0.012985275,
+          "oracle_seconds": 0.012005698999999998,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -452,7 +453,7 @@
       }
     ],
     "samples_per_fit_prime_target": 71,
-    "training_wall_seconds": 0.038226935
+    "training_wall_seconds": 0.034508104
   },
   "denominator_hypotheses": [
     "s",
@@ -880,8 +881,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.002939023,
-        "matrix_seconds": 0.225768687,
+        "lift_seconds": 0.003061903,
+        "matrix_seconds": 0.221945654,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -889,7 +890,7 @@
           "accepted": 140,
           "attempted": 140,
           "first_rejection": null,
-          "oracle_seconds": 0.02464227499999999,
+          "oracle_seconds": 0.023103563,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -898,8 +899,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.007496163,
-        "matrix_seconds": 0.225148574,
+        "lift_seconds": 0.007416581,
+        "matrix_seconds": 0.223800161,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -907,7 +908,7 @@
           "accepted": 140,
           "attempted": 140,
           "first_rejection": null,
-          "oracle_seconds": 0.02304028,
+          "oracle_seconds": 0.023147976000000008,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -916,7 +917,7 @@
       }
     ],
     "samples_per_fit_prime_target": 140,
-    "training_wall_seconds": 0.511582713
+    "training_wall_seconds": 0.505110292
   },
   "exact_dense_guided_agreement": true,
   "family": "box-full",
@@ -928,6 +929,7 @@
   "limits": {
     "dense_independent_unknowns": 1300,
     "sparse_candidate_monomials_per_output": 100000,
+    "sparse_sequence_budget_per_prime": 8192,
     "training_prime_budget": 32
   },
   "mH2_over_mt2": "12/23",
@@ -1009,10 +1011,10 @@
     "rank": 354,
     "seeds": 123,
     "selected_rows": 57,
-    "selection_wall_seconds": 0.008171265,
+    "selection_wall_seconds": 0.008326375,
     "zero_targets": 0
   },
-  "selection_and_reconstruction_wall_seconds": 0.574863777,
+  "selection_and_reconstruction_wall_seconds": 0.565227782,
   "shapes": [
     {
       "label": "I2_1_1_1_from_I1_1_1_1",
@@ -2297,7 +2299,7 @@
         "accepted": 12,
         "attempted": 12,
         "first_rejection": null,
-        "oracle_seconds": 0.002246389,
+        "oracle_seconds": 0.0022148420000000003,
         "prime": 4611686018427387847,
         "rejected": 0,
         "seed": 67807022317036,
@@ -2307,14 +2309,14 @@
         "accepted": 12,
         "attempted": 12,
         "first_rejection": null,
-        "oracle_seconds": 0.002125808,
+        "oracle_seconds": 0.00206346,
         "prime": 4611686018427387817,
         "rejected": 0,
         "seed": 67807022317037,
         "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.00700773
+    "wall_seconds": 0.006975318
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -2324,7 +2326,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.0009734429999999998,
+          "oracle_seconds": 0.000752163,
           "prime": 4611686018427387461,
           "rejected": 0,
           "seed": 155916691354739,
@@ -2338,7 +2340,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.0009348529999999999,
+          "oracle_seconds": 0.000659082,
           "prime": 4611686018427387421,
           "rejected": 0,
           "seed": 155916691354740,
@@ -2348,7 +2350,7 @@
       }
     ],
     "verifier": "independent RustRed parametric index-shift IBP recursion, with a fresh finite-field solve at each coordinate tuple",
-    "wall_seconds": 0.002689232
+    "wall_seconds": 0.002025029
   },
   "target_order": [
     [

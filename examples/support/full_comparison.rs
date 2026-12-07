@@ -10,6 +10,7 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     f64::consts::PI,
 };
+use symbolica::prelude::Rational;
 
 #[derive(Deserialize)]
 struct ProbeFile {
@@ -28,22 +29,53 @@ struct ReferencePoint {
 }
 
 pub fn physical_events() -> Result<Vec<(String, PhaseSpacePoint)>, String> {
+    Ok(physical_events_with_charts()?
+        .into_iter()
+        .map(|(n, p, _)| (n, p))
+        .collect())
+}
+
+/// The scalar oracle used the exact printed decimal momenta and mt=1733/10.
+/// The numerator uses the native binary64 phase space built from the same input.
+pub fn physical_events_with_charts() -> Result<Vec<(String, PhaseSpacePoint, BankPoint)>, String> {
     let file: ProbeFile =
         serde_json::from_str(include_str!("../../benchmarks/one-loop-probes.json"))
             .map_err(|e| e.to_string())?;
+    let mt = Rational::from((1733, 10));
+    let h = Rational::from(125) / &mt;
+    let exact = |s: &str| -> Result<Rational, String> {
+        let (whole, decimal) = s.split_once('.').unwrap_or((s, ""));
+        let number = format!("{whole}{decimal}/1{}", "0".repeat(decimal.len()));
+        number
+            .parse::<rug::Rational>()
+            .map(Rational::from)
+            .map_err(|e| e.to_string())
+    };
     file.source
         .runs
         .into_iter()
         .map(|r| {
             let mut momenta = [[0.; 4]; 5];
-            for (p, row) in momenta.iter_mut().zip(r.momenta) {
-                for (x, s) in p.iter_mut().zip(row) {
-                    *x = s.parse::<f64>().map_err(|e| format!("{}: {e}", r.id))?;
+            let mut rational = std::array::from_fn::<_, 5, _>(|_| {
+                std::array::from_fn::<_, 4, _>(|_| Rational::from(0))
+            });
+            for (i, v) in r.momenta.iter().enumerate() {
+                for (j, s) in v.iter().enumerate() {
+                    momenta[i][j] = s.parse::<f64>().map_err(|e| format!("{}: {e}", r.id))?;
+                    rational[i][j] = exact(s)? / &mt;
                 }
             }
-            PhaseSpacePoint::new(momenta, 173.3, 125.)
-                .map(|p| (r.id, p))
-                .map_err(|e| e.to_string())
+            let two_dot = |i: usize, j: usize| {
+                let (a, b) = (&rational[i], &rational[j]);
+                (1..4).fold(&a[0] * &b[0], |x, k| x - &a[k] * &b[k]) * Rational::from(2)
+            };
+            let t = |i, j| Rational::from(1) - two_dot(i, j);
+            let at = BankPoint {
+                higgs_mass_squared: &h * &h,
+                coordinates: [two_dot(0, 1), t(0, 2), t(0, 3), t(1, 2), t(1, 3)],
+            };
+            let p = PhaseSpacePoint::new(momenta, 173.3, 125.).map_err(|e| e.to_string())?;
+            Ok((r.id, p, at))
         })
         .collect()
 }
@@ -107,6 +139,16 @@ pub fn compare_detail(
     name: &str,
     text: &str,
 ) -> Result<ComparisonDetail, String> {
+    compare_detail_at_scale(value, channel, name, text, None)
+}
+
+pub fn compare_detail_at_scale(
+    value: &FullVirtual,
+    channel: &str,
+    name: &str,
+    text: &str,
+    scale: Option<&str>,
+) -> Result<ComparisonDetail, String> {
     let mut lines = text.lines();
     let columns: BTreeMap<_, _> = lines
         .next()
@@ -128,6 +170,11 @@ pub fn compare_detail(
                 .ok_or_else(|| format!("missing reference field {key}"))
         };
         if read("channel")? != channel || read("point")? != name {
+            continue;
+        }
+        if let Some(scale) = scale
+            && read("scale")? != scale
+        {
             continue;
         }
         let h = read("helicity")?;
@@ -243,8 +290,14 @@ impl Publication {
         };
         let scale =
             (4. * PI * rational(&self.alpha_s)?).powi(3) * rational(&self.yt)?.powi(2) / 256.;
-        let paper = pp_tth::renormalization::gluon_publication(native, result.born, 5)
-            .map(|x| x.re * scale);
+        let paper = pp_tth::renormalization::gluon_publication(
+            native,
+            result.born,
+            5,
+            result.mu_squared,
+            PublishedBoundary::top_mass_squared().to_f64().sqrt(),
+        )?
+        .map(|x| x.re * scale);
         let residuals = paper[..n]
             .iter()
             .zip(&self.real)

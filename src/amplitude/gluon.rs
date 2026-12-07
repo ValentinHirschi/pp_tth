@@ -17,8 +17,10 @@ pub struct GgBornHelicity {
     /// m∂/∂m on internal top propagators at fixed external wavefunctions,
     /// momenta and Htt coupling, in the same ordered colour basis.
     pub internal_mass_insertion: [C64; 2],
-    /// Coefficient of [Tᵃ,Tᵇ] multiplying the closed massless-quark loop
-    /// scalar. Gauge invariant under either incoming gluon polarization shift.
+    /// Coefficient of [Tᵃ,Tᵇ] for the quark contribution to the gluon
+    /// self-energy and three-gluon vertex with H on the open top line.
+    /// It applies at any loop-quark mass and is invariant under either
+    /// incoming polarization's gauge shift.
     pub light_quark_current: C64,
     pub colour_sum: f64,
 }

@@ -9,12 +9,14 @@ mod algebra;
 mod boundary;
 pub use boundary::{BankBoundary, BoundaryFamily, BoundaryMeasurement, BoundaryPlan};
 mod connection;
+mod generic;
 mod moments;
 mod physical;
-pub use physical::{BankPoint, DimensionalBank, PhysicalConnection, PreparedBank};
+pub use physical::{BankPoint, BankSource, DimensionalBank, PhysicalConnection, PreparedBank};
 mod published;
-pub use published::PublishedBoundary;
+pub use published::{LowerControls, PublishedBoundary};
 mod reduction;
+mod source_cache;
 mod symmetries;
 #[cfg(test)]
 mod tests;
@@ -47,6 +49,8 @@ struct Sector {
 pub struct SectorCatalog {
     sectors: Vec<Sector>,
     index: BTreeMap<ScalarSector, usize>,
+    generic_masters: std::sync::OnceLock<Vec<usize>>,
+    relation_pivots: std::sync::OnceLock<Vec<usize>>,
 }
 
 impl SectorCatalog {
@@ -97,7 +101,12 @@ impl SectorCatalog {
                 }
             })
             .collect();
-        Self { sectors, index }
+        Self {
+            sectors,
+            index,
+            generic_masters: Default::default(),
+            relation_pivots: Default::default(),
+        }
     }
 
     pub fn len(&self) -> usize {
@@ -105,6 +114,11 @@ impl SectorCatalog {
     }
     pub fn is_empty(&self) -> bool {
         self.sectors.is_empty()
+    }
+
+    /// Every labelled scalar sector, including pinches removed from the independent basis.
+    pub fn sector_keys(&self) -> impl Iterator<Item = &ScalarSector> {
+        self.sectors.iter().map(|sector| &sector.key)
     }
 }
 

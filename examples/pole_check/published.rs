@@ -120,6 +120,8 @@ fn compare_ancillary(
     reference: &Ancillary,
     scale: f64,
     alpha_s: f64,
+    mu_squared: f64,
+    mt: f64,
 ) -> Result<Value, String> {
     let tree = p.born * scale / (4. * PI * alpha_s);
     // TTHAmplitudeTreeTree returns twice the physical colour- and spin-averaged Born.
@@ -130,7 +132,8 @@ fn compare_ancillary(
         3e-13 * reference.tree_reference,
     )?;
     // The public tutorial subtracts TTHUVCounter from the bare loop.
-    let counter = gluon_publication(p.uv_counterterm, p.born, 5).map(|v| -v.re * scale);
+    let counter =
+        gluon_publication(p.uv_counterterm, p.born, 5, mu_squared, mt)?.map(|v| -v.re * scale);
     for (a, b) in counter.iter().zip(reference.counter_reference) {
         check(
             "authors' TTHUVCounter through epsilon squared",
@@ -157,9 +160,22 @@ pub fn gluon() -> Result<Value, String> {
     let (_, mg) = measured(FULL_ORACLE, "gg", "buccioni", "full")?;
     let [d, s, f] = madloop_to_msbar(mg);
     // Only these first three coefficients are available from MadLoop.
-    let converted = gluon_publication([d, s, f, C64::default(), C64::default()], p.born, 5);
+    let converted = gluon_publication(
+        [d, s, f, C64::default(), C64::default()],
+        p.born,
+        5,
+        g.mu.powi(2),
+        point.top_mass(),
+    )?;
     let madloop: [f64; 3] = array::from_fn(|k| converted[k].re * scale);
-    let ancillary = compare_ancillary(&p, &g.ancillary, scale, number(&g.alpha_s))?;
+    let ancillary = compare_ancillary(
+        &p,
+        &g.ancillary,
+        scale,
+        number(&g.alpha_s),
+        g.mu.powi(2),
+        point.top_mass(),
+    )?;
     let alternate = quark_point(
         &rows(QUARK_POINTS)
             .find(|r| r["point"] == "paper1")
@@ -171,6 +187,8 @@ pub fn gluon() -> Result<Value, String> {
         &g.second_gluon_point,
         scale,
         number(&g.alpha_s),
+        1.,
+        alternate.top_mass(),
     )?;
     let tolerance = [5.01e-16, 5.01e-15, 5.01e-16];
     for k in 0..3 {

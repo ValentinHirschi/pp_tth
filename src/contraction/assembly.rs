@@ -1,5 +1,6 @@
 //! Exact univariate-in-ε scalar reductions and numerical helicity assembly.
 
+use super::wide::{Wide, WideComplex, WideRows, narrow, narrow_rows};
 use super::{
     ColourHelicities, HelicityTargets, MissingTableRows, PointReductionTable, table::coordinate_key,
 };
@@ -17,12 +18,12 @@ use symbolica_amflow::algebraic::KernelSolution;
 pub(super) type TargetKey = (Family, [isize; 5], Vec<i16>);
 pub(super) type Field = RationalPolynomialField<IntegerRing, u16>;
 pub(super) type Function = RationalPolynomial<IntegerRing, u16>;
-type Row = BTreeMap<usize, Vec<(i32, f64)>>;
+type Row = BTreeMap<usize, Vec<(i32, Wide)>>;
 const ZERO: ColourHelicities = [[C64 { re: 0., im: 0. }; 3]; 16];
 
 /// Convert a rational function over the single variable ε to a Laurent
 /// series. Keep the arithmetic exact until the final binary64 weights.
-fn laurent(f: &Function, last: i32) -> Result<Vec<(i32, f64)>, String> {
+fn laurent(f: &Function, last: i32) -> Result<Vec<(i32, Wide)>, String> {
     fn coefficient_map(
         p: &MultivariatePolynomial<IntegerRing, u16>,
     ) -> Result<BTreeMap<i32, Rational>, String> {
@@ -65,11 +66,11 @@ fn laurent(f: &Function, last: i32) -> Result<Vec<(i32, f64)>, String> {
             c -= v * &previous[(degree - exp + d0) as usize];
         }
         c /= leading;
-        let v = c.to_f64();
-        if !v.is_finite() {
+        let v = Wide::from(&c);
+        if !v.to_f64().is_finite() {
             return Err("IBP coefficient overflows binary64".into());
         }
-        if v != 0. {
+        if v != Wide::default() {
             output.push((order, v));
         }
         previous.push(c);
@@ -85,46 +86,130 @@ mod tests {
         let e = Atom::var(symbol!("pp_tth::test_contraction_epsilon"));
         let f = (Atom::num(1) + &e * 2) / (&e * (Atom::num(1) - &e * 3));
         assert_eq!(
-            laurent(&f.to_rational_polynomial(&Q, &Z, None), 2).unwrap(),
+            laurent(&f.to_rational_polynomial(&Q, &Z, None), 2)
+                .unwrap()
+                .into_iter()
+                .map(|(i, v)| (i, v.to_f64()))
+                .collect::<Vec<_>>(),
             vec![(-1, 1.), (0, 5.), (1, 15.), (2, 45.)]
         );
         let g = (&e * &e + 1).to_rational_polynomial(&Q, &Z, None);
-        assert_eq!(laurent(&g, 4).unwrap(), vec![(0, 1.), (2, 1.)]);
+        assert_eq!(
+            laurent(&g, 4)
+                .unwrap()
+                .into_iter()
+                .map(|(i, v)| (i, v.to_f64()))
+                .collect::<Vec<_>>(),
+            vec![(0, 1.), (2, 1.)]
+        );
+    }
+    #[test]
+    fn scale_convolution_combines_the_same_uncertain_scalar_before_bounding() {
+        use crate::families::{Mass, Propagator};
+        let family = Family {
+            propagators: vec![Propagator {
+                mass: Mass::Top,
+                shift: [0; 4],
+            }],
+        };
+        let catalog = SectorCatalog::from_families([family]);
+        let point = PhaseSpacePoint::new(
+            [
+                [29. / 16., 0., 0., 29. / 16.],
+                [29. / 16., 0., 0., -29. / 16.],
+                [1.25, 0.75, 0., 0.],
+                [1.25, 0., 0.75, 0.],
+                [1.125, -0.75, -0.75, 0.],
+            ],
+            1.,
+            0.375,
+        )
+        .unwrap();
+        let mut projection = MasterProjection::new(&catalog, &point, 1).unwrap();
+        let mut h = WideRows::default();
+        h[0][0].re = Wide::from(1.);
+        projection
+            .coefficients
+            .entry((0, 0))
+            .or_default()
+            .add(&h, Wide::from(1.));
+        projection
+            .coefficients
+            .entry((1, 0))
+            .or_default()
+            .add(&h, Wide::from(-1.));
+        let as_complex = |v| {
+            symbolica_amflow::ComplexFloat::new(Float::with_val(128, v), Float::with_val(128, 0))
+        };
+        let values = vec![vec![as_complex(7.)], vec![as_complex(3.)]];
+        let errors = vec![
+            vec![Float::with_val(128, 0.5)],
+            vec![Float::with_val(128, 0.25)],
+        ];
+        let raw = projection
+            .project_values(&projection.masters, &values, &errors, 0, 1, 1)
+            .unwrap();
+        let scaled = projection
+            .project_scaled_values(&projection.masters, &values, &errors, 0, 1, 1, &[1., 1.])
+            .unwrap();
+        assert_eq!(
+            (
+                raw.coefficients[0][0][0].re,
+                raw.scalar_abs_error[0][0][0],
+                raw.absolute_term_sum[0][0][0]
+            ),
+            (-4., 0.75, 10.)
+        );
+        assert_eq!(
+            (
+                scaled.coefficients[0][0][0].re,
+                scaled.scalar_abs_error[0][0][0],
+                scaled.absolute_term_sum[0][0][0]
+            ),
+            (3., 0.25, 3.)
+        );
     }
 }
 
 #[derive(Clone)]
 struct Sum {
     value: ColourHelicities,
-    residual: ColourHelicities,
+    extended: WideRows,
     absolute_terms: [[f64; 3]; 16],
 }
 impl Default for Sum {
     fn default() -> Self {
         Self {
             value: ZERO,
-            residual: ZERO,
+            extended: WideRows::default(),
             absolute_terms: [[0.; 3]; 16],
         }
     }
 }
 impl Sum {
-    fn add(&mut self, x: &ColourHelicities, w: f64) {
+    fn add(&mut self, x: &WideRows, w: Wide) {
         for h in 0..16 {
             for c in 0..3 {
                 let term = x[h][c] * w;
-                compensated_add(&mut self.value[h][c], &mut self.residual[h][c], term);
-                self.absolute_terms[h][c] += term.re.hypot(term.im);
+                self.extended[h][c] += term;
+                self.value[h][c] = narrow(self.extended[h][c]);
+                let magnitude = narrow(term);
+                self.absolute_terms[h][c] += magnitude.re.hypot(magnitude.im);
             }
         }
     }
 }
 
-fn compensated_add(value: &mut C64, residual: &mut C64, term: C64) {
-    let delta = term - *residual;
-    let next = *value + delta;
-    *residual = (next - *value) - delta;
-    *value = next;
+#[derive(Default)]
+struct ScaledWeight {
+    value: WideRows,
+    absolute_products: [[f64; 3]; 16],
+    terms: u32,
+}
+
+fn wide_roundoff_factor(operations: f64) -> f64 {
+    let bound = operations * 2.0_f64.powi(-105);
+    bound / (1. - bound)
 }
 
 /// Ordered Laurent coefficients and absolute uncertainties supplied by a
@@ -132,6 +217,8 @@ fn compensated_add(value: &mut C64, residual: &mut C64, term: C64) {
 pub trait MasterValues {
     fn coefficients(&self) -> &[Vec<symbolica_amflow::ComplexFloat>];
     fn errors(&self) -> &[Vec<Float>];
+    fn verified_digits(&self) -> u32;
+    fn accepted_charts(&self) -> usize;
 }
 
 impl MasterValues for KernelSolution {
@@ -140,6 +227,27 @@ impl MasterValues for KernelSolution {
     }
     fn errors(&self) -> &[Vec<Float>] {
         &self.errors
+    }
+    fn verified_digits(&self) -> u32 {
+        self.verified_digits
+    }
+    fn accepted_charts(&self) -> usize {
+        self.diagnostics.steps
+    }
+}
+
+impl MasterValues for crate::transport::MasterSolution {
+    fn coefficients(&self) -> &[Vec<symbolica_amflow::ComplexFloat>] {
+        &self.coefficients
+    }
+    fn errors(&self) -> &[Vec<Float>] {
+        &self.errors
+    }
+    fn verified_digits(&self) -> u32 {
+        self.verified_digits
+    }
+    fn accepted_charts(&self) -> usize {
+        self.diagnostics.steps
     }
 }
 
@@ -160,6 +268,21 @@ pub struct MasterProjection<'a> {
     coefficients: BTreeMap<(i32, usize), Sum>,
     pub graphs: usize,
     pub largest_numerator_check: f64,
+    worst_numerator_graph: Option<String>,
+    largest_cartesian_check: f64,
+    condition: super::ChartCondition,
+    held_out_sites: usize,
+}
+
+#[derive(Clone, Debug, serde::Serialize)]
+pub struct NumeratorAccuracy {
+    pub requested_relative_tolerance: f64,
+    pub meets_requested_tolerance: bool,
+    pub worst_target_residual: f64,
+    pub worst_cartesian_residual: f64,
+    pub worst_graph: Option<String>,
+    pub held_out_sites: usize,
+    pub condition: super::ChartCondition,
 }
 
 #[derive(Clone)]
@@ -171,9 +294,9 @@ pub struct RawAmplitude {
     /// Σ |w| |I| over scalar masters and Laurent powers. Dividing by the
     /// magnitude of the result measures cancellation in the final contraction.
     pub absolute_term_sum: Vec<[[f64; 3]; 16]>,
-    /// Binary64 scale γ_(4n+8) Σ |w| |I| for the last n rounded complex
-    /// products and their sum. This excludes error in the fitted helicity
-    /// coefficients and their preceding reductions.
+    /// Roundoff estimate for the 106-bit scale convolution and master sum,
+    /// including the final binary64 rounding. The input scale coefficients,
+    /// fitted numerator and reduced master weights are taken as supplied.
     pub projection_roundoff_estimate: Vec<[[f64; 3]; 16]>,
 }
 
@@ -237,6 +360,10 @@ impl<'a> MasterProjection<'a> {
             coefficients: BTreeMap::new(),
             graphs: 0,
             largest_numerator_check: 0.,
+            worst_numerator_graph: None,
+            largest_cartesian_check: 0.,
+            condition: super::ChartCondition::default(),
+            held_out_sites: 0,
         }
     }
 
@@ -348,6 +475,9 @@ impl<'a> MasterProjection<'a> {
     }
 
     pub fn add(&mut self, weights: &HelicityTargets) -> Result<(), String> {
+        if let Some((table, MissingTableRows::Error)) = &self.table {
+            table.check_channel(weights.channel)?;
+        }
         if self.momenta_top_units != weights.momenta_top_units {
             return Err("graph weights belong to a different external state".into());
         }
@@ -371,21 +501,59 @@ impl<'a> MasterProjection<'a> {
                     self.coefficients
                         .entry((order, master))
                         .or_default()
-                        .add(&row.at_four, c);
+                        .add(&row.extended[0], c);
                     if order < self.last {
                         self.coefficients
                             .entry((order + 1, master))
                             .or_default()
-                            .add(&row.epsilon, c);
+                            .add(&row.extended[1], c);
                     }
                 }
             }
         }
         self.graphs += 1;
-        self.largest_numerator_check = self
-            .largest_numerator_check
-            .max(weights.check.largest_scaled_error);
+        if self.worst_numerator_graph.is_none()
+            || weights.check.largest_scaled_error > self.largest_numerator_check
+        {
+            self.worst_numerator_graph = Some(weights.graph.clone());
+            self.largest_numerator_check = weights.check.largest_scaled_error;
+        }
+        self.largest_cartesian_check = self
+            .largest_cartesian_check
+            .max(weights.check.largest_cartesian_error);
+        self.held_out_sites += weights.check.held_out_points;
+        self.condition.external_gram = self
+            .condition
+            .external_gram
+            .max(weights.check.condition.external_gram);
+        self.condition.cartesian = self
+            .condition
+            .cartesian
+            .max(weights.check.condition.cartesian);
+        self.condition.denominator_coordinates = self
+            .condition
+            .denominator_coordinates
+            .max(weights.check.condition.denominator_coordinates);
         Ok(())
+    }
+
+    /// Check the measured D7 holdout against the caller's requested relative
+    /// tolerance. A miss is returned as a reported value so a caller may
+    /// retain the result with its numerical status or require a stricter run.
+    pub fn numerator_accuracy(&self, relative_tolerance: f64) -> Result<NumeratorAccuracy, String> {
+        if !relative_tolerance.is_finite() || relative_tolerance <= 0. {
+            return Err("numerator tolerance must be finite and positive".into());
+        }
+        Ok(NumeratorAccuracy {
+            requested_relative_tolerance: relative_tolerance,
+            meets_requested_tolerance: self.held_out_sites > 0
+                && self.largest_numerator_check <= relative_tolerance,
+            worst_target_residual: self.largest_numerator_check,
+            worst_cartesian_residual: self.largest_cartesian_check,
+            worst_graph: self.worst_numerator_graph.clone(),
+            held_out_sites: self.held_out_sites,
+            condition: self.condition,
+        })
     }
 
     pub fn unique_target_count(&self) -> usize {
@@ -444,6 +612,28 @@ impl<'a> MasterProjection<'a> {
         )
     }
 
+    /// Project after multiplying the helicity master weights by the supplied
+    /// regular scale series in epsilon. Index zero holds the constant factor.
+    pub fn project_scaled(
+        &self,
+        ordered: &[ScalarSector],
+        masters: &impl MasterValues,
+        first_master: i32,
+        first: i32,
+        last: i32,
+        scale: &[f64],
+    ) -> Result<RawAmplitude, String> {
+        self.project_scaled_values(
+            ordered,
+            masters.coefficients(),
+            masters.errors(),
+            first_master,
+            first,
+            last,
+            scale,
+        )
+    }
+
     /// Apply the same ordered helicity projection to independently supplied
     /// scalar coefficients and absolute errors. The outer index is the
     /// Laurent power offset from `first_master`.
@@ -456,6 +646,34 @@ impl<'a> MasterProjection<'a> {
         first: i32,
         last: i32,
     ) -> Result<RawAmplitude, String> {
+        self.project_scaled_values(
+            solver_order,
+            master_coefficients,
+            master_errors,
+            first_master,
+            first,
+            last,
+            &[1.],
+        )
+    }
+
+    /// Combine every weight multiplying the *same scalar coefficient* before
+    /// propagating its error. Distinct masters and distinct Laurent
+    /// coefficients have separate supplied error bounds. Trailing scale
+    /// coefficients beyond the provided slice are zero.
+    pub fn project_scaled_values(
+        &self,
+        solver_order: &[ScalarSector],
+        master_coefficients: &[Vec<symbolica_amflow::ComplexFloat>],
+        master_errors: &[Vec<Float>],
+        first_master: i32,
+        first: i32,
+        last: i32,
+        scale: &[f64],
+    ) -> Result<RawAmplitude, String> {
+        if scale.is_empty() || !scale.iter().all(|v| v.is_finite()) {
+            return Err("the scale series must contain finite coefficients".into());
+        }
         if solver_order != self.masters
             || master_coefficients
                 .iter()
@@ -468,49 +686,96 @@ impl<'a> MasterProjection<'a> {
         if first > last || self.last < last - first_master {
             return Err("insufficient Laurent orders of the projection weights".into());
         }
-        let mut coefficients = vec![ZERO; (last - first + 1) as usize];
+        let mut coefficients = vec![WideRows::default(); (last - first + 1) as usize];
         let mut errors = vec![[[0.; 3]; 16]; coefficients.len()];
-        let mut residual = vec![ZERO; coefficients.len()];
         let mut absolute_term_sum = vec![[[0.; 3]; 16]; coefficients.len()];
         let mut roundoff = vec![[[0.; 3]; 16]; coefficients.len()];
+        let mut scaled = BTreeMap::<(i32, usize), ScaledWeight>::new();
+        let identity_scale = scale == [1.];
+        for (&(power, master), row) in &self.coefficients {
+            for (offset, &c) in scale.iter().enumerate() {
+                let offset = i32::try_from(offset).map_err(|e| e.to_string())?;
+                let n = power
+                    .checked_add(offset)
+                    .ok_or("scale power exceeds the supported range")?;
+                if n > last - first_master {
+                    break;
+                }
+                if c == 0. {
+                    continue;
+                }
+                let sum = scaled.entry((n, master)).or_default();
+                sum.terms += 1;
+                let c = Wide::from(c);
+                for h in 0..16 {
+                    for colour in 0..3 {
+                        let term = row.extended[h][colour] * c;
+                        sum.value[h][colour] += term;
+                        if !identity_scale {
+                            let term = narrow(term);
+                            sum.absolute_products[h][colour] += term.re.hypot(term.im);
+                        }
+                    }
+                }
+            }
+        }
+        scaled.retain(|_, r| {
+            r.value
+                .iter()
+                .flatten()
+                .any(|z| *z != WideComplex::default())
+                || r.absolute_products.iter().flatten().any(|&v| v != 0.)
+        });
         for out in first..=last {
             let i = (out - first) as usize;
             let mut terms = 0;
-            for (&(n, m), row) in &self.coefficients {
-                if row.value == ZERO || out - n < first_master {
+            for (&(n, m), row) in &scaled {
+                if out - n < first_master {
                     continue;
                 }
                 let j = (out - n - first_master) as usize;
                 let c = master_coefficients.get(j).ok_or_else(|| {
                     format!("master {m} requires ε^{} for output ε^{out}", out - n)
                 })?;
-                let z = C64::new(c[m].re.to_f64(), c[m].im.to_f64());
+                let z = WideComplex::new(c[m].re.to_double_float(), c[m].im.to_double_float());
+                let rounded = narrow(z);
                 let e = master_errors[j][m].to_f64();
-                if !(z.re.is_finite() && z.im.is_finite() && e.is_finite() && e >= 0.) {
+                if !(rounded.re.is_finite() && rounded.im.is_finite() && e.is_finite() && e >= 0.) {
                     return Err("nonfinite scalar master or uncertainty".into());
                 }
-                let norm = z.re.hypot(z.im);
+                let norm = rounded.re.hypot(rounded.im);
                 terms += 1;
+                let scale_roundoff = if identity_scale {
+                    0.
+                } else {
+                    wide_roundoff_factor(2. * f64::from(row.terms) + 1.)
+                };
                 for h in 0..16 {
                     for a in 0..3 {
-                        let w = row.value[h][a];
+                        let w = narrow(row.value[h][a]);
                         let norm_w = w.re.hypot(w.im);
-                        compensated_add(&mut coefficients[i][h][a], &mut residual[i][h][a], w * z);
+                        coefficients[i][h][a] += row.value[h][a] * z;
+                        roundoff[i][h][a] += scale_roundoff * row.absolute_products[h][a] * norm;
                         errors[i][h][a] += norm_w * e;
                         absolute_term_sum[i][h][a] += norm_w * norm;
                     }
                 }
             }
-            let bound = (4. * f64::from(terms) + 8.) * f64::EPSILON / 2.;
-            let gamma = bound / (1. - bound);
-            roundoff[i] = absolute_term_sum[i].map(|row| row.map(|v| gamma * v));
+            let gamma = wide_roundoff_factor(4. * f64::from(terms) + 8.);
+            for h in 0..16 {
+                for a in 0..3 {
+                    let rounded = narrow(coefficients[i][h][a]);
+                    roundoff[i][h][a] += gamma * absolute_term_sum[i][h][a]
+                        + rounded.re.hypot(rounded.im) * (f64::EPSILON / 2.);
+                }
+            }
             if !absolute_term_sum[i].iter().flatten().all(|v| v.is_finite()) {
                 return Err("final amplitude term sum exceeds binary64 range".into());
             }
         }
         Ok(RawAmplitude {
             first,
-            coefficients,
+            coefficients: coefficients.iter().map(narrow_rows).collect(),
             scalar_abs_error: errors,
             absolute_term_sum,
             projection_roundoff_estimate: roundoff,

@@ -1,8 +1,8 @@
 # One-loop QCD for top-pair plus Higgs production
 
-This project computes helicity amplitudes for the partonic reactions q q̄ → t t̄ H and gg → t t̄ H. The native library provides the Born amplitude, the complex infrared poles of the complete one-loop virtual, the on-shell/MS-bar ultraviolet counterterms, and the closed massless-quark contribution through ε². Assembly of the remaining finite one-loop contributions is in progress.
+This project computes the Born and complete one-loop QCD helicity amplitudes for q q̄ → t t̄ H and gg → t t̄ H. Both channels reproduce signed complex MadLoop interferences through the finite term at six events each. At the published gluon-fusion benchmark, the spin sum reproduces all five printed coefficients from ε⁻² through ε². [Helicity comparisons](benchmarks/oneloop-full-amplitude.md) · [Published benchmark replay](benchmarks/full-virtual-buccioni.json)
 
-The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. The [reduction workspace](reduction/README.md) reconstructs rational coefficients over prime fields. It builds separately against the RustRed revision with the pointwise finite-field solver. The runtime embeds the reconstructed maps, prepares a common scalar boundary using auxiliary-mass flow, transports it in the physical invariants, and uses its Laurent coefficients for every external helicity. The [MadLoop tables](benchmarks/oracle/README.md) provide independent reference values.
+The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. An index-parametric recurrence reduces new events to a shared scalar basis. At an event with a matching finite-field Laporta table the calculator can use its reconstructed rational functions of ε directly. RustFlow transports a physical auxiliary-mass-flow boundary, and all helicities use the same transported masters. The validation runs identify whether the source came from native AMF, the authors’ published AMFlow calculation, or independent scalar libraries. [Reduction workspace](reduction/README.md) · [Validation inputs](benchmarks/oracle/README.md)
 
 ## Evaluate a physical point
 
@@ -32,6 +32,27 @@ Use `"channel": "qqbar"` for quark annihilation. The `born_and_poles` result inc
 
 Set `"contribution": "light_quark"` to evaluate the loop diagrams containing a closed massless flavour, including the real and absorptive parts. The returned ε powers run from −2 to +2 and include the loop factor 1/(16π²). Set `n_light` to 1 for a per-flavour result. The RustFlow boundary at `s_hat/mt² = 16` is shared across the batch. Add `"boundary_cache": "checks/boundaries"` to keep its verified coefficients and uncertainties across invocations. The cache identity includes the differential system, master order, loop normalization, physical sheet and exact anchor coordinate. Per-point timing separates the Born calculation, path setup, transport and projection.
 
+### Full virtual
+
+Set `contribution` to `full_virtual` and supply an explicit physical `anchor` in the same five-momentum format. The generated process includes five light flavours, so set `n_light` to 5. For example, the following command uses the event in `point.json` as the anchor and requests the quark-channel finite coefficient and both poles.
+
+```sh
+jq '. + {contribution:"full_virtual", channel:"qqbar", anchor:.points[0],
+         last_epsilon_power:0, source_digits:12, warm_digits:9,
+         boundary_cache:"checks/full-qqbar-bank"}' point.json |
+  cargo run --release --locked --bin pp_tth
+```
+
+One preparation covers all five independent physical invariants. Each event starts at the supplied +i0 AMF anchor and must have the same squared mass ratio `(mh/mt)²` in the binary64 chart. The calculator compiles 39 quark-channel or 164 gluon-channel diagrams, derives the scalar Laurent depth from their reduction weights at the anchor, and shares the transported masters across all 16 helicities. If another event needs a deeper scalar expansion, the evaluation reports the required and available powers. A cache directory retains verified source values, their errors and AMF checkpoints across processes.
+
+`last_epsilon_power` may range from −2 through +2 and defaults to 0. The scalar source requests `source_digits` decimal digits (default 12). Physical transport requests `warm_digits` (default `max(1, source_digits − 3)`). The output contains bare, UV-renormalized and infrared-subtracted amplitudes in the reported colour basis. The signed complex interferences are 2⟨M₀|M₁⟩, per helicity and summed. For each Laurent coefficient, `master_abs_error` propagates the measured scalar uncertainties and `projection_roundoff_estimate` estimates rounding in the final contraction. `diagnostics` includes the separate numerator holdout residual, master accuracy, diagram and reduction counts, and timings. The requested scalar precision alone gives no bound on the numerator fit.
+
+The default path is one real segment. A point in the batch can instead be an object with `momenta`, `waypoints` and/or `reduction_table`. Each intermediate waypoint gives the **absolute** dimensionless coordinates `(s12,t13,t14,t23,t24)/mt²`, in order, as five `[real,imaginary]` pairs. Specify the contour for the desired continuation. The kernel follows the segments in order and reports singular paths. A `reduction_table` file must match the exact event coordinates and cover every signed target. Set `anchor_reduction_table` on the batch to apply the same strict check during anchor preparation. With no table, the projection uses the native exact dimensional recurrence. [Point-table exporter](reduction/README.md#point-specific-production-reductions)
+
+Set `causal_height` on a point to request a derived +i0 contour of that positive dimensionless height. The calculator checks the physical endpoints, thresholds and channel-wide Landau determinants along its deformation of the real path. If the certificate fails, the request returns an error. `route.kind` distinguishes a real segment, caller-supplied waypoints and a certified contour. The last records the number of surfaces and subdivisions checked. Choose either `causal_height` or explicit `waypoints` per event.
+
+For an independent scalar source, set `published_boundary` to the authors’ `one_loop_amflow` directory containing `config`, `calc.wl` and `results`. This selects the fixed Buccioni ancillary anchor. The fit verifies the requested Laurent depth and decimal precision against its measured errors. The output records its report, the exact rational scalar anchor and the binary64 momentum representation. Subsequent events supply displacements from that representation and use the same exact rational origin under transport. A native AMF cache and a published source are alternative inputs. [Authors’ ancillary calculation](https://github.com/Philipp-Alexander-Kreer/TTH)
+
 ## Python
 
 From the checkout, run `python -m pip install ./python` to build the PyO3 extension. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
@@ -45,10 +66,43 @@ quark = calc.evaluate(momenta, 173.3, 125.0, 1.0, 1, channel="qqbar")
 gluon = calc.evaluate(momenta, 173.3, 125.0, 1.0, 1, channel="gg")
 ```
 
+`FullVirtualCalculator` keeps the complete channel and scalar bank alive between calls. Reuse it for other events on the same mass-ratio chart.
+
+```python
+full = pp_tth.FullVirtualCalculator(
+    "qqbar", momenta, 173.3, 125.0, last_epsilon_power=0,
+    source_digits=12, warm_digits=9, boundary_cache="checks/full-qqbar-bank",
+)
+result = full.evaluate(momenta, 173.3, 125.0, 1.0)
+print(full.preparation["highest_master_power"], result["renormalized_interference"])
+```
+
+Pass `waypoints=` and `reduction_table=` to `evaluate` for a prescribed contour or a strict modular projection. Either a Python call or a JSON point object can override `warm_digits` for one event, up to the configured source precision. Both bindings return the same quantities and diagnostics. The [complete-channel calculation](#complete-channel-calculation) describes the independent validation.
+
+Python can construct the four-momenta at the published anchor directly. This example requests the finite quark-channel amplitude, including its poles. Use `causal_height=` on later evaluations to request a certified path to a different event.
+
+```python
+p = pp_tth.published_anchor()
+mt, mh = p["top_mass"], p["higgs_mass"]
+full = pp_tth.FullVirtualCalculator(
+    "qqbar", p["momenta"], mt, mh, published_boundary="one_loop_amflow",
+    last_epsilon_power=0, source_digits=6, warm_digits=4,
+)
+result = full.evaluate(p["momenta"], mt, mh, mt**2)
+```
+
+`FullVirtualCalculator.n_light` is 5. The full calculation uses five active massless flavours in the MS-bar strong coupling and subtracts the top contribution at zero momentum. The pole, residue and Yukawa counterterms use the on-shell top mass. The publication-specific conversion to Buccioni’s normalization requires μ = mt.
+
 The [scouting report](SCOUTING.md) records graph-count conventions and published comparisons. The [performance report](ONE_LOOP_PERFORMANCE.md) documents the earlier graph-by-graph calculation and the H+jet transport controls.
 
 ## Complete-channel calculation
 
 The generated gluon channel has 87 scalar corners after local IBP reduction. Five additional identities between different routed sectors reduce that to **82 ordered masters**. Quark annihilation has **33**. These ranks include all pinches in the labelled one-loop graph inventory. The complete signed numerator targets from 203 labelled diagrams were cross-checked by independent modular reductions. [Master counting and timings](benchmarks/master-bank.json) · [Numerator targets and validation](benchmarks/numerator-projection.md)
 
-The full-amplitude validation executable compiles the spin and colour contractions, reduces their weights to that common basis, prepares a causal AMF anchor, and transports it to a nearby physical point. It compares the signed bare and renormalized interferences with MadLoop through the finite term. To run the quark channel on the two 500 GeV reference events, use `cargo run --release --locked --example full_virtual -- qqbar checks/full-qqbar-bank 0 12`. The last two arguments select the highest output power of ε and the requested source precision in decimal digits. The first evaluation may require additional master orders when the reduction weights contain poles.
+| Validation | Result |
+|---|---|
+| Six events per channel, bare and UV-renormalized | 1,224 signed complex pole and finite coefficients. Largest difference from MadLoop divided by the corresponding Born value was 2.83 × 10⁻¹⁰. [Individual helicities and absolute errors](benchmarks/oneloop-full-amplitude.md) |
+| Published 1 TeV gluon benchmark | All five spin-summed coefficients agree within their printed rounding intervals. The finite coefficient is 8.2613667636 × 10⁻⁸ GeV⁻². [Source, normalization and ε-depth](benchmarks/full-virtual-buccioni.json) |
+| Three off-anchor events near 1 TeV | A single 82-master transport served both channels. The real path took 18–35 ms per event and the complex detour 254–353 ms with the same compiled kernel. [Per-event timings and physical-path check](benchmarks/full-virtual-transport.json) |
+
+To exercise the full native AMF calculation on the two 500 GeV quark events, run `cargo run --release --locked --example full_virtual -- qqbar checks/full-qqbar-bank 0 12`. The final arguments select the highest output power of ε and the requested source precision in digits. Nine reduced columns need one additional scalar order for the finite amplitude. For a faster independent replay using the bundled scalar reference tables, run `cargo run --release --locked --example full_oneloop -- both all`. [Full comparison and replay settings](benchmarks/oneloop-full-amplitude.md)

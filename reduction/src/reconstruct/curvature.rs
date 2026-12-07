@@ -207,6 +207,88 @@ fn decode(
     Ok((vars, axis_index, entries))
 }
 
+/// Prove all axis-pair curvature identities using exact rational functions.
+/// Cancelling common polynomial factors as entries are accumulated keeps
+/// dense rows with several distinct kinematic denominators tractable.
+pub fn check_connection_curvature_exact(
+    map: &Value,
+    basis: &[&str],
+    axes: &[&str],
+) -> Result<Value, String> {
+    use std::sync::Arc;
+    use symbolica::domains::rational::{Q, RationalField};
+    use symbolica::domains::rational_polynomial::{
+        FromNumeratorAndDenominator, RationalPolynomial,
+    };
+    use symbolica::poly::{PolyVariable, polynomial::MultivariatePolynomial};
+    use symbolica::prelude::{IntegerRing, Z};
+
+    let timer = Instant::now();
+    let (variables, directions, entries) = decode(map, basis, axes)?;
+    let variables: Arc<Vec<_>> =
+        Arc::new((0..variables.len()).map(PolyVariable::Temporary).collect());
+    let polynomial = |terms: &Polynomial| -> Result<_, String> {
+        let mut p = MultivariatePolynomial::<RationalField, u16>::new(&Q, None, variables.clone());
+        for (powers, coefficient) in terms {
+            let powers: Vec<_> = powers
+                .iter()
+                .map(|&v| u16::try_from(v).map_err(|e| e.to_string()))
+                .collect::<Result<_, _>>()?;
+            p.append_monomial(coefficient.clone(), &powers);
+        }
+        Ok(p)
+    };
+    let functions = entries
+        .iter()
+        .map(|f| {
+            Ok(RationalPolynomial::<IntegerRing, u16>::from_num_den(
+                polynomial(&f.numerator)?,
+                polynomial(&f.denominator)?,
+                &Z,
+                true,
+            ))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    let n = basis.len();
+    let at = |k: usize, r: usize, c: usize| &functions[(k * n + r) * n + c];
+    let mut checked = 0;
+    for i in 0..axes.len() {
+        for j in i + 1..axes.len() {
+            for row in 0..n {
+                for col in 0..n {
+                    let mut residue = at(j, row, col).derivative(directions[i])
+                        - at(i, row, col).derivative(directions[j]);
+                    for k in 0..n {
+                        for (left, right, sign) in [(j, i, 1), (i, j, -1)] {
+                            let a = at(left, row, k);
+                            let b = at(right, k, col);
+                            if !a.is_zero() && !b.is_zero() {
+                                let term = a * b;
+                                residue = if sign == 1 {
+                                    &residue + &term
+                                } else {
+                                    residue - term
+                                };
+                            }
+                        }
+                    }
+                    if !residue.is_zero() {
+                        return Err(format!(
+                            "nonzero exact curvature for {},{} at {row},{col}",
+                            axes[i], axes[j]
+                        ));
+                    }
+                    checked += 1;
+                }
+            }
+        }
+    }
+    Ok(
+        json!({"method":"native Rust formal derivatives and commutators in the exact multivariate rational-function field over Q",
+        "axes":axes,"basis":basis,"entries_proved_zero":checked,"ibp_probes":0,"wall_seconds":timer.elapsed().as_secs_f64()}),
+    )
+}
+
 /// Test each pair of connection directions at fresh primes, with formal
 /// derivatives of the exported polynomials and exact field arithmetic.
 pub fn check_connection_curvature_modular(

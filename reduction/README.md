@@ -81,17 +81,99 @@ The optimized complete-channel replay gave identical values in every table. Prep
 
 ## Point-specific production reductions
 
-`point_table` reads the signed target list produced by the numerical helicity projector. It freezes h,s,t13,t14,t23,t24 in the unreduced RustRed family, leaving the dimension free, and samples d=4−2ε over prime fields. RustRed's univariate reconstruction driver interpolates the ε dependence, lifts coefficients through as many primes as needed up to the selected budget, and verifies at fresh ε values and a new prime with another pivot search. A further two unused primes each check three dimension samples across the entire dense table, including zero and shared-function entries identified in a preliminary survey.
+`point_table` reads the signed target list produced by the numerical helicity projector. It freezes h,s,t13,t14,t23,t24 in the unreduced RustRed family, leaving the dimension free, and samples d=4−2ε over prime fields. RustRed's Newton and Thiele interpolators determine the ε dependence. Their normalized images are lifted with CRT and Wang/MQRR rational reconstruction, using as many primes as the coefficient heights require. Candidate functions are checked at two fresh ε values with a different prime and a new pivot search. Two more unused primes each check three dimension samples across the entire dense table, including zero and shared entries identified in the survey. The first regular dimension in each audit also rebuilds the original IBP rows and reselects the whole pivot structure at that prime. The output logs the maximum rational coefficient height in bits.
 
 The manifest contains `channel`, a `point` object with the exact six `coordinates`, and a `families` array. Each family has `family.propagators`, the five-slot `coordinates` and its ordered `targets`. Integral powers are signed. A coordinate string such as `"7/19"` denotes an exact rational. A JSON floating-point number is converted to its exact binary64 rational. The point hash is BLAKE3 over UTF-8 text beginning with `pp-tth-point-v1` and a newline, followed by the six normalized rationals with a newline after each one. All scalar kinematics are in units of mt².
 
-From the reduction workspace, build once and reconstruct a manifest with:
+These commands build the exporter and reconstruct a manifest from the reduction workspace.
 
 ```sh
 cargo build --release --locked --offline -j4 --example point_table
 flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/point_table signed-manifest.json point-table.json
 ```
 
-For a long channel run, write one family per file using the optional `--family I` and the output name `family-I.json`. Merge those files with `point_table signed-manifest.json point-table.json --merge DIRECTORY`. The merge checks the complete chart, family, target ordering and exporter source digest before publishing the file atomically. Set `--max-primes N` to change the CRT budget. The default ceiling is 256 primes. The output lists each family's actual primes and dimensions sampled, numerical failures and verification totals.
+The native projector can produce the complete demand at the archived 500 GeV event. Run these commands from the parent `pp_tth` directory to generate the quark manifest, reconstruct it and compare the resulting amplitude weights through the ordinary assembly entry point.
 
-The output schema is `pp-tth-point-reduction-v1`. For each signed integral, the sparse row lists local master indices with dense low-degree-first numerator and denominator coefficients in ε. Coefficients are normalized rational strings. The runtime maps each local master to the fixed channel basis once and combines those columns with the explicitly reconstructed rows. An independent amplitude comparison must include the tensor projection, master data and their error budgets. This artifact supplies the scalar reduction step.
+```sh
+cargo build --release --locked --offline -j4 --example contract_graph
+cargo build --release --locked --offline -j4 --manifest-path reduction/Cargo.toml --example point_table
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/contract_graph manifest-qq signed-qq.json
+flock "/tmp/pp-tth-symbolica-$UID.lock" reduction/target/release/examples/point_table signed-qq.json table-qq.json --checkpoints qq-checkpoints
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/contract_graph table-qq table-qq.json full strict
+```
+
+Use `manifest-gg` and `table-gg` with separate files and a separate checkpoint directory for the gluon channel. Strict mode requires every signed target in the selected graph set to resolve through the loaded table.
+
+For a long channel run, pass `--checkpoints DIRECTORY` to save each completed family immediately and resume after interruption. You can also write one family per file using the optional `--family I` and the output name `family-I.json`. Merge those files with `point_table signed-manifest.json point-table.json --merge DIRECTORY`. The merge checks the complete chart, family, target ordering and exporter source digest before publishing the file atomically. Set `--max-primes N` to change the CRT budget. The default ceiling is 256 primes. The output lists each family's actual primes and dimensions sampled, numerical failures and verification totals.
+
+The output schema is `pp-tth-point-reduction-v1`. For each signed integral, the sparse row lists local master indices with dense low-degree-first numerator and denominator coefficients in ε. Coefficients are normalized rational strings. The runtime maps each local master to the fixed channel basis once and combines those columns with the explicitly reconstructed rows. The exact row comparison also checks the canonical master ordering. Turning the resulting helicity weights into an interference additionally uses the master values and their uncertainties.
+
+### Replay the published 500 GeV tables
+
+The two gzip files contain every signed scalar integral requested by the numerical helicity projectors at event 0 in `benchmarks/one-loop-probes.json`. The point identifier is `bb518d4a6c76b899b535ce3a00b7a89e445857c7c63e7c07f0bc861ba85947cc`. Each coefficient is rational in ε at these exact momenta. A new momentum point requires its own table. The multiscale reconstruction examples in this workspace fit several invariant coordinates jointly.
+
+| Channel | Signed targets | Routed families | Nonzero / dense local coefficients | Largest rational coefficient | Largest numerator / denominator degree in ε | Reconstruction | Gzip size |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| qq̄ | 621 | 21 | 1,498 / 5,589 | 955 bits | 2 / 2 | 6.576 s | 151,193 B |
+| gg | 4,276 | 81 | 11,156 / 53,818 | 1,182 bits | 3 / 3 | 76.760 s | 1,460,327 B |
+
+The machine-readable point-table-campaign.json records the exact phase-space coordinates, raw and compressed SHA-256 values, and a coefficient-only SHA-256 for comparing new runs with different wall timings. It computes the coefficient digest over compact UTF-8 JSON with sorted object keys, retaining `schema`, `channel`, `variable`, `point_hash`, and each ordered family’s `family`, `coordinates`, `masters` and `rows`.
+
+The `source.project_revision` field records the checkout revision at execution. The separate `source.exporter_digest` records the compiled sampling sources, including working-tree edits. It is BLAKE3 over `src/point_table.rs`, `src/routed.rs`, `src/ibp.rs` and `Cargo.lock` from the reduction workspace, in that order, with a zero byte after each file.
+
+The release runs used up to 32 and 37 training primes respectively. Six independent dimension and prime evaluations checked all local coefficients, including zeros. At the first dimension for each of the two audit primes, a new selection from the complete original IBP system reproduced every row. The quark and gluon checks covered 33,534 and 322,908 entries. Two gluon families reduced entirely to zero. Full ordered local master powers, sample coordinates, rejected counts, source revisions, and per-family timings are inside the tables.
+
+From `pp_tth`, these commands verify the stored SHA-256 digests and replay strict native assembly using the standard Python library for decompression.
+
+```sh
+python3 - <<'PYTHON'
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+fixtures = Path("reduction/fixtures")
+out = Path("checks/point-tables")
+out.mkdir(parents=True, exist_ok=True)
+campaign = json.loads((fixtures / "point-table-campaign.json").read_text())
+for channel, item in campaign["events"][0]["channels"].items():
+    published = item["published"]
+    compressed = (fixtures / published["filename"]).read_bytes()
+    assert hashlib.sha256(compressed).hexdigest() == published["gzip_sha256"]
+    raw = gzip.decompress(compressed)
+    assert hashlib.sha256(raw).hexdigest() == published["raw_sha256"]
+    (out / f"point-500-{channel}.json").write_bytes(raw)
+PYTHON
+
+cargo build --release --locked --offline -j4 --example contract_graph
+for channel in qq gg; do
+  PP_TTH_POINT_INDEX=0 flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/contract_graph "table-$channel" "checks/point-tables/point-500-$channel.json" full strict
+done
+```
+
+Each strict replay compares every loaded row in exact Q(ε) after projection onto the common scalar bank and checks the assembled complex colour and helicity weights. The independent warm timings are reported separately from modular fitting and from parsing the portable table. The 21-target D10 light-flavour input and its complete one-master output are also available as `point-500-qq-d10-demand.json` and `point-500-qq-d10-table.json` in `reduction/fixtures`.
+
+At the first 500 GeV event, the strict production comparison used all 39 quark graphs and all 164 gluon graphs. Every exact Q(ε) row agreed, and the assembled complex weights agreed bit for bit. The quark comparison covered 6,336 physical values and 3,168 zeros in the shared third-colour storage slot. All 23,616 gluon values correspond to physical colour components. The timings below start each add with the native graph weights already prepared. The tabulated add includes local-master mapping and assembly in the common channel basis. Both paths cache work as consecutive graph contributions are added at the same event.
+
+| Channel | Ordered global masters | Local master maps | Verified target rows | Physical / stored weights compared | JSON load | Tabulated add | Independent exact add | Exact add / tabulated add |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| qq̄ | 33 | 139 | 621 | 6,336 / 9,504 | 0.04255 s | 0.03087 s | 0.87640 s | 28.4× |
+| gg | 82 | 663 | 4,276 | 23,616 / 23,616 | 0.27394 s | 0.28513 s | 15.85765 s | 55.6× |
+
+The one-time reconstruction costs appear in the preceding table. The warm comparison measures scalar reduction and weight assembly; numerator generation and master integration have their own timings.
+
+### Recompute other physical events
+
+The native manifest and runtime comparison accept `PP_TTH_POINT_INDEX` for each of the five archived events. Event 1 changes the final-state momenta at 500 GeV. Event 3 changes the centre-of-mass energy to 750 GeV. The following loop trains a fresh point-specific table on each independently generated target manifest and compares the fitted rows with exact Q(ε) reduction at those momenta.
+
+```sh
+mkdir -p checks/point-tables
+for index in 1 3; do
+  for channel in qq gg; do
+    prefix="checks/point-tables/event-$index-$channel"
+    PP_TTH_POINT_INDEX="$index" flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/contract_graph "manifest-$channel" "$prefix-demand.json"
+    flock "/tmp/pp-tth-symbolica-$UID.lock" reduction/target/release/examples/point_table "$prefix-demand.json" "$prefix-table.json" --checkpoints "$prefix-checkpoints"
+    PP_TTH_POINT_INDEX="$index" flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/contract_graph "table-$channel" "$prefix-table.json" full strict
+  done
+done
+```

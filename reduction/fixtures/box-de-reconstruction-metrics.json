@@ -2,7 +2,7 @@
   "additional_guided_axis_discovery": {
     "bounds": null,
     "prime_runs": [],
-    "wall_seconds": 0.000337001
+    "wall_seconds": 0.000329012
   },
   "attempted_oracle_calls": {
     "comparison_actual_including_repeated_training_inputs": 1218,
@@ -10,7 +10,42 @@
     "standalone_guided": 306
   },
   "build_profile": "release",
+  "campaign_reconstruction_binary_sha256": "63af14b0e5628ca461c3c3bb182e094acfc5cbfd1ec02233d7288d0adc5925e9",
   "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
+  "curvature": {
+    "axes": [
+      "s",
+      "a",
+      "b"
+    ],
+    "basis": [
+      "1000",
+      "0110",
+      "1010",
+      "0101",
+      "1001",
+      "0111",
+      "1011",
+      "1101",
+      "1111"
+    ],
+    "curvature_entries_per_point": 243,
+    "ibp_probes": 0,
+    "method": "formal derivatives of exported coefficient maps, exact arithmetic at independent finite-field points",
+    "prime_runs": [
+      {
+        "attempted": 8,
+        "prime": 4611686018427386023,
+        "verified": 8
+      },
+      {
+        "attempted": 8,
+        "prime": 4611686018427385993,
+        "verified": 8
+      }
+    ],
+    "wall_seconds": 0.004957611
+  },
   "denominator_guided": {
     "accepted_primes_for_stable_lift": 2,
     "outputs": [
@@ -2207,8 +2242,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.000891063,
-        "matrix_seconds": 0.014230392,
+        "lift_seconds": 0.000868363,
+        "matrix_seconds": 0.01421959,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -2216,7 +2251,7 @@
           "accepted": 127,
           "attempted": 127,
           "first_rejection": null,
-          "oracle_seconds": 0.058346726,
+          "oracle_seconds": 0.05679169799999999,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -2225,8 +2260,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.003565081,
-        "matrix_seconds": 0.014174342,
+        "lift_seconds": 0.003489095,
+        "matrix_seconds": 0.014115179,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -2234,7 +2269,7 @@
           "accepted": 127,
           "attempted": 127,
           "first_rejection": null,
-          "oracle_seconds": 0.05774067899999999,
+          "oracle_seconds": 0.055504737000000005,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -2243,7 +2278,7 @@
       }
     ],
     "samples_per_fit_prime_target": 127,
-    "training_wall_seconds": 0.151861782
+    "training_wall_seconds": 0.148367667
   },
   "denominator_hypotheses": [
     "s",
@@ -4462,8 +4497,8 @@
     "prime_runs": [
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.006475929,
-        "matrix_seconds": 1.9653657039999999,
+        "lift_seconds": 0.004509439,
+        "matrix_seconds": 1.99476662,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "fit",
@@ -4471,7 +4506,7 @@
           "accepted": 456,
           "attempted": 456,
           "first_rejection": null,
-          "oracle_seconds": 0.20252796700000003,
+          "oracle_seconds": 0.20105006900000014,
           "prime": 4611686018427387751,
           "rejected": 0,
           "seed": 58263317081,
@@ -4480,8 +4515,8 @@
       },
       {
         "additional_rows_at_known_poles": 0,
-        "lift_seconds": 0.015653186,
-        "matrix_seconds": 1.9839669,
+        "lift_seconds": 0.010042452,
+        "matrix_seconds": 2.009481831,
         "outputs_restarted_for_earlier_pivot": [],
         "outputs_skipped_for_later_pivot": [],
         "phase": "crt_lift",
@@ -4489,7 +4524,7 @@
           "accepted": 456,
           "attempted": 456,
           "first_rejection": null,
-          "oracle_seconds": 0.2096050169999998,
+          "oracle_seconds": 0.19970938499999996,
           "prime": 4611686018427387737,
           "rejected": 0,
           "seed": 58263317082,
@@ -4498,7 +4533,7 @@
       }
     ],
     "samples_per_fit_prime_target": 456,
-    "training_wall_seconds": 4.3914065749999995
+    "training_wall_seconds": 4.425938236
   },
   "derivative_axis_order": [
     "s",
@@ -4508,10 +4543,10 @@
   "exact_dense_guided_agreement": true,
   "external_verification": {
     "executable": "master_bank",
-    "executable_sha256": "9792f5a8ba043b4dfb942e6c934ee19dab6f6e3deddc6bf5743337f5f62ca608",
+    "executable_sha256": "bd4c4cc7f5583b679dd07546510a711e76f32b4b8f96da9578787d1452bc1507",
     "invocation": "cargo run --release --locked --example master_bank -- box-oracle (from pp_tth)",
     "requested": 16,
-    "wall_seconds": 0.010798552
+    "wall_seconds": 0.022670195
   },
   "family": "box-de",
   "guided_sparse_numerator_support": {
@@ -4522,6 +4557,7 @@
   "limits": {
     "dense_independent_unknowns": 1300,
     "sparse_candidate_monomials_per_output": 100000,
+    "sparse_sequence_budget_per_prime": 8192,
     "training_prime_budget": 32
   },
   "mH2_over_mt2": "12/23",
@@ -4591,10 +4627,10 @@
     "rank": 354,
     "seeds": 123,
     "selected_rows": 117,
-    "selection_wall_seconds": 0.008203924,
+    "selection_wall_seconds": 0.008339314,
     "zero_targets": 0
   },
-  "selection_and_reconstruction_wall_seconds": 4.6555942,
+  "selection_and_reconstruction_wall_seconds": 4.941797143,
   "shapes": [
     {
       "label": "d1000_ds_from_1000",
@@ -11650,7 +11686,7 @@
         "accepted": 18,
         "attempted": 18,
         "first_rejection": null,
-        "oracle_seconds": 0.010382210999999999,
+        "oracle_seconds": 0.008793398,
         "prime": 4611686018427387847,
         "rejected": 0,
         "seed": 67807022317036,
@@ -11660,14 +11696,14 @@
         "accepted": 18,
         "attempted": 18,
         "first_rejection": null,
-        "oracle_seconds": 0.008327745000000001,
+        "oracle_seconds": 0.008095142999999997,
         "prime": 4611686018427387817,
         "rejected": 0,
         "seed": 67807022317037,
         "unusable_profile": null
       }
     ],
-    "wall_seconds": 0.022820137
+    "wall_seconds": 0.020707837
   },
   "shared_off_slice_validation": {
     "prime_runs": [
@@ -11677,7 +11713,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 0.00013142099999999997,
+          "oracle_seconds": 4.9229999999999995e-05,
           "prime": 4611686018427387461,
           "rejected": 0,
           "seed": 155916691354739,
@@ -11691,7 +11727,7 @@
           "accepted": 8,
           "attempted": 8,
           "first_rejection": null,
-          "oracle_seconds": 2.1009e-05,
+          "oracle_seconds": 2.7629000000000003e-05,
           "prime": 4611686018427387421,
           "rejected": 0,
           "seed": 155916691354740,
@@ -11701,7 +11737,7 @@
       }
     ],
     "verifier": "independent native projective Feynman-parameter master bank, precomputed at the exact validation tuples",
-    "wall_seconds": 0.001256364
+    "wall_seconds": 0.001148235
   },
   "variables": [
     "d",

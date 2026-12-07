@@ -10,6 +10,9 @@ use symbolica_amflow::{FlowOptions, Progress, RunContext};
 
 #[path = "support/full_comparison.rs"]
 mod full_comparison;
+#[allow(dead_code)]
+#[path = "support/ordered_scalar_bank.rs"]
+mod ordered_scalar_bank;
 use full_comparison::{
     MADLOOP, PUBLISHED_MADLOOP, Publication, compare, physical_events, published_event,
 };
@@ -17,14 +20,18 @@ use full_comparison::{
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.first().is_some_and(|s| s == "published") {
-        if !(2..=3).contains(&args.len()) {
-            return Err("expected published ANCILLARY_DIRECTORY [last_epsilon_power]".into());
+        let elementary = args.last().is_some_and(|x| x == "--elementary");
+        let count = args.len() - usize::from(elementary);
+        if !(2..=3).contains(&count) {
+            return Err(
+                "expected published ANCILLARY_DIRECTORY [last_epsilon_power] [--elementary]".into(),
+            );
         }
-        let last = args
+        let last = args[..count]
             .get(2)
             .map_or(Ok(2), |v| v.parse::<i32>())
             .map_err(|e| e.to_string())?;
-        return published(Path::new(&args[1]), last);
+        return published(Path::new(&args[1]), last, elementary);
     }
     if !(2..=4).contains(&args.len()) {
         return Err("expected qqbar|gg CACHE [last epsilon power] [source digits]".into());
@@ -124,7 +131,7 @@ fn main() -> Result<(), String> {
     Ok(())
 }
 
-fn published(directory: &Path, last: i32) -> Result<(), String> {
+fn published(directory: &Path, last: i32, elementary: bool) -> Result<(), String> {
     let target = Publication::load()?;
     let (_, p) = published_event()?;
     let t = Instant::now();
@@ -138,21 +145,72 @@ fn published(directory: &Path, last: i32) -> Result<(), String> {
     );
     let source = PublishedBoundary::load(directory, weights.master_order(), needed)
         .map_err(|e| e.to_string())?;
+    let bank = elementary
+        .then(|| {
+            ordered_scalar_bank::OrderedBank::load(
+                &Path::new(env!("CARGO_MANIFEST_DIR")).join("benchmarks/oracle"),
+            )
+        })
+        .transpose()?;
+    let name = if elementary {
+        "Buccioni et al. ancillary AMFlow samples with independent tadpole and bubble positive orders"
+    } else {
+        "Buccioni et al. ancillary AMFlow finite-epsilon samples"
+    };
+    let supplement = |series: &mut [symbolica_amflow::LaurentExpansion]| match &bank {
+        Some(data) => data.supplement_elementary("authors", "gg", &source.masters, series, needed),
+        None => Ok(0),
+    };
+    let mut central = source.ordered.clone();
+    let replaced = supplement(&mut central)?;
     let result = weights.assemble_supplied(
         &source.point,
         &source.masters,
-        &source.ordered,
-        "Buccioni et al. ancillary AMFlow finite-epsilon samples",
+        &central,
+        name,
         target.mu.powi(2),
     )?;
     let comparison = compare(&result, "gg", "buccioni", PUBLISHED_MADLOOP)?;
     let n = result.epsilon_powers.len();
     let (paper, residuals, in_printed_precision) = target.compare(&result)?;
+    let mut max_sum_change = vec![0_f64; n];
+    let mut max_row_change_over_born = vec![0_f64; n];
+    let mut max_paper_change = vec![0_f64; n];
+    for omitted in 0..source.report["all_sample_count"]
+        .as_u64()
+        .ok_or("missing sample count")? as usize
+    {
+        let mut series = source
+            .leave_one_out_series(omitted)
+            .map_err(|e| e.to_string())?;
+        supplement(&mut series)?;
+        let sample = weights.assemble_supplied(
+            &source.point,
+            &source.masters,
+            &series,
+            name,
+            target.mu.powi(2),
+        )?;
+        let (paper_sample, _, _) = target.compare(&sample)?;
+        for k in 0..n {
+            let delta = result.renormalized_interference[k] - sample.renormalized_interference[k];
+            max_sum_change[k] = max_sum_change[k].max(delta.re.hypot(delta.im));
+            max_paper_change[k] = max_paper_change[k].max((paper_sample[k] - paper[k]).abs());
+            for (a, b) in result.helicities.iter().zip(&sample.helicities) {
+                let dh = a.renormalized_interference[k] - b.renormalized_interference[k];
+                max_row_change_over_born[k] = max_row_change_over_born[k]
+                    .max(dh.re.hypot(dh.im) / a.born.max(1e-12 * result.born));
+            }
+        }
+    }
     let agreed =
         in_printed_precision.iter().copied().all(|v| v) && comparison.maximum_over_born < 1e-7;
     println!(
         "{}",
-        json!({"compiled_program_seconds":setup,"ancillary_measurement":source.report,
+        json!({"compiled_program_seconds":setup,"ancillary_measurement":source.report,"supplemental_elementary_entries":replaced,
+              "coherent_leave_one_out":{"spin_sum_max_complex_difference":max_sum_change,
+                  "max_helicity_change_over_born":max_row_change_over_born,
+                  "paper_real_sum_max_difference_GeV_minus2":max_paper_change},
               "required_master_orders":weights.required_master_orders(),"madloop":comparison,
               "Buccioni_Eq8_2_native":&paper[..n],"Buccioni_Eq8_2_reference":&target.real[..n],
               "absolute_differences":residuals,"within_printed_precision":in_printed_precision,

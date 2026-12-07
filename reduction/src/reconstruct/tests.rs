@@ -87,11 +87,20 @@ fn exact_curvature_detects_mismatched_exported_derivative() {
         check_connection_curvature(&map, &["T"], ["a", "b"]).unwrap()["entries_proved_zero"],
         1
     );
+    assert_eq!(
+        check_connection_curvature_exact(&map, &["T"], &["a", "b"]).unwrap()["entries_proved_zero"],
+        1
+    );
     map["coefficients"][0]["numerator"][0]["coefficient"] = json!("-3/7");
     assert!(
         check_connection_curvature(&map, &["T"], ["a", "b"])
             .unwrap_err()
             .contains("nonzero numerator")
+    );
+    assert!(
+        check_connection_curvature_exact(&map, &["T"], &["a", "b"])
+            .unwrap_err()
+            .contains("nonzero exact curvature")
     );
 }
 

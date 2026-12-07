@@ -89,9 +89,12 @@ pub fn run(input: &Value, kind: &str, mode: &str) -> Result<Value, String> {
         "light-bubble" => SectorCatalog::from_families([Family {
             propagators: vec![prop(Mass::Zero, [0; 4]), prop(Mass::Zero, [1, 1, 0, 0])],
         }]),
+        "tadpole" => SectorCatalog::from_families([Family {
+            propagators: vec![prop(Mass::Top, [0; 4])],
+        }]),
         _ => {
             return Err(
-                "expected gg, qqbar, gg-full, qqbar-full, gg-pentagon, bubbles, mixed-triangle, heavy-triangle or light-bubble"
+                "expected gg, qqbar, gg-full, qqbar-full, gg-pentagon, bubbles, mixed-triangle, heavy-triangle, light-bubble or tadpole"
                     .into(),
             );
         }
@@ -101,6 +104,7 @@ pub fn run(input: &Value, kind: &str, mode: &str) -> Result<Value, String> {
     let connection = PhysicalConnection::new(&catalog, anchor.clone(), directions.clone())
         .map_err(|e| e.to_string())?;
     let mut out = json!({"selection":kind,"coordinates":anchor.coordinates.map(|x|x.to_string()),"h":anchor.higgs_mass_squared.to_string(),"directions":directions.iter().map(|a|a.clone().map(|x|x.to_string())).collect::<Vec<_>>(),"connection_seconds":start.elapsed().as_secs_f64(),"masters":connection.masters.len(),"epsilon_shear":connection.epsilon_shear,
+        "scalar_geometry_seconds":connection.scalar_geometry.as_secs_f64(),"scalar_derivatives_seconds":connection.scalar_derivatives.as_secs_f64(),
         "amf_parent_sizes":connection.source_plan.groups.iter().map(|g|g.parent.masses.len()).collect::<Vec<_>>(),
         "amf_group_sizes":connection.source_plan.groups.iter().map(|g|g.targets.len()).collect::<Vec<_>>()});
     if mode == "connection" {
@@ -149,6 +153,12 @@ pub fn run(input: &Value, kind: &str, mode: &str) -> Result<Value, String> {
         bank.groups
             .iter()
             .map(|g| g.wall.as_secs_f64())
+            .collect::<Vec<_>>()
+    );
+    out["source_group_reused_columns"] = json!(
+        bank.groups
+            .iter()
+            .map(|g| g.reused_columns)
             .collect::<Vec<_>>()
     );
     let warm = FlowOptions {
@@ -214,7 +224,12 @@ pub fn run(input: &Value, kind: &str, mode: &str) -> Result<Value, String> {
                 worst_scaled = worst_scaled.max(abs / scale);
             }
         }
-        out["fresh_amf_seconds"] = json!(check.wall.as_secs_f64());
+        let reused = check.groups.iter().map(|g| g.reused_columns).sum::<usize>();
+        out["endpoint_native_seconds"] = json!(check.wall.as_secs_f64());
+        out["endpoint_reused_scalar_columns"] = json!(reused);
+        if reused == 0 {
+            out["fresh_amf_seconds"] = json!(check.wall.as_secs_f64());
+        }
         out["max_complex_abs_difference"] = json!(worst);
         out["max_scaled_difference"] = json!(worst_scaled);
     }

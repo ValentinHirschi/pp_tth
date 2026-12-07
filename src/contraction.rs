@@ -10,8 +10,11 @@ mod assembly;
 mod network;
 mod polynomial;
 mod table;
-pub use assembly::{MasterProjection, MasterValues, RawAmplitude};
-pub use polynomial::{DiagramProjector, DimensionalCoefficient, HelicityTargets, SamplingCheck};
+mod wide;
+pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
+pub use polynomial::{
+    ChartCondition, DiagramProjector, DimensionalCoefficient, HelicityTargets, SamplingCheck,
+};
 pub use table::{MissingTableRows, PointReductionTable};
 
 use crate::amplitude::{C64, ExternalStates};
@@ -95,6 +98,7 @@ pub struct GraphContraction {
     net: Network,
     root: usize,
     degrees: Vec<u8>,
+    sampling: network::SamplingPlan,
     routed: Vec<Edge>,
     closed_fermion: bool,
     pub family: Family,
@@ -196,11 +200,13 @@ impl GraphContraction {
             .map(|e| e.edge)
             .collect();
         let degrees = net.degrees(&loop_edges)?;
+        let sampling = net.sampling_plan(root, &degrees);
         Ok(Self {
             channel,
             net,
             root,
             degrees,
+            sampling,
             routed,
             closed_fermion,
             family,
@@ -217,7 +223,7 @@ impl GraphContraction {
     /// contractions once for a batch of samples at the same phase-space point.
     pub fn prepare<'a>(&'a self, p: &'a PhaseSpacePoint) -> Result<PreparedGraph<'a>, String> {
         let states = spin_states(self.channel, p)?;
-        let (edges, _) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
+        let (edges, factor) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
         let mut fixed = vec![];
         for colours in pivots(self.channel) {
             let input = Inputs {
@@ -233,6 +239,8 @@ impl GraphContraction {
             graph: self,
             p,
             states,
+            edge_shifts: edges,
+            factor,
             fixed,
         })
     }
@@ -353,26 +361,36 @@ pub struct PreparedGraph<'a> {
     p: &'a PhaseSpacePoint,
     states: [[[C64; 4]; 2]; 4],
     fixed: Vec<([usize; 4], network::StaticCache)>,
+    edge_shifts: Vec<Vec<f64>>,
+    factor: f64,
 }
 
 impl PreparedGraph<'_> {
     pub fn evaluate(&self, k: &[f64]) -> Result<ColourHelicities, String> {
-        let (edges, factor) = self.graph.edges(self.p, k)?;
-        let mut values = vec![];
-        for (colours, cache) in &self.fixed {
-            let input = Inputs {
-                momenta: self.p.momenta(),
-                edges: &edges,
-                states: &self.states,
-                colours: *colours,
-                top_mass: self.p.top_mass(),
-            };
-            values.push(
-                self.graph
-                    .net
-                    .evaluate_cached(self.graph.root, &input, Some(cache))?
-                    .map(|x| x * factor),
-            );
+        if k.len() != self.graph.net.clifford.dim || !k.iter().all(|x| x.is_finite()) {
+            return Err("invalid sampled canonical loop momentum".into());
+        }
+        let mut edges = self.edge_shifts.clone();
+        for edge in &self.graph.routed {
+            if edge.loop_sign != 0 {
+                for (value, q) in edges[edge.edge].iter_mut().zip(k) {
+                    *value += f64::from(edge.loop_sign) * q;
+                }
+            }
+        }
+        let input = Inputs {
+            momenta: self.p.momenta(),
+            edges: &edges,
+            states: &self.states,
+            colours: [0; 4],
+            top_mass: self.p.top_mass(),
+        };
+        let mut values = self
+            .graph
+            .net
+            .sample(&self.graph.sampling, &input, &self.fixed)?;
+        for x in values.iter_mut().flatten() {
+            *x *= self.factor;
         }
         Ok(decompose(self.graph.channel, &values))
     }

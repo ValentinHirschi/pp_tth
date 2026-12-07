@@ -82,7 +82,7 @@ pub(super) fn relations() -> Vec<Vec<(ScalarSector, Interval)>> {
 /// Independent physical master basis including all complete, applicable
 /// inter-family relations. It can also be built for a single family.
 pub struct CommonBank<'a, F: Field> {
-    local: ScalarBank<'a, F>,
+    pub(super) local: ScalarBank<'a, F>,
     kept: Vec<usize>,
     projection: Vec<Expansion<F::Element>>,
     relations: Vec<Vec<(usize, Interval)>>,
@@ -99,6 +99,33 @@ impl<'a, F: Field> CommonBank<'a, F> {
     }
 
     pub fn from_local(local: ScalarBank<'a, F>) -> Result<Self, String> {
+        let regular = local.catalog.generic_masters.get_or_init(|| {
+            local
+                .catalog
+                .sectors
+                .iter()
+                .enumerate()
+                .filter_map(|(i, s)| super::generic::is_generic_master(&s.key).then_some(i))
+                .collect()
+        });
+        if &local.masters != regular {
+            let lost = regular
+                .iter()
+                .find(|i| local.masters.binary_search(i).is_err());
+            if let Some(&sector) = lost {
+                let geometry = &local.geometry[sector];
+                let surface = if geometry.inverse.is_some() {
+                    "external chord Gram determinant"
+                } else {
+                    "modified Cayley determinant"
+                };
+                return Err(format!(
+                    "fixed physical master basis is singular: {surface} vanishes for {:?}; a limiting continuation is required at this point",
+                    local.catalog.sectors[sector].key
+                ));
+            }
+            return Err("sample has an extra scalar column relative to the fixed symbolic Cayley/Gram basis".into());
+        }
         let f = &local.field;
         let key_to_column: BTreeMap<_, _> = local
             .masters()
@@ -126,19 +153,43 @@ impl<'a, F: Field> CommonBank<'a, F> {
             block.push(coeffs);
             retained.push(ordered);
         }
-        let pivots = eliminate(f, &mut block, n);
+        let pivots = local
+            .catalog
+            .relation_pivots
+            .get_or_init(|| super::generic::relation_pivots(n, &retained));
         if pivots.len() != retained.len() {
-            return Err("dependent or singular inter-family identity at this point".into());
+            return Err("dependent identities in the symbolic physical basis".into());
         }
         let kept: Vec<_> = (0..n).filter(|i| !pivots.contains(i)).collect();
+        // Never choose a new eliminating column at the current event. Failure
+        // of this particular minor signals a singular choice of physical basis.
+        let mut ordered = block
+            .iter()
+            .map(|row| {
+                pivots
+                    .iter()
+                    .chain(&kept)
+                    .map(|&c| row[c].clone())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        if eliminate(f, &mut ordered, pivots.len()).len() != pivots.len() {
+            let labels = pivots
+                .iter()
+                .map(|&i| &local.catalog.sectors[local.masters[i]].key)
+                .collect::<Vec<_>>();
+            return Err(format!(
+                "fixed physical master basis is singular: the minor of the inter-family identities for columns {labels:?} vanishes at this event"
+            ));
+        }
         let mut projection = vec![Expansion::new(); n];
         for (c, &i) in kept.iter().enumerate() {
             projection[i].insert(c, f.one());
         }
         for (r, &i) in pivots.iter().enumerate() {
-            for (c, &j) in kept.iter().enumerate() {
-                if !f.is_zero(&block[r][j]) {
-                    projection[i].insert(c, f.neg(&block[r][j]));
+            for c in 0..kept.len() {
+                if !f.is_zero(&ordered[r][pivots.len() + c]) {
+                    projection[i].insert(c, f.neg(&ordered[r][pivots.len() + c]));
                 }
             }
         }
@@ -204,8 +255,12 @@ impl<'a, F: Field> CommonBank<'a, F> {
     /// Build all five matrices and differentiate every inter-family relation
     /// against the independently constructed local DE to verify its derivative.
     pub fn connection(&mut self) -> Result<[Vec<Expansion<F::Element>>; 5], String> {
-        let matrices = self.local.connection()?;
-        let f = &self.local.field;
+        let matrices=self.local.connection()?;
+        self.project_connection(matrices)
+    }
+
+    pub(super) fn project_connection(&self, matrices:[Vec<Expansion<F::Element>>;5])->Result<[Vec<Expansion<F::Element>>;5],String>{
+        let f=&self.local.field;
         for (axis, m) in matrices.iter().enumerate() {
             for (index, relation) in self.relations.iter().enumerate() {
                 let mut deriv = Expansion::new();

@@ -74,6 +74,16 @@ fn from_checkpoint(
     }
     Ok(row.clone())
 }
+fn document(
+    point: &Point,
+    channel: &str,
+    source: &Value,
+    records: Vec<Value>,
+    elapsed: f64,
+) -> Value {
+    json!({"schema":"pp-tth-point-reduction-v1","channel":channel,"point":point.document(),"variable":"epsilon","dimension":"d=4-2*epsilon","source":source,"families":records,"total_seconds":elapsed})
+}
+
 fn main() -> Result<(), String> {
     let mut args = std::env::args_os().skip(1);
     let input = PathBuf::from(
@@ -84,10 +94,12 @@ fn main() -> Result<(), String> {
     let mut budget = 256usize;
     let mut subset = None;
     let mut merge = None;
+    let mut checkpoints = None;
     while let Some(a) = args.next() {
         let arg = args.next().ok_or("missing option value")?;
         match a.to_str() {
             Some("--merge") => merge = Some(PathBuf::from(arg)),
+            Some("--checkpoints") => checkpoints = Some(PathBuf::from(arg)),
             Some("--max-primes") | Some("--family") => {
                 let n = arg
                     .into_string()
@@ -103,8 +115,11 @@ fn main() -> Result<(), String> {
             _ => return Err("unknown option".into()),
         }
     }
-    if subset.is_some() && merge.is_some() {
+    if (subset.is_some() || checkpoints.is_some()) && merge.is_some() {
         return Err("select one family or merge the complete manifest".into());
+    }
+    if let Some(dir) = &checkpoints {
+        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
     let manifest: Demand = serde_json::from_slice(&fs::read(&input).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
@@ -115,10 +130,21 @@ fn main() -> Result<(), String> {
     let start = Instant::now();
     let mut records = Vec::new();
     let digest = source_digest();
+    let revision = Command::new("git")
+        .args(["-C", env!("CARGO_MANIFEST_DIR"), "rev-parse", "HEAD"])
+        .output()
+        .ok()
+        .filter(|r| r.status.success())
+        .and_then(|r| String::from_utf8(r.stdout).ok())
+        .map(|s| s.trim().to_string());
+    let source = json!({"project_revision":revision,"exporter_digest":digest,"rustred":"af92d53d7db0a6c53e1b14c98bbce10569c8edd4","symbolica":"394f6e16d97823ac3920e95a5537741a26622dcd"});
     for (i, fam) in manifest.families.iter().enumerate() {
         if subset.is_some_and(|j| j != i) {
             continue;
         }
+        let checkpoint = checkpoints
+            .as_ref()
+            .map(|dir| dir.join(format!("family-{i}.json")));
         if let Some(dir) = &merge {
             records.push(from_checkpoint(
                 &dir.join(format!("family-{i}.json")),
@@ -127,19 +153,41 @@ fn main() -> Result<(), String> {
                 fam,
                 &digest,
             )?);
+        } else if let Some(path) = checkpoint.as_ref().filter(|p| p.exists()) {
+            records.push(from_checkpoint(
+                path,
+                &point,
+                &manifest.channel,
+                fam,
+                &digest,
+            )?);
         } else {
             eprintln!("family {i}, {} signed targets", fam.targets.len());
-            records
-                .push(export_family(fam, &point, budget).map_err(|e| format!("family {i}: {e}"))?);
+            let at = Instant::now();
+            let row = export_family(fam, &point, budget).map_err(|e| format!("family {i}: {e}"))?;
+            if let Some(path) = checkpoint.as_ref() {
+                atomic_json(
+                    path,
+                    &document(
+                        &point,
+                        &manifest.channel,
+                        &source,
+                        vec![row.clone()],
+                        at.elapsed().as_secs_f64(),
+                    ),
+                )?;
+            }
+            records.push(row);
         }
     }
-    let revision = Command::new("git")
-        .args(["-C", env!("CARGO_MANIFEST_DIR"), "rev-parse", "HEAD"])
-        .output()
-        .ok()
-        .filter(|r| r.status.success())
-        .and_then(|r| String::from_utf8(r.stdout).ok())
-        .map(|s| s.trim().to_string());
-    let result: Value = json!({"schema":"pp-tth-point-reduction-v1","channel":manifest.channel,"point":point.document(),"variable":"epsilon","dimension":"d=4-2*epsilon","source":{"project_revision":revision,"exporter_digest":digest,"rustred":"af92d53d7db0a6c53e1b14c98bbce10569c8edd4","symbolica":"394f6e16d97823ac3920e95a5537741a26622dcd"},"families":records,"total_seconds":start.elapsed().as_secs_f64()});
-    atomic_json(&output, &result)
+    atomic_json(
+        &output,
+        &document(
+            &point,
+            &manifest.channel,
+            &source,
+            records,
+            start.elapsed().as_secs_f64(),
+        ),
+    )
 }

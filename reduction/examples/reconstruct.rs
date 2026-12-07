@@ -248,7 +248,7 @@ fn run(family: &str, ratio: (i64, i64)) -> Result<(Value, Value), String> {
     let (hn, hd) = ratio;
     let h = 2 * hd - hn;
     let (artifact, mut report, selection) = match family {
-        "rank-three" | "rank-three-survey" => rank::rank_three(family, ratio)?,
+        "rank-three" | "rank-three-first" | "rank-three-survey" => rank::rank_three(family, ratio)?,
         "gluon-triangle" => {
             let probe = GluonTriangleProbe::new()?;
             let selection = serde_json::to_value(&probe.0.stats).map_err(|e| e.to_string())?;
@@ -517,7 +517,7 @@ fn write_json(path: &Path, value: &Value) -> Result<(), String> {
 fn main() -> Result<(), String> {
     let args: Vec<_> = env::args().skip(1).collect();
     if !(3..=4).contains(&args.len()) {
-        return Err("usage: reconstruct bubble|gluon-triangle|triangle|triangle-de|closed-top-triangle-de|box|box-full|box-de|pentagon|pentagon-full|pentagon-survey|pentagon-boxes|rank-three|rank-three-survey MAP_OR_SURVEY.json BENCHMARK.json [mH2-num/mH2-den]".into());
+        return Err("usage: reconstruct bubble|gluon-triangle|triangle|triangle-de|closed-top-triangle-de|box|box-full|box-de|pentagon|pentagon-full|pentagon-survey|pentagon-boxes|rank-three|rank-three-first|rank-three-survey MAP_OR_SURVEY.json BENCHMARK.json [mH2-num/mH2-den]".into());
     }
     let ratio = if let Some(value) = args.get(3) {
         let (n, d) = value

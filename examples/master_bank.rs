@@ -45,7 +45,14 @@ fn main() -> Result<(), String> {
             .next()
             .ok_or("published requires the authors' data directory")?;
         let mode = args.next().unwrap_or_else(|| "source".into());
-        let out = published::run(&input, &channel, std::path::Path::new(&directory), &mode)?;
+        let oracle = args.next().map(std::path::PathBuf::from);
+        let out = published::run(
+            &input,
+            &channel,
+            std::path::Path::new(&directory),
+            &mode,
+            oracle.as_deref(),
+        )?;
         println!(
             "{}",
             serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?
@@ -214,6 +221,7 @@ fn d099() -> Result<Value, String> {
     let mut rows = 0;
     let mut entries = 0;
     let mut rank = None;
+    let mut independent = None;
     for sample in &oracle.examples {
         let f = Zp64::new(sample.prime);
         let p = &sample.coordinate_residues;
@@ -222,6 +230,11 @@ fn d099() -> Result<Value, String> {
         let x = [f.one(), h, f.to_element(p[1]), t(2), t(3), t(4), t(5)];
         let mut bank = ScalarBank::new(&catalog, f.clone(), x, f.to_element(p[0]))?;
         rank = Some(bank.masters().count());
+        independent = Some(
+            CommonBank::new(&catalog, f.clone(), x, f.to_element(p[0]))?
+                .masters()
+                .count(),
+        );
         let projection: Vec<_> = oracle
             .master_order
             .iter()
@@ -255,7 +268,7 @@ fn d099() -> Result<Value, String> {
         }
     }
     Ok(
-        json!({"target_rows_checked":rows,"original_laporta_coefficients":entries,"laporta_basis":oracle.master_order.len(),"common_rank":rank,"independent_physical_event_prime_pairs":oracle.examples.len()}),
+        json!({"target_rows_checked":rows,"original_laporta_coefficients":entries,"laporta_basis":oracle.master_order.len(),"local_cayley_rank":rank,"independent_physical_rank":independent,"independent_physical_event_prime_pairs":oracle.examples.len()}),
     )
 }
 

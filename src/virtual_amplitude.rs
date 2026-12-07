@@ -4,7 +4,8 @@ use crate::amplitude::{
     C64, GG_COLOUR_GRAM, GgBorn, QQBAR_COLOUR_GRAM, QqBorn, colour_inner_product,
 };
 use crate::contraction::{
-    DiagramProjector, MasterProjection, MissingTableRows, PointReductionTable, RawAmplitude,
+    DiagramProjector, MasterProjection, MasterValues, MissingTableRows, NumeratorAccuracy,
+    PointReductionTable, RawAmplitude,
 };
 use crate::families::{
     Channel, Inventory, ScalarSector, generate_diagrams, route_diagram, tt_h_model,
@@ -14,7 +15,6 @@ use crate::master_bank::{BankPoint, PreparedBank, SectorCatalog};
 use crate::renormalization::{TopCoupling, VirtualProjection as Subtracted, VirtualProjector};
 use serde::Serialize;
 use std::{array, f64::consts::PI, time::Instant};
-use symbolica_amflow::algebraic::KernelSolution;
 use symbolica_amflow::{FlowOptions, LaurentExpansion, Precision, RunContext};
 
 const FIRST: i32 = -2;
@@ -33,6 +33,7 @@ pub struct VirtualProjection<'a> {
     point: &'a PhaseSpacePoint,
     weights: MasterProjection<'a>,
     last: i32,
+    numerator_tolerance: f64,
     pub numerator_seconds: f64,
     pub reduction_seconds: f64,
 }
@@ -85,6 +86,7 @@ pub struct VirtualDiagnostics {
     pub largest_spurious_pole: f64,
     pub highest_master_power_needed: i32,
     pub numerator_holdout_max_scaled_error: f64,
+    pub numerator_accuracy: NumeratorAccuracy,
     pub numerator_seconds: f64,
     pub reduction_seconds: f64,
     pub master_transport_seconds: f64,
@@ -139,6 +141,7 @@ impl VirtualProcess {
         last: i32,
         table: &PointReductionTable,
     ) -> Result<VirtualProjection<'a>, String> {
+        table.check_channel(self.channel)?;
         self.project_inner(point, last, Some(table))
     }
 
@@ -175,6 +178,7 @@ impl VirtualProcess {
             point,
             weights,
             last,
+            numerator_tolerance: 1e-8,
             numerator_seconds,
             reduction_seconds,
         })
@@ -182,6 +186,35 @@ impl VirtualProcess {
 }
 
 impl VirtualProjection<'_> {
+    /// Compare independent numerator holdouts with the specified relative tolerance.
+    /// Direct projections report a default target of 1e-8.
+    pub fn with_numerator_tolerance(mut self, tolerance: f64) -> Result<Self, String> {
+        if !tolerance.is_finite() || tolerance <= 0. {
+            return Err("the numerator tolerance must be finite and positive".into());
+        }
+        self.numerator_tolerance = tolerance;
+        Ok(self)
+    }
+
+    fn first_output(&self) -> i32 {
+        FIRST + self.weights.first_weight_power().unwrap_or(0).min(0)
+    }
+
+    /// The HEPKit tree phase is −i relative to the helicity convention, and
+    /// the raw loop integral uses d^Dk/(iπ^(D/2)) with momenta in units of mt.
+    fn physical_scale(&self, mu_squared: f64) -> Result<Vec<f64>, String> {
+        if !mu_squared.is_finite() || mu_squared <= 0. {
+            return Err("μ² must be finite and positive".into());
+        }
+        let mt = self.point.top_mass();
+        let log_scale = 0.577_215_664_901_532_9 + mu_squared.ln() - 2. * mt.ln();
+        let mut scale = vec![-1. / (16. * PI * PI * mt)];
+        for n in 1..=(self.last - self.first_output()) as usize {
+            scale.push(scale[n - 1] * log_scale / n as f64);
+        }
+        Ok(scale)
+    }
+
     pub fn master_order(&self) -> &[ScalarSector] {
         &self.weights.masters
     }
@@ -216,6 +249,14 @@ impl VirtualProjection<'_> {
             .map_err(|e| e.to_string())?;
         let seconds = start.elapsed().as_secs_f64();
         let mut result = self.assemble(&bank.connection.masters, &values, mu_squared)?;
+        let source = match bank.source_provenance() {
+            crate::master_bank::BankSource::NativeAmf { restored: false } => "native RustFlow AMF",
+            crate::master_bank::BankSource::NativeAmf { restored: true } => {
+                "cached native RustFlow AMF"
+            }
+            crate::master_bank::BankSource::SuppliedMeasurements => "supplied scalar measurements",
+        };
+        result.diagnostics.master_source = format!("{source} with RustFlow transport");
         result.diagnostics.master_transport_seconds = seconds;
         Ok(result)
     }
@@ -224,25 +265,124 @@ impl VirtualProjection<'_> {
     pub fn assemble(
         &self,
         ordered: &[ScalarSector],
-        masters: &KernelSolution,
+        masters: &impl MasterValues,
         mu_squared: f64,
     ) -> Result<FullVirtual, String> {
         let start = Instant::now();
-        let raw = self.weights.project(
+        let raw = self.weights.project_scaled(
             ordered,
             masters,
             FIRST,
-            FIRST + self.weights.first_weight_power().unwrap_or(0).min(0),
+            self.first_output(),
             self.last,
+            &self.physical_scale(mu_squared)?,
         )?;
         self.finish(
             raw,
             mu_squared,
             "RustFlow transport",
-            masters.verified_digits,
-            masters.diagnostics.steps,
+            masters.verified_digits(),
+            masters.accepted_charts(),
             start,
         )
+    }
+
+    /// Reuse a scalar solution for a channel whose ordered basis is contained
+    /// in a larger one. For example, both partonic channels can use one
+    /// transport of the gluon-channel master vector.
+    pub fn assemble_shared(
+        &self,
+        at: &BankPoint,
+        source_order: &[ScalarSector],
+        values: &impl MasterValues,
+        source: &str,
+        mu_squared: f64,
+    ) -> Result<FullVirtual, String> {
+        let start = Instant::now();
+        self.check_scalar_point(at)?;
+        if source.is_empty() {
+            return Err("a scalar source description is required".into());
+        }
+        if source_order == self.master_order() {
+            let mut result = self.assemble(source_order, values, mu_squared)?;
+            result.diagnostics.master_source = source.to_owned();
+            return Ok(result);
+        }
+        let by_key: std::collections::BTreeMap<_, _> = source_order
+            .iter()
+            .enumerate()
+            .map(|(j, key)| (key, j))
+            .collect();
+        if source_order.len() != by_key.len() || source_order.len() <= self.master_order().len() {
+            return Err(
+                "expected an ordered channel basis or a larger basis with distinct keys".into(),
+            );
+        }
+        let columns = self
+            .master_order()
+            .iter()
+            .map(|key| {
+                by_key.get(key).copied().ok_or_else(|| {
+                    "required scalar master is absent from the shared bank".to_owned()
+                })
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        fn select<T: Clone>(
+            rows: &[Vec<T>],
+            size: usize,
+            columns: &[usize],
+        ) -> Result<Vec<Vec<T>>, String> {
+            rows.iter()
+                .map(|row| {
+                    if row.len() != size {
+                        return Err("shared scalar row width differs from its key count".into());
+                    }
+                    Ok(columns.iter().map(|&j| row[j].clone()).collect())
+                })
+                .collect()
+        }
+        let coefficients = select(values.coefficients(), source_order.len(), &columns)?;
+        let errors = select(values.errors(), source_order.len(), &columns)?;
+        let raw = self.weights.project_scaled_values(
+            self.master_order(),
+            &coefficients,
+            &errors,
+            FIRST,
+            self.first_output(),
+            self.last,
+            &self.physical_scale(mu_squared)?,
+        )?;
+        self.finish(
+            raw,
+            mu_squared,
+            source,
+            values.verified_digits(),
+            values.accepted_charts(),
+            start,
+        )
+    }
+
+    /// Check that source coordinates describe this physical event, to the
+    /// precision of the supplied four-momenta and reconstructed invariants.
+    pub fn check_scalar_point(&self, at: &BankPoint) -> Result<(), String> {
+        let inv = self.point.invariants();
+        let coordinates = inv.coordinates();
+        for (a, b) in at
+            .coordinates
+            .iter()
+            .zip(coordinates)
+            .chain(std::iter::once((
+                &at.higgs_mass_squared,
+                inv.higgs_mass_squared,
+            )))
+        {
+            let a = a.to_f64();
+            if !a.is_finite() || (a - b).abs() > 64.0 * f64::EPSILON * a.abs().max(b.abs()).max(1.)
+            {
+                return Err("scalar solution belongs to a different kinematic point".into());
+            }
+        }
+        Ok(())
     }
 
     /// Assemble independent scalar measurements in the raw d^Dk/(iπ^(D/2)) measure.
@@ -263,23 +403,7 @@ impl VirtualProjection<'_> {
                 "supplied measurements require a source and the full ordered scalar basis".into(),
             );
         }
-        let inv = self.point.invariants();
-        let coordinates = inv.coordinates();
-        for (a, b) in at
-            .coordinates
-            .iter()
-            .zip(coordinates)
-            .chain(std::iter::once((
-                &at.higgs_mass_squared,
-                inv.higgs_mass_squared,
-            )))
-        {
-            let a = a.to_f64();
-            if !a.is_finite() || (a - b).abs() > 64.0 * f64::EPSILON * a.abs().max(b.abs()).max(1.)
-            {
-                return Err("supplied scalar values belong to a different kinematic point".into());
-            }
-        }
+        self.check_scalar_point(at)?;
         let required = self.required_master_orders();
         let highest = required
             .iter()
@@ -318,13 +442,14 @@ impl VirtualProjection<'_> {
             coefficients.push(values);
             errors.push(bounds);
         }
-        let raw = self.weights.project_values(
+        let raw = self.weights.project_scaled_values(
             ordered,
             &coefficients,
             &errors,
             FIRST,
-            FIRST + self.weights.first_weight_power().unwrap_or(0).min(0),
+            self.first_output(),
             self.last,
+            &self.physical_scale(mu_squared)?,
         )?;
         self.finish(raw, mu_squared, source, digits.unwrap_or(0), 0, start)
     }
@@ -338,20 +463,7 @@ impl VirtualProjection<'_> {
         charts: usize,
         start: Instant,
     ) -> Result<FullVirtual, String> {
-        if !mu_squared.is_finite() || mu_squared <= 0. {
-            return Err("μ² must be finite and positive".into());
-        }
         let first_weight = self.weights.first_weight_power().unwrap_or(0);
-        // HEPKit's native trees are −i times the helicity trees in both channels.
-        // The conversion of the real-axis loop measure contributes +i/(16 π²).
-        // The numerator was evaluated with all external momenta and mt in units of mt.
-        let mt = self.point.top_mass();
-        let prefactor = -1. / (16. * PI * PI * mt);
-        let log_scale = 0.577_215_664_901_532_9 + mu_squared.ln() - 2. * mt.ln();
-        let mut scale = vec![prefactor];
-        for n in 1..raw.coefficients.len() {
-            scale.push(scale[n - 1] * log_scale / n as f64);
-        }
         let projector =
             VirtualProjector::new(self.point, mu_squared, N_LIGHT, TopCoupling::Decoupled)?;
         let colour_basis;
@@ -369,7 +481,6 @@ impl VirtualProjection<'_> {
                             [h.amplitude, ZERO],
                             &QQBAR_COLOUR_GRAM,
                             &raw,
-                            &scale,
                             self.last,
                             |bare| projector.qqbar(&h, bare),
                         )
@@ -389,7 +500,6 @@ impl VirtualProjection<'_> {
                             [h.amplitudes[0], h.amplitudes[1], ZERO],
                             &GG_COLOUR_GRAM,
                             &raw,
-                            &scale,
                             self.last,
                             |bare| projector.gg(&h, bare),
                         )
@@ -450,10 +560,11 @@ impl VirtualProjection<'_> {
                     .take((FIRST - raw.first) as usize)
                     .flatten()
                     .flatten()
-                    .map(|z| prefactor.abs() * z.re.hypot(z.im))
+                    .map(|z| z.re.hypot(z.im))
                     .fold(0., f64::max),
                 highest_master_power_needed: self.highest_master_power_needed(),
                 numerator_holdout_max_scaled_error: self.weights.largest_numerator_check,
+                numerator_accuracy: self.weights.numerator_accuracy(self.numerator_tolerance)?,
                 numerator_seconds: self.numerator_seconds,
                 reduction_seconds: self.reduction_seconds,
                 master_transport_seconds: 0.,
@@ -472,7 +583,6 @@ fn finalize_row<const N: usize>(
     born: [C64; N],
     gram: &[[f64; N]; N],
     raw: &RawAmplitude,
-    scale: &[f64],
     last: i32,
     project: impl FnOnce(&[[C64; N]; 5]) -> Subtracted<N>,
 ) -> VirtualHelicity {
@@ -487,13 +597,11 @@ fn finalize_row<const N: usize>(
     for power in FIRST..=last {
         let out = (power - FIRST) as usize;
         let j = (power - raw.first) as usize;
-        for (k, &s) in scale.iter().take(j + 1).enumerate() {
-            for c in 0..N {
-                bare[out][c] += raw.coefficients[j - k][index][c] * s;
-                let w = 2.0 * born_metric[c] * s.abs();
-                master_abs_error[out] += w * raw.scalar_abs_error[j - k][index][c];
-                roundoff[out] += w * raw.projection_roundoff_estimate[j - k][index][c];
-            }
+        for c in 0..N {
+            bare[out][c] = raw.coefficients[j][index][c];
+            let w = 2.0 * born_metric[c];
+            master_abs_error[out] += w * raw.scalar_abs_error[j][index][c];
+            roundoff[out] += w * raw.projection_roundoff_estimate[j][index][c];
         }
     }
     let physical = project(&bare);

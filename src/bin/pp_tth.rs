@@ -1,8 +1,16 @@
-use pp_tth::calculator::LightQuarkCalculator;
+use pp_tth::calculator::{
+    ComplexWaypoint, FULL_VIRTUAL_N_LIGHT, FullVirtualCalculator, FullVirtualEvaluation,
+    FullVirtualOptions, FullVirtualSource, LightQuarkCalculator,
+};
+use pp_tth::contraction::PointReductionTable;
 use pp_tth::families::Channel;
 use pp_tth::kinematics::PhaseSpacePoint;
+use pp_tth::master_bank::BankPoint;
 use pp_tth::renormalization::born_and_poles;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::io::{self, BufWriter, Write};
+use std::path::PathBuf;
 
 #[derive(Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
@@ -10,13 +18,40 @@ enum Contribution {
     #[default]
     LightQuark,
     BornAndPoles,
+    FullVirtual,
 }
 
 fn quark_channel() -> Channel {
     Channel::Qqbar
 }
 
-use std::io::{self, BufWriter, Write};
+type Momenta = [[f64; 4]; 5];
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum InputPoint {
+    Plain(Momenta),
+    WithOptions(FullPoint),
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FullPoint {
+    momenta: Momenta,
+    causal_height: Option<f64>,
+    #[serde(default)]
+    waypoints: Vec<ComplexWaypoint>,
+    reduction_table: Option<PathBuf>,
+    warm_digits: Option<u32>,
+}
+
+struct Event {
+    point: PhaseSpacePoint,
+    causal_height: Option<f64>,
+    waypoints: Vec<ComplexWaypoint>,
+    reduction_table: Option<PathBuf>,
+    warm_digits: Option<u32>,
+}
 
 #[derive(Deserialize)]
 struct Request {
@@ -28,33 +63,147 @@ struct Request {
     higgs_mass: f64,
     mu_squared: f64,
     n_light: u32,
-    boundary_cache: Option<std::path::PathBuf>,
-    points: Vec<[[f64; 4]; 5]>,
+    boundary_cache: Option<PathBuf>,
+    points: Vec<InputPoint>,
+    anchor: Option<Momenta>,
+    anchor_reduction_table: Option<PathBuf>,
+    published_boundary: Option<PathBuf>,
+    #[serde(flatten)]
+    full_options: FullVirtualOptions,
+    #[serde(flatten)]
+    extra: BTreeMap<String, serde_json::Value>,
 }
 
 fn run() -> Result<(), String> {
     let request: Request = serde_json::from_reader(io::stdin().lock())
         .map_err(|e| format!("invalid input JSON: {e}"))?;
-    let points = request
-        .points
-        .into_iter()
-        .enumerate()
-        .map(|(i, p)| {
-            PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass)
-                .map_err(|e| format!("point {}: {e}", i + 1))
-        })
-        .collect::<Result<Vec<_>, _>>()?;
+    evaluate_request(request)
+}
+
+fn evaluate_request(request: Request) -> Result<(), String> {
     let mu_squared = request.mu_squared;
     if !(mu_squared.is_finite() && mu_squared > 0.) {
         return Err("μ² must be finite and positive".into());
     }
-    if points.is_empty() {
-        return writeln!(io::stdout().lock(), "[]").map_err(|e| e.to_string());
-    }
+    let full = matches!(request.contribution, Contribution::FullVirtual);
+    let point = |p| PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass);
+    let points = request
+        .points
+        .into_iter()
+        .enumerate()
+        .map(|(i, input)| {
+            let (momenta, waypoints, reduction_table, warm_digits, causal_height) = match input {
+                InputPoint::Plain(momenta) => (momenta, Vec::new(), None, None, None),
+                InputPoint::WithOptions(event) if full => (
+                    event.momenta,
+                    event.waypoints,
+                    event.reduction_table,
+                    event.warm_digits,
+                    event.causal_height,
+                ),
+                InputPoint::WithOptions(_) => {
+                    return Err("per-point options require contribution full_virtual".into());
+                }
+            };
+            let point = point(momenta).map_err(|e| format!("point {}: {e}", i + 1))?;
+            Ok(Event {
+                point,
+                causal_height,
+                waypoints,
+                reduction_table,
+                warm_digits,
+            })
+        })
+        .collect::<Result<Vec<_>, String>>()?;
     let n_light = request.n_light;
+    if points.is_empty() && !full {
+        return write_empty_batch();
+    }
     match request.contribution {
-        Contribution::BornAndPoles => write_batch(&points, |point| {
-            born_and_poles(request.channel, point, mu_squared, n_light)
+        Contribution::FullVirtual => {
+            if let Some(key) = request.extra.keys().next() {
+                return Err(format!(
+                    "unknown full_virtual batch field {key:?}. The reduction_table and waypoints fields belong to a point"
+                ));
+            }
+            if n_light != FULL_VIRTUAL_N_LIGHT {
+                return Err("full_virtual requires n_light = 5".into());
+            }
+            let anchor = point(
+                request
+                    .anchor
+                    .ok_or("full_virtual requires an explicit anchor (five external momenta)")?,
+            )
+            .map_err(|e| format!("anchor: {e}"))?;
+            let options = request.full_options;
+            options.validate()?;
+            let source = FullVirtualSource::from_paths(
+                request.boundary_cache.as_deref(),
+                request.published_boundary.as_deref(),
+            )?;
+            if points.is_empty() {
+                return write_empty_batch();
+            }
+            for (i, event) in points.iter().enumerate() {
+                FullVirtualEvaluation {
+                    waypoints: &event.waypoints,
+                    causal_height: event.causal_height,
+                    ..Default::default()
+                }
+                .validate_route()
+                .map_err(|e| format!("point {}: {e}", i + 1))?;
+                if let Some(warm_digits) = event.warm_digits {
+                    FullVirtualOptions {
+                        warm_digits: Some(warm_digits),
+                        ..options
+                    }
+                    .validate()
+                    .map_err(|e| format!("point {}: {e}", i + 1))?;
+                }
+                FullVirtualCalculator::validate_path(&anchor, &event.point, &event.waypoints)
+                    .map_err(|e| format!("point {}: {e}", i + 1))?;
+                if let Some(path) = &event.reduction_table {
+                    let at = BankPoint::from_point(&event.point)
+                        .map_err(|e| format!("point {}: {e}", i + 1))?;
+                    PointReductionTable::check_file(path, &at, request.channel).map_err(|e| {
+                        format!("point {} reduction table {}: {e}", i + 1, path.display())
+                    })?;
+                }
+            }
+            let anchor_table = request
+                .anchor_reduction_table
+                .as_deref()
+                .map(PointReductionTable::open)
+                .transpose()
+                .map_err(|e| format!("anchor reduction table: {e}"))?;
+            let calc = FullVirtualCalculator::prepare_with_source(
+                request.channel,
+                &anchor,
+                options,
+                source,
+                anchor_table.as_ref(),
+            )?;
+            write_batch(&points, |event| {
+                let table = event
+                    .reduction_table
+                    .as_deref()
+                    .map(PointReductionTable::open)
+                    .transpose()
+                    .map_err(|e| format!("event reduction table: {e}"))?;
+                calc.evaluate_with(
+                    &event.point,
+                    mu_squared,
+                    FullVirtualEvaluation {
+                        waypoints: &event.waypoints,
+                        causal_height: event.causal_height,
+                        reduction_table: table.as_ref(),
+                        warm_digits: event.warm_digits,
+                    },
+                )
+            })
+        }
+        Contribution::BornAndPoles => write_batch(&points, |event| {
+            born_and_poles(request.channel, &event.point, mu_squared, n_light)
         }),
         Contribution::LightQuark => {
             let calc = match request.boundary_cache {
@@ -62,16 +211,24 @@ fn run() -> Result<(), String> {
                 None => LightQuarkCalculator::new()?,
             };
             match request.channel {
-                Channel::Qqbar => write_batch(&points, |p| calc.evaluate(p, mu_squared, n_light)),
-                Channel::Gg => write_batch(&points, |p| calc.evaluate_gg(p, mu_squared, n_light)),
+                Channel::Qqbar => {
+                    write_batch(&points, |e| calc.evaluate(&e.point, mu_squared, n_light))
+                }
+                Channel::Gg => {
+                    write_batch(&points, |e| calc.evaluate_gg(&e.point, mu_squared, n_light))
+                }
             }
         }
     }
 }
 
+fn write_empty_batch() -> Result<(), String> {
+    writeln!(io::stdout().lock(), "[]").map_err(|e| e.to_string())
+}
+
 fn write_batch<T: Serialize>(
-    points: &[PhaseSpacePoint],
-    evaluate: impl Fn(&PhaseSpacePoint) -> Result<T, String>,
+    points: &[Event],
+    evaluate: impl Fn(&Event) -> Result<T, String>,
 ) -> Result<(), String> {
     let results = points
         .iter()
@@ -88,9 +245,21 @@ fn write_batch<T: Serialize>(
 fn main() -> std::process::ExitCode {
     if let Some(arg) = std::env::args_os().nth(1) {
         if arg == "--help" || arg == "-h" {
-            println!(
-                "pp_tth reads a JSON batch on stdin and writes one result per point as a JSON array.\nRequired fields: top_mass, higgs_mass, mu_squared, n_light, points.\nEach point lists (E,px,py,pz) for the two incoming beams, top, antitop and Higgs in GeV.\nOptional fields: channel (qqbar or gg), contribution (light_quark or born_and_poles), boundary_cache (directory)."
-            );
+            println!(concat!(
+                "pp_tth reads a JSON batch on stdin and writes one result per point as a JSON array.\n",
+                "Supply top_mass, higgs_mass, mu_squared, n_light and points. Each point lists (E,px,py,pz) ",
+                "for the two incoming beams, top, antitop and Higgs in GeV.\n",
+                "Choose channel qqbar or gg and contribution light_quark, born_and_poles or full_virtual. ",
+                "Set boundary_cache to persist scalar sources.\n",
+                "full_virtual requires anchor (five external momenta) and n_light = 5. ",
+                "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (default 12), ",
+                "warm_digits and anchor_reduction_table. Set published_boundary to an explicit ",
+                "Buccioni one_loop_amflow directory to use its measured physical anchor.\n",
+                "Each full_virtual point can also be an object with momenta, waypoints, ",
+                "causal_height, warm_digits and reduction_table. A positive causal_height requests ",
+                "a certified contour. Each explicit waypoint lists five [real,imag] ",
+                "pairs in absolute (s12,t13,t14,t23,t24)/mt²."
+            ));
             return std::process::ExitCode::SUCCESS;
         }
         eprintln!("unrecognized argument {arg:?}; use --help");
@@ -120,5 +289,53 @@ fn main() -> std::process::ExitCode {
             eprintln!("{e}");
             std::process::ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::{Value, json};
+
+    fn request() -> Value {
+        let t = 2.0_f64.sqrt();
+        let h = 3.0_f64.sqrt();
+        let beam = t + 0.5 * h;
+        let p = [
+            [beam, 0., 0., beam],
+            [beam, 0., 0., -beam],
+            [t, 1., 0., 0.],
+            [t, 0., 1., 0.],
+            [h, -1., -1., 0.],
+        ];
+        json!({"contribution":"full_virtual", "channel":"gg", "top_mass":1., "higgs_mass":1.,
+               "mu_squared":1., "n_light":5, "anchor":p, "points":[p]})
+    }
+
+    fn evaluate(wire: Value) -> Result<(), String> {
+        evaluate_request(serde_json::from_value(wire).map_err(|e| e.to_string())?)
+    }
+
+    #[test]
+    fn malformed_full_virtual_batches_fail_before_solving() {
+        let mut missing = request();
+        missing.as_object_mut().unwrap().remove("anchor");
+        assert!(evaluate(missing).unwrap_err().contains("explicit anchor"));
+        for (field, value, reason) in [
+            ("n_light", json!(4), "n_light = 5"),
+            ("last_epsilon_power", json!(3), "last_epsilon_power"),
+            ("warm_digits", json!(20), "warm_digits"),
+            ("reduction_table", json!("table.json"), "belong to a point"),
+        ] {
+            let mut r = request();
+            r[field] = value;
+            assert!(evaluate(r).unwrap_err().contains(reason));
+        }
+        let mut r = request();
+        r["points"] = json!([{"momenta":r["anchor"], "warm_digits":15}]);
+        assert!(evaluate(r).unwrap_err().contains("point 1: digits"));
+        let mut r = request();
+        r["points"] = json!([{"momenta":r["anchor"], "waypoints":[[[1.,0.]]]}]);
+        assert!(serde_json::from_value::<Request>(r).is_err());
     }
 }

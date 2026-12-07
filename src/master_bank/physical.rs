@@ -5,14 +5,14 @@
 
 use super::{BoundaryMeasurement, BoundaryPlan, CommonBank, ScalarBank, SectorCatalog};
 use crate::families::ScalarSector;
-use crate::transport::{Preparation, SharedMasters};
+use crate::transport::{MasterSolution, Preparation, SharedMasters};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::time::{Duration, Instant};
 use symbolica::domains::integer::IntegerRing;
 use symbolica::prelude::*;
 use symbolica_amflow::Prescription;
-use symbolica_amflow::algebraic::{AlgebraicKinematicSystem, KernelSolution};
+use symbolica_amflow::algebraic::AlgebraicKinematicSystem;
 use symbolica_amflow::transport_cache::BoundaryIdentity;
 use symbolica_amflow::{Error, FlowOptions, LaurentExpansion, Precision, Result, RunContext};
 
@@ -130,6 +130,8 @@ pub struct PhysicalConnection {
     /// Kernel transports J_i = ε^shear_i I_i. The public result undoes this.
     pub epsilon_shear: Vec<i32>,
     pub construction: Duration,
+    pub scalar_geometry: Duration,
+    pub scalar_derivatives: Duration,
     pub source_plan: BoundaryPlan,
     system: AlgebraicKinematicSystem,
     parameters: Vec<Symbol>,
@@ -218,9 +220,11 @@ impl PhysicalConnection {
         )
         .map_err(Error::InvalidInput)?;
         let mut common = CommonBank::from_local(local).map_err(Error::InvalidInput)?;
+        let scalar_geometry = start.elapsed();
         let masters = common.masters().cloned().collect::<Vec<_>>();
         let n = masters.len();
         let connection = common.connection().map_err(Error::IncompleteReduction)?;
+        let scalar_derivatives = start.elapsed() - scalar_geometry;
         let mut sparse = Vec::new();
         let mut constraints = Vec::new();
         for dir in &directions {
@@ -298,6 +302,8 @@ impl PhysicalConnection {
             directions,
             epsilon_shear: shear,
             construction: start.elapsed(),
+            scalar_geometry,
+            scalar_derivatives,
             source_plan,
             system,
             parameters,
@@ -435,6 +441,7 @@ impl PhysicalConnection {
             runtime,
             groups: vec![],
             last,
+            source: BankSource::SuppliedMeasurements,
         })
     }
 
@@ -503,16 +510,27 @@ impl PhysicalConnection {
         } else {
             (solve()?, false)
         };
+        let restored = hit
+            || (!groups.is_empty() && groups.iter().all(|g| g.reused_columns == g.master_count));
         Ok((
             PreparedBank {
                 connection: self,
                 runtime,
                 groups,
                 last,
+                source: BankSource::NativeAmf { restored },
             },
             hit,
         ))
     }
+}
+
+/// Provenance of the ordered values at the physical anchor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum BankSource {
+    NativeAmf { restored: bool },
+    SuppliedMeasurements,
 }
 
 pub struct PreparedBank {
@@ -520,9 +538,14 @@ pub struct PreparedBank {
     pub groups: Vec<BoundaryMeasurement>,
     runtime: SharedMasters,
     last: i32,
+    source: BankSource,
 }
 
 impl PreparedBank {
+    pub fn source_provenance(&self) -> BankSource {
+        self.source
+    }
+
     pub fn preparation(&self) -> &Preparation {
         self.runtime.preparation()
     }
@@ -534,7 +557,7 @@ impl PreparedBank {
         target: &BankPoint,
         options: &FlowOptions,
         ctx: &RunContext,
-    ) -> Result<KernelSolution> {
+    ) -> Result<MasterSolution> {
         if target.higgs_mass_squared != self.connection.anchor.higgs_mass_squared {
             return Err(Error::InvalidInput(
                 "target Higgs mass differs from its anchor".into(),
@@ -573,7 +596,7 @@ impl PreparedBank {
         waypoints: &[Vec<Complex<Rational>>],
         options: &FlowOptions,
         ctx: &RunContext,
-    ) -> Result<KernelSolution> {
+    ) -> Result<MasterSolution> {
         let z = &self.connection.parameters;
         if end.len() != z.len() || waypoints.iter().any(|p| p.len() != z.len()) {
             return Err(Error::InvalidInput(

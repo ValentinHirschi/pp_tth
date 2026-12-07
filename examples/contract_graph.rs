@@ -36,7 +36,29 @@ fn comparison(a: &ColourHelicities, b: &ColourHelicities, f: C64) -> f64 {
 
 fn main() -> Result<(), String> {
     let mode = std::env::args().nth(1).unwrap_or_else(|| "tree".into());
-    let p = physical_point(0)?;
+    let archived_index = std::env::var("PP_TTH_POINT_INDEX")
+        .ok()
+        .map(|v| v.parse::<usize>().map_err(|e| e.to_string()))
+        .transpose()?
+        .unwrap_or(0);
+    if archived_index >= 5 {
+        return Err("PP_TTH_POINT_INDEX must be one of the five archived events (0..4)".into());
+    }
+    let p = if mode.starts_with("paper-") {
+        use pp_tth::{kinematics::Orientation, master_bank::PublishedBoundary};
+        let at = PublishedBoundary::point();
+        let mt = PublishedBoundary::top_mass_squared().to_f64().sqrt();
+        let mh = mt * at.higgs_mass_squared.to_f64().sqrt();
+        PhaseSpacePoint::from_invariants(
+            at.coordinates.each_ref().map(|x| x.to_f64()),
+            mt,
+            mh,
+            Orientation::Negative,
+        )
+        .map_err(|e| e.to_string())?
+    } else {
+        physical_point(archived_index)?
+    };
     if mode == "point-chart" {
         let point = BankPoint::from_point(&p).map_err(|e| e.to_string())?;
         println!(
@@ -47,6 +69,83 @@ fn main() -> Result<(), String> {
     }
     let model = tt_h_model()?;
     for channel in [Channel::Qqbar, Channel::Gg] {
+        if mode == "sample-plans" {
+            let graphs = generate_diagrams(channel, 1, model.clone())?;
+            let unit = PhaseSpacePoint::new(
+                p.momenta().map(|r| r.map(|x| x / p.top_mass())),
+                1.,
+                p.higgs_mass() / p.top_mass(),
+            )
+            .map_err(|e| e.to_string())?;
+            let mut largest = 0_f64;
+            let mut count = 0;
+            let mut unequal = 0;
+            let mut direct_s = 0.;
+            let mut planned_s = 0.;
+            let colours = if channel == Channel::Gg { 3 } else { 2 };
+            for g in &graphs.diagrams {
+                for d in [5, 6, 7] {
+                    let graph = GraphContraction::new(g, channel, d)?;
+                    let plan = graph.prepare(&unit)?;
+                    for sample in [
+                        [0.37, -0.12, 0.73, -0.51, 0.61, 0.23, -0.19],
+                        [-1.02, 0.43, -0.27, 0.95, 0.77, -0.13, 0.42],
+                    ] {
+                        let k = &sample[..d];
+                        let t = Instant::now();
+                        let direct = graph.evaluate(&unit, k)?;
+                        direct_s += t.elapsed().as_secs_f64();
+                        let t = Instant::now();
+                        let sampled = plan.evaluate(k)?;
+                        planned_s += t.elapsed().as_secs_f64();
+                        let scale = direct
+                            .iter()
+                            .flatten()
+                            .copied()
+                            .map(norm)
+                            .fold(f64::MIN_POSITIVE, f64::max);
+                        for h in 0..16 {
+                            for c in 0..colours {
+                                let (u, v) = (direct[h][c], sampled[h][c]);
+                                largest = largest.max(norm(u - v) / scale);
+                                unequal += usize::from(u != v);
+                                count += 1;
+                            }
+                        }
+                    }
+                }
+            }
+            println!(
+                "{}",
+                json!({"channel":channel,"graphs":graphs.diagrams.len(),"dimensions":[5,6,7],"independent_loop_vectors":2,"physical_components":count,"numerically_unequal_components":unequal,"worst_scaled_difference":largest,"direct_seconds":direct_s,"prepared_seconds":planned_s})
+            );
+            if largest > 1e-12 {
+                return Err(
+                    "fixed-colour reuse disagrees with independent component contractions".into(),
+                );
+            }
+            continue;
+        }
+        if matches!(mode.as_str(), "paper-qq" | "paper-gg") {
+            if (channel == Channel::Gg) != (mode == "paper-gg") {
+                continue;
+            }
+            let select = std::env::args().nth(2);
+            let graphs = generate_diagrams(channel, 1, model.clone())?;
+            for g in &graphs.diagrams {
+                let r = route_diagram(g)?;
+                if select.as_ref().is_some_and(|v| *v != r.name) {
+                    continue;
+                }
+                let t = Instant::now();
+                let w = HelicityTargets::from_diagram(g, channel, &p)?;
+                println!(
+                    "{}",
+                    json!({"channel":channel,"graph":r.name,"rank":w.check.rank,"target_holdout":w.check.largest_scaled_error,"cartesian_holdout":w.check.largest_cartesian_error,"chart_condition":w.check.condition,"seconds":t.elapsed().as_secs_f64()})
+                );
+            }
+            continue;
+        }
         if matches!(mode.as_str(), "table-qq" | "table-gg") {
             if (channel == Channel::Gg) != (mode == "table-gg") {
                 continue;
@@ -60,7 +159,9 @@ fn main() -> Result<(), String> {
                 Some("partial") | None => MissingTableRows::ExactReduction,
                 _ => return Err("choose strict or partial table coverage".into()),
             };
+            let reading = Instant::now();
             let table = PointReductionTable::open(input)?;
+            let table_read_s = reading.elapsed().as_secs_f64();
             let graphs = generate_diagrams(channel, 1, model.clone())?;
             let mut selected = Vec::new();
             for g in &graphs.diagrams {
@@ -118,7 +219,7 @@ fn main() -> Result<(), String> {
             let verified = modular.verify_table()?;
             println!(
                 "{}",
-                json!({"channel":channel,"scope":scope,"graphs":selected.len(),"ordered_masters":exact.masters.len(),"reconstructed_targets_used":modular.table_target_count(),"fallback_targets":modular.exact_target_count(),"local_master_maps":modular.table_local_master_count(),"exact_rational_rows_verified":verified,"complex_weights_compared":compared,"largest_scaled_difference":max_diff,"exact_reduction_s":exact_s,"modular_reduction_s":modular_s,"elapsed_s":start.elapsed().as_secs_f64()})
+                json!({"channel":channel,"point_index":archived_index,"table_read_s":table_read_s,"scope":scope,"graphs":selected.len(),"ordered_masters":exact.masters.len(),"reconstructed_targets_used":modular.table_target_count(),"fallback_targets":modular.exact_target_count(),"local_master_maps":modular.table_local_master_count(),"exact_rational_rows_verified":verified,"complex_weights_compared":compared,"physical_complex_weights_compared":if channel==Channel::Qqbar{compared/3*2}else{compared},"largest_scaled_difference":max_diff,"exact_reduction_s":exact_s,"modular_reduction_s":modular_s,"elapsed_s":start.elapsed().as_secs_f64()})
             );
             continue;
         }
@@ -143,7 +244,7 @@ fn main() -> Result<(), String> {
             }
             let b = BankPoint::from_point(&p).map_err(|e| e.to_string())?;
             let families=inputs.into_iter().map(|((family,coordinates),targets)| json!({"family":family,"coordinates":coordinates.map(|i|if i>=0{json!({"propagator":i})}else{json!({"isp":-1-i})}),"targets":targets})).collect::<Vec<_>>();
-            let manifest = json!({"channel":channel, "point":{"id":"one-loop-probes-0","chart":["h","s","t13","t14","t23","t24"],
+            let manifest = json!({"channel":channel, "point":{"id":format!("one-loop-probes-{archived_index}"),"chart":["h","s","t13","t14","t23","t24"],
                 "coordinates":std::iter::once(b.higgs_mass_squared).chain(b.coordinates).map(|v|v.to_string()).collect::<Vec<_>>()}, "families":families});
             let output = std::env::args()
                 .nth(2)

@@ -1,0 +1,199 @@
+{
+  "schema": "pp-tth-point-table-campaign-v1",
+  "quantity": "Reduction of signed scalar integrals from each archived event's native numerical helicity projector. Every coefficient is a rational function of epsilon at that exact fixed point.",
+  "dimension": "d=4-2*epsilon",
+  "chart_units": "squared momenta and squared masses divided by m_t^2",
+  "local_basis": "Explicit per-family powers, ordered as the physical propagators followed by the listed irreducible scalar-product coordinates.",
+  "global_basis": "The amplitude runtime maps each local master once to its channel-wide scalar ordering.",
+  "reconstruction": "Finite-field RustRed Laporta, shared dimension evaluations, RustRed Newton/Thiele degree discovery, CRT with rational Wang/MQRR lifting, and separate reference elimination plus full row reselection.",
+  "profile": "cargo --release; one RustRed row worker, RAYON_NUM_THREADS=1; wall time excludes compiling and waiting for the shared process lock.",
+  "events": [
+    {
+      "archive_index": 0,
+      "archive_id": "archived",
+      "sqrt_s_GeV": 500.0,
+      "point": {
+        "chart": [
+          "h",
+          "s",
+          "t13",
+          "t14",
+          "t23",
+          "t24"
+        ],
+        "coordinates": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "hash": "bb518d4a6c76b899b535ce3a00b7a89e445857c7c63e7c07f0bc861ba85947cc",
+        "id": "one-loop-probes-0"
+      },
+      "channels": {
+        "qq": {
+          "native_target_manifest_sha256": "334c0e37fd13bde664a0849089bd95568f48566883cf0c16d81338cc3a721065",
+          "raw_table_sha256": "a54f9eb2def031f0fa1710d802802495381234fa2a70505fe160d2b270c3d532",
+          "raw_table_bytes": 519732,
+          "canonical_coefficient_sha256": "12815df2c865b460191c3f31838c9700b553a4f76a6a865d778cd7fa406295a2",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "1ccc7bd83807335e645d7c870040fe611ee0ddc8",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 21,
+          "real_signed_target_rows": 621,
+          "target_rows_containing_negative_powers": 409,
+          "target_rows_containing_auxiliary_ISP_numerators": 236,
+          "target_count_by_negative_power_rank": {
+            "0": 212,
+            "1": 295,
+            "2": 107,
+            "3": 7
+          },
+          "sum_local_master_columns_by_family": 139,
+          "ordered_global_master_count": 33,
+          "all_zero_families": 0,
+          "dense_entries": 5589,
+          "nonzero_entries": 1498,
+          "sum_distinct_nonzero_functions_by_family": 1365,
+          "max_epsilon_numerator_degree": 2,
+          "max_epsilon_denominator_degree": 2,
+          "max_rational_coefficient_height_bits": 955,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            32
+          ],
+          "training_prime_family_pairs": 301,
+          "accepted_training_epsilon_samples": 1836,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 33534,
+          "full_IBP_row_reselections": 42,
+          "initial_setup_seconds": 0.382874673,
+          "survey_fitting_and_candidate_validation_seconds": 4.9386550389999995,
+          "family_total_seconds": 6.555121269,
+          "process_reconstruction_seconds": 6.5758619419999995,
+          "massless_D10": {
+            "demand": "point-500-qq-d10-demand.json",
+            "table": "point-500-qq-d10-table.json",
+            "identical_to_complete_family_block": true,
+            "target_rows": 21,
+            "masters": 1,
+            "nonzero_entries": 10,
+            "training_primes": 5,
+            "accepted_training_epsilon_samples": 27,
+            "maximum_coefficient_height_bits": 106,
+            "fresh_all_cell_checks": 126,
+            "process_reconstruction_seconds": 0.05513963
+          },
+          "published": {
+            "filename": "point-500-qq-table.json.gz",
+            "gzip_sha256": "2ffc0a3df1e582525e3c16d96f17db8333ec5ace1550fd2062a20aacb4311143",
+            "raw_sha256": "a54f9eb2def031f0fa1710d802802495381234fa2a70505fe160d2b270c3d532",
+            "gzip_bytes": 151193,
+            "raw_bytes": 519732,
+            "gzip_mtime": 0,
+            "gzip_original_name_stored": false
+          },
+          "native_runtime_comparison": {
+            "channel": "qqbar",
+            "complex_weights_compared": 9504,
+            "elapsed_s": 2.537210851,
+            "exact_rational_rows_verified": 621,
+            "exact_reduction_s": 0.8764000210000003,
+            "fallback_targets": 0,
+            "graphs": 39,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 139,
+            "modular_reduction_s": 0.03086897200000001,
+            "ordered_masters": 33,
+            "point_index": 0,
+            "reconstructed_targets_used": 621,
+            "scope": "full",
+            "table_read_s": 0.042552864,
+            "physical_complex_weights_compared": 6336,
+            "padded_zero_colour_entries": 3168
+          }
+        },
+        "gg": {
+          "native_target_manifest_sha256": "bf57cc03367cb324ab8303bb0bf8998820cb063fa67a7a3894e24674bf68c809",
+          "raw_table_sha256": "01b1ef52ef81ab38e63fb93177660478383f88af1aa4d498de19de423f165e1c",
+          "raw_table_bytes": 4290891,
+          "canonical_coefficient_sha256": "487caa2e0bb0ad2c0916142c003595ef4e8fc2e0070746fcdc435c7c98fce79d",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "1ccc7bd83807335e645d7c870040fe611ee0ddc8",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 81,
+          "real_signed_target_rows": 4276,
+          "target_rows_containing_negative_powers": 3211,
+          "target_rows_containing_auxiliary_ISP_numerators": 1233,
+          "target_count_by_negative_power_rank": {
+            "0": 1065,
+            "1": 1943,
+            "2": 1107,
+            "3": 158,
+            "4": 3
+          },
+          "sum_local_master_columns_by_family": 663,
+          "ordered_global_master_count": 82,
+          "all_zero_families": 2,
+          "dense_entries": 53818,
+          "nonzero_entries": 11156,
+          "sum_distinct_nonzero_functions_by_family": 10369,
+          "max_epsilon_numerator_degree": 3,
+          "max_epsilon_denominator_degree": 3,
+          "max_rational_coefficient_height_bits": 1182,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            37
+          ],
+          "training_prime_family_pairs": 1654,
+          "accepted_training_epsilon_samples": 11201,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 322908,
+          "full_IBP_row_reselections": 162,
+          "initial_setup_seconds": 2.89380922,
+          "survey_fitting_and_candidate_validation_seconds": 64.273658758,
+          "family_total_seconds": 76.629055681,
+          "process_reconstruction_seconds": 76.760029426,
+          "published": {
+            "filename": "point-500-gg-table.json.gz",
+            "gzip_sha256": "33c32e248f83172dc8f2c071cf3ca7c895f1ff640d14d2ad6c29333d31d3837d",
+            "raw_sha256": "01b1ef52ef81ab38e63fb93177660478383f88af1aa4d498de19de423f165e1c",
+            "gzip_bytes": 1460327,
+            "raw_bytes": 4290891,
+            "gzip_mtime": 0,
+            "gzip_original_name_stored": false
+          },
+          "native_runtime_comparison": {
+            "channel": "gg",
+            "complex_weights_compared": 23616,
+            "elapsed_s": 40.367052197,
+            "exact_rational_rows_verified": 4276,
+            "exact_reduction_s": 15.857653315999999,
+            "fallback_targets": 0,
+            "graphs": 164,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 663,
+            "modular_reduction_s": 0.2851342190000001,
+            "ordered_masters": 82,
+            "point_index": 0,
+            "reconstructed_targets_used": 4276,
+            "scope": "full",
+            "table_read_s": 0.273935176,
+            "physical_complex_weights_compared": 23616,
+            "padded_zero_colour_entries": 0
+          }
+        }
+      }
+    }
+  ]
+}

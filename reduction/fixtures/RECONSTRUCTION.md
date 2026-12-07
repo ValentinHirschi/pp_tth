@@ -33,11 +33,11 @@ The compact massive families fix $m_H^2/m_t^2=12/23$. The physical five-master t
 | `box-de` | $s,a,b$ | Three full derivative matrices for the nine physical heavy-box masters |
 | `pentagon` and `pentagon-boxes` | $s,x_{13},x_{14},x_{23},x_{24}$ | Five dotted pentagon targets onto the top master and all five four-line masters, respectively. Each $x_{ij}$ is twice an incoming momentum dotted with the outgoing top or antitop |
 | `pentagon-survey` | Same five pentagon invariants | Measured scalar and coordinate degrees of all 115 coefficients across the twenty-three RustRed masters |
-| `rank-three` and `rank-three-survey` | $s,t_{13},t_{14},t_{23},t_{24}$ | The five genuinely projected $D_j^3$ targets of the $gg$ graph D099, $t_{ij}=1-x_{ij}$. The first run takes the four-line master left after each pinch. The survey requests every master coefficient of all five targets |
+| `rank-three`, `rank-three-first` and `rank-three-survey` | $s,t_{13},t_{14},t_{23},t_{24}$ | The five projected $D_j^3$ targets of the $gg$ graph D099, $t_{ij}=1-x_{ij}$. The first two modes request the four-line master left after each pinch, for all five targets or just $D_0^3$. The survey covers every master coefficient of the five targets |
 
 ## How probes are counted
 
-A probe evaluates every requested target and master coefficient at one prime and one coordinate vector. The degree survey uses RustRed’s Newton/Thiele interpolation on independent affine lines at two primes. The dense fit uses all monomials through the observed numerator and denominator total degrees. The guided fit tests the irreducible factors of propagator-based modified Cayley and Gram determinants against each sampled denominator. Each unknown residual denominator retains unrestricted dependence on dimension and kinematics within the observed degree bound. This adaptation follows the univariate denominator tests used in massless five-point amplitude reconstruction. [Abreu et al.](https://arxiv.org/abs/1904.00945)
+A probe evaluates every requested target and master coefficient at one prime and one coordinate vector. RustRed supplies distinct 62-bit primes immediately below $2^{62}$. The degree survey uses RustRed’s Newton/Thiele interpolation on independent affine lines at two primes. The dense fit uses all monomials through the observed numerator and denominator total degrees. The guided fit tests the irreducible factors of propagator-based modified Cayley and Gram determinants against each sampled denominator. Each unknown residual denominator retains unrestricted dependence on dimension and kinematics within the observed degree bound. This adaptation follows the univariate denominator tests used in massless five-point amplitude reconstruction. [Abreu et al.](https://arxiv.org/abs/1904.00945)
 
 After clearing matched denominators, outputs with identical candidate numerator supports share one Vandermonde matrix and use separate right-hand sides. RustRed accumulates CRT residues and races rational reconstruction methods for each normalized coefficient. A fit becomes eligible for export after stabilization across primes and verification at eight off-slice points on each of two unused primes. The report identifies the independent implementation used for those final samples. Each of the two physical triangle connections additionally satisfies the exact rational zero-curvature identity for all 25 matrix entries.
 
@@ -45,9 +45,23 @@ When the total-degree ansatz exceeds the matrix limit, separate coordinate-line 
 
 The report counts attempts, successful samples, oracle errors, fitting primes, prime restarts, validation and elapsed time. Both methods use the same prefix of each training-point stream for a matched comparison. Discovery and held-out verification are executed once. The standalone totals charge those phases to each method. The comparison total counts every oracle invocation actually executed, including repeated training inputs between methods. Fixture timings include selection, reduction, interpolation and verification wherever indicated by their field names.
 
-
 ## Resource settings
 
 The reference run permits 1,300 independent unknowns in each dense linear fit, 100,000 candidate monomials per output for sparse root identification, 8,192 consecutive samples per geometric progression, and 32 training primes. The environment variables `PP_TTH_DENSE_UNKNOWNS`, `PP_TTH_SPARSE_CANDIDATES`, `PP_TTH_SPARSE_SAMPLES` and `PP_TTH_LIFT_PRIMES` override these budgets. The training-prime budget accepts 2 through 4,096. Held-out primes remain disjoint for all supported training budgets. Each metric file records the settings actually used. A smaller budget provides a repeatable way to measure failure and measure the linear complexity of a difficult coefficient on a genuine geometric sequence. For a polynomial numerator over the tested denominator, this complexity bounds the number of its nonzero monomials from below.
 
-For the heavy box, the momentum-space solver differentiates the external chord Gram matrix and reduces the resulting signed integrals in RustRed. Opposite orientations of the equal-mass tadpole coincide. The four equal-mass triangles with one null chord are divided differences on four squared-momentum arguments. This gives the exact relation $aI_{1110}=(s-b)I_{1011}+(a-s)I_{1101}+bI_{0111}$ used to project the raw Laporta columns onto nine physical masters. The final 16 checks use a separately compiled projective Feynman-parameter solver on the same physical basis.
+For the heavy box, the momentum-space solver differentiates the external chord Gram matrix and reduces the resulting signed integrals in RustRed. Opposite orientations of the equal-mass tadpole coincide. The four equal-mass triangles with one null chord are divided differences on four squared-momentum arguments. This gives the exact relation $aI_{1110}=(s-b)I_{1011}+(a-s)I_{1101}+bI_{0111}$ used to project the raw Laporta columns onto nine physical masters. The final 16 checks use a separately compiled projective Feynman-parameter solver on the same physical basis. The first timed 16-point comparison took 0.010798552 s and predates executable-digest capture. The common release run records the SHA-256 of the live verifier alongside its own timing.
+
+The native `box_curvature` example reads the exported fractions, differentiates them in $\mathbb{Q}(d,s,a,b)$ and forms the three commutators. Common polynomial factors cancel after rational-function additions and multiplications. The native reconstruction also checks all 243 curvature components at eight generic points on each of two unused primes. From `reduction/`, the native proof is reproducible with the following commands.
+
+```sh
+cargo build --release --locked --offline -j4 --example box_curvature
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/box_curvature \
+  fixtures/box-de-reconstruction.json fixtures/box-de-native-exact-curvature.json
+```
+
+A separate computer-algebra check clears the denominators in $\mathbb{Q}[d,s,a,b]$ and sends the explicit polynomial identities to Singular 4.4.1. It proves all 81 entries for each of the three axis pairs. The supplemental driver uses the `Singular` executable on `PATH` or the executable named by `SINGULAR`.
+
+```sh
+python3 examples/verify_connection.py fixtures/box-de-reconstruction.json \
+  fixtures/box-de-exact-curvature.json
+```

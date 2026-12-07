@@ -502,5 +502,132 @@
         "exact_master_weights_s": 0.830195999
       }
     ]
+  },
+  "initial_binary64_gg_master_matrix": {
+    "D5_D6_training_sites": 10692,
+    "D7_validation_sites": 328,
+    "channel": "gg",
+    "diagrams": 164,
+    "generation_seconds": 0.298804962,
+    "ibp_setup_seconds": 0.017988366,
+    "last_weight_power": 4,
+    "lowest_weight_power": -1,
+    "masters": 82,
+    "offline_networks_and_catalog_seconds": 3.422761317,
+    "point_helicity_target_seconds": 4.972977248000003,
+    "point_ibp_and_master_weight_seconds": 17.386833846000002,
+    "point_index": 0,
+    "unique_targets": 4276,
+    "worst_numerator_residual": 1.964860021826748e-11,
+    "negative_weight_power_columns": [
+      [
+        0,
+        -1,
+        1146.0667871112764,
+        49772.33187083775
+      ],
+      [
+        1,
+        -1,
+        2030.4159352831523,
+        59447.392702853555
+      ],
+      [
+        2,
+        -1,
+        1258.738797364214,
+        47002.36990234653
+      ],
+      [
+        3,
+        -1,
+        2806.5682694152447,
+        34078.460739368296
+      ],
+      [
+        4,
+        -1,
+        1307.3341788157588,
+        58269.12376666886
+      ],
+      [
+        5,
+        -1,
+        2687.6482644005996,
+        39741.674964463
+      ],
+      [
+        6,
+        -1,
+        293.29335497523283,
+        36728.72351601317
+      ],
+      [
+        7,
+        -1,
+        1717.8087871003224,
+        26934.39763981218
+      ],
+      [
+        12,
+        -1,
+        177.10427622975442,
+        12359.25755177299
+      ]
+    ]
+  },
+  "initial_binary64_qq_five_point_sequential_projection": {
+    "channel": "qqbar",
+    "graph_generation_s": 0.080187336,
+    "graphs": 39,
+    "holdouts": [
+      78,
+      78,
+      78,
+      78,
+      78
+    ],
+    "largest_numerator_residual": [
+      1.5045741602104748e-12,
+      1.4429563338797498e-12,
+      1.481410924627196e-12,
+      7.496012108142299e-14,
+      3.635538329014734e-13
+    ],
+    "point_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "point_projection_s": [
+      0.31544325700000003,
+      0.318704084,
+      0.316241654,
+      0.30395682899999993,
+      0.30365693899999996
+    ],
+    "reusable_network_compilation_s": 0.41554120700000013,
+    "training_sites": [
+      1540,
+      1540,
+      1540,
+      1540,
+      1540
+    ]
+  },
+  "wide_published_gg_numerator_check": {
+    "channel": "gg",
+    "event": "Buccioni et al. Eq. (8.2), 1 TeV",
+    "graphs": 164,
+    "D7_sites": 328,
+    "old_binary64_target_holdout": 2.2849606176564626e-07,
+    "new_106bit_target_holdout": 8.546017203090504e-14,
+    "worst_target_graph": "D062",
+    "cartesian_holdout": 4.0325046448459496e-15,
+    "worst_cartesian_graph": "D038",
+    "graph_projection_seconds_including_reusable_network_compilation": 8.022006399,
+    "implementation": "HEPKit external wavefunctions and Cartesian D5/D6 samples in binary64. Symbolica DoubleFloat (106 bits) for inverse coordinate charts, change of basis, dimensional IBP coefficients, ordered numerator weights and master sum."
   }
 }

@@ -74,3 +74,54 @@ The script reuses the generated full-channel processes from the previous complex
 ```sh
 python3 benchmarks/oracle/reproduce_heavy.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/replay-full checks/oracle/heavy
 ```
+
+## Ordered one-loop scalar integrals
+
+The six-event bank gives the complex $\epsilon^{-2},\epsilon^{-1},\epsilon^0$ coefficients of 33 ordered quark-channel and 82 ordered gluon-channel scalar masters. Five events use the archived physical momenta. The sixth, `authors`, uses the exact rational masses and invariants in Buccioni et al.'s ancillary input. The colour and helicity factors enter only when the amplitude coefficients multiply these scalar integrals. The tables identify each master by a zero-based column and the SHA-256 of the compact, sorted-key JSON representation. [690 ordered rows](ordered_scalar_bank.csv) · [Master keys](../master-bank-keys.json) · [Numerical errors](ordered_scalar_errors.csv) · [Validation report](scalar_bank_validation.json)
+
+The raw integral uses $D=4-2\epsilon$, the measure $d^Dk/(i\pi^{D/2})$, denominators $(k+r_j)^2-m_j^2+i0$ and $m_t^2=\mu^2=1$. The interval on a key is $(r_i-r_j)^2$. The CutTools copy of OneLOop 3.6 in MG5_aMC 3.7.0 evaluates the scalar tadpoles through boxes in binary128. The conversion to the raw measure multiplies its Laurent series by $r_\Gamma=\Gamma(1-\epsilon)^2\Gamma(1+\epsilon)/\Gamma(1-2\epsilon)$. For infrared boxes the routing puts soft or collinear pairs on adjacent edges and keeps both diagonals hard. A second valid ordering repeats every binary128 call. [OneLOop](https://arxiv.org/abs/1007.4716) · [Scalar driver](scalar_bank.F90) · [Ordered-bank reproducer](reproduce_bank.py)
+
+For a pentagon with $S_{ij}=(r_i-r_j)^2-m_i^2-m_j^2$, the reproducer solves $S b=\mathbf1$ in exact rational arithmetic. Its dimension identity gives $I_5^{4-2\epsilon}=\sum_i b_i I_{4,\hat i}^{4-2\epsilon}-2\epsilon(\sum_i b_i)I_5^{6-2\epsilon}$. The dimension-shifted pentagon is finite at the supplied generic points, so its contribution begins at $\epsilon^1$. An independent binary64 COLLIER run evaluates all ranks, including its direct five-point scalar routine. COLLIER uses its DD branch and a finite $\Delta_{\rm IR}^{(2)}=\pi^2/6$ shift to match the OneLOop convention before applying $r_\Gamma$. [Pentagon dimension recurrence](https://doi.org/10.1103/PhysRevD.80.036003) · [COLLIER, Eq. 12](https://arxiv.org/abs/1604.06792) · [COLLIER driver](scalar_bank_collier.f90)
+
+Across the 690 rows the largest COLLIER differences by number of propagators are zero at the reported precision, $6.60\times10^{-16}$, $5.72\times10^{-15}$, $2.22\times10^{-14}$ and $5.94\times10^{-14}$. Each difference divides the absolute signed-component discrepancy by $\max(1,|\text{OneLOop binary128 component}|)$. Changing OneLOop to binary64 gives at most $1.74\times10^{-14}$ and changing its binary128 ordering gives $1.85\times10^{-32}$. Each error CSV gives the largest **absolute complex** difference per order across these three comparisons, with a floor of $10^{-28}\max(1,|z|)$. These are empirical numerical uncertainties. [Verification script](validate_bank.py) · [Full report](scalar_bank_validation.json)
+
+The timelike massless bubble has finite part $2-\gamma_E-\ln s+i\pi$. The massive triangle with two on-shell gluons has finite part $[\ln((1+\beta)/(1-\beta))-i\pi]^2/(2s)$ with $\beta=\sqrt{1-4/s}$. Each formula agrees at all six events within $2.11\times10^{-34}$ on the same component scale. At the exact authors' point, all 82 complex entries were compared with their independent finite-regulator AMFlow data. The largest differences at $\epsilon^{-2},\epsilon^{-1},\epsilon^0$ are $1.99\times10^{-31}$, $1.55\times10^{-26}$ and $5.19\times10^{-22}$ using $|z_{\rm oracle}-z_{\rm AMFlow}|/\max(1,|\Re z_{\rm AMFlow}|,|\Im z_{\rm AMFlow}|)$. Every complex absolute difference is inside the corresponding ancillary fit uncertainty. [Authors’ archived inputs and results](https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748/one_loop_amflow) · [Per-order comparison and denominators](scalar_bank_validation.json)
+
+An additional 144 rows give the raw $\epsilon^1,\epsilon^2,\epsilon^3$ coefficients for all tadpoles and bubbles. The tadpole uses $\Gamma(1+\epsilon)/[\epsilon(1-\epsilon)]$. For the bubble, the reproducer integrates the first four logarithmic moments of $x m_0^2+(1-x)m_1^2-sx(1-x)-i0$, splitting at every real root. It uses 75-decimal arithmetic and tanh-sinh step halving. It checks the lower orders against OneLOop and the massless result against its all-orders gamma functions. The per-order error is the larger of the observed change and $10^{-43}\max(1,|z|)$. The worst normalized differences from the 13 ancillary elementary masters are $5.37\times10^{-23}$, $1.05\times10^{-18}$ and $9.27\times10^{-15}$, each inside the authors-point fit uncertainty. [Positive orders and absolute errors](ordered_elementary_positive.csv) · [Feynman-parameter reproducer](elementary_bank.py)
+
+For the complete one-loop matrix, measured coefficient weights can begin at $\epsilon^{-1}$ for columns 0–7 and 10 in the quark channel and 0–7 and 12 in the gluon channel. A physical finite coefficient then receives the master’s $\epsilon^1$ contribution, and a physical $\epsilon^2$ coefficient receives its $\epsilon^3$ contribution. The higher-propagator controls above cover the two poles and finite term. [Negative-power columns and comparison of their positive orders](scalar_bank_validation.json)
+
+The following commands reproduce the six-event bank from an independent MG5_aMC 3.7.0 installation with built CutTools, its COLLIER 1.2.9 library, and Python with mpmath. The final comparison uses the 82-master values fitted to the authors’ eight finite-regulator samples. Run the native export from the repository root. [Buccioni et al.](https://doi.org/10.1007/JHEP03(2024)093)
+
+```sh
+python3 benchmarks/oracle/reproduce_bank.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/bank-base
+python3 benchmarks/oracle/elementary_bank.py checks/oracle/bank-base/ordered_elementary_positive.csv --raw-table checks/oracle/bank-base/ordered_scalar_bank.csv
+cargo run --release --offline --locked --example master_bank -- published gg /path/to/TTH/one_loop_amflow values > checks/oracle/bank-base/published.json
+python3 benchmarks/oracle/validate_bank.py checks/oracle/bank-base /path/to/MG5_aMC_v3_7_0/HEPTools/collier --positive checks/oracle/bank-base/ordered_elementary_positive.csv --published-values checks/oracle/bank-base/published.json
+```
+
+## Off-anchor physical points
+
+The 1 TeV anchor has $m_t^2=526133493760001/17179869184$ GeV² and the corresponding exact rational $m_H^2$ from the ancillary configuration. The `authors_s1`, `authors_s2` and `authors_s3` events add $1/1000$, $2/1000$ and $3/1000$ to $s_{12}/m_t^2$, holding $m_H^2/m_t^2$ and all four beam–top transfers fixed. Momentum conservation determines $s_{34}$. The dimensionless transverse Gram determinants are 0.00361216, 0.00308717 and 0.00256185. The MadLoop frame has incoming parton 1 along $+z$, the top transverse momentum along $+x$, and positive antitop $p_y$, corresponding to the native negative orientation. [345 scalar rows](ordered_scalar_authors_physical.csv) · [Absolute errors](ordered_scalar_authors_physical_errors.csv) · [72 positive-order elementary rows](ordered_elementary_authors_physical.csv) · [Independent checks](scalar_authors_physical_validation.json)
+
+The exact anchor has signed full bare and UV-renormalized results in both channels at $\mu_R=m_t$ and $1$ GeV. The three nearby events use $\mu_R=175$ GeV throughout and provide 102 signed rows, one per spin sum or helicity in each channel. Couplings, external colours and the loop normalization are the same as the five-event MadLoop reference. [68 anchor matrix elements](authors_madloop.csv) · [102 nearby matrix elements](authors_nearby_madloop.csv) · [Momentum reconstruction and MadLoop replay](authors_madloop.py)
+
+The auxiliary `authors_cont1`, `authors_cont2` and `authors_cont3` instead add $1/50$, $2/50$ and $3/50$ to the same dimensionless invariant. Their transverse Gram determinants are −0.00641780, −0.01710150 and −0.02791438. These configurations supply scalar analytic-continuation checks outside the real phase space. Direct COLLIER agrees with the 345 physical and 345 auxiliary rows to $4.95\times10^{-16}$ and $6.84\times10^{-16}$ on the component scale defined above. [Analytically continued scalars](ordered_scalar_authors_nearby.csv) · [Absolute errors](ordered_scalar_authors_nearby_errors.csv) · [Verification](scalar_authors_continuation_validation.json)
+
+```sh
+python3 benchmarks/oracle/reproduce_bank.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/bank-physical --physical-nearby
+python3 benchmarks/oracle/validate_bank.py checks/oracle/bank-physical /path/to/MG5_aMC_v3_7_0/HEPTools/collier --set physical
+python3 benchmarks/oracle/elementary_bank.py checks/oracle/bank-physical/ordered_elementary_authors_physical.csv --nearby --raw-table checks/oracle/bank-physical/ordered_scalar_authors_physical.csv
+python3 benchmarks/oracle/reproduce_bank.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/bank-continuation --nearby
+python3 benchmarks/oracle/validate_bank.py checks/oracle/bank-continuation /path/to/MG5_aMC_v3_7_0/HEPTools/collier --set continuation
+python3 benchmarks/oracle/authors_madloop.py checks/oracle/replay-full checks/oracle/authors-full
+python3 benchmarks/oracle/authors_madloop.py checks/oracle/replay-full checks/oracle/authors-nearby-full --nearby
+```
+
+## Massive quark loop with the Higgs on the open top line
+
+The gluon-channel check isolates closed massive-quark loops with the Higgs emitted by the external top line. In the validation model the internal spectator bottom has $m_b=m_t$, zero Higgs Yukawa and the top’s QCD colour representation. The external top retains unit Higgs Yukawa. Selecting only this spectator loop generates six virtual diagrams and four rational terms, two massive gluon propagator terms and two three-gluon terms. All UV counterterms are set to zero. The poles and the eight opposite-incoming-helicity finite terms vanish to numerical precision. The archived spin-summed finite interference is $(9.66624353851023\times10^{-7}+2.22087489948891\times10^{-6}i)$ GeV⁻². [85 signed entries](gg_open_heavy.csv) · [Generation and projection script](gg_open_heavy.py)
+
+```sh
+python3 benchmarks/oracle/gg_open_heavy.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/gg-open-heavy
+```

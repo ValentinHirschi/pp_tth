@@ -1,13 +1,12 @@
 //! All-heavy triangle in the closed-top q qbar channel. Its two large external
 //! virtualities are timelike and its one-loop threshold cuts are physical.
 use super::triangle::five_master_system;
-use super::{Coordinates, Preparation, SharedMasters, TransportRoute};
+use super::{Coordinates, MasterSolution, Preparation, SharedMasters, TransportRoute};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::time::{Duration, Instant};
 use symbolica::domains::float::Complex;
 use symbolica::prelude::*;
-use symbolica_amflow::algebraic::KernelSolution;
 use symbolica_amflow::transport_cache::BoundaryIdentity;
 use symbolica_amflow::{
     Error, FlowOptions, Integral, IntegralFamily, KinematicPoint, LaurentExpansion, Prescription,
@@ -146,7 +145,7 @@ pub struct ClosedTopFlow {
 
 pub struct ClosedTopTransport {
     pub point: ClosedTopPoint,
-    pub solution: KernelSolution,
+    pub solution: MasterSolution,
 }
 
 impl ClosedTopTransport {

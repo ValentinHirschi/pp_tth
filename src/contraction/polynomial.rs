@@ -1,6 +1,9 @@
 //! Fixed-helicity polynomial coefficients of one canonical loop numerator.
 
-use super::{ColourHelicities, GraphContraction, PreparedGraph};
+use super::{
+    ColourHelicities, GraphContraction, PreparedGraph,
+    wide::{Wide, WideRows, multiply_add, narrow_rows},
+};
 use crate::{
     amplitude::C64,
     families::{Channel, Family, Mass},
@@ -9,12 +12,23 @@ use crate::{
 };
 use feynkit_graph::FeynmanDiagram;
 use std::collections::BTreeMap;
+use symbolica::domains::float::RealLike;
 
 /// The raw one-loop HV numerator is affine in the spin dimension.
 #[derive(Clone)]
 pub struct DimensionalCoefficient {
     pub at_four: ColourHelicities,
     pub epsilon: ColourHelicities,
+    pub(super) extended: [WideRows; 2],
+}
+
+/// Infinity-norm condition numbers of the external Lorentz Gram matrix,
+/// the Cartesian map to 2K·p_i, and the denominator/ISP linear chart.
+#[derive(Clone, Copy, Debug, Default, serde::Serialize)]
+pub struct ChartCondition {
+    pub external_gram: f64,
+    pub cartesian: f64,
+    pub denominator_coordinates: f64,
 }
 
 #[derive(Clone, Debug)]
@@ -22,10 +36,16 @@ pub struct SamplingCheck {
     pub rank: usize,
     pub training_points_per_dimension: usize,
     pub held_out_points: usize,
+    /// Maximum over unused sites of max|target−direct|/max|direct| across helicities and colours.
     pub largest_scaled_error: f64,
+    /// Same independent comparison before the signed-power change of basis.
+    pub largest_cartesian_error: f64,
+    pub condition: ChartCondition,
 }
 
 pub struct HelicityTargets {
+    pub graph: String,
+    pub(super) channel: Channel,
     pub family: Family,
     pub coordinates: [Coordinate; 5],
     pub terms: BTreeMap<Vec<i16>, DimensionalCoefficient>,
@@ -35,7 +55,7 @@ pub struct HelicityTargets {
 }
 
 type Index = [u8; 5];
-type Polynomial = BTreeMap<Index, f64>;
+type Polynomial = BTreeMap<Index, Wide>;
 const ZERO: ColourHelicities = [[C64 { re: 0., im: 0. }; 3]; 16];
 
 fn add_scaled(target: &mut ColourHelicities, source: &ColourHelicities, weight: f64) {
@@ -51,8 +71,8 @@ fn scale(mut value: ColourHelicities, w: f64) -> ColourHelicities {
     value
 }
 
-fn poly_add(out: &mut Polynomial, p: &Polynomial, c: f64) {
-    if c != 0. {
+fn poly_add(out: &mut Polynomial, p: &Polynomial, c: Wide) {
+    if c != Wide::default() {
         for (&k, &v) in p {
             *out.entry(k).or_default() += c * v;
         }
@@ -63,13 +83,13 @@ fn poly_mul(a: &Polynomial, b: &Polynomial) -> Polynomial {
     for (i, ai) in a {
         for (j, bj) in b {
             let k = std::array::from_fn(|n| i[n] + j[n]);
-            *out.entry(k).or_default() += ai * bj;
+            *out.entry(k).or_default() += *ai * *bj;
         }
     }
-    out.retain(|_, c| *c != 0.);
+    out.retain(|_, c| *c != Wide::default());
     out
 }
-fn constant(x: f64) -> Polynomial {
+fn constant(x: Wide) -> Polynomial {
     BTreeMap::from([([0; 5], x)])
 }
 
@@ -194,18 +214,87 @@ mod tests {
             assert_eq!(v[0][0], expected, "at {p:?}");
         }
     }
+    #[test]
+    fn scalar_chart_preserves_a_cartesian_quartic_near_a_small_gram_determinant() {
+        use crate::{
+            families::Propagator, kinematics::Orientation, master_bank::PublishedBoundary,
+        };
+        let x = PublishedBoundary::point();
+        let p = PhaseSpacePoint::from_invariants(
+            x.coordinates.each_ref().map(|r| r.to_f64()),
+            1.,
+            x.higgs_mass_squared.to_f64().sqrt(),
+            Orientation::Negative,
+        )
+        .unwrap();
+        let family = Family {
+            propagators: [
+                (Mass::Zero, [-1, 0, 1, 0]),
+                (Mass::Top, [-1, -1, 1, 1]),
+                (Mass::Top, [-1, 0, 0, 0]),
+                (Mass::Top, [-1, 0, 1, 1]),
+                (Mass::Top, [0, 0, 0, 0]),
+            ]
+            .map(|(mass, shift)| Propagator { mass, shift })
+            .to_vec(),
+        };
+        let (coordinates, slots, n) = ProjectionFrame::coordinate_layout(&family).unwrap();
+        let (vars, condition) = cartesian(&family, coordinates, &p).unwrap();
+        let y2 = poly_mul(&vars[2], &vars[2]);
+        let base = vec![1; n];
+        let terms = poly_mul(&y2, &y2)
+            .into_iter()
+            .map(|(k, c)| {
+                let mut powers = base.clone();
+                for i in 0..5 {
+                    powers[slots[i]] -= i16::from(k[i]);
+                }
+                let mut extended = [WideRows::default(); 2];
+                extended[0][0][0].re = c;
+                (
+                    powers,
+                    DimensionalCoefficient {
+                        at_four: narrow_rows(&extended[0]),
+                        epsilon: ZERO,
+                        extended,
+                    },
+                )
+            })
+            .collect();
+        let weights = HelicityTargets {
+            graph: "D099-quartic-coordinate-check".into(),
+            channel: Channel::Gg,
+            family,
+            coordinates,
+            terms,
+            propagator_powers: base,
+            momenta_top_units: *p.momenta(),
+            check: SamplingCheck {
+                rank: 4,
+                training_points_per_dimension: 0,
+                held_out_points: 0,
+                largest_scaled_error: 0.,
+                largest_cartesian_error: 0.,
+                condition,
+            },
+        };
+        let k = [0.37, -0.12, 0.73, -0.51, 0.61];
+        let got = weights.at_numerator(&p, &k, 5).unwrap()[0][0].re;
+        assert!((got - k[2].powi(4)).abs() < 2e-11, "{got} for K_y^4");
+    }
 }
 
-fn invert<const N: usize>(mut a: [[f64; N]; N]) -> Result<[[f64; N]; N], String> {
-    let mut b = std::array::from_fn(|i| std::array::from_fn(|j| f64::from(i == j)));
+fn invert<const N: usize>(input: [[f64; N]; N]) -> Result<[[Wide; N]; N], String> {
+    let mut a = input.map(|r| r.map(Wide::from));
+    let mut b = std::array::from_fn(|i| std::array::from_fn(|j| Wide::from(f64::from(i == j))));
     for i in 0..N {
         let pivot = (i..N)
-            .max_by(|&l, &r| a[l][i].abs().total_cmp(&a[r][i].abs()))
+            .max_by(|&l, &r| a[l][i].to_f64().abs().total_cmp(&a[r][i].to_f64().abs()))
             .unwrap();
         a.swap(i, pivot);
         b.swap(i, pivot);
         let scale = a[i][i];
-        if scale == 0. || !scale.is_finite() {
+        if scale == Wide::default() || !scale.to_f64().is_finite() {
             return Err("singular external momentum chart".into());
         }
         for j in 0..N {
@@ -225,6 +314,18 @@ fn invert<const N: usize>(mut a: [[f64; N]; N]) -> Result<[[f64; N]; N], String>
     Ok(b)
 }
 
+fn condition_number<const N: usize>(matrix: &[[f64; N]; N], inverse: &[[Wide; N]; N]) -> f64 {
+    let norm = matrix
+        .iter()
+        .map(|r| r.iter().map(|v| v.abs()).sum::<f64>())
+        .fold(0., f64::max);
+    let inv_norm = inverse
+        .iter()
+        .map(|r| r.iter().map(|v| v.to_f64().abs()).sum::<f64>())
+        .fold(0., f64::max);
+    norm * inv_norm
+}
+
 fn top_units(p: &PhaseSpacePoint) -> Result<PhaseSpacePoint, String> {
     let m = p.top_mass();
     PhaseSpacePoint::new(
@@ -242,7 +343,7 @@ fn cartesian(
     family: &Family,
     coordinates: [Coordinate; 5],
     p: &PhaseSpacePoint,
-) -> Result<[Polynomial; 5], String> {
+) -> Result<([Polynomial; 5], ChartCondition), String> {
     let inv = p.invariants();
     let invariant = [
         1.,
@@ -252,9 +353,10 @@ fn cartesian(
         inv.t14,
         inv.t23,
         inv.t24,
-    ];
+    ]
+    .map(Wide::from);
     let mut m = [[0.; 5]; 5];
-    let mut offsets = [0.; 5];
+    let mut offsets = [Wide::default(); 5];
     for (i, co) in coordinates.iter().enumerate() {
         match *co {
             Coordinate::Propagator(j) => {
@@ -263,8 +365,9 @@ fn cartesian(
                 offsets[i] = offset
                     .into_iter()
                     .zip(invariant)
-                    .map(|(x, v)| f64::from(x) * v)
-                    .sum();
+                    .fold(Wide::default(), |s, (x, v)| {
+                        s + Wide::from(f64::from(x)) * v
+                    });
             }
             Coordinate::Isp(j) => m[i][j] = 1.,
         }
@@ -275,11 +378,10 @@ fn cartesian(
             -inv_m[i]
                 .iter()
                 .zip(offsets)
-                .map(|(&a, b)| a * b)
-                .sum::<f64>(),
+                .fold(Wide::default(), |s, (&a, b)| s + a * b),
         );
         for j in 0..5 {
-            if inv_m[i][j] != 0. {
+            if inv_m[i][j] != Wide::default() {
                 let mut k = [0; 5];
                 k[j] = 1;
                 r.insert(k, inv_m[i][j]);
@@ -299,16 +401,31 @@ fn cartesian(
         r
     });
     let mut mu2 = Polynomial::new();
-    poly_add(&mut mu2, &y[0], -1.);
+    poly_add(&mut mu2, &y[0], Wide::from(-1.));
     for (mu, k_mu) in k.iter().enumerate() {
         poly_add(
             &mut mu2,
             &poly_mul(k_mu, k_mu),
-            if mu == 0 { 1. } else { -1. },
+            Wide::from(if mu == 0 { 1. } else { -1. }),
         );
     }
     let [k0, k1, k2, k3] = k;
-    Ok([k0, k1, k2, k3, mu2])
+    // Recover the inverse Lorentz Gram from the already verified invertible
+    // Cartesian map. Forming and inverting a rounded p·p independently
+    // can reject a near-coplanar event even when the original map is resolvable.
+    let gram_inverse = std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            (1..4).fold(inv_l[0][i] * inv_l[0][j], |a, mu| {
+                a - inv_l[mu][i] * inv_l[mu][j]
+            }) * Wide::from(4.)
+        })
+    });
+    let condition = ChartCondition {
+        external_gram: condition_number(&inv.gram(), &gram_inverse),
+        cartesian: condition_number(&l, &inv_l),
+        denominator_coordinates: condition_number(&m, &inv_m),
+    };
+    Ok(([k0, k1, k2, k3, mu2], condition))
 }
 
 /// The full physical numerator transformed to the tensor-reduction API's
@@ -363,15 +480,15 @@ impl DiagramProjector {
         let lo = interpolate(&low.prepare(&p)?, &sites, 5)?;
         let hi = interpolate(&high.prepare(&p)?, &sites, 6)?;
         let coordinates = self.coordinates;
-        let substitution = cartesian(&low.family, coordinates, &p)?;
+        let (substitution, condition) = cartesian(&low.family, coordinates, &p)?;
         let mut base = low
             .powers
             .iter()
             .map(|&i| i16::try_from(i).map_err(|e| e.to_string()))
             .collect::<Result<Vec<_>, _>>()?;
         base.resize(self.scalar_slots, 0);
-        let mut terms = BTreeMap::new();
-        let mut monomials = BTreeMap::from([([0_u8; 5], constant(1.))]);
+        let mut extended_terms: BTreeMap<Vec<i16>, [WideRows; 2]> = BTreeMap::new();
+        let mut monomials = BTreeMap::from([([0_u8; 5], constant(Wide::from(1.)))]);
         for &site in sites {
             let mut d = hi[&site];
             add_scaled(&mut d, &lo[&site], -1.);
@@ -406,17 +523,27 @@ impl DiagramProjector {
                 for i in 0..5 {
                     powers[self.coordinate_slots[i]] -= i16::from(monomial[i]);
                 }
-                let row = terms
-                    .entry(powers)
-                    .or_insert_with(|| DimensionalCoefficient {
-                        at_four: ZERO,
-                        epsilon: ZERO,
-                    });
-                add_scaled(&mut row.at_four, &val4, *c);
-                add_scaled(&mut row.epsilon, &eps, *c);
+                let row = extended_terms.entry(powers).or_default();
+                multiply_add(&mut row[0], &val4, *c);
+                multiply_add(&mut row[1], &eps, *c);
             }
         }
+        let terms = extended_terms
+            .into_iter()
+            .map(|(key, extended)| {
+                (
+                    key,
+                    DimensionalCoefficient {
+                        at_four: narrow_rows(&extended[0]),
+                        epsilon: narrow_rows(&extended[1]),
+                        extended,
+                    },
+                )
+            })
+            .collect();
         let mut result = HelicityTargets {
+            graph: low.name.clone(),
+            channel: low.channel,
             family: low.family.clone(),
             momenta_top_units: *p.momenta(),
             coordinates,
@@ -427,6 +554,8 @@ impl DiagramProjector {
                 training_points_per_dimension: sites.len(),
                 held_out_points: 0,
                 largest_scaled_error: 0.,
+                largest_cartesian_error: 0.,
+                condition,
             },
         };
         let prepared = self.verify.prepare(&p)?;
@@ -437,11 +566,43 @@ impl DiagramProjector {
             let k = loop_vector(x, 7);
             let reference = prepared.evaluate(&k)?;
             let predicted = result.at_numerator(&p, &k, 7)?;
+            if reference
+                .iter()
+                .chain(predicted.iter())
+                .flatten()
+                .any(|z| !z.re.is_finite() || !z.im.is_finite())
+            {
+                return Err(format!(
+                    "non-finite held-out numerator in graph {}",
+                    low.name
+                ));
+            }
             let scale = reference
                 .iter()
                 .flatten()
                 .map(|v| v.re.hypot(v.im))
                 .fold(f64::MIN_POSITIVE, f64::max);
+            let mut cartesian = ZERO;
+            for &site in sites {
+                let v = site
+                    .iter()
+                    .zip(x)
+                    .map(|(&n, z)| z.powi(i32::from(n)))
+                    .product::<f64>();
+                add_scaled(&mut cartesian, &hi[&site], 2. * v);
+                add_scaled(&mut cartesian, &lo[&site], -v);
+            }
+            let cartesian_error = reference
+                .iter()
+                .flatten()
+                .zip(cartesian.iter().flatten())
+                .map(|(a, b)| {
+                    let diff = *a - *b;
+                    diff.re.hypot(diff.im) / scale
+                })
+                .fold(0., f64::max);
+            result.check.largest_cartesian_error =
+                result.check.largest_cartesian_error.max(cartesian_error);
             let err = reference
                 .iter()
                 .flatten()
@@ -470,55 +631,54 @@ impl HelicityTargets {
         if k.len() != dim || dim < 4 {
             return Err("inconsistent loop-vector dimension".into());
         }
-        let k2 = k[0] * k[0] - k[1..].iter().map(|v| v * v).sum::<f64>();
-        let dot: [f64; 4] = std::array::from_fn(|j| {
-            2. * (k[0] * p.momenta()[j][0] - (1..4).map(|i| k[i] * p.momenta()[j][i]).sum::<f64>())
+        let k: Vec<_> = k.iter().copied().map(Wide::from).collect();
+        let k2 = k[1..].iter().fold(k[0] * k[0], |v, &a| v - a * a);
+        let dot: [Wide; 4] = std::array::from_fn(|j| {
+            let q = p.momenta()[j].map(Wide::from);
+            (1..4).fold(k[0] * q[0], |v, i| v - k[i] * q[i]) * Wide::from(2.)
         });
         let mut values = vec![];
         for prop in &self.family.propagators {
-            let r: [f64; 4] = std::array::from_fn(|mu| {
+            let r: [Wide; 4] = std::array::from_fn(|mu| {
                 prop.shift
                     .iter()
                     .zip(p.momenta())
-                    .map(|(&a, p)| f64::from(a) * p[mu])
-                    .sum()
+                    .fold(Wide::default(), |s, (&a, q)| {
+                        s + Wide::from(f64::from(a)) * Wide::from(q[mu])
+                    })
             });
-            let mass = match prop.mass {
+            let mass = Wide::from(match prop.mass {
                 Mass::Zero => 0.,
                 Mass::Top => p.top_mass(),
                 Mass::Higgs => p.higgs_mass(),
-            };
-            values.push(
-                k2 + dot
-                    .iter()
-                    .zip(prop.shift)
-                    .map(|(&q, s)| q * f64::from(s))
-                    .sum::<f64>()
-                    + r[0] * r[0]
-                    - r[1..].iter().map(|v| v * v).sum::<f64>()
-                    - mass * mass,
-            );
+            });
+            let linear = dot
+                .iter()
+                .zip(prop.shift)
+                .fold(k2, |v, (&q, s)| v + q * Wide::from(f64::from(s)));
+            values.push((1..4).fold(linear + r[0] * r[0] - mass * mass, |v, i| v - r[i] * r[i]));
         }
         for co in self.coordinates {
             if let Coordinate::Isp(j) = co {
                 values.push(if j == 0 { k2 } else { dot[j - 1] });
             }
         }
-        let mut out = ZERO;
-        for (powers, coefficient) in &self.terms {
-            let factor = values
-                .iter()
-                .zip(&self.propagator_powers)
-                .zip(powers)
-                .map(|((&x, &base), &power)| x.powi(i32::from(base - power)))
-                .product();
-            add_scaled(&mut out, &coefficient.at_four, factor);
-            add_scaled(
-                &mut out,
-                &coefficient.epsilon,
-                -0.5 * (dim as f64 - 4.) * factor,
-            );
+        let eps = Wide::from(-0.5 * (dim as f64 - 4.));
+        let mut out = WideRows::default();
+        for (powers, c) in &self.terms {
+            let mut factor = Wide::from(1.);
+            for ((&x, &base), &power) in values.iter().zip(&self.propagator_powers).zip(powers) {
+                for _ in 0..(base - power) {
+                    factor *= x;
+                }
+            }
+            for h in 0..16 {
+                for colour in 0..3 {
+                    out[h][colour] +=
+                        (c.extended[0][h][colour] + c.extended[1][h][colour] * eps) * factor;
+                }
+            }
         }
-        Ok(out)
+        Ok(narrow_rows(&out))
     }
 }

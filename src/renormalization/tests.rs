@@ -2,6 +2,15 @@ use super::*;
 use crate::amplitude::{colour_generator, gg_colour_components, qqbar_colour_components};
 
 #[test]
+fn publication_conversion_requires_the_top_mass_scale() {
+    let native = [C64::new(1., -2.); 5];
+    assert!(gluon_publication(native, 1., 5, 175.0_f64.powi(2), 175.00000000000017).is_ok());
+    for (mu2, mt) in [(4., 1.), (1., -1.), (0., 1.), (f64::NAN, 1.)] {
+        assert!(gluon_publication(native, 1., 5, mu2, mt).is_err());
+    }
+}
+
+#[test]
 fn hard_amplitude_subtracts_every_colour_component_before_interference() {
     use crate::amplitude::GgBorn;
     let k: f64 = 0.4;

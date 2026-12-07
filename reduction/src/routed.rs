@@ -166,6 +166,21 @@ fn specialize(
 }
 
 impl RoutedFamily {
+    /// Rebuild and reselect the full IBP system at a held-out prime and dimension.
+    pub fn reselect_at_dimension(
+        &self,
+        targets: &[[i16; 5]],
+        point: &[Rational],
+        dimension: Rational,
+        prime: u64,
+    ) -> Result<Laporta<5>, String> {
+        let coords = self.coordinates()?;
+        let mut values = vec![dimension];
+        values.extend_from_slice(point);
+        let source = specialize(&self.source(coords), &ROUTED_VARS, &values, "")?;
+        Laporta::fixed_point(&source, targets, prime)
+    }
+
     /// Keep d free while fixing the complete physical point in the original IBP family.
     pub fn at_kinematics(
         &self,

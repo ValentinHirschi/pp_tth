@@ -83,7 +83,7 @@ pub(super) fn rank_three(
     )?);
     let factors = Factor::deduplicate(factors);
     let idx = |v: &[i16]| v.iter().map(i16::to_string).collect::<Vec<_>>().join("_");
-    let cols = targets
+    let mut cols = targets
         .iter()
         .map(|t| {
             let corner = t.map(|n| if n > 0 { 1 } else { 0 });
@@ -95,6 +95,11 @@ pub(super) fn rank_three(
                 .ok_or_else(|| format!("missing pinched-sector master {corner:?}"))
         })
         .collect::<Result<Vec<_>, _>>()?;
+    if family_name == "rank-three-first" {
+        // Keep the common five-target Laporta system and project its first
+        // cubic target onto the matching four-line master.
+        cols.truncate(1);
+    }
     let full = family_name.ends_with("survey");
     let names = if full {
         targets
@@ -155,6 +160,9 @@ pub(super) fn rank_three(
     report["graph"] = json!("gg D099");
     report["family_index"] = record["family_index"].clone();
     report["actual_projected_signed_targets"] = json!(targets);
+    if !full {
+        report["fitted_signed_targets"] = json!(&targets[..cols.len()]);
+    }
     report["routed_propagators"] = record["family"].clone();
     report["master_order"] = json!(probe.laporta.masters);
     Ok((
