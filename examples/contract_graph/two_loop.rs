@@ -133,7 +133,9 @@ pub(super) fn run(
                 pool.iter()
                     .find(|(_, v, _)| v.name == name || v.id == name)
                     .map(|(i, _, _)| *i)
-                    .ok_or_else(|| format!("unknown coupled native graph in this flavour selection {name}"))?,
+                    .ok_or_else(|| {
+                        format!("unknown coupled native graph in this flavour selection {name}")
+                    })?,
             ],
         }
     };
@@ -159,7 +161,7 @@ pub(super) fn run(
             let n = TwoLoopNumerator::at_cartesian(g, channel, p, cartesian, budget)?;
             println!(
                 "{}",
-                json!({"stage":"fixed_cartesian_transverse_polynomial","channel":channel,"native_graph":n.graph,"cartesian":cartesian,"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
+                json!({"stage":"fixed_cartesian_transverse_polynomial","point":point_identity(p),"model_fingerprint":g.model().structure_fingerprint().to_string(),"channel":channel,"native_graph":n.graph,"cartesian":cartesian,"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
             );
             if n.check.max_scaled_error > 1e-9
                 || n.check.max_rotation_error > 1e-9
@@ -187,7 +189,7 @@ pub(super) fn run(
         }
         println!(
             "{}",
-            json!({"stage":"cartesian_and_transverse_polynomial","channel":channel,"native_graph":n.graph,"generation_seconds":elapsed,"generated_graphs":diagrams.len(),"coupled_graphs_in_flavour_selection":pool.len(),"closed_quark_selection":if no_closed_quark{"zero"}else{"one light"},"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
+            json!({"stage":"cartesian_and_transverse_polynomial","point":point_identity(p),"model_fingerprint":g.model().structure_fingerprint().to_string(),"channel":channel,"native_graph":n.graph,"generation_seconds":elapsed,"generated_graphs":diagrams.len(),"coupled_graphs_in_flavour_selection":pool.len(),"closed_quark_selection":if no_closed_quark{"zero"}else{"one light"},"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
         );
         if n.check.max_scaled_error > 1e-9
             || n.check.max_rotation_error > 1e-9

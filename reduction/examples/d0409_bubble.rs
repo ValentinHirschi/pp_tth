@@ -51,7 +51,10 @@ fn main() -> Result<(), String> {
         .get(1)
         .cloned()
         .unwrap_or_else(|| root.join("fixtures"));
-    let file = root.join("../benchmarks/two-loop-D0409-scalar-requests.json");
+    let file = args
+        .get(4)
+        .cloned()
+        .unwrap_or_else(|| root.join("../benchmarks/two-loop-D0409-scalar-requests.json"));
     let raw = std::fs::read(&file).map_err(|e| e.to_string())?;
     let input: Input = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
     let vals = input
@@ -121,7 +124,7 @@ fn main() -> Result<(), String> {
         count += combined.len();
     }
     let provenance = json!({"schema":"pp-tth.d0409.e9-bubble-to-outer.v1","native_id":input.native_id,"event":input.exact_kinematic_chart,
-        "source_numerator_blake3":blake3::hash(&raw).to_hex().to_string(),"source_numerator":"benchmarks/two-loop-D0409-scalar-requests.json",
+        "source_numerator_blake3":blake3::hash(&raw).to_hex().to_string(),"source_numerator":if args.get(4).is_some(){"supplied signed top weights (input BLAKE3 recorded)"}else{"benchmarks/two-loop-D0409-scalar-requests.json"},
         "source":"Two positive D5-pinched terms of the exact l.d_l top identity. The source numerator's pre-existing seven-line contact is separate.",
         "route":"q=l+p1; A=q^2 (e10), B=(q+k)^2 (e11), X=k^2 (e8), [T1,T2,T3,T4]=[e5,e6,e7,e12]. Factor the undotted bubble B(1,1;X), proportional to (-X-i0)^(d/2-2).",
         "coefficient_format":"[outer powers (c,a1,a2,a3,a4), numerator coefficients in ascending d powers]. Divide by the product of (d+j) over denominator_factors_d_plus; numerator polynomials use exact rational strings.",

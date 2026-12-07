@@ -1,4 +1,6 @@
 //! Compose the D0409 e9 massless-bubble moments, physical coefficients, and exact fractional outer recurrences.
+#[path = "d0409_e12/number.rs"]
+mod number;
 #[path = "d0409_outer_weights/poly.rs"]
 mod poly;
 use poly::{Poly, add, affine_d, eval, exact, factors, from_strings, gcd, lcm, mul, one, text};
@@ -29,7 +31,7 @@ struct ScalarFile {
 #[derive(Deserialize)]
 struct WRow {
     powers: Powers,
-    epsilon_coefficients: [[f64; 2]; 3],
+    epsilon_coefficients: [[number::Number; 2]; 3],
 }
 #[derive(Deserialize)]
 struct Weights {
@@ -91,7 +93,7 @@ fn read_lane(map: &Path, w: &Path, name: &'static str) -> Result<Lane, String> {
         let mut pair = [vec![], vec![]];
         for v in r.epsilon_coefficients {
             for k in 0..2 {
-                pair[k].push(Q::from_f64(v[k]).ok_or("nonfinite physical coefficient")?);
+                pair[k].push(v[k].exact()?);
             }
         }
         if by_key.insert(r.powers, pair).is_some() {
@@ -283,10 +285,13 @@ fn main() -> Result<(), String> {
         .skip(1)
         .map(PathBuf::from)
         .collect::<Vec<_>>();
-    if args.len() != 5 {
-        return Err("usage: d0409_outer_weights top-all.json contacts-all.json seven-corners.json all-basis-output.json weighted-output.json".into());
+    if !(5..=6).contains(&args.len()) {
+        return Err("usage: d0409_outer_weights top-all.json contacts-all.json seven-corners.json all-basis-output.json weighted-output.json [signed-input-dir]".into());
     }
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../benchmarks");
+    let root = args
+        .get(5)
+        .cloned()
+        .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../benchmarks"));
     let top = read_lane(
         &args[0],
         &root.join("two-loop-D0409-scalar-requests.json"),

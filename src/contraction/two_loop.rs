@@ -749,7 +749,7 @@ impl TwoLoopNumerator {
         let mut coefficients = BTreeMap::new();
         let mut by_mu = [0_f64; 8];
         let mut by_eps = [0_f64; 3];
-        let model_fingerprint = g.model().fingerprint().to_string();
+        let model_fingerprint = g.model().structure_fingerprint().to_string();
         let spin_degree = graph.cubic_spin_degree(&model_fingerprint);
         let mut above_degree = 0_f64;
         for key in &sites {

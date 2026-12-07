@@ -1,6 +1,8 @@
 //! Exact sector-223 to 95/215 reduction for the native D0409 edge-12 face.
 #[path = "d0409_e12/check.rs"]
 mod check;
+#[path = "d0409_e12/number.rs"]
+mod number;
 #[allow(dead_code)]
 #[path = "d0409_outer_weights/poly.rs"]
 mod poly;
@@ -52,7 +54,7 @@ struct Incoming {
 struct Entry {
     powers: Powers,
     isp_monomial: Direction,
-    epsilon_coefficients: [[f64; 2]; 3],
+    epsilon_coefficients: [[number::Number; 2]; 3],
 }
 struct Lowered {
     source: Powers,
@@ -153,9 +155,9 @@ fn project(row: &Entry, top: bool, constants: &[Q; 3]) -> Result<Lowered, String
         return Err("unexpected daughter sector".into());
     }
     let mut weight = [vec![], vec![]];
-    for pair in row.epsilon_coefficients {
+    for pair in &row.epsilon_coefficients {
         for j in 0..2 {
-            weight[j].push(Q::from_f64(pair[j]).ok_or("nonfinite numerator coefficient")?);
+            weight[j].push(pair[j].exact()?);
         }
     }
     Ok(Lowered {
@@ -173,7 +175,10 @@ fn main() -> Result<(), String> {
         .nth(1)
         .map(PathBuf::from)
         .unwrap_or_else(|| root.join("fixtures"));
-    let input = root.join("../benchmarks");
+    let input = std::env::args_os()
+        .nth(2)
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("../benchmarks"));
     let start = Instant::now();
     let physical: Source =
         serde_json::from_str(include_str!("../fixtures/two-loop-gg-d0409-source.json"))

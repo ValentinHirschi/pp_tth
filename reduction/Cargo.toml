@@ -10,7 +10,7 @@ edition = "2024"
 rustred = { git = "https://github.com/alphal00p/rustred", rev = "af92d53d7db0a6c53e1b14c98bbce10569c8edd4" }
 symbolica = { version = "~3.0.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 libm = "0.2"
 blake3 = "1"
 rug = { version = "1", default-features = false, features = ["rational"] }
