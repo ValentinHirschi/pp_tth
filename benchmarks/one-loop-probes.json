@@ -1,0 +1,755 @@
+{
+  "date_UTC": "2026-12-07",
+  "host": "itphlies",
+  "quantities": "Wall seconds. MadLoop and pp_hj are independent benchmark programs. No pp_tth production code was timed.",
+  "pp_hj": {
+    "source_inspected": "38adc53e217a261a28043d17c537933cdc1610f7",
+    "prebuilt_qcd_points_sha256": "401f62b249c79e309a84b96d489b7a6c99bda3f9f6ff1affc714458815627499",
+    "prebuilt_pp_hj_sha256": "2c48e1ac663ac25427af31c82278fbef24de60dbb3b872b729de6e9a6a0fe59f",
+    "example_recipe": "qcd_points --points INPUT --process \"g g > h g\" --piece yt --threads 1 --transport kernel --qcd-bank data/cache/qcd --output OUTPUT. INPUT is a JSON array of {id,s,t} strings. General control uses --transport general. Kernel and general use the same shipped top bank. The logger reports a transport target of 1e-16 in each run. The first point of each batch can include initialization. The transport_s field is the integration timer inside the transport diagnostics.",
+    "run_sets": {
+      "near_kernel": {
+        "engine": {
+          "cached": 16,
+          "nodes": 0,
+          "transports": 8,
+          "transport_seconds": 0.013244968
+        },
+        "internal_transport_target": 1e-16,
+        "rows": [
+          {
+            "s_GeV2": 1000000.0,
+            "t_GeV2": -284484.375,
+            "source_record": 14,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.005853346,
+            "projection_s": 0.240627195,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.005853346,
+            "route_setup_s": 0.214355101,
+            "bank_open_s": 0.0,
+            "lookup_s": 2.9e-07,
+            "plan_s": 0.000413701,
+            "convert_s": 0.00448549,
+            "provider_masters_s": 0.362193073
+          },
+          {
+            "s_GeV2": 1004004.0,
+            "t_GeV2": -286333.3963,
+            "source_record": 18,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001111185,
+            "projection_s": 0.001351676,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001111185,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 2.9e-06,
+            "plan_s": 0.000282461,
+            "convert_s": 0.00011577,
+            "provider_masters_s": 0.000258781
+          },
+          {
+            "s_GeV2": 1008016.0,
+            "t_GeV2": -288190.3464,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001025424,
+            "projection_s": 0.001335335,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001025424,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 9.8e-07,
+            "plan_s": 0.000216611,
+            "convert_s": 9.076e-05,
+            "provider_masters_s": 0.000239701
+          },
+          {
+            "s_GeV2": 1012036.0,
+            "t_GeV2": -290055.2421,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001063935,
+            "projection_s": 0.001340536,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001063935,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 4.6e-07,
+            "plan_s": 0.000255661,
+            "convert_s": 9.033e-05,
+            "provider_masters_s": 0.000219401
+          },
+          {
+            "s_GeV2": 1016064.0,
+            "t_GeV2": -291928.1002,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001042304,
+            "projection_s": 0.001305445,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001042304,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 4.5e-07,
+            "plan_s": 0.000172161,
+            "convert_s": 9.1461e-05,
+            "provider_masters_s": 0.000219812
+          },
+          {
+            "s_GeV2": 1020100.0,
+            "t_GeV2": -293808.9375,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001121265,
+            "projection_s": 0.001323756,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001121265,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 5.6e-07,
+            "plan_s": 0.000166011,
+            "convert_s": 9.0981e-05,
+            "provider_masters_s": 0.000210171
+          },
+          {
+            "s_GeV2": 1024144.0,
+            "t_GeV2": -295697.7708,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001001475,
+            "projection_s": 0.001293616,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001001475,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 6e-07,
+            "plan_s": 0.000191391,
+            "convert_s": 9.235e-05,
+            "provider_masters_s": 0.000209401
+          },
+          {
+            "s_GeV2": 1028196.0,
+            "t_GeV2": -297594.6169,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001026034,
+            "projection_s": 0.001498106,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001026034,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 4.1e-07,
+            "plan_s": 0.00014823,
+            "convert_s": 7.1581e-05,
+            "provider_masters_s": 0.000206591
+          }
+        ]
+      },
+      "varied_kernel": {
+        "engine": {
+          "cached": 16,
+          "nodes": 0,
+          "transports": 8,
+          "transport_seconds": 0.08681485900000001
+        },
+        "internal_transport_target": 1e-16,
+        "rows": [
+          {
+            "s_GeV2": 1000000.0,
+            "t_GeV2": -284484.375,
+            "source_record": 14,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.012072573,
+            "projection_s": 0.005078842,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.012072573,
+            "route_setup_s": 0.074858615,
+            "bank_open_s": 0.0,
+            "lookup_s": 2.1e-07,
+            "plan_s": 0.000149641,
+            "convert_s": 0.00014781,
+            "provider_masters_s": 0.300881496
+          },
+          {
+            "s_GeV2": 1016064.0,
+            "t_GeV2": -291928.1002,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.001014865,
+            "projection_s": 0.001492727,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.001014865,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 1.8e-06,
+            "plan_s": 0.000161961,
+            "convert_s": 0.0001503,
+            "provider_masters_s": 0.000271121
+          },
+          {
+            "s_GeV2": 765625.0,
+            "t_GeV2": -270000.0,
+            "source_record": 9,
+            "segments": 1,
+            "charts": 2,
+            "transport_s": 0.024445716,
+            "projection_s": 0.001440386,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.024445716,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 1.06e-06,
+            "plan_s": 0.000155081,
+            "convert_s": 9.886e-05,
+            "provider_masters_s": 0.000265721
+          },
+          {
+            "s_GeV2": 1440000.0,
+            "t_GeV2": -370337.5,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 2,
+            "transport_s": 0.017992408,
+            "projection_s": 0.001461527,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.017992408,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 2e-06,
+            "plan_s": 0.000162241,
+            "convert_s": 0.00016582,
+            "provider_masters_s": 0.000245351
+          },
+          {
+            "s_GeV2": 1960000.0,
+            "t_GeV2": -816637.5,
+            "source_record": 20,
+            "segments": 1,
+            "charts": 4,
+            "transport_s": 0.011919172,
+            "projection_s": 0.001470556,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.011919172,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 1.78e-06,
+            "plan_s": 0.00013955,
+            "convert_s": 0.000145371,
+            "provider_masters_s": 0.000256621
+          },
+          {
+            "s_GeV2": 2890000.0,
+            "t_GeV2": -517387.5,
+            "source_record": 24,
+            "segments": 1,
+            "charts": 2,
+            "transport_s": 0.005545864,
+            "projection_s": 0.001439136,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.005545864,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 2.051e-06,
+            "plan_s": 0.000143221,
+            "convert_s": 0.000120631,
+            "provider_masters_s": 0.000286441
+          },
+          {
+            "s_GeV2": 4494400.0,
+            "t_GeV2": -1746722.25,
+            "source_record": 33,
+            "segments": 1,
+            "charts": 2,
+            "transport_s": 0.003152654,
+            "projection_s": 0.001479277,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.003152654,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 7.6e-07,
+            "plan_s": 0.000152331,
+            "convert_s": 0.00010587,
+            "provider_masters_s": 0.000265111
+          },
+          {
+            "s_GeV2": 810000.0,
+            "t_GeV2": -103268.75,
+            "source_record": 11,
+            "segments": 1,
+            "charts": 3,
+            "transport_s": 0.010671607,
+            "projection_s": 0.001452496,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "kernel",
+            "route_digits": 16,
+            "working_bits": 107,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.0,
+            "prepare_s": 0.0,
+            "compile_s": 0.0,
+            "total_transport_s": 0.010671607,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 6e-07,
+            "plan_s": 0.000145031,
+            "convert_s": 8.504e-05,
+            "provider_masters_s": 0.000239551
+          }
+        ]
+      },
+      "general_control": {
+        "engine": {
+          "cached": 4,
+          "nodes": 0,
+          "transports": 2,
+          "transport_seconds": 1.261621285
+        },
+        "internal_transport_target": 1e-16,
+        "rows": [
+          {
+            "s_GeV2": 1000000.0,
+            "t_GeV2": -284484.375,
+            "source_record": 14,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.344626945,
+            "projection_s": 0.004293259,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "general-route",
+            "route_digits": 30,
+            "working_bits": 149,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.151721328,
+            "prepare_s": 0.173227761,
+            "compile_s": 0.023939015,
+            "total_transport_s": 0.693515049,
+            "route_setup_s": 0.128938099,
+            "bank_open_s": 0.0,
+            "lookup_s": 2e-07,
+            "plan_s": 0.000342942,
+            "convert_s": 0.00015557,
+            "provider_masters_s": 0.293052892
+          },
+          {
+            "s_GeV2": 1016064.0,
+            "t_GeV2": -291928.1002,
+            "source_record": 22,
+            "segments": 1,
+            "charts": 1,
+            "transport_s": 0.326459407,
+            "projection_s": 0.001522397,
+            "transport_target_met": true,
+            "amplitude_target_met": true,
+            "route": "general-route",
+            "route_digits": 30,
+            "working_bits": 149,
+            "projection_arithmetic": "double-double",
+            "pullback_s": 0.107837988,
+            "prepare_s": 0.111843096,
+            "compile_s": 0.021965745,
+            "total_transport_s": 0.568106236,
+            "route_setup_s": 0.0,
+            "bank_open_s": 0.0,
+            "lookup_s": 2.7e-06,
+            "plan_s": 0.000227631,
+            "convert_s": 0.00017428,
+            "provider_masters_s": 0.000249581
+          }
+        ]
+      }
+    },
+    "general_vs_kernel_comparison_at_returned_precision": [
+      {
+        "s_GeV2": 1000000.0,
+        "t_GeV2": -284484.375,
+        "complex_values": 12,
+        "max_absolute_difference": 0.0
+      },
+      {
+        "s_GeV2": 1016064.0,
+        "t_GeV2": -291928.1002,
+        "complex_values": 12,
+        "max_absolute_difference": 0.0
+      }
+    ],
+    "public_cli_recipe": "pp_hj --qcd-bank data/cache/qcd --qcd-output laurent:2 --precision 1e-8 --threads 1 eval INPUT --process \"g g > h g\" --term \"|top|^2\". INPUT is JSON with arrays s and t in GeV^2. Indices i=0..31 have sqrt(s)=1000+0.5*i GeV, z=0.289+0.00018*i and t=-z*(s-15625). Grid growth off. Two fresh processes, same compiled-evaluator cache directory. The nodes-only control stopped on the first point.",
+    "public_cli_runs": [
+      {
+        "region": "nodes",
+        "status": 1,
+        "process_wall_seconds": 0.20598048344254494,
+        "last_line": "pp_hj: error: unsupported: at sqrt(s) = 1000.000000 GeV, z = 0.289000: the qcd-1l masters of the top loop at (pp4, s, t) = (12/23, 768/23, -54621/5750) are not a stored node, and transports are switched off (region policy 'nodes'): this point needs a transport"
+      },
+      {
+        "region": "anywhere",
+        "status": 0,
+        "process_wall_seconds": 0.8169513428583741,
+        "n": 32,
+        "eval_wall_seconds": 0.700440617,
+        "met": 32,
+        "failures": 0,
+        "max_estimate": 1.2941203331973265e-12
+      },
+      {
+        "region": "anywhere",
+        "status": 0,
+        "process_wall_seconds": 0.8626398807391524,
+        "n": 32,
+        "eval_wall_seconds": 0.585937891,
+        "met": 32,
+        "failures": 0,
+        "max_estimate": 1.2941203331973265e-12
+      }
+    ],
+    "timing_scope": "Each row reports instrumented stages from qcd_points. total_transport_s is the sum of pullback_s, prepare_s, compile_s and transport_s (numerical integration). Its sum over rows equals engine.transport_seconds. Route initialization, lookup, planning, conversion and form-factor evaluation have distinct timers. provider_masters_s is the encompassing grid-provider masters timer and can include first-use work. The timers are not all additive. The 44-record shipped top bank and default arithmetic profiles were used. The route-specific requested digits and working bits accompany each row."
+  },
+  "ttH_MadLoop": {
+    "repository_data": "alphal00p/gg_tth@6b0edbb7cebab2368f5ca7da32bc22c883bea0c5",
+    "prebuilt_oracle_driver_sha256": "1d40b066d5f0c48e70098651155ee723d599a45b17715e2da53145beaddb022b",
+    "run_recipe": "One new oracle_driver process per point. Its standard input starts with 1 1 1 1 1 -1 1 1D-10, followed by the five momentum rows. Used a private copy of the qualified adaptive MadLoop card at all four resource locations, one CPU, one math-library thread, the archived model and MT=173.3, MH=125. The driver returns 16 separate helicities, the spin sum, Born and raw signature data. UV slots off, R2 on. Driver wall includes startup and stability checks. 211 is stable double precision, 329 is successful quadruple rescue. Double-pole check is V[-2]/(-12*Born/(16*pi^2))-1, reporting maximum absolute relative difference over helicities.",
+    "runs": [
+      {
+        "id": "archived",
+        "wall_s": 3.4157145973294973,
+        "statuses": {
+          "211": 14,
+          "329": 2
+        },
+        "max_estimate": 5.79757053332017e-11,
+        "gluon_double_pole_max_relative": 3.473887844052115e-13,
+        "momenta_E_px_py_pz_GeV": [
+          [
+            "250",
+            "0",
+            "0",
+            "250"
+          ],
+          [
+            "250",
+            "0",
+            "0",
+            "-250"
+          ],
+          [
+            "175.234269769833389",
+            "-4.43322667665581527",
+            "-23.7759465758058113",
+            "9.44511341512341573"
+          ],
+          [
+            "181.811355022263882",
+            "-35.1209105970476330",
+            "-0.0825822378343623598",
+            "42.2964967111916081"
+          ],
+          [
+            "142.954375207902785",
+            "39.5541372737034393",
+            "23.8585288136401701",
+            "-51.7416101263150097"
+          ]
+        ]
+      },
+      {
+        "id": "nearby2",
+        "wall_s": 4.946543477475643,
+        "statuses": {
+          "211": 13,
+          "329": 3
+        },
+        "max_estimate": 6.683388531186055e-11,
+        "gluon_double_pole_max_relative": 5.46451772720502e-13,
+        "momenta_E_px_py_pz_GeV": [
+          [
+            "250.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "0.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "0.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "250.0000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          [
+            "250.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "0.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "0.0000000000000000000000000000000000000000000000000000000000000000000000",
+            "-250.0000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          [
+            "175.23345448692664671509821454537391655572088964452707591086975164016391267376900056333447461885417823",
+            "-4.4655816166140871704902288276918138307589949655848919631594861456791588963755360132693077787514379184",
+            "-23.775919074398687270397516421269727825676926947720027556901605597994841392535265275168406255601512069",
+            "9.4147662963450940831402898332015622711436949167514207576718580133301363694604408545507934232810869904"
+          ],
+          [
+            "181.81217030517054205879894794160746981034216673648724549880873456549020143830975276744920553383801171",
+            "-35.0885556570893521295097711723081861692410050344151080368405138543208411036244639867306922212485620816",
+            "-0.082609739241482829602483578730272174323073052279972443098394402005158607464734724831593744398487931",
+            "42.3268438299699156168597101667984377288563050832485792423281419866698636305395591454492065767189130096"
+          ],
+          [
+            "142.95437520790281122610283751301861363393694361898567859032151379434588588792124666921631984730781006",
+            "39.5541372737034393000000000000000000000000000000000000000000000000000000",
+            "23.8585288136401701000000000000000000000000000000000000000000000000000000",
+            "-51.7416101263150097000000000000000000000000000000000000000000000000000000"
+          ]
+        ]
+      },
+      {
+        "id": "sqrt490",
+        "wall_s": 0.44473186880350113,
+        "statuses": {
+          "211": 16
+        },
+        "max_estimate": 6.537298743352398e-11,
+        "gluon_double_pole_max_relative": 1.3621326289126046e-12,
+        "momenta_E_px_py_pz_GeV": [
+          [
+            "245",
+            "0",
+            "0",
+            "245"
+          ],
+          [
+            "245",
+            "0",
+            "0",
+            "-245"
+          ],
+          [
+            "181.55335096944239",
+            "28.434177518017563",
+            "44.274449975875427",
+            "-12.649105756577978"
+          ],
+          [
+            "176.82522045912904",
+            "3.2157896553711485",
+            "-22.153690927933816",
+            "27.076581497330409"
+          ],
+          [
+            "131.62142857142857",
+            "-31.64996717338871",
+            "-22.120759047941611",
+            "-14.427475740752433"
+          ]
+        ]
+      },
+      {
+        "id": "sqrt750",
+        "wall_s": 0.42328798677772284,
+        "statuses": {
+          "211": 16
+        },
+        "max_estimate": 1.7253842873694778e-12,
+        "gluon_double_pole_max_relative": 3.3306690738754696e-15,
+        "momenta_E_px_py_pz_GeV": [
+          [
+            "375",
+            "0",
+            "0",
+            "375"
+          ],
+          [
+            "375",
+            "0",
+            "0",
+            "-375"
+          ],
+          [
+            "241.29235077245141",
+            "-0.28672202459367213",
+            "157.73742277946013",
+            "57.514622372664462"
+          ],
+          [
+            "255.30764922754858",
+            "144.64926524498446",
+            "-3.0221041748022657",
+            "-119.23322818971124"
+          ],
+          [
+            "253.40000000000001",
+            "-144.36254322039079",
+            "-154.71531860465788",
+            "61.718605817046779"
+          ]
+        ]
+      },
+      {
+        "id": "sqrt1200",
+        "wall_s": 0.49446483515203,
+        "statuses": {
+          "211": 16
+        },
+        "max_estimate": 4.777656550144332e-12,
+        "gluon_double_pole_max_relative": 8.659739592076221e-15,
+        "momenta_E_px_py_pz_GeV": [
+          [
+            "600",
+            "0",
+            "0",
+            "600"
+          ],
+          [
+            "600",
+            "0",
+            "0",
+            "-600"
+          ],
+          [
+            "236.13086681258554",
+            "44.264693331962178",
+            "120.9272722409994",
+            "-95.614475965941267"
+          ],
+          [
+            "517.52538318741449",
+            "-369.1895930798978",
+            "53.049104577475148",
+            "314.14084278919825"
+          ],
+          [
+            "446.34375000000006",
+            "324.92489974793563",
+            "-173.97637681847456",
+            "-218.52636682325698"
+          ]
+        ]
+      }
+    ],
+    "archived_replay": "All 48 bare Laurent coefficients and 16 Born values from the archived adaptive log match exactly at printed binary64 precision."
+  }
+}
