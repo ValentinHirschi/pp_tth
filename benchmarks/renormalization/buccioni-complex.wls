@@ -1,6 +1,9 @@
 (* Evaluate the authors' unprojected complex contraction with their existing
    finite-epsilon masters. All physics tensors and colour contractions come
-   from the unmodified public TTH package. No auxiliary-mass job is launched. *)
+   from the unmodified public TTH package. Supply the directories containing
+   TTH.wl and one_loop_amflow/results through TTH_PUBLIC_DIRECTORY and
+   TTH_SCALAR_SAMPLES, set TTH_COMPLEX_OUTPUT to an output .json path, and
+   run WolframKernel -script benchmarks/renormalization/buccioni-complex.wls. *)
 pkg = Environment["TTH_PUBLIC_DIRECTORY"];
 samples = Environment["TTH_SCALAR_SAMPLES"];
 output = Environment["TTH_COMPLEX_OUTPUT"];

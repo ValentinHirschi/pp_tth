@@ -59,5 +59,9 @@
   },
   "absolute_difference_over_born": 1.0063212562423517e-09,
   "master_samples_sha256": "73c95118b0c3c38257227be57857bf76d55e948b3820b8b145c9c391b2b5aeef",
-  "public_TTH_sha256": "516462b04cb6d6a7c81490348ffbacdb2cb85f9b282c47de4f7b3772f0f79dc2"
+  "public_TTH_sha256": "516462b04cb6d6a7c81490348ffbacdb2cb85f9b282c47de4f7b3772f0f79dc2",
+  "replay": [
+    "Set TTH_PUBLIC_DIRECTORY to the public TTH.wl directory, TTH_SCALAR_SAMPLES to its one_loop_amflow directory, and TTH_COMPLEX_OUTPUT to an output JSON path. Run WolframKernel -script benchmarks/renormalization/buccioni-complex.wls.",
+    "uv run --offline --with mpmath python -B tests/check_buccioni_complex.py benchmarks/renormalization/buccioni-complex-samples.json"
+  ]
 }

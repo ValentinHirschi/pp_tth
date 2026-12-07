@@ -78,7 +78,11 @@ def main():
         maximum_leave_one_regulator_out_complex_change_per_one_loop_order=list(map(float,spread)),
         signed_hv_simple_native=out(measured),signed_hv_simple_ancillary=out(single),
         difference=out(diff),absolute_difference_over_born=float(abs(diff)/B),master_samples_sha256=raw["scalar_results_SHA256"],
-        public_TTH_sha256=raw["TTH_SHA256"]
+        public_TTH_sha256=raw["TTH_SHA256"],
+        replay=[
+            "Set TTH_PUBLIC_DIRECTORY to the public TTH.wl directory, TTH_SCALAR_SAMPLES to its one_loop_amflow directory, and TTH_COMPLEX_OUTPUT to an output JSON path. Run WolframKernel -script benchmarks/renormalization/buccioni-complex.wls.",
+            "uv run --offline --with mpmath python -B tests/check_buccioni_complex.py benchmarks/renormalization/buccioni-complex-samples.json"
+        ]
     ),indent=2))
 
 
