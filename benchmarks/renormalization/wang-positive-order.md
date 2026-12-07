@@ -12,12 +12,17 @@ An explicit eight-component Dirac trace in six dimensions evaluates the tree int
 
 The Born and finite colour terms enter additively. The coefficient of the remaining one-loop hard interference at ε¹ is −6. The table therefore requires `Re 2⟨B|H¹⟩_CDR[+1] = 232.367376302737`. The native value of 291.117981970023 exceeds it by 58.750605667286, accounting for the full −352.5036340 in the simple pole. The published table constrains the real part. [Trace and inferred hard values](wang-cdr-simple-parts.json) · [Native complex result](full-gluon-cdr-boost1.json)
 
+At this scale the five- and six-flavour couplings satisfy $a_6=a_5(1+a_5 d_1+\cdots)$, with $d_1=(T_F n_h\pi^2/9)\epsilon+O(\epsilon^2)$. The one-loop amplitude carries two powers of $a$ including the Born coupling. Its double pole is $V_1[-2]=-12B$. Thus the real two-loop simple pole acquires $2(T_F n_h\pi^2/9)(-12B)=-4\pi^2B/3$ for one top and $T_F=1/2$. [Wang et al., renormalization conventions](https://arxiv.org/html/2402.00431v1#S2)
+
 The HV comparison uses the authors’ unmodified one-loop tensors, helicity and colour projectors, and UV counterterms. Both calculations use the same physical scalar solution. Its 82 ordinary masters are transformed exactly into the authors’ dotted basis at eight regulator values `ε=±{1,2,3,4}/10000`. The fitted complex HV coefficient differs by `3.37×10⁻¹¹ B`. This check constrains the four-dimensional numerator. The scalar input and CDR extra-polarization interference require separate controls. [Authors’ package](https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748) · [Fitted comparison and variation](boost1-ancillary-hv-comparison.json)
 
-From the crate directory, replay the two independent comparisons with
+The extra-polarization hard coefficient is the sum of the bare term and the ultraviolet counterterm minus the minimal infrared subtraction. At ε¹ the independent trace gives an ultraviolet contribution of −15.71858374129 and an infrared subtraction of $106.05001920435-49.58136807087i$. These agree with the native complex values to $1.52\times10^{-11}$ and $7.25\times10^{-14}$ in absolute units. Holding the shared-scalar HV result fixed then requires a real bare extra-polarization contribution of **279.24935747**, compared with the native **337.99996314**. This inference still depends on the scalar inputs in the HV calculation. [Counterterm calculation](wang_evanescent_counterterms.py) · [Independent values at 2, 5 and 10 TeV](wang-evanescent-counterterms.json)
+
+From the crate directory, replay the independent comparisons with
 
 ```sh
 uv run --offline --with numpy python -B benchmarks/renormalization/wang_cdr_simple_parts.py
+uv run --offline --with numpy python -B benchmarks/renormalization/wang_evanescent_counterterms.py
 uv run --offline --with mpmath python -B tests/check_buccioni_transported.py \
     benchmarks/renormalization/boost1-ancillary-hv-samples.json \
     benchmarks/renormalization/full-gluon-cdr-boost1.json \

@@ -36,7 +36,8 @@ def clifford():
     return gamma, metric
 
 
-def tree_densities(event):
+def tree_densities(event, internal_mass=1.):
+    """Return doubled Born density coefficients with the external top mass fixed to one."""
     gamma, metric = clifford()
     identity = np.eye(8)
     def slash(v):
@@ -44,7 +45,7 @@ def tree_densities(event):
     def dot(v, w):
         return np.dot(metric*v, w)
     def propagator(q):
-        return (slash(q) + identity) / (dot(q, q) - 1)
+        return (slash(q) + internal_mass*identity) / (dot(q, q) - internal_mass**2)
     p1, p2, top, anti, higgs = [np.pad(np.array(p)/event["mt_GeV"], (0, 2))
                                  for p in event["momenta_E_px_py_pz_GeV"]]
     for beam in (p1, p2):
