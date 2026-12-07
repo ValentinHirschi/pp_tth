@@ -2,6 +2,18 @@
 
 We extract the coefficients of $n_l$ and $n_l^2$ in the interference $2\langle M_0|M_2\rangle$ with one massive top, $n_h=1$. The linear coefficient includes diagrams proportional to $n_l n_h$. The physical multiplicities are five and 25. The squared one-loop amplitude enters a separate part of the NNLO result.
 
+## Gluon fusion by power of the light-flavour multiplicity
+
+The labelled five-flavour inventory retains diagrams before removing scaleless contributions or identifying beam symmetries. Counts refer to labelled graph representatives. A single family can serve several graphs or flavour powers. [Complete inventory and definitions](benchmarks/two-loop-gg-full-family-inventory.json)
+
+| Power of $n_l$ | Labelled graphs | Seven-line graphs | Eight-line graphs | Finite amplitude status |
+|---|---:|---:|---:|---|
+| 2 | 150 | 0 | 0 | Complete in HV and CDR |
+| 1 | 2,215 | 360 | 110 | Complete mixed $n_l n_h$ coefficient. The remaining single-light terms include D0409 and D0937 |
+| 0 | 3,313 | 888 | 435 | The 36 gluon and ghost self-energy insertions have integrated results. The nonplanar D0496 singlet numerator has a complete fixed-event scalar representation |
+
+The one-light D0937 and zero-light D0496 graphs share a seven-line triangle. For a first set of 27 signed scalar targets per graph the rational-mass reduction now keeps all five scattering invariants symbolic. The measured time covers the specified sector and target set. The complete $n_l^0$ reduction to masters still has no measured end-to-end time. [Parametric identities, scope and timing](reduction/NONPLANAR_UNCUT.md#parametric-seven-line-triangle) · [Zero-light self-energy calculation](benchmarks/two-loop-gluon-self-energy.json)
+
 ## Complete quadratic light-flavour coefficient
 
 With two closed massless-quark loops, the quark channel contains two successive vacuum polarizations in the gluon propagator. Gluon fusion also has a light triangle on the three-gluon vertex. At the archived 500 GeV event the finite UV-renormalized coefficient per $n_l^2$ is as follows, with $\mu^2=1$ GeV², unit couplings and no spin or colour average. Components consistent with zero at the printed precision are displayed as zero.

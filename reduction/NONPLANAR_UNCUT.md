@@ -104,6 +104,20 @@ The uncut pure-$z$ certificate passed 6,432 coefficient comparisons with native 
 
 The finite Laporta control generates 1,152 ordinary rows from 96 seeds (56 undotted monomials through degree five, 32 one-dot seeds and the eight unit one-line pinches). Across the four specified event/dimension/prime combinations it has rank 1,148 on 4,680 columns. All 30 control integrals reduce on the three proposed top moments and 1,021 distinct proper signed daughters with identical forward and reversed row selection. Forward solves range from 0.100 to 0.106 s, reverse solves from 0.311 to 0.321 s. Including row construction and all four numerical comparisons took 1.857 s. The finite seed box leaves 135 free top columns across its entire column space. The maximal-cut count applies to the generic sector. [Full finite Laporta rows](fixtures/two-loop-gg-d0937-uncut-laporta.json.gz).
 
+## Parametric seven-line triangle
+
+In sector 223 the missing line is $D_6=k^2$. The remaining triangle in $k$ has $A=D_3=(k-l)^2$, $B=D_4=(k-l+p_2)^2$ and $C=D_5=(k-p_1)^2$. Set $q=k-l+p_2$ and take the divergence of $q$ times the integrand with powers $A^{-a}B^{-b}C^{-c}$. For a numerator homogeneous of degree $h$ in $q$, this gives
+
+$$
+(D+h-a-2b-c)I = a I[B/A]+c I[B/C]-c I[D_1/C],\qquad D_1=(l-p_1-p_2)^2 .
+$$
+
+Here brackets multiply the original integrand. The identity follows from $q\cdot\partial_k(A,B,C)=(A+B,2B,B+C-D_1)$. Each branch lowers either the power of $B$ or that of $D_1$. Once either power reaches zero the branch is a six-line integral. All five scattering invariants remain free. The external mass ratio also drops out of these coefficients, so the same table applies for the rational choice $m_t^2=1$, $m_H^2=(1250/1733)^2$.
+
+At helicity 11 and singlet colour, 27 of the 312 requested seven-line labels of each graph have numerators independent of $k$. Reducing these 27 labels symbolically in $D$ gives 102 nonzero entries on 60 distinct six-line integrals. The all-unit row gives coefficients $+1/(D-4),+1/(D-4),-1/(D-4)$ in the order of the equation. A local Python run took **0.52 ms** to form the complete symbolic table for this subset, **0.477 s** to read and select the physical requests from both graph archives, and **5.05 ms** to check nine off-shell derivatives and 306 specialized coefficients. This step ends at six-line integrals. The full five-invariant reduction to masters and the numerical transport have separate costs still to be measured. [Signed coefficients and timings](fixtures/two-loop-gg-parametric-triangle-223.json)
+
+To regenerate this table, run `python -B reduction/examples/nonplanar_parametric_triangle.py /tmp/pp-tth-triangle-223.json` from the repository root.
+
 ## Reproduction
 
 The native regeneration script starts from the two stable HEPKit graph identifiers, rebuilds all sixteen single-pinch faces and the two full numerator polynomials, then checks the signed powers and coefficients against the archive. Run it from the repository root with a fresh output directory. [Native numerator replay](../benchmarks/reproduce-two-loop-nonplanar-numerators.sh)
