@@ -14,6 +14,26 @@ The central real reference sums all published colour and flavour components and 
 
 All three real differences fit within the independent printing and RG allowances alone. The largest normalized difference is $3.56\times10^{-10}$ on $\max(B,|V_{\rm ref}|)$, and the central difference uses 0.506 of the printed half-width. The native calculation propagates a scalar uncertainty of about 0.102 in absolute units at each scale. The native graph projection and three-scale assembly took 138.39 s from the saved physical scalar vector. [Source data, errors and checksums](cdr_direct_scale_validation.json) · [Complete native outputs](../../renormalization/full-gluon-cdr.json) · [Transported physical scalar vector](../../transport/one-loop-chen1-solution.json)
 
+## Open discrepancy at the Wang 2 TeV point
+
+At $\mu=m_t$ the native real simple pole is **−4329.82745015**. The exact gluon-fusion reference gives **−3977.32381615** under the current five-flavour conversion. Table 2 gives the spin- and colour-averaged value −257.9766. Combining its individual colour components with their colour factors and flavour multiplicities gives the unaveraged sum −66042.0102326. The conversion multiplies this unaveraged sum by $2(0.173)^2$ and adds $-4\pi^2 B/3$, with $B=1.83754839595825$. The printed average gives an independent check of the component sum after multiplication by 256. [Wang et al., Table 2](https://arxiv.org/html/2402.00431v1#S6.T2) · [Component sums and rounding](boosted_interferences.csv)
+
+| $\mu/m_t$ | Native real | Native real minus reference |
+|---:|---:|---:|
+| 1/2 | −16447.84054325 | −352.50498785 |
+| 1 | −4329.82745015 | −352.50363400 |
+| 2 | +1722.05173976 | −352.50200186 |
+
+At the central scale the propagated scalar uncertainty is $2.73\times10^{-5}$, the printing allowance is $0.00167$, and the adopted allowance for the published kinematics is $0.00795$. All 102 signed lower-order comparisons agree within $2.45\times10^{-11}$ times their respective Born values. The native three-scale calculation took 138.0 s with its 82-master input already available. The absolute simple pole at this point remains unvalidated. The source of the discrepancy is under investigation. [Native spin sums, decompositions and errors](../../renormalization/full-gluon-cdr-boost1.json) · [Physical scalar inputs through $\epsilon^2$](../../transport/one-loop-boost1-solution.json)
+
+The native check writes its diagnostics and returns a failed comparison at this benchmark. From the repository root, reproduce it with the following command.
+
+```sh
+cargo build --release --offline --locked --example cdr_hard
+flock "/tmp/pp-tth-symbolica-$UID.lock" target/release/examples/cdr_hard \
+  benchmarks/transport/one-loop-boost1-solution.json transported boost1
+```
+
 ## Imaginary parts
 
 Let $B_1$ be the first $\epsilon$ coefficient of the CDR Born spin sum. It is real. The CDR corrections to $V_2[-3]$ and $V_1[-1]$ from this term are $36 B_1$ and $-12 B_1$, respectively. Consequently the imaginary parts of the fourth and third two-loop CDR poles equal their independently computed HV values. At 21 Chen/Wang event and scale combinations the maximum errors normalized to $\max(B,|\operatorname{Im} V_{\mathrm{ref}}|)$ are $5.53\times10^{-16}$ and $5.86\times10^{-15}$. The 14 displaced changes in the imaginary double pole agree within $6.94\times10^{-15}$ on the corresponding scale for differences. [Explicit HV charge calculation](scale_and_triparton.py) · [CDR comparison](cdr_direct_scale_validation.json)
