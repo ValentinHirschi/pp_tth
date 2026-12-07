@@ -23,6 +23,7 @@ struct Reader {
     root_polynomials: HashMap<Atom, usize>,
     roots: Vec<SquareRoot>,
     logs: HashMap<String, usize>,
+    log_formulas: HashMap<Atom, usize>,
     derivatives: HashMap<Symbol, Atom>,
 }
 
@@ -103,7 +104,8 @@ impl Reader {
     }
 
     fn root(&mut self, expr: &str) -> Result<usize> {
-        if let Some(&id) = self.root_text.get(expr) {
+        let text = expr.split_whitespace().collect::<String>();
+        if let Some(&id) = self.root_text.get(&text) {
             return Ok(id);
         }
         let a = self.expression(expr)?;
@@ -127,15 +129,20 @@ impl Reader {
             });
             id
         };
-        self.root_text.insert(expr.to_owned(), id);
+        self.root_text.insert(text, id);
         Ok(id)
     }
 
     fn log(&mut self, expr: &str) -> Result<usize> {
-        if let Some(&id) = self.logs.get(expr) {
+        let text = expr.split_whitespace().collect::<String>();
+        if let Some(&id) = self.logs.get(&text) {
             return Ok(id);
         }
         let a = self.expression(expr)?;
+        if let Some(&id) = self.log_formulas.get(&a) {
+            self.logs.insert(text, id);
+            return Ok(id);
+        }
         let mut derivative = a.derivative(self.t);
         for r in &self.roots {
             if a.contains_symbol(r.symbol) {
@@ -143,8 +150,9 @@ impl Reader {
                     / (Atom::var(r.symbol) * 2);
             }
         }
-        let id = self.logs.len();
-        self.logs.insert(expr.to_owned(), id);
+        let id = self.log_formulas.len();
+        self.logs.insert(text, id);
+        self.log_formulas.insert(a.clone(), id);
         self.derivatives
             .insert(variable(&format!("auxLog{id}"))?, derivative / a);
         Ok(id)
@@ -154,7 +162,12 @@ impl Reader {
         if weight.is_zero() {
             return Ok(());
         }
-        let source = uncomment(&std::fs::read_to_string(path)?)?;
+        // The auxiliary files also print two powers of the Higgs square
+        // root as q^(3/2) and q^(5/2). Register the same principal radical
+        // as their explicit Sqrt[q] occurrences before taking derivatives.
+        let source = uncomment(&std::fs::read_to_string(path)?)?
+            .replace("qsq^(3/2)", "(qsq*Sqrt[qsq])")
+            .replace("qsq^(5/2)", "(qsq^2*Sqrt[qsq])");
         let rows = input::list(&source)?;
         if rows.len() != m.len() {
             return Err(bad("incorrect auxiliary equation row count"));
@@ -183,7 +196,7 @@ impl Reader {
     }
 }
 
-fn numerator_root(raw: &str, x: &Coordinates) -> Result<Rational> {
+pub(super) fn numerator_root(raw: &str, x: &Coordinates) -> Result<Rational> {
     let vars = VARIABLES
         .into_iter()
         .zip(x.iter().map(|v| format!("({v})")))
@@ -271,6 +284,7 @@ pub(super) fn prepare(
         root_polynomials: HashMap::new(),
         roots: vec![],
         logs: HashMap::new(),
+        log_formulas: HashMap::new(),
         derivatives: HashMap::new(),
     };
     let path = dir.join("T1/deq");
@@ -288,7 +302,7 @@ pub(super) fn prepare(
             &mut matrix,
         )?;
     }
-    let logarithms = reader.logs.len();
+    let logarithms = reader.log_formulas.len();
     let germs = reader
         .roots
         .iter()

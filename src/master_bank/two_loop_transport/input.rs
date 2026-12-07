@@ -211,7 +211,7 @@ pub fn measured_values(path: &Path, p: Precision) -> Result<CanonicalValues> {
     let mut errors = vec![Vec::new(); 5];
     let mut verified = 100u32;
     let components = list(&text)?;
-    if !matches!(components.len(), 19 | 111) {
+    if !matches!(components.len(), 18 | 19 | 111) {
         return Err(bad("incomplete two-loop canonical master table"));
     }
     for component in components {

@@ -2004,6 +2004,30 @@
         "lexicographic physical helicities",
         "ordered SU(3) basis"
       ]
+    },
+    {
+      "native_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+      "optional_output_path": "checks/numerator/two-loop-coefficients/5fc4953de640d93c3a63d5e6da35d5b3.jsonl",
+      "records": 979,
+      "bytes": 4630206,
+      "sha256": "7fef4a78fde3dd15fa8366eb7751b21975c55f8eb55c095e2fa1a79dec714d11",
+      "matrix_order": [
+        "epsilon^0,epsilon^1,epsilon^2",
+        "lexicographic physical helicities",
+        "ordered SU(3) basis"
+      ]
+    },
+    {
+      "native_id": "cd515a2b764694bf161e389525c7cc96",
+      "optional_output_path": "checks/numerator/two-loop-coefficients/cd515a2b764694bf161e389525c7cc96.jsonl",
+      "records": 459,
+      "bytes": 2207162,
+      "sha256": "d762990e5e4e85c7cc969e08b9e9d6536cce203c546765e073f643a8dc371ba7",
+      "matrix_order": [
+        "epsilon^0,epsilon^1,epsilon^2",
+        "lexicographic physical helicities",
+        "ordered SU(3) basis"
+      ]
     }
   ],
   "coefficient_export_option": "Set PP_TTH_TWO_LOOP_WEIGHTS to an output directory when invoking the graph example to write every complex coefficient; PP_TTH_TWO_LOOP_DOTS writes native HEPKit graphs for replay.",
@@ -2260,5 +2284,56 @@
       }
     ],
     "complete_table": "benchmarks/two-loop-D0409-scalar-requests.json"
+  },
+  "native_dot_roundtrip": {
+    "checks": [
+      {
+        "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+        "graph": "D108",
+        "D9_scaled_residual": 3.725395756034645e-14
+      },
+      {
+        "id": "cd515a2b764694bf161e389525c7cc96",
+        "graph": "D101",
+        "D9_scaled_residual": 2.0425906965012255e-14
+      }
+    ],
+    "result": "Reimporting both native labelled HEPKit DOT graphs and repeating the complete reconstruction preserved the native graph IDs and numerical D9 checks."
+  },
+  "D0409_edge_9_contacts": {
+    "source": "benchmarks/two-loop-D0409-D5-contacts.json",
+    "event": "archived 500 GeV",
+    "native_id": "03d24d5e579365973675dfdb14728450",
+    "physical_slot_one_based": 5,
+    "native_edge": 9,
+    "physical_helicity_index": 5,
+    "ordered_colour_index": 0,
+    "counts_by_numerator_power_including_full_cut_face": {
+      "0": 84,
+      "1": 56,
+      "2": 35,
+      "3": 20,
+      "4": 10,
+      "5": 4,
+      "6": 1
+    },
+    "contact_rows": 126,
+    "face_check": {
+      "maximum_scaled_difference": 0.0,
+      "path": "benchmarks/two-loop-D0409-scalar-requests.json",
+      "rows": 84
+    },
+    "maximum_absolute_chart_equation_residual": 0.0,
+    "cartesian_roundtrip_scaled_error_per_point": [
+      1.968486766793203e-26,
+      9.793157511382921e-26,
+      2.4190723480696546e-29,
+      1.0733797148164562e-29
+    ],
+    "description": "Seven inverse propagators are set to zero. The remaining variable l² produces every off-face term; its numerator degree r gives scalar integral power 1−r."
+  },
+  "mixed_transverse_and_cartesian_unit_test": {
+    "test": "contraction::two_loop::tests::lower_set_recovers_transverse_gram_determinant_and_mixed_cartesian_terms",
+    "status": "passed"
   }
 }

@@ -2,6 +2,8 @@
 //! An optional native two_loop_propagator JSON supplies measured kite orders.
 #[path = "support/amplitude_points.rs"]
 mod controls;
+#[path = "two_loop_vector_current/native_witness.rs"]
+mod native_witness;
 #[path = "two_loop_vector_current/references.rs"]
 mod references;
 use controls::{Result, events};
@@ -80,8 +82,18 @@ fn main() -> Result<()> {
     let input = std::env::args().nth(1);
     let (anchor, source, amf) = measured_anchor(input.as_deref())?;
     let trace = references::trace_check()?;
-    let fine = references::fit(384, 9);
-    let coarse = references::fit(320, 8);
+    let points = events()?;
+    let integrand = native_witness::compare(
+        &points
+            .iter()
+            .find(|e| e.name == "archived")
+            .ok_or("missing archived D9 event")?
+            .point,
+    )?;
+    let reconstructed = references::ReconstructedCurrent::load()?;
+    let colour_wards = reconstructed.colour_wards()?;
+    let fine = references::fit(384, 9, &reconstructed);
+    let coarse = references::fit(320, 8, &reconstructed);
     for (a, b) in fine.iter().zip(&coarse) {
         check_complex(C64::new(*a, 0.), C64::new(*b, 0.), 5e-13)?;
     }
@@ -100,7 +112,7 @@ fn main() -> Result<()> {
         .unwrap_or(0.)
         * 200.
         + 2e-11;
-    for e in events()? {
+    for e in points {
         let born = QqBorn::from_point(&e.point)?;
         let s = born.s_hat / born.top_mass.powi(2);
         let start = Instant::now();
@@ -156,11 +168,16 @@ fn main() -> Result<()> {
             &json!({"scope":"qqbar Abelian C_F T_F n_l two-loop s-channel vector vacuum polarization: vertex and two self energies in one massless fermion loop, with H on the open top line",
         "observable":"unaveraged complex 2<Born|M2>, g_s=|Htt|=1; colour factor C_F T_F=2/3 and (16π²)^−2 in physical interferences",
         "generated_graph_match":"benchmarks/two-loop-current-graphs.json","native_ibp_evidence":"reduction/fixtures/two-loop-abelian-current.json",
+        "native_graph_colour_projection":{"D091_D092_D099_D100":"full self-energy colour C_F T_F",
+            "D093_D101":"C_F T_F projection of physical (C_F−C_A/2) T_F vertex",
+            "residual_D093_D101":"−C_A T_F/2 times the vertex kinematics. Its longitudinal component joins the remaining non-Abelian graphs.",
+            "Ward_reduction":colour_wards},
         "connected_kite_source_by_order_0_1_2":source,"native_kite_anchor":amf,"pinches":"exact gamma subintegration of the bubble product and massless sunrise",
         "published_reference":"https://arxiv.org/abs/1206.1284, Eqs. (2.4), (2.10), (3.3), (3.11)",
-        "euclidean_reference":{"source":"nine finite-dimensional evaluations of the separate two-master reduction in each of two 320-/384-bit fits",
+        "euclidean_reference":{"source":"nine finite-D evaluations of the two transverse weights fitted from native signed RustRed reductions in each 320-/384-bit fit",
             "powers":[-1,0,1,2],"values":fine,"second_fit":coarse,"published_finite":paper_finite},
         "comparison":{"max_complex_residual_against_continued_finite_D_fit":worst,"maximum_normed_Clifford_trace_residual_D4_D6_D8":trace,
+            "native_unintegrated_D9_current":integrand,
             "ward_longitudinal_vertex_in_sS_units":"4(2-D)/3","ward_longitudinal_each_self_in_sS_units":"-2(2-D)/3"},
         "epsilon_powers":POWERS, "points":rows})
         )?

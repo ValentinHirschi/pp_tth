@@ -2,13 +2,114 @@
   "comparison": {
     "max_complex_residual_against_continued_finite_D_fit": 3.279229782005122e-12,
     "maximum_normed_Clifford_trace_residual_D4_D6_D8": 1.4746910447433892e-15,
+    "native_unintegrated_D9_current": {
+      "colour": "actual alternating octet, T_F(C_F−C_A/2)",
+      "comparisons": [
+        {
+          "coordinates": [
+            0.37,
+            -0.12,
+            0.73,
+            -0.51,
+            -0.43,
+            0.21,
+            -0.36,
+            0.87,
+            0.39,
+            -0.23,
+            0.76
+          ],
+          "helicity": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "values": [
+            {
+              "absolute_difference": 2.2887833992611187e-16,
+              "calculated": {
+                "im": -1.079728923459792,
+                "re": 0.3370331185584867
+              },
+              "native": {
+                "im": -1.0797289234597918,
+                "re": 0.33703311855848667
+              },
+              "rotated": false
+            },
+            {
+              "absolute_difference": 9.930136612989092e-16,
+              "calculated": {
+                "im": -1.0797289234597922,
+                "re": 0.3370331185584868
+              },
+              "native": {
+                "im": -1.0797289234597913,
+                "re": 0.33703311855848633
+              },
+              "rotated": true
+            }
+          ]
+        },
+        {
+          "coordinates": [
+            -0.82,
+            0.69,
+            0.31,
+            0.17,
+            0.28,
+            -1.13,
+            0.41,
+            -0.25,
+            1.27,
+            0.47,
+            0.61
+          ],
+          "helicity": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "values": [
+            {
+              "absolute_difference": 1.1110033759434665e-15,
+              "calculated": {
+                "im": 1.7315437946150836,
+                "re": 0.11926465350265472
+              },
+              "native": {
+                "im": 1.7315437946150847,
+                "re": 0.11926465350265468
+              },
+              "rotated": false
+            },
+            {
+              "absolute_difference": 2.6697343572326224e-15,
+              "calculated": {
+                "im": 1.7315437946150827,
+                "re": 0.11926465350265454
+              },
+              "native": {
+                "im": 1.7315437946150853,
+                "re": 0.11926465350265471
+              },
+              "rotated": true
+            }
+          ]
+        }
+      ],
+      "native_id": "cd515a2b764694bf161e389525c7cc96",
+      "spin_dimension": 9
+    },
     "ward_longitudinal_each_self_in_sS_units": "-2(2-D)/3",
     "ward_longitudinal_vertex_in_sS_units": "4(2-D)/3"
   },
   "connected_kite_source_by_order_0_1_2": [
     "native direct auxiliary-mass flow",
-    "triangle IBP and gamma functions",
-    "triangle IBP and gamma functions"
+    "native direct auxiliary-mass flow",
+    "native direct auxiliary-mass flow"
   ],
   "epsilon_powers": [
     -4,
@@ -33,7 +134,7 @@
       -4.885713386039009,
       11.78587885291882
     ],
-    "source": "nine finite-dimensional evaluations of the separate two-master reduction in each of two 320-/384-bit fits",
+    "source": "nine finite-D evaluations of the two transverse weights fitted from native signed RustRed reductions in each 320-/384-bit fit",
     "values": [
       -2.0,
       0.8995771172201752,
@@ -41,17 +142,99 @@
       11.78587885291882
     ]
   },
+  "generated_graph_match": "benchmarks/two-loop-current-graphs.json",
+  "native_graph_colour_projection": {
+    "D091_D092_D099_D100": "full self-energy colour C_F T_F",
+    "D093_D101": "C_F T_F projection of physical (C_F−C_A/2) T_F vertex",
+    "Ward_reduction": {
+      "SU3_each_self": "2/3",
+      "SU3_vertex": "-1/12",
+      "SU3_vertex_residual": "-3/4",
+      "colour": "vertex T_F(C_F−C_A/2), each self T_F C_F",
+      "definition": "p_mu p_nu trace divided by s² in basis [B²,S/s], one open-H radiation attachment, before the overall transverse gluon projector and loop measures",
+      "exact_affine_weight_checks": [
+        {
+          "Abelian": [
+            0,
+            0
+          ],
+          "d": "7/2",
+          "physical_vertex_and_self_residual": [
+            "0",
+            "3/2"
+          ]
+        },
+        {
+          "Abelian": [
+            0,
+            0
+          ],
+          "d": "4",
+          "physical_vertex_and_self_residual": [
+            "0",
+            "2"
+          ]
+        },
+        {
+          "Abelian": [
+            0,
+            0
+          ],
+          "d": "23/5",
+          "physical_vertex_and_self_residual": [
+            "0",
+            "13/5"
+          ]
+        },
+        {
+          "Abelian": [
+            0,
+            0
+          ],
+          "d": "11",
+          "physical_vertex_and_self_residual": [
+            "0",
+            "9"
+          ]
+        }
+      ],
+      "remaining_vertex_Ward_raw": "2 C_A T_F (D−2) s S /3"
+    },
+    "residual_D093_D101": "−C_A T_F/2 times the vertex kinematics. Its longitudinal component joins the remaining non-Abelian graphs."
+  },
+  "native_ibp_evidence": "reduction/fixtures/two-loop-abelian-current.json",
   "native_kite_anchor": {
-    "amf_seconds": 91.776903251,
+    "amf_seconds": 101.072470666,
     "fit_samples": 36,
     "native_coefficients": [
       {
-        "difference_from_gamma": 0.0,
+        "difference_from_gamma_after_conversion_to_f64": 0.0,
         "power": 0,
-        "quoted_native_error": 7.989146304917879e-74,
+        "quoted_native_error": 1.523173014068513e-76,
+        "source_MP_absolute_discrepancy": 1.0157315039334533e-37,
         "value": {
           "im": 0.0,
           "re": -7.212341418957566
+        }
+      },
+      {
+        "difference_from_gamma_after_conversion_to_f64": 0.0,
+        "power": 1,
+        "quoted_native_error": 1.6635629950795915e-76,
+        "source_MP_absolute_discrepancy": 1.5113166320144951e-37,
+        "value": {
+          "im": 0.0,
+          "re": -15.839439046034462
+        }
+      },
+      {
+        "difference_from_gamma_after_conversion_to_f64": 0.0,
+        "power": 2,
+        "quoted_native_error": 9.812760523945881e-73,
+        "source_MP_absolute_discrepancy": 2.391943827909459e-38,
+        "value": {
+          "im": 0.0,
+          "re": -56.92679293609895
         }
       }
     ],
@@ -81,15 +264,15 @@
         },
         {
           "im": 0.0,
-          "re": -1.6615240126519682e-07
+          "re": -1.6615240126519682e-7
         },
         {
-          "im": -1.0439663263820914e-06,
-          "re": 4.205021682974621e-06
+          "im": -1.0439663263820914e-6,
+          "re": 4.205021682974621e-6
         },
         {
-          "im": 2.6420930454837714e-05,
-          "re": -5.032017136972983e-05
+          "im": 0.000026420930454837714,
+          "re": -0.00005032017136972983
         },
         {
           "im": -0.0003299090076043119,
@@ -114,12 +297,12 @@
           "re": 0.0
         },
         {
-          "im": -1.0439663263820914e-06,
-          "re": 4.205021682974621e-06
+          "im": -1.0439663263820914e-6,
+          "re": 4.205021682974621e-6
         },
         {
-          "im": 2.6420930454837714e-05,
-          "re": -5.032017136972983e-05
+          "im": 0.000026420930454837714,
+          "re": -0.00005032017136972983
         },
         {
           "im": -0.0003299090076043119,
@@ -144,8 +327,8 @@
           "re": 0.0
         },
         {
-          "im": -5.2198316319104576e-06,
-          "re": 2.1025108414873104e-05
+          "im": -5.2198316319104576e-6,
+          "re": 0.000021025108414873104
         },
         {
           "im": 0.00013210465227418857,
@@ -158,8 +341,8 @@
       ],
       "s_over_mt_squared": 8.324207227476276,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 1.76e-06,
-        "exact_connected_kite_transport": 5.65e-06
+        "all_16_helicities_bare_and_ren": 2.9945e-6,
+        "exact_connected_kite_transport": 1.5e-6
       },
       "stripped_form_factor": [
         {
@@ -213,15 +396,15 @@
         },
         {
           "im": 0.0,
-          "re": -1.6615390118823855e-07
+          "re": -1.6615390118823855e-7
         },
         {
-          "im": -1.0439757506765091e-06,
-          "re": 4.205059643358373e-06
+          "im": -1.0439757506765091e-6,
+          "re": 4.205059643358373e-6
         },
         {
-          "im": 2.642116896696316e-05,
-          "re": -5.032062562969795e-05
+          "im": 0.00002642116896696316,
+          "re": -0.00005032062562969795
         },
         {
           "im": -0.0003299119858226128,
@@ -246,12 +429,12 @@
           "re": 0.0
         },
         {
-          "im": -1.0439757506765091e-06,
-          "re": 4.205059643358373e-06
+          "im": -1.0439757506765091e-6,
+          "re": 4.205059643358373e-6
         },
         {
-          "im": 2.642116896696316e-05,
-          "re": -5.032062562969795e-05
+          "im": 0.00002642116896696316,
+          "re": -0.00005032062562969795
         },
         {
           "im": -0.0003299119858226128,
@@ -276,8 +459,8 @@
           "re": 0.0
         },
         {
-          "im": -5.219878753382546e-06,
-          "re": 2.1025298216791864e-05
+          "im": -5.219878753382546e-6,
+          "re": 0.000021025298216791864
         },
         {
           "im": 0.0001321058448348158,
@@ -290,8 +473,8 @@
       ],
       "s_over_mt_squared": 8.324207227476276,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 8.1e-07,
-        "exact_connected_kite_transport": 8e-08
+        "all_16_helicities_bare_and_ren": 1.315e-6,
+        "exact_connected_kite_transport": 9e-8
       },
       "stripped_form_factor": [
         {
@@ -345,15 +528,15 @@
         },
         {
           "im": 0.0,
-          "re": -1.9783833961188192e-07
+          "re": -1.9783833961188192e-7
         },
         {
-          "im": -1.2430549486461816e-06,
-          "re": 4.990948931447994e-06
+          "im": -1.2430549486461816e-6,
+          "re": 4.990948931447994e-6
         },
         {
-          "im": 3.13590569949577e-05,
-          "re": -5.9512463903484815e-05
+          "im": 0.0000313590569949577,
+          "re": -0.000059512463903484815
         },
         {
           "im": -0.00039028578624837026,
@@ -378,12 +561,12 @@
           "re": 0.0
         },
         {
-          "im": -1.2430549486461816e-06,
-          "re": 4.990948931447994e-06
+          "im": -1.2430549486461816e-6,
+          "re": 4.990948931447994e-6
         },
         {
-          "im": 3.13590569949577e-05,
-          "re": -5.9512463903484815e-05
+          "im": 0.0000313590569949577,
+          "re": -0.000059512463903484815
         },
         {
           "im": -0.00039028578624837026,
@@ -408,8 +591,8 @@
           "re": 0.0
         },
         {
-          "im": -6.215274743230907e-06,
-          "re": 2.495474465723997e-05
+          "im": -6.215274743230907e-6,
+          "re": 0.00002495474465723997
         },
         {
           "im": 0.00015679528497478847,
@@ -422,8 +605,8 @@
       ],
       "s_over_mt_squared": 7.994568621268216,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.655e-07,
-        "exact_connected_kite_transport": 6e-08
+        "all_16_helicities_bare_and_ren": 1.28e-6,
+        "exact_connected_kite_transport": 1e-7
       },
       "stripped_form_factor": [
         {
@@ -477,19 +660,19 @@
         },
         {
           "im": 0.0,
-          "re": -2.7048758347551216e-08
+          "re": -2.7048758347551216e-8
         },
         {
-          "im": -1.6995236102678498e-07,
-          "re": 7.284252636554899e-07
+          "im": -1.6995236102678498e-7,
+          "re": 7.284252636554899e-7
         },
         {
-          "im": 4.576830913978591e-06,
-          "re": -9.337694854238466e-06
+          "im": 4.576830913978591e-6,
+          "re": -9.337694854238466e-6
         },
         {
-          "im": -6.090695053823153e-05,
-          "re": 7.550360185553017e-05
+          "im": -0.00006090695053823153,
+          "re": 0.00007550360185553017
         }
       ],
       "qq_ren_2_Born_M2_per_light": [
@@ -510,16 +693,16 @@
           "re": 0.0
         },
         {
-          "im": -1.6995236102678498e-07,
-          "re": 7.284252636554899e-07
+          "im": -1.6995236102678498e-7,
+          "re": 7.284252636554899e-7
         },
         {
-          "im": 4.576830913978591e-06,
-          "re": -9.337694854238466e-06
+          "im": 4.576830913978591e-6,
+          "re": -9.337694854238466e-6
         },
         {
-          "im": -6.090695053823153e-05,
-          "re": 7.550360185553017e-05
+          "im": -0.00006090695053823153,
+          "re": 0.00007550360185553017
         }
       ],
       "qq_ren_2_Born_M2_physical_five": [
@@ -540,12 +723,12 @@
           "re": 0.0
         },
         {
-          "im": -8.49761805133925e-07,
-          "re": 3.64212631827745e-06
+          "im": -8.49761805133925e-7,
+          "re": 3.64212631827745e-6
         },
         {
-          "im": 2.2884154569892957e-05,
-          "re": -4.668847427119234e-05
+          "im": 0.000022884154569892957,
+          "re": -0.00004668847427119234
         },
         {
           "im": -0.0003045347526911577,
@@ -554,8 +737,8 @@
       ],
       "s_over_mt_squared": 18.72946626182162,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.7e-07,
-        "exact_connected_kite_transport": 6e-08
+        "all_16_helicities_bare_and_ren": 1.33e-6,
+        "exact_connected_kite_transport": 7e-8
       },
       "stripped_form_factor": [
         {
@@ -609,19 +792,19 @@
         },
         {
           "im": 0.0,
-          "re": -1.115007319834491e-08
+          "re": -1.115007319834491e-8
         },
         {
-          "im": -7.005797609381763e-08,
-          "re": 3.212346781554529e-07
+          "im": -7.005797609381763e-8,
+          "re": 3.212346781554529e-7
         },
         {
-          "im": 2.0183770099429047e-06,
-          "re": -4.433417465979575e-06
+          "im": 2.0183770099429047e-6,
+          "re": -4.433417465979575e-6
         },
         {
-          "im": -2.877790949508549e-05,
-          "re": 3.890373264240118e-05
+          "im": -0.00002877790949508549,
+          "re": 0.00003890373264240118
         }
       ],
       "qq_ren_2_Born_M2_per_light": [
@@ -642,16 +825,16 @@
           "re": 0.0
         },
         {
-          "im": -7.005797609381763e-08,
-          "re": 3.212346781554529e-07
+          "im": -7.005797609381763e-8,
+          "re": 3.212346781554529e-7
         },
         {
-          "im": 2.0183770099429047e-06,
-          "re": -4.433417465979575e-06
+          "im": 2.0183770099429047e-6,
+          "re": -4.433417465979575e-6
         },
         {
-          "im": -2.877790949508549e-05,
-          "re": 3.890373264240118e-05
+          "im": -0.00002877790949508549,
+          "re": 0.00003890373264240118
         }
       ],
       "qq_ren_2_Born_M2_physical_five": [
@@ -672,12 +855,12 @@
           "re": 0.0
         },
         {
-          "im": -3.502898804690881e-07,
-          "re": 1.6061733907772643e-06
+          "im": -3.502898804690881e-7,
+          "re": 1.6061733907772643e-6
         },
         {
-          "im": 1.0091885049714523e-05,
-          "re": -2.2167087329897874e-05
+          "im": 0.000010091885049714523,
+          "re": -0.000022167087329897874
         },
         {
           "im": -0.00014388954747542745,
@@ -686,8 +869,8 @@
       ],
       "s_over_mt_squared": 47.94743363026335,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.7e-07,
-        "exact_connected_kite_transport": 2.69e-07
+        "all_16_helicities_bare_and_ren": 1.28e-6,
+        "exact_connected_kite_transport": 1e-7
       },
       "stripped_form_factor": [
         {
@@ -818,8 +1001,8 @@
       ],
       "s_over_mt_squared": 37.047619047619044,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.5e-07,
-        "exact_connected_kite_transport": 6e-08
+        "all_16_helicities_bare_and_ren": 1.27e-6,
+        "exact_connected_kite_transport": 6e-8
       },
       "stripped_form_factor": [
         {
@@ -950,8 +1133,8 @@
       ],
       "s_over_mt_squared": 25.449999999999996,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.7e-07,
-        "exact_connected_kite_transport": 2.6e-07
+        "all_16_helicities_bare_and_ren": 1.275e-6,
+        "exact_connected_kite_transport": 1e-7
       },
       "stripped_form_factor": [
         {
@@ -1082,8 +1265,8 @@
       ],
       "s_over_mt_squared": 21.326530612244895,
       "seconds": {
-        "all_16_helicities_bare_and_ren": 7.7e-07,
-        "exact_connected_kite_transport": 8e-08
+        "all_16_helicities_bare_and_ren": 1.285e-6,
+        "exact_connected_kite_transport": 1e-7
       },
       "stripped_form_factor": [
         {
@@ -1119,7 +1302,5 @@
     }
   ],
   "published_reference": "https://arxiv.org/abs/1206.1284, Eqs. (2.4), (2.10), (3.3), (3.11)",
-  "scope": "qqbar Abelian C_F T_F n_l two-loop s-channel vector vacuum polarization: vertex and two self energies in one massless fermion loop, with H on the open top line",
-  "native_ibp_evidence": "reduction/fixtures/two-loop-abelian-current.json",
-  "generated_graph_match": "benchmarks/two-loop-current-graphs.json"
+  "scope": "qqbar Abelian C_F T_F n_l two-loop s-channel vector vacuum polarization: vertex and two self energies in one massless fermion loop, with H on the open top line"
 }

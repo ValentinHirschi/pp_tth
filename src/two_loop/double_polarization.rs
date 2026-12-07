@@ -5,6 +5,8 @@
 //! orders on the s-channel propagator. With H on the closed top triangle,
 //! the light bubble dresses either gluon entering that triangle.
 mod bank;
+pub mod closed_higgs;
+mod uncertainty;
 use crate::{
     amplitude::{
         C64, ClosedTopScalars, GG_COLOUR_GRAM, GgBorn, QqBorn, QqHeavyQuarkProjection,
@@ -14,10 +16,15 @@ use crate::{
     renormalization::{TopCoupling, closed_top_counterterm},
     transport::{BubbleValues, reconstructed_dimension_taylor},
 };
-pub use bank::{OrderedFermionMasters, gg_open_line_master_keys, qqbar_master_keys};
+pub use bank::{
+    OrderedFermionMasters, gg_closed_higgs_compton_master_keys, gg_open_line_master_keys,
+    qqbar_master_keys,
+};
 use serde::Serialize;
 use std::{array, f64::consts::PI};
 use symbolica::prelude::RealLike;
+pub use uncertainty::ScalarErrorBounds;
+use uncertainty::{SpinBasis, heavy_variations, light_variations};
 
 /// Both one-loop factors start at ε⁻¹ and are supplied through ε².
 /// Their product therefore determines the two-loop answer through ε¹.
@@ -27,49 +34,117 @@ const LOOP: f64 = 0.5 / (16. * PI * PI);
 const ZERO: C64 = C64 { re: 0., im: 0. };
 type Simple = [C64; 4];
 
-/// Raw timelike B0(s;0,0), d^Dk/(iπ^(D/2)), with s in units of mt².
+/// Raw B0(x;0,0) on the Feynman sheet, with x in units of mt².
+#[derive(Clone, Debug)]
 pub struct MasslessBubbleSpectrum {
     pub s_over_mt_squared: f64,
-    /// Rows at ε⁻¹, ε⁰, ε¹, ε². The massless off-shell bubble has a simple UV pole.
+    /// ε^-1, ε^0, ε^1, ε^2.
     pub coefficients: [C64; 4],
+    source: std::sync::Arc<BubbleMeasurement>,
+}
+#[derive(Debug)]
+struct BubbleMeasurement {
+    x: f64,
+    errors: [f64; 4],
+}
+
+fn evolution(source: f64, target: f64) -> [C64; 4] {
+    let log = |x: f64| C64::new(x.abs().ln(), if x > 0. { -PI } else { 0. });
+    let l = log(source) - log(target);
+    [C64::new(1., 0.), l, l * l / 2., l * l * l / 6.]
 }
 impl MasslessBubbleSpectrum {
-    pub fn from_transport(b: &BubbleValues) -> Result<Self, String> {
-        let mut coefficients = [ZERO; 4];
-        for (i, value) in coefficients.iter_mut().enumerate() {
-            let c = b
-                .coefficient(i as i32 - 1)
-                .ok_or("incomplete massless bubble spectrum")?;
-            *value = C64::new(c.re.to_f64(), c.im.to_f64());
+    /// Independent measured complex coefficients and their absolute errors.
+    /// Cloning or evolving this spectrum preserves the four source cells.
+    pub fn from_coefficients(
+        x: f64,
+        coefficients: [C64; 4],
+        absolute_errors: [f64; 4],
+    ) -> Result<Self, String> {
+        if !x.is_finite()
+            || x == 0.
+            || !coefficients.iter().all(finite)
+            || !absolute_errors.iter().all(|e| e.is_finite() && *e >= 0.)
+        {
+            return Err("a nonzero finite bubble virtuality, finite values and nonnegative absolute errors are required".into());
         }
         Ok(Self {
-            s_over_mt_squared: b.x.to_f64(),
+            s_over_mt_squared: x,
             coefficients,
+            source: std::sync::Arc::new(BubbleMeasurement {
+                x,
+                errors: absolute_errors,
+            }),
         })
     }
-
-    /// Exact solution of dB(s)/ds = −ε B(s)/s between two positive
-    /// timelike virtualities. Both endpoints share the Feynman branch.
+    pub fn from_transport(b: &BubbleValues) -> Result<Self, String> {
+        let leading = b
+            .coefficient(-2)
+            .ok_or("missing massless bubble double-pole measurement")?;
+        let bound = b
+            .error(-2)
+            .ok_or("missing massless bubble double-pole error")?
+            .to_f64();
+        let residual = leading.re.to_f64().hypot(leading.im.to_f64());
+        if !bound.is_finite()
+            || bound < 0.
+            || !residual.is_finite()
+            || residual > bound * (1. + 8. * f64::EPSILON)
+        {
+            return Err("the massless bubble transport has an unresolved double pole".into());
+        }
+        let mut coefficients = [ZERO; 4];
+        let mut errors = [0.; 4];
+        for n in 0..4 {
+            let power = n as i32 - 1;
+            let v = b
+                .coefficient(power)
+                .ok_or("incomplete massless bubble spectrum")?;
+            coefficients[n] = C64::new(v.re.to_f64(), v.im.to_f64());
+            errors[n] = b
+                .error(power)
+                .ok_or("missing massless bubble uncertainty")?
+                .to_f64();
+        }
+        Self::from_coefficients(b.x.to_f64(), coefficients, errors)
+    }
+    /// Exact causal solution B(t)=B(s) exp[ε (log(−s−i0)−log(−t−i0))].
+    /// In particular a positive-to-negative continuation subtracts iπ
+    /// from the finite coefficient of a unit-residue bubble.
     pub fn at_virtuality(&self, target: f64) -> Result<Self, String> {
         if !target.is_finite()
-            || target <= 0.
-            || !same(self.s_over_mt_squared, self.s_over_mt_squared)
+            || target == 0.
+            || !self.s_over_mt_squared.is_finite()
+            || self.s_over_mt_squared == 0.
             || !self.coefficients.iter().all(finite)
         {
-            return Err(
-                "positive finite timelike virtualities and finite bubble coefficients are required"
-                    .into(),
-            );
+            return Err("two finite nonzero bubble virtualities required".into());
         }
-        let l = self.s_over_mt_squared.ln() - target.ln();
-        let exponential = [1., l, l * l / 2., l * l * l / 6.];
-        let coefficients = array::from_fn(|n| {
-            (0..=n).fold(ZERO, |a, k| a + self.coefficients[n - k] * exponential[k])
-        });
+        let e = evolution(self.s_over_mt_squared, target);
+        let coefficients: [C64; 4] =
+            array::from_fn(|n| (0..=n).fold(ZERO, |s, k| s + self.coefficients[n - k] * e[k]));
+        if !coefficients.iter().all(finite) {
+            return Err("massless bubble evolution exceeded the binary64 range".into());
+        }
         Ok(Self {
             s_over_mt_squared: target,
             coefficients,
+            source: self.source.clone(),
         })
+    }
+    fn variation(&self, j: usize) -> Simple {
+        let e = evolution(self.source.x, self.s_over_mt_squared);
+        array::from_fn(|n| {
+            if n < j {
+                ZERO
+            } else {
+                e[n - j] * self.source.errors[j]
+            }
+        })
+    }
+    pub fn absolute_errors(&self) -> [f64; 4] {
+        let v: [Simple; 4] = array::from_fn(|j| self.variation(j));
+        array::from_fn(|n| v.iter().map(|row| row[n].norm_squared().sqrt()).sum())
     }
 }
 
@@ -79,6 +154,7 @@ pub struct MassiveGluonSpectrum {
     pub s_over_mt_squared: f64,
     /// Laurent orders ε⁻¹, ε⁰, ε¹, ε², each in the stated column order.
     pub coefficients: [[C64; 3]; 4],
+    pub absolute_errors: [[f64; 3]; 4],
 }
 
 #[derive(Debug, Serialize)]
@@ -101,6 +177,12 @@ pub struct QqMixedFermions {
     /// Complex 2⟨M0|M2⟩ summed over SU(3) colours and all helicities.
     pub bare_interference: [C64; 6],
     pub renormalized_interference: [C64; 6],
+    /// Spin- and colour-summed CDR interference in the native MS-bar measure.
+    pub cdr_bare_interference: [C64; 6],
+    pub cdr_renormalized_interference: [C64; 6],
+    /// Propagated complex scalar absolute errors, including light–heavy products.
+    pub bare_scalar_abs_errors: ScalarErrorBounds,
+    pub renormalized_scalar_abs_errors: ScalarErrorBounds,
     pub helicities: [QqHelicity; 16],
 }
 #[derive(Debug, Serialize)]
@@ -116,11 +198,18 @@ pub struct GgOpenLineMixedFermions {
     pub n_light: u32,
     pub bare_weight_per_light_flavour: [C64; 6],
     pub bare_interference: [C64; 6],
+    pub cdr_bare_interference: [C64; 6],
+    pub bare_scalar_abs_errors: ScalarErrorBounds,
     pub helicities: [GgHelicity; 16],
 }
 
 fn same(x: f64, y: f64) -> bool {
-    x.is_finite() && y.is_finite() && x > 0. && (x - y).abs() <= 128. * f64::EPSILON * x.max(1.)
+    x.is_finite()
+        && y.is_finite()
+        && x != 0.
+        && y != 0.
+        && x.signum() == y.signum()
+        && (x - y).abs() <= 128. * f64::EPSILON * x.abs().max(1.)
 }
 fn finite(z: &C64) -> bool {
     z.re.is_finite() && z.im.is_finite()
@@ -157,7 +246,7 @@ fn bubble_factor(
     k: [f64; 4],
 ) -> Result<Simple, String> {
     if !same(b.s_over_mt_squared, x) || !b.coefficients.iter().all(finite) {
-        return Err("massless bubble must match the current timelike virtuality".into());
+        return Err("massless bubble must match the gluon virtuality".into());
     }
     Ok(factor(
         &array::from_fn(|i| [c[i]]),
@@ -201,15 +290,17 @@ mod tests {
 
     #[test]
     fn physical_bubble_evolution_preserves_branch_and_uncorrelated_loop_order() {
-        let b = MasslessBubbleSpectrum {
-            s_over_mt_squared: 3.,
-            coefficients: [
+        let b = MasslessBubbleSpectrum::from_coefficients(
+            3.,
+            [
                 C64::new(1., 0.),
                 C64::new(0.4, PI),
                 C64::new(-2., 5.),
                 C64::new(2., -4.),
             ],
-        };
+            [0.01; 4],
+        )
+        .unwrap();
         let c = b.at_virtuality(11.).unwrap();
         let back = c.at_virtuality(3.).unwrap();
         for (v, w) in back.coefficients.into_iter().zip(b.coefficients) {
@@ -225,7 +316,13 @@ mod tests {
                 .norm_squared()
                 < 1e-28
         );
-        assert!(b.at_virtuality(-1.).is_err());
+        let spacelike = b.at_virtuality(-3.).unwrap();
+        assert!(spacelike.coefficients[1].im.abs() < 1e-14);
+        let returned = spacelike.at_virtuality(3.).unwrap();
+        for (v, w) in returned.coefficients.iter().zip(b.coefficients) {
+            assert!((*v - w).norm_squared() < 1e-27);
+        }
+        assert!(b.at_virtuality(0.).is_err());
     }
 }
 impl MixedFermionProjection {
@@ -264,20 +361,22 @@ impl MixedFermionProjection {
         let k = scale(born.top_mass, mu_squared)?;
         let p_s = bubble_factor(&self.light, light_s, s, k)?;
         let p_u = bubble_factor(&self.light, light_u, u, k)?;
-        let heavy_loop = QqHeavyQuarkProjection::prepare(born.closed_top_invariants)?.evaluate(
-            born,
-            heavy,
-            mu_squared,
-            TopCoupling::Decoupled,
-        )?;
-        if heavy_loop.bare_weights.len() != 5 {
+        let heavy_projection = QqHeavyQuarkProjection::prepare(born.closed_top_invariants)?;
+        if heavy_projection.validate_inputs(born, heavy)? != 5 {
             return Err("the massive triangle and vacuum masters are required through ε²".into());
         }
-        let component =
-            |c: usize| -> Simple { array::from_fn(|n| heavy_loop.bare_weights[n + 1][c]) };
-        let p_h = component(0);
-        let metric = component(1);
-        let momentum = component(2);
+        for (c, e) in heavy.coefficients[0].iter().zip(&heavy.absolute_errors[0]) {
+            if c.norm_squared().sqrt() > e * (1. + 8. * f64::EPSILON) {
+                return Err("massive A0, B0 and C0 must have vanishing ε^-2 coefficient within the supplied scalar uncertainty".into());
+            }
+        }
+        // Power counting fixes the compatible leading row to exactly zero.
+        let matrix = array::from_fn(|n| heavy.coefficients[n + 1]);
+        let errors = array::from_fn(|n| heavy.absolute_errors[n + 1]);
+        let dimensions = array::from_fn(|n| heavy_projection.dimensional_coefficients()[n]);
+        let central: [Simple; 3] =
+            array::from_fn(|i| factor(&array::from_fn(|n| dimensions[n][i]), &matrix, k));
+        let [p_h, metric, momentum] = central;
         let bare = weights(p_s, p_u, p_h, metric, momentum);
         // The mixed UV addition is 2 c_h M_l + 2 c_l M_h + 2 c_l c_h M0.
         // This is exactly obtained by subtracting each scalar polarization:
@@ -331,7 +430,26 @@ impl MixedFermionProjection {
         {
             return Err("non-finite mixed two-loop interference".into());
         }
+        let spin = SpinBasis::qq(born);
+        let cdr_bare_interference = spin.cdr_sum(&bare, count);
+        let cdr_renormalized_interference = spin.cdr_sum(&ren, count);
+        let dl = light_variations([light_s, light_u], [&self.light, &self.light], k);
+        let dh = heavy_variations(&dimensions, &errors, k);
+        let combine = |[ls, lu]: [Simple; 2], [ph, m, q]: [Simple; 3]| weights(ls, lu, ph, m, q);
+        let bare_scalar_abs_errors = spin.bounds([p_s, p_u], central, &dl, &dh, count, combine);
+        let renormalized_scalar_abs_errors = spin.bounds(
+            [r_s, r_u],
+            [r_h, metric, momentum],
+            &dl,
+            &dh,
+            count,
+            combine,
+        );
         Ok(QqMixedFermions {
+            cdr_bare_interference,
+            cdr_renormalized_interference,
+            bare_scalar_abs_errors,
+            renormalized_scalar_abs_errors,
             epsilon_powers: POWERS,
             n_light,
             bare_weights_per_light_flavour: bare,
@@ -361,6 +479,14 @@ impl MixedFermionProjection {
             return Err(
                 "massive gg masters must match the timelike top-pair production point".into(),
             );
+        }
+        if !heavy
+            .absolute_errors
+            .iter()
+            .flatten()
+            .all(|e| e.is_finite() && *e >= 0.)
+        {
+            return Err("invalid massive gg scalar uncertainty".into());
         }
         let k = scale(born.top_mass, mu_squared)?;
         let p_l = bubble_factor(&self.light, light, s, k)?;
@@ -397,7 +523,27 @@ impl MixedFermionProjection {
         if !bare_interference.iter().all(finite) {
             return Err("non-finite mixed gg interference".into());
         }
+        let spin = SpinBasis::gg(born)?;
+        let count = f64::from(n_light);
+        let cdr_bare_interference = spin.cdr_sum(&weight.map(|v| [v]), count);
+        let dl = light_variations([light, light], [&self.light_gluon, &self.light], k);
+        let dimensions = array::from_fn(|n| [[polar[n][0], polar[n][1], 0.], vertex[n]]);
+        let dh = heavy_variations(&dimensions, &heavy.absolute_errors, k);
+        let bare_scalar_abs_errors = spin.bounds(
+            [w_l, p_l],
+            [p_h, w_h],
+            &dl,
+            &dh,
+            count,
+            |[wl, pl], [ph, wh]| {
+                let v = product(wl, ph);
+                let u = product(pl, wh);
+                array::from_fn(|i| [v[i] + u[i]])
+            },
+        );
         Ok(GgOpenLineMixedFermions {
+            cdr_bare_interference,
+            bare_scalar_abs_errors,
             epsilon_powers: POWERS,
             n_light,
             bare_weight_per_light_flavour: weight,

@@ -2,10 +2,14 @@
 //! and compare the complete qq̄ coefficient to the published two-loop answer.
 #[path = "support/amplitude_points.rs"]
 mod controls;
+#[path = "two_loop_double_polarization/error_controls.rs"]
+mod error_controls;
 #[path = "two_loop_double_polarization/independent_bank.rs"]
 mod independent_bank;
 #[path = "support/closed_top_integrals.rs"]
 mod integrals;
+#[path = "support/ordered_fermion_masters.rs"]
+mod ordered_fermion_masters;
 
 use controls::{Event, Result, Row, check, events, read_csv};
 use pp_tth::{
@@ -21,23 +25,9 @@ use std::{array, f64::consts::PI, time::Instant};
 use symbolica::prelude::Rational;
 
 const EULER: f64 = 0.577_215_664_901_532_9;
-const ZETA3: f64 = 1.202_056_903_159_594_2;
-
-/// Direct expansion of Γ(ε) Γ(1−ε)² (−s−i0)^−ε / Γ(2−2ε).
-fn light_bubble(s: f64) -> MasslessBubbleSpectrum {
-    let l = C64::new(2. - EULER - s.ln(), PI);
-    let k2 = 2. - PI * PI / 12.;
-    let k3 = (8. - 7. * ZETA3) / 3.;
-    MasslessBubbleSpectrum {
-        s_over_mt_squared: s,
-        coefficients: [
-            C64::new(1., 0.),
-            l,
-            l * l * 0.5 + k2,
-            l * l * l / 6. + l * k2 + k3,
-        ],
-    }
-}
+#[path = "support/massless_bubble.rs"]
+mod massless_bubble;
+use massless_bubble::light_bubble;
 
 fn massive_gg(s: f64) -> Result<MassiveGluonSpectrum> {
     let mut old = integrals::on_shell_gluon_spectra(s, 96);
@@ -52,6 +42,9 @@ fn massive_gg(s: f64) -> Result<MassiveGluonSpectrum> {
             return Ok(MassiveGluonSpectrum {
                 s_over_mt_squared: s,
                 coefficients: array::from_fn(|n| new[n + 1]),
+                absolute_errors: array::from_fn(|n| {
+                    array::from_fn(|j| (new[n + 1][j] - old[n + 1][j]).norm_squared().sqrt())
+                }),
             });
         }
         old = new;
@@ -75,27 +68,15 @@ fn paper(e: &Event, b: &QqBorn, v: &QqMixedFermions, published: &[Row]) -> Resul
         let power: i32 = r["epsilon_power"].parse()?;
         let k = (power + 4) as usize;
         let bare = r["scheme"] == "bare";
-        let (w, interference) = if bare {
-            (&v.bare_weights_per_light_flavour, &v.bare_interference)
+        let cdr = if bare {
+            &v.cdr_bare_interference
         } else {
-            (
-                &v.renormalized_weights_per_light_flavour,
-                &v.renormalized_interference,
-            )
-        };
-        let cdr = |i: usize| {
-            let mut z = interference[i].re;
-            if i > 0 {
-                z += 2.
-                    * (b.cdr_spin_colour_sum_eps * w[i - 1][0].re
-                        + b.cdr_born_triangle_metric_eps * w[i - 1][1].re);
-            }
-            z
+            &v.cdr_renormalized_interference
         };
         let native = if bare {
-            (0..=k).map(|j| change[j] * cdr(k - j)).sum::<f64>()
+            (0..=k).map(|j| change[j] * cdr[k - j].re).sum::<f64>()
         } else {
-            cdr(k)
+            cdr[k].re
         };
         let computed = native * normalization;
         let expected: f64 = r["value"].parse()?;
@@ -148,6 +129,13 @@ fn main() -> Result<()> {
         for (a, b) in pu.coefficients.iter().zip(independent_u.coefficients) {
             near_complex(*a, b, 1. + b.norm_squared().sqrt())?;
         }
+        let spacelike = ps.at_virtuality(-0.7 * s)?;
+        let euclidean = light_bubble(-0.7 * s);
+        let mut continuation_error = 0.0_f64;
+        for (a, b) in spacelike.coefficients.iter().zip(euclidean.coefficients) {
+            continuation_error =
+                continuation_error.max(near_complex(*a, b, 1. + b.norm_squared().sqrt())?);
+        }
         let scalar_seconds = start.elapsed().as_secs_f64();
         let start = Instant::now();
         let qq1 = projection.qqbar(&qq, &ps, &pu, &heavy, e.mu_squared, 1)?;
@@ -198,7 +186,22 @@ fn main() -> Result<()> {
         } else {
             Vec::new()
         };
+        let error_controls = error_controls::run(
+            &projection,
+            &qq,
+            &gg,
+            &ps,
+            &heavy,
+            &top_gluons,
+            e.mu_squared,
+        )?;
         rows.push(json!({"point":e.name,"s_u_h_over_mt_squared":[s,u,h],"top_mass":qq.top_mass,"mu_squared":e.mu_squared,
+            "timelike_to_spacelike_bubble_max_difference":continuation_error,"uncertainty_controls":error_controls,
+            "qq_cdr_bare_per_pair":qq1.cdr_bare_interference,"qq_cdr_uv_ren_per_pair":qq1.cdr_renormalized_interference,
+            "gg_open_H_cdr_bare_per_pair":gg1.cdr_bare_interference,
+            "scalar_abs_bounds":{"qq_cdr_bare":qq1.bare_scalar_abs_errors.cdr_interference,"qq_cdr_ren":qq1.renormalized_scalar_abs_errors.cdr_interference,
+            "gg_cdr_bare":gg1.bare_scalar_abs_errors.cdr_interference,"qq_hv_bare":qq1.bare_scalar_abs_errors.hv_interference,
+            "qq_hv_ren":qq1.renormalized_scalar_abs_errors.hv_interference,"gg_hv_bare":gg1.bare_scalar_abs_errors.hv_interference},
             "qq_born":qq.spin_colour_sum,"gg_born":gg.spin_colour_sum,"qq_bare_per_pair":qq1.bare_interference,
             "qq_uv_ren_per_pair":qq1.renormalized_interference,"gg_open_H_bare_per_pair":gg1.bare_interference,
             "qq_bare_five_light":qq5.bare_interference, "qq_uv_ren_five_light":qq5.renormalized_interference,
@@ -215,7 +218,7 @@ fn main() -> Result<()> {
         serde_json::to_string_pretty(&json!({
         "qq_scope":"complete n_l n_h amplitude with the Higgs on the open or closed top line",
         "gg_scope":"bare reducible n_l n_h class with the Higgs on the open top line, including both gluon Ward completions",
-        "observable":"2<Born|M2>, unaveraged complex spin and SU(3) colour interference, unit g_s and Htt, n_h=1, HV",
+        "archived_scale":"μ²=1 GeV² in the five massive physical benchmarks is a deliberate running-scale stress test; paper points use μ²=s/4.","observable":"2<Born|M2>, unaveraged complex spin and SU(3) colour interference, unit g_s and Htt, n_h=1, HV",
         "scalar_source":"raw timelike +i0 Feynman parameters, two nested quadratures, exact Gamma-function bubble, unit internal top mass",
         "reference":"https://arxiv.org/abs/2402.03301, Appendix A.6 Tables 1 and 2, conventional dimensional regularization",
         "dimensional_trace_preparation_seconds":prepare_seconds,"epsilon_powers":POWERS,"points":rows,"independent_published_scalar_bank":ancillary}))?

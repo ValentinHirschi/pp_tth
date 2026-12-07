@@ -1,7 +1,10 @@
 //! Abelian C_F T_F n_l term of the two-loop massless gluon polarization,
 //! inserted in the s-channel q q̄ → t t̄ H Born. The quark loop contains an
-//! exchanged internal gluon. The vertex and two self-energy insertions
-//! together give the conserved flavour vector current. Tr(1)=4 throughout.
+//! exchanged internal gluon. The two self energies carry C_F T_F. The
+//! alternating vertex carries (C_F−C_A/2)T_F. Its C_F T_F projection
+//! completes the conserved Abelian current. The remaining −C_A T_F/2
+//! vertex term has a longitudinal contraction and combines with the
+//! other non-Abelian vacuum graphs. Tr(1)=4 throughout.
 
 use crate::{
     amplitude::{C64, QqBorn},

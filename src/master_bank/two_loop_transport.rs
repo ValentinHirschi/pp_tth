@@ -105,12 +105,15 @@ pub struct CanonicalMasterRay {
 /// closure is derived from all 152 coefficient matrices before projection.
 pub fn selection(name: &str) -> Result<(&'static str, usize, Vec<usize>)> {
     match name {
+        "T0" => Ok(("T0", 18, vec![18])),
         "T2" => Ok(("T2", 19, vec![18, 19])),
         "ZT2" => Ok(("ZT2", 19, vec![18, 19])),
         "T1-251" => Ok(("T1", 111, (99..=101).collect())),
         "T1-253" => Ok(("T1", 111, (102..=104).collect())),
-        "T1-255" | "T1-aux" => Ok(("T1", 111, (109..=111).collect())),
-        _ => Err(bad("expected T2, ZT2, T1-251, T1-253, T1-255, or T1-aux")),
+        "T1" | "T1-255" | "T1-aux" | "T1-255-canonical" => Ok(("T1", 111, (109..=111).collect())),
+        _ => Err(bad(
+            "expected T0, T1, T2, ZT2, T1-251, T1-253, T1-255, T1-aux, or T1-255-canonical",
+        )),
     }
 }
 
@@ -130,6 +133,21 @@ pub fn amflow_anchor() -> Coordinates {
 
 pub fn benchmark_points(directory: &Path) -> Result<Vec<Coordinates>> {
     input::points(&std::fs::read_to_string(directory.join("points.m"))?)
+}
+
+/// Principal four-momentum Gram square root of the published five-point
+/// basis. At a real physical event its imaginary part is positive.
+pub fn pentagon_gram_root(directory: &Path, x: &Coordinates, p: Precision) -> Result<ComplexFloat> {
+    let definitions = input::roots(&std::fs::read_to_string(directory.join("roots.m"))?)?;
+    let formula = definitions
+        .get("sqrtD5")
+        .ok_or_else(|| bad("missing five-point Gram discriminant"))?;
+    let v = auxiliary::numerator_root(formula, x)?;
+    if v < Rational::from(0) {
+        Ok(ComplexFloat::new(p.real(0), p.rational(&(-v)).re.sqrt()))
+    } else {
+        Ok(ComplexFloat::new(p.rational(&v).re.sqrt(), p.real(0)))
+    }
 }
 
 fn variable(name: &str) -> Result<Symbol> {
@@ -229,7 +247,7 @@ impl CanonicalMasterRay {
                 "the Feynman threshold lift requires nonnegative height",
             ));
         }
-        if family == "T1-aux" {
+        if matches!(family, "T1" | "T1-255" | "T1-aux") {
             if height != Rational::from(0) {
                 return Err(Error::Unsupported(
                     "the auxiliary-system adapter requires a real regular line".into(),
@@ -238,7 +256,7 @@ impl CanonicalMasterRay {
             return auxiliary::prepare(directory, start, end);
         }
         let (family, rank, highest_sector_rows) = selection(family)?;
-        let initial = if rank == 19 {
+        let initial = if rank <= 19 {
             (1..=rank).collect::<Vec<_>>()
         } else {
             highest_sector_rows.clone()
@@ -333,6 +351,12 @@ impl CanonicalMasterRay {
             highest_sector_rows,
             family,
         })
+    }
+
+    /// Sheet of every named radical at the start, for checking continuity
+    /// when the result of a previous ray supplies the boundary.
+    pub fn source_germ(&self) -> &RootGerm {
+        &self.germ
     }
 
     pub fn evaluate(

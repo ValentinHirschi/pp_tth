@@ -269,6 +269,7 @@ pub fn benchmark(five: bool) -> Result<()> {
             let mut max_route_difference = 0f64;
             let mut pentagon = Vec::new();
             let mut numerical_digest = blake3::Hasher::new();
+            let mut exact_digest = blake3::Hasher::new();
             for (j, key) in keys.iter().enumerate() {
                 let reference = refs[i].get(key).ok_or_else(|| {
                     Error::IncompleteReduction("oracle missing endpoint corner".into())
@@ -285,6 +286,12 @@ pub fn benchmark(five: bool) -> Result<()> {
                     ] {
                         numerical_digest.update(number.to_string().as_bytes());
                         numerical_digest.update(&[0]);
+                        // Symbolica's Display rounds to significant decimal digits.
+                        // The raw hexadecimal spelling round-trips at the stated precision.
+                        let raw = number.as_raw();
+                        exact_digest.update(&raw.prec().to_le_bytes());
+                        exact_digest.update(raw.to_string_radix(16, None).as_bytes());
+                        exact_digest.update(&[0]);
                     }
                     let delta = p.norm(&p.sub(got, want)).to_f64();
                     let error = solved.errors[e][j].to_f64();
@@ -323,6 +330,7 @@ pub fn benchmark(five: bool) -> Result<()> {
                 "imaginary_waypoint_displacements":waypoints.iter().map(|p|p.iter().map(|v|v.im.to_string()).collect::<Vec<_>>()).collect::<Vec<_>>(),
                 "kernel_seconds":seconds,"charts":solved.diagnostics.steps,"verified_digits":solved.verified_digits,
                 "ordered_values_and_errors_blake3":numerical_digest.finalize().to_hex().to_string(),
+                "ordered_precision_and_exact_hex_blake3":exact_digest.finalize().to_hex().to_string(),
                 "complex_values_checked":keys.len()*3,"maximum_absolute_difference":max_absolute,
                 "maximum_scaled_difference":max_scaled,"maximum_real_complex_difference":max_route_difference,"pentagon":pentagon}));
             previous = Some(solved);

@@ -4,6 +4,9 @@
 transport_probe pentagon spec > spec.json
 python3 pentagon_oracle.py spec.json MG5/bin/mg5_aMC MG5/HEPTools/collier work
 transport_probe pentagon work/reference.json
+
+Use pentagon5d for both Rust commands to vary all five physical coordinates.
+Adding --kernel-cache=directory to the last command permits fresh-process reuse.
 """
 import argparse
 import json

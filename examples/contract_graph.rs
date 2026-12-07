@@ -83,6 +83,13 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     let model = tt_h_model()?;
+    if mode == "two-loop-scalar-native-check" {
+        let args = std::env::args().skip(2).collect::<Vec<_>>();
+        let [graph, converted] = args.as_slice() else {
+            return Err("expected native HEPKit DOT and scalar chart report with controls".into());
+        };
+        return scalar_requests::check_native(&p, model, graph, converted);
+    }
     if matches!(
         mode.as_str(),
         "two-loop-qq" | "two-loop-gg" | "two-loop-gg-no-closed-quark"

@@ -2,7 +2,7 @@
 use super::{C64, ClosedTopScalars, MassiveGluonSpectrum, MasslessBubbleSpectrum};
 use crate::{
     families::{Family, Mass, Propagator, ScalarSector, Shift},
-    master_bank::BankPoint,
+    master_bank::{BankPoint, SectorCatalog},
     transport::MasterSolution,
 };
 use std::array;
@@ -11,8 +11,10 @@ use symbolica_amflow::ComplexFloat;
 
 const O: Shift = [0, 0, 0, 0];
 const P1: Shift = [1, 0, 0, 0];
+const P2: Shift = [0, 1, 0, 0];
 const Q: Shift = [1, 1, 0, 0];
 const TT: Shift = [0, 0, 1, 1];
+const H: Shift = [1, 1, -1, -1];
 
 fn sector(mass: Mass, shifts: &[Shift]) -> ScalarSector {
     ScalarSector::from_family(&Family {
@@ -43,6 +45,21 @@ pub fn gg_open_line_master_keys() -> [ScalarSector; 4] {
         sector(Mass::Top, &[O]),
         sector(Mass::Top, &[O, Q]),
         sector(Mass::Top, &[O, P1, Q]),
+    ]
+}
+
+/// Massless B(s) followed by the six massive columns of
+/// ClosedHiggsComptonMasters. The two spacelike massless bubbles follow
+/// by exact continuation from B(s).
+pub fn gg_closed_higgs_compton_master_keys() -> [ScalarSector; 7] {
+    [
+        sector(Mass::Zero, &[O, Q]),
+        sector(Mass::Top, &[O]),
+        sector(Mass::Top, &[O, H]),
+        sector(Mass::Top, &[P1, H]),
+        sector(Mass::Top, &[O, P1, H]),
+        sector(Mass::Top, &[P2, H]),
+        sector(Mass::Top, &[O, P2, H]),
     ]
 }
 
@@ -97,11 +114,27 @@ impl<'a> OrderedFermionMasters<'a> {
         let v = &self.coefficients[n][i];
         C64::new(v.re.to_f64(), v.im.to_f64())
     }
-    fn light(&self, i: usize, s: f64) -> MasslessBubbleSpectrum {
-        MasslessBubbleSpectrum {
-            s_over_mt_squared: s,
-            coefficients: array::from_fn(|n| self.value(n + 1, i)),
+    fn light(&self, i: usize, s: f64) -> Result<MasslessBubbleSpectrum, String> {
+        self.verify_zero(i)?;
+        MasslessBubbleSpectrum::from_coefficients(
+            s,
+            array::from_fn(|n| self.value(n + 1, i)),
+            array::from_fn(|n| self.absolute_errors[n + 1][i].to_f64()),
+        )
+    }
+    fn verify_zero(&self, i: usize) -> Result<(), String> {
+        let e = self.absolute_errors[0][i].to_f64();
+        let z = self.value(0, i);
+        if !e.is_finite()
+            || e < 0.
+            || !super::finite(&z)
+            || z.norm_squared().sqrt() > e * (1. + 8. * f64::EPSILON)
+        {
+            return Err(format!(
+                "off-shell fermion master {i} has an unresolved ε^-2 coefficient"
+            ));
         }
+        Ok(())
     }
     pub fn qqbar_masters(
         &self,
@@ -126,7 +159,7 @@ impl<'a> OrderedFermionMasters<'a> {
             )
             .to_f64();
         let cols = [a, bs, bu, bh, c];
-        let ps = self.light(light, s);
+        let ps = self.light(light, s)?;
         let pu = ps.at_virtuality(u)?;
         let coefficients = (0..5).map(|n| cols.map(|i| self.value(n, i))).collect();
         let absolute_errors = (0..5)
@@ -147,12 +180,102 @@ impl<'a> OrderedFermionMasters<'a> {
     ) -> Result<(MasslessBubbleSpectrum, MassiveGluonSpectrum), String> {
         let [light, a, bs, c] = self.columns(gg_open_line_master_keys())?;
         let s = self.point.coordinates[0].to_f64();
+        for i in [a, bs, c] {
+            self.verify_zero(i)?;
+        }
         let coefficients = array::from_fn(|n| [a, bs, c].map(|i| self.value(n + 1, i)));
+        let absolute_errors =
+            array::from_fn(|n| [a, bs, c].map(|i| self.absolute_errors[n + 1][i].to_f64()));
         Ok((
-            self.light(light, s),
+            self.light(light, s)?,
             MassiveGluonSpectrum {
                 s_over_mt_squared: s,
                 coefficients,
+                absolute_errors,
+            },
+        ))
+    }
+    pub fn gg_closed_higgs_compton_masters(
+        &self,
+    ) -> Result<
+        (
+            MasslessBubbleSpectrum,
+            super::closed_higgs::ClosedHiggsComptonMasters,
+        ),
+        String,
+    > {
+        let [light, a, bh, bt1, c1, bt2, c2] = gg_closed_higgs_compton_master_keys();
+        let [l] = self.columns([light])?;
+        let mut columns = std::collections::BTreeMap::<usize, [f64; 6]>::new();
+        let [s, t13, t14, t23, t24] = &self.point.coordinates;
+        let one = Rational::from(1);
+        let x = [&one, &self.point.higgs_mass_squared, s, t13, t14, t23, t24];
+        // Any one omitted triangle follows from the same exact four-corner
+        // identity used by the full common master bank (Buccioni et al. 5.5).
+        let cycle = SectorCatalog::equal_mass_triangle_identity();
+        let cycle = cycle
+            .into_iter()
+            .map(|(key, w)| {
+                let v = w.into_iter().zip(x).fold(Rational::from(0), |a, (c, t)| {
+                    a + t * &Rational::from(c as i64)
+                });
+                (key, v)
+            })
+            .collect::<Vec<_>>();
+        for (j, key) in [a, bh, bt1, c1, bt2, c2].into_iter().enumerate() {
+            let mut add = |source: &ScalarSector, weight: f64| -> Result<(), String> {
+                let [i] = self.columns([source.clone()])?;
+                self.verify_zero(i)?;
+                columns.entry(i).or_insert([0.; 6])[j] += weight;
+                Ok(())
+            };
+            if self.order.contains(&key) {
+                add(&key, 1.)?;
+            } else {
+                let (_, pivot) = cycle
+                    .iter()
+                    .find(|(other, _)| other == &key)
+                    .ok_or_else(|| format!("missing independent Compton scalar {key:?}"))?;
+                if pivot == &Rational::from(0) {
+                    return Err("singular equal-mass triangle cycle".into());
+                }
+                for (other, v) in &cycle {
+                    if other != &key && v != &Rational::from(0) {
+                        add(other, -(v / pivot).to_f64())?;
+                    }
+                }
+            }
+        }
+        let mut values = [[C64::default(); 6]; 4];
+        let mut errors = [[0.; 6]; 4];
+        let mut sources = Vec::new();
+        for (i, map) in columns {
+            let err = array::from_fn(|n| self.absolute_errors[n + 1][i].to_f64());
+            for n in 0..4 {
+                let raw = self.value(n + 1, i);
+                if !super::finite(&raw) || !err[n].is_finite() || err[n] < 0. {
+                    return Err("invalid independent Compton scalar measurement".into());
+                }
+                for (j, &v) in map.iter().enumerate() {
+                    values[n][j] += raw * v;
+                    errors[n][j] += err[n] * v.abs();
+                }
+            }
+            sources.push((map, err));
+        }
+        let offset = &self.point.higgs_mass_squared + &Rational::from(2) - s;
+        let t = [
+            (&offset - t13 - t14).to_f64(),
+            (&offset - t23 - t24).to_f64(),
+        ];
+        Ok((
+            self.light(l, s.to_f64())?,
+            super::closed_higgs::ClosedHiggsComptonMasters {
+                t,
+                h: self.point.higgs_mass_squared.to_f64(),
+                coefficients: values,
+                absolute_errors: errors,
+                source_columns: Some(sources),
             },
         ))
     }

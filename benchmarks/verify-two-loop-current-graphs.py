@@ -55,8 +55,24 @@ def classify(graph):
         propagators = cycle + dressing + outer
     else:
         return None
+    colours = {
+        "radiative_self_energy": {
+            "full_graph": "C_F T_F", "SU3": "2/3",
+            "included_in_radiative_Abelian_current": "C_F T_F", "residual": "0"},
+        "radiative_vertex": {
+            "full_graph": "(C_F-C_A/2) T_F", "SU3": "-1/12",
+            "included_in_radiative_Abelian_current": "C_F T_F", "included_SU3": "2/3",
+            "residual": "-C_A T_F/2", "residual_SU3": "-3/4",
+            "residual_Ward_pmu_pnu_over_sS": "2 C_A T_F (D-2)/3",
+            "residual_completion": "remaining non-Abelian vacuum graphs"},
+        "incoming_vertex_with_light_bubble": {
+            "full_graph": "(C_F-C_A/2) T_F", "SU3": "-1/12",
+            "included_in_incoming_octet_vertex": "full bare physical colour",
+            "subtraction": "MS-bar light vacuum subdivergence in this vertex"},
+    }
     return {
         "role": role, "graph_name": graph["name"], "native_id": graph["id"],
+        "colour": colours[role],
         "open_H_attachment": "top" if attached[4] == attached[2] else "antitop",
         "closed_flavour_pdg": graph["closed_quark_flavours"][0],
         "loop_quark_edges": cycle_ids[0],

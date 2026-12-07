@@ -1,0 +1,190 @@
+{
+  "schema": "pp-tth.d0409.e9-measurement.v1",
+  "graph": "D0409",
+  "native_id": "03d24d5e579365973675dfdb14728450",
+  "kinematics": [
+    "2343056035488559/4503599627370496",
+    "2343056035488559/281474976710656",
+    "-3963452720962105/2251799813685248",
+    "-2978458279212177/2251799813685248",
+    "-4671626480743829/2251799813685248",
+    "-6149756259985921/2251799813685248"
+  ],
+  "native_component": {
+    "helicity_index": 5,
+    "ordered_colour_index": 0,
+    "epsilon_input_coefficients": [
+      0,
+      1,
+      2
+    ]
+  },
+  "top_tensor": {
+    "crosscheck_seconds": 0.074150257,
+    "distinct_outer_integrals": 462,
+    "exact_equalities": 756,
+    "full_spectator_c": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "projection_seconds": 0.279509958,
+    "terms": 5054
+  },
+  "native_e9_tensor": {
+    "contact_c": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1
+    ],
+    "contact_rows": 126,
+    "contact_terms": 4329,
+    "exact_checks": 378,
+    "seconds": 0.058889462
+  },
+  "weighted_composition": {
+    "input_rows": 210,
+    "regulator": "-1/3",
+    "scalar_powers": 90,
+    "seconds": 2.1480087660000002
+  },
+  "lane_counts": [
+    {
+      "composed_terms": 8679,
+      "lane": "top-induced",
+      "numerically_nonzero_native_weights": 20,
+      "potential_rows": 84
+    },
+    {
+      "composed_terms": 7813,
+      "lane": "native-contact",
+      "numerically_nonzero_native_weights": 15,
+      "potential_rows": 126
+    }
+  ],
+  "weighted_scalar_integrals": 90,
+  "weighted_proper_pinches": 88,
+  "remaining_full_spectators": [
+    [
+      -1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "validation": {
+    "check_regulators": [
+      "-1/3",
+      "-2/7"
+    ],
+    "individual_checks": 840,
+    "physically_weighted_checks": 8
+  },
+  "coefficient_pole_orders_at_epsilon_zero": {
+    "0": 40,
+    "1": 22,
+    "2": 28
+  },
+  "artifacts": [
+    {
+      "file": "two-loop-gg-d0409-e9-all-outer.json.gz",
+      "bytes": 270369,
+      "sha256": "f1c960533345d686778b1b996f915d29f48889a30f3c95837186d681b32f1476"
+    },
+    {
+      "file": "two-loop-gg-d0409-e9-outer.json",
+      "bytes": 134778,
+      "sha256": "77ef3304a9732ea1d12f7f549985660f90edb7f19729c55d56e14c6263e5cf41"
+    },
+    {
+      "file": "two-loop-gg-d0409-e9-contact-all-outer.json.gz",
+      "bytes": 87644,
+      "sha256": "2aa6af24eab594633edbd7aaf9a1230840f180d9fa3547e3723c4643bde0382e"
+    },
+    {
+      "file": "two-loop-gg-d0409-e9-contact-outer.json",
+      "bytes": 88000,
+      "sha256": "6fcddb76dcb031357079e68ef107efb9dc43f44d2ba4e4c91f663739d799007c"
+    },
+    {
+      "file": "two-loop-d0409-e9-central-recurrence.json.gz",
+      "bytes": 26726,
+      "sha256": "92408ec6f84407c6cb52c1cf7db0195bf98b4613a44ba26aa22f62638554bc0e"
+    },
+    {
+      "file": "two-loop-gg-d0409-e9-weighted.json.gz",
+      "bytes": 63063,
+      "sha256": "518b7b561a5484a198dbe5e9e8bb5f138084ac1fffe3870f84d095e4e92a5392"
+    }
+  ],
+  "reproducible_uncompressed_products": [
+    {
+      "file": "d0409-e9-reduced-basis.json",
+      "bytes": 19925045,
+      "sha256": "a36e941c526b88e5294b93c8b8fb787667e792b1928f46536aa6c750528fc199"
+    },
+    {
+      "file": "d0409-e9-weighted.json",
+      "bytes": 282343,
+      "sha256": "be583082018c45f1d02103ba0878831abc6a836a4f7c20961197bdc9d06655cf"
+    }
+  ],
+  "scope": "Contribution to the D0409 e9-pinch sector in the archived helicity and ordered colour, with the massless scalar bubble factor stripped and all 90 outer integrals unevaluated.",
+  "double_pole_reference": {
+    "identity": "All weighted epsilon^-2 coefficients equal the residue of U2 times the native rank-zero epsilon^0 coefficient. The e9 part of the unweighted rank-zero source is (1/epsilon-2)U2.",
+    "native_rank_zero_epsilon0": [
+      1.4467820082455328e-07,
+      -2.3832221628131552e-07
+    ],
+    "checked_scalar_powers": 90,
+    "double_poles": 28,
+    "scope": "All double poles derive from this small finite-precision input; their survival in an exact physical numerator has not been established."
+  },
+  "physically_occupied_full_spectators_before_outer_recurrence": {
+    "top_induced": [
+      -1,
+      0,
+      1,
+      2
+    ],
+    "native_contact": [
+      -1,
+      0,
+      1
+    ],
+    "combined": [
+      -1,
+      0,
+      1,
+      2
+    ],
+    "regulators_checked": [
+      "-1/3",
+      "-2/7"
+    ],
+    "generic_unweighted_map_range": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ]
+  }
+}

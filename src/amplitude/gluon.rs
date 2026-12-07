@@ -9,6 +9,7 @@ use super::{
 };
 use crate::{families::Channel, kinematics::PhaseSpacePoint};
 
+mod compton;
 mod evanescent;
 pub(crate) use evanescent::evanescent_spin_states;
 pub use evanescent::gg_cdr_commutator_interference;
@@ -31,6 +32,8 @@ pub struct GgBornHelicity {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct GgBorn {
+    #[serde(skip)]
+    point: PhaseSpacePoint,
     pub s_hat: f64,
     pub top_mass: f64,
     pub helicities: [GgBornHelicity; 16],
@@ -151,6 +154,16 @@ impl<'a> Tree<'a> {
 }
 
 impl GgBorn {
+    pub fn phase_space_point(&self) -> &PhaseSpacePoint { &self.point }
+    /// Contravariant J^μ=ū(p_t)γ^μv(p_tbar) for all 16 physical helicity
+    /// rows, in the momentum units of this event and the native Born phase.
+    pub fn top_vector_currents(&self) -> Result<[[C64; 4]; 16], String> {
+        let states = ExternalStates::from_point(Channel::Gg, &self.point)?;
+        let top: [[C64; 4]; 4] = array::from_fn(|i| {
+            array::from_fn(|mu| bilinear(&states.top_bar[i >> 1], &gamma(mu, &states.antitop[i & 1])))
+        });
+        Ok(array::from_fn(|i| top[i & 3]))
+    }
     pub fn at(momenta: [[f64; 4]; 5], mt: f64, mh: f64) -> Result<Self, String> {
         Self::from_point(&PhaseSpacePoint::new(momenta, mt, mh).map_err(|e| e.to_string())?)
     }
@@ -184,6 +197,7 @@ impl GgBorn {
             return Err("non-finite gg Born".into());
         }
         Ok(Self {
+            point: point.clone(),
             s_hat: 2.0 * dot(&point.momenta()[0], &point.momenta()[1]),
             top_mass: point.top_mass(),
             helicities,

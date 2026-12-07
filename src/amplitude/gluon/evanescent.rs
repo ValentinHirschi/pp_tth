@@ -17,22 +17,29 @@ pub(crate) struct EvanescentState {
 /// a complex scalar form factor multiplies J. Orthogonal evanescent axes
 /// have zero J, so the ε² coefficient vanishes for this tensor.
 pub fn gg_cdr_commutator_interference(point: &PhaseSpacePoint) -> Result<[C64; 3], String> {
-    let project = |[a, b]: [C64; 2], j: C64| {
-        let zero = C64::default();
-        super::super::colour_inner_product(&[a, b, zero], &GG_COLOUR_GRAM, &[j, -j, zero]) * 2.
-    };
-    let born = GgBorn::from_point(point)?;
-    let mut sum = [C64::default(); 3];
-    for h in born.helicities {
-        sum[0] += project(h.amplitudes, h.light_quark_current);
-    }
-    for h in evanescent_spin_states(point)? {
-        let overlap = project(h.amplitudes, h.light_current);
-        for (k, weight) in h.weights.iter().enumerate() {
-            sum[k + 1] += overlap * *weight;
+    GgBorn::from_point(point)?.cdr_commutator_interference()
+}
+
+impl GgBorn {
+    /// The same CDR overlap, reusing this event's four-dimensional helicities.
+    pub fn cdr_commutator_interference(&self) -> Result<[C64; 3], String> {
+        let project = |[a, b]: [C64; 2], j: C64| {
+            let zero = C64::default();
+            crate::amplitude::colour_inner_product(&[a, b, zero], &GG_COLOUR_GRAM, &[j, -j, zero])
+                * 2.
+        };
+        let mut sum = [C64::default(); 3];
+        for h in &self.helicities {
+            sum[0] += project(h.amplitudes, h.light_quark_current);
         }
+        for h in evanescent_spin_states(self.phase_space_point())? {
+            let overlap = project(h.amplitudes, h.light_current);
+            for (k, weight) in h.weights.iter().enumerate() {
+                sum[k + 1] += overlap * *weight;
+            }
+        }
+        Ok(sum)
     }
-    Ok(sum)
 }
 
 fn axial(e: &Spinor, p: &[f64; 4], other: &[f64; 4]) -> Spinor {
@@ -43,7 +50,7 @@ fn axial(e: &Spinor, p: &[f64; 4], other: &[f64; 4]) -> Spinor {
 /// An evanescent slash is −iγ₅⊗τ_i. The Euclidean τ_i anticommute
 /// for different axes and commute with the four-dimensional Dirac matrices.
 /// Put τ₁τ₂ in canonical order; the reversed two-axis primitive changes sign.
-fn extra_slash(x: &Spinor) -> Spinor {
+pub(super) fn extra_slash(x: &Spinor) -> Spinor {
     let i = C64::new(0., 1.);
     [x[0] * i, x[1] * i, -x[2] * i, -x[3] * i]
 }
@@ -51,6 +58,15 @@ fn extra_slash(x: &Spinor) -> Spinor {
 pub(crate) fn evanescent_spin_states(
     point: &PhaseSpacePoint,
 ) -> Result<Vec<EvanescentState>, String> {
+    let mut rows = Vec::with_capacity(24);
+    visit_evanescent(point, |h, _, _, _, _, _| rows.push(h))?;
+    Ok(rows)
+}
+
+pub(super) fn visit_evanescent(
+    point: &PhaseSpacePoint,
+    mut visit: impl FnMut(EvanescentState, &Tree<'_>, &Spinor, &Spinor, [Option<&Spinor>; 2], bool),
+) -> Result<(), String> {
     let tree = Tree::new(point);
     let states = ExternalStates::from_point(Channel::Gg, point)?;
     let [p1, p2, _, _, k] = point.momenta();
@@ -59,7 +75,6 @@ pub(crate) fn evanescent_spin_states(
         states.beam2.map(|e| axial(&e, p2, p1)),
     ];
     let difference = array::from_fn(|i| C64::new(p1[i] - p2[i], 0.));
-    let mut rows = Vec::with_capacity(24);
     for u in &states.top_bar {
         for v in &states.antitop {
             let (h, _) = heavy_currents(
@@ -85,11 +100,18 @@ pub(crate) fn evanescent_spin_states(
                         amplitudes[order] += value * sign;
                     }
                 }
-                rows.push(EvanescentState {
-                    amplitudes,
-                    light_current: current,
-                    weights: if unequal { [2., 4.] } else { [-2., 0.] },
-                });
+                visit(
+                    EvanescentState {
+                        amplitudes,
+                        light_current: current,
+                        weights: if unequal { [2., 4.] } else { [-2., 0.] },
+                    },
+                    &tree,
+                    u,
+                    v,
+                    vectors,
+                    unequal,
+                );
             };
             for i in 0..2 {
                 add([None, Some(&beam[1][i])], false, C64::default());
@@ -99,5 +121,5 @@ pub(crate) fn evanescent_spin_states(
             add([None, None], true, C64::default());
         }
     }
-    Ok(rows)
+    Ok(())
 }

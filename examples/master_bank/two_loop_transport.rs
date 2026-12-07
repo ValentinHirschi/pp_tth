@@ -1,7 +1,7 @@
 //! Replay the complete published two-loop light-quark penta-bubble.
 use pp_tth::master_bank::two_loop_transport::{
-    CanonicalMasterRay, amflow_anchor, benchmark_points, from_bank_point, measured_values,
-    selection, to_bank_point,
+    CanonicalMasterRay, CanonicalValues, amflow_anchor, benchmark_points, from_bank_point,
+    measured_values, selection, to_bank_point,
 };
 use serde_json::{Value, json};
 use std::{path::Path, time::Instant};
@@ -16,6 +16,11 @@ pub fn run(
     height: Option<Rational>,
     reference_csv: Option<&Path>,
 ) -> Result<Value, String> {
+    let via = family == "T2-through-s1";
+    let family = if via { "T2" } else { family };
+    if via && (origin != 0 || point != 4) {
+        return Err("T2-through-s1 transports the AMFlow s0 source to s4 via s1".into());
+    }
     let p = Precision::decimal(105).map_err(|e| e.to_string())?;
     let destinations = benchmark_points(directory).map_err(|e| e.to_string())?;
     let end = destinations
@@ -30,7 +35,11 @@ pub fn run(
             .clone();
         (s, format!("benchmarks/s{origin}.m"))
     };
-    for x in [&start, end] {
+    let mut endpoints = vec![&start, end];
+    if via {
+        endpoints.push(&destinations[0]);
+    }
+    for x in endpoints {
         let event = to_bank_point(x).map_err(|e| e.to_string())?;
         if from_bank_point(&event, &x[5]).map_err(|e| e.to_string())? != *x {
             return Err(
@@ -45,8 +54,8 @@ pub fn run(
         )
         .map_err(|e| e.to_string())?;
     }
-    let (folder, _, _) = selection(family).map_err(|e| e.to_string())?;
-    let source = measured_values(&directory.join(folder).join(&source_file), p)
+    let (folder, rank, _) = selection(family).map_err(|e| e.to_string())?;
+    let mut source = measured_values(&directory.join(folder).join(&source_file), p)
         .map_err(|e| e.to_string())?;
     let reference = measured_values(
         &directory
@@ -55,25 +64,63 @@ pub fn run(
         p,
     )
     .map_err(|e| e.to_string())?;
-    let height = height.unwrap_or_else(|| Rational::from(0));
-    let ray = CanonicalMasterRay::prepare_with_prescription(
-        directory,
-        family,
-        &start,
-        end,
-        height.clone(),
-    )
-    .map_err(|e| e.to_string())?;
-    eprintln!(
-        "{family} s{origin}→s{point} prepared in {:.3}s",
-        ray.preparation.as_secs_f64()
-    );
+    for (label, data) in [("source", &source), ("held-out reference", &reference)] {
+        if data.coefficients.iter().any(|row| row.len() != rank) {
+            return Err(format!(
+                "the supplied {folder} {label} omits one or more of its {rank} published master rows"
+            ));
+        }
+    }
     let options = FlowOptions {
         digits: 12,
         guard_digits: 10,
         workers: 1,
         ..Default::default()
     };
+    let original_digits = source.verified_digits;
+    let mut intermediate = None;
+    let mut transported_germ = None;
+    let mut leg_start = &start;
+    if via {
+        let first = CanonicalMasterRay::prepare_with_prescription(
+            directory,
+            family,
+            &start,
+            &destinations[0],
+            Rational::from((1, 8)),
+        )
+        .map_err(|e| e.to_string())?;
+        let timer = Instant::now();
+        let result = first
+            .evaluate(Rational::from(1), &source, &options, &RunContext::default())
+            .map_err(|e| e.to_string())?;
+        intermediate = Some(
+            json!({"point":"s1","positive_imaginary_qsq_height":"1/8","preparation_seconds":first.preparation.as_secs_f64(),"transport_seconds":timer.elapsed().as_secs_f64(),"charts":result.diagnostics.steps,"verified_digits":result.verified_digits,"source":"numerical transport of the original AMFlow s0 values"}),
+        );
+        transported_germ = result.germ;
+        source = CanonicalValues {
+            coefficients: result.coefficients,
+            errors: result.errors,
+            verified_digits: result.verified_digits,
+        };
+        leg_start = &destinations[0];
+    }
+    let height = height.unwrap_or_else(|| Rational::from(0));
+    let ray = CanonicalMasterRay::prepare_with_prescription(
+        directory,
+        family,
+        leg_start,
+        end,
+        height.clone(),
+    )
+    .map_err(|e| e.to_string())?;
+    if via && transported_germ.as_ref() != Some(ray.source_germ()) {
+        return Err("the two physical legs do not share the same radical sheets at s1".into());
+    }
+    eprintln!(
+        "{family} s{origin}→s{point} prepared in {:.3}s",
+        ray.preparation.as_secs_f64()
+    );
     let timer = Instant::now();
     let solution = ray
         .evaluate(Rational::from(1), &source, &options, &RunContext::default())
@@ -112,14 +159,19 @@ pub fn run(
     let mut report = json!({"family":family,"source":format!("Febres Cordero et al., arXiv:2312.08131v2 ancillary {folder}/{source_file} at s{origin}"),
         "reference":format!("{folder}/benchmarks/s{point}.m; held-out published DiffExp solution"),
         "closed_system_rank":ray.master_rows.len(),"published_rows_in_closure":ray.master_rows,"highest_sector_master_rows":ray.highest_sector_rows,"nonzero_dlog_letters":ray.nonzero_letters,
-        "registered_roots":ray.square_roots,"source_verified_digits":source.verified_digits,"reference_digits":reference.verified_digits,
+        "registered_roots":ray.square_roots,"source_verified_digits":original_digits,"reference_digits":reference.verified_digits,
         "positive_imaginary_qsq_height":height.to_string(),
         "real_on_shell_endpoints_checked":true,
         "source_coordinates":start.map(|r|r.to_string()),"destination_coordinates":end.clone().map(|r|r.to_string()),
         "preparation_seconds":ray.preparation.as_secs_f64(),"transport_seconds":transport,"transport_verified_digits":solution.verified_digits,
         "accepted_charts":solution.diagnostics.steps,"checked_complex_entries":5*ray.master_rows.len(),"weights":[0,1,2,3,4],
         "max_scaled_difference_by_weight":worst,"max_error_over_combined_allowance":worst_ratio,"highest_sector_values":top});
-    if family == "T1-aux" {
+    if let Some(first) = intermediate {
+        report["intermediate_transport"] = first;
+        report["all_radical_sheets_match_at_intermediate_point"] = json!(true);
+        report["reference_at_intermediate_point_loaded"] = json!(false);
+    }
+    if matches!(family, "T1" | "T1-255" | "T1-aux") {
         let count = report
             .as_object_mut()
             .unwrap()
@@ -130,11 +182,71 @@ pub fn run(
             "published auxiliary differential equations with epsilon powers zero and one, transformed back to the canonical basis at the endpoint"
         );
     }
+    if folder == "T0"
+        && let Some(file) = reference_csv
+        && file.extension().is_some_and(|x| x == "json")
+    {
+        let reference: Value =
+            serde_json::from_reader(std::fs::File::open(file).map_err(|e| e.to_string())?)
+                .map_err(|e| e.to_string())?;
+        let event = reference["results"]
+            .as_array()
+            .ok_or("missing independent quadrature results")?
+            .iter()
+            .find(|r| r["point"] == format!("s{point}"))
+            .ok_or("missing independent physical event")?;
+        let root = pp_tth::master_bank::two_loop_transport::pentagon_gram_root(directory, end, p)
+            .map_err(|e| e.to_string())?;
+        if p.norm(&root).is_zero() {
+            return Err("singular five-point Gram determinant".into());
+        }
+        let finite = p.neg(&p.div(&solution.coefficients[3][17], &root));
+        let re = finite.re.to_f64();
+        let im = finite.im.to_f64();
+        let entries = event["integrations"]
+            .as_array()
+            .ok_or("missing direct quadrature rows")?;
+        let low = entries
+            .iter()
+            .find(|a| a["order"] == 64)
+            .ok_or("missing preceding quadrature order")?;
+        let value = |v: &Value| -> Result<(f64, f64), String> {
+            Ok((
+                v["finite_moment"]["re"]
+                    .as_f64()
+                    .ok_or("missing real part")?,
+                v["finite_moment"]["im"]
+                    .as_f64()
+                    .ok_or("missing imaginary part")?,
+            ))
+        };
+        let (lre, lim) = value(low)?;
+        let mut checks = Vec::new();
+        for row in entries.iter().filter(|a| a["order"] == 128) {
+            let (a, b) = value(row)?;
+            let diff = (re - a).hypot(im - b);
+            let allowance = 4. * (a - lre).hypot(b - lim)
+                + solution.errors[3][17].to_f64() / p.norm(&root).to_f64()
+                + 16. * f64::EPSILON * re.hypot(im);
+            if diff > allowance {
+                return Err(format!(
+                    "two-loop signed finite moment disagrees with direct quadrature: {diff:e} > {allowance:e}"
+                ));
+            }
+            checks.push(json!({"integration_order":row["integration_order"],"order":128,"relative_residual":diff/re.hypot(im),"absolute_allowance":allowance}));
+        }
+        if checks.len() != 2 {
+            return Err("two independent order-128 parameter integrations are required".into());
+        }
+        report["unpinched_two_loop_hv_finite_moment"] = json!({"graphs":["D108","D109"],"formula":"−T0 I18[3]/√Δ5","root_re":root.re.to_string(),"root_im":root.im.to_string(),"value_re":finite.re.to_string(),"value_im":finite.im.to_string(),"direct_quadratures":checks});
+        return Ok(report);
+    }
     if let Some(csv) = reference_csv {
         let data = std::fs::read_to_string(csv).map_err(|e| e.to_string())?;
         let tag = format!("s{point}");
         let mut seen = std::collections::BTreeSet::new();
         let mut maximum = 0f64;
+        let mut max_ratio = 0f64;
         for line in data.lines().skip(1) {
             let r = line.split(',').collect::<Vec<_>>();
             if r.len() != 9 {
@@ -156,11 +268,28 @@ pub fn run(
             let z = &solution.coefficients[k][column];
             let diff = (z.re.to_f64() - re).hypot(z.im.to_f64() - im) / re.hypot(im).max(1.);
             maximum = maximum.max(diff);
+            let archived = &reference.coefficients[k][i - 1];
+            let scale = re.hypot(im).max(1.);
+            let independent_spread = (archived.re.to_f64() - re).hypot(archived.im.to_f64() - im);
+            let allowance = (independent_spread
+                + solution.errors[k][column].to_f64()
+                + reference.errors[k][i - 1].to_f64())
+                / scale
+                + 16. * f64::EPSILON;
+            if diff > allowance {
+                return Err(format!(
+                    "independent pentagon function mismatch at {folder} row {i} weight {k}"
+                ));
+            }
+            max_ratio = max_ratio.max(diff / allowance);
+        }
+        if folder == "T2" && seen.len() != 5 * ray.master_rows.len() {
+            return Err("incomplete independent T2 pentagon-function table".into());
         }
         if seen.is_empty() {
             return Err("no independent PentagonFunctions rows supplied for this endpoint".into());
         }
-        report["independent_pentagon_functions"] = json!({"source":"arXiv:2611.12661v1, independently recombined numeric pentagon functions","complex_coefficients":seen.len(),"maximum_scaled_difference":maximum});
+        report["independent_pentagon_functions"] = json!({"source":"arXiv:2611.12661v1, independently recombined numeric pentagon functions","complex_coefficients":seen.len(),"maximum_scaled_difference":maximum,"maximum_difference_over_2024_to_2026_spread_plus_transport_error":max_ratio});
     }
     Ok(report)
 }

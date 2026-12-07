@@ -1,4 +1,5 @@
 {
+  "baseline_fingerprint_encoding": "Symbolica Display decimal strings for Re, Im, total absolute error and transport error, each NUL-terminated in physical column and epsilon order. Display rounds to significant decimal digits.",
   "boundary_source": "binary128 OneLOop with direct COLLIER and rerouting checks",
   "cold": {
     "connection_seconds": 47.823430795,
@@ -18,8 +19,52 @@
     "pentagon": "OneLOop binary128 modified-Cayley box sum, direct COLLIER E_cll"
   },
   "h": "12/23",
+  "independent_preparations": {
+    "common_prepared_connection_key": "4c464277acffd1c18f8f5368a4ad4fcffe8362edd8c4e169d6e5cb6498c38139",
+    "compiled_connection_sha256": [
+      "87fe904ba74af42b761fd2adf43eaaa73d5519f4f22abfdac9a6f3533d350365",
+      "9ded84beae6dba33bb12ee2e575b6bc993e810a324b1817d79250276d6d6011e"
+    ],
+    "displayed_five_propagator_coefficients_and_errors_equal": true,
+    "exact_chart_equations_basis_and_shear_equal": true,
+    "interpretation": "The two benchmark releases independently built identical rational equations, basis and shear. Their serialized connection byte streams differ. The four off-anchor hashes cover values and both error estimates jointly. They differ across the releases. Both computations agree with the independent reference on every complex coefficient, and the displayed five-propagator coefficients and errors agree across releases. The cross-preparation bound follows from the triangle inequality. Each stored connection reproduced its own cold result on reopening.",
+    "maximum_complex_coefficient_difference_upper_bound_from_common_oracle": 7.686463377302303e-32,
+    "release_binary_sha256": [
+      "0e867affc54d2f9c9370eef63f2e1a7e505389162f9a5e96129ceedd46532bf7",
+      "f6273b6e5a9f2ace5e1bcee9199b21f464cd9e1a0823af3a26cf283b2e595e05"
+    ]
+  },
+  "lossless_replay": {
+    "cold": {
+      "connection_seconds": 72.72512166,
+      "kernel_preparation_seconds": 45.686038036,
+      "prepared_kernel_cache_hit": false,
+      "restored_derivative_rows": 0,
+      "source_preparation_seconds": 59.271986004
+    },
+    "complex_coefficient_error_tuples_checked": 315,
+    "fingerprint_encoding": "Each physical column contributes its epsilon powers in ascending order. Each tuple contributes Re, Im, total absolute error and transport error. Each number contributes its 32-bit little-endian MPFR precision, its round-tripping hexadecimal spelling from rug::Float::to_string_radix(16,None), and one NUL byte. BLAKE3 hashes the resulting byte stream.",
+    "prepared_connection_key": "4c464277acffd1c18f8f5368a4ad4fcffe8362edd8c4e169d6e5cb6498c38139",
+    "release_binary_sha256": "f6273b6e5a9f2ace5e1bcee9199b21f464cd9e1a0823af3a26cf283b2e595e05",
+    "reopened": {
+      "connection_seconds": 3.331765104,
+      "kernel_preparation_seconds": 0.022763003,
+      "prepared_kernel_cache_hit": true,
+      "restored_derivative_rows": 22,
+      "source_preparation_seconds": 13.635498711
+    },
+    "scope": "Two more independent release processes in a new, initially empty cache. The warm process reopened the precise compiled connection of the cold process.",
+    "serialized_exact_kernel_bytes": 2266219
+  },
   "master_count": 21,
   "measure": "d^Dk/(i pi^(D/2)), D=4-2epsilon, mt^2=1, Feynman +i0",
+  "options": {
+    "external_reference_bits": 113,
+    "source_digits": 12,
+    "transport_digits": 8,
+    "transport_guard_digits": 5,
+    "workers": 1
+  },
   "physical_chart_dimensions": 5,
   "points": [
     {
@@ -27,7 +72,9 @@
       "cold_transport_seconds": 0.000836904,
       "complex_values_checked": 63,
       "ds": "0",
-      "identical_ordered_values_and_errors_blake3": "88fc3beab81641c75416bec5609699d76a9211c22860b00976f2fd08de9e97ff",
+      "identical_ordered_display_decimal_blake3": "88fc3beab81641c75416bec5609699d76a9211c22860b00976f2fd08de9e97ff",
+      "identical_ordered_precision_and_exact_hex_blake3": "3bbf1598f790c60e2f4e01b8d5a90248a66ab891ed5a598208b851b0acb06010",
+      "independent_preparations_have_equal_display_decimal_digest": true,
       "maximum_absolute_difference": 0.0,
       "reopened_transport_seconds": 6.9491e-05,
       "route": "real",
@@ -38,7 +85,9 @@
       "cold_transport_seconds": 0.096783235,
       "complex_values_checked": 63,
       "ds": "1/100",
-      "identical_ordered_values_and_errors_blake3": "85a746b81e69fe173044a78796d27efcacf182f828fc03e457b933cbd635b992",
+      "identical_ordered_display_decimal_blake3": "85a746b81e69fe173044a78796d27efcacf182f828fc03e457b933cbd635b992",
+      "identical_ordered_precision_and_exact_hex_blake3": "07687f46f844f35505fa7d48d1b1412fe34baeee2b36c3f6c16811ffdc584fe4",
+      "independent_preparations_have_equal_display_decimal_digest": false,
       "maximum_absolute_difference": 2.5037089277034066e-32,
       "reopened_transport_seconds": 0.076751466,
       "route": "real",
@@ -49,7 +98,9 @@
       "cold_transport_seconds": 0.948004129,
       "complex_values_checked": 63,
       "ds": "1/100",
-      "identical_ordered_values_and_errors_blake3": "0198c63b04345f5630b2d03cb72e8bde2a6271733bf967f99dee76edc766ccc3",
+      "identical_ordered_display_decimal_blake3": "0198c63b04345f5630b2d03cb72e8bde2a6271733bf967f99dee76edc766ccc3",
+      "identical_ordered_precision_and_exact_hex_blake3": "e2daaa635598d49168d95e6aa6dce4d222babd03ebb87cc824a180c1f659b1c4",
+      "independent_preparations_have_equal_display_decimal_digest": false,
       "maximum_absolute_difference": 3.8432316886511515e-32,
       "reopened_transport_seconds": 0.857943354,
       "route": "complex",
@@ -60,7 +111,9 @@
       "cold_transport_seconds": 0.081689852,
       "complex_values_checked": 63,
       "ds": "1/50",
-      "identical_ordered_values_and_errors_blake3": "e2499f0b197a2ae16ddc6a6eeb7d9bedd64268b743c65c63192213c55cba8038",
+      "identical_ordered_display_decimal_blake3": "e2499f0b197a2ae16ddc6a6eeb7d9bedd64268b743c65c63192213c55cba8038",
+      "identical_ordered_precision_and_exact_hex_blake3": "ca93c8d20288d20123c64b8687c74142bc97309b216bdd24f4e224772407c528",
+      "independent_preparations_have_equal_display_decimal_digest": false,
       "maximum_absolute_difference": 2.850376317693109e-32,
       "reopened_transport_seconds": 0.076696065,
       "route": "real",
@@ -71,7 +124,9 @@
       "cold_transport_seconds": 0.894683875,
       "complex_values_checked": 63,
       "ds": "1/50",
-      "identical_ordered_values_and_errors_blake3": "f44e30bd1e12a97716a6f57bf329370e036cbcb3b0dc4d944c840cee736e2627",
+      "identical_ordered_display_decimal_blake3": "f44e30bd1e12a97716a6f57bf329370e036cbcb3b0dc4d944c840cee736e2627",
+      "identical_ordered_precision_and_exact_hex_blake3": "ab841cd361b63b30b277be1374e38001d52a3e4166437ee869d0b26965ccb134",
+      "independent_preparations_have_equal_display_decimal_digest": false,
       "maximum_absolute_difference": 2.850376317708622e-32,
       "reopened_transport_seconds": 0.872945187,
       "route": "complex",

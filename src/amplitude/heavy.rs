@@ -147,11 +147,31 @@ pub struct QqHeavyQuarkProjection {
 }
 
 impl QqHeavyQuarkProjection {
+    /// Taylor order, conserved current, then A0, Bs, Bu, Bh, Csuh.
+    pub(crate) fn dimensional_coefficients(&self) -> &[[[f64; 5]; 3]; 5] {
+        &self.coefficients
+    }
     pub fn prepare(invariants: [f64; 3]) -> Result<Self, String> {
-        let [s, u, h] = invariants;
         if !invariants.iter().all(|q| q.is_finite() && *q > 0.) {
             return Err("nonpositive or nonfinite closed-top invariant".into());
         }
+        let triangle = Self::triangle_coefficients(invariants)?;
+        let polarization = super::massive_vacuum_coefficients(invariants[0])?;
+        let coefficients = array::from_fn(|n| {
+            let mut vacuum = [0.; 5];
+            vacuum[..2].copy_from_slice(&polarization[n]);
+            [vacuum, triangle[n][0], triangle[n][1]]
+        });
+        Ok(Self {
+            invariants,
+            coefficients,
+        })
+    }
+
+    /// Off-shell Hgg triangle with equal internal mass one. Its two
+    /// currents multiply J·L and (J·r)(L·p), where p²=s, r²=u and
+    /// (p+r)²=h. The same tensor applies to an incoming on-shell gluon.
+    pub(crate) fn triangle_coefficients([s, u, h]: [f64; 3]) -> Result<[[Weights; 2]; 5], String> {
         let v = (h - s - u) / 2.;
         let gram = s.mul_add(u, -v * v);
         if gram >= 0. || !gram.is_finite() {
@@ -174,10 +194,7 @@ impl QqHeavyQuarkProjection {
         // + V[4αβ+4β+1+4(p·r)l_perp²/((D−2)G)] }, where
         // U=J·L, V=(J·r)(L·p), l_parallel=αp+βr. There are two equal
         // traced colour orientations, and the closed fermion loop carries −1.
-        let polarization = super::massive_vacuum_coefficients(s)?;
-        let coefficients = array::from_fn(|n| {
-            let mut vacuum = [0.; 5];
-            vacuum[..2].copy_from_slice(&polarization[n]);
+        Ok(array::from_fn(|n| {
             let leading = f64::from(n == 0);
             let metric_weight =
                 array::from_fn(|i| -8. * (leading * metric[i] + 2. * perpendicular[i]));
@@ -185,23 +202,15 @@ impl QqHeavyQuarkProjection {
                 -8. * (leading * (4. * alpha_beta[i] + linear[i])
                     + 2. * v * perpendicular[i] / gram)
             });
-            [vacuum, metric_weight, momentum_weight]
-        });
-        Ok(Self {
-            invariants,
-            coefficients,
-        })
+            [metric_weight, momentum_weight]
+        }))
     }
 
-    /// Per closed top flavour, g_s=|Htt|=1. The decoupled convention
-    /// subtracts the top contribution to αs at zero external momentum.
-    pub fn evaluate(
+    pub(crate) fn validate_inputs(
         &self,
         born: &QqBorn,
         masters: &ClosedTopScalars,
-        mu_squared: f64,
-        coupling: TopCoupling,
-    ) -> Result<QqHeavyQuarkLoop, String> {
+    ) -> Result<usize, String> {
         for other in [masters.invariants, born.closed_top_invariants] {
             for (a, b) in self.invariants.into_iter().zip(other) {
                 if !b.is_finite() || (a - b).abs() > 128. * f64::EPSILON * a.abs().max(1.) {
@@ -226,6 +235,19 @@ impl QqHeavyQuarkProjection {
         {
             return Err("invalid closed-top integral or error".into());
         }
+        Ok(count)
+    }
+
+    /// Per closed top flavour, g_s=|Htt|=1. The decoupled convention
+    /// subtracts the top contribution to αs at zero external momentum.
+    pub fn evaluate(
+        &self,
+        born: &QqBorn,
+        masters: &ClosedTopScalars,
+        mu_squared: f64,
+        coupling: TopCoupling,
+    ) -> Result<QqHeavyQuarkLoop, String> {
+        let count = self.validate_inputs(born, masters)?;
         let ct = closed_top_counterterm(Channel::Qqbar, born.top_mass, mu_squared, coupling)?;
         let counterterm = ct[..count].to_vec();
         let log = 0.577_215_664_901_532_9 + mu_squared.ln() - 2. * born.top_mass.ln();

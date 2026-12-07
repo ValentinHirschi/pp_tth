@@ -1,11 +1,143 @@
-use super::{C64, Result};
-use rug::{Float, float::Constant};
+use super::{C64, Result, Value, json};
+use rug::{Float, Rational, float::Constant};
+use serde::Deserialize;
 use std::array;
+
+#[derive(Deserialize)]
+struct ReconstructedFunction {
+    name: String,
+    numerator_low_degree_first: Vec<String>,
+    denominator_low_degree_first: Vec<String>,
+}
+
+struct Weight {
+    numerator: Vec<Rational>,
+    denominator: Vec<Rational>,
+}
+
+impl Weight {
+    fn rational(&self, d: &Rational) -> Rational {
+        let poly = |v: &[Rational]| v.iter().rev().fold(Rational::from(0), |a, c| a * d + c);
+        poly(&self.numerator) / poly(&self.denominator)
+    }
+    fn at(&self, d: &Float) -> Float {
+        let poly = |coefficients: &[Rational]| {
+            coefficients
+                .iter()
+                .rev()
+                .fold(Float::new(d.prec()), |sum, c| {
+                    sum * d + Float::with_val(d.prec(), c)
+                })
+        };
+        poly(&self.numerator) / poly(&self.denominator)
+    }
+}
+
+pub(super) struct ReconstructedCurrent {
+    transverse: [Weight; 2],
+    ward: [[Weight; 2]; 3],
+}
+impl ReconstructedCurrent {
+    pub(super) fn load() -> Result<Self> {
+        #[derive(Deserialize)]
+        struct Map {
+            schema: String,
+            variable: String,
+            functions: Vec<ReconstructedFunction>,
+        }
+        let map: Map = serde_json::from_reader(std::fs::File::open(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("reduction/fixtures/two-loop-abelian-current.json"),
+        )?)?;
+        if map.schema != "pp-tth-two-loop-abelian-trace-v1" || map.variable != "d" {
+            return Err("unsupported reconstructed Abelian-current map".into());
+        }
+        let weight = |name: &str| -> Result<Weight> {
+            let mut matching = map.functions.iter().filter(|w| w.name == name);
+            let row = matching
+                .next()
+                .ok_or("missing reconstructed transverse weight")?;
+            if matching.next().is_some() {
+                return Err("duplicate reconstructed transverse weight".into());
+            }
+            let coefficients = |input: &[String]| -> Result<Vec<Rational>> {
+                Ok(input
+                    .iter()
+                    .map(|n| n.parse())
+                    .collect::<std::result::Result<_, _>>()?)
+            };
+            let numerator = coefficients(&row.numerator_low_degree_first)?;
+            let denominator = coefficients(&row.denominator_low_degree_first)?;
+            if numerator.is_empty() || denominator.iter().all(|d| d == &0) {
+                return Err("invalid reconstructed rational function".into());
+            }
+            Ok(Weight {
+                numerator,
+                denominator,
+            })
+        };
+        let components = |prefix: &str| -> Result<[Weight; 2]> {
+            Ok([
+                weight(&format!("{prefix}_P"))?,
+                weight(&format!("{prefix}_S_over_s"))?,
+            ])
+        };
+        Ok(Self {
+            transverse: components("transverse")?,
+            ward: [
+                components("Ward_vertex")?,
+                components("Ward_one_self")?,
+                components("Ward_sum")?,
+            ],
+        })
+    }
+    pub(super) fn colour_wards(&self) -> Result<Value> {
+        if self
+            .ward
+            .iter()
+            .flatten()
+            .any(|r| r.denominator.len() != 1 || r.numerator.len() > 2)
+        {
+            return Err("expected affine Ward weights for the two-loop current".into());
+        }
+        let mut results = Vec::new();
+        for d in ["7/2", "4", "23/5", "11"] {
+            let dim: Rational = d.parse()?;
+            let mut residual = [Rational::from(0), Rational::from(0)];
+            for i in 0..2 {
+                let vertex = self.ward[0][i].rational(&dim);
+                let single = self.ward[1][i].rational(&dim);
+                let abelian = single.clone() * 2 + &vertex;
+                let physical = single * Rational::from((4, 3)) - vertex * Rational::from((1, 12));
+                let expected = if i == 0 {
+                    Rational::from(0)
+                } else {
+                    dim.clone() - 2
+                };
+                if abelian != 0 || self.ward[2][i].rational(&dim) != 0 || physical != expected {
+                    return Err(format!(
+                        "inconsistent physical SU(3) longitudinal reduction at D={d}"
+                    )
+                    .into());
+                }
+                residual[i] = physical;
+            }
+            results.push(json!({"d":d,"Abelian":[0,0],"physical_vertex_and_self_residual":residual.map(|r|r.to_string())}));
+        }
+        Ok(
+            json!({"definition":"p_mu p_nu trace divided by s² in basis [B²,S/s], one open-H radiation attachment, before the overall transverse gluon projector and loop measures",
+            "colour":"vertex T_F(C_F−C_A/2), each self T_F C_F",
+            "SU3_vertex":"-1/12","SU3_each_self":"2/3","SU3_vertex_residual":"-3/4",
+            "remaining_vertex_Ward_raw":"2 C_A T_F (D−2) s S /3",
+            "exact_affine_weight_checks":results}),
+        )
+    }
+}
 
 // Independent evaluation of the fully reduced [B²,S/s] correlator,
 // directly at finite D. Interpolate ε times this function to extract its
 // Laurent coefficients without using the connected kite or its expansion.
-fn fixed_regulator(e: &Float) -> Float {
+fn fixed_regulator(e: &Float, native: &ReconstructedCurrent) -> Float {
     let bits = e.prec();
     let d: Float = Float::with_val(bits, 4) - e.clone() * 2i32;
     let half: Float = Float::with_val(bits, &d) / 2i32;
@@ -17,17 +149,14 @@ fn fixed_regulator(e: &Float) -> Float {
     let b = g(Float::with_val(bits, 1), Float::with_val(bits, 1));
     let p = b.clone() * &b;
     let u = b * g(Float::with_val(bits, 1), e.clone());
-    let a: Float = -(d.clone().square() - d.clone() * 7i32 + 16i32) / (d.clone() - 4i32);
-    let c = (d.clone() - 3) * (d.clone().square() - d.clone() * 4 + 8) * 4
-        / (d.clone() - 4i32).square();
     let scale = (Float::with_val(bits, Constant::Euler) * e * 2i32).exp();
-    (d.clone() - 2) * 2 / (d - 1) * (a * p + c * u) * scale * e
+    (native.transverse[0].at(&d) * p + native.transverse[1].at(&d) * u) * scale * e
 }
 
-pub(super) fn fit(bits: u32, shift: u32) -> [f64; 4] {
+pub(super) fn fit(bits: u32, shift: u32, native: &ReconstructedCurrent) -> [f64; 4] {
     const M: usize = 9;
     let x: [Float; M] = array::from_fn(|j| Float::with_val(bits, 1) / (1u64 << (j as u32 + shift)));
-    let mut y = x.each_ref().map(fixed_regulator);
+    let mut y = x.each_ref().map(|e| fixed_regulator(e, native));
     for k in 1..M {
         for i in (k..M).rev() {
             y[i] = (y[i].clone() - &y[i - 1]) / (x[i].clone() - &x[i - k]);

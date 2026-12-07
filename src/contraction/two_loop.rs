@@ -497,6 +497,84 @@ pub struct TwoLoopNumerator {
 }
 
 impl TwoLoopNumerator {
+    /// Direct Clifford and colour evaluation at real Cartesian coordinates and
+    /// any real transverse Gram matrix. An indefinite Gram matrix on a cut
+    /// needs complex transverse vectors. Continue the *direct* tensor along
+    /// a single polynomial line, from real arguments to t=i, using the graph's
+    /// native momentum degree. No fitted two-loop numerator coefficients enter.
+    pub fn direct_at_transverse_grams(
+        diagram: &FeynmanDiagram,
+        channel: Channel,
+        point: &PhaseSpacePoint,
+        spin_dimension: usize,
+        coordinates: &[[f64; 11]],
+    ) -> Result<Vec<ColourHelicities>, String> {
+        if !(6..=9).contains(&spin_dimension) {
+            return Err(
+                "a direct two-loop Gram check needs spin dimension six through nine".into(),
+            );
+        }
+        let graph = TwoLoopGraphInfo::from_diagram(diagram)?;
+        let point = top_units(point)?;
+        let states = spin_states(channel, &point)?;
+        let bound = BoundGraph::new(diagram, &graph, channel, spin_dimension, &point, &states)?;
+        let degree = bound.ranks[0];
+        let nodes = (0..=degree)
+            .map(|i| {
+                if degree == 0 {
+                    0.
+                } else {
+                    4. * i as f64 / degree as f64 - 2.
+                }
+            })
+            .collect::<Vec<_>>();
+        let imaginary = C64::new(0., 1.);
+        let continue_to_i = nodes
+            .iter()
+            .enumerate()
+            .map(|(i, &v)| {
+                nodes
+                    .iter()
+                    .enumerate()
+                    .filter(|(j, _)| *j != i)
+                    .fold(C64::new(1., 0.), |factor, (_, &w)| {
+                        factor * (imaginary - w) / (v - w)
+                    })
+            })
+            .collect::<Vec<_>>();
+        coordinates
+            .iter()
+            .map(|x| {
+                if x.iter().any(|v| !v.is_finite()) {
+                    return Err("nonfinite coordinates in direct two-loop Gram check".into());
+                }
+                let (a, b, c) = (x[8], x[9], x[10]);
+                let theta = (2. * b).atan2(a - c) * 0.5;
+                let (sine, cosine) = theta.sin_cos();
+                let spread = (a - c).hypot(2. * b);
+                let eigen = [(a + c + spread) * 0.5, (a + c - spread) * 0.5];
+                let vectors = [[cosine, sine], [-sine, cosine]];
+                let mut out = ZERO;
+                for (&t, weight) in nodes.iter().zip(&continue_to_i) {
+                    let mut k = vec![0.; spin_dimension];
+                    let mut l = vec![0.; spin_dimension];
+                    k[..4].copy_from_slice(&x[..4]);
+                    l[..4].copy_from_slice(&x[4..8]);
+                    for i in 0..2 {
+                        let scale = eigen[i].abs().sqrt() * if eigen[i] < 0. { t } else { 1. };
+                        k[4 + i] = scale * vectors[i][0];
+                        l[4 + i] = scale * vectors[i][1];
+                    }
+                    let at = bound.evaluate(&graph, channel, &point, &states, &k, &l, true)?;
+                    for (sum, val) in out.iter_mut().flatten().zip(at.into_iter().flatten()) {
+                        *sum += val * *weight;
+                    }
+                }
+                Ok(out)
+            })
+            .collect()
+    }
+
     pub fn from_diagram(
         g: &FeynmanDiagram,
         channel: Channel,

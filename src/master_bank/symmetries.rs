@@ -67,16 +67,25 @@ pub(super) fn relations() -> Vec<Vec<(ScalarSector, Interval)>> {
             (b(true, &[0, 1, 2]), t),
         ]);
     }
-    rows.push(vec![
-        (key(false, false, false, &[0, 1, 4]), [-2, 0, 1, 0, 0, 1, 1]),
-        (
-            key(false, true, false, &[0, 1, 4]),
-            [2, 0, -1, -1, -1, 0, 0],
-        ),
-        (key(true, false, false, &[1, 2, 4]), [2, 0, 0, 0, 0, -1, -1]),
-        (key(true, true, false, &[1, 2, 4]), [-2, 0, 0, 1, 1, 0, 0]),
-    ]);
+    rows.push(SectorCatalog::equal_mass_triangle_identity());
     rows
+}
+
+impl SectorCatalog {
+    /// The four equal-mass triangles in the labelled divided-difference cycle
+    /// of Buccioni et al., Eq. (5.5). The weighted sum vanishes at fixed
+    /// external labels. Interval coordinates are (mt²,h,s,t13,t14,t23,t24).
+    pub(crate) fn equal_mass_triangle_identity() -> Vec<(ScalarSector, Interval)> {
+        vec![
+            (key(false, false, false, &[0, 1, 4]), [-2, 0, 1, 0, 0, 1, 1]),
+            (
+                key(false, true, false, &[0, 1, 4]),
+                [2, 0, -1, -1, -1, 0, 0],
+            ),
+            (key(true, false, false, &[1, 2, 4]), [2, 0, 0, 0, 0, -1, -1]),
+            (key(true, true, false, &[1, 2, 4]), [-2, 0, 0, 1, 1, 0, 0]),
+        ]
+    }
 }
 
 /// Independent physical master basis including all complete, applicable
