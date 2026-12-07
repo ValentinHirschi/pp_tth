@@ -4,6 +4,7 @@ import argparse
 import json
 import shutil
 import subprocess
+from itertools import combinations
 from pathlib import Path
 from time import perf_counter
 
@@ -121,6 +122,19 @@ def nonplanar_quartic(poly, gram):
     )
     assert sp.cancel(stationary + quartic.as_expr() / s) == 0
     assert sp.cancel(hessian.det() + 4 * s * quartic.as_expr() / gram.det()) == 0
+    # Homogenize the quadratic in x,y at fixed z. Its rank is exactly one
+    # on each exceptional fibre, including the two non-real roots of the transfer.
+    pencil = hessian.row_join(linear).col_join(
+        linear.T.row_join(sp.Matrix([[2 * expr.subs(at_origin)]]))
+    )
+    for rows in combinations(range(3), 2):
+        for cols in combinations(range(3), 2):
+            minor = sp.Poly(pencil.extract(rows, cols).det(), Z)
+            assert minor.rem(quartic).is_zero
+    common = quartic
+    for entry in pencil:
+        common = common.gcd(sp.Poly(entry, Z))
+    assert common.degree() == 0
     return quartic.monic()
 
 
@@ -228,6 +242,7 @@ def main():
                 row["monic_quartic_in_ascending_powers"] = [
                     str(c) for c in reversed(quartic.all_coeffs())
                 ]
+                row["exceptional_fibre_homogeneous_quadratic_rank"] = [1, 1, 1, 1]
                 row["period_checks"] = [
                     momentum_periods(quartic, d) for d in ("44/7", "17/3")
                 ]

@@ -21,3 +21,19 @@ For a UBELIX run, place the input file, `replay_rows.py` and `d0409.sbatch` toge
 ```sh
 sbatch --parsable d0409.sbatch two-loop-gg-d0409-direct-rows.json
 ```
+
+## Uncut reductions for the edge-12 six-line daughter
+
+At the same 500 GeV event a third, one-CPU gratis worker checked 90 six-line targets in T1 sector 215 at $\epsilon=7/23$ modulo 1,000,000,021. It reconstructed 912 ordinary momentum IBPs and two definitions of canonical integrals. The 914 equations have rank 914. Each of the two signed physical components uses 880 raw identities and has nonzero coefficients on 1,730 proper-sector integrals. The worker spent 0.400 s reading the inputs, reconstructing the derivatives, eliminating and checking; Slurm recorded two elapsed seconds including full coefficient output. [Job and coefficient digests](../fixtures/two-loop-gg-d0409-e12-215-ubelix.json)
+
+The independent Rust derivative implementation reproduced all 180 individual canonical coefficients, all 3,460 physical lower-sector coefficients and all 1,760 physical row multipliers at this third field point. The local and UBELIX Python workers produced identical uncompressed signed data (2,449,006 bytes). The coefficients multiply integrals whose physical Laurent expansions are needed for the graph.
+
+```sh
+python3 -B reduction/cluster/replay_d0409_sector215.py \
+    reduction/fixtures/two-loop-gg-d0409-source.json \
+    reduction/fixtures/two-loop-gg-d0409-e12-daughters-weighted.json.gz \
+    reduction/fixtures/two-loop-gg-d0409-e12-215-plan.json \
+    --prime 1000000021 --epsilon 7/23 --coefficients sector215-signed.json.gz
+```
+
+For Slurm, put the three inputs, the Python worker and `d0409_sector215.sbatch` together in the mirrored run directory. Generate `inputs_sha256` for those five files with `sha256sum`, then submit `sbatch --parsable d0409_sector215.sbatch 1000000021 7/23` from that directory.

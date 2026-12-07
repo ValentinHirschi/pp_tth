@@ -1,0 +1,95 @@
+{
+  "graph": "D0409, sector T1 mask 215 after the edge-12 contact and maximal-cut contribution",
+  "event": "archived 500 GeV event of two-loop-gg-d0409-source.json, one native ordered colour and helicity",
+  "scope": "90 weighted six-line targets, two canonical directions and all proper-sector terms. Numerical amplitudes require the remaining lower-sector integrals and other graph projections.",
+  "inputs_sha256": {
+    "d0409_sector215.sbatch": "ac5e5c8960b6f219b66e16056428548636b923b034bdd2466ab46d9de3c7a59e",
+    "replay_d0409_sector215.py": "7d0dd7f83b37ebe4505ec44734f2dc96ff9f8c5a0461deb1f1a25e1aaa713124",
+    "two-loop-gg-d0409-e12-215-plan.json": "304a2043d7c7353a3272b4dff026c88727dd035f0ff0b49caa93f55ba49e8e9e",
+    "two-loop-gg-d0409-e12-daughters-weighted.json.gz": "692325b2af2f6c8d784364d71cbd009e7ec8c1239c453d157837b594ae8c148a",
+    "two-loop-gg-d0409-source.json": "481c2c160dc2aec6e82e8378b9edd6997f2be19cafaa2f6a3cad36d5de198927"
+  },
+  "cluster": {
+    "job": 24633066,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_whole_seconds": 2,
+    "allocated_cpus": 1,
+    "account": "gratis",
+    "partition": "epyc2",
+    "qos": "job_debug",
+    "summary_sha256": "cc191c47f813a0b9320bcd64c74073f862231f4fde99348de52e1ab0333718fd"
+  },
+  "worker": {
+    "schema": "pp-tth.d0409.sector215.independent-worker.v1",
+    "prime": 1000000021,
+    "epsilon": "7/23",
+    "d_residue": 478260883,
+    "raw_equations_with_two_definitions": 914,
+    "rank": 914,
+    "individual_uncut_certificates": 90,
+    "individual_proper_union": 1730,
+    "individual_canonical_sha256": "c72852e527e100d3519e90cfc76ba96368b3b7af91139e4a44adf3cf79d5626a",
+    "physical_components_real_imag": [
+      {
+        "canonical": [
+          954426160,
+          659165795
+        ],
+        "proper_terms": 1730,
+        "proper_sha256": "88531561774db9a68f872672ba9b8e59e0fe54c19384f5c272b57efd05834fc8",
+        "raw_equations": 880,
+        "proper_sector_masks": {
+          "118": 336,
+          "116": 1,
+          "114": 1,
+          "117": 309,
+          "113": 1,
+          "115": 377,
+          "103": 326,
+          "87": 243,
+          "55": 136
+        }
+      },
+      {
+        "canonical": [
+          316353111,
+          301848603
+        ],
+        "proper_terms": 1730,
+        "proper_sha256": "47a830526f039356801d6e9cb6e2c274a3590c7bc61cd67a7b099c89e013f3dc",
+        "raw_equations": 880,
+        "proper_sector_masks": {
+          "118": 336,
+          "116": 1,
+          "114": 1,
+          "117": 309,
+          "113": 1,
+          "115": 377,
+          "103": 326,
+          "87": 243,
+          "55": 136
+        }
+      }
+    ],
+    "seconds": 0.3996185939759016,
+    "detailed_uncompressed_sha256": "1404b3ce6b2f6b97c4eef644e951cedf5e3cdc4f38041fb7ce41fec6b957f4fd"
+  },
+  "worker_timer": "Python wall clock for reading the inputs, reconstructing the ordinary rows and verifying all reductions. Gzip serialization and writing the detailed maps follow this timer.",
+  "independent_rust": {
+    "input_nonzeros": 6813,
+    "forward_nonzeros": 12301,
+    "rank": 914,
+    "generation_seconds": 0.007569232,
+    "elimination_seconds": 0.002131199,
+    "certificate_seconds": 0.007921664,
+    "individual_canonical_coefficients_compared": 180,
+    "signed_physical_proper_coefficients_compared": 3460,
+    "signed_raw_row_multipliers_compared": 1760
+  },
+  "full_output": {
+    "uncompressed_bytes": 2449006,
+    "sha256": "1404b3ce6b2f6b97c4eef644e951cedf5e3cdc4f38041fb7ce41fec6b957f4fd",
+    "comparison": "The complete signed payload from UBELIX and a separate local Python replay agree byte for byte."
+  }
+}
