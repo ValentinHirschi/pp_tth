@@ -1,0 +1,259 @@
+{
+  "counting": "One accepted probe returns all output coefficients; prime_runs refer to actual calls. Dense and guided training use identical point streams for comparison. Discovery and final validation each run once for both methods.",
+  "denominator_guided": {
+    "accepted_primes_for_stable_lift": 2,
+    "outputs": [
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 10,
+        "label": "raised_0_top",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 10,
+        "independent_unknowns": 20,
+        "label": "raised_1_top",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      },
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 10,
+        "independent_unknowns": 20,
+        "label": "raised_2_top",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 1
+      }
+    ],
+    "prime_runs": [
+      {
+        "lift_seconds": 0.001440967,
+        "matrix_seconds": 0.000804814,
+        "phase": "fit",
+        "samples": {
+          "accepted": 21,
+          "attempted": 21,
+          "first_rejection": null,
+          "oracle_seconds": 0.008934181,
+          "prime": 4611686018427387751,
+          "seed": 58263317081
+        }
+      },
+      {
+        "lift_seconds": 0.001976308,
+        "matrix_seconds": 0.000785064,
+        "phase": "crt_lift",
+        "samples": {
+          "accepted": 21,
+          "attempted": 21,
+          "first_rejection": null,
+          "oracle_seconds": 0.008471166,
+          "prime": 4611686018427387737,
+          "seed": 58263317082
+        }
+      }
+    ],
+    "samples_per_fit_prime_target": 21,
+    "training_wall_seconds": 0.023274621
+  },
+  "denominator_hypotheses": [
+    "a",
+    "b",
+    "d-1",
+    "d-2",
+    "d-3",
+    "d-4",
+    "d-5",
+    "triangle_modified_Cayley"
+  ],
+  "dense_total_degree": {
+    "accepted_primes_for_stable_lift": 2,
+    "outputs": [
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 6,
+        "independent_unknowns": 19,
+        "label": "raised_0_top",
+        "numerator_monomials": 10,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 10,
+        "independent_unknowns": 29,
+        "label": "raised_1_top",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 10
+      },
+      {
+        "fitted_denominator_terms": 6,
+        "fitted_numerator_terms": 10,
+        "independent_unknowns": 29,
+        "label": "raised_2_top",
+        "numerator_monomials": 20,
+        "residual_denominator_monomials": 10
+      }
+    ],
+    "prime_runs": [
+      {
+        "lift_seconds": 0.00233271,
+        "matrix_seconds": 0.001940818,
+        "phase": "fit",
+        "samples": {
+          "accepted": 30,
+          "attempted": 30,
+          "first_rejection": null,
+          "oracle_seconds": 0.012932668,
+          "prime": 4611686018427387751,
+          "seed": 58263317081
+        }
+      },
+      {
+        "lift_seconds": 0.002987423,
+        "matrix_seconds": 0.001866618,
+        "phase": "crt_lift",
+        "samples": {
+          "accepted": 30,
+          "attempted": 30,
+          "first_rejection": null,
+          "oracle_seconds": 0.012682724999999999,
+          "prime": 4611686018427387737,
+          "seed": 58263317082
+        }
+      }
+    ],
+    "samples_per_fit_prime_target": 30,
+    "training_wall_seconds": 0.035756764
+  },
+  "exact_dense_guided_agreement": true,
+  "family": "triangle",
+  "mH2_over_mt2": "12/23",
+  "schema": "pp-tth-reconstruction-benchmark-v1",
+  "selection": {
+    "candidate_rows": 102,
+    "closure_pivots": 11,
+    "columns": 91,
+    "master_count": 6,
+    "nonzero_terms": 544,
+    "rank": 79,
+    "seeds": 34,
+    "selected_rows": 14,
+    "selection_wall_seconds": 0.057624579,
+    "zero_targets": 0
+  },
+  "selection_and_reconstruction_wall_seconds": 0.138490929,
+  "shapes": [
+    {
+      "label": "raised_0_top",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "numerator": 2,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "raised_1_top",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    },
+    {
+      "label": "raised_2_top",
+      "shape": {
+        "denominator": 2,
+        "multiplicities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "numerator": 3,
+        "remaining_denominator": 0
+      }
+    }
+  ],
+  "shared_discovery": {
+    "prime_runs": [
+      {
+        "accepted": 9,
+        "attempted": 9,
+        "first_rejection": null,
+        "oracle_seconds": 0.005805154999999999,
+        "prime": 4611686018427387847,
+        "seed": 67807022317036
+      },
+      {
+        "accepted": 9,
+        "attempted": 9,
+        "first_rejection": null,
+        "oracle_seconds": 0.003994108,
+        "prime": 4611686018427387817,
+        "seed": 67807022317037
+      }
+    ],
+    "wall_seconds": 0.011194088
+  },
+  "shared_off_slice_validation": {
+    "prime_runs": [
+      {
+        "fitted_denominator_undefined": 0,
+        "samples": {
+          "accepted": 8,
+          "attempted": 8,
+          "first_rejection": null,
+          "oracle_seconds": 0.0034044749999999997,
+          "prime": 4611686018427387461,
+          "seed": 155916691354739
+        },
+        "verified": 8
+      },
+      {
+        "fitted_denominator_undefined": 0,
+        "samples": {
+          "accepted": 8,
+          "attempted": 8,
+          "first_rejection": null,
+          "oracle_seconds": 0.003307705,
+          "prime": 4611686018427387421,
+          "seed": 155916691354740
+        },
+        "verified": 8
+      }
+    ],
+    "wall_seconds": 0.007329361
+  },
+  "variables": [
+    "d",
+    "a",
+    "b"
+  ]
+}
