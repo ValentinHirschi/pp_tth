@@ -366,7 +366,7 @@ pub(super) fn run() -> Result<()> {
             .transpose()?;
         report.push(json!({"point":name,"momenta_GeV":point.momenta(),"mt_GeV":point.top_mass(),"mh_GeV":point.higgs_mass(),"mu_squared_GeV2":mu,
             "s_over_mt_squared":at.coordinates[0].to_f64(),"born":born.spin_colour_sum,"per_light":two.spin_colour_sum,"physical_five":physical,
-            "per_light_scalar_bounds":two.spin_sum_scalar_error,"one_loop_CDR_minus_HV_external_spin_ingredients":two.evanescent,"CDR_per_light":cdr_projection(&name,point.top_mass(),&two)?,"helicities":two.helicities,"all_finite_evaluation_seconds":seconds,
+            "per_light_scalar_bounds":two.spin_sum_scalar_error,"CDR_scalar_bounds_before_extra_commutator":two.cdr_scalar_error(0.)?,"one_loop_CDR_minus_HV_external_spin_ingredients":two.evanescent,"CDR_per_light":cdr_projection(&name,point.top_mass(),&two)?,"helicities":two.helicities,"all_finite_evaluation_seconds":seconds,
             "maximum_signed_MadLoop_difference":maximum,"maximum_ordered_UV_identity_difference":worst_uv,"maximum_ordered_IR_identity_difference":worst_ir,
             "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H":alternate,"independent_hard_difference":difference,"maximum_fixed_helicity_hard_reference_difference":maximum_hard_reference,
             "independent_same_scale_5F_residue_checks":direct_uv_checks,"finite_only_five_flavour_checks":finite_only_checks,"alternate_renormalization_scale":physical_scale_check}));

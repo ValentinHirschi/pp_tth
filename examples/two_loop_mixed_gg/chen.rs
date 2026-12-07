@@ -195,6 +195,6 @@ pub(super) fn run(
         json!({"point":"chen1","momenta":point.momenta(),"mt":1.,"mu_squared":1.,"raw_master_rows":supplied,"quadrature":"benchmarks/closed-higgs-positive-masters-chen1.csv",
         "physical_phase_checks":oracle.len(),"max_MadLoop_difference":worst,"all_finite_evaluation_seconds":seconds,
         "born":born.spin_colour_sum,"published_single_pole":publication,
-        "per_light":two.spin_colour_sum,"per_light_scalar_bounds":two.spin_sum_scalar_error,"one_loop_CDR_minus_HV_external_spin_ingredients":two.evanescent,"CDR_per_light":cdr_projection("chen1",1.,&two)?,"helicities":two.helicities}),
+        "per_light":two.spin_colour_sum,"per_light_scalar_bounds":two.spin_sum_scalar_error,"CDR_scalar_bounds_before_extra_commutator":two.cdr_scalar_error(0.)?,"one_loop_CDR_minus_HV_external_spin_ingredients":two.evanescent,"CDR_per_light":cdr_projection("chen1",1.,&two)?,"helicities":two.helicities}),
     )
 }

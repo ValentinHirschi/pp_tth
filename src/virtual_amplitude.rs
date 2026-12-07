@@ -24,7 +24,8 @@ const N_LIGHT: u32 = 5;
 /// The native SM process contains each of the five massless quark flavours explicitly.
 pub struct VirtualProcess {
     channel: Channel,
-    diagrams: Vec<(String, DiagramProjector)>,
+    diagrams: Vec<feynkit_graph::FeynmanDiagram>,
+    programs: Vec<DiagramProjector>,
     pub catalog: SectorCatalog,
 }
 
@@ -150,19 +151,39 @@ impl VirtualProcess {
             .map(route_diagram)
             .collect::<Result<Vec<_>, _>>()?;
         let catalog = SectorCatalog::new(&Inventory::from_graphs(&routes));
-        let diagrams = diagrams
+        let programs = diagrams
             .iter()
             .map(|g| {
-                let program = DiagramProjector::new(g, channel)
-                    .map_err(|e| format!("{} preparation: {e}", g.name()))?;
-                Ok::<_, String>((g.name().to_string(), program))
+                DiagramProjector::new(g, channel)
+                    .map_err(|e| format!("{} preparation: {e}", g.name()))
             })
             .collect::<Result<Vec<_>, _>>()?;
         Ok(Self {
             channel,
             diagrams,
+            programs,
             catalog,
         })
+    }
+
+    /// Use the same compiled process and ordered sectors for the additional
+    /// inclusive gluon external states. A supplied modular table is strict.
+    pub fn project_cdr_at<'a>(
+        &'a self,
+        point: &'a PhaseSpacePoint,
+        table: Option<&PointReductionTable>,
+    ) -> Result<crate::two_loop_ir::full_gluon::evanescent::EvanescentWeights<'a>, String> {
+        if self.channel != Channel::Gg {
+            return Err("the joint gluon external-spin density requires channel gg".into());
+        }
+        crate::two_loop_ir::full_gluon::evanescent::EvanescentProcess::project_catalogue(
+            &self.diagrams,
+            &self.catalog,
+            point,
+            None,
+            crate::contraction::EvanescentColour::All,
+            table,
+        )
     }
 
     /// Compute the numerator weights once for all helicities at this point.
@@ -208,7 +229,8 @@ impl VirtualProcess {
         };
         let mut numerator_seconds = 0.;
         let mut reduction_seconds = 0.;
-        for (name, program) in &self.diagrams {
+        for (graph, program) in self.diagrams.iter().zip(&self.programs) {
+            let name = graph.name();
             let t = Instant::now();
             let targets = program
                 .at(point)

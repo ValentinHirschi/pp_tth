@@ -21,19 +21,54 @@ def shifts(L,values,v1):
             2*L*d+2*L**2*t+4*L**3*q/3+2*BETA0*L*s1+3*BETA0*L**2*d1]
 
 
-def compare_direct_simple(files,rows):
+def imaginary_upper_controls(hv,candidate,one):
+    """The epsilon-dependent Born spin sum shifts the two upper poles by real numbers."""
+    errors=defaultdict(list)
+    for (point,ratio),target in candidate.items():
+        fixed=hv[point,"sum",ratio]
+        central=hv[point,"sum",1.]
+        born=float(fixed["born"])
+        for power in (4,3):
+            expected=float(fixed[f"hv_m{power}_im"])
+            actual=float(target[f"cdr_im_m{power}"])
+            errors[f"absolute_imaginary_m{power}"].append(abs(actual-expected)/max(born,abs(expected)))
+        if ratio!=1.:
+            top=[float(central[f"hv_m{power}_im"]) for power in (4,3)]+[0.]
+            expected=shifts(2*math.log(ratio),top,[v.imag for v in one[point,"sum"]])[2]
+            actual=float(target["cdr_im_m2"])-float(candidate[point,1.]["cdr_im_m2"])
+            errors["imaginary_m2_change"].append(abs(actual-expected)/max(born,abs(expected),abs(actual)))
+    if any(not math.isfinite(x) or x>5e-8 for values in errors.values() for x in values):
+        raise ValueError(f"independent CDR imaginary upper-pole check failed {errors}")
+    return {k:dict(comparisons=len(v),worst_scaled=max(v)) for k,v in errors.items()}
+
+
+def compare_direct_simple(files,rows,one,lower_errors,upper,hv):
     """Compare actual native inclusive H1[+1] assemblies with independent real targets."""
     references={(r["point"],r["mu_over_mt"]):r for r in rows if r["epsilon_power"]==-1}
     seen=set()
     results=[]
+    imaginary_changes=[]
     provenance={}
+    preparation={}
+    samples=[]
     for path in files:
-        sample=json.loads(path.read_text())
-        point=sample["point"]
+        document=json.loads(path.read_text())
+        digest=sha256(path.read_bytes()).hexdigest()
+        if "events" in document:
+            # The public native aggregate also has a Buccioni event, for which
+            # the papers give an HV reference. These direct targets use CDR.
+            samples.extend((point,event,digest) for point,event in document["events"].items() if point!="authors")
+        else:
+            samples.append((document["point"],document,digest))
+    if not samples:
+        raise ValueError("no native CDR event at a Chen or Wang paper point")
+    for point,sample,digest in samples:
         if point in seen:
             raise ValueError(f"duplicate native CDR sample {point}")
         seen.add(point)
-        provenance[point]=sha256(path.read_bytes()).hexdigest()
+        provenance[point]=digest
+        if "seconds" in sample:
+            preparation[point]=sample["seconds"]
         measurements=[(1.,sample["cdr"]["single"],sample)]
         shifted=sample.get("off_scale_direct_assemblies",[])
         if shifted and sorted(r["mu_over_mt"] for r in shifted)!=[.5,2.]:
@@ -49,10 +84,44 @@ def compare_direct_simple(files,rows):
             if not all(map(math.isfinite,(real,delta,source_error,native_error))) or native_error<0 or abs(delta)>allowance:
                 raise ValueError(f"direct CDR simple pole fails at {point}, mu/mt={ratio}: {delta}, allowance {allowance}")
             results.append(dict(point=point,mu_over_mt=ratio,reference_real=ref["reference_5F"],native_real=real,
+                                native_imaginary_without_absolute_paper_reference=value["im"],
                                 real_difference=delta,absolute_reference_allowance=source_error,
+                                independent_reference_allowance_fraction=abs(delta)/source_error,
                                 native_scalar_and_projection_error=native_error,combined_allowance_fraction=abs(delta)/allowance,
                                 scaled_difference=abs(delta)/max(ref["born"],abs(ref["reference_5F"]))))
-    return dict(input_sha256=provenance,real_comparisons=results)
+            if ratio!=1:
+                # The evanescent spin shift to V1[-1] is the real scalar -12 B1.
+                # Its imaginary part, and that of V1[-2], are measured in HV.
+                # The central CDR double is the only native imaginary input:
+                # the CDR leading and next-to-leading imaginary poles equal HV.
+                lower_imag=[z.imag for z in one[point,"sum"]]
+                assembled_upper=[sample["cdr"][key]["im"] for key in ("fourth","third","double")]
+                central_hv=hv[point,"sum",1.]
+                central_double=assembled_upper[2] if upper is None else float(upper[point,1.]["cdr_im_m2"])
+                upper_imag=[float(central_hv["hv_m4_im"]),float(central_hv["hv_m3_im"]),central_double]
+                log_mu2=2*math.log(ratio)
+                predicted=shifts(log_mu2,upper_imag,lower_imag)[3]
+                measured=value["im"]-sample["cdr"]["single"]["im"]
+                residual=abs(predicted-measured)/max(ref["born"],abs(predicted),abs(measured))
+                centre_error=sample["scalar_abs_error"]+sample["projection_roundoff_estimate"]
+                upper_weights=(4*abs(log_mu2)**3/3,2*log_mu2**2,2*abs(log_mu2))
+                upper_spread=sum(w*abs(a-b) for w,a,b in zip(upper_weights,upper_imag,assembled_upper))
+                lower_spread=BETA0*(2*abs(log_mu2)+3*log_mu2**2)*lower_errors[point]
+                scale=max(ref["born"],abs(value["im"]),abs(sample["cdr"]["single"]["im"]),
+                          sum(w*abs(z) for w,z in zip(upper_weights,upper_imag)),abs(predicted))
+                bound=native_error+centre_error+upper_spread+lower_spread+64*math.ulp(scale)
+                if not math.isfinite(residual) or abs(predicted-measured)>bound:
+                    raise ValueError(f"CDR imaginary scale-change mismatch at {point}, mu/mt={ratio}: {residual}")
+                imaginary_changes.append(dict(point=point,mu_over_mt=ratio,predicted_change=predicted,
+                                              assembled_change=measured,scaled_difference=residual,
+                                              propagated_lower_backend_spread=lower_spread,
+                                              propagated_upper_assembly_spread=upper_spread,
+                                              combined_empirical_allowance=bound))
+    return dict(input_sha256=provenance,native_evaluation_seconds=preparation,
+                real_comparisons=results,imaginary_change_comparisons=imaginary_changes,
+                central_imaginary_double_input=("Separate native upper-pole run with the independent central MadLoop finite input" if upper is not None
+                                                else "Same native run as the signed simple-pole assemblies"),
+                imaginary_change_inputs="Only the central CDR imaginary double-pole projection shares its evanescent Born-spin and infrared operators with native. The fourth and triple imaginary CDR poles equal HV, which we compute from explicit SU(3); the signed one-loop poles come from MadLoop. Subtraction removes the unknown absolute imaginary simple pole.")
 
 
 def main():
@@ -61,14 +130,18 @@ def main():
     p.add_argument("independent_hv",type=Path,help="scale_triparton_poles.csv")
     p.add_argument("--candidate",type=Path,help="independently computed native spin-summed CDR poles")
     p.add_argument("--direct-cdr",type=Path,action="append",default=[],
-                   help="native CDR simple-pole JSON from the transported scalar bank, one file per event")
+                   help="native CDR simple-pole JSON from the transported scalar bank, one file per event or an events dictionary")
+    p.add_argument("--signed-cdr",action="store_true",help="write the separate imaginary upper-pole and scale-change report")
     opt=p.parse_args()
     opt.work.mkdir(parents=True,exist_ok=True)
     one=defaultdict(lambda:[0j,0j])
+    lower_errors=defaultdict(float)
     with (HERE/"gg_one_loop_colour_bilinears.csv").open() as f:
         for r in csv.DictReader(f):
             ij=COLOURS.index(r["born_colour"]),COLOURS.index(r["loop_colour"])
             weight=16*math.pi**2*METRIC[ij[0]][ij[1]]
+            if r["helicity"]=="sum":
+                lower_errors[r["point"]]+=abs(weight)*max(float(r["CutTools_ordering_abs"]),float(r["COLLIER_difference_abs"]))
             for i,order in enumerate(("m2","m1")):
                 one[r["point"],r["helicity"]][i]+=weight*complex(float(r["raw_"+order+"_re"]),float(r["raw_"+order+"_im"]))
     with opt.independent_hv.open() as f:
@@ -139,6 +212,7 @@ def main():
                 comparison="Four signed changes from the scalar coupling RGE against explicit colour-space evolution with independent direct MadLoop finite measurements, for 8 events × 17 spin labels × 3 scales.",
                 CDR_input="Primary 6F CDR poles converted to 5F at the central scale before evolution. Shifted references use no two-loop amplitude evaluation.",
                 errors="Primary printed absolute rounding propagated linearly. Boosted reconstruction allowance 1e-6 max(B, |target|, |central|, |shift|).")
+    candidate=None
     if opt.candidate:
         report["native_input_sha256"]=sha256(opt.candidate.read_bytes()).hexdigest()
         with opt.candidate.open() as f:
@@ -160,8 +234,18 @@ def main():
                                        worst_scaled=max(y[1] for y in x)) for n,x in checks.items()}
         if any(not math.isfinite(e) or e>1 for x in checks.values() for e,_ in x):
             raise ValueError(f"native CDR scale mismatch {report['native_comparison']}")
-    if opt.direct_cdr:
-        report["direct_native_simple_comparison"]=compare_direct_simple(opt.direct_cdr,rows)
+    if opt.direct_cdr or opt.signed_cdr:
+        direct=dict(source_sha256=report["input_sha256"],
+                    normalization="Five-flavour MS coupling with one massive top. Dimensionless stripped 2<B|M2>, inclusive CDR spin and colour sum without averages.")
+        if candidate is not None:
+            direct["native_upper_input_sha256"]=report["native_input_sha256"]
+            direct["independent_CDR_imaginary_upper_comparisons"]=imaginary_upper_controls(hv,candidate,one)
+        elif opt.signed_cdr:
+            raise ValueError("signed upper-pole tests require the --candidate upper table")
+        if opt.direct_cdr:
+            direct["direct_native_simple_comparison"]=compare_direct_simple(opt.direct_cdr,rows,one,lower_errors,candidate,hv)
+            report["direct_native_simple_comparison"]=direct["direct_native_simple_comparison"]
+        (opt.work/"cdr_direct_scale_validation.json").write_text(json.dumps(direct,indent=2)+"\n")
     (opt.work/"cdr_scale_validation.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 

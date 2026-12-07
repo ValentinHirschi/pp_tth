@@ -241,8 +241,8 @@ impl FullCalculator {
 
     /// Full five-flavour gg two-loop poles from the prepared native one-loop
     /// colours. Prepare through epsilon^1 for the HV simple pole. The CDR
-    /// simple pole additionally takes the inclusive hard projection (real,imag).
-    #[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,waypoints=None,reduction_table=None,warm_digits=None,causal_height=None,cdr_hard_epsilon_one=None))]
+    /// simple pole can use native_cdr=True or a supplied inclusive hard projection.
+    #[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,waypoints=None,reduction_table=None,warm_digits=None,causal_height=None,cdr_hard_epsilon_one=None,native_cdr=false))]
     #[allow(clippy::too_many_arguments)]
     fn full_gluon_poles<'py>(
         &self,
@@ -256,6 +256,7 @@ impl FullCalculator {
         warm_digits: Option<u32>,
         causal_height: Option<f64>,
         cdr_hard_epsilon_one: Option<[f64; 2]>,
+        native_cdr: bool,
     ) -> PyResult<Bound<'py, PyAny>> {
         let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
@@ -267,19 +268,24 @@ impl FullCalculator {
             ));
         }
         let cdr = cdr_hard_epsilon_one.map(|[r, i]| C64::new(r, i));
+        if native_cdr && cdr.is_some() {
+            return Err(PyValueError::new_err(
+                "choose native_cdr or supplied cdr_hard_epsilon_one",
+            ));
+        }
         let result = py
             .detach(|| {
                 let table = read_table(reduction_table.as_deref())?;
-                let full = self.0.evaluate_with(
-                    &p,
-                    mu_squared,
-                    FullVirtualEvaluation {
-                        waypoints: waypoints.as_deref().unwrap_or(&[]),
-                        causal_height,
-                        reduction_table: table.as_ref(),
-                        warm_digits,
-                    },
-                )?;
+                let event = FullVirtualEvaluation {
+                    waypoints: waypoints.as_deref().unwrap_or(&[]),
+                    causal_height,
+                    reduction_table: table.as_ref(),
+                    warm_digits,
+                };
+                if native_cdr {
+                    return self.0.full_gluon_poles_with_cdr(&p, mu_squared, event);
+                }
+                let full = self.0.evaluate_with(&p, mu_squared, event)?;
                 full_gluon_poles_from_virtual(&p, &full, cdr)
             })
             .map_err(PyRuntimeError::new_err)?;

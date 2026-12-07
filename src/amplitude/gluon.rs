@@ -11,7 +11,7 @@ use crate::{families::Channel, kinematics::PhaseSpacePoint};
 
 mod compton;
 mod evanescent;
-pub(crate) use evanescent::evanescent_spin_states;
+pub(crate) use evanescent::{evanescent_spin_states, visit_evanescent_external};
 pub use evanescent::gg_cdr_commutator_interference;
 
 #[derive(Clone, Debug, Serialize)]

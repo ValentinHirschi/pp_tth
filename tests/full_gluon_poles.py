@@ -83,9 +83,18 @@ def main():
         q = subprocess.run([binary], input=json.dumps(dict(base, points=[args[0]]) | change),
                            text=True,capture_output=True)
         assert q.returncode and "requires channel gg and n_light = 5" in q.stderr
+    native = dict(base, native_cdr=True, points=[args[0]])
+    for request, expected in (
+        (native, "requires full_gluon_poles with a gg anchor"),
+        (dict(native, anchor=args[0], last_epsilon_power=0), "one-loop order at least +1"),
+        (dict(native, anchor=args[0], points=[dict(momenta=args[0], cdr_hard_epsilon_one={"re": 0, "im": 0})]),
+         "select one CDR input"),
+    ):
+        run = subprocess.run([binary], input=json.dumps(request), text=True, capture_output=True)
+        assert run.returncode and expected in run.stderr, run.stderr
     print(json.dumps(dict(matched_python_json_cases=len(cases), helicities=16,
                           real_native_hv=report[2][0]["re"], imag_native_hv=report[2][0]["im"],
-                          rejected_channel_and_flavour=True)))
+                          rejected_channel_and_flavour=True, native_cdr_input_checks=3)))
 
 
 if __name__ == "__main__":

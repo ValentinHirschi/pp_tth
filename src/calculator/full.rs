@@ -565,6 +565,67 @@ impl FullVirtualCalculator {
         mu_squared: f64,
         event: FullVirtualEvaluation<'_>,
     ) -> Result<FullVirtualResult, String> {
+        self.evaluate_shared(point, mu_squared, event, |_, _, _| Ok(()))
+            .map(|(full, ())| full)
+    }
+
+    /// Complete inclusive CDR single and all fixed-helicity HV poles using
+    /// one physical scalar solve. The additional density contracts the same
+    /// 164 labelled one-loop diagrams and honours the event's strict table.
+    pub fn full_gluon_poles_with_cdr(
+        &self,
+        point: &PhaseSpacePoint,
+        mu_squared: f64,
+        event: FullVirtualEvaluation<'_>,
+    ) -> Result<crate::two_loop_ir::full_gluon::FullGluonPoles, String> {
+        use crate::two_loop_ir::full_gluon::full_gluon_poles_from_virtual;
+        if self.preparation.channel != Channel::Gg || self.preparation.last_epsilon_power < 1 {
+            return Err(
+                "native CDR poles require a gg calculator prepared through one-loop epsilon^1"
+                    .into(),
+            );
+        }
+        let (full, hard) =
+            self.evaluate_shared(point, mu_squared, event, |amplitude, at, values| {
+                let weights = self.process.project_cdr_at(point, event.reduction_table)?
+                .with_numerator_tolerance(
+                    amplitude
+                        .diagnostics
+                        .numerator_accuracy
+                        .requested_relative_tolerance,
+                )?;
+                check_depth(
+                    weights.highest_master_power(),
+                    self.preparation.highest_master_power,
+                )?;
+                weights.hard_from_solution(
+                    at,
+                    &self.bank.connection.masters,
+                    values,
+                    &amplitude.diagnostics.master_source,
+                    amplitude,
+                )
+            })?;
+        let mut poles =
+            full_gluon_poles_from_virtual(point, &full, Some(hard.cdr_hard_epsilon_one))?;
+        let mixing = &poles.native_one_loop_source.as_ref().ok_or("missing native gluon colour uncertainties")?
+            .single_finite_colour_mixing.spin_sum;
+        poles.native_cdr_single_uncertainty = Some(hard.single_uncertainty(mixing));
+        poles.native_cdr_hard = Some(hard);
+        Ok(poles)
+    }
+
+    fn evaluate_shared<T>(
+        &self,
+        point: &PhaseSpacePoint,
+        mu_squared: f64,
+        event: FullVirtualEvaluation<'_>,
+        extra: impl FnOnce(
+            &FullVirtual,
+            &BankPoint,
+            &crate::transport::MasterSolution,
+        ) -> Result<T, String>,
+    ) -> Result<(FullVirtualResult, T), String> {
         if !mu_squared.is_finite() || mu_squared <= 0. {
             return Err("μ² must be finite and positive".into());
         }
@@ -654,19 +715,26 @@ impl FullVirtualCalculator {
             (BankSource::SuppliedMeasurements, true) => "Buccioni et al. finite-epsilon measurements at their exact ancillary anchor",
             (BankSource::SuppliedMeasurements, false) => "physical RustFlow transport from the Buccioni et al. finite-epsilon measurements",
         }.into();
-        Ok(FullVirtualResult {
-            invariants: point.invariants(),
-            scalar_target_coordinates: scalar_target.coordinates.each_ref().map(|q| q.to_string()),
-            amplitude,
-            coupling_scheme: FULL_VIRTUAL_COUPLING_SCHEME,
-            preparation: self.preparation.clone(),
-            exact_source_lookup,
-            transport_working_bits: masters.working_bits,
-            path_setup_seconds,
-            warm_digits: warm.digits,
-            waypoints,
-            route,
-        })
+        let extra = extra(&amplitude, &scalar_target, &masters)?;
+        Ok((
+            FullVirtualResult {
+                invariants: point.invariants(),
+                scalar_target_coordinates: scalar_target
+                    .coordinates
+                    .each_ref()
+                    .map(|q| q.to_string()),
+                amplitude,
+                coupling_scheme: FULL_VIRTUAL_COUPLING_SCHEME,
+                preparation: self.preparation.clone(),
+                exact_source_lookup,
+                transport_working_bits: masters.working_bits,
+                path_setup_seconds,
+                warm_digits: warm.digits,
+                waypoints,
+                route,
+            },
+            extra,
+        ))
     }
 }
 

@@ -17,6 +17,8 @@ The Higgs vertex must belong to the closed massive fermion cycle. Reversing the 
 
 This gives 20 massive one-loop parents and 38 labelled two-loop graphs. Eight Compton attachments contribute to both ordered colours. The calculation selects their commutator component. The independent anticommutator projection is available separately. The inventory identifies each actual two-loop graph by its closed fermion components, the Higgs attachment, the number of massive tree lines and the four-momentum on every gluon bridge. [Native mixed diagram identifiers, current classes and bridge momenta](two-loop-gg-mixed-parents.json)
 
+The complete mixed light–top result combines this commutator, the symmetric projection of the same eight Compton attachments and the twelve disjoint diagrams with the Higgs on the open top line. Four-sign helicity labels in the tables are ordered as $(g_1,g_2,t,\bar t)$, and the `sum` row adds the sixteen physical spin states. [Complete 50-parent mixed gluon result](two-loop-complete-mixed-gg.json)
+
 ## Reusable current
 
 `ClosedHiggsParents::native()` prepares the six graph groups in the table. Calling `project(ParentClass::Box, point, ordered_masters, n+2, None)` returns the proper-box weights for output through $\epsilon^n$. The same entry point accepts the triangle or Compton class and a beam index for a Ward replacement. `TransverseBoxCurrent::from_colour_helicities` reconstructs four contravariant vectors, one per incoming-helicity pair, from the signed native colour amplitudes at any supplied Laurent power.
@@ -108,6 +110,17 @@ The separate extra-dimensional polarization projector sums both incoming gluon s
 | Minimally subtracted hard finite | $+1.0239432504608\times10^{-8}$ | $-5.9321897201932\times10^{-8}$ |
 
 The native CDR projection took 9.12 s and its largest held-out numerator residual was $2.47\times10^{-14}$. Each of the 16 fixed-helicity rows in the CSV uses physical four-dimensional external states. [CDR external-state projector](../src/two_loop_ir/full_gluon/evanescent.rs) · [Inclusive numerical conversion](closed-higgs-three-gluon-details.json.gz)
+
+A second native projection uses finite scalar masters at all six physical events. Its raw output at $\mu=1$ GeV includes a reevaluation at $\mu=m_t$. The physically scale-independent one-loop $\epsilon^1$ spin shift differs between these scales by at most $2.67\times10^{-17}$ GeV$^{-2}$ across these six events. The finite-only result and the positive-order boundary at 1 TeV agree within $1.84\times10^{-18}$ GeV$^{-2}$ at the same scale. The complete run also measured four Chen points and took 86.28 s for ten projections. [Independent CDR scalar measurements and uncertainties](renormalization/closed-higgs-commutator-cdr.json)
+
+| Event | CDR bare finite (GeV$^{-2}$) | CDR UV-renormalized finite (GeV$^{-2}$) |
+|---|---:|---:|
+| archived | -2.4598551012e-08 -2.4975728697e-08 i | -3.2773013604e-08 -3.3178153773e-08 i |
+| nearby2 | -2.4589271886e-08 -2.4975164276e-08 i | -3.2785845740e-08 -3.3177351727e-08 i |
+| sqrt490 | -3.5924191604e-08 -1.9045176958e-08 i | -3.6289449371e-08 -3.1154320392e-08 i |
+| sqrt750 | +2.5023948753e-08 -2.6266158230e-08 i | -1.7475365466e-08 -3.1825322975e-08 i |
+| sqrt1200 | +3.5266290800e-08 -8.9049140680e-09 i | -7.1092897270e-09 -2.3156965074e-08 i |
+| authors | +3.5496336010e-08 -4.8967775365e-08 i | -1.5017471001e-08 -6.9676019039e-08 i |
 
 ## Separate gluon Ward replacements
 

@@ -262,7 +262,9 @@ impl Network {
                     "MT" => TensorLeaf::TopMass,
                     "dim" => TensorLeaf::Number(C64::new(self.clifford.dim as f64, 0.)),
                     _ => {
-                        let [real, imaginary] = self.unit_couplings.get(name)
+                        let [real, imaginary] = self
+                            .unit_couplings
+                            .get(name)
                             .ok_or_else(|| format!("unbound scalar {x} in graph numerator"))?;
                         TensorLeaf::Number(C64::new(f64::from(*real), f64::from(*imaginary)))
                     }
@@ -487,6 +489,32 @@ impl Network {
         } else {
             factors.push(pair(self, 0, 1)?);
         }
+        factors.extend(self.external_colours()?);
+        Ok(factors)
+    }
+
+    pub(super) fn evanescent_external(
+        &mut self,
+        density: Arc<super::evanescent::EvanescentDensity>,
+    ) -> Result<Vec<NodeId>, String> {
+        let mut slots = Vec::with_capacity(4);
+        for (leg, space) in [Space::Lorentz, Space::Lorentz, Space::Spin, Space::Spin]
+            .into_iter()
+            .enumerate()
+        {
+            slots.push(
+                self.axes
+                    .iter()
+                    .position(|a| a.space == space && a.leg == Some(leg))
+                    .ok_or_else(|| format!("missing {space:?} port on gluon-channel leg {leg}"))?,
+            );
+        }
+        let mut factors = vec![self.leaf(TensorLeaf::EvanescentBorn(density), slots)?];
+        factors.extend(self.external_colours()?);
+        Ok(factors)
+    }
+
+    fn external_colours(&mut self) -> Result<Vec<NodeId>, String> {
         // Fixed colour components carry one nonzero entry in each external colour space.
         let colour_axes: Vec<_> = self
             .axes
@@ -495,10 +523,10 @@ impl Network {
             .filter(|(_, a)| matches!(a.space, Space::Fund | Space::Adj) && a.leg.is_some())
             .map(|(i, _)| i)
             .collect();
-        for id in colour_axes {
-            factors.push(self.leaf(TensorLeaf::ColourState, vec![id])?);
-        }
-        Ok(factors)
+        colour_axes
+            .into_iter()
+            .map(|id| self.leaf(TensorLeaf::ColourState, vec![id]))
+            .collect()
     }
 
     /// Polynomial degree in the canonical loop momentum at each operation.
@@ -538,9 +566,10 @@ impl Network {
             if !live[i] {
                 continue;
             }
-            let mut depends = matches!(&n.op,Op::Leaf(_,slots) if slots.iter().any(|&j|{
-                let axis=self.axes[j];axis.leg.is_some() && matches!(axis.space,Space::Fund|Space::Adj)
-            }));
+            let mut depends = matches!(&n.op, Op::Leaf(TensorLeaf::EvanescentBorn(_), _))
+                || matches!(&n.op,Op::Leaf(_,slots) if slots.iter().any(|&j|{
+                    let axis=self.axes[j];axis.leg.is_some() && matches!(axis.space,Space::Fund|Space::Adj)
+                }));
             n.op.sources(|j| depends |= coloured[j]);
             coloured[i] = depends;
             if degrees[i] == 0 {
@@ -614,6 +643,47 @@ impl Network {
                 self.nodes[plan.root].axes
             ));
         }
+        self.sample_values(plan, input, pivots)?
+            .iter()
+            .map(|row| {
+                row.as_ref()
+                    .try_into()
+                    .map_err(|_| "invalid sampled helicity tensor shape".into())
+            })
+            .collect()
+    }
+
+    pub(super) fn sample_evanescent(
+        &self,
+        plan: &SamplingPlan,
+        input: &Inputs<'_>,
+        pivots: &[([usize; 4], StaticCache)],
+    ) -> Result<C64, String> {
+        let values = self.evanescent_colours(plan, input, pivots)?;
+        Ok((values[0] + values[1]) + values[2])
+    }
+
+    pub(super) fn evanescent_colours(
+        &self,
+        plan: &SamplingPlan,
+        input: &Inputs<'_>,
+        pivots: &[([usize; 4], StaticCache)],
+    ) -> Result<[C64; 3], String> {
+        if !self.nodes[plan.root].axes.is_empty() || pivots.len() != 3 {
+            return Err(
+                "the gg evanescent Born interference needs a scalar and three colour pivots".into(),
+            );
+        }
+        let rows = self.sample_values(plan, input, pivots)?;
+        Ok([rows[0][0] * 4., rows[1][0] * 4., rows[2][0]])
+    }
+
+    fn sample_values(
+        &self,
+        plan: &SamplingPlan,
+        input: &Inputs<'_>,
+        pivots: &[([usize; 4], StaticCache)],
+    ) -> Result<Vec<Values>, String> {
         let (first, cache) = pivots.first().ok_or("missing sampled external colours")?;
         let mut shared = cache.cells.clone();
         self.run_stage(
@@ -638,12 +708,7 @@ impl Network {
                 },
                 &mut data,
             )?;
-            out.push(
-                data[plan.root]
-                    .as_ref()
-                    .try_into()
-                    .map_err(|_| "invalid sampled helicity tensor shape")?,
-            );
+            out.push(data[plan.root].clone());
         }
         Ok(out)
     }

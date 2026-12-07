@@ -118,20 +118,28 @@ def massive_masks(physical, path):
 def cdr_spin_sums(rows, boundary, finite_source):
     """Convert the inclusive spin sums with the native extra-dimensional external states."""
     values = {}
+    scalar_errors = {}
+    scale_changes = {}
     if boundary is not None:
         data = boundary['bare']
         if data['colour'] != 'AntisymmetricOctet' or data['graphs'] != 20:
             raise ValueError('incorrect external-state projector')
         v = data['signed'][data['epsilon_powers'].index(1)]
         values['authors'] = complex(v['re'], v['im']) / (16 * math.pi**2)
+        scalar_errors['authors'] = data['scalar_abs_error'][data['epsilon_powers'].index(1)] / (16*math.pi**2)
     if finite_source is not None:
         for event in finite_source['events']:
             v = event['cdr_minus_hv_one_loop_epsilon_one_unit_gs']
-            shift = complex(v['re'], v['im'])
+            delta = event['difference_between_mu_mt_and_mu_one_unit_gs']
+            scale_change = complex(delta['re'], delta['im'])
+            shift = complex(v['re'], v['im']) + scale_change
             key = event['event']
             if key in values and abs(shift - values[key]) > 2e-7 * abs(values[key]):
                 raise ValueError(f'inconsistent independent evanescent shift at {key}')
-            values[key] = shift
+            if key not in values:
+                values[key] = shift
+            scalar_errors[key] = max(scalar_errors.get(key, 0), event['cdr_minus_hv_one_loop_epsilon_one_unit_gs_scalar_error'])
+            scale_changes[key] = scale_change
     light_pole = -0.5 / (12*math.pi**2)
     result = {}
     for row in rows:
@@ -147,6 +155,8 @@ def cdr_spin_sums(rows, boundary, finite_source):
         derivative = values[point]
         shift = light_pole * derivative
         result[point] = dict(cdr_minus_hv_one_loop_epsilon_one=parts(derivative),
+                             evanescent_input_scalar_error=scalar_errors[point],
+                             observed_evanescent_scale_change=parts(scale_changes.get(point,0j)),
                              bare_finite_shift=parts(shift), uv_finite_shift=parts(-shift),
                              cdr_one_loop_epsilon_one=parts(read('one_loop_epsilon_one')+derivative),
                              cdr_bare_finite=parts(read('bare_finite')+shift),

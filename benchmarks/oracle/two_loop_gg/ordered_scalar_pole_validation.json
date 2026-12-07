@@ -1,0 +1,92 @@
+{
+  "analytic_denominator": "abs(component_OneLOop_quad-component_analytic) / max(1,abs(component_analytic))",
+  "analytic_timelike_checks": {
+    "timelike_massless_bubble": {
+      "at": "paper3",
+      "value": "1.51291469731047867073024102617894300262717715641260630227215290637907707659E-34"
+    },
+    "two_on_shell_gluon_massive_triangle": {
+      "at": "chen4",
+      "value": "2.91948412211943293271123870705154052260783E-34"
+    }
+  },
+  "collier_maximum_by_propagator_count": {
+    "1": {
+      "at": "paper1/qqbar/0/raw_m2_re",
+      "value": "0E-36"
+    },
+    "2": {
+      "at": "boost3/gg/11/raw_m1_re",
+      "value": "8.8800000000000000000000000000000000000000000000000000000000E-16"
+    },
+    "3": {
+      "at": "chen1/qqbar/14/raw_0_im",
+      "value": "2.81926189044655576040395216457284325319830115747987472562418874057347318149E-15"
+    },
+    "4": {
+      "at": "chen4/qqbar/29/raw_0_im",
+      "value": "3.29011389272235878418896942649681051147155389689051612760829320784898853803E-15"
+    },
+    "5": {
+      "at": "chen4/gg/81/raw_0_re",
+      "value": "1.69505734086136042346508607906451060323948611191552684167781483E-13"
+    }
+  },
+  "columns": {
+    "gg": 82,
+    "qqbar": 33
+  },
+  "complex_comparisons_per_method": 3450,
+  "maximum_scaled_component_difference": {
+    "collier_binary64": {
+      "at": "chen4/gg/81/raw_0_re",
+      "value": "1.69505734086136042346508607906451060323948611191552684167781483E-13"
+    },
+    "oneloop_binary64": {
+      "at": "chen4/gg/49/raw_0_im",
+      "value": "4.882534679575674744212500000000000000000000000000000000000000E-15"
+    },
+    "oneloop_permuted_binary128": {
+      "at": "chen4/gg/77/raw_0_re",
+      "value": "4.84480744456158266067636474361402581085967485890467371069524860701377764038E-33"
+    }
+  },
+  "one_loop_libraries": {
+    "COLLIER": "version 1.2.9",
+    "OneLOop": {
+      "source": "vendor/CutTools/src/avh/avh_olo.f90",
+      "source_sha256": "b0e21434eff597be04f055f3b2818ccdc70a974555ed8626b4290ffa8d7129a9",
+      "version": "3.6"
+    },
+    "calls": "OneLOop binary64 and binary128; COLLIER DD binary64, direct E_cll for pentagons"
+  },
+  "per_row_absolute_complex_errors": "max of three comparison distances and 1e-28*max(1,abs(z_OneLOop_quad)); empirical",
+  "points": [
+    "paper1",
+    "paper2",
+    "paper3",
+    "chen1",
+    "chen2",
+    "chen3",
+    "chen4",
+    "boost1",
+    "boost2",
+    "boost3"
+  ],
+  "raw_measure": "d^D k/(i*pi^(D/2)); D=4-2*epsilon; unit mt=mu; Feynman +i0",
+  "relative_component_denominator": "abs(component_trial-component_OneLOop_quad) / max(1,abs(component_OneLOop_quad))",
+  "rows": 1150,
+  "scope": "complete independent complex Laurent orders -2 through 0 at each point",
+  "transverse_gram_in_mt_units": {
+    "boost1": "146.164817089585136950844885155582073768445004275608492285098145409378934009",
+    "boost2": "3276.72682007761520522018283255702973374667289548049272011942249088054855097",
+    "boost3": "53139.5941177832224675908383348910667075463941740702447683747333744180249616",
+    "chen1": "0.00187599209867451340099342075310315960816004507670601754125467955296917833653",
+    "chen2": "19.7143112506102298425892474942698863560701853812350392168353109400537088128",
+    "chen3": "18.4334075592574574744540828660324574617188688419921311092871744376306575735",
+    "chen4": "0.000278199570613722022389244154208119105842859751792867881992442911165279991118",
+    "paper1": "0.190040871513949559617971180633659966059999725262244704309536719664545017136",
+    "paper2": "0.957853587600943018821434309797337323971678070276689316737942275047946359500",
+    "paper3": "0.895743105046793360393121217959719859640532668066432306880526911998200150450"
+  }
+}

@@ -549,15 +549,15 @@ impl<'a> MasterProjection<'a> {
             let key = (weights.family.clone(), coordinate_key, powers.clone());
             for (&master, terms) in &self.rows[&key] {
                 for &(order, c) in terms {
-                    self.coefficients
-                        .entry((order, master))
-                        .or_default()
-                        .add(&row.extended[0], c);
-                    if order < self.last {
+                    for (i, coefficient) in row.extended.iter().chain(&row.higher).enumerate() {
+                        let power = order + i as i32;
+                        if power > self.last {
+                            break;
+                        }
                         self.coefficients
-                            .entry((order + 1, master))
+                            .entry((power, master))
                             .or_default()
-                            .add(&row.extended[1], c);
+                            .add(coefficient, c);
                     }
                 }
             }
@@ -627,6 +627,35 @@ impl<'a> MasterProjection<'a> {
             .find_map(|(&(power, column), row)| {
                 (column == master && row.value != ZERO).then_some(power)
             })
+    }
+
+    /// Audit an analytically known zero of the joint CDR−HV spin projection
+    /// before removing its floating-point residuals from the scalar layout.
+    /// The caller establishes that only simple, internally massive sectors
+    /// with at most four propagators enter this projection.
+    pub(crate) fn massive_external_spin_valuation(&mut self) -> Result<(f64, f64), String> {
+        let global_scale = self
+            .coefficients
+            .values()
+            .map(|row| row.absolute_terms[0][0])
+            .fold(f64::MIN_POSITIVE, f64::max);
+        let mut absolute = 0_f64;
+        for (&(power, _), row) in &self.coefficients {
+            if power >= 1 {
+                continue;
+            }
+            let z = row.value[0][0];
+            let error = z.re.hypot(z.im);
+            absolute = absolute.max(error);
+        }
+        let worst = absolute / global_scale;
+        if !worst.is_finite() || worst > 1e-7 {
+            return Err(format!(
+                "massive external-spin dimension-shift identity failed the reduced-weight check ({worst:.3e})"
+            ));
+        }
+        self.coefficients.retain(|(power, _), _| *power >= 1);
+        Ok((absolute, worst))
     }
 
     /// Expose the frozen coefficient layout for checks against separately

@@ -1,0 +1,1341 @@
+{
+  "kinematics": "The Born, all 50 native diagrams and complete scalar source share the same exact endpoint for every event. The evaluation uses \u03bc=m_t throughout.",
+  "normalization": "g_s=|Htt|=1, T_F=1/2, 2<Born|M2>, unaveraged over spin and colour, (16\u03c0\u00b2)^\u22122 included. Per-light multiplies n_l=n_h=1. Physical five has n_l=5,n_h=1.",
+  "ordered_uv_and_ir_checks": 1152,
+  "parents": {
+    "closed_H": 38,
+    "closed_H_with_both_colour_components": 8,
+    "colour": "Open-H and all closed-H parents contribute to [Ta,Tb]. Eight of those closed-H parents also contribute to {Ta,Tb}. The two projectors are orthogonal under the SU(3) colour Gram matrix.",
+    "native_class_multiplicities": {
+      "Box:vacuum": 6,
+      "Compton:vacuum": 8,
+      "Triangle:proper_triangle": 12,
+      "Triangle:vacuum": 12,
+      "open_H_double_bubble": 4,
+      "open_H_heavy_triangle_light_bubble": 4,
+      "open_H_light_triangle_heavy_bubble": 4
+    },
+    "native_manifest": "benchmarks/two-loop-gg-mixed-parents.json",
+    "open_H": 12,
+    "unique_graphs": 50
+  },
+  "points": [
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": 2.261856609817922e-06,
+          "re": -1.6419470159305873e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -0.00011829785677429372,
+          "im": -6.786994465844153e-08
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 3.2243850177056544e-07,
+            "im": 3.2119824435856926e-08
+          },
+          "bare_single": {
+            "re": -1.6644476179826943e-07,
+            "im": 1.1295802551747859e-10
+          },
+          "hard_finite": {
+            "re": -2.05434278912485e-07,
+            "im": -6.8030597032625895e-09
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -0.00012374032800575508,
+            "im": -1.0446028219967791e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 4.202806380543385e-05,
+            "im": -2.675642461885673e-08
+          },
+          "uv_renormalized_finite": {
+            "re": -7.278307996555775e-07,
+            "im": -1.1213076134964247e-08
+          },
+          "uv_renormalized_single": {
+            "re": 1.7743054879009383e-07,
+            "im": -1.1295802551748169e-10
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 4.165934862261701e-18,
+          "bare_single": 1.0190346754630306e-20,
+          "hard_finite": 3.341124018478231e-20,
+          "uv_renormalized_finite": 4.166565166304645e-18,
+          "uv_renormalized_single": 1.0190346754630306e-20
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 4.141591950561769e-18,
+        "bare_single": 1.0190346754630306e-20,
+        "hard_finite": 3.341124018478231e-20,
+        "uv_renormalized_finite": 4.142222254604713e-18,
+        "uv_renormalized_single": 1.0190346754630306e-20
+      },
+      "all_finite_evaluation_seconds": 2.821272083,
+      "alternate_renormalization_scale": {
+        "five_flavour_spin_sum": {
+          "bare_finite": {
+            "im": 1.4752045693305425e-07,
+            "re": 1.6333249398580764e-05
+          },
+          "bare_single": {
+            "im": 5.647901275876279e-10,
+            "re": -8.322238089913036e-07
+          },
+          "hard_finite": {
+            "im": -3.9838312063616406e-08,
+            "re": 8.119416327942391e-06
+          },
+          "heavy_one_loop_epsilon_one": {
+            "im": -7.008728446823669e-07,
+            "re": -0.0004387538429481888
+          },
+          "heavy_one_loop_finite": {
+            "im": -2.6756424618867478e-08,
+            "re": 4.202806380543178e-05
+          },
+          "uv_renormalized_finite": {
+            "im": -5.463274252319761e-08,
+            "re": -1.1420542335440371e-06
+          },
+          "uv_renormalized_single": {
+            "im": -5.647901275876295e-10,
+            "re": 8.871527439504255e-07
+          }
+        },
+        "max_ordered_absolute": 7.712128765488472e-18,
+        "mu_squared_GeV2": 1.0,
+        "n_light": 5,
+        "tests": 192
+      },
+      "born": 0.0027450736166469035,
+      "finite_only_five_flavour_checks": 144,
+      "independent_hard_difference": 6.806229992584652e-18,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": {
+        "im": -6.8030597004159815e-09,
+        "re": -2.0543427890630264e-07
+      },
+      "independent_same_scale_5F_residue_checks": 34,
+      "maximum_fixed_helicity_hard_reference_difference": 2.947667681525634e-18,
+      "maximum_ordered_IR_identity_difference": 7.486784261149288e-23,
+      "maximum_ordered_UV_identity_difference": 1.1556870678559967e-22,
+      "maximum_signed_MadLoop_difference": 3.3501847254953726e-16,
+      "mh_GeV": 125.0,
+      "momenta_GeV": [
+        [
+          250.0,
+          0.0,
+          0.0,
+          250.0
+        ],
+        [
+          250.0,
+          0.0,
+          0.0,
+          -250.0
+        ],
+        [
+          175.2342697698334,
+          -4.433226676655815,
+          -23.77594657580581,
+          9.445113415123416
+        ],
+        [
+          181.81135502226388,
+          -35.12091059704763,
+          -0.08258223783436236,
+          42.29649671119161
+        ],
+        [
+          142.95437520790279,
+          39.55413727370344,
+          23.85852881364017,
+          -51.74161012631501
+        ]
+      ],
+      "mt_GeV": 173.3,
+      "mu_squared_GeV2": 30032.890000000003,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": -5.649973402657685e-22,
+          "re": 2.7297508839170223e-06
+        },
+        "open_higgs_heavy": {
+          "im": -2.3297265544763627e-06,
+          "re": -1.014001475674004e-06
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": -9.571612358636004e-22,
+          "re": -0.00011564190828268912
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": 3.1833296805584706e-08,
+          "re": -1.654572182342677e-07
+        },
+        "bare_single": {
+          "im": 1.1295802551747859e-10,
+          "re": -1.6644476179826943e-07
+        },
+        "hard_finite": {
+          "im": -6.8030597032625895e-09,
+          "re": -2.05434278912485e-07
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": -9.767328773383376e-07,
+          "re": -5.442471231461353e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": -2.675642461885673e-08,
+          "re": 4.202806380543385e-05
+        },
+        "uv_renormalized_finite": {
+          "im": -1.0926548504692027e-08,
+          "re": -2.2841084670877813e-07
+        },
+        "uv_renormalized_single": {
+          "im": -1.1295802551748169e-10,
+          "re": 1.7743054879009383e-07
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 4.1432741735313945e-18,
+        "bare_single": 1.019034675463031e-20,
+        "hard_finite": 3.341124018478233e-20,
+        "uv_renormalized_finite": 4.141600825091863e-18,
+        "uv_renormalized_single": 1.0190346754630311e-20
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": 1.5916648402792352e-07,
+          "re": -8.272860911713385e-07
+        },
+        "bare_single": {
+          "im": 5.647901275873929e-10,
+          "re": -8.322238089913472e-07
+        },
+        "hard_finite": {
+          "im": -3.401529851631295e-08,
+          "re": -1.027171394562425e-06
+        },
+        "uv_finite": {
+          "im": -5.4632742523460135e-08,
+          "re": -1.1420542335438906e-06
+        },
+        "uv_single": {
+          "im": -5.647901275874085e-10,
+          "re": 8.871527439504692e-07
+        }
+      },
+      "point": "archived",
+      "s_over_mt_squared": 8.324207227476277
+    },
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": 2.2616861946926455e-06,
+          "re": -1.6444264209833227e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -0.00011830297573568827,
+          "im": -6.794973747850513e-08
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 3.2245716889765496e-07,
+            "im": 3.211805555447077e-08
+          },
+          "bare_single": {
+            "re": -1.6644780739633815e-07,
+            "im": 1.1270489418292818e-10
+          },
+          "hard_finite": {
+            "re": -2.0543719625151676e-07,
+            "im": -6.8032958527971e-09
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -0.00012374550076257797,
+            "im": -1.0445771997106641e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 4.20286778083563e-05,
+            "im": -2.6696465271652184e-08
+          },
+          "uv_renormalized_finite": {
+            "re": -7.278555549047756e-07,
+            "im": -1.1213204114483901e-08
+          },
+          "uv_renormalized_single": {
+            "re": 1.7743314093604645e-07,
+            "im": -1.1270489418293231e-10
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 4.1496024512424436e-18,
+          "bare_single": 8.432360287168025e-21,
+          "hard_finite": 2.708383911394236e-20,
+          "uv_renormalized_finite": 4.150213198148888e-18,
+          "uv_renormalized_single": 8.432360287168025e-21
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 4.127697546924932e-18,
+        "bare_single": 8.432360287168025e-21,
+        "hard_finite": 2.708383911394236e-20,
+        "uv_renormalized_finite": 4.128308293831377e-18,
+        "uv_renormalized_single": 8.432360287168025e-21
+      },
+      "all_finite_evaluation_seconds": 2.8061665099999997,
+      "alternate_renormalization_scale": null,
+      "born": 0.0027450010650005895,
+      "finite_only_five_flavour_checks": 0,
+      "independent_hard_difference": 5.0510313711638205e-18,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": {
+        "im": -6.803295853522218e-09,
+        "re": -2.0543719624651805e-07
+      },
+      "independent_same_scale_5F_residue_checks": 34,
+      "maximum_fixed_helicity_hard_reference_difference": 3.081377844454378e-18,
+      "maximum_ordered_IR_identity_difference": 1.0913769718461603e-22,
+      "maximum_ordered_UV_identity_difference": 1.3234889800848443e-22,
+      "maximum_signed_MadLoop_difference": 1.6862901324484429e-16,
+      "mh_GeV": 125.0,
+      "momenta_GeV": [
+        [
+          250.0,
+          0.0,
+          0.0,
+          250.0
+        ],
+        [
+          250.0,
+          0.0,
+          0.0,
+          -250.0
+        ],
+        [
+          175.23345448692666,
+          -4.465581616614087,
+          -23.775919074398686,
+          9.414766296345094
+        ],
+        [
+          181.81217030517055,
+          -35.08855565708935,
+          -0.08260973924148284,
+          42.32684382996992
+        ],
+        [
+          142.9543752079028,
+          39.55413727370344,
+          23.85852881364017,
+          -51.74161012631501
+        ]
+      ],
+      "mt_GeV": 173.3,
+      "mu_squared_GeV2": 30032.890000000003,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": -6.937309114655639e-22,
+          "re": 2.7296447013621323e-06
+        },
+        "open_higgs_heavy": {
+          "im": -2.329635932171152e-06,
+          "re": -1.013962032782719e-06
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": 1.4020108247824095e-21,
+          "re": -0.00011564458728192224
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": 3.183119106157459e-08,
+          "re": -1.6546061018091392e-07
+        },
+        "bare_single": {
+          "im": 1.1270489418292818e-10,
+          "re": -1.6644780739633815e-07
+        },
+        "hard_finite": {
+          "im": -6.8032958527971e-09,
+          "re": -2.0543719625151676e-07
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": -9.76627462232159e-07,
+          "re": -5.442525026889709e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": -2.6696465271652184e-08,
+          "re": 4.20286778083563e-05
+        },
+        "uv_renormalized_finite": {
+          "im": -1.0926339621587724e-08,
+          "re": -2.2841399115682973e-07
+        },
+        "uv_renormalized_single": {
+          "im": -1.1270489418293231e-10,
+          "re": 1.7743314093604645e-07
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 4.129049407723964e-18,
+        "bare_single": 8.432360287168027e-21,
+        "hard_finite": 2.708383911394238e-20,
+        "uv_renormalized_finite": 4.127637911204259e-18,
+        "uv_renormalized_single": 8.43236028716803e-21
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": 1.5915595530787297e-07,
+          "re": -8.273030509045696e-07
+        },
+        "bare_single": {
+          "im": 5.635244709146409e-10,
+          "re": -8.322390369816907e-07
+        },
+        "hard_finite": {
+          "im": -3.40164792639855e-08,
+          "re": -1.0271859812575837e-06
+        },
+        "uv_finite": {
+          "im": -5.463169810793862e-08,
+          "re": -1.1420699557841486e-06
+        },
+        "uv_single": {
+          "im": -5.635244709146616e-10,
+          "re": 8.871657046802323e-07
+        }
+      },
+      "point": "nearby2",
+      "s_over_mt_squared": 8.324207227476277
+    },
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": 2.847325461516047e-06,
+          "re": -1.8623777859866735e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -0.00012824235167120817,
+          "im": 2.905023194951391e-07
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 3.512790955894058e-07,
+            "im": 4.348817934610533e-08
+          },
+          "bare_single": {
+            "re": -1.8366752472163445e-07,
+            "im": 1.4894598261414947e-09
+          },
+          "hard_finite": {
+            "re": -2.1720393927746037e-07,
+            "im": -1.7227112021684744e-09
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -0.0001329900953837718,
+            "im": -1.2473405072334698e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 4.651719947163506e-05,
+            "im": -3.5280910212796616e-07
+          },
+          "uv_renormalized_finite": {
+            "re": -7.786503508187587e-07,
+            "im": -6.988628560415521e-09
+          },
+          "uv_renormalized_single": {
+            "re": 1.9638240459136643e-07,
+            "im": -1.489459826141502e-09
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 1.8825552906066005e-17,
+          "bare_single": 9.223073724599382e-21,
+          "hard_finite": 3.3450616844940104e-20,
+          "uv_renormalized_finite": 1.8825899943274314e-17,
+          "uv_renormalized_single": 9.222123723763197e-21
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 1.8807835888855674e-17,
+        "bare_single": 9.223073724599382e-21,
+        "hard_finite": 3.3450616844940104e-20,
+        "uv_renormalized_finite": 1.8808182926063983e-17,
+        "uv_renormalized_single": 9.222123723763197e-21
+      },
+      "all_finite_evaluation_seconds": 2.745418703,
+      "alternate_renormalization_scale": null,
+      "born": 0.0035437317520942186,
+      "finite_only_five_flavour_checks": 0,
+      "independent_hard_difference": 2.1456657983435936e-19,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": {
+        "im": -1.72271120200617e-09,
+        "re": -2.1720393927732002e-07
+      },
+      "independent_same_scale_5F_residue_checks": 34,
+      "maximum_fixed_helicity_hard_reference_difference": 2.176963736612523e-19,
+      "maximum_ordered_IR_identity_difference": 5.918822653883155e-23,
+      "maximum_ordered_UV_identity_difference": 2.1827539436923206e-22,
+      "maximum_signed_MadLoop_difference": 1.3039859407740092e-17,
+      "mh_GeV": 125.0,
+      "momenta_GeV": [
+        [
+          245.0,
+          0.0,
+          0.0,
+          245.0
+        ],
+        [
+          245.0,
+          0.0,
+          0.0,
+          -245.0
+        ],
+        [
+          181.5533509694424,
+          28.434177518017563,
+          44.27444997587543,
+          -12.649105756577978
+        ],
+        [
+          176.82522045912904,
+          3.2157896553711485,
+          -22.153690927933816,
+          27.07658149733041
+        ],
+        [
+          131.62142857142857,
+          -31.64996717338871,
+          -22.12075904794161,
+          -14.427475740752433
+        ]
+      ],
+      "mt_GeV": 173.3,
+      "mu_squared_GeV2": 30032.890000000003,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": -3.3256172559947134e-22,
+          "re": 3.1156498587307003e-06
+        },
+        "open_higgs_heavy": {
+          "im": -2.5568231420209095e-06,
+          "re": -1.2653239948064848e-06
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": 1.7163458864655953e-21,
+          "re": -0.000125114649890415
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": 4.471459763202583e-08,
+          "re": -1.769703016148471e-07
+        },
+        "bare_single": {
+          "im": 1.4894598261414947e-09,
+          "re": -1.8366752472163445e-07
+        },
+        "hard_finite": {
+          "im": -1.7227112021684744e-09,
+          "re": -2.1720393927746037e-07
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": -1.5378428267286089e-06,
+          "re": -4.747743712563637e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": -3.5280910212796616e-07,
+          "re": 4.651719947163506e-05
+        },
+        "uv_renormalized_finite": {
+          "im": -8.215046846336024e-09,
+          "re": -2.37247564801936e-07
+        },
+        "uv_renormalized_single": {
+          "im": -1.489459826141502e-09,
+          "re": 1.9638240459136643e-07
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 1.8810799459377063e-17,
+        "bare_single": 9.225248502918845e-21,
+        "hard_finite": 3.346151998285772e-20,
+        "uv_renormalized_finite": 1.8808394728265592e-17,
+        "uv_renormalized_single": 9.223404907330181e-21
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": 2.2357298816012917e-07,
+          "re": -8.848515080742355e-07
+        },
+        "bare_single": {
+          "im": 7.447299130707474e-09,
+          "re": -9.183376236081723e-07
+        },
+        "hard_finite": {
+          "im": -8.613556010842372e-09,
+          "re": -1.0860196963873017e-06
+        },
+        "uv_finite": {
+          "im": -4.107523423168012e-08,
+          "re": -1.18623782400968e-06
+        },
+        "uv_single": {
+          "im": -7.44729913070751e-09,
+          "re": 9.819120229568322e-07
+        }
+      },
+      "point": "sqrt490",
+      "s_over_mt_squared": 7.9945686212682165
+    },
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": -1.2445507215413305e-06,
+          "re": -5.27968260366251e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -3.375505027230813e-05,
+          "im": -2.327300399902806e-06
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 1.651270411240716e-07,
+            "im": -1.4536065416580627e-09
+          },
+          "bare_single": {
+            "re": -6.119050489419451e-08,
+            "im": -3.25317828731751e-09
+          },
+          "hard_finite": {
+            "re": 7.739006298146825e-09,
+            "im": -1.707854081178781e-08
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -3.7940103001406205e-05,
+            "im": -2.1016700479023777e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 1.5003335769243954e-05,
+            "im": 7.705819858088941e-07
+          },
+          "uv_renormalized_finite": {
+            "re": -1.524333330191319e-07,
+            "im": -2.5951194848417708e-08
+          },
+          "uv_renormalized_single": {
+            "re": 6.333982244680089e-08,
+            "im": 3.2531782873175113e-09
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 2.374100651571898e-18,
+          "bare_single": 1.5169126361938984e-21,
+          "hard_finite": 4.800675815144904e-21,
+          "uv_renormalized_finite": 2.3741076170620246e-18,
+          "uv_renormalized_single": 1.5168455254771837e-21
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 2.3729705123604367e-18,
+        "bare_single": 1.5169126361938984e-21,
+        "hard_finite": 4.800675815144904e-21,
+        "uv_renormalized_finite": 2.3729774778505632e-18,
+        "uv_renormalized_single": 1.5168455254771837e-21
+      },
+      "all_finite_evaluation_seconds": 2.781877967,
+      "alternate_renormalization_scale": null,
+      "born": 0.0004594380859074181,
+      "finite_only_five_flavour_checks": 0,
+      "independent_hard_difference": 2.5902147267924433e-19,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": {
+        "im": -1.7078540811568302e-08,
+        "re": 7.739006298284334e-09
+      },
+      "independent_same_scale_5F_residue_checks": 34,
+      "maximum_fixed_helicity_hard_reference_difference": 1.9952263837260372e-19,
+      "maximum_ordered_IR_identity_difference": 8.878233980824732e-23,
+      "maximum_ordered_UV_identity_difference": 8.050469177322697e-23,
+      "maximum_signed_MadLoop_difference": 2.7884648544451917e-17,
+      "mh_GeV": 125.0,
+      "momenta_GeV": [
+        [
+          375.0,
+          0.0,
+          0.0,
+          375.0
+        ],
+        [
+          375.0,
+          0.0,
+          0.0,
+          -375.0
+        ],
+        [
+          241.2923507724514,
+          -0.28672202459367213,
+          157.73742277946013,
+          57.51462237266446
+        ],
+        [
+          255.30764922754858,
+          144.64926524498446,
+          -3.0221041748022657,
+          -119.23322818971124
+        ],
+        [
+          253.4,
+          -144.3625432203908,
+          -154.71531860465788,
+          61.71860581704678
+        ]
+      ],
+      "mt_GeV": 173.3,
+      "mu_squared_GeV2": 30032.890000000003,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": -2.860746026662119e-23,
+          "re": 1.0345140290282413e-06
+        },
+        "open_higgs_heavy": {
+          "im": -1.0827496783614756e-06,
+          "re": 3.826651029217702e-07
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": 2.4024713292310603e-23,
+          "re": -2.885803277156739e-05
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": -1.1278807842051326e-08,
+          "re": 2.699023022485782e-08
+        },
+        "bare_single": {
+          "im": -3.25317828731751e-09,
+          "re": -6.119050489419451e-08
+        },
+        "hard_finite": {
+          "im": -1.707854081178781e-08,
+          "re": 7.739006298146825e-09
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": 2.2563035200042799e-07,
+          "re": -4.185052729098075e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": 7.705819858088941e-07,
+          "re": 1.5003335769243954e-05
+        },
+        "uv_renormalized_finite": {
+          "im": -1.6125993548024447e-08,
+          "re": -9.929097706762056e-09
+        },
+        "uv_renormalized_single": {
+          "im": 3.2531782873175113e-09,
+          "re": 6.333982244680089e-08
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 2.372918205385019e-18,
+        "bare_single": 1.517266467046693e-21,
+        "hard_finite": 4.802006663469845e-21,
+        "uv_renormalized_finite": 2.3729188674396254e-18,
+        "uv_renormalized_single": 1.5170781598872433e-21
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": -5.639403921025663e-08,
+          "re": 1.3495115112428908e-07
+        },
+        "bare_single": {
+          "im": -1.6265891436587552e-08,
+          "re": -3.059525244709725e-07
+        },
+        "hard_finite": {
+          "im": -8.539270405893905e-08,
+          "re": 3.8695031490734126e-08
+        },
+        "uv_finite": {
+          "im": -8.062996774012224e-08,
+          "re": -4.9645488533810284e-08
+        },
+        "uv_single": {
+          "im": 1.626589143658756e-08,
+          "re": 3.166991122340045e-07
+        }
+      },
+      "point": "sqrt750",
+      "s_over_mt_squared": 18.729466261821624
+    },
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": -1.8097666994985848e-06,
+          "re": -4.006825819015211e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -1.7122546105976547e-05,
+          "im": -2.0531011229371305e-06
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 1.2662902578600798e-07,
+            "im": -1.7511423264480207e-09
+          },
+          "bare_single": {
+            "re": -3.480262040737688e-08,
+            "im": -3.6449730320252203e-09
+          },
+          "hard_finite": {
+            "re": 3.700098490729311e-08,
+            "im": -1.2458788932165752e-08
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -2.1576686076298385e-05,
+            "im": -2.1847954023590834e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 8.355609851080555e-06,
+            "im": 8.633866050894749e-07
+          },
+          "uv_renormalized_finite": {
+            "re": -5.408965560644444e-08,
+            "im": -2.168237460647241e-08
+          },
+          "uv_renormalized_single": {
+            "re": 3.527501167354415e-08,
+            "im": 3.6449730320252216e-09
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 1.3050925853752256e-18,
+          "bare_single": 3.3129258553754756e-21,
+          "hard_finite": 1.0859139714322349e-20,
+          "uv_renormalized_finite": 1.3050363245725685e-18,
+          "uv_renormalized_single": 3.3128690458501056e-21
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 1.3016550665088876e-18,
+        "bare_single": 3.3129258553754756e-21,
+        "hard_finite": 1.0859139714322349e-20,
+        "uv_renormalized_finite": 1.3015988057062305e-18,
+        "uv_renormalized_single": 3.3128690458501056e-21
+      },
+      "all_finite_evaluation_seconds": 2.791565328,
+      "alternate_renormalization_scale": null,
+      "born": 0.00030776642551105733,
+      "finite_only_five_flavour_checks": 0,
+      "independent_hard_difference": 1.0361039566743915e-19,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": {
+        "im": -1.2458788932265223e-08,
+        "re": 3.700098490726412e-08
+      },
+      "independent_same_scale_5F_residue_checks": 34,
+      "maximum_fixed_helicity_hard_reference_difference": 7.173697609527354e-20,
+      "maximum_ordered_IR_identity_difference": 1.183764530776631e-22,
+      "maximum_ordered_UV_identity_difference": 1.1984702440748947e-22,
+      "maximum_signed_MadLoop_difference": 1.5424410430551605e-17,
+      "mh_GeV": 125.0,
+      "momenta_GeV": [
+        [
+          600.0,
+          0.0,
+          0.0,
+          600.0
+        ],
+        [
+          600.0,
+          0.0,
+          0.0,
+          -600.0
+        ],
+        [
+          236.13086681258554,
+          44.26469333196218,
+          120.9272722409994,
+          -95.61447596594127
+        ],
+        [
+          517.5253831874145,
+          -369.1895930798978,
+          53.04910457747515,
+          314.14084278919825
+        ],
+        [
+          446.34375000000006,
+          324.9248997479356,
+          -173.97637681847456,
+          -218.52636682325698
+        ]
+      ],
+      "mt_GeV": 173.3,
+      "mu_squared_GeV2": 30032.890000000003,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": 2.860746026662119e-23,
+          "re": 3.236828381160217e-07
+        },
+        "open_higgs_heavy": {
+          "im": -2.4333442343854384e-07,
+          "re": 2.856256744918928e-07
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": -1.924967304853036e-21,
+          "re": -1.340134596145323e-05
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": -1.0418752156173141e-08,
+          "re": 5.570899619661552e-08
+        },
+        "bare_single": {
+          "im": -3.6449730320252203e-09,
+          "re": -3.480262040737688e-08
+        },
+        "hard_finite": {
+          "im": -1.2458788932165752e-08,
+          "re": 3.700098490729311e-08
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": -1.3169427942195287e-07,
+          "re": -4.454139970321839e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": 8.633866050894749e-07,
+          "re": 8.355609851080555e-06
+        },
+        "uv_renormalized_finite": {
+          "im": -1.301476477674729e-08,
+          "re": 1.8196870994724112e-08
+        },
+        "uv_renormalized_single": {
+          "im": 3.6449730320252216e-09,
+          "re": 3.527501167354415e-08
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 1.301600581042983e-18,
+        "bare_single": 3.3129921044658418e-21,
+        "hard_finite": 1.0859220803570845e-20,
+        "uv_renormalized_finite": 1.3016228951604262e-18,
+        "uv_renormalized_single": 3.3129051826416973e-21
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": -5.2093760780865704e-08,
+          "re": 2.785449809830776e-07
+        },
+        "bare_single": {
+          "im": -1.8224865160126102e-08,
+          "re": -1.740131020368844e-07
+        },
+        "hard_finite": {
+          "im": -6.229394466082877e-08,
+          "re": 1.8500492453646556e-07
+        },
+        "uv_finite": {
+          "im": -6.507382388373646e-08,
+          "re": 9.098435497362057e-08
+        },
+        "uv_single": {
+          "im": 1.822486516012611e-08,
+          "re": 1.7637505836772076e-07
+        }
+      },
+      "point": "sqrt1200",
+      "s_over_mt_squared": 47.947433630263355
+    },
+    {
+      "CDR_per_light": {
+        "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+        "closed_H_commutator_extra_spin": {
+          "im": -2.2119724123401727e-06,
+          "re": -5.098783065055029e-06
+        },
+        "total_one_loop_heavy_extra_spin": {
+          "re": -1.528604696836874e-05,
+          "im": -2.8544935938160564e-06
+        },
+        "spin_sum": {
+          "bare_finite": {
+            "re": 9.139181372568617e-08,
+            "im": -3.0371584175886486e-08
+          },
+          "bare_single": {
+            "re": -2.4460248553724895e-08,
+            "im": -6.295624006283257e-09
+          },
+          "hard_finite": {
+            "re": 1.74271306228238e-08,
+            "im": -4.994869436366194e-08
+          },
+          "heavy_one_loop_epsilon_one": {
+            "re": -1.8181910888341816e-05,
+            "im": -3.645009775011367e-06
+          },
+          "heavy_one_loop_finite": {
+            "re": 6.1097481291057145e-06,
+            "im": 1.4912476416004093e-06
+          },
+          "uv_renormalized_finite": {
+            "re": -5.933173321410545e-08,
+            "im": -6.533689039666371e-08
+          },
+          "uv_renormalized_single": {
+            "re": 2.5793621341564568e-08,
+            "im": 6.295624006283257e-09
+          }
+        },
+        "scalar_absolute_errors": {
+          "bare_finite": 1.2156680615671669e-18,
+          "bare_single": 9.960143877669756e-21,
+          "hard_finite": 3.1457982489306264e-20,
+          "uv_renormalized_finite": 1.2156511133509767e-18,
+          "uv_renormalized_single": 9.960037523788036e-21
+        }
+      },
+      "CDR_scalar_bounds_before_extra_commutator": {
+        "bare_finite": 1.199095443736398e-18,
+        "bare_single": 9.960143877669756e-21,
+        "hard_finite": 3.1457982489306264e-20,
+        "uv_renormalized_finite": 1.1990784955202077e-18,
+        "uv_renormalized_single": 9.960037523788036e-21
+      },
+      "all_finite_evaluation_seconds": 2.8048774549999997,
+      "alternate_renormalization_scale": null,
+      "born": 0.00016286684918670024,
+      "finite_only_five_flavour_checks": 144,
+      "independent_hard_difference": null,
+      "independent_hard_from_MadLoop_cut_bubble_and_projected_closed_H": null,
+      "independent_same_scale_5F_residue_checks": 0,
+      "maximum_fixed_helicity_hard_reference_difference": 0.0,
+      "maximum_ordered_IR_identity_difference": 1.0913769718461603e-22,
+      "maximum_ordered_UV_identity_difference": 2.134061856895356e-22,
+      "maximum_signed_MadLoop_difference": 1.7241607819597604e-17,
+      "mh_GeV": 124.99999999999946,
+      "momenta_GeV": [
+        [
+          500.00000000000006,
+          0.0,
+          0.0,
+          500.00000000000006
+        ],
+        [
+          500.00000000000006,
+          0.0,
+          0.0,
+          -500.00000000000006
+        ],
+        [
+          332.89766719550397,
+          282.15306937620585,
+          0.0,
+          -24.197154084611373
+        ],
+        [
+          267.739858285764,
+          56.73833025891999,
+          6.981115569640106,
+          194.40076548129633
+        ],
+        [
+          399.3624745187321,
+          -338.8913996351258,
+          -6.981115569640106,
+          -170.20361139668495
+        ]
+      ],
+      "mt_GeV": 175.00000000000017,
+      "mu_squared_GeV2": 30625.00000000006,
+      "one_loop_CDR_minus_HV_external_spin_ingredients": {
+        "light": {
+          "im": -1.7879662666638244e-24,
+          "re": 7.189395538172349e-07
+        },
+        "open_higgs_heavy": {
+          "im": -6.42521181475884e-07,
+          "re": 5.219190767068183e-07
+        },
+        "symmetric_closed_higgs_heavy": {
+          "im": 4.867760999136839e-22,
+          "re": -1.0709182980020532e-05
+        }
+      },
+      "per_light": {
+        "bare_finite": {
+          "im": -4.242244541025788e-08,
+          "re": 2.989362349704312e-08
+        },
+        "bare_single": {
+          "im": -6.295624006283257e-09,
+          "re": -2.4460248553724895e-08
+        },
+        "hard_finite": {
+          "im": -4.994869436366194e-08,
+          "re": 1.74271306228238e-08
+        },
+        "heavy_one_loop_epsilon_one": {
+          "im": -7.905161811953106e-07,
+          "re": -2.895863919973074e-06
+        },
+        "heavy_one_loop_finite": {
+          "im": 1.4912476416004093e-06,
+          "re": 6.1097481291057145e-06
+        },
+        "uv_renormalized_finite": {
+          "im": -5.3286029162292324e-08,
+          "re": 5.201615621206637e-09
+        },
+        "uv_renormalized_single": {
+          "im": 6.295624006283257e-09,
+          "re": 2.5793621341564568e-08
+        }
+      },
+      "per_light_scalar_bounds": {
+        "bare_finite": 1.1990740079597262e-18,
+        "bare_single": 9.960334630213309e-21,
+        "hard_finite": 3.145842834795949e-20,
+        "uv_renormalized_finite": 1.1990803051013116e-18,
+        "uv_renormalized_single": 9.960154015419021e-21
+      },
+      "physical_five": {
+        "bare_finite": {
+          "im": -2.121122270512894e-07,
+          "re": 1.494681174852156e-07
+        },
+        "bare_single": {
+          "im": -3.1478120031416284e-08,
+          "re": -1.2230124276862447e-07
+        },
+        "hard_finite": {
+          "im": -2.497434718183097e-07,
+          "re": 8.7135653114119e-08
+        },
+        "uv_finite": {
+          "im": -2.664301458114616e-07,
+          "re": 2.6008078106033185e-08
+        },
+        "uv_single": {
+          "im": 3.1478120031416284e-08,
+          "re": 1.2896810670782285e-07
+        }
+      },
+      "point": "authors",
+      "s_over_mt_squared": 32.65306122448973
+    }
+  ],
+  "preparation_seconds": 0.611106389,
+  "published_single_pole": {
+    "alpha_s_over_4pi_stripped_MadLoop_times_IR_residue": 154.9953269312803,
+    "comparison": "Chen et al. tabulate the real spin- and colour-summed UV single in the six-flavour coupling. At \u03bc=m_t the mixed n_l n_h single equals the decoupled five-flavour single; both equal the light infrared residue times the one-loop closed-top finite amplitude.",
+    "point": "Chen1",
+    "published": 154.995326944,
+    "published_rounding": 2.5333333333333332e-08,
+    "source": "benchmarks/oracle/two_loop_gg/chen_poles.csv"
+  },
+  "scalar_sources": [
+    "benchmarks/oracle/ordered_scalar_bank.csv",
+    "benchmarks/oracle/ordered_scalar_errors.csv",
+    "benchmarks/oracle/ordered_elementary_positive.csv",
+    "benchmarks/closed-higgs-positive-masters.csv"
+  ],
+  "scheme": "HV helicities in the bare and top-decoupled five-flavour UV results. The minimal infrared-subtracted spin sum is finite and agrees with its CDR \u03b5\u2070 projection. All mixed poles above the simple are zero.",
+  "scope": "complete n_l n_h gg contribution through finite from all 50 parents, including both colour structures and the signed complex phase",
+  "separate_native_published_point": "two_loop_mixed_gg --chen1",
+  "signed_full_MadLoop_heavy_and_residue_checks": 204,
+  "worst_MadLoop_difference_over_born": 1.220435293676244e-13,
+  "separate_class_finite_comparison": {
+    "source": "benchmarks/two-loop-complete-mixed-gg-crosscheck.csv",
+    "signed_complex_coefficients": 425,
+    "largest_absolute_GeV_minus2": 6.83823703834595e-18,
+    "maximum_relative_above_1e_minus12_spin_summed_Born": {
+      "bare_single": 1.5583283246111398e-10,
+      "bare_finite": 2.957831945340431e-10,
+      "uv_renormalized_single": 1.5583283246111398e-10,
+      "uv_renormalized_finite": 2.9235873753863287e-10,
+      "hard_finite": 4.907021634996766e-10
+    }
+  },
+  "direct_published_point": {
+    "CDR_per_light": {
+      "source": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+      "closed_H_commutator_extra_spin": {
+        "im": 0.02547836256472087,
+        "re": -0.4066059077340098
+      },
+      "total_one_loop_heavy_extra_spin": {
+        "re": -3.7710868259370613,
+        "im": -0.013807416140602082
+      },
+      "spin_sum": {
+        "bare_finite": {
+          "re": 0.010154324516654207,
+          "im": 0.00020898143985786284
+        },
+        "bare_single": {
+          "re": -0.006049360510381014,
+          "im": -4.038436338505703e-05
+        },
+        "hard_finite": {
+          "re": -0.00647493567124292,
+          "im": -0.00036468620063573266
+        },
+        "heavy_one_loop_epsilon_one": {
+          "re": -3.925814530874484,
+          "im": -0.01221935944935679
+        },
+        "heavy_one_loop_finite": {
+          "re": 1.4722790609726637,
+          "im": 0.009565864574408393
+        },
+        "uv_renormalized_finite": {
+          "re": -0.023048609630763408,
+          "im": -0.0004162728657507333
+        },
+        "uv_renormalized_single": {
+          "re": 0.006215544046232497,
+          "im": 4.0384363385057015e-05
+        }
+      },
+      "scalar_absolute_errors": {
+        "bare_finite": 2.0231374810687882e-12,
+        "bare_single": 2.1571236042296296e-13,
+        "hard_finite": 7.780165617634733e-13,
+        "uv_renormalized_finite": 2.040881931348891e-12,
+        "uv_renormalized_single": 2.1571236042296296e-13
+      }
+    },
+    "CDR_scalar_bounds_before_extra_commutator": {
+      "bare_finite": 2.0227815437049193e-12,
+      "bare_single": 2.1571236042296296e-13,
+      "hard_finite": 7.780165617634733e-13,
+      "uv_renormalized_finite": 2.040525993985022e-12,
+      "uv_renormalized_single": 2.1571236042296296e-13
+    },
+    "all_finite_evaluation_seconds": 2.892106804,
+    "born": 82.55793953931351,
+    "max_MadLoop_difference": 2.313183184000526e-13,
+    "momenta": [
+      [
+        1.5811388300841898,
+        0.0,
+        0.0,
+        1.5811388300841898
+      ],
+      [
+        1.5811388300841898,
+        0.0,
+        0.0,
+        -1.5811388300841898
+      ],
+      [
+        1.0439008976532345,
+        -0.08607815796555385,
+        -0.10394185762983216,
+        0.2674242417488466
+      ],
+      [
+        1.245257901979874,
+        0.4167014659026049,
+        0.0,
+        -0.6140253502567604
+      ],
+      [
+        0.8731188605352709,
+        -0.330623307937051,
+        0.10394185762983216,
+        0.3466011085079138
+      ]
+    ],
+    "mt": 1.0,
+    "mu_squared": 1.0,
+    "one_loop_CDR_minus_HV_external_spin_ingredients": {
+      "light": {
+        "im": -7.030569435124824e-19,
+        "re": 0.04052893925837728
+      },
+      "open_higgs_heavy": {
+        "im": -0.03928577870533252,
+        "re": -0.008168499740304529
+      },
+      "symmetric_closed_higgs_heavy": {
+        "im": 9.565340256214501e-15,
+        "re": -3.356312418462747
+      }
+    },
+    "per_light": {
+      "bare_finite": {
+        "im": 0.0001506904504241911,
+        "re": -0.005595031346868397
+      },
+      "bare_single": {
+        "im": -4.038436338505703e-05,
+        "re": -0.006049360510381014
+      },
+      "hard_finite": {
+        "im": -0.00036468620063573266,
+        "re": -0.00647493567124292
+      },
+      "heavy_one_loop_epsilon_one": {
+        "im": 0.001588056691245291,
+        "re": -0.15472770493742263
+      },
+      "heavy_one_loop_finite": {
+        "im": 0.009565864574408393,
+        "re": 1.4722790609726637
+      },
+      "uv_renormalized_finite": {
+        "im": -0.0003579818763170615,
+        "re": -0.007128152096514673
+      },
+      "uv_renormalized_single": {
+        "im": 4.0384363385057015e-05,
+        "re": 0.006215544046232497
+      }
+    },
+    "per_light_scalar_bounds": {
+      "bare_finite": 2.101677166538389e-12,
+      "bare_single": 2.1571236042296296e-13,
+      "hard_finite": 7.780165617634733e-13,
+      "uv_renormalized_finite": 2.0089016378930475e-12,
+      "uv_renormalized_single": 2.1571236042296296e-13
+    },
+    "physical_phase_checks": 17,
+    "point": "chen1",
+    "published_single_pole": {
+      "alpha_s_over_4pi_stripped_MadLoop_times_IR_residue": 154.9953269312803,
+      "alpha_s_over_4pi_stripped_complete_native": {
+        "im": 1.007053857107265,
+        "re": 154.99532693128015
+      },
+      "comparison": "Chen et al. tabulate the real spin- and colour-summed UV single in the six-flavour coupling. At \u03bc=m_t the mixed n_l n_h single equals the decoupled five-flavour single; both equal the light infrared residue times the one-loop closed-top finite amplitude.",
+      "point": "Chen1",
+      "published": 154.995326944,
+      "published_rounding": 2.5333333333333332e-08,
+      "published_rounding_units": 0.502099414676961,
+      "source": "benchmarks/oracle/two_loop_gg/chen_poles.csv"
+    },
+    "quadrature": "benchmarks/closed-higgs-positive-masters-chen1.csv",
+    "raw_master_rows": 15
+  },
+  "signed_helicity_file": {
+    "path": "two-loop-complete-mixed-gg-helicities.json.gz",
+    "rows": 112,
+    "sha256": "a98c09d5fdde8bdd2d50c0ac03405ac29cde0eb3c0b76ab91b76da4a8ca010fe"
+  }
+}

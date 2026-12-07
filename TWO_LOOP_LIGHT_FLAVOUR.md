@@ -25,7 +25,35 @@ Two gauge-invariant contributions exhaust the $n_l n_h$ quark-channel amplitude 
 
 The largest difference across the 12 nonzero bare and renormalized comparisons is 1.12 times the paper’s quoted numerical uncertainty. The two leading bare poles vanish at all three points. The ordinary one-light-loop finite terms with other colour factors require additional two-loop diagrams. In gluon fusion the open-top-line Higgs contribution includes its Ward completion. [All three paper points and five additional physical events](benchmarks/two-loop-mixed-fermions.json)
 
-## A finite closed-top-Higgs contribution in gluon fusion
+## Complete mixed coefficient in gluon fusion
+
+The coefficient of $n_l n_h$ includes 50 distinct two-loop diagrams. Twelve attach the Higgs to the open top line and 38 attach it to a closed top loop. Eight of those 38 have both symmetric and antisymmetric colour components. The native calculation sums both ordered colours before forming the interference and retains each of the 16 fixed helicities. The physical coefficient has $n_l=5$ and $n_h=1$. [Native diagram inventory](benchmarks/two-loop-gg-mixed-parents.json) · [Signed ordered amplitudes](benchmarks/two-loop-complete-mixed-gg-helicities.json.gz)
+
+At $\sqrt{s}=500$ GeV, $m_H=125$ GeV and $m_t=\mu=173.3$ GeV, the unaveraged $2\langle M_0|M_2\rangle$ per light flavour and one closed top gives the values below. Units are GeV⁻², $g_s=|g_{Htt}|=1$, and the two loop-measure factors $(16\pi^2)^{-2}$ are included. The additional CDR gluon polarizations change the bare and UV-renormalized finite spin sums. Their contribution cancels in the finite minimal hard spin sum. [Kinematics, five-flavour conversion and scalar error estimates](benchmarks/two-loop-complete-mixed-gg.json)
+
+| Contribution | Real | Imaginary |
+| --- | ---: | ---: |
+| HV bare finite | −1.65457218234 × 10⁻⁷ | +3.18332968056 × 10⁻⁸ |
+| HV five-flavour UV simple pole | +1.77430548790 × 10⁻⁷ | −1.12958025517 × 10⁻¹⁰ |
+| HV five-flavour UV finite | −2.28410846709 × 10⁻⁷ | −1.09265485047 × 10⁻⁸ |
+| CDR bare finite | +3.22438501771 × 10⁻⁷ | +3.21198244359 × 10⁻⁸ |
+| CDR five-flavour UV finite | −7.27830799656 × 10⁻⁷ | −1.12130761350 × 10⁻⁸ |
+| HV and CDR minimal hard finite | −2.05434278912 × 10⁻⁷ | −6.80305970326 × 10⁻⁹ |
+
+The archive contains seven events and 112 fixed-helicity records. At five events an independent reconstruction from masked diagrams, massive form factors and COLLIER gives 400 signed fixed-helicity coefficients and 25 spin sums. The largest fixed-helicity difference divided by its Born value is $4.62\times10^{-14}$. At the first Chen event the real mixed simple pole is 154.99532693128 in the paper’s normalization, 0.502 of a quoted rounding interval from 154.995326944. Its native imaginary part is +1.00705385711. Building the parent projectors took 0.611 s. With the ordered scalar inputs available, the full finite projection took 2.75–2.82 s at the six dimensionful events and 2.89 s at Chen 1. Scalar source generation is a separate cost. [Independent class-based comparisons](benchmarks/two-loop-complete-mixed-gg-crosscheck.csv) · [Published gluon pole](https://arxiv.org/abs/2202.02913)
+
+```sh
+cargo build --release --locked --offline --example two_loop_mixed_gg
+work=$(mktemp -d)
+flock "/tmp/pp-tth-symbolica-$UID.lock" env SYMBOLICA_HIDE_BANNER=1 RAYON_NUM_THREADS=1 \
+  target/release/examples/two_loop_mixed_gg --native "$work/chen1.json" > "$work/six.json"
+python -B benchmarks/compact-mixed-gg.py "$work/six.json" --chen "$work/chen1.json" \
+  --external-spins benchmarks/renormalization/closed-higgs-commutator-cdr.json --directory "$work"
+python -B benchmarks/check-mixed-gg-finite.py "$work/independent.csv" \
+  --native "$work/two-loop-complete-mixed-gg-helicities.json.gz"
+```
+
+### Closed-Higgs colour projections
 
 Eight mixed light–top diagrams have a light vacuum polarization on the spacelike gluon between the heavy Higgs triangle and the open top line. The symmetric colour projection of this Compton amplitude gives the following real parts of the spin- and colour-summed interference at the archived 500 GeV event. The entries are per light flavour in GeV⁻² at $\mu^2=1$ GeV² with unit couplings.
 

@@ -6,6 +6,7 @@ use super::*;
 
 pub(crate) struct EvanescentState {
     pub amplitudes: [C64; 2],
+    pub internal_mass_insertion: [C64; 2],
     pub light_current: C64,
     /// Coefficients of ε and ε² in this polarization multiplicity.
     pub weights: [f64; 2],
@@ -63,6 +64,18 @@ pub(crate) fn evanescent_spin_states(
     Ok(rows)
 }
 
+/// Open top spinors and the four-dimensional parts of the gluon polarizations.
+/// A missing vector stands for a unit extra axis. If both are absent, the last
+/// flag distinguishes two orthogonal axes from a repeated one.
+pub(crate) fn visit_evanescent_external(
+    point: &PhaseSpacePoint,
+    mut visit: impl FnMut(EvanescentState, &Spinor, &Spinor, [Option<&Spinor>; 2], bool),
+) -> Result<(), String> {
+    visit_evanescent(point, |h, _, u, v, beams, different| {
+        visit(h, u, v, beams, different);
+    })
+}
+
 pub(super) fn visit_evanescent(
     point: &PhaseSpacePoint,
     mut visit: impl FnMut(EvanescentState, &Tree<'_>, &Spinor, &Spinor, [Option<&Spinor>; 2], bool),
@@ -77,7 +90,7 @@ pub(super) fn visit_evanescent(
     let difference = array::from_fn(|i| C64::new(p1[i] - p2[i], 0.));
     for u in &states.top_bar {
         for v in &states.antitop {
-            let (h, _) = heavy_currents(
+            let (h, dm_h) = heavy_currents(
                 u,
                 v,
                 k,
@@ -86,23 +99,32 @@ pub(super) fn visit_evanescent(
                 tree.right[2].inverse_denominator,
             );
             let same_axis = -contract(&h, &difference) / (2. * dot(p1, p2));
+            let dm_same_axis = -contract(&dm_h, &difference) / (2. * dot(p1, p2));
             // The common axial reference makes both physical vectors orthogonal
             // to both beams. The three-gluon vertex survives for equal extra axes.
-            let mut add = |vectors: [Option<&Spinor>; 2], unequal: bool, current: C64| {
+            let mut add = |vectors: [Option<&Spinor>; 2], unequal: bool| {
+                let equal = vectors.iter().all(Option::is_none) && !unequal;
+                let current = if equal { same_axis } else { C64::default() };
+                let dm = if equal { dm_same_axis } else { C64::default() };
                 let mut amplitudes = [current, -current];
+                let mut internal_mass_insertion = [dm, -dm];
                 for (order, [first, second]) in [[0, 1], [1, 0]].into_iter().enumerate() {
                     let sign = if unequal && order == 1 { -1. } else { 1. };
                     for vertices in [[2, first, second], [first, 2, second], [first, second, 2]] {
-                        let (value, _) = tree.ordered_line(vertices, u, v, |i, x| match i {
-                            2 => *x,
-                            _ => vectors[i].map_or_else(|| extra_slash(x), |e| slash_vector(e, x)),
-                        });
+                        let (value, insertion) =
+                            tree.ordered_line(vertices, u, v, |i, x| match i {
+                                2 => *x,
+                                _ => vectors[i]
+                                    .map_or_else(|| extra_slash(x), |e| slash_vector(e, x)),
+                            });
                         amplitudes[order] += value * sign;
+                        internal_mass_insertion[order] += insertion * sign;
                     }
                 }
                 visit(
                     EvanescentState {
                         amplitudes,
+                        internal_mass_insertion,
                         light_current: current,
                         weights: if unequal { [2., 4.] } else { [-2., 0.] },
                     },
@@ -114,11 +136,11 @@ pub(super) fn visit_evanescent(
                 );
             };
             for i in 0..2 {
-                add([None, Some(&beam[1][i])], false, C64::default());
-                add([Some(&beam[0][i]), None], false, C64::default());
+                add([None, Some(&beam[1][i])], false);
+                add([Some(&beam[0][i]), None], false);
             }
-            add([None, None], false, same_axis);
-            add([None, None], true, C64::default());
+            add([None, None], false);
+            add([None, None], true);
         }
     }
     Ok(())

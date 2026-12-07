@@ -1,0 +1,396 @@
+{
+  "point": "Buccioni Eq. 8.1; 1 TeV, mt=mu=175 GeV; loop and numerator momenta in top-mass units",
+  "observable": "Three independent loop-momentum tests of the CDR minus HV spin-summed native one-loop integrand. The per-graph signed numerator includes ordered-colour Born interference, prior to scalar integration.",
+  "structural_zero": {
+    "graphs": [
+      "D021",
+      "D022"
+    ],
+    "attachment": "Both incoming gluons meet at the four-gluon vertex. Two parallel gluons meet the three-gluon vertex whose third leg carries Q=p1+p2 into the heavy current.",
+    "colour": "With all momenta incoming and [Ta,Tb]=i f^abc Tc, contraction with f^mnc gives CA f^abc times (1, -1/2, -1/2) in the s,t,u quartic colour structures.",
+    "four_vertex": "Up to a common factor the Lorentz structure after this colour contraction is g_mu,rho g_nu,sigma - g_mu,sigma g_nu,rho.",
+    "three_vertex": "In the convention k+ell+Q=0 its contraction with the standard three-gluon tensor is -3 (g_nu,lambda Q_mu - g_mu,lambda Q_nu). The loop momentum cancels identically.",
+    "external_states": "The axial four-dimensional polarization of either incoming gluon is perpendicular to both beam momenta. Extra polarization axes are perpendicular to all four-dimensional momenta. Both factors epsilon_i.Q vanish for every spin configuration."
+  },
+  "checks": {
+    "D022": {
+      "rank": 1,
+      "maximum_relative_to_colour_term_sum": 1.8464602382481496,
+      "absolute": {
+        "graph": "D022",
+        "maximum_absolute_cartesian_difference": 1.200401090537689e-16,
+        "maximum_absolute_target_difference": 5.607189147162702e-16,
+        "maximum_colour_term_sum": 3.0367234728447697e-16,
+        "maximum_relative_to_signed_reference": 1.8464602382481496,
+        "maximum_signed_reference": 3.0367234728447697e-16,
+        "maximum_training_signed_value": 7.340739142308987e-16
+      },
+      "native_routing": {
+        "edges": [
+          {
+            "canonical_sign": 0,
+            "edge": 5,
+            "mass": "top",
+            "native_loop_sign": 0,
+            "native_shift": [
+              1,
+              1,
+              -1,
+              0
+            ],
+            "pdg": -6,
+            "slot": null,
+            "source": 1,
+            "target": 0
+          },
+          {
+            "canonical_sign": 0,
+            "edge": 6,
+            "mass": "zero",
+            "native_loop_sign": 0,
+            "native_shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": null,
+            "source": 1,
+            "target": 3
+          },
+          {
+            "canonical_sign": -1,
+            "edge": 7,
+            "mass": "zero",
+            "native_loop_sign": 1,
+            "native_shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": 0,
+            "source": 2,
+            "target": 3
+          },
+          {
+            "canonical_sign": 1,
+            "edge": 8,
+            "mass": "zero",
+            "native_loop_sign": -1,
+            "native_shift": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": 1,
+            "source": 2,
+            "target": 3
+          }
+        ],
+        "external_columns": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "external_vertices": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "family": {
+          "propagators": [
+            {
+              "mass": "zero",
+              "shift": [
+                -1,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "mass": "zero",
+              "shift": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "id": "a2f99bc4257f434770f8532d34094e1c",
+        "name": "D022",
+        "powers": [
+          1,
+          1
+        ],
+        "transform": {
+          "origin": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "sign": -1
+        },
+        "vertices": {
+          "0": "V_141",
+          "1": "V_137",
+          "2": "V_37",
+          "3": "V_36"
+        }
+      }
+    },
+    "D021": {
+      "rank": 1,
+      "maximum_relative_to_colour_term_sum": 1.1629367807652449,
+      "absolute": {
+        "graph": "D021",
+        "maximum_absolute_cartesian_difference": 7.80434780787831e-16,
+        "maximum_absolute_target_difference": 1.1706521711817503e-15,
+        "maximum_colour_term_sum": 1.006634402268564e-15,
+        "maximum_relative_to_signed_reference": 1.4109636494386881,
+        "maximum_signed_reference": 8.296827289969243e-16,
+        "maximum_training_signed_value": 9.265584945836054e-16
+      },
+      "native_routing": {
+        "edges": [
+          {
+            "canonical_sign": 0,
+            "edge": 5,
+            "mass": "top",
+            "native_loop_sign": 0,
+            "native_shift": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "pdg": -6,
+            "slot": null,
+            "source": 0,
+            "target": 1
+          },
+          {
+            "canonical_sign": 0,
+            "edge": 6,
+            "mass": "zero",
+            "native_loop_sign": 0,
+            "native_shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": null,
+            "source": 1,
+            "target": 3
+          },
+          {
+            "canonical_sign": -1,
+            "edge": 7,
+            "mass": "zero",
+            "native_loop_sign": 1,
+            "native_shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": 0,
+            "source": 2,
+            "target": 3
+          },
+          {
+            "canonical_sign": 1,
+            "edge": 8,
+            "mass": "zero",
+            "native_loop_sign": -1,
+            "native_shift": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "pdg": 21,
+            "slot": 1,
+            "source": 2,
+            "target": 3
+          }
+        ],
+        "external_columns": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "external_vertices": [
+          2,
+          2,
+          0,
+          1,
+          0
+        ],
+        "family": {
+          "propagators": [
+            {
+              "mass": "zero",
+              "shift": [
+                -1,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "mass": "zero",
+              "shift": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "id": "236e66250bd40065aff46824c6aa17be",
+        "name": "D021",
+        "powers": [
+          1,
+          1
+        ],
+        "transform": {
+          "origin": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "sign": -1
+        },
+        "vertices": {
+          "0": "V_141",
+          "1": "V_137",
+          "2": "V_37",
+          "3": "V_36"
+        }
+      }
+    },
+    "D000": {
+      "rank": 3,
+      "maximum_relative_to_colour_term_sum": 8.155607946983164e-16,
+      "absolute": {
+        "graph": "D000",
+        "maximum_absolute_cartesian_difference": 9.992137037763892e-16,
+        "maximum_absolute_target_difference": 5.551348788773268e-16,
+        "maximum_colour_term_sum": 0.6806787212995893,
+        "maximum_relative_to_signed_reference": 8.155607946983164e-16,
+        "maximum_signed_reference": 0.6806787212995893,
+        "maximum_training_signed_value": 1.1611064109001505
+      },
+      "native_routing": {
+        "id": "480cfdd43c247d6b969336e64df88a24"
+      }
+    },
+    "D099": {
+      "rank": 4,
+      "maximum_relative_to_colour_term_sum": 1.293000958155078e-14,
+      "absolute": {
+        "graph": "D099",
+        "maximum_absolute_cartesian_difference": 1.248324202147084e-10,
+        "maximum_absolute_target_difference": 1.046526708587474e-10,
+        "maximum_colour_term_sum": 8093.781384978349,
+        "maximum_relative_to_signed_reference": 4.842898157283224e-14,
+        "maximum_signed_reference": 2160.9513035363025,
+        "maximum_training_signed_value": 65234.492743337054
+      },
+      "native_routing": {
+        "id": "e45e8e7ec872053898337745462053ed"
+      }
+    }
+  },
+  "exact_arithmetic_checks": {
+    "exact_ordered_SU3_colour_channel_identities": 1536,
+    "spin_dimensions": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "loop_vectors_per_dimension": 2,
+    "exact_rational_lorentz_identities": 11956,
+    "exact_axial_zeros": 5978,
+    "nonzero_unprojected_component_controls": 672
+  },
+  "replay": {
+    "signed": "cargo run --release --locked --example cdr_hard -- checks/authors-amf-point audit D022 D021 D000 D099",
+    "exact": "python -B benchmarks/renormalization/four-gluon-bubble-cdr.py"
+  },
+  "related_full_cdr_sha256": "60a52e7bd6e3c3eb64365bb512313ab647c0d91b0a90ed6cf958cffc287c7bd2"
+}

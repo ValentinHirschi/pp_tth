@@ -1,0 +1,575 @@
+{
+  "observable": "Inclusive CDR 2<B|M2> simple pole for gluon fusion into ttH, all QCD colours and virtual flavours. Both gluons and both top spins are summed without averaging.",
+  "convention": "a=alpha_s^(5)/(4 pi) stripped to power two, g_s=|Htt|=1 in Born; mass and Yukawa on shell, top decoupled, five massless flavours. Central mu=mt. Entries have mass dimension -2; authors uses GeV and Chen/Wang use mt=1.",
+  "positive_hard_input": "The native 164 one-loop graphs provide the signed 2<B|H1>[+1] by combining four-dimensional helicities with the joint evanescent gluon density; H1 is in the same minimal S_epsilon=(4pi)^epsilon exp(-gamma_E epsilon) scheme.",
+  "reference_scope": "Chen and Wang publish real two-loop interferences. Signed lower-loop comparisons and the complex response to scale changes check additional information. This observable is independent of the unknown all-flavour finite two-loop amplitude.",
+  "scheme_conversion": "At central scale remove (4 pi^2/3) Born from the six-flavour simple pole, after converting the literature units. For Wang multiply the quoted unaveraged sum by 2 (0.173)^2. A separate propagated allowance covers rounded Wang event coordinates.",
+  "error_fields": "master/scalar_abs_error is a conservative sum over independent projections of the same source. Projection roundoff is an estimate and fitted numerator roundoff_sensitivity quantifies input conditioning. Direct real differences are separate from these estimates.",
+  "references": {
+    "Chen": "https://arxiv.org/abs/2202.02913",
+    "Wang": "https://arxiv.org/abs/2402.00431",
+    "Buccioni_ancillary": "https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748"
+  },
+  "replay": {
+    "authors": "cargo run --release --locked --example cdr_hard -- checks/authors-amf-point full",
+    "transported": "cargo run --release --locked --example cdr_hard -- checks/master-bank-EVENT.json transported EVENT",
+    "ordered_scalar_schema": "ttH-ordered-physical-master-solution-v1, raw d^Dk/(i pi^(D/2)), +i0, mt^2=1"
+  },
+  "events": {
+    "authors": {
+      "seconds": 154.502251911,
+      "cdr": {
+        "born": 0.00016286684918670024,
+        "double": {
+          "im": -0.14287764799950076,
+          "re": 0.009981401055578472
+        },
+        "double_without_finite_one_loop": {
+          "im": -0.06984227870025504,
+          "re": 0.013193833292069988
+        },
+        "fourth": {
+          "im": -3.456512052988251e-21,
+          "re": 0.005863206570721207
+        },
+        "highest_complete_epsilon_power": -1,
+        "single": {
+          "im": 0.4185372125547512,
+          "re": 0.23645390160462113
+        },
+        "single_without_one_loop": {
+          "im": 0.07220864262176462,
+          "re": 0.03570736643907113
+        },
+        "third": {
+          "im": 0.019554410599770776,
+          "re": -0.02335488525405627
+        }
+      },
+      "hv": {
+        "born": 0.00016286684918670024,
+        "double": {
+          "im": -0.09640522675014204,
+          "re": -0.02057166777571479
+        },
+        "double_without_finite_one_loop": {
+          "im": -0.023369857450896394,
+          "re": -0.017359235539223267
+        },
+        "fourth": {
+          "im": -3.456512052988251e-21,
+          "re": 0.005863206570721207
+        },
+        "highest_complete_epsilon_power": -1,
+        "single": {
+          "im": 0.1546216941879274,
+          "re": 0.1961818816192742
+        },
+        "single_without_one_loop": {
+          "im": -0.01126841021282187,
+          "re": 0.006272459990959981
+        },
+        "third": {
+          "im": 0.019554410599770776,
+          "re": -0.010069960349529065
+        }
+      },
+      "hard": {
+        "cdr_hard_epsilon_one": {
+          "im": -0.034415810435953625,
+          "re": -0.008831332609523172
+        },
+        "hv_hard_epsilon_one": {
+          "im": -0.004342732847247413,
+          "re": -0.007025147019983865
+        },
+        "hard_difference": [
+          {
+            "im": -6.526511308518114e-19,
+            "re": -4.435732707713584e-15
+          },
+          {
+            "im": -6.157304607841637e-15,
+            "re": 7.900798071336368e-15
+          },
+          {
+            "im": -2.688214234547459e-14,
+            "re": 1.2485845690690667e-13
+          },
+          {
+            "im": -0.03007307758870621,
+            "re": -0.001806185589539308
+          }
+        ],
+        "ultraviolet_shift": [
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": 0.0,
+            "re": 0.011135963323795935
+          },
+          {
+            "im": -4.0657581468206416e-20,
+            "re": 0.0023225459010244682
+          }
+        ],
+        "minimal_ir_shift": [
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": 1.7470843186279185e-21,
+            "re": 0.004428308301509068
+          },
+          {
+            "im": 0.007745403541559783,
+            "re": -0.010278614808085671
+          },
+          {
+            "im": -0.0037148450783947816,
+            "re": 0.0040296716719015625
+          }
+        ],
+        "lower_hard_residual_over_born": 7.841961218573346e-10,
+        "cdr_hard_scalar_abs_error": 3.410518469845329e-08,
+        "cdr_hard_projection_roundoff_estimate": 4.780038565554446e-18,
+        "cdr_hard_numerator_roundoff_sensitivity": 3.543966407805762e-10
+      },
+      "evanescent_bare": {
+        "signed": [
+          {
+            "im": -6.526511308518114e-19,
+            "re": -4.435732707713584e-15
+          },
+          {
+            "im": -6.157302860757319e-15,
+            "re": 0.004428308301516969
+          },
+          {
+            "im": 0.007745403541532901,
+            "re": -0.021414578131756748
+          },
+          {
+            "im": -0.03378792266710099,
+            "re": -9.905981866221366e-05
+          }
+        ],
+        "epsilon_powers": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "mu_squared": 30625.00000000006,
+        "graphs": 164,
+        "master_count": 82,
+        "highest_master_power": 2,
+        "source": "Buccioni et al. independently measured 82 raw scalar masters at their ancillary point",
+        "verified_scalar_digits": 5,
+        "scalar_abs_error": [
+          5.5306067061998845e-22,
+          3.706810033688305e-17,
+          1.0646752458580297e-12,
+          1.6987484375502293e-08
+        ],
+        "projection_roundoff_estimate": [
+          4.8348208592412866e-29,
+          4.916409846754965e-19,
+          2.5282277858673873e-18,
+          3.7512291055317244e-18
+        ],
+        "numerator_roundoff_sensitivity": [
+          1.1585631138721338e-13,
+          9.649612181122573e-13,
+          3.888389913152432e-12,
+          7.74208073846797e-12
+        ],
+        "numerator_accuracy": {
+          "condition": {
+            "cartesian": 229.57435922750403,
+            "denominator_coordinates": 20.0,
+            "external_gram": 29117.102792313395
+          },
+          "held_out_sites": 492,
+          "meets_requested_tolerance": false,
+          "requested_relative_tolerance": 1e-08,
+          "worst_cartesian_residual": 0.9406424329591223,
+          "worst_graph": "D022",
+          "worst_target_residual": 1.8464602382481496
+        }
+      },
+      "scalar_abs_error": 2.050894763914943e-07,
+      "projection_roundoff_estimate": 6.102358487263414e-17,
+      "numerator_roundoff_sensitivity": 5.499337525937699e-09,
+      "signed_hv_ancillary": {
+        "re": 0.19618188161912015,
+        "im": 0.15462169418787172
+      }
+    },
+    "chen1": {
+      "seconds": 138.388187332,
+      "cdr": {
+        "born": 82.55793953931351,
+        "double": {
+          "im": -63415.32345861399,
+          "re": -35894.46579341897
+        },
+        "double_without_finite_one_loop": {
+          "im": -37696.33116690508,
+          "re": -27758.809455296563
+        },
+        "fourth": {
+          "im": 9.25185853854284e-18,
+          "re": 2972.085823415286
+        },
+        "highest_complete_epsilon_power": -1,
+        "single": {
+          "im": 38410.93747050801,
+          "re": 211800.24778309173
+        },
+        "single_without_one_loop": {
+          "im": 18858.657908695073,
+          "re": 72670.41320913126
+        },
+        "third": {
+          "im": 13682.383280282756,
+          "re": -5282.404056457798
+        }
+      },
+      "hv": {
+        "born": 82.55793953931351,
+        "double": {
+          "im": -26643.982777820383,
+          "re": -33803.32937061566
+        },
+        "double_without_finite_one_loop": {
+          "im": -924.9904861114908,
+          "re": -25667.67303249326
+        },
+        "fourth": {
+          "im": 9.25185853854284e-18,
+          "re": 2972.085823415286
+        },
+        "highest_complete_epsilon_power": -1,
+        "single": {
+          "im": -59407.07928235488,
+          "re": 115412.01015626668
+        },
+        "single_without_one_loop": {
+          "im": -7671.168552824598,
+          "re": -1503.9023415603838
+        },
+        "third": {
+          "im": 13682.383280282756,
+          "re": 2679.6271989075403
+        }
+      },
+      "hard": {
+        "cdr_hard_epsilon_one": {
+          "im": -7549.382587774635,
+          "re": -8383.895913449682
+        },
+        "hv_hard_epsilon_one": {
+          "im": 4331.98246078257,
+          "re": -4681.575567427431
+        },
+        "hard_difference": [
+          {
+            "im": 4.824154089814309e-13,
+            "re": -1.572605751171892e-10
+          },
+          {
+            "im": -1.468021566283395e-10,
+            "re": -8.913048077374697e-10
+          },
+          {
+            "im": -3.67435859516263e-10,
+            "re": -2.7039277483709157e-09
+          },
+          {
+            "im": -11881.365048557205,
+            "re": -3702.3203460222503
+          }
+        ],
+        "ultraviolet_shift": [
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": 1.0658141036401503e-14,
+            "re": 9479.184808212587
+          },
+          {
+            "im": 4.263256414560601e-14,
+            "re": 1847.8335186429022
+          }
+        ],
+        "minimal_ir_shift": [
+          {
+            "im": 0.0,
+            "re": 0.0
+          },
+          {
+            "im": -4.2089209697384924e-17,
+            "re": 2654.010418455112
+          },
+          {
+            "im": 6128.556780132261,
+            "re": -3075.3757793870654
+          },
+          {
+            "im": -4071.3429891293704,
+            "re": 848.7731856950752
+          }
+        ],
+        "lower_hard_residual_over_born": 3.305289512413292e-11,
+        "cdr_hard_scalar_abs_error": 0.016916645178626503,
+        "cdr_hard_projection_roundoff_estimate": 2.5803308045767582e-12,
+        "cdr_hard_numerator_roundoff_sensitivity": 3.0459266067539704e-07
+      },
+      "evanescent_bare": {
+        "signed": [
+          {
+            "im": 4.824154089814309e-13,
+            "re": -1.572605751171892e-10
+          },
+          {
+            "im": -1.468021987175492e-10,
+            "re": 2654.0104184542206
+          },
+          {
+            "im": 6128.556780131894,
+            "re": -12554.560587602356
+          },
+          {
+            "im": -15952.708037686576,
+            "re": -4701.3806789700775
+          }
+        ],
+        "epsilon_powers": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "mu_squared": 1.0,
+        "graphs": 164,
+        "master_count": 82,
+        "highest_master_power": 2,
+        "source": "physical h-changing RustFlow continuation from the Buccioni ancillary scalar anchor",
+        "verified_scalar_digits": 2,
+        "scalar_abs_error": [
+          2.7796577161460237e-16,
+          1.8396764316453678e-11,
+          5.284794514379433e-07,
+          0.008434134561120755
+        ],
+        "projection_roundoff_estimate": [
+          1.38854249394892e-24,
+          2.9465434744622284e-13,
+          1.5510423593731038e-12,
+          1.846417630241474e-12
+        ],
+        "numerator_roundoff_sensitivity": [
+          1.6578913505015725e-09,
+          9.297781415020816e-09,
+          2.4846431410899618e-08,
+          4.3540347513991245e-08
+        ],
+        "numerator_accuracy": {
+          "condition": {
+            "cartesian": 61.743930642676496,
+            "denominator_coordinates": 20.0,
+            "external_gram": 1722.0859701981187
+          },
+          "held_out_sites": 492,
+          "meets_requested_tolerance": false,
+          "requested_relative_tolerance": 1e-08,
+          "worst_cartesian_residual": 0.6498006284198482,
+          "worst_graph": "D022",
+          "worst_target_residual": 13.328027487659263
+        },
+        "numerator_absolute_holdouts": {
+          "absolute_target_difference_over_largest_colour_term_sum": 4.4454228788155654e-15,
+          "largest_colour_term_sum": 114980.42101137359,
+          "worst_absolute_target_graph": {
+            "graph": "D062",
+            "maximum_absolute_cartesian_difference": 5.202315312013327e-10,
+            "maximum_absolute_target_difference": 5.111365941798062e-10,
+            "maximum_colour_term_sum": 10290.6787764241,
+            "maximum_relative_to_signed_reference": 4.9669861948350586e-14,
+            "maximum_signed_reference": 10290.678776424096,
+            "maximum_training_signed_value": 197333.62689512176
+          },
+          "worst_relative_to_signed_graph": {
+            "graph": "D022",
+            "maximum_absolute_cartesian_difference": 7.340077671101724e-16,
+            "maximum_absolute_target_difference": 1.792568256315801e-14,
+            "maximum_colour_term_sum": 1.3449614040604152e-15,
+            "maximum_relative_to_signed_reference": 13.328027487659263,
+            "maximum_signed_reference": 1.3449614040604152e-15,
+            "maximum_training_signed_value": 9.088376920610262e-15
+          }
+        },
+        "numerator_seconds": 97.60701153800001,
+        "reduction_seconds": 15.978581456
+      },
+      "scalar_source": {
+        "accepted_charts": 46,
+        "coordinates": [
+          "10",
+          "-1339/920",
+          "-2269/465",
+          "-1951/620",
+          "-1803/1810"
+        ],
+        "epsilon_range": [
+          -2,
+          2
+        ],
+        "extra_spin_master_counts_by_propagators_and_highest_power": {
+          "1": {
+            "2": 1
+          },
+          "2": {
+            "1": 4,
+            "2": 8
+          },
+          "3": {
+            "1": 23
+          },
+          "4": {
+            "1": 34
+          },
+          "5": {
+            "1": 12
+          }
+        },
+        "h": "8085251/15486360",
+        "hv_master_counts_by_propagators_and_highest_power": {
+          "1": {
+            "2": 1
+          },
+          "2": {
+            "1": 4,
+            "2": 8
+          },
+          "3": {
+            "1": 23
+          },
+          "4": {
+            "1": 34
+          },
+          "5": {
+            "1": 12
+          }
+        },
+        "masters": 82,
+        "verified_digits": 2,
+        "working_bits": 107
+      },
+      "paper_5F": 211800.2477978728,
+      "printed_rounding": 2.9190814814814816e-05,
+      "real_difference": -1.4781078789383173e-05,
+      "difference_over_born": -1.7903885285732608e-07,
+      "independent_signed_lower_loop_coefficients": 102,
+      "lower_loop_max_component_difference_over_its_born": 2.3161167118489126e-10,
+      "scalar_abs_error": 0.10151804387415218,
+      "projection_roundoff_estimate": 2.958892859969819e-11,
+      "numerator_roundoff_sensitivity": 4.836177301068474e-06,
+      "published_geometry_allowance": 3.0098625500993537e-09,
+      "within_numerical_and_printing_allowance": true,
+      "off_scale_direct_assemblies": [
+        {
+          "complex_rg_change_difference": {
+            "im": -4.71482053399086e-09,
+            "re": -2.9889633879065514e-08
+          },
+          "mu_over_mt": 0.5,
+          "mu_squared": 0.25,
+          "numerator_roundoff_sensitivity": 5.866462061235901e-06,
+          "projection_roundoff_estimate": 4.744079863547504e-11,
+          "real_difference": 2.19848589040339e-05,
+          "reference_real": 169566.2064234178,
+          "scalar_abs_error": 0.10152825229766892,
+          "scaled_complex_rg_change_difference": 8.452226505286217e-14,
+          "signed": {
+            "im": 315298.7806221642,
+            "re": 169566.20644540267
+          },
+          "source_and_geometry_allowance": 9.879315846260384e-05,
+          "within_allowance": true
+        },
+        {
+          "complex_rg_change_difference": {
+            "im": 5.8498699218034744e-09,
+            "re": 5.3405528888106346e-08
+          },
+          "mu_over_mt": 2.0,
+          "mu_squared": 4.0,
+          "numerator_roundoff_sensitivity": 8.367851694550638e-06,
+          "projection_roundoff_estimate": 4.371802388928321e-11,
+          "real_difference": -4.4704487663693726e-05,
+          "reference_real": 125846.35235996888,
+          "scalar_abs_error": 0.10152719565270138,
+          "scaled_complex_rg_change_difference": 2.930701344329551e-13,
+          "signed": {
+            "im": -133297.02912761326,
+            "re": 125846.35231526439
+          },
+          "source_and_geometry_allowance": 9.879315846260384e-05,
+          "within_allowance": true
+        }
+      ],
+      "difference_over_printing_allowance": -0.5063606097724115,
+      "reference_relative_real_difference": -6.97878257606629e-11
+    }
+  },
+  "light_graph_control": {
+    "graphs": [
+      "D025",
+      "D026",
+      "D078",
+      "D079",
+      "D080",
+      "D081"
+    ],
+    "native": {
+      "im": -3.1136478634567245e-17,
+      "re": 0.00011353038375150526
+    },
+    "independent": {
+      "im": -2.8234431575143343e-22,
+      "re": 0.00011353038375154881
+    },
+    "solver_seconds": 2.59342372,
+    "worst_numerator_holdout": 1.4391190519663945e-15
+  },
+  "ninth_dimension_checks": {
+    "held_out": [
+      {
+        "D9_max_relative_error": 8.892006438050542e-16,
+        "graph": "D000",
+        "rank": 3
+      },
+      {
+        "D9_max_relative_error": 1.9055213491357372e-14,
+        "graph": "D099",
+        "rank": 4
+      }
+    ],
+    "seconds": 4.9056961359999995
+  }
+}

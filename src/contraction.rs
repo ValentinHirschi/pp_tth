@@ -6,6 +6,8 @@
 //! [Anger and Sotnikov](https://arxiv.org/abs/1803.11127).
 
 mod algebra;
+mod evanescent;
+pub use evanescent::EvanescentColour;
 mod assembly;
 pub mod kite;
 mod network;
@@ -16,7 +18,8 @@ pub use two_loop::{CubicSpinDegree, TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo,
 mod wide;
 pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
 pub use polynomial::{
-    ChartCondition, DiagramProjector, DimensionalCoefficient, HelicityTargets, SamplingCheck,
+    ChartCondition, DiagramProjector, DimensionalCoefficient, EvanescentGraphCheck, EvanescentProjector, HelicityTargets,
+    SamplingCheck,
 };
 pub use table::{MissingTableRows, PointReductionTable};
 
@@ -91,6 +94,15 @@ fn native_network(
     channel: Channel,
     spin_dimension: usize,
 ) -> Result<(Network, usize), String> {
+    native_network_with_density(diagram, channel, spin_dimension, None)
+}
+
+fn native_network_with_density(
+    diagram: &FeynmanDiagram,
+    channel: Channel,
+    spin_dimension: usize,
+    density: Option<std::sync::Arc<evanescent::EvanescentDensity>>,
+) -> Result<(Network, usize), String> {
     let mut net = Network::new(spin_dimension, external_hedges(diagram)?)?;
     net.bind_couplings(crate::families::unit_qcd_couplings(diagram.model())?);
     let mut factors = vec![];
@@ -105,7 +117,10 @@ fn native_network(
     }
     factors
         .push(net.compile(evaluate_overall_factor(diagram.overall_factor().as_view()).as_view())?);
-    factors.extend(net.external(channel == Channel::Gg)?);
+    factors.extend(match density {
+        Some(density) => net.evanescent_external(density)?,
+        None => net.external(channel == Channel::Gg)?,
+    });
     let root = net.product(factors)?;
     Ok((net, root))
 }
@@ -138,6 +153,15 @@ impl GraphContraction {
         diagram: &FeynmanDiagram,
         channel: Channel,
         spin_dimension: usize,
+    ) -> Result<Self, String> {
+        Self::with_density(diagram, channel, spin_dimension, None)
+    }
+
+    fn with_density(
+        diagram: &FeynmanDiagram,
+        channel: Channel,
+        spin_dimension: usize,
+        density: Option<std::sync::Arc<evanescent::EvanescentDensity>>,
     ) -> Result<Self, String> {
         let basis = diagram.loop_momentum_basis();
         if basis.loop_edges.len() > 1 {
@@ -205,7 +229,7 @@ impl GraphContraction {
                 tree_mass,
             });
         }
-        let (net, root) = native_network(diagram, channel, spin_dimension)?;
+        let (net, root) = native_network_with_density(diagram, channel, spin_dimension, density)?;
         let loop_edges = routed
             .iter()
             .filter(|e| e.loop_sign != 0)
@@ -436,6 +460,35 @@ pub struct PreparedGraph<'a> {
 
 impl PreparedGraph<'_> {
     pub fn evaluate(&self, k: &[f64]) -> Result<ColourHelicities, String> {
+        let edges = self.sample_edges(k)?;
+        let input = self.input(&edges);
+        let mut values = self
+            .graph
+            .net
+            .sample(&self.graph.sampling, &input, &self.fixed)?;
+        for x in values.iter_mut().flatten() {
+            *x *= self.factor;
+        }
+        Ok(decompose(self.graph.channel, &values))
+    }
+
+    fn evanescent(&self, k: &[f64]) -> Result<C64, String> {
+        let edges = self.sample_edges(k)?;
+        Ok(self.graph.net.sample_evanescent(
+            &self.graph.sampling,
+            &self.input(&edges),
+            &self.fixed,
+        )? * self.factor)
+    }
+
+    fn evanescent_colours(&self, k: &[f64]) -> Result<[C64; 3], String> {
+        let edges = self.sample_edges(k)?;
+        Ok(self.graph.net.evanescent_colours(
+            &self.graph.sampling, &self.input(&edges), &self.fixed,
+        )?.map(|z| z * self.factor))
+    }
+
+    fn sample_edges(&self, k: &[f64]) -> Result<Vec<Vec<f64>>, String> {
         if k.len() != self.graph.net.clifford.dim || !k.iter().all(|x| x.is_finite()) {
             return Err("invalid sampled canonical loop momentum".into());
         }
@@ -447,21 +500,17 @@ impl PreparedGraph<'_> {
                 }
             }
         }
-        let input = Inputs {
+        Ok(edges)
+    }
+
+    fn input<'a>(&'a self, edges: &'a [Vec<f64>]) -> Inputs<'a> {
+        Inputs {
             momenta: self.p.momenta(),
-            edges: &edges,
+            edges,
             states: &self.states,
             colours: [0; 4],
             top_mass: self.p.top_mass(),
-        };
-        let mut values = self
-            .graph
-            .net
-            .sample(&self.graph.sampling, &input, &self.fixed)?;
-        for x in values.iter_mut().flatten() {
-            *x *= self.factor;
         }
-        Ok(decompose(self.graph.channel, &values))
     }
 }
 

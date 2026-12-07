@@ -1,0 +1,97 @@
+{
+  "source_sha256": {
+    "gg_one_loop_colour_bilinears.csv": "c3f11a047ce86db451e37f82ebbcc411ff8b66992f1e4983ae4663ba128d212d",
+    "chen_poles.csv": "b3bf248bc78ecb4557b0764df3080c4cdc06d752e694944c5b9a6dc5747911b8",
+    "boosted_interferences.csv": "cda771d9f1815478939017b5237ce67c157588a5d9f7c0b781b4e0a6750b1dad",
+    "scale_triparton_poles.csv": "c8a17913d4f0dbc0529b9d345bc316af415e5648af4cf490be9684e235237668"
+  },
+  "normalization": "Five-flavour MS coupling with one massive top. Dimensionless stripped 2<B|M2>, inclusive CDR spin and colour sum without averages.",
+  "native_upper_input_sha256": "3fffec44e5aab16e0f0c5d87128ce8a5b3d5a61fdf7de2f2bb2c526a7e0bc00a",
+  "independent_CDR_imaginary_upper_comparisons": {
+    "absolute_imaginary_m4": {
+      "comparisons": 21,
+      "worst_scaled": 5.528312642567661e-16
+    },
+    "absolute_imaginary_m3": {
+      "comparisons": 21,
+      "worst_scaled": 5.852227848206565e-15
+    },
+    "imaginary_m2_change": {
+      "comparisons": 14,
+      "worst_scaled": 6.935305077838496e-15
+    }
+  },
+  "direct_native_simple_comparison": {
+    "input_sha256": {
+      "chen1": "60a52e7bd6e3c3eb64365bb512313ab647c0d91b0a90ed6cf958cffc287c7bd2"
+    },
+    "native_evaluation_seconds": {
+      "chen1": 138.388187332
+    },
+    "real_comparisons": [
+      {
+        "point": "chen1",
+        "mu_over_mt": 1.0,
+        "reference_real": 211800.24779787278,
+        "native_real": 211800.24778309173,
+        "native_imaginary_without_absolute_paper_reference": 38410.93747050801,
+        "real_difference": -1.4781049685552716e-05,
+        "absolute_reference_allowance": 2.9232093784584473e-05,
+        "independent_reference_allowance_fraction": 0.5056445766244597,
+        "native_scalar_and_projection_error": 0.10151804390374111,
+        "combined_allowance_fraction": 0.0001455583080920149,
+        "scaled_difference": 6.978768834897071e-11
+      },
+      {
+        "point": "chen1",
+        "mu_over_mt": 0.5,
+        "reference_real": 169566.2064234178,
+        "native_real": 169566.20644540267,
+        "native_imaginary_without_absolute_paper_reference": 315298.7806221642,
+        "real_difference": 2.19848589040339e-05,
+        "absolute_reference_allowance": 9.879315846260384e-05,
+        "independent_reference_allowance_fraction": 0.222534224496485,
+        "native_scalar_and_projection_error": 0.10152825234510972,
+        "combined_allowance_fraction": 0.00021632882069036536,
+        "scaled_difference": 1.2965353986357565e-10
+      },
+      {
+        "point": "chen1",
+        "mu_over_mt": 2.0,
+        "reference_real": 125846.35235996888,
+        "native_real": 125846.35231526439,
+        "native_imaginary_without_absolute_paper_reference": -133297.02912761326,
+        "real_difference": -4.4704487663693726e-05,
+        "absolute_reference_allowance": 9.879315846260384e-05,
+        "independent_reference_allowance_fraction": 0.45250590586812456,
+        "native_scalar_and_projection_error": 0.10152719569641941,
+        "combined_allowance_fraction": 0.0004398922772355997,
+        "scaled_difference": 3.552306985888771e-10
+      }
+    ],
+    "imaginary_change_comparisons": [
+      {
+        "point": "chen1",
+        "mu_over_mt": 0.5,
+        "predicted_change": 276887.84315162676,
+        "assembled_change": 276887.8431516562,
+        "scaled_difference": 1.0637186554298289e-13,
+        "propagated_lower_backend_spread": 1.8767375335171757e-06,
+        "propagated_upper_assembly_spread": 3.1323649766636796e-08,
+        "combined_empirical_allowance": 0.20304820803532442
+      },
+      {
+        "point": "chen1",
+        "mu_over_mt": 2.0,
+        "predicted_change": -171707.966598093,
+        "assembled_change": -171707.96659812127,
+        "scaled_difference": 1.6475020795135711e-13,
+        "propagated_lower_backend_spread": 1.8767375335171757e-06,
+        "propagated_upper_assembly_spread": 3.1323649766636796e-08,
+        "combined_empirical_allowance": 0.20304714952398895
+      }
+    ],
+    "central_imaginary_double_input": "Separate native upper-pole run with the independent central MadLoop finite input",
+    "imaginary_change_inputs": "Only the central CDR imaginary double-pole projection shares its evanescent Born-spin and infrared operators with native. The fourth and triple imaginary CDR poles equal HV, which we compute from explicit SU(3); the signed one-loop poles come from MadLoop. Subtraction removes the unknown absolute imaginary simple pole."
+  }
+}

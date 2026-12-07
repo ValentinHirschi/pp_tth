@@ -14,12 +14,17 @@ use feynkit_graph::FeynmanDiagram;
 use std::collections::BTreeMap;
 use symbolica::domains::float::RealLike;
 
+mod evanescent;
+pub use evanescent::{EvanescentGraphCheck, EvanescentProjector};
+
 /// The raw one-loop HV numerator is affine in the spin dimension.
 #[derive(Clone)]
 pub struct DimensionalCoefficient {
     pub at_four: ColourHelicities,
     pub epsilon: ColourHelicities,
     pub(super) extended: [WideRows; 2],
+    // Inclusive external-spin contractions can add two powers of epsilon.
+    pub(super) higher: Vec<WideRows>,
 }
 
 /// Infinity-norm condition numbers of the external Lorentz Gram matrix,
@@ -265,6 +270,7 @@ mod tests {
                         at_four: narrow_rows(&extended[0]),
                         epsilon: ZERO,
                         extended,
+                        higher: Vec::new(),
                     },
                 )
             })
@@ -526,89 +532,24 @@ impl DiagramProjector {
     ) -> Result<HelicityTargets, String> {
         let low = &self.low;
         let high = &self.high;
-        let rank = low.rank();
         let sites = &self.sites;
         let lo = interpolate(&low.prepare_with_states(p, *states)?, &sites, 5)?;
         let hi = interpolate(&high.prepare_with_states(p, *states)?, &sites, 6)?;
-        let coordinates = self.coordinates;
-        let (substitution, condition) = cartesian(&low.family, coordinates, &p)?;
-        let mut base = low
-            .powers
-            .iter()
-            .map(|&i| i16::try_from(i).map_err(|e| e.to_string()))
-            .collect::<Result<Vec<_>, _>>()?;
-        base.resize(self.scalar_slots, 0);
-        let mut extended_terms: BTreeMap<Vec<i16>, [WideRows; 2]> = BTreeMap::new();
-        let mut monomials = BTreeMap::from([([0_u8; 5], constant(Wide::from(1.)))]);
-        for &site in sites {
-            let mut d = hi[&site];
-            add_scaled(&mut d, &lo[&site], -1.);
-            let mut val4 = lo[&site];
-            add_scaled(&mut val4, &d, -1.);
-            let eps = scale(d, -2.);
-            if val4 == ZERO && eps == ZERO {
-                continue;
-            }
-            if !monomials.contains_key(&site) {
-                // The site set is downward closed. Cache products by degree,
-                // including monomials whose fitted coefficient vanishes.
-                fn product_for(
-                    key: Index,
-                    vars: &[Polynomial; 5],
-                    cache: &mut BTreeMap<Index, Polynomial>,
-                ) -> Polynomial {
-                    if let Some(v) = cache.get(&key) {
-                        return v.clone();
-                    }
-                    let i = key.iter().position(|&v| v != 0).unwrap();
-                    let mut prior = key;
-                    prior[i] -= 1;
-                    let v = poly_mul(&product_for(prior, vars, cache), &vars[i]);
-                    cache.insert(key, v.clone());
-                    v
-                }
-                product_for(site, &substitution, &mut monomials);
-            }
-            for (monomial, c) in &monomials[&site] {
-                let mut powers = base.clone();
-                for i in 0..5 {
-                    powers[self.coordinate_slots[i]] -= i16::from(monomial[i]);
-                }
-                let row = extended_terms.entry(powers).or_default();
-                multiply_add(&mut row[0], &val4, *c);
-                multiply_add(&mut row[1], &eps, *c);
-            }
-        }
-        let terms = extended_terms
-            .into_iter()
-            .map(|(key, extended)| {
-                (
-                    key,
-                    DimensionalCoefficient {
-                        at_four: narrow_rows(&extended[0]),
-                        epsilon: narrow_rows(&extended[1]),
-                        extended,
-                    },
-                )
-            })
-            .collect();
-        let mut result = HelicityTargets {
-            graph: low.name.clone(),
-            channel: low.channel,
-            family: low.family.clone(),
-            momenta_top_units: *p.momenta(),
-            coordinates,
-            terms,
-            propagator_powers: base,
-            check: SamplingCheck {
-                rank,
-                training_points_per_dimension: sites.len(),
-                held_out_points: 0,
-                largest_scaled_error: 0.,
-                largest_cartesian_error: 0.,
-                condition,
+        let mut result = signed_targets(
+            low,
+            p,
+            sites,
+            self.coordinates,
+            self.coordinate_slots,
+            self.scalar_slots,
+            |site| {
+                let mut d = hi[&site];
+                add_scaled(&mut d, &lo[&site], -1.);
+                let mut val4 = lo[&site];
+                add_scaled(&mut val4, &d, -1.);
+                [val4, scale(d, -2.)]
             },
-        };
+        )?;
         let prepared = self.verify.prepare_with_states(p, *states)?;
         for x in [
             [0.37, -0.12, 0.73, -0.51, 0.38],
@@ -670,6 +611,95 @@ impl DiagramProjector {
     }
 }
 
+/// Change the Cartesian numerator into signed denominator/ISP powers,
+/// retaining the extended-precision Gram transformation in both channels.
+fn signed_targets(
+    low: &GraphContraction,
+    p: &PhaseSpacePoint,
+    sites: &[Index],
+    coordinates: [Coordinate; 5],
+    coordinate_slots: [usize; 5],
+    scalar_slots: usize,
+    coefficients: impl Fn(Index) -> [ColourHelicities; 2],
+) -> Result<HelicityTargets, String> {
+    let rank = low.rank();
+    let (substitution, condition) = cartesian(&low.family, coordinates, &p)?;
+    let mut base = low
+        .powers
+        .iter()
+        .map(|&i| i16::try_from(i).map_err(|e| e.to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    base.resize(scalar_slots, 0);
+    let mut extended_terms: BTreeMap<Vec<i16>, [WideRows; 2]> = BTreeMap::new();
+    let mut monomials = BTreeMap::from([([0_u8; 5], constant(Wide::from(1.)))]);
+    for &site in sites {
+        let [val4, eps] = coefficients(site);
+        if val4 == ZERO && eps == ZERO {
+            continue;
+        }
+        if !monomials.contains_key(&site) {
+            // The site set is downward closed. Cache products by degree,
+            // including monomials whose fitted coefficient vanishes.
+            fn product_for(
+                key: Index,
+                vars: &[Polynomial; 5],
+                cache: &mut BTreeMap<Index, Polynomial>,
+            ) -> Polynomial {
+                if let Some(v) = cache.get(&key) {
+                    return v.clone();
+                }
+                let i = key.iter().position(|&v| v != 0).unwrap();
+                let mut prior = key;
+                prior[i] -= 1;
+                let v = poly_mul(&product_for(prior, vars, cache), &vars[i]);
+                cache.insert(key, v.clone());
+                v
+            }
+            product_for(site, &substitution, &mut monomials);
+        }
+        for (monomial, c) in &monomials[&site] {
+            let mut powers = base.clone();
+            for i in 0..5 {
+                powers[coordinate_slots[i]] -= i16::from(monomial[i]);
+            }
+            let row = extended_terms.entry(powers).or_default();
+            multiply_add(&mut row[0], &val4, *c);
+            multiply_add(&mut row[1], &eps, *c);
+        }
+    }
+    let terms = extended_terms
+        .into_iter()
+        .map(|(key, extended)| {
+            (
+                key,
+                DimensionalCoefficient {
+                    at_four: narrow_rows(&extended[0]),
+                    epsilon: narrow_rows(&extended[1]),
+                    extended,
+                    higher: Vec::new(),
+                },
+            )
+        })
+        .collect();
+    Ok(HelicityTargets {
+        graph: low.name.clone(),
+        channel: low.channel,
+        family: low.family.clone(),
+        momenta_top_units: *p.momenta(),
+        coordinates,
+        terms,
+        propagator_powers: base,
+        check: SamplingCheck {
+            rank,
+            training_points_per_dimension: sites.len(),
+            held_out_points: 0,
+            largest_scaled_error: 0.,
+            largest_cartesian_error: 0.,
+            condition,
+        },
+    })
+}
+
 impl HelicityTargets {
     /// Reconstruct the unreduced numerator at a fresh real K/mt and integer
     /// spin dimension. The supplied point also uses units of the top mass.
@@ -725,8 +755,13 @@ impl HelicityTargets {
             }
             for h in 0..16 {
                 for colour in 0..3 {
-                    out[h][colour] +=
-                        (c.extended[0][h][colour] + c.extended[1][h][colour] * eps) * factor;
+                    let mut coefficient = c.extended[0][h][colour] + c.extended[1][h][colour] * eps;
+                    let mut power = eps * eps;
+                    for row in &c.higher {
+                        coefficient += row[h][colour] * power;
+                        power *= eps;
+                    }
+                    out[h][colour] += coefficient * factor;
                 }
             }
         }

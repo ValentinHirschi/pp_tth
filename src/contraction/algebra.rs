@@ -1,6 +1,6 @@
 use super::network::Inputs;
 use crate::amplitude::{C64, colour_generator};
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 
 pub(super) struct Clifford {
     pub dim: usize,
@@ -103,6 +103,7 @@ pub(super) enum TensorLeaf {
     Structure,
     FermionPair(usize, usize),
     Polarization(usize),
+    EvanescentBorn(Arc<super::evanescent::EvanescentDensity>),
     ColourState,
 }
 
@@ -140,6 +141,7 @@ impl TensorLeaf {
                 .get(index[0])
                 .copied()
                 .unwrap_or_default(),
+            Self::EvanescentBorn(density) => density.element(index, input.colours),
             Self::ColourState => real(1.),
         }
     }

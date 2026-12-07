@@ -84,6 +84,8 @@ struct Request {
     warm_digits: Option<u32>,
     #[serde(flatten)]
     extra: BTreeMap<String, serde_json::Value>,
+    #[serde(default)]
+    native_cdr: bool,
 }
 
 fn run() -> Result<(), String> {
@@ -106,6 +108,14 @@ fn evaluate_request(request: Request) -> Result<(), String> {
         );
     }
     let native_gluon_hard = two_loop && request.channel == Channel::Gg && request.anchor.is_some();
+    if request.native_cdr
+        && !(all_gluon && native_gluon_hard && request.last_epsilon_power.unwrap_or(1) >= 1)
+    {
+        return Err(
+            "native_cdr requires full_gluon_poles with a gg anchor and one-loop order at least +1"
+                .into(),
+        );
+    }
     let full = matches!(request.contribution, Contribution::FullVirtual) || native_gluon_hard;
     let point = |p| PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass);
     let points = request
@@ -118,6 +128,9 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                 InputPoint::WithOptions(event) if full || all_gluon => {
                     if event.one_loop_hard.is_some() && (!all_gluon || full) {
                         return Err("a per-point one_loop_hard is supported by full_gluon_poles without a native anchor".into());
+                    }
+                    if event.cdr_hard_epsilon_one.is_some() && request.native_cdr {
+                        return Err("select one CDR input: native_cdr or a supplied cdr_hard_epsilon_one".into());
                     }
                     if event.cdr_hard_epsilon_one.is_some() && !all_gluon {
                         return Err("a per-point cdr_hard_epsilon_one is supported by full_gluon_poles".into());
@@ -277,6 +290,23 @@ fn evaluate_request(request: Request) -> Result<(), String> {
             };
             if all_gluon {
                 write_batch(&points, |e| {
+                    if request.native_cdr {
+                        let table = e
+                            .reduction_table
+                            .as_deref()
+                            .map(PointReductionTable::open)
+                            .transpose()?;
+                        return calc.full_gluon_poles_with_cdr(
+                            &e.point,
+                            mu_squared,
+                            FullVirtualEvaluation {
+                                waypoints: &e.waypoints,
+                                causal_height: e.causal_height,
+                                reduction_table: table.as_ref(),
+                                warm_digits: e.warm_digits,
+                            },
+                        );
+                    }
                     full_gluon_poles_from_virtual(&e.point, &evaluate(e)?, e.cdr_hard_epsilon_one)
                 })
             } else if two_loop {
@@ -339,7 +369,7 @@ fn main() -> std::process::ExitCode {
                 "full_gluon_poles requires gg, n_light=5 and one massive top. The Born fixes powers -4 and -3. ",
                 "An anchor supplies native one-loop colours (default last_epsilon_power=1), or pass per-point one_loop_hard ",
                 "with kind finite_interference, colour_amplitudes or colour_bilinears, finite and optional epsilon_one rows. ",
-                "The CDR single requires per-point cdr_hard_epsilon_one, the signed inclusive order-one CDR hard projection. ",
+                "For the CDR simple pole choose native_cdr=true with a native gg anchor through order +1, or supply the signed inclusive order-one cdr_hard_epsilon_one per point. ",
                 "Set boundary_cache to persist scalar sources.\n",
                 "full_virtual requires anchor (five external momenta) and n_light = 5. ",
                 "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",
