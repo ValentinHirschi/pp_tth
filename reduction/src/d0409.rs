@@ -33,8 +33,8 @@ struct Edge {
     shift: [i64; 4],
     massless: bool,
     pdg: i64,
-    source: usize,
-    target: usize,
+    source: Option<usize>,
+    target: Option<usize>,
     external: bool,
 }
 #[derive(Deserialize)]
@@ -531,4 +531,46 @@ pub fn campaign(numerator_json: &str) -> Result<(Value, Value, Value), String> {
         "elapsed_seconds_before_export":total.elapsed().as_secs_f64()});
     let top_pinch = top_sector::certify(&gen_rows, &edges, &input.physical_point, &numer)?;
     Ok((fixture, metrics, top_pinch))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn signed_source_resolves_internal_edges_with_open_external_ends() {
+        let input: Input = serde_json::from_str(GRAPH).unwrap();
+        let internal: Vec<_> = input
+            .native_graph
+            .edges
+            .iter()
+            .filter(|e| !e.external)
+            .collect();
+        assert_eq!(internal.len(), 8);
+        assert!(
+            internal
+                .iter()
+                .all(|e| e.source.is_some() && e.target.is_some())
+        );
+        let external: Vec<_> = input
+            .native_graph
+            .edges
+            .iter()
+            .filter(|e| e.external)
+            .collect();
+        assert_eq!(external.len(), 5);
+        assert!(
+            external
+                .iter()
+                .all(|e| e.source.is_some() ^ e.target.is_some())
+        );
+        let numerator: Numerator = serde_json::from_str(include_str!(
+            "../../benchmarks/two-loop-D0409-scalar-requests.json"
+        ))
+        .unwrap();
+        assert_eq!(
+            input.physical_point.coordinates,
+            numerator.exact_kinematic_chart
+        );
+        assert_eq!(input.native_graph.id, numerator.native_id);
+    }
 }

@@ -1,0 +1,328 @@
+{
+  "graph": "gg → tt̄H, D0409, native diagram 03d24d5e579365973675dfdb14728450",
+  "kinematics": "Archived 500 GeV event, D=37/10, p=1000000007, one ordered colour and one helicity",
+  "cluster": "University of Bern UBELIX",
+  "scope": "The worker reads a sparse IBP system from the mirrored project directory, performs Gaussian elimination, checks pivot columns and target maps, and reduces held-out identities to zero. Row generation and numerical evaluation of the resulting scalar integrals are separate operations.",
+  "coefficient_digest": "SHA-256 of each ordered list of [zero-based column, canonical residue] pairs encoded as compact JSON.",
+  "runs": [
+    {
+      "generation": "Signed momentum derivatives",
+      "slurm_job_id": "24631310",
+      "account": "gratis",
+      "partition": "epyc2",
+      "qos": "job_debug",
+      "allocated_cpus": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "slurm_elapsed_integer_seconds": 3,
+      "raw_result_sha256": "49ac05fa1220f84cf00cce3cc9616114253232258561eaae9d20a62a6632a195",
+      "worker_sha256": "c035c869766d0927e1371f20e9c292d64b5801e32078a0d9a4303debd159d685",
+      "submission_file_sha256": "e1b9f683f4164612a973ae922a9cf801c9edba7c39562a739990c37e230aa1f0",
+      "target_maps": [
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -1,
+            0
+          ],
+          "terms": 54,
+          "coefficient_sha256": "a33a217797655518803497f0f2cf7c45ed3f47c9999570f7840e6c40bb9435b9"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            -1
+          ],
+          "terms": 54,
+          "coefficient_sha256": "9f03972826b4eb3d8edf3508556e46f0e0e19613c52b1ef1ffabb7e76d15108a"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            0,
+            0
+          ],
+          "terms": 55,
+          "coefficient_sha256": "875d87615b928c119f09516235417f472877c2d623a716ba46e9934826b5c549"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -2,
+            0
+          ],
+          "terms": 219,
+          "coefficient_sha256": "6f14996b907749139e5dc71d70caa2d047dac33a4edebc1ceed1456cea16eb76"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          "terms": 219,
+          "coefficient_sha256": "2d59d6f49c814aa51eb84187ab844ba6abf906916c56b873de9c37ca26948a4b"
+        }
+      ],
+      "fixture_sha256": "7a5fa07f8744f0884211d68962adb21b165fe771f0cc7ce049127bd20760ba2a",
+      "rows": 624,
+      "columns": 2113,
+      "rank": 623,
+      "input_nonzeros": 6502,
+      "heldout_rows_checked": 11,
+      "read_seconds": 0.019096294068731368,
+      "elimination_seconds": 0.028532116091810167,
+      "wall_seconds": 0.05183030804619193,
+      "cpu_seconds": 0.040327968000000006,
+      "peak_rss_KiB_linux": 18644
+    },
+    {
+      "generation": "RustRed momentum-space IBP, including the extension at fixed integral columns",
+      "slurm_job_id": "24631341",
+      "account": "gratis",
+      "partition": "epyc2",
+      "qos": "job_debug",
+      "allocated_cpus": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "slurm_elapsed_integer_seconds": 0,
+      "raw_result_sha256": "c33ff0f5d9436835d8c2436b5f9d17565c3bbb9bc113b058454d521b208e5283",
+      "worker_sha256": "678bd4ea6d36900c27a6df19fcf4faa11c733a3089d3154155fa44ff2f31bd29",
+      "submission_file_sha256": "e1b9f683f4164612a973ae922a9cf801c9edba7c39562a739990c37e230aa1f0",
+      "target_maps": [
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -1,
+            0
+          ],
+          "terms": 54,
+          "coefficient_sha256": "a33a217797655518803497f0f2cf7c45ed3f47c9999570f7840e6c40bb9435b9"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            -1
+          ],
+          "terms": 54,
+          "coefficient_sha256": "9f03972826b4eb3d8edf3508556e46f0e0e19613c52b1ef1ffabb7e76d15108a"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            0,
+            0
+          ],
+          "terms": 55,
+          "coefficient_sha256": "875d87615b928c119f09516235417f472877c2d623a716ba46e9934826b5c549"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -2,
+            0
+          ],
+          "terms": 219,
+          "coefficient_sha256": "6f14996b907749139e5dc71d70caa2d047dac33a4edebc1ceed1456cea16eb76"
+        },
+        {
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          "terms": 219,
+          "coefficient_sha256": "2d59d6f49c814aa51eb84187ab844ba6abf906916c56b873de9c37ca26948a4b"
+        }
+      ],
+      "fixture_sha256": "96c645bc26ca2e594245d7d5036acac7b9f1d6e8bc4820362c065dc69b281d49",
+      "rows": 624,
+      "columns": 2113,
+      "rank": 623,
+      "input_nonzeros": 6502,
+      "heldout_rows_checked": 11,
+      "read_seconds": 0.010233093053102493,
+      "elimination_seconds": 0.028369678882882,
+      "wall_seconds": 0.047755274921655655,
+      "cpu_seconds": 0.045746933,
+      "peak_rss_KiB_linux": 18432,
+      "fixed_column_extension": {
+        "rank": 672,
+        "rows": 673,
+        "input_nonzeros": 6663,
+        "additional_row_updates": 33,
+        "additional_elimination_seconds": 0.00027606706134974957,
+        "heldout_rows_checked": 21,
+        "target_maps": [
+          {
+            "indices": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "terms": 54,
+            "coefficient_sha256": "a33a217797655518803497f0f2cf7c45ed3f47c9999570f7840e6c40bb9435b9"
+          },
+          {
+            "indices": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              -1
+            ],
+            "terms": 54,
+            "coefficient_sha256": "9f03972826b4eb3d8edf3508556e46f0e0e19613c52b1ef1ffabb7e76d15108a"
+          },
+          {
+            "indices": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              -1,
+              0,
+              0
+            ],
+            "terms": 55,
+            "coefficient_sha256": "875d87615b928c119f09516235417f472877c2d623a716ba46e9934826b5c549"
+          },
+          {
+            "indices": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              -2,
+              0
+            ],
+            "terms": 219,
+            "coefficient_sha256": "6f14996b907749139e5dc71d70caa2d047dac33a4edebc1ceed1456cea16eb76"
+          },
+          {
+            "indices": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "terms": 219,
+            "coefficient_sha256": "2d59d6f49c814aa51eb84187ab844ba6abf906916c56b873de9c37ca26948a4b"
+          }
+        ]
+      }
+    }
+  ]
+}
