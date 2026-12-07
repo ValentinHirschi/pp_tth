@@ -22,6 +22,8 @@ use crate::{
 use feynkit_graph::FeynmanDiagram;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+mod spin_degree;
+pub use spin_degree::CubicSpinDegree;
 use std::time::Instant;
 
 type Index = [u8; 11];
@@ -198,6 +200,80 @@ struct BoundGraph {
     ranks: [usize; 3],
 }
 
+/// A four-gluon vertex has three colour structures with different Lorentz
+/// tensors. Contract the separately factored summands through the graph
+/// before summing roots, keeping large colour × Lorentz arrays out of memory.
+fn two_loop_network(
+    g: &FeynmanDiagram,
+    graph: &TwoLoopGraphInfo,
+    channel: Channel,
+    d: usize,
+) -> Result<(Network, usize), String> {
+    use feynkit_graph::{NumeratorInterface, expressions::evaluate_overall_factor};
+    use symbolica::{atom::AtomView, prelude::AtomCore};
+    let quartic = |v: usize| {
+        let incident = graph
+            .edges
+            .iter()
+            .filter(|e| e.source == Some(v) || e.target == Some(v))
+            .collect::<Vec<_>>();
+        let valence: usize = incident
+            .iter()
+            .map(|e| usize::from(e.source == Some(v)) + usize::from(e.target == Some(v)))
+            .sum();
+        valence == 4 && incident.iter().all(|e| e.pdg == 21)
+    };
+    if !g.vertices().any(|(v, _)| quartic(v.0)) {
+        return native_network(g, channel, d);
+    }
+    let mut net = Network::new(d, super::external_hedges(g)?)?;
+    net.bind_couplings(crate::families::unit_qcd_couplings(g.model())?);
+    let mut fixed = Vec::new();
+    let mut choices = vec![Vec::<usize>::new()];
+    for (v, vertex) in g.vertices() {
+        let (a, _) = NumeratorInterface::export(&vertex.numerator);
+        if !quartic(v.0) {
+            super::input_indices(a.as_view(), &mut net, &mut fixed)?;
+            continue;
+        }
+        let expanded = a.expand();
+        let options = match expanded.as_view() {
+            AtomView::Add(parts) => parts.iter().collect::<Vec<_>>(),
+            x => vec![x],
+        };
+        let mut combinations = Vec::with_capacity(choices.len() * options.len());
+        for term in options {
+            let mut factor = Vec::new();
+            super::input_indices(term, &mut net, &mut factor)?;
+            for prior in &choices {
+                let mut next = prior.clone();
+                next.extend(&factor);
+                combinations.push(next);
+            }
+        }
+        choices = combinations;
+    }
+    for f in g
+        .edges()
+        .map(|(_, _, e)| &e.numerator)
+        .chain([g.numerator_prefactor(), g.projector()])
+    {
+        let (a, _) = NumeratorInterface::export(f);
+        super::input_indices(a.as_view(), &mut net, &mut fixed)?;
+    }
+    fixed.push(net.compile(evaluate_overall_factor(g.overall_factor().as_view()).as_view())?);
+    fixed.extend(net.external(channel == Channel::Gg)?);
+    let roots = choices
+        .into_iter()
+        .map(|mut f| {
+            f.extend(&fixed);
+            net.product(f)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let root = net.sum(roots)?;
+    Ok((net, root))
+}
+
 impl BoundGraph {
     fn new(
         g: &FeynmanDiagram,
@@ -207,7 +283,7 @@ impl BoundGraph {
         p: &PhaseSpacePoint,
         states: &[[[C64; 4]; 2]; 4],
     ) -> Result<Self, String> {
-        let (net, root) = native_network(g, channel, d)?;
+        let (net, root) = two_loop_network(g, info, channel, d)?;
         let edges_for = |i: Option<usize>| {
             info.edges
                 .iter()
@@ -481,6 +557,8 @@ pub struct TwoLoopCheck {
     pub max_absolute_error: f64,
     pub largest_weight_by_mu_support: [f64; 8],
     pub largest_weight_by_epsilon_power: [f64; 3],
+    pub cubic_spin_degree: Option<CubicSpinDegree>,
+    pub largest_unconstrained_weight_above_spin_degree: f64,
     pub compile_seconds: f64,
     pub interpolation_seconds: f64,
     pub heldout_seconds: f64,
@@ -581,7 +659,19 @@ impl TwoLoopNumerator {
         point: &PhaseSpacePoint,
         maximum_sites: usize,
     ) -> Result<Self, String> {
-        Self::reconstruct(g, channel, point, maximum_sites, None)
+        Self::reconstruct(g, channel, point, maximum_sites, None, None)
+    }
+
+    /// Replace the two incoming gluon wavefunction bases before reconstructing
+    /// the whole tensor. The top and antitop remain physical. This also permits
+    /// independent off-shell longitudinal tests of a gluon self energy.
+    pub fn from_gluon_polarizations(
+        g: &FeynmanDiagram,
+        point: &PhaseSpacePoint,
+        beams: [[[C64; 4]; 2]; 2],
+        maximum_sites: usize,
+    ) -> Result<Self, String> {
+        Self::reconstruct(g, Channel::Gg, point, maximum_sites, None, Some(beams))
     }
 
     /// Reconstruct the complete transverse polynomial at one fixed pair of
@@ -597,7 +687,7 @@ impl TwoLoopNumerator {
         if !cartesian.iter().all(|x| x.is_finite()) {
             return Err("nonfinite Cartesian loop point".into());
         }
-        Self::reconstruct(g, channel, point, maximum_sites, Some(cartesian))
+        Self::reconstruct(g, channel, point, maximum_sites, Some(cartesian), None)
     }
 
     fn reconstruct(
@@ -606,13 +696,22 @@ impl TwoLoopNumerator {
         point: &PhaseSpacePoint,
         maximum_sites: usize,
         fixed_cartesian: Option<[f64; 8]>,
+        beams: Option<[[[C64; 4]; 2]; 2]>,
     ) -> Result<Self, String> {
         let graph = TwoLoopGraphInfo::from_diagram(g)?;
-        if graph.loop_directions.len() < 3 {
-            return Err("the two loop momenta separate in this graph".into());
-        }
         let p = top_units(point)?;
-        let states = spin_states(channel, &p)?;
+        let mut states = spin_states(channel, &p)?;
+        if let Some(beams) = beams {
+            if beams
+                .iter()
+                .flatten()
+                .flatten()
+                .any(|z| !z.re.is_finite() || !z.im.is_finite())
+            {
+                return Err("nonfinite external gluon wavefunction".into());
+            }
+            states[..2].copy_from_slice(&beams);
+        }
         let timer = Instant::now();
         let first = BoundGraph::new(g, &graph, channel, 6, &p, &states)?;
         let ranks = first.ranks;
@@ -650,6 +749,9 @@ impl TwoLoopNumerator {
         let mut coefficients = BTreeMap::new();
         let mut by_mu = [0_f64; 8];
         let mut by_eps = [0_f64; 3];
+        let model_fingerprint = g.model().fingerprint().to_string();
+        let spin_degree = graph.cubic_spin_degree(&model_fingerprint);
+        let mut above_degree = 0_f64;
         for key in &sites {
             let mut w = [ZERO; 3];
             let mask = usize::from(key[8] > 0)
@@ -660,9 +762,18 @@ impl TwoLoopNumerator {
                     let x = a[key][h][col];
                     let delta = b[key][h][col] - x;
                     let d2 = c[key][h][col] - b[key][h][col] - delta;
-                    w[0][h][col] = x - delta * 2. + d2 * 3.;
-                    w[1][h][col] = -delta * 2. + d2 * 5.;
-                    w[2][h][col] = d2 * 2.;
+                    let raw = [x - delta * 2. + d2 * 3., -delta * 2. + d2 * 5., d2 * 2.];
+                    let values = if let Some(bound) = &spin_degree {
+                        for z in raw.iter().skip(1 + bound.maximum_degree) {
+                            above_degree = above_degree.max(z.re.hypot(z.im));
+                        }
+                        bound.constrained_epsilon(raw)
+                    } else {
+                        raw
+                    };
+                    for (row, value) in w.iter_mut().zip(values) {
+                        row[h][col] = value;
+                    }
                     for (i, v) in w.iter().enumerate() {
                         let z = v[h][col];
                         let mag = z.re.hypot(z.im);
@@ -674,6 +785,12 @@ impl TwoLoopNumerator {
             coefficients.insert(*key, w);
         }
         let interpolation_seconds = timer.elapsed().as_secs_f64();
+        if above_degree > 1e-9 * by_eps.into_iter().fold(1., f64::max) {
+            return Err(
+                "sampled two-loop spin-dimension dependence exceeds its cubic metric certificate"
+                    .into(),
+            );
+        }
         let mut out = Self {
             graph,
             coefficients,
@@ -693,6 +810,8 @@ impl TwoLoopNumerator {
                 max_absolute_error: 0.,
                 largest_weight_by_mu_support: by_mu,
                 largest_weight_by_epsilon_power: by_eps,
+                cubic_spin_degree: spin_degree,
+                largest_unconstrained_weight_above_spin_degree: above_degree,
                 compile_seconds,
                 interpolation_seconds,
                 heldout_seconds: 0.,

@@ -116,10 +116,13 @@ fn exponential(l: C64) -> [C64; 5] {
     result
 }
 
-// Coefficients of exp[Σ ln_n ε^n]. P=B² starts at ε^-2.
-// U=S/s=−Γ(1+2ε)Γ(1−ε)³/[4ε(1−2ε)(1−3ε/2)(1−3ε)Γ(1−3ε)]
-// starts at ε^-1. Both are evaluated at −s=1 with exp(2γ ε).
-fn pinch_series() -> ([f64; 5], [f64; 5]) {
+/// Massless propagator masters at Euclidean s=−1, with μ²=1 and the
+/// two-loop MS-bar measure exp(2γ ε). Returns P=B² at ε⁻² through ε²
+/// and U=S/s at ε⁻¹ through ε³. At other invariants multiply both
+/// Laurent series by exp[2ε log(μ²/(−s−i0))].
+/// Here S/s=−Γ(1+2ε)Γ(1−ε)³/[4ε(1−2ε)(1−3ε/2)(1−3ε)Γ(1−3ε)]
+/// before inserting the MS-bar exponential.
+pub fn pinch_series() -> ([f64; 5], [f64; 5]) {
     let zeta = [0., 0., PI * PI / 6., ZETA3, PI.powi(4) / 90.];
     let mut log_p = [0.; 5];
     let mut log_u = [0.; 5];

@@ -7,11 +7,12 @@
 
 mod algebra;
 mod assembly;
+pub mod kite;
 mod network;
 mod polynomial;
 mod table;
 mod two_loop;
-pub use two_loop::{TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo, TwoLoopNumerator, TwoLoopWitness};
+pub use two_loop::{CubicSpinDegree, TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo, TwoLoopNumerator, TwoLoopWitness};
 mod wide;
 pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
 pub use polynomial::{

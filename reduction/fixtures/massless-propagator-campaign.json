@@ -1,0 +1,987 @@
+{
+  "schema": "pp-tth-signed-massless-propagator-campaign-v1",
+  "rustred_revision": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+  "symbolica_revision": "394f6e16d97823ac3920e95a5537741a26622dcd",
+  "denominators": [
+    "k^2",
+    "(k+q)^2",
+    "l^2",
+    "(l+q)^2",
+    "(k-l)^2"
+  ],
+  "normalization": "I(a)=s^(4-sum(a)) [C_P(d) P + C_S(d) S/s], s=q^2",
+  "basis": {
+    "P": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "S": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "campaigns": {
+    "abelian-current": {
+      "artifact": "two-loop-abelian-current-propagator-rows.json.gz",
+      "raw_sha256": "52dd13a706cecf7f524444ce276e47dbfd1de6eddca1d2a48749833abf6031cb",
+      "compressed_sha256": "784aff9362e012fe01842e9b393f5b8fcff43007584de1a73e71a21c6bf89c31",
+      "compressed_bytes": 1249,
+      "raw_bytes": 18811,
+      "source_demand_sha256": "d6dd7b706a977b78f917cb502422eeab35cd6f9f27a9899bdd438ab898f6243f",
+      "fit_variable": "d",
+      "fit_method": "ordinary finite-field Laporta row reduction of all five propagators, univariate dimension fit and rational CRT lift",
+      "phase_space": "external virtualities sampled independently from D, restored by exact integral homogeneity",
+      "targets": 38,
+      "coefficient_patterns": {
+        "P": 2,
+        "P+S_over_s": 1,
+        "S_over_s": 11,
+        "zero": 24
+      },
+      "maximum_polynomial_degrees_numerator_denominator": [
+        2,
+        2
+      ],
+      "maximum_coefficient_height_bits": 5,
+      "rank_distribution": {
+        "0": 28,
+        "1": 10
+      },
+      "native_selection": {
+        "candidate_rows": 480,
+        "closure_pivots": 26,
+        "columns": 346,
+        "master_count": 3,
+        "nonzero_terms": 2288,
+        "rank": 314,
+        "seeds": 80,
+        "selected_rows": 65,
+        "selection_wall_seconds": 0.015327154,
+        "zero_targets": 24
+      },
+      "raw_native_masters": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "independent_integrated_masters": 2,
+      "training": [
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387847,
+          "remaining_cells": 76
+        },
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387817,
+          "remaining_cells": 0
+        }
+      ],
+      "singular_training_samples": 0,
+      "independent_heldout_samples": 12,
+      "independent_heldout_cells": 912,
+      "heldout_dimensions": [
+        "11/3",
+        "23/5",
+        "7/2"
+      ],
+      "heldout_events": [
+        [
+          "archived",
+          "2343056035488559/281474976710656"
+        ],
+        [
+          "sqrt750",
+          "2635938039924629/140737488355328"
+        ]
+      ],
+      "setup_seconds": 0.045582782,
+      "total_export_seconds": 0.237321993,
+      "probe_timings": {
+        "cached_laporta_samples": 16,
+        "cached_laporta_seconds": 0.004475761,
+        "fresh_laporta_samples": 14,
+        "fresh_laporta_seconds": 0.007950723,
+        "fresh_row_selection_seconds": 0.172012416,
+        "independent_index_samples": 14,
+        "independent_index_seconds": 0.002891544
+      },
+      "flavour_scope": "closed light quark, Abelian exchange and two self-energy insertions"
+    },
+    "pure-gluon-D0453": {
+      "artifact": "two-loop-pure-gluon-d0453-propagator-rows.json.gz",
+      "raw_sha256": "15f5777272455b5af05d61bafcd4d0a6787077ac4805129ce12e5bbcada8fd6a",
+      "compressed_sha256": "db50fe321a3bb9f440dc08b65b4f550f7b772d52a6bbd7c981a4179d1b6782b3",
+      "compressed_bytes": 1577,
+      "raw_bytes": 35269,
+      "source_demand_sha256": "d5a188b4ce1ad080dab14771c4f1ae9733f2b09c4a6e2b719cfe113f8313ec70",
+      "fit_variable": "d",
+      "fit_method": "ordinary finite-field Laporta row reduction of all five propagators, univariate dimension fit and rational CRT lift",
+      "phase_space": "external virtualities sampled independently from D, restored by exact integral homogeneity",
+      "targets": 81,
+      "coefficient_patterns": {
+        "P": 2,
+        "P+S_over_s": 1,
+        "S_over_s": 26,
+        "zero": 52
+      },
+      "maximum_polynomial_degrees_numerator_denominator": [
+        2,
+        2
+      ],
+      "maximum_coefficient_height_bits": 6,
+      "rank_distribution": {
+        "0": 27,
+        "1": 33,
+        "2": 19,
+        "3": 2
+      },
+      "native_selection": {
+        "candidate_rows": 1116,
+        "closure_pivots": 60,
+        "columns": 672,
+        "master_count": 3,
+        "nonzero_terms": 5412,
+        "rank": 632,
+        "seeds": 186,
+        "selected_rows": 117,
+        "selection_wall_seconds": 0.016279809,
+        "zero_targets": 52
+      },
+      "raw_native_masters": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "independent_integrated_masters": 2,
+      "training": [
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387847,
+          "remaining_cells": 162
+        },
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387817,
+          "remaining_cells": 0
+        }
+      ],
+      "singular_training_samples": 0,
+      "independent_heldout_samples": 12,
+      "independent_heldout_cells": 1944,
+      "heldout_dimensions": [
+        "11/3",
+        "23/5",
+        "7/2"
+      ],
+      "heldout_events": [
+        [
+          "archived",
+          "2343056035488559/281474976710656"
+        ],
+        [
+          "sqrt750",
+          "2635938039924629/140737488355328"
+        ]
+      ],
+      "setup_seconds": 0.020257916,
+      "total_export_seconds": 0.245235546,
+      "probe_timings": {
+        "cached_laporta_samples": 16,
+        "cached_laporta_seconds": 0.0058447329999999995,
+        "fresh_laporta_samples": 14,
+        "fresh_laporta_seconds": 0.012220521000000002,
+        "fresh_row_selection_seconds": 0.19197919300000002,
+        "independent_index_samples": 14,
+        "independent_index_seconds": 0.008729508
+      },
+      "flavour_scope": "zero closed quark loops, Feynman-gauge gluonic self-energy and graph-specific partner numerators",
+      "native_graph_id": "2ac4f3a1d55ebb01a1e2c504525a9d54",
+      "native_name": "D0453",
+      "native_loop_route": {
+        "k_prime": [
+          0,
+          1,
+          0
+        ],
+        "l_prime": [
+          1,
+          1,
+          0
+        ],
+        "native_edge_slots": {
+          "10": 2,
+          "11": 1,
+          "12": 3,
+          "8": 4,
+          "9": 0
+        },
+        "physical_powers": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "upstream_angular_checks": [
+        {
+          "complex_helicity_colours": 48,
+          "largest_amplitude": 21.073808333752005,
+          "max_absolute": 1.1331151792018845e-13,
+          "max_scaled": 5.376888511352154e-15,
+          "native_loop_invariants": [
+            -1.1399999999999997,
+            -0.4308999999999998,
+            0.2794999999999999,
+            2.1350259665320253,
+            -3.9238315060588573
+          ],
+          "orthogonal_frames": 1008,
+          "relative_to_direct_nonzero_norm": 5.376888511352154e-15,
+          "scalar_denominators": [
+            -0.4308999999999998,
+            3.9694757214174183,
+            -1.0118999999999998,
+            5.523501687949444,
+            -1.1399999999999997
+          ],
+          "spatial_dimension": 5,
+          "spin_dimension": 6
+        },
+        {
+          "complex_helicity_colours": 48,
+          "largest_amplitude": 21.354939702119534,
+          "max_absolute": 1.0578275823857143e-13,
+          "max_scaled": 4.9535498443984e-15,
+          "native_loop_invariants": [
+            -1.1399999999999997,
+            -0.4308999999999998,
+            0.2794999999999999,
+            2.1350259665320253,
+            -3.9238315060588573
+          ],
+          "orthogonal_frames": 3192,
+          "relative_to_direct_nonzero_norm": 4.9535498443984e-15,
+          "scalar_denominators": [
+            -0.4308999999999998,
+            3.9694757214174183,
+            -1.0118999999999998,
+            5.523501687949444,
+            -1.1399999999999997
+          ],
+          "spatial_dimension": 6,
+          "spin_dimension": 7
+        }
+      ]
+    },
+    "pure-gluon-first12": {
+      "artifact": "two-loop-pure-gluon-first12-propagator-rows.json.gz",
+      "raw_sha256": "0647bb9d8037e3f4c601a6c81677eb0a2ee4f203add30b274f9ae2182186d835",
+      "compressed_sha256": "8cabc948424cf06598caec3925bec1dc0e32938fa297463e6d40d7ead0641c99",
+      "compressed_bytes": 2021,
+      "raw_bytes": 60496,
+      "source_demand_sha256": "e79cd6b6811be4ef0591d622e32fe6d2815da07898ca751a053379d65936813c",
+      "fit_variable": "d",
+      "fit_method": "ordinary finite-field Laporta row reduction of all five propagators, univariate dimension fit and rational CRT lift",
+      "phase_space": "external virtualities sampled independently from D, restored by exact integral homogeneity",
+      "targets": 148,
+      "coefficient_patterns": {
+        "P": 2,
+        "P+S_over_s": 1,
+        "S_over_s": 35,
+        "zero": 110
+      },
+      "maximum_polynomial_degrees_numerator_denominator": [
+        2,
+        2
+      ],
+      "maximum_coefficient_height_bits": 6,
+      "rank_distribution": {
+        "0": 47,
+        "1": 55,
+        "2": 35,
+        "3": 11
+      },
+      "native_selection": {
+        "candidate_rows": 1116,
+        "closure_pivots": 105,
+        "columns": 672,
+        "master_count": 3,
+        "nonzero_terms": 5412,
+        "rank": 632,
+        "seeds": 186,
+        "selected_rows": 183,
+        "selection_wall_seconds": 0.01865758,
+        "zero_targets": 110
+      },
+      "raw_native_masters": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "independent_integrated_masters": 2,
+      "training": [
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387847,
+          "remaining_cells": 296
+        },
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387817,
+          "remaining_cells": 0
+        }
+      ],
+      "singular_training_samples": 0,
+      "independent_heldout_samples": 12,
+      "independent_heldout_cells": 3552,
+      "heldout_dimensions": [
+        "11/3",
+        "23/5",
+        "7/2"
+      ],
+      "heldout_events": [
+        [
+          "archived",
+          "2343056035488559/281474976710656"
+        ],
+        [
+          "sqrt750",
+          "2635938039924629/140737488355328"
+        ]
+      ],
+      "setup_seconds": 0.061046601,
+      "total_export_seconds": 0.296659228,
+      "probe_timings": {
+        "cached_laporta_samples": 16,
+        "cached_laporta_seconds": 0.01011381,
+        "fresh_laporta_samples": 14,
+        "fresh_laporta_seconds": 0.016955713,
+        "fresh_row_selection_seconds": 0.18503979800000003,
+        "independent_index_samples": 14,
+        "independent_index_seconds": 0.013549148
+      },
+      "flavour_scope": "zero closed quark loops, Feynman-gauge gluonic self-energy and graph-specific partner numerators",
+      "source_graphs": [
+        {
+          "id": "14eb2d8aaf9db4050ef455f865ec37a8",
+          "name": "D0221",
+          "five_light_flavour_label": "D0237",
+          "targets": 66,
+          "target_sha256": "6193d0467a74872a340bde5b99dd15055c451b2e9f9924e7862e3157ca4ad998"
+        },
+        {
+          "id": "4dbcab2dd46b31f984a78fa2171fabd0",
+          "name": "D0042",
+          "five_light_flavour_label": "D0042",
+          "targets": 66,
+          "target_sha256": "86b029b396e80af9ea0d3406d59954c8fe4da60bd2666487dbaab22332a5e29c"
+        },
+        {
+          "id": "6d22c550908ae07bb4e386a601be829e",
+          "name": "D0044",
+          "five_light_flavour_label": "D0044",
+          "targets": 41,
+          "target_sha256": "8df08e54bda339e3d019bad6686d156f30ea6dd8e1f38698e3070877c9cc8c81"
+        },
+        {
+          "id": "8f28f7c91a419f2184eb69b88a7a7618",
+          "name": "D0080",
+          "five_light_flavour_label": "D0080",
+          "targets": 66,
+          "target_sha256": "e7b4a48a641c764b5b86f68d48924fb4703562637f745785c0218fd83b1b5301"
+        },
+        {
+          "id": "918445a7e33c39e5968be27548be386c",
+          "name": "D0218",
+          "five_light_flavour_label": "D0234",
+          "targets": 66,
+          "target_sha256": "6193d0467a74872a340bde5b99dd15055c451b2e9f9924e7862e3157ca4ad998"
+        },
+        {
+          "id": "a258fc6307c4b9cb64c2193bbf4b26a6",
+          "name": "D0045",
+          "five_light_flavour_label": "D0045",
+          "targets": 41,
+          "target_sha256": "8532f7eac0e4d412a8b131d100adc012832cc6643bc30e0e61674a4cca21cb20"
+        },
+        {
+          "id": "a8356d84b23c80c9a6ca2f05988d205c",
+          "name": "D0046",
+          "five_light_flavour_label": "D0046",
+          "targets": 66,
+          "target_sha256": "86b029b396e80af9ea0d3406d59954c8fe4da60bd2666487dbaab22332a5e29c"
+        },
+        {
+          "id": "b68f6a7e4248f8fb423f4f3cb26e9022",
+          "name": "D0040",
+          "five_light_flavour_label": "D0040",
+          "targets": 41,
+          "target_sha256": "8df08e54bda339e3d019bad6686d156f30ea6dd8e1f38698e3070877c9cc8c81"
+        },
+        {
+          "id": "cb77e8475d2bf191c1dd415aec266e44",
+          "name": "D0082",
+          "five_light_flavour_label": "D0082",
+          "targets": 66,
+          "target_sha256": "e7b4a48a641c764b5b86f68d48924fb4703562637f745785c0218fd83b1b5301"
+        },
+        {
+          "id": "cc53ea14f3b4ee4b8b35f4787295cc4a",
+          "name": "D0041",
+          "five_light_flavour_label": "D0041",
+          "targets": 41,
+          "target_sha256": "8532f7eac0e4d412a8b131d100adc012832cc6643bc30e0e61674a4cca21cb20"
+        },
+        {
+          "id": "d9eb086632e64a433f35048406a2d83e",
+          "name": "D0083",
+          "five_light_flavour_label": "D0083",
+          "targets": 81,
+          "target_sha256": "4e07e9291f054faeab7a449dabc11fcacb41fa86fd7d84face27efcfd1cf4a96"
+        },
+        {
+          "id": "f36113b35f455443414bdc0cefac4d42",
+          "name": "D0081",
+          "five_light_flavour_label": "D0081",
+          "targets": 81,
+          "target_sha256": "4e07e9291f054faeab7a449dabc11fcacb41fa86fd7d84face27efcfd1cf4a96"
+        }
+      ]
+    },
+    "pure-gluon-iterated": {
+      "artifact": "two-loop-pure-gluon-iterated-propagator-rows.json.gz",
+      "raw_sha256": "1dbc8ea10c2d250f164f988f84c95726ebdbf27b66117f685ce58478209dc705",
+      "compressed_sha256": "5104816e181e98ac8e5fea6206e12f1dff804ecff903005fba0ef0cc2f98682a",
+      "compressed_bytes": 1230,
+      "raw_bytes": 21509,
+      "source_demand_sha256": "2813c5e1d816168ec711e15f3fabdd6a2f550c449f52126ce39ea8d0bc7dcc94",
+      "fit_variable": "d",
+      "fit_method": "ordinary finite-field Laporta row reduction of all five propagators, univariate dimension fit and rational CRT lift",
+      "phase_space": "external virtualities sampled independently from D, restored by exact integral homogeneity",
+      "targets": 46,
+      "coefficient_patterns": {
+        "P": 3,
+        "zero": 43
+      },
+      "maximum_polynomial_degrees_numerator_denominator": [
+        1,
+        1
+      ],
+      "maximum_coefficient_height_bits": 3,
+      "rank_distribution": {
+        "0": 16,
+        "1": 25,
+        "2": 5
+      },
+      "native_selection": {
+        "candidate_rows": 378,
+        "closure_pivots": 6,
+        "columns": 249,
+        "master_count": 3,
+        "nonzero_terms": 1712,
+        "rank": 237,
+        "seeds": 63,
+        "selected_rows": 8,
+        "selection_wall_seconds": 0.015656396,
+        "zero_targets": 43
+      },
+      "raw_native_masters": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "independent_integrated_masters": 2,
+      "training": [
+        {
+          "accepted_dimension_and_virtuality_samples": 6,
+          "prime": 4611686018427387847,
+          "remaining_cells": 92
+        },
+        {
+          "accepted_dimension_and_virtuality_samples": 6,
+          "prime": 4611686018427387817,
+          "remaining_cells": 0
+        }
+      ],
+      "singular_training_samples": 0,
+      "independent_heldout_samples": 12,
+      "independent_heldout_cells": 1104,
+      "heldout_dimensions": [
+        "11/3",
+        "23/5",
+        "7/2"
+      ],
+      "heldout_events": [
+        [
+          "archived",
+          "2343056035488559/281474976710656"
+        ],
+        [
+          "sqrt750",
+          "2635938039924629/140737488355328"
+        ]
+      ],
+      "setup_seconds": 0.064510354,
+      "total_export_seconds": 0.19543972,
+      "probe_timings": {
+        "cached_laporta_samples": 12,
+        "cached_laporta_seconds": 0.003663365,
+        "fresh_laporta_samples": 14,
+        "fresh_laporta_seconds": 0.009147767999999999,
+        "fresh_row_selection_seconds": 0.11025428799999999,
+        "independent_index_samples": 14,
+        "independent_index_seconds": 0.001820537
+      },
+      "flavour_scope": "zero closed quark loops, Feynman-gauge gluonic self-energy and graph-specific partner numerators",
+      "source_graphs": [
+        {
+          "id": "50f3e9af842c1d0dbe5d48c99bb82980",
+          "name": "D0220",
+          "five_light_flavour_label": "D0236",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "5d2633b7c233646dc41fb6bf5060db8c",
+          "name": "D0223",
+          "five_light_flavour_label": "D0239",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "5fc5d4c1562610afdc351635c137c362",
+          "name": "D0047",
+          "five_light_flavour_label": "D0047",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "63e91dac9d23691f94b8642d01aba9b6",
+          "name": "D0043",
+          "five_light_flavour_label": "D0043",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "a793a23c16e638bfc0f6c5e482e53f32",
+          "name": "D0454",
+          "five_light_flavour_label": "D0502",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "bb2cbd1d43520593d94f326a9faad7c2",
+          "name": "D0219",
+          "five_light_flavour_label": "D0235",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "bc531e9f11121dafd69b3ff73baa4b86",
+          "name": "D0451",
+          "five_light_flavour_label": "D0499",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        },
+        {
+          "id": "e8df75d61c7e6a13d7385ae1b6a162be",
+          "name": "D0222",
+          "five_light_flavour_label": "D0238",
+          "targets": 46,
+          "target_sha256": "2adbe81c7a2016999b5e4e228c81b465f0d9fb689ad7eb54a251fab435b24bdf"
+        }
+      ]
+    },
+    "pure-gluon-completion": {
+      "artifact": "two-loop-pure-gluon-completion-propagator-rows.json.gz",
+      "raw_sha256": "4809bc98a6b0a7bf54109bafa45c9f66e34d59e245a8469653c4a5bba87ff54f",
+      "compressed_sha256": "2826b83c194a5ab2590ea5e4ef94a9abb1731e5bb0101a700f7eed8f66838544",
+      "compressed_bytes": 2210,
+      "raw_bytes": 71740,
+      "source_demand_sha256": "c94d0abcc212b358b82f78921114fb01484588bd5bd611d89f368adab85ec78a",
+      "fit_variable": "d",
+      "fit_method": "ordinary finite-field Laporta row reduction of all five propagators, univariate dimension fit and rational CRT lift",
+      "phase_space": "external virtualities sampled independently from D, restored by exact integral homogeneity",
+      "targets": 178,
+      "coefficient_patterns": {
+        "P": 2,
+        "P+S_over_s": 1,
+        "S_over_s": 38,
+        "zero": 137
+      },
+      "maximum_polynomial_degrees_numerator_denominator": [
+        2,
+        2
+      ],
+      "maximum_coefficient_height_bits": 6,
+      "rank_distribution": {
+        "0": 55,
+        "1": 67,
+        "2": 42,
+        "3": 14
+      },
+      "native_selection": {
+        "candidate_rows": 1116,
+        "closure_pivots": 111,
+        "columns": 672,
+        "master_count": 3,
+        "nonzero_terms": 5412,
+        "rank": 632,
+        "seeds": 186,
+        "selected_rows": 191,
+        "selection_wall_seconds": 0.021562121,
+        "zero_targets": 137
+      },
+      "raw_native_masters": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "independent_integrated_masters": 2,
+      "training": [
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387847,
+          "remaining_cells": 356
+        },
+        {
+          "accepted_dimension_and_virtuality_samples": 8,
+          "prime": 4611686018427387817,
+          "remaining_cells": 0
+        }
+      ],
+      "singular_training_samples": 0,
+      "independent_heldout_samples": 12,
+      "independent_heldout_cells": 4272,
+      "heldout_dimensions": [
+        "11/3",
+        "23/5",
+        "7/2"
+      ],
+      "heldout_events": [
+        [
+          "archived",
+          "2343056035488559/281474976710656"
+        ],
+        [
+          "sqrt750",
+          "2635938039924629/140737488355328"
+        ]
+      ],
+      "setup_seconds": 0.070645139,
+      "total_export_seconds": 0.308259186,
+      "probe_timings": {
+        "cached_laporta_samples": 16,
+        "cached_laporta_seconds": 0.010486195,
+        "fresh_laporta_samples": 14,
+        "fresh_laporta_seconds": 0.016706263000000002,
+        "fresh_row_selection_seconds": 0.183941021,
+        "independent_index_samples": 14,
+        "independent_index_seconds": 0.015269636999999999
+      },
+      "flavour_scope": "zero closed quark loops, Feynman-gauge gluonic self-energy and graph-specific partner numerators",
+      "source_graphs": [
+        {
+          "id": "133587e8d96a1383d0d20215d910d42c",
+          "name": "D0529",
+          "five_light_flavour_label": "D0577",
+          "targets": 0,
+          "target_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "id": "14eb2d8aaf9db4050ef455f865ec37a8",
+          "name": "D0221",
+          "five_light_flavour_label": "D0237",
+          "targets": 66,
+          "target_sha256": "6193d0467a74872a340bde5b99dd15055c451b2e9f9924e7862e3157ca4ad998"
+        },
+        {
+          "id": "2a83777027b7922945102d9c40d7fc8a",
+          "name": "D0525",
+          "five_light_flavour_label": "D0573",
+          "targets": 0,
+          "target_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "id": "2ac4f3a1d55ebb01a1e2c504525a9d54",
+          "name": "D0453",
+          "five_light_flavour_label": "D0501",
+          "targets": 81,
+          "target_sha256": "d5a188b4ce1ad080dab14771c4f1ae9733f2b09c4a6e2b719cfe113f8313ec70"
+        },
+        {
+          "id": "2e865697b4a2576b42dbb033a28423fc",
+          "name": "D0531",
+          "five_light_flavour_label": "D0579",
+          "targets": 16,
+          "target_sha256": "0d817c8b513cf857f8fc1edcc562d99c535e352abbb406f51ebb8d3f67b595e3"
+        },
+        {
+          "id": "31225f024614941122a3c911c5411c9a",
+          "name": "D0527",
+          "five_light_flavour_label": "D0575",
+          "targets": 16,
+          "target_sha256": "0d817c8b513cf857f8fc1edcc562d99c535e352abbb406f51ebb8d3f67b595e3"
+        },
+        {
+          "id": "41e5e25848bc78113686d02b235e4e68",
+          "name": "D0450",
+          "five_light_flavour_label": "D0498",
+          "targets": 81,
+          "target_sha256": "d5a188b4ce1ad080dab14771c4f1ae9733f2b09c4a6e2b719cfe113f8313ec70"
+        },
+        {
+          "id": "43d3e1fc28f30c63992dd038737fc468",
+          "name": "D0526",
+          "five_light_flavour_label": "D0574",
+          "targets": 13,
+          "target_sha256": "aeb0786c995ff816ba0d36ba0c643c3037ba5e082fab2828b36592929a97aa6c"
+        },
+        {
+          "id": "4727e8887858cc37a54cd6757f73dada",
+          "name": "D1352",
+          "five_light_flavour_label": "D1644",
+          "targets": 1,
+          "target_sha256": "fc6bd2055d20da99f961fb32f8408ada72e3587f74936f6406eb3adc7bdc871c"
+        },
+        {
+          "id": "4dbcab2dd46b31f984a78fa2171fabd0",
+          "name": "D0042",
+          "five_light_flavour_label": "D0042",
+          "targets": 66,
+          "target_sha256": "86b029b396e80af9ea0d3406d59954c8fe4da60bd2666487dbaab22332a5e29c"
+        },
+        {
+          "id": "6d22c550908ae07bb4e386a601be829e",
+          "name": "D0044",
+          "five_light_flavour_label": "D0044",
+          "targets": 41,
+          "target_sha256": "8df08e54bda339e3d019bad6686d156f30ea6dd8e1f38698e3070877c9cc8c81"
+        },
+        {
+          "id": "71d18e7c6db8c609486a79f8ac76f182",
+          "name": "D0528",
+          "five_light_flavour_label": "D0576",
+          "targets": 10,
+          "target_sha256": "4790838e6906b003cc9e0588cf229bf6ab973676aba45cd1b5703918eb5df443"
+        },
+        {
+          "id": "8f28f7c91a419f2184eb69b88a7a7618",
+          "name": "D0080",
+          "five_light_flavour_label": "D0080",
+          "targets": 66,
+          "target_sha256": "e7b4a48a641c764b5b86f68d48924fb4703562637f745785c0218fd83b1b5301"
+        },
+        {
+          "id": "918445a7e33c39e5968be27548be386c",
+          "name": "D0218",
+          "five_light_flavour_label": "D0234",
+          "targets": 66,
+          "target_sha256": "6193d0467a74872a340bde5b99dd15055c451b2e9f9924e7862e3157ca4ad998"
+        },
+        {
+          "id": "9f430b80214c619730ba9f33671eff66",
+          "name": "D1351",
+          "five_light_flavour_label": "D1643",
+          "targets": 1,
+          "target_sha256": "fc6bd2055d20da99f961fb32f8408ada72e3587f74936f6406eb3adc7bdc871c"
+        },
+        {
+          "id": "a258fc6307c4b9cb64c2193bbf4b26a6",
+          "name": "D0045",
+          "five_light_flavour_label": "D0045",
+          "targets": 41,
+          "target_sha256": "8532f7eac0e4d412a8b131d100adc012832cc6643bc30e0e61674a4cca21cb20"
+        },
+        {
+          "id": "a400704a640f0fc1946bb36a51a18a46",
+          "name": "D0259",
+          "five_light_flavour_label": "D0275",
+          "targets": 0,
+          "target_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "id": "a8356d84b23c80c9a6ca2f05988d205c",
+          "name": "D0046",
+          "five_light_flavour_label": "D0046",
+          "targets": 66,
+          "target_sha256": "86b029b396e80af9ea0d3406d59954c8fe4da60bd2666487dbaab22332a5e29c"
+        },
+        {
+          "id": "a8bbc4f6ebc1dafdb2f104c8a2d6a382",
+          "name": "D0530",
+          "five_light_flavour_label": "D0578",
+          "targets": 13,
+          "target_sha256": "aeb0786c995ff816ba0d36ba0c643c3037ba5e082fab2828b36592929a97aa6c"
+        },
+        {
+          "id": "b37227bf1f8a523f38b44c795f52aaca",
+          "name": "D0452",
+          "five_light_flavour_label": "D0500",
+          "targets": 66,
+          "target_sha256": "ece3be82d2584323ad99446f75724b377f9ae7f12277f7651b3a1621ae659ada"
+        },
+        {
+          "id": "b68f6a7e4248f8fb423f4f3cb26e9022",
+          "name": "D0040",
+          "five_light_flavour_label": "D0040",
+          "targets": 41,
+          "target_sha256": "8df08e54bda339e3d019bad6686d156f30ea6dd8e1f38698e3070877c9cc8c81"
+        },
+        {
+          "id": "c831a42219b6372f83fc78c05ae0fede",
+          "name": "D0449",
+          "five_light_flavour_label": "D0497",
+          "targets": 66,
+          "target_sha256": "ece3be82d2584323ad99446f75724b377f9ae7f12277f7651b3a1621ae659ada"
+        },
+        {
+          "id": "cb77e8475d2bf191c1dd415aec266e44",
+          "name": "D0082",
+          "five_light_flavour_label": "D0082",
+          "targets": 66,
+          "target_sha256": "e7b4a48a641c764b5b86f68d48924fb4703562637f745785c0218fd83b1b5301"
+        },
+        {
+          "id": "cc53ea14f3b4ee4b8b35f4787295cc4a",
+          "name": "D0041",
+          "five_light_flavour_label": "D0041",
+          "targets": 41,
+          "target_sha256": "8532f7eac0e4d412a8b131d100adc012832cc6643bc30e0e61674a4cca21cb20"
+        },
+        {
+          "id": "d9eb086632e64a433f35048406a2d83e",
+          "name": "D0083",
+          "five_light_flavour_label": "D0083",
+          "targets": 81,
+          "target_sha256": "4e07e9291f054faeab7a449dabc11fcacb41fa86fd7d84face27efcfd1cf4a96"
+        },
+        {
+          "id": "dff1b8c59f5b4c63bfde3f6793989c24",
+          "name": "D0532",
+          "five_light_flavour_label": "D0580",
+          "targets": 10,
+          "target_sha256": "4790838e6906b003cc9e0588cf229bf6ab973676aba45cd1b5703918eb5df443"
+        },
+        {
+          "id": "f36113b35f455443414bdc0cefac4d42",
+          "name": "D0081",
+          "five_light_flavour_label": "D0081",
+          "targets": 81,
+          "target_sha256": "4e07e9291f054faeab7a449dabc11fcacb41fa86fd7d84face27efcfd1cf4a96"
+        },
+        {
+          "id": "f880e79af4e3f89b966b54f08e919bc8",
+          "name": "D0260",
+          "five_light_flavour_label": "D0276",
+          "targets": 0,
+          "target_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ],
+      "scaleless_vacuum_native_ids": [
+        "133587e8d96a1383d0d20215d910d42c",
+        "2a83777027b7922945102d9c40d7fc8a",
+        "a400704a640f0fc1946bb36a51a18a46",
+        "f880e79af4e3f89b966b54f08e919bc8"
+      ]
+    }
+  }
+}

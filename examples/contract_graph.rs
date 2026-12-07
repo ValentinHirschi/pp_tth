@@ -1,3 +1,7 @@
+#[path = "contract_graph/kite.rs"]
+mod kite;
+#[path = "contract_graph/kite_checks.rs"]
+mod kite_checks;
 #[path = "contract_graph/scalar_requests.rs"]
 mod scalar_requests;
 #[path = "contract_graph/two_loop.rs"]
@@ -26,6 +30,10 @@ fn physical_point(id: usize) -> Result<PhaseSpacePoint, String> {
         std::array::from_fn(|j| rows[i][j].as_str().unwrap().parse::<f64>().unwrap())
     });
     PhaseSpacePoint::new(p, 173.3, 125.).map_err(|e| e.to_string())
+}
+
+fn point_identity(p: &PhaseSpacePoint) -> serde_json::Value {
+    json!({"external_momenta_GeV":p.momenta(),"top_mass_GeV":p.top_mass(),"higgs_mass_GeV":p.higgs_mass()})
 }
 
 fn norm(z: C64) -> f64 {
@@ -74,6 +82,24 @@ fn main() -> Result<(), String> {
         };
         return scalar_requests::run(&p, graph, weights, spec);
     }
+    if mode == "two-loop-kite-project" {
+        let args = std::env::args().skip(2).collect::<Vec<_>>();
+        let [graph, weights, directory] = args.as_slice() else {
+            return Err(
+                "expected native graph JSONL, Cartesian weight JSONL and output directory".into(),
+            );
+        };
+        return kite::project(&p, graph, weights, directory);
+    }
+    if mode == "two-loop-kite-integrate" {
+        let args = std::env::args().skip(2).collect::<Vec<_>>();
+        let [directory, table, selection] = args.as_slice() else {
+            return Err(
+                "expected signed-weight directory, modular reduction and graph ID or full".into(),
+            );
+        };
+        return kite::integrate(&p, directory, table, selection);
+    }
     if mode == "point-chart" {
         let point = BankPoint::from_point(&p).map_err(|e| e.to_string())?;
         println!(
@@ -83,6 +109,26 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     let model = tt_h_model()?;
+    if matches!(
+        mode.as_str(),
+        "two-loop-kite-evaluate" | "two-loop-kite-longitudinal"
+    ) {
+        return kite::evaluate(
+            &p,
+            model,
+            &std::env::args().skip(2).collect::<Vec<_>>(),
+            mode == "two-loop-kite-longitudinal",
+        );
+    }
+    if mode == "two-loop-gg-self-energy-graphs" {
+        let directory = std::env::args().nth(2).ok_or("expected output directory")?;
+        let kind = match std::env::args().nth(3).as_deref() {
+            None | Some("proper") => pp_tth::contraction::kite::SelfEnergyKind::Proper,
+            Some("chain") => pp_tth::contraction::kite::SelfEnergyKind::Iterated,
+            _ => return Err("expected proper or chain for the self-energy subset".into()),
+        };
+        return kite::generate(&p, model, &directory, kind);
+    }
     if mode == "two-loop-scalar-native-check" {
         let args = std::env::args().skip(2).collect::<Vec<_>>();
         let [graph, converted] = args.as_slice() else {

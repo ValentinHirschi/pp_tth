@@ -6,6 +6,7 @@ pub mod graph;
 mod massless;
 pub mod nonplanar;
 pub mod pentagon;
+pub mod propagator_table;
 use crate::ibp::Laporta;
 pub use massless::MasslessKite;
 use rustred::algebra::Coefficient;

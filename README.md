@@ -36,6 +36,19 @@ Use the JSON contribution `two_loop_light_poles` or the Python function `pp_tth.
 
 Run `cargo run --release --offline --locked --example two_loop_poles` for the eight channel/kinematics comparisons to the Chen tables and the three bare-to-renormalized quark-channel checks from the Agarwal tables. The latter compare the computed UV addition plus the published bare coefficient to the independent IR pole prediction and the published finite coefficient. [Numeric results](benchmarks/two-loop-light-poles.json)
 
+## Two-loop gluon and ghost self energies
+
+The bare Feynman-gauge result includes the 28 proper and eight iterated self-energy graphs on the exchanged $s$-channel gluon. At the archived 500 GeV event, with $m_t=\mu=173.3$ GeV, $m_H=125$ GeV and unit couplings, their contributions to the unaveraged HV $2\,\mathrm{Re}\langle M_0|M_2\rangle$ sum to $-3.39349257563517\times10^{-5}$ GeV⁻² at finite order. The signed ordered coefficients agree with the independent covariant propagator calculation within $1.62\times10^{-13}$ in the reported scaled comparison. A separate boosted-event check at $\mu=157.1$ GeV covers the eight iterated graphs. [Signed projections, costs and conventions](benchmarks/two-loop-gluon-self-energy.json) · [Independent propagator calculation, Eqs. 6.3, 6.7 and 6.10](https://arxiv.org/abs/hep-ph/9801380)
+
+Build the native projection once, then supply the signed reduction table on standard input. The default uses the archived event. To use another physical event, append its JSON path and the renormalization scale in GeV. For the eight iterated diagrams select the `iterated` table and pass `chain` in place of `proper`.
+
+```sh
+cargo build --release --locked --offline --example contract_graph
+gzip -dc reduction/fixtures/two-loop-pure-gluon-completion-propagator-rows.json.gz |
+  RAYON_NUM_THREADS=1 flock "/tmp/pp-tth-symbolica-$UID.lock" \
+    target/release/examples/contract_graph two-loop-kite-evaluate proper -
+```
+
 ## Evaluate a physical point
 
 Supply five positive-energy four-momenta in GeV in the order beam 1, beam 2, top, antitop, Higgs. Each vector is `[E,px,py,pz]`. For quark annihilation, put the quark first. The examples use unit strong and Higgs–top vertex couplings. Results sum over colour without averaging the incoming states. Divide the spin sum by 36 for quarks or 256 for gluons to obtain the unpolarized initial-state average.

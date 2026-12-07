@@ -386,6 +386,15 @@ impl Network {
         Ok(factors[0])
     }
 
+    pub fn sum(&mut self, terms: Vec<NodeId>) -> Result<NodeId, String> {
+        let first = *terms.first().ok_or("empty tensor sum")?;
+        let axes = self.nodes[first].axes.clone();
+        if terms.iter().any(|&i| self.nodes[i].axes != axes) {
+            return Err("incompatible external slots in graph tensor sum".into());
+        }
+        Ok(self.push(axes, Op::Sum(terms)))
+    }
+
     fn offsets(
         &self,
         axes: &[usize],

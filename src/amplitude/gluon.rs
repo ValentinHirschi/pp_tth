@@ -27,6 +27,9 @@ pub struct GgBornHelicity {
     /// It applies at any loop-quark mass and is invariant under either
     /// incoming polarization's gauge shift.
     pub light_quark_current: C64,
+    /// The s-channel three-gluon Born graph, including the heavy current from
+    /// both Higgs placements, in the supplied external polarization gauge.
+    pub three_gluon_current: C64,
     pub colour_sum: f64,
 }
 
@@ -109,7 +112,7 @@ impl<'a> Tree<'a> {
         )
     }
 
-    fn ordered_amplitudes(&self, ext: [&Spinor; 4]) -> ([C64; 2], [C64; 2], C64) {
+    fn ordered_amplitudes(&self, ext: [&Spinor; 4]) -> ([C64; 2], [C64; 2], C64, C64) {
         let [e1, e2, ubar, v] = ext;
         let [p1, p2, _, _, k] = self.point.momenta();
         let (h, dmh) = heavy_currents(
@@ -149,7 +152,7 @@ impl<'a> Tree<'a> {
                 insertion[order] += dm;
             }
         }
-        (amplitude, insertion, light_quark_current)
+        (amplitude, insertion, light_quark_current, s_channel)
     }
 }
 
@@ -179,7 +182,7 @@ impl GgBorn {
                 &states.top_bar[c],
                 &states.antitop[d],
             ];
-            let (amplitudes, internal_mass_insertion, light_quark_current) =
+            let (amplitudes, internal_mass_insertion, light_quark_current, three_gluon_current) =
                 tree.ordered_amplitudes(ext);
             let [v, w] = amplitudes;
             let colour_sum = GG_COLOUR_GRAM[0][0] * (v.norm_squared() + w.norm_squared())
@@ -189,6 +192,7 @@ impl GgBorn {
                 amplitudes,
                 internal_mass_insertion,
                 light_quark_current,
+                three_gluon_current,
                 colour_sum,
             }
         });
@@ -230,7 +234,7 @@ mod tests {
         {
             let [e1, e2, u, v] = states.helicity(h.helicities).unwrap();
             for ward in [[&p1, e2, u, v], [e1, &p2, u, v]] {
-                let (amplitudes, _, light) = tree.ordered_amplitudes(ward);
+                let (amplitudes, _, light, _) = tree.ordered_amplitudes(ward);
                 for value in [amplitudes[0], amplitudes[1], light] {
                     assert!(
                         value.norm_squared().sqrt() < 2e-13,
