@@ -1,8 +1,9 @@
-//! Bare mixed contribution in gg with H on a closed top triangle, one
-//! on-shell beam on that triangle, and a light vacuum insertion on its
-//! spacelike virtual gluon. The other beam attaches to either end of the
-//! open top line. Projection onto {T^a,T^b} completes both Abelian Ward
-//! identities. Each beam assignment includes both top-trace orientations.
+//! Mixed light–heavy contribution in the symmetric gluon colour channel,
+//! before and after five-flavour UV renormalization and minimal IR subtraction.
+//! One beam couples to the closed top triangle carrying H. A light vacuum
+//! polarization dresses its spacelike gluon, which couples to the open top
+//! line. Summing both positions of the other beam and both heavy triangle
+//! orientations gives a conserved coefficient of {T^a,T^b}.
 use super::*;
 
 /// Dimensionless raw scalar spectra. Columns are shared A0, B(h), then
@@ -61,6 +62,17 @@ pub fn triangle_weights(t: f64, h: f64) -> Result<[[f64; 4]; 5], String> {
 }
 
 #[derive(Debug, Serialize)]
+pub struct ComptonProjection {
+    pub weights_per_light_flavour: [[C64; 2]; 6],
+    pub hv_interference: [C64; 6],
+    pub cdr_interference: [C64; 6],
+    pub scalar_abs_errors: ScalarErrorBounds,
+    /// A single coefficient multiplying {Tᵃ,Tᵇ}, per helicity and ε order.
+    pub helicity_amplitudes: [[C64; 6]; 16],
+    pub helicity_interferences: [[C64; 6]; 16],
+}
+
+#[derive(Debug, Serialize)]
 pub struct GgClosedHiggsCompton {
     pub epsilon_powers: [i32; 6],
     pub n_light: u32,
@@ -71,6 +83,16 @@ pub struct GgClosedHiggsCompton {
     pub cdr_bare_interference: [C64; 6],
     pub bare_scalar_abs_errors: ScalarErrorBounds,
     pub helicities: [GgHelicity; 16],
+    /// Complete symmetric one-loop closed-top coefficients of the two
+    /// ordered beam currents at ε powers −1,0,1,2, before the light insertion.
+    pub one_loop_heavy_weights_per_beam: [[C64; 2]; 4],
+    /// Five-flavour coupling with the top decoupled, on-shell external
+    /// fields. At mixed flavour order the UV shift in this colour channel
+    /// is twice the one-loop light coupling counterterm times H_h^(1).
+    pub uv_renormalized: ComptonProjection,
+    /// Minimal IR subtraction in the same native measure. The only
+    /// mixed pole is (4 T_F/3)/(16π² ε) times the one-loop heavy current.
+    pub hard_ms: ComptonProjection,
 }
 
 impl MixedFermionProjection {
@@ -156,45 +178,64 @@ impl MixedFermionProjection {
             let w = [product(l[0], h[0]), product(l[1], h[1])];
             array::from_fn(|n| [w[0][n], w[1][n]])
         };
-        let weights = combine(light_central, top_central);
         let currents = born.closed_higgs_compton_currents()?;
         let spins = SpinBasis::gg_compton(born, currents)?;
         let n = f64::from(n_light);
-        let helicities = array::from_fn(|i| {
-            let b = &born.helicities[i];
-            let [x, y] = b.amplitudes;
-            let bare_amplitudes = weights.map(|w| {
-                let scalar = (w[0] * currents[i][0] + w[1] * currents[i][1]) * n;
-                [scalar, scalar]
+        let project = |counterterms: f64| {
+            let light = light_central.map(|mut z| {
+                z[0].re += counterterms * LOOP * 4. / 3.;
+                z
             });
-            GgHelicity {
-                helicities: b.helicities,
-                bare_amplitudes,
-                bare_interference: bare_amplitudes.map(|[a, c]| {
-                    colour_inner_product(&[x, y, ZERO], &GG_COLOUR_GRAM, &[a, c, ZERO]) * 2.
+            let weights = combine(light, top_central);
+            let amplitudes: [[C64; 6]; 16] = array::from_fn(|i| {
+                weights.map(|w| (w[0] * currents[i][0] + w[1] * currents[i][1]) * n)
+            });
+            let interference: [[C64; 6]; 16] = array::from_fn(|i| {
+                let [x, y] = born.helicities[i].amplitudes;
+                amplitudes[i].map(|a| {
+                    colour_inner_product(&[x, y, ZERO], &GG_COLOUR_GRAM, &[a, a, ZERO]) * 2.
+                })
+            });
+            ComptonProjection {
+                weights_per_light_flavour: weights,
+                hv_interference: array::from_fn(|i| {
+                    interference.iter().fold(ZERO, |z, h| z + h[i])
                 }),
+                cdr_interference: spins.cdr_sum(&weights, n),
+                scalar_abs_errors: spins.bounds(
+                    light,
+                    top_central,
+                    &light_directions,
+                    &top_directions,
+                    n,
+                    combine,
+                ),
+                helicity_amplitudes: amplitudes,
+                helicity_interferences: interference,
             }
+        };
+        let bare = project(0.);
+        let helicities = array::from_fn(|i| GgHelicity {
+            helicities: born.helicities[i].helicities,
+            bare_amplitudes: bare.helicity_amplitudes[i].map(|z| [z, z]),
+            bare_interference: bare.helicity_interferences[i],
         });
-        let bare_interference = array::from_fn(|i| {
-            helicities
-                .iter()
-                .fold(ZERO, |z, h| z + h.bare_interference[i])
-        });
+        // Z_alpha^(1)|l multiplies a one-loop amplitude with four strong
+        // vertices. The five-flavour mixed Z_gluon cancels the mixed Born
+        // term. The surviving IR operator is Γ_0,l/(2ε) with Γ_0,l=8T_F/3.
         Ok(GgClosedHiggsCompton {
             epsilon_powers: POWERS,
             n_light,
-            bare_weights_per_light_flavour: weights,
-            bare_interference,
-            cdr_bare_interference: spins.cdr_sum(&weights, n),
-            bare_scalar_abs_errors: spins.bounds(
-                light_central,
-                top_central,
-                &light_directions,
-                &top_directions,
-                n,
-                combine,
-            ),
+            bare_weights_per_light_flavour: bare.weights_per_light_flavour,
+            bare_interference: bare.hv_interference,
+            cdr_bare_interference: bare.cdr_interference,
+            bare_scalar_abs_errors: bare.scalar_abs_errors,
             helicities,
+            one_loop_heavy_weights_per_beam: array::from_fn(|n| {
+                [top_central[0][n], top_central[1][n]]
+            }),
+            uv_renormalized: project(2.),
+            hard_ms: project(1.),
         })
     }
 }

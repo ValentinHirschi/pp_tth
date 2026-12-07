@@ -4,7 +4,7 @@
 use super::*;
 
 impl Tree<'_> {
-    fn closed_higgs_currents(&self, [e1, e2, u, v]: [&Spinor; 4]) -> [[C64; 2];2] {
+    fn closed_higgs_currents(&self, [e1, e2, u, v]: [&Spinor; 4]) -> [[C64; 2]; 2] {
         self.closed_higgs_axes(u, v, [Some(e1), Some(e2)], false)
     }
     fn closed_higgs_axes(
@@ -13,7 +13,7 @@ impl Tree<'_> {
         v: &Spinor,
         axes: [Option<&Spinor>; 2],
         unequal: bool,
-    ) -> [[C64; 2];2] {
+    ) -> [[C64; 2]; 2] {
         let [p1, p2, _, _, h] = self.point.momenta();
         let beam = [p1, p2];
         let m = self.point.top_mass();
@@ -33,17 +33,20 @@ impl Tree<'_> {
             let sign = |left: usize| if unequal && left == 1 { -1. } else { 1. };
             let left_metric = bilinear(u, &vertex(b, &left)) * sign(b);
             let right_metric = bilinear(u, &vertex(a, &right)) * sign(a);
-            let [left_crossed,right_crossed] = axes[a].map_or([C64::default();2], |e| {
+            let [left_crossed, right_crossed] = axes[a].map_or([C64::default(); 2], |e| {
                 let left_p = self.left[b].apply(&slash_vector(&p, v), m);
-                [bilinear(u, &vertex(b, &left_p)),bilinear(u, &slash_vector(&p, &right))]
-                    .map(|z|z*contract(e,&r))
+                [
+                    bilinear(u, &vertex(b, &left_p)),
+                    bilinear(u, &slash_vector(&p, &right)),
+                ]
+                .map(|z| z * contract(e, &r))
             });
             // Contract the triangle r^μ p^ν − p·r g^μν in the same phase
             // convention as the two ordered Born amplitudes. The first
             // generator on the outgoing top fixes the ordered-colour slot.
-            let mut ordered=[C64::default();2];
-            ordered[b]=(left_crossed-pr*left_metric)/(m*t);
-            ordered[a]=(right_crossed-pr*right_metric)/(m*t);
+            let mut ordered = [C64::default(); 2];
+            ordered[b] = (left_crossed - pr * left_metric) / (m * t);
+            ordered[a] = (right_crossed - pr * right_metric) / (m * t);
             ordered
         })
     }
@@ -62,13 +65,15 @@ impl GgBorn {
     /// triangle. Multiply each column by its crossed-momentum triangle
     /// form factor, including T_F/(16π²), to obtain the one-loop result.
     pub fn closed_higgs_compton_currents(&self) -> Result<[[C64; 2]; 16], String> {
-        Ok(self.closed_higgs_compton_ordered_currents()?.map(|rows|rows.map(|[x,y]|(x+y)*0.5)))
+        Ok(self
+            .closed_higgs_compton_ordered_currents()?
+            .map(|rows| rows.map(|[x, y]| (x + y) * 0.5)))
     }
 
     /// Two open-line attachments before colour symmetrization, ordered as
     /// [helicity][beam entering Hgg][T¹T², T²T¹]. The commutator needs
     /// the non-Abelian diagrams to satisfy the second gluon Ward identity.
-    pub fn closed_higgs_compton_ordered_currents(&self) -> Result<[[[C64;2];2];16],String>{
+    pub fn closed_higgs_compton_ordered_currents(&self) -> Result<[[[C64; 2]; 2]; 16], String> {
         let t = self.closed_higgs_gluon_virtualities();
         if t.iter().any(|t| !t.is_finite() || *t >= 0.) {
             return Err(
@@ -77,7 +82,7 @@ impl GgBorn {
         }
         let tree = Tree::new(&self.point);
         let states = ExternalStates::from_point(Channel::Gg, &self.point)?;
-        let mut currents = [[[C64::default(); 2];2]; 16];
+        let mut currents = [[[C64::default(); 2]; 2]; 16];
         for (row, h) in currents.iter_mut().zip(&self.helicities) {
             *row = tree.closed_higgs_currents(states.helicity(h.helicities)?);
         }
@@ -90,8 +95,8 @@ impl GgBorn {
         evanescent::visit_evanescent(&self.point, |state, tree, u, v, axes, unequal| {
             let j = tree.closed_higgs_axes(u, v, axes, unequal);
             let tree_colour = [state.amplitudes[0], state.amplitudes[1], C64::default()];
-            for (beam, [x,y]) in j.into_iter().enumerate() {
-                let value=(x+y)*0.5;
+            for (beam, [x, y]) in j.into_iter().enumerate() {
+                let value = (x + y) * 0.5;
                 let overlap = crate::amplitude::colour_inner_product(
                     &tree_colour,
                     &GG_COLOUR_GRAM,
@@ -126,8 +131,8 @@ mod tests {
         for (i, h) in born.helicities.iter().enumerate() {
             let [e1, e2, u, v] = states.helicity(h.helicities).unwrap();
             for ext in [[&gauge[0], e2, u, v], [e1, &gauge[1], u, v]] {
-                for [x,y] in tree.closed_higgs_currents(ext) {
-                    let z=(x+y)*0.5;
+                for [x, y] in tree.closed_higgs_currents(ext) {
+                    let z = (x + y) * 0.5;
                     assert!(z.norm_squared().sqrt() < 2e-13, "{z:?}");
                 }
             }

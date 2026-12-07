@@ -1,0 +1,5034 @@
+{
+  "method": "Exact signed native loop changes. For an identically on-shell transfer X, omit the \u2212X/B term of the dimensional triangle IBP. Inverse-propagator external polynomial order is mt\u00b2,mH\u00b2,s12,t13,t14,t23,t24.",
+  "dotted_identity": "(D+h\u22122a\u2212b\u2212c)I = b I[(A\u2212X)/B] + c I[(A\u2212Y)/C]. A missing on-shell transfer equals zero. Each term reduces the sum of the anchor and available transfer powers.",
+  "scope": "Each graph is counted once, preferring the two-propagating-transfer certificate when available. Additional ranks of unclassified sectors remain undetermined.",
+  "graph_counts": {
+    "unclassified": 349,
+    "on_shell_transfers_0": 156,
+    "on_shell_transfers_1": 40
+  },
+  "fixed_label_family_counts": {
+    "unclassified": 260,
+    "on_shell_transfers_0": 60,
+    "on_shell_transfers_1": 40
+  },
+  "closed_trace_classes": {
+    "unclassified": {
+      "light0_top0_ghost1": 6,
+      "light0_top0_ghost0": 207,
+      "light0_top1_ghost0": 106,
+      "light1_top0_ghost0": 30
+    },
+    "on_shell_transfers_0": {
+      "light0_top0_ghost1": 16,
+      "light0_top0_ghost0": 60,
+      "light1_top0_ghost0": 80
+    },
+    "on_shell_transfers_1": {
+      "light0_top0_ghost0": 40
+    }
+  },
+  "exact_dotted_checks_on_new_graphs": 9720,
+  "new_on_shell_witnesses": [
+    {
+      "graph": "D1294",
+      "id": "125b0622b620004b53bb2fe879f7e3a4",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 8,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 5,
+            "slot": 4,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              -1,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1305",
+      "id": "d71bf58ec0c7e547180da195280ba204",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 8,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 5,
+            "slot": 4,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1308",
+      "id": "1895ea65bea1b761832e0fd7e6abbe9e",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0,
+            -1,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 8,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 5,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1322",
+      "id": "e29be5d8ed9d1c0d2a74093f8395ddfe",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 8,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 5,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1327",
+      "id": "dcd211789c258f21baaf0a9ac1405cfe",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              1,
+              0,
+              -1
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1329",
+      "id": "c20f0261437afc03fb91c49a91714acc",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            -1,
+            0,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              -1,
+              -1,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              -1,
+              -1,
+              0,
+              1,
+              -1,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1348",
+      "id": "ac27d55dfd571365fa61c1704963bfb6",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D1350",
+      "id": "c9e1587f1c20813ff069b5720f8de24c",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 7,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 3
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2804",
+      "id": "687bd1e038c5e9f89cc7605ea1abf995",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2805",
+      "id": "4e6a01b59b422b88f21ef33c22dfe925",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 0,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 4,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 0,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2806",
+      "id": "8128c2fdc4d66346d5ef26bb9a884817",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2807",
+      "id": "003c21544e60f684a3180473e11bffad",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1,
+            1,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 0,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 4,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 0,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2808",
+      "id": "4d24c92d1337c14e973ee8f30e0e6717",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2814",
+      "id": "55e36e409e242e1619bf3f3e84b327bf",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2820",
+      "id": "cb495f6da6afce4cb9cb2f698cc1424d",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2821",
+      "id": "2b954ed7a1c4dea2880487ba0334a0fb",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 4,
+            "sign": 1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2866",
+      "id": "d946954a515dfa5eea5a45efae0d2afb",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 4,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D2874",
+      "id": "513a1a214e03a528eb499c08bad16da9",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3068",
+      "id": "16c0271b79f76ddadb460d471aec6677",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3069",
+      "id": "f3b495db8d6ad7da707c70743b10c6d7",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3070",
+      "id": "b6cb0935ad031a100207cff6d1b055f1",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 5,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3071",
+      "id": "69b257c05933c23ed481a8fa83aa6a67",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 2,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3072",
+      "id": "15c3f922811560a0ba6b74ce531d09f9",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 9,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3078",
+      "id": "75ca8f4712b2b3d05b2b77c50539c179",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 10,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 11,
+            "slot": 1,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 5,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 5
+        },
+        {
+          "weight": 1,
+          "raised_slot": 1,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3084",
+      "id": "8e59facbe81d3dc639af779ff5c204c7",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3085",
+      "id": "73e9402233bdbd14af13bf73cede7d7d",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 4,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3130",
+      "id": "5cb17a9b033b4a20ee6ef0e14fbc2efd",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 4,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D3138",
+      "id": "80b91620863a9dbaaae14b991430101b",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 11,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 8,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 9,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 7,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 2
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4856",
+      "id": "fc9f7b5d8fa36f93fd1b7337d68ab444",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            0,
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              -1,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4857",
+      "id": "98c599159eb41333478bf7397c0d9b08",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1,
+            1,
+            1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4858",
+      "id": "61e99c5a2bad6def615073f77f52bcc4",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              0,
+              0,
+              1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 4,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4859",
+      "id": "2acbbbfa540a2d69cbcf7f6c3615d112",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              -1,
+              0,
+              0,
+              1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4860",
+      "id": "b46e1a5c848c998f2fe18aa4e63a94a4",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4861",
+      "id": "aca3f58e8591563792262e1588a8adfc",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            -1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": 1,
+            "coeff": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": 1,
+            "coeff": [
+              -1,
+              1,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 2,
+            "sign": 1,
+            "coeff": [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4868",
+      "id": "390e3e14b2b355eb5ae70367c455e230",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4869",
+      "id": "3e731679bcf25eb90edf0bed944336ae",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 4,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 4
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4886",
+      "id": "51b9e4687639fd0164cafd1fb4039e46",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4887",
+      "id": "1e856f5d0931a3d38b6450e449552704",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              1,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 2,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 2
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4904",
+      "id": "b2af30e92c59003fbbe9212f12c7ded0",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            0,
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              -1,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              0,
+              -1,
+              1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              0,
+              1,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    },
+    {
+      "graph": "D4905",
+      "id": "d139c1b5ce0393472179f3fa2dd65160",
+      "rule": {
+        "inner_and_outer_loops_in_native": [
+          [
+            1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "inner": [
+          {
+            "edge": 12,
+            "slot": 1,
+            "sign": 1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              0,
+              1,
+              1
+            ],
+            "mass": "zero"
+          },
+          {
+            "edge": 9,
+            "slot": 7,
+            "sign": -1,
+            "coeff": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mass": "top"
+          },
+          {
+            "edge": 10,
+            "slot": 6,
+            "sign": -1,
+            "coeff": [
+              1,
+              -1,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "mass": "top"
+          }
+        ],
+        "transfers": [
+          {
+            "target_edge": 8,
+            "slot": 3,
+            "sign": -1,
+            "coeff": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              -1
+            ],
+            "mass": "top"
+          },
+          {
+            "target_edge": null,
+            "slot": null,
+            "coeff": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "mass": "top",
+            "inverse_propagator_external_coefficients": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unit_dimensional_offset": -4,
+      "unit_terms": [
+        {
+          "weight": 1,
+          "raised_slot": 7,
+          "lowered_slot": 1
+        },
+        {
+          "weight": -1,
+          "raised_slot": 7,
+          "lowered_slot": 3
+        },
+        {
+          "weight": 1,
+          "raised_slot": 6,
+          "lowered_slot": 1
+        }
+      ],
+      "dot_checks": 243
+    }
+  ]
+}

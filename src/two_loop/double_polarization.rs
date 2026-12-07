@@ -6,6 +6,7 @@
 //! the light bubble dresses either gluon entering that triangle.
 mod bank;
 pub mod closed_higgs;
+pub mod light_squared;
 mod uncertainty;
 use crate::{
     amplitude::{

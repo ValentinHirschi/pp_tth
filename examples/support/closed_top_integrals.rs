@@ -146,3 +146,32 @@ pub fn adaptive_closed_top_spectra(
     }
     Err("timelike parameter integral failed the nested quadrature check".into())
 }
+
+pub(super) fn massive_gg(
+    s: f64,
+) -> Result<pp_tth::two_loop::double_polarization::MassiveGluonSpectrum, String> {
+    let mut old = on_shell_gluon_spectra(s, 96);
+    for n in [192, 384, 768, 1536] {
+        let new = on_shell_gluon_spectra(s, n);
+        let converged = new
+            .iter()
+            .flatten()
+            .zip(old.iter().flatten())
+            .all(|(v, w)| (*v - *w).norm_squared().sqrt() < 3e-12 * (1. + v.norm_squared().sqrt()));
+        if converged {
+            return Ok(
+                pp_tth::two_loop::double_polarization::MassiveGluonSpectrum {
+                    s_over_mt_squared: s,
+                    coefficients: std::array::from_fn(|n| new[n + 1]),
+                    absolute_errors: std::array::from_fn(|n| {
+                        std::array::from_fn(|j| {
+                            (new[n + 1][j] - old[n + 1][j]).norm_squared().sqrt()
+                        })
+                    }),
+                },
+            );
+        }
+        old = new;
+    }
+    Err("on-shell gluon triangle quadrature failed convergence".into())
+}

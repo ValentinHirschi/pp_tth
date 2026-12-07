@@ -80,6 +80,7 @@ pub fn run(
     let original_digits = source.verified_digits;
     let mut intermediate = None;
     let mut transported_germ = None;
+    let mut transported_roots = Vec::new();
     let mut leg_start = &start;
     if via {
         let first = CanonicalMasterRay::prepare_with_prescription(
@@ -97,12 +98,13 @@ pub fn run(
         let first_path = first
             .parameter_waypoints()
             .into_iter()
-            .map(|x| x.to_string())
+            .map(|x| x.to_canonical_string())
             .collect::<Vec<_>>();
         intermediate = Some(
             json!({"point":"s1","positive_imaginary_threshold_height":"1/8","affine_parameter_waypoints":first_path,"preparation_seconds":first.preparation.as_secs_f64(),"transport_seconds":timer.elapsed().as_secs_f64(),"charts":result.diagnostics.steps,"verified_digits":result.verified_digits,"source":"numerical transport of the original AMFlow s0 values"}),
         );
         transported_germ = result.germ;
+        transported_roots = first.square_roots;
         source = CanonicalValues {
             coefficients: result.coefficients,
             errors: result.errors,
@@ -119,8 +121,21 @@ pub fn run(
         height.clone(),
     )
     .map_err(|e| e.to_string())?;
-    if via && transported_germ.as_ref() != Some(ray.source_germ()) {
-        return Err("the two physical legs do not share the same radical sheets at s1".into());
+    if via {
+        if transported_roots != ray.square_roots {
+            return Err("the two physical legs have different labelled radical bases at s1".into());
+        }
+        let arrived = transported_germ
+            .as_ref()
+            .ok_or("transport did not return the radical sheets at s1")?;
+        for (symbol, expected) in &ray.source_germ().sheets {
+            let actual = arrived.sheets.get(symbol);
+            if actual != Some(expected) {
+                return Err(format!(
+                    "radical {symbol} at s1 has sheet {actual:?}, expected {expected:?}"
+                ));
+            }
+        }
     }
     eprintln!(
         "{family} s{origin}→s{point} prepared in {:.3}s",
@@ -166,7 +181,7 @@ pub fn run(
         "closed_system_rank":ray.master_rows.len(),"published_rows_in_closure":ray.master_rows,"highest_sector_master_rows":ray.highest_sector_rows,"nonzero_dlog_letters":ray.nonzero_letters,
         "registered_roots":ray.square_roots,"source_verified_digits":original_digits,"reference_digits":reference.verified_digits,
         "positive_imaginary_threshold_height":height.to_string(),
-        "affine_parameter_waypoints":ray.parameter_waypoints().into_iter().map(|x|x.to_string()).collect::<Vec<_>>(),
+        "affine_parameter_waypoints":ray.parameter_waypoints().into_iter().map(|x|x.to_canonical_string()).collect::<Vec<_>>(),
         "real_on_shell_endpoints_checked":true,
         "source_coordinates":start.map(|r|r.to_string()),"destination_coordinates":end.clone().map(|r|r.to_string()),
         "preparation_seconds":ray.preparation.as_secs_f64(),"transport_seconds":transport,"transport_verified_digits":solution.verified_digits,
@@ -190,8 +205,12 @@ pub fn run(
         report["threshold_prescription"] = json!(
             "piecewise-linear complex affine parameter, with positive imaginary q²−4mt² reaching height/4 at its midpoint when height is positive"
         );
+        if height == Rational::from(0) {
+            report["positive_imaginary_qsq_height"] = json!("0");
+        }
     } else {
         report["threshold_prescription"] = json!("q² receives +i*height*t*(1−t)");
+        report["positive_imaginary_qsq_height"] = json!(height.to_string());
     }
     if folder == "T0"
         && let Some(file) = reference_csv

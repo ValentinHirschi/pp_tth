@@ -5,6 +5,7 @@ import ast
 import csv
 from fractions import Fraction as Q
 from hashlib import sha256
+from itertools import product
 import json
 import operator
 from pathlib import Path
@@ -99,6 +100,7 @@ def main():
     pa.add_argument('archives',type=Path)
     pa.add_argument('output',type=Path)
     pa.add_argument('--download',action='store_true')
+    pa.add_argument('--all-t1-s4',type=Path,help='also export all 555 T1 entries from both sources at s4')
     arg=pa.parse_args()
     arg.output.mkdir(parents=True,exist_ok=True)
     hashes={}
@@ -171,12 +173,14 @@ def main():
         raise ValueError(f'analytic two-loop sunset normalization/branch disagreement {analytic_max}')
     # T2 is a complete penta-bubble family, with selected eight-line T1 and crossed ZT2 top sectors.
     selection={'T2':range(1,20),'T1':range(109,112),'ZT2':(18,19)}
-    with (arg.output/'planar_master_samples.csv').open('w',newline='') as f:
-        writer=csv.writer(f,lineterminator='\n')
-        writer.writerow(['point','family','one_based_master','weight','source_numeric','ancillary_re','ancillary_im',
-                         'pentagonfunctions_re','pentagonfunctions_im'])
-        for k in (1,2,3,4):
-            for family,indices in selection.items():
+    def write_samples(path,points_to_write,families):
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open('w',newline='') as f:
+            writer=csv.writer(f,lineterminator='\n')
+            writer.writerow(['point','family','one_based_master','weight','source_numeric','ancillary_re','ancillary_im',
+                             'pentagonfunctions_re','pentagonfunctions_im'])
+            for k,family in product(points_to_write,families):
+                indices=families[family]
                 for n in indices:
                     for w,z in enumerate(reference[family,k][n-1]):
                         other=converted[family,n][w] if k==4 else None
@@ -184,6 +188,9 @@ def main():
                         writer.writerow([f's{k}',family,n,w,origin,mp.nstr(z.real,27),mp.nstr(z.imag,27),
                                          mp.nstr(other.real,17) if other is not None else '',
                                          mp.nstr(other.imag,17) if other is not None else ''])
+    write_samples(arg.output/'planar_master_samples.csv',(1,2,3,4),selection)
+    if arg.all_t1_s4:
+        write_samples(arg.all_t1_s4,(4,),{'T1':range(1,ranks['T1']+1)})
     report={'sources':['https://arxiv.org/src/2312.08131v2','https://arxiv.org/src/2611.12661v1'],
             'counts':{'T1':111,'T2':19,'ZT2':19,'independent_two_loop_masters':127,
                       '2026_function_inputs':len(fv),'weights_compared_against_2024_ancillary':len(projected)-5,'additional_weights_against_2026_numeric_missing_from_2024':5},

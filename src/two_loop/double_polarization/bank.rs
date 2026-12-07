@@ -122,6 +122,11 @@ impl<'a> OrderedFermionMasters<'a> {
             array::from_fn(|n| self.absolute_errors[n + 1][i].to_f64()),
         )
     }
+    /// B(s;0,0) from either physical channel's labelled master bank.
+    pub fn massless_s_channel(&self) -> Result<MasslessBubbleSpectrum, String> {
+        let [i] = self.columns([sector(Mass::Zero, &[O, Q])])?;
+        self.light(i, self.point.coordinates[0].to_f64())
+    }
     fn verify_zero(&self, i: usize) -> Result<(), String> {
         let e = self.absolute_errors[0][i].to_f64();
         let z = self.value(0, i);

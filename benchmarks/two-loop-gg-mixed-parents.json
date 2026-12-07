@@ -1,0 +1,3020 @@
+{
+  "process": "Bare two-loop gg to ttbar H, coefficient of n_l n_h with one representative down flavour and one top.",
+  "normalization": "Each listed diagram carries one closed light and one closed heavy trace. Multiply this one-flavour coefficient by n_l n_h. The open external top line has fixed labelled endpoints.",
+  "selection": "Membership of the external Higgs vertex in the closed or open top edge set determines the Higgs attachment. Beams are [p1,p2]; bridge shifts are signed in [p1,p2,pt,ptbar].",
+  "colour": "Each entry is a native labelled graph. A graph can contribute to multiple colour tensors, including the eight Compton parents.",
+  "pinned_hepkit": "cd79757a5285b44dbe29feed37040a731ace795e",
+  "groups": {
+    "open_H_double_bubble": 4,
+    "closed_H_top_triangle_light_bubble_both_beams_on_gluon": 4,
+    "closed_H_top_triangle_light_bubble_other_beam_on_gluon": 8,
+    "open_H_light_triangle_heavy_bubble": 4,
+    "closed_H_double_triangle_both_beams_on_light": 4,
+    "closed_H_double_triangle_one_beam_on_each": 8,
+    "closed_H_top_box_light_bubble": 6,
+    "closed_H_top_triangle_light_bubble_Compton": 8,
+    "open_H_heavy_triangle_light_bubble": 4
+  },
+  "massive_current_momenta": {
+    "K": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "S": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "R1": [
+      0,
+      1,
+      -1,
+      -1
+    ],
+    "R2": [
+      1,
+      0,
+      -1,
+      -1
+    ]
+  },
+  "closed_H_massive_current_counts": {
+    "Triangle_S_vacuum_S": 2,
+    "Triangle_S_vacuum_K": 2,
+    "Triangle_R2_vacuum_R2": 2,
+    "Triangle_R2_vacuum_K": 2,
+    "Triangle_R1_vacuum_R1": 2,
+    "Triangle_R1_vacuum_K": 2,
+    "Triangle_S_proper_triangle_no_bubble": 4,
+    "Triangle_R2_proper_triangle_no_bubble": 4,
+    "Triangle_R1_proper_triangle_no_bubble": 4,
+    "Box_K_vacuum_K": 6,
+    "Compton_R2_vacuum_R2": 4,
+    "Compton_R1_vacuum_R1": 4
+  },
+  "higgs_attachment_counts": {
+    "open_top": 12,
+    "closed_top": 38
+  },
+  "parents": [
+    {
+      "graph": "D0435",
+      "id": "34a2df0bd0674c8f9b830a03acd91996",
+      "class": "open_H_double_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D2020"
+    },
+    {
+      "graph": "D0436",
+      "id": "9c95745f62aa3d4a3d7478a4371fda6b",
+      "class": "closed_H_top_triangle_light_bubble_both_beams_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        5,
+        5
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "S"
+      },
+      "full_five_flavour_graph": "D2021"
+    },
+    {
+      "graph": "D0437",
+      "id": "04423ca268ccabd0e80d688208269265",
+      "class": "closed_H_top_triangle_light_bubble_both_beams_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        5,
+        5
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "S"
+      },
+      "full_five_flavour_graph": "D2022"
+    },
+    {
+      "graph": "D0440",
+      "id": "b04fcebfda8dd9ed7e29570672f30664",
+      "class": "open_H_double_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D2025"
+    },
+    {
+      "graph": "D0441",
+      "id": "9bd6d9fcb06ceaa48fd9cb7d7f563805",
+      "class": "closed_H_top_triangle_light_bubble_both_beams_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2026"
+    },
+    {
+      "graph": "D0442",
+      "id": "947c2588988c132c28e08b9daac96be5",
+      "class": "closed_H_top_triangle_light_bubble_both_beams_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2027"
+    },
+    {
+      "graph": "D0445",
+      "id": "1b1bab76453f109f1a542b35e9d3ce42",
+      "class": "open_H_double_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D2030"
+    },
+    {
+      "graph": "D0448",
+      "id": "4b0e1d303f0d43cd44f171e0b074aa20",
+      "class": "open_H_double_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        6,
+        6
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D2033"
+    },
+    {
+      "graph": "D0455",
+      "id": "4e4598e2042eeefd2c0d68658397d0f0",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        6,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D2040"
+    },
+    {
+      "graph": "D0456",
+      "id": "fafb9780ed49105594dfe1e35b4d3028",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        6,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D2041"
+    },
+    {
+      "graph": "D0457",
+      "id": "d364bbedab0a2b97e8d45f65cadc49ee",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        6,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2042"
+    },
+    {
+      "graph": "D0460",
+      "id": "81e749a10b426e1fc7a496cbbf136a9e",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "gluon_vertex",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        6,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2045"
+    },
+    {
+      "graph": "D0483",
+      "id": "79b1ae16896a7c533bd7f05195b13436",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        1,
+        6
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D2068"
+    },
+    {
+      "graph": "D0484",
+      "id": "faf5e4489983673b4acf6445cf088ec6",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        1,
+        6
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D2069"
+    },
+    {
+      "graph": "D0485",
+      "id": "13f78b1c95deb4952398780bd8dfe8fc",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        1,
+        6
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2070"
+    },
+    {
+      "graph": "D0488",
+      "id": "28a9406d5f81514d3bae81d81cfd3544",
+      "class": "closed_H_top_triangle_light_bubble_other_beam_on_gluon",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "gluon_vertex"
+      ],
+      "beam_vertices": [
+        1,
+        6
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 11,
+          "shift": [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D2073"
+    },
+    {
+      "graph": "D0960",
+      "id": "e8b5797838ff76e829c52fa16252a819",
+      "class": "open_H_light_triangle_heavy_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        5,
+        4
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3802"
+    },
+    {
+      "graph": "D0961",
+      "id": "94dee257c153ec797767ff1af54b7ac0",
+      "class": "closed_H_double_triangle_both_beams_on_light",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        4,
+        3
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3803"
+    },
+    {
+      "graph": "D0962",
+      "id": "08d4fdbe2f35d933f4863a3824ab5726",
+      "class": "closed_H_double_triangle_both_beams_on_light",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        4,
+        3
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3804"
+    },
+    {
+      "graph": "D0965",
+      "id": "63958fc0510175ba405c496c739e09a3",
+      "class": "open_H_light_triangle_heavy_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        5,
+        4
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3807"
+    },
+    {
+      "graph": "D0966",
+      "id": "5c3698f2089adc0fe833149cda0e7c0e",
+      "class": "closed_H_double_triangle_both_beams_on_light",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        4,
+        3
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3808"
+    },
+    {
+      "graph": "D0967",
+      "id": "741c138eadd139594d3446f152466e54",
+      "class": "closed_H_double_triangle_both_beams_on_light",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        4,
+        3
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "S",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3809"
+    },
+    {
+      "graph": "D0970",
+      "id": "54116e5167fbc5d4883b6527140fb8e9",
+      "class": "open_H_light_triangle_heavy_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        5,
+        4
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3812"
+    },
+    {
+      "graph": "D0973",
+      "id": "034b870c9ad74e1616e6aec5a2ad7e23",
+      "class": "open_H_light_triangle_heavy_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        5,
+        4
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3815"
+    },
+    {
+      "graph": "D0980",
+      "id": "915afca485804f6fe5f6297e9acf3b16",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        3,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3822"
+    },
+    {
+      "graph": "D0983",
+      "id": "d9c6c337d517a297c7a90def09a75926",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        3,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3825"
+    },
+    {
+      "graph": "D0986",
+      "id": "0e1d20c4515b0eb7ef197ca744051a6e",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        3,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3828"
+    },
+    {
+      "graph": "D0989",
+      "id": "1c8e683eba54b7bfcde9b40d383c3b1e",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_light",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        3,
+        1
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R2",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3831"
+    },
+    {
+      "graph": "D1008",
+      "id": "e1b736fed2021d2d14feb60a4611afb8",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        1,
+        3
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3850"
+    },
+    {
+      "graph": "D1011",
+      "id": "c92060ecc06ed105e52e9d2dc7ecfaf0",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        1,
+        3
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3853"
+    },
+    {
+      "graph": "D1014",
+      "id": "0776d5523006519d505f6d3ff3c7c518",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        1,
+        3
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3856"
+    },
+    {
+      "graph": "D1017",
+      "id": "3537c8cd128cd575b523a78f8727a1d0",
+      "class": "closed_H_double_triangle_one_beam_on_each",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_light"
+      ],
+      "beam_vertices": [
+        1,
+        3
+      ],
+      "closed_light_trace_edges": [
+        9,
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 8,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Triangle",
+        "routing": "R1",
+        "light_insertion": "proper_triangle",
+        "vacuum_bridge": null
+      },
+      "full_five_flavour_graph": "D3859"
+    },
+    {
+      "graph": "D1038",
+      "id": "03cd45cce78b7e7d1cec056bd86f800a",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3896"
+    },
+    {
+      "graph": "D1039",
+      "id": "910d15c5814d6fe7805c3af8ccc96d84",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 2,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        1,
+        0
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3897"
+    },
+    {
+      "graph": "D1041",
+      "id": "52e63f1da3895aa83f4f9530bb223a17",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "open_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        0,
+        2
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            1,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D3899"
+    },
+    {
+      "graph": "D1045",
+      "id": "e187e1328b75ee84df563cb14f7ba01f",
+      "class": "open_H_heavy_triangle_light_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3903"
+    },
+    {
+      "graph": "D1046",
+      "id": "8e2aa0ba3cfcfad5b01dc13d4d6e1772",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 2,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        1,
+        0
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3904"
+    },
+    {
+      "graph": "D1047",
+      "id": "e2ce2a843732da2ba9f8619e99035ee8",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        1,
+        2
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3905"
+    },
+    {
+      "graph": "D1048",
+      "id": "c6f76e3c0cfc6eb8fab14ccd266f925b",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "open_top"
+      ],
+      "beam_vertices": [
+        2,
+        0
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            0,
+            1,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D3906"
+    },
+    {
+      "graph": "D1053",
+      "id": "520143b6784d3446b532850d1d417bb1",
+      "class": "open_H_heavy_triangle_light_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3911"
+    },
+    {
+      "graph": "D1054",
+      "id": "eb6d648bd2cb69d5a21cbdebe7f0b7da",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3912"
+    },
+    {
+      "graph": "D1055",
+      "id": "18104d3684bf1aa370ae6a75885307b8",
+      "class": "closed_H_top_box_light_bubble",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        1,
+        2
+      ],
+      "closed_light_trace_edges": [
+        10,
+        11
+      ],
+      "closed_top_trace_edges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 12,
+          "shift": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Box",
+        "routing": "K",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "K"
+      },
+      "full_five_flavour_graph": "D3913"
+    },
+    {
+      "graph": "D1056",
+      "id": "f9c2a776aa8c0e0cc1a0af5633634b3b",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "open_top"
+      ],
+      "beam_vertices": [
+        2,
+        0
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            0,
+            1,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D3914"
+    },
+    {
+      "graph": "D1060",
+      "id": "2ca030f905264aa03cb0dc1318828087",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "open_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        0,
+        2
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            1,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D3918"
+    },
+    {
+      "graph": "D1063",
+      "id": "2cc7ac2a53d56bfcc657f8365e60a05b",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "open_top"
+      ],
+      "beam_vertices": [
+        2,
+        0
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            0,
+            1,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D3921"
+    },
+    {
+      "graph": "D1069",
+      "id": "27531081514b43e4df43851ffd0aeb0f",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "open_top"
+      ],
+      "beam_vertices": [
+        2,
+        0
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            0,
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            0,
+            1,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R1",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R1"
+      },
+      "full_five_flavour_graph": "D3927"
+    },
+    {
+      "graph": "D1076",
+      "id": "18414289c6688d84fa01dc41624406c7",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "open_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        0,
+        2
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            1,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D3934"
+    },
+    {
+      "graph": "D1079",
+      "id": "4d76a4a9fa67162c8946f834575d143f",
+      "class": "closed_H_top_triangle_light_bubble_Compton",
+      "higgs_fermion_line": "closed_top",
+      "higgs_vertex": 1,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "open_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        0,
+        2
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            -1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            1,
+            0,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "massive_current": {
+        "parent": "Compton",
+        "routing": "R2",
+        "light_insertion": "vacuum",
+        "vacuum_bridge": "R2"
+      },
+      "full_five_flavour_graph": "D3937"
+    },
+    {
+      "graph": "D1087",
+      "id": "892c15578030331c04149488dfe2b873",
+      "class": "open_H_heavy_triangle_light_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3945"
+    },
+    {
+      "graph": "D1092",
+      "id": "63df29dc5f6f830c705c0ce3d998277f",
+      "class": "open_H_heavy_triangle_light_bubble",
+      "higgs_fermion_line": "open_top",
+      "higgs_vertex": 0,
+      "higgs_vertex_rule": "V_141",
+      "beam_attachments": [
+        "closed_top",
+        "closed_top"
+      ],
+      "beam_vertices": [
+        2,
+        1
+      ],
+      "closed_light_trace_edges": [
+        11,
+        12
+      ],
+      "closed_top_trace_edges": [
+        6,
+        7,
+        8
+      ],
+      "open_top_edges": [
+        2,
+        3,
+        5
+      ],
+      "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+      "gluon_bridges": [
+        {
+          "edge": 9,
+          "shift": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "edge": 10,
+          "shift": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "full_five_flavour_graph": "D3950"
+    }
+  ]
+}

@@ -62,13 +62,15 @@ impl ComptonGraphs {
         let point = born.phase_space_point();
         let t = born.closed_higgs_gluon_virtualities();
         let h = (point.higgs_mass() / born.top_mass).powi(2);
-        let currents = born.closed_higgs_compton_currents()?;
+        let currents = born.closed_higgs_compton_ordered_currents()?;
         let keys = gg_closed_higgs_compton_master_keys();
         let start = Instant::now();
         let mut max = 0.0_f64;
         let mut max_relative = 0.0_f64;
         let mut min_power = 0;
         let mut count = 0;
+        let mut ordered_max = 0.0_f64;
+        let mut ordered_count = 0;
         let mut holdout = 0.0_f64;
         for a in 0..2 {
             let mut matrix = MasterProjection::new(&self.catalog, point, 4)?;
@@ -92,7 +94,17 @@ impl ComptonGraphs {
                             .map_or(0., |(j, n)| weights[n][j]);
                         // The generic amplitude carries −1/(16π² mt). The
                         // independent triangle has +T_F/(16π²).
-                        let want = currents[i][a] * (-0.5 * born.top_mass * w);
+                        let ordered = currents[i][a].map(|j| j * (-0.5 * born.top_mass * w));
+                        let want = (ordered[0] + ordered[1]) * 0.5;
+                        for c in 0..2 {
+                            let d = (v[c] - ordered[c]).norm_squared().sqrt();
+                            if !d.is_finite() || d > 5e-8 * (1. + ordered[c].norm_squared().sqrt())
+                            {
+                                return Err(format!("native ordered Compton beam {a} colour {c} master {j:?} ε^{n}: {:?} vs {:?}",v[c],ordered[c]).into());
+                            }
+                            ordered_max = ordered_max.max(d);
+                            ordered_count += 1;
+                        }
                         let diff = (actual - want).norm_squared().sqrt();
                         let norm = want.norm_squared().sqrt();
                         if !diff.is_finite()
@@ -113,6 +125,7 @@ impl ComptonGraphs {
         Ok(
             json!({"parents":self.names,"first_weight_order":min_power,"complex_coefficient_comparisons":count,
             "maximum_absolute_difference":max,"maximum_relative_above_1e-6":max_relative,
+            "both_ordered_colour_comparisons":ordered_count,"both_ordered_maximum_absolute_difference":ordered_max,
             "maximum_numerator_holdout":holdout,"seconds":start.elapsed().as_secs_f64()}),
         )
     }

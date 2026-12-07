@@ -1,8 +1,9 @@
-//! Physical transport of the full two-loop light-quark penta-bubble and closed
-//! penta-box sectors in the differential equations of Febres Cordero et al.,
-//! arXiv:2312.08131. The source files are data supplied by the caller.
+//! Physical transport of the complete T1 penta-box, T2 and crossed ZT2
+//! penta-bubble, and the one-loop T0 control of Febres Cordero et al.,
+//! arXiv:2312.08131. The caller supplies the authors' ancillary data.
 //! The seven dimensional invariants are in units of the paper's fixed
-//! renormalization scale squared. This module also handles the crossed ZT2.
+//! renormalization scale squared. The full penta-box uses the published
+//! auxiliary equations and rotates its two exceptional integrals at each endpoint.
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::Path,
@@ -110,6 +111,7 @@ pub struct CanonicalMasterRay {
     kernel: RayKernel,
     parameter: Symbol,
     germ: RootGerm,
+    physical_destination_germ: RootGerm,
     pub nonzero_letters: usize,
     pub square_roots: Vec<String>,
     pub preparation: Duration,
@@ -315,6 +317,7 @@ impl CanonicalMasterRay {
         }
         let mut roots = Vec::new();
         let mut sheets = BTreeMap::new();
+        let mut destination_sheets = BTreeMap::new();
         for name in &used {
             let raw = root_definitions
                 .get(name)
@@ -331,13 +334,16 @@ impl CanonicalMasterRay {
             // The published source takes the product of the principal roots
             // of the two Cayley factors in C2. When both are negative this
             // equals minus the principal root of their positive product.
-            let sheet = if name == "sqrtC2" {
-                let (a, b) = cayley_factors(start);
-                product_root_sheet(&a, &b)
-            } else {
-                RootSheet::Principal
+            let sheet = |x: &Coordinates| {
+                if name == "sqrtC2" {
+                    let (a, b) = cayley_factors(x);
+                    product_root_sheet(&a, &b)
+                } else {
+                    RootSheet::Principal
+                }
             };
-            sheets.insert(symbol, sheet);
+            sheets.insert(symbol, sheet(start));
+            destination_sheets.insert(symbol, sheet(end));
         }
         let parameter = variable("t")?;
         let canonical = CanonicalAlgebraicSystem::new(
@@ -352,6 +358,9 @@ impl CanonicalMasterRay {
             kernel: RayKernel::Dlog(kernel),
             parameter,
             germ: RootGerm { sheets },
+            physical_destination_germ: RootGerm {
+                sheets: destination_sheets,
+            },
             nonzero_letters: letters.len(),
             square_roots: used.into_iter().collect(),
             preparation: timer.elapsed(),
@@ -365,6 +374,12 @@ impl CanonicalMasterRay {
     /// when the result of a previous ray supplies the boundary.
     pub fn source_germ(&self) -> &RootGerm {
         &self.germ
+    }
+
+    /// Physical root assignments at the prepared real endpoint. A transport
+    /// path can be checked against these even at points without a reference table.
+    pub fn physical_destination_germ(&self) -> &RootGerm {
+        &self.physical_destination_germ
     }
 
     /// Exact intermediate affine parameters used by the auxiliary T1 adapter.

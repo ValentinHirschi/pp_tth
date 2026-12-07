@@ -90,6 +90,38 @@ impl Reader {
         Ok((RootGerm { sheets }, labels))
     }
 
+    fn label_ordinary_roots(
+        &mut self,
+        definitions: &BTreeMap<String, String>,
+        labels: &mut [String],
+    ) -> Result<()> {
+        for name in [
+            "sqrtD5", "sqrtG1", "sqrtG2", "sqrtG3", "sqrtG4", "sqrtG5", "sqrtR1", "sqrtR2",
+            "sqrtR3",
+        ] {
+            let formula = definitions
+                .get(name)
+                .ok_or_else(|| bad(format!("missing published radical {name}")))?;
+            let argument = self
+                .expression(formula)?
+                .to_rational_polynomial::<_, _, u16>(&Q, &Z, None)
+                .to_expression();
+            if let Some(&i) = self.root_polynomials.get(&argument) {
+                labels[i].push_str(&format!(" {name}"));
+            }
+        }
+        if let Some((i, _)) = labels
+            .iter()
+            .enumerate()
+            .find(|(i, label)| **label == format!("auxRoot{i}"))
+        {
+            return Err(bad(format!(
+                "the published basis gives no physical sheet assignment for auxiliary radical {i}"
+            )));
+        }
+        Ok(())
+    }
+
     fn expression(&mut self, src: &str) -> Result<Atom> {
         let mut s = String::new();
         let mut i = 0;
@@ -365,13 +397,15 @@ pub(super) fn prepare(
         )?;
     }
     let logarithms = reader.log_formulas.len();
-    let (germ, labels) = reader.physical_germ(start)?;
+    let root_data = input::roots(&std::fs::read_to_string(dir.join("roots.m"))?)?;
+    let (germ, mut labels) = reader.physical_germ(start)?;
+    let (physical_destination_germ, _) = reader.physical_germ(end)?;
+    reader.label_ordinary_roots(&root_data, &mut labels)?;
     let system = AlgebraicKinematicSystem {
         epsilon,
         derivatives: BTreeMap::from([(t, matrix)]),
         roots: reader.roots,
     };
-    let root_data = input::roots(&std::fs::read_to_string(dir.join("roots.m"))?)?;
     let p = Precision::decimal(110)?;
     let start_inverse = inverse(rotation(start, &root_data, p)?, p)?;
     let end_forward = rotation(end, &root_data, p)?;
@@ -386,6 +420,7 @@ pub(super) fn prepare(
         })),
         parameter: t,
         germ,
+        physical_destination_germ,
         nonzero_letters: logarithms,
         square_roots: labels,
         preparation: timer.elapsed(),

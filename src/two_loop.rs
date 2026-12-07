@@ -1,4 +1,4 @@
-//! Two-loop contributions linear in the number of closed massless flavours.
+//! Two-loop contributions to Higgs production with a massive top pair.
 //! The top is massive, with multiplicity one. Each evaluated subset gives its
 //! colour, flavour and integral normalization separately.
 
@@ -10,3 +10,4 @@ pub mod inventory;
 pub mod massless_propagator;
 pub mod published_families;
 pub mod routing;
+pub mod triangle_rule;
