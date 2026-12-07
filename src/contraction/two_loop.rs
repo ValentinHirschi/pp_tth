@@ -530,15 +530,6 @@ impl TwoLoopNumerator {
         fixed_cartesian: Option<[f64; 8]>,
     ) -> Result<Self, String> {
         let graph = TwoLoopGraphInfo::from_diagram(g)?;
-        if graph
-            .closed_quark_flavours
-            .iter()
-            .filter(|&&v| (1..=5).contains(&v))
-            .count()
-            != 1
-        {
-            return Err("expected exactly one closed light-quark flavour trace".into());
-        }
         if graph.loop_directions.len() < 3 {
             return Err("the two loop momenta separate in this graph".into());
         }

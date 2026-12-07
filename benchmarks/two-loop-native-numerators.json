@@ -1197,6 +1197,1068 @@
         7,
         8
       ]
+    },
+    {
+      "cartesian": [
+        0.31,
+        -0.62,
+        0.17,
+        0.73,
+        -0.82,
+        0.19,
+        -0.11,
+        0.48
+      ],
+      "channel": "gg",
+      "check": {
+        "coherent_spin_components": 6,
+        "compile_seconds": 0.039578282,
+        "held_out_vectors": 2,
+        "heldout_seconds": 0.382382101,
+        "independent_colour_components": 96,
+        "interpolation_seconds": 0.104084068,
+        "largest_weight_by_epsilon_power": [
+          678.3043343845065,
+          28.132107834706677,
+          6.518222720572786e-11
+        ],
+        "largest_weight_by_mu_support": [
+          678.3043343845065,
+          213.3242875629296,
+          294.97190319462067,
+          44.7529415418155,
+          132.6392891011658,
+          121.59719047694763,
+          45.21822256082164,
+          1.941404184243551
+        ],
+        "max_absolute_error": 3.0375868162116636e-11,
+        "max_coherent_spin_error": 7.797919652555071e-15,
+        "max_independent_colour_error": 1.521645479788532e-14,
+        "max_rotation_error": 1.0066797711563398e-15,
+        "max_scaled_error": 4.581518930169149e-14,
+        "measured_complex_components": 96,
+        "ranks_total_l1_l2": [
+          6,
+          4,
+          3
+        ],
+        "training_sites_per_dimension": 13,
+        "witnesses": [
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.31,
+              -0.62,
+              0.17,
+              0.73,
+              -0.82,
+              0.19,
+              -0.11,
+              0.48,
+              0.39,
+              -0.23,
+              0.76
+            ],
+            "directly_contracted": {
+              "im": 661.9569313330284,
+              "re": 37.330017613172416
+            },
+            "helicity_index": 14,
+            "predicted": {
+              "im": 661.9569313330579,
+              "re": 37.330017613179415
+            },
+            "rotated_directly_contracted": {
+              "im": 661.9569313330283,
+              "re": 37.330017613172494
+            }
+          },
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.31,
+              -0.62,
+              0.17,
+              0.73,
+              -0.82,
+              0.19,
+              -0.11,
+              0.48,
+              1.27,
+              0.47,
+              0.61
+            ],
+            "directly_contracted": {
+              "im": 624.1505693240194,
+              "re": 127.13985336769584
+            },
+            "helicity_index": 14,
+            "predicted": {
+              "im": 624.1505693240263,
+              "re": 127.13985336769443
+            },
+            "rotated_directly_contracted": {
+              "im": 624.1505693240192,
+              "re": 127.13985336769593
+            }
+          }
+        ]
+      },
+      "coefficient_monomials": 13,
+      "held_out_spin_dimension": 9,
+      "native_graph": {
+        "closed_quark_edges": [
+          [
+            9,
+            10,
+            11
+          ]
+        ],
+        "closed_quark_flavours": [
+          1
+        ],
+        "edges": [
+          {
+            "edge": 0,
+            "external": true,
+            "external_index": 0,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 3
+          },
+          {
+            "edge": 1,
+            "external": true,
+            "external_index": 1,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 2,
+            "external": true,
+            "external_index": 2,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 6,
+            "shift": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "source": 2,
+            "target": null
+          },
+          {
+            "edge": 3,
+            "external": true,
+            "external_index": 3,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 1,
+            "target": null
+          },
+          {
+            "edge": 4,
+            "external": true,
+            "external_index": 4,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 25,
+            "shift": [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 5,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "source": 0,
+            "target": 1
+          },
+          {
+            "edge": 6,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              -1,
+              0
+            ],
+            "source": 2,
+            "target": 0
+          },
+          {
+            "edge": 7,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 1,
+            "target": 6
+          },
+          {
+            "edge": 8,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 5
+          },
+          {
+            "edge": 9,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 3
+          },
+          {
+            "edge": 10,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 5
+          },
+          {
+            "edge": 11,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 5,
+            "target": 4
+          },
+          {
+            "edge": 12,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 6
+          }
+        ],
+        "external_attachments": 5,
+        "id": "03d24d5e579365973675dfdb14728450",
+        "internal_bridges": 0,
+        "loop_denominators": 8,
+        "loop_directions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "loop_propagators": 8,
+        "name": "D0409"
+      },
+      "stage": "fixed_cartesian_transverse_polynomial",
+      "training_dimensions": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "channel": "gg",
+      "check": {
+        "coherent_spin_components": 6,
+        "compile_seconds": 0.075919732,
+        "held_out_vectors": 2,
+        "heldout_seconds": 0.363758275,
+        "independent_colour_components": 96,
+        "interpolation_seconds": 23.116792868,
+        "largest_weight_by_epsilon_power": [
+          853.9827950565715,
+          149.9140842151616,
+          7.270246744949784e-11
+        ],
+        "largest_weight_by_mu_support": [
+          853.9827950565715,
+          222.7022037654172,
+          310.53797553424783,
+          42.19065720763215,
+          229.38581788499542,
+          107.53797829024954,
+          49.71681925953705,
+          1.9414041842271232
+        ],
+        "max_absolute_error": 1.9443544643369704e-11,
+        "max_coherent_spin_error": 3.0916862185983837e-15,
+        "max_independent_colour_error": 1.0174313069109318e-14,
+        "max_rotation_error": 1.862507947963477e-15,
+        "max_scaled_error": 3.031740845142988e-14,
+        "measured_complex_components": 96,
+        "ranks_total_l1_l2": [
+          6,
+          4,
+          3
+        ],
+        "training_sites_per_dimension": 2749,
+        "witnesses": [
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.37,
+              -0.12,
+              0.73,
+              -0.51,
+              -0.43,
+              0.21,
+              -0.36,
+              0.87,
+              0.39,
+              -0.23,
+              0.76
+            ],
+            "directly_contracted": {
+              "im": -258.90090376455305,
+              "re": 586.7520100495716
+            },
+            "helicity_index": 4,
+            "predicted": {
+              "im": -258.9009037645486,
+              "re": 586.7520100495701
+            },
+            "rotated_directly_contracted": {
+              "im": -258.9009037645528,
+              "re": 586.7520100495713
+            }
+          },
+          {
+            "colour_index": 0,
+            "coordinates": [
+              -0.82,
+              0.69,
+              0.31,
+              0.17,
+              0.28,
+              -1.13,
+              0.41,
+              -0.25,
+              1.27,
+              0.47,
+              0.61
+            ],
+            "directly_contracted": {
+              "im": -221.8336910819751,
+              "re": 440.34170704505016
+            },
+            "helicity_index": 4,
+            "predicted": {
+              "im": -221.83369108196837,
+              "re": 440.3417070450498
+            },
+            "rotated_directly_contracted": {
+              "im": -221.83369108197553,
+              "re": 440.34170704505067
+            }
+          }
+        ]
+      },
+      "coefficient_monomials": 2749,
+      "coupled_light_quark_graphs": 332,
+      "generated_graphs": 1512,
+      "generation_seconds": 2.591437618,
+      "held_out_spin_dimension": 9,
+      "native_graph": {
+        "closed_quark_edges": [
+          [
+            9,
+            10,
+            11
+          ]
+        ],
+        "closed_quark_flavours": [
+          1
+        ],
+        "edges": [
+          {
+            "edge": 0,
+            "external": true,
+            "external_index": 0,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 3
+          },
+          {
+            "edge": 1,
+            "external": true,
+            "external_index": 1,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 2,
+            "external": true,
+            "external_index": 2,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 6,
+            "shift": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "source": 2,
+            "target": null
+          },
+          {
+            "edge": 3,
+            "external": true,
+            "external_index": 3,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 1,
+            "target": null
+          },
+          {
+            "edge": 4,
+            "external": true,
+            "external_index": 4,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 25,
+            "shift": [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 5,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "source": 0,
+            "target": 1
+          },
+          {
+            "edge": 6,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              -1,
+              0
+            ],
+            "source": 2,
+            "target": 0
+          },
+          {
+            "edge": 7,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              -1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 1,
+            "target": 6
+          },
+          {
+            "edge": 8,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 5
+          },
+          {
+            "edge": 9,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 3
+          },
+          {
+            "edge": 10,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 5
+          },
+          {
+            "edge": 11,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 5,
+            "target": 4
+          },
+          {
+            "edge": 12,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 6
+          }
+        ],
+        "external_attachments": 5,
+        "id": "03d24d5e579365973675dfdb14728450",
+        "internal_bridges": 0,
+        "loop_denominators": 8,
+        "loop_directions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "loop_propagators": 8,
+        "name": "D0409"
+      },
+      "stage": "cartesian_and_transverse_polynomial",
+      "training_dimensions": [
+        6,
+        7,
+        8
+      ]
     }
-  ]
+  ],
+  "gg_census_at_one_active_flavour": {
+    "coupled_single_light_trace": 332,
+    "with_five_distinct_external_attachments_and_no_bridge": 42,
+    "eight_distinct_denominators": 22,
+    "seven_distinct_denominators": 20
+  },
+  "coefficient_export": [
+    {
+      "native_id": "03d24d5e579365973675dfdb14728450",
+      "optional_output_path": "checks/numerator/two-loop-coefficients/03d24d5e579365973675dfdb14728450.jsonl",
+      "records": 2749,
+      "bytes": 17758795,
+      "sha256": "bf948490532e3f816d2a9f740619a936d15443950ff5ee41aa986531a2020999",
+      "matrix_order": [
+        "epsilon^0,epsilon^1,epsilon^2",
+        "lexicographic physical helicities",
+        "ordered SU(3) basis"
+      ]
+    }
+  ],
+  "coefficient_export_option": "Set PP_TTH_TWO_LOOP_WEIGHTS to an output directory when invoking the graph example to write every complex coefficient; PP_TTH_TWO_LOOP_DOTS writes native HEPKit graphs for replay.",
+  "hpc_reduction_targets": {
+    "native_id": "03d24d5e579365973675dfdb14728450",
+    "phase_space": "archived 500 GeV",
+    "procedure": "Set the eight physical denominators to zero, then invert the completed scalar chart and combine all physical Cartesian and μ monomials in the three ISPs. A residual on two fresh ISP points measures the arithmetic of this conversion. The source numerator has a separate D9 holdout.",
+    "input_chart": {
+      "edge_order": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "isp_forms": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "isp_constants": [
+        0,
+        0,
+        0
+      ],
+      "helicity": 5,
+      "colour": 0,
+      "chart_coordinates": [
+        "2343056035488559/4503599627370496",
+        "2343056035488559/281474976710656",
+        "-3963452720962105/2251799813685248",
+        "-2978458279212177/2251799813685248",
+        "-4671626480743829/2251799813685248",
+        "-6149756259985921/2251799813685248"
+      ]
+    },
+    "variable_names": [
+      "2 l·p2",
+      "2 l·pt",
+      "2 l·ptbar"
+    ],
+    "cartesian_monomials": 2749,
+    "top_sector_monomials": 84,
+    "full_cut_heldout_scaled_error": 9.793157511382921e-26,
+    "largest_five_physical_targets": [
+      {
+        "epsilon_coefficients": [
+          [
+            122462.21105311607,
+            -249975.4499124628
+          ],
+          [
+            -2.4794865219798524e-07,
+            -6.69440640238436e-07
+          ],
+          [
+            -9.166546922399797e-08,
+            -2.423828616458048e-07
+          ]
+        ],
+        "isp_monomial": [
+          0,
+          1,
+          0
+        ],
+        "powers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "epsilon_coefficients": [
+          [
+            90594.35668495948,
+            -184925.33228827914
+          ],
+          [
+            -1.3669971631215004e-07,
+            5.766686093223294e-07
+          ],
+          [
+            -5.1693815070556e-08,
+            2.1208945679887325e-07
+          ]
+        ],
+        "isp_monomial": [
+          0,
+          0,
+          1
+        ],
+        "powers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "epsilon_coefficients": [
+          [
+            -65884.33098502585,
+            134486.1009654142
+          ],
+          [
+            1.194512986915082e-07,
+            7.000632614196147e-08
+          ],
+          [
+            4.399650232785784e-08,
+            2.3942864316944106e-08
+          ]
+        ],
+        "isp_monomial": [
+          1,
+          0,
+          0
+        ],
+        "powers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "epsilon_coefficients": [
+          [
+            128053.60026523097,
+            -62667.859536203076
+          ],
+          [
+            -3.952029400953167e-07,
+            3.634723314235375e-06
+          ],
+          [
+            -4.8790648980105314e-08,
+            1.3351265721600204e-06
+          ]
+        ],
+        "isp_monomial": [
+          0,
+          2,
+          0
+        ],
+        "powers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -2,
+          0
+        ]
+      },
+      {
+        "epsilon_coefficients": [
+          [
+            120768.76330507269,
+            48300.55399709541
+          ],
+          [
+            3.4549373306378207e-06,
+            -2.9381381887303765e-06
+          ],
+          [
+            1.1144178217834466e-06,
+            -1.0250087052627806e-06
+          ]
+        ],
+        "isp_monomial": [
+          0,
+          1,
+          1
+        ],
+        "powers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1,
+          -1
+        ]
+      }
+    ],
+    "complete_table": "benchmarks/two-loop-D0409-scalar-requests.json"
+  }
 }

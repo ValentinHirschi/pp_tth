@@ -1,0 +1,78 @@
+{
+  "chart": [
+    13,
+    -6,
+    -3,
+    -2,
+    -4
+  ],
+  "direct_derivation_seconds": 1.018175813,
+  "entries_identically_equal": 6724,
+  "h": "12/23",
+  "independent_two_point_column_identities": 1066,
+  "independent_two_point_rows": 13,
+  "independent_two_point_seconds": 0.002544971,
+  "map_blake3": "e1f5fa3181dc2bd48da27ae23a85a784c26b16827c74f52115e4e38de477b759",
+  "matrix_dimension": 82,
+  "method": "ordinary first-party exact projective IBP evaluated over Q(z,epsilon), directly differentiated in all five axes and contracted with the physical direction; exact equality by rational-function subtraction for the exported interpolation coefficients",
+  "momentum_ibp_seconds": 0.009471949,
+  "momentum_ibp_sector_checks": [
+    {
+      "common_rows": [
+        0,
+        9,
+        10,
+        11,
+        12,
+        32,
+        33,
+        34,
+        69
+      ],
+      "map": "reduction/fixtures/box-de-reconstruction.json",
+      "map_blake3": "71569fa38948c902bb42aaa9aac28830a2f451fe74d914e1b07c992baf65c5c8",
+      "matching_rational_entries": 738,
+      "source": "momentum differentiation, RustRed Laporta and independent multivariate reconstruction"
+    },
+    {
+      "common_rows": [
+        35,
+        8,
+        12,
+        9,
+        0
+      ],
+      "map": "data/reductions/closed-top-paper-triangle-de-reconstruction.json",
+      "map_blake3": "383629b43c7e13fa8f4941446a1487d53e6a059335c96f2af5adb9850188d6da",
+      "matching_rational_entries": 410,
+      "source": "momentum differentiation, RustRed Laporta and independent multivariate reconstruction"
+    }
+  ],
+  "nonzero_entries": 669,
+  "reduced_denominator_degrees_z_epsilon": {
+    "1,0": 11,
+    "10,0": 18,
+    "11,0": 54,
+    "12,0": 42,
+    "13,0": 53,
+    "14,0": 18,
+    "15,0": 19,
+    "16,0": 16,
+    "17,0": 14,
+    "18,0": 4,
+    "2,0": 40,
+    "22,0": 2,
+    "23,0": 2,
+    "24,0": 4,
+    "25,0": 4,
+    "3,0": 30,
+    "4,0": 41,
+    "5,0": 61,
+    "6,0": 72,
+    "7,0": 94,
+    "8,0": 36,
+    "9,0": 34
+  },
+  "schema": "pp-tth-direct-directional-comparison-v1",
+  "symbolic_equality_seconds": 0.096232766
+}

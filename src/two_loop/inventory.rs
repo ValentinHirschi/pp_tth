@@ -2,7 +2,7 @@
 //! of n_l counts one closed light-quark component, regardless of how often it
 //! emits or absorbs a gluon. The external down quark never supplies n_l.
 use crate::families::{Channel, generate_qcd};
-use feynkit_generator::{GenerationFilter, GenerationOptions, GenerationResult};
+use feynkit_generator::{GenerationFilter, GenerationOptions, GenerationResult, NumeratorGrouping};
 use feynkit_graph::FeynmanDiagram;
 use feynkit_model::Model;
 use serde::{Deserialize, Serialize};
@@ -30,6 +30,38 @@ pub fn generate_flavours(
     generate_qcd(channel, 2, model, &[1, 2, 3, 4, 5][..n_light], options)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FullGrouping {
+    Labelled,
+    ExternalSymmetry,
+    ScalarGrouping,
+}
+
+/// All amputated ordinary two-loop QCD graphs; no closed-line-count filter.
+/// ScalarGrouping adds HEPKit's sampled numerator comparison to external
+/// symmetrization. Only Labelled keeps every assignment at fixed beam labels.
+pub fn generate_full_gg(
+    model: Arc<Model>,
+    n_light: usize,
+    grouping: FullGrouping,
+) -> Result<GenerationResult, String> {
+    if !(1..=5).contains(&n_light) {
+        return Err("choose between one and five active light flavours".into());
+    }
+    let mut options = GenerationOptions::default();
+    if grouping != FullGrouping::Labelled {
+        options = options
+            .symmetrize_initial(true)
+            .symmetrize_final(true)
+            .symmetrize_left_right(true)
+            .symmetrize_external_fermions(true);
+    }
+    if grouping == FullGrouping::ScalarGrouping {
+        options = options.numerator_grouping(NumeratorGrouping::UpToScalar(Default::default()));
+    }
+    generate_qcd(Channel::Gg, 2, model, &[1, 2, 3, 4, 5][..n_light], options)
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FermionComponent {
     pub pdg: i64,
@@ -39,6 +71,15 @@ pub struct FermionComponent {
 }
 
 pub fn fermion_components(g: &FeynmanDiagram) -> Result<Vec<FermionComponent>, String> {
+    components(g, false)
+}
+
+/// Closed gluon-ghost traces; ghosts do not contribute to n_l.
+pub fn ghost_components(g: &FeynmanDiagram) -> Result<Vec<FermionComponent>, String> {
+    components(g, true)
+}
+
+fn components(g: &FeynmanDiagram, ghosts: bool) -> Result<Vec<FermionComponent>, String> {
     let mut networks: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     let mut fermions = BTreeMap::new();
     for (edge, ends, data) in g.edges() {
@@ -46,7 +87,12 @@ pub fn fermion_components(g: &FeynmanDiagram) -> Result<Vec<FermionComponent>, S
             .model()
             .particle_by_id(data.particle)
             .map_err(|e| e.to_string())?;
-        if !(1..=6).contains(&particle.pdg_code.abs()) {
+        let species = particle.pdg_code.abs();
+        if !(if ghosts {
+            species == 9000005
+        } else {
+            (1..=6).contains(&species)
+        }) {
             continue;
         }
         let nodes = [ends.source.map(|p| p.0), ends.target.map(|p| p.0)];

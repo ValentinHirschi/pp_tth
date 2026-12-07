@@ -2,7 +2,7 @@ use super::*;
 use feynkit_graph::FeynmanDiagram;
 use feynkit_model::Model;
 use pp_tth::contraction::{TwoLoopGraphInfo, TwoLoopNumerator};
-use pp_tth::two_loop::inventory::generate_one_light;
+use pp_tth::two_loop::inventory::{FullGrouping, generate_full_gg, generate_one_light};
 use std::{path::Path, sync::Arc};
 
 pub(super) fn run(
@@ -11,6 +11,7 @@ pub(super) fn run(
     p: &PhaseSpacePoint,
     selection: &str,
     budget: usize,
+    no_closed_quark: bool,
 ) -> Result<(), String> {
     let t = Instant::now();
     let (diagrams, explicit) = if Path::new(selection).is_file() {
@@ -19,16 +20,24 @@ pub(super) fn run(
             vec![FeynmanDiagram::from_dot(model, &dot).map_err(|e| e.to_string())?],
             true,
         )
+    } else if no_closed_quark {
+        (
+            generate_full_gg(model, 1, FullGrouping::Labelled)?.diagrams,
+            false,
+        )
     } else {
         (generate_one_light(channel, model)?.diagrams, false)
     };
     let mut pool = Vec::new();
     for (i, g) in diagrams.iter().enumerate() {
         let info = TwoLoopGraphInfo::from_diagram(g)?;
-        if info.loop_directions.len() >= 3
-            && info.closed_quark_flavours.len() == 1
-            && (1..=5).contains(&info.closed_quark_flavours[0])
-        {
+        let flavour_selected = if no_closed_quark {
+            info.closed_quark_flavours.is_empty()
+        } else {
+            info.closed_quark_flavours.len() == 1
+                && (1..=5).contains(&info.closed_quark_flavours[0])
+        };
+        if info.loop_directions.len() >= 3 && flavour_selected {
             let quark_props = info
                 .edges
                 .iter()
@@ -43,7 +52,13 @@ pub(super) fn run(
         let dir = Path::new(&dir);
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         let parent = dir.parent().unwrap_or(dir);
-        let tag = if channel == Channel::Gg { "gg" } else { "qq" };
+        let tag = if no_closed_quark {
+            "gg-no-closed-quark"
+        } else if channel == Channel::Gg {
+            "gg"
+        } else {
+            "qq"
+        };
         let mut writer = std::io::BufWriter::new(
             std::fs::File::create(parent.join(format!("two-loop-{tag}-inventory.jsonl")))
                 .map_err(|e| e.to_string())?,
@@ -70,13 +85,19 @@ pub(super) fn run(
                         .iter()
                         .filter(|e| e.loops != [0, 0] && e.pdg == 21)
                         .count();
+                    let gauge_kite =
+                        v.loop_denominators == 5 && v.loop_propagators == 5 && gluons == 5;
                     let light_kite = v.loop_denominators == 5
                         && v.loop_propagators == 5
                         && v.closed_quark_edges.len() == 1
                         && v.closed_quark_edges[0].len() == 4
                         && gluons == 1;
                     (
-                        usize::from(!light_kite),
+                        usize::from(if no_closed_quark {
+                            !gauge_kite
+                        } else {
+                            !light_kite
+                        }),
                         v.loop_denominators,
                         v.external_attachments,
                         *quarks,
@@ -112,7 +133,7 @@ pub(super) fn run(
                 pool.iter()
                     .find(|(_, v, _)| v.name == name || v.id == name)
                     .map(|(i, _, _)| *i)
-                    .ok_or_else(|| format!("unknown coupled one-trace native graph {name}"))?,
+                    .ok_or_else(|| format!("unknown coupled native graph in this flavour selection {name}"))?,
             ],
         }
     };
@@ -166,7 +187,7 @@ pub(super) fn run(
         }
         println!(
             "{}",
-            json!({"stage":"cartesian_and_transverse_polynomial","channel":channel,"native_graph":n.graph,"generation_seconds":elapsed,"generated_graphs":diagrams.len(),"coupled_light_quark_graphs":pool.len(),"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
+            json!({"stage":"cartesian_and_transverse_polynomial","channel":channel,"native_graph":n.graph,"generation_seconds":elapsed,"generated_graphs":diagrams.len(),"coupled_graphs_in_flavour_selection":pool.len(),"closed_quark_selection":if no_closed_quark{"zero"}else{"one light"},"training_dimensions":[6,7,8],"held_out_spin_dimension":9,"coefficient_monomials":n.coefficients.len(),"check":n.check})
         );
         if n.check.max_scaled_error > 1e-9
             || n.check.max_rotation_error > 1e-9

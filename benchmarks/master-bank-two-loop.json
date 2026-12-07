@@ -959,6 +959,172 @@
         3,
         4
       ]
+    },
+    "T2_s0_s1_causal": {
+      "accepted_charts": 35,
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "19/3",
+        "46/3",
+        "-24/7",
+        "383/5",
+        "-61/28",
+        "25/118",
+        "97/896"
+      ],
+      "family": "T2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "5.5220263365470871220371857963941e-29",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "1.2152446590794636037285282866621e-27",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-4.9317200309724948578697542036173",
+          "reference_absolute_difference": 1.211029024640412e-31,
+          "weight": 1
+        },
+        {
+          "absolute_error": "2.7588707264981871547956602298047e-26",
+          "im": "-5.2192012517082335728838802368796e-34",
+          "master": 19,
+          "re": "-3.4013440567239485209605014247782e-37",
+          "reference_absolute_difference": 5.219202360033014e-34,
+          "weight": 1
+        },
+        {
+          "absolute_error": "1.3453433397098213870475800203790e-25",
+          "im": "-36.514862803276427727296009872284",
+          "master": 18,
+          "re": "6.9038384406393207222059586599625",
+          "reference_absolute_difference": 2.3589447787911347e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "5.5272414357125449824331836919393e-25",
+          "im": "-8.8079709087426185773209015790378e-32",
+          "master": 19,
+          "re": "-2.4792202271226258425051551940792e-33",
+          "reference_absolute_difference": 8.811459405717194e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "4.3910005930986573977358435103446e-24",
+          "im": "86.402516406345915067633425618524",
+          "master": 18,
+          "re": "63.725156136383633758094961936130",
+          "reference_absolute_difference": 8.205815419693054e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "3.9065397614253702604569920463106e-24",
+          "im": "-5.8856550740373047119434999666731",
+          "master": 19,
+          "re": "3.7033801326749212301290116486419",
+          "reference_absolute_difference": 8.067673149179848e-29,
+          "weight": 3
+        },
+        {
+          "absolute_error": "4.6097357746799521744658846723118e-23",
+          "im": "-14.554605655285455049850550562004",
+          "master": 18,
+          "re": "-188.28749199417816246483651037668",
+          "reference_absolute_difference": 3.7455443108101866e-26,
+          "weight": 4
+        },
+        {
+          "absolute_error": "2.2929888277231124349769927445035e-23",
+          "im": "26.713953839910940288713963383411",
+          "master": 19,
+          "re": "11.332744414541578345428175661935",
+          "reference_absolute_difference": 2.563108730787557e-27,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.0033354771114847003,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        1.0410594508111968e-28,
+        1.1309764279994465e-27,
+        2.8084871711805475e-27,
+        1.1057911925201923e-26
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_qsq_height": "1/8",
+      "preparation_seconds": 1.5879257340000001,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T2/benchmarks/s1.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T2/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "transport_seconds": 2.373466286,
+      "transport_verified_digits": 20,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
     }
   },
   "command": "cargo run --locked --offline --release --example master_bank -- penta-bubble ANCILLARY_DIRECTORY SELECTOR ENDPOINT_NUMBER ORIGIN_NUMBER [POSITIVE_QSQ_LIFT] [INDEPENDENT_CSV]",
@@ -1575,5 +1741,6 @@
       }
     }
   },
-  "T1_eight_propagator_canonical_representation": "Published canonical top rows 109–111 require all 111 masters and all 152 one-forms, including the non-dlog forms involving nested radicals. The T1-255 selector reports this representation explicitly; the auxiliary DE formulation uses separate matrices at epsilon powers zero and one."
+  "T1_eight_propagator_canonical_representation": "Published canonical top rows 109–111 require all 111 masters and all 152 one-forms, including the non-dlog forms involving nested radicals. The T1-255 selector reports this representation explicitly; the auxiliary DE formulation uses separate matrices at epsilon powers zero and one.",
+  "physical_threshold": "For s0→s1, q²−4mt² changes sign. The rational contour raises q² by +i t(1−t)/8 and returns to the real physical endpoint, implementing the published +i0 threshold prescription."
 }

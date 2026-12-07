@@ -3,7 +3,7 @@
 //! loop basis. This exhausts all common GL(2,Z) reparametrizations and external
 //! translations between such families, while keeping the external labels fixed.
 
-use super::inventory::{FermionComponent, fermion_components};
+use super::inventory::{FermionComponent, fermion_components, ghost_components};
 use crate::{contraction::TwoLoopGraphInfo, families::Mass};
 use feynkit_graph::FeynmanDiagram;
 use serde::{Deserialize, Serialize};
@@ -77,6 +77,9 @@ fn oriented(c: Coeff) -> (Coeff, i16) {
 
 impl Family {
     pub fn canonicalize(props: &[Propagator]) -> Result<(Self, Transform), String> {
+        if props.iter().any(|p| p.coeff[..2] == [0, 0]) {
+            return Err("loop-independent bridges must be kept outside the two-loop family".into());
+        }
         let mut best: Option<(Vec<Propagator>, Transform)> = None;
         let coeff = props.iter().map(|p| p.coeff).collect::<BTreeSet<_>>();
         for x in &coeff {
@@ -171,6 +174,8 @@ pub struct RoutedGraph {
     pub vertices: BTreeMap<usize, String>,
     pub external_vertices: [usize; 5],
     pub fermions: Vec<FermionComponent>,
+    #[serde(default)]
+    pub ghosts: Vec<FermionComponent>,
     pub edges: Vec<RoutedEdge>,
     pub family: Family,
     pub transform: Transform,
@@ -276,6 +281,7 @@ pub fn route_diagram(g: &FeynmanDiagram) -> Result<RoutedGraph, String> {
         vertices,
         external_vertices: ext,
         fermions,
+        ghosts: ghost_components(g)?,
         edges,
         family,
         transform,

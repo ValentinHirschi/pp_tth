@@ -1,3 +1,5 @@
+#[path = "contract_graph/scalar_requests.rs"]
+mod scalar_requests;
 #[path = "contract_graph/two_loop.rs"]
 mod two_loop;
 #[path = "contract_graph/ward.rs"]
@@ -63,6 +65,15 @@ fn main() -> Result<(), String> {
     } else {
         physical_point(archived_index)?
     };
+    if mode == "two-loop-scalar-requests" {
+        let a = std::env::args().skip(2).collect::<Vec<_>>();
+        let [graph, weights, spec] = a.as_slice() else {
+            return Err(
+                "expected native graph JSONL, Cartesian weight JSONL, and scalar chart JSON".into(),
+            );
+        };
+        return scalar_requests::run(&p, graph, weights, spec);
+    }
     if mode == "point-chart" {
         let point = BankPoint::from_point(&p).map_err(|e| e.to_string())?;
         println!(
@@ -72,19 +83,35 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     let model = tt_h_model()?;
-    if matches!(mode.as_str(), "two-loop-qq" | "two-loop-gg") {
+    if matches!(
+        mode.as_str(),
+        "two-loop-qq" | "two-loop-gg" | "two-loop-gg-no-closed-quark"
+    ) {
         let channel = if mode == "two-loop-qq" {
             Channel::Qqbar
         } else {
             Channel::Gg
         };
-        let selection = std::env::args().nth(2).unwrap_or_else(|| "both".into());
+        let selection = std::env::args().nth(2).unwrap_or_else(|| {
+            if mode == "two-loop-gg-no-closed-quark" {
+                "short".into()
+            } else {
+                "both".into()
+            }
+        });
         let budget = std::env::args()
             .nth(3)
             .map(|s| s.parse::<usize>().map_err(|e| e.to_string()))
             .transpose()?
             .unwrap_or(10000);
-        return two_loop::run(channel, model, &p, &selection, budget);
+        return two_loop::run(
+            channel,
+            model,
+            &p,
+            &selection,
+            budget,
+            mode == "two-loop-gg-no-closed-quark",
+        );
     }
     for channel in [Channel::Qqbar, Channel::Gg] {
         if matches!(mode.as_str(), "ward-gg" | "paper-ward-gg") {
