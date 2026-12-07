@@ -1,0 +1,463 @@
+//! RustFlow auxiliary-mass boundaries and physical differential-equation transport.
+//! All invariants are in units of the fixed top mass squared. The loop measure
+//! is d^(4−2ε)l/(iπ^(2−ε)); no MS-bar, coupling, or scale factor is included.
+
+mod boundary;
+mod triangle;
+pub use triangle::{GluonTriangle, TrianglePoint};
+
+use std::collections::BTreeMap;
+use std::time::{Duration, Instant};
+
+use serde::Deserialize;
+use symbolica::domains::float::Complex;
+use symbolica::prelude::*;
+use symbolica_amflow::algebraic::{
+    AlgebraicKernel, AlgebraicKinematicSystem, KernelRequest, KernelSolution,
+};
+use symbolica_amflow::{
+    ComplexFloat, Error, FlowOptions, Integral, IntegralFamily, KinematicPoint, LaurentExpansion,
+    Prescription, Propagator, RecursionMode, Result, RunContext, RustRedBackend, solve_integrals,
+};
+
+const FIRST: i32 = -2;
+const LAST: i32 = 2;
+const ORDERS: usize = (LAST - FIRST + 1) as usize;
+
+pub(crate) type Coordinates = BTreeMap<Symbol, Atom>;
+
+#[derive(Deserialize)]
+struct ReconstructedMap {
+    schema: String,
+    variables: Vec<String>,
+    coefficients: Vec<Weight>,
+}
+#[derive(Deserialize)]
+struct Weight {
+    label: String,
+    numerator: Vec<Monomial>,
+    denominator: Vec<Monomial>,
+}
+#[derive(Deserialize)]
+struct Monomial {
+    powers: Vec<u32>,
+    coefficient: String,
+}
+
+fn polynomial(terms: &[Monomial], variables: &[&Atom]) -> Result<Atom> {
+    let mut sum = Atom::new();
+    for term in terms {
+        if term.powers.len() != variables.len() {
+            return Err(Error::InvalidInput(
+                "dimension mismatch in reconstructed coefficient".into(),
+            ));
+        }
+        let coefficient = term
+            .coefficient
+            .parse::<rug::Rational>()
+            .map(Rational::from)
+            .map_err(|e| Error::InvalidInput(format!("invalid reconstructed rational: {e}")))?;
+        let mut value = Atom::num(coefficient);
+        for (symbol, &power) in variables.iter().zip(&term.powers) {
+            if power != 0 {
+                value *= symbol.pow(i64::from(power));
+            }
+        }
+        sum += value;
+    }
+    Ok(sum)
+}
+
+impl ReconstructedMap {
+    fn parse(json: &str, variables: &[&str]) -> Result<Self> {
+        let map: Self = serde_json::from_str(json)
+            .map_err(|e| Error::InvalidInput(format!("bad modular coefficient map: {e}")))?;
+        if map.schema != "pp-tth-rational-map-v1" || map.variables != variables {
+            return Err(Error::InvalidInput(
+                "incompatible reconstructed coefficient variables".into(),
+            ));
+        }
+        Ok(map)
+    }
+
+    fn bind(&self, label: &str, variables: &[&Atom]) -> Result<Atom> {
+        let weight = self
+            .coefficients
+            .iter()
+            .find(|weight| weight.label == label)
+            .ok_or_else(|| {
+                Error::IncompleteReduction(format!("coefficient map is missing {label}"))
+            })?;
+        let denominator = polynomial(&weight.denominator, variables)?;
+        if denominator == Atom::new() {
+            return Err(Error::InvalidInput(format!(
+                "zero denominator in reconstructed {label}"
+            )));
+        }
+        Ok(polynomial(&weight.numerator, variables)? / denominator)
+    }
+}
+
+/// Read a weight from the modular reconstruction and bind its variables to
+/// arbitrary exact expressions. Call once when preparing a projection or DE.
+pub fn bubble_coefficient(label: &str, d: &Atom, s: &Atom) -> Result<Atom> {
+    reconstructed_coefficient(
+        include_str!("../reduction/fixtures/bubble-reconstruction.json"),
+        label,
+        d,
+        s,
+    )
+}
+
+/// Bind a two-variable rational weight from a reconstruction supplied as JSON.
+pub fn reconstructed_coefficient(json: &str, label: &str, d: &Atom, s: &Atom) -> Result<Atom> {
+    ReconstructedMap::parse(json, &["d", "s"])?.bind(label, &[d, s])
+}
+
+/// A real segment or two segments with an exact upper-half-plane midpoint.
+/// Each family admits these routes in its stated physical sheet and chart.
+#[derive(Clone, Debug)]
+pub enum TransportRoute {
+    Real,
+    UpperHalfPlane { height: Rational },
+}
+
+/// Route for the physical s-channel bubble.
+pub type BubbleRoute = TransportRoute;
+
+/// Offline diagnostics for the source and for the physical DE preparation.
+#[derive(Clone, Debug)]
+pub struct Preparation {
+    pub amf: Duration,
+    pub physical_connection: Duration,
+    pub source_verified_digits: u32,
+    pub source_bits: u32,
+    /// Largest accepted fit/validation counts and refinement depth among the supplied AMF masters.
+    pub fit_samples: usize,
+    pub validation_samples: usize,
+    pub refinements: usize,
+}
+
+/// An ordered set of masters, solved together at one point. Each coefficient
+/// row is a Laurent power; its columns have exactly the supplied target order.
+pub(crate) struct SharedMasters {
+    kernel: AlgebraicKernel,
+    source: Coordinates,
+    values: Vec<Vec<ComplexFloat>>,
+    errors: Vec<Vec<Float>>,
+    prep: Preparation,
+}
+
+impl SharedMasters {
+    fn prepare(
+        family: &IntegralFamily,
+        targets: &[Integral],
+        source: Coordinates,
+        system: AlgebraicKinematicSystem,
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<Self> {
+        if options.recursion != RecursionMode::Amf
+            || options.prescription != Prescription::PlusI0
+            || options.dimension != 4
+        {
+            return Err(Error::InvalidInput(
+                "ttH requires AMF, D=4−2 epsilon and the Feynman +i0 sheet".into(),
+            ));
+        }
+        let point = KinematicPoint(
+            source
+                .iter()
+                .map(|(k, v)| (Atom::var(*k), v.clone()))
+                .collect(),
+        );
+        let start = Instant::now();
+        let solutions = solve_integrals(
+            family,
+            targets,
+            &point,
+            LAST,
+            options,
+            &RustRedBackend::default(),
+            context,
+        )?;
+        Self::from_boundary(
+            source,
+            &system,
+            &solutions,
+            start.elapsed(),
+            options,
+            context,
+        )
+    }
+
+    /// Compile one rational physical connection from one or more AMF family
+    /// solves. The caller supplies each expansion in the global matrix order.
+    pub(crate) fn from_boundary(
+        source: Coordinates,
+        system: &AlgebraicKinematicSystem,
+        solutions: &[LaurentExpansion],
+        amf: Duration,
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<Self> {
+        Self::from_boundary_window(
+            source, system, solutions, amf, options, context, FIRST, LAST,
+        )
+    }
+
+    /// Transport an arbitrary contiguous Laurent window, for an epsilon-sheared
+    /// but regular rational connection. Each supplied master must carry its own
+    /// uncertainties and values for the complete window, including padded zeros.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn from_boundary_window(
+        source: Coordinates,
+        system: &AlgebraicKinematicSystem,
+        solutions: &[LaurentExpansion],
+        amf: Duration,
+        options: &FlowOptions,
+        context: &RunContext,
+        first: i32,
+        last: i32,
+    ) -> Result<Self> {
+        if last < first {
+            return Err(Error::InvalidInput("empty Laurent window".into()));
+        }
+        let orders = usize::try_from(i64::from(last) - i64::from(first) + 1)
+            .map_err(|_| Error::Limit("Laurent window is too large".into()))?;
+        if solutions.is_empty()
+            || system
+                .derivatives
+                .values()
+                .any(|m| m.len() != solutions.len())
+        {
+            return Err(Error::IncompleteReduction(
+                "AMF basis and physical connection dimensions disagree".into(),
+            ));
+        }
+        if !system.roots.is_empty() {
+            return Err(Error::Unsupported(
+                "the scalar master bank requires a rational connection".into(),
+            ));
+        }
+        let start = Instant::now();
+        let kernel = AlgebraicKernel::new(system, orders, options.workers, context)?;
+        let physical_connection = start.elapsed();
+        let digits = solutions
+            .iter()
+            .map(|s| {
+                s.verified_digits
+                    .ok_or_else(|| Error::Accuracy("unverified AMF source".into()))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let prep = Preparation {
+            amf,
+            physical_connection,
+            source_verified_digits: *digits.iter().min().unwrap(),
+            source_bits: solutions.iter().map(|s| s.working_bits).min().unwrap(),
+            fit_samples: solutions.iter().map(|s| s.samples).max().unwrap(),
+            validation_samples: solutions
+                .iter()
+                .map(|s| s.validation_samples)
+                .max()
+                .unwrap(),
+            refinements: solutions.iter().map(|s| s.refinements).max().unwrap(),
+        };
+        let mut values = Vec::with_capacity(orders);
+        let mut errors = Vec::with_capacity(orders);
+        for power in first..=last {
+            let mut row = Vec::with_capacity(solutions.len());
+            let mut uncertainties = Vec::with_capacity(solutions.len());
+            for series in solutions {
+                row.push(
+                    series
+                        .coefficients
+                        .get(&power)
+                        .ok_or_else(|| {
+                            Error::IncompleteReduction(format!(
+                                "missing AMF coefficient at {power}"
+                            ))
+                        })?
+                        .clone(),
+                );
+                uncertainties.push(
+                    series
+                        .comparison_errors
+                        .get(&power)
+                        .ok_or_else(|| {
+                            Error::Accuracy(format!("missing AMF source uncertainty at {power}"))
+                        })?
+                        .clone(),
+                );
+            }
+            values.push(row);
+            errors.push(uncertainties);
+        }
+        Ok(Self {
+            kernel,
+            source,
+            values,
+            errors,
+            prep,
+        })
+    }
+
+    pub(crate) fn preparation(&self) -> &Preparation {
+        &self.prep
+    }
+
+    pub(crate) fn evaluate(
+        &self,
+        end: &Coordinates,
+        waypoints: &[Coordinates],
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<KernelSolution> {
+        if options.prescription != Prescription::PlusI0 || options.dimension != 4 {
+            return Err(Error::InvalidInput(
+                "physical transport requires D=4−2 epsilon and Feynman +i0".into(),
+            ));
+        }
+        let request = KernelRequest::new(
+            &self.source,
+            end,
+            None,
+            &self.values,
+            &self.errors,
+            self.prep.source_verified_digits,
+        );
+        self.kernel
+            .transport_path(&request, waypoints, options, context)
+    }
+}
+
+/// The physical `q qbar` light-quark vacuum-polarization scalar master.
+/// The momentum traversing the two massless propagators obeys p²=x=ŝ/m_t².
+pub struct MasslessBubble {
+    s: Symbol,
+    anchor_x: Rational,
+    masters: SharedMasters,
+}
+
+fn bubble_system() -> Result<(Symbol, IntegralFamily, AlgebraicKinematicSystem)> {
+    let s = symbol!("pp_tth::bubble_s");
+    let epsilon = symbol!("pp_tth::bubble_eps");
+    let x = Atom::var(s);
+    let gram = vec![vec![x.clone()]];
+    let family = IntegralFamily {
+        name: "ttH_s_channel_massless_bubble".into(),
+        loops: vec!["l".into()],
+        external: vec!["p".into()],
+        propagators: vec![
+            Propagator::quadratic(&[1], &[0], Atom::new(), &gram)?,
+            Propagator::quadratic(&[1], &[1], Atom::new(), &gram)?,
+        ],
+        external_gram: gram,
+        physical_propagators: 2,
+        epsilon,
+        dimension: 4,
+    };
+    let d = Atom::num(4) - Atom::var(epsilon) * 2;
+    let coefficient = bubble_coefficient("dB_ds", &d, &x)?;
+    let system = AlgebraicKinematicSystem {
+        epsilon,
+        derivatives: BTreeMap::from([(s, vec![vec![coefficient]])]),
+        roots: vec![],
+    };
+    Ok((s, family, system))
+}
+
+impl MasslessBubble {
+    pub fn prepare(
+        anchor_x: Rational,
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<Self> {
+        if anchor_x <= Rational::from(0) {
+            return Err(Error::InvalidInput(
+                "the timelike bubble anchor requires x>0".into(),
+            ));
+        }
+        let (s, family, system) = bubble_system()?;
+        let source = BTreeMap::from([(s, Atom::num(anchor_x.clone()))]);
+        let masters = SharedMasters::prepare(
+            &family,
+            &[Integral(vec![1, 1])],
+            source,
+            system,
+            options,
+            context,
+        )?;
+        Ok(Self {
+            s,
+            anchor_x,
+            masters,
+        })
+    }
+
+    pub fn preparation(&self) -> &Preparation {
+        self.masters.preparation()
+    }
+
+    pub fn evaluate(
+        &self,
+        target_x: &Rational,
+        route: &BubbleRoute,
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<BubbleValues> {
+        let start = Instant::now();
+        if target_x <= &Rational::from(0) {
+            return Err(Error::InvalidInput(
+                "the timelike bubble destination requires x>0".into(),
+            ));
+        }
+        let end = BTreeMap::from([(self.s, Atom::num(target_x.clone()))]);
+        let waypoints = match route {
+            BubbleRoute::Real => vec![],
+            BubbleRoute::UpperHalfPlane { height } => {
+                if height <= &Rational::from(0) {
+                    return Err(Error::InvalidInput(
+                        "complex detour height must be positive".into(),
+                    ));
+                }
+                let midpoint = (&self.anchor_x + target_x) / Rational::from(2);
+                vec![BTreeMap::from([(
+                    self.s,
+                    Atom::num(Complex::new(midpoint, height.clone())),
+                )])]
+            }
+        };
+        let path_setup = start.elapsed();
+        let start = Instant::now();
+        let solution = self.masters.evaluate(&end, &waypoints, options, context)?;
+        Ok(BubbleValues {
+            x: target_x.clone(),
+            solution,
+            path_setup,
+            integration: start.elapsed(),
+        })
+    }
+}
+
+/// Numerical Laurent coefficients including the uncertainties of the AMF source.
+pub struct BubbleValues {
+    pub x: Rational,
+    pub solution: KernelSolution,
+    pub path_setup: Duration,
+    pub integration: Duration,
+}
+
+impl BubbleValues {
+    pub fn coefficient(&self, power: i32) -> Option<&ComplexFloat> {
+        let i = power.checked_sub(FIRST)?;
+        self.solution
+            .coefficients
+            .get(usize::try_from(i).ok()?)?
+            .first()
+    }
+    pub fn error(&self, power: i32) -> Option<&Float> {
+        let i = power.checked_sub(FIRST)?;
+        self.solution.errors.get(usize::try_from(i).ok()?)?.first()
+    }
+}
