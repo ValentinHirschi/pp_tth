@@ -4,8 +4,8 @@ use crate::amplitude::{
     C64, GG_COLOUR_GRAM, GgBorn, QQBAR_COLOUR_GRAM, QqBorn, colour_inner_product,
 };
 use crate::contraction::{
-    DiagramProjector, MasterProjection, MasterValues, MissingTableRows, NumeratorAccuracy,
-    PointReductionTable, RawAmplitude,
+    ColourHelicities, DiagramProjector, MasterProjection, MasterValues, MissingTableRows,
+    NumeratorAccuracy, PointReductionTable, RawAmplitude,
 };
 use crate::families::{
     Channel, Inventory, ScalarSector, generate_diagrams, route_diagram, tt_h_model,
@@ -32,6 +32,7 @@ pub struct VirtualProjection<'a> {
     channel: Channel,
     point: &'a PhaseSpacePoint,
     weights: MasterProjection<'a>,
+    born: BornAmplitudes,
     last: i32,
     numerator_tolerance: f64,
     pub numerator_seconds: f64,
@@ -51,8 +52,11 @@ pub struct VirtualHelicity {
     pub hard_interference: Vec<C64>,
     /// Absolute propagated scalar error bound on 2 <Born|loop> per epsilon power.
     pub master_abs_error: Vec<f64>,
-    /// Estimate from binary64 master accumulation; excludes numerator fitting errors.
+    /// Estimate for the final master convolution and conversion to binary64.
     pub projection_roundoff_estimate: Vec<f64>,
+    /// One binary64 epsilon times the sum of absolute graph-target terms
+    /// times the available scalar magnitudes, propagated to the interference.
+    pub numerator_roundoff_sensitivity: Vec<f64>,
 }
 
 #[derive(Serialize)]
@@ -68,8 +72,9 @@ pub struct FullVirtual {
     pub renormalized_interference: Vec<C64>,
     pub hard_interference: Vec<C64>,
     pub master_abs_error: Vec<f64>,
-    /// Estimate from binary64 master accumulation; excludes numerator fitting errors.
+    /// Estimate for the final master convolution and conversion to binary64.
     pub projection_roundoff_estimate: Vec<f64>,
+    pub numerator_roundoff_sensitivity: Vec<f64>,
     pub diagnostics: VirtualDiagnostics,
 }
 
@@ -95,6 +100,35 @@ pub struct VirtualDiagnostics {
     pub master_source: String,
     pub master_verified_digits: u32,
     pub charts: usize,
+}
+
+enum BornAmplitudes {
+    Quark(QqBorn),
+    Gluon(GgBorn),
+}
+
+impl BornAmplitudes {
+    /// Coefficient of each ordered loop colour in 2⟨M0|M1⟩.
+    fn interference_factors(&self) -> ColourHelicities {
+        fn factor<const N: usize>(born: [C64; N], gram: &[[f64; N]; N]) -> [C64; 3] {
+            let mut row = [ZERO; 3];
+            for (i, amplitude) in born.iter().enumerate() {
+                for (v, &g) in row.iter_mut().zip(&gram[i]) {
+                    *v += amplitude.conj() * (2.0 * g);
+                }
+            }
+            row
+        }
+        match self {
+            Self::Quark(tree) => {
+                array::from_fn(|i| factor([tree.helicities[i].amplitude, ZERO], &QQBAR_COLOUR_GRAM))
+            }
+            Self::Gluon(tree) => array::from_fn(|i| {
+                let [a, b] = tree.helicities[i].amplitudes;
+                factor([a, b, ZERO], &GG_COLOUR_GRAM)
+            }),
+        }
+    }
 }
 
 impl VirtualProcess {
@@ -154,7 +188,12 @@ impl VirtualProcess {
         if !(FIRST..=2).contains(&last) {
             return Err("supported output orders are ε⁻² through ε²".into());
         }
-        let weights = MasterProjection::new(&self.catalog, point, last - FIRST)?;
+        let born = match self.channel {
+            Channel::Qqbar => BornAmplitudes::Quark(QqBorn::from_point(point)?),
+            Channel::Gg => BornAmplitudes::Gluon(GgBorn::from_point(point)?),
+        };
+        let weights = MasterProjection::new(&self.catalog, point, last - FIRST)?
+            .with_born_interference(&born.interference_factors());
         let mut weights = match table {
             Some(rows) => weights.with_table(rows, MissingTableRows::Error)?,
             None => weights,
@@ -177,6 +216,7 @@ impl VirtualProcess {
             channel: self.channel,
             point,
             weights,
+            born,
             last,
             numerator_tolerance: 1e-8,
             numerator_seconds,
@@ -467,12 +507,15 @@ impl VirtualProjection<'_> {
         let projector =
             VirtualProjector::new(self.point, mu_squared, N_LIGHT, TopCoupling::Decoupled)?;
         let colour_basis;
-        let rows = match self.channel {
-            Channel::Qqbar => {
+        let budgets = raw
+            .interference_abs_error
+            .as_deref()
+            .ok_or("missing scalar error projection onto the Born interference")?;
+        let rows = match &self.born {
+            BornAmplitudes::Quark(tree) => {
                 colour_basis = vec!["octet", "singlet"];
-                QqBorn::from_point(self.point)?
-                    .helicities
-                    .into_iter()
+                tree.helicities
+                    .iter()
                     .enumerate()
                     .map(|(i, h)| {
                         finalize_row(
@@ -481,17 +524,17 @@ impl VirtualProjection<'_> {
                             [h.amplitude, ZERO],
                             &QQBAR_COLOUR_GRAM,
                             &raw,
+                            budgets,
                             self.last,
-                            |bare| projector.qqbar(&h, bare),
+                            |bare| projector.qqbar(h, bare),
                         )
                     })
                     .collect::<Vec<_>>()
             }
-            Channel::Gg => {
+            BornAmplitudes::Gluon(tree) => {
                 colour_basis = vec!["TaTb", "TbTa", "delta_ab"];
-                GgBorn::from_point(self.point)?
-                    .helicities
-                    .into_iter()
+                tree.helicities
+                    .iter()
                     .enumerate()
                     .map(|(i, h)| {
                         finalize_row(
@@ -500,8 +543,9 @@ impl VirtualProjection<'_> {
                             [h.amplitudes[0], h.amplitudes[1], ZERO],
                             &GG_COLOUR_GRAM,
                             &raw,
+                            budgets,
                             self.last,
-                            |bare| projector.gg(&h, bare),
+                            |bare| projector.gg(h, bare),
                         )
                     })
                     .collect::<Vec<_>>()
@@ -512,16 +556,19 @@ impl VirtualProjection<'_> {
         let mut ren = vec![ZERO; n];
         let mut hard = vec![ZERO; n];
         let mut roundoff = vec![0.; n];
-        let mut errors = vec![0.; n];
+        let mut numerator_sensitivity = vec![0.; n];
+        let errors = (FIRST..=self.last)
+            .map(|power| budgets[(power - raw.first) as usize][16])
+            .collect::<Vec<_>>();
         let mut born = 0.;
         for row in &rows {
             born += row.born;
             for j in 0..n {
                 bare[j] += row.bare_interference[j];
                 ren[j] += row.renormalized_interference[j];
-                errors[j] += row.master_abs_error[j];
                 hard[j] += row.hard_interference[j];
                 roundoff[j] += row.projection_roundoff_estimate[j];
+                numerator_sensitivity[j] += row.numerator_roundoff_sensitivity[j];
             }
         }
         if !bare
@@ -545,6 +592,7 @@ impl VirtualProjection<'_> {
             renormalized_interference: ren,
             hard_interference: hard,
             projection_roundoff_estimate: roundoff,
+            numerator_roundoff_sensitivity: numerator_sensitivity,
             master_abs_error: errors,
             diagnostics: VirtualDiagnostics {
                 graphs: self.weights.graphs,
@@ -583,6 +631,7 @@ fn finalize_row<const N: usize>(
     born: [C64; N],
     gram: &[[f64; N]; N],
     raw: &RawAmplitude,
+    interference_errors: &[[f64; 17]],
     last: i32,
     project: impl FnOnce(&[[C64; N]; 5]) -> Subtracted<N>,
 ) -> VirtualHelicity {
@@ -592,16 +641,19 @@ fn finalize_row<const N: usize>(
     });
     let n = (last - FIRST + 1) as usize;
     let mut bare = [[ZERO; N]; 5];
-    let mut master_abs_error = vec![0.; n];
+    let master_abs_error = (FIRST..=last)
+        .map(|power| interference_errors[(power - raw.first) as usize][index])
+        .collect::<Vec<_>>();
     let mut roundoff = vec![0.; n];
+    let mut numerator_sensitivity = vec![0.; n];
     for power in FIRST..=last {
         let out = (power - FIRST) as usize;
         let j = (power - raw.first) as usize;
         for c in 0..N {
             bare[out][c] = raw.coefficients[j][index][c];
             let w = 2.0 * born_metric[c];
-            master_abs_error[out] += w * raw.scalar_abs_error[j][index][c];
             roundoff[out] += w * raw.projection_roundoff_estimate[j][index][c];
+            numerator_sensitivity[out] += w * raw.numerator_roundoff_sensitivity[j][index][c];
         }
     }
     let physical = project(&bare);
@@ -617,5 +669,6 @@ fn finalize_row<const N: usize>(
         hard_interference: physical.hard_interference[..n].to_vec(),
         master_abs_error,
         projection_roundoff_estimate: roundoff,
+        numerator_roundoff_sensitivity: numerator_sensitivity,
     }
 }

@@ -1,0 +1,97 @@
+{
+  "boundary_source": "binary128 OneLOop with direct COLLIER and rerouting checks",
+  "cold": {
+    "connection_seconds": 47.823430795,
+    "kernel_preparation_seconds": 40.318332154,
+    "prepared_kernel_cache_hit": false,
+    "restored_derivative_rows": 0,
+    "source_preparation_seconds": 53.060113629
+  },
+  "command": "transport_probe pentagon5d reference.json --kernel-cache=checks/d099-5d-kernel",
+  "external_library_checks": {
+    "comparisons": {
+      "binary64": "7.79311063412337772510934796090551304380516446625146081871383383651328717323E-16",
+      "direct_COLLIER": "8.01946641319701209647094658338549698556571218567815465254240838875420008177E-15",
+      "rerouted_binary128": "3.16584159375505210257047583328544414943079793432985458223623346494280065882E-34"
+    },
+    "measure": "bare d^Dk/(i pi^(D/2)), no exp(gamma_E epsilon), mt\u00b2=1",
+    "pentagon": "OneLOop binary128 modified-Cayley box sum, direct COLLIER E_cll"
+  },
+  "h": "12/23",
+  "master_count": 21,
+  "measure": "d^Dk/(i pi^(D/2)), D=4-2epsilon, mt^2=1, Feynman +i0",
+  "physical_chart_dimensions": 5,
+  "points": [
+    {
+      "charts": 0,
+      "cold_transport_seconds": 0.000836904,
+      "complex_values_checked": 63,
+      "ds": "0",
+      "identical_ordered_values_and_errors_blake3": "88fc3beab81641c75416bec5609699d76a9211c22860b00976f2fd08de9e97ff",
+      "maximum_absolute_difference": 0.0,
+      "reopened_transport_seconds": 6.9491e-05,
+      "route": "real",
+      "verified_digits": 12
+    },
+    {
+      "charts": 1,
+      "cold_transport_seconds": 0.096783235,
+      "complex_values_checked": 63,
+      "ds": "1/100",
+      "identical_ordered_values_and_errors_blake3": "85a746b81e69fe173044a78796d27efcacf182f828fc03e457b933cbd635b992",
+      "maximum_absolute_difference": 2.5037089277034066e-32,
+      "reopened_transport_seconds": 0.076751466,
+      "route": "real",
+      "verified_digits": 9
+    },
+    {
+      "charts": 2,
+      "cold_transport_seconds": 0.948004129,
+      "complex_values_checked": 63,
+      "ds": "1/100",
+      "identical_ordered_values_and_errors_blake3": "0198c63b04345f5630b2d03cb72e8bde2a6271733bf967f99dee76edc766ccc3",
+      "maximum_absolute_difference": 3.8432316886511515e-32,
+      "reopened_transport_seconds": 0.857943354,
+      "route": "complex",
+      "verified_digits": 9
+    },
+    {
+      "charts": 1,
+      "cold_transport_seconds": 0.081689852,
+      "complex_values_checked": 63,
+      "ds": "1/50",
+      "identical_ordered_values_and_errors_blake3": "e2499f0b197a2ae16ddc6a6eeb7d9bedd64268b743c65c63192213c55cba8038",
+      "maximum_absolute_difference": 2.850376317693109e-32,
+      "reopened_transport_seconds": 0.076696065,
+      "route": "real",
+      "verified_digits": 9
+    },
+    {
+      "charts": 2,
+      "cold_transport_seconds": 0.894683875,
+      "complex_values_checked": 63,
+      "ds": "1/50",
+      "identical_ordered_values_and_errors_blake3": "f44e30bd1e12a97716a6f57bf329370e036cbcb3b0dc4d944c840cee736e2627",
+      "maximum_absolute_difference": 2.850376317708622e-32,
+      "reopened_transport_seconds": 0.872945187,
+      "route": "complex",
+      "verified_digits": 9
+    }
+  ],
+  "power_range": [
+    -2,
+    0
+  ],
+  "prepared_connection_key": "4c464277acffd1c18f8f5368a4ad4fcffe8362edd8c4e169d6e5cb6498c38139",
+  "process": "gg ttH D099 five-line scalar and its full differential closure",
+  "release_binary_sha256": "0e867affc54d2f9c9370eef63f2e1a7e505389162f9a5e96129ceedd46532bf7",
+  "reopened": {
+    "connection_seconds": 3.144255675,
+    "kernel_preparation_seconds": 0.020028972,
+    "prepared_kernel_cache_hit": true,
+    "restored_derivative_rows": 22,
+    "source_preparation_seconds": 12.346711247
+  },
+  "scope": "Two separate release processes at the same physical anchor. Each checked every complex coefficient against the independent reference and compared both physical routes at each off-anchor point.",
+  "serialized_exact_kernel_bytes": 2266219
+}

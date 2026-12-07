@@ -20,19 +20,26 @@ pub const FULL_VIRTUAL_COUPLING_SCHEME: &str =
 /// measured physical point of Buccioni et al. (arXiv:2312.10015).
 #[derive(Clone, Copy)]
 pub enum FullVirtualSource<'a> {
-    NativeAmf { boundary_cache: Option<&'a Path> },
-    Buccioni { directory: &'a Path },
+    NativeAmf {
+        boundary_cache: Option<&'a Path>,
+    },
+    Buccioni {
+        directory: &'a Path,
+        connection_cache: Option<&'a Path>,
+    },
 }
 
 impl<'a> FullVirtualSource<'a> {
     pub fn from_paths(
         boundary_cache: Option<&'a Path>,
         published_boundary: Option<&'a Path>,
-    ) -> Result<Self, String> {
-        match (boundary_cache, published_boundary) {
-            (Some(_), Some(_)) => Err("choose one scalar source: boundary_cache for native AMF or published_boundary for the Buccioni measurements".into()),
-            (_, Some(directory)) => Ok(Self::Buccioni { directory }),
-            (boundary_cache, None) => Ok(Self::NativeAmf { boundary_cache }),
+    ) -> Self {
+        match published_boundary {
+            Some(directory) => Self::Buccioni {
+                directory,
+                connection_cache: boundary_cache,
+            },
+            None => Self::NativeAmf { boundary_cache },
         }
     }
 }
@@ -85,8 +92,14 @@ impl FullVirtualEvaluation<'_> {
 #[derive(Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum FullVirtualRoute {
-    RealSegment,
-    ExplicitWaypoints,
+    ExactAnchor,
+    CertifiedReal {
+        checked_surfaces: usize,
+        subdivisions: usize,
+    },
+    ExplicitWaypoints {
+        prescribed_waypoints: usize,
+    },
     CertifiedCausal {
         height: f64,
         checked_surfaces: usize,
@@ -116,6 +129,25 @@ impl Default for FullVirtualOptions {
 }
 
 impl FullVirtualOptions {
+    /// Resolve optional request fields for the selected scalar source. An explicit
+    /// precision is always preserved and checked against the measured source.
+    pub fn for_source(
+        last_epsilon_power: i32,
+        source_digits: Option<u32>,
+        warm_digits: Option<u32>,
+        published: bool,
+    ) -> Self {
+        Self {
+            last_epsilon_power,
+            source_digits: source_digits.unwrap_or(if published {
+                6
+            } else {
+                Self::default().source_digits
+            }),
+            warm_digits,
+        }
+    }
+
     /// Validate without generating diagrams, compiling a kernel, or opening a cache.
     pub fn validate(&self) -> Result<(), String> {
         self.profiles().map(|_| ())
@@ -178,6 +210,13 @@ pub struct FullVirtualPreparation {
     pub diagram_compilation_seconds: f64,
     pub anchor_projection_seconds: f64,
     pub physical_connection_seconds: f64,
+    pub scalar_geometry_seconds: f64,
+    pub scalar_derivative_seconds: f64,
+    pub restored_derivative_rows: usize,
+    /// The exact transport-kernel preparation was reopened from a portable disk record.
+    pub kernel_cache_hit: bool,
+    pub kernel_cache_key: Option<String>,
+    pub kernel_preparation_seconds: f64,
     /// Includes source acquisition and compilation of the numerical transport kernel.
     pub bank_preparation_seconds: f64,
     pub amf_seconds: f64,
@@ -384,7 +423,7 @@ impl FullVirtualCalculator {
         check_table(&at, channel, anchor_table)?;
         let scalar_point = match source_kind {
             FullVirtualSource::NativeAmf { .. } => at.clone(),
-            FullVirtualSource::Buccioni { directory } => {
+            FullVirtualSource::Buccioni { directory, .. } => {
                 let exact = PublishedBoundary::point();
                 validate_published_anchor(&at, &exact)?;
                 for name in ["config", "calc.wl", "results"] {
@@ -404,8 +443,19 @@ impl FullVirtualCalculator {
         let master_order = weights.master_order().to_vec();
         drop(weights);
         let anchor_projection_seconds = t.elapsed().as_secs_f64();
-        let connection = PhysicalConnection::standard(&process.catalog, scalar_point)
-            .map_err(|e| e.to_string())?;
+        let connection_cache = match source_kind {
+            FullVirtualSource::NativeAmf { boundary_cache } => boundary_cache,
+            FullVirtualSource::Buccioni {
+                connection_cache, ..
+            } => connection_cache,
+        };
+        let connection = match connection_cache {
+            Some(directory) => {
+                PhysicalConnection::standard_cached(directory, &process.catalog, scalar_point)
+            }
+            None => PhysicalConnection::standard(&process.catalog, scalar_point),
+        }
+        .map_err(|e| e.to_string())?;
         if connection.masters != master_order {
             return Err(
                 "anchor projection differs from the generic five-dimensional master basis".into(),
@@ -422,10 +472,14 @@ impl FullVirtualCalculator {
             FullVirtualSource::NativeAmf {
                 boundary_cache: None,
             } => connection.prepare(depth, &source, &ctx).map(|b| (b, false)),
-            FullVirtualSource::Buccioni { directory } => {
+            FullVirtualSource::Buccioni { directory, .. } => {
                 let padded = depth + connection.epsilon_shear.iter().copied().max().unwrap_or(0);
                 let data = PublishedBoundary::load(directory, &master_order, padded)
                     .map_err(|e| format!("published scalar source through ε^{padded} (event needs ε^{depth} before the connection shear): {e}"))?;
+                let available = data.ordered.iter().map(|s| s.verified_digits.unwrap_or(0)).min().unwrap_or(0);
+                if available < source.digits {
+                    return Err(format!("published scalar source verifies {available} decimal digits through ε^{padded}; requested {} digits", source.digits));
+                }
                 published_measurements = Some(data.report);
                 connection
                     .prepare_supplied(
@@ -470,6 +524,12 @@ impl FullVirtualCalculator {
             diagram_compilation_seconds,
             anchor_projection_seconds,
             physical_connection_seconds,
+            scalar_geometry_seconds: bank.connection.scalar_geometry.as_secs_f64(),
+            scalar_derivative_seconds: bank.connection.scalar_derivatives.as_secs_f64(),
+            restored_derivative_rows: bank.connection.restored_derivative_rows,
+            kernel_cache_hit: prep.kernel_cache_hit,
+            kernel_cache_key: prep.kernel_cache_key.clone(),
+            kernel_preparation_seconds: prep.physical_connection.as_secs_f64(),
             bank_preparation_seconds: t.elapsed().as_secs_f64(),
             amf_seconds: prep.amf.as_secs_f64(),
         };
@@ -525,30 +585,38 @@ impl FullVirtualCalculator {
         let scalar_target = scalar_anchor
             .displaced(&self.bank.connection.directions, &delta)
             .map_err(|e| e.to_string())?;
-        let (waypoints, route) = if let Some(height) = event.causal_height {
+        let (waypoints, route) = if !event.waypoints.is_empty() {
+            (
+                event.waypoints.to_vec(),
+                FullVirtualRoute::ExplicitWaypoints {
+                    prescribed_waypoints: event.waypoints.len(),
+                },
+            )
+        } else if scalar_anchor == &scalar_target {
+            (Vec::new(), FullVirtualRoute::ExactAnchor)
+        } else {
             let domain = self
                 .causal_domain
                 .get_or_init(|| CausalDomain::new(&self.process.catalog).map_err(|e| e.to_string()))
                 .as_ref()
                 .map_err(Clone::clone)?;
-            let certified = domain
-                .route(scalar_anchor, &scalar_target, height)
-                .map_err(|e| e.to_string())?;
-            (
-                certified.waypoints,
-                FullVirtualRoute::CertifiedCausal {
+            let certified = match event.causal_height {
+                Some(height) => domain.route(scalar_anchor, &scalar_target, height),
+                None => domain.certify_real(scalar_anchor, &scalar_target),
+            }
+            .map_err(|e| e.to_string())?;
+            let route = match event.causal_height {
+                Some(height) => FullVirtualRoute::CertifiedCausal {
                     height,
                     checked_surfaces: certified.checked_surfaces,
                     subdivisions: certified.subdivisions,
                 },
-            )
-        } else if event.waypoints.is_empty() {
-            (Vec::new(), FullVirtualRoute::RealSegment)
-        } else {
-            (
-                event.waypoints.to_vec(),
-                FullVirtualRoute::ExplicitWaypoints,
-            )
+                None => FullVirtualRoute::CertifiedReal {
+                    checked_surfaces: certified.checked_surfaces,
+                    subdivisions: certified.subdivisions,
+                },
+            };
+            (certified.waypoints, route)
         };
         let path = TransportPath::new(scalar_anchor, &scalar_target, &waypoints)?;
         let path_setup_seconds = path_start.elapsed().as_secs_f64();
@@ -614,10 +682,16 @@ mod tests {
         input.coordinates[0] += Rational::from((1, 1000));
         assert!(validate_published_anchor(&input, &exact).is_err());
         let dir = Path::new(".");
-        assert!(FullVirtualSource::from_paths(Some(dir), Some(dir)).is_err());
+        assert!(matches!(
+            FullVirtualSource::from_paths(Some(dir), Some(dir)),
+            FullVirtualSource::Buccioni {
+                connection_cache: Some(_),
+                ..
+            }
+        ));
         assert!(matches!(
             FullVirtualSource::from_paths(None, None),
-            Ok(FullVirtualSource::NativeAmf { .. })
+            FullVirtualSource::NativeAmf { .. }
         ));
     }
 
@@ -654,6 +728,18 @@ mod tests {
     fn validates_requested_orders_and_precision_before_preparation() {
         let mut options = FullVirtualOptions::default();
         assert_eq!(options.profiles().unwrap().1.digits, 9);
+        assert_eq!(
+            FullVirtualOptions::for_source(0, None, None, true).source_digits,
+            6
+        );
+        assert_eq!(
+            FullVirtualOptions::for_source(0, None, None, false).source_digits,
+            12
+        );
+        assert_eq!(
+            FullVirtualOptions::for_source(0, Some(12), None, true).source_digits,
+            12
+        );
         for order in [-3, 3] {
             options.last_epsilon_power = order;
             assert!(options.validate().is_err());

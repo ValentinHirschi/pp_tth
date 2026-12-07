@@ -5,7 +5,9 @@
 //! the MS-bar normalization belong to the amplitude projection.
 
 mod boundary;
+mod kernel_cache;
 mod physical_route;
+mod rebind;
 pub use physical_route::{CausalDomain, CertifiedCausalRoute};
 mod closed_top;
 pub use closed_top::{
@@ -17,6 +19,7 @@ pub use triangle::{GluonTriangle, TrianglePoint};
 mod tests;
 
 use std::collections::BTreeMap;
+use std::path::Path;
 use std::time::{Duration, Instant};
 
 use serde::Deserialize;
@@ -24,6 +27,7 @@ use symbolica::domains::float::{Complex, RoundingDirection};
 use symbolica::prelude::*;
 use symbolica_amflow::algebraic::{
     AlgebraicKernel, AlgebraicKinematicSystem, KernelDiagnostics, KernelRequest, KernelSolution,
+    PreparedAlgebraicConnection,
 };
 use symbolica_amflow::transport_cache::RootGerm;
 use symbolica_amflow::{
@@ -180,6 +184,9 @@ pub type BubbleRoute = TransportRoute;
 pub struct Preparation {
     pub amf: Duration,
     pub physical_connection: Duration,
+    /// A valid portable exact preparation was read and used by the numerical kernel.
+    pub kernel_cache_hit: bool,
+    pub kernel_cache_key: Option<String>,
     pub source_verified_digits: u32,
     pub source_bits: u32,
     /// Largest accepted fit/validation counts and refinement depth among the supplied AMF masters.
@@ -220,6 +227,7 @@ impl From<KernelSolution> for MasterSolution {
 pub(crate) struct SharedMasters {
     window: (i32, i32),
     kernel: AlgebraicKernel,
+    prepared: PreparedAlgebraicConnection,
     source: Coordinates,
     values: Vec<Vec<ComplexFloat>>,
     errors: Vec<Vec<Float>>,
@@ -234,6 +242,18 @@ impl SharedMasters {
         system: AlgebraicKinematicSystem,
         options: &FlowOptions,
         context: &RunContext,
+    ) -> Result<Self> {
+        Self::prepare_with_cache(family, targets, source, system, options, context, None)
+    }
+
+    fn prepare_with_cache(
+        family: &IntegralFamily,
+        targets: &[Integral],
+        source: Coordinates,
+        system: AlgebraicKinematicSystem,
+        options: &FlowOptions,
+        context: &RunContext,
+        cache: Option<(&Path, &str)>,
     ) -> Result<Self> {
         if options.recursion != RecursionMode::Amf
             || options.prescription != Prescription::PlusI0
@@ -259,6 +279,19 @@ impl SharedMasters {
             &RustRedBackend::default(),
             context,
         )?;
+        if cache.is_some() {
+            return Self::from_boundary_window_cached(
+                source,
+                &system,
+                &solutions,
+                start.elapsed(),
+                options,
+                context,
+                FIRST,
+                LAST,
+                cache,
+            );
+        }
         Self::from_boundary(
             source,
             &system,
@@ -298,6 +331,25 @@ impl SharedMasters {
         first: i32,
         last: i32,
     ) -> Result<Self> {
+        Self::from_boundary_window_cached(
+            source, system, solutions, amf, options, context, first, last, None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn from_boundary_window_cached(
+        source: Coordinates,
+        system: &AlgebraicKinematicSystem,
+        solutions: &[LaurentExpansion],
+        amf: Duration,
+        options: &FlowOptions,
+        context: &RunContext,
+        first: i32,
+        last: i32,
+        cache: Option<(&Path, &str)>,
+    ) -> Result<Self> {
+        options.validate()?;
+        context.cancellation.check()?;
         if last < first {
             return Err(Error::InvalidInput("empty Laurent window".into()));
         }
@@ -318,62 +370,20 @@ impl SharedMasters {
                 "the scalar master bank requires a rational connection".into(),
             ));
         }
+        let rows = rebind::BoundaryRows::new(solutions, first, last)?;
         let start = Instant::now();
-        let kernel = AlgebraicKernel::new(system, orders, options.workers, context)?;
+        let stored = kernel_cache::prepare(system, first, last, cache, || {
+            system.prepare_connection(orders - 1, options.workers, context)
+        })?;
+        let kernel = AlgebraicKernel::from_prepared(&stored.connection);
         let physical_connection = start.elapsed();
-        let digits = solutions
-            .iter()
-            .map(|s| {
-                s.verified_digits
-                    .ok_or_else(|| Error::Accuracy("unverified AMF source".into()))
-            })
-            .collect::<Result<Vec<_>>>()?;
-        let prep = Preparation {
-            amf,
-            physical_connection,
-            source_verified_digits: *digits.iter().min().unwrap(),
-            source_bits: solutions.iter().map(|s| s.working_bits).min().unwrap(),
-            fit_samples: solutions.iter().map(|s| s.samples).max().unwrap(),
-            validation_samples: solutions
-                .iter()
-                .map(|s| s.validation_samples)
-                .max()
-                .unwrap(),
-            refinements: solutions.iter().map(|s| s.refinements).max().unwrap(),
-        };
-        let mut values = Vec::with_capacity(orders);
-        let mut errors = Vec::with_capacity(orders);
-        for power in first..=last {
-            let mut row = Vec::with_capacity(solutions.len());
-            let mut uncertainties = Vec::with_capacity(solutions.len());
-            for series in solutions {
-                row.push(
-                    series
-                        .coefficients
-                        .get(&power)
-                        .ok_or_else(|| {
-                            Error::IncompleteReduction(format!(
-                                "missing AMF coefficient at {power}"
-                            ))
-                        })?
-                        .clone(),
-                );
-                uncertainties.push(
-                    series
-                        .comparison_errors
-                        .get(&power)
-                        .ok_or_else(|| {
-                            Error::Accuracy(format!("missing AMF source uncertainty at {power}"))
-                        })?
-                        .clone(),
-                );
-            }
-            values.push(row);
-            errors.push(uncertainties);
-        }
+        let prep = rows.preparation(amf, physical_connection, stored.hit, stored.key);
+        let values = rows.values;
+        let errors = rows.errors;
         Ok(Self {
             window: (first, last),
             kernel,
+            prepared: stored.connection,
             source,
             values,
             errors,

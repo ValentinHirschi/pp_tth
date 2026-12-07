@@ -1,4 +1,4 @@
-//! Certify a complex continuation by a homotopy to a regular real physical segment.
+//! Certify a complex continuation by a homotopy to a regular real physical path.
 //! For the first- and second-type Landau loci of one-loop subgraphs, see
 //! Abreu, Britto, Duhr and Gardi, <https://arxiv.org/abs/1702.03163>.
 use crate::families::{Mass, ScalarSector};
@@ -113,6 +113,16 @@ pub struct CertifiedCausalRoute {
     pub subdivisions: usize,
 }
 
+impl CertifiedCausalRoute {
+    fn stationary() -> Self {
+        Self {
+            waypoints: vec![],
+            checked_surfaces: 0,
+            subdivisions: 0,
+        }
+    }
+}
+
 fn preceding(power: u32) -> (u32, usize) {
     let axis = (power.trailing_zeros() / 4) as usize;
     (power - (1 << (4 * axis)), axis)
@@ -191,6 +201,26 @@ impl CausalDomain {
         Ok(Self { factors, surfaces })
     }
 
+    /// Certify that the direct real segment stays on the regular physical sheet
+    /// of the supplied anchor. The result contains no intermediate waypoints.
+    pub fn certify_real(
+        &self,
+        anchor: &BankPoint,
+        target: &BankPoint,
+    ) -> Result<CertifiedCausalRoute> {
+        let (start, end) = physical_endpoints(anchor, target)?;
+        if anchor == target {
+            return Ok(CertifiedCausalRoute::stationary());
+        }
+        let mut pieces = 0;
+        self.certify(&start, &end, &array::from_fn(|_| R::new()), 0, &mut pieces)?;
+        Ok(CertifiedCausalRoute {
+            waypoints: vec![],
+            checked_surfaces: self.surfaces.len(),
+            subdivisions: pieces,
+        })
+    }
+
     /// Raise the four timelike invariants into their Feynman upper half-planes,
     /// and enclose every varied Landau determinant throughout the homotopy to
     /// the real path. A singular or unproved path returns an accuracy error.
@@ -205,39 +235,9 @@ impl CausalDomain {
                 "the causal height must be finite and positive".into(),
             ));
         }
-        if anchor.higgs_mass_squared != target.higgs_mass_squared {
-            return Err(Error::InvalidInput(
-                "causal transport requires one fixed squared mass ratio".into(),
-            ));
-        }
-        for point in [anchor, target] {
-            PhaseSpacePoint::from_invariants(
-                point.coordinates.clone().map(|v| v.to_f64()),
-                1.,
-                point.higgs_mass_squared.to_f64().sqrt(),
-                Orientation::Positive,
-            )
-            .map_err(|e| Error::InvalidInput(format!("nonphysical causal endpoint: {e}")))?;
-        }
-        let h = exact(&anchor.higgs_mass_squared)?;
-        let coordinates = |p: &BankPoint| -> Result<[R; 6]> {
-            let mut values = array::from_fn(|_| R::new());
-            values[0] = h.clone();
-            for (out, x) in values[1..].iter_mut().zip(&p.coordinates) {
-                *out = exact(x)?;
-            }
-            Ok(values)
-        };
-        let start = coordinates(anchor)?;
-        let end = coordinates(target)?;
-        positive_energy_gram(&start)?;
-        positive_energy_gram(&end)?;
+        let (start, end) = physical_endpoints(anchor, target)?;
         if anchor == target {
-            return Ok(CertifiedCausalRoute {
-                waypoints: vec![],
-                checked_surfaces: 0,
-                subdivisions: 0,
-            });
+            return Ok(CertifiedCausalRoute::stationary());
         }
         let mut midpoint: [R; 6] = array::from_fn(|i| R::from(&start[i] + &end[i]) / 2);
         let imag = [3. * height, -height, -height, -height, -height];
@@ -250,6 +250,8 @@ impl CausalDomain {
             lift[k + 1] = R::from_f64(pair[1]).unwrap();
         }
         let [_, s, t13, t14, t23, t24] = &lift;
+        // In this chart Im(s12,s34,s35,s45) must point into the upper half-plane.
+        // The ideal lift gives (3,1,1,1)*height. Check its represented values.
         let ttbar = -R::from(s + t13) - t14 - t23 - t24;
         let t_h = R::from(s + t14) + t24;
         let tbar_h = R::from(s + t13) + t23;
@@ -310,7 +312,7 @@ impl CausalDomain {
             if constant <= excursion {
                 if depth >= 9 || *pieces >= 512 {
                     return Err(Error::Accuracy(format!(
-                        "cannot exclude a zero of the {} on the physical +i0 route. Reduce the waypoint height or choose a closer physical anchor",
+                        "cannot exclude a zero of the {} on the physical +i0 route. Use a closer verified physical anchor or an independently established explicit contour",
                         surface.description
                     )));
                 }
@@ -321,6 +323,34 @@ impl CausalDomain {
         *pieces += 1;
         Ok(())
     }
+}
+
+fn physical_endpoints(anchor: &BankPoint, target: &BankPoint) -> Result<([R; 6], [R; 6])> {
+    if anchor.higgs_mass_squared != target.higgs_mass_squared {
+        return Err(Error::InvalidInput(
+            "physical transport requires one fixed squared mass ratio".into(),
+        ));
+    }
+    let h = exact(&anchor.higgs_mass_squared)?;
+    let coordinates = |p: &BankPoint| -> Result<[R; 6]> {
+        PhaseSpacePoint::from_invariants(
+            p.coordinates.clone().map(|v| v.to_f64()),
+            1.,
+            p.higgs_mass_squared.to_f64().sqrt(),
+            Orientation::Positive,
+        )
+        .map_err(|e| {
+            Error::InvalidInput(format!("physical endpoint reconstruction failed ({e})"))
+        })?;
+        let mut values = array::from_fn(|_| R::new());
+        values[0] = h.clone();
+        for (out, x) in values[1..].iter_mut().zip(&p.coordinates) {
+            *out = exact(x)?;
+        }
+        positive_energy_gram(&values)?;
+        Ok(values)
+    };
+    Ok((coordinates(anchor)?, coordinates(target)?))
 }
 
 fn positive_energy_gram(x: &[R; 6]) -> Result<()> {
@@ -365,11 +395,86 @@ mod tests {
         let high = point([50, -30, -2, -5, -40]);
         for p in [&low, &high] {
             assert!(domain.route(p, p, 1e-4).unwrap().waypoints.is_empty());
+            assert_eq!(domain.certify_real(p, p).unwrap().subdivisions, 0);
         }
         // Transverse Gram determinants at the endpoints are +0.183 and
         // +0.471. The midpoint gives −0.0571, forcing an intervening zero.
         let error = domain.route(&low, &high, 1e-4).unwrap_err().to_string();
         assert!(error.contains("external four-momentum Gram"), "{error}");
+        let error = domain.certify_real(&low, &high).unwrap_err().to_string();
+        assert!(
+            error.contains("external four-momentum Gram")
+                && error.contains("closer verified physical anchor")
+                && error.contains("independently established explicit contour"),
+            "{error}"
+        );
+    }
+
+    #[test]
+    fn an_internal_normal_threshold_can_obstruct_a_physical_segment() {
+        use crate::families::{Family, Propagator};
+        // A two-heavy scalar with q = pt+pH has q² = s+t14+t24−1.
+        // The external ttH Gram stays positive while q² crosses 4.
+        let family = Family {
+            propagators: [[0; 4], [1, 1, 0, -1]]
+                .map(|shift| Propagator {
+                    shift,
+                    mass: Mass::Top,
+                })
+                .to_vec(),
+        };
+        let domain = CausalDomain::new(&SectorCatalog::from_families([family])).unwrap();
+        let only_external = CausalDomain::new(&SectorCatalog::from_families([])).unwrap();
+        let mut low = BankPoint {
+            higgs_mass_squared: Rational::from((12, 23)),
+            coordinates: [13, -3, -5, -4, -3].map(Rational::from),
+        };
+        let mut high = low.clone();
+        low.coordinates[0] -= Rational::from((1, 100));
+        high.coordinates[0] += Rational::from((1, 100));
+        only_external.certify_real(&low, &high).unwrap();
+        for error in [
+            domain.certify_real(&low, &high).unwrap_err(),
+            domain.route(&low, &high, 0.001).unwrap_err(),
+        ] {
+            assert!(
+                error.to_string().contains("modified Cayley determinant"),
+                "{error}"
+            );
+        }
+    }
+
+    #[test]
+    fn an_archived_500_to_1200_gev_segment_is_certified_by_subdivision() {
+        let data: serde_json::Value =
+            serde_json::from_str(include_str!("../../benchmarks/one-loop-probes.json")).unwrap();
+        let events = data["ttH_MadLoop"]["runs"].as_array().unwrap();
+        let archived = |name: &str| {
+            let event = events.iter().find(|e| e["id"] == name).unwrap();
+            let momenta = array::from_fn(|i| {
+                array::from_fn(|j| {
+                    event["momenta_E_px_py_pz_GeV"][i][j]
+                        .as_str()
+                        .unwrap()
+                        .parse::<f64>()
+                        .unwrap()
+                })
+            });
+            BankPoint::from_point(&PhaseSpacePoint::new(momenta, 173.3, 125.).unwrap()).unwrap()
+        };
+        let start = archived("archived");
+        let end = archived("sqrt1200");
+        let data: serde_json::Value =
+            serde_json::from_str(include_str!("../../benchmarks/one-loop-families.json")).unwrap();
+        for channel in ["qqbar", "gg"] {
+            let inventory: Inventory =
+                serde_json::from_value(data["channels"][channel]["inventory"].clone()).unwrap();
+            let domain = CausalDomain::new(&SectorCatalog::new(&inventory)).unwrap();
+            let real = domain.certify_real(&start, &end).unwrap();
+            let detour = domain.route(&start, &end, 0.001).unwrap();
+            assert!(real.subdivisions > 1 && detour.subdivisions > 2);
+            assert_eq!(real.checked_surfaces, detour.checked_surfaces);
+        }
     }
 
     #[test]
@@ -400,14 +505,19 @@ mod tests {
             let domain = CausalDomain::new(&catalog).unwrap();
             let prep = now.elapsed();
             let now = Instant::now();
+            let straight = domain.certify_real(&anchor, &target).unwrap();
+            let real_time = now.elapsed();
+            let now = Instant::now();
             let route = domain.route(&anchor, &target, 0.001).unwrap();
             eprintln!(
-                "{channel} {} determinant surfaces, {} physical cells, preparation {prep:?}, route {:?}",
+                "{channel} {} determinant surfaces, {} detour cells, preparation {prep:?}, certified real {real_time:?}, causal detour {:?}",
                 route.checked_surfaces,
                 route.subdivisions,
                 now.elapsed()
             );
             assert!(route.checked_surfaces > 20 && route.subdivisions >= 2);
+            assert!(straight.waypoints.is_empty() && straight.subdivisions >= 1);
+            assert_eq!(straight.checked_surfaces, route.checked_surfaces);
             let [s, t13, t14, t23, t24] = route.waypoints[0].map(|x| x[1]);
             assert!(
                 s > 0.
@@ -436,6 +546,13 @@ mod tests {
             for ds in [1, 2, 3] {
                 let path = domain.route(&authors, &shifted(ds, 1000), 0.0002).unwrap();
                 assert!(path.checked_surfaces == route.checked_surfaces);
+                assert_eq!(
+                    domain
+                        .certify_real(&authors, &shifted(ds, 1000))
+                        .unwrap()
+                        .checked_surfaces,
+                    route.checked_surfaces
+                );
             }
             assert!(domain.route(&authors, &shifted(1, 50), 0.0002).is_err());
         }

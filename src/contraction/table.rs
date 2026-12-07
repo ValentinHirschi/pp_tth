@@ -46,6 +46,7 @@ struct Header {
     channel: Channel,
     schema: String,
     variable: String,
+    dimension: String,
     point: Point,
 }
 
@@ -110,6 +111,7 @@ impl Header {
     fn validate(&self) -> Result<BankPoint, String> {
         if self.schema != "pp-tth-point-reduction-v1"
             || self.variable != "epsilon"
+            || self.dimension != "d=4-2*epsilon"
             || self.point.chart != CHART
         {
             return Err(
@@ -150,7 +152,7 @@ fn check_channel(received: Channel, expected: Channel) -> Result<(), String> {
 
 impl PointReductionTable {
     /// Read the versioned RustRed export. Coefficient polynomials are ordered
-    /// by ascending powers of ε with d=4−2ε; chart entries are exact rationals.
+    /// by ascending powers of ε with d=4−2ε. Chart entries are exact rationals.
     pub fn read(input: impl Read) -> Result<Self, String> {
         let wire: Wire = serde_json::from_reader(input).map_err(|e| e.to_string())?;
         let point = wire.header.validate()?;
@@ -288,7 +290,7 @@ mod tests {
             }],
         };
         let mut wire = json!({
-            "schema":"pp-tth-point-reduction-v1", "channel":"qqbar", "variable":"epsilon",
+            "schema":"pp-tth-point-reduction-v1", "channel":"qqbar", "variable":"epsilon", "dimension":"d=4-2*epsilon",
             "point":{"hash":blake3::hash(b"pp-tth-point-v1\n1/2\n9\n-1\n-2\n-3\n-4\n").to_hex().to_string(),"chart":CHART,"coordinates":["1/2","9","-1","-2","-3","-4"]},
             "families":[{"family":family, "coordinates":[{"propagator":0},{"isp":1},{"isp":2},{"isp":3},{"isp":4}],
                 "masters":[[1,0,0,0,0]], "rows":[{"powers":[2,0,0,0,0],"terms":[{"master":0,"numerator":["3/2","-4"],"denominator":["0","1/3"]}]}]}]
@@ -303,6 +305,12 @@ mod tests {
         let mut stale = wire.clone();
         stale["point"]["coordinates"][2] = json!("-5");
         assert!(PointReductionTable::read(serde_json::to_vec(&stale).unwrap().as_slice()).is_err());
+        let mut wrong_dimension = wire.clone();
+        wrong_dimension["dimension"] = json!("d=4+2*epsilon");
+        assert!(
+            PointReductionTable::read(serde_json::to_vec(&wrong_dimension).unwrap().as_slice())
+                .is_err()
+        );
         let mut other = wire.clone();
         other["variable"] = json!("d");
         assert!(PointReductionTable::read(serde_json::to_vec(&other).unwrap().as_slice()).is_err());

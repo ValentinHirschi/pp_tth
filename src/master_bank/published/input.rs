@@ -15,7 +15,7 @@ fn compact(s: &str) -> String {
         .collect()
 }
 
-fn uncomment(input: &str) -> Result<String> {
+pub(in crate::master_bank) fn uncomment(input: &str) -> Result<String> {
     let bytes = input.as_bytes();
     let mut out = Vec::new();
     let (mut pos, mut nesting) = (0, 0usize);
@@ -173,7 +173,7 @@ pub(super) fn config(text: &str) -> Result<Vec<Rational>> {
     Ok(eps)
 }
 
-fn literal(s: &str, p: Precision) -> Result<(Float, Float)> {
+pub(in crate::master_bank) fn literal(s: &str, p: Precision) -> Result<(Float, Float)> {
     let (a, exp) = match s.split_once("*^") {
         Some((a, b)) => (a, b.parse::<i32>().map_err(|e| bad(e.to_string()))?),
         None => (s, 0),

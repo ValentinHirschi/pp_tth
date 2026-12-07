@@ -7,7 +7,7 @@ use super::{BoundaryMeasurement, BoundaryPlan, CommonBank, ScalarBank, SectorCat
 use crate::families::ScalarSector;
 use crate::transport::{MasterSolution, Preparation, SharedMasters};
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use symbolica::domains::integer::IntegerRing;
 use symbolica::prelude::*;
@@ -15,9 +15,10 @@ use symbolica_amflow::Prescription;
 use symbolica_amflow::algebraic::AlgebraicKinematicSystem;
 use symbolica_amflow::transport_cache::BoundaryIdentity;
 use symbolica_amflow::{Error, FlowOptions, LaurentExpansion, Precision, Result, RunContext};
+mod system_cache;
 
-type Poly = RationalPolynomial<IntegerRing, u16>;
-type RatField = RationalPolynomialField<IntegerRing, u16>;
+pub(super) type Poly = RationalPolynomial<IntegerRing, u16>;
+pub(super) type RatField = RationalPolynomialField<IntegerRing, u16>;
 
 /// Exact rational coefficient functions of ε at a fixed physical point.
 pub type DimensionalBank<'a> = CommonBank<'a, RationalPolynomialField<IntegerRing, u16>>;
@@ -132,7 +133,11 @@ pub struct PhysicalConnection {
     pub construction: Duration,
     pub scalar_geometry: Duration,
     pub scalar_derivatives: Duration,
+    pub restored_derivative_rows: usize,
+    pub restored_projected_system: bool,
+    pub cumulative_raw_derivatives: Duration,
     pub source_plan: BoundaryPlan,
+    cache_directory: Option<PathBuf>,
     system: AlgebraicKinematicSystem,
     parameters: Vec<Symbol>,
     parameter_origins: Vec<Rational>,
@@ -146,7 +151,39 @@ impl PhysicalConnection {
         Self::new(catalog, anchor, directions)
     }
 
+    /// Resume exact five-coordinate DE construction across repeated processes.
+    pub fn standard_cached(
+        directory: &Path,
+        catalog: &SectorCatalog,
+        anchor: BankPoint,
+    ) -> Result<Self> {
+        let dirs = (0..5)
+            .map(|i| std::array::from_fn(|j| Rational::from(i64::from(i == j))))
+            .collect();
+        Self::new_cached(directory, catalog, anchor, dirs)
+    }
+
+    /// Persist each completed exact derivative row, including its ordered
+    /// source basis and affine chart. The native scalar boundary is separate.
+    pub fn new_cached(
+        directory: &Path,
+        catalog: &SectorCatalog,
+        anchor: BankPoint,
+        directions: Vec<[Rational; 5]>,
+    ) -> Result<Self> {
+        Self::new_inner(Some(directory), catalog, anchor, directions)
+    }
+
     pub fn new(
+        catalog: &SectorCatalog,
+        anchor: BankPoint,
+        directions: Vec<[Rational; 5]>,
+    ) -> Result<Self> {
+        Self::new_inner(None, catalog, anchor, directions)
+    }
+
+    fn new_inner(
+        directory: Option<&Path>,
         catalog: &SectorCatalog,
         anchor: BankPoint,
         directions: Vec<[Rational; 5]>,
@@ -211,6 +248,35 @@ impl PhysicalConnection {
             coords[4].clone(),
         ];
         let eps = symbol!("pp_tth::bank_epsilon");
+        let saved = directory
+            .map(|path| system_cache::ChartCache::new(path, catalog, &x, &directions))
+            .transpose()?;
+        if let Some(chart) = saved
+            .as_ref()
+            .map(|file| file.read(eps, &parameters))
+            .transpose()?
+            .flatten()
+        {
+            let source_plan =
+                BoundaryPlan::new(catalog, &chart.masters).map_err(Error::InvalidInput)?;
+            return Ok(Self {
+                masters: chart.masters,
+                anchor,
+                directions,
+                epsilon_shear: chart.shear,
+                construction: start.elapsed(),
+                scalar_geometry: Duration::ZERO,
+                scalar_derivatives: Duration::ZERO,
+                restored_derivative_rows: chart.local_rows,
+                restored_projected_system: true,
+                cumulative_raw_derivatives: chart.cumulative,
+                source_plan,
+                cache_directory: directory.map(Path::to_path_buf),
+                system: chart.system,
+                parameters,
+                parameter_origins,
+            });
+        }
         let field = RatField::new(Z);
         let local = ScalarBank::new(
             catalog,
@@ -219,11 +285,19 @@ impl PhysicalConnection {
             poly(Atom::num(4) - Atom::var(eps) * 2),
         )
         .map_err(Error::InvalidInput)?;
+        let local_rows = local.masters().count();
         let mut common = CommonBank::from_local(local).map_err(Error::InvalidInput)?;
         let scalar_geometry = start.elapsed();
         let masters = common.masters().cloned().collect::<Vec<_>>();
         let n = masters.len();
-        let connection = common.connection().map_err(Error::IncompleteReduction)?;
+        let (connection, restored_derivative_rows, cumulative_raw_derivatives) = match directory {
+            Some(path) => super::row_cache::assemble(path, &mut common)?,
+            None => (
+                common.connection().map_err(Error::IncompleteReduction)?,
+                0,
+                Duration::ZERO,
+            ),
+        };
         let scalar_derivatives = start.elapsed() - scalar_geometry;
         let mut sparse = Vec::new();
         let mut constraints = Vec::new();
@@ -296,7 +370,7 @@ impl PhysicalConnection {
             derivatives,
             roots: vec![],
         };
-        Ok(Self {
+        let mut result = Self {
             masters,
             anchor,
             directions,
@@ -304,11 +378,20 @@ impl PhysicalConnection {
             construction: start.elapsed(),
             scalar_geometry,
             scalar_derivatives,
+            restored_derivative_rows,
+            restored_projected_system: false,
+            cumulative_raw_derivatives,
             source_plan,
+            cache_directory: directory.map(Path::to_path_buf),
             system,
             parameters,
             parameter_origins,
-        })
+        };
+        if let Some(file) = saved {
+            file.write(&result, local_rows)?;
+            result.construction = start.elapsed();
+        }
+        Ok(result)
     }
 
     /// Evaluate the native AMF source and compile the chart once. Internal
@@ -354,16 +437,43 @@ impl PhysicalConnection {
             .collect()
     }
 
-    fn bind_series(
+    fn boundary_identity(&self) -> Result<BoundaryIdentity> {
+        let labels = self
+            .epsilon_shear
+            .iter()
+            .enumerate()
+            .map(|(i, &w)| {
+                symbol!("pp_tth::ordered_scalar_corner").call(i)
+                    * Atom::var(self.system.epsilon).pow(i64::from(w))
+            })
+            .collect::<Vec<_>>();
+        // General affine parameters can share an origin between distinct
+        // physical points. Include the complete labelled physical identity.
+        let domain=serde_json::json!({"schema":"ttH-physical-bank-v1","anchor":self.anchor.coordinates.clone().map(|x|x.to_string()),
+            "h":self.anchor.higgs_mass_squared.to_string(),"directions":self.directions.iter().map(|r|r.clone().map(|x|x.to_string())).collect::<Vec<_>>(),
+            "ordered_scalar_keys":self.masters}).to_string();
+        BoundaryIdentity::with_algebraic_conditions(
+            &self.system,
+            &labels,
+            &Atom::var(symbol!("pp_tth::dDk_over_i_pi_D_over_2")),
+            Prescription::PlusI0,
+            &domain,
+            &[],
+        )
+    }
+
+    fn shear_series(
         &self,
         mut series: Vec<LaurentExpansion>,
         padded: i32,
-        source_seconds: Duration,
-        options: &FlowOptions,
-        ctx: &RunContext,
-    ) -> Result<SharedMasters> {
-        let source = self.source();
+    ) -> Result<Vec<LaurentExpansion>> {
         for (src, &power) in series.iter_mut().zip(&self.epsilon_shear) {
+            if src.working_bits < 2 {
+                return Err(Error::InvalidInput(
+                    "a supplied scalar value requires at least two bits of working precision"
+                        .into(),
+                ));
+            }
             if power == 0 {
                 continue;
             }
@@ -405,8 +515,22 @@ impl PhysicalConnection {
             src.coefficients = coeffs;
             src.comparison_errors = errors;
         }
-        SharedMasters::from_boundary_window(
-            source.clone(),
+        Ok(series)
+    }
+
+    fn bind_series(
+        &self,
+        series: Vec<LaurentExpansion>,
+        padded: i32,
+        source_seconds: Duration,
+        options: &FlowOptions,
+        ctx: &RunContext,
+        kernel_cache: Option<(&Path, &str)>,
+    ) -> Result<SharedMasters> {
+        let source = self.source();
+        let series = self.shear_series(series, padded)?;
+        SharedMasters::from_boundary_window_cached(
+            source,
             &self.system,
             &series,
             source_seconds,
@@ -414,6 +538,7 @@ impl PhysicalConnection {
             ctx,
             -2,
             padded,
+            kernel_cache,
         )
     }
 
@@ -435,7 +560,17 @@ impl PhysicalConnection {
             ));
         }
         let padded = self.padded(last)?;
-        let runtime = self.bind_series(series, padded, Duration::ZERO, options, ctx)?;
+        let id = self
+            .cache_directory
+            .as_ref()
+            .map(|_| self.boundary_identity())
+            .transpose()?;
+        let kernel_cache = self
+            .cache_directory
+            .as_deref()
+            .zip(id.as_ref().map(BoundaryIdentity::key));
+        let runtime =
+            self.bind_series(series, padded, Duration::ZERO, options, ctx, kernel_cache)?;
         Ok(PreparedBank {
             connection: self,
             runtime,
@@ -454,6 +589,9 @@ impl PhysicalConnection {
     ) -> Result<(PreparedBank, bool)> {
         let padded = self.padded(last)?;
         let source = self.source();
+        let de_dir = directory.or(self.cache_directory.as_deref());
+        let id = de_dir.map(|_| self.boundary_identity()).transpose()?;
+        let kernel_cache = de_dir.zip(id.as_ref().map(BoundaryIdentity::key));
         let mut groups = Vec::new();
         let mut solve = || {
             let mut opts = options.clone();
@@ -471,31 +609,20 @@ impl PhysicalConnection {
                 ctx,
             )?;
             groups = boundary.groups;
-            self.bind_series(boundary.ordered, padded, boundary.wall, options, ctx)
+            self.bind_series(
+                boundary.ordered,
+                padded,
+                boundary.wall,
+                options,
+                ctx,
+                kernel_cache,
+            )
         };
         let (runtime, hit) = if let Some(dir) = directory {
-            let labels: Vec<_> = self
-                .epsilon_shear
-                .iter()
-                .enumerate()
-                .map(|(i, &w)| {
-                    symbol!("pp_tth::ordered_scalar_corner").call(i)
-                        * Atom::var(self.system.epsilon).pow(i64::from(w))
-                })
-                .collect();
-            // General affine parameters can share an origin between distinct
-            // physical points. Include the complete physical identity.
-            let domain=serde_json::json!({"schema":"ttH-physical-bank-v1","anchor":self.anchor.coordinates.clone().map(|x|x.to_string()),
-                "h":self.anchor.higgs_mass_squared.to_string(),"directions":self.directions.iter().map(|r|r.clone().map(|x|x.to_string())).collect::<Vec<_>>(),
-                "ordered_scalar_keys":self.masters}).to_string();
-            let identity = BoundaryIdentity::with_algebraic_conditions(
-                &self.system,
-                &labels,
-                &Atom::var(symbol!("pp_tth::dDk_over_i_pi_D_over_2")),
-                Prescription::PlusI0,
-                &domain,
-                &[],
-            )?;
+            let identity = id
+                .as_ref()
+                .expect("selected directory has a source identity")
+                .clone();
             SharedMasters::cached_or_prepare_window(
                 dir,
                 identity,
@@ -542,6 +669,31 @@ pub struct PreparedBank {
 }
 
 impl PreparedBank {
+    /// Bind another measured source at the identical physical anchor and in
+    /// the identical ordered basis, reusing the prepared connection and kernel.
+    /// All source rows are validated before the current measurement is replaced.
+    pub fn rebind_supplied(
+        &mut self,
+        at: &BankPoint,
+        order: &[ScalarSector],
+        series: Vec<LaurentExpansion>,
+    ) -> Result<()> {
+        if at != &self.connection.anchor
+            || order != self.connection.masters
+            || series.len() != order.len()
+        {
+            return Err(Error::InvalidInput(
+                "replacement source point or ordered scalar basis differs".into(),
+            ));
+        }
+        let padded = self.connection.padded(self.last)?;
+        let sheared = self.connection.shear_series(series, padded)?;
+        self.runtime.replace_boundary(&sheared)?;
+        self.groups.clear();
+        self.source = BankSource::SuppliedMeasurements;
+        Ok(())
+    }
+
     pub fn source_provenance(&self) -> BankSource {
         self.source
     }

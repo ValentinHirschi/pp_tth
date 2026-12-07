@@ -129,8 +129,8 @@ fn loop_vector(x: [f64; 5], dim: usize) -> Vec<f64> {
     k
 }
 
-/// Multivariate divided differences on a lower set; all vector components
-/// and helicities use the same sample sites. Convert Newton to power basis
+/// Multivariate divided differences on a lower set use the same sample sites
+/// for every vector component and helicity. Convert Newton to power basis
 /// axis by axis while the other four degrees stay fixed.
 fn interpolate(
     graph: &PreparedGraph<'_>,
@@ -147,12 +147,20 @@ fn interpolate(
 }
 
 fn divided_differences(values: &mut BTreeMap<Index, ColourHelicities>, sites: &[Index]) {
+    interpolate_lower_set(values, sites, node);
+}
+
+pub(super) fn interpolate_lower_set<const N: usize>(
+    values: &mut BTreeMap<[u8; N], ColourHelicities>,
+    sites: &[[u8; N]],
+    node: impl Fn(usize, u8) -> f64,
+) {
     // A lower set has shorter rows at larger degrees in other axes.
     // Complete all Newton differences before the Newton-to-monomial conversion,
     // which mixes high degrees into low ones.
     for to_power in [false, true] {
-        for axis in 0..5 {
-            let mut lines: BTreeMap<Index, Vec<Index>> = BTreeMap::new();
+        for axis in 0..N {
+            let mut lines: BTreeMap<[u8; N], Vec<[u8; N]>> = BTreeMap::new();
             for &p in sites {
                 let mut base = p;
                 base[axis] = 0;
@@ -326,7 +334,7 @@ fn condition_number<const N: usize>(matrix: &[[f64; N]; N], inverse: &[[Wide; N]
     norm * inv_norm
 }
 
-fn top_units(p: &PhaseSpacePoint) -> Result<PhaseSpacePoint, String> {
+pub(super) fn top_units(p: &PhaseSpacePoint) -> Result<PhaseSpacePoint, String> {
     let m = p.top_mass();
     PhaseSpacePoint::new(
         p.momenta().map(|v| v.map(|x| x / m)),
@@ -473,12 +481,38 @@ impl DiagramProjector {
 
     pub fn at(&self, point: &PhaseSpacePoint) -> Result<HelicityTargets, String> {
         let p = top_units(point)?;
+        let states = super::spin_states(self.low.channel, &p)?;
+        self.at_states(&p, &states)
+    }
+
+    /// Longitudinally replace one external gluon by its four-momentum divided
+    /// by its energy. The other three particles retain their physical states.
+    pub fn gluon_ward(
+        &self,
+        point: &PhaseSpacePoint,
+        leg: usize,
+    ) -> Result<HelicityTargets, String> {
+        if self.low.channel != Channel::Gg || leg >= 2 {
+            return Err("a gluon Ward replacement requires incoming gg leg 0 or 1".into());
+        }
+        let p = top_units(point)?;
+        let mut states = super::spin_states(self.low.channel, &p)?;
+        let momentum = p.momenta()[leg];
+        states[leg] = [momentum.map(|v| C64::new(v / momentum[0], 0.)); 2];
+        self.at_states(&p, &states)
+    }
+
+    fn at_states(
+        &self,
+        p: &PhaseSpacePoint,
+        states: &[[[C64; 4]; 2]; 4],
+    ) -> Result<HelicityTargets, String> {
         let low = &self.low;
         let high = &self.high;
         let rank = low.rank();
         let sites = &self.sites;
-        let lo = interpolate(&low.prepare(&p)?, &sites, 5)?;
-        let hi = interpolate(&high.prepare(&p)?, &sites, 6)?;
+        let lo = interpolate(&low.prepare_with_states(p, *states)?, &sites, 5)?;
+        let hi = interpolate(&high.prepare_with_states(p, *states)?, &sites, 6)?;
         let coordinates = self.coordinates;
         let (substitution, condition) = cartesian(&low.family, coordinates, &p)?;
         let mut base = low
@@ -558,7 +592,7 @@ impl DiagramProjector {
                 condition,
             },
         };
-        let prepared = self.verify.prepare(&p)?;
+        let prepared = self.verify.prepare_with_states(p, *states)?;
         for x in [
             [0.37, -0.12, 0.73, -0.51, 0.38],
             [-0.82, 0.69, 0.31, 0.17, 1.27],

@@ -13,6 +13,8 @@ const POINTS: &str = include_str!("../benchmarks/oracle/two_loop/amplitude_point
 const POLES: &str = include_str!("../benchmarks/oracle/two_loop/linear_light_interference.csv");
 const HARD: &str = include_str!("../benchmarks/oracle/two_loop/chen_gg_one_loop.csv");
 type Check<T> = Result<T, Box<dyn Error>>;
+#[path = "two_loop_poles/native_gluon.rs"]
+mod native_gluon;
 #[path = "two_loop_poles/uv.rs"]
 mod uv;
 
@@ -22,7 +24,7 @@ fn ratio(s: &Value) -> Check<f64> {
     Ok(a.parse::<f64>()? / b.parse::<f64>()?)
 }
 
-fn gluon_hard(point: &str) -> Check<GluonHardInput> {
+fn gluon_hard(point: &str, event: &PhaseSpacePoint, mu_squared: f64) -> Check<GluonHardInput> {
     let mut lines = HARD.lines();
     let keys: Vec<_> = lines
         .next()
@@ -64,16 +66,19 @@ fn gluon_hard(point: &str) -> Check<GluonHardInput> {
     if rows.iter().any(Option::is_none) {
         return Err("incomplete zero-light gg one-loop hard input".into());
     }
-    Ok(GluonHardInput {
-        include_closed_top: true,
-        helicities: rows.map(Option::unwrap),
-    })
+    Ok(GluonHardInput::new(
+        event,
+        mu_squared,
+        true,
+        rows.map(Option::unwrap),
+    )?)
 }
 
 fn main() -> Check<()> {
     let input: Value = serde_json::from_str(POINTS)?;
     let mut results = Vec::new();
     let mut worst = 0_f64;
+    let mut worst_print_fraction = 0_f64;
     for n in 1..=4 {
         let name = format!("chen{n}");
         let kin = &input["points"][&name];
@@ -93,7 +98,7 @@ fn main() -> Check<()> {
             Orientation::Negative,
         )?;
         let mu2 = ratio(&kin["mu_squared_over_mt_squared"])?;
-        let hard = gluon_hard(&name)?;
+        let hard = gluon_hard(&name, &point, mu2)?;
         for (channel, label) in [(Channel::Qqbar, "qqbar"), (Channel::Gg, "gg")] {
             let output = light_poles(
                 channel,
@@ -122,6 +127,11 @@ fn main() -> Check<()> {
                     .ok_or("missing published interference")?;
                 let expected = fields[7].parse::<f64>()?;
                 let err = (actual.re - expected).abs();
+                // The CSV propagates each printed colour component's last
+                // decimal place through the SU(3) projection for five flavours.
+                let printed = fields[9].parse::<f64>()? / 5.;
+                let fraction = err / (printed + 1e-11 * cdr.born);
+                worst_print_fraction = worst_print_fraction.max(fraction);
                 let err_born = err / cdr.born;
                 worst = worst.max(err_born);
                 relative.push(err_born);
@@ -138,10 +148,10 @@ fn main() -> Check<()> {
         serde_json::to_string_pretty(&json!({"epsilon_powers":[-4,-3,-2,-1],
         "reference":"Chen et al. arXiv:2202.02913v2 Tables 1–4; CDR, mt=mu=1, a=alpha_s/(4pi), n_h=1",
         "gg_single_input":"finite zero-light MS-bar one-loop hard interference from independent four/five-flavour MadLoop runs",
-        "maximum_absolute_difference_over_born":worst,"channels":results,
-        "agarwal_uv_check":uv::check(&input)?}))?
+        "maximum_absolute_difference_over_born":worst,"maximum_fraction_of_printed_uncertainty_plus_roundoff":worst_print_fraction,"channels":results,
+        "agarwal_uv_check":uv::check(&input)?,"native_gg_one_loop_hard_check":native_gluon::check()?}))?
     );
-    if worst > 5e-7 {
+    if worst > 5e-8 || worst_print_fraction > 1.01 {
         return Err(format!("CDR pole discrepancy / Born = {worst:.5e}").into());
     }
     Ok(())

@@ -129,11 +129,19 @@ def summary(events, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("events", type=Path, help="JSON Lines written by the full_oneloop example")
+    parser.add_argument("--route", choices=("real", "complex"), help="read this route from a full_published_transport JSON report")
     parser.add_argument("--components", required=True, type=Path, help="output component CSV")
     parser.add_argument("--summary", type=Path, help="optional human-readable Markdown summary")
     args = parser.parse_args()
     with args.events.open() as f:
-        events = [json.loads(line) for line in f if line.startswith("{")]
+        if args.route is None:
+            events = [json.loads(line) for line in f if line.startswith("{")]
+        else:
+            report = json.load(f)
+            events = [{"point": target["point"], "channel": ch["channel"],
+                       "status": "compared", "born_sum": ch["born"],
+                       "madloop": {"helicities": ch[f"{args.route}_signed_helicities"]}}
+                      for target in report["events"] for ch in target["channels"]]
     if not events or len({(e['point'], e['channel']) for e in events}) != len(events):
         raise ValueError("Missing events or duplicate event/channel in full_oneloop output")
     if any(e["status"] not in ("compared", "mismatch") for e in events):

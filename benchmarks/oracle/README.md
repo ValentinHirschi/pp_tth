@@ -125,3 +125,23 @@ The gluon-channel check isolates closed massive-quark loops with the Higgs emitt
 ```sh
 python3 benchmarks/oracle/gg_open_heavy.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/gg-open-heavy
 ```
+
+## Simultaneous five-invariant validation
+
+The events `authors_mix1`, `authors_mix2` and `authors_mix3` move all five independent invariants away from the same 1 TeV anchor. In the order $(s_{12},t_{13},t_{14},t_{23},t_{24})/m_t^2$, the displacement is $z(1,1/3,-1/4,1/5,-1/6)$ with $z=1/1000,2/1000,3/1000$. The Higgs and top masses are fixed, $\mu_R=175$ GeV, and the external four-vectors have the negative native orientation. Each matrix entry uses the same unit couplings and spin and colour conventions as the five archived points. Both channels provide 16 helicities and a separate spin sum per event, with signed complex bare and renormalized pole and finite terms. [102 MadLoop rows](authors_mixed_madloop.csv) · [Exact coordinates and external four-vectors](authors_mixed_path.json)
+
+The transverse Gram determinants are 0.00388134729542, 0.00362540546410 and 0.00336899826163. Exact polynomial bounds certify positive outgoing energies and transverse phase space along the full real segment. Along the same complex coordinate, 1,130 labelled Cayley or chord-Gram determinants vary, 636 are nonzero constants, and 394 vanish identically. All propagator pinches of all 82 gluon masters are included, with the 33 quark masters a subset. Comparing each determinant’s constant term with its remaining coefficients bounds every varying determinant away from zero on $|z|\leq0.015974$. The real path and a detour through $z_{\rm target}/2+i z_{\rm target}/4$ therefore inherit the anchor’s causal branch. [Exact path calculation](authors_mixed_path.py) · [Rational bounds and nearest-root exclusion margin](authors_mixed_path.json)
+
+The largest difference between binary128 OneLOop and independent COLLIER was $4.82\times10^{-16}$ across 345 ordered complex scalar rows. The denominator is $\max(1,|\text{OneLOop binary128 component}|)$. Seventy-two tadpole and bubble rows also provide the three positive Laurent orders. [Poles and finite terms](ordered_scalar_authors_mixed.csv) · [Absolute complex errors](ordered_scalar_authors_mixed_errors.csv) · [Positive orders](ordered_elementary_authors_mixed.csv) · [Numerical comparison](scalar_authors_mixed_validation.json)
+
+```sh
+python3 benchmarks/oracle/reproduce_bank.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/bank-mixed --mixed
+python3 benchmarks/oracle/validate_bank.py checks/oracle/bank-mixed /path/to/MG5_aMC_v3_7_0/HEPTools/collier --set mixed
+python3 benchmarks/oracle/elementary_bank.py checks/oracle/bank-mixed/ordered_elementary_authors_mixed.csv --mixed --raw-table checks/oracle/bank-mixed/ordered_scalar_authors_mixed.csv
+python3 benchmarks/oracle/authors_madloop.py checks/oracle/replay-full checks/oracle/authors-mixed-full --mixed
+python3 benchmarks/oracle/authors_mixed_path.py > checks/oracle/bank-mixed/authors_mixed_path.json
+```
+
+## Two-loop light-flavour interference
+
+The independent two-loop tables cover full-colour quark and gluon poles at four physical points and quark finite terms at three further points. They give the single-light coefficient, the mixed $n_l n_h$ coefficient, their sum at $n_h=1$, and the result for five light flavours. Separate planar master comparisons cover four physical points through weight four. [Numerical references, schemes and reproduction](two_loop/README.md)

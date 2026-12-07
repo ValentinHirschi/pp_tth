@@ -34,12 +34,8 @@ def determinant_polynomial(matrix):
     return tuple(result)
 
 
-def main():
-    keys = json.loads((HERE.parent / 'master-bank-keys.json').read_text())['gg']
-    x = charts()['authors']
-    next_x = list(x)
-    next_x[2] += 1
-    zero, constant, varying = set(), set(), {}
+def labelled_determinants(keys, x, direction):
+    next_x = [*x[:2],*(v+d for v,d in zip(x[2:],direction,strict=True))]
     for col, key in enumerate(keys):
         m, at = geometry(key, x)
         _, next_at = geometry(key, next_x)
@@ -52,18 +48,25 @@ def main():
                      for j in rest] for i in rest]
             for name, mat in [('Cayley', cayley), ('Gram', gram)]:
                 poly = determinant_polynomial(mat)
-                label = (col, mask, name)
-                if len(poly) == 0:
-                    zero.add(label)
-                elif len(poly) == 1:
-                    constant.add(label)
-                else:
-                    if not poly[0]:
-                        raise ArithmeticError(f'nonconstant determinant vanishes at the source {label}')
-                    ratio = sum(abs(v) * RADIUS**k for k,v in enumerate(poly) if k) / abs(poly[0])
-                    if ratio >= 1:
-                        raise ArithmeticError(f'disk test inconclusive on {label}: {float(ratio):.12g}')
-                    varying[label] = ratio
+                yield (col, mask, name), poly
+
+
+def main():
+    keys = json.loads((HERE.parent / 'master-bank-keys.json').read_text())['gg']
+    x = charts()['authors']
+    zero, constant, varying = set(), set(), {}
+    for label, poly in labelled_determinants(keys,x,(1,0,0,0,0)):
+        if len(poly) == 0:
+            zero.add(label)
+        elif len(poly) == 1:
+            constant.add(label)
+        else:
+            if not poly[0]:
+                raise ArithmeticError(f'nonconstant determinant vanishes at the source {label}')
+            ratio = sum(abs(v) * RADIUS**k for k,v in enumerate(poly) if k) / abs(poly[0])
+            if ratio >= 1:
+                raise ArithmeticError(f'disk test inconclusive on {label}: {float(ratio):.12g}')
+            varying[label] = ratio
     largest = max(varying, key=varying.get)
     report = {
         'anchor': 'Buccioni et al. finite-epsilon ancillary event, exact rational masses and invariants',

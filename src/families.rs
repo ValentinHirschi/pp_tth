@@ -11,7 +11,10 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
+mod couplings;
 mod sectors;
+pub(crate) use couplings::pinned_unit_couplings;
+pub use couplings::{UnitCouplings, unit_qcd_couplings};
 pub use sectors::{
     ElementaryCorner, Interval, Inventory, ScalarSector, SectorCensus, SectorRecord, square,
 };
@@ -60,12 +63,29 @@ pub fn generate_diagrams(
     if loops > 1 {
         return Err("this process definition supports Born and one loop".into());
     }
+    generate_qcd(
+        channel,
+        loops,
+        model,
+        &[1, 2, 3, 4, 5],
+        GenerationOptions::default(),
+    )
+}
+
+pub(crate) fn generate_qcd(
+    channel: Channel,
+    loops: usize,
+    model: Arc<Model>,
+    light: &[i64],
+    options: GenerationOptions,
+) -> Result<GenerationResult, String> {
     let incoming = match channel {
         Channel::Gg => [21_i64, 21],
         Channel::Qqbar => [1, -1],
     };
-    let selected = [21_i64, 9000005, 1, 2, 3, 4, 5, 6, 25]
+    let selected = [21_i64, 9000005, 6, 25]
         .into_iter()
+        .chain(light.iter().copied())
         .map(Into::into)
         .collect();
     // HEPKit keeps symbolic couplings when applying a parameter card.
@@ -94,7 +114,7 @@ pub fn generate_diagrams(
     ]);
     // External labels and individual numerator assignments are retained.
     // External self energies are supplied by field renormalization.
-    let options = GenerationOptions::default()
+    let options = options
         .with_loop_count(loops, loops)
         .map_err(|e| e.to_string())?
         .with_graph_filter(GenerationFilter::SelfEnergy(Default::default()))

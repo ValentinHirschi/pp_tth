@@ -1,0 +1,2102 @@
+{
+  "all_checked_scalars_within_combined_allowance": true,
+  "all_initial_point_weights_seconds": 64.939587885,
+  "cold_setup_stage_sum_seconds": 12.947312715,
+  "direction": [
+    "1",
+    "1/3",
+    "-1/4",
+    "1/5",
+    "-1/6"
+  ],
+  "has_independent_scalar_controls": true,
+  "independent_precision_and_fit_checks": {
+    "central_arithmetic_guard_digits": 0,
+    "central_digits": 7,
+    "central_guard_digits": 8,
+    "coherent_fit_transport_and_comparison_seconds": 10.504456959,
+    "coherent_leave_one_out_source_vectors": 8,
+    "fresh_arithmetic_guard_digits": 45,
+    "fresh_digits": 7,
+    "fresh_guard_digits": 12,
+    "fresh_precision_seconds": 2.264922374,
+    "mode": "all"
+  },
+  "kernel_seconds": 1.9400633809999999,
+  "maximum_signed_discrepancy_over_born": 4.358719303438905e-11,
+  "normal_wall_seconds_including_validation_and_warm_repeats": 146.166053329,
+  "physical_de_seconds": 6.377912795,
+  "programs_seconds": 4.496536285,
+  "ray": "mixed",
+  "scalar_depth": 1,
+  "source_read_and_laurent_fit_seconds": 0.132800254,
+  "total_wall_seconds_including_validation_and_warm_repeats": 158.936449827,
+  "wall_to_first_compared_endpoint_seconds": 78.335566926,
+  "source": {
+    "all_sample_count": 8,
+    "analytic_finite_epsilon_checks": {
+      "checked": 16,
+      "integrals": [
+        "massive tadpole",
+        "timelike massless bubble"
+      ],
+      "max_scaled_residual": 3.5422408629676604e-38
+    },
+    "coordinates": [
+      "17179869184000000/526133493760001",
+      "-16528864898776563712/1550515406110722947",
+      "-171153097013472526336/122712745417113833235",
+      "-23069586232107335680/2540698641367044829",
+      "-830513768400116776960/58942209172439152029"
+    ],
+    "description": "Finite-epsilon AMFlow data at the exact published anchor in the real physical region, fitted once before any transport."
+  },
+  "path_certificate": "oracle/authors_mixed_path.json",
+  "independent_madloop": "oracle/authors_mixed_madloop.csv",
+  "independent_scalar_files": [
+    "oracle/ordered_scalar_authors_mixed.csv",
+    "oracle/ordered_scalar_authors_mixed_errors.csv",
+    "oracle/ordered_elementary_authors_mixed.csv"
+  ],
+  "events": [
+    {
+      "central_kernel": {
+        "complex": {
+          "accepted_steps": 2,
+          "amplification": 1.0002886493514764,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.0002886077002672224,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 1.748578502662626e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 16,
+          "truncation_error": 1.8581900249730285e-24,
+          "working_bits": 106
+        },
+        "real": {
+          "accepted_steps": 1,
+          "amplification": 1.0002886345549364,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.00028859290799692613,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 1.0659473961510921e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 19,
+          "truncation_error": 2.7311131548639442e-24,
+          "working_bits": 106
+        }
+      },
+      "coherent_leave_one_out": {
+        "trials": 8,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              9.927205898344007e-28,
+              6.62054988529686e-23,
+              1.892160293846303e-18,
+              3.004161134355444e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.927205898344007e-28,
+              6.62054988529686e-23,
+              1.892160293846303e-18,
+              3.004161134355444e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.94127059144057e-19,
+              2.983911418577819e-14,
+              8.497962341954471e-10,
+              1.3322727479502235e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.133805086,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.5027956062177761e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.702515153379434e-20
+                ],
+                "max_trial_to_madloop_over_born": 6.517558406537556e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  7.52544717164868e-25,
+                  1.3935209038699716e-17,
+                  3.178847575008381e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  2.7733391199176196e-32,
+                  0.0,
+                  7.453889935837843e-20
+                ],
+                "max_trial_to_madloop_over_born": 4.3585417967672754e-11
+              }
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              9.927205898344007e-28,
+              6.620549884988711e-23,
+              1.8921602938463062e-18,
+              3.004161134355444e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.927205898344007e-28,
+              6.620549884988711e-23,
+              1.8921602938463062e-18,
+              3.004161134355444e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.938604964671163e-19,
+              2.9495524724644736e-14,
+              8.393675287335014e-10,
+              1.315678026474117e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 3.2795827539999998,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.5027956062177761e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.702515153379434e-20
+                ],
+                "max_trial_to_madloop_over_born": 6.517558406537556e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  7.524557244414782e-25,
+                  1.3935209038699716e-17,
+                  3.178847575008381e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  2.744450170751811e-32,
+                  0.0,
+                  7.453889935837843e-20
+                ],
+                "max_trial_to_madloop_over_born": 4.3585417967672754e-11
+              }
+            }
+          }
+        }
+      },
+      "complex_charts": 2,
+      "complex_transport_seconds": 0.399656786,
+      "complex_verified_digits": 7,
+      "dimensionless_s_displacement": "1/1000",
+      "fresh_precision": {
+        "trials": 1,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              4.189444215561119e-34,
+              1.0203251790189984e-32,
+              2.0224220977115847e-32,
+              3.4869103777967285e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              4.189444215561119e-34,
+              1.0203251790189984e-32,
+              1.4392599733269476e-32,
+              1.2912515249786391e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              2.085297485396792e-25,
+              5.1014151428159896e-24,
+              7.196041913261739e-24,
+              6.456222383642949e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.072706057,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 6.505445339474007e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  2.0008817876819084e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  9.62964972193618e-35,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 4.358719303438905e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 2.0200091066561055e-22,
+                  "max_scaled_absolute": 2.0291386978250554e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.3935318010939803e-17,
+                  "max_scaled_absolute": 1.5459485636304835e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 4.652643804774212e-13,
+                  "max_scaled_absolute": 5.17979950708868e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3663006732393885e-14,
+                  "max_scaled_absolute": 5.36632996515867e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              4.189444215973401e-34,
+              1.0203251790190407e-32,
+              4.643509470073021e-32,
+              5.609531612918818e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              4.189444215973401e-34,
+              1.0203251790190407e-32,
+              1.620169213693539e-32,
+              1.4386825621451828e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              2.084172547249222e-25,
+              5.101391555070566e-24,
+              8.100832356686176e-24,
+              7.192783115013319e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.595061654,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 6.505445339474007e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  2.2248180847446208e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  3.3703774026776627e-34,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 4.358719303438905e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 2.0189193889135851e-22,
+                  "max_scaled_absolute": 2.0291386978250554e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.3774856537982805e-17,
+                  "max_scaled_absolute": 1.5459485636304835e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 4.595546529050413e-13,
+                  "max_scaled_absolute": 5.17979950708868e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3662758652987614e-14,
+                  "max_scaled_absolute": 5.36632996515867e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          }
+        }
+      },
+      "independent_quark_reference_subset": {
+        "compared_coefficient_and_error_pairs": 132,
+        "identical_coefficient_and_error_pairs": 132,
+        "maximum_difference_over_combined_allowance": 0.0,
+        "quark_columns_in_shared_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          24,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          44,
+          45,
+          48,
+          53,
+          58,
+          70,
+          71
+        ]
+      },
+      "max_scaled_route_difference": 2.4651903288228994e-32,
+      "parameter": "1/1000",
+      "point": "authors_mix1",
+      "real_charts": 1,
+      "real_transport_seconds": 0.019888951,
+      "real_verified_digits": 7,
+      "signed_four_volume": -1.0171815148527381,
+      "warm_repetitions": [
+        {
+          "fresh_both_channel_weights_seconds": 22.336320669,
+          "measured_wall_both_paths_and_reference_checks_seconds": 22.796453302,
+          "paths": [
+            {
+              "both_channel_assembly_seconds": 0.004151027,
+              "complete_online_stage_sum_seconds": 22.357428105999997,
+              "max_signed_error_over_born": 4.358719303438905e-11,
+              "path": "real",
+              "scalar_transport_seconds": 0.01695641
+            },
+            {
+              "both_channel_assembly_seconds": 0.004196068,
+              "complete_online_stage_sum_seconds": 22.773614439,
+              "max_signed_error_over_born": 4.358719303438905e-11,
+              "path": "complex",
+              "scalar_transport_seconds": 0.433097702
+            }
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "bare_interference": [
+            {
+              "im": -1.9904033489557228e-23,
+              "re": -2.8888919529827217e-06
+            },
+            {
+              "im": 2.3685414834849625e-06,
+              "re": 2.3955854443989612e-05
+            },
+            {
+              "im": -1.4428322841857958e-05,
+              "re": -1.1314222244688668e-05
+            }
+          ],
+          "born": 8.553666220028972e-05,
+          "channel": "qqbar",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 7.842252609489554e-18,
+            "maximum_over_born": 6.505445339474007e-13,
+            "worst": "+-+-/bare/epsilon^0"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 621,
+            "first_weight_power": -1,
+            "graphs": 39,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 33,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 237.01026412831706,
+                "denominator_coordinates": 20.0,
+                "external_gram": 31032.090296961745
+              },
+              "held_out_sites": 78,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 2.1019427589801033e-15,
+              "worst_graph": "D27",
+              "worst_target_residual": 6.251819810825602e-14
+            },
+            "numerator_holdout_max_scaled_error": 6.251819810825602e-14,
+            "numerator_seconds": 0.3178361129999999,
+            "projection_seconds": 0.001943939,
+            "reduction_seconds": 0.853163075,
+            "scalar_targets": 621
+          },
+          "master_abs_errors": [
+            1.0590907124227467e-08,
+            2.5653297085265612e-08,
+            3.671211802445342e-08
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 7.842252609489554e-18,
+            "maximum_over_born": 6.505445339474007e-13,
+            "worst": "+-+-/bare/epsilon^0"
+          },
+          "renormalized_interference": [
+            {
+              "im": -1.9904033489557228e-23,
+              "re": -2.8888919529827217e-06
+            },
+            {
+              "im": 2.3685414834849625e-06,
+              "re": 6.265251261045153e-06
+            },
+            {
+              "im": -1.4428322841857956e-05,
+              "re": -2.479057131984173e-05
+            }
+          ]
+        },
+        {
+          "bare_interference": [
+            {
+              "im": -2.0993910272378417e-21,
+              "re": -1.2373909112228535e-05
+            },
+            {
+              "im": -2.0632391069854334e-05,
+              "re": 5.2825113248196536e-05
+            },
+            {
+              "im": 7.706243448187862e-05,
+              "re": 2.2763382297708815e-05
+            }
+          ],
+          "born": 0.00016283411711030707,
+          "channel": "gg",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.4000380460796651e-16,
+            "maximum_over_born": 4.358719303438905e-11,
+            "worst": "+-+-/ren/epsilon^0"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 4276,
+            "first_weight_power": -1,
+            "graphs": 164,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 82,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 237.01026412831706,
+                "denominator_coordinates": 20.0,
+                "external_gram": 31032.090296961745
+              },
+              "held_out_sites": 328,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 3.2458846250498092e-15,
+              "worst_graph": "D134",
+              "worst_target_residual": 1.0495650626646252e-13
+            },
+            "numerator_holdout_max_scaled_error": 1.0495650626646252e-13,
+            "numerator_seconds": 4.610207222,
+            "projection_seconds": 0.003135843,
+            "reduction_seconds": 16.066954783000003,
+            "scalar_targets": 4276
+          },
+          "master_abs_errors": [
+            8.036761293096329e-08,
+            1.3009665903256538e-07,
+            1.7188064373935863e-07
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.4000380460796651e-16,
+            "maximum_over_born": 4.358719303438905e-11,
+            "worst": "+-+-/ren/epsilon^0"
+          },
+          "renormalized_interference": [
+            {
+              "im": -2.0993910272378417e-21,
+              "re": -1.2373909112228535e-05
+            },
+            {
+              "im": -2.0632391069854334e-05,
+              "re": 2.2484427383718917e-05
+            },
+            {
+              "im": 7.706243448187862e-05,
+              "re": 3.3906092622020785e-06
+            }
+          ]
+        }
+      ],
+      "scalar_controls": {
+        "real": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 2.0158385117744782e-22,
+              "max_scaled_absolute": 2.0249492536094942e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.3935319854476037e-17,
+              "max_scaled_absolute": 1.5459487681476814e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 4.652643804784208e-13,
+              "max_scaled_absolute": 5.1797995070998105e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.366300671948144e-14,
+              "max_scaled_absolute": 5.366329963867418e-23
+            }
+          ],
+          "within_combined_allowances": true
+        },
+        "complex": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 2.014751043908568e-22,
+              "max_scaled_absolute": 2.024949253609495e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.377485561459482e-17,
+              "max_scaled_absolute": 1.5459484599988903e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 4.595546529060286e-13,
+              "max_scaled_absolute": 5.1797995070998105e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.3662758640075223e-14,
+              "max_scaled_absolute": 5.366329963867418e-23
+            }
+          ],
+          "within_combined_allowances": true
+        }
+      }
+    },
+    {
+      "central_kernel": {
+        "complex": {
+          "accepted_steps": 2,
+          "amplification": 1.0005774906054687,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.0005773239219381771,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 3.0333713216870586e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 20,
+          "truncation_error": 4.3808803085913257e-23,
+          "working_bits": 106
+        },
+        "real": {
+          "accepted_steps": 1,
+          "amplification": 1.0005774313817863,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.0005772647324352967,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 1.9372112464886784e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 24,
+          "truncation_error": 9.245938281285689e-23,
+          "working_bits": 106
+        }
+      },
+      "coherent_leave_one_out": {
+        "trials": 8,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              9.926458637525585e-28,
+              6.620054869840304e-23,
+              1.892021386594789e-18,
+              3.003946303030727e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.926458637525585e-28,
+              6.620054869840304e-23,
+              1.892021386594789e-18,
+              3.003946303030727e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.917230268838763e-19,
+              2.6985428996104308e-14,
+              7.615649477960198e-10,
+              1.1918517089247616e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.153307669,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.5386303077758525e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.6940658945086007e-20
+                ],
+                "max_trial_to_madloop_over_born": 2.544568704357443e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  8.033143990379008e-25,
+                  3.2458803289907337e-17,
+                  3.375729586795647e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  2.850376317693109e-32,
+                  0.0,
+                  8.250640067722685e-20
+                ],
+                "max_trial_to_madloop_over_born": 3.126007595633522e-11
+              }
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              9.926450933805807e-28,
+              6.620054869840304e-23,
+              1.892021386594786e-18,
+              3.003946303030727e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.926450933805807e-28,
+              6.620054869840304e-23,
+              1.892021386594786e-18,
+              3.003946303030727e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.911776892922552e-19,
+              2.6409443907626872e-14,
+              7.433164061929578e-10,
+              1.16278605597194e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 3.199057786,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.5386303077758525e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.6940658945086007e-20
+                ],
+                "max_trial_to_madloop_over_born": 2.544568704357443e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  8.033143990379008e-25,
+                  3.2458803289907337e-17,
+                  3.375729586795647e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  2.9274135154685985e-32,
+                  0.0,
+                  8.250640067722685e-20
+                ],
+                "max_trial_to_madloop_over_born": 3.126007595633522e-11
+              }
+            }
+          }
+        }
+      },
+      "complex_charts": 2,
+      "complex_transport_seconds": 0.393769431,
+      "complex_verified_digits": 7,
+      "dimensionless_s_displacement": "1/500",
+      "fresh_precision": {
+        "trials": 1,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              1.9249617858127407e-34,
+              1.0203070023497145e-32,
+              3.351332547546378e-32,
+              3.3797164910763476e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              1.9249617858127407e-34,
+              1.0203070023497145e-32,
+              1.5910903396642386e-32,
+              1.5256891190491746e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              9.535606509025693e-26,
+              5.101113539260483e-24,
+              7.951580198347563e-24,
+              7.628412806314043e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.084529336,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 2.5592087213368244e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  4.0038089813020723e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  7.703719777548943e-34,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 3.12547721142173e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 2.0481924530872763e-22,
+                  "max_scaled_absolute": 2.0673526418654016e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.2602638701251675e-17,
+                  "max_scaled_absolute": 1.5458372279215506e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 4.169575209124682e-13,
+                  "max_scaled_absolute": 5.179417624269052e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3661014902808306e-14,
+                  "max_scaled_absolute": 5.366146110937267e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              2.3071107429264945e-34,
+              1.0203070023503915e-32,
+              4.701943269403223e-32,
+              7.503940209277227e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              2.3071107429264945e-34,
+              1.0203070023503915e-32,
+              1.6136616329977715e-32,
+              1.414875138377087e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              1.15365811760832e-25,
+              5.1010663694700904e-24,
+              8.063868923942099e-24,
+              7.07315016947499e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.649930239,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 2.5592087213368244e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  4.0038089813020723e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 3.12547721142173e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 2.0459225256998373e-22,
+                  "max_scaled_absolute": 2.0673526418654016e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.2333644207402577e-17,
+                  "max_scaled_absolute": 1.5458372279215506e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 4.06966427764863e-13,
+                  "max_scaled_absolute": 5.179417624269052e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3660518783783364e-14,
+                  "max_scaled_absolute": 5.366146110937267e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          }
+        }
+      },
+      "independent_quark_reference_subset": {
+        "compared_coefficient_and_error_pairs": 132,
+        "identical_coefficient_and_error_pairs": 132,
+        "maximum_difference_over_combined_allowance": 0.0,
+        "quark_columns_in_shared_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          24,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          44,
+          45,
+          48,
+          53,
+          58,
+          70,
+          71
+        ]
+      },
+      "max_scaled_route_difference": 2.2896648168984115e-32,
+      "parameter": "1/500",
+      "point": "authors_mix2",
+      "real_charts": 1,
+      "real_transport_seconds": 0.017484071,
+      "real_verified_digits": 7,
+      "signed_four_volume": -0.9831024969868409,
+      "warm_repetitions": [
+        {
+          "fresh_both_channel_weights_seconds": 22.01527343,
+          "measured_wall_both_paths_and_reference_checks_seconds": 22.42844844,
+          "paths": [
+            {
+              "both_channel_assembly_seconds": 0.004092637,
+              "complete_online_stage_sum_seconds": 22.036837978,
+              "max_signed_error_over_born": 3.12547721142173e-11,
+              "path": "real",
+              "scalar_transport_seconds": 0.017471911
+            },
+            {
+              "both_channel_assembly_seconds": 0.004117557,
+              "complete_online_stage_sum_seconds": 22.405644597000002,
+              "max_signed_error_over_born": 3.12547721142173e-11,
+              "path": "complex",
+              "scalar_transport_seconds": 0.38625361
+            }
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "bare_interference": [
+            {
+              "im": 6.37446059548677e-23,
+              "re": -2.888529423120288e-06
+            },
+            {
+              "im": 2.368293981815161e-06,
+              "re": 2.3952795539625638e-05
+            },
+            {
+              "im": -1.442666155750454e-05,
+              "re": -1.13135457786623e-05
+            }
+          ],
+          "born": 8.55259281213138e-05,
+          "channel": "qqbar",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 3.145831103703676e-18,
+            "maximum_over_born": 2.5592087213368244e-13,
+            "worst": "+-+-/bare/epsilon^0"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 621,
+            "first_weight_power": -1,
+            "graphs": 39,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 33,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 245.23453875015022,
+                "denominator_coordinates": 20.0,
+                "external_gram": 33221.19963733654
+              },
+              "held_out_sites": 78,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 2.2578808075205334e-15,
+              "worst_graph": "D30",
+              "worst_target_residual": 3.525983398804173e-14
+            },
+            "numerator_holdout_max_scaled_error": 3.525983398804173e-14,
+            "numerator_seconds": 0.3155278139999999,
+            "projection_seconds": 0.001576707,
+            "reduction_seconds": 0.8718315940000001,
+            "scalar_targets": 621
+          },
+          "master_abs_errors": [
+            1.1078630678595376e-08,
+            2.757456120272465e-08,
+            4.02147567115809e-08
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 3.145831103703676e-18,
+            "maximum_over_born": 2.5592087213368244e-13,
+            "worst": "+-+-/bare/epsilon^0"
+          },
+          "renormalized_interference": [
+            {
+              "im": 6.37446059548677e-23,
+              "re": -2.888529423120288e-06
+            },
+            {
+              "im": 2.368293981815161e-06,
+              "re": 6.264539506395365e-06
+            },
+            {
+              "im": -1.4426661557504542e-05,
+              "re": -2.478803417538146e-05
+            }
+          ]
+        },
+        {
+          "bare_interference": [
+            {
+              "im": -1.2985673562440775e-21,
+              "re": -1.2371422980049407e-05
+            },
+            {
+              "im": -2.0626492803894184e-05,
+              "re": 5.2813980372875265e-05
+            },
+            {
+              "im": 7.704123263018327e-05,
+              "re": 2.275877116714941e-05
+            }
+          ],
+          "born": 0.00016280140092216782,
+          "channel": "gg",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.5031194191449128e-16,
+            "maximum_over_born": 3.12547721142173e-11,
+            "worst": "+---/ren/epsilon^0"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 4276,
+            "first_weight_power": -1,
+            "graphs": 164,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 82,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 245.23453875015022,
+                "denominator_coordinates": 20.0,
+                "external_gram": 33221.19963733654
+              },
+              "held_out_sites": 328,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 3.313891591736943e-15,
+              "worst_graph": "D139",
+              "worst_target_residual": 5.0959434913953954e-14
+            },
+            "numerator_holdout_max_scaled_error": 5.0959434913953954e-14,
+            "numerator_seconds": 4.4534567869999995,
+            "projection_seconds": 0.002925741,
+            "reduction_seconds": 15.943931362999994,
+            "scalar_targets": 4276
+          },
+          "master_abs_errors": [
+            8.411853037253397e-08,
+            1.4186179453184966e-07,
+            1.8933217983212088e-07
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.5031194191449128e-16,
+            "maximum_over_born": 3.12547721142173e-11,
+            "worst": "+---/ren/epsilon^0"
+          },
+          "renormalized_interference": [
+            {
+              "im": -1.2985673562440775e-21,
+              "re": -1.2371422980049407e-05
+            },
+            {
+              "im": -2.0626492803894184e-05,
+              "re": 2.2480015448744963e-05
+            },
+            {
+              "im": 7.704123263018327e-05,
+              "re": 3.390723752836316e-06
+            }
+          ]
+        }
+      ],
+      "scalar_controls": {
+        "real": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 2.0462853318142332e-22,
+              "max_scaled_absolute": 2.0654276800795886e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.2602640024300567e-17,
+              "max_scaled_absolute": 1.545837390206476e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 4.1695752091237064e-13,
+              "max_scaled_absolute": 5.179417624267879e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.366101490145729e-14,
+              "max_scaled_absolute": 5.366146110802164e-23
+            }
+          ],
+          "within_combined_allowances": true
+        },
+        "complex": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 2.0440175180108523e-22,
+              "max_scaled_absolute": 2.065427680079642e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.2333645502211934e-17,
+              "max_scaled_absolute": 1.545837390206476e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 4.069664277647695e-13,
+              "max_scaled_absolute": 5.179417624267879e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.3660518782432355e-14,
+              "max_scaled_absolute": 5.366146110802164e-23
+            }
+          ],
+          "within_combined_allowances": true
+        }
+      }
+    },
+    {
+      "central_kernel": {
+        "complex": {
+          "accepted_steps": 2,
+          "amplification": 1.000866523962443,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.0008661487472939599,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 4.51725342850753e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 23,
+          "truncation_error": 3.342444724970737e-22,
+          "working_bits": 106
+        },
+        "real": {
+          "accepted_steps": 1,
+          "amplification": 1.0008663906246227,
+          "budget_relaxations": 0,
+          "inherited_error": 1.1194980187169078e-09,
+          "integrated_norm": 0.0008660155249050818,
+          "local_budget_digits": 15,
+          "precision_escalations": 0,
+          "rejected_steps": 0,
+          "return_bits": 107,
+          "rounding_error": 2.953272424824732e-29,
+          "scalar_verified_digits": 7,
+          "series_order": 29,
+          "truncation_error": 5.753192214877558e-22,
+          "working_bits": 106
+        }
+      },
+      "coherent_leave_one_out": {
+        "trials": 8,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              9.925703672987385e-28,
+              6.619560467599843e-23,
+              1.8918828442325693e-18,
+              3.0037324726322095e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.925703672987385e-28,
+              6.619560467599843e-23,
+              1.8918828442325693e-18,
+              3.0037324726322095e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.891668134829875e-19,
+              2.446510222808092e-14,
+              6.807276843123941e-10,
+              1.0629260384452357e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.167361115,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.6044991006477547e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.3552527156068805e-20
+                ],
+                "max_trial_to_madloop_over_born": 3.875243220192552e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  8.616901118409007e-25,
+                  3.248329189890467e-17,
+                  3.6256068769116155e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  2.9851914138002156e-32,
+                  0.0,
+                  7.962109704190423e-20
+                ],
+                "max_trial_to_madloop_over_born": 2.778206160715099e-11
+              }
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              9.925703672987385e-28,
+              6.619560467291694e-23,
+              1.8918828442325723e-18,
+              3.0037324726322095e-14
+            ],
+            "max_scaled_difference_by_epsilon": [
+              9.925703672987385e-28,
+              6.619560467291694e-23,
+              1.8918828442325723e-18,
+              3.0037324726322095e-14
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.883312797223733e-19,
+              2.3735778375423472e-14,
+              6.56863566223263e-10,
+              1.0247678898246013e-05
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              106
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 3.295105679,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  1.6044991006477547e-15
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  1.3552527156068805e-20
+                ],
+                "max_trial_to_madloop_over_born": 3.875243220192552e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  8.617012205326697e-25,
+                  3.248329189890467e-17,
+                  3.6256068769116155e-14
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  3.0237100126879603e-32,
+                  0.0,
+                  7.962109704190423e-20
+                ],
+                "max_trial_to_madloop_over_born": 2.778206160715099e-11
+              }
+            }
+          }
+        }
+      },
+      "complex_charts": 2,
+      "complex_transport_seconds": 0.394479014,
+      "complex_verified_digits": 7,
+      "dimensionless_s_displacement": "3/1000",
+      "fresh_precision": {
+        "trials": 1,
+        "paths": {
+          "real": {
+            "max_absolute_difference_by_epsilon": [
+              2.4853707888464593e-34,
+              1.020288826832497e-32,
+              3.0476818968118383e-32,
+              5.281342991842203e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              2.4853707888464593e-34,
+              1.020288826832497e-32,
+              1.0817973216708908e-32,
+              1.3393811141108386e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              1.2430438260465956e-25,
+              5.100811973523634e-24,
+              5.405038019606372e-24,
+              6.692414969030714e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.105961194,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 3.875243220192552e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  1.1815801694740007e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  1.925929944387236e-34,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 2.778523451566678e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 1.9912708301022027e-22,
+                  "max_scaled_absolute": 2.0202478788621167e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.1425575417526313e-17,
+                  "max_scaled_absolute": 1.5457178194361267e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 3.7269890383021014e-13,
+                  "max_scaled_absolute": 5.17903661958659e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3659023276717324e-14,
+                  "max_scaled_absolute": 5.365962273980137e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          },
+          "complex": {
+            "max_absolute_difference_by_epsilon": [
+              8.542688797431314e-34,
+              1.020288826833174e-32,
+              3.396224906195893e-32,
+              4.89362823363739e-32
+            ],
+            "max_scaled_difference_by_epsilon": [
+              8.542688797431314e-34,
+              1.020288826833174e-32,
+              1.5333448767347288e-32,
+              1.1139147293252906e-32
+            ],
+            "max_difference_over_combined_error_by_epsilon": [
+              4.2028880673445e-25,
+              5.100741227375889e-24,
+              7.665745595223089e-24,
+              5.5681317112021376e-24
+            ],
+            "powers": [
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "measured_working_bits": [
+              316
+            ],
+            "verified_digits": [
+              7
+            ],
+            "total_transport_seconds": 0.710298476,
+            "channels": {
+              "qqbar": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 3.875243220192552e-13
+              },
+              "gg": {
+                "central_to_trial_max_helicity_change_over_born": [
+                  9.997822592231569e-29,
+                  0.0,
+                  0.0
+                ],
+                "central_to_trial_max_spin_sum_absolute_change": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max_trial_to_madloop_over_born": 2.778523451566678e-11
+              }
+            },
+            "independent_scalar_controls": {
+              "per_order": [
+                {
+                  "count": 82,
+                  "epsilon": -2,
+                  "max_difference_over_allowance": 1.9878695895719454e-22,
+                  "max_scaled_absolute": 2.0202478788621167e-31
+                },
+                {
+                  "count": 82,
+                  "epsilon": -1,
+                  "max_difference_over_allowance": 1.1084970075974587e-17,
+                  "max_scaled_absolute": 1.5457178194361267e-26
+                },
+                {
+                  "count": 82,
+                  "epsilon": 0,
+                  "max_difference_over_allowance": 3.596332828158602e-13,
+                  "max_scaled_absolute": 5.17903661958659e-22
+                },
+                {
+                  "count": 13,
+                  "epsilon": 1,
+                  "max_difference_over_allowance": 5.3658279157798613e-14,
+                  "max_scaled_absolute": 5.365962273980137e-23
+                }
+              ],
+              "within_combined_allowance": true
+            }
+          }
+        }
+      },
+      "independent_quark_reference_subset": {
+        "compared_coefficient_and_error_pairs": 132,
+        "identical_coefficient_and_error_pairs": 132,
+        "maximum_difference_over_combined_allowance": 0.0,
+        "quark_columns_in_shared_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          24,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          44,
+          45,
+          48,
+          53,
+          58,
+          70,
+          71
+        ]
+      },
+      "max_scaled_route_difference": 2.151855927851799e-32,
+      "parameter": "3/1000",
+      "point": "authors_mix3",
+      "real_charts": 1,
+      "real_transport_seconds": 0.019231918,
+      "real_verified_digits": 7,
+      "signed_four_volume": -0.9477290641003281,
+      "warm_repetitions": [
+        {
+          "fresh_both_channel_weights_seconds": 21.181833835,
+          "measured_wall_both_paths_and_reference_checks_seconds": 21.604193583,
+          "paths": [
+            {
+              "both_channel_assembly_seconds": 0.004034086,
+              "complete_online_stage_sum_seconds": 21.2049972,
+              "max_signed_error_over_born": 2.778523451566678e-11,
+              "path": "real",
+              "scalar_transport_seconds": 0.019129279
+            },
+            {
+              "both_channel_assembly_seconds": 0.004143737,
+              "complete_online_stage_sum_seconds": 21.579814031999998,
+              "max_signed_error_over_born": 2.778523451566678e-11,
+              "path": "complex",
+              "scalar_transport_seconds": 0.39383646
+            }
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "bare_interference": [
+            {
+              "im": 2.0524418948972e-23,
+              "re": -2.888167003127636e-06
+            },
+            {
+              "im": 2.3680465965617875e-06,
+              "re": 2.3949737591116877e-05
+            },
+            {
+              "im": -1.442500055435801e-05,
+              "re": -1.1312869680912812e-05
+            }
+          ],
+          "born": 8.551519729544407e-05,
+          "channel": "qqbar",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 4.755987418491729e-18,
+            "maximum_over_born": 3.875243220192552e-13,
+            "worst": "+-+-/ren/epsilon^-1"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 621,
+            "first_weight_power": -1,
+            "graphs": 39,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 33,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 254.39645960886514,
+                "denominator_coordinates": 20.0,
+                "external_gram": 35747.8128499305
+              },
+              "held_out_sites": 78,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 1.5369485927800296e-15,
+              "worst_graph": "D28",
+              "worst_target_residual": 7.00932485925059e-14
+            },
+            "numerator_holdout_max_scaled_error": 7.00932485925059e-14,
+            "numerator_seconds": 0.2946445429999999,
+            "projection_seconds": 0.001337756,
+            "reduction_seconds": 0.8562028389999997,
+            "scalar_targets": 621
+          },
+          "master_abs_errors": [
+            1.1631530869450528e-08,
+            2.976631385351944e-08,
+            4.4278033370361346e-08
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 4.755987418491729e-18,
+            "maximum_over_born": 3.875243220192552e-13,
+            "worst": "+-+-/ren/epsilon^-1"
+          },
+          "renormalized_interference": [
+            {
+              "im": 2.0524418948972e-23,
+              "re": -2.888167003127636e-06
+            },
+            {
+              "im": 2.368046596561788e-06,
+              "re": 6.26382797357502e-06
+            },
+            {
+              "im": -1.4425000554358012e-05,
+              "re": -2.4785497993355768e-05
+            }
+          ]
+        },
+        {
+          "bare_interference": [
+            {
+              "im": 3.2034371983044875e-22,
+              "re": -1.236893805474649e-05
+            },
+            {
+              "im": -2.062059715293126e-05,
+              "re": 5.2802852870423285e-05
+            },
+            {
+              "im": 7.702004095303775e-05,
+              "re": 2.2754161715253296e-05
+            }
+          ],
+          "born": 0.00016276870061590913,
+          "channel": "gg",
+          "complex_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.6359880373160872e-16,
+            "maximum_over_born": 2.778523451566678e-11,
+            "worst": "-+++/ren/epsilon^0"
+          },
+          "diagnostics": {
+            "charts": 1,
+            "exact_recurrence_targets": 4276,
+            "first_weight_power": -1,
+            "graphs": 164,
+            "highest_master_power_needed": 1,
+            "largest_spurious_pole": 0.0,
+            "master_source": "RustFlow physical transport from Buccioni et al. ancillary AMFlow source",
+            "master_transport_seconds": 0.0,
+            "master_verified_digits": 7,
+            "masters": 82,
+            "modular_local_masters": 0,
+            "modular_table_targets": 0,
+            "numerator_accuracy": {
+              "condition": {
+                "cartesian": 254.39645960886514,
+                "denominator_coordinates": 20.0,
+                "external_gram": 35747.8128499305
+              },
+              "held_out_sites": 328,
+              "meets_requested_tolerance": true,
+              "requested_relative_tolerance": 1e-08,
+              "worst_cartesian_residual": 2.609016962109441e-15,
+              "worst_graph": "D116",
+              "worst_target_residual": 7.456839962339692e-14
+            },
+            "numerator_holdout_max_scaled_error": 7.456839962339692e-14,
+            "numerator_seconds": 4.262846986999999,
+            "projection_seconds": 0.002882602,
+            "reduction_seconds": 16.010734522,
+            "scalar_targets": 4276
+          },
+          "master_abs_errors": [
+            8.837393891746742e-08,
+            1.553279630209831e-07,
+            2.0976603243829128e-07
+          ],
+          "real_madloop": {
+            "complex_coefficients": 102,
+            "maximum_absolute": 1.6359880373160872e-16,
+            "maximum_over_born": 2.778523451566678e-11,
+            "worst": "-+++/ren/epsilon^0"
+          },
+          "renormalized_interference": [
+            {
+              "im": 3.2034371983044875e-22,
+              "re": -1.236893805474649e-05
+            },
+            {
+              "im": -2.0620597152931266e-05,
+              "re": 2.2475605604823516e-05
+            },
+            {
+              "im": 7.702004095303775e-05,
+              "re": 3.3908376025409767e-06
+            }
+          ]
+        }
+      ],
+      "scalar_controls": {
+        "real": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 1.9904438946851993e-22,
+              "max_scaled_absolute": 2.0194089098495133e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.1425577413815069e-17,
+              "max_scaled_absolute": 1.5457180895056186e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 3.7269890382863903e-13,
+              "max_scaled_absolute": 5.179036619564981e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.365902326457033e-14,
+              "max_scaled_absolute": 5.365962272765424e-23
+            }
+          ],
+          "within_combined_allowances": true
+        },
+        "complex": {
+          "per_order": [
+            {
+              "count": 82,
+              "epsilon": -2,
+              "max_difference_over_allowance": 1.9794638135101366e-22,
+              "max_scaled_absolute": 2.0117051900719955e-31
+            },
+            {
+              "count": 82,
+              "epsilon": -1,
+              "max_difference_over_allowance": 1.1084969802892384e-17,
+              "max_scaled_absolute": 1.5457177813568275e-26
+            },
+            {
+              "count": 82,
+              "epsilon": 0,
+              "max_difference_over_allowance": 3.5963328281649073e-13,
+              "max_scaled_absolute": 5.1790366195957955e-22
+            },
+            {
+              "count": 13,
+              "epsilon": 1,
+              "max_difference_over_allowance": 5.365827916390808e-14,
+              "max_scaled_absolute": 5.3659622745911e-23
+            }
+          ],
+          "within_combined_allowances": true
+        }
+      }
+    }
+  ],
+  "complete_sectors_and_signed_helicities": "full-virtual-transport-mixed-details.json.gz",
+  "uncompressed_report_sha256": "d802121f5ed7e1f6403b92f644e442d7c8953e1e9992fff75ab06f0112539a85",
+  "componentwise_signed_amplitudes": {
+    "real": {
+      "components": 1224,
+      "sum_components": 72,
+      "massless_helicity_selection_zero_count": 288,
+      "massless_helicity_selection_zero_max_abs_error": 0.0,
+      "imag_double_pole_count_outside_selection_zeros": 156,
+      "imag_double_pole_max_abs_error": 3.82987582986787e-18,
+      "above_floor_physically_nonzero": {
+        "real": {
+          "maximum_resolved_nonzero_relative_error": 2.022764201075909e-09,
+          "point": "authors_mix3",
+          "channel": "gg",
+          "helicity": "-+++",
+          "scheme": "bare",
+          "power": 0,
+          "signed_reference": -5.1906156922048195e-08,
+          "signed_computed": -5.190615702704211e-08,
+          "absolute_error": 1.049939160373476e-16
+        },
+        "imag": {
+          "maximum_resolved_nonzero_relative_error": 5.781303450312384e-10,
+          "point": "authors_mix3",
+          "channel": "gg",
+          "helicity": "+-+-",
+          "scheme": "ren",
+          "power": 0,
+          "signed_reference": -1.5714404851064795e-08,
+          "signed_computed": -1.571440484197982e-08,
+          "absolute_error": 9.084974298506656e-18
+        }
+      },
+      "resolved_at_documented_floor": 782,
+      "max_absolute_below_reference_floor": 3.82987582986787e-18,
+      "max_relative_above_reference_floor": {
+        "point": "authors_mix2",
+        "channel": "gg",
+        "helicity": "+-+-",
+        "scheme": "bare",
+        "epsilon": "-2",
+        "part": "imag",
+        "classification": "universal double-pole imaginary zero",
+        "reference": 8.415703240371826e-21,
+        "computed": -3.8844831343439717e-19,
+        "absolute_error": 3.96864016674769e-19,
+        "relative_error": 47.15755835720683,
+        "reference_resolution": 7.693910896811486e-21
+      },
+      "imag_double_pole_count": 156
+    },
+    "complex": {
+      "components": 1224,
+      "sum_components": 72,
+      "massless_helicity_selection_zero_count": 288,
+      "massless_helicity_selection_zero_max_abs_error": 0.0,
+      "imag_double_pole_count_outside_selection_zeros": 156,
+      "imag_double_pole_max_abs_error": 3.829875829867869e-18,
+      "above_floor_physically_nonzero": {
+        "real": {
+          "maximum_resolved_nonzero_relative_error": 2.022764201075909e-09,
+          "point": "authors_mix3",
+          "channel": "gg",
+          "helicity": "-+++",
+          "scheme": "bare",
+          "power": 0,
+          "signed_reference": -5.1906156922048195e-08,
+          "signed_computed": -5.190615702704211e-08,
+          "absolute_error": 1.049939160373476e-16
+        },
+        "imag": {
+          "maximum_resolved_nonzero_relative_error": 5.781303450312384e-10,
+          "point": "authors_mix3",
+          "channel": "gg",
+          "helicity": "+-+-",
+          "scheme": "ren",
+          "power": 0,
+          "signed_reference": -1.5714404851064795e-08,
+          "signed_computed": -1.571440484197982e-08,
+          "absolute_error": 9.084974298506656e-18
+        }
+      },
+      "resolved_at_documented_floor": 782,
+      "max_absolute_below_reference_floor": 3.829875829867869e-18,
+      "max_relative_above_reference_floor": {
+        "point": "authors_mix2",
+        "channel": "gg",
+        "helicity": "+-+-",
+        "scheme": "bare",
+        "epsilon": "-2",
+        "part": "imag",
+        "classification": "universal double-pole imaginary zero",
+        "reference": 8.415703240371826e-21,
+        "computed": -3.8844831343439717e-19,
+        "absolute_error": 3.96864016674769e-19,
+        "relative_error": 47.15755835720683,
+        "reference_resolution": 7.693910896811486e-21
+      },
+      "imag_double_pole_count": 156
+    }
+  },
+  "replay": "cargo run --release --locked --offline --example full_published_transport -- /path/to/one_loop_amflow benchmarks/oracle/authors_mixed_madloop.csv --ray mixed --warm-repeats 1",
+  "componentwise_reference_floor": "64 * binary64 machine epsilon * max(reference helicity Born square, 1e-12 * spin-summed Born square, modulus of the complex MadLoop reference at the same order)"
+}

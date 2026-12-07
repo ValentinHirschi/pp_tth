@@ -7,6 +7,8 @@ mod campaign;
 mod physical;
 #[path = "master_bank/published.rs"]
 mod published;
+#[path = "master_bank/two_loop_transport.rs"]
+mod two_loop_transport;
 use pp_tth::{
     families::{Family, Inventory, Mass, Propagator},
     master_bank::{CommonBank, ScalarBank, SectorCatalog},
@@ -28,6 +30,45 @@ fn main() -> Result<(), String> {
         .unwrap_or_else(|| "benchmarks/one-loop-families.json".into());
     if first == "box-oracle" {
         return box_oracle::stream();
+    }
+    if first == "penta-bubble" {
+        let dir = args
+            .next()
+            .ok_or("penta-bubble requires the 2312.08131v2 ancillary directory")?;
+        let family = args.next().unwrap_or_else(|| "T2".into());
+        let point = args
+            .next()
+            .unwrap_or_else(|| "2".into())
+            .parse::<usize>()
+            .map_err(|e| e.to_string())?;
+        let source = args
+            .next()
+            .unwrap_or_else(|| "0".into())
+            .parse::<usize>()
+            .map_err(|e| e.to_string())?;
+        let height = args
+            .next()
+            .map(|s| {
+                rug::Rational::parse(s)
+                    .map(rug::Rational::from)
+                    .map(symbolica::prelude::Rational::from)
+                    .map_err(|e| e.to_string())
+            })
+            .transpose()?;
+        let reference = args.next().map(std::path::PathBuf::from);
+        let result = two_loop_transport::run(
+            std::path::Path::new(&dir),
+            &family,
+            source,
+            point,
+            height,
+            reference.as_deref(),
+        )?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+        );
+        return Ok(());
     }
     let is_physical = first == "physical";
     let is_published = first == "published";

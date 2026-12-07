@@ -158,14 +158,15 @@ impl GluonTriangle {
         )?;
         let bind_reconstruction = start.elapsed();
         let source = anchor.coordinates(a, b);
-        let solve = || {
-            SharedMasters::prepare(
+        let solve = |cache| {
+            SharedMasters::prepare_with_cache(
                 &family,
                 &basis,
                 source.clone(),
                 system.clone(),
                 options,
                 context,
+                cache,
             )
         };
         let (masters, hit) = if let Some(directory) = directory {
@@ -182,11 +183,18 @@ impl GluonTriangle {
                 "gg pentagon pinch 023, a,b negative, mH/mt=1250/1733",
                 &[Atom::var(a), Atom::var(b)],
             )?;
+            let kernel_key = identity.key().to_owned();
             SharedMasters::cached_or_prepare(
-                directory, identity, &source, &system, options, context, solve,
+                directory,
+                identity,
+                &source,
+                &system,
+                options,
+                context,
+                || solve(Some((directory, &kernel_key))),
             )?
         } else {
-            (solve()?, false)
+            (solve(None)?, false)
         };
         Ok((
             Self {

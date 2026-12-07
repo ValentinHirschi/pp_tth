@@ -74,21 +74,22 @@ pub struct OrderedBank {
 
 impl OrderedBank {
     pub fn load(dir: &Path) -> Result<Self, String> {
+        let positive = dir.join("ordered_elementary_positive.csv");
+        Self::load_paths(
+            &dir.join("ordered_scalar_bank.csv"),
+            &dir.join("ordered_scalar_errors.csv"),
+            positive.is_file().then_some(positive.as_path()),
+        )
+    }
+
+    pub fn load_paths(raw: &Path, errors: &Path, positive: Option<&Path>) -> Result<Self, String> {
         let keys: Value =
             serde_json::from_str(include_str!("../../benchmarks/master-bank-keys.json"))
                 .map_err(|e| e.to_string())?;
-        let optional = |name: &str| {
-            let p = dir.join(name);
-            if p.exists() {
-                csv(&p)
-            } else {
-                Ok(BTreeMap::new())
-            }
-        };
         Ok(Self {
-            raw: csv(&dir.join("ordered_scalar_bank.csv"))?,
-            errors: csv(&dir.join("ordered_scalar_errors.csv"))?,
-            positive: optional("ordered_elementary_positive.csv")?,
+            raw: csv(raw)?,
+            errors: csv(errors)?,
+            positive: positive.map(csv).transpose()?.unwrap_or_default(),
             keys,
         })
     }
@@ -127,6 +128,11 @@ impl OrderedBank {
             }
         }
         Ok(count)
+    }
+
+    pub fn contains(&self, point: &str, channel: &str) -> bool {
+        self.raw
+            .contains_key(&(point.to_owned(), channel.to_owned(), 0))
     }
 
     pub fn series(

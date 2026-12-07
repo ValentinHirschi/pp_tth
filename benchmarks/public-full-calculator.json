@@ -1,0 +1,311 @@
+{
+  "normalization": "Bare and UV-renormalized unaveraged signed 2<Born|one-loop>, unit gs=|Htt|=1, MS-bar scale and measure, on-shell top, 5 light, GeV^-2. Every MadLoop finite coefficient converted by V0_MS=V0_MG−π²/12 V[-2].",
+  "channels": [
+    "qqbar"
+  ],
+  "anchor": "Buccioni et al. public exact ancillary scalar point and measurements; no native AMF boundary in this run.",
+  "reference_tables": [
+    "benchmarks/oracle/authors_madloop.csv",
+    "benchmarks/oracle/authors_mixed_madloop.csv"
+  ],
+  "generic_event": "authors_mix1 varying all five invariants. complex paths share its real target and use height 10^-6.",
+  "cli_replay": "From the package root with the published scalar ancillary and cache at the indicated directories: jq -c .cli_request benchmarks/public-full-calculator.json | target/release/pp_tth",
+  "cli_request": {
+    "channel": "qqbar",
+    "contribution": "full_virtual",
+    "top_mass": 175.00000000000017,
+    "higgs_mass": 124.99999999999945,
+    "mu_squared": 30625.0,
+    "n_light": 5,
+    "anchor": [
+      [
+        500.0,
+        0,
+        0,
+        500.0
+      ],
+      [
+        500.0,
+        0,
+        0,
+        -500.0
+      ],
+      [
+        332.897667195504,
+        282.15306937620596,
+        0,
+        -24.197154084611423
+      ],
+      [
+        267.739858285764,
+        56.73833025891994,
+        6.981115569641404,
+        194.40076548129633
+      ],
+      [
+        399.362474518732,
+        -338.8913996351259,
+        -6.981115569641404,
+        -170.20361139668492
+      ]
+    ],
+    "last_epsilon_power": 0,
+    "source_digits": 6,
+    "warm_digits": 4,
+    "published_boundary": "checks/authors-amf-point",
+    "boundary_cache": "checks/master-bank-fullchart-author",
+    "points": [
+      [
+        [
+          500.0,
+          0,
+          0,
+          500.0
+        ],
+        [
+          500.0,
+          0,
+          0,
+          -500.0
+        ],
+        [
+          332.897667195504,
+          282.15306937620596,
+          0,
+          -24.197154084611423
+        ],
+        [
+          267.739858285764,
+          56.73833025891994,
+          6.981115569641404,
+          194.40076548129633
+        ],
+        [
+          399.362474518732,
+          -338.8913996351259,
+          -6.981115569641404,
+          -170.20361139668492
+        ]
+      ],
+      [
+        [
+          500.00765619138275,
+          0,
+          0,
+          500.00765619138275
+        ],
+        [
+          500.00765619138275,
+          0,
+          0,
+          -500.00765619138275
+        ],
+        [
+          332.8844032754377,
+          282.13762671178637,
+          0,
+          -24.19474193879528
+        ],
+        [
+          267.7421387239868,
+          56.79011766278024,
+          6.7624854034070765,
+          194.39651276581793
+        ],
+        [
+          399.38877038334107,
+          -338.9277443745666,
+          -6.7624854034070765,
+          -170.20177082702264
+        ]
+      ],
+      {
+        "momenta": [
+          [
+            500.00765619138275,
+            0,
+            0,
+            500.00765619138275
+          ],
+          [
+            500.00765619138275,
+            0,
+            0,
+            -500.00765619138275
+          ],
+          [
+            332.8844032754377,
+            282.13762671178637,
+            0,
+            -24.19474193879528
+          ],
+          [
+            267.7421387239868,
+            56.79011766278024,
+            6.7624854034070765,
+            194.39651276581793
+          ],
+          [
+            399.38877038334107,
+            -338.9277443745666,
+            -6.7624854034070765,
+            -170.20177082702264
+          ]
+        ],
+        "causal_height": 1e-06
+      },
+      {
+        "momenta": [
+          [
+            500.00765619138275,
+            0,
+            0,
+            500.00765619138275
+          ],
+          [
+            500.00765619138275,
+            0,
+            0,
+            -500.00765619138275
+          ],
+          [
+            332.8844032754377,
+            282.13762671178637,
+            0,
+            -24.19474193879528
+          ],
+          [
+            267.7421387239868,
+            56.79011766278024,
+            6.7624854034070765,
+            194.39651276581793
+          ],
+          [
+            399.38877038334107,
+            -338.9277443745666,
+            -6.7624854034070765,
+            -170.20177082702264
+          ]
+        ],
+        "waypoints": [
+          [
+            [
+              32.653561224489735,
+              3e-06
+            ],
+            [
+              -10.660072395541162,
+              -1e-06
+            ],
+            [
+              -1.3948708874928168,
+              -1e-06
+            ],
+            [
+              -9.07991675464137,
+              -1e-06
+            ],
+            [
+              -14.090389415523031,
+              -1e-06
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "cli_preparation": {
+    "source": {
+      "kind": "supplied_measurements"
+    },
+    "source_digits": 6,
+    "source_verified_digits": 9,
+    "warm_digits": 4,
+    "highest_master_power": 1,
+    "scalar_anchor_coordinates": [
+      "17179869184000000/526133493760001",
+      "-16528864898776563712/1550515406110722947",
+      "-171153097013472526336/122712745417113833235",
+      "-23069586232107335680/2540698641367044829",
+      "-830513768400116776960/58942209172439152029"
+    ],
+    "scalar_anchor_higgs_mass_squared": "6382818884473135049587010738090955652/12510325013567478685939866244544916255",
+    "master_count": 33,
+    "restored_derivative_rows": 33,
+    "kernel_cache_hit": false,
+    "kernel_cache_key": "d5c5aa5c416be0662cea755bb19be5363b37bfefbf8279a2c60f69324714d6c9",
+    "kernel_preparation_seconds": 33.507919247,
+    "diagram_compilation_seconds": 0.656814059,
+    "anchor_projection_seconds": 1.221548273,
+    "physical_connection_seconds": 3.491231291,
+    "bank_preparation_seconds": 46.818252586
+  },
+  "cli_events": [
+    {
+      "point": "authors",
+      "coefficients": 102,
+      "maximum_over_row_born": 1.1541335016396627e-12,
+      "maximum_absolute": 1.2475081233058803e-17,
+      "worst": "+-+-/bare/eps^0",
+      "warm_verified_digits": 9,
+      "charts": 0,
+      "route": {
+        "kind": "exact_anchor"
+      },
+      "path_setup_seconds": 0.000780383,
+      "transport_seconds": 0.001324056,
+      "numerator_holdout": 6.118433483778756e-14
+    },
+    {
+      "point": "authors_mix1_real",
+      "coefficients": 102,
+      "maximum_over_row_born": 1.754159762612264e-12,
+      "maximum_absolute": 1.5882799424758345e-17,
+      "worst": "+-+-/bare/eps^0",
+      "warm_verified_digits": 6,
+      "charts": 1,
+      "route": {
+        "kind": "certified_real",
+        "checked_surfaces": 54,
+        "subdivisions": 1
+      },
+      "path_setup_seconds": 0.008446426,
+      "transport_seconds": 0.290686744,
+      "numerator_holdout": 4.5908949576114507e-14
+    },
+    {
+      "point": "authors_mix1_causal",
+      "coefficients": 102,
+      "maximum_over_row_born": 1.754159762612264e-12,
+      "maximum_absolute": 1.5882799424758345e-17,
+      "worst": "+-+-/bare/eps^0",
+      "warm_verified_digits": 6,
+      "charts": 2,
+      "route": {
+        "kind": "certified_causal",
+        "height": 1e-06,
+        "checked_surfaces": 54,
+        "subdivisions": 2
+      },
+      "path_setup_seconds": 0.022373404,
+      "transport_seconds": 1.683228301,
+      "numerator_holdout": 4.5908949576114507e-14
+    },
+    {
+      "point": "authors_mix1_explicit",
+      "coefficients": 102,
+      "maximum_over_row_born": 1.754159762612264e-12,
+      "maximum_absolute": 1.5882799424758345e-17,
+      "worst": "+-+-/bare/eps^0",
+      "warm_verified_digits": 6,
+      "charts": 2,
+      "route": {
+        "kind": "explicit_waypoints",
+        "prescribed_waypoints": 1
+      },
+      "path_setup_seconds": 1.978e-05,
+      "transport_seconds": 1.694178726,
+      "numerator_holdout": 4.5908949576114507e-14
+    }
+  ]
+}

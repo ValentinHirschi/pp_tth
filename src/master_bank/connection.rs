@@ -15,12 +15,17 @@ impl<F: Field> ScalarBank<'_, F> {
         let mut all: [Vec<Expansion<F::Element>>; 5] =
             std::array::from_fn(|_| Vec::with_capacity(self.masters.len()));
         for column in 0..self.masters.len() {
-            for (axis,row) in self.connection_row(column)?.into_iter().enumerate(){all[axis].push(row);}
+            for (axis, row) in self.connection_row(column)?.into_iter().enumerate() {
+                all[axis].push(row);
+            }
         }
         Ok(all)
     }
 
-    pub(super) fn connection_row(&mut self,column:usize)->Result<[Expansion<F::Element>;5],String>{
+    pub(super) fn connection_row(
+        &mut self,
+        column: usize,
+    ) -> Result<[Expansion<F::Element>; 5], String> {
         let id = self.masters[column];
         let n = self.catalog.sectors[id].key.masses.len();
         let inv = self.geometry[id]
@@ -49,8 +54,7 @@ impl<F: Field> ScalarBank<'_, F> {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        let mut derivative: [Expansion<F::Element>; 5] =
-            std::array::from_fn(|_| Expansion::new());
+        let mut derivative: [Expansion<F::Element>; 5] = std::array::from_fn(|_| Expansion::new());
         let mut pair = 0;
         for i in 0..n {
             let mut pairs = Vec::new();
@@ -102,7 +106,9 @@ impl<F: Field> ScalarBank<'_, F> {
                 }
             }
         }
-        for row in &mut derivative {row.retain(|_,v|!self.field.is_zero(v));}
+        for row in &mut derivative {
+            row.retain(|_, v| !self.field.is_zero(v));
+        }
         Ok(derivative)
     }
 }

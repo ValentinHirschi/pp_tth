@@ -1,7 +1,7 @@
 //! Open native graph numerators contracted with physical helicities and an
 //! SU(3) colour basis. Momenta and the top mass use the units of the supplied
-//! phase-space point. The canonical loop argument is contravariant; its
-//! extra components are spacelike. Unit couplings mean g_s = |Htt| = 1.
+//! phase-space point. The canonical loop momentum is contravariant with
+//! spacelike extra components. Unit couplings mean g_s = |Htt| = 1.
 //! The normalized spinor partial trace follows
 //! [Anger and Sotnikov](https://arxiv.org/abs/1803.11127).
 
@@ -10,6 +10,8 @@ mod assembly;
 mod network;
 mod polynomial;
 mod table;
+mod two_loop;
+pub use two_loop::{TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo, TwoLoopNumerator, TwoLoopWitness};
 mod wide;
 pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
 pub use polynomial::{
@@ -27,7 +29,7 @@ use std::collections::BTreeMap;
 use symbolica::atom::AtomView;
 
 /// Each row follows lexicographic helicity order, minus before plus.
-/// QQ entries are [octet, singlet, 0]; GG entries are [TᵃTᵇ,TᵇTᵃ,δᵃᵇI].
+/// QQ entries are [octet, singlet, 0]. GG entries are [TᵃTᵇ,TᵇTᵃ,δᵃᵇI].
 pub type ColourHelicities = [[C64; 3]; 16];
 
 fn pivots(channel: Channel) -> Vec<[usize; 4]> {
@@ -83,6 +85,30 @@ fn input_indices(x: AtomView<'_>, net: &mut Network, vec: &mut Vec<usize>) -> Re
     Ok(())
 }
 
+fn native_network(
+    diagram: &FeynmanDiagram,
+    channel: Channel,
+    spin_dimension: usize,
+) -> Result<(Network, usize), String> {
+    let mut net = Network::new(spin_dimension, external_hedges(diagram)?)?;
+    net.bind_couplings(crate::families::unit_qcd_couplings(diagram.model())?);
+    let mut factors = vec![];
+    for fragment in diagram
+        .vertices()
+        .map(|(_, v)| &v.numerator)
+        .chain(diagram.edges().map(|(_, _, e)| &e.numerator))
+        .chain([diagram.numerator_prefactor(), diagram.projector()])
+    {
+        let (a, _) = NumeratorInterface::export(fragment);
+        input_indices(a.as_view(), &mut net, &mut factors)?;
+    }
+    factors
+        .push(net.compile(evaluate_overall_factor(diagram.overall_factor().as_view()).as_view())?);
+    factors.extend(net.external(channel == Channel::Gg)?);
+    let root = net.product(factors)?;
+    Ok((net, root))
+}
+
 struct Edge {
     edge: usize,
     loop_sign: i16,
@@ -92,7 +118,7 @@ struct Edge {
 
 /// A graph evaluated before scalar-target reduction. It retains the native
 /// i factors of UFO propagators and vertices. All tree denominators and the
-/// native graph weight are included; loop denominators are carried by the family.
+/// native graph weight are included. The routed family carries the loop denominators.
 pub struct GraphContraction {
     channel: Channel,
     net: Network,
@@ -178,22 +204,7 @@ impl GraphContraction {
                 tree_mass,
             });
         }
-        let mut net = Network::new(spin_dimension, external_hedges(diagram)?)?;
-        let mut factors = vec![];
-        for fragment in diagram
-            .vertices()
-            .map(|(_, v)| &v.numerator)
-            .chain(diagram.edges().map(|(_, _, e)| &e.numerator))
-            .chain([diagram.numerator_prefactor(), diagram.projector()])
-        {
-            let (a, _) = NumeratorInterface::export(fragment);
-            input_indices(a.as_view(), &mut net, &mut factors)?;
-        }
-        factors.push(
-            net.compile(evaluate_overall_factor(diagram.overall_factor().as_view()).as_view())?,
-        );
-        factors.extend(net.external(channel == Channel::Gg)?);
-        let root = net.product(factors)?;
+        let (net, root) = native_network(diagram, channel, spin_dimension)?;
         let loop_edges = routed
             .iter()
             .filter(|e| e.loop_sign != 0)
@@ -222,7 +233,14 @@ impl GraphContraction {
     /// Freeze external waves, colour pivots and all loop-independent partial
     /// contractions once for a batch of samples at the same phase-space point.
     pub fn prepare<'a>(&'a self, p: &'a PhaseSpacePoint) -> Result<PreparedGraph<'a>, String> {
-        let states = spin_states(self.channel, p)?;
+        self.prepare_with_states(p, spin_states(self.channel, p)?)
+    }
+
+    fn prepare_with_states<'a>(
+        &'a self,
+        p: &'a PhaseSpacePoint,
+        states: [[[C64; 4]; 2]; 4],
+    ) -> Result<PreparedGraph<'a>, String> {
         let (edges, factor) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
         let mut fixed = vec![];
         for colours in pivots(self.channel) {
@@ -335,6 +353,56 @@ impl GraphContraction {
         states: &[[[C64; 4]; 2]; 4],
     ) -> Result<ColourHelicities, String> {
         let (edges, factor) = self.edges(p, k)?;
+        self.contract_edges(p, states, &edges, factor, p.top_mass())
+    }
+
+    /// The Born insertion m∂/∂m acts only on internal top propagators with all
+    /// momenta, external states and the Htt coupling fixed. For ttH Born trees
+    /// the complete numerator has degree at most two in m, so the symmetric
+    /// difference at m±m gives its exact derivative before rounding.
+    pub fn tree_mass_insertion_with_states(
+        &self,
+        p: &PhaseSpacePoint,
+        states: &[[[C64; 4]; 2]; 4],
+    ) -> Result<ColourHelicities, String> {
+        let heavy: Vec<_> = self
+            .routed
+            .iter()
+            .filter(|e| e.tree_mass == Some(6))
+            .collect();
+        if self.routed.iter().any(|e| e.loop_sign != 0) || heavy.len() > 2 {
+            return Err(
+                "expected a ttH Born diagram with at most two internal top propagators".into(),
+            );
+        }
+        let (edges, factor) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
+        let m = p.top_mass();
+        let mut derivative_of_denominators = 0.;
+        for e in heavy {
+            let q = &edges[e.edge];
+            let den = q[0] * q[0] - q[1..].iter().map(|x| x * x).sum::<f64>() - m * m;
+            derivative_of_denominators += 2. * m * m / den;
+        }
+        let lower = self.contract_edges(p, states, &edges, factor, 0.)?;
+        let mut physical = self.contract_edges(p, states, &edges, factor, m)?;
+        let upper = self.contract_edges(p, states, &edges, factor, 2. * m)?;
+        for h in 0..16 {
+            for c in 0..3 {
+                physical[h][c] =
+                    physical[h][c] * derivative_of_denominators + (upper[h][c] - lower[h][c]) * 0.5;
+            }
+        }
+        Ok(physical)
+    }
+
+    fn contract_edges(
+        &self,
+        p: &PhaseSpacePoint,
+        states: &[[[C64; 4]; 2]; 4],
+        edges: &[Vec<f64>],
+        factor: f64,
+        internal_top_mass: f64,
+    ) -> Result<ColourHelicities, String> {
         let rows = pivots(self.channel)
             .into_iter()
             .map(|colours| {
@@ -343,10 +411,10 @@ impl GraphContraction {
                         self.root,
                         &Inputs {
                             momenta: p.momenta(),
-                            edges: &edges,
+                            edges,
                             states,
                             colours,
-                            top_mass: p.top_mass(),
+                            top_mass: internal_top_mass,
                         },
                     )
                     .map(|v| v.map(|x| x * factor))
@@ -416,6 +484,7 @@ impl WeightContraction {
         closed_fermion: bool,
     ) -> Result<Self, String> {
         let mut net = Network::new(spin_dimension, BTreeMap::new())?;
+        net.bind_couplings(crate::families::pinned_unit_couplings()?);
         let common = net.compile(weights.common_factor.as_view())?;
         let mut root_inputs = BTreeMap::new();
         for (key, weight) in &weights.terms {

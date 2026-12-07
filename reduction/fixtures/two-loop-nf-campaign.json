@@ -1,0 +1,155 @@
+{
+  "schema": "pp-tth-two-loop-nf-campaign-v1",
+  "native_survey": {
+    "source": "fresh coupled one-light HEPKit graph inventories",
+    "input_graphs_by_channel": {
+      "qqbar": 56,
+      "gg": 332
+    },
+    "input_sha256": {
+      "two-loop-qq-inventory.jsonl": "eedd4e4e28fd0e3fef0d6c6982cd46d9178ce459fd1b8be3667169d93d290a6f",
+      "two-loop-gg-inventory.jsonl": "a9eec31d8974dc992c49b03113fe81d448bb8fc272800095d1572a7c51f8533e"
+    },
+    "matches_in_the_survey": {
+      "bubble-insertion": {
+        "gg": {
+          "complete": 3,
+          "with_listed_extra_pinches": 29,
+          "published_native_id": "169511db0e85e56568805eda76e25bd2"
+        },
+        "qqbar": {
+          "complete": 1,
+          "with_listed_extra_pinches": 9,
+          "published_native_id": "ff3ff5e96c91ce73289846f6cf22159a"
+        }
+      },
+      "gg-five-point-pentagon-bubble": {
+        "gg": {
+          "complete": 1,
+          "with_listed_extra_pinches": 0,
+          "published_native_id": "fa4a7007a40e8c954e717b493305bcea"
+        }
+      },
+      "light-current-self-energy": {
+        "gg": {
+          "complete": 4,
+          "with_listed_extra_pinches": 8,
+          "published_native_id": "0ad6dcfd70d5fae32b74ec984f41185a"
+        },
+        "qqbar": {
+          "complete": 4,
+          "with_listed_extra_pinches": 0,
+          "published_native_id": "329007c0634c005f53afa9eec7950d02"
+        }
+      },
+      "light-kite": {
+        "gg": {
+          "complete": 2,
+          "with_listed_extra_pinches": 4,
+          "published_native_id": "649e54037af8f7055eebf58504df24cc"
+        },
+        "qqbar": {
+          "complete": 2,
+          "with_listed_extra_pinches": 0,
+          "published_native_id": "cd515a2b764694bf161e389525c7cc96"
+        }
+      },
+      "qqbar-five-point-pentagon-bubble": {
+        "qqbar": {
+          "complete": 1,
+          "with_listed_extra_pinches": 0,
+          "published_native_id": "5fc4953de640d93c3a63d5e6da35d5b3"
+        }
+      }
+    },
+    "representative_source": "two-loop-nf-source-graphs.jsonl",
+    "representative_bindings": "two-loop-nf-graph-bindings.json"
+  },
+  "sectors": {
+    "bubble-insertion": {
+      "artifact": "two-loop-dressed-top-ibp.json",
+      "samples": 8,
+      "targets": 9,
+      "primary_laporta": {
+        "candidate_rows": 360,
+        "closure_pivots": 20,
+        "columns": 217,
+        "master_count": 2,
+        "nonzero_terms": 1690,
+        "rank": 208,
+        "seeds": 60,
+        "selected_rows": 49,
+        "selection_wall_seconds": 0.006933468,
+        "zero_targets": 1
+      },
+      "index_terminal_count": 2,
+      "raw_normalized_labelled_master_count": 2,
+      "final_comparison_basis_size": 2,
+      "probe_totals": {
+        "laporta_primary_seconds": 0.002060778,
+        "index_seconds": 0.00033154100000000003,
+        "terminal_mapping_and_comparison_seconds": 0.002564191,
+        "independent_reselection_and_probe_seconds": 0.038932919999999996
+      },
+      "index_scope": "complete scalar target reduction to two sunrise integrals; independent lower-master basis conversion"
+    },
+    "top-kite": {
+      "artifact": "two-loop-heavy-kite-ibp.json",
+      "samples": 8,
+      "targets": 6,
+      "primary_laporta": {
+        "candidate_rows": 1200,
+        "closure_pivots": 77,
+        "columns": 880,
+        "master_count": 15,
+        "nonzero_terms": 6528,
+        "rank": 798,
+        "seeds": 200,
+        "selected_rows": 142,
+        "selection_wall_seconds": 0.036896271,
+        "zero_targets": 0
+      },
+      "index_terminal_count": 19,
+      "raw_normalized_labelled_master_count": 15,
+      "final_comparison_basis_size": 15,
+      "probe_totals": {
+        "laporta_primary_seconds": 0.004555606,
+        "index_seconds": 0.00044153300000000003,
+        "terminal_mapping_and_comparison_seconds": 0.011976712,
+        "independent_reselection_and_probe_seconds": 0.47545701
+      },
+      "index_scope": "triangular reduction of the connected five-line top to its pinches; lower-sector normalization uses a shared Laporta basis map"
+    }
+  },
+  "abelian_current": {
+    "primary_laporta": {
+      "candidate_rows": 480,
+      "closure_pivots": 26,
+      "columns": 346,
+      "master_count": 3,
+      "nonzero_terms": 2288,
+      "rank": 314,
+      "seeds": 80,
+      "selected_rows": 65,
+      "selection_wall_seconds": 0.012577323,
+      "zero_targets": 24
+    },
+    "unique_transverse_targets": 22,
+    "setup_seconds": 0.04131822,
+    "total_seconds": 0.169323128,
+    "singular_training_probes": 0,
+    "training": [
+      {
+        "accepted_d_and_s_samples": 11,
+        "prime": 4611686018427387847
+      },
+      {
+        "accepted_d_and_s_samples": 11,
+        "prime": 4611686018427387817
+      }
+    ],
+    "artifact": "two-loop-abelian-current.json",
+    "total_signed_targets": 38,
+    "independent_selections": 12
+  }
+}

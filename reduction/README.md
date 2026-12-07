@@ -162,6 +162,8 @@ At the first 500 GeV event, the strict production comparison used all 39 quark g
 
 The one-time reconstruction costs appear in the preceding table. The warm comparison measures scalar reduction and weight assembly; numerator generation and master integration have their own timings.
 
+At this event the public `VirtualProcess::project_at_with_table` and `VirtualProjection::assemble_supplied` entry points also used the portable tables. The OneLOop scalar inputs and the independent MadLoop comparison cover 102 complex bare and renormalized Laurent coefficients per channel. The largest absolute difference divided by the corresponding Born normalization was 7.59×10⁻¹³ for qq̄ and 1.94×10⁻¹⁰ for gg. Against a separate exact-recurrence assembly, the largest absolute differences in the spin-summed bare coefficients were 1.89×10⁻²² and 1.08×10⁻¹⁹, respectively. The Born sums agreed exactly. The full-channel comparison, including the scalar input convention and normalization, is stored under `public_virtual_assembly` in [point-table-campaign.json](fixtures/point-table-campaign.json).
+
 ### Recompute other physical events
 
 The native manifest and runtime comparison accept `PP_TTH_POINT_INDEX` for each of the five archived events. Event 1 changes the final-state momenta at 500 GeV. Event 3 changes the centre-of-mass energy to 750 GeV. The following loop trains a fresh point-specific table on each independently generated target manifest and compares the fitted rows with exact Q(ε) reduction at those momenta.
@@ -177,3 +179,16 @@ for index in 1 3; do
   done
 done
 ```
+
+Both held-out events passed the full native comparison. At each event all 621 quark and 4,276 gluon target rows agreed as exact rational functions in ε, and all 6,336 quark and 23,616 gluon physical complex weights agreed bit for bit. Every requested target used a reconstructed row. The last column counts nonzero target-to-local-master coefficients whose rational function changed relative to the first 500 GeV event.
+
+| Held-out event | Channel | New reconstruction | JSON load | Tabulated add | Independent exact add | Changed coefficients |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Adjacent 500 GeV event | qq̄ | 6.729 s | 0.02764 s | 0.02921 s | 0.84414 s | 1,296 |
+| Adjacent 500 GeV event | gg | 75.893 s | 0.28456 s | 0.29749 s | 16.36132 s | 10,138 |
+| 750 GeV event | qq̄ | 8.029 s | 0.04128 s | 0.03024 s | 0.86292 s | 1,327 |
+| 750 GeV event | gg | 77.619 s | 0.28755 s | 0.31250 s | 16.09960 s | 10,244 |
+
+The three events had identical labelled nonzero support. Each required a separate fit to its own coefficient values. Per-event kinematics, exact support counts, native comparison details, and source and artifact digests are in [point-table-campaign.json](fixtures/point-table-campaign.json).
+
+The connected two-loop closed-fermion controls, index recurrences and replay commands are documented in [TWO_LOOP_NF.md](TWO_LOOP_NF.md).

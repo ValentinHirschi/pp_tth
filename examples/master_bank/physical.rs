@@ -101,10 +101,18 @@ pub fn run(input: &Value, kind: &str, mode: &str) -> Result<Value, String> {
     };
     let nvar = directions.len();
     let start = Instant::now();
-    let connection = PhysicalConnection::new(&catalog, anchor.clone(), directions.clone())
-        .map_err(|e| e.to_string())?;
+    let connection = match std::env::var_os("PP_TTH_BENCH_CACHE") {
+        Some(path) => PhysicalConnection::new_cached(
+            std::path::Path::new(&path),
+            &catalog,
+            anchor.clone(),
+            directions.clone(),
+        ),
+        None => PhysicalConnection::new(&catalog, anchor.clone(), directions.clone()),
+    }
+    .map_err(|e| e.to_string())?;
     let mut out = json!({"selection":kind,"coordinates":anchor.coordinates.map(|x|x.to_string()),"h":anchor.higgs_mass_squared.to_string(),"directions":directions.iter().map(|a|a.clone().map(|x|x.to_string())).collect::<Vec<_>>(),"connection_seconds":start.elapsed().as_secs_f64(),"masters":connection.masters.len(),"epsilon_shear":connection.epsilon_shear,
-        "scalar_geometry_seconds":connection.scalar_geometry.as_secs_f64(),"scalar_derivatives_seconds":connection.scalar_derivatives.as_secs_f64(),
+        "restored_raw_derivative_rows":connection.restored_derivative_rows,"cumulative_raw_derivative_seconds":connection.cumulative_raw_derivatives.as_secs_f64(),"scalar_geometry_seconds":connection.scalar_geometry.as_secs_f64(),"scalar_derivatives_seconds":connection.scalar_derivatives.as_secs_f64(),
         "amf_parent_sizes":connection.source_plan.groups.iter().map(|g|g.parent.masses.len()).collect::<Vec<_>>(),
         "amf_group_sizes":connection.source_plan.groups.iter().map(|g|g.targets.len()).collect::<Vec<_>>()});
     if mode == "connection" {

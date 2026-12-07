@@ -5,7 +5,7 @@ use core_calculation::calculator::{
 };
 use core_calculation::{
     contraction::PointReductionTable, families::Channel, kinematics::PhaseSpacePoint,
-    renormalization,
+    renormalization, two_loop_ir,
 };
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
@@ -42,6 +42,32 @@ fn born_and_poles<'py>(
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
     let result = py
         .detach(|| renormalization::born_and_poles(partons, &point, mu_squared, n_light))
+        .map_err(PyValueError::new_err)?;
+    as_python(py, &result)
+}
+
+/// UV-renormalized two-loop poles linear in the number of light flavours.
+/// Uses five-flavour MS-bar alpha_s(mu) with a decoupled massive top at the
+/// supplied mu_squared. n_light scales the single-light coefficient.
+/// Returns the signed Born–two-loop interference at all qq poles and the
+/// gg poles through ε⁻². FullVirtualCalculator.two_loop_light_poles includes
+/// the gluon-channel single pole from the native one-loop hard amplitude.
+#[pyfunction]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,n_light=1))]
+fn two_loop_light_poles<'py>(
+    py: Python<'py>,
+    channel: &str,
+    momenta: [[f64; 4]; 5],
+    top_mass: f64,
+    higgs_mass: f64,
+    mu_squared: f64,
+    n_light: u32,
+) -> PyResult<Bound<'py, PyAny>> {
+    let channel = channel_named(channel)?;
+    let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let result = py
+        .detach(|| two_loop_ir::light_poles_for_flavours(channel, &p, mu_squared, n_light, None))
         .map_err(PyValueError::new_err)?;
     as_python(py, &result)
 }
@@ -129,7 +155,7 @@ impl FullCalculator {
     }
 
     #[new]
-    #[pyo3(signature = (channel, anchor, top_mass, higgs_mass, *, last_epsilon_power=0, source_digits=12, warm_digits=None, boundary_cache=None, anchor_reduction_table=None, published_boundary=None))]
+    #[pyo3(signature = (channel, anchor, top_mass, higgs_mass, *, last_epsilon_power=0, source_digits=None, warm_digits=None, boundary_cache=None, anchor_reduction_table=None, published_boundary=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -138,7 +164,7 @@ impl FullCalculator {
         top_mass: f64,
         higgs_mass: f64,
         last_epsilon_power: i32,
-        source_digits: u32,
+        source_digits: Option<u32>,
         warm_digits: Option<u32>,
         boundary_cache: Option<PathBuf>,
         anchor_reduction_table: Option<PathBuf>,
@@ -147,17 +173,18 @@ impl FullCalculator {
         let channel = channel_named(channel)?;
         let anchor = PhaseSpacePoint::new(anchor, top_mass, higgs_mass)
             .map_err(|e| PyValueError::new_err(format!("anchor: {e}")))?;
-        let options = FullVirtualOptions {
+        let options = FullVirtualOptions::for_source(
             last_epsilon_power,
             source_digits,
             warm_digits,
-        };
+            published_boundary.is_some(),
+        );
         options.validate().map_err(PyValueError::new_err)?;
         py.detach(move || {
             let source = FullVirtualSource::from_paths(
                 boundary_cache.as_deref(),
                 published_boundary.as_deref(),
-            )?;
+            );
             let table = read_table(anchor_reduction_table.as_deref())?;
             NativeFullVirtual::prepare_with_source(
                 channel,
@@ -175,6 +202,52 @@ impl FullCalculator {
     #[getter]
     fn preparation<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         as_python(py, self.0.preparation())
+    }
+
+    /// Evaluate every two-loop gluon-channel light-flavour pole in the
+    /// five-flavour decoupled-top MS-bar scheme at mu_squared, using the
+    /// prepared full one-loop amplitude's finite hard term at this event.
+    #[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,n_light=1,*,waypoints=None,reduction_table=None,warm_digits=None,causal_height=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn two_loop_light_poles<'py>(
+        &self,
+        py: Python<'py>,
+        momenta: [[f64; 4]; 5],
+        top_mass: f64,
+        higgs_mass: f64,
+        mu_squared: f64,
+        n_light: u32,
+        waypoints: Option<Vec<ComplexWaypoint>>,
+        reduction_table: Option<PathBuf>,
+        warm_digits: Option<u32>,
+        causal_height: Option<f64>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let event = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        if self.0.preparation().channel != Channel::Gg
+            || self.0.preparation().last_epsilon_power < 0
+        {
+            return Err(PyValueError::new_err(
+                "the prepared two-loop pole method requires a gg calculator through the one-loop finite order",
+            ));
+        }
+        let result = py
+            .detach(|| {
+                let table = read_table(reduction_table.as_deref())?;
+                let full = self.0.evaluate_with(
+                    &event,
+                    mu_squared,
+                    FullVirtualEvaluation {
+                        waypoints: waypoints.as_deref().unwrap_or(&[]),
+                        causal_height,
+                        reduction_table: table.as_ref(),
+                        warm_digits,
+                    },
+                )?;
+                two_loop_ir::light_poles_from_full(&event, &full, n_light)
+            })
+            .map_err(PyRuntimeError::new_err)?;
+        as_python(py, &result)
     }
 
     /// All colour and helicity amplitudes from ε⁻² through the prepared output order.
@@ -220,5 +293,6 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Calculator>()?;
     module.add_class::<FullCalculator>()?;
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
+    module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)
 }

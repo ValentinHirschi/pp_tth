@@ -1,0 +1,1202 @@
+{
+  "process": "QCD two-loop contributions linear in a closed massless flavour to pp → ttH; unit strong and top Yukawa couplings",
+  "phase_space": "Archived 500 GeV phase-space point, m_t = 173.3 GeV and m_H = 125 GeV, from benchmarks/one-loop-probes.json. The five external momenta and the reconstructed loop momenta are in units of m_t.",
+  "normalization": "HEPKit native unintegrated Feynman numerator with its symmetry factor, fermion sign, four-dimensional external waves, normalized trace of the identity equal to four and all non-loop propagator denominators. Each file row represents one generated flavour.",
+  "variables": [
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "l0",
+    "l1",
+    "l2",
+    "l3",
+    "mu11",
+    "mu12",
+    "mu22"
+  ],
+  "reconstruction": "Sparse graded Cartesian polynomial in both loop momenta; μij = −k̃_i·k̃_j. Sampling D_s=6,7,8 reconstructs all coefficients through ε²=(4−D_s)²/4. Fresh D9 loop momenta, rotated transverse vectors, three independent external SU(3) assignments and complex superpositions of the two external spin states test the result.",
+  "mu_support_mask_order": "Bit zero indicates a positive power of mu11, bit one mu12 and bit two mu22. Values are the largest absolute coefficient over monomials with the same mask, helicities, colours and ε powers.",
+  "commands": [
+    "cargo run --release --locked --example contract_graph -- two-loop-qq both 10000",
+    "cargo run --release --locked --example contract_graph -- two-loop-gg five-point 14000"
+  ],
+  "rows": [
+    {
+      "channel": "qqbar",
+      "check": {
+        "coherent_spin_components": 6,
+        "compile_seconds": 0.036561252,
+        "held_out_vectors": 2,
+        "heldout_seconds": 0.321339632,
+        "independent_colour_components": 96,
+        "interpolation_seconds": 2.114183799,
+        "largest_weight_by_epsilon_power": [
+          1.6969017267195468,
+          0.8822192077215131,
+          4.700133543313743e-14
+        ],
+        "largest_weight_by_mu_support": [
+          1.6969017267195468,
+          0.8484508633598338,
+          0.848450863359768,
+          0.20385145159753582,
+          0.29407306924051013,
+          0.10192572579876345,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": 2.3103911863283375e-14,
+        "max_coherent_spin_error": 1.924451806193226e-15,
+        "max_independent_colour_error": 1.3041225242749241e-14,
+        "max_rotation_error": 1.0245793537964514e-15,
+        "max_scaled_error": 2.0425906965012255e-14,
+        "measured_complex_components": 64,
+        "ranks_total_l1_l2": [
+          4,
+          4,
+          2
+        ],
+        "training_sites_per_dimension": 459,
+        "witnesses": [
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.37,
+              -0.12,
+              0.73,
+              -0.51,
+              -0.43,
+              0.21,
+              -0.36,
+              0.87,
+              0.39,
+              -0.23,
+              0.76
+            ],
+            "directly_contracted": {
+              "im": -1.0797289234597918,
+              "re": 0.33703311855848667
+            },
+            "helicity_index": 11,
+            "predicted": {
+              "im": -1.0797289234598146,
+              "re": 0.33703311855848994
+            },
+            "rotated_directly_contracted": {
+              "im": -1.0797289234597913,
+              "re": 0.33703311855848633
+            }
+          },
+          {
+            "colour_index": 0,
+            "coordinates": [
+              -0.82,
+              0.69,
+              0.31,
+              0.17,
+              0.28,
+              -1.13,
+              0.41,
+              -0.25,
+              1.27,
+              0.47,
+              0.61
+            ],
+            "directly_contracted": {
+              "im": 1.7315437946150847,
+              "re": 0.11926465350265468
+            },
+            "helicity_index": 11,
+            "predicted": {
+              "im": 1.731543794615071,
+              "re": 0.11926465350266251
+            },
+            "rotated_directly_contracted": {
+              "im": 1.7315437946150853,
+              "re": 0.11926465350265471
+            }
+          }
+        ]
+      },
+      "coefficient_monomials": 459,
+      "coupled_light_quark_graphs": 56,
+      "generated_graphs": 251,
+      "generation_seconds": 0.534783393,
+      "held_out_spin_dimension": 9,
+      "native_graph": {
+        "closed_quark_edges": [
+          [
+            7,
+            8,
+            11,
+            12
+          ]
+        ],
+        "closed_quark_flavours": [
+          1
+        ],
+        "edges": [
+          {
+            "edge": 0,
+            "external": true,
+            "external_index": 0,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 1,
+            "external": true,
+            "external_index": 1,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": -1,
+            "shift": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 2,
+            "external": true,
+            "external_index": 2,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 6,
+            "shift": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "source": 1,
+            "target": null
+          },
+          {
+            "edge": 3,
+            "external": true,
+            "external_index": 3,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 4,
+            "external": true,
+            "external_index": 4,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 25,
+            "shift": [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 5,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              1,
+              1,
+              -1,
+              0
+            ],
+            "source": 1,
+            "target": 0
+          },
+          {
+            "edge": 6,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 1,
+            "target": 5
+          },
+          {
+            "edge": 7,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 2
+          },
+          {
+            "edge": 8,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 4
+          },
+          {
+            "edge": 9,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 6
+          },
+          {
+            "edge": 10,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 4
+          },
+          {
+            "edge": 11,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 5,
+            "target": 3
+          },
+          {
+            "edge": 12,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 5
+          }
+        ],
+        "external_attachments": 0,
+        "id": "cd515a2b764694bf161e389525c7cc96",
+        "internal_bridges": 3,
+        "loop_denominators": 5,
+        "loop_directions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "loop_propagators": 5,
+        "name": "D101"
+      },
+      "stage": "cartesian_and_transverse_polynomial",
+      "training_dimensions": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cartesian": [
+        0.31,
+        -0.62,
+        0.17,
+        0.73,
+        -0.82,
+        0.19,
+        -0.11,
+        0.48
+      ],
+      "channel": "qqbar",
+      "check": {
+        "coherent_spin_components": 6,
+        "compile_seconds": 0.040238858,
+        "held_out_vectors": 2,
+        "heldout_seconds": 0.410950156,
+        "independent_colour_components": 96,
+        "interpolation_seconds": 0.058473954,
+        "largest_weight_by_epsilon_power": [
+          56.973159771257194,
+          2.0431195602092704,
+          1.3279996209686457e-11
+        ],
+        "largest_weight_by_mu_support": [
+          20.230993423117916,
+          10.438222320910313,
+          35.1645471390092,
+          0.0,
+          30.969187394564738,
+          56.973159771257194,
+          28.11440968464227,
+          0.0
+        ],
+        "max_absolute_error": 7.646387027406024e-12,
+        "max_coherent_spin_error": 1.4876230290340927e-14,
+        "max_independent_colour_error": 1.2446716996527615e-13,
+        "max_rotation_error": 1.2488333323094956e-15,
+        "max_scaled_error": 1.1622877873460187e-13,
+        "measured_complex_components": 64,
+        "ranks_total_l1_l2": [
+          5,
+          2,
+          4
+        ],
+        "training_sites_per_dimension": 8,
+        "witnesses": [
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.31,
+              -0.62,
+              0.17,
+              0.73,
+              -0.82,
+              0.19,
+              -0.11,
+              0.48,
+              0.39,
+              -0.23,
+              0.76
+            ],
+            "directly_contracted": {
+              "im": 65.15729560189926,
+              "re": -9.083304275613976
+            },
+            "helicity_index": 4,
+            "predicted": {
+              "im": 65.15729560190253,
+              "re": -9.08330427561365
+            },
+            "rotated_directly_contracted": {
+              "im": 65.15729560189926,
+              "re": -9.083304275613969
+            }
+          },
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.31,
+              -0.62,
+              0.17,
+              0.73,
+              -0.82,
+              0.19,
+              -0.11,
+              0.48,
+              1.27,
+              0.47,
+              0.61
+            ],
+            "directly_contracted": {
+              "im": -90.41455641092465,
+              "re": -12.769414611687452
+            },
+            "helicity_index": 11,
+            "predicted": {
+              "im": -90.41455641092787,
+              "re": -12.769414611687296
+            },
+            "rotated_directly_contracted": {
+              "im": -90.41455641092463,
+              "re": -12.769414611687465
+            }
+          }
+        ]
+      },
+      "coefficient_monomials": 8,
+      "held_out_spin_dimension": 9,
+      "native_graph": {
+        "closed_quark_edges": [
+          [
+            9,
+            10
+          ]
+        ],
+        "closed_quark_flavours": [
+          1
+        ],
+        "edges": [
+          {
+            "edge": 0,
+            "external": true,
+            "external_index": 0,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 5
+          },
+          {
+            "edge": 1,
+            "external": true,
+            "external_index": 1,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": -1,
+            "shift": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 2,
+            "external": true,
+            "external_index": 2,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 6,
+            "shift": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "source": 1,
+            "target": null
+          },
+          {
+            "edge": 3,
+            "external": true,
+            "external_index": 3,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 2,
+            "target": null
+          },
+          {
+            "edge": 4,
+            "external": true,
+            "external_index": 4,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 25,
+            "shift": [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 5,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              1,
+              1,
+              -1,
+              0
+            ],
+            "source": 1,
+            "target": 0
+          },
+          {
+            "edge": 6,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 0,
+            "target": 2
+          },
+          {
+            "edge": 7,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              -1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 1,
+            "target": 6
+          },
+          {
+            "edge": 8,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 4
+          },
+          {
+            "edge": 9,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 3
+          },
+          {
+            "edge": 10,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              -1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 4
+          },
+          {
+            "edge": 11,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 5
+          },
+          {
+            "edge": 12,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 5,
+            "target": 6
+          }
+        ],
+        "external_attachments": 5,
+        "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+        "internal_bridges": 0,
+        "loop_denominators": 7,
+        "loop_directions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "loop_propagators": 8,
+        "name": "D108"
+      },
+      "stage": "fixed_cartesian_transverse_polynomial",
+      "training_dimensions": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "channel": "qqbar",
+      "check": {
+        "coherent_spin_components": 6,
+        "compile_seconds": 0.038046989,
+        "held_out_vectors": 2,
+        "heldout_seconds": 0.41430449,
+        "independent_colour_components": 96,
+        "interpolation_seconds": 7.230025047,
+        "largest_weight_by_epsilon_power": [
+          303.42007259425634,
+          35.403427498193395,
+          9.605497143377485e-12
+        ],
+        "largest_weight_by_mu_support": [
+          303.42007259425634,
+          96.0749287890905,
+          175.23890073675733,
+          0.0,
+          87.61945036837596,
+          48.90672738833404,
+          13.744724607861235,
+          0.0
+        ],
+        "max_absolute_error": 3.2381718419206123e-12,
+        "max_coherent_spin_error": 1.3797835930491998e-14,
+        "max_independent_colour_error": 2.7645564521455834e-14,
+        "max_rotation_error": 4.4248294652603295e-15,
+        "max_scaled_error": 3.725395756034645e-14,
+        "measured_complex_components": 64,
+        "ranks_total_l1_l2": [
+          5,
+          2,
+          4
+        ],
+        "training_sites_per_dimension": 979,
+        "witnesses": [
+          {
+            "colour_index": 0,
+            "coordinates": [
+              0.37,
+              -0.12,
+              0.73,
+              -0.51,
+              -0.43,
+              0.21,
+              -0.36,
+              0.87,
+              0.39,
+              -0.23,
+              0.76
+            ],
+            "directly_contracted": {
+              "im": 255.5502144020997,
+              "re": -46.55117553742222
+            },
+            "helicity_index": 11,
+            "predicted": {
+              "im": 255.5502144020997,
+              "re": -46.551175537422736
+            },
+            "rotated_directly_contracted": {
+              "im": 255.55021440209967,
+              "re": -46.55117553742223
+            }
+          },
+          {
+            "colour_index": 0,
+            "coordinates": [
+              -0.82,
+              0.69,
+              0.31,
+              0.17,
+              0.28,
+              -1.13,
+              0.41,
+              -0.25,
+              1.27,
+              0.47,
+              0.61
+            ],
+            "directly_contracted": {
+              "im": 12.707682871241758,
+              "re": 85.98762207674508
+            },
+            "helicity_index": 7,
+            "predicted": {
+              "im": 12.707682871241888,
+              "re": 85.98762207674585
+            },
+            "rotated_directly_contracted": {
+              "im": 12.707682871241744,
+              "re": 85.98762207674523
+            }
+          }
+        ]
+      },
+      "coefficient_monomials": 979,
+      "coupled_light_quark_graphs": 56,
+      "generated_graphs": 251,
+      "generation_seconds": 0.534783393,
+      "held_out_spin_dimension": 9,
+      "native_graph": {
+        "closed_quark_edges": [
+          [
+            9,
+            10
+          ]
+        ],
+        "closed_quark_flavours": [
+          1
+        ],
+        "edges": [
+          {
+            "edge": 0,
+            "external": true,
+            "external_index": 0,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 5
+          },
+          {
+            "edge": 1,
+            "external": true,
+            "external_index": 1,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": true,
+            "pdg": -1,
+            "shift": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "source": null,
+            "target": 6
+          },
+          {
+            "edge": 2,
+            "external": true,
+            "external_index": 2,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 6,
+            "shift": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "source": 1,
+            "target": null
+          },
+          {
+            "edge": 3,
+            "external": true,
+            "external_index": 3,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 2,
+            "target": null
+          },
+          {
+            "edge": 4,
+            "external": true,
+            "external_index": 4,
+            "loops": [
+              0,
+              0
+            ],
+            "massless": false,
+            "pdg": 25,
+            "shift": [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "source": 0,
+            "target": null
+          },
+          {
+            "edge": 5,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              1,
+              1,
+              -1,
+              0
+            ],
+            "source": 1,
+            "target": 0
+          },
+          {
+            "edge": 6,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": 0,
+            "target": 2
+          },
+          {
+            "edge": 7,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              -1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "source": 1,
+            "target": 6
+          },
+          {
+            "edge": 8,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 2,
+            "target": 4
+          },
+          {
+            "edge": 9,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              0
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 4,
+            "target": 3
+          },
+          {
+            "edge": 10,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              1,
+              -1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 4
+          },
+          {
+            "edge": 11,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": 3,
+            "target": 5
+          },
+          {
+            "edge": 12,
+            "external": false,
+            "external_index": null,
+            "loops": [
+              0,
+              1
+            ],
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "source": 5,
+            "target": 6
+          }
+        ],
+        "external_attachments": 5,
+        "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+        "internal_bridges": 0,
+        "loop_denominators": 7,
+        "loop_directions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "loop_propagators": 8,
+        "name": "D108"
+      },
+      "stage": "cartesian_and_transverse_polynomial",
+      "training_dimensions": [
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

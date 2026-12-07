@@ -149,7 +149,7 @@ pub fn benchmark(five: bool) -> Result<()> {
     }
     if args.is_empty() || args.len() > 2 {
         return Err(Error::InvalidInput(
-            "usage: pentagon spec | pentagon oracle.json [native_boundary_directory]".into(),
+            "usage: pentagon[5d] spec | pentagon[5d] oracle.json [native_boundary_directory | --kernel-cache=directory]".into(),
         ));
     }
     let err = |e: serde_json::Error| Error::InvalidInput(e.to_string());
@@ -179,11 +179,19 @@ pub fn benchmark(five: bool) -> Result<()> {
     let dir = [1, 0, 0, 0, 0].map(Rational::from);
     let catalog = SectorCatalog::from_families([family()]);
     let domain = five.then(|| CausalDomain::new(&catalog)).transpose()?;
+    let local_cache = args
+        .get(1)
+        .and_then(|v| v.to_str())
+        .and_then(|v| v.strip_prefix("--kernel-cache="))
+        .map(Path::new);
     let now = Instant::now();
-    let connection = if five {
-        PhysicalConnection::standard(&catalog, anchor.clone())?
-    } else {
-        PhysicalConnection::new(&catalog, anchor.clone(), vec![dir])?
+    let connection = match (five, local_cache) {
+        (true, Some(path)) => PhysicalConnection::standard_cached(path, &catalog, anchor.clone())?,
+        (false, Some(path)) => {
+            PhysicalConnection::new_cached(path, &catalog, anchor.clone(), vec![dir])?
+        }
+        (true, None) => PhysicalConnection::standard(&catalog, anchor.clone())?,
+        (false, None) => PhysicalConnection::new(&catalog, anchor.clone(), vec![dir])?,
     };
     let connection_seconds = now.elapsed().as_secs_f64();
     let keys = connection.masters.clone();
@@ -204,7 +212,7 @@ pub fn benchmark(five: bool) -> Result<()> {
     };
     let ctx = RunContext::default();
     let now = Instant::now();
-    let (bank, origin, hit) = if let Some(path) = args.get(1) {
+    let (bank, origin, hit) = if let Some(path) = args.get(1).filter(|_| local_cache.is_none()) {
         let (bank, hit) = connection.prepare_cached(Path::new(path), 2, &options, &ctx)?;
         (bank, "native RustFlow AMF", Some(hit))
     } else {
@@ -227,8 +235,10 @@ pub fn benchmark(five: bool) -> Result<()> {
     for (i, step) in STEPS.into_iter().map(Rational::from).enumerate() {
         let end = displacement(&step, five);
         let path_start = Instant::now();
-        let (detour, certificate) = if let Some(domain) = &domain {
+        let (detour, certificate, real_certificate, real_seconds) = if let Some(domain) = &domain {
             let target = anchor.displaced(&bank.connection.directions, &end)?;
+            let real = domain.certify_real(&anchor, &target)?;
+            let real_seconds = path_start.elapsed().as_secs_f64();
             let cert = domain.route(&anchor, &target, 0.001)?;
             let exact = |v| Rational::from(rug::Rational::from_f64(v).unwrap());
             let detour = cert
@@ -242,12 +252,12 @@ pub fn benchmark(five: bool) -> Result<()> {
                         .collect()
                 })
                 .collect();
-            (detour, Some(cert))
+            (detour, Some(cert), Some(real), real_seconds)
         } else {
             let midpoint = Complex::new(&step / &Rational::from(2), &step / &Rational::from(4));
-            (vec![vec![midpoint]], None)
+            (vec![vec![midpoint]], None, None, 0.)
         };
-        let path_seconds = path_start.elapsed().as_secs_f64();
+        let path_seconds = path_start.elapsed().as_secs_f64() - real_seconds;
         let routes = [("real", vec![]), ("complex", detour)];
         let mut previous = None;
         for (name, waypoints) in routes.into_iter().take(if i == 0 { 1 } else { 2 }) {
@@ -258,6 +268,7 @@ pub fn benchmark(five: bool) -> Result<()> {
             let mut max_scaled = 0f64;
             let mut max_route_difference = 0f64;
             let mut pentagon = Vec::new();
+            let mut numerical_digest = blake3::Hasher::new();
             for (j, key) in keys.iter().enumerate() {
                 let reference = refs[i].get(key).ok_or_else(|| {
                     Error::IncompleteReduction("oracle missing endpoint corner".into())
@@ -266,6 +277,15 @@ pub fn benchmark(five: bool) -> Result<()> {
                     let e = (power + 2) as usize;
                     let got = &solved.coefficients[e][j];
                     let want = &reference.coefficients[&power];
+                    for number in [
+                        &got.re,
+                        &got.im,
+                        &solved.errors[e][j],
+                        &solved.transport_errors[e][j],
+                    ] {
+                        numerical_digest.update(number.to_string().as_bytes());
+                        numerical_digest.update(&[0]);
+                    }
                     let delta = p.norm(&p.sub(got, want)).to_f64();
                     let error = solved.errors[e][j].to_f64();
                     let ref_error = reference.comparison_errors[&power].to_f64();
@@ -298,10 +318,11 @@ pub fn benchmark(five: bool) -> Result<()> {
                 }
             }
             endpoints.push(json!({"ds":step.to_string(),"displacements":end.iter().map(|x|x.to_string()).collect::<Vec<_>>(),
-                "route":name,"absolute_causal_route": if name=="complex" {certificate.as_ref()} else {None},
-                "causal_construction_seconds":if name=="complex" {path_seconds} else {0.},
+                "route":name,"absolute_causal_route": if name=="complex" {certificate.as_ref()} else {real_certificate.as_ref()},
+                "causal_construction_seconds":if name=="complex" {path_seconds} else {real_seconds},
                 "imaginary_waypoint_displacements":waypoints.iter().map(|p|p.iter().map(|v|v.im.to_string()).collect::<Vec<_>>()).collect::<Vec<_>>(),
                 "kernel_seconds":seconds,"charts":solved.diagnostics.steps,"verified_digits":solved.verified_digits,
+                "ordered_values_and_errors_blake3":numerical_digest.finalize().to_hex().to_string(),
                 "complex_values_checked":keys.len()*3,"maximum_absolute_difference":max_absolute,
                 "maximum_scaled_difference":max_scaled,"maximum_real_complex_difference":max_route_difference,"pentagon":pentagon}));
             previous = Some(solved);
@@ -311,6 +332,8 @@ pub fn benchmark(five: bool) -> Result<()> {
         "measure":"d^Dk/(i pi^(D/2)), D=4-2epsilon, mt^2=1, Feynman +i0",
         "source":origin,"native_cache_hit":hit,"master_count":keys.len(),"points":geometry["points"],"h":geometry["h"],
         "physical_chart_dimensions":bank.connection.directions.len(),
+        "restored_derivative_rows":bank.connection.restored_derivative_rows,
+        "prepared_kernel_cache_hit":bank.preparation().kernel_cache_hit, "prepared_kernel_cache_key":bank.preparation().kernel_cache_key,
         "landau_and_phase_space":oracle["proof"],"external_library_checks":oracle["independent"],
         "connection_seconds":connection_seconds,"source_preparation_seconds":prepare_seconds,
         "kernel_preparation_seconds":bank.preparation().physical_connection.as_secs_f64(),"endpoints":endpoints});

@@ -95,15 +95,42 @@ pub fn run(
     if matches!(mode, "source" | "condition") {
         return Ok(report);
     }
-    if mode != "warm" {
-        return Err("expected source, keys, values, condition, condition-values or warm".into());
+    if !matches!(mode, "warm" | "full-warm") {
+        return Err(
+            "expected source, keys, values, condition, condition-values, warm or full-warm".into(),
+        );
     }
     let mt = published.top_mass_squared.to_f64().sqrt();
     let mh = mt * point.higgs_mass_squared.to_f64().sqrt();
-    let dir = [1, 0, 0, 0, 0].map(Rational::from);
     let start = Instant::now();
-    let connection =
-        PhysicalConnection::new(&catalog, point, vec![dir]).map_err(|e| e.to_string())?;
+    let full = mode == "full-warm";
+    let cache = std::env::var_os("PP_TTH_BENCH_CACHE").map(std::path::PathBuf::from);
+    let connection = if full {
+        match &cache {
+            Some(path) => PhysicalConnection::standard_cached(path, &catalog, point),
+            None => PhysicalConnection::standard(&catalog, point),
+        }
+    } else {
+        let direction = vec![[1, 0, 0, 0, 0].map(Rational::from)];
+        match &cache {
+            Some(path) => PhysicalConnection::new_cached(path, &catalog, point, direction),
+            None => PhysicalConnection::new(&catalog, point, direction),
+        }
+    }
+    .map_err(|e| e.to_string())?;
+    report["connection"] = json!({
+        "independent_variables":connection.directions.len(),
+        "seconds":connection.construction.as_secs_f64(),
+        "scalar_geometry_seconds":connection.scalar_geometry.as_secs_f64(),
+        "scalar_derivatives_seconds":connection.scalar_derivatives.as_secs_f64(),
+        "restored_raw_derivative_rows":connection.restored_derivative_rows,
+        "restored_projected_system":connection.restored_projected_system,
+        "cumulative_raw_derivative_seconds":connection.cumulative_raw_derivatives.as_secs_f64()
+    });
+    eprintln!(
+        "{channel} connection completed in {:.3}s",
+        connection.construction.as_secs_f64()
+    );
     let options = FlowOptions {
         digits: 4,
         guard_digits: 8,
@@ -122,28 +149,51 @@ pub fn run(
         )
         .map_err(|e| e.to_string())?;
     report["connection_and_kernel_seconds"] = json!(start.elapsed().as_secs_f64());
+    report["kernel"] = json!({
+        "seconds":bank.preparation().physical_connection.as_secs_f64(),
+        "cache_hit":bank.preparation().kernel_cache_hit,
+        "cache_key":bank.preparation().kernel_cache_key
+    });
     report["anchor_provenance"] = json!(bank.source_provenance());
     let mut timings = Vec::new();
     for step in [1, 2, 3] {
         let delta = Rational::from((step, 1000));
+        let displacements = if full {
+            [1, 3, -4, 5, -6]
+                .map(|n| &delta / &Rational::from(n))
+                .to_vec()
+        } else {
+            vec![delta.clone()]
+        };
         let destination = bank
             .connection
             .anchor
-            .displaced(&bank.connection.directions, &[delta.clone()])
+            .displaced(&bank.connection.directions, &displacements)
             .map_err(|e| e.to_string())?;
         let event = PhaseSpacePoint::from_invariants(
             destination.coordinates.clone().map(|v| v.to_f64()),
             mt,
             mh,
-            Orientation::Positive,
+            if full {
+                Orientation::Negative
+            } else {
+                Orientation::Positive
+            },
         )
         .map_err(|e| e.to_string())?;
         let start = Instant::now();
         let result = bank
-            .evaluate(&[delta.clone()], &[], &options, &ctx)
+            .evaluate_at(&destination, &options, &ctx)
             .map_err(|e| format!("ds={delta}: {e}"))?;
         let elapsed = start.elapsed().as_secs_f64();
-        let mut item = json!({"s_displacement":delta.to_string(),"real_momenta_validated":true,"four_volume_over_mt4":event.invariants().signed_volume,
+        let event_id = if full {
+            format!("authors_mix{step}")
+        } else {
+            format!("authors_s{step}")
+        };
+        let mut item = json!({"event":event_id,"s_displacement":delta.to_string(),
+            "affine_displacements":displacements.iter().map(ToString::to_string).collect::<Vec<_>>(),
+            "real_momenta_validated":true,"four_volume_over_mt4":event.invariants().signed_volume,
             "transport_seconds":elapsed,"charts":result.diagnostics.steps,"verified_digits":result.verified_digits,
             "max_abs_finite_part":result.coefficients[2].iter().map(|v|p.norm(v).to_f64()).fold(0.,f64::max),
             "max_abs_finite_part_error":result.errors[2].iter().map(|v|v.to_f64()).fold(0.,f64::max)});
@@ -151,7 +201,7 @@ pub fn run(
             item["independent_scalar_check"] = compare(
                 rows,
                 errors,
-                &format!("authors_s{step}"),
+                &event_id,
                 channel,
                 &bank.connection.masters,
                 &result,

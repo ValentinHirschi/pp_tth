@@ -65,3 +65,34 @@ A separate computer-algebra check clears the denominators in $\mathbb{Q}[d,s,a,b
 python3 examples/verify_connection.py fixtures/box-de-reconstruction.json \
   fixtures/box-de-exact-curvature.json
 ```
+
+## Measured release campaign
+
+Every row below used the same optimized reconstruction executable. The training columns show probes per prime multiplied by the actual number of training primes. The first prime fixes the modular coefficients and subsequent primes lift them. Additional guided discovery includes independent single-coordinate lines and geometric sequences. Standalone totals include every attempted probe in the indicated method. The calculation is reproducible from the artifact/metric pair, solver versions, binary digests and commands in [the campaign manifest](reconstruction-campaign.json).
+
+| Coefficients | Outputs | Affine survey | Dense training | Extra guided discovery | Guided training | Held out | Standalone dense | Standalone guided |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Massless bubble | 4 | 12 | 6 × 2 | 0 | 4 × 2 | 16 | 40 | 36 |
+| Massless fermion vertex | 3 | 18 | 13 × 2 | 0 | 11 × 2 | 16 | 60 | 56 |
+| Triangle, top | 3 | 18 | 30 × 2 | 0 | 21 × 2 | 16 | 94 | 76 |
+| Physical mixed triangle DE | 50 | 28 | 91 × 4 | 0 | 36 × 3 | 16 | 408 | 152 |
+| Physical closed-top triangle DE | 50 | 28 | 91 × 4 | 0 | 36 × 3 | 16 | 408 | 152 |
+| Closed-top triangle DE, 12/23 | 50 | 28 | 91 × 2 | 0 | 36 × 2 | 16 | 226 | 116 |
+| Box, top | 4 | 16 | 30 × 2 | 0 | 16 × 2 | 16 | 92 | 64 |
+| Box, all masters | 44 | 24 | 140 × 2 | 0 | 71 × 2 | 16 | 320 | 182 |
+| Box DE | 243 | 36 | 456 × 2 | 0 | 127 × 2 | 16 | 964 | 306 |
+| Pentagon to five boxes | 25 | 44 | over budget | 1,462 | 325 × 2 | 16 | over budget | 2,172 |
+| D099 cubic numerator to four-line master | 1 | 42 | over budget | 4,766 | 1,156 × 2 | 16 | over budget | 7,136 |
+| Pentagon, top | 5 | 28 | 924 × 2 | 0 | 463 × 2 | 16 | 1,892 | 970 |
+
+For the fully multiscale pentagon top coefficient, dense training took 33.399 s and guided training took 1.296 s. The actual elimination times were 32.467 s and 0.837 s. Clearing the matched denominator reduces the number of columns and lets five numerators share an elimination. This explains why the wall-time improvement exceeds the factor gained in probe counts.
+
+The five-by-five pentagon-to-box table exposes the cost of discovering the numerator support. Each of the two independent geometric progressions used 652 points to identify at most 324 nonzero monomials. The supports were then fitted and lifted on independent generic points.
+
+The whole 5 × 23 pentagon degree survey used 410 probes. Every denominator matched the factor alphabet. The hardest individual raw tadpole column had numerator and denominator total degrees 23 and 25. Its naïve ansatz has 1,211,300 independent scalar unknowns. Even after clearing the denominator and imposing the measured degree in each variable, 223,739 candidate numerator monomials remain. These are measured degrees and derived ansatz sizes. The delivered pentagon rational maps cover the top and all four-line master columns. The degree survey covers all 115 entries.
+
+An additional full-table attempt raised the sparse candidate cap to 250,000. A genuine prefix of 2,048 consecutive geometric IBP evaluations had linear complexity 1,024. With the denominator factors confirmed on the two independent affine slices, any polynomial reproducing that cleared coefficient must have at least that many nonzero terms. Including repeated degree discovery, this bounded experiment issued 2,458 probes. Its evidence is in [the sparse attempt record](pentagon-full-sparse-attempt.json).
+
+For the genuine projected $D_0^3$ coefficient onto its four-line master, two independent geometric progressions identified the same 1,155-term numerator. Its expanded denominator contains 30 terms. Independent Laporta pivot searches checked all 16 held-out points. The other four cubic projections reached a linear complexity of 4,096 on 8,192 consecutive evaluations of the full five-output fit. These are lower bounds on the numbers of numerator terms over the tested denominators. With discovery included, the bounded five-output attempt used 8,452 probes. [Five-output sparse attempt](rank-three-full-sparse-attempt.json)
+
+The separate D099 degree survey tested all 110 coefficients of the same five targets onto the 22 raw masters in 458 calls. The largest naïve scalar fit has 970,514 unknowns and measured numerator/denominator degrees 24/22. The largest coordinate-bounded numerator set across all columns has 300,681 candidate monomials. [Cubic-target degree survey](rank-three-degree-survey.json)

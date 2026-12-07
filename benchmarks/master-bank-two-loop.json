@@ -1,0 +1,1579 @@
+{
+  "calculation": "Transport of the published two-loop light-quark five-point master-integral equations with the native RustFlow canonical algebraic kernel.",
+  "equations_and_original_AMFlow_boundaries": {
+    "source": "https://arxiv.org/abs/2312.08131v2",
+    "ancillary_directory": "anc",
+    "sha256": {
+      "oneForms.m": "6fca8250e8c7cc6d91f4dad57e19a61b467179aa4de77329a2b055d983eb4c31",
+      "roots.m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
+      "points.m": "aa09a397a11ea8bb9cf1ef005cca9606e5bd68035f9224f6bac6d6edd8f1085a",
+      "T2/M_alpha.m": "f9e222bd6095c8a11db1af9bf8cd345c2a9d0d84dabcef83848228173216d59d",
+      "T2/basis.m": "a281dee5a4b825bd43064f5fbaead77e140678298c3a3fd0cc575e3ee000f903",
+      "T2/boundaries.m": "2711a27d5e3cdbaba012627b5778ecbfa87dfd20ccd0249e450f24e0c79720e0",
+      "T2/benchmarks/s2.m": "2b85296595c04dd6940b14cf7a09de2fd667deba46922382833a9afb39ed3999",
+      "T2/benchmarks/s3.m": "8c865c187073beb393c1803005c69ba14a158d1502cc35fc198094c3edc5499f",
+      "T2/benchmarks/s1.m": "3bf82c3056c76cf95a3ee6bce3628ef6657acc3e4c299f75a6aae70a302af68a",
+      "T2/benchmarks/s4.m": "c334366504c420bdcdd27546fe63fe09eabe086d8630e236b4dd59701798a2f4",
+      "T1/M_alpha.m": "1ca418cf0a3d6ac410586444cfd4c25363d17e4c8d048f6fcd1616b65e4e72e5",
+      "T1/basis.m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+      "T1/boundaries.m": "55c0e6432815c09207e4bd6684b4fd2375a4453653ba90e20b71309e222a7139",
+      "T1/benchmarks/s2.m": "38138096956a83d677016d3f772a73be43579b7308ded5590ba545e87be36a7e"
+    }
+  },
+  "coordinate_order": [
+    "2 p1·p2",
+    "2 p2·p3",
+    "2 p3·p4",
+    "2 p4·p5",
+    "2 p1·p5",
+    "mt²",
+    "q²"
+  ],
+  "physical_events": "All seven invariants in units of the same fixed renormalization scale squared. Published incoming labels equal (−pt,−pH,−ptbar,pbeam1,pbeam2). The example checks real momenta, external mass shells and the exact translation to the subprocess invariants.",
+  "equation": "dY = ε sum_a M_a dlog(L_a) Y. The numerical coefficients of weights zero through four use the canonical normalization specified in the published basis. Each distinct root has its origin sheet and is continuously transported.",
+  "precision": "Native kernel requested 12 digits and 10 guard digits, one worker. Independent comparisons retain both the explicit numerical error estimate and the printed precision of each held-out source coefficient. Scaled residuals are divided by max(1,|reference|).",
+  "runs": {
+    "T2_s0_s2": {
+      "accepted_charts": 7,
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "124/3",
+        "34/3",
+        "-100/13",
+        "518/5",
+        "-36/5",
+        "176/255",
+        "37/9"
+      ],
+      "family": "T2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "1.1044052673094175084853450187679e-29",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "7.9901856892858695119600367624022e-27",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-6.8332248810763987429735379045312",
+          "reference_absolute_difference": 3.1678439844270185e-29,
+          "weight": 1
+        },
+        {
+          "absolute_error": "3.7084178911349298332303523165065e-26",
+          "im": "2.4981495825019757793735545287963e-33",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 2.4981495825019757e-33,
+          "weight": 1
+        },
+        {
+          "absolute_error": "1.7093005302291725714744040309357e-25",
+          "im": "-42.208353523279724991581597762915",
+          "master": 18,
+          "re": "29.143771491388571758411194103925",
+          "reference_absolute_difference": 3.5294259644446275e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "8.3333980171111485386019860045984e-25",
+          "im": "-2.9569643956830164543586980684693e-32",
+          "master": 19,
+          "re": "-5.0175857071245310909174015770939e-33",
+          "reference_absolute_difference": 2.9992332521196864e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.3081598070037876394394546195675e-24",
+          "im": "176.77718649964061256204629367135",
+          "master": 18,
+          "re": "-5.9688332853297252551219742880688",
+          "reference_absolute_difference": 1.2614864704911956e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "5.9698894831775477672454810880368e-24",
+          "im": "-2.7429014931378391369201102903041",
+          "master": 19,
+          "re": "2.7239237037733587419217537756482",
+          "reference_absolute_difference": 2.1247093449124646e-28,
+          "weight": 3
+        },
+        {
+          "absolute_error": "1.5198832662283702945569314106191e-23",
+          "im": "-320.97443414639645702567949750141",
+          "master": 18,
+          "re": "-218.31082496939416525636299042925",
+          "reference_absolute_difference": 2.189077561174739e-27,
+          "weight": 4
+        },
+        {
+          "absolute_error": "2.7461787913511836916560456688367e-23",
+          "im": "18.569521146501698946241043638977",
+          "master": 19,
+          "re": "3.4889138200358120919841366570773e-1",
+          "reference_absolute_difference": 1.1110066367426808e-27,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.005034824884554364,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        1.2681763519075136e-28,
+        1.1583445678147275e-28,
+        7.829133320922583e-28,
+        1.9163565993000106e-28
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.767532205,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T2/benchmarks/s2.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T2/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "transport_seconds": 0.069408223,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "T2_s0_s3": {
+      "accepted_charts": 17,
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "47",
+        "5",
+        "-25/12",
+        "96",
+        "-23/49",
+        "149/593",
+        "62/61"
+      ],
+      "family": "T2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "2.6821270777514423804774200416688e-29",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "5.7823164753672680865041861766247e-28",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-5.9312610325543290065646301006218",
+          "reference_absolute_difference": 1.056980002808108e-31,
+          "weight": 1
+        },
+        {
+          "absolute_error": "4.6700301430822720588088567109806e-26",
+          "im": "-8.4300551092176369771785977421799e-34",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 8.430055109217637e-34,
+          "weight": 1
+        },
+        {
+          "absolute_error": "8.1207487318361521416765572951953e-26",
+          "im": "-25.683719549106453678314366206719",
+          "master": 18,
+          "re": "8.5825986695602804151660694116892",
+          "reference_absolute_difference": 3.1977823607942993e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "9.1911912812617736384165638280468e-25",
+          "im": "-7.1107775377970086389342530928977e-33",
+          "master": 19,
+          "re": "1.7663561172566319629213032123408e-32",
+          "reference_absolute_difference": 1.904112786809203e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.3710900446418419535564113456927e-24",
+          "im": "53.880022406548572568246321818431",
+          "master": 18,
+          "re": "34.201898726270163284292530881079",
+          "reference_absolute_difference": 1.0033226605063656e-26,
+          "weight": 3
+        },
+        {
+          "absolute_error": "5.3774042455936178210350944250301e-24",
+          "im": "-1.2716250165563524657742930846452",
+          "master": 19,
+          "re": "1.9347113704914439574193802526591",
+          "reference_absolute_difference": 6.44449879996696e-29,
+          "weight": 3
+        },
+        {
+          "absolute_error": "1.7009838928368404119856470541251e-23",
+          "im": "-2.0226044506582487633592223991312",
+          "master": 18,
+          "re": "-70.102377977602387431255827343979",
+          "reference_absolute_difference": 6.18170250107243e-26,
+          "weight": 4
+        },
+        {
+          "absolute_error": "2.1160492440635277014598500719412e-23",
+          "im": "6.7458027643794712422767365697883",
+          "master": 19,
+          "re": "2.2175891450543091853845144435883",
+          "reference_absolute_difference": 6.198014470088705e-28,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.0224502095617078,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        7.95719649619768e-29,
+        1.038874923955094e-27,
+        2.780670129564401e-27,
+        5.314125314683465e-27
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.73819658,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T2/benchmarks/s3.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T2/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 96,
+      "transport_seconds": 0.110764444,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "T2_s1_s4": {
+      "accepted_charts": 54,
+      "checked_complex_entries": 95,
+      "closed_system_rank": 19,
+      "destination_coordinates": [
+        "73781",
+        "74098",
+        "-82315",
+        "307009",
+        "-76978",
+        "29929",
+        "15625"
+      ],
+      "family": "T2",
+      "highest_sector_master_rows": [
+        18,
+        19
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "8.6196977763869347935323250548615e-29",
+          "im": "0",
+          "master": 18,
+          "re": "5.0000000000000000000000000000000e-1",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "3.3995968885973977675065401435254e-25",
+          "im": "4.7123889803846898576939650749192",
+          "master": 18,
+          "re": "-13.075149630101421770837220880975",
+          "reference_absolute_difference": 2.2224569025995427e-27,
+          "weight": 1
+        },
+        {
+          "absolute_error": "5.8360544419519455117464804055187e-25",
+          "im": "3.4989752277760433342797625134979e-33",
+          "master": 19,
+          "re": "0",
+          "reference_absolute_difference": 3.498975227776043e-33,
+          "weight": 1
+        },
+        {
+          "absolute_error": "1.2636661666674504436078405027629e-23",
+          "im": "-116.30017586670441288636741447169",
+          "master": 18,
+          "re": "153.25893156918925017264371616407",
+          "reference_absolute_difference": 2.941532732947396e-26,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.2811325334137065149055243340450e-23",
+          "im": "1.2594377026546881883358888392780e-32",
+          "master": 19,
+          "re": "-3.5031398509834373867260562648122e-32",
+          "reference_absolute_difference": 3.722656597433663e-32,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.4564520955240304799594365838593e-22",
+          "im": "1393.4895474596527897160623700620",
+          "master": 18,
+          "re": "-1060.2024853642309400155359699925",
+          "reference_absolute_difference": 3.3902447508503407e-25,
+          "weight": 3
+        },
+        {
+          "absolute_error": "4.2986167003059556162902422601103e-22",
+          "im": "-6.1494426505280655502677001307128e-1",
+          "master": 19,
+          "re": "-3.3004661082456664625286908773693e-3",
+          "reference_absolute_difference": 1.4611492307505222e-26,
+          "weight": 3
+        },
+        {
+          "absolute_error": "3.2018897130819408004678445703560e-21",
+          "im": "-10821.264772941724648042044249078",
+          "master": 18,
+          "re": "4602.5920373602756466306358303814",
+          "reference_absolute_difference": 3.5139364837353935e-24,
+          "weight": 4
+        },
+        {
+          "absolute_error": "5.3574509140794982573595221237811e-21",
+          "im": "12.881187328805428039426902173937",
+          "master": 19,
+          "re": "2.4125768274080827739159365751236",
+          "reference_absolute_difference": 2.582172949591749e-25,
+          "weight": 4
+        }
+      ],
+      "independent_pentagon_functions": {
+        "complex_coefficients": 95,
+        "maximum_scaled_difference": 6.055835472630382e-14,
+        "source": "arXiv:2611.12661v1, independently recombined numeric pentagon functions"
+      },
+      "max_error_over_combined_allowance": 0.02322531785983733,
+      "max_scaled_difference_by_weight": [
+        0.0,
+        2.205602011735619e-27,
+        1.1590696253507731e-26,
+        1.4611492307505222e-26,
+        1.9703465883080805e-26
+      ],
+      "nonzero_dlog_letters": 72,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.728057335,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T2/benchmarks/s4.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T2/benchmarks/s1.m at s1",
+      "source_coordinates": [
+        "19/3",
+        "46/3",
+        "-24/7",
+        "383/5",
+        "-61/28",
+        "25/118",
+        "97/896"
+      ],
+      "source_verified_digits": 28,
+      "transport_seconds": 0.372591838,
+      "transport_verified_digits": 19,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "T1_251_s0_s2": {
+      "accepted_charts": 7,
+      "checked_complex_entries": 155,
+      "closed_system_rank": 31,
+      "destination_coordinates": [
+        "124/3",
+        "34/3",
+        "-100/13",
+        "518/5",
+        "-36/5",
+        "176/255",
+        "37/9"
+      ],
+      "family": "T1-251",
+      "highest_sector_master_rows": [
+        99,
+        100,
+        101
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "1.0123714950336327044340790644971e-29",
+          "im": "0",
+          "master": 99,
+          "re": "4.5833333333333333333333333333333e-1",
+          "reference_absolute_difference": 4.108650548026103e-33,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 100,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "9.2033772275784790038281311022626e-30",
+          "im": "0",
+          "master": 101,
+          "re": "4.1666666666666666666666666666667e-1",
+          "reference_absolute_difference": 4.108650548026103e-33,
+          "weight": 0
+        },
+        {
+          "absolute_error": "2.6476599108332636257402735216721e-26",
+          "im": "0",
+          "master": 99,
+          "re": "-4.2673578604213207650818212751458",
+          "reference_absolute_difference": 5.919602472727487e-28,
+          "weight": 1
+        },
+        {
+          "absolute_error": "1.9579795965136713865715312672705e-25",
+          "im": "0",
+          "master": 100,
+          "re": "5.9593012573855838983653858221015e-32",
+          "reference_absolute_difference": 5.959301257385584e-32,
+          "weight": 1
+        },
+        {
+          "absolute_error": "2.1234347289824530281268892445573e-26",
+          "im": "0",
+          "master": 101,
+          "re": "-3.8593447548325018918176904432461",
+          "reference_absolute_difference": 4.735977673148891e-28,
+          "weight": 1
+        },
+        {
+          "absolute_error": "4.7992228636186425471743390430405e-25",
+          "im": "-1.2021781423307209302727488805052",
+          "master": 99,
+          "re": "20.731133051875637576480779139158",
+          "reference_absolute_difference": 3.243855584893278e-27,
+          "weight": 2
+        },
+        {
+          "absolute_error": "3.3726461222588183201983942802734e-24",
+          "im": "-5.7921563148981964500414246680622",
+          "master": 100,
+          "re": "9.8113315977102217496654438919663",
+          "reference_absolute_difference": 3.2052535798825376e-27,
+          "weight": 2
+        },
+        {
+          "absolute_error": "8.4589142544040832811790972740957e-25",
+          "im": "-1.8032672134960813954091233207579",
+          "master": 101,
+          "re": "17.650552184611481170663756172616",
+          "reference_absolute_difference": 1.694703373937581e-27,
+          "weight": 2
+        },
+        {
+          "absolute_error": "7.8555267575869778046988877591702e-24",
+          "im": "11.442678700776377752418233965882",
+          "master": 99,
+          "re": "-58.674358965681034033539151177813",
+          "reference_absolute_difference": 7.472334181629772e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "2.6447901161998255125680321317441e-23",
+          "im": "47.389027282647552558773025848248",
+          "master": 100,
+          "re": "-25.616755817525838739578813854398",
+          "reference_absolute_difference": 1.5481753103206198e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "9.9532331328469553198744793548170e-24",
+          "im": "21.462774482653127515943742692221",
+          "master": 101,
+          "re": "-47.026591746523010305684866692740",
+          "reference_absolute_difference": 8.149691098981271e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "6.1797840225814734040855516900023e-23",
+          "im": "-75.489182974528916165792238298433",
+          "master": 99,
+          "re": "145.87457752937499085939210352890",
+          "reference_absolute_difference": 7.62950252483565e-27,
+          "weight": 4
+        },
+        {
+          "absolute_error": "1.6740770015731305290497122471050e-22",
+          "im": "-208.78555453052941662804156432970",
+          "master": 100,
+          "re": "2.9333751002960743921069668368127e-1",
+          "reference_absolute_difference": 6.603394786933283e-26,
+          "weight": 4
+        },
+        {
+          "absolute_error": "7.6642243713328894152162460315866e-23",
+          "im": "-143.15367541368047034070283982802",
+          "master": 101,
+          "re": "103.30440729300512385361314830363",
+          "reference_absolute_difference": 4.27063936856098e-26,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.022559358193968846,
+      "max_scaled_difference_by_weight": [
+        8.217301096052206e-33,
+        2.840747667758432e-27,
+        2.9730053283252307e-27,
+        2.2478501830352666e-26,
+        5.9258745595375336e-27
+      ],
+      "nonzero_dlog_letters": 15,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.030117444,
+      "published_rows_in_closure": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        14,
+        15,
+        20,
+        21,
+        22,
+        29,
+        30,
+        31,
+        32,
+        33,
+        41,
+        42,
+        49,
+        50,
+        56,
+        67,
+        68,
+        69,
+        74,
+        75,
+        94,
+        99,
+        100,
+        101
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T1/benchmarks/s2.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtG3"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T1/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 95,
+      "transport_seconds": 0.028878549,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "T1_253_s0_s2": {
+      "accepted_charts": 7,
+      "checked_complex_entries": 155,
+      "closed_system_rank": 31,
+      "destination_coordinates": [
+        "124/3",
+        "34/3",
+        "-100/13",
+        "518/5",
+        "-36/5",
+        "176/255",
+        "37/9"
+      ],
+      "family": "T1-253",
+      "highest_sector_master_rows": [
+        102,
+        103,
+        104
+      ],
+      "highest_sector_values": [
+        {
+          "absolute_error": "1.0123714950336327044340790644971e-29",
+          "im": "0",
+          "master": 102,
+          "re": "4.5833333333333333333333333333333e-1",
+          "reference_absolute_difference": 4.108650548026103e-33,
+          "weight": 0
+        },
+        {
+          "absolute_error": "0",
+          "im": "0",
+          "master": 103,
+          "re": "0",
+          "reference_absolute_difference": 0.0,
+          "weight": 0
+        },
+        {
+          "absolute_error": "9.2033772275784790038281311022626e-30",
+          "im": "0",
+          "master": 104,
+          "re": "4.1666666666666666666666666666667e-1",
+          "reference_absolute_difference": 4.108650548026103e-33,
+          "weight": 0
+        },
+        {
+          "absolute_error": "2.6452467473882000479311396653172e-26",
+          "im": "0",
+          "master": 102,
+          "re": "-3.8159236523046591107638527423770",
+          "reference_absolute_difference": 5.918982662026812e-28,
+          "weight": 1
+        },
+        {
+          "absolute_error": "6.7388052355867208808281917794146e-26",
+          "im": "0",
+          "master": 103,
+          "re": "6.0282629071879158270464067374157e-33",
+          "reference_absolute_difference": 6.028262907187916e-33,
+          "weight": 1
+        },
+        {
+          "absolute_error": "2.1230328912069207534866577652556e-26",
+          "im": "0",
+          "master": 104,
+          "re": "-3.3968872462984160700066718964325",
+          "reference_absolute_difference": 4.735184643394386e-28,
+          "weight": 1
+        },
+        {
+          "absolute_error": "3.2162613022655991140745944965443e-25",
+          "im": "-4.9127673236861693688890108236053e-1",
+          "master": 102,
+          "re": "15.844167802096516018793633979771",
+          "reference_absolute_difference": 1.1983666296581869e-27,
+          "weight": 2
+        },
+        {
+          "absolute_error": "1.4215730084418396673677921856213e-24",
+          "im": "-2.4647818984081585674212468071908",
+          "master": 103,
+          "re": "4.8889532878869833614201331949723",
+          "reference_absolute_difference": 9.808898819126034e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "6.9898556642704257181990691174695e-25",
+          "im": "-7.3691509855292540533335162354075e-1",
+          "master": 104,
+          "re": "12.517936337368994262423699360462",
+          "reference_absolute_difference": 4.4222393434080165e-28,
+          "weight": 2
+        },
+        {
+          "absolute_error": "2.9163839397973387213775752435560e-24",
+          "im": "5.2592389708078627113204741253311",
+          "master": 102,
+          "re": "-40.122665485507995161007861584655",
+          "reference_absolute_difference": 1.0537783251853201e-26,
+          "weight": 3
+        },
+        {
+          "absolute_error": "1.1728503287987558259882327038327e-23",
+          "im": "22.006773480798154024594378680816",
+          "master": 103,
+          "re": "-13.267950907660244371426456225711",
+          "reference_absolute_difference": 1.264003381978391e-28,
+          "weight": 3
+        },
+        {
+          "absolute_error": "5.9669946377827484213100838235413e-24",
+          "im": "10.438887488338629699079692568297",
+          "master": 104,
+          "re": "-33.542034348154374772269172655607",
+          "reference_absolute_difference": 1.865879539490553e-27,
+          "weight": 3
+        },
+        {
+          "absolute_error": "1.8690650894047320937299793507554e-23",
+          "im": "-37.745281952360875634410226529215",
+          "master": 102,
+          "re": "103.11262272004110259396130741641",
+          "reference_absolute_difference": 2.940492930261659e-26,
+          "weight": 4
+        },
+        {
+          "absolute_error": "6.9103870736745492901415729460802e-23",
+          "im": "-101.56480199805822174489557020183",
+          "master": 103,
+          "re": "2.7101565174776803942226673174026",
+          "reference_absolute_difference": 2.9652092203091065e-26,
+          "weight": 4
+        },
+        {
+          "absolute_error": "3.5309895197124094793991603122716e-23",
+          "im": "-73.200207071127679499211659138776",
+          "master": 104,
+          "re": "76.064784136120046118304354641696",
+          "reference_absolute_difference": 1.4206750484016108e-26,
+          "weight": 4
+        }
+      ],
+      "max_error_over_combined_allowance": 0.022559358193968846,
+      "max_scaled_difference_by_weight": [
+        8.217301096052206e-33,
+        2.840747667758432e-27,
+        4.402295048005246e-27,
+        2.2478501830352666e-26,
+        5.9258745595375336e-27
+      ],
+      "nonzero_dlog_letters": 15,
+      "positive_imaginary_qsq_height": "0",
+      "preparation_seconds": 0.030119874,
+      "published_rows_in_closure": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        11,
+        16,
+        17,
+        20,
+        23,
+        24,
+        27,
+        29,
+        34,
+        35,
+        36,
+        43,
+        44,
+        51,
+        52,
+        57,
+        59,
+        70,
+        71,
+        76,
+        77,
+        87,
+        102,
+        103,
+        104
+      ],
+      "real_on_shell_endpoints_checked": true,
+      "reference": "T1/benchmarks/s2.m; held-out published DiffExp solution",
+      "reference_digits": 28,
+      "registered_roots": [
+        "sqrtG4"
+      ],
+      "source": "Febres Cordero et al., arXiv:2312.08131v2 ancillary T1/boundaries.m at s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_verified_digits": 95,
+      "transport_seconds": 0.028785599,
+      "transport_verified_digits": 21,
+      "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "command": "cargo run --locked --offline --release --example master_bank -- penta-bubble ANCILLARY_DIRECTORY SELECTOR ENDPOINT_NUMBER ORIGIN_NUMBER [POSITIVE_QSQ_LIFT] [INDEPENDENT_CSV]",
+  "historical_gluon_graph_match": {
+    "source": "407 historical HEP-generated gg graphs with one closed light loop, grouped by native ID; the T2/ZT2 matches below are strict six-of-eight propagator pinches.",
+    "match": "Exact, integral loop rebasing and external shifts into the six denominators of the penta-bubble. Historical generated GL graph IDs and native edge IDs are given before any contraction of the other two propagators.",
+    "transformation_column_order": [
+      "native loop k",
+      "native loop l",
+      "pbeam1",
+      "pbeam2",
+      "pt",
+      "ptbar"
+    ],
+    "full_six_line_witnesses": {
+      "T2": [
+        {
+          "name": "GL1664",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            9,
+            10
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "new_from_native": [
+            [
+              1,
+              0,
+              0,
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "GL1667",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            10,
+            11
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "new_from_native": [
+            [
+              1,
+              0,
+              0,
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "GL1668",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            10,
+            11
+          ],
+          "signs": [
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "new_from_native": [
+            [
+              1,
+              0,
+              0,
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              -1,
+              1,
+              1,
+              -1,
+              0
+            ]
+          ]
+        }
+      ],
+      "ZT2": [
+        {
+          "name": "GL1706",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            9,
+            10
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "new_from_native": [
+            [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              -1
+            ]
+          ]
+        },
+        {
+          "name": "GL1715",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            10,
+            11
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "new_from_native": [
+            [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              -1
+            ]
+          ]
+        },
+        {
+          "name": "GL1716",
+          "active_edges": 8,
+          "ids": [
+            12,
+            7,
+            5,
+            6,
+            10,
+            11
+          ],
+          "signs": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "new_from_native": [
+            [
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              -1,
+              1,
+              1,
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "loop_measure": "Eq. (3.4) uses one raw d^Dk/(i π^(D/2)) for each loop. The I18 soft-collinear coefficient discriminates the overall exponential normalization at weight one. Eq. (3.5) fixes the six physical propagators.",
+  "fresh_quark_graph_match": {
+    "T2": {
+      "generated_graph": "D108",
+      "order_of_native_edges": [
+        12,
+        7,
+        5,
+        6,
+        10,
+        9
+      ],
+      "loop_substitution": [
+        "K=q+pbeam1",
+        "L=−l"
+      ],
+      "pinch": "the repeated outer q² propagator"
+    },
+    "ZT2": {
+      "generated_graph": "D109",
+      "crossing": "simultaneously exchange the incoming beams and the top and antitop"
+    }
+  },
+  "source_family": "Febres Cordero et al., raw physical two-loop canonical scalar integrals for the closed light loop at fixed heavy flavour. These master values are inputs to reductions of individual diagrams.",
+  "independent_s4": {
+    "source": "https://arxiv.org/abs/2611.12661v1",
+    "comparison_data": "oracle/two_loop/planar_master_samples.csv",
+    "method": "The 2026 numerical pentagon-function basis is combined independently into the published master labels. Its numerical precision is given by its measured difference with the higher-precision 2024 table."
+  },
+  "fresh_generated_graph_matches": {
+    "generator": "HEPKit with native fixed external labels and one light-fermion cycle",
+    "ordered_paper_propagators": [
+      "K²",
+      "(K+pbeam2)²",
+      "(K+pbeam2−pt)²−mt²",
+      "(K+ptbar−pbeam1)²−mt²",
+      "(K+L−pbeam1)²",
+      "L²"
+    ],
+    "crossed_ZT2": "exchange pbeam1↔pbeam2 and pt↔ptbar",
+    "transformation_column_order": [
+      "native k",
+      "native l",
+      "pbeam1",
+      "pbeam2",
+      "pt",
+      "ptbar"
+    ],
+    "witnesses": {
+      "gg": {
+        "T2": [
+          {
+            "name": "D0152",
+            "id": "072351f5a40f93931ffe741b058554a4",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              9,
+              10
+            ],
+            "signs": [
+              1,
+              -1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "D0411",
+            "id": "e5dd38ef3130c471103e95619919f2a2",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              10,
+              11
+            ],
+            "signs": [
+              1,
+              -1,
+              1,
+              1,
+              -1,
+              -1
+            ],
+            "new_from_native": [
+              [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "D0412",
+            "id": "14abbbefe833170bdb887165bd2cba00",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              10,
+              11
+            ],
+            "signs": [
+              1,
+              -1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ZT2": [
+          {
+            "name": "D0149",
+            "id": "1106230febcc12ed3098ae229c0dc1e2",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              9,
+              10
+            ],
+            "signs": [
+              1,
+              -1,
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "D0397",
+            "id": "c06f2651d599ffdfd8f31da42a0da168",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              10,
+              11
+            ],
+            "signs": [
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "new_from_native": [
+              [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "D0398",
+            "id": "79184a1242c504bfb0eedb3fd727f914",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              10,
+              11
+            ],
+            "signs": [
+              1,
+              -1,
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "qq": {
+        "T2": [
+          {
+            "name": "D108",
+            "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              9,
+              10
+            ],
+            "signs": [
+              1,
+              -1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "ZT2": [
+          {
+            "name": "D109",
+            "id": "e5b7ba44f2f025620a19cae1719f3aed",
+            "ids": [
+              12,
+              7,
+              5,
+              6,
+              9,
+              10
+            ],
+            "signs": [
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "new_from_native": [
+              [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "T1_eight_propagator_canonical_representation": "Published canonical top rows 109–111 require all 111 masters and all 152 one-forms, including the non-dlog forms involving nested radicals. The T1-255 selector reports this representation explicitly; the auxiliary DE formulation uses separate matrices at epsilon powers zero and one."
+}

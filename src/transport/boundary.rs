@@ -38,6 +38,7 @@ impl MasslessBubble {
             "timelike massless bubble, x=s_hat/mt^2>0",
             &[Atom::var(s)],
         )?;
+        let kernel_key = identity.key().to_owned();
         let (masters, hit) = SharedMasters::cached_or_prepare(
             directory,
             identity,
@@ -46,13 +47,14 @@ impl MasslessBubble {
             options,
             context,
             || {
-                SharedMasters::prepare(
+                SharedMasters::prepare_with_cache(
                     &family,
                     &[Integral(vec![1, 1])],
                     source.clone(),
                     system.clone(),
                     options,
                     context,
+                    Some((directory, &kernel_key)),
                 )
             },
         )?;
@@ -67,7 +69,7 @@ impl MasslessBubble {
     }
 }
 
-fn lock_file(path: &Path) -> Result<std::fs::File> {
+pub(super) fn lock_file(path: &Path) -> std::io::Result<std::fs::File> {
     let lock = OpenOptions::new()
         .read(true)
         .write(true)
@@ -109,8 +111,9 @@ impl SharedMasters {
         last: i32,
         solve: impl FnOnce() -> Result<Self>,
     ) -> Result<(Self, bool)> {
-        if options.digits == 0
-            || options.recursion != RecursionMode::Amf
+        options.validate()?;
+        context.cancellation.check()?;
+        if options.recursion != RecursionMode::Amf
             || options.prescription != Prescription::PlusI0
             || options.dimension != 4
         {
@@ -132,16 +135,26 @@ impl SharedMasters {
                 return Ok(None);
             };
             let start = Instant::now();
-            let kernel = AlgebraicKernel::new(system, orders, options.workers, context)?;
+            let stored = kernel_cache::prepare(
+                system,
+                first,
+                last,
+                Some((directory, identity.key())),
+                || system.prepare_connection(orders - 1, options.workers, context),
+            )?;
+            let kernel = AlgebraicKernel::from_prepared(&stored.connection);
             Ok(Some(Self {
                 window: (first, last),
                 kernel,
+                prepared: stored.connection,
                 source: source.clone(),
                 values: record.coefficients.clone(),
                 errors: record.accuracy.comparison_errors().to_vec(),
                 prep: Preparation {
                     amf: Duration::ZERO,
                     physical_connection: start.elapsed(),
+                    kernel_cache_hit: stored.hit,
+                    kernel_cache_key: stored.key,
                     source_verified_digits: record.accuracy.verified_digits(),
                     source_bits: record.accuracy.working_bits(),
                     fit_samples: 0,
@@ -158,17 +171,31 @@ impl SharedMasters {
         if let Some(masters) = restore()? {
             return Ok((masters, true));
         }
-        let masters = solve()?;
-        let prep = masters.preparation();
+        let mut masters = solve()?;
         if &masters.source != source
             || masters.window != (first, last)
-            || prep.source_verified_digits < options.digits
+            || masters.prep.source_verified_digits < options.digits
         {
             return Err(Error::Accuracy(
                 "AMF returned a different anchor, Laurent range, or insufficient verified digits"
                     .into(),
             ));
         }
+        if masters.prep.kernel_cache_key.is_none() {
+            // A caller may already have compiled this connection while solving
+            // its boundary. Save that exact object without repeating its algebra.
+            let start = Instant::now();
+            let stored = kernel_cache::prepare(
+                system,
+                first,
+                last,
+                Some((directory, identity.key())),
+                || Ok(masters.prepared.clone()),
+            )?;
+            masters.prep.kernel_cache_key = stored.key;
+            masters.prep.physical_connection += start.elapsed();
+        }
+        let prep = masters.preparation();
         let accuracy = BoundaryAccuracy::supplied(
             prep.source_verified_digits,
             prep.source_bits,

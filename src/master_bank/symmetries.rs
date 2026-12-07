@@ -255,12 +255,15 @@ impl<'a, F: Field> CommonBank<'a, F> {
     /// Build all five matrices and differentiate every inter-family relation
     /// against the independently constructed local DE to verify its derivative.
     pub fn connection(&mut self) -> Result<[Vec<Expansion<F::Element>>; 5], String> {
-        let matrices=self.local.connection()?;
+        let matrices = self.local.connection()?;
         self.project_connection(matrices)
     }
 
-    pub(super) fn project_connection(&self, matrices:[Vec<Expansion<F::Element>>;5])->Result<[Vec<Expansion<F::Element>>;5],String>{
-        let f=&self.local.field;
+    pub(super) fn project_connection(
+        &self,
+        matrices: [Vec<Expansion<F::Element>>; 5],
+    ) -> Result<[Vec<Expansion<F::Element>>; 5], String> {
+        let f = &self.local.field;
         for (axis, m) in matrices.iter().enumerate() {
             for (index, relation) in self.relations.iter().enumerate() {
                 let mut deriv = Expansion::new();

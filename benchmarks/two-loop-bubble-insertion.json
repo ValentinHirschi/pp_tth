@@ -1,0 +1,1045 @@
+{
+  "channels": [
+    {
+      "by_outer_propagator_count": {
+        "1": 2,
+        "2": 4,
+        "3": 14,
+        "4": 12,
+        "5": 4
+      },
+      "channel": "qqbar",
+      "five_point_pentagons": 4,
+      "inventory_graphs": 56,
+      "inventory_scope": "coupled single closed-light-trace contraction inventory, one representative massless flavour",
+      "native_routing": {
+        "closed_light_pdg": 1,
+        "external_attachments": 5,
+        "gluon_edges": [
+          8,
+          11
+        ],
+        "graph_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+        "graph_name": "D108",
+        "l_and_q_in_native_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "light_edges": [
+          9,
+          10
+        ],
+        "other_outer_lines": [
+          {
+            "edge": 5,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              1,
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "edge": 6,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "edge": 7,
+            "massless": true,
+            "pdg": 21,
+            "shift": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "edge": 12,
+            "massless": true,
+            "pdg": 1,
+            "shift": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "tree_edges": []
+      },
+      "nonfactorizing_insertions": 36,
+      "physical_subintegrated_tensor_controls": [
+        {
+          "archive_event": 0,
+          "contracted_integrand": {
+            "im": 0.0,
+            "re": 2.669919150390757
+          },
+          "direct_trace_integrand": {
+            "im": 0.0,
+            "re": 2.669919150442855
+          },
+          "epsilon": 0.25,
+          "maximum_original_routing_residual": 4.440892098500626e-16,
+          "native_propagators": {
+            "10": 0.7312999999999997,
+            "11": -0.8025,
+            "12": 0.35156809001731126,
+            "5": 2.5467697193437413,
+            "6": 0.03871887269217145,
+            "7": 9.25280936250224,
+            "8": -0.8025,
+            "9": 1.4107999999999996
+          },
+          "q_in_top_units_with_transverse_components": [
+            0.3,
+            0.4,
+            0.85,
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "q_squared": -0.8025,
+          "relative_difference": 1.9513072388322558e-11,
+          "spectator_denominators": [
+            2.5467697193437413,
+            0.03871887269217145,
+            9.25280936250224,
+            0.35156809001731126
+          ]
+        },
+        {
+          "archive_event": 0,
+          "contracted_integrand": {
+            "im": -7.168796285941611e-6,
+            "re": -7.168796285941614e-6
+          },
+          "direct_trace_integrand": {
+            "im": -7.168796286081543e-6,
+            "re": -7.168796286081544e-6
+          },
+          "epsilon": 0.25,
+          "maximum_original_routing_residual": 3.552713678800501e-15,
+          "native_propagators": {
+            "10": -0.5388999999999999,
+            "11": 3.0209,
+            "12": 8.127651298326601,
+            "5": 12.155423607245142,
+            "6": 6.742913686949432,
+            "7": 21.731720037632076,
+            "8": 3.0209,
+            "9": 1.4107999999999996
+          },
+          "q_in_top_units_with_transverse_components": [
+            1.8,
+            -0.1,
+            0.4,
+            0.03,
+            0.19,
+            -0.11
+          ],
+          "q_squared": 3.0209,
+          "relative_difference": 1.951947131114332e-11,
+          "spectator_denominators": [
+            12.155423607245142,
+            6.742913686949432,
+            21.731720037632076,
+            8.127651298326601
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "direct": {
+            "evaluations": 23040000,
+            "inner_order": 12,
+            "longitudinal": 0.013078493836535325,
+            "metric": 0.9609431749435653,
+            "outer_order": 20,
+            "transverse_contraction": -0.11878224308032753,
+            "wall_seconds": 0.806836573
+          },
+          "direct_reversed_grid": {
+            "evaluations": 89567296,
+            "inner_order": 14,
+            "longitudinal": 0.013127364163091234,
+            "metric": 0.9601886849958187,
+            "outer_order": 26,
+            "transverse_contraction": -0.11874811951263131,
+            "wall_seconds": 3.146562817
+          },
+          "epsilon": 0.25,
+          "independent_grids_relative_difference": [
+            0.000015286291160928218,
+            0.0004806178021987391
+          ],
+          "matched_outer_order_time_ratio": 103.89182310038395,
+          "order_30_to_48_relative_change": [
+            0.00019061167012802356,
+            0.0006620348315069561
+          ],
+          "reduced": [
+            {
+              "evaluations": 160000,
+              "inner_order": 0,
+              "longitudinal": 0.013078493838901903,
+              "metric": 0.9609431751174498,
+              "outer_order": 20,
+              "transverse_contraction": -0.11878224310182141,
+              "wall_seconds": 0.007766122
+            },
+            {
+              "evaluations": 810000,
+              "inner_order": 0,
+              "longitudinal": 0.013112371351668739,
+              "metric": 0.9603863889106716,
+              "outer_order": 30,
+              "transverse_contraction": -0.11875487413184264,
+              "wall_seconds": 0.038510919
+            },
+            {
+              "evaluations": 5308416,
+              "inner_order": 0,
+              "longitudinal": 0.013121057949057236,
+              "metric": 0.9602033629439983,
+              "outer_order": 48,
+              "transverse_contraction": -0.11874342787289709,
+              "wall_seconds": 0.248390053
+            }
+          ],
+          "same_outer_order_relative_difference": [
+            1.8095186779714504e-10,
+            1.8095183201476554e-10
+          ]
+        },
+        {
+          "direct": {
+            "evaluations": 23040000,
+            "inner_order": 12,
+            "longitudinal": 0.022187946669846744,
+            "metric": 1.1821439570301362,
+            "outer_order": 20,
+            "transverse_contraction": -0.15222378194316177,
+            "wall_seconds": 0.820394498
+          },
+          "direct_reversed_grid": {
+            "evaluations": 89567296,
+            "inner_order": 14,
+            "longitudinal": 0.0222087033322728,
+            "metric": 1.181797865690769,
+            "outer_order": 26,
+            "transverse_contraction": -0.15220646855825742,
+            "wall_seconds": 3.250416204
+          },
+          "epsilon": 0.125,
+          "independent_grids_relative_difference": [
+            4.708879521289995e-8,
+            0.00010442002981331297
+          ],
+          "matched_outer_order_time_ratio": 104.70516542991048,
+          "order_30_to_48_relative_change": [
+            0.00006212689811179509,
+            0.0001447337350063767
+          ],
+          "reduced": [
+            {
+              "evaluations": 160000,
+              "inner_order": 0,
+              "longitudinal": 0.022187948091000394,
+              "metric": 1.182144032747291,
+              "outer_order": 20,
+              "transverse_contraction": -0.15222379169320244,
+              "wall_seconds": 0.007835282
+            },
+            {
+              "evaluations": 810000,
+              "inner_order": 0,
+              "longitudinal": 0.02220317052796139,
+              "metric": 1.1818712314734672,
+              "outer_order": 30,
+              "transverse_contraction": -0.1522090059900428,
+              "wall_seconds": 0.038343518
+            },
+            {
+              "evaluations": 5308416,
+              "inner_order": 0,
+              "longitudinal": 0.02220638454093699,
+              "metric": 1.181797810041334,
+              "outer_order": 48,
+              "transverse_contraction": -0.15220414364548376,
+              "wall_seconds": 0.248227563
+            }
+          ],
+          "same_outer_order_relative_difference": [
+            6.405070166646152e-8,
+            6.405070193032786e-8
+          ]
+        }
+      ],
+      "tail_euclidean_shifts": [
+        [
+          1.4000000000000001,
+          1.1,
+          -0.95,
+          0.0
+        ],
+        [
+          0.15,
+          0.15,
+          -0.1,
+          1.05
+        ],
+        [
+          1.2000000000000002,
+          1.25,
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "tail_mass_squares": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "by_outer_propagator_count": {
+        "1": 18,
+        "2": 22,
+        "3": 60,
+        "4": 46,
+        "5": 20
+      },
+      "channel": "gg",
+      "five_point_pentagons": 20,
+      "inventory_graphs": 332,
+      "inventory_scope": "coupled single closed-light-trace contraction inventory, one representative massless flavour",
+      "native_routing": {
+        "closed_light_pdg": 1,
+        "external_attachments": 5,
+        "gluon_edges": [
+          9,
+          10
+        ],
+        "graph_id": "fa4a7007a40e8c954e717b493305bcea",
+        "graph_name": "D1032",
+        "l_and_q_in_native_basis": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            -1
+          ]
+        ],
+        "light_edges": [
+          11,
+          12
+        ],
+        "other_outer_lines": [
+          {
+            "edge": 5,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              -1,
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "edge": 6,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "edge": 7,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "edge": 8,
+            "massless": false,
+            "pdg": -6,
+            "shift": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "tree_edges": []
+      },
+      "nonfactorizing_insertions": 166,
+      "physical_subintegrated_tensor_controls": [
+        {
+          "archive_event": 0,
+          "contracted_integrand": {
+            "im": 0.0,
+            "re": 5.35447317469244
+          },
+          "direct_trace_integrand": {
+            "im": 0.0,
+            "re": 5.354473174796922
+          },
+          "epsilon": 0.25,
+          "maximum_original_routing_residual": 3.3306690738754696e-16,
+          "native_propagators": {
+            "10": -0.8025,
+            "11": 1.4107999999999996,
+            "12": 0.7312999999999994,
+            "5": 0.5780823830881439,
+            "6": -1.6737941434802033,
+            "7": -4.269355570584108,
+            "8": 0.03871887269217145,
+            "9": -0.8025
+          },
+          "q_in_top_units_with_transverse_components": [
+            0.3,
+            0.4,
+            0.85,
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "q_squared": -0.8025,
+          "relative_difference": 1.9513151219069524e-11,
+          "spectator_denominators": [
+            0.5780823830881439,
+            -1.6737941434802033,
+            -4.269355570584108,
+            0.03871887269217145
+          ]
+        },
+        {
+          "archive_event": 0,
+          "contracted_integrand": {
+            "im": 0.006857492992157132,
+            "re": 0.006857492992157136
+          },
+          "direct_trace_integrand": {
+            "im": 0.00685749299229099,
+            "re": 0.0068574929922909904
+          },
+          "epsilon": 0.25,
+          "maximum_original_routing_residual": 8.881784197001252e-16,
+          "native_propagators": {
+            "10": 3.0209,
+            "11": 1.4107999999999996,
+            "12": -0.5388999999999999,
+            "5": -1.3732334777844277,
+            "6": -0.7206509307086333,
+            "7": -2.2679882231473893,
+            "8": 6.742913686949432,
+            "9": 3.0209
+          },
+          "q_in_top_units_with_transverse_components": [
+            1.8,
+            -0.1,
+            0.4,
+            0.03,
+            0.19,
+            -0.11
+          ],
+          "q_squared": 3.0209,
+          "relative_difference": 1.951967490928968e-11,
+          "spectator_denominators": [
+            -1.3732334777844277,
+            -0.7206509307086333,
+            -2.2679882231473893,
+            6.742913686949432
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "direct": {
+            "evaluations": 23040000,
+            "inner_order": 12,
+            "longitudinal": -0.006972372515894591,
+            "metric": 0.298980205479372,
+            "outer_order": 20,
+            "transverse_contraction": -0.025915450086836333,
+            "wall_seconds": 0.813449369
+          },
+          "direct_reversed_grid": {
+            "evaluations": 89567296,
+            "inner_order": 14,
+            "longitudinal": -0.006972469804342079,
+            "metric": 0.29897944728023623,
+            "outer_order": 26,
+            "transverse_contraction": -0.025915269396483913,
+            "wall_seconds": 3.234956269
+          },
+          "epsilon": 0.25,
+          "independent_grids_relative_difference": [
+            1.183853756623756e-8,
+            1.2356324032121687e-7
+          ],
+          "matched_outer_order_time_ratio": 104.8324070735285,
+          "order_30_to_48_relative_change": [
+            1.486453183964477e-10,
+            9.818589865703684e-10
+          ],
+          "reduced": [
+            {
+              "evaluations": 160000,
+              "inner_order": 0,
+              "longitudinal": -0.006972372517156255,
+              "metric": 0.298980205533473,
+              "outer_order": 20,
+              "transverse_contraction": -0.025915450091525787,
+              "wall_seconds": 0.007759522
+            },
+            {
+              "evaluations": 810000,
+              "inner_order": 0,
+              "longitudinal": -0.006972470659037165,
+              "metric": 0.29897944378519875,
+              "outer_order": 30,
+              "transverse_contraction": -0.025915268157334706,
+              "wall_seconds": 0.039182751
+            },
+            {
+              "evaluations": 5308416,
+              "inner_order": 0,
+              "longitudinal": -0.006972470665883148,
+              "metric": 0.29897944374075686,
+              "outer_order": 48,
+              "transverse_contraction": -0.025915268145600114,
+              "wall_seconds": 0.250877104
+            }
+          ],
+          "same_outer_order_relative_difference": [
+            1.8095178361389275e-10,
+            1.8095182287115874e-10
+          ]
+        },
+        {
+          "direct": {
+            "evaluations": 23040000,
+            "inner_order": 12,
+            "longitudinal": -0.007357182608800558,
+            "metric": 0.35827333123848104,
+            "outer_order": 20,
+            "transverse_contraction": -0.03205288382743237,
+            "wall_seconds": 0.851703467
+          },
+          "direct_reversed_grid": {
+            "evaluations": 89567296,
+            "inner_order": 14,
+            "longitudinal": -0.007357330670491884,
+            "metric": 0.3582722371829711,
+            "outer_order": 26,
+            "transverse_contraction": -0.032052615419634944,
+            "wall_seconds": 3.209566275
+          },
+          "epsilon": 0.125,
+          "independent_grids_relative_difference": [
+            5.230696052272203e-9,
+            1.261608892467596e-7
+          ],
+          "matched_outer_order_time_ratio": 104.31121467753367,
+          "order_30_to_48_relative_change": [
+            5.987193650892609e-11,
+            2.4141759023427235e-9
+          ],
+          "reduced": [
+            {
+              "evaluations": 160000,
+              "inner_order": 0,
+              "longitudinal": -0.007357183080033297,
+              "metric": 0.35827335418614076,
+              "outer_order": 20,
+              "transverse_contraction": -0.032052885880442195,
+              "wall_seconds": 0.008165023
+            },
+            {
+              "evaluations": 810000,
+              "inner_order": 0,
+              "longitudinal": -0.0073573316164612735,
+              "metric": 0.35827223528750746,
+              "outer_order": 30,
+              "transverse_contraction": -0.03205261426516456,
+              "wall_seconds": 0.039899984
+            },
+            {
+              "evaluations": 5308416,
+              "inner_order": 0,
+              "longitudinal": -0.007357331598699381,
+              "metric": 0.3582722353089579,
+              "outer_order": 48,
+              "transverse_contraction": -0.032052614285285996,
+              "wall_seconds": 0.258411694
+            }
+          ],
+          "same_outer_order_relative_difference": [
+            6.405070164655663e-8,
+            6.405070167046071e-8
+          ]
+        }
+      ],
+      "tail_euclidean_shifts": [
+        [
+          -1.0500000000000003,
+          -1.1,
+          -0.1,
+          1.05
+        ],
+        [
+          0.2,
+          -0.15,
+          -0.95,
+          0.0
+        ],
+        [
+          0.04999999999999999,
+          -1.1,
+          -0.1,
+          1.05
+        ],
+        [
+          0.15,
+          0.15,
+          -0.1,
+          1.05
+        ]
+      ],
+      "tail_mass_squares": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "external_vectors": [
+    [
+      1.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.1,
+      1.25,
+      0.0,
+      0.0
+    ],
+    [
+      -0.2,
+      0.15,
+      0.95,
+      0.0
+    ],
+    [
+      0.15,
+      0.15,
+      -0.1,
+      1.05
+    ]
+  ],
+  "longitudinal_target": "(q.v)(q.w)/[l^2(l-q)^2 (q^2)^2 product(P_i)]",
+  "loop_measure": "d^Dq d^Dl/pi^D (Euclidean scalar integrals)",
+  "metric_target": "1/[l^2(l-q)^2 q^2 product(P_i)]",
+  "physical_penta_bubble_T2_I18": [
+    {
+      "chart": [
+        51.09090909090909,
+        8.090909090909092,
+        -2.769230769230769,
+        101.66666666666667,
+        -2.4761904761904763,
+        0.16071428571428573,
+        1.8274111675126903
+      ],
+      "point": "s0",
+      "published_weight0": [
+        0.5,
+        0.0
+      ],
+      "published_weight1": [
+        -7.659030263028581,
+        4.71238898038469
+      ],
+      "raw_measure_poles": {
+        "canonical_weight0": {
+          "im": 0.0,
+          "re": 0.5
+        },
+        "canonical_weight1": {
+          "im": 4.71238898038469,
+          "re": -7.6590302630285825
+        },
+        "scalar_eps_minus2": {
+          "im": -0.03596259586211045,
+          "re": 0.05081838854552934
+        },
+        "scalar_eps_minus3": {
+          "im": -0.0,
+          "re": -0.0038157499319140136
+        }
+      },
+      "weight1_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "chart": [
+        6.333333333333333,
+        15.333333333333334,
+        -3.4285714285714284,
+        76.6,
+        -2.1785714285714284,
+        0.211864406779661,
+        0.10825892857142858
+      ],
+      "point": "s1",
+      "published_weight0": [
+        0.5,
+        0.0
+      ],
+      "published_weight1": [
+        -4.931720030972495,
+        4.71238898038469
+      ],
+      "raw_measure_poles": {
+        "canonical_weight0": {
+          "im": 0.0,
+          "re": 0.5
+        },
+        "canonical_weight1": {
+          "im": 4.71238898038469,
+          "re": -4.931720030972495
+        },
+        "scalar_eps_minus2": {
+          "im": -0.335796446954146,
+          "re": 0.2801673678286276
+        },
+        "scalar_eps_minus3": {
+          "im": -0.0,
+          "re": -0.03562910960363184
+        }
+      },
+      "weight1_absolute_difference": 0.0
+    },
+    {
+      "chart": [
+        41.333333333333336,
+        11.333333333333334,
+        -7.6923076923076925,
+        103.6,
+        -7.2,
+        0.6901960784313725,
+        4.111111111111111
+      ],
+      "point": "s2",
+      "published_weight0": [
+        0.5,
+        0.0
+      ],
+      "published_weight1": [
+        -6.833224881076399,
+        4.71238898038469
+      ],
+      "raw_measure_poles": {
+        "canonical_weight0": {
+          "im": 0.0,
+          "re": 0.5
+        },
+        "canonical_weight1": {
+          "im": 4.71238898038469,
+          "re": -6.833224881076398
+        },
+        "scalar_eps_minus2": {
+          "im": -0.014402166810466657,
+          "re": 0.01782770440426772
+        },
+        "scalar_eps_minus3": {
+          "im": -0.0,
+          "re": -0.001528117359413203
+        }
+      },
+      "weight1_absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "chart": [
+        47.0,
+        5.0,
+        -2.0833333333333335,
+        96.0,
+        -0.46938775510204084,
+        0.25126475548060706,
+        1.0163934426229508
+      ],
+      "point": "s3",
+      "published_weight0": [
+        0.5,
+        0.0
+      ],
+      "published_weight1": [
+        -5.931261032554329,
+        4.71238898038469
+      ],
+      "raw_measure_poles": {
+        "canonical_weight0": {
+          "im": 0.0,
+          "re": 0.5
+        },
+        "canonical_weight1": {
+          "im": 4.71238898038469,
+          "re": -5.931261032554329
+        },
+        "scalar_eps_minus2": {
+          "im": -0.2090835373754188,
+          "re": 0.2187946505901241
+        },
+        "scalar_eps_minus3": {
+          "im": -0.0,
+          "re": -0.0221844523282913
+        }
+      },
+      "weight1_absolute_difference": 0.0
+    },
+    {
+      "chart": [
+        73781.0,
+        74098.0,
+        -82315.0,
+        307009.0,
+        -76978.0,
+        29929.0,
+        15625.0
+      ],
+      "point": "s4",
+      "published_weight0": [
+        0.5,
+        0.0
+      ],
+      "published_weight1": [
+        -13.075149630101421,
+        4.71238898038469
+      ],
+      "raw_measure_poles": {
+        "canonical_weight0": {
+          "im": 0.0,
+          "re": 0.5
+        },
+        "canonical_weight1": {
+          "im": 4.71238898038469,
+          "re": -13.075149630101423
+        },
+        "scalar_eps_minus2": {
+          "im": -6.847118488562731e-10,
+          "re": 1.7545236742676407e-9
+        },
+        "scalar_eps_minus3": {
+          "im": -0.0,
+          "re": -7.265018355937772e-11
+        }
+      },
+      "weight1_absolute_difference": 1.7763568394002505e-15
+    }
+  ],
+  "physical_sheet_tests": [
+    {
+      "direct_trace_metric": {
+        "im": 0.0,
+        "re": 8.998436652482273
+      },
+      "effective_powers": [
+        1.125,
+        2.125
+      ],
+      "epsilon": 0.125,
+      "longitudinal": {
+        "im": 0.0,
+        "re": 2.999478884149982
+      },
+      "metric": {
+        "im": 0.0,
+        "re": 8.998436652449946
+      },
+      "q_squared": -3.0,
+      "relative_difference": 3.592417551163001e-12,
+      "relative_ward_residual": 0.0
+    },
+    {
+      "direct_trace_metric": {
+        "im": -3.4435526240917462,
+        "re": -8.313471447827752
+      },
+      "effective_powers": [
+        1.125,
+        2.125
+      ],
+      "epsilon": 0.125,
+      "longitudinal": {
+        "im": 1.1478508746931246,
+        "re": 2.771157149265962
+      },
+      "metric": {
+        "im": -3.443552624079374,
+        "re": -8.313471447797886
+      },
+      "q_squared": 3.0,
+      "relative_difference": 3.592531396448253e-12,
+      "relative_ward_residual": 0.0
+    },
+    {
+      "direct_trace_metric": {
+        "im": 0.0,
+        "re": 4.667920078101468
+      },
+      "effective_powers": [
+        1.25,
+        2.25
+      ],
+      "epsilon": 0.25,
+      "longitudinal": {
+        "im": 0.0,
+        "re": 1.5559733593367842
+      },
+      "metric": {
+        "im": 0.0,
+        "re": 4.6679200780103525
+      },
+      "q_squared": -3.0,
+      "relative_difference": 1.9519520046888887e-11,
+      "relative_ward_residual": 0.0
+    },
+    {
+      "direct_trace_metric": {
+        "im": -3.3007179412623864,
+        "re": -3.3007179412623873
+      },
+      "effective_powers": [
+        1.25,
+        2.25
+      ],
+      "epsilon": 0.25,
+      "longitudinal": {
+        "im": 1.1002393137326525,
+        "re": 1.1002393137326527
+      },
+      "metric": {
+        "im": -3.300717941197958,
+        "re": -3.3007179411979584
+      },
+      "q_squared": 3.0,
+      "relative_difference": 1.951959717751386e-11,
+      "relative_ward_residual": 9.513642102259003e-17
+    },
+    {
+      "direct_trace_metric": {
+        "im": 0.0,
+        "re": 3.1385613578257288
+      },
+      "effective_powers": [
+        1.4,
+        2.4
+      ],
+      "epsilon": 0.4,
+      "longitudinal": {
+        "im": 0.0,
+        "re": 1.0461871192120795
+      },
+      "metric": {
+        "im": 0.0,
+        "re": 3.138561357636239
+      },
+      "q_squared": -3.0,
+      "relative_difference": 6.03747181000864e-11,
+      "relative_ward_residual": 1.4149451268262286e-16
+    },
+    {
+      "direct_trace_metric": {
+        "im": -2.984949231152326,
+        "re": -0.9698687974566611
+      },
+      "effective_powers": [
+        1.4,
+        2.4
+      ],
+      "epsilon": 0.4,
+      "longitudinal": {
+        "im": 0.9949830769907029,
+        "re": 0.32328959913270167
+      },
+      "metric": {
+        "im": -2.984949230972109,
+        "re": -0.969868797398105
+      },
+      "q_squared": 3.0,
+      "relative_difference": 6.037528370545543e-11,
+      "relative_ward_residual": 1.4149451268262279e-16
+    }
+  ],
+  "point": "Euclidean, four independent real external momenta, top mass = 1",
+  "test_currents": [
+    [
+      0.8,
+      -0.4,
+      0.7,
+      0.1
+    ],
+    [
+      -0.1,
+      0.6,
+      0.2,
+      0.7
+    ]
+  ]
+}

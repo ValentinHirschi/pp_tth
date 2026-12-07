@@ -250,14 +250,15 @@ impl ClosedTopFlow {
         let (s, u, family) = family(&anchor.h)?;
         let (basis, system) = five_master_system(map, family.epsilon, s, u)?;
         let source = anchor.coordinates(s, u);
-        let solve = || {
-            SharedMasters::prepare(
+        let solve = |cache| {
+            SharedMasters::prepare_with_cache(
                 &family,
                 &basis,
                 source.clone(),
                 system.clone(),
                 options,
                 context,
+                cache,
             )
         };
         let (masters, hit) = if let Some(directory) = directory {
@@ -278,11 +279,18 @@ impl ClosedTopFlow {
                 domain,
                 &[sv - 4, uv - 4, kallen],
             )?;
+            let kernel_key = identity.key().to_owned();
             SharedMasters::cached_or_prepare(
-                directory, identity, &source, &system, options, context, solve,
+                directory,
+                identity,
+                &source,
+                &system,
+                options,
+                context,
+                || solve(Some((directory, &kernel_key))),
             )?
         } else {
-            (solve()?, false)
+            (solve(None)?, false)
         };
         Ok((
             Self {

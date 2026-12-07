@@ -11,6 +11,30 @@ pub(crate) struct EvanescentState {
     pub weights: [f64; 2],
 }
 
+/// CDR spin/colour sum of 2⟨Born | [Tᵃ,Tᵇ] J⟩, as the coefficients
+/// of ε⁰, ε¹ and ε² for D=4−2ε. J is GgBornHelicity::light_quark_current.
+/// The complex normalization retains the signed absorptive projection when
+/// a complex scalar form factor multiplies J. Orthogonal evanescent axes
+/// have zero J, so the ε² coefficient vanishes for this tensor.
+pub fn gg_cdr_commutator_interference(point: &PhaseSpacePoint) -> Result<[C64; 3], String> {
+    let project = |[a, b]: [C64; 2], j: C64| {
+        let zero = C64::default();
+        super::super::colour_inner_product(&[a, b, zero], &GG_COLOUR_GRAM, &[j, -j, zero]) * 2.
+    };
+    let born = GgBorn::from_point(point)?;
+    let mut sum = [C64::default(); 3];
+    for h in born.helicities {
+        sum[0] += project(h.amplitudes, h.light_quark_current);
+    }
+    for h in evanescent_spin_states(point)? {
+        let overlap = project(h.amplitudes, h.light_current);
+        for (k, weight) in h.weights.iter().enumerate() {
+            sum[k + 1] += overlap * *weight;
+        }
+    }
+    Ok(sum)
+}
+
 fn axial(e: &Spinor, p: &[f64; 4], other: &[f64; 4]) -> Spinor {
     let shift = contract(e, &other.map(|k| C64::new(k, 0.))) / dot(p, other);
     array::from_fn(|i| e[i] - shift * p[i])

@@ -214,6 +214,7 @@ fn published(directory: &Path, last: i32, elementary: bool) -> Result<(), String
               "required_master_orders":weights.required_master_orders(),"madloop":comparison,
               "Buccioni_Eq8_2_native":&paper[..n],"Buccioni_Eq8_2_reference":&target.real[..n],
               "absolute_differences":residuals,"within_printed_precision":in_printed_precision,
+              "publication_uncertainty_budget":target.uncertainty_budget(&result)?,
               "result":result})
     );
     if !agreed {

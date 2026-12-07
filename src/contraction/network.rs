@@ -35,6 +35,7 @@ type NodeId = usize;
 type Axes = Vec<usize>;
 
 pub(super) struct Network {
+    unit_couplings: Arc<crate::families::UnitCouplings>,
     axes: Vec<Axis>,
     slots: BTreeMap<(Space, Atom), usize>,
     cache: HashMap<Atom, NodeId>,
@@ -92,8 +93,8 @@ pub(super) struct SamplingPlan {
 }
 
 /// Offsets for free-index coordinates and for summed coordinates. Each
-/// summed Lorentz slot contributes one metric; explicit metric leaves
-/// contain their own contravariant components.
+/// summed Lorentz slot contributes one metric. An explicit metric leaf
+/// contains its own contravariant components.
 struct Contraction {
     free: Vec<(usize, usize)>,
     summed: Vec<(usize, usize, f64)>,
@@ -117,6 +118,7 @@ impl Network {
     pub fn new(dim: usize, native_external: BTreeMap<usize, usize>) -> Result<Self, String> {
         let helicity_axes = [0, 1, 2, 3];
         Ok(Self {
+            unit_couplings: Default::default(),
             axes: helicity_axes
                 .map(|leg| Axis {
                     space: Space::Helicity,
@@ -131,6 +133,10 @@ impl Network {
             native_external,
             helicity_axes,
         })
+    }
+
+    pub fn bind_couplings(&mut self, couplings: Arc<crate::families::UnitCouplings>) {
+        self.unit_couplings = couplings;
     }
 
     fn size(&self, i: usize) -> usize {
@@ -252,14 +258,14 @@ impl Network {
             AtomView::Var(v) => {
                 let symbol = v.get_symbol();
                 let name = symbol.get_stripped_name();
-                let i = C64::new(0., 1.);
                 let leaf = match name {
                     "MT" => TensorLeaf::TopMass,
                     "dim" => TensorLeaf::Number(C64::new(self.clifford.dim as f64, 0.)),
-                    "GC_10" => TensorLeaf::Number(C64::new(-1., 0.)),
-                    "GC_11" | "GC_12" => TensorLeaf::Number(i),
-                    "GC_94" => TensorLeaf::Number(-i),
-                    _ => return Err(format!("unbound scalar {x} in graph numerator")),
+                    _ => {
+                        let [real, imaginary] = self.unit_couplings.get(name)
+                            .ok_or_else(|| format!("unbound scalar {x} in graph numerator"))?;
+                        TensorLeaf::Number(C64::new(f64::from(*real), f64::from(*imaginary)))
+                    }
                 };
                 self.leaf(leaf, vec![])?
             }

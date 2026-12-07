@@ -213,3 +213,90 @@ fn a_singular_physical_sample_cannot_change_the_symbolic_master_order() {
         .unwrap();
     assert!(error.contains("fixed physical master basis is singular") && error.contains("Cayley"));
 }
+
+#[test]
+fn derivative_checkpoints_recover_the_same_polynomials_after_reordering_columns() {
+    let bubble = |mass| Family {
+        propagators: [[0; 4], [1, 1, 0, 0]]
+            .map(|shift| Propagator { mass, shift })
+            .to_vec(),
+    };
+    let heavy = bubble(Mass::Top);
+    let key = ScalarSector::from_family(&heavy);
+    let smaller = SectorCatalog::from_families([heavy.clone()]);
+    let larger = SectorCatalog::from_families([heavy, bubble(Mass::Zero)]);
+    let field = physical::RatField::new(Z);
+    let poly = |a: Atom| a.to_rational_polynomial(&Q, &Z, None);
+    let mut x = [1, 2, 15, -3, -5, -7, -11].map(|v| poly(Atom::num(v)));
+    x[2] = poly(Atom::var(symbol!("pp_tth::checkpoint_s")));
+    let d = poly(Atom::num(4) - Atom::var(symbol!("pp_tth::checkpoint_e")) * 2);
+    let mut small = CommonBank::new(&smaller, field.clone(), x.clone(), d.clone()).unwrap();
+    let mut large = CommonBank::new(&larger, field.clone(), x.clone(), d.clone()).unwrap();
+    assert_ne!(
+        small.masters().position(|k| k == &key),
+        large.masters().position(|k| k == &key)
+    );
+    let directory = std::env::temp_dir().join(format!(
+        "pp-tth-de-row-test-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let (_, first, _) = row_cache::assemble(&directory, &mut small).unwrap();
+    assert_eq!(first, 0);
+    let exact = large.connection().unwrap();
+    let (restored, hits, _) = row_cache::assemble(&directory, &mut large).unwrap();
+    assert_eq!(hits, 2);
+    // Symbolica may store the polynomial generators in a different order
+    // after a portable expression has been parsed in a fresh catalogue.
+    let canonical = |matrices: &[Vec<Expansion<physical::Poly>>; 5]| {
+        matrices
+            .iter()
+            .map(|axis| {
+                axis.iter()
+                    .map(|row| {
+                        row.iter()
+                            .map(|(&c, p)| (c, p.to_expression()))
+                            .collect::<Vec<_>>()
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(canonical(&restored), canonical(&exact));
+    let mut repeat = CommonBank::new(&larger, field, x, d).unwrap();
+    let (restored, hits, _) = row_cache::assemble(&directory, &mut repeat).unwrap();
+    assert_eq!(hits, 3);
+    assert_eq!(canonical(&restored), canonical(&exact));
+}
+
+#[test]
+fn pentagon_derivatives_match_the_original_projective_and_dotted_reduction() {
+    let inventory: serde_json::Value =
+        serde_json::from_str(include_str!("../../benchmarks/one-loop-families.json")).unwrap();
+    let graphs: Inventory =
+        serde_json::from_value(inventory["channels"]["gg"]["inventory"].clone()).unwrap();
+    let catalog = SectorCatalog::new(&graphs);
+    for (prime, t) in [(1000000007u64, 0i64), (1000000009, 3), (2147483647, 8)] {
+        let f = Zp64::new(prime);
+        let mut x = [1, 0, 31 + t, -4 - t, -7 + t, -2 - 2 * t, -6 - t].map(|v| f.nth(v.into()));
+        x[1] = f.div(&f.nth(12.into()), &f.nth(23.into()));
+        let mut bank = ScalarBank::new(&catalog, f.clone(), x, f.nth((7 + t).into())).unwrap();
+        let columns = bank
+            .masters()
+            .enumerate()
+            .filter_map(|(i, k)| (k.masses.len() == 5).then_some(i))
+            .collect::<Vec<_>>();
+        assert_eq!(columns.len(), 12);
+        for i in columns {
+            let left = bank.connection_row(i).unwrap();
+            let right = super::row_cache::pentagon::row(&mut bank, i).unwrap();
+            assert_eq!(
+                left, right,
+                "five physical derivatives of gg pentagon {i} at p={prime}"
+            );
+        }
+    }
+}

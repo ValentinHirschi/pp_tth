@@ -13,7 +13,7 @@ mod parameter_integrals;
 
 use controls::{Result, check, events, read_csv};
 use pp_tth::{
-    amplitude::{C64, GG_COLOUR_GRAM, GgBorn, colour_inner_product},
+    amplitude::{C64, GG_COLOUR_GRAM, GgBorn, colour_inner_product, open_line_top_coefficients},
     families::{Family, Mass, Propagator, ScalarSector},
     master_bank::{BankPoint, PhysicalConnection, PreparedBank, PublishedBoundary, SectorCatalog},
     transport::ClosedTopPoint,
@@ -51,15 +51,6 @@ fn family(shifts: &[[i16; 4]]) -> Family {
 // b³/(abc) → −s d/[2(d−1)] A0 + [d s²/4−s]/(d−1) B(s).
 // Adding the transverse massive vacuum polarization gives scalar weights
 // 12(d−2)/[(d−1)s], 2(d−4)/[(d−2)(d−1)]−24/[(d−1)s], −8/(d−2).
-fn dimensional_weights(s: f64) -> [[f64; 3]; 5] {
-    let inverse = |n: usize| (2.0_f64 / 3.0).powi(n as i32) / 3.0;
-    array::from_fn(|n| {
-        let x = inverse(n);
-        let d2_over_d1 = if n == 0 { 2.0 * x } else { -x };
-        let massless = -2.0 * (0..n).map(inverse).sum::<f64>();
-        [12.0 * d2_over_d1 / s, massless - 24.0 * x / s, -4.0]
-    })
-}
 fn weights(dimensional: &[[f64; 3]; 5], scale: f64) -> [[f64; 3]; 5] {
     let mut exponential = [LOOP; 5];
     for n in 1..5 {
@@ -72,38 +63,6 @@ fn weights(dimensional: &[[f64; 3]; 5], scale: f64) -> [[f64; 3]; 5] {
                 .sum()
         })
     })
-}
-
-// Integrate the second Feynman parameter of C0(0,0,s) first. With
-// F=1−s x(1−x)−i0 this gives −Γ(1+ε)/(sε) ∫dx [F^{−ε}−1]/x.
-// The same one-dimensional contour independently integrates B0(s).
-fn one_parameter(s: f64, n: usize) -> [[C64; 3]; 5] {
-    let z2 = PI * PI / 12.;
-    let z3 = 1.202_056_903_159_594_2;
-    let mut m = [[C64::default(); 3]; 5];
-    for (t, w) in parameter_integrals::gauss_rule(n) {
-        let (x, dx, _, l) = parameter_integrals::deform(t, -s, s, s);
-        let log = C64::new(-EULER, 0.) - l;
-        let b = dx * w;
-        let c = b / (x * s);
-        m[2][1] += b * l;
-        m[3][1] += b * (l * l * 0.5 + z2);
-        m[4][1] += b * (l * l * l / 6. + l * z2 - z3 / 3.);
-        m[2][2] += c * log;
-        m[3][2] += c * (-log * EULER - log * log / 2.);
-        m[4][2] +=
-            c * (log * (EULER * EULER / 2. + z2) + log * log * (EULER / 2.) + log * log * log / 6.);
-    }
-    let f = 1. - EULER;
-    let g = f + EULER * EULER / 2. + z2;
-    for (n, v) in [0., 1., f, g, g - EULER.powi(3) / 6. - EULER * z2 - z3 / 3.]
-        .into_iter()
-        .enumerate()
-    {
-        m[n][0] = C64::new(v, 0.);
-    }
-    m[1][1] = C64::new(1., 0.);
-    m
 }
 
 // Independent two-particle cut. Evaluate the massive on-shell Dirac traces
@@ -257,7 +216,7 @@ fn main() -> Result<()> {
         let s = b.s_hat / b.top_mass.powi(2);
         graph_checks.insert(
             e.name.clone(),
-            graphs.check(&e.point, &b, &dimensional_weights(s))?,
+            graphs.check(&e.point, &b, &open_line_top_coefficients(s)?)?,
         );
     }
     if directory.as_os_str() == "--graphs-only" {
@@ -345,8 +304,8 @@ fn main() -> Result<()> {
                 5e-11,
             )?);
         }
-        let fine = one_parameter(s, 384);
-        let coarse = one_parameter(s, 192);
+        let fine = parameter_integrals::on_shell_gluon_spectra(s, 384);
+        let coarse = parameter_integrals::on_shell_gluon_spectra(s, 192);
         let mut max_contour_difference = 0.0_f64;
         for n in 0..5 {
             for j in 0..3 {
@@ -362,7 +321,7 @@ fn main() -> Result<()> {
             }
         }
         let start = Instant::now();
-        let dimensional = dimensional_weights(s);
+        let dimensional = open_line_top_coefficients(s)?;
         let prefactors = weights(&dimensional, e.mu_squared / born.top_mass.powi(2));
         let weight: [C64; 5] = array::from_fn(|n| {
             (0..=n).fold(C64::default(), |sum, j| {

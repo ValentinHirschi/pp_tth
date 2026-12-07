@@ -1,3 +1,7 @@
+#[path = "contract_graph/two_loop.rs"]
+mod two_loop;
+#[path = "contract_graph/ward.rs"]
+mod ward;
 use pp_tth::amplitude::{
     C64, ExternalStates, GgBorn, QqBorn, gg_colour_components, qqbar_colour_components,
 };
@@ -68,7 +72,35 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     let model = tt_h_model()?;
+    if matches!(mode.as_str(), "two-loop-qq" | "two-loop-gg") {
+        let channel = if mode == "two-loop-qq" {
+            Channel::Qqbar
+        } else {
+            Channel::Gg
+        };
+        let selection = std::env::args().nth(2).unwrap_or_else(|| "both".into());
+        let budget = std::env::args()
+            .nth(3)
+            .map(|s| s.parse::<usize>().map_err(|e| e.to_string()))
+            .transpose()?
+            .unwrap_or(10000);
+        return two_loop::run(channel, model, &p, &selection, budget);
+    }
     for channel in [Channel::Qqbar, Channel::Gg] {
+        if matches!(mode.as_str(), "ward-gg" | "paper-ward-gg") {
+            if channel == Channel::Gg {
+                let control = (!mode.starts_with("paper-")).then_some(
+                    ["archived", "nearby2", "sqrt490", "sqrt750", "sqrt1200"][archived_index],
+                );
+                ward::check(
+                    &p,
+                    model.clone(),
+                    std::env::args().nth(2).as_deref(),
+                    control,
+                )?;
+            }
+            continue;
+        }
         if mode == "sample-plans" {
             let graphs = generate_diagrams(channel, 1, model.clone())?;
             let unit = PhaseSpacePoint::new(

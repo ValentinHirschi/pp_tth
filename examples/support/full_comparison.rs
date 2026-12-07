@@ -274,6 +274,46 @@ impl Publication {
         ))
         .map_err(|e| e.to_string())
     }
+    fn physical_scale(&self) -> Result<f64, String> {
+        let rational = |s: &str| {
+            s.parse::<rug::Rational>()
+                .map(|q| q.to_f64())
+                .map_err(|e| e.to_string())
+        };
+        Ok((4. * PI * rational(&self.alpha_s)?).powi(3) * rational(&self.yt)?.powi(2) / 256.)
+    }
+
+    pub fn uncertainty_budget(&self, result: &FullVirtual) -> Result<Value, String> {
+        let scale = self.physical_scale()?;
+        let n = result.epsilon_powers.len();
+        let mut coefficients = [[0.; 5]; 5];
+        for j in 0..n {
+            let mut native = [pp_tth::amplitude::C64::default(); 5];
+            native[j].re = 1.;
+            let converted = pp_tth::renormalization::gluon_publication(
+                native,
+                0.,
+                5,
+                result.mu_squared,
+                PublishedBoundary::top_mass_squared().to_f64().sqrt(),
+            )?;
+            for i in j..n {
+                coefficients[i][j] = converted[i].re.abs() * scale;
+            }
+        }
+        let propagate = |bounds: &[f64]| {
+            coefficients[..n]
+                .iter()
+                .map(|r| r.iter().zip(bounds).map(|(a, b)| a * b).sum::<f64>())
+                .collect::<Vec<_>>()
+        };
+        Ok(json!({
+            "spin_colour_coherent_scalar_abs_GeV_minus2":propagate(&result.master_abs_error),
+            "numerator_binary64_epsilon_sensitivity_GeV_minus2":propagate(&result.numerator_roundoff_sensitivity),
+            "final_contraction_roundoff_estimate_GeV_minus2":propagate(&result.projection_roundoff_estimate)
+        }))
+    }
+
     pub fn compare(&self, result: &FullVirtual) -> Result<([f64; 5], Vec<f64>, Vec<bool>), String> {
         let n = result.epsilon_powers.len();
         let native = std::array::from_fn(|i| {
@@ -283,13 +323,7 @@ impl Publication {
                 .copied()
                 .unwrap_or_default()
         });
-        let rational = |s: &str| {
-            s.parse::<rug::Rational>()
-                .map(|q| q.to_f64())
-                .map_err(|e| e.to_string())
-        };
-        let scale =
-            (4. * PI * rational(&self.alpha_s)?).powi(3) * rational(&self.yt)?.powi(2) / 256.;
+        let scale = self.physical_scale()?;
         let paper = pp_tth::renormalization::gluon_publication(
             native,
             result.born,

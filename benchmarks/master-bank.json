@@ -281,6 +281,72 @@
         5.181e-22
       ],
       "data": "oracle/ordered_scalar_bank.csv, point authors"
+    },
+    "lower_order_conditioning": {
+      "role": "validation with independent ordered scalar data through epsilon^0",
+      "gg": {
+        "constrained_maximum_scaled_error_per_positive_order": [
+          1.1949801871690775e-10,
+          1.1438618190192044e-06,
+          0.006569029295858557
+        ],
+        "highest_order": 3,
+        "largest_shared_lower_error_fraction_in_selected_fit": 0.8008170154491143,
+        "lower_orders_used": [
+          -2,
+          -1,
+          0
+        ],
+        "maximum_improvement_factor_per_order": [
+          29182.412520264188,
+          13268.091692172024,
+          8110.008457106151
+        ],
+        "maximum_lower_control_disagreement": 5.180182166807201e-22,
+        "original_maximum_scaled_error_per_positive_order": [
+          1.1949801871690775e-10,
+          1.1438618190192044e-06,
+          0.006569029295858557
+        ],
+        "positive_coefficients_improved": [
+          10,
+          10,
+          10
+        ],
+        "uncertainty": "independent lower errors contribute |sum_i w_i epsilon_i^j| delta(a_j) for each shared coefficient; absolute finite-sample rounding and twice the larger of the coherent degree-raise change and all leave-one-out coefficient changes are added. The overdetermined exact rational moment system keeps the highest original Taylor power and makes no statistical covariance assumption."
+      },
+      "qqbar": {
+        "constrained_maximum_scaled_error_per_positive_order": [
+          1.1949801871690775e-10,
+          1.1438618190192044e-06,
+          0.006569029295858557
+        ],
+        "highest_order": 3,
+        "largest_shared_lower_error_fraction_in_selected_fit": 0.8008170154491143,
+        "lower_orders_used": [
+          -2,
+          -1,
+          0
+        ],
+        "maximum_improvement_factor_per_order": [
+          29182.412520264188,
+          13268.091692172024,
+          8110.008457106151
+        ],
+        "maximum_lower_control_disagreement": 7.297292279277824e-23,
+        "original_maximum_scaled_error_per_positive_order": [
+          1.1949801871690775e-10,
+          1.1438618190192044e-06,
+          0.006569029295858557
+        ],
+        "positive_coefficients_improved": [
+          8,
+          8,
+          8
+        ],
+        "uncertainty": "independent lower errors contribute |sum_i w_i epsilon_i^j| delta(a_j) for each shared coefficient; absolute finite-sample rounding and twice the larger of the coherent degree-raise change and all leave-one-out coefficient changes are added. The overdetermined exact rational moment system keeps the highest original Taylor power and makes no statistical covariance assumption."
+      },
+      "replay": "cargo run --release --example master_bank -- published CHANNEL AUTHORS_DIRECTORY condition-values benchmarks/oracle/ordered_scalar_bank.csv"
     }
   },
   "physical_directional_transport": {
@@ -500,6 +566,97 @@
       "native_unique_per_family_targets": 3049,
       "target_rows_validated": 13944,
       "target_rows_with_controls": 3486
+    }
+  },
+  "physical_five_coordinate_transport": {
+    "source": "Buccioni et al. ancillary scalar measurements at the exact 1 TeV point, plus the channel-wide physical connection in five independent variables.",
+    "destination": "authors_mix[k]=anchor+(k/1000)*(1,1/3,-1/4,1/5,-1/6), k=1,2,3. Each endpoint has real on-shell momenta.",
+    "reference": "benchmarks/oracle/ordered_scalar_authors_mixed.csv and its absolute error table; external quadruple-precision OneLOop checked against direct COLLIER.",
+    "replay": "PP_TTH_BENCH_CACHE=DIR cargo run --release --example master_bank -- published CHANNEL AUTHORS_DIRECTORY full-warm benchmarks/oracle/ordered_scalar_authors_mixed.csv",
+    "qqbar": {
+      "connection": {
+        "cumulative_raw_derivative_seconds": 156.055782081,
+        "independent_variables": 5,
+        "restored_projected_system": false,
+        "restored_raw_derivative_rows": 33,
+        "scalar_derivatives_seconds": 4.842812944,
+        "scalar_geometry_seconds": 0.048713089,
+        "seconds": 9.724305696
+      },
+      "kernel": {
+        "cache_hit": false,
+        "cache_key": "f606d3c7354f031b8b821d68d407cb909bdc7e1e857ceee77313524f68e85263",
+        "seconds": 33.508351528
+      },
+      "connection_and_kernel_seconds": 56.099287173,
+      "anchor_provenance": {
+        "kind": "supplied_measurements"
+      },
+      "transport": [
+        {
+          "event": "authors_mix1",
+          "charts": 1,
+          "verified_digits": 4,
+          "transport_seconds": 0.216385463,
+          "independent_scalar_check": {
+            "complex_coefficients": 99,
+            "maximum_difference_over_combined_allowance": 7.287918791609012e-18,
+            "maximum_scaled_absolute_difference_by_order": [
+              2.513690029855879e-32,
+              2.1774051820609896e-27,
+              7.295505403088707e-23
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          }
+        },
+        {
+          "event": "authors_mix2",
+          "charts": 1,
+          "verified_digits": 4,
+          "transport_seconds": 0.207051045,
+          "independent_scalar_check": {
+            "complex_coefficients": 99,
+            "maximum_difference_over_combined_allowance": 7.278574727248264e-18,
+            "maximum_scaled_absolute_difference_by_order": [
+              2.557572307563195e-32,
+              2.176876068206259e-27,
+              7.293719188016304e-23
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          }
+        },
+        {
+          "event": "authors_mix3",
+          "charts": 1,
+          "verified_digits": 4,
+          "transport_seconds": 0.21555003,
+          "independent_scalar_check": {
+            "complex_coefficients": 99,
+            "maximum_difference_over_combined_allowance": 7.269259945414283e-18,
+            "maximum_scaled_absolute_difference_by_order": [
+              3.1972189108923004e-32,
+              2.1763353742347136e-27,
+              7.291933634405994e-23
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          }
+        }
+      ]
     }
   }
 }

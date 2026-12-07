@@ -75,9 +75,11 @@ fn stationary_source_and_a_loop_with_monodromy() -> Result<()> {
         },
     )?;
     assert!(!hit);
+    assert!(!fresh.preparation().kernel_cache_hit);
+    let prepared_key = fresh.preparation().kernel_cache_key.clone().unwrap();
     let (restored, hit) = SharedMasters::cached_or_prepare_window(
         &directory,
-        identity,
+        identity.clone(),
         &anchor,
         &system,
         &options,
@@ -86,8 +88,31 @@ fn stationary_source_and_a_loop_with_monodromy() -> Result<()> {
         0,
         || panic!("a source reopened from disk must bypass the solver"),
     )?;
-    fs::remove_dir_all(directory)?;
     assert!(hit);
+    assert!(restored.preparation().kernel_cache_hit);
+    assert_eq!(
+        restored.preparation().kernel_cache_key.as_deref(),
+        Some(prepared_key.as_str())
+    );
+    let file = directory
+        .join("prepared-connections")
+        .join(format!("connection-{prepared_key}.bin"));
+    let mut corrupted = fs::read(&file)?;
+    *corrupted.last_mut().unwrap() ^= 1;
+    fs::write(&file, corrupted)?;
+    let damaged = SharedMasters::cached_or_prepare_window(
+        &directory,
+        identity,
+        &anchor,
+        &system,
+        &options,
+        &context,
+        0,
+        0,
+        || panic!("corrupt prepared data must not enter a numerical solve"),
+    );
+    assert!(matches!(damaged, Err(Error::Cache(_))));
+    fs::remove_dir_all(directory)?;
     for masters in [&fresh, &restored] {
         let here = masters.evaluate(&anchor, &[], &options, &context)?;
         assert_eq!(here.coefficients[0][0], value);
@@ -108,6 +133,11 @@ fn stationary_source_and_a_loop_with_monodromy() -> Result<()> {
     }
     let path = [coord(0, 1), coord(-1, 0), coord(0, -1)];
     let around = restored.evaluate(&anchor, &path, &options, &context)?;
+    let from_memory = fresh.evaluate(&anchor, &path, &options, &context)?;
+    assert_eq!(around.coefficients, from_memory.coefficients);
+    assert_eq!(around.errors, from_memory.errors);
+    assert_eq!(around.transport_errors, from_memory.transport_errors);
+    assert_eq!(around.diagnostics.steps, from_memory.diagnostics.steps);
     assert!(around.diagnostics.steps >= 4);
     let difference = precision.norm(&precision.add(&around.coefficients[0][0], &value));
     assert!(difference <= around.errors[0][0]);

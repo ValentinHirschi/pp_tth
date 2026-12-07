@@ -1,0 +1,408 @@
+//! Physical transport of the full two-loop light-quark penta-bubble and closed
+//! penta-box sectors in the differential equations of Febres Cordero et al.,
+//! arXiv:2312.08131. The source files are data supplied by the caller.
+//! The seven dimensional invariants are in units of the paper's fixed
+//! renormalization scale squared. This module also handles the crossed ZT2.
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::Path,
+    sync::Arc,
+    time::{Duration, Instant},
+};
+use symbolica::prelude::*;
+use symbolica_amflow::{
+    ComplexFloat, Error, FlowOptions, Precision, Result, RunContext,
+    algebraic::{
+        CanonicalAlgebraicSystem, CanonicalKernel, KernelRequest, KernelSolution, SquareRoot,
+    },
+    transport_cache::{RootGerm, RootSheet},
+};
+mod auxiliary;
+mod input;
+pub use input::measured_values;
+
+const NAMESPACE: &str = "pp_tth_penta_bubble";
+const VARIABLES: [&str; 7] = ["v12", "v23", "v34", "v45", "v15", "mTsq", "qsq"];
+pub type Coordinates = [Rational; 7];
+
+/// Convert from the process's ordered (s,t13,t14,t23,t24)/mt² chart.
+/// Published incoming momenta (p1,p2,p3,p4,p5) are
+/// (−pt,−pH,−ptbar,pbeam1,pbeam2). The dimensionful invariant mt²/μ²
+/// fixes the overall scale of these canonical two-loop integrals.
+pub fn from_bank_point(
+    point: &super::BankPoint,
+    mt_sq_over_mu_sq: &Rational,
+) -> Result<Coordinates> {
+    if mt_sq_over_mu_sq <= &Rational::from(0) {
+        return Err(bad("mt²/μ² must be positive"));
+    }
+    let [s, a, b, c, d] = &point.coordinates;
+    let h = &point.higgs_mass_squared;
+    let mt = Rational::from(1);
+    Ok([
+        s + b + d - &mt - &mt - h,
+        s + a + c - &mt - &mt - h,
+        b - &mt,
+        s.clone(),
+        c - &mt,
+        mt,
+        h.clone(),
+    ]
+    .map(|v| v * mt_sq_over_mu_sq))
+}
+
+pub fn to_bank_point(x: &Coordinates) -> Result<super::BankPoint> {
+    let [a, b, c, s, e, mt, h] = x;
+    if mt <= &Rational::from(0) || h <= &Rational::from(0) {
+        return Err(bad("positive physical masses are required"));
+    }
+    let end = [
+        s.clone(),
+        mt + b - s - e + h,
+        mt + c,
+        mt + e,
+        mt + a - c - s + h,
+    ]
+    .map(|v| v / mt);
+    Ok(super::BankPoint {
+        coordinates: end,
+        higgs_mass_squared: h / mt,
+    })
+}
+
+fn bad(message: impl Into<String>) -> Error {
+    Error::InvalidInput(message.into())
+}
+
+/// Values are ordered by weight zero through four, then by published master.
+pub struct CanonicalValues {
+    pub coefficients: Vec<Vec<ComplexFloat>>,
+    pub errors: Vec<Vec<Float>>,
+    pub verified_digits: u32,
+}
+
+/// Prepare the same exact seven-scale canonical equations on a rational line.
+/// All arithmetic in the differential equation is symbolic until RustFlow's
+/// kernel chooses numerical integration charts.
+enum RayKernel {
+    Dlog(Arc<CanonicalKernel>),
+    Auxiliary(Box<auxiliary::Auxiliary>),
+}
+
+pub struct CanonicalMasterRay {
+    kernel: RayKernel,
+    parameter: Symbol,
+    germ: RootGerm,
+    pub nonzero_letters: usize,
+    pub square_roots: Vec<String>,
+    pub preparation: Duration,
+    pub master_rows: Vec<usize>,
+    pub highest_sector_rows: Vec<usize>,
+    pub family: &'static str,
+}
+
+/// An exact published sector and its top-level integral rows. The dependency
+/// closure is derived from all 152 coefficient matrices before projection.
+pub fn selection(name: &str) -> Result<(&'static str, usize, Vec<usize>)> {
+    match name {
+        "T2" => Ok(("T2", 19, vec![18, 19])),
+        "ZT2" => Ok(("ZT2", 19, vec![18, 19])),
+        "T1-251" => Ok(("T1", 111, (99..=101).collect())),
+        "T1-253" => Ok(("T1", 111, (102..=104).collect())),
+        "T1-255" | "T1-aux" => Ok(("T1", 111, (109..=111).collect())),
+        _ => Err(bad("expected T2, ZT2, T1-251, T1-253, T1-255, or T1-aux")),
+    }
+}
+
+/// AMFlow source in the authors' (v12,v23,v34,v45,v15,mt²,q²) order.
+pub fn amflow_anchor() -> Coordinates {
+    [
+        (562, 11),
+        (89, 11),
+        (-36, 13),
+        (305, 3),
+        (-52, 21),
+        (9, 56),
+        (360, 197),
+    ]
+    .map(Rational::from)
+}
+
+pub fn benchmark_points(directory: &Path) -> Result<Vec<Coordinates>> {
+    input::points(&std::fs::read_to_string(directory.join("points.m"))?)
+}
+
+fn variable(name: &str) -> Result<Symbol> {
+    let atom = Atom::parse(name, NAMESPACE, Default::default()).map_err(bad)?;
+    match atom.as_view() {
+        AtomView::Var(v) => Ok(v.get_symbol()),
+        _ => Err(bad("expected a single symbol")),
+    }
+}
+
+/// Tokenize the restricted ancillary arithmetic and make implicit scalar
+/// products explicit. Each invariant is replaced by its exact affine
+/// polynomial. Square-root symbols retain their independent sheet labels.
+fn on_line(
+    expr: &str,
+    vars: &BTreeMap<&str, String>,
+    roots: &mut BTreeSet<String>,
+) -> Result<Atom> {
+    let b = expr.as_bytes();
+    let mut out = String::new();
+    let mut ended = false;
+    let mut i = 0;
+    while i < b.len() {
+        let c = b[i];
+        if c.is_ascii_whitespace() {
+            i += 1;
+            continue;
+        }
+        if c.is_ascii_alphanumeric() {
+            let start = i;
+            let identifier = c.is_ascii_alphabetic();
+            i += 1;
+            while i < b.len()
+                && if identifier {
+                    b[i].is_ascii_alphanumeric()
+                } else {
+                    b[i].is_ascii_digit()
+                }
+            {
+                i += 1
+            }
+            let word = &expr[start..i];
+            if ended {
+                out.push('*')
+            }
+            if !identifier {
+                out.push_str(word)
+            } else if let Some(v) = vars.get(word) {
+                out.push_str(v)
+            } else if word.starts_with("sqrt") {
+                roots.insert(word.to_owned());
+                out.push_str(word)
+            } else {
+                return Err(bad(format!("unsupported name {word} in canonical letter")));
+            }
+            ended = true;
+        } else {
+            if c == b'(' && ended {
+                out.push('*')
+            } else if !b"+-*/^()".contains(&c) {
+                return Err(bad(format!(
+                    "unsupported canonical arithmetic token {}",
+                    char::from(c)
+                )));
+            }
+            out.push(char::from(c));
+            ended = c == b')';
+            i += 1;
+        }
+    }
+    Atom::parse(out, NAMESPACE, Default::default()).map_err(bad)
+}
+
+impl CanonicalMasterRay {
+    pub fn prepare(
+        directory: &Path,
+        family: &str,
+        start: &Coordinates,
+        end: &Coordinates,
+    ) -> Result<Self> {
+        Self::prepare_with_prescription(directory, family, start, end, Rational::from(0))
+    }
+
+    /// Lift the Higgs invariant by +i*height*t*(1−t). This is exactly the
+    /// ancillary prescription for the threshold q²−4mt². The source and
+    /// destination remain the original real, dimensionful coordinates.
+    pub fn prepare_with_prescription(
+        directory: &Path,
+        family: &str,
+        start: &Coordinates,
+        end: &Coordinates,
+        height: Rational,
+    ) -> Result<Self> {
+        let timer = Instant::now();
+        if height < Rational::from(0) {
+            return Err(bad(
+                "the Feynman threshold lift requires nonnegative height",
+            ));
+        }
+        if family == "T1-aux" {
+            if height != Rational::from(0) {
+                return Err(Error::Unsupported(
+                    "the auxiliary-system adapter requires a real regular line".into(),
+                ));
+            }
+            return auxiliary::prepare(directory, start, end);
+        }
+        let (family, rank, highest_sector_rows) = selection(family)?;
+        let initial = if rank == 19 {
+            (1..=rank).collect::<Vec<_>>()
+        } else {
+            highest_sector_rows.clone()
+        };
+        let (master_rows, supplied) = input::letters(
+            &std::fs::read_to_string(directory.join(family).join("M_alpha.m"))?,
+            &std::fs::read_to_string(directory.join("oneForms.m"))?,
+            rank,
+            &initial,
+        )?;
+        let root_definitions = input::roots(&std::fs::read_to_string(directory.join("roots.m"))?)?;
+        let mut vars = VARIABLES
+            .into_iter()
+            .enumerate()
+            .map(|(i, name)| {
+                (
+                    name,
+                    format!("(({})+({})*t)", start[i], &end[i] - &start[i]),
+                )
+            })
+            .collect::<BTreeMap<_, _>>();
+        let lifted = height != Rational::from(0);
+        if lifted {
+            vars.insert(
+                "qsq",
+                format!("({}+({height})*paperImaginaryUnit*t*(1-t))", vars["qsq"]),
+            );
+        }
+        let imaginary = variable("paperImaginaryUnit")?;
+        let resolve = |x: Atom| {
+            if lifted {
+                x.replace(imaginary).with(Atom::i())
+            } else {
+                x
+            }
+        };
+        let mut used = BTreeSet::new();
+        let mut letters = Vec::new();
+        let mut matrices = Vec::new();
+        for (formula, m) in supplied {
+            letters.push(resolve(on_line(&formula, &vars, &mut used)?));
+            matrices.push(m);
+        }
+        let mut roots = Vec::new();
+        let mut sheets = BTreeMap::new();
+        for name in &used {
+            let raw = root_definitions
+                .get(name)
+                .ok_or_else(|| bad(format!("missing root {name}")))?;
+            let mut dependency = BTreeSet::new();
+            let radicand = resolve(on_line(raw, &vars, &mut dependency)?);
+            if !dependency.is_empty() {
+                return Err(Error::Unsupported(format!(
+                    "nested root {name} in {family}"
+                )));
+            }
+            let symbol = variable(name)?;
+            roots.push(SquareRoot { symbol, radicand });
+            // The published source takes the product of the principal roots
+            // of the two Cayley factors in C2. When both are negative this
+            // equals minus the principal root of their positive product.
+            let sheet = if name == "sqrtC2" {
+                let a = (&start[6] + &start[0]) * (&start[6] + &start[1]) - &start[6] * &start[3];
+                let b = &a + &((&start[5] * &start[3]) * Rational::from(4));
+                if a < Rational::from(0) && b < Rational::from(0) {
+                    RootSheet::Opposite
+                } else {
+                    RootSheet::Principal
+                }
+            } else {
+                RootSheet::Principal
+            };
+            sheets.insert(symbol, sheet);
+        }
+        let parameter = variable("t")?;
+        let canonical = CanonicalAlgebraicSystem::new(
+            variable("epsilon")?,
+            &[parameter],
+            &letters,
+            &matrices,
+            roots,
+        )?;
+        let kernel = canonical.kernel()?;
+        Ok(Self {
+            kernel: RayKernel::Dlog(kernel),
+            parameter,
+            germ: RootGerm { sheets },
+            nonzero_letters: letters.len(),
+            square_roots: used.into_iter().collect(),
+            preparation: timer.elapsed(),
+            master_rows,
+            highest_sector_rows,
+            family,
+        })
+    }
+
+    pub fn evaluate(
+        &self,
+        parameter: Rational,
+        source: &CanonicalValues,
+        options: &FlowOptions,
+        context: &RunContext,
+    ) -> Result<KernelSolution> {
+        let start = BTreeMap::from([(self.parameter, Atom::zero())]);
+        if matches!(&self.kernel, RayKernel::Auxiliary(_)) && parameter != Rational::from(1) {
+            return Err(bad(
+                "the auxiliary change of basis is bound at the prepared endpoint t=1",
+            ));
+        }
+        let end = BTreeMap::from([(self.parameter, Atom::num(parameter))]);
+        let required = self.master_rows.last().copied().unwrap_or(0);
+        if source.coefficients.len() != source.errors.len()
+            || source.coefficients.is_empty()
+            || source.coefficients.iter().any(|v| v.len() < required)
+            || source.errors.iter().any(|v| v.len() < required)
+        {
+            return Err(bad(
+                "source table omits a published master in the derivative closure",
+            ));
+        }
+        let mut values = source
+            .coefficients
+            .iter()
+            .map(|row| {
+                self.master_rows
+                    .iter()
+                    .map(|&r| row[r - 1].clone())
+                    .collect()
+            })
+            .collect::<Vec<_>>();
+        let mut errors = source
+            .errors
+            .iter()
+            .map(|row| {
+                self.master_rows
+                    .iter()
+                    .map(|&r| row[r - 1].clone())
+                    .collect()
+            })
+            .collect::<Vec<_>>();
+        if let RayKernel::Auxiliary(aux) = &self.kernel {
+            aux.prepare_source(&mut values, &mut errors)
+        }
+        let mut req = KernelRequest::new(
+            &start,
+            &end,
+            (!self.germ.sheets.is_empty()).then_some(&self.germ),
+            &values,
+            &errors,
+            source.verified_digits,
+        );
+        req.errors_are_complete = true;
+        match &self.kernel {
+            RayKernel::Dlog(k) => k.transport(&req, options, context),
+            RayKernel::Auxiliary(aux) => {
+                let mut solution = aux.kernel.transport(&req, options, context)?;
+                aux.canonical_end(&mut solution);
+                if solution.verified_digits < options.digits {
+                    return Err(Error::Numerical(
+                        "canonical penta-box endpoint rotation lost the requested precision".into(),
+                    ));
+                }
+                Ok(solution)
+            }
+        }
+    }
+}

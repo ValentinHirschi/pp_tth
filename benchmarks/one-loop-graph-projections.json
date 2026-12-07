@@ -629,5 +629,445 @@
     "worst_cartesian_graph": "D038",
     "graph_projection_seconds_including_reusable_network_compilation": 8.022006399,
     "implementation": "HEPKit external wavefunctions and Cartesian D5/D6 samples in binary64. Symbolica DoubleFloat (106 bits) for inverse coordinate charts, change of basis, dimensional IBP coefficients, ordered numerator weights and master sum."
+  },
+  "verification_modes": {
+    "tree": "Direct native Born amplitudes, a separate fixed colour assignment and two gluon Ward contractions.",
+    "paper-gg": "All graph-level D7 holdouts and coordinate condition estimates at the independent 1 TeV published event. An optional diagram name selects one graph.",
+    "sample-plans": "Direct and prepared coloured tensor contractions for all physical helicities and colours in D5, D6 and D7.",
+    "reused-qq, reused-gg": "Compile each diagram once and time five archived phase-space points.",
+    "manifest-qq OUTPUT, manifest-gg OUTPUT": "Write all signed powers actually requested by the native event amplitude. PP_TTH_POINT_INDEX selects an archived event from 0 through 4.",
+    "table-qq TABLE full strict, table-gg TABLE full strict": "Read a RustRed reconstruction for the selected event, assemble the complete channel and compare all exact rational reductions and ordered helicity weights."
+  },
+  "shared_colour_numeric_program": {
+    "comparison": "Unprepared native DAG contraction computed separately for each fixed SU(3) pivot versus a prepared program with a shared colour-independent tensor DAG. Times sum just numerical evaluation at two off-grid momenta.",
+    "runs": [
+      [
+        {
+          "channel": "qqbar",
+          "dimensions": [
+            5,
+            6,
+            7
+          ],
+          "direct_seconds": 0.2534269129999999,
+          "graphs": 39,
+          "independent_loop_vectors": 2,
+          "numerically_unequal_components": 0,
+          "physical_components": 7488,
+          "prepared_seconds": 0.07916974300000003,
+          "worst_scaled_difference": 0.0
+        },
+        {
+          "channel": "gg",
+          "dimensions": [
+            5,
+            6,
+            7
+          ],
+          "direct_seconds": 4.865305458000004,
+          "graphs": 164,
+          "independent_loop_vectors": 2,
+          "numerically_unequal_components": 0,
+          "physical_components": 47232,
+          "prepared_seconds": 0.33676082299999965,
+          "worst_scaled_difference": 0.0
+        }
+      ],
+      [
+        {
+          "channel": "qqbar",
+          "dimensions": [
+            5,
+            6,
+            7
+          ],
+          "direct_seconds": 0.19874832000000003,
+          "graphs": 39,
+          "independent_loop_vectors": 2,
+          "numerically_unequal_components": 0,
+          "physical_components": 7488,
+          "prepared_seconds": 0.06054165900000002,
+          "worst_scaled_difference": 0.0
+        },
+        {
+          "channel": "gg",
+          "dimensions": [
+            5,
+            6,
+            7
+          ],
+          "direct_seconds": 4.563529277000002,
+          "graphs": 164,
+          "independent_loop_vectors": 2,
+          "numerically_unequal_components": 0,
+          "physical_components": 47232,
+          "prepared_seconds": 0.3457736580000001,
+          "worst_scaled_difference": 0.0
+        }
+      ]
+    ]
+  },
+  "reused_106bit_scalar_projection": {
+    "gg": {
+      "channel": "gg",
+      "graph_generation_s": 0.289460799,
+      "graphs": 164,
+      "holdouts": [
+        328,
+        328,
+        328,
+        328,
+        328
+      ],
+      "largest_numerator_residual": [
+        2.0365004667122934e-14,
+        1.0087514131982335e-14,
+        8.215548434600823e-15,
+        2.9570912351262097e-15,
+        3.2229336811423256e-15
+      ],
+      "point_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "point_projection_s": [
+        4.3318019590000025,
+        4.213274523000002,
+        4.254974762,
+        4.199367883999998,
+        4.211635844000003
+      ],
+      "reusable_network_compilation_s": 3.397881005,
+      "training_sites": [
+        10692,
+        10692,
+        10692,
+        10692,
+        10692
+      ]
+    },
+    "qq": {
+      "channel": "qqbar",
+      "graph_generation_s": 0.120911505,
+      "graphs": 39,
+      "holdouts": [
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "largest_numerator_residual": [
+        1.588046813959628e-14,
+        1.0895998532179505e-14,
+        7.607937203176756e-15,
+        1.797185480852239e-15,
+        2.0007133273251745e-15
+      ],
+      "point_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "point_projection_s": [
+        0.3192692999999999,
+        0.308596215,
+        0.30749525199999994,
+        0.30683007500000004,
+        0.304593194
+      ],
+      "reusable_network_compilation_s": 0.4186399239999999,
+      "training_sites": [
+        1540,
+        1540,
+        1540,
+        1540,
+        1540
+      ]
+    }
+  },
+  "published_pentagon_conditioning": {
+    "cartesian_holdout": 1.995731221039337e-15,
+    "channel": "gg",
+    "chart_condition": {
+      "cartesian": 229.57435922750403,
+      "denominator_coordinates": 10.0,
+      "external_gram": 29117.102792313395
+    },
+    "graph": "D062",
+    "rank": 4,
+    "seconds": 0.074153726,
+    "target_holdout": 8.546017203090504e-14
+  },
+  "strict_reconstructed_table_500gev": {
+    "point": "MadLoop archived event, sqrt(s)=500 GeV",
+    "counting": "complex_weights_compared includes the zero-padded third qq colour. Subtract that padding for 6,336 physical coefficients in qq.",
+    "results": [
+      {
+        "channel": "qqbar",
+        "complex_weights_compared": 9504,
+        "elapsed_s": 2.537210851,
+        "exact_rational_rows_verified": 621,
+        "exact_reduction_s": 0.8764000210000003,
+        "fallback_targets": 0,
+        "graphs": 39,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 139,
+        "modular_reduction_s": 0.03086897200000001,
+        "ordered_masters": 33,
+        "point_index": 0,
+        "reconstructed_targets_used": 621,
+        "scope": "full",
+        "table_read_s": 0.042552864
+      },
+      {
+        "channel": "gg",
+        "complex_weights_compared": 23616,
+        "elapsed_s": 40.367052197,
+        "exact_rational_rows_verified": 4276,
+        "exact_reduction_s": 15.857653315999999,
+        "fallback_targets": 0,
+        "graphs": 164,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 663,
+        "modular_reduction_s": 0.2851342190000001,
+        "ordered_masters": 82,
+        "point_index": 0,
+        "reconstructed_targets_used": 4276,
+        "scope": "full",
+        "table_read_s": 0.273935176
+      }
+    ]
+  },
+  "published_paper_after_shared_colour_contractions": {
+    "graphs": 164,
+    "first_run_total_seconds": 8.022006399,
+    "shared_colour_run_total_seconds": 7.794559688,
+    "changed_target_or_cartesian_holdouts": 0,
+    "maximum_numerator_holdout": 8.546017203090504e-14,
+    "maximum_cartesian_holdout": 4.0325046448459496e-15
+  },
+  "longitudinal_gg_coefficient_test": {
+    "point": "archived 500 GeV",
+    "polarization": "replace one initial physical polarization by p/E; both helicities of that leg yield the same longitudinal vector",
+    "counterterm": "Only the internal Born mass derivative contributes after the tree Ward cancellation. Its raw top tadpole coefficient is CF(1−ε)(3−2ε)/(1−2ε).",
+    "scope": "All present scalar weights through ε⁴, before integration. Threshold is |net residual|/(1+sum of absolute graph/target weights plus counterterm magnitude) ≤ 1e−9. Numerator-grid and ordered-master coefficient residuals measure different stages.",
+    "beams": [
+      {
+        "channel": "gg",
+        "complex_coefficients": 18384,
+        "diagrams": 164,
+        "elapsed_seconds_both_beams": 12.733258605,
+        "exact_targets": 0,
+        "longitudinal_beam": 0,
+        "mass_insertion_physical_helicity_comparison": 6.418680633709303e-16,
+        "masters": 82,
+        "max_after_mass_counterterm": 7.148560971399409e-09,
+        "max_coefficient": 12.518955103426629,
+        "max_non_tadpole_bare": 7.148560971399409e-09,
+        "max_over_one_plus_term_sum": 0.00013962696241645722,
+        "max_scaled_after_mass_counterterm": 3.4738295599378096e-09,
+        "modular_targets": 4273,
+        "numerator_accuracy": {
+          "condition": {
+            "cartesian": 36.51016358981302,
+            "denominator_coordinates": 20.0,
+            "external_gram": 698.2478905324145
+          },
+          "held_out_sites": 328,
+          "meets_requested_tolerance": true,
+          "requested_relative_tolerance": 1e-10,
+          "worst_cartesian_residual": 1.2261075491439946e-14,
+          "worst_graph": "D101",
+          "worst_target_residual": 2.189788205814058e-14
+        },
+        "passes_after_mass_counterterm": false,
+        "relative_tolerance": 1e-09,
+        "tadpole": {
+          "column": 0,
+          "largest_absolute": 12.518955103426629,
+          "largest_over_one_plus_term_sum": 0.00013962696241645722,
+          "lines": 1,
+          "with_mass_counterterm": 3.414065563566922e-10,
+          "with_mass_counterterm_scaled": 8.277528329209874e-15
+        },
+        "three_largest_scaled_columns": [
+          {
+            "column": 70,
+            "largest_absolute": 3.473829572005302e-09,
+            "largest_over_one_plus_term_sum": 3.4738295599378096e-09,
+            "lines": 5,
+            "with_mass_counterterm": 3.473829572005302e-09,
+            "with_mass_counterterm_scaled": 3.4738295599378096e-09
+          },
+          {
+            "column": 71,
+            "largest_absolute": 1.2753058953894224e-09,
+            "largest_over_one_plus_term_sum": 1.2753058937630174e-09,
+            "lines": 5,
+            "with_mass_counterterm": 1.2753058953894224e-09,
+            "with_mass_counterterm_scaled": 1.2753058937630174e-09
+          },
+          {
+            "column": 41,
+            "largest_absolute": 5.372694950736684e-10,
+            "largest_over_one_plus_term_sum": 3.2848149127866536e-10,
+            "lines": 4,
+            "with_mass_counterterm": 5.372694950736684e-10,
+            "with_mass_counterterm_scaled": 3.2848149127866536e-10
+          }
+        ]
+      },
+      {
+        "channel": "gg",
+        "complex_coefficients": 18384,
+        "diagrams": 164,
+        "elapsed_seconds_both_beams": 12.734938133,
+        "exact_targets": 0,
+        "longitudinal_beam": 1,
+        "mass_insertion_physical_helicity_comparison": 6.418680633709303e-16,
+        "masters": 82,
+        "max_after_mass_counterterm": 7.114684486122481e-08,
+        "max_coefficient": 14.80943610372666,
+        "max_non_tadpole_bare": 7.114684486122481e-08,
+        "max_over_one_plus_term_sum": 0.00015136577153074355,
+        "max_scaled_after_mass_counterterm": 2.1581010363861882e-08,
+        "modular_targets": 4273,
+        "numerator_accuracy": {
+          "condition": {
+            "cartesian": 36.51016358981302,
+            "denominator_coordinates": 20.0,
+            "external_gram": 698.2478905324145
+          },
+          "held_out_sites": 328,
+          "meets_requested_tolerance": true,
+          "requested_relative_tolerance": 1e-10,
+          "worst_cartesian_residual": 9.952372385974294e-15,
+          "worst_graph": "D036",
+          "worst_target_residual": 1.595700674960921e-14
+        },
+        "passes_after_mass_counterterm": false,
+        "relative_tolerance": 1e-09,
+        "tadpole": {
+          "column": 0,
+          "largest_absolute": 14.80943610372666,
+          "largest_over_one_plus_term_sum": 0.00015136577153074355,
+          "lines": 1,
+          "with_mass_counterterm": 2.6750824498135955e-09,
+          "with_mass_counterterm_scaled": 3.367811839036504e-14
+        },
+        "three_largest_scaled_columns": [
+          {
+            "column": 70,
+            "largest_absolute": 2.15810108296019e-08,
+            "largest_over_one_plus_term_sum": 2.1581010363861882e-08,
+            "lines": 5,
+            "with_mass_counterterm": 2.15810108296019e-08,
+            "with_mass_counterterm_scaled": 2.1581010363861882e-08
+          },
+          {
+            "column": 71,
+            "largest_absolute": 1.163134774708319e-08,
+            "largest_over_one_plus_term_sum": 1.1631347611794942e-08,
+            "lines": 5,
+            "with_mass_counterterm": 1.163134774708319e-08,
+            "with_mass_counterterm_scaled": 1.1631347611794942e-08
+          },
+          {
+            "column": 45,
+            "largest_absolute": 4.250560448011776e-09,
+            "largest_over_one_plus_term_sum": 4.250560338357849e-09,
+            "lines": 4,
+            "with_mass_counterterm": 4.250560448011776e-09,
+            "with_mass_counterterm_scaled": 4.250560338357849e-09
+          }
+        ]
+      }
+    ]
+  },
+  "held_out_strict_reconstructed_table_comparisons": {
+    "events": {
+      "1": "nearby2, sqrt(s)=500 GeV",
+      "3": "sqrt750, sqrt(s)=750 GeV"
+    },
+    "rows": [
+      {
+        "channel": "gg",
+        "complex_weights_compared": 23616,
+        "elapsed_s": 40.012784745,
+        "exact_rational_rows_verified": 4276,
+        "exact_reduction_s": 16.361318587000007,
+        "fallback_targets": 0,
+        "graphs": 164,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 663,
+        "modular_reduction_s": 0.297489882,
+        "ordered_masters": 82,
+        "physical_complex_weights_compared": 23616,
+        "point_index": 1,
+        "reconstructed_targets_used": 4276,
+        "scope": "full",
+        "table_read_s": 0.284560073
+      },
+      {
+        "channel": "gg",
+        "complex_weights_compared": 23616,
+        "elapsed_s": 39.53370213,
+        "exact_rational_rows_verified": 4276,
+        "exact_reduction_s": 16.099595242,
+        "fallback_targets": 0,
+        "graphs": 164,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 663,
+        "modular_reduction_s": 0.312495504,
+        "ordered_masters": 82,
+        "physical_complex_weights_compared": 23616,
+        "point_index": 3,
+        "reconstructed_targets_used": 4276,
+        "scope": "full",
+        "table_read_s": 0.287545896
+      },
+      {
+        "channel": "qqbar",
+        "complex_weights_compared": 9504,
+        "elapsed_s": 2.422392014,
+        "exact_rational_rows_verified": 621,
+        "exact_reduction_s": 0.8441368750000001,
+        "fallback_targets": 0,
+        "graphs": 39,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 139,
+        "modular_reduction_s": 0.029212899,
+        "ordered_masters": 33,
+        "physical_complex_weights_compared": 6336,
+        "point_index": 1,
+        "reconstructed_targets_used": 621,
+        "scope": "full",
+        "table_read_s": 0.027640564
+      },
+      {
+        "channel": "qqbar",
+        "complex_weights_compared": 9504,
+        "elapsed_s": 2.483303833,
+        "exact_rational_rows_verified": 621,
+        "exact_reduction_s": 0.8629196929999997,
+        "fallback_targets": 0,
+        "graphs": 39,
+        "largest_scaled_difference": 0.0,
+        "local_master_maps": 139,
+        "modular_reduction_s": 0.030239061999999997,
+        "ordered_masters": 33,
+        "physical_complex_weights_compared": 6336,
+        "point_index": 3,
+        "reconstructed_targets_used": 621,
+        "scope": "full",
+        "table_read_s": 0.041283739
+      }
+    ]
   }
 }

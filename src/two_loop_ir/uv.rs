@@ -7,6 +7,7 @@ use super::{
     BETA0_LIGHT, BETA0_PURE, C64, CA, CF, Channel, PI, QqBorn, REMOVE_LOOP_FACTOR, TF, ZERO,
     light_hard,
 };
+use crate::renormalization::closed_top_counterterm;
 use crate::renormalization::{TopCoupling, UvCounterterms};
 use std::array;
 
@@ -82,6 +83,53 @@ pub struct LightUvCounterterms {
     pub light_bare_internal_mass: [f64; 4],
     /// Multiplies the zero-closed-flavour bare amplitude divided by ε.
     pub nonfermion_pole: f64,
+}
+
+/// Bare-to-renormalized UV addition for one closed massless and one closed
+/// top flavour. z_l is the light MS-bar coupling counterterm and z_h the
+/// heavy zero-momentum subtraction. As Zα²|lh = 2 z_l z_h, the qq tree
+/// receives 2 z_l z_h. In gg the gluon residues give Zg¹|h=−z_h and
+/// Zg²|lh=−z_l z_h: at g_s⁴, two distinct fermion loops in a gluon
+/// self-energy are one-particle reducible. Consequently the mixed gg tree
+/// term cancels. These coefficients require the *entire* one-loop heavy
+/// contribution, including processes with the Higgs coupled to the loop.
+pub struct MixedUvCounterterms {
+    /// Coefficients of the Born at ε⁻², ε⁻¹, ε⁰.
+    pub born: [f64; 3],
+    /// Coefficients of the one-loop massless contribution at ε⁻¹, ε⁰, ε¹, ε².
+    pub light_bare: [f64; 4],
+    /// Coefficient of the one-loop heavy contribution divided by ε.
+    pub heavy_pole: f64,
+}
+
+impl MixedUvCounterterms {
+    pub fn new(channel: Channel, mt: f64, mu_squared: f64) -> Result<Self, String> {
+        let heavy = closed_top_counterterm(Channel::Qqbar, mt, mu_squared, TopCoupling::Decoupled)?;
+        let h: [f64; 4] = array::from_fn(|i| heavy[i + 1] * REMOVE_LOOP_FACTOR);
+        let zl = -BETA0_LIGHT;
+        let (tree, light) = match channel {
+            Channel::Qqbar => (2. * zl, 2.),
+            Channel::Gg => (0., 1.),
+        };
+        Ok(Self {
+            born: array::from_fn(|i| tree * h[i]),
+            light_bare: h.map(|v| light * v),
+            heavy_pole: 2. * zl,
+        })
+    }
+
+    /// Born orders 0..2; both bare one-loop inputs −2..1. All inputs use
+    /// the MS-bar measure with a stripped and consistent spin/colour projections.
+    /// The output multiplies ε⁻⁴, ε⁻³, ε⁻², ε⁻¹, ε⁰.
+    pub fn addition(&self, born: &[C64; 3], light: &[C64; 4], heavy: &[C64; 4]) -> [C64; 5] {
+        let complex = |v: f64| C64::new(v, 0.);
+        array::from_fn(|i| {
+            let p = i as i32 - 4;
+            convolve(born, 0, &self.born.map(complex), -2, p)
+                + convolve(light, -2, &self.light_bare.map(complex), -1, p)
+                + convolve(heavy, -2, &[complex(self.heavy_pole)], -1, p)
+        })
+    }
 }
 
 fn convolve<const N: usize, const M: usize>(

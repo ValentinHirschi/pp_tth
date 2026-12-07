@@ -1,6 +1,10 @@
 //! Measure native AMF preparation separately from unseen physical endpoints.
 //! Run with `SYMBOLICA_HIDE_BANNER=1` in release mode for JSON on standard output.
 //! `bubble [cache-directory]` can persist the verified AMF source.
+//! `pentagon spec` and `pentagon5d spec` emit physical reference geometries for
+//! `transport_probe/pentagon_oracle.py`. Pass its reference.json to the same mode
+//! to compare straight and complex paths against OneLOop and COLLIER. Add
+//! `--kernel-cache=directory` to measure restoration of the exact connection.
 #[path = "support/closed_top_integrals.rs"]
 mod parameter_integrals;
 use parameter_integrals::gauss_rule;
@@ -60,7 +64,7 @@ fn main() -> Result<()> {
         Some("pentagon5d") => pentagon::benchmark(true),
         None | Some("bubble") => bubble_benchmark(),
         _ => Err(Error::InvalidInput(
-            "expected bubble, triangle, closed-top or pentagon".into(),
+            "expected bubble, triangle, closed-top, pentagon or pentagon5d".into(),
         )),
     }
 }

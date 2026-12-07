@@ -16,8 +16,10 @@ pub use physical::{BankPoint, BankSource, DimensionalBank, PhysicalConnection, P
 mod published;
 pub use published::{LowerControls, PublishedBoundary};
 mod reduction;
+mod row_cache;
 mod source_cache;
 mod symmetries;
+pub mod two_loop_transport;
 #[cfg(test)]
 mod tests;
 pub use symmetries::CommonBank;

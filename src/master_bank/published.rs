@@ -11,7 +11,7 @@ use symbolica::prelude::*;
 use symbolica_amflow::{ComplexFloat, Error, LaurentExpansion, Precision, Result};
 
 mod condition;
-mod input;
+pub(super) mod input;
 pub use condition::LowerControls;
 use input::Sample;
 

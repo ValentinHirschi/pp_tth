@@ -5,7 +5,6 @@
 //! orders on the s-channel propagator. With H on the closed top triangle,
 //! the light bubble dresses either gluon entering that triangle.
 mod bank;
-pub use bank::{OrderedFermionMasters, gg_open_line_master_keys, qqbar_master_keys};
 use crate::{
     amplitude::{
         C64, ClosedTopScalars, GG_COLOUR_GRAM, GgBorn, QqBorn, QqHeavyQuarkProjection,
@@ -15,6 +14,7 @@ use crate::{
     renormalization::{TopCoupling, closed_top_counterterm},
     transport::{BubbleValues, reconstructed_dimension_taylor},
 };
+pub use bank::{OrderedFermionMasters, gg_open_line_master_keys, qqbar_master_keys};
 use serde::Serialize;
 use std::{array, f64::consts::PI};
 use symbolica::prelude::RealLike;
@@ -193,6 +193,40 @@ fn weights(
 pub struct MixedFermionProjection {
     light: [f64; 5],
     light_gluon: [f64; 5],
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn physical_bubble_evolution_preserves_branch_and_uncorrelated_loop_order() {
+        let b = MasslessBubbleSpectrum {
+            s_over_mt_squared: 3.,
+            coefficients: [
+                C64::new(1., 0.),
+                C64::new(0.4, PI),
+                C64::new(-2., 5.),
+                C64::new(2., -4.),
+            ],
+        };
+        let c = b.at_virtuality(11.).unwrap();
+        let back = c.at_virtuality(3.).unwrap();
+        for (v, w) in back.coefficients.into_iter().zip(b.coefficients) {
+            assert!((v - w).norm_squared() < 2e-29);
+        }
+        let t = product(b.coefficients, b.coefficients);
+        assert_eq!(t[0], ZERO);
+        assert_eq!(t[1], ZERO);
+        assert_eq!(t[2], C64::new(1., 0.));
+        assert_eq!(t[3], b.coefficients[1] * 2.);
+        assert!(
+            (t[4] - (b.coefficients[1] * b.coefficients[1] + b.coefficients[2] * 2.))
+                .norm_squared()
+                < 1e-28
+        );
+        assert!(b.at_virtuality(-1.).is_err());
+    }
 }
 impl MixedFermionProjection {
     /// Read the reconstructed light-quark trace and triangle coefficients once.

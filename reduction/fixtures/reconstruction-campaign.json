@@ -1,0 +1,258 @@
+{
+  "additional_evidence": {
+    "reduction/examples/box_curvature.rs": "d19a2f912b06d853aa46f32d81b6523cd6fce946826d3b1851fc9ec5f51945cf",
+    "reduction/examples/verify_connection.py": "b059182a3fc7a8b9493bbad9a5a3e79c469b7230093cd423d0240b374a1ce6e1",
+    "reduction/fixtures/box-de-exact-curvature.json": "9c313b0b4338ce28bc091a35c0e6a41d3f3f986b8f8bb2afa0f2643b64bdbb48",
+    "reduction/fixtures/box-de-native-exact-curvature.json": "5ba464c518823e5b271a03bd20ed87f31e7e8a551f92e132d96b8873e9190103",
+    "reduction/fixtures/pentagon-full-sparse-attempt.json": "dbf202be364f5a2f6754e9df91f3224a0058b85da701f0ca1899ed4750b0e552",
+    "reduction/fixtures/rank-three-full-sparse-attempt.json": "438b70b9b50e4f6a12468f3ce3f3b41398e97830ec2cf5e7e7b9eab2238de769"
+  },
+  "box_validation_binary_sha256": "bd4c4cc7f5583b679dd07546510a711e76f32b4b8f96da9578787d1452bc1507",
+  "build": [
+    "cargo build --manifest-path reduction/Cargo.toml --release --locked --offline -j4 --example reconstruct",
+    "cargo build --release --locked --offline -j4 --example master_bank"
+  ],
+  "build_profile": "release",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "cargo_lock_sha256": "cd296bd307486f91eb24a08c4dbf7b1358952c043f4871d64ddb0332070c681e",
+  "execution": "One native process per row, shared lock, explicit independent validation. The executable and validator snapshots were held constant across rows.",
+  "historic_box_validation": {
+    "description": "First 17:50 run. The later common replay records the digest of the actual validation executable.",
+    "original_binary_digest_recorded": false,
+    "wall_seconds": 0.010798552
+  },
+  "reconstruction_binary_sha256": "63af14b0e5628ca461c3c3bb182e094acfc5cbfd1ec02233d7288d0adc5925e9",
+  "replay": {
+    "environment": {
+      "PP_TTH_BOX_ORACLE": "target/release/examples/master_bank"
+    },
+    "shared_host_lock": "/tmp/pp-tth-symbolica-${UID}.lock",
+    "working_directory": "pp_tth package root"
+  },
+  "runs": [
+    {
+      "artifact": "data/reductions/bubble-reconstruction.json",
+      "artifact_sha256": "7e6bd58eda050b1b5696e9119d483c779969d892ec078354b164e571742a5dbb",
+      "elapsed_wall_seconds": 0.013153015,
+      "family": "bubble",
+      "fixed_mass_ratio": null,
+      "metrics": "reduction/fixtures/bubble-reconstruction-metrics.json",
+      "metrics_sha256": "e9dc4a263d581e82f061dfe9c0f5082b6ab1decf4bef8589c043c8ada0e8489e",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "bubble",
+        "data/reductions/bubble-reconstruction.json",
+        "reduction/fixtures/bubble-reconstruction-metrics.json"
+      ]
+    },
+    {
+      "artifact": "data/reductions/gluon-triangle-reconstruction.json",
+      "artifact_sha256": "e17626254782dfb83641a43378aae92d23e7fd77fc75c93ba5ce4eec3650d4b1",
+      "elapsed_wall_seconds": 0.011702179,
+      "family": "gluon-triangle",
+      "fixed_mass_ratio": null,
+      "metrics": "reduction/fixtures/gluon-triangle-reconstruction-metrics.json",
+      "metrics_sha256": "afccd5546befeac178a1b4ac029f4170bf5e6b495caee530aa4a7554e5f42161",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "gluon-triangle",
+        "data/reductions/gluon-triangle-reconstruction.json",
+        "reduction/fixtures/gluon-triangle-reconstruction-metrics.json"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/triangle-reconstruction.json",
+      "artifact_sha256": "7ea910bce95d82005cfa43c344c9c38b5c2339a801b5e62da714fdfdbd612859",
+      "elapsed_wall_seconds": 0.015386104,
+      "family": "triangle",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/triangle-reconstruction-metrics.json",
+      "metrics_sha256": "dcf0ba809c5cc410fcebbdf6de6ebf27f02e9d7872b2b28f2a5d92035d9b3479",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "triangle",
+        "reduction/fixtures/triangle-reconstruction.json",
+        "reduction/fixtures/triangle-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "data/reductions/triangle-de-reconstruction.json",
+      "artifact_sha256": "6217ca81ee6f1cf31204084db7ad58f9d9f52d069fd7fd8a72e4ead9138fc4d8",
+      "elapsed_wall_seconds": 1.995513284,
+      "family": "triangle-de",
+      "fixed_mass_ratio": "1562500/3003289",
+      "metrics": "reduction/fixtures/triangle-de-reconstruction-metrics.json",
+      "metrics_sha256": "111c6a90c1e5c17a4238fa293f4620b8440fc789776127ff6123b210025bc73d",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "triangle-de",
+        "data/reductions/triangle-de-reconstruction.json",
+        "reduction/fixtures/triangle-de-reconstruction-metrics.json",
+        "1562500/3003289"
+      ]
+    },
+    {
+      "artifact": "data/reductions/closed-top-triangle-de-reconstruction.json",
+      "artifact_sha256": "e8c25bb8174e46073099469bd2dcff8a767dc48a733b828ae23590240564df64",
+      "elapsed_wall_seconds": 2.429715411,
+      "family": "closed-top-triangle-de",
+      "fixed_mass_ratio": "1562500/3003289",
+      "metrics": "reduction/fixtures/closed-top-triangle-de-reconstruction-metrics.json",
+      "metrics_sha256": "5eaa5317e6c570072bab561a802f772d7bfa902ba650bde3a2d4f5a9d8e0410e",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "closed-top-triangle-de",
+        "data/reductions/closed-top-triangle-de-reconstruction.json",
+        "reduction/fixtures/closed-top-triangle-de-reconstruction-metrics.json",
+        "1562500/3003289"
+      ]
+    },
+    {
+      "artifact": "data/reductions/closed-top-paper-triangle-de-reconstruction.json",
+      "artifact_sha256": "68f76bad7bd33fbec2b8ad47e4f89695da6eead676dbe90eeb17b300a6c57ee3",
+      "elapsed_wall_seconds": 0.406695673,
+      "family": "closed-top-triangle-de",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/closed-top-paper-triangle-de-reconstruction-metrics.json",
+      "metrics_sha256": "ae46b3efa5a7a269743ab05e04a57f8ca4ba9b0023c6f878bcaf13b0834ec04b",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "closed-top-triangle-de",
+        "data/reductions/closed-top-paper-triangle-de-reconstruction.json",
+        "reduction/fixtures/closed-top-paper-triangle-de-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/box-reconstruction.json",
+      "artifact_sha256": "0de30853357a975ae01b4b3a75cb4467f304f6ef2316e7e2a5088c16e74f1aa6",
+      "elapsed_wall_seconds": 0.034094672,
+      "family": "box",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/box-reconstruction-metrics.json",
+      "metrics_sha256": "6e9565433f868addbbce2059cdf6bea35bf1957123ef08e05bdfc9d97ebb92d4",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "box",
+        "reduction/fixtures/box-reconstruction.json",
+        "reduction/fixtures/box-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/box-full-reconstruction.json",
+      "artifact_sha256": "5d461aa55b4e713751abce8d22d4b4c7555ec6f50d10743ad9673b03096d2a45",
+      "elapsed_wall_seconds": 0.565227782,
+      "family": "box-full",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/box-full-reconstruction-metrics.json",
+      "metrics_sha256": "5a88e8fe7e64a01b5184f7cbc257448c5eb8d872a8ab8e006610a9aff7cb57e5",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "box-full",
+        "reduction/fixtures/box-full-reconstruction.json",
+        "reduction/fixtures/box-full-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/box-de-reconstruction.json",
+      "artifact_sha256": "99b0fddadf7148c7bf3b67ac5b5c6f9a7816ce4025357185335da03a92de08dc",
+      "elapsed_wall_seconds": 4.941797143,
+      "family": "box-de",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/box-de-reconstruction-metrics.json",
+      "metrics_sha256": "ff9287cea424c3dcd7f3688abc6730e95d6c05cd0430c2d4e57b925657fdb9d7",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "box-de",
+        "reduction/fixtures/box-de-reconstruction.json",
+        "reduction/fixtures/box-de-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/pentagon-degree-survey.json",
+      "artifact_sha256": "1716a243f7d88cf65ff0bdfe3714b54e948666fba3832af55e3106420875f8d1",
+      "elapsed_wall_seconds": 0.341834392,
+      "family": "pentagon-survey",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/pentagon-degree-survey-metrics.json",
+      "metrics_sha256": "537eaa681c3ac1f94e382ab4f11049af8c066ec064d3819d3676f1e354ed98c1",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "pentagon-survey",
+        "reduction/fixtures/pentagon-degree-survey.json",
+        "reduction/fixtures/pentagon-degree-survey-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/pentagon-boxes-reconstruction.json",
+      "artifact_sha256": "de45cdd4f9d475cc7ee4aa0271c08e472913894be2040b5ec94905806e481e84",
+      "elapsed_wall_seconds": 3.9435004989999998,
+      "family": "pentagon-boxes",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/pentagon-boxes-reconstruction-metrics.json",
+      "metrics_sha256": "93d43f54a3d63722033d54020fc959b71e2021bdd7c1750ab4fbf26122c67cd3",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "pentagon-boxes",
+        "reduction/fixtures/pentagon-boxes-reconstruction.json",
+        "reduction/fixtures/pentagon-boxes-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/rank-three-degree-survey.json",
+      "artifact_sha256": "4c97b2b56bdb7d50731d51e66e1618a0a0b5a1838ef86bb87600b9eb4bc8afdd",
+      "elapsed_wall_seconds": 3.821063715,
+      "family": "rank-three-survey",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/rank-three-degree-survey-metrics.json",
+      "metrics_sha256": "c76be90615ee39a9fc0eccfa0af2dcbf187bab492ac3ea9456f48e063264daa8",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "rank-three-survey",
+        "reduction/fixtures/rank-three-degree-survey.json",
+        "reduction/fixtures/rank-three-degree-survey-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/rank-three-reconstruction.json",
+      "artifact_sha256": "80f35b3a7df3de0e154325d1659eb53746116c5222083618ffce1fad2fe33697",
+      "elapsed_wall_seconds": 69.996898795,
+      "family": "rank-three-first",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/rank-three-reconstruction-metrics.json",
+      "metrics_sha256": "e5883424a2695ff9551454a1bcf3d48b90307eba57ef3dce4de3d7b4727123fd",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "rank-three-first",
+        "reduction/fixtures/rank-three-reconstruction.json",
+        "reduction/fixtures/rank-three-reconstruction-metrics.json",
+        "12/23"
+      ]
+    },
+    {
+      "artifact": "reduction/fixtures/pentagon-reconstruction.json",
+      "artifact_sha256": "0ff02ac28f7f7cfb0f61fd49e63ca4ec0c0eeabb927ebad9bcd783bc0a646dd7",
+      "elapsed_wall_seconds": 34.754566488,
+      "family": "pentagon",
+      "fixed_mass_ratio": "12/23",
+      "metrics": "reduction/fixtures/pentagon-reconstruction-metrics.json",
+      "metrics_sha256": "ba9d70eb09070ae5cb34dbdbecd0183d147fc17afee558f3afe2876cdab3f774",
+      "replay_argv_from_package_root": [
+        "reduction/target/release/examples/reconstruct",
+        "pentagon",
+        "reduction/fixtures/pentagon-reconstruction.json",
+        "reduction/fixtures/pentagon-reconstruction-metrics.json",
+        "12/23"
+      ]
+    }
+  ],
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (built from a source tarball)",
+  "schema": "pp-tth-native-reconstruction-campaign-v1"
+}

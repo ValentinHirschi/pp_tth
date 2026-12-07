@@ -20,36 +20,6 @@ use symbolica::prelude::Rational;
 use symbolica_amflow::{FlowOptions, RunContext};
 const EULER: f64 = 0.577_215_664_901_532_9;
 
-fn contour(point: &ClosedTopPoint, inv: [f64; 3]) -> Result<ClosedTopScalars> {
-    let mut prior = parameter_integrals::closed_top_parameter_spectra(point, 96);
-    let order = [4, 1, 2, 3, 0]; // parameter integral uses C0,Bs,Bu,Bh,A0
-    for n in [192, 384, 768, 1536] {
-        let fine = parameter_integrals::closed_top_parameter_spectra(point, n);
-        let mut solved = true;
-        let mut coefficients = Vec::new();
-        let mut absolute_errors = Vec::new();
-        for power in 0..5 {
-            let row = order.map(|i| fine[i][power]);
-            let errors = order.map(|i| (fine[i][power] - prior[i][power]).norm_squared().sqrt());
-            solved &= row
-                .iter()
-                .zip(&errors)
-                .all(|(v, e)| *e < 3e-12 * (1.0 + v.norm_squared().sqrt()));
-            coefficients.push(row);
-            absolute_errors.push(errors);
-        }
-        if solved {
-            return Ok(ClosedTopScalars {
-                invariants: inv,
-                coefficients,
-                absolute_errors,
-            });
-        }
-        prior = fine;
-    }
-    Err("timelike parameter integral failed the nested quadrature check".into())
-}
-
 fn reference_scalars(invariants: [f64; 3], data: &Row) -> Result<ClosedTopScalars> {
     let pole = [1., 1., 1., 1., 0.].map(|x| C64::new(x, 0.));
     let value = |name: &str| -> Result<C64> {
@@ -252,7 +222,9 @@ fn main() -> Result<()> {
                 2,
             )?)
         } else if quadrature {
-            Some(contour(&target, inv)?)
+            Some(parameter_integrals::adaptive_closed_top_spectra(
+                &target, inv,
+            )?)
         } else if let Some(dir) = &cache {
             if !kernels.contains_key(&h) {
                 let anchor = ClosedTopPoint {
@@ -301,7 +273,7 @@ fn main() -> Result<()> {
             }
         }
         let native_vs_contour = if direct || cache.is_some() {
-            let control = contour(&target, inv)?;
+            let control = parameter_integrals::adaptive_closed_top_spectra(&target, inv)?;
             let mut master_delta = 0.0_f64;
             for (got, want) in scalars.coefficients.iter().zip(&control.coefficients) {
                 for (a, b) in got.iter().zip(want) {

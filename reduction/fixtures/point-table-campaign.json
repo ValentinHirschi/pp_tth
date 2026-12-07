@@ -117,6 +117,140 @@
             "table_read_s": 0.042552864,
             "physical_complex_weights_compared": 6336,
             "padded_zero_colour_entries": 3168
+          },
+          "public_virtual_assembly": {
+            "status": "compared",
+            "point": "archived",
+            "requested_through": 0,
+            "required_positive": [
+              {
+                "column": 0,
+                "lines": 1,
+                "through": 1
+              },
+              {
+                "column": 1,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 2,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 3,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 4,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 5,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 6,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 7,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 10,
+                "lines": 2,
+                "through": 1
+              }
+            ],
+            "missing_scalar_orders": {},
+            "preparation_seconds": 0.548328027,
+            "numerator_seconds": 0.32775799300000014,
+            "reduction_seconds": 0.022535331999999995,
+            "bare_sum": [
+              {
+                "im": 4.764560328305439e-22,
+                "re": -5.247547106491373e-05
+              },
+              {
+                "im": 9.370700491618352e-05,
+                "re": 0.000910873706527741
+              },
+              {
+                "im": -0.001012507214480285,
+                "re": -0.00664598173333732
+              }
+            ],
+            "renormalized_sum": [
+              {
+                "im": 4.764560328305439e-22,
+                "re": -5.247547106491373e-05
+              },
+              {
+                "im": 9.370700491618352e-05,
+                "re": 0.0005220585165842633
+              },
+              {
+                "im": -0.001012507214480285,
+                "re": -0.004527480271120512
+              }
+            ],
+            "born_sum": 0.001553736420514527,
+            "normal_entry": "VirtualProcess::project_at_with_table / VirtualProjection::assemble_supplied",
+            "runtime_diagnostics": {
+              "charts": 0,
+              "exact_recurrence_targets": 0,
+              "first_weight_power": -1,
+              "graphs": 39,
+              "highest_master_power_needed": 1,
+              "largest_spurious_pole": 0.0,
+              "master_source": "OneLOop ordered unit corners, independently checked scalar epsilon coefficients",
+              "master_transport_seconds": 0.0,
+              "master_verified_digits": 14,
+              "masters": 33,
+              "modular_local_masters": 139,
+              "modular_table_targets": 621,
+              "numerator_accuracy": {
+                "condition": {
+                  "cartesian": 36.51016358981302,
+                  "denominator_coordinates": 20.0,
+                  "external_gram": 698.2478905324145
+                },
+                "held_out_sites": 78,
+                "meets_requested_tolerance": true,
+                "requested_relative_tolerance": 1e-08,
+                "worst_cartesian_residual": 1.1691962214265663e-14,
+                "worst_graph": "D28",
+                "worst_target_residual": 1.588046813959628e-14
+              },
+              "numerator_holdout_max_scaled_error": 1.588046813959628e-14,
+              "numerator_seconds": 0.32775799300000014,
+              "projection_seconds": 0.000983334,
+              "reduction_seconds": 0.022535331999999995,
+              "scalar_targets": 621
+            },
+            "independent_MadLoop": {
+              "complex_coefficients": 102,
+              "maximum_absolute": 3.0071226310672554e-16,
+              "maximum_over_born": 7.586494911163404e-13,
+              "worst": "-+++/bare/epsilon^0"
+            },
+            "maximum_MadLoop_Born_difference": 1.951563910473908e-18,
+            "equal_to_exact_recurrence_spin_sums": {
+              "born_sum": true,
+              "bare_sum": false,
+              "renormalized_sum": false
+            },
+            "max_absolute_difference_vs_exact_recurrence_spin_sums": {
+              "bare_sum": 1.885971796620903e-22,
+              "renormalized_sum": 1.885971796620903e-22
+            }
           }
         },
         "gg": {
@@ -190,6 +324,476 @@
             "scope": "full",
             "table_read_s": 0.273935176,
             "physical_complex_weights_compared": 23616,
+            "padded_zero_colour_entries": 0
+          },
+          "public_virtual_assembly": {
+            "status": "compared",
+            "point": "archived",
+            "requested_through": 0,
+            "required_positive": [
+              {
+                "column": 0,
+                "lines": 1,
+                "through": 1
+              },
+              {
+                "column": 1,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 2,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 3,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 4,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 5,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 6,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 7,
+                "lines": 2,
+                "through": 1
+              },
+              {
+                "column": 12,
+                "lines": 2,
+                "through": 1
+              }
+            ],
+            "missing_scalar_orders": {},
+            "preparation_seconds": 3.786246601,
+            "numerator_seconds": 5.0219653000000015,
+            "reduction_seconds": 0.21406809900000004,
+            "bare_sum": [
+              {
+                "im": 1.647519577477399e-20,
+                "re": -0.00020860058101801254
+              },
+              {
+                "im": -0.0006086776268976529,
+                "re": 0.002973645639843259
+              },
+              {
+                "im": 0.006799395231515034,
+                "re": -0.018169363526526934
+              }
+            ],
+            "renormalized_sum": [
+              {
+                "im": 1.647519577477399e-20,
+                "re": -0.00020860058101801254
+              },
+              {
+                "im": -0.0006086776268976529,
+                "re": 0.00225108415998598
+              },
+              {
+                "im": 0.006799395231515036,
+                "re": -0.014075835201490056
+              }
+            ],
+            "born_sum": 0.0027450736166469035,
+            "normal_entry": "VirtualProcess::project_at_with_table / VirtualProjection::assemble_supplied",
+            "runtime_diagnostics": {
+              "charts": 0,
+              "exact_recurrence_targets": 0,
+              "first_weight_power": -1,
+              "graphs": 164,
+              "highest_master_power_needed": 1,
+              "largest_spurious_pole": 0.0,
+              "master_source": "OneLOop ordered unit corners, independently checked scalar epsilon coefficients",
+              "master_transport_seconds": 0.0,
+              "master_verified_digits": 13,
+              "masters": 82,
+              "modular_local_masters": 663,
+              "modular_table_targets": 4276,
+              "numerator_accuracy": {
+                "condition": {
+                  "cartesian": 36.51016358981302,
+                  "denominator_coordinates": 20.0,
+                  "external_gram": 698.2478905324145
+                },
+                "held_out_sites": 328,
+                "meets_requested_tolerance": true,
+                "requested_relative_tolerance": 1e-08,
+                "worst_cartesian_residual": 1.985933787702721e-14,
+                "worst_graph": "D147",
+                "worst_target_residual": 2.0365004667122934e-14
+              },
+              "numerator_holdout_max_scaled_error": 2.0365004667122934e-14,
+              "numerator_seconds": 5.0219653000000015,
+              "projection_seconds": 0.003694205,
+              "reduction_seconds": 0.21406809900000004,
+              "scalar_targets": 4276
+            },
+            "independent_MadLoop": {
+              "complex_coefficients": 102,
+              "maximum_absolute": 3.707451483632268e-16,
+              "maximum_over_born": 1.9420430512429336e-10,
+              "worst": "+-+-/ren/epsilon^0"
+            },
+            "maximum_MadLoop_Born_difference": 3.0357660829594124e-18,
+            "equal_to_exact_recurrence_spin_sums": {
+              "born_sum": true,
+              "bare_sum": false,
+              "renormalized_sum": false
+            },
+            "max_absolute_difference_vs_exact_recurrence_spin_sums": {
+              "bare_sum": 1.0842021724855044e-19,
+              "renormalized_sum": 1.6846911808998269e-22
+            }
+          }
+        }
+      }
+    },
+    {
+      "archive_index": 1,
+      "archive_id": "nearby2",
+      "sqrt_s_GeV": 500.0,
+      "point": {
+        "chart": [
+          "h",
+          "s",
+          "t13",
+          "t14",
+          "t23",
+          "t24"
+        ],
+        "coordinates": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3964559836902553/2251799813685248",
+          "-2977351163271727/2251799813685248",
+          "-4670458236690253/2251799813685248",
+          "-6150924504039493/2251799813685248"
+        ],
+        "hash": "2fbdfd20b09d7ced8c3d99ff7a00d9b0be03f4b8ce2606d4d687a548d304f106",
+        "id": "one-loop-probes-1"
+      },
+      "channels": {
+        "qq": {
+          "native_target_manifest_sha256": "731720227f5d40e69a71796eab8d8f9cc0aa9980727b4ac808647ab08d64f578",
+          "raw_table_sha256": "d5ee34d9cfeed3caa394659b80d5c7498dc11199561823bd43d22905c3c21102",
+          "raw_table_bytes": 518403,
+          "canonical_coefficient_sha256": "0ee9f9a313a92239da95623d6105fa06f4e6beaf5c344efaff44a1406a25e6b7",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "f9b0fea85501a75f4a772998899b8f508d70ecb9",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 21,
+          "real_signed_target_rows": 621,
+          "target_rows_containing_negative_powers": 409,
+          "target_rows_containing_auxiliary_ISP_numerators": 236,
+          "target_count_by_negative_power_rank": {
+            "0": 212,
+            "1": 295,
+            "2": 107,
+            "3": 7
+          },
+          "sum_local_master_columns_by_family": 139,
+          "ordered_global_master_count": 33,
+          "all_zero_families": 0,
+          "dense_entries": 5589,
+          "nonzero_entries": 1498,
+          "sum_distinct_nonzero_functions_by_family": 1365,
+          "max_epsilon_numerator_degree": 2,
+          "max_epsilon_denominator_degree": 2,
+          "max_rational_coefficient_height_bits": 954,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            32
+          ],
+          "training_prime_family_pairs": 299,
+          "accepted_training_epsilon_samples": 1825,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 33534,
+          "full_IBP_row_reselections": 42,
+          "initial_setup_seconds": 0.427436703,
+          "survey_fitting_and_candidate_validation_seconds": 5.074338271,
+          "family_total_seconds": 6.703969558,
+          "process_reconstruction_seconds": 6.728903868,
+          "comparison_to_first_500_GeV_exact_coefficients": {
+            "shared_nonzero_labelled_target_master_pairs": 1498,
+            "changed_rational_functions_on_common_pairs": 1296,
+            "nonzero_only_in_first_event": 0,
+            "nonzero_only_in_this_event": 0
+          },
+          "native_runtime_comparison": {
+            "channel": "qqbar",
+            "complex_weights_compared": 9504,
+            "elapsed_s": 2.422392014,
+            "exact_rational_rows_verified": 621,
+            "exact_reduction_s": 0.8441368750000001,
+            "fallback_targets": 0,
+            "graphs": 39,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 139,
+            "modular_reduction_s": 0.029212899,
+            "ordered_masters": 33,
+            "physical_complex_weights_compared": 6336,
+            "point_index": 1,
+            "reconstructed_targets_used": 621,
+            "scope": "full",
+            "table_read_s": 0.027640564,
+            "padded_zero_colour_entries": 3168
+          }
+        },
+        "gg": {
+          "native_target_manifest_sha256": "45860497c4b93e575ef8bc781e132c0ee0af8c5b4a9a04579aca0a15a4165e74",
+          "raw_table_sha256": "f6d173277e5d107ba68a3db3e5c4df26d300c8c50a12558191ba875a8448560f",
+          "raw_table_bytes": 4277108,
+          "canonical_coefficient_sha256": "794ecbb80a5ae26a6f9dae77819932e60caafc0c90523cdb92d2c938356309bd",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "f9b0fea85501a75f4a772998899b8f508d70ecb9",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 81,
+          "real_signed_target_rows": 4276,
+          "target_rows_containing_negative_powers": 3211,
+          "target_rows_containing_auxiliary_ISP_numerators": 1233,
+          "target_count_by_negative_power_rank": {
+            "0": 1065,
+            "1": 1943,
+            "2": 1107,
+            "3": 158,
+            "4": 3
+          },
+          "sum_local_master_columns_by_family": 663,
+          "ordered_global_master_count": 82,
+          "all_zero_families": 2,
+          "dense_entries": 53818,
+          "nonzero_entries": 11156,
+          "sum_distinct_nonzero_functions_by_family": 10369,
+          "max_epsilon_numerator_degree": 3,
+          "max_epsilon_denominator_degree": 3,
+          "max_rational_coefficient_height_bits": 1191,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            37
+          ],
+          "training_prime_family_pairs": 1645,
+          "accepted_training_epsilon_samples": 11147,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 322908,
+          "full_IBP_row_reselections": 162,
+          "initial_setup_seconds": 2.838183725,
+          "survey_fitting_and_candidate_validation_seconds": 63.420924636,
+          "family_total_seconds": 75.78239852,
+          "process_reconstruction_seconds": 75.893169244,
+          "comparison_to_first_500_GeV_exact_coefficients": {
+            "shared_nonzero_labelled_target_master_pairs": 11156,
+            "changed_rational_functions_on_common_pairs": 10138,
+            "nonzero_only_in_first_event": 0,
+            "nonzero_only_in_this_event": 0
+          },
+          "native_runtime_comparison": {
+            "channel": "gg",
+            "complex_weights_compared": 23616,
+            "elapsed_s": 40.012784745,
+            "exact_rational_rows_verified": 4276,
+            "exact_reduction_s": 16.361318587000007,
+            "fallback_targets": 0,
+            "graphs": 164,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 663,
+            "modular_reduction_s": 0.297489882,
+            "ordered_masters": 82,
+            "physical_complex_weights_compared": 23616,
+            "point_index": 1,
+            "reconstructed_targets_used": 4276,
+            "scope": "full",
+            "table_read_s": 0.284560073,
+            "padded_zero_colour_entries": 0
+          }
+        }
+      }
+    },
+    {
+      "archive_index": 3,
+      "archive_id": "sqrt750",
+      "sqrt_s_GeV": 750.0,
+      "point": {
+        "chart": [
+          "h",
+          "s",
+          "t13",
+          "t14",
+          "t23",
+          "t24"
+        ],
+        "coordinates": [
+          "2343056035488559/4503599627370496",
+          "2635938039924629/140737488355328",
+          "-4041318281743353/1125899906842624",
+          "-4702471626796835/562949953421312",
+          "-7275557875642155/1125899906842624",
+          "-5400120030034339/2251799813685248"
+        ],
+        "hash": "be974b9f9fad8fc6a074d5b532ac94a995b785f27fb43d0f96fef50fae918489",
+        "id": "one-loop-probes-3"
+      },
+      "channels": {
+        "qq": {
+          "native_target_manifest_sha256": "126574d80f8b078ed978238ebb60353f453eff18c90c963d8592e7ad03969ac7",
+          "raw_table_sha256": "b513d2caef465c3085a14e334ab596b5e6d092e163c45abead17f416a38f0d70",
+          "raw_table_bytes": 530683,
+          "canonical_coefficient_sha256": "487638ea80f8e51e0cccfbad5808d4c08a407bc938a0a30973006c1f537f870f",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "f9b0fea85501a75f4a772998899b8f508d70ecb9",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 21,
+          "real_signed_target_rows": 621,
+          "target_rows_containing_negative_powers": 409,
+          "target_rows_containing_auxiliary_ISP_numerators": 236,
+          "target_count_by_negative_power_rank": {
+            "0": 212,
+            "1": 295,
+            "2": 107,
+            "3": 7
+          },
+          "sum_local_master_columns_by_family": 139,
+          "ordered_global_master_count": 33,
+          "all_zero_families": 0,
+          "dense_entries": 5589,
+          "nonzero_entries": 1498,
+          "sum_distinct_nonzero_functions_by_family": 1365,
+          "max_epsilon_numerator_degree": 2,
+          "max_epsilon_denominator_degree": 2,
+          "max_rational_coefficient_height_bits": 999,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            34
+          ],
+          "training_prime_family_pairs": 309,
+          "accepted_training_epsilon_samples": 1884,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 33534,
+          "full_IBP_row_reselections": 42,
+          "initial_setup_seconds": 0.441613693,
+          "survey_fitting_and_candidate_validation_seconds": 6.085621334,
+          "family_total_seconds": 7.959383943,
+          "process_reconstruction_seconds": 8.029334013,
+          "comparison_to_first_500_GeV_exact_coefficients": {
+            "shared_nonzero_labelled_target_master_pairs": 1498,
+            "changed_rational_functions_on_common_pairs": 1327,
+            "nonzero_only_in_first_event": 0,
+            "nonzero_only_in_this_event": 0
+          },
+          "native_runtime_comparison": {
+            "channel": "qqbar",
+            "complex_weights_compared": 9504,
+            "elapsed_s": 2.483303833,
+            "exact_rational_rows_verified": 621,
+            "exact_reduction_s": 0.8629196929999997,
+            "fallback_targets": 0,
+            "graphs": 39,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 139,
+            "modular_reduction_s": 0.030239061999999997,
+            "ordered_masters": 33,
+            "physical_complex_weights_compared": 6336,
+            "point_index": 3,
+            "reconstructed_targets_used": 621,
+            "scope": "full",
+            "table_read_s": 0.041283739,
+            "padded_zero_colour_entries": 3168
+          }
+        },
+        "gg": {
+          "native_target_manifest_sha256": "9e6c9d3bee8e1c7ce8424c4bfb2b8a64356fdf6bcd00a0f1429b31618e0aba0b",
+          "raw_table_sha256": "95cf39d8ba76eac2222eabca51829a9b252ec1605a4cfa2fd6df93d9e7edbe83",
+          "raw_table_bytes": 4374452,
+          "canonical_coefficient_sha256": "adf638aa2ca6d999251254f79b8f65652def15fe2c6298ce6fecbf3a7aa972d8",
+          "source": {
+            "exporter_digest": "dc65c5d326fb0c613e2aa5acc8ed155900261240fdd2cc530ace06d1ee0a86bd",
+            "project_revision": "f9b0fea85501a75f4a772998899b8f508d70ecb9",
+            "rustred": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+            "symbolica": "394f6e16d97823ac3920e95a5537741a26622dcd"
+          },
+          "routed_families": 81,
+          "real_signed_target_rows": 4276,
+          "target_rows_containing_negative_powers": 3211,
+          "target_rows_containing_auxiliary_ISP_numerators": 1233,
+          "target_count_by_negative_power_rank": {
+            "0": 1065,
+            "1": 1943,
+            "2": 1107,
+            "3": 158,
+            "4": 3
+          },
+          "sum_local_master_columns_by_family": 663,
+          "ordered_global_master_count": 82,
+          "all_zero_families": 2,
+          "dense_entries": 53818,
+          "nonzero_entries": 11156,
+          "sum_distinct_nonzero_functions_by_family": 10369,
+          "max_epsilon_numerator_degree": 3,
+          "max_epsilon_denominator_degree": 3,
+          "max_rational_coefficient_height_bits": 1214,
+          "min_and_max_training_primes_per_nonzero_family": [
+            5,
+            37
+          ],
+          "training_prime_family_pairs": 1696,
+          "accepted_training_epsilon_samples": 11498,
+          "singular_training_samples": 0,
+          "unusable_survey_or_heldout_samples": 0,
+          "fresh_all_cell_checks": 322908,
+          "full_IBP_row_reselections": 162,
+          "initial_setup_seconds": 2.763233628,
+          "survey_fitting_and_candidate_validation_seconds": 65.59388118,
+          "family_total_seconds": 77.50520723,
+          "process_reconstruction_seconds": 77.619342356,
+          "comparison_to_first_500_GeV_exact_coefficients": {
+            "shared_nonzero_labelled_target_master_pairs": 11156,
+            "changed_rational_functions_on_common_pairs": 10244,
+            "nonzero_only_in_first_event": 0,
+            "nonzero_only_in_this_event": 0
+          },
+          "native_runtime_comparison": {
+            "channel": "gg",
+            "complex_weights_compared": 23616,
+            "elapsed_s": 39.53370213,
+            "exact_rational_rows_verified": 4276,
+            "exact_reduction_s": 16.099595242,
+            "fallback_targets": 0,
+            "graphs": 164,
+            "largest_scaled_difference": 0.0,
+            "local_master_maps": 663,
+            "modular_reduction_s": 0.312495504,
+            "ordered_masters": 82,
+            "physical_complex_weights_compared": 23616,
+            "point_index": 3,
+            "reconstructed_targets_used": 4276,
+            "scope": "full",
+            "table_read_s": 0.287545896,
             "padded_zero_colour_entries": 0
           }
         }

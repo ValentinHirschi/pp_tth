@@ -7,6 +7,7 @@ use pp_tth::families::Channel;
 use pp_tth::kinematics::PhaseSpacePoint;
 use pp_tth::master_bank::BankPoint;
 use pp_tth::renormalization::born_and_poles;
+use pp_tth::two_loop_ir::{light_poles_for_flavours, light_poles_from_full};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::io::{self, BufWriter, Write};
@@ -19,6 +20,7 @@ enum Contribution {
     LightQuark,
     BornAndPoles,
     FullVirtual,
+    TwoLoopLightPoles,
 }
 
 fn quark_channel() -> Channel {
@@ -68,8 +70,9 @@ struct Request {
     anchor: Option<Momenta>,
     anchor_reduction_table: Option<PathBuf>,
     published_boundary: Option<PathBuf>,
-    #[serde(flatten)]
-    full_options: FullVirtualOptions,
+    last_epsilon_power: Option<i32>,
+    source_digits: Option<u32>,
+    warm_digits: Option<u32>,
     #[serde(flatten)]
     extra: BTreeMap<String, serde_json::Value>,
 }
@@ -85,7 +88,9 @@ fn evaluate_request(request: Request) -> Result<(), String> {
     if !(mu_squared.is_finite() && mu_squared > 0.) {
         return Err("μ² must be finite and positive".into());
     }
-    let full = matches!(request.contribution, Contribution::FullVirtual);
+    let two_loop = matches!(request.contribution, Contribution::TwoLoopLightPoles);
+    let native_gluon_hard = two_loop && request.channel == Channel::Gg && request.anchor.is_some();
+    let full = matches!(request.contribution, Contribution::FullVirtual) || native_gluon_hard;
     let point = |p| PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass);
     let points = request
         .points
@@ -120,13 +125,29 @@ fn evaluate_request(request: Request) -> Result<(), String> {
         return write_empty_batch();
     }
     match request.contribution {
-        Contribution::FullVirtual => {
+        Contribution::TwoLoopLightPoles if !native_gluon_hard => {
+            if request.anchor.is_some()
+                || request.anchor_reduction_table.is_some()
+                || request.published_boundary.is_some()
+                || request.last_epsilon_power.is_some()
+                || request.source_digits.is_some()
+                || request.warm_digits.is_some()
+                || request.boundary_cache.is_some()
+                || !request.extra.is_empty()
+            {
+                return Err("two_loop_light_poles uses full-virtual preparation options only when a gg anchor is supplied".into());
+            }
+            write_batch(&points, |event| {
+                light_poles_for_flavours(request.channel, &event.point, mu_squared, n_light, None)
+            })
+        }
+        Contribution::FullVirtual | Contribution::TwoLoopLightPoles => {
             if let Some(key) = request.extra.keys().next() {
                 return Err(format!(
                     "unknown full_virtual batch field {key:?}. The reduction_table and waypoints fields belong to a point"
                 ));
             }
-            if n_light != FULL_VIRTUAL_N_LIGHT {
+            if !two_loop && n_light != FULL_VIRTUAL_N_LIGHT {
                 return Err("full_virtual requires n_light = 5".into());
             }
             let anchor = point(
@@ -135,12 +156,20 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                     .ok_or("full_virtual requires an explicit anchor (five external momenta)")?,
             )
             .map_err(|e| format!("anchor: {e}"))?;
-            let options = request.full_options;
+            let options = FullVirtualOptions::for_source(
+                request.last_epsilon_power.unwrap_or(0),
+                request.source_digits,
+                request.warm_digits,
+                request.published_boundary.is_some(),
+            );
             options.validate()?;
+            if two_loop && options.last_epsilon_power < 0 {
+                return Err("two_loop_light_poles needs the one-loop finite coefficient for the gg single pole".into());
+            }
             let source = FullVirtualSource::from_paths(
                 request.boundary_cache.as_deref(),
                 request.published_boundary.as_deref(),
-            )?;
+            );
             if points.is_empty() {
                 return write_empty_batch();
             }
@@ -183,7 +212,7 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                 source,
                 anchor_table.as_ref(),
             )?;
-            write_batch(&points, |event| {
+            let evaluate = |event: &Event| {
                 let table = event
                     .reduction_table
                     .as_deref()
@@ -200,7 +229,14 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                         warm_digits: event.warm_digits,
                     },
                 )
-            })
+            };
+            if two_loop {
+                write_batch(&points, |event| {
+                    light_poles_from_full(&event.point, &evaluate(event)?, n_light)
+                })
+            } else {
+                write_batch(&points, evaluate)
+            }
         }
         Contribution::BornAndPoles => write_batch(&points, |event| {
             born_and_poles(request.channel, &event.point, mu_squared, n_light)
@@ -249,10 +285,11 @@ fn main() -> std::process::ExitCode {
                 "pp_tth reads a JSON batch on stdin and writes one result per point as a JSON array.\n",
                 "Supply top_mass, higgs_mass, mu_squared, n_light and points. Each point lists (E,px,py,pz) ",
                 "for the two incoming beams, top, antitop and Higgs in GeV.\n",
-                "Choose channel qqbar or gg and contribution light_quark, born_and_poles or full_virtual. ",
+                "Choose channel qqbar or gg and contribution light_quark, born_and_poles, full_virtual, or two_loop_light_poles. ",
+                "For two_loop_light_poles, n_light selects the multiplicity. A gg anchor enables the native one-loop hard input for its two-loop single pole. ",
                 "Set boundary_cache to persist scalar sources.\n",
                 "full_virtual requires anchor (five external momenta) and n_light = 5. ",
-                "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (default 12), ",
+                "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",
                 "warm_digits and anchor_reduction_table. Set published_boundary to an explicit ",
                 "Buccioni one_loop_amflow directory to use its measured physical anchor.\n",
                 "Each full_virtual point can also be an object with momenta, waypoints, ",

@@ -19,7 +19,7 @@ pub use external::{
 };
 pub use fermion_coefficients::{massive_vacuum_coefficients,open_line_top_coefficients};
 pub use gg_light::{GgLightQuarkLoop, GgLightQuarkProjection, GgVirtualHelicity};
-pub use gluon::{GgBorn, GgBornHelicity};
+pub use gluon::{GgBorn, GgBornHelicity,gg_cdr_commutator_interference};
 pub(crate) use gluon::evanescent_spin_states;
 pub use heavy::{ClosedTopScalars, HeavyVirtualHelicity, QqHeavyQuarkLoop, QqHeavyQuarkProjection};
 pub use light::{LightQuarkLoop, LightQuarkProjection, VirtualHelicity};

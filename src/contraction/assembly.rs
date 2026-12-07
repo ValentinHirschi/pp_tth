@@ -1,6 +1,6 @@
 //! Exact univariate-in-ε scalar reductions and numerical helicity assembly.
 
-use super::wide::{Wide, WideComplex, WideRows, narrow, narrow_rows};
+use super::wide::{Wide, WideComplex, WideRows, narrow, narrow_rows, widen};
 use super::{
     ColourHelicities, HelicityTargets, MissingTableRows, PointReductionTable, table::coordinate_key,
 };
@@ -125,9 +125,19 @@ mod tests {
             0.375,
         )
         .unwrap();
-        let mut projection = MasterProjection::new(&catalog, &point, 1).unwrap();
+        let mut tree_factors = ZERO;
+        tree_factors[0][0] = C64::new(1., 0.);
+        tree_factors[0][1] = C64::new(1., 0.);
+        tree_factors[1][0] = C64::new(0., 1.);
+        tree_factors[2][0] = C64::new(0., -1.);
+        let mut projection = MasterProjection::new(&catalog, &point, 1)
+            .unwrap()
+            .with_born_interference(&tree_factors);
         let mut h = WideRows::default();
         h[0][0].re = Wide::from(1.);
+        h[0][1].re = Wide::from(-1.);
+        h[1][0].re = Wide::from(1.);
+        h[2][0].re = Wide::from(1.);
         projection
             .coefficients
             .entry((0, 0))
@@ -168,6 +178,12 @@ mod tests {
             ),
             (3., 0.25, 3.)
         );
+        let budgets = scaled.interference_abs_error.unwrap();
+        assert_eq!(
+            (budgets[0][0], budgets[0][1], budgets[0][2], budgets[0][16]),
+            (0., 0.25, 0.25, 0.)
+        );
+        assert!(scaled.numerator_roundoff_sensitivity[0][0][0] > f64::EPSILON * 3.);
     }
 }
 
@@ -204,7 +220,29 @@ impl Sum {
 struct ScaledWeight {
     value: WideRows,
     absolute_products: [[f64; 3]; 16],
+    absolute_graph_terms: [[f64; 3]; 16],
+    interference_norms: [f64; 17],
     terms: u32,
+}
+
+/// For one scalar Laurent coefficient the same complex perturbation enters
+/// every colour and helicity. Contract the coefficient first, then take its
+/// magnitude. Row 16 is the full spin sum.
+fn interference_norms(weight: &WideRows, born: &WideRows) -> [f64; 17] {
+    let mut norms = [0.; 17];
+    let mut spin_sum = WideComplex::default();
+    for (i, (w, tree)) in weight.iter().zip(born).enumerate() {
+        let mut helicity = WideComplex::default();
+        for (c, factor) in w.iter().zip(tree) {
+            helicity += *c * *factor;
+        }
+        spin_sum += helicity;
+        let h = narrow(helicity);
+        norms[i] = h.re.hypot(h.im);
+    }
+    let total = narrow(spin_sum);
+    norms[16] = total.re.hypot(total.im);
+    norms
 }
 
 fn wide_roundoff_factor(operations: f64) -> f64 {
@@ -266,6 +304,7 @@ pub struct MasterProjection<'a> {
     last: i32,
     rows: BTreeMap<TargetKey, Row>,
     coefficients: BTreeMap<(i32, usize), Sum>,
+    born_interference: Option<WideRows>,
     pub graphs: usize,
     pub largest_numerator_check: f64,
     worst_numerator_graph: Option<String>,
@@ -291,6 +330,9 @@ pub struct RawAmplitude {
     pub coefficients: Vec<ColourHelicities>,
     /// Propagated scalar-master uncertainty in complex amplitude magnitude.
     pub scalar_abs_error: Vec<[[f64; 3]; 16]>,
+    /// The 16 signed Born interferences and their spin sum, with every
+    /// occurrence of the same uncertain scalar combined at amplitude level.
+    pub(crate) interference_abs_error: Option<Vec<[f64; 17]>>,
     /// Σ |w| |I| over scalar masters and Laurent powers. Dividing by the
     /// magnitude of the result measures cancellation in the final contraction.
     pub absolute_term_sum: Vec<[[f64; 3]; 16]>,
@@ -298,6 +340,9 @@ pub struct RawAmplitude {
     /// including the final binary64 rounding. The input scale coefficients,
     /// fitted numerator and reduced master weights are taken as supplied.
     pub projection_roundoff_estimate: Vec<[[f64; 3]; 16]>,
+    /// Response scale to independent, one-binary64-epsilon relative shifts
+    /// of the graph/target contributions before their cancellations.
+    pub numerator_roundoff_sensitivity: Vec<[[f64; 3]; 16]>,
 }
 
 impl<'a> MasterProjection<'a> {
@@ -358,6 +403,7 @@ impl<'a> MasterProjection<'a> {
             last: last_weight_power,
             rows: BTreeMap::new(),
             coefficients: BTreeMap::new(),
+            born_interference: None,
             graphs: 0,
             largest_numerator_check: 0.,
             worst_numerator_graph: None,
@@ -365,6 +411,11 @@ impl<'a> MasterProjection<'a> {
             condition: super::ChartCondition::default(),
             held_out_sites: 0,
         }
+    }
+
+    pub(crate) fn with_born_interference(mut self, factors: &ColourHelicities) -> Self {
+        self.born_interference = Some(factors.map(|row| row.map(widen)));
+        self
     }
 
     /// Use reconstructed target rows at this exact event. The normal ordered
@@ -688,8 +739,13 @@ impl<'a> MasterProjection<'a> {
         }
         let mut coefficients = vec![WideRows::default(); (last - first + 1) as usize];
         let mut errors = vec![[[0.; 3]; 16]; coefficients.len()];
+        let mut interference_abs_error = self
+            .born_interference
+            .as_ref()
+            .map(|_| vec![[0.; 17]; coefficients.len()]);
         let mut absolute_term_sum = vec![[[0.; 3]; 16]; coefficients.len()];
         let mut roundoff = vec![[[0.; 3]; 16]; coefficients.len()];
+        let mut numerator_sensitivity = vec![[[0.; 3]; 16]; coefficients.len()];
         let mut scaled = BTreeMap::<(i32, usize), ScaledWeight>::new();
         let identity_scale = scale == [1.];
         for (&(power, master), row) in &self.coefficients {
@@ -706,11 +762,14 @@ impl<'a> MasterProjection<'a> {
                 }
                 let sum = scaled.entry((n, master)).or_default();
                 sum.terms += 1;
+                let abs_scale = c.abs();
                 let c = Wide::from(c);
                 for h in 0..16 {
                     for colour in 0..3 {
                         let term = row.extended[h][colour] * c;
                         sum.value[h][colour] += term;
+                        sum.absolute_graph_terms[h][colour] +=
+                            abs_scale * row.absolute_terms[h][colour];
                         if !identity_scale {
                             let term = narrow(term);
                             sum.absolute_products[h][colour] += term.re.hypot(term.im);
@@ -725,7 +784,13 @@ impl<'a> MasterProjection<'a> {
                 .flatten()
                 .any(|z| *z != WideComplex::default())
                 || r.absolute_products.iter().flatten().any(|&v| v != 0.)
+                || r.absolute_graph_terms.iter().flatten().any(|&v| v != 0.)
         });
+        if let Some(born) = &self.born_interference {
+            for row in scaled.values_mut() {
+                row.interference_norms = interference_norms(&row.value, born);
+            }
+        }
         for out in first..=last {
             let i = (out - first) as usize;
             let mut terms = 0;
@@ -734,9 +799,20 @@ impl<'a> MasterProjection<'a> {
                     continue;
                 }
                 let j = (out - n - first_master) as usize;
-                let c = master_coefficients.get(j).ok_or_else(|| {
-                    format!("master {m} requires ε^{} for output ε^{out}", out - n)
-                })?;
+                let Some(c) = master_coefficients.get(j) else {
+                    if row
+                        .value
+                        .iter()
+                        .flatten()
+                        .all(|w| *w == WideComplex::default())
+                    {
+                        continue;
+                    }
+                    return Err(format!(
+                        "master {m} requires ε^{} for output ε^{out}",
+                        out - n
+                    ));
+                };
                 let z = WideComplex::new(c[m].re.to_double_float(), c[m].im.to_double_float());
                 let rounded = narrow(z);
                 let e = master_errors[j][m].to_f64();
@@ -744,6 +820,11 @@ impl<'a> MasterProjection<'a> {
                     return Err("nonfinite scalar master or uncertainty".into());
                 }
                 let norm = rounded.re.hypot(rounded.im);
+                if let Some(budgets) = &mut interference_abs_error {
+                    for (budget, weight) in budgets[i].iter_mut().zip(row.interference_norms) {
+                        *budget += weight * e;
+                    }
+                }
                 terms += 1;
                 let scale_roundoff = if identity_scale {
                     0.
@@ -756,6 +837,8 @@ impl<'a> MasterProjection<'a> {
                         let norm_w = w.re.hypot(w.im);
                         coefficients[i][h][a] += row.value[h][a] * z;
                         roundoff[i][h][a] += scale_roundoff * row.absolute_products[h][a] * norm;
+                        numerator_sensitivity[i][h][a] +=
+                            f64::EPSILON * row.absolute_graph_terms[h][a] * norm;
                         errors[i][h][a] += norm_w * e;
                         absolute_term_sum[i][h][a] += norm_w * norm;
                     }
@@ -777,8 +860,10 @@ impl<'a> MasterProjection<'a> {
             first,
             coefficients: coefficients.iter().map(narrow_rows).collect(),
             scalar_abs_error: errors,
+            interference_abs_error,
             absolute_term_sum,
             projection_roundoff_estimate: roundoff,
+            numerator_roundoff_sensitivity: numerator_sensitivity,
         })
     }
 }
