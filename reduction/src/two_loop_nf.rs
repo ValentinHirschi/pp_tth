@@ -4,6 +4,7 @@ pub mod abelian;
 pub mod fractional;
 pub mod graph;
 mod massless;
+pub mod nonplanar;
 pub mod pentagon;
 use crate::ibp::Laporta;
 pub use massless::MasslessKite;

@@ -4,6 +4,8 @@ The single-light gluon-fusion graphs D0937 and D0939 have the same eight denomin
 
 ## Cut Gram determinant
 
+The uncut ordinary-derivative equations retain every lower-sector term and fix the signs of the seven-line daughters for powers through $z^6$. [Exact uncut equations and numerical checks](NONPLANAR_UNCUT.md)
+
 Let $G$ be the external four-by-four Gram matrix, $s=2p_1\cdot p_2$ and $E=G^{-1}$. The eight vanishing inverse propagators set $\ell_1^2=\ell_2^2=\ell_1\cdot\ell_2=0$. The remaining loop–external products are
 
 $$
