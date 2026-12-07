@@ -17,6 +17,8 @@ type Check<T> = Result<T, Box<dyn Error>>;
 mod native_gluon;
 #[path = "two_loop_poles/uv.rs"]
 mod uv;
+#[path = "two_loop_poles/wang_flavours.rs"]
+mod wang_flavours;
 
 fn ratio(s: &Value) -> Check<f64> {
     let s = s.as_str().ok_or("expected a rational string")?;
@@ -24,8 +26,13 @@ fn ratio(s: &Value) -> Check<f64> {
     Ok(a.parse::<f64>()? / b.parse::<f64>()?)
 }
 
-fn gluon_hard(point: &str, event: &PhaseSpacePoint, mu_squared: f64) -> Check<GluonHardInput> {
-    let mut lines = HARD.lines();
+fn gluon_hard(
+    point: &str,
+    event: &PhaseSpacePoint,
+    mu_squared: f64,
+    table: &str,
+) -> Check<GluonHardInput> {
+    let mut lines = table.lines();
     let keys: Vec<_> = lines
         .next()
         .ok_or("missing one-loop header")?
@@ -75,6 +82,13 @@ fn gluon_hard(point: &str, event: &PhaseSpacePoint, mu_squared: f64) -> Check<Gl
 }
 
 fn main() -> Check<()> {
+    if std::env::args().nth(1).as_deref() == Some("--wang-flavours") {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&wang_flavours::evaluate()?)?
+        );
+        return Ok(());
+    }
     let input: Value = serde_json::from_str(POINTS)?;
     let mut results = Vec::new();
     let mut worst = 0_f64;
@@ -98,7 +112,7 @@ fn main() -> Check<()> {
             Orientation::Negative,
         )?;
         let mu2 = ratio(&kin["mu_squared_over_mt_squared"])?;
-        let hard = gluon_hard(&name, &point, mu2)?;
+        let hard = gluon_hard(&name, &point, mu2, HARD)?;
         for (channel, label) in [(Channel::Qqbar, "qqbar"), (Channel::Gg, "gg")] {
             let output = light_poles(
                 channel,

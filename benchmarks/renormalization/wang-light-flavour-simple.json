@@ -1,0 +1,133 @@
+{
+  "events": [
+    {
+      "born": 1.8375483959582515,
+      "n_light_constant_at_one_top": {
+        "native_diagnostic": {
+          "inclusive_source": "benchmarks/renormalization/full-gluon-cdr-boost1.json",
+          "inferred_from_inclusive": {
+            "im": 12149.021542376737,
+            "re": -2840.2349111873204
+          },
+          "real_difference": -352.5036095863961
+        },
+        "one_heavy_five_minus_six_flavour_shift": -24.181167647952332,
+        "published_real": -2487.7313016009243
+      },
+      "n_light_linear_at_one_top": {
+        "native": {
+          "im": 213.34453678044247,
+          "re": -288.8095677452916
+        },
+        "print_half_width": 0.00004655622222222222,
+        "published_real": -288.80955988297774,
+        "real_difference": -7.862313850637292e-6
+      },
+      "n_light_squared": {
+        "native": {
+          "im": -8.646512325571898e-18,
+          "re": -1.8217880096180632
+        },
+        "print_half_width": 7.981066666666666e-7,
+        "published_real": -1.8217886053866663,
+        "real_difference": 5.95768603117719e-7
+      },
+      "point": "boost1",
+      "published_five_flavour_homogeneous_closed_quark_degrees": {
+        "one": {
+          "n_heavy": 163.4886337689721,
+          "n_light": -291.4718210512177
+        },
+        "two": {
+          "n_heavy_squared": 0.0,
+          "n_light_n_heavy": 2.6622611682399997,
+          "n_light_squared": -1.8217886053866663
+        },
+        "zero": -2651.219935369896
+      }
+    },
+    {
+      "born": 0.6645448770189745,
+      "n_light_constant_at_one_top": {
+        "native_diagnostic": null,
+        "one_heavy_five_minus_six_flavour_shift": -8.745060057263808,
+        "published_real": -6760.989741656038
+      },
+      "n_light_linear_at_one_top": {
+        "native": {
+          "im": 84.5688859913237,
+          "re": -198.21113245297423
+        },
+        "print_half_width": 0.000024289046222222217,
+        "published_real": -198.2111293096958,
+        "real_difference": -3.1432784339813225e-6
+      },
+      "n_light_squared": {
+        "native": {
+          "im": 0.0,
+          "re": -0.9299138223642562
+        },
+        "print_half_width": 7.981066666666666e-8,
+        "published_real": -0.9299137432346666,
+        "real_difference": -7.912958965849981e-8
+      },
+      "point": "boost2",
+      "published_five_flavour_homogeneous_closed_quark_degrees": {
+        "one": {
+          "n_heavy": 13.516523236873079,
+          "n_light": -198.39049904227554
+        },
+        "two": {
+          "n_heavy_squared": 0.0,
+          "n_light_n_heavy": 0.17936973257973332,
+          "n_light_squared": -0.9299137432346666
+        },
+        "zero": -6774.506264892911
+      }
+    },
+    {
+      "born": 0.17122682177359047,
+      "n_light_constant_at_one_top": {
+        "native_diagnostic": null,
+        "one_heavy_five_minus_six_flavour_shift": -2.253254658348229,
+        "published_real": -4151.656477220302
+      },
+      "n_light_linear_at_one_top": {
+        "native": {
+          "im": 25.261862428992185,
+          "re": -76.3559566506691
+        },
+        "print_half_width": 0.000023977784622222216,
+        "published_real": -76.35597248160124,
+        "real_difference": 0.0000158309321420802
+      },
+      "n_light_squared": {
+        "native": {
+          "im": -8.673617379884035e-19,
+          "re": -0.23712996725606392
+        },
+        "print_half_width": 7.981066666666666e-8,
+        "published_real": -0.23712992516853332,
+        "real_difference": -4.208753059953274e-8
+      },
+      "point": "boost3",
+      "published_five_flavour_homogeneous_closed_quark_degrees": {
+        "one": {
+          "n_heavy": 2.47513208730617,
+          "n_light": -76.38086365673777
+        },
+        "two": {
+          "n_heavy_squared": 0.0,
+          "n_light_n_heavy": 0.02489117513653333,
+          "n_light_squared": -0.23712992516853332
+        },
+        "zero": -4154.131609307608
+      }
+    }
+  ],
+  "grouping": "At n_h=1 the polynomial in n_l has quadratic, linear (n_l plus n_l n_h) and constant (degree zero plus one-heavy and heavy-squared) coefficients. The three homogeneous total closed-quark degrees are listed separately from the fixed-top polynomial.",
+  "reference": "Wang et al., arXiv:2402.00431, exact gluon tables at 2, 5 and 10 TeV. Coefficients include the factor 2 (0.173)^2. The pure one-heavy simple pole receives -4 pi² B/3 going from six to five active flavours.",
+  "reproduce": "cargo run --locked --offline --release --example two_loop_poles -- --wang-flavours",
+  "scheme": "CDR unaveraged 2<B|M2> at epsilon^-1, top-mass units, a² stripped, mu=mt, five light flavours and one decoupled top. Coefficients are per flavour before substituting n_l=5, n_h=1.",
+  "source": "The native linear prediction uses the signed zero-light, one-top MadLoop finite helicities. The quadratic prediction uses an analytic light loop and Born. The constant at 2 TeV is inferred by subtraction from the measured inclusive simple pole."
+}
