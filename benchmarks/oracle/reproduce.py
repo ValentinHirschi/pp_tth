@@ -51,7 +51,7 @@ def generate(mg5, work, name, initial, selector, jobs):
                          UseLoopFilter='.false.', CTModeRun='-1').items():
         text = edit_once(text, rf'^(#{key}\n)[^\n]+', lambda m: m[1] + val)
     settings.write_text(text)
-    if selector:
+    if selector and initial == 'd d~':
         for prefix in ('', 'mp_'):
             uv = sub / (prefix + 'helas_calls_uvct_1.f')
             text = uv.read_text()
@@ -96,7 +96,7 @@ def paper_point(row):
                              (e4, x4, y4, z4), (e5, -x3-x4, -y4, -z3-z4)]
 
 
-def evaluate(sub, points, mt, mh, log, initial_colors, imaginary=False):
+def set_parameters(sub, mt, mh):
     card = sub.parent.parent / 'Cards' / 'param_card.dat'
     text = card.read_text()
     gf = 1.16639e-5
@@ -106,7 +106,11 @@ def evaluate(sub, points, mt, mh, log, initial_colors, imaginary=False):
         text = edit_once(text, rf'^(\s*(?:DECAY\s+)?\d+\s+)\S+(\s+# {key}\b)',
                          lambda m: m[1] + format(value, '.16g') + m[2])
     card.write_text(text)
-    lines = [f'{len(points)} {int(imaginary)}']
+
+
+def evaluate(sub, points, mt, mh, log, initial_colors, projector=0, zero_tolerance=None):
+    set_parameters(sub, mt, mh)
+    lines = [f'{len(points)} {projector}']
     for _, scale, momenta in points:
         lines.extend([str(scale), *(' '.join(map(str, p)) for p in momenta)])
     with log.open('w') as stream:
@@ -138,7 +142,10 @@ def evaluate(sub, points, mt, mh, log, initial_colors, imaginary=False):
         else:
             status, accuracy = int(parts[3]), float(parts[4])
             if status // 100 not in (2, 3) or not 0 <= accuracy <= 1e-9:
-                raise ValueError(f'Unstable MadLoop evaluation {key}: {status}, {accuracy}')
+                values = rows[key]
+                tiny = zero_tolerance is not None and max(map(abs, values[1:])) <= zero_tolerance*values[0]
+                if status != 420 or not tiny:
+                    raise ValueError(f'Unstable MadLoop evaluation {key}: {status}, {accuracy}')
             seen_checks.add(key)
     if set(rows) != seen_checks or len(rows) != 17*len(points) or len(seen_params) != len(points):
         raise ValueError(f'Incomplete MadLoop output in {log}')
@@ -149,7 +156,7 @@ def evaluate(sub, points, mt, mh, log, initial_colors, imaginary=False):
     return rows
 
 
-def write_table(path, header, rows):
+def write_table(path, header, rows, keys=('point', 'helicity')):
     with path.open('w', newline='') as file:
         writer = csv.writer(file, lineterminator='\n')
         writer.writerow(header)
@@ -160,8 +167,8 @@ def write_table(path, header, rows):
     if len(reference) != len(rows):
         raise ValueError(f'Incomplete reference table {path.name}')
     for ref in reference:
-        row = rows[ref['point'],ref['helicity']]
-        for value, column in zip(row, header[2:]):
+        row = rows[tuple(ref[k] for k in keys)]
+        for value, column in zip(row, header[len(keys):]):
             close(value, float(ref[column]), row[0])
 
 
@@ -184,7 +191,7 @@ def main():
         sub = generate(mg5, work, name, initial, select, args.jobs)
         runs[name] = evaluate(sub, points, 173.3, 125., work/(name+'.log'), 64 if name=='gluons' else 9)
         if name == 'light':
-            runs['imag'] = evaluate(sub, points, 173.3, 125., work/'imag.log', 9, imaginary=True)
+            runs['imag'] = evaluate(sub, points, 173.3, 125., work/'imag.log', 9, projector=1)
             with (HERE/'published.csv').open() as f:
                 paper = list(csv.DictReader(f))
             paper_points = list(map(paper_point, paper))

@@ -25,3 +25,34 @@ Use a standalone MG5_aMC 3.7.0 installation with bundled CutTools, Python 3, GNU
 ```sh
 python3 benchmarks/oracle/reproduce.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/replay
 ```
+
+## Full absorptive parts and bare counterterm check
+
+[Full complex Laurent series](full_laurent.csv) gives the real and signed imaginary parts of $2\langle M_0|M_1\rangle$ both before and after UV renormalization for both channels. Each pair uses identical kinematics, helicities, HV rational terms and MadLoop normalization. The bare run zeros every exported model coupling beginning `UV_` or `UVWFCT_` in the double- and quadruple-precision HELAS routines. The 80 bare gluon helicities agree with the earlier reference in Born, double, single and finite terms to relative differences below $3.7\times10^{-15}$, $2.6\times10^{-12}$, $9.5\times10^{-12}$ and $3.9\times10^{-11}$. Relative to the $S_\epsilon=(4\pi)^\epsilon e^{-\gamma_E\epsilon}$ convention, the extracted prefactors differ by $K_{\rm MG}/S_\epsilon=1-\pi^2\epsilon^2/12+O(\epsilon^3)$. Thus $V_0^{S_\epsilon}=V_0^{\rm MG}-(\pi^2/12)V_{-2}$.
+
+The renormalized imaginary single-pole cross-check uses the final-pair velocity $\beta=\sqrt{1-4m_t^2/s_{t\bar t}}$ and $\kappa=(1+\beta^2)/(2\beta)$. For a given Born helicity, $\mathrm{Im}\,V_{-1}=B[(C_{\rm pair}-2 C_{\rm in})+\kappa(C_{\rm pair}-2C_F)]/(8\pi)$. Here $C_{\rm in}$ is $C_F$ for quarks and $C_A$ for gluons. The $q\bar q$ Born is an octet. For $gg$, an independent Born colour projection gives $C_{\rm pair}=3(1-B_1/B)$ with $B_1=2|J_1+J_2|^2/3$ in the ordered $(T^aT^b,T^bT^a)$ basis. All 85 gluon results agree with the predicted phase to $2.9\times10^{-11}$ relative. The subtraction of bare from renormalized includes helicity-dependent imaginary UV terms.
+
+[Single-flavour gluon channel](gg_light.csv) contains the six diagrams with a spectator up-quark loop and their four matched rational terms, with every UV coupling off. There are two vacuum-polarization diagrams and four triangles. Both poles vanish. The eight opposite-helicity gluon configurations also have a zero finite term, and the spin-summed imaginary finite term vanishes. All nonzero components of the one-flavour run passed MadLoop's double-precision stability check. A relative-only check on a cancellation can return code 420. For this sector the replay accepts code 420 only when every loop coefficient is smaller than $10^{-25}B$ after quadruple-precision rescue. The separate five-flavour generation has 30 loops and 20 rational terms. Its difference from five times the one-flavour result never exceeds $1.2\times 10^{-12}B$. The table keeps the numerical residuals on zero entries.
+
+The following command regenerates the additional two tables, verifies the 80 archived bare gluon helicities, checks the imaginary single poles against the singlet/octet colour prediction, and checks the gluon flavour multiplicity. [Reproduction script](reproduce_full.py)
+
+```sh
+python3 benchmarks/oracle/reproduce_full.py /path/to/MG5_aMC_v3_7_0/bin/mg5_aMC checks/oracle/replay-full
+```
+
+## Warm single-core timing
+
+The table gives milliseconds per physical point on an AMD EPYC 9754, pinned to one logical CPU. Each cell gives **one MadLoop spin-summed call / 16 separately requested fixed-helicity calls**. The entries are medians over seven batches. Each batch visits all five momenta ten times per entry point. A fresh process per channel and sector reads the card and runs one complete warm pass before timing. The timings measure the real virtual interference through $\epsilon^0$, with the Born returned by the same call, CutTools adaptive reductions and a requested relative accuracy of $10^{-9}$. Native results through $\epsilon^2$ cover two extra orders. [Per-batch timings, setup times and status counts](madloop_timing.json)
+
+| Sector | archived | nearby2 | sqrt490 | sqrt750 | sqrt1200 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $q\bar q$, one light flavour, bare | 0.121 / 0.506 | 0.122 / 0.504 | 0.121 / 0.502 | 0.121 / 0.503 | 0.121 / 0.505 |
+| $gg$, one light flavour, bare | 0.696 / 72.00 | 0.692 / 70.25 | 0.693 / 70.14 | 0.694 / 70.62 | 0.690 / 70.54 |
+| $q\bar q$, full, UV-renormalized | 2.936 / 21.95 | 2.925 / 21.90 | 2.950 / 22.03 | 2.944 / 21.84 | 2.952 / 21.89 |
+| $gg$, full, UV-renormalized | 22.25 / 167.38 | 22.22 / 168.58 | 22.18 / 168.95 | 22.12 / 165.44 | 22.07 / 166.15 |
+
+Reading and initializing the model took 1.80–2.08 ms. The first summed calls took 12.7, 13.8, 17.2 and 38.9 ms in table order. The timed values exclude these costs and compilation. For the fixed-helicity one-flavour $gg$ case, eight opposite-helicity rows per point caused CutTools to retry in quadruple precision and return code 420 on numerical zeros. All 2,800 such retries are included. Every summed call and every full-channel timing call passed in double precision. [Timing script](time_madloop.py) · [Fortran benchmark loop](timing.f)
+
+```sh
+python3 benchmarks/oracle/time_madloop.py checks/oracle/replay checks/oracle/replay-full checks/oracle/timing --cpu 0
+```
