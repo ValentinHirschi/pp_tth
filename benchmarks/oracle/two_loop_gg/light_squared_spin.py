@@ -1,11 +1,13 @@
 """Independent D-dimensional tree and Born–commutator Dirac traces.
 
-Use explicit Clifford matrices at D=4,6,8 plus the normalization tr(1)=4
-for each spin trace. The two external gluons give a polynomial of degree two.
+Use Clifford matrices at D=4,6,8,10 with tr(1)=4 for each spin trace.
+The two external gluons give a polynomial of degree two in D. Both incoming
+Ward replacements also act on every transverse axis in each integer dimension.
 """
 
 import functools
 import itertools
+import time
 
 import numpy as np
 
@@ -43,6 +45,53 @@ def colour_gram():
         for i, j in itertools.product(range(2), repeat=2):
             gram[i, j] += np.vdot(pair[i], pair[j])
     return gram.real
+
+
+def ward_replacements(p1, p2, transverse, diagrams, measure, dot, physical_size, shift):
+    """Measure each projected open Dirac chain with either gluon momentum inserted."""
+    wall_start = time.perf_counter_ns()
+    cpu_start = time.process_time_ns()
+    unit_beams = (p1 / p1[0], p2 / p2[0])
+    s = 2 * dot(p1, p2)
+    by_leg = np.zeros((2, 3))
+    by_sector = [0.0, 0.0]
+    checks = [0, 0]
+    smallest_term = float("inf")
+    for direction in transverse:
+        extra = int(np.any(direction[4:]))
+        for leg in range(2):
+            other = 1 - leg
+            partner = direction if shift == 0 else direction + shift * unit_beams[other]
+            e1, e2 = (unit_beams[0], partner) if leg == 0 else (partner, unit_beams[1])
+            if shift:
+                # A gauge-equivalent partner makes both scalar terms of J
+                # nonzero, including when its transverse axis is evanescent.
+                pair = abs(dot(e1, e2))
+                longitudinal = abs(2 * dot(e1, p2) * dot(e2, p1) / s)
+                smallest_term = min(smallest_term, pair, longitudinal)
+            ordered, current = diagrams(e1, e2)
+            sizes = np.array([measure(a) for a in (*ordered, current)]) / physical_size
+            by_leg[leg] = np.maximum(by_leg[leg], sizes)
+            by_sector[extra] = max(by_sector[extra], float(np.max(sizes)))
+            checks[extra] += 3
+    assert checks == [12, 6 * (len(p1) - 4)]
+    largest = float(np.max(by_leg))
+    assert np.isfinite(largest) and largest < 3e-11, (len(p1), shift, largest)
+    if shift:
+        assert smallest_term > 1e-6, (len(p1), smallest_term)
+    return {
+        "checks": sum(checks),
+        "checks_with_extra_dimensional_partner": checks[1],
+        "max_relative_residual": largest,
+        "max_relative_by_replaced_leg_and_structure": by_leg.tolist(),
+        "max_relative_4d_partner_residual": by_sector[0],
+        "max_relative_extra_dimensional_partner_residual": by_sector[1]
+        if checks[1]
+        else None,
+        "min_abs_commutator_projector_term": smallest_term if shift else None,
+        "wall_seconds": (time.perf_counter_ns() - wall_start) * 1e-9,
+        "process_cpu_seconds": (time.process_time_ns() - cpu_start) * 1e-9,
+    }
 
 
 def at_dimension(momenta, mass, d, ward=None):
@@ -124,6 +173,8 @@ def at_dimension(momenta, mass, d, ward=None):
     tree = 0j
     comm = 0j
     physical_size = 0.0
+    reference_wall_ns = 0
+    reference_cpu_ns = 0
 
     def measure(a):
         return np.linalg.norm(u @ a @ v)
@@ -131,32 +182,55 @@ def at_dimension(momenta, mass, d, ward=None):
     for e1, e2 in itertools.product(transverse, repeat=2):
         ordered, jmat = diagrams(e1, e2)
         if ward is not None:
+            wall_start = time.perf_counter_ns()
+            cpu_start = time.process_time_ns()
             physical_size = max(physical_size, *map(measure, [*ordered, jmat]))
+            reference_wall_ns += time.perf_counter_ns() - wall_start
+            reference_cpu_ns += time.process_time_ns() - cpu_start
         for a, b in itertools.product(range(2), repeat=2):
             tree += 2 * gram[a, b] * inner(ordered[a], ordered[b])
         for a in range(2):
             comm += 2 * (gram[a, 0] - gram[a, 1]) * inner(ordered[a], jmat)
     if ward is not None:
-        largest = 0.0
-        tests = 0
-        for e in transverse:
-            for e1, e2 in ((p1 / p1[0], e), (e, p2 / p2[0])):
-                ordered, current = diagrams(e1, e2)
-                largest = max(largest, *map(measure, [*ordered, current]))
-                tests += 3
-        ward.update(
-            ward_checks=tests, max_relative_ward_residual=largest / physical_size
+        assert physical_size > 0 and np.isfinite(physical_size)
+        axial = ward_replacements(
+            p1, p2, transverse, diagrams, measure, dot, physical_size, 0.0
         )
-        assert ward["max_relative_ward_residual"] < 3e-11
+        shifted = ward_replacements(
+            p1, p2, transverse, diagrams, measure, dot, physical_size, 3 / 8
+        )
+        ward.update(
+            ward_checks=axial["checks"],
+            max_relative_ward_residual=axial["max_relative_residual"],
+            axial_partner=axial,
+            gauge_shifted_partner=shifted,
+            reference_norm_wall_seconds=reference_wall_ns * 1e-9,
+            reference_norm_process_cpu_seconds=reference_cpu_ns * 1e-9,
+        )
     return np.array([qq, tree, comm])
 
 
 def epsilon_overlaps(momenta, mass, extra_check=False, ward=None):
-    f0 = at_dimension(momenta, mass, 4, ward=ward)
-    f1, f2 = [at_dimension(momenta, mass, d) for d in (6, 8)]
+    dimensions = {}
+
+    def evaluate(d):
+        diagnostic = {} if ward is not None else None
+        result = at_dimension(momenta, mass, d, ward=diagnostic)
+        if diagnostic is not None:
+            dimensions[str(d)] = diagnostic
+        return result
+
+    f0, f1, f2 = [evaluate(d) for d in (4, 6, 8)]
     c2 = (f2 - 2 * f1 + f0) / 2
     c1 = f0 + c2 - f1
     if extra_check:
-        f3 = at_dimension(momenta, mass, 10)
+        f3 = evaluate(10)
         assert np.max(np.abs(f3 - (f0 - 3 * c1 + 9 * c2))) < 2e-11 * np.max(np.abs(f0))
+    if ward is not None:
+        # These two fields retain the original four-dimensional axial benchmark.
+        ward["ward_checks"] = dimensions["4"]["ward_checks"]
+        ward["max_relative_ward_residual"] = dimensions["4"][
+            "max_relative_ward_residual"
+        ]
+        ward["ward_by_dimension"] = dimensions
     return np.array([f0, c1, c2]).T

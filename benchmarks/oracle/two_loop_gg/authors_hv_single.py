@@ -78,6 +78,10 @@ def components(z):
     return {"re": z.real, "im": z.imag}
 
 
+def signed_value(entry):
+    return complex(entry["re"],entry["im"])
+
+
 def reference():
     with (HERE / "gg_one_loop_colour_bilinears.csv").open() as f:
         entries = {(COLOURS.index(r["born_colour"]),COLOURS.index(r["loop_colour"])):r
@@ -127,17 +131,34 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path,nargs="?")
     parser.add_argument("--candidate",type=Path,help="native complete gluon-pole report")
+    parser.add_argument("--complex-hard",type=Path,help="higher-order one-loop hard input from the public Wolfram contraction")
     opt = parser.parse_args()
     result = reference()
+    if opt.complex_hard:
+        independent = json.loads(opt.complex_hard.read_text())
+        raw = independent["independent_V1_native"][independent["native_epsilon_powers"].index(1)]
+        value = (signed_value(result["two_Born_Gamma1_Born"])/4
+                 + signed_value(result["two_Born_Gamma0_H1_epsilon0"])/2 - 2*CA*signed_value(raw))
+        result["ancillary_one_loop_H1_eps1"] = raw
+        result["ancillary_two_loop_signed_simple"] = components(value)
+        result["ancillary_input"] = {"TTH_sha256":independent["public_TTH_sha256"],
+              "scalar_results_sha256":independent["master_samples_sha256"],
+              "validation":"The public and native higher-order amplitudes share 82 scalar inputs. Their numerator and colour projections are independent."}
     if opt.candidate:
         report = json.loads(opt.candidate.read_text())
-        candidate = report["native_colour_epsilon_one"]["hv"]["single"]["re"]
+        signed = report["native_colour_epsilon_one"]["hv"]["single"]
+        candidate = signed["re"]
         error = abs(candidate-result["two_loop_simple_real"])
         fraction = error/result["two_loop_simple_real_printed_rounding"]
         if not math.isfinite(fraction) or fraction>1:
             sys.exit("native result is outside the published printing uncertainty")
         result.update(native_spin_summed_simple_real=candidate,
                       absolute_difference=error, fraction_of_printed_uncertainty=fraction)
+        if opt.complex_hard:
+            delta = abs(complex(signed["re"],signed["im"])-value)/result["born"]
+            if not math.isfinite(delta) or delta>1.e-8:
+                sys.exit("native result failed the signed ancillary hard-amplitude comparison")
+            result.update(native_signed=signed,ancillary_complex_difference_over_born=delta)
     text = json.dumps(result,indent=2)+"\n"
     if opt.output:
         opt.output.write_text(text)

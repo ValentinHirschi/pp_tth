@@ -7,11 +7,14 @@ import argparse
 import csv
 import json
 import math
+import os
+import platform
 import runpy
 from pathlib import Path
 import statistics
 
 import mpmath as mp
+import numpy as np
 
 
 BENCH = Path(__file__).resolve().parent
@@ -297,6 +300,92 @@ def real_comparisons(point, tables):
     return refs
 
 
+def dimensional_ward_summary(points):
+    dimensions = {}
+    total_checks = 0
+    total_extra = 0
+    for d in (4, 6, 8, 10):
+        data = [
+            p["independent_clifford_spin"]["ward_by_dimension"][str(d)] for p in points
+        ]
+        modes = {}
+        for key in ("axial_partner", "gauge_shifted_partner"):
+            runs = [row[key] for row in data]
+            checks = sum(r["checks"] for r in runs)
+            extra = sum(r["checks_with_extra_dimensional_partner"] for r in runs)
+            assert checks == len(points) * 6 * (d - 2) and extra == len(points) * 6 * (
+                d - 4
+            )
+            total_checks += checks
+            total_extra += extra
+            modes[key] = {
+                "checks": checks,
+                "checks_with_extra_dimensional_partner": extra,
+                "max_relative_residual": max(r["max_relative_residual"] for r in runs),
+                "max_relative_extra_dimensional_partner_residual": max(
+                    r["max_relative_extra_dimensional_partner_residual"] for r in runs
+                )
+                if extra
+                else None,
+                "max_relative_by_replaced_leg_and_structure": np.max(
+                    [r["max_relative_by_replaced_leg_and_structure"] for r in runs],
+                    axis=0,
+                ).tolist(),
+                "wall_seconds": sum(r["wall_seconds"] for r in runs),
+                "process_cpu_seconds": sum(r["process_cpu_seconds"] for r in runs),
+            }
+            if key == "gauge_shifted_partner":
+                modes[key]["min_abs_commutator_projector_term"] = min(
+                    r["min_abs_commutator_projector_term"] for r in runs
+                )
+        wall = sum(row["reference_norm_wall_seconds"] for row in data)
+        cpu = sum(row["reference_norm_process_cpu_seconds"] for row in data)
+        dimensions[str(d)] = {
+            **modes,
+            "reference_norm_wall_seconds": wall,
+            "reference_norm_process_cpu_seconds": cpu,
+            "incremental_wall_seconds": wall
+            + sum(m["wall_seconds"] for m in modes.values()),
+            "incremental_process_cpu_seconds": cpu
+            + sum(m["process_cpu_seconds"] for m in modes.values()),
+        }
+    assert total_checks == len(points) * 240 and total_extra == len(points) * 144
+    extended_wall = dimensions["4"]["gauge_shifted_partner"]["wall_seconds"] + sum(
+        dimensions[str(d)]["incremental_wall_seconds"] for d in (6, 8, 10)
+    )
+    extended_cpu = dimensions["4"]["gauge_shifted_partner"][
+        "process_cpu_seconds"
+    ] + sum(dimensions[str(d)]["incremental_process_cpu_seconds"] for d in (6, 8, 10))
+    return {
+        "all_checks": total_checks,
+        "checks_added_to_original_D4_axial": total_checks
+        - dimensions["4"]["axial_partner"]["checks"],
+        "wall_seconds_added_to_original_D4_axial": extended_wall,
+        "process_cpu_seconds_added_to_original_D4_axial": extended_cpu,
+        "checks_with_extra_dimensional_partner": total_extra,
+        "structures": ["T^a T^b tree", "T^b T^a tree", "commutator current"],
+        "replaced_legs": ["gluon 1", "gluon 2"],
+        "partner_gauge_shift": "e_other + (3/8) p_other/E_other",
+        "residual": "Frobenius norm of (slash(pt)+mt) M (slash(ptbar)-mt), divided by the largest physical chain norm at the same event and D",
+        "timing": "Ward replacements plus the physical reference norm, excluding tree and Clifford work common to the original spin trace check",
+        "runtime": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "thread_environment": {
+                k: os.environ.get(k)
+                for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
+            },
+        },
+        "incremental_wall_seconds": sum(
+            r["incremental_wall_seconds"] for r in dimensions.values()
+        ),
+        "incremental_process_cpu_seconds": sum(
+            r["incremental_process_cpu_seconds"] for r in dimensions.values()
+        ),
+        "dimensions": dimensions,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("native", type=Path)
@@ -438,6 +527,7 @@ def main():
     }
     summary = {
         "native_events": len(points),
+        "explicit_ward_replacements": dimensional_ward_summary(points),
         "max_absolute_gg_renormalized_closed_formula_residual": max(
             p["independent_clifford_spin"]["max_absolute_gg_closed_formula_residual"]
             for p in points

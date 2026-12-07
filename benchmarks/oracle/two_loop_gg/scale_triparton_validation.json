@@ -1,0 +1,189 @@
+{
+  "points": 8,
+  "rows": 408,
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "SU3_total_charge_residual": 9.71445146547012e-17,
+  "SU3_basis_closure_residual": 1.7763568394002505e-15,
+  "max_RG_on_direct_MadLoop_colour_cells_over_born": 1.959317054144434e-09,
+  "SU3_direct_three_charge_residuals_by_beam": [
+    3.3306690738754696e-16,
+    3.3306690738754696e-16
+  ],
+  "published_Chen_triparton_matrix_absolute_difference": 5.329070518200751e-15,
+  "max_signed_one_loop_pole_difference_over_born": 4.92917443677872e-09,
+  "largest_fixed_helicity_triparton_over_born": [
+    9.391811272323448,
+    "chen4",
+    "+-++",
+    {
+      "re": -0.02928007498264388,
+      "im": -0.09627683106165341
+    }
+  ],
+  "central_fixed_helicities_resolving_triparton": 128,
+  "metric_commutator_transpose_antisymmetry_residual": 2.4107699963289083e-15,
+  "spin_summed_born_density_max_imaginary_over_born": 1.551750557435876e-17,
+  "max_spin_sum_triparton_over_born": 1.392938269187188e-15,
+  "reversed_triparton_sign_change_over_born": 18.783622544646896,
+  "seconds": {
+    "charge_preparation": 0.024158903397619724,
+    "all_24_operators": 0.0030086226761341095,
+    "all_408_projections": 0.05036790296435356
+  },
+  "lower_input_sha256": {
+    "gg_one_loop_colour_bilinears.csv": "c3f11a047ce86db451e37f82ebbcc411ff8b66992f1e4983ae4663ba128d212d",
+    "scale_one_loop_bilinears.csv": "aaefe2a960db945498a9c421164ee49ca8142c9b955d8f5a5023eaf36002eb8f",
+    "../../full-gluon-ancillary-complex.json": "4fc77ed5150fed36ea38d5818bd8ad5228e35d7a6345850b03aaa94dfdb6e527"
+  },
+  "coverage": {
+    "upper_absolute": "All helicities and sums at all scales, fresh measured finite colour vectors for each shifted scale.",
+    "simple_absolute": "Buccioni spin sum only, independent published higher-order central amplitude sharing its 82 scalar inputs with native.",
+    "simple_scale_change": "Every fixed helicity and sum. Central H1[+1] cancels identically."
+  },
+  "sources": [
+    "https://arxiv.org/abs/2202.02913",
+    "https://arxiv.org/abs/1003.5827",
+    "https://arxiv.org/abs/0908.3676",
+    "https://arxiv.org/abs/2312.10015"
+  ],
+  "native_comparison": {
+    "records": 408,
+    "orders": {
+      "born": {
+        "compared": 408,
+        "worst_scaled": 6.229567524070557e-13,
+        "worst_over_born": 6.229567524070557e-13,
+        "worst_scaled_at": [
+          "boost3",
+          "++--",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "boost3",
+          "++--",
+          1.0
+        ]
+      },
+      "universal": {
+        "compared": 408,
+        "worst_scaled": 6.275594024240164e-13,
+        "worst_over_born": 2.305754073067408e-10,
+        "worst_scaled_at": [
+          "boost3",
+          "++--",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "boost3",
+          "++--",
+          0.5
+        ]
+      },
+      "triparton": {
+        "compared": 408,
+        "worst_scaled": 1.757264067575998e-13,
+        "worst_over_born": 1.1106661275479545e-12,
+        "worst_scaled_at": [
+          "authors",
+          "-+++",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "chen4",
+          "+-++",
+          1.0
+        ]
+      },
+      "hv_m4": {
+        "compared": 408,
+        "worst_scaled": 6.231281675059515e-13,
+        "worst_over_born": 2.2432614030214255e-11,
+        "worst_scaled_at": [
+          "boost3",
+          "++--",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "boost3",
+          "++--",
+          1.0
+        ]
+      },
+      "hv_m3": {
+        "compared": 408,
+        "worst_scaled": 6.276195787978675e-13,
+        "worst_over_born": 3.9786665540048335e-10,
+        "worst_scaled_at": [
+          "boost3",
+          "++--",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "boost3",
+          "++--",
+          0.5
+        ]
+      },
+      "hv_m2": {
+        "compared": 408,
+        "worst_scaled": 3.2837749805551734e-09,
+        "worst_over_born": 1.843144100999254e-06,
+        "worst_scaled_at": [
+          "chen4",
+          "+--+",
+          0.5
+        ],
+        "worst_over_born_at": [
+          "chen4",
+          "+--+",
+          1.0
+        ]
+      },
+      "absolute_hv_m1": {
+        "compared": 3,
+        "worst_scaled": 1.5444485488447768e-12,
+        "worst_over_born": 2.3790678498634625e-09,
+        "worst_scaled_at": [
+          "authors",
+          "sum",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "authors",
+          "sum",
+          0.5
+        ]
+      },
+      "delta_hv_m1": {
+        "compared": 34,
+        "worst_scaled": 4.3519388632748174e-10,
+        "worst_over_born": 1.2866632072537542e-07,
+        "worst_scaled_at": [
+          "authors",
+          "-+-+",
+          2.0
+        ],
+        "worst_over_born_at": [
+          "authors",
+          "-+++",
+          0.5
+        ]
+      }
+    },
+    "input_sha256": "064a84b4ce00de0877e9460d09e85142e2c70a184d3cdad0b3514a1f48cbe4d6",
+    "worst_reversed_triparton_in_full_Gamma1_over_born": [
+      18.783622544658023,
+      "chen4",
+      "+-++"
+    ],
+    "worst_reversed_triparton_in_full_Gamma1_scaled": [
+      0.2050065026722142,
+      "chen4",
+      "-+--"
+    ]
+  }
+}

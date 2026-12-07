@@ -46,13 +46,25 @@ The finite HV amplitude per `n_l²` is exactly `−c² J_c`. For the CDR finite 
 
 At the published quark-channel scale `μ²=s₁₂/4`, the finite CDR coefficient in the authors’ normalization obeys `C_ll^ren/A₀ = (4/9)[(5/3−ln 4)²−π²]`. This follows directly by squaring the one-loop renormalized polarization and keeping the real part. It gives a check independent of both the native bubble and the numerical integration uncertainties on the paper's finite table.
 
+## Matching the five- and six-flavour couplings
+
+Keep the on-shell top mass and Higgs Yukawa fixed and let `a_f=αs^(f)/(4π)`. Write the amplitude as `y_t a_f [M₀ + a_f M₁,f + a_f² M₂,f + …]`. Substituting `a₆=a₅(1+d₁a₅+d₂a₅²+…)` gives
+
+```text
+M₂,₅ = M₂,₆ + 2 d₁ M₁,₆ + d₂ M₀ .
+```
+
+The one-loop matching coefficient `d₁` carries one heavy-flavour trace, `T_F n_h`. A one-loop amplitude contains at most one closed light trace, so the product with its light component has flavour weight `n_h n_l`. Every term in `d₂` also contains a heavy trace because the full and decoupled theories have identical purely light matching graphs. Two-loop order permits at most two independent closed-flavour sums. Consequently `[n_l²](2 d₁ M₁,₆+d₂ M₀)=0` before setting `n_h=1` and `n_l=5`. The argument holds for each Laurent coefficient, including products of positive powers of ε in the matching factor with one-loop poles. It applies at arbitrary matching scale. In the published on-shell-mass convention, the displayed finite `d₂` contains only `C_A T_F n_h`, `C_F T_F n_h` and `T_F² n_h²`. [Agarwal et al., Appendix A.1, Eqs. 44–48](https://arxiv.org/html/2402.03301v3#A1)
+
+The common `n_l²` ultraviolet counterterm still contributes to both channels. In `Z_α` it comes from `β₀²/ε²`. The flavour term of `β₀` is `−4T_F n_f/3` and `β₁` is linear in `n_f`. The coefficient of `n_l²` in `n_f²` is one whether `n_f=n_l` or `n_f=n_l+n_h`. This gives the same `z² M₀` in both coupling conventions. The finite coefficients and signed poles above therefore apply to the pure double-light coefficient when expressed in either coupling. [Heavy-quark decoupling relations](https://arxiv.org/abs/hep-ph/9708255)
+
 ## Reproduction and interpretation
 
 `LightSquaredProjection::prepare()` reads the packaged vacuum-polarization and gluon-triangle weights. Call `qqbar` or `gg` with the corresponding Born, a `MasslessBubbleSpectrum`, physical `mu_squared` in the same units as the external four-momenta and the desired number of massless flavours. `MasslessBubbleSpectrum::from_transport` consumes the native one-master solution. An ordered common master bank supplies the same scalar through `OrderedFermionMasters::massless_s_channel()`.
 
 ```sh
 cargo run --offline --locked --release -j2 --example two_loop_light_squared > checks/two-loop-light-squared-native.json
-python -B benchmarks/validate-two-loop-light-squared.py checks/two-loop-light-squared-native.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B benchmarks/validate-two-loop-light-squared.py checks/two-loop-light-squared-native.json
 python -B benchmarks/verify-two-loop-light-squared-graphs.py checks/two-loop-gg-full-labelled.json checks/two-loop-qqbar-quadratic.json checks/two-loop-qqbar-quadratic-two-flavours.json checks/two-loop-qqbar-quadratic-five-flavours.json
 ```
 
@@ -67,9 +79,24 @@ The first command evolves the archived RustFlow timelike measurement at `x=63/4`
 | Complex HV and CDR sums vs integer-dimensional Clifford traces | 720 coefficients, both channels through ε¹ | 9.23 × 10⁻¹³ in stripped units divided by the summed Born |
 | Complex helicity interferences vs independent MadLoop spin data | 3,468 coefficients | 2.72 × 10⁻¹⁰ in the same units |
 | Gluon-fusion UV poles vs the independent infrared operator | 1,020 signed complex coefficients | 1.27 × 10⁻¹⁵ in the same units |
-| Gluon Ward tests, both legs and both ordered trees plus the commutator | 180 projections | 7.74 × 10⁻¹⁶ relative |
+| Four-dimensional axial Ward test, both legs and both ordered trees plus the commutator | 180 projections | 7.74 × 10⁻¹⁶ relative |
 | Renormalized gg commutator vs the closed formula above | All powers and scales | 5.43 × 10⁻¹⁹ absolute |
 
 The 16 gluon-fusion pole entries of Chen et al. and the 12 exact pole entries of Wang et al. agree within their nonzero printed rounding intervals. All 16 published quark-channel poles vanish. At the three Agarwal points the finite native quark coefficient agrees with the independently tabulated Born times the closed formula to 5.69 × 10⁻¹⁴ in the authors’ normalization. The numerical paper table differs by up to 1.66 × 10⁻⁶, or 3.32 quoted uncertainties for the first point’s bare and renormalized finite coefficients. The three boosted finite results of the semi-massive approximation differ from the complete gluon-fusion coefficient by −1.22%, +1.84% and +0.285% at 2, 5 and 10 TeV. [Numerical comparisons](two-loop-light-squared.json)
 
 In this release run the median warm projections across the 15 events took 23.7 μs for quark annihilation and 56.4 μs for gluon fusion. These times include the signed helicities, the CDR contraction and the coherent scalar uncertainty propagation. Preparing the two fitted weights once took 1.55 ms including package parsing, and median scalar evolution from the stored measurement took 0.50 μs. Scaling the flavour count from one to five reproduced the factor 25 exactly. Simultaneous complex perturbations of the four shared input cells stayed within all 15,120 propagated checks and reached 87.5% of a reported bound.
+
+## Ward replacements in integer dimensions
+
+At each of the 15 physical events the Dirac calculation replaces first gluon 1 and then gluon 2 by its momentum divided by its energy. The other gluon ranges over all `D−2` transverse polarization axes, including all `D−4` extra-dimensional axes. Each replacement checks the open Dirac chains for the two ordered Born amplitudes and the fermion commutator current separately. Their scalar linear combinations give the bare and renormalized double-light amplitudes.
+
+The partner polarization is evaluated in two gauges. The axial partner is transverse to both beam momenta. Its gauge-equivalent value `e+(3/8)p/E` remains transverse to its own momentum and makes both terms of the commutator projector nonzero. The two terms in `e₁·e₂−2(e₁·p₂)(e₂·p₁)/s₁₂` each had magnitude at least 0.7499999999999999 in this second test. The largest shifted-partner residual of the commutator alone was 1.110 × 10⁻¹⁶. Each displayed residual uses the Frobenius norm of `(slash(pt)+mt) M (slash(ptbar)−mt)` divided by the largest corresponding unshifted physical chain norm at the same event and dimension.
+
+| D | Checks in both gauges | Checks with an extra-dimensional partner | Largest axial residual | Largest shifted residual | Wall time (ms) | Process CPU (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 360 | 0 | 7.732 × 10⁻¹⁶ | 7.336 × 10⁻¹⁶ | 15.04 | 14.81 |
+| 6 | 720 | 360 | 7.738 × 10⁻¹⁶ | 7.783 × 10⁻¹⁶ | 32.38 | 31.70 |
+| 8 | 1,080 | 720 | 7.738 × 10⁻¹⁶ | 7.783 × 10⁻¹⁶ | 73.81 | 72.68 |
+| 10 | 1,440 | 1,080 | 7.738 × 10⁻¹⁶ | 7.783 × 10⁻¹⁶ | 307.39 | 284.32 |
+
+The 3,600 checks cost 0.429 s wall time and 0.404 s process CPU with one BLAS thread. These times measure the Ward replacements and their physical reference norms. The other spin traces and scalar comparisons are timed separately or performed outside this measurement. The 3,420 checks added to the original four-dimensional axial run cost 0.420 s wall time. The JSON records timings, counts and maxima by dimension, event, replaced leg, partner gauge and ordered structure. A second Python process reproduced every residual. All 1,998 previously archived binary64 fields, including the original timings and signed zeros, matched the pre-extension data at `c54762324f09` bit for bit. [Full Ward diagnostics](two-loop-light-squared.json)

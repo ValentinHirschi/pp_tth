@@ -19,6 +19,226 @@
   "weight_preparation_seconds": 0.001546686,
   "summary": {
     "native_events": 15,
+    "explicit_ward_replacements": {
+      "all_checks": 3600,
+      "checks_added_to_original_D4_axial": 3420,
+      "wall_seconds_added_to_original_D4_axial": 0.420190644,
+      "process_cpu_seconds_added_to_original_D4_axial": 0.395216043,
+      "checks_with_extra_dimensional_partner": 2160,
+      "structures": [
+        "T^a T^b tree",
+        "T^b T^a tree",
+        "commutator current"
+      ],
+      "replaced_legs": [
+        "gluon 1",
+        "gluon 2"
+      ],
+      "partner_gauge_shift": "e_other + (3/8) p_other/E_other",
+      "residual": "Frobenius norm of (slash(pt)+mt) M (slash(ptbar)-mt), divided by the largest physical chain norm at the same event and D",
+      "timing": "Ward replacements plus the physical reference norm, excluding tree and Clifford work common to the original spin trace check",
+      "runtime": {
+        "python": "3.14.10",
+        "numpy": "2.5.4",
+        "thread_environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "incremental_wall_seconds": 0.42862543200000003,
+      "incremental_process_cpu_seconds": 0.403511622,
+      "dimensions": {
+        "4": {
+          "axial_partner": {
+            "checks": 180,
+            "checks_with_extra_dimensional_partner": 0,
+            "max_relative_residual": 7.732486163836987e-16,
+            "max_relative_extra_dimensional_partner_residual": null,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.732486163836987e-16,
+                4.472917765599006e-16,
+                0.0
+              ],
+              [
+                6.568138597079975e-16,
+                5.495980522238131e-16,
+                0.0
+              ]
+            ],
+            "wall_seconds": 0.006890508,
+            "process_cpu_seconds": 0.0068285460000000004
+          },
+          "gauge_shifted_partner": {
+            "checks": 180,
+            "checks_with_extra_dimensional_partner": 0,
+            "max_relative_residual": 7.335944382135399e-16,
+            "max_relative_extra_dimensional_partner_residual": null,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.335944382135399e-16,
+                4.688419679256395e-16,
+                1.1102230246251565e-16
+              ],
+              [
+                7.044874026777059e-16,
+                6.870264571150349e-16,
+                1.1102230246251565e-16
+              ]
+            ],
+            "wall_seconds": 0.00660758,
+            "process_cpu_seconds": 0.0065150220000000005,
+            "min_abs_commutator_projector_term": 0.7499999999999999
+          },
+          "reference_norm_wall_seconds": 0.00154428,
+          "reference_norm_process_cpu_seconds": 0.0014670330000000002,
+          "incremental_wall_seconds": 0.015042368,
+          "incremental_process_cpu_seconds": 0.014810601
+        },
+        "6": {
+          "axial_partner": {
+            "checks": 360,
+            "checks_with_extra_dimensional_partner": 180,
+            "max_relative_residual": 7.738302732863874e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.738302732863874e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.738302732863874e-16,
+                4.710682290738675e-16,
+                0.0
+              ],
+              [
+                6.042938587221259e-16,
+                5.52691548311883e-16,
+                0.0
+              ]
+            ],
+            "wall_seconds": 0.013665068,
+            "process_cpu_seconds": 0.013222476
+          },
+          "gauge_shifted_partner": {
+            "checks": 360,
+            "checks_with_extra_dimensional_partner": 180,
+            "max_relative_residual": 7.783444147417173e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.783444147417173e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.783444147417173e-16,
+                4.967684131451957e-16,
+                1.1102230246251565e-16
+              ],
+              [
+                6.535941055296809e-16,
+                7.112238200969784e-16,
+                1.1102230246251565e-16
+              ]
+            ],
+            "wall_seconds": 0.013602317000000001,
+            "process_cpu_seconds": 0.013445745,
+            "min_abs_commutator_projector_term": 0.7499999999999999
+          },
+          "reference_norm_wall_seconds": 0.005110166,
+          "reference_norm_process_cpu_seconds": 0.005035232000000001,
+          "incremental_wall_seconds": 0.032377551000000004,
+          "incremental_process_cpu_seconds": 0.031703453
+        },
+        "8": {
+          "axial_partner": {
+            "checks": 540,
+            "checks_with_extra_dimensional_partner": 360,
+            "max_relative_residual": 7.738302732863873e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.738302732863873e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.738302732863873e-16,
+                4.710682290738674e-16,
+                0.0
+              ],
+              [
+                6.04293858722126e-16,
+                5.52691548311883e-16,
+                0.0
+              ]
+            ],
+            "wall_seconds": 0.028575711,
+            "process_cpu_seconds": 0.028214606000000003
+          },
+          "gauge_shifted_partner": {
+            "checks": 540,
+            "checks_with_extra_dimensional_partner": 360,
+            "max_relative_residual": 7.783444147417173e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.783444147417173e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.783444147417173e-16,
+                4.967684131451956e-16,
+                1.1102230246251565e-16
+              ],
+              [
+                6.53594105529681e-16,
+                7.112238200969784e-16,
+                1.1102230246251565e-16
+              ]
+            ],
+            "wall_seconds": 0.030078530000000003,
+            "process_cpu_seconds": 0.029513976,
+            "min_abs_commutator_projector_term": 0.7499999999999999
+          },
+          "reference_norm_wall_seconds": 0.015160483,
+          "reference_norm_process_cpu_seconds": 0.014951416,
+          "incremental_wall_seconds": 0.073814724,
+          "incremental_process_cpu_seconds": 0.072679998
+        },
+        "10": {
+          "axial_partner": {
+            "checks": 720,
+            "checks_with_extra_dimensional_partner": 540,
+            "max_relative_residual": 7.737935106474045e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.737935106474045e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.737935106474045e-16,
+                4.708046001011926e-16,
+                0.0
+              ],
+              [
+                6.035297999317225e-16,
+                5.528437212650063e-16,
+                0.0
+              ]
+            ],
+            "wall_seconds": 0.117165029,
+            "process_cpu_seconds": 0.109579751
+          },
+          "gauge_shifted_partner": {
+            "checks": 720,
+            "checks_with_extra_dimensional_partner": 540,
+            "max_relative_residual": 7.783342314006404e-16,
+            "max_relative_extra_dimensional_partner_residual": 7.783342314006404e-16,
+            "max_relative_by_replaced_leg_and_structure": [
+              [
+                7.783342314006404e-16,
+                4.986597472298584e-16,
+                1.1102230246251565e-16
+              ],
+              [
+                6.521310950522877e-16,
+                7.43341417238377e-16,
+                1.1102230246251565e-16
+              ]
+            ],
+            "wall_seconds": 0.10946085300000001,
+            "process_cpu_seconds": 0.106047685,
+            "min_abs_commutator_projector_term": 0.7499999999999999
+          },
+          "reference_norm_wall_seconds": 0.08076490700000001,
+          "reference_norm_process_cpu_seconds": 0.068690134,
+          "incremental_wall_seconds": 0.307390789,
+          "incremental_process_cpu_seconds": 0.28431757
+        }
+      }
+    },
     "max_absolute_gg_renormalized_closed_formula_residual": 5.421010862427522e-19,
     "coherent_input_error_disc_complex_comparisons": 15120,
     "renormalized_qq_finite_from_published_born": [
@@ -335,7 +555,209 @@
         "max_stripped_absolute_over_own_sum_born": 9.22823507218578e-13,
         "max_absolute_gg_closed_formula_residual": 2.42434975903054e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 5.495980522238131e-16
+        "max_relative_ward_residual": 5.495980522238131e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 5.495980522238131e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 5.495980522238131e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5717100636018806e-16,
+                  4.239856501032791e-16,
+                  0.0
+                ],
+                [
+                  3.7631283473561305e-16,
+                  5.495980522238131e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.495980522238131e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000562792,
+              "process_cpu_seconds": 0.0005508010000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 5.396353784181243e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8929338530469355e-16,
+                  4.2443468117705356e-16,
+                  0.0
+                ],
+                [
+                  3.7370038157003906e-16,
+                  5.396353784181243e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.396353784181243e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.00045760200000000004,
+              "process_cpu_seconds": 0.00045883
+            },
+            "reference_norm_wall_seconds": 0.00011859,
+            "reference_norm_process_cpu_seconds": 0.00011570100000000001
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 5.52691548311883e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 5.52691548311883e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5724690165462235e-16,
+                  4.710682290738675e-16,
+                  0.0
+                ],
+                [
+                  3.436849339820523e-16,
+                  5.52691548311883e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.502689073219641e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.52691548311883e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0009433540000000001,
+              "process_cpu_seconds": 0.000930521
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 6.007232209420585e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.0729586749213396e-16,
+                  4.839095590186158e-16,
+                  0.0
+                ],
+                [
+                  3.799357659973733e-16,
+                  6.007232209420585e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.007232209420585e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.733542944135098e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0009456940000000001,
+              "process_cpu_seconds": 0.0009394420000000001
+            },
+            "reference_norm_wall_seconds": 0.000366734,
+            "reference_norm_process_cpu_seconds": 0.00034969000000000005
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 5.52691548311883e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 5.52691548311883e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5724690165462237e-16,
+                  4.710682290738674e-16,
+                  0.0
+                ],
+                [
+                  3.436849339820522e-16,
+                  5.52691548311883e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.502689073219641e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.52691548311883e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001981198,
+              "process_cpu_seconds": 0.0019347020000000002
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 6.007232209420586e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.0729586749213394e-16,
+                  4.839095590186159e-16,
+                  0.0
+                ],
+                [
+                  3.799357659973733e-16,
+                  6.007232209420586e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.007232209420586e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.733542944135098e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.002697441,
+              "process_cpu_seconds": 0.002507614
+            },
+            "reference_norm_wall_seconds": 0.0012339550000000001,
+            "reference_norm_process_cpu_seconds": 0.00122992
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 5.528437212650063e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 5.528437212650063e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.574459882092704e-16,
+                  4.708046001011926e-16,
+                  0.0
+                ],
+                [
+                  3.2243239044052913e-16,
+                  5.528437212650063e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.507044936944186e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.528437212650063e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007122351000000001,
+              "process_cpu_seconds": 0.006832535000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 6.255021198195159e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.0834344985733554e-16,
+                  4.839675932464549e-16,
+                  0.0
+                ],
+                [
+                  4.2229571643236715e-16,
+                  6.255021198195159e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.255021198195159e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.731563532288227e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0068206690000000006,
+              "process_cpu_seconds": 0.006740156000000001
+            },
+            "reference_norm_wall_seconds": 0.008640002,
+            "reference_norm_process_cpu_seconds": 0.00473671
+          }
+        }
       },
       "published_cdr": [],
       "seconds": {
@@ -580,7 +1002,209 @@
         "max_stripped_absolute_over_own_sum_born": 3.076050588677382e-13,
         "max_absolute_gg_closed_formula_residual": 2.42434975903054e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 3.198990580947005e-16
+        "max_relative_ward_residual": 3.198990580947005e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 3.198990580947005e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.198990580947005e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.821048397484788e-16,
+                  2.53217472154767e-16,
+                  0.0
+                ],
+                [
+                  3.198990580947005e-16,
+                  1.2486597741447844e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.198990580947005e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00043562200000000004,
+              "process_cpu_seconds": 0.00043669000000000005
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.6911943613699215e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.776755088900851e-16,
+                  1.980689227800538e-16,
+                  0.0
+                ],
+                [
+                  3.6911943613699215e-16,
+                  2.2375654236723963e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.6911943613699215e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000431292,
+              "process_cpu_seconds": 0.00041723000000000004
+            },
+            "reference_norm_wall_seconds": 9.7342e-05,
+            "reference_norm_process_cpu_seconds": 9.3669e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 3.9066672647052665e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.9066672647052665e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.8491821546213807e-16,
+                  3.221310994089058e-16,
+                  0.0
+                ],
+                [
+                  3.9066672647052665e-16,
+                  1.8961269815684937e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.5374043866476553e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.9066672647052665e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0008703430000000001,
+              "process_cpu_seconds": 0.0008570310000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 4.413427901480441e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.284258165471604e-16,
+                  2.589724007001207e-16,
+                  0.0
+                ],
+                [
+                  4.413427901480441e-16,
+                  2.1761185525472384e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.7921898279962422e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.413427901480441e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0008811930000000001,
+              "process_cpu_seconds": 0.0008654520000000001
+            },
+            "reference_norm_wall_seconds": 0.000313121,
+            "reference_norm_process_cpu_seconds": 0.00031252900000000003
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 3.9066672647052665e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.9066672647052665e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.8491821546213817e-16,
+                  3.221310994089058e-16,
+                  0.0
+                ],
+                [
+                  3.9066672647052665e-16,
+                  1.8961269815684937e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.537404386647656e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.9066672647052665e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0018161380000000001,
+              "process_cpu_seconds": 0.001788492
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 4.4134279014804413e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.2842581654716046e-16,
+                  2.589724007001207e-16,
+                  0.0
+                ],
+                [
+                  4.4134279014804413e-16,
+                  2.1761185525472386e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.7921898279962422e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.4134279014804413e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.001875158,
+              "process_cpu_seconds": 0.0018498310000000001
+            },
+            "reference_norm_wall_seconds": 0.000937774,
+            "reference_norm_process_cpu_seconds": 0.000936017
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 4.1893509646946426e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.1893509646946426e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.853669727330681e-16,
+                  3.272290911737909e-16,
+                  0.0
+                ],
+                [
+                  4.1893509646946426e-16,
+                  1.8968080301789526e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.5402892542297233e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.1893509646946426e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.006887519000000001,
+              "process_cpu_seconds": 0.006794604
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.726833936945694e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.450534564914236e-16,
+                  2.9946115800371986e-16,
+                  0.0
+                ],
+                [
+                  4.726833936945694e-16,
+                  2.229991744803356e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.799344931145646e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.726833936945694e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0067619590000000005,
+              "process_cpu_seconds": 0.006670705000000001
+            },
+            "reference_norm_wall_seconds": 0.004395801,
+            "reference_norm_process_cpu_seconds": 0.004306832
+          }
+        }
       },
       "published_cdr": [],
       "seconds": {
@@ -825,7 +1449,209 @@
         "max_stripped_absolute_over_own_sum_born": 4.084731947957467e-13,
         "max_absolute_gg_closed_formula_residual": 3.9091465258659384e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 3.463696312403252e-16
+        "max_relative_ward_residual": 3.463696312403252e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 3.463696312403252e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.463696312403252e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.409202706968523e-16,
+                  2.1382784228249646e-16,
+                  0.0
+                ],
+                [
+                  1.229419925819596e-16,
+                  3.463696312403252e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.463696312403252e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00044284200000000004,
+              "process_cpu_seconds": 0.000444331
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.5626874530497708e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.0658094355076497e-16,
+                  2.2567948764067465e-16,
+                  0.0
+                ],
+                [
+                  1.6175682897262623e-16,
+                  3.5626874530497708e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.5626874530497708e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.00043574200000000003,
+              "process_cpu_seconds": 0.00042601000000000005
+            },
+            "reference_norm_wall_seconds": 0.000100691,
+            "reference_norm_process_cpu_seconds": 9.725100000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 3.473031608778989e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.473031608778989e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.4620181488339027e-16,
+                  1.6668403283348416e-16,
+                  0.0
+                ],
+                [
+                  1.245536957691571e-16,
+                  3.473031608778989e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.473031608778989e-16,
+              "max_relative_extra_dimensional_partner_residual": 1.6358030938103169e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000868403,
+              "process_cpu_seconds": 0.0008554220000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.322286713090341e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.1609594583097005e-16,
+                  2.0471591545507684e-16,
+                  0.0
+                ],
+                [
+                  1.5935713026889033e-16,
+                  2.322286713090341e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.322286713090341e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.0471591545507684e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000877054,
+              "process_cpu_seconds": 0.000868141
+            },
+            "reference_norm_wall_seconds": 0.00034571300000000004,
+            "reference_norm_process_cpu_seconds": 0.000345411
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 3.473031608778989e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.473031608778989e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.4620181488339027e-16,
+                  1.6668403283348414e-16,
+                  0.0
+                ],
+                [
+                  1.2455369576915708e-16,
+                  3.473031608778989e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.473031608778989e-16,
+              "max_relative_extra_dimensional_partner_residual": 1.6358030938103169e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0019174080000000002,
+              "process_cpu_seconds": 0.0018945420000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.322286713090341e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.1609594583097002e-16,
+                  2.0471591545507687e-16,
+                  0.0
+                ],
+                [
+                  1.5935713026889035e-16,
+                  2.322286713090341e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.322286713090341e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.0471591545507687e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.001903088,
+              "process_cpu_seconds": 0.001883661
+            },
+            "reference_norm_wall_seconds": 0.001012116,
+            "reference_norm_process_cpu_seconds": 0.0009900800000000002
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 3.468297274895547e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.468297274895547e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.4653081190322627e-16,
+                  1.6569753910071243e-16,
+                  0.0
+                ],
+                [
+                  1.2163016804154624e-16,
+                  3.468297274895547e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.468297274895547e-16,
+              "max_relative_extra_dimensional_partner_residual": 1.547736866475834e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.011698050000000002,
+              "process_cpu_seconds": 0.007306007000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.319531932578176e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.1849422901974934e-16,
+                  2.1904493043788555e-16,
+                  0.0
+                ],
+                [
+                  1.4294038365500684e-16,
+                  2.319531932578176e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.319531932578176e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.0027584479841752e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.009064488,
+              "process_cpu_seconds": 0.007006985
+            },
+            "reference_norm_wall_seconds": 0.004545724,
+            "reference_norm_process_cpu_seconds": 0.004467526
+          }
+        }
       },
       "published_cdr": [],
       "seconds": {
@@ -1070,7 +1896,209 @@
         "max_stripped_absolute_over_own_sum_born": 7.469072849481406e-13,
         "max_absolute_gg_closed_formula_residual": 5.421010862427522e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 2.718139427845775e-16
+        "max_relative_ward_residual": 2.718139427845775e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 2.718139427845775e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.718139427845775e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.5194695042667183e-16,
+                  2.718139427845775e-16,
+                  0.0
+                ],
+                [
+                  2.0653920453166543e-16,
+                  1.478546720515347e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.718139427845775e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000440252,
+              "process_cpu_seconds": 0.00042893
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.8695658468323365e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.9647428896442778e-16,
+                  1.9974331021973707e-16,
+                  0.0
+                ],
+                [
+                  1.8469156848262468e-16,
+                  3.8695658468323365e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.8695658468323365e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.00041958200000000005,
+              "process_cpu_seconds": 0.000420131
+            },
+            "reference_norm_wall_seconds": 9.463100000000001e-05,
+            "reference_norm_process_cpu_seconds": 9.1e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 3.871024536824682e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.871024536824682e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.871024536824682e-16,
+                  2.7070688373424017e-16,
+                  0.0
+                ],
+                [
+                  1.6878956366248762e-16,
+                  1.445310837026471e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.871024536824682e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.724059837590986e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000843334,
+              "process_cpu_seconds": 0.000835131
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.8190019910679914e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.8190019910679914e-16,
+                  2.9089272936290975e-16,
+                  0.0
+                ],
+                [
+                  2.6714295894529114e-16,
+                  3.771023617739952e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.771023617739952e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.8190019910679914e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000875133,
+              "process_cpu_seconds": 0.000864451
+            },
+            "reference_norm_wall_seconds": 0.000314614,
+            "reference_norm_process_cpu_seconds": 0.000313692
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 3.871024536824682e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.871024536824682e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.871024536824682e-16,
+                  2.7070688373424017e-16,
+                  0.0
+                ],
+                [
+                  1.6878956366248765e-16,
+                  1.445310837026471e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.871024536824682e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.724059837590987e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001794138,
+              "process_cpu_seconds": 0.001779182
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.819001991067992e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.819001991067992e-16,
+                  2.908927293629097e-16,
+                  0.0
+                ],
+                [
+                  2.671429589452911e-16,
+                  3.771023617739952e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.771023617739952e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.819001991067992e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0018441780000000001,
+              "process_cpu_seconds": 0.0018306820000000001
+            },
+            "reference_norm_wall_seconds": 0.000931726,
+            "reference_norm_process_cpu_seconds": 0.0009298
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 3.8576034872989383e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.8576034872989383e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.8576034872989383e-16,
+                  2.709102826303473e-16,
+                  0.0
+                ],
+                [
+                  1.5508966750312274e-16,
+                  1.4347042298563965e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.8576034872989383e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.826514833809066e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0067368490000000005,
+              "process_cpu_seconds": 0.0066433360000000006
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.922297691638061e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.9155211977595304e-16,
+                  2.8932423353022854e-16,
+                  0.0
+                ],
+                [
+                  2.2887167797272835e-16,
+                  3.922297691638061e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.922297691638061e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.9155211977595304e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.006745229,
+              "process_cpu_seconds": 0.006660996000000001
+            },
+            "reference_norm_wall_seconds": 0.004361534,
+            "reference_norm_process_cpu_seconds": 0.0042773590000000005
+          }
+        }
       },
       "published_cdr": [],
       "seconds": {
@@ -1315,7 +2343,209 @@
         "max_stripped_absolute_over_own_sum_born": 9.059543511152333e-13,
         "max_absolute_gg_closed_formula_residual": 4.84869951806108e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 2.6868819867944794e-16
+        "max_relative_ward_residual": 2.6868819867944794e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 2.6868819867944794e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.6868819867944794e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.206221126471767e-16,
+                  2.6868819867944794e-16,
+                  0.0
+                ],
+                [
+                  8.785897983957418e-17,
+                  2.094109625454018e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.6868819867944794e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0004971320000000001,
+              "process_cpu_seconds": 0.00047988
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.427197713582573e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8985013863680075e-16,
+                  3.427197713582573e-16,
+                  0.0
+                ],
+                [
+                  1.619970436970539e-16,
+                  2.6427837881093484e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.427197713582573e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000467182,
+              "process_cpu_seconds": 0.00046791000000000004
+            },
+            "reference_norm_wall_seconds": 0.000106321,
+            "reference_norm_process_cpu_seconds": 0.00010298
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 2.690566634839675e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.690566634839675e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.690566634839675e-16,
+                  2.3235387039084573e-16,
+                  0.0
+                ],
+                [
+                  8.830894746569306e-17,
+                  1.9608069907872768e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.3235387039084573e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.690566634839675e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000981294,
+              "process_cpu_seconds": 0.000973181
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.7363846006488674e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.7353282148862334e-16,
+                  2.7363846006488674e-16,
+                  0.0
+                ],
+                [
+                  1.4575668794150573e-16,
+                  2.471383667558944e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.7363846006488674e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.7353282148862334e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000986224,
+              "process_cpu_seconds": 0.0009763910000000001
+            },
+            "reference_norm_wall_seconds": 0.000377411,
+            "reference_norm_process_cpu_seconds": 0.000364891
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 2.6905666348396744e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.6905666348396744e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.6905666348396744e-16,
+                  2.323538703908457e-16,
+                  0.0
+                ],
+                [
+                  8.830894746569305e-17,
+                  1.960806990787276e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.323538703908457e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.6905666348396744e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.002145899,
+              "process_cpu_seconds": 0.0021186020000000002
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.736384600648867e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.735328214886233e-16,
+                  2.736384600648867e-16,
+                  0.0
+                ],
+                [
+                  1.457566879415057e-16,
+                  2.471383667558944e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.736384600648867e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.735328214886233e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.00223223,
+              "process_cpu_seconds": 0.002198282
+            },
+            "reference_norm_wall_seconds": 0.0010961080000000002,
+            "reference_norm_process_cpu_seconds": 0.0010940330000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 2.6888603701246576e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.6888603701246576e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.6888603701246576e-16,
+                  2.120952055264962e-16,
+                  0.0
+                ],
+                [
+                  8.764266354479738e-17,
+                  2.441200294797224e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.1906269550396222e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.6888603701246576e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007264151000000001,
+              "process_cpu_seconds": 0.007160696
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.7372557908305093e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.7372557908305093e-16,
+                  2.581374696497007e-16,
+                  0.0
+                ],
+                [
+                  1.4313277324207065e-16,
+                  2.446734324156404e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.581374696497007e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.7372557908305093e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.007397581,
+              "process_cpu_seconds": 0.007303707
+            },
+            "reference_norm_wall_seconds": 0.00926789,
+            "reference_norm_process_cpu_seconds": 0.005310481000000001
+          }
+        }
       },
       "published_cdr": [],
       "seconds": {
@@ -1560,7 +2790,209 @@
         "max_stripped_absolute_over_own_sum_born": 1.3841615965267567e-13,
         "max_absolute_gg_closed_formula_residual": 3.3881317890172014e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 3.2634920415356794e-16
+        "max_relative_ward_residual": 3.2634920415356794e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 3.2634920415356794e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.2634920415356794e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.1595188231759194e-16,
+                  1.555601582445166e-16,
+                  0.0
+                ],
+                [
+                  8.491625699063437e-17,
+                  3.2634920415356794e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.2634920415356794e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000452632,
+              "process_cpu_seconds": 0.00045346100000000006
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.2993723193982957e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7278340430460363e-16,
+                  1.379666323077302e-16,
+                  0.0
+                ],
+                [
+                  1.6190891752451775e-16,
+                  3.2993723193982957e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.2993723193982957e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000439242,
+              "process_cpu_seconds": 0.00042697000000000004
+            },
+            "reference_norm_wall_seconds": 0.00010073,
+            "reference_norm_process_cpu_seconds": 9.703000000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 3.2933744891277303e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.2933744891277303e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.1155182152002953e-16,
+                  1.5583560617008744e-16,
+                  0.0
+                ],
+                [
+                  8.507487343960541e-17,
+                  3.2933744891277303e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.2547960541393246e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.2933744891277303e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000894034,
+              "process_cpu_seconds": 0.00087967
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.4023099035547924e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.9833799732641338e-16,
+                  1.4820808559384152e-16,
+                  0.0
+                ],
+                [
+                  1.6640772872186347e-16,
+                  3.4023099035547924e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.265988535904896e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.4023099035547924e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000904894,
+              "process_cpu_seconds": 0.00088988
+            },
+            "reference_norm_wall_seconds": 0.000361029,
+            "reference_norm_process_cpu_seconds": 0.00034476900000000003
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 3.29337448912773e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.29337448912773e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.115518215200295e-16,
+                  1.5583560617008744e-16,
+                  0.0
+                ],
+                [
+                  8.50748734396054e-17,
+                  3.29337448912773e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.2547960541393246e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.29337448912773e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001877898,
+              "process_cpu_seconds": 0.0018612420000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.4023099035547924e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.9833799732641335e-16,
+                  1.482080855938415e-16,
+                  0.0
+                ],
+                [
+                  1.6640772872186344e-16,
+                  3.4023099035547924e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.2659885359048955e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.4023099035547924e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0020374290000000003,
+              "process_cpu_seconds": 0.002011362
+            },
+            "reference_norm_wall_seconds": 0.000980285,
+            "reference_norm_process_cpu_seconds": 0.0009781430000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 3.293431476933375e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.293431476933375e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.0861218996799153e-16,
+                  1.547114183966833e-16,
+                  0.0
+                ],
+                [
+                  8.487065158335634e-17,
+                  3.293431476933375e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.254761293875631e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.293431476933375e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007793653,
+              "process_cpu_seconds": 0.007696367000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.4022774506367456e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  2.0630937044247463e-16,
+                  1.4757949294098374e-16,
+                  0.0
+                ],
+                [
+                  1.6338026641926771e-16,
+                  3.4022774506367456e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.265987722821288e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.4022774506367456e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.007388151000000001,
+              "process_cpu_seconds": 0.007281607000000001
+            },
+            "reference_norm_wall_seconds": 0.004878399,
+            "reference_norm_process_cpu_seconds": 0.004800945
+          }
+        }
       },
       "published_cdr": [
         {
@@ -1860,7 +3292,209 @@
         "max_stripped_absolute_over_own_sum_born": 1.5323749090886053e-13,
         "max_absolute_gg_closed_formula_residual": 5.292431041420126e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 3.871130824797608e-16
+        "max_relative_ward_residual": 3.871130824797608e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 3.871130824797608e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.871130824797608e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.420494203615353e-16,
+                  2.6426146656580297e-16,
+                  0.0
+                ],
+                [
+                  3.765960987558701e-16,
+                  3.871130824797608e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.871130824797608e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000504422,
+              "process_cpu_seconds": 0.000505721
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.8806243350200574e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.34694404228148e-16,
+                  2.8500023342604737e-16,
+                  9.604002361931422e-17
+                ],
+                [
+                  3.864116408942108e-16,
+                  3.8806243350200574e-16,
+                  9.604002361931422e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.8806243350200574e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0004998520000000001,
+              "process_cpu_seconds": 0.000500969
+            },
+            "reference_norm_wall_seconds": 0.00012521,
+            "reference_norm_process_cpu_seconds": 0.00010738900000000001
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 3.872173048913634e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 3.872173048913634e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.422333520485349e-16,
+                  2.831129867451656e-16,
+                  0.0
+                ],
+                [
+                  3.872173048913634e-16,
+                  3.713333618013211e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.872173048913634e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.5726404099965206e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001027944,
+              "process_cpu_seconds": 0.001011481
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 4.1811359140838956e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.1811359140838956e-16,
+                  2.897125981937859e-16,
+                  9.604002361931422e-17
+                ],
+                [
+                  3.870976888659436e-16,
+                  3.710883881607912e-16,
+                  9.604002361931422e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.1811359140838956e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.710883881607912e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.001030674,
+              "process_cpu_seconds": 0.001022471
+            },
+            "reference_norm_wall_seconds": 0.000385742,
+            "reference_norm_process_cpu_seconds": 0.000374769
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 3.8721730489136335e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 3.8721730489136335e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.422333520485349e-16,
+                  2.831129867451656e-16,
+                  0.0
+                ],
+                [
+                  3.8721730489136335e-16,
+                  3.7133336180132103e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.8721730489136335e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.57264040999652e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.002100199,
+              "process_cpu_seconds": 0.0020767620000000002
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 4.181135914083895e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.181135914083895e-16,
+                  2.8971259819378586e-16,
+                  9.604002361931421e-17
+                ],
+                [
+                  3.8709768886594356e-16,
+                  3.7108838816079114e-16,
+                  9.604002361931421e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.181135914083895e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.7108838816079114e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.002128439,
+              "process_cpu_seconds": 0.002108142
+            },
+            "reference_norm_wall_seconds": 0.001141754,
+            "reference_norm_process_cpu_seconds": 0.00112571
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 3.86708742330909e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 3.86708742330909e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.420585356445032e-16,
+                  2.8338612025925156e-16,
+                  0.0
+                ],
+                [
+                  3.86708742330909e-16,
+                  3.7141342540646007e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.86708742330909e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.5711153997762344e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0072076710000000006,
+              "process_cpu_seconds": 0.0070924970000000006
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.139637528988579e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.139637528988579e-16,
+                  2.9892339649982782e-16,
+                  9.604002361931418e-17
+                ],
+                [
+                  3.9615954324893384e-16,
+                  3.709941284004178e-16,
+                  9.604002361931418e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.139637528988579e-16,
+              "max_relative_extra_dimensional_partner_residual": 3.709941284004178e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.007287371000000001,
+              "process_cpu_seconds": 0.007188417000000001
+            },
+            "reference_norm_wall_seconds": 0.0048165890000000005,
+            "reference_norm_process_cpu_seconds": 0.004716499
+          }
+        }
       },
       "published_cdr": [
         {
@@ -2160,7 +3794,209 @@
         "max_stripped_absolute_over_own_sum_born": 9.10639148999248e-15,
         "max_absolute_gg_closed_formula_residual": 2.7939250479261703e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 4.3760066166335225e-16
+        "max_relative_ward_residual": 4.3760066166335225e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 4.3760066166335225e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 4.3760066166335225e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.3760066166335225e-16,
+                  2.683888677229696e-16,
+                  0.0
+                ],
+                [
+                  1.1542748600312225e-16,
+                  3.7962754201926503e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.3760066166335225e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00046325100000000003,
+              "process_cpu_seconds": 0.00045467
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 4.551185642443575e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.504812071202245e-16,
+                  3.1838668707091843e-16,
+                  0.0
+                ],
+                [
+                  2.278133717903099e-16,
+                  4.551185642443575e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.551185642443575e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000422482,
+              "process_cpu_seconds": 0.00042302
+            },
+            "reference_norm_wall_seconds": 9.781e-05,
+            "reference_norm_process_cpu_seconds": 9.546000000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 4.256537589793834e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 4.256537589793834e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.677642789159646e-16,
+                  3.236584708515794e-16,
+                  0.0
+                ],
+                [
+                  2.0896974721305946e-16,
+                  4.256537589793834e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.7315617477016294e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.256537589793834e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000919375,
+              "process_cpu_seconds": 0.000909071
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 4.4165085080507287e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.840327571117438e-16,
+                  3.418126109445457e-16,
+                  0.0
+                ],
+                [
+                  2.435309203586854e-16,
+                  4.4165085080507287e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.4165085080507287e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.3622077581710373e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.0009359930000000001,
+              "process_cpu_seconds": 0.000924241
+            },
+            "reference_norm_wall_seconds": 0.00034745100000000003,
+            "reference_norm_process_cpu_seconds": 0.000346021
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 4.256537589793833e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 4.256537589793833e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.6776427891596455e-16,
+                  3.2365847085157934e-16,
+                  0.0
+                ],
+                [
+                  2.0896974721305946e-16,
+                  4.256537589793833e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.731561747701629e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.256537589793833e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001969779,
+              "process_cpu_seconds": 0.0019445220000000002
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 4.4165085080507277e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.840327571117438e-16,
+                  3.4181261094454566e-16,
+                  0.0
+                ],
+                [
+                  2.4353092035868536e-16,
+                  4.4165085080507277e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.4165085080507277e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.3622077581710373e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.001995768,
+              "process_cpu_seconds": 0.00196947
+            },
+            "reference_norm_wall_seconds": 0.001022347,
+            "reference_norm_process_cpu_seconds": 0.0009968400000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 4.257169175848009e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.257169175848009e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.3482313157872974e-16,
+                  3.2396504998750486e-16,
+                  0.0
+                ],
+                [
+                  2.0914433469812602e-16,
+                  4.257169175848009e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.731120205142653e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.257169175848009e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007007249,
+              "process_cpu_seconds": 0.006892515
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.405139595208086e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.5615359469471544e-16,
+                  3.4276075302719e-16,
+                  0.0
+                ],
+                [
+                  2.4454614455097845e-16,
+                  4.405139595208086e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.405139595208086e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.3636937525045495e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.007106960000000001,
+              "process_cpu_seconds": 0.006987406000000001
+            },
+            "reference_norm_wall_seconds": 0.004560389000000001,
+            "reference_norm_process_cpu_seconds": 0.00449376
+          }
+        }
       },
       "published_cdr": [
         {
@@ -2460,7 +4296,209 @@
         "max_stripped_absolute_over_own_sum_born": 1.9330088268266503e-14,
         "max_absolute_gg_closed_formula_residual": 3.030437198788175e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 4.472917765599006e-16
+        "max_relative_ward_residual": 4.472917765599006e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 4.472917765599006e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 4.472917765599006e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.782446154082684e-16,
+                  4.472917765599006e-16,
+                  0.0
+                ],
+                [
+                  3.896293273493917e-16,
+                  3.583188560334173e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.472917765599006e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000423601,
+              "process_cpu_seconds": 0.00042467000000000004
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 4.968913907602142e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.968913907602142e-16,
+                  3.957959311468218e-16,
+                  0.0
+                ],
+                [
+                  4.519723623396404e-16,
+                  3.3524877335415236e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.968913907602142e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000423922,
+              "process_cpu_seconds": 0.00041158000000000004
+            },
+            "reference_norm_wall_seconds": 9.7291e-05,
+            "reference_norm_process_cpu_seconds": 9.284000000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 4.550890845990936e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 4.550890845990936e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.237289774955582e-16,
+                  4.550890845990936e-16,
+                  0.0
+                ],
+                [
+                  3.985914179311172e-16,
+                  3.339007822440094e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.507944891554503e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.550890845990936e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0008379640000000001,
+              "process_cpu_seconds": 0.0008272510000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 5.305482667485601e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.463092957044225e-16,
+                  4.967684131451957e-16,
+                  0.0
+                ],
+                [
+                  5.305482667485601e-16,
+                  3.4586102544864726e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.305482667485601e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.967684131451957e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000869094,
+              "process_cpu_seconds": 0.0008590510000000001
+            },
+            "reference_norm_wall_seconds": 0.00031679200000000004,
+            "reference_norm_process_cpu_seconds": 0.00031500800000000003
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 4.550890845990936e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 4.550890845990936e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.2372897749555804e-16,
+                  4.550890845990936e-16,
+                  0.0
+                ],
+                [
+                  3.985914179311172e-16,
+                  3.3390078224400933e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.507944891554504e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.550890845990936e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0018138370000000002,
+              "process_cpu_seconds": 0.001792622
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 5.305482667485601e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.463092957044225e-16,
+                  4.967684131451956e-16,
+                  0.0
+                ],
+                [
+                  5.305482667485601e-16,
+                  3.4586102544864716e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.305482667485601e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.967684131451956e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.001822898,
+              "process_cpu_seconds": 0.001809152
+            },
+            "reference_norm_wall_seconds": 0.0009605820000000001,
+            "reference_norm_process_cpu_seconds": 0.0009228140000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 4.556867923341919e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 4.556867923341919e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.2420822779901617e-16,
+                  4.556867923341919e-16,
+                  0.0
+                ],
+                [
+                  3.919164229626677e-16,
+                  3.146472687616664e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.528393689601216e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.556867923341919e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.008030164000000001,
+              "process_cpu_seconds": 0.0072959570000000005
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 5.34202335930796e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.475018873892518e-16,
+                  4.986597472298584e-16,
+                  0.0
+                ],
+                [
+                  5.34202335930796e-16,
+                  3.459797112777118e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.34202335930796e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.986597472298584e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.007224291000000001,
+              "process_cpu_seconds": 0.007151786
+            },
+            "reference_norm_wall_seconds": 0.0044122910000000005,
+            "reference_norm_process_cpu_seconds": 0.004370021
+          }
+        }
       },
       "published_cdr": [
         {
@@ -2778,7 +4816,209 @@
         "max_stripped_absolute_over_own_sum_born": 4.833896426176872e-14,
         "max_absolute_gg_closed_formula_residual": 8.306107180183199e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 6.568138597079975e-16
+        "max_relative_ward_residual": 6.568138597079975e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 6.568138597079975e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 6.568138597079975e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.977099680439013e-16,
+                  3.8871174091589225e-16,
+                  0.0
+                ],
+                [
+                  6.568138597079975e-16,
+                  2.2968270429381036e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.568138597079975e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00048536200000000003,
+              "process_cpu_seconds": 0.000487
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 7.044874026777059e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7468261443013453e-16,
+                  4.52400617399671e-16,
+                  8.038051866161735e-17
+                ],
+                [
+                  7.044874026777059e-16,
+                  1.030793555027698e-16,
+                  8.038051866161735e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.044874026777059e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.000475972,
+              "process_cpu_seconds": 0.00046487100000000006
+            },
+            "reference_norm_wall_seconds": 0.000104191,
+            "reference_norm_process_cpu_seconds": 9.9951e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 6.042938587221259e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 6.042938587221259e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.9420014578492962e-16,
+                  3.711662254023376e-16,
+                  0.0
+                ],
+                [
+                  6.042938587221259e-16,
+                  2.492912486532134e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.96576089881007e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.042938587221259e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0009367140000000001,
+              "process_cpu_seconds": 0.0009257310000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 6.535941055296809e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5365282886478639e-16,
+                  4.499411080465972e-16,
+                  7.464077438883481e-17
+                ],
+                [
+                  6.535941055296809e-16,
+                  2.6771142171392403e-16,
+                  7.464077438883481e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.535941055296809e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.066150672179633e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.000927314,
+              "process_cpu_seconds": 0.0009174000000000001
+            },
+            "reference_norm_wall_seconds": 0.000374243,
+            "reference_norm_process_cpu_seconds": 0.000365749
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 6.04293858722126e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 6.04293858722126e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.9420014578492965e-16,
+                  3.711662254023376e-16,
+                  0.0
+                ],
+                [
+                  6.04293858722126e-16,
+                  2.492912486532134e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.96576089881007e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.04293858722126e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001906668,
+              "process_cpu_seconds": 0.00188425
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 6.53594105529681e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.536528288647864e-16,
+                  4.499411080465973e-16,
+                  7.464077438883481e-17
+                ],
+                [
+                  6.53594105529681e-16,
+                  2.6771142171392408e-16,
+                  7.464077438883481e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.53594105529681e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.066150672179633e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0020058090000000003,
+              "process_cpu_seconds": 0.001963772
+            },
+            "reference_norm_wall_seconds": 0.001001987,
+            "reference_norm_process_cpu_seconds": 0.001002354
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 6.035297999317225e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 6.035297999317225e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8643749947084318e-16,
+                  3.7487264726104174e-16,
+                  0.0
+                ],
+                [
+                  6.035297999317225e-16,
+                  2.495999287770474e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.987307579977052e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.035297999317225e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007447342000000001,
+              "process_cpu_seconds": 0.007347566000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 6.521310950522877e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5157102929507183e-16,
+                  4.618233769094329e-16,
+                  7.464077438883482e-17
+                ],
+                [
+                  6.521310950522877e-16,
+                  2.6747784683640597e-16,
+                  7.464077438883482e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.521310950522877e-16,
+              "max_relative_extra_dimensional_partner_residual": 6.055129916815034e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.007104760000000001,
+              "process_cpu_seconds": 0.007021687
+            },
+            "reference_norm_wall_seconds": 0.0045112730000000005,
+            "reference_norm_process_cpu_seconds": 0.004472504
+          }
+        }
       },
       "published_cdr": [
         {
@@ -3096,7 +5336,209 @@
         "max_stripped_absolute_over_own_sum_born": 8.367654403925794e-14,
         "max_absolute_gg_closed_formula_residual": 8.306107180183199e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 2.0455966409002185e-16
+        "max_relative_ward_residual": 2.0455966409002185e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 2.0455966409002185e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.0455966409002185e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.314478631988453e-16,
+                  1.0762459177961162e-16,
+                  0.0
+                ],
+                [
+                  2.044333113247921e-16,
+                  2.0455966409002185e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.0455966409002185e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00042628200000000005,
+              "process_cpu_seconds": 0.00042735
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 3.040947364950373e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.706720849328655e-16,
+                  1.0797531816580346e-16,
+                  2.5466135628508977e-17
+                ],
+                [
+                  2.5603912272104496e-16,
+                  3.040947364950373e-16,
+                  2.5466135628508977e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 3.040947364950373e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.00044660200000000004,
+              "process_cpu_seconds": 0.00041872000000000003
+            },
+            "reference_norm_wall_seconds": 9.463000000000001e-05,
+            "reference_norm_process_cpu_seconds": 9.198000000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 2.386911328931661e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.386911328931661e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.701100233622047e-16,
+                  1.5327504115293673e-16,
+                  0.0
+                ],
+                [
+                  2.386911328931661e-16,
+                  1.9991816767856297e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.386911328931661e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.311078805613563e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0008586830000000001,
+              "process_cpu_seconds": 0.0008497410000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.9810187537762644e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.752115949786589e-16,
+                  9.706251115291655e-17,
+                  2.5466135628508974e-17
+                ],
+                [
+                  2.323435054774884e-16,
+                  2.9810187537762644e-16,
+                  2.5466135628508974e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.9810187537762644e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.323435054774884e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0008790940000000001,
+              "process_cpu_seconds": 0.000871591
+            },
+            "reference_norm_wall_seconds": 0.00032678000000000004,
+            "reference_norm_process_cpu_seconds": 0.00032533000000000003
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 2.386911328931661e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.386911328931661e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7011002336220467e-16,
+                  1.5327504115293676e-16,
+                  0.0
+                ],
+                [
+                  2.386911328931661e-16,
+                  1.9991816767856304e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.386911328931661e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.3110788056135634e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001911368,
+              "process_cpu_seconds": 0.001890481
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.981018753776265e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7521159497865895e-16,
+                  9.706251115291654e-17,
+                  2.546613562850898e-17
+                ],
+                [
+                  2.323435054774885e-16,
+                  2.981018753776265e-16,
+                  2.546613562850898e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.981018753776265e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.323435054774885e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0019729590000000003,
+              "process_cpu_seconds": 0.0019488620000000002
+            },
+            "reference_norm_wall_seconds": 0.0009738180000000001,
+            "reference_norm_process_cpu_seconds": 0.000963354
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 2.597656353201807e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.597656353201807e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7015329906110198e-16,
+                  1.5354215327153694e-16,
+                  0.0
+                ],
+                [
+                  2.597656353201807e-16,
+                  1.9991171939678078e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.597656353201807e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.265333166010282e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0074120620000000005,
+              "process_cpu_seconds": 0.0073400060000000005
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.9748328834261433e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7406850188668553e-16,
+                  9.815322911274313e-17,
+                  2.5466135628508967e-17
+                ],
+                [
+                  2.280406561794275e-16,
+                  2.9748328834261433e-16,
+                  2.5466135628508967e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.9748328834261433e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.280406561794275e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0074080710000000004,
+              "process_cpu_seconds": 0.0072944260000000006
+            },
+            "reference_norm_wall_seconds": 0.005077755000000001,
+            "reference_norm_process_cpu_seconds": 0.004398106000000001
+          }
+        }
       },
       "published_cdr": [
         {
@@ -3414,7 +5856,209 @@
         "max_stripped_absolute_over_own_sum_born": 1.124490731343429e-13,
         "max_absolute_gg_closed_formula_residual": 4.404571325722362e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 7.732486163836987e-16
+        "max_relative_ward_residual": 7.732486163836987e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 7.732486163836987e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 7.732486163836987e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.732486163836987e-16,
+                  3.605972919363692e-16,
+                  0.0
+                ],
+                [
+                  4.838138937289257e-16,
+                  5.133793238525307e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.732486163836987e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00042213200000000003,
+              "process_cpu_seconds": 0.00042298000000000005
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 7.335944382135399e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.335944382135399e-16,
+                  3.6629855229969147e-16,
+                  1.1102230246251565e-16
+                ],
+                [
+                  5.595584362458776e-16,
+                  4.869537078427479e-16,
+                  1.1102230246251565e-16
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.335944382135399e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.00042390200000000004,
+              "process_cpu_seconds": 0.00042461
+            },
+            "reference_norm_wall_seconds": 0.000106811,
+            "reference_norm_process_cpu_seconds": 9.177000000000001e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 7.738302732863874e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 7.738302732863874e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.738302732863874e-16,
+                  3.614541707243614e-16,
+                  0.0
+                ],
+                [
+                  4.896698986806982e-16,
+                  5.137896045981441e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.732964635751927e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.738302732863874e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0011431050000000002,
+              "process_cpu_seconds": 0.000864012
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 7.783444147417173e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.783444147417173e-16,
+                  3.946988278444552e-16,
+                  1.1102230246251565e-16
+                ],
+                [
+                  5.569762733977777e-16,
+                  5.185038573042267e-16,
+                  1.1102230246251565e-16
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.330112677564353e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.783444147417173e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.000878734,
+              "process_cpu_seconds": 0.000868211
+            },
+            "reference_norm_wall_seconds": 0.00032463100000000003,
+            "reference_norm_process_cpu_seconds": 0.000323831
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 7.738302732863873e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 7.738302732863873e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.738302732863873e-16,
+                  3.614541707243614e-16,
+                  0.0
+                ],
+                [
+                  4.896698986806981e-16,
+                  5.137896045981442e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.732964635751928e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.738302732863873e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0017907480000000002,
+              "process_cpu_seconds": 0.001770122
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 7.783444147417173e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.783444147417173e-16,
+                  3.9469882784445523e-16,
+                  1.1102230246251565e-16
+                ],
+                [
+                  5.569762733977777e-16,
+                  5.185038573042268e-16,
+                  1.1102230246251565e-16
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.330112677564354e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.783444147417173e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0018514780000000002,
+              "process_cpu_seconds": 0.00183073
+            },
+            "reference_norm_wall_seconds": 0.0009512570000000001,
+            "reference_norm_process_cpu_seconds": 0.0009388430000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 7.737935106474045e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 7.737935106474045e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.737935106474045e-16,
+                  3.618158665767585e-16,
+                  0.0
+                ],
+                [
+                  4.894145090369062e-16,
+                  5.137904002153671e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.7333103254835155e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.737935106474045e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.008156284,
+              "process_cpu_seconds": 0.007640467000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 7.783342314006404e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  7.783342314006404e-16,
+                  3.9475525833815854e-16,
+                  1.1102230246251565e-16
+                ],
+                [
+                  5.543482813544828e-16,
+                  5.185249149575538e-16,
+                  1.1102230246251565e-16
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.325239467769384e-16,
+              "max_relative_extra_dimensional_partner_residual": 7.783342314006404e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.007650542000000001,
+              "process_cpu_seconds": 0.007512886000000001
+            },
+            "reference_norm_wall_seconds": 0.004378605000000001,
+            "reference_norm_process_cpu_seconds": 0.0043473570000000005
+          }
+        }
       },
       "published_cdr": [
         {
@@ -3732,7 +6376,209 @@
         "max_stripped_absolute_over_own_sum_born": 1.0675573155918564e-13,
         "max_absolute_gg_closed_formula_residual": 3.030437198788175e-20,
         "ward_checks": 12,
-        "max_relative_ward_residual": 4.709060771914985e-16
+        "max_relative_ward_residual": 4.709060771914985e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 4.709060771914985e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 4.709060771914985e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.579104886664392e-16,
+                  2.1137717522319511e-16,
+                  0.0
+                ],
+                [
+                  4.129849319408934e-16,
+                  4.709060771914985e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.709060771914985e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00045978200000000005,
+              "process_cpu_seconds": 0.00044952100000000004
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 6.870264571150349e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  3.790830971143849e-16,
+                  4.688419679256395e-16,
+                  0.0
+                ],
+                [
+                  4.1452980785395315e-16,
+                  6.870264571150349e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 6.870264571150349e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.00041834200000000004,
+              "process_cpu_seconds": 0.000419001
+            },
+            "reference_norm_wall_seconds": 0.00010489100000000001,
+            "reference_norm_process_cpu_seconds": 0.00010185100000000001
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 5.233902666642013e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 5.233902666642013e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.1463535585628846e-16,
+                  3.417774029856823e-16,
+                  0.0
+                ],
+                [
+                  5.233902666642013e-16,
+                  4.919708920262961e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.919708920262961e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.233902666642013e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000828554,
+              "process_cpu_seconds": 0.0008199310000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 7.112238200969784e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.3647151356659033e-16,
+                  4.753553836334481e-16,
+                  0.0
+                ],
+                [
+                  5.348255012078473e-16,
+                  7.112238200969784e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.112238200969784e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.348255012078473e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.000870374,
+              "process_cpu_seconds": 0.0008566110000000001
+            },
+            "reference_norm_wall_seconds": 0.000326922,
+            "reference_norm_process_cpu_seconds": 0.000326382
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 5.233902666642013e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 5.233902666642013e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.1463535585628846e-16,
+                  3.4177740298568226e-16,
+                  0.0
+                ],
+                [
+                  5.233902666642013e-16,
+                  4.91970892026296e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 4.91970892026296e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.233902666642013e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0017998780000000002,
+              "process_cpu_seconds": 0.0017781420000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 7.112238200969784e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.364715135665903e-16,
+                  4.753553836334481e-16,
+                  0.0
+                ],
+                [
+                  5.348255012078473e-16,
+                  7.112238200969784e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.112238200969784e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.348255012078473e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.001837728,
+              "process_cpu_seconds": 0.0018163320000000001
+            },
+            "reference_norm_wall_seconds": 0.0009729700000000001,
+            "reference_norm_process_cpu_seconds": 0.000945973
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 5.265321407496871e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 5.265321407496871e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.0483077027666745e-16,
+                  3.3019209583066853e-16,
+                  0.0
+                ],
+                [
+                  4.920456469557068e-16,
+                  5.265321407496871e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 5.265321407496871e-16,
+              "max_relative_extra_dimensional_partner_residual": 4.920456469557068e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.007275281000000001,
+              "process_cpu_seconds": 0.007190796
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 7.43341417238377e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  4.3506435815000937e-16,
+                  4.789318378258207e-16,
+                  0.0
+                ],
+                [
+                  5.006928459077242e-16,
+                  7.43341417238377e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 7.43341417238377e-16,
+              "max_relative_extra_dimensional_partner_residual": 5.006928459077242e-16,
+              "min_abs_commutator_projector_term": 0.75,
+              "wall_seconds": 0.007353821000000001,
+              "process_cpu_seconds": 0.007269446000000001
+            },
+            "reference_norm_wall_seconds": 0.004492525000000001,
+            "reference_norm_process_cpu_seconds": 0.0044686330000000005
+          }
+        }
       },
       "published_cdr": [
         {
@@ -4014,7 +6860,209 @@
         "max_stripped_absolute_over_own_sum_born": 3.8860728411840497e-13,
         "max_absolute_gg_closed_formula_residual": 1.0926396707304223e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 2.389985142445295e-16
+        "max_relative_ward_residual": 2.389985142445295e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 2.389985142445295e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.389985142445295e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.2350618066170198e-16,
+                  9.49902471595458e-17,
+                  0.0
+                ],
+                [
+                  2.389985142445295e-16,
+                  1.731135962376745e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.389985142445295e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00043657200000000003,
+              "process_cpu_seconds": 0.00043745100000000005
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 1.902138650081947e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8077532065924717e-16,
+                  1.7990353800900972e-16,
+                  3.9309912871521323e-17
+                ],
+                [
+                  1.902138650081947e-16,
+                  1.3737726972510256e-16,
+                  3.9309912871521323e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 1.902138650081947e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.000436922,
+              "process_cpu_seconds": 0.00042567
+            },
+            "reference_norm_wall_seconds": 9.82e-05,
+            "reference_norm_process_cpu_seconds": 9.461e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 2.1949683231843925e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.1949683231843925e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.6416799570323336e-16,
+                  1.3301076031113892e-16,
+                  0.0
+                ],
+                [
+                  2.1949683231843925e-16,
+                  1.854010422289373e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.1949683231843925e-16,
+              "max_relative_extra_dimensional_partner_residual": 1.9381466655937373e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0008639530000000001,
+              "process_cpu_seconds": 0.0008507720000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.1855852439830718e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8664680955661705e-16,
+                  1.5931303292139216e-16,
+                  3.930991287152132e-17
+                ],
+                [
+                  2.1855852439830718e-16,
+                  2.1361107899745648e-16,
+                  3.930991287152132e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.1855852439830718e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.1361107899745648e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.0008683740000000001,
+              "process_cpu_seconds": 0.0008583600000000001
+            },
+            "reference_norm_wall_seconds": 0.000317241,
+            "reference_norm_process_cpu_seconds": 0.00031617
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 2.1949683231843922e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.1949683231843922e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.6416799570323334e-16,
+                  1.330107603111389e-16,
+                  0.0
+                ],
+                [
+                  2.1949683231843922e-16,
+                  1.8540104222893733e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.1949683231843922e-16,
+              "max_relative_extra_dimensional_partner_residual": 1.9381466655937375e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.0018758280000000002,
+              "process_cpu_seconds": 0.001847232
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.185585243983072e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.8664680955661705e-16,
+                  1.5931303292139216e-16,
+                  3.9309912871521323e-17
+                ],
+                [
+                  2.185585243983072e-16,
+                  2.1361107899745648e-16,
+                  3.9309912871521323e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.185585243983072e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.1361107899745648e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.001952338,
+              "process_cpu_seconds": 0.001927452
+            },
+            "reference_norm_wall_seconds": 0.0009363100000000001,
+            "reference_norm_process_cpu_seconds": 0.000927023
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 2.233891648449163e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.233891648449163e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.82614145464948e-16,
+                  1.3067945721471174e-16,
+                  0.0
+                ],
+                [
+                  2.1989150438754524e-16,
+                  2.233891648449163e-16,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.1989150438754524e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.233891648449163e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.006978750000000001,
+              "process_cpu_seconds": 0.006862836000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.578781440576869e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.672847993162076e-16,
+                  1.5533171415424207e-16,
+                  3.9309912871521323e-17
+                ],
+                [
+                  2.4676474009778387e-16,
+                  2.578781440576869e-16,
+                  3.9309912871521323e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.4676474009778387e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.578781440576869e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.006704538,
+              "process_cpu_seconds": 0.006640607000000001
+            },
+            "reference_norm_wall_seconds": 0.004357207,
+            "reference_norm_process_cpu_seconds": 0.0042769390000000004
+          }
+        }
       },
       "published_cdr": [
         {
@@ -4296,7 +7344,209 @@
         "max_stripped_absolute_over_own_sum_born": 8.69858533067137e-13,
         "max_absolute_gg_closed_formula_residual": 2.9193036915438557e-19,
         "ward_checks": 12,
-        "max_relative_ward_residual": 2.3487878071991225e-16
+        "max_relative_ward_residual": 2.3487878071991225e-16,
+        "ward_by_dimension": {
+          "4": {
+            "ward_checks": 12,
+            "max_relative_ward_residual": 2.3487878071991225e-16,
+            "axial_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.3487878071991225e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.6507079189402771e-16,
+                  1.2173143699300318e-16,
+                  0.0
+                ],
+                [
+                  2.3487878071991225e-16,
+                  6.99091905701358e-17,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.3487878071991225e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.00043783200000000003,
+              "process_cpu_seconds": 0.00042509000000000004
+            },
+            "gauge_shifted_partner": {
+              "checks": 12,
+              "checks_with_extra_dimensional_partner": 0,
+              "max_relative_residual": 2.5574009061999214e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.671106068306714e-16,
+                  1.6532431806282305e-16,
+                  3.8189282650721796e-17
+                ],
+                [
+                  2.5574009061999214e-16,
+                  1.0835320539732901e-16,
+                  3.8189282650721796e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.5574009061999214e-16,
+              "max_relative_extra_dimensional_partner_residual": null,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.00040894200000000003,
+              "process_cpu_seconds": 0.00040950000000000003
+            },
+            "reference_norm_wall_seconds": 9.6941e-05,
+            "reference_norm_process_cpu_seconds": 9.3551e-05
+          },
+          "6": {
+            "ward_checks": 24,
+            "max_relative_ward_residual": 2.297841308867532e-16,
+            "axial_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.297841308867532e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7618883076245716e-16,
+                  1.1410155816371935e-16,
+                  0.0
+                ],
+                [
+                  2.297841308867532e-16,
+                  6.060404830428825e-17,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.297841308867532e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.207098772919112e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.000848014,
+              "process_cpu_seconds": 0.0008335300000000001
+            },
+            "gauge_shifted_partner": {
+              "checks": 24,
+              "checks_with_extra_dimensional_partner": 12,
+              "max_relative_residual": 2.91498093240211e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7767938433646298e-16,
+                  1.744523082280131e-16,
+                  3.8189282650721796e-17
+                ],
+                [
+                  2.91498093240211e-16,
+                  1.4000935364854677e-16,
+                  3.8189282650721796e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.91498093240211e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.274001740372607e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.000872474,
+              "process_cpu_seconds": 0.000864052
+            },
+            "reference_norm_wall_seconds": 0.000311742,
+            "reference_norm_process_cpu_seconds": 0.00031099000000000003
+          },
+          "8": {
+            "ward_checks": 36,
+            "max_relative_ward_residual": 2.297841308867532e-16,
+            "axial_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.297841308867532e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7618883076245716e-16,
+                  1.1410155816371937e-16,
+                  0.0
+                ],
+                [
+                  2.297841308867532e-16,
+                  6.060404830428825e-17,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.297841308867532e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.2070987729191118e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.001874727,
+              "process_cpu_seconds": 0.001853711
+            },
+            "gauge_shifted_partner": {
+              "checks": 36,
+              "checks_with_extra_dimensional_partner": 24,
+              "max_relative_residual": 2.91498093240211e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.7767938433646303e-16,
+                  1.744523082280131e-16,
+                  3.8189282650721796e-17
+                ],
+                [
+                  2.91498093240211e-16,
+                  1.4000935364854674e-16,
+                  3.8189282650721796e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.91498093240211e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.2740017403726077e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.001921589,
+              "process_cpu_seconds": 0.001858632
+            },
+            "reference_norm_wall_seconds": 0.001007494,
+            "reference_norm_process_cpu_seconds": 0.0009705120000000001
+          },
+          "10": {
+            "ward_checks": 48,
+            "max_relative_ward_residual": 2.5857969046129495e-16,
+            "axial_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.5857969046129495e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.5445766353622178e-16,
+                  1.1224393346883014e-16,
+                  0.0
+                ],
+                [
+                  2.5857969046129495e-16,
+                  6.113671877690974e-17,
+                  0.0
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.5857969046129495e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.4894388698948245e-16,
+              "min_abs_commutator_projector_term": null,
+              "wall_seconds": 0.010147653000000001,
+              "process_cpu_seconds": 0.009483566
+            },
+            "gauge_shifted_partner": {
+              "checks": 48,
+              "checks_with_extra_dimensional_partner": 36,
+              "max_relative_residual": 2.5878720500001003e-16,
+              "max_relative_by_replaced_leg_and_structure": [
+                [
+                  1.491236646927556e-16,
+                  1.4877276124196922e-16,
+                  3.818928265072181e-17
+                ],
+                [
+                  2.5878720500001003e-16,
+                  1.6793472605147178e-16,
+                  3.818928265072181e-17
+                ]
+              ],
+              "max_relative_4d_partner_residual": 2.5878720500001003e-16,
+              "max_relative_extra_dimensional_partner_residual": 2.5255106356723995e-16,
+              "min_abs_commutator_projector_term": 0.7499999999999999,
+              "wall_seconds": 0.007442422000000001,
+              "process_cpu_seconds": 0.007316868000000001
+            },
+            "reference_norm_wall_seconds": 0.008068923,
+            "reference_norm_process_cpu_seconds": 0.005246462
+          }
+        }
       },
       "published_cdr": [
         {

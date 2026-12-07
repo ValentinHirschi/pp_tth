@@ -185,6 +185,9 @@ pub struct FullGluonHelicity {
     pub universal_upper_colour: [Vector; 3],
     /// Γ₁B/4 before terms proportional to the one-loop hard amplitude.
     pub universal_single_colour: Vector,
+    /// Signed 2<B|(Γ₁/4)₃-parton B> with the massive f₂ correlation.
+    /// This can survive for individual helicities even when the spin sum vanishes.
+    pub three_parton_single_interference: C64,
     pub double_colour: Option<Vector>,
     pub single_colour: Option<Vector>,
     pub interference: FullGluonInterference,
@@ -262,6 +265,7 @@ pub fn full_gluon_poles(
             born: h.colour_sum,
             universal_upper_colour: upper,
             universal_single_colour,
+            three_parton_single_interference: dot(&t, &soft.apply(t, 0., ZERO, 0., soft.three_parton)),
             double_colour,
             single_colour,
             interference: FullGluonInterference {

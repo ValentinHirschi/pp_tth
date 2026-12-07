@@ -1,0 +1,42 @@
+{
+  "evolved_CDR_entries": 84,
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "active_flavours": 5,
+  "signed_HV_scale_change_normalized_differences": [
+    7.733594797535214e-15,
+    3.0258258083090014e-15,
+    1.0330062008735693e-10,
+    1.4856996860163438e-10
+  ],
+  "input_sha256": {
+    "gg_one_loop_colour_bilinears.csv": "c3f11a047ce86db451e37f82ebbcc411ff8b66992f1e4983ae4663ba128d212d",
+    "chen_poles.csv": "b3bf248bc78ecb4557b0764df3080c4cdc06d752e694944c5b9a6dc5747911b8",
+    "boosted_interferences.csv": "cda771d9f1815478939017b5237ce67c157588a5d9f7c0b781b4e0a6750b1dad",
+    "scale_triparton_poles.csv": "c8a17913d4f0dbc0529b9d345bc316af415e5648af4cf490be9684e235237668"
+  },
+  "comparison": "Four signed changes from the scalar coupling RGE against explicit colour-space evolution with independent direct MadLoop finite measurements, for 8 events \u00d7 17 spin labels \u00d7 3 scales.",
+  "CDR_input": "Primary 6F CDR poles converted to 5F at the central scale before evolution. Shifted references use no two-loop amplitude evaluation.",
+  "errors": "Primary printed absolute rounding propagated linearly. Boosted reconstruction allowance 1e-6 max(B, |target|, |central|, |shift|).",
+  "native_input_sha256": "3fffec44e5aab16e0f0c5d87128ce8a5b3d5a61fdf7de2f2bb2c526a7e0bc00a",
+  "native_comparison": {
+    "-4": {
+      "rows": 21,
+      "worst_allowance_fraction": 0.7718568386562601,
+      "worst_scaled": 1.1372146470113926e-07
+    },
+    "-3": {
+      "rows": 21,
+      "worst_allowance_fraction": 0.6246701079783994,
+      "worst_scaled": 1.962980412625777e-07
+    },
+    "-2": {
+      "rows": 21,
+      "worst_allowance_fraction": 0.6157791919556681,
+      "worst_scaled": 1.3549489953588323e-06
+    }
+  }
+}
