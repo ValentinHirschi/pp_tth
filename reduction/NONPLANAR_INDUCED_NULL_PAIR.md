@@ -1,15 +1,38 @@
 # Induced tensors in the two null-pair sectors
 
-At the 500 GeV event, 646 additional four-propagator tensor integrals give **$+0.00186263794453$ GeV$^{-2}$** in the finite bare Born interference of the opposite light-quark boxes D0937 and D0939, per light flavour. The contributions from the two sectors have opposite signs. Including the previous terms gives **$+0.0000542972316738$ GeV$^{-2}$**. The sum uses all 16 physical helicities, the three ordered SU(3) colour components, one massive top, unit couplings, $\mu=m_t$ and the raw $d^Dk/(i\pi^{D/2})$ measure for each loop. [Signed results and the two boundary sums](fixtures/two-loop-gg-induced-null-pair-dotted-born.json)
+At the 500 GeV event, 646 additional four-propagator tensor integrals give **$+0.00186263794$ GeV$^{-2}$** in the finite bare Born interference of the opposite light-quark boxes D0937 and D0939, per light flavour. The contributions from the two sectors have opposite signs. Including the previous terms gives **$+5.4297232\times10^{-5}$ GeV$^{-2}$**. The sum uses all 16 physical helicities, the three ordered SU(3) colour components, one massive top, unit couplings, $\mu=m_t$ and the raw $d^Dk/(i\pi^{D/2})$ measure for each loop. [Signed results and the two boundary sums](fixtures/two-loop-gg-induced-null-pair-dotted-born.json)
 
 | Finite $2\operatorname{Re}\sum_h B_h^\dagger G M_h^{(2)}$ per light flavour, GeV$^{-2}$ | Raw loop measure | Including $e^{2\gamma_E\epsilon}$ |
 |---|---:|---:|
-| Sector 92, 323 new weights | $+0.00415387681941$ | $+0.00509551165086$ |
-| Sector 156, 323 new weights | $-0.00229123887489$ | $-0.00308611041830$ |
-| Increment | $+0.00186263794453$ | $+0.00200940123257$ |
-| Cumulative selected contribution | $+0.00005429723167$ | $+0.00234491416151$ |
+| Sector 92, 323 new weights | $+0.00415387682$ | $+0.00509551165$ |
+| Sector 156, 323 new weights | $-0.00229123887$ | $-0.00308611042$ |
+| Increment | $+0.00186263794$ | $+0.00200940123$ |
+| Cumulative selected contribution | $+0.000054297232$ | $+0.00234491416$ |
 
 The 357 scalar-integral labels in each sector include 28 with unit denominator powers and seven with no numerator. These sets intersect at the unit scalar corner, giving 34 previous weights per sector. The new calculation evaluates all 714 labels and adds only the 646 repeated-propagator tensors outside those overlaps. Their weights come from the five-to-four reduction. Earlier direct three- and four-line weights enter once in the previous subtotal. All 1,136 integrated massive daughters in this chain share their scalar values across helicities and the two signed flavour projections. The remaining **366 of 1,502** are in sector 149. [Five-to-four equations](NONPLANAR_FIVE_TO_FOUR.md) · [Fourteen earlier scalars](NONPLANAR_DOTTED_NULL_PAIR.md) · [Previous cumulative result](NONPLANAR_SECTOR85_DAUGHTERS.md)
+
+## Orientation-fit sensitivity
+
+Let $S=M_{937}+M_{939}$ be the two-box sum and $\Delta=M_{939}-M_{937}$. Replacing $2M_{937}$ by the independently fitted pair changes the amplitude by $\Delta$. Both orientations were available separately for all 16 helicities. Their sum reproduces all 631,680 real rational components of the archived numerator, including both regulator orders. The sum and difference now recover either orientation exactly at each of the 9,870 native words. [Exact orientation differences](../benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz) · [Paired numerators](../benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz)
+
+| Change in the finite Born interference from $\Delta$, GeV$^{-2}$ | Raw loop measure | Including $e^{2\gamma_E\epsilon}$ |
+|---|---:|---:|
+| Previous subtotal through the 14 massive scalar daughters | $-4.88685\times10^{-13}$ | $-3.64302\times10^{-13}$ |
+| 110 additional undotted daughters | $-7.85260\times10^{-16}$ | $-5.28764\times10^{-16}$ |
+| 366 additional sector-85 daughters | $+2.34752\times10^{-14}$ | $+3.80609\times10^{-14}$ |
+| 646 additional sector-92 and sector-156 daughters | $+2.81562\times10^{-13}$ | $+1.90013\times10^{-14}$ |
+| Cumulative selected contribution | $-1.84433\times10^{-13}$ | $-3.07768\times10^{-13}$ |
+
+The cumulative changes have relative magnitudes $3.40\times10^{-9}$ and $1.31\times10^{-10}$. Summing the absolute raw shifts of the individual helicities gives $5.99\times10^{-13}$ GeV$^{-2}$ before cancellations. The two fits use the same conventions, so a bias common to them remains unmeasured. The headline is rounded accordingly. The fixture preserves the full arithmetic at both scalar boundaries. [Per-helicity, per-sector and cumulative results](fixtures/two-loop-gg-light-box-orientation-sensitivity.json)
+
+Packing the 32 existing numerator files took 28.39 s wall time. From the packed fits and existing scalar inputs, propagation took 55.50 s wall time, including 11.95 s for projection, reduction and the exact Born check on 2,376 complex weights, and 34.57 s for 19 contractions. The two commands together took 83.89 s. Native fitting and scalar integration precede these timings. The check reconstructs the earlier signed series, repeats the interference as an explicit helicity sum at every Laurent order, and compares the helicity-11 difference with the independently stored D0937 contribution. [Timing receipt](fixtures/two-loop-gg-induced-null-pair-checks.json)
+
+From the project root, replay the signed check with the two tracked fits. The second command rebuilds the difference packet from the individual orientation files produced by the all-helicity numerator replay. [Numerator regeneration](NONPLANAR_LIGHT_BOX_HELICITIES.md)
+
+```sh
+uv run --offline --with mpmath python -B reduction/cluster/check_light_box_daughter_fits.py "$work/sensitivity.json"
+uv run --offline --with mpmath python -B reduction/cluster/pack_light_box_orientation_fits.py "$native_scalar_directory" "$work/difference.json.gz"
+```
 
 ## Kinematics and reduction
 

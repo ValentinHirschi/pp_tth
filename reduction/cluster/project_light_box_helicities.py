@@ -25,9 +25,14 @@ from shared_triangle_chain import FIVE, SIX, chain, load_sources, path_denominat
 from sunset_integrals import number
 
 
-def decode(packet):
+def decode(packet, *, orientation_difference=False):
+    schema = (
+        "ttH-D0939-minus-D0937-all-spin-singlet-numerator-v1"
+        if orientation_difference
+        else "ttH-D0937-D0939-all-spin-singlet-numerator-v1"
+    )
     if (
-        packet["schema"] != "ttH-D0937-D0939-all-spin-singlet-numerator-v1"
+        packet["schema"] != schema
         or tuple(packet["native_graphs"]) != IDS
         or packet["colour_multipliers"] != [-6, -6, 1]
         or packet["regulator_degree"] != 1

@@ -628,5 +628,27 @@
     },
     "replay_seconds": 91.72998518124223,
     "separate_final_projection_identical": true
+  },
+  "all_helicity_orientation_fit_test": {
+    "scope": "The two independent native fits at the archived 500 GeV event, with the complete set of scalars used by the two-box subtotal through sectors 92 and 156. The separate graph numerators and the signed observable can be recovered from the tracked pair sum and difference.",
+    "numerator_preparation": {
+      "difference_logical_sha256": "9325811e44aa4a8ae107e4968e1301cdaecc15ac6ac85679264a681e5e4c81bb",
+      "words_per_helicity": 9870,
+      "exact_real_component_sums_checked": 631680,
+      "read_and_check_32_native_fits_seconds": 24.212823412381113,
+      "encode_and_write_seconds": 3.3602698519825935,
+      "total_in_process_seconds": 27.573093825019896
+    },
+    "numerator_preparation_command_wall_seconds": 28.39,
+    "propagation": {
+      "read_inputs_prepare_kernels_and_equations_seconds": 7.2526040924713016,
+      "project_reduce_and_check_weights_seconds": 11.945925232023,
+      "contract_19_columns_seconds": 34.57251437008381,
+      "validate_against_signed_series_and_write_seconds": 0.12671026960015297,
+      "total_in_process_seconds": 53.89775466360152
+    },
+    "propagation_command_wall_seconds": 55.5,
+    "signed_result_sha256": "bb23850043a608e14639c1b7cfc1c2a93fbcb94cfe649f22a75652c428b343d9",
+    "timing_boundary": "Two sequential commands from the 32 pre-existing scalar numerators and prior scalar data. Native fits, master transports and prior scalar integrations excluded."
   }
 }
