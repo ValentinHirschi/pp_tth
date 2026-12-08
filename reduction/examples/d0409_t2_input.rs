@@ -151,7 +151,10 @@ fn main() -> Result<(), String> {
     let bytes = std::fs::read(&a[0]).map_err(|e| e.to_string())?;
     let bank: Projection = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
     if bank.graph != "03d24d5e579365973675dfdb14728450"
-        || bank.schema != "pp-tth.d0409.e9-composed-scalar.v1"
+        || !matches!(
+            bank.schema.as_str(),
+            "pp-tth.d0409.e9-composed-scalar.v1" | "pp-tth.d0409.next-e9-daughter-composed-scalar.v1"
+        )
     {
         return Err("incorrect e9 scalar projection".into());
     }
