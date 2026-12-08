@@ -11,7 +11,7 @@ from time import perf_counter
 import mpmath as mp
 
 from evaluate_three_line_sunsets import POINTS, TABLE, numeric_form
-from sunset_integrals import number
+from sunset_integrals import number, sunset
 from three_line_sunsets import ROOT, source
 
 
@@ -61,6 +61,8 @@ def scaleless(lines):
             p = list(powers)
             p[k] += 1
             monomials[tuple(p)] = monomials.get(tuple(p), 0) + mass*u
+    if not monomials:
+        return True  # One independent loop is free, so its polynomial integral vanishes.
     momentum = vec(*[(det(lines[(i+1)%3][0],lines[(i+2)%3][0]),line[1]) for i,line in enumerate(lines)])
     monomials[(1,1,1)] = monomials.get((1,1,1), 0) - square(momentum)
     return scaling_exists([p for p, coefficient in monomials.items() if coefficient])
@@ -72,13 +74,26 @@ def verify_cartesian(table):
     if len({v["mask"] for v in table["sectors"]}) != 56:
         raise ValueError("incomplete three-propagator inventory")
     checks = counts = 0
-    for u,v in ((Q(2),Q(3,2)), (Q(5,3),Q(5,2))):
-        p1,p2 = (5,0,0,5), (4,0,0,-4)
-        t,tb = ((u+1/u)/2,(u-1/u)/2,0,0), ((v+1/v)/2,0,(v-1/v)/2,0)
+    rank_basis = {}
+    events = [(5,4,2,1,0,3,0,1), (6,4,2,1,0,3,0,1), (5,6,2,1,0,3,0,1),
+              (5,4,3,2,0,3,0,1), (5,4,2,1,0,4,0,2), (6,5,4,1,2,3,1,0),
+              (4,6,3,2,1,4,1,1), (6,6,4,1,2,2,1,2)]
+    def massive(plus, x, y):
+        minus = Q(1+x*x+y*y, plus)
+        return ((plus+minus)/2,x,y,(plus-minus)/2)
+    for a,b,u,x,y,v,tx,ty in events:
+        p1,p2 = (a,0,0,a), (b,0,0,-b)
+        t,tb = massive(u,x,y),massive(v,tx,ty)
         ext = [p1,p2,t,tb]
         P = vec((1,p1),(1,p2))
         chart = (1, square(vec((1,P),(-1,t),(-1,tb))), square(P),
                  *(square(vec((1,p),(-1,h))) for p in (p1,p2) for h in (t,tb)))
+        candidate = list(map(Q,chart))
+        for j, row in sorted(rank_basis.items()):
+            candidate = [a-candidate[j]*b for a,b in zip(candidate,row,strict=True)]
+        piv = next((j for j,v in enumerate(candidate) if v), None)
+        if piv is not None:
+            rank_basis[piv] = [v/candidate[piv] for v in candidate]
         lines = []
         for edge in table["canonical_edges"]:
             e = native[edge]
@@ -118,7 +133,11 @@ def verify_cartesian(table):
                     if expected != stored:
                         raise ValueError(f"Cartesian numerator mismatch {row['word']}")
                     checks += 1
-    return {"symanzik_scaling_checks": counts, "exact_cartesian_word_moment_checks": checks}
+    if len(rank_basis) != 7:
+        raise ValueError("external configurations do not determine all seven affine coefficients")
+    return {"sector_classifications_at_rational_events":counts,
+            "free_loop_rank_checks":4*len(events),"symanzik_scaling_checks":counts-4*len(events),
+            "exact_cartesian_word_moment_checks":checks,"kinematic_coefficient_rank":len(rank_basis)}
 
 
 def sheet(z):
@@ -261,6 +280,23 @@ def verify_parameter_integral():
             "max_scaled_parameter_difference":mp.nstr(worst,10)}
 
 
+def threshold_test():
+    largest = mp.mpf(0)
+    for digits, gap in [(16,"1e-5"),(16,"1e-7"),(35,"1e-18"),(80,"1e-25")]:
+        with mp.workdps(digits):
+            z=mp.mpf(1)+mp.mpf(gap)
+            j,v=sunset(z,True)
+            found=[mp.im(j[-1]),mp.im(v[-1])]
+        with mp.workdps(4*digits+40):
+            t=mp.log(z)
+            expected=[mp.pi*(t-mp.sinh(t)),-mp.pi*(z-1)**3/(6*z*z)]
+            residual=max(abs(a-b)/abs(b) for a,b in zip(found,expected,strict=True))
+            if residual > 20*mp.mpf(10)**(-digits):
+                raise ValueError("loss of relative precision on the near-threshold cut")
+            largest=max(largest,residual)
+    return {"near_threshold_relative_cut_checks":8,"max_observed_relative_cut_residual":mp.nstr(largest,10)}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("physical",type=Path)
@@ -278,7 +314,7 @@ def main():
     results = scalar_and_transport_checks(table,report)
     t2 = perf_counter()
     parameter = verify_parameter_integral()
-    print(json.dumps({**exact,**results,**parameter,"exact_rule_validation_seconds":t1-start,
+    print(json.dumps({**exact,**results,**parameter,**threshold_test(),"exact_rule_validation_seconds":t1-start,
                       "hypergeometric_and_DE_validation_seconds":t2-t1,
                       "parameter_quadrature_seconds":perf_counter()-t2,"overall_seconds":perf_counter()-start},indent=2))
 

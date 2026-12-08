@@ -53,5 +53,15 @@ def sunset(z, massive):
         finite1 -= 2 * (l0 - (1+z)*l1 + z*l2)
     scalar0 = -1 - z/2
     vector0 = mp.mpf(1)/2 - z/6
-    return ((mp.mpf(1)/2, (scalar0+a)/2, (finite0+a*scalar0+b)/2),
-            (0, vector0/2, (finite1+a*vector0)/2))
+    finite_scalar = (finite0 + a*scalar0 + b)/2
+    finite_vector = (finite1 + a*vector0)/2
+    if z > 1:
+        # The discontinuities start at (z-1)^3. Forming them by subtracting
+        # separate logarithms loses relative precision just above threshold.
+        t = mp.log1p(z-1)
+        difference = (-t**3/6 * mp.hyper([1], [2, mp.mpf(5)/2], t*t/4)
+                      if t < mp.mpf("0.5") else t-mp.sinh(t))
+        finite_scalar = mp.mpc(mp.re(finite_scalar), mp.pi*difference)
+        finite_vector = mp.mpc(mp.re(finite_vector), -mp.pi*(z-1)**3/(6*z*z))
+    return ((mp.mpf(1)/2, (scalar0+a)/2, finite_scalar),
+            (0, vector0/2, finite_vector))

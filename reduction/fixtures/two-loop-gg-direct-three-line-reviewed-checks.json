@@ -1,0 +1,120 @@
+{
+  "scope": "From the two archived physical numerator tables, native routing, and previously transported T1 comparison inputs; includes file I/O and three Python processes.",
+  "build": {
+    "source_and_routing_seconds": 0.3469470711424947,
+    "symbolic_build_seconds": 0.07298636622726917,
+    "build_and_write_seconds": 0.456258924677968,
+    "sectors": 56,
+    "graphs": {
+      "d0937": {
+        "stable_id": "9c3ea7907140e0a1bf78134d2919657a",
+        "source_sha256": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+        "words": 464,
+        "words_by_class": {
+          "free_loop": 12,
+          "massless_sunset": 18,
+          "massless_tadpole_factor": 272,
+          "null_bubble_factor": 36,
+          "null_massless_sunset": 54,
+          "one_mass_sunset": 72
+        }
+      },
+      "d0496": {
+        "stable_id": "0506b4a19e9837e954e4db7920bb4796",
+        "source_sha256": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+        "words": 480,
+        "words_by_class": {
+          "free_loop": 12,
+          "massless_sunset": 18,
+          "massless_tadpole_factor": 288,
+          "null_bubble_factor": 36,
+          "null_massless_sunset": 54,
+          "one_mass_sunset": 72
+        }
+      }
+    },
+    "uncompressed_sha256": "a0ff3cb72e5540872d7c3b31925ea01ab8036554a81eba7154399d84e6b51842"
+  },
+  "physical": {
+    "table_and_numerators_seconds": 0.342830796726048,
+    "500_GeV_evaluate_all_rules_seconds": 0.031793017871677876,
+    "signed_convolution_seconds": 0.015454882755875587,
+    "fixed_mass_paper1_evaluate_all_rules_seconds": 0.016692406497895718,
+    "evaluation_and_write_seconds": 0.43810963071882725,
+    "signed": {
+      "d0937": [
+        [
+          "-6.9388939039072283776476979255676269531e-18",
+          "0"
+        ],
+        [
+          "4.0686049931950516150128966241078333897",
+          "0.94014257669206255877810716764782281424"
+        ],
+        [
+          "-1.3343984815297612201927943118681212843",
+          "26.50280913392100058174871537597607816"
+        ]
+      ],
+      "d0496": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-370.75162997322326461990826468683073537",
+          "-85.670492303488328999770513893335831688"
+        ],
+        [
+          "341.30173144196253512912686238728283265",
+          "-2364.3007827676172832107589830221525187"
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "sector_classifications_at_rational_events": 448,
+    "free_loop_rank_checks": 32,
+    "symanzik_scaling_checks": 416,
+    "exact_cartesian_word_moment_checks": 1440,
+    "kinematic_coefficient_rank": 7,
+    "unexpanded_scalar_laurent_checks": 120,
+    "max_scaled_scalar_difference": "3.220493413e-38",
+    "unexpanded_signed_graph_checks": 6,
+    "max_scaled_graph_difference": "6.883551803e-39",
+    "T1_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "T1_both_source_weight_0_to_4_checks": 160,
+    "max_scaled_T1_difference": "7.581440313e-27",
+    "max_T1_difference_over_transport_and_extraction_allowance": "0.02183232864",
+    "direct_parameter_integrals": 12,
+    "regulator": "5/16",
+    "massive_Q_squared": [
+      -3,
+      0,
+      1,
+      4
+    ],
+    "max_scaled_parameter_difference": "5.212089122e-27",
+    "near_threshold_relative_cut_checks": 8,
+    "max_observed_relative_cut_residual": "4.259205932e-17",
+    "exact_rule_validation_seconds": 0.20992095861583948,
+    "hypergeometric_and_DE_validation_seconds": 4.135704428888857,
+    "parameter_quadrature_seconds": 2.5023597748950124,
+    "overall_seconds": 6.847986792214215
+  },
+  "table_sha256": "0ec39dae7442dd9bd84c4e7caa857a05d633b2308b19a343b8d3672aceafe21c",
+  "physical_sha256": "8122c7a98cd87c51586b23b4ac5575a2dd5c7415974f81afb3b482f3639260ef",
+  "build_process_seconds": 0.5152355525642633,
+  "evaluation_process_seconds": 0.5285406867042184,
+  "validation_process_seconds": 6.9732070891186595,
+  "end_to_end_seconds": 8.018329533748329
+}
