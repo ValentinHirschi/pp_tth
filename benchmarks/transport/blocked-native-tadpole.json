@@ -1,0 +1,49 @@
+{
+  "source": "Native one-worker physical +i0 auxiliary mass flow for the unit-mass tadpole. Bare d^Dk/(i pi^(D/2)), D=4-2epsilon.",
+  "analytic_reference": "Raw epsilon^(-2,-1,0) coefficients 0, 1 and 1-EulerGamma. The independent MPFR reference uses 64 more bits than the native source; epsilon^0 includes an absolute reference-rounding enclosure of 16 * 2^(-reference_bits).",
+  "cache": "A second calculator preparation restores both the native scalar boundary and the compiled numerical kernel, and reproduces all raw values and both error arrays exactly.",
+  "replay": "PP_TTH_TEST_NATIVE_BLOCK_CACHE=<fresh-directory> cargo test --lib -- --ignored --exact --nocapture blocked_bank::tests::native_one_master_block_has_the_genuine_massive_tadpole_boundary",
+  "measurement": {
+    "checks": [
+      {
+        "absolute_difference": "4.40362108117303104097820308387574284466828549875848131291777243467626943983058115279447753565225022350907493302390287390070706234020418e-117",
+        "coefficient": [
+          "-4.403621081173031040978203083875742844668285498758481312917772434676269439830581152794477535652250223509074933023903e-117",
+          "0"
+        ],
+        "power": -2,
+        "reference_rounding_bound": "0",
+        "source_error": "3.978096849610761098299258976561089190690555227819777855814687334027955650293065033764170083210822338457225735924318e-83"
+      },
+      {
+        "absolute_difference": "4.62374933631351553742178163703987576078061000132794098534900099625014062204962024658375647462528060186751443521856346959813198367523092e-112",
+        "coefficient": [
+          "9.999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999995376e-1",
+          "0"
+        ],
+        "power": -1,
+        "reference_rounding_bound": "0",
+        "source_error": "4.177345935005094827648122467815740408055735884247983694936676558823341394686765910488225891539646095775658303439033e-79"
+      },
+      {
+        "absolute_difference": "7.39505505890907776675877179877376456148159159611719520499560560523461449871947431754920660633017762525897097111295109859069069018666250e-105",
+        "coefficient": [
+          "4.227843350984671393934879099175975689578406640600764011942327651151322732223353290630529367082532504853759478052518e-1",
+          "0"
+        ],
+        "power": 0,
+        "reference_rounding_bound": "1.10065682146379182109343180209360521290881797314363861502436149673497321489824286256370050815491327878932496062917450317950477835864614e-134",
+        "source_error": "1.299544620801305145176425499104852803614179493615058164115395838299465061337687728855797054740068894767824651507779e-72"
+      }
+    ],
+    "first_boundary_restored": false,
+    "first_kernel_restored": false,
+    "first_seconds": 10.636070578,
+    "reference_bits": 449,
+    "second_boundary_restored": true,
+    "second_kernel_restored": true,
+    "second_prepare_seconds": 0.006137317,
+    "verified_digits": 7,
+    "working_bits": 385
+  }
+}

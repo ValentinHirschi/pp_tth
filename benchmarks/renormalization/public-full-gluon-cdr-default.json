@@ -1,0 +1,73 @@
+{
+  "scope": "Ordinary CLI JSON full_gluon_poles / PyO3 FullVirtualCalculator at the Buccioni 1 TeV supplied unaveraged gg anchor. Native CDR and full 5D gg preparations. Both omit source and warm precision overrides.",
+  "units": "GeV^-2, 2<B|M2>, stripped (alpha_s^(5)/(4 pi))^2, five massless plus one decoupled top; mu=mt",
+  "checksum_scope": "All complete four interference poles for each helicity and both spin sums, plus both finite-hard-dependent colour-amplitude pole rows in each helicity. Fingerprints also include the optional and intermediate signed fields.",
+  "mu_squared": 30625.00000000006,
+  "cli": {
+    "signed_helicity_and_spin_sum_sha256": "32ed16d5f27dbf2feddd3f8620107697abe3aa93fd9ec9d6021da8989caa632c",
+    "hv_single": {
+      "re": 0.19618188161925207,
+      "im": 0.15462169418794508
+    },
+    "cdr_single": {
+      "re": 0.23645390160488178,
+      "im": 0.4185372125549016
+    }
+  },
+  "python": {
+    "signed_helicity_and_spin_sum_sha256": "32ed16d5f27dbf2feddd3f8620107697abe3aa93fd9ec9d6021da8989caa632c",
+    "hv_single": {
+      "re": 0.19618188161925207,
+      "im": 0.15462169418794508
+    },
+    "cdr_single": {
+      "re": 0.23645390160488178,
+      "im": 0.4185372125549016
+    }
+  },
+  "signed_components": 336,
+  "binary64_equal": 336,
+  "largest_signed_absolute_difference": 0.0,
+  "preparation": {
+    "last_epsilon_power": 1,
+    "highest_master_power": 2,
+    "master_count": 82,
+    "source": {
+      "kind": "supplied_measurements"
+    },
+    "source_digits": 5,
+    "warm_digits": 2,
+    "source_verified_digits": 5,
+    "source_working_bits": 332,
+    "scalar_anchor_coordinates": [
+      "17179869184000000/526133493760001",
+      "-16528864898776563712/1550515406110722947",
+      "-171153097013472526336/122712745417113833235",
+      "-23069586232107335680/2540698641367044829",
+      "-830513768400116776960/58942209172439152029"
+    ],
+    "scalar_anchor_higgs_mass_squared": "6382818884473135049587010738090955652/12510325013567478685939866244544916255",
+    "restored_derivative_rows": 87,
+    "kernel_cache_hit": true,
+    "compiled_kernels": 6,
+    "closed_subsystems": 12,
+    "kernel_cache_key": "blocks-75fa49afb4109553907551c5d5a618e71ab183f68a525ca9db8534817c61a400",
+    "kernel_preparation_seconds": 2.098726783,
+    "physical_connection_seconds": 67.65995294,
+    "diagram_compilation_seconds": 3.965185493,
+    "anchor_projection_seconds": 20.299422029
+  },
+  "python_preparation_seconds": 94.8874675007537,
+  "python_evaluation_seconds": 127.12315658200532,
+  "native_cdr_hard_epsilon_one": {
+    "re": -0.008831332609567661,
+    "im": -0.03441581043597643
+  },
+  "native_hv_hard_epsilon_one": {
+    "re": -0.0070251470199812404,
+    "im": -0.0043427328472481
+  },
+  "source_verified_digits_at_evaluation": 5,
+  "scalar_error_of_native_cdr_hard": 3.410518469901887e-08,
+  "replay": "Run tests/full_gluon_cdr_calculator.py separately under the common solver lock for json and python; supply the ancillary source directory and the same writable chart cache."
+}

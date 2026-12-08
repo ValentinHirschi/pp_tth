@@ -106,6 +106,8 @@ For an independent scalar source, set `published_boundary` to the authors’ `on
 
 The public CLI matched 408 signed MadLoop coefficients at the exact ancillary anchor and one event displaced in all five invariants. For that event, the real path checked 54 surfaces in 8.45 ms and the transport took 291 ms. The two-segment causal contour took 22.4 ms to certify and 1.68 s to integrate. The benchmark includes the complete JSON request. [Normal calculator validation](benchmarks/public-full-calculator.json)
 
+For the native gluon CDR simple pole, set `last_epsilon_power=1` and request `native_cdr=true` in JSON or `native_cdr=True` in `FullVirtualCalculator.full_gluon_poles`. At the 1 TeV published anchor, omitting precision overrides selects five source digits and two transport digits. The CLI and Python returned the same 336 signed binary64 components, including the CDR single pole $0.2364539016+0.4185372126i$ GeV⁻². Python restored six cached kernels spanning all 82 masters and five kinematic directions. Preparation took 94.9 s and evaluation took 127.1 s. [Public-entry-point measurement](benchmarks/renormalization/public-full-gluon-cdr-default.json) · [Reproduction script](tests/full_gluon_cdr_calculator.py)
+
 ## Python
 
 From the checkout, run `python -m pip install ./python` to build the PyO3 extension. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
