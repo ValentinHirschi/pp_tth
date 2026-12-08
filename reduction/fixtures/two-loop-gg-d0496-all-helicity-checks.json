@@ -1,0 +1,787 @@
+{
+ "schema": "pp-tth-D0496-all-helicity-checks-v1",
+ "scope": "Provenance, independent checks and measured costs of the D0496 n_l^0 all-helicity Born interference at the archived 500 GeV event. See reduction/NONPLANAR_D0496_HELICITIES.md.",
+ "packet": {
+  "path": "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz",
+  "file_sha256": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+  "logical_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652",
+  "words": 10318,
+  "encoding": "per row and column: b and four integers over 2^b (schema ttH-D0496-all-spin-colour-projected-numerator-v2)",
+  "earlier_campaign_packet": {
+   "logical_sha256": "878786f5575a8a8a515000be207ce29440eaa183a9acc7e1e2373711d0a1ab99",
+   "encoding": "one power of two per row (v1)",
+   "gzip_bytes": 19251249,
+   "decoded_values_identical_to_this_packet": 784168
+  },
+  "gzip_bytes": 12600185,
+  "rational_agreement_with_campaign_packet": {
+   "values_compared": 784168,
+   "differing": 0,
+   "note": "packet unchanged by this revision; file and logical sha256 as above"
+  }
+ },
+ "result": {
+  "path": "reduction/fixtures/two-loop-gg-d0496-all-helicity-born.json",
+  "sha256": "af26351fcef2e0d724f3192b51050c2a4f3503d51e9689dc77560e7f8c8ddc25"
+ },
+ "raw_inputs_not_in_repository": {
+  "archived_fit": {
+   "role": "--cartesian (packed)",
+   "graph_report": "6d9ae8cbf13ebc1950a01e7fd766d774a85214feb20fa5adaab6228dbf2fa442",
+   "Cartesian": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb",
+   "native_cost_from_graph_report": {
+    "generation_seconds": 6.558476868,
+    "interpolation_seconds": 23.811463128,
+    "held_out_seconds": 0.243434555,
+    "held_out_max_scaled_error": 2.1745266679884046e-14,
+    "training_sites_per_dimension": 4062
+   }
+  },
+  "fresh_fit": {
+   "role": "--compare-cartesian",
+   "made_by": "benchmarks/reproduce-two-loop-nonplanar-numerators.sh",
+   "graph_report": "0106f9a2d2ce1c217b5072d5439e7ed9d0b958858139ec4e62210ccd15b53cdd",
+   "Cartesian": "e0b95b013c11b7c532e2f5b48a8f9f82eef24f60c96869a6bc903f09d2023f4e",
+   "native_cost_from_graph_report": {
+    "generation_seconds": 6.077311541,
+    "interpolation_seconds": 20.658056444,
+    "held_out_seconds": 0.232242763,
+    "held_out_max_scaled_error": 9.630823352968085e-15,
+    "training_sites_per_dimension": 4062
+   }
+  },
+  "D0937_control_graph_report_sha256": "b1aed37942c77634fd22fa5498e979cd3eef4dc2b2c10973c9b49837eb9945bc",
+  "contract_graph_binary_sha256": "faff08f9bc69edd84c3b076f7f29f3ceead2f275e72bbfaef12768bdb9796738",
+  "archived_H11_anchor": "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz"
+ },
+ "replays": {
+  "raw_fits_to_result_in_clean_git_archive_tree": {
+   "description": "git archive HEAD plus the eight release files; raw fits and binary passed by absolute path",
+   "packet_byte_identical": true,
+   "result_byte_identical": true,
+   "command_wall_seconds": 181.127,
+   "receipt": {
+    "packet_logical_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652",
+    "packet_file_sha256": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+    "packet_words": 10318,
+    "nonzero_words_per_column": [
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318,
+     10318
+    ],
+    "contract_graph_binary_sha256": "faff08f9bc69edd84c3b076f7f29f3ceead2f275e72bbfaef12768bdb9796738",
+    "input_sha256": {
+     "primary": {
+      "graph_report": "6d9ae8cbf13ebc1950a01e7fd766d774a85214feb20fa5adaab6228dbf2fa442",
+      "Cartesian": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb"
+     },
+     "compare_0": {
+      "graph_report": "0106f9a2d2ce1c217b5072d5439e7ed9d0b958858139ec4e62210ccd15b53cdd",
+      "Cartesian": "e0b95b013c11b7c532e2f5b48a8f9f82eef24f60c96869a6bc903f09d2023f4e"
+     }
+    },
+    "inputs_matching_archived_H11_anchor_source": [
+     "primary"
+    ],
+    "colour": {
+     "reference_colour_index": 2,
+     "multipliers": [
+      "0",
+      "0",
+      "1"
+     ],
+     "unnormalized_coefficients_up_to_sign": [
+      [
+       -6.640309050659807e-17,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.7500000000000006,
+       0.0
+      ]
+     ],
+     "basis_fit_residual": 5.551115123125783e-16,
+     "tensor_max_abs": 0.7500000000000006,
+     "D0937_control_multipliers": [
+      "-6",
+      "-6",
+      "1"
+     ],
+     "beam_exchange_asymmetry_of_graph_colour_tensor": 1.4802973661668743e-16,
+     "Gram_matrix_numeric_check": 8.881784197001252e-16,
+     "Cartesian_checks": {
+      "primary": {
+       "Cartesian_rows": 4062,
+       "comparison": "after the affine spin bound (a,b,c)->(a-2c,b-3c,0)",
+       "raw_quadratic_order_maximum_before_bound": 1.9215000250529516e-10,
+       "complex_components_compared": 584928,
+       "max_abs_deviation_by_epsilon_order": [
+        1.6640450186648369e-12,
+        6.500470511411211e-13,
+        0.0
+       ],
+       "max_abs_component_by_epsilon_order": [
+        2458.6338171027073,
+        701.9526956199246,
+        0.0
+       ],
+       "max_deviation_over_helicity_scale_by_epsilon_order": [
+        6.768169408105598e-16,
+        1.620509794961616e-15,
+        0.0
+       ]
+      },
+      "compare_0": {
+       "Cartesian_rows": 4062,
+       "comparison": "after the affine spin bound (a,b,c)->(a-2c,b-3c,0)",
+       "raw_quadratic_order_maximum_before_bound": 0.0,
+       "complex_components_compared": 584928,
+       "max_abs_deviation_by_epsilon_order": [
+        1.6640450186648369e-12,
+        6.500470511411211e-13,
+        0.0
+       ],
+       "max_abs_component_by_epsilon_order": [
+        2458.6338171027073,
+        701.9526956199246,
+        0.0
+       ],
+       "max_deviation_over_helicity_scale_by_epsilon_order": [
+        6.768169408105598e-16,
+        1.620509794961616e-15,
+        0.0
+       ]
+      }
+     }
+    },
+    "H11_rows_identical_to_archived_anchor": true,
+    "scalar_rows_identical_across_Cartesian_files_for_all_16": true,
+    "synthetic_Cartesian_level_projections": {
+     "born_all_colours": {
+      "Cartesian_rows": 4062,
+      "conversion_seconds": 0.8454817468300462,
+      "native_substitution_seconds": 0.569628127,
+      "maximum_unconstrained_cartesian_weight_by_epsilon_power": [
+       211.13554298177243,
+       53.192770311235485,
+       2.1712399109052478e-11
+      ]
+     },
+     "vanishing_colours_only": {
+      "Cartesian_rows": 4062,
+      "conversion_seconds": 0.7696340894326568,
+      "native_substitution_seconds": 0.509696638,
+      "maximum_unconstrained_cartesian_weight_by_epsilon_power": [
+       2.577678624647874e-13,
+       2.4016890448195955e-13,
+       6.861968699484558e-14
+      ]
+     },
+     "affine_bound_shift_all_colours": {
+      "Cartesian_rows": 4062,
+      "conversion_seconds": 0.8869633823633194,
+      "native_substitution_seconds": 0.620408004,
+      "maximum_unconstrained_cartesian_weight_by_epsilon_power": [
+       4.3424798218104956e-11,
+       6.513719732715744e-11,
+       0.0
+      ]
+     },
+     "control_quadratic_order_at_epsilon0": {
+      "Cartesian_rows": 4062,
+      "conversion_seconds": 0.8920233529061079,
+      "native_substitution_seconds": 0.663253137,
+      "maximum_unconstrained_cartesian_weight_by_epsilon_power": [
+       2.1712399109052478e-11,
+       0.0,
+       0.0
+      ]
+     },
+     "control_quadratic_order_at_epsilon2": {
+      "Cartesian_rows": 4062,
+      "conversion_seconds": 0.882214798592031,
+      "native_substitution_seconds": 0.611675174,
+      "maximum_unconstrained_cartesian_weight_by_epsilon_power": [
+       0.0,
+       0.0,
+       2.1712399109052478e-11
+      ]
+     }
+    },
+    "degree_two_raw_Cartesian_control": {
+     "words": 10318,
+     "c_at_epsilon0_equals_half_of_2c_column_exactly": true,
+     "c_at_epsilon2_minus_bound_equals_minus_2c_column_at_epsilon0_exactly": true,
+     "c_at_epsilon2_epsilon1_part_plus_3c_column_max_abs": 1.7343274426551435e-21,
+     "relative_to_largest_3c_coefficient": 4.942752648609465e-17,
+     "meaning": "The native converter (spin_degree.rs) maps raw (0,0,c) to (-2c,-3c): P-L = 2c+3c eps+c eps^2. Each epsilon order is converted by the same eps-independent linear map, so c eps^2 converts to eps^2 times the converted c, which is half of the packed epsilon^0 shift column."
+    },
+    "conversions": [
+     {
+      "helicity": 0,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.7863951,
+      "conversion_command_and_readback_seconds": 1.1547394022345543
+     },
+     {
+      "helicity": 0,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.646553065,
+      "conversion_command_and_readback_seconds": 0.9116268008947372
+     },
+     {
+      "helicity": 1,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.76565125,
+      "conversion_command_and_readback_seconds": 1.0422505447641015
+     },
+     {
+      "helicity": 1,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.577774928,
+      "conversion_command_and_readback_seconds": 0.9223782969638705
+     },
+     {
+      "helicity": 2,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.759403943,
+      "conversion_command_and_readback_seconds": 1.0617505693808198
+     },
+     {
+      "helicity": 2,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.726142689,
+      "conversion_command_and_readback_seconds": 1.1105629401281476
+     },
+     {
+      "helicity": 3,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.805973134,
+      "conversion_command_and_readback_seconds": 1.0349846929311752
+     },
+     {
+      "helicity": 3,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.610599009,
+      "conversion_command_and_readback_seconds": 0.8855278668925166
+     },
+     {
+      "helicity": 4,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.836112663,
+      "conversion_command_and_readback_seconds": 1.1517805363982916
+     },
+     {
+      "helicity": 4,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.652727811,
+      "conversion_command_and_readback_seconds": 0.8949483772739768
+     },
+     {
+      "helicity": 5,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.810435412,
+      "conversion_command_and_readback_seconds": 1.1170226568356156
+     },
+     {
+      "helicity": 5,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.729666823,
+      "conversion_command_and_readback_seconds": 0.9906102400273085
+     },
+     {
+      "helicity": 6,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.878847957,
+      "conversion_command_and_readback_seconds": 1.1962437890470028
+     },
+     {
+      "helicity": 6,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.713928034,
+      "conversion_command_and_readback_seconds": 0.9488137187436223
+     },
+     {
+      "helicity": 7,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.891886553,
+      "conversion_command_and_readback_seconds": 1.1565464166924357
+     },
+     {
+      "helicity": 7,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.796148879,
+      "conversion_command_and_readback_seconds": 1.1185572016984224
+     },
+     {
+      "helicity": 8,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.865882161,
+      "conversion_command_and_readback_seconds": 1.1279345024377108
+     },
+     {
+      "helicity": 8,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.698679467,
+      "conversion_command_and_readback_seconds": 0.9548250241205096
+     },
+     {
+      "helicity": 9,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.786287605,
+      "conversion_command_and_readback_seconds": 1.0483124870806932
+     },
+     {
+      "helicity": 9,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.804149383,
+      "conversion_command_and_readback_seconds": 1.0712318858131766
+     },
+     {
+      "helicity": 10,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.769310242,
+      "conversion_command_and_readback_seconds": 1.0323802381753922
+     },
+     {
+      "helicity": 10,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.944643919,
+      "conversion_command_and_readback_seconds": 1.217304146848619
+     },
+     {
+      "helicity": 11,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.941896887,
+      "conversion_command_and_readback_seconds": 1.2197583066299558
+     },
+     {
+      "helicity": 11,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.809004463,
+      "conversion_command_and_readback_seconds": 1.0761737460270524
+     },
+     {
+      "helicity": 12,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.830297785,
+      "conversion_command_and_readback_seconds": 1.0961472131311893
+     },
+     {
+      "helicity": 12,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.6532672,
+      "conversion_command_and_readback_seconds": 0.9121278673410416
+     },
+     {
+      "helicity": 13,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.833224017,
+      "conversion_command_and_readback_seconds": 1.1189125711098313
+     },
+     {
+      "helicity": 13,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.601862127,
+      "conversion_command_and_readback_seconds": 0.8537591258063912
+     },
+     {
+      "helicity": 14,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.767764464,
+      "conversion_command_and_readback_seconds": 0.994339682161808
+     },
+     {
+      "helicity": 14,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.680052565,
+      "conversion_command_and_readback_seconds": 0.9161883043125272
+     },
+     {
+      "helicity": 15,
+      "cartesian": "primary",
+      "native_substitution_seconds": 0.814387755,
+      "conversion_command_and_readback_seconds": 1.0078160390257835
+     },
+     {
+      "helicity": 15,
+      "cartesian": "compare_0",
+      "native_substitution_seconds": 0.612320043,
+      "conversion_command_and_readback_seconds": 0.8060595374554396
+     }
+    ],
+    "phases_seconds": {
+     "colour_algebra_and_Cartesian_colour_checks": 2.3327551260590553,
+     "sixteen_helicity_conversions_per_Cartesian_file": {
+      "files": 2,
+      "seconds": 43.12666025664657
+     },
+     "Cartesian_level_Born_projections_and_five_conversions": 53.8748987512663,
+     "pack_and_write": 4.835174813866615,
+     "end_to_end_driver": 104.69686802383512
+    },
+    "physical_projection": {
+     "read_packet_inputs_kernels_and_scalar_tables": 6.704476427286863,
+     "build_chain_equations_and_route_A_numerator": 5.319235782139003,
+     "reduce_21_columns": 12.25955312885344,
+     "commutation_check_and_pack": 5.270455066114664,
+     "integrate_21_columns": 42.50291562080383,
+     "anchors_closure_and_physical": 0.22067867778241634,
+     "total_in_process": 72.33997126109898,
+     "nonzero_divisions": 101136,
+     "command_wall_seconds": 74.84087126236409
+    },
+    "full_driver_seconds": 180.22327953763306
+   }
+  },
+  "raw_fits_to_result_in_working_tree": {
+   "packet_byte_identical": true,
+   "result_byte_identical": true,
+   "command_wall_seconds": 204.291,
+   "phases_seconds": {
+    "colour_algebra_and_Cartesian_colour_checks": 2.008157853037119,
+    "sixteen_helicity_conversions_per_Cartesian_file": {
+     "files": 2,
+     "seconds": 63.352111238986254
+    },
+    "Cartesian_level_Born_projections_and_five_conversions": 61.157521495595574,
+    "pack_and_write": 4.7610300509259105,
+    "end_to_end_driver": 131.84851571265608
+   },
+   "physical_projection": {
+    "read_packet_inputs_kernels_and_scalar_tables": 5.268930344842374,
+    "build_chain_equations_and_route_A_numerator": 5.210976871661842,
+    "reduce_21_columns": 6.328792507760227,
+    "commutation_check_and_pack": 4.202069298364222,
+    "integrate_21_columns": 46.47574966121465,
+    "anchors_closure_and_physical": 0.25268153101205826,
+    "total_in_process": 67.8045667083934,
+    "nonzero_divisions": 101136,
+    "command_wall_seconds": 69.28947289660573
+   },
+   "full_driver_seconds": 201.77321310527623,
+   "degree_two_raw_Cartesian_control": {
+    "words": 10318,
+    "c_at_epsilon0_equals_half_of_2c_column_exactly": true,
+    "c_at_epsilon2_minus_bound_equals_minus_2c_column_at_epsilon0_exactly": true,
+    "c_at_epsilon2_epsilon1_part_plus_3c_column_max_abs": 1.7343274426551435e-21,
+    "relative_to_largest_3c_coefficient": 4.942752648609465e-17,
+    "meaning": "The native converter (spin_degree.rs) maps raw (0,0,c) to (-2c,-3c): P-L = 2c+3c eps+c eps^2. Each epsilon order is converted by the same eps-independent linear map, so c eps^2 converts to eps^2 times the converted c, which is half of the packed epsilon^0 shift column."
+   }
+  },
+  "packet_to_result_in_clean_git_archive_tree": {
+   "result_byte_identical": true,
+   "seconds": {
+    "read_packet_inputs_kernels_and_scalar_tables": 6.385919521562755,
+    "build_chain_equations_and_route_A_numerator": 5.650118540972471,
+    "reduce_21_columns": 6.35753920301795,
+    "commutation_check_and_pack": 5.48593636136502,
+    "integrate_21_columns": 49.23579169809818,
+    "anchors_closure_and_physical": 0.20606531389057636,
+    "total_in_process": 73.41703294496983,
+    "nonzero_divisions": 101136
+   },
+   "command_wall_seconds": 74.971
+  },
+  "central_values_against_campaign_run": {
+   "source": "checks/native-campaign/d0496-allspins-ZC8kIHbo/run/d0496-all-spin-born.json (not tracked)",
+   "route_A_blocks_byte_identical": 17,
+   "route_A_blocks_differing": 0,
+   "all_helicities_records_identical": true,
+   "columns_0_to_19_identical_to_previous_release_fixture": true
+  }
+ },
+ "independent_checks": {
+  "coverage": {
+   "D0496_recount_with_route_A_firing": {
+    "upper_equations_fired_route_A_only": 62,
+    "generated_open_by_line_count": {
+     "5": 3273,
+     "6": 879,
+     "7": 1410,
+     "8": 3
+    },
+    "open_native_excluding_scaleless_by_line_count": {
+     "5": 3078,
+     "6": 2373,
+     "7": 701,
+     "8": 3
+    },
+    "union_total": 11217,
+    "overlap_integrated_non_scaleless": 168
+   },
+   "mutations_detected": {
+    "count_rows_of_all_loaded_equations_seven_line": 1984,
+    "overlap_without_removing_scaleless": 204
+   },
+   "light_pair_D0937_D0939_same_definitions": {
+    "native_words_union_support": 9870,
+    "upper_equations": {
+     "loaded": 81,
+     "fired_with_nonzero_weight": 62,
+     "never_reached": 19
+    },
+    "triangle_equations": {
+     "loaded": 2346,
+     "fired_with_nonzero_weight": 2346
+    },
+    "open_native_higher_sector_words": {
+     "excluding_scaleless_sectors": {
+      "total": 5850,
+      "by_line_count": {
+       "5": 2898,
+       "6": 2264,
+       "7": 685,
+       "8": 3
+      }
+     },
+     "scaleless_sectors": {
+      "total": 690,
+      "by_line_count": {
+       "5": 588,
+       "6": 102
+      }
+     },
+     "including_scaleless_sectors": 6540
+    },
+    "open_integrals_generated_by_fired_substitutions": {
+     "excluding_scaleless_sectors": {
+      "total": 5565,
+      "by_line_count": {
+       "5": 3273,
+       "6": 879,
+       "7": 1410,
+       "8": 3
+      }
+     },
+     "scaleless_sectors": {
+      "total": 0,
+      "by_line_count": {}
+     }
+    },
+    "open_integrals_in_rows_possible_from_all_loaded_equations": {
+     "excluding_scaleless_sectors": {
+      "total": 6139,
+      "by_line_count": {
+       "5": 3273,
+       "6": 879,
+       "7": 1984,
+       "8": 3
+      }
+     },
+     "only_in_rows_that_never_fire": 574,
+     "of_which_in_reduced_sector_223": 96
+    },
+    "open_native_and_generated_overlap": {
+     "total": 500,
+     "by_line_count": {
+      "5": 267,
+      "6": 70,
+      "7": 160,
+      "8": 3
+     }
+    },
+    "open_native_or_generated_union": {
+     "total": 10915,
+     "by_line_count": {
+      "5": 5904,
+      "6": 3073,
+      "7": 1935,
+      "8": 3
+     }
+    },
+    "direct_four_line_words_that_are_also_induced_daughters": {
+     "total": 189,
+     "integrated_non_scaleless": 159
+    }
+   },
+   "pair_minus_D0496_open_native_excluding_scaleless": -305
+  },
+  "fit_sensitivity": {
+   "full_2c_plus_3c_eps_plus_c_eps^2": {
+    "finite_raw_GeV_minus2": "2.1118394e-11",
+    "finite_exp_GeV_minus2": "2.5420041e-11",
+    "max_abs_gap_to_stored_full_GeV_minus2": "6.01823e-47"
+   },
+   "mutation_omit_c_eps^2": {
+    "finite_raw_GeV_minus2": "2.0764051e-11",
+    "finite_exp_GeV_minus2": "2.5019006e-11",
+    "max_abs_gap_to_stored_full_GeV_minus2": "4.01036e-13"
+   },
+   "mutation_minus_c_eps^2": {
+    "finite_raw_GeV_minus2": "2.0409709e-11",
+    "finite_exp_GeV_minus2": "2.461797e-11",
+    "max_abs_gap_to_stored_full_GeV_minus2": "8.02071e-13"
+   },
+   "mutation_c_eps^1": {
+    "finite_raw_GeV_minus2": "2.1826169e-11",
+    "finite_exp_GeV_minus2": "2.6517535e-11",
+    "max_abs_gap_to_stored_full_GeV_minus2": "1.09749e-12"
+   },
+   "full_relative_to_central_raw_finite": "6.81509e-11"
+  },
+  "colour": {
+   "D0496_multipliers": [
+    "0",
+    "0",
+    "1"
+   ],
+   "D0937_control_multipliers": [
+    "-6",
+    "-6",
+    "1"
+   ],
+   "D0496_tensor_relative_residual_on_light_box_direction": 1.0909090909090904,
+   "projector_minus_4_conj_B1_plus_B2_exact_max": "0"
+  },
+  "symmetry": {
+   "beam_exchange_asymmetry_D0496_colour_tensor": 1.4802973661668743e-16,
+   "beam_exchange_asymmetry_D0937_colour_tensor": 5.41233724504764e-16,
+   "colour_Gram_symmetric_exact": true,
+   "distinct_helicity_supports": 1,
+   "helicity_support_words": 10318
+  },
+  "sign_and_phase": {
+   "independent_raw_and_exp_recomputation_max_abs_gap_GeV_minus2": "3.99624e-36",
+   "sum_of_stored_per_helicity_finite_minus_total": "-4.05e-36",
+   "finite_raw_GeV_minus2": "0.309876815972481",
+   "finite_exp_GeV_minus2": "0.190379201734888",
+   "wrong_conventions": {
+    "light_box_colour_(-6,-6,1)": {
+     "finite_raw_GeV_minus2": "-1.85926089583488",
+     "finite_exp_GeV_minus2": "-1.14227521040933",
+     "shift_of_finite_raw_GeV_minus2": "-2.16914"
+    },
+    "B_instead_of_conj_B": {
+     "finite_raw_GeV_minus2": "0.124259303675496",
+     "finite_exp_GeV_minus2": "0.0766501367705973",
+     "shift_of_finite_raw_GeV_minus2": "-0.185618"
+    },
+    "phase_plus_i": {
+     "finite_raw_GeV_minus2": "-0.309876815972481",
+     "finite_exp_GeV_minus2": "-0.190379201734888",
+     "shift_of_finite_raw_GeV_minus2": "-0.619754"
+    }
+   }
+  },
+  "overlap_204": {
+   "direct_four_line_words": 2237,
+   "of_which_scaleless_sector": 941,
+   "five_to_four_daughters": 2364,
+   "overlap_words": 204,
+   "overlap_by_sector_mask": {
+    "23": 28,
+    "29": 36,
+    "30": 28,
+    "85": 28,
+    "92": 28,
+    "149": 28,
+    "156": 28
+   },
+   "overlap_words_that_are_IBP_seeds_or_T1": 0,
+   "overlap_words_with_nonzero_induced_route_A_weight": 204,
+   "direct_split_overlap_plus_rest_minus_stored_max_abs": "5.0e-33",
+   "route_A_direct_contribution_of_overlap_words": {
+    "integrated": 168,
+    "scaleless": 36,
+    "raw_GeV_minus2_orders_-4..0": [
+     "0.0",
+     "0.0",
+     "0.000879263140217984",
+     "0.00581404189808573",
+     "0.0208414968286017"
+    ],
+    "finite_exp_GeV_minus2": "0.0281393110836165",
+    "meaning": "shift of the total if these direct terms were dropped (minus) or counted twice (plus)"
+   }
+  },
+  "deeper_poles_route_A": {
+   "undotted_110": {
+    "labels": 110,
+    "deepest_order_reached_by_single_terms": 0,
+    "largest_single_term_below_epsilon^-4": "0.0",
+    "summed_below_epsilon^-4_max_abs": "0.0",
+    "summed_relative_to_largest_order_-4..0_coefficient": "0.0"
+   },
+   "sector_85": {
+    "labels": 366,
+    "deepest_order_reached_by_single_terms": -5,
+    "largest_single_term_below_epsilon^-4": "2.92335e-67",
+    "summed_below_epsilon^-4_max_abs": "9.85474e-69",
+    "summed_relative_to_largest_order_-4..0_coefficient": "4.52276e-73"
+   },
+   "sector_92": {
+    "labels": 323,
+    "deepest_order_reached_by_single_terms": -5,
+    "largest_single_term_below_epsilon^-4": "7.26663e-65",
+    "summed_below_epsilon^-4_max_abs": "2.23467e-64",
+    "summed_relative_to_largest_order_-4..0_coefficient": "2.93971e-70"
+   },
+   "sector_156": {
+    "labels": 323,
+    "deepest_order_reached_by_single_terms": -5,
+    "largest_single_term_below_epsilon^-4": "1.39892e-71",
+    "summed_below_epsilon^-4_max_abs": "5.61001e-72",
+    "summed_relative_to_largest_order_-4..0_coefficient": "1.40071e-77"
+   },
+   "sector_149": {
+    "labels": 366,
+    "deepest_order_reached_by_single_terms": -5,
+    "largest_single_term_below_epsilon^-4": "5.33339e-71",
+    "summed_below_epsilon^-4_max_abs": "3.15115e-71",
+    "summed_relative_to_largest_order_-4..0_coefficient": "6.70736e-76"
+   },
+   "stored_series_lengths": {
+    "direct_three_line": 3,
+    "direct_four_line": 3,
+    "sector31": 5,
+    "fourteen_massive_daughters": 5,
+    "twelve_five_line_T1_s4": 5,
+    "twelve_five_line_T1_s0": 5,
+    "previous_s4": 5,
+    "previous_s0": 5,
+    "undotted_110": 5,
+    "sector_85": 5,
+    "sector_92": 5,
+    "sector_156": 5,
+    "sector_149": 5,
+    "null_pair_646": 5,
+    "induced_five_to_four_chain": 5,
+    "cumulative_s4": 5,
+    "cumulative_s0": 5
+   }
+  },
+  "seconds": {
+   "read": 3.785593477077782,
+   "colour_and_symmetry": 0.23995400127023458,
+   "sign_and_phase": 0.0064691174775362015,
+   "overlap_recount_and_route_A_reduction": 8.964921807870269,
+   "deeper_poles": 1.0588496718555689,
+   "coverage_recount_and_light_pair": 9.133507449179888,
+   "fit_sensitivity": 0.0018402393907308578,
+   "total_in_process": 23.863443966954947
+  }
+ },
+ "independent_checks_command_wall_seconds": 25.006,
+ "revision_note": "Adds the omitted c eps^2 term of the unconstrained-minus-constrained fit shift (sign from src/contraction/two_loop/spin_degree.rs, proved by raw-Cartesian controls), counts generated open words only from fired rows (62 of 81 upper equations), splits the 204 overlaps into 168 integrated and 36 scaleless, and reports open native/generated/union for D0496 and the light pair with identical definitions. Central values and packet unchanged."
+}
