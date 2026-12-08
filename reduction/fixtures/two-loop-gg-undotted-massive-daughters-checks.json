@@ -1,0 +1,269 @@
+{
+  "schema": "ttH-undotted-massive-daughters-verification-v1",
+  "scope": "The physics output uses the previous packed all-helicity numerator and partial sum, the existing H11 weights and previously integrated undotted kernels. The full replay rebuilds both upstream symbolic tensor projector tables, checks the selected rows and evaluates the 112 scalar kernels at three endpoints. Native fitting, unrelated higher-sector reductions and the earlier T1 boundary transport are separate prerequisites.",
+  "signed_sha256": "a9bdf865cb49a1607d14b932b6bed2cae47152f4f1c41ba95fcae3350f81caa8",
+  "scalar_validation_sha256": "aafeb3ea3baf56e9949a714f23d85e51a6a834c12c04983c22575c90963c557f",
+  "scalar_validation": {
+    "scope": "Both tensor projectors are obtained by exact algebra at symbolic h and five scattering invariants. The angular checks use independent projected moments at 28 determining rational charts. The numerical refinements use the same analytic kernels as the archived values.",
+    "undotted_symbolic_rows_verified": 112,
+    "reconstruction_probes": 0,
+    "symbolic_cells_in_selected_rules": 9935,
+    "fixed_mass_paper1_epsilon_1_9_parameter_3_7_probe": {
+      "coefficients": 560,
+      "sha256": "f40856626df2a3820dec74e72af5e84b50289fb0711af497b2e5138776c743c1"
+    },
+    "exact_angular_checks": {
+      "null_pair": 42336,
+      "fractional_triangle": 42336
+    },
+    "points": {
+      "500_GeV": {
+        "chart": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "Laurent_values_checked": 336,
+        "maximum_scaled_difference_from_archived_values": {
+          "null_pair": "3.931108655405e-38",
+          "fractional_triangle": "6.3434990105433e-21"
+        }
+      },
+      "rational_mass_500_GeV": {
+        "chart": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "Laurent_values_checked": 336,
+        "maximum_scaled_difference_from_archived_values": {
+          "null_pair": "3.7347858272014e-38",
+          "fractional_triangle": "6.3434990105433e-21"
+        }
+      },
+      "fixed_mass_paper1": {
+        "chart": [
+          "1562500/3003289",
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "Laurent_values_checked": 336,
+        "maximum_scaled_difference_from_archived_values": {
+          "null_pair": "3.9303582999607e-38",
+          "fractional_triangle": "1.0733005289952e-20"
+        }
+      }
+    },
+    "effect_of_refined_112_scalars_on_110_new_contributions": {
+      "Born_interference_shift": {
+        "twice_real_raw_measure_GeV_minus2": [
+          "0.0",
+          "0.0",
+          "3.8282309880419659828279658013203719e-43",
+          "-1.797350571539875974755489928756473e-27",
+          "-2.3473751827959583373915362333350191e-25"
+        ],
+        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-2.3681243609002091271509567524345224e-25"
+      },
+      "largest_absolute_singlet_finite_shift_over_16_helicities": "1.2142486770947e-18",
+      "H11_D0496_finite_shift": [
+        "3.1605333053584894124211592307842651095e-17",
+        "-4.0129354549408886185074785858843636245e-18"
+      ],
+      "H11_D0937_finite_shift": [
+        "-4.5011699775328775006780683202466276165e-19",
+        "3.1233599081029343331635258656325860144e-20"
+      ]
+    }
+  },
+  "remaining_known_H11_weights": {
+    "open_by_sector": {
+      "85": 366,
+      "92": 323,
+      "149": 366,
+      "156": 323
+    },
+    "first_regulator_order_by_complex_weight": {
+      "n_l^0": {
+        "-1": 1006,
+        "0": 372
+      },
+      "n_l^1": {
+        "-1": 1006,
+        "0": 372
+      }
+    },
+    "interpretation": "1,006 remaining complex weights have an epsilon^-1 term in each of the two H11 source graphs. They require scalar coefficients through epsilon^1 for a finite signed contribution."
+  },
+  "local": {
+    "external_command_seconds": 44.45970429293811,
+    "measurements": {
+      "select_induced_words_and_read_charts": 0.036038956604897976,
+      "build_both_full_tables_and_select_112": 1.7985030356794596,
+      "full_288_row_null_pair_build": {
+        "routing_and_native_input_seconds": 0.3775274297222495,
+        "symbolic_build_and_exact_simplification_seconds": 0.49291505478322506
+      },
+      "full_576_row_fractional_triangle_build": {
+        "routing_and_input_seconds": 0.3483202885836363,
+        "symbolic_build_and_simplification_seconds": 0.5786710381507874
+      },
+      "check_rebuilt_rows_against_symbolic_archives": 0.062478105537593365,
+      "exact_rational_probe_evaluation": 0.05160043574869633,
+      "determining_chart_native_angular_checks": 17.95924508664757,
+      "500_GeV": {
+        "cold_null_pair_evaluation": 4.3979537803679705,
+        "fractional_triangle_evaluation": 1.2801049863919616,
+        "112_kernels_at_point": 5.678058766759932
+      },
+      "rational_mass_500_GeV": {
+        "cold_null_pair_evaluation": 4.258440119214356,
+        "fractional_triangle_evaluation": 1.454797518439591,
+        "112_kernels_at_point": 5.713237637653947
+      },
+      "fixed_mass_paper1": {
+        "cold_null_pair_evaluation": 3.2997417598962784,
+        "fractional_triangle_evaluation": 0.9889448778703809,
+        "112_kernels_at_point": 4.288686637766659
+      },
+      "signed_reduction_from_packed_numerators": {
+        "read_decode_and_prepare_scalar_inputs": 3.229722929187119,
+        "shared_equation_construction": 0.18449795246124268,
+        "project_19_complex_columns_eliminate_and_pack": 3.544436396099627,
+        "exact_weight_checks": 0.08513090200722218,
+        "integrate_validate_and_write": 0.9027674067765474,
+        "nonzero_polynomial_divisions_all_columns": 91504,
+        "total_in_process_seconds": 7.946561556309462,
+        "propagate_scalar_refinement_seconds": 0.3033740110695362
+      },
+      "total_in_process_seconds": 44.1662697866559
+    }
+  },
+  "UBELIX": {
+    "job_id": "24668462",
+    "account": "gratis",
+    "cores": 1,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "Slurm_elapsed_seconds": 49,
+    "TotalCPU": "00:46.811",
+    "sampled_batch_MaxRSS": "71260K",
+    "inputs_verified": 62,
+    "manifest_sha256": "20a200d5cad6c65492ed6ad2264aa25fb49bd07ced8b49c0d30bd81c72b693cc",
+    "input_sha256": {
+      "benchmarks/oracle/gg_madloop.csv": "d6dbe884ecc066ab0fb67c2627508d5c2043b6445d08ed772a9e57a4277ddb25",
+      "benchmarks/two-loop-D0409-D0410-charge-conjugation.json": "e53d7ce5f3350a3f2b553aedb9f3f5260d4f0aac9f182684745f6bd72b79951e",
+      "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+      "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55",
+      "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+      "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+      "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+      "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+      "benchmarks/two-loop-complete-mixed-gg-helicities.json.gz": "a98c09d5fdde8bdd2d50c0ac03405ac29cde0eb3c0b76ab91b76da4a8ca010fe",
+      "mpmath.zip": "db855c1ec845aae14d211c1aac33914ca387d988e5847cba6d4cd89750307e00",
+      "reduction/cluster/build_massless_four_line.py": "a0ce9f141b72eecd39cffea4cbb79337597aed692f60597417b9024a908e4daa",
+      "reduction/cluster/dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+      "reduction/cluster/evaluate_fractional_triangle.py": "7e4e8282bafb79a6f7a6d016284cf43793f9586dd6a84f67b6ac3623100f8098",
+      "reduction/cluster/evaluate_massless_five_line.py": "40e69341bb75fdc950b29e60c3ccc454b0bc7a404dfb40eb429a75c13aa49b86",
+      "reduction/cluster/evaluate_massless_four_line.py": "87419576af49bab37b38125f035d794909fa47283ab9d092250decc293937ac3",
+      "reduction/cluster/evaluate_shared_five_masters.py": "69df807b6598480c473817ac6d326df2c4ad72ebdfdd44cc08d5e29339d9992c",
+      "reduction/cluster/evaluate_three_line_sunsets.py": "55cf4996a251b37edb978db9a448be64174c03c0feb9a652365a1cdc83b15469",
+      "reduction/cluster/four_line_moments.py": "8e0125ca30819b999c77863f9dea0f0d21448862a84a5584a32280914ffd8b38",
+      "reduction/cluster/fractional_triangle_four_line.py": "4f3c01e294aaf98213746caeea68dc45d060fb6e3122720c0036db37bc6e6b5c",
+      "reduction/cluster/fractional_triangle_kernels.py": "36eaeaced2430d33df4a99a05d8d9bfdb527cdf1b2fde67954b808b8e85cab08",
+      "reduction/cluster/fractional_triangle_scalar_check.py": "8dec99d7487b0d21f31b82209a02119cf4c5d2201eb3e0590a9812711c0e9859",
+      "reduction/cluster/light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+      "reduction/cluster/light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84",
+      "reduction/cluster/massless_triangle_daughters.py": "4c75c29cfafe8a5f28e629e8c234e436495f160902d462a711fc87fac643f3fe",
+      "reduction/cluster/native_fit_sensitivity.py": "aba8af184acec93e88079816961e0a4c24582feb5c1cd2986f06ccce67bd777c",
+      "reduction/cluster/null_pair_four_line.py": "f158cd5d2ad32c484d8f62b23370c755c880784ad51bdd65c0adb02db674ab20",
+      "reduction/cluster/null_pair_tensor.py": "96cc634d345999754e18fd8e4b12246ef4282da6bcebc3fce05b0144b574b649",
+      "reduction/cluster/on_shell_four_line.py": "32212dd335d546c2e3665a48bdc1974b2b1a9921eea044d9430691d7613e3115",
+      "reduction/cluster/project_bubble_tensors.py": "65cb7dead145c3f602947ea21ce698ee1b4207f2bed93ab7deaf49f4a90ca4ba",
+      "reduction/cluster/project_d0409_reversed_pair.py": "9ea65f43fbea847a00bf5ea38b9556f1c6536de9bfe4599256ac13499ae1fb68",
+      "reduction/cluster/project_light_box_helicities.py": "9167928f1df979323e766615630f9ae8eb604c0cb1fad3c8a5565132a5621933",
+      "reduction/cluster/project_light_box_pair.py": "b29abbc0230965321c82d270ef706cd70412bbe926cc848f30f4953f2f304c2b",
+      "reduction/cluster/project_undotted_daughters.py": "25e08cc86263f1d420b9356093fe7eee761e070d7a14bda2ff27a2748ec7148e",
+      "reduction/cluster/reduce_five_line_triangles.py": "48ad431af9ea6d18f9898c7ad430809af3031e80e9e922f2e36f5147f5626825",
+      "reduction/cluster/reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+      "reduction/cluster/replay_d0409_sector215.py": "7d0dd7f83b37ebe4505ec44734f2dc96ff9f8c5a0461deb1f1a25e1aaa713124",
+      "reduction/cluster/shared_nonplanar_requests.py": "04cea348138023ca8322938c5bf195a99c7ca0fc12df40ba1cd5fc7e2c9c0a99",
+      "reduction/cluster/shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+      "reduction/cluster/shared_triangle_chain.sbatch": "c361f1b409f12ee1f05910dac80cae766e089279437831784a53ca3aba389d63",
+      "reduction/cluster/sunset_integrals.py": "e7dd4a7acf5a7758b6c95283610588b30e92d96b9626630be0c793102605ad5f",
+      "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+      "reduction/cluster/verify_d0409_scaleless.py": "8ac4d20a602d3e07b0e5790b040f9bc7a5ff09070a0776396379f769362a8139",
+      "reduction/cluster/verify_fractional_triangle.py": "649e37999e74c1eeeecea163cda77c2c26111a906f747a6508a054b3a30accab",
+      "reduction/cluster/verify_massless_four_line.py": "2fd60b6b23e8e6a895ad50df90b6e6cb3890035398604a35d5081464aea955ba",
+      "reduction/cluster/verify_massless_four_published.py": "eb31dcb5f07a42606b75af1ca4ef76dc6ce7f344d4f6f208ff8d0d9dd776089b",
+      "reduction/cluster/verify_null_pair_four_line.py": "ffea810de813b5889cbd5012bec507818b1a97610ece3ebc4b7a2e009c7a9e0a",
+      "reduction/cluster/verify_null_pair_tensor.py": "0d7f07a4563e609049fcc110dcefb59664cbf99181d0010eabf491a03a46b629",
+      "reduction/cluster/verify_shared_triangle_chain.py": "defa14f4ccad0b03555d3d59f65eba58a39c87ee42b717c819e93ca92f2c1569",
+      "reduction/cluster/verify_three_line_sunsets.py": "01d55e5012ae11793826695082b2bf63fc8b6991eae2851ae59dd02fd85e0972",
+      "reduction/cluster/verify_undotted_daughters.py": "b8bcd245b751d8dca5e6930e318a21341646ce7a3a3a13cc3fc2eae50281f37c",
+      "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+      "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+      "reduction/fixtures/two-loop-gg-d0937-d0496-scaleless.json": "e55b8afd78736576e1b35edf2b6d6c5df02da76cbcb609831411d3fc2459968b",
+      "reduction/fixtures/two-loop-gg-five-line-dotted-null-pair-scalars.json.gz": "e91250662e6de8e9a527f7527df20cd897e4c891e31b2256e82a648c8af8f7d6",
+      "reduction/fixtures/two-loop-gg-five-to-four-triangle-weights.json.gz": "e72fd36d9fb81fbdbb2929af917f956aa31d05ed6635c4f857980356f9f6c2c1",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line-physical.json.gz": "1725d7b1ae441ad33b94564946f6d569f828dc651b50d33cbf6636b56b0af001",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line.json.gz": "15916b06f3a753d5fbf6d4954924967eb6fb1c853a3bd7aa564a1120b878ca10",
+      "reduction/fixtures/two-loop-gg-light-box-all-helicity-projection.json": "882cfa4c11e99bc7fe07b31dceacdc5e88900966197c665f557315f35dad6e76",
+      "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+      "reduction/fixtures/two-loop-gg-null-pair-complete-physical.json": "9c712b5b63d4714b5ba0e28b0881cceb416db6e740384cd8cb822212bd827b68",
+      "reduction/fixtures/two-loop-gg-null-pair-complete.json.gz": "a495b10d091805462c7454d8171af744c127a709446697a62033e8871e2e4cb8",
+      "reduction/fixtures/two-loop-gg-null-pair-rational-mass-500.json.gz": "e6c6dab0aa9b9f8545b98e17b0137a592dc749247a4aa74ea48a50bb594e7153"
+    },
+    "signed_and_scalar_validation_files_byte_identical": true,
+    "measurements": {
+      "select_induced_words_and_read_charts": 0.029123799060471356,
+      "build_both_full_tables_and_select_112": 2.171096462989226,
+      "full_288_row_null_pair_build": {
+        "routing_and_native_input_seconds": 0.40508283907547593,
+        "symbolic_build_and_exact_simplification_seconds": 0.5708228399744257
+      },
+      "full_576_row_fractional_triangle_build": {
+        "routing_and_input_seconds": 0.44151887902989984,
+        "symbolic_build_and_simplification_seconds": 0.7512978789163753
+      },
+      "check_rebuilt_rows_against_symbolic_archives": 0.08142862096428871,
+      "exact_rational_probe_evaluation": 0.06111893604975194,
+      "determining_chart_native_angular_checks": 18.298277348978445,
+      "500_GeV": {
+        "cold_null_pair_evaluation": 4.181874181027524,
+        "fractional_triangle_evaluation": 1.437946732970886,
+        "112_kernels_at_point": 5.61982091399841
+      },
+      "rational_mass_500_GeV": {
+        "cold_null_pair_evaluation": 4.146547095035203,
+        "fractional_triangle_evaluation": 1.469455988961272,
+        "112_kernels_at_point": 5.616003083996475
+      },
+      "fixed_mass_paper1": {
+        "cold_null_pair_evaluation": 3.213424173067324,
+        "fractional_triangle_evaluation": 1.1755852110218257,
+        "112_kernels_at_point": 4.3890093840891495
+      },
+      "signed_reduction_from_packed_numerators": {
+        "read_decode_and_prepare_scalar_inputs": 4.981068391003646,
+        "shared_equation_construction": 0.21602945600170642,
+        "project_19_complex_columns_eliminate_and_pack": 3.844619305920787,
+        "exact_weight_checks": 0.09094187710434198,
+        "integrate_validate_and_write": 1.0308781479252502,
+        "nonzero_polynomial_divisions_all_columns": 91504,
+        "total_in_process_seconds": 10.163537897984497,
+        "propagate_scalar_refinement_seconds": 0.2984482799656689
+      },
+      "total_in_process_seconds": 47.028270554030314
+    }
+  }
+}

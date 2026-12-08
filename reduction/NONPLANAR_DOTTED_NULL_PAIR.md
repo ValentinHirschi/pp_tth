@@ -7,7 +7,7 @@ The five-to-four substitution gives 357 distinct integrals in each of native sec
 | D0937, $n_l^1$ | $0.812003-30.089395i$ | **$-4819.961995+27618.333959i$** |
 | D0496, $n_l^0$ | $-294.867145+4844.766401i$ | **$-195271.673476-1765822.254297i$** |
 
-Both flavour coefficients use one massive top, unit couplings, $m_t^2=\mu^2=1$ and the loop measure $d^Dk/(i\pi^{D/2})$. The integral kernels are shared, and the upstream graph weights use the same event, spin and colour. Of the original 1,502 massive daughter integrals, 700 tensor integrals in these two sectors and 788 integrals in sectors 85 and 149 still need evaluation. The numbers measure partial bare graph contributions, with uncertainty from the fitted numerators still unquantified. [Flavour-by-flavour amplitude status](../TWO_LOOP_LIGHT_FLAVOUR.md)
+Both flavour coefficients use one massive top, unit couplings, $m_t^2=\mu^2=1$ and the loop measure $d^Dk/(i\pi^{D/2})$. The integral kernels are shared, and the upstream graph weights use the same event, spin and colour. Beyond these fourteen scalars, a subsequent calculation integrated 54 further terms in sectors 92 and 156 and 56 in sectors 85 and 149. [Undotted four-line contributions](NONPLANAR_UNDOTTED_DAUGHTERS.md) The numbers measure partial bare graph contributions, with uncertainty from the fitted numerators still unquantified. [Flavour-by-flavour amplitude status](../TWO_LOOP_LIGHT_FLAVOUR.md)
 
 ## A single physical parameter
 
@@ -45,7 +45,7 @@ The leading canonical entries are $+1$ and $-1$, so the triple-pole residue of t
 | **Complete replay including the output comparison** | **18.997 s driver, 19.106 s command wall** |
 | **Same replay on one UBELIX gratis core, job 24662889** | **41.454 s driver, 44 s Slurm elapsed** |
 
-The formulas use zero interpolation or reconstruction probes. These times start at the existing five-to-four weights and include both physical endpoints. The cluster reproduced the local output byte for byte after decompression. The other 1,488 massive integrals have different tensor or mass dependence and their cost remains unmeasured. [Local and cluster receipts](fixtures/two-loop-gg-five-line-dotted-null-pair-checks.json)
+The formulas use zero interpolation or reconstruction probes. These times start at the existing five-to-four weights and include both physical endpoints. The cluster reproduced the local output byte for byte after decompression. The end-to-end cost above applies to the fourteen scalar integrals. [Local and cluster receipts](fixtures/two-loop-gg-five-line-dotted-null-pair-checks.json)
 
 ~~~sh
 work=$(mktemp -d)

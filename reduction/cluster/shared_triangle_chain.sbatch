@@ -15,6 +15,11 @@ cd "${SLURM_SUBMIT_DIR:?}"
 module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check --status inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "${1:-}" == undotted-daughters ]]; then
+    python3 -B reduction/cluster/verify_undotted_daughters.py "checks-${SLURM_JOB_ID:?}.json" \
+        --signed-output "signed-${SLURM_JOB_ID}.json" > "result-${SLURM_JOB_ID}.json"
+    exit
+fi
 if [[ "${1:-}" == light-box-spins ]]; then
     python3 -B reduction/cluster/project_light_box_helicities.py \
         benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz "signed-${SLURM_JOB_ID:?}.json" --benchmark \
