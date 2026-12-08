@@ -20,11 +20,13 @@
 //! per-light and per-heavy part; products are graded into the six monomials
 //! 1, n_l, n_h, n_l², n_l n_h, n_h².
 //!
-//! Two-loop constants: all six monomials are complete in q q̄. In gg only the
-//! two-loop heavy-loop contribution to the on-shell gluon residue (n_h) is
-//! missing; it is reported, not guessed. The gauge and n_h monomials then
-//! still need the process inputs D M¹ (and D² B for the gauge one), which no
-//! present native or published source supplies; their totals stay withheld.
+//! Two-loop constants: all six monomials are complete in q q̄ and in gg. The
+//! gg n_h external residue (closed-top C_F T_F and C_A T_F, arXiv:0707.4139
+//! eq. (22), independently re-derived from Feynman rules) comes from
+//! [`super::closed_top_gluon_residue`]. Process inputs (D M¹ per flavour,
+//! D² B, the bare one-loop amplitudes) are still required where no native or
+//! published source supplies them; missing inputs are reported, not guessed,
+//! and the affected totals stay withheld.
 //!
 //! The map is linear in its inputs, so it applies equally to one colour/helicity
 //! component, an HV or a CDR spin sum (with ε-dependent projections). Series
@@ -39,6 +41,7 @@
 //! multiplied by 4 and re-expanded in a^(n_l) (the ζ¹ δ¹ terms below).
 
 use super::{CA, CF, Channel, LOOP_FACTOR, TF, ZERO, ZETA_3, on_shell_factor};
+use super::closed_top_gluon_residue::ClosedTopGluonResidue;
 use crate::amplitude::{C64, GG_COLOUR_GRAM, GgBorn, QqBorn, colour_inner_product, evanescent_spin_states};
 use serde::Serialize;
 use std::f64::consts::PI;
@@ -398,6 +401,10 @@ pub struct TwoLoopUvScheme {
 
 pub const SCHEME: &str = "αs^(n_l)(μ) MS-bar with the massive top subtracted at zero momentum; on-shell top mass, Yukawa (Z_y=Z_m), top residue and external residues; a=αs/(4π), MS-bar measure with (μ²)^ε per loop; HV or CDR follows the supplied projections";
 
+/// Last ε power of the wired two-loop gg closed-top gluon residue (the
+/// deepest order [`ClosedTopGluonResidue`] provides).
+const RESIDUE_LAST: i32 = 4;
+
 /// Index of the coupling factor in (ext, Q, a, y).
 const COUPLING: usize = 2;
 
@@ -477,9 +484,13 @@ impl TwoLoopUvScheme {
         // Gluon residue Z_g = 1/(1 + Π_h(0)) with Π_h ∝ a₀: Z_g² gets
         // −z_l z_h from a₀ = a Z_a and z_h² − z_h² = 0 at n_h².
         let (ext_heavy2, ext_lh, ext_hh) = match channel {
-            // The two-loop heavy-loop gluon residue (C_A T_F, C_F T_F) is not
-            // in the published source used here.
-            Channel::Gg => (None, Some(zl.mul(&zh).scale_real(-1.)), Some(zero())),
+            // Two-loop closed-top gluon residue (C_F T_F, C_A T_F) at n_h,
+            // with −z₀ z_h from a₀ = a Z_a, from ε⁻² through ε^RESIDUE_LAST.
+            Channel::Gg => (
+                Some(ClosedTopGluonResidue::new(colour, top_mass, mu_squared, RESIDUE_LAST)?.slot),
+                Some(zl.mul(&zh).scale_real(-1.)),
+                Some(zero()),
+            ),
             Channel::Qqbar => (Some(four(&p.zq_nh, cf * tf)), Some(zero()), Some(zero())),
         };
         let two = [
@@ -1076,7 +1087,7 @@ mod tests {
     }
 
     #[test]
-    fn only_inputs_and_the_two_loop_gluon_residue_remain_missing() {
+    fn only_process_inputs_remain_missing() {
         let full = UvProjection {
             born: Some(Laurent::exact(0, &[1.])),
             born_mass: Some(Laurent::exact(0, &[1.])),
@@ -1086,12 +1097,30 @@ mod tests {
         };
         let qq = TwoLoopUvScheme::new(Channel::Qqbar, 1., 1.).unwrap().addition(&full, 1.);
         assert!(qq.iter().all(|m| m.total.is_some()), "qq constants complete");
-        let gg = TwoLoopUvScheme::new(Channel::Gg, 1., 1.).unwrap().addition(&full, 1.);
-        for m in &gg {
-            assert_eq!(m.total.is_some(), m.monomial != Monomial::Heavy, "{:?}", m.monomial);
+        // The closed-top gluon residue closes the last gg constant: every gg
+        // monomial is complete, for SU(3) and a custom colour, at any scale.
+        let custom = ColourFactors { cf: 0.7, ca: 2.3, tf: 0.4 };
+        for (colour, mt, mu2) in [(SU3, 1., 1.), (SU3, 173.3, 1.), (custom, 2.5, 40.)] {
+            let gg = TwoLoopUvScheme::with_colour(Channel::Gg, mt, mu2, colour).unwrap().addition(&full, 1.);
+            for m in &gg {
+                assert!(m.total.is_some() && m.missing.is_empty(), "{:?}: {:?}", m.monomial, m.missing);
+            }
+            // Z²B at n_h is the residue slot plus the release's other n_h parts.
+            let s = TwoLoopUvScheme::with_colour(Channel::Gg, mt, mu2, colour).unwrap();
+            let slot = ClosedTopGluonResidue::new(colour, mt, mu2, RESIDUE_LAST).unwrap().slot;
+            assert_eq!(s.two_loop_constant(0, Monomial::Heavy).unwrap().coefficients, slot.coefficients);
+            let heavy = gg.iter().find(|m| m.monomial == Monomial::Heavy).unwrap();
+            let z2b = heavy.term(Kind::BornTwoLoopConstant).value.clone().unwrap();
+            let z2 = s.z2(Monomial::Heavy).unwrap();
+            assert_eq!(z2.last, 0, "Z² at n_h is limited by the published ε⁰ constants");
+            for p in -2..=0 {
+                assert!((z2b.at(p).unwrap() - z2.at(p).unwrap()).norm_squared() < 1e-24);
+            }
         }
-        let heavy = gg.iter().find(|m| m.monomial == Monomial::Heavy).unwrap();
-        assert_eq!(heavy.missing, vec!["two-loop external residue constant at n_h".to_string()]);
+        // q q̄ never uses the gluon residue: its n_h external slot is Z_q.
+        let qs = TwoLoopUvScheme::new(Channel::Qqbar, 1., 1.).unwrap();
+        let p = PublishedTwoLoopConstants::new(0.);
+        assert_eq!(qs.two_loop_constant(0, Monomial::Heavy).unwrap().coefficients, p.zq_nh.scale_real(4. * CF * TF).coefficients);
         // Without D M¹ the total is withheld but other kinds survive.
         for (slot, m) in [(1, Monomial::Light), (0, Monomial::Gauge), (2, Monomial::Heavy)] {
             let mut partial = full.clone();

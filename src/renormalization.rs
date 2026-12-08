@@ -14,6 +14,7 @@
 mod api;
 mod finite;
 pub mod two_loop;
+pub mod closed_top_gluon_residue;
 #[cfg(test)]
 mod tests;
 pub use api::{BornAndPoles, HelicityPoles, PoleInterference, born_and_poles};

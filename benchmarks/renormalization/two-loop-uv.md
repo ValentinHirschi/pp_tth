@@ -16,7 +16,7 @@ All two-loop constants are taken from Agarwal et al., App. A.1, eqs. (39)–(46)
 | --- | --- | --- | --- |
 | $1$ ($C_F^2$, $C_FC_A$, $C_A^2$) | complete (new: $Z_Q$, $Z_m$) | complete | bare $M^2$, $D M^1_{\rm gauge}$, $D^2B$ |
 | $n_l$ | complete | complete | $gg$: $DM^1_l$ (with the native bare $M^2$) |
-| $n_h$ | complete (new: $Z_q$, $Z_Q$, $Z_m$, $\zeta^{(2)}$, two-loop $\alpha_s$) | missing: two-loop heavy-loop gluon residue | $q\bar q$ mass insertion evaluated at 500 GeV and three published points. $gg$ still requires $DM^1_h$. |
+| $n_h$ | complete (new: $Z_q$, $Z_Q$, $Z_m$, $\zeta^{(2)}$, two-loop $\alpha_s$) | complete (new: two-loop closed-top gluon residue, [closed-top-gluon-residue.md](closed-top-gluon-residue.md)) | $q\bar q$ mass insertion evaluated at 500 GeV and three published points. $gg$ still requires $DM^1_h$; the bare HV gauge $M^1$ through ε⁰ at 500 GeV and 1 TeV is in [gg-gauge-one-loop.md](gg-gauge-one-loop.md). |
 | $n_l^2$, $n_ln_h$, $n_h^2$ | complete | complete | none |
 
 The printed $C_F^2$ and $C_A$ constants contain `4 ln(2π²)`, `−2 ln(2π²)` ($Z_Q$) and `2 ln(2π²)`, `−ln(2π²)` ($Z_m$). This is read as multiples of $\pi^2\ln 2$. The pole-mass control below fixes that reading: the literal logarithm misses it by 0.43 in the $x^2$ coefficient.
@@ -86,7 +86,7 @@ The RGE replay rescales μ by κ = ¼, 4, 16 and agrees with the four-dimensiona
 
 Native inputs are the analytic massless one-loop factors, the native HV closed-top one-loop $q\bar q$ amplitude and the archived complete $gg$ $n_ln_h$ one-loop input. The map reproduces every independently renormalized native two-loop projection that exists: $q\bar q$ and $gg$ $n_l^2$ in HV and CDR, $q\bar q$ $n_ln_h$ in HV, and $gg$ $n_ln_h$ at the archived scale. The maximum difference is 1.9×10⁻¹⁴ of $(2BB)(16\pi^2)^{-2}$.
 
-The counterterm table also reports the remaining monomials by kind. Their missing entries are process inputs only: $DM^1$ per flavour, $D^2B$, and the native gauge, $n_l$ and $n_h$ bare one-loop amplitudes where these are not native. In $gg$ $n_h$ the gluon residue constant is also missing. No native bare two-loop amplitude exists for the $1$, $n_l$ or $n_h$ monomials, so no renormalized total is asserted there.
+The counterterm table also reports the remaining monomials by kind. Their missing entries are process inputs only: $DM^1$ per flavour, $D^2B$, and the native gauge, $n_l$ and $n_h$ bare one-loop amplitudes where these are not native. The $gg$ $n_h$ gluon residue constant is now supplied by `closed_top_gluon_residue`, so $Z^2B$ is complete in every monomial of both channels. No native bare two-loop amplitude exists for the $1$, $n_l$ or $n_h$ monomials, so no renormalized total is asserted there.
 
 ## Timings (this run, release, not part of the comparison)
 

@@ -1,0 +1,127 @@
+{
+ "conventions": "Independent derivation of the two-loop closed-top on-shell gluon residue Z_3.",
+ "one_loop": "Pi1(0)/(TF a0 A) = -4/(3 eps) exactly; g-trace O(q^0) and qq O(q^4) vanish",
+ "gauge_invariance_checks": {
+  "g0:CF:eta^0": "zero through eps^6",
+  "g0:CF:eta^1": "zero through eps^6",
+  "g0:CA:eta^0": "zero through eps^6",
+  "g0:CA:eta^1": "zero through eps^6",
+  "g0:CA:eta^2": "zero through eps^6",
+  "q4:CF:eta^0": "zero through eps^6",
+  "q4:CF:eta^1": "zero through eps^6",
+  "q4:CA:eta^0": "zero through eps^6",
+  "q4:CA:eta^1": "zero through eps^6",
+  "q4:CA:eta^2": "zero through eps^6"
+ },
+ "xi_independence": {
+  "CF:eta^1": "zero through eps^6",
+  "CA:eta^1": "zero through eps^6",
+  "CA:eta^2": "zero through eps^6"
+ },
+ "cmm_eq22_comparison": {
+  "CF": {
+   "orders_compared": [
+    -2,
+    7
+   ],
+   "exact_match": true,
+   "mismatch_orders": []
+  },
+  "CA": {
+   "orders_compared": [
+    -2,
+    7
+   ],
+   "exact_match": true,
+   "mismatch_orders": []
+  }
+ },
+ "Z3_two_loop_bare_a0_pole_mass_per_TF_A2": {
+  "CF": {
+   "-1": "-2",
+   "0": "-15",
+   "1": "-31/2",
+   "2": "-223/4",
+   "3": "-479/8",
+   "4": "-3551/16",
+   "5": "-7647/32",
+   "6": "-56799/64"
+  },
+  "CA": {
+   "-2": "-1",
+   "-1": "-5/2",
+   "0": "13/12",
+   "1": "-169/72",
+   "2": "1765/432",
+   "3": "-22801/2592",
+   "4": "261709/15552",
+   "5": "-3210265/93312",
+   "6": "38076853/559872"
+  },
+  "CF_without_mass_counterterm": {
+   "-1": "6",
+   "0": "-13/3",
+   "1": "35/6",
+   "2": "-157/12",
+   "3": "611/24",
+   "4": "-2461/48",
+   "5": "9827/96",
+   "6": "-39325/192"
+  },
+  "CF_mass_counterterm_delta1_DPi1": {
+   "-1": "-8",
+   "0": "-32/3",
+   "1": "-64/3",
+   "2": "-128/3",
+   "3": "-256/3",
+   "4": "-512/3",
+   "5": "-1024/3",
+   "6": "-2048/3"
+  }
+ },
+ "per_diagram_Pi2_feynman_gauge": {
+  "F1a:CF": {
+   "-2": "2/3",
+   "-1": "41/9",
+   "0": "-53/54",
+   "1": "2561/324"
+  },
+  "F1b:CF": {
+   "-2": "2/3",
+   "-1": "41/9",
+   "0": "-53/54",
+   "1": "2561/324"
+  },
+  "F2:CF": {
+   "-2": "-4/3",
+   "-1": "-28/9",
+   "0": "-64/27",
+   "1": "-808/81"
+  },
+  "F2:CA": {
+   "-2": "2/3",
+   "-1": "14/9",
+   "0": "32/27",
+   "1": "404/81"
+  },
+  "G1a:CA": {
+   "-2": "-2",
+   "-1": "-5/3",
+   "0": "-17/6",
+   "1": "-5/12"
+  },
+  "G1b:CA": {
+   "-2": "-2",
+   "-1": "-5/3",
+   "0": "-17/6",
+   "1": "-5/12"
+  },
+  "G2:CA": {
+   "-2": "7/3",
+   "-1": "-13/18",
+   "0": "601/108",
+   "1": "-4213/648"
+  }
+ },
+ "seconds": 59.35
+}
