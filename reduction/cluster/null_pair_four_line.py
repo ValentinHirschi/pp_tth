@@ -73,14 +73,13 @@ def sectors():
     return out
 
 
-def at_parameter(t, order, signs, index):
+def factor_vectors(t, order, signs, index):
     i, j, light, mass = order
     u, h = signs
     r = add(scale(LINES[i][1], 1 - t), scale(LINES[j][1], t))
     q = add(scale(LINES[mass][1], h), scale(LINES[light][1], u), scale(r, -1))
-    z = dot(q, q)
     if index is None:
-        return z, ((scale(UNIT, -1), scale(UNIT, 2)), (NIL, NIL), (NIL, NIL))
+        return q, UNIT, 0, ZERO, ZERO
     if index < 8:
         kind, shift, m = LINES[index]
     else:
@@ -102,11 +101,21 @@ def at_parameter(t, order, signs, index):
     qv = dot(q, vec)
     if name == "massive":
         const = add(const, qv)
-    a, b = {"dotted": (0, -1), "light": (-1, 1), "massive": (1, -2)}[name]
-    return z, (
-        (scale(const, -1), scale(const, 2)),
-        (UNIT if index < 8 and name == "dotted" else NIL, NIL),
-        (scale(qv, a), scale(qv, b)),
+    x, y = {
+        "dotted": (ZERO, vec),
+        "light": (scale(vec, -1), vec),
+        "massive": (vec, ZERO),
+    }[name]
+    return q, const, int(index < 8 and name == "dotted"), x, y
+
+
+def at_parameter(t, order, signs, index):
+    q, c, d, x, y = factor_vectors(t, order, signs, index)
+    qx, qy = dot(q, x), dot(q, y)
+    return dot(q, q), (
+        (scale(c, -1), scale(c, 2)),
+        (scale(UNIT, d), NIL),
+        (qx, sub(scale(qx, -2), qy)),
     )
 
 
@@ -183,13 +192,13 @@ def gauss(a, b, c, z):
 
 
 @cache
-def moments(fn, z0, z1, e):
-    j, n = ((0, 0), (1, 0), (0, 1))[fn]
+def moments(fn, z0, z1, e, degree=1):
+    j, n = ((0, 0), (1, 0), (0, 1), (0, 2))[fn]
     a, b, c = 2 * e - j, 1 + e - j, 2 - e + n
     scale0 = prefactor(e) * mp.rf(1 - 2 * e + j, n) / mp.rf(2 - e, n)
     if z0 == z1:
         val = scale0 * gauss(a, b, c, z0)
-        return val, val / 2
+        return tuple(val / (i + 1) for i in range(degree + 1))
     dz = z1 - z0
     if abs(dz) < mp.mpf("1e-9") * max(1, abs(z0), abs(z1)):
         crossing = (1 - z0) / dz
@@ -198,17 +207,32 @@ def moments(fn, z0, z1, e):
         def local(t):
             return scale0 * gauss(a, b, c, z0 + t * dz)
 
-        return mp.quad(local, cuts), mp.quad(lambda t: t * local(t), cuts)
+        return tuple(
+            mp.quad(lambda t, i=i: t**i * local(t), cuts) for i in range(degree + 1)
+        )
     prim = scale0 * (c - 1) / ((a - 1) * (b - 1))
     second = prim * (c - 2) / ((a - 2) * (b - 2))
     p1 = prim * gauss(a - 1, b - 1, c - 1, z1)
-    return (
+    p2 = second * gauss(a - 2, b - 2, c - 2, z1)
+    first_two = (
         (p1 - prim * gauss(a - 1, b - 1, c - 1, z0)) / dz,
         p1 / dz
         - second
         * (gauss(a - 2, b - 2, c - 2, z1) - gauss(a - 2, b - 2, c - 2, z0))
         / dz**2,
     )
+    if degree == 1:
+        return first_two
+    third = second * (c - 3) / ((a - 3) * (b - 3))
+    twice = (
+        p1 / dz
+        - 2 * p2 / dz**2
+        + 2
+        * third
+        * (gauss(a - 3, b - 3, c - 3, z1) - gauss(a - 3, b - 3, c - 3, z0))
+        / dz**3
+    )
+    return (*first_two, twice)
 
 
 def endpoint(table, chart, eps, phases, radius):
@@ -238,7 +262,7 @@ def endpoint(table, chart, eps, phases, radius):
     return kernels
 
 
-def evaluate(table):
+def evaluate(table, integrator=endpoint, complete=False):
     mp.mp.dps = 78
     start = perf_counter()
     graphs, _ = inputs({sec["mask"] for sec in table["sectors"]})
@@ -246,7 +270,9 @@ def evaluate(table):
         raise ValueError("native numerator hash mismatch")
     times = {"read_inputs_seconds": perf_counter() - start}
     out = {
-        "schema": "ttH-null-pair-one-factor-physical-v1",
+        "schema": "ttH-null-pair-complete-physical-v1"
+        if complete
+        else "ttH-null-pair-one-factor-physical-v1",
         "laurent_orders": [-2, -1, 0],
         "points": {},
         "signed_graphs_at_500_GeV": {},
@@ -257,7 +283,7 @@ def evaluate(table):
     for name, p in POINTS:
         tic = perf_counter()
         chart = tuple(map(Q, json.loads(p.read_bytes())["native_event"]["coordinates"]))
-        kernels = endpoint(table, chart, eps, phases, radius)
+        kernels = integrator(table, chart, eps, phases, radius)
         times[name + "_numeric_seconds"] = perf_counter() - tic
         out["points"][name] = {
             "chart": list(map(str, chart)),
@@ -269,7 +295,12 @@ def evaluate(table):
         if name == "500_GeV":
             tic = perf_counter()
             for g, (coords, _, weights) in graphs.items():
-                if tuple(map(Q, coords)) != chart or not set(kernels) <= set(weights):
+                supported = (
+                    set(weights) <= set(kernels)
+                    if complete
+                    else set(kernels) <= set(weights)
+                )
+                if tuple(map(Q, coords)) != chart or not supported:
                     raise ValueError("graph input scope mismatch")
                 subset = {w: v for w, v in weights.items() if w in kernels}
                 r = signed(subset, kernels)

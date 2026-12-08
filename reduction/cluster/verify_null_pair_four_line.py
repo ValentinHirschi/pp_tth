@@ -94,7 +94,7 @@ def exact_checks(table):
     return checks
 
 
-def direct_moments(z0, z1, e, nodes):
+def direct_moments(z0, z1, e, nodes, degree=1):
     # Independent dotted-sunset Feynman parameters. The factor beta/(2-e)
     # inserts the massive-line longitudinal moment V in the unsplit sunset.
     H = 2 - e
@@ -102,7 +102,7 @@ def direct_moments(z0, z1, e, nodes):
     common = mp.gamma(1 - e) ** 2 / mp.gamma(H)
     dotted = common * mp.gamma(2 * e) * mp.gamma(1 + e) * mp.gamma(-e) / mp.gamma(1 - e)
     ordinary = -common * mp.gamma(2 * e - 1) * mp.gamma(e)
-    moments0 = [[mp.mpc(0)] * 2 for _ in range(3)]
+    moments0 = [[mp.mpc(0)] * (degree + 1) for _ in range(3 if degree == 1 else 4)]
     dz = z1 - z0
     split = [0, 1]
     if dz and 0 < (1 - z0) / dz < 1:
@@ -118,9 +118,19 @@ def direct_moments(z0, z1, e, nodes):
                 M = dotted * mp.hyp2f1(2 * e, 1 + e, H, z)
                 V = dotted * (1 + e) / H * mp.hyp2f1(2 * e, 2 + e, H + 1, z)
                 J = ordinary * mp.hyp2f1(2 * e - 1, e, H, z)
-                for i, value in enumerate((M / sig, J, (M - V) / sig)):
-                    moments0[i][0] += weight * dt * value
-                    moments0[i][1] += weight * dt * t * value
+                functions = [M / sig, J, (M - V) / sig]
+                if degree == 2:
+                    V2 = (
+                        dotted
+                        * (1 + e)
+                        * (2 + e)
+                        / (H * (H + 1))
+                        * mp.hyp2f1(2 * e, 3 + e, H + 2, z)
+                    )
+                    functions.append((M - 2 * V + V2) / sig)
+                for i, value in enumerate(functions):
+                    for k in range(degree + 1):
+                        moments0[i][k] += weight * dt * t**k * value
     return moments0
 
 

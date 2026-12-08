@@ -1,4 +1,4 @@
-"""Time the 64-word null-pair reduction from the native graphs to both signed results."""
+"""Time the null-pair reduction from the native graphs to both signed results."""
 
 import argparse
 import gzip
@@ -13,16 +13,25 @@ from replay_massless_four_line import FX, run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_directory", type=Path)
-    directory = parser.parse_args().new_directory
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="include all direct tensor numerators through Lorentz rank four",
+    )
+    args = parser.parse_args()
+    directory = args.new_directory
     directory.mkdir(parents=True, exist_ok=False)
-    table = directory / "two-loop-gg-null-pair-four-line.json.gz"
-    physical = directory / "two-loop-gg-null-pair-four-line-physical.json"
+    kind = "complete" if args.all else "four-line"
+    producer = "null_pair_tensor.py" if args.all else "null_pair_four_line.py"
+    verifier = "verify_" + producer
+    table = directory / f"two-loop-gg-null-pair-{kind}.json.gz"
+    physical = directory / f"two-loop-gg-null-pair-{kind}-physical.json"
     start = perf_counter()
-    build = run("null_pair_four_line.py", "build", table)
+    build = run(producer, "build", table)
     built = perf_counter()
-    evaluation = run("null_pair_four_line.py", "evaluate", table, "--output", physical)
+    evaluation = run(producer, "evaluate", table, "--output", physical)
     evaluated = perf_counter()
-    validation = run("verify_null_pair_four_line.py", table, physical)
+    validation = run(verifier, table, physical)
     checked = perf_counter()
     hashes = {}
     for path in (table, physical):
@@ -35,7 +44,11 @@ def main():
     print(
         json.dumps(
             {
-                "scope": "Two pre-existing native H11 singlet numerators, graph routing and rational endpoint charts through symbolic rules, 128 point tensors, both signed 500 GeV results, independent validation and output checks.",
+                "scope": (
+                    "Two pre-existing native H11 singlet numerators, graph routing and rational endpoint charts through symbolic rules, 576 point tensors, both signed 500 GeV results, independent validation and output checks. The verifier also reads the previous 64-word physical results."
+                    if args.all
+                    else "Two pre-existing native H11 singlet numerators, graph routing and rational endpoint charts through symbolic rules, 128 point tensors, both signed 500 GeV results, independent validation and output checks."
+                ),
                 "build": build,
                 "physical": evaluation,
                 "validation": validation,

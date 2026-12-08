@@ -19,9 +19,10 @@ case "${1:-massless}" in
     massless) replay=reduction/cluster/replay_massless_four_line.py ;;
     coincident) replay=reduction/cluster/replay_coincident_four_line.py ;;
     projector) replay=reduction/cluster/replay_coincident_four_line.py ;;
-    null-pair) replay=reduction/cluster/replay_null_pair_four_line.py ;;
-    *) echo "Expected massless, coincident, projector or null-pair" >&2; exit 2 ;;
+    null-pair|null-pair-all) replay=reduction/cluster/replay_null_pair_four_line.py ;;
+    *) echo "Expected massless, coincident, projector, null-pair or null-pair-all" >&2; exit 2 ;;
 esac
 replay_args=("replay-${SLURM_JOB_ID:?}")
 if [[ "${1:-}" == projector ]]; then replay_args+=(--projector); fi
+if [[ "${1:-}" == null-pair-all ]]; then replay_args+=(--all); fi
 python3 -B "$replay" "${replay_args[@]}" > "result-${SLURM_JOB_ID}.json"
