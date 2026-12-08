@@ -86,7 +86,7 @@ All four evaluated classes are now added in ordered colour and contracted with t
 | −1 | $3.775531\times10^{-5}$ | $-3.775377\times10^{-5}$ | $1.542792\times10^{-9}$ |
 | 0 | $-3.844960\times10^{-5}$ | $3.845240\times10^{-5}$ | $2.799245\times10^{-9}$ |
 
-With $e^{2\gamma_E\epsilon}$ the finite total is $4.398200\times10^{-9}$ GeV$^{-2}$. The ordered-colour-0 D0409 raw sum is $-3.2899+0.1551i$ at finite order and $-0.0070-0.0020i$ at the third-order pole. This class cancels the 2,355 earlier words to $4\times10^{-5}$–$7\times10^{-5}$ relative at every order from $\epsilon^{-3}$ to $\epsilon^0$, in both orientations. The two calculations share no reduction, so the agreement across all Laurent orders points to a structural cancellation of the complete light-triangle graph. A candidate is a Ward or Furry-type property of the massless triangle with the on-shell gluon $p_1$. It is not derived here. The small remainder is far above the transport bounds and the low-word shifts. It is the size at which numerator precision, the unresolved face quartic pole and the spin-fit uncertainty of the faces are relevant. It should not be read as a precise graph value until that remainder is understood. Run `python -B reduction/cluster/d0409_full_triangle_value.py WORK census.json` after a replay; its `cumulative` block also checks the disjoint census.
+With $e^{2\gamma_E\epsilon}$ the finite total is $4.398200\times10^{-9}$ GeV$^{-2}$. The ordered-colour-0 D0409 raw sum is $-3.2899+0.1551i$ at finite order and $-0.0070-0.0020i$ at the third-order pole. This class cancels the 2,355 earlier words to $4\times10^{-5}$–$7\times10^{-5}$ relative at every order from $\epsilon^{-3}$ to $\epsilon^0$, in both orientations. A subsequent integration of the light loop at fixed outer momentum finds a nonzero integrand. The four class contributions are individually 300 to 9,000 times larger than their sum at the tested momenta. Expanding the Cartesian numerator in propagator powers explains much of the cancellation. The measured transport, rounding and fit variations are small on the scale of the remainder. Its finite physical value still needs an independent whole-graph calculation. [Graph-level tests](D0409_GRAPH_CONTROL.md) Run `python -B reduction/cluster/d0409_full_triangle_value.py WORK census.json` after a replay; its `cumulative` block also checks the disjoint census.
 
 ## Numerator sensitivity
 
@@ -96,7 +96,7 @@ The low binary64 words of the double-double numerator, reduced as their own lane
 
 - No word of this graph pair is open at this event, helicity and colour component.
 - The fourth-order pole of the class, and of the complete sum, is zero only up to numerator noise.
-- The near-total cancellation against the earlier classes is observed but not explained. Its $3\times10^{-9}$ GeV$^{-2}$ remainder is not yet a reliable physical number.
+- The class expansion explains much of the cancellation. The finite remainder of about $3\times10^{-9}$ GeV$^{-2}$ awaits an independent whole-graph check.
 - No other kinematic point was run. The identities, the census and the bubble projection are exact in the chart $(m_H^2/m_t^2,s,t_{ij})$. A new point needs new plans and fits, about 2.0 CPU-hours of plans (both stage-3 orders) and 3.3 CPU-hours of fits for the four lanes measured here. It also needs a native numerator at that point and new T1/T2 transports and roots.
 - UV renormalization, other helicities and colour structures are outside this calculation.
 
