@@ -1,0 +1,122 @@
+{
+  "scope": "From the native H11 singlet numerators, routing, census and two endpoint charts. The verifier additionally uses the previous parameter table and signed reference. Build, exact rational probe, validation, integration, file I/O and hash comparisons included.",
+  "build": {
+    "read_inputs_seconds": 0.3718381877988577,
+    "symbolic_projector_seconds": 0.033725582994520664,
+    "overall_seconds": 0.4107941295951605
+  },
+  "exact_probe": {
+    "words": 144,
+    "chart": [
+      "5/9",
+      "37",
+      "-26",
+      "-6",
+      "-13/2",
+      "-15"
+    ],
+    "epsilon": "1/9",
+    "overall_seconds": 0.01632447075098753
+  },
+  "probe_process_seconds": 0.12808673456311226,
+  "independent_parameter_checks": {
+    "exact_on_shell_noninteger_regulator_checks": 648,
+    "off_shell_noninteger_regulator_checks": 648,
+    "regulators": [
+      "3/17",
+      "-2/13",
+      "5/23"
+    ],
+    "max_scaled_noninteger_residual": "7.25966727471e-66",
+    "per_word_Laurent_comparisons_at_two_points": 864,
+    "max_scaled_Laurent_difference": "9.05060233699e-47",
+    "validation_seconds": 6.907718499191105
+  },
+  "physical": {
+    "read_inputs_seconds": 0.3697664914652705,
+    "500_GeV_evaluation_seconds": 0.18985735904425383,
+    "signed_convolution_seconds": 0.04124051984399557,
+    "fixed_mass_paper1_evaluation_seconds": 0.2065442092716694,
+    "overall_seconds": 0.8096102587878704
+  },
+  "logical_sha256": {
+    "two-loop-gg-coincident-two-master.json.gz": "eb06acede2784570b0bcc3fcc01f02ce5443998db3e3a4abe062d5e5a29922ab",
+    "two-loop-gg-coincident-two-master-physical.json": "8a295dd5ec7ec6aae7f630ee144f7c72eaf1f7703eecba342c997610b178fe7f"
+  },
+  "build_process_seconds": 0.5251191630959511,
+  "validation_process_seconds": 7.069550525397062,
+  "physical_process_seconds": 0.9347019223496318,
+  "end_to_end_seconds": 8.658440318889916,
+  "UBELIX": {
+    "job": "24648182",
+    "account": "gratis",
+    "cpus": 1,
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "slurm_seconds": 23,
+    "logical_digests_match": true,
+    "worker_seconds": 20.70686868787743,
+    "numerical_points": {
+      "read_inputs_seconds": 0.6399225629866123,
+      "500_GeV_evaluation_seconds": 0.4776809059549123,
+      "signed_convolution_seconds": 0.103047716896981,
+      "fixed_mass_paper1_evaluation_seconds": 0.5245372469071299,
+      "overall_seconds": 1.9150451230816543
+    },
+    "earlier_cli_portability_attempt": {
+      "job": "24648173",
+      "slurm_seconds": 15,
+      "state": "FAILED",
+      "cause": "Python 3.12 argparse treated the separate negative fractional coordinate as an option. The comma-separated chart argument replays on both Python versions."
+    }
+  },
+  "complementary_T1_transport": {
+    "500_GeV": {
+      "process_seconds": 56.82215559016913,
+      "boundaries": [
+        {
+          "source": "s4",
+          "preparation_seconds": 1.7191510509999999,
+          "transport_seconds": 23.536343626
+        },
+        {
+          "source": "s0",
+          "preparation_seconds": 3.233600362,
+          "transport_seconds": 27.707517095
+        }
+      ]
+    },
+    "fixed_mass_paper1": {
+      "process_seconds": 20.52781861461699,
+      "boundaries": [
+        {
+          "source": "s4",
+          "preparation_seconds": 1.299242525,
+          "transport_seconds": 10.497111126
+        },
+        {
+          "source": "s0",
+          "preparation_seconds": 2.739851541,
+          "transport_seconds": 5.427631841
+        }
+      ]
+    },
+    "total_after_admission_seconds": 77.36639074701816,
+    "queue_seconds": 1009.5940087037161
+  },
+  "separate_T1_tensor_and_signed_validation_process_seconds": 2.197625675238669,
+  "separate_massless_T1_validation_seconds": 0.87753398809582,
+  "individual_tensor_point_export": {
+    "words": 144,
+    "chart": [
+      "1562500/3003289",
+      "778/21",
+      "-376063/14448",
+      "-159/25",
+      "-103/16",
+      "-134237/8925"
+    ],
+    "overall_seconds": 0.23189628217369318
+  },
+  "complete_replay_after_CLI_point_export_seconds": 8.807367865927517
+}

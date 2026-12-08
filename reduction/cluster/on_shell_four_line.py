@@ -70,7 +70,10 @@ class CoincidentSector(Sector):
 
     def reduction(self, word):
         if self.shape == "A²":
-            return super().reduction(word)
+            cells = super().reduction(word)
+            if any(Q(root) == 0 for cell in cells for root, _ in cell["epsilon_denominator_roots"]):
+                raise ValueError("unexpected regulator pole in the on-shell tensor coefficient")
+            return cells
         cells = defaultdict(Counter)
         for p, r, poly in self.wick(word):
             for monomial, val in poly.items():
@@ -78,6 +81,8 @@ class CoincidentSector(Sector):
                 pref, factors = ratio("coincident", p, r, powers, monomial.count(10))
                 coords = tuple(v - 4 for v in monomial if 4 <= v < 10)
                 shifts = (-p, r - powers[0], r + p)
+                if 2 + shifts[2] <= 0:
+                    raise ValueError("the shifted hypergeometric denominator is singular at epsilon=0")
                 cells[(coords, shifts)][factors] += val * pref
         out = []
         for (coords, shifts), terms in sorted(cells.items()):

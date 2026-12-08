@@ -18,6 +18,9 @@ export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
 case "${1:-massless}" in
     massless) replay=reduction/cluster/replay_massless_four_line.py ;;
     coincident) replay=reduction/cluster/replay_coincident_four_line.py ;;
-    *) echo "Expected massless or coincident" >&2; exit 2 ;;
+    projector) replay=reduction/cluster/replay_coincident_four_line.py ;;
+    *) echo "Expected massless, coincident or projector" >&2; exit 2 ;;
 esac
-python3 -B "$replay" "replay-${SLURM_JOB_ID:?}" > "result-${SLURM_JOB_ID}.json"
+replay_args=("replay-${SLURM_JOB_ID:?}")
+if [[ "${1:-}" == projector ]]; then replay_args+=(--projector); fi
+python3 -B "$replay" "${replay_args[@]}" > "result-${SLURM_JOB_ID}.json"
