@@ -1,6 +1,6 @@
 # Wang 2 TeV positive-order hard interference
 
-The native real simple pole in conventional dimensional regularization (CDR) differs from Wang et al. by −352.5036340 at `μ=mt`. All numbers below use the unaveraged interference, unit couplings and top-mass units, with the appropriate power of `a=αs⁽⁵⁾/(4π)` stripped. The physical flavour counts are five light flavours and one decoupled top. The quadratic and linear coefficients of the light-flavour count agree with the paper at 2, 5 and 10 TeV. Subtraction places the 2 TeV discrepancy in the coefficient independent of that count, which includes closed-top terms. [Flavour controls](wang-light-flavour-simple.json) · [Wang et al., Table 2](https://arxiv.org/html/2402.00431v1#S6.T2)
+The native real simple pole in conventional dimensional regularization (CDR) differs from Wang et al. by −352.5036340 at `μ=mt`. All numbers below use the unaveraged interference, unit couplings and top-mass units, with the appropriate power of `a=αs⁽⁵⁾/(4π)` stripped. The physical flavour counts are five light flavours and one decoupled top. All five closed-fermion monomials agree at 2, 5 and 10 TeV within their respective published rounding allowances. At 2 TeV, subtracting them from the inclusive interference gives the real coefficient with no closed fermion loop, −3003.72350793 native versus −2651.21993537 published. The residual in this coefficient is −352.50357256. Its diagram-level origin is open. [Flavour separation and rounding widths](wang-heavy-flavour.md) · [Wang et al., Table 2](https://arxiv.org/html/2402.00431v1#S6.T2)
 
 | 2 TeV observable | Independent evaluation | Native |
 | --- | ---: | ---: |
@@ -22,9 +22,12 @@ The external Born tensor multiplying this bare loop also admits a componentwise 
 
 Replacing all 91 required positive-order scalar coefficients by independent integrations changes the real CDR hard value from 291.11798197 to 291.11779503. The summed absolute change between integration grids is 0.00306. The numerator, coefficients through ε⁰ and counterterms are shared. [Integral coverage, signed changes and quadrature commands](boost1-independent-positive.md)
 
+Reflecting the physical four-momenta reverses the signed four-volume from $+807.90298570$ to $-807.90298570$ in top-mass units. Both orientations use the same 82 scalar masters. All 34 signed comparisons agree within $7.86\times10^{-10}$ after division by the largest of 1, the Born value and the two magnitudes. The 102 lower-loop controls for each orientation also agree after reversing all four helicity labels. The real simple pole changes from −4329.8274501542 to −4329.8274501369. Both orientations give the same discrepancy with the published −3977.3238161505 to the precision relevant here. The reflected assembly took 153.26 s after acquiring the shared worker. [Orientation check and signed results](wang-boost1-parity.json) · [Reflected native output](full-gluon-cdr-boost1-mirrored.json)
+
 From the crate directory, replay the independent comparisons with
 
 ```sh
+python -B tests/check_cdr_reflection.py
 uv run --offline --with numpy python -B benchmarks/renormalization/wang_cdr_simple_parts.py
 uv run --offline --with numpy python -B benchmarks/renormalization/wang_evanescent_counterterms.py
 uv run --offline --with mpmath python -B tests/check_buccioni_transported.py \
@@ -45,4 +48,13 @@ flock /tmp/pp-tth-symbolica-$UID.lock env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BAN
     target/release/examples/cdr_hard benchmarks/transport/one-loop-boost1-solution.json \
     dotted-samples "$TTH_SCALAR_DEFINITIONS" > "$TTH_DOTTED_SAMPLES"
 WolframKernel -script benchmarks/renormalization/buccioni-transported.wls
+```
+
+To regenerate the reflected assembly, use the same scalar solution, the mirrored event orientation and a single worker. The executable writes the complete signed result and returns status 1 for its failed absolute table comparison. The orientation comparison in the command above uses the two saved reports.
+
+```sh
+cargo build --release --offline --locked --example cdr_hard
+flock "/tmp/pp-tth-symbolica-$UID.lock" env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
+    target/release/examples/cdr_hard benchmarks/transport/one-loop-boost1-solution.json \
+    transported-mirror boost1 > checks/wang-boost1-mirrored.json
 ```
