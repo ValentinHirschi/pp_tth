@@ -4,6 +4,8 @@ mod kite;
 mod kite_checks;
 #[path = "contract_graph/scalar_requests.rs"]
 mod scalar_requests;
+#[path = "contract_graph/triangle_reversal.rs"]
+mod triangle_reversal;
 #[path = "contract_graph/two_loop.rs"]
 mod two_loop;
 #[path = "contract_graph/ward.rs"]
@@ -73,6 +75,9 @@ fn main() -> Result<(), String> {
     } else {
         physical_point(archived_index)?
     };
+    if mode == "two-loop-triangle-reversal" {
+        return triangle_reversal::check(&p, &std::env::args().skip(2).collect::<Vec<_>>());
+    }
     if mode == "two-loop-scalar-requests" {
         let a = std::env::args().skip(2).collect::<Vec<_>>();
         let [graph, weights, spec] = a.as_slice() else {

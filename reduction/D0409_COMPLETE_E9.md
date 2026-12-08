@@ -14,6 +14,25 @@ The change from the original spin fit to the affine fit shifts the finite two-fa
 
 The $s_4$ and $s_0$ boundary transports use the same canonical differential equations along separate contours. They give a signed finite difference of $-4.94\times10^{-24}-1.32\times10^{-23}i$ for edge 9 and $+2.56\times10^{-23}-4.45\times10^{-24}i$ for the two-face sum. Using each of the eleven common scalar rows once and adding its signed coefficients across both faces gives conditional finite per-component error bounds of $3.42\times10^{-19}$ from $s_4$ and $2.39\times10^{-20}$ from $s_0$. Switching those eleven e9 inputs from T2 to T1 shifts the $s_4$ answer by $-5.00\times10^{-25}+1.37\times10^{-25}i$. Keeping separate T1/T2 input values gives bounds of $6.38\times10^{-19}$ and $6.06\times10^{-20}$. [Signed common-master convolution and separate error estimates](fixtures/two-loop-gg-d0409-e9-physical-checks.json) · [T2 master values and direct causal integral checks](../benchmarks/two-loop-D0409-T2-matched-masters.json)
 
+## Both orientations of the light-quark loop
+
+D0410 reverses the closed massless triangle of D0409. With $k_{410}=k_{409}$ and $l_{410}=-l_{409}$, the propagators and signed scalar words coincide. Transposing the trace and summing its fundamental colour indices gives the following SU(3) multipliers relative to the first ordered D0409 coefficient. [Native charges, signed routing and colour derivation](../benchmarks/two-loop-D0409-D0410-charge-conjugation.json)
+
+| Orientation | $T^aT^b$ | $T^bT^a$ | $\delta^{ab}\mathbf{1}$ |
+| --- | ---: | ---: | ---: |
+| D0409 | 1 | $1/8$ | 0 |
+| D0410 | $1/8$ | $-1/8$ | $3/16$ |
+| Sum | $9/8$ | 0 | $3/16$ |
+
+For the same two faces at 500 GeV and helicity $(-,+,-,+)$, the **bare finite ordered components of the pair** are $(-1497.6796+62968.1575i,\;0,\;-249.6133+10494.6929i)$ in the raw unit-top-mass measure. Contracting with the physical Born and restoring $-i/[(16\pi^2)^2 m_t]$ gives $2\operatorname{Re}(M_0^\dagger M_{2,\mathrm{faces}})=3.5308712\times10^{-5}\,\mathrm{GeV}^{-2}$ for this helicity, summed over colours and without initial-state averages. Including the per-loop $\overline{\mathrm{MS}}$ measure factor gives $6.1872368\times10^{-6}\,\mathrm{GeV}^{-2}$ at $\mu=m_t$ after mixing in the pole terms. Both numbers are before UV renormalization. The raw result moves by $-8.99\times10^{-16}\,\mathrm{GeV}^{-2}$ between the original and affine spin fits. The numerator uncertainty and the physical fourth-order pole of the combined faces remain open. [All five Laurent coefficients and conditional scalar errors](fixtures/two-loop-gg-d0409-d0410-two-face-interference.json)
+
+The native reversal check rereads 2,749 Cartesian coefficients per orientation and tests 791,712 complex components over the 16 physical helicities. It reproduced the archived colour and Born report in 0.19 s. An independent contraction recovered the Born weights from two non-collinear ordered amplitudes in the published mixed-flavour archive and agreed within $2.5\times10^{-16}$ relative. The projection script also checks all 5,309 signed H5 scalar words directly against D0410. Its replay takes about 0.2 s using the stored graph and scalar inputs. [Projection and input checks](cluster/project_d0409_reversed_pair.py)
+
+```sh
+python -B reduction/cluster/project_d0409_reversed_pair.py > /tmp/d0409-d0410-two-faces.json
+cmp /tmp/d0409-d0410-two-faces.json reduction/fixtures/two-loop-gg-d0409-d0410-two-face-interference.json
+```
+
 ## Signed native supports
 
 For each of the 84 eight-line ISP monomials, let $r$ be the total degree in the three irreducible scalar products. Native differentiation on the massless triangle gives
