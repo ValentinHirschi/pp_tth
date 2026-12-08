@@ -100,6 +100,9 @@ impl Laurent {
         self
     }
     pub fn scale(&self, f: C64) -> Self {
+        if f == ZERO {
+            return Self::zero();
+        }
         Self {
             lowest: self.lowest,
             last: self.last,
@@ -432,12 +435,12 @@ impl TwoLoopUvScheme {
         let beta0_light = -4. * tf / 3.;
         // δZm = δZQ = −CF A (3−2ε)/(ε(1−2ε)), known through ε².
         let mass: Vec<f64> = (0..4)
-            .map(|k| -cf * (0..=k).map(|j| [3., 4., 8., 16.][j] * a[k - j]).sum::<f64>())
+            .map(|k| (0..=k).map(|j| [3., 4., 8., 16.][j] * a[k - j]).sum::<f64>())
             .collect();
-        let delta1 = Laurent::real(-1, &mass);
-        let zh = Laurent::real(-1, &a.map(|v| 4. / 3. * tf * v));
+        let delta1 = Laurent::real(-1, &mass).scale_real(-cf);
+        let zh = Laurent::real(-1, &a).scale_real(4. / 3. * tf);
         // ζ¹ = z_h − z_l: the decoupling part of the heavy coupling factor.
-        let zeta1 = Laurent::real(0, &a[1..].iter().map(|v| 4. / 3. * tf * v).collect::<Vec<_>>());
+        let zeta1 = Laurent::real(0, &a[1..]).scale_real(4. / 3. * tf);
         let z0 = Laurent::exact(-1, &[-beta0_pure]);
         let zl = Laurent::exact(-1, &[-beta0_light]);
         let zero = Laurent::zero;
@@ -531,14 +534,23 @@ impl TwoLoopUvScheme {
 
     /// Z¹ = Σ factors, per flavour.
     fn z1(&self, f: Flavour) -> Laurent {
+        // Both gluon legs together give -z_h and the coupling gives +z_h at every order.
+        if self.channel == Channel::Gg && f == Flavour::Heavy {
+            return Laurent::zero();
+        }
         (0..4).fold(Laurent::zero(), |s, i| s.add(&self.one[i][idx(f)]))
     }
     /// z_a¹ + Z¹, the factor multiplying the bare one-loop amplitude.
-    fn one_loop_factor(&self, f: Flavour) -> Laurent {
+    pub fn one_loop_factor(&self, f: Flavour) -> Laurent {
         self.z1(f).add(&self.one[COUPLING][idx(f)])
     }
     /// Z² for a monomial: own two-loop parts plus cross products i<j.
     fn z2(&self, m: Monomial) -> Result<Laurent, Vec<String>> {
+        // At hh the coupling and external-leg product give z_h² - z_h².
+        // At lh the corresponding sum is 2 z_l z_h - z_l z_h - z_l z_h.
+        if self.channel == Channel::Gg && matches!(m, Monomial::HeavySquared | Monomial::LightHeavy) {
+            return Ok(Laurent::zero());
+        }
         let mut total = Laurent::zero();
         let mut missing = Vec::new();
         let names = ["external residue", "top residue", "coupling", "Yukawa"];
@@ -619,7 +631,7 @@ impl TwoLoopUvScheme {
                 }
                 // δ¹ D M¹ (δ¹ is gauge).
                 terms.push(match m.single() {
-                    Some(f) => {
+                    Some(f) if !self.delta1.is_exact_zero() => {
                         let mut missing = Vec::new();
                         let v = need(
                             &p.one_loop_mass[idx(f)],
@@ -629,11 +641,11 @@ impl TwoLoopUvScheme {
                         .map(|v| one(self.delta1.clone()).mul(&v));
                         KindTerm { kind: Kind::OneLoopMassInsertion, value: v, missing, absent: false }
                     }
-                    None => absent_term(Kind::OneLoopMassInsertion),
+                    _ => absent_term(Kind::OneLoopMassInsertion),
                 });
                 // Z¹ δ¹ D B
                 terms.push(match m.single() {
-                    Some(f) if !self.z1(f).is_exact_zero() => {
+                    Some(f) if !self.delta1.is_exact_zero() && !self.z1(f).is_exact_zero() => {
                         let mut missing = Vec::new();
                         let v = need(&p.born_mass, "Born mass derivative D B", &mut missing)
                             .map(|v| two(self.z1(f).mul(&self.delta1)).mul(&v));
@@ -658,7 +670,7 @@ impl TwoLoopUvScheme {
                     },
                 });
                 // ½ (δ¹)² D² B
-                terms.push(if m == Monomial::Gauge {
+                terms.push(if m == Monomial::Gauge && !self.delta1.is_exact_zero() {
                     let mut missing = Vec::new();
                     let v = need(&p.born_second_mass, "Born second mass derivative D2 B", &mut missing)
                         .map(|v| two(self.delta1.mul(&self.delta1).scale_real(0.5)).mul(&v));
@@ -1084,6 +1096,40 @@ mod tests {
         close(t.at(-2).unwrap(), C64::new(4. / 9., 0.), 1.);
         close(t.at(-1).unwrap(), C64::new(4. / 3., 0.), 1.);
         close(t.at(0).unwrap(), C64::new(2. * 4. / 9. * PI * PI / 12., 0.), 1.);
+    }
+
+    #[test]
+    fn structural_zeros_accept_missing_process_inputs() {
+        let missing = UvProjection::default();
+        let scheme = TwoLoopUvScheme::new(Channel::Gg, 173.3, 1.).unwrap();
+        let terms = scheme.addition(&missing, 1.);
+        let check_absent = |term: &KindTerm| {
+            assert!(term.absent && term.missing.is_empty());
+            assert!(term.value.as_ref().unwrap().is_exact_zero());
+        };
+        for record in &terms {
+            match record.monomial {
+                Monomial::Heavy => {
+                    check_absent(record.term(Kind::BornMassTimesOneLoopFactor));
+                    assert!(record.term(Kind::OneLoopCouplingAndField).value.is_none());
+                }
+                Monomial::HeavySquared | Monomial::LightHeavy => check_absent(record.term(Kind::BornTwoLoopConstant)),
+                _ => {}
+            }
+        }
+        let no_cf = ColourFactors { cf: 0., ..SU3 };
+        for channel in [Channel::Gg, Channel::Qqbar] {
+            let s = TwoLoopUvScheme::with_colour(channel, 173.3, 1., no_cf).unwrap();
+            for record in s.addition(&missing, 1.) {
+                for kind in [Kind::BornMassTimesOneLoopFactor, Kind::OneLoopMassInsertion,
+                             Kind::BornMassTwoLoop, Kind::BornSecondMassDerivative] {
+                    check_absent(record.term(kind));
+                }
+            }
+        }
+        // A zero coefficient in a truncated series gives no information on its tail.
+        let truncated = Laurent::real(0, &[0.]);
+        assert_eq!(truncated.add(&truncated).at(1), None);
     }
 
     #[test]

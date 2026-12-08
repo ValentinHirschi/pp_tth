@@ -37,7 +37,7 @@ use pp_tth::{
     renormalization::{
         closed_top_gluon_residue::ClosedTopGluonResidue,
         two_loop::{
-            BornProjections, ColourFactors, FLAVOURS, Kind, Laurent, MONOMIALS, Monomial, NATIVE_LOOP, SU3,
+            BornProjections, ColourFactors, FLAVOURS, Flavour, Kind, Laurent, MONOMIALS, Monomial, NATIVE_LOOP, SU3,
             TwoLoopUvScheme, UvProjection,
         },
     },
@@ -363,23 +363,27 @@ fn born_point(p: &PointInput, per_helicity: bool) -> Result<Value> {
             let scale = bb.at(0).ok_or("bb")?.re * loop2;
             let term = |z: &Laurent| z.mul(bb).scale_real(loop2);
             let scaled = |z: &Laurent| z.mul(bb).scale_real(1. / bb.at(0).unwrap().re);
-            // The release operator for the other n_h kinds; the closed-top one-loop
-            // amplitude where archived, the gauge one-loop amplitude set to zero.
+            // Keep the complete operator's missing gauge input distinct from the
+            // separately computable term proportional to the closed-top amplitude.
             let mut proj = UvProjection {
                 born: Some(bb.clone()),
                 born_mass: Some(bdb.clone()),
-                born_second_mass: None,
-                one_loop: [Some(Laurent::zero()), Some(Laurent::zero()), None],
-                one_loop_mass: [None, None, None],
+                ..Default::default()
             };
-            let mut m1h_used = Value::Null;
-            if let Some(src) = p.heavy_one_loop {
-                let src = if cdr { &src["CDR_per_light"]["spin_sum"] } else { &src["per_light"] };
-                let c = |v: &Value| C64::new(v["re"].as_f64().unwrap_or(f64::NAN), v["im"].as_f64().unwrap_or(f64::NAN));
-                let m1h = Laurent::new(0, vec![c(&src["heavy_one_loop_finite"]), c(&src["heavy_one_loop_epsilon_one"])]);
-                m1h_used = series(&m1h, 0, 1);
-                proj.one_loop[2] = Some(m1h);
+            if let Some(archived) = p.heavy_one_loop {
+                let source_mu2 = archived["mu_squared_GeV2"].as_f64().ok_or("closed-top source scale")?;
+                let log_ratio = (mu2 / source_mu2).ln();
+                let src = if cdr { &archived["CDR_per_light"]["spin_sum"] } else { &archived["per_light"] };
+                let read = |v: &Value| -> Result<C64> {
+                    Ok(C64::new(v["re"].as_f64().ok_or("closed-top real part")?,
+                                v["im"].as_f64().ok_or("closed-top imaginary part")?))
+                };
+                let finite = read(&src["heavy_one_loop_finite"])?;
+                let eps1 = read(&src["heavy_one_loop_epsilon_one"])? + finite * log_ratio;
+                proj.one_loop[2] = Some(Laurent::new(0, vec![finite, eps1]));
             }
+            let closed_top_part = proj.one_loop[2].as_ref().map(|h|
+                series(&s.one_loop_factor(Flavour::Gauge).mul(h).scale_real(NATIVE_LOOP / scale), -4, 0));
             let out = s.addition(&proj, NATIVE_LOOP);
             let nh = out.iter().find(|a| a.monomial == Monomial::Heavy).ok_or("nh")?;
             let kind = |k: Kind| -> Value {
@@ -407,8 +411,9 @@ fn born_point(p: &PointInput, per_helicity: bool) -> Result<Value> {
                     "sum": series(&scaled(&r.slot), -2, 0)},
                 "rest_of_Z2_nh_scaled (Z_Q, Z_a, Z_y and cross terms)": series(&scaled(&rest), -2, 0),
                 "release_operator_other_kinds": {
-                    "one_loop_coupling_and_field (gauge one-loop amplitude set to ZERO; not a total)": kind(Kind::OneLoopCouplingAndField),
-                    "closed_top_one_loop_used": m1h_used,
+                    "one_loop_coupling_and_field": kind(Kind::OneLoopCouplingAndField),
+                    "one_loop_coupling_and_field_closed_top_part_scaled": closed_top_part,
+                    "closed_top_one_loop_used": proj.one_loop[2].as_ref().map(|h| series(h, 0, 1)),
                     "one_loop_mass_insertion": kind(Kind::OneLoopMassInsertion),
                     "born_mass_times_one_loop_factor": kind(Kind::BornMassTimesOneLoopFactor),
                     "born_mass_two_loop": kind(Kind::BornMassTwoLoop),
@@ -462,10 +467,16 @@ fn golden(constant: &Value, recomposition: &Value, born: &Value) -> Value {
     for p in born.as_array().into_iter().flatten() {
         let mut sc = Vec::new();
         for s in p["scales"].as_array().into_iter().flatten() {
-            let pr: Vec<Value> = s["projections"].as_array().into_iter().flatten().map(|x| json!({
-                "projection": x["projection"], "two_BB_eps0": x["two_BB_eps0"],
-                "Z2B_nh_complete_scaled": x["Z2B_nh_complete_scaled"],
-                "new_external_slot_scaled": x["new_external_slot_scaled"]})).collect();
+            let pr: Vec<Value> = s["projections"].as_array().into_iter().flatten().map(|x| {
+                let mut row = json!({"projection": x["projection"], "two_BB_eps0": x["two_BB_eps0"],
+                    "Z2B_nh_complete_scaled": x["Z2B_nh_complete_scaled"],
+                    "new_external_slot_scaled": x["new_external_slot_scaled"]});
+                if p["point"] == "archived" {
+                    row["closed_top_one_loop_part_scaled"] =
+                        x["release_operator_other_kinds"]["one_loop_coupling_and_field_closed_top_part_scaled"].clone();
+                }
+                row
+            }).collect();
             sc.push(json!({"scale": s["scale"], "slot_a2_units": s["slot_a2_units"], "projections": pr}));
         }
         pts.push(json!({"point": p["point"], "scales": sc}));

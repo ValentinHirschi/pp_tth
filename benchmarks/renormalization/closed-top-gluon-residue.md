@@ -165,12 +165,12 @@ $2BB|_{\epsilon^0}=5.490147233\times10^{-3}$ (HV $=$ CDR at $\epsilon^0$).
 | $Z^2_{n_h}B$ (this work) | see above | see above | complete |
 | $\delta^2_{n_h}DB$ | −1.705481 / 1.421234 / −4.924986 | −1.705481 / 6.418119 / −12.426523 | complete |
 | $Z^1_{n_h}\delta^1DB$ | 0 | 0 | $Z^1_{n_h}=0$ in $gg$ |
-| $(z_a^1+Z^1)_{\rm gauge}\otimes M^1_h$ | ε⁻¹ −36.265726+0.023088i, ε⁰ −8.198209+0.851025i | ε⁻¹ −36.265726+0.023088i, ε⁰ 93.880194+0.909590i | partial: computed with $M^1_{\rm gauge}$ set to 0, using the archived closed-top $M^1_h$ through ε¹ |
+| $(z_a^1+Z^1)_{\rm gauge}\otimes M^1_h$ | ε⁻¹ −36.265726+0.023088i, ε⁰ −8.198209+0.851025i | ε⁻¹ −36.265726+0.023088i, ε⁰ 93.880194+0.909590i | closed-top contribution from the archived $M^1_h$ through ε¹ |
 | $(z_a^1+Z^1)_h\otimes M^1_{\rm gauge}=z_h\otimes M^1_{\rm gauge}$ | — | — | HV through ε⁻¹ from the MadLoop-derived $M^1_{\rm gauge}$ ([gg-gauge-one-loop.md](gg-gauge-one-loop.md)); ε⁰ missing (needs $M^1_{\rm gauge}$ at ε¹) |
 | $\delta^1DM^1_h$ | — | — | **missing**: $gg$ closed-top mass derivative (archived as values, not weights × masters) |
 | bare $M^2_{n_h}$ | — | — | **missing**: no native or archived bare two-loop $gg$ $n_h$ amplitude |
 
-No renormalized $gg$ $n_h$ coefficient is asserted, and no pole cancellation is claimed. The ε⁻³ and ε⁻² poles of $z_h\otimes M^1_{\rm gauge}$ and of the bare $M^2_{n_h}$ are still absent.
+For the closed-top one-loop input, changing from $\mu=m_t$ to $\mu=1$ GeV adds $\ln(1/m_t^2)M^1_{h,0}$ to its ε¹ coefficient. The corresponding finite $(z_a^1+Z^1)_{\rm gauge}M^1_h$ contribution in the table’s units is $465.410216+0.549511i$ in HV and $567.488619+0.608075i$ in CDR. The full coupling-and-field entry keeps the missing bare gauge amplitude explicit. The bare two-loop amplitude is still needed for a renormalized $gg$ result at $n_h$.
 
 ## Other physical points
 

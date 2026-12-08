@@ -480,7 +480,8 @@ fn compare(a: &Value, b: &Value, path: &str, out: &mut Vec<String>) {
         (Value::Number(x), Value::Number(y)) => {
             let (x, y) = (x.as_f64().unwrap(), y.as_f64().unwrap());
             let loose = path.contains("checks_max") || path.contains("negative_controls");
-            let tol = if loose { 1e3 * x.abs().max(y.abs()) + 1e-12 } else { 1e-9 * x.abs().max(y.abs()) + 1e-12 };
+            let relative_tolerance = if loose { 1e-3 } else { 1e-9 };
+            let tol = relative_tolerance * x.abs().max(y.abs()) + 1e-12;
             if (x - y).abs() > tol {
                 out.push(format!("{path}: {x} vs {y}"));
             }
