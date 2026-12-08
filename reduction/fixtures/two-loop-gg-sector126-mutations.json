@@ -1,0 +1,80 @@
+{
+ "schema": "ttH-sector126-mutations-v1",
+ "mutations": {
+  "open-group weight perturbed by 2^-80": {
+   "detected": true,
+   "expected": true,
+   "by": "d0937: weight-5 sums do not vanish: {37: [Fraction(-502065147200487825698223409513850420480867733427111960171571980400922813695656972787618144515302269633143445"
+  },
+  "one numerator coefficient of b_{w,80} changed by 1": {
+   "detected": true,
+   "expected": true,
+   "by": "d0937: weight-5 sums do not vanish: {80: [Fraction(-5624987914528115, 118717534334358194776493080657730197081803940690513145655341846167443103488931611974728664"
+  },
+  "wrong triple construction (dot slots 1-3)": {
+   "detected": true,
+   "expected": true,
+   "by": "group [(0, 1, 1, 1, 2, 0, 1, 1, -1, 0, -5)] does not have three words"
+  },
+  "flipped sheet of sqrtR2": {
+   "detected": true,
+   "expected": true,
+   "by": "500_GeV sqrtR2: six-line root value (master 80)"
+  },
+  "flipped sheet of sqrtD5": {
+   "detected": true,
+   "expected": true,
+   "by": "500_GeV sqrtD5: six-line root value (master 79)"
+  },
+  "flipped sheet of sqrtG2": {
+   "detected": true,
+   "expected": true,
+   "by": "500_GeV sqrtG2: root value differs from D0409 record"
+  },
+  "flipped sheet of sqrtC1": {
+   "detected": true,
+   "expected": true,
+   "by": "500_GeV sqrtC1: root value differs from D0409 record"
+  },
+  "lowest nonzero numerator coefficient of one entry +1 (exact Laurent eps^-4..2 vs reference)": {
+   "detected": true,
+   "expected": true,
+   "by": "(-4, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0) row 1: Laurent differs"
+  },
+  "lowest nonzero numerator coefficient of one entry +1 (manifest SHA-256 of the map)": {
+   "detected": true,
+   "expected": true,
+   "by": "map digest differs from the manifest"
+  },
+  "highest nonzero numerator coefficient of one entry +1 (exact Laurent eps^-4..2 vs reference)": {
+   "detected": false,
+   "expected": false
+  },
+  "highest nonzero numerator coefficient of one entry +1 (manifest SHA-256 of the map)": {
+   "detected": true,
+   "expected": true,
+   "by": "map digest differs from the manifest"
+  },
+  "one bit flipped in the gzip map": {
+   "detected": true,
+   "expected": true,
+   "by": "CRC check failed"
+  },
+  "untrusted pickle": {
+   "detected": true,
+   "expected": true,
+   "by": "mutations.tmp.json.pkl: SHA-256 0282ef3700f48c2ea1ff672ae6559a5d11931cfefa5c181c5040be0374d9ac46 is not the trusted campaign digest"
+  },
+  "pickle with a non-Fraction global": {
+   "detected": true,
+   "expected": true,
+   "by": "refusing posix.getcwd"
+  },
+  "pinned roots.m extract edited": {
+   "detected": true,
+   "expected": true,
+   "by": "pinned-input digest changed"
+  }
+ },
+ "unexpected_outcomes": []
+}

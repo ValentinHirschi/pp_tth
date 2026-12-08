@@ -1,0 +1,4316 @@
+{
+ "schema": "ttH-sector126-release-checks-v1",
+ "class_cover": {
+  "d0937": {
+   "words": 532,
+   "two_word": 2,
+   "new_individual": 440,
+   "open_group": 90
+  },
+  "d0496": {
+   "words": 533,
+   "two_word": 2,
+   "new_individual": 441,
+   "open_group": 90
+  }
+ },
+ "weight5": {
+  "d0937": {
+   "open_words": 90,
+   "weight5_rows": [
+    37,
+    45,
+    47,
+    49,
+    51,
+    80,
+    81
+   ],
+   "group_sum_W^-1_b^-4_per_row": {
+    "37": [
+     "0",
+     "0"
+    ],
+    "45": [
+     "0",
+     "0"
+    ],
+    "47": [
+     "0",
+     "0"
+    ],
+    "49": [
+     "0",
+     "0"
+    ],
+    "51": [
+     "0",
+     "0"
+    ],
+    "80": [
+     "0",
+     "0"
+    ],
+    "81": [
+     "0",
+     "0"
+    ]
+   },
+   "physical_json_group_sums_zero": true,
+   "construction": "group by (powers outside word positions 2,3,4; total power on positions 2,3,4); each group must equal {p+e_i : i=2,3,4} for one parent p with all p_i>=1 (the three unit raisings of lines 3,4,5 of the parent word)",
+   "triples": 30,
+   "exhaustive_search": {
+    "zero_singletons": 0,
+    "zero_pairs": 0,
+    "zero_triples": 30,
+    "identical_to_construction": true
+   },
+   "identity": "W^(-1)[p+e_i] = p_i * omega_p exactly (binary64) and sum_i p_i b^(-4)[p+e_i, r] = 0 for every row r at both rational charts; hence sum_w W^(-1)_w b^(-4)_{w,r} = omega_p * 0 per triple. The eps^-3 coefficients of sum_i p_i b[p+e_i] do not vanish.",
+   "all_triples_weight_p_i_times_omega": true,
+   "all_triples_sum_p_i_b^-4_vanishes_500GeV": true,
+   "all_triples_sum_p_i_b^-4_vanishes_paper1": true,
+   "triple_list": [
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      47,
+      49,
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    }
+   ]
+  },
+  "d0496": {
+   "open_words": 90,
+   "weight5_rows": [
+    37,
+    45,
+    47,
+    49,
+    51,
+    80,
+    81
+   ],
+   "group_sum_W^-1_b^-4_per_row": {
+    "37": [
+     "0",
+     "0"
+    ],
+    "45": [
+     "0",
+     "0"
+    ],
+    "47": [
+     "0",
+     "0"
+    ],
+    "49": [
+     "0",
+     "0"
+    ],
+    "51": [
+     "0",
+     "0"
+    ],
+    "80": [
+     "0",
+     "0"
+    ],
+    "81": [
+     "0",
+     "0"
+    ]
+   },
+   "physical_json_group_sums_zero": true,
+   "construction": "group by (powers outside word positions 2,3,4; total power on positions 2,3,4); each group must equal {p+e_i : i=2,3,4} for one parent p with all p_i>=1 (the three unit raisings of lines 3,4,5 of the parent word)",
+   "triples": 30,
+   "exhaustive_search": {
+    "zero_singletons": 0,
+    "zero_pairs": 0,
+    "zero_triples": 30,
+    "identical_to_construction": true
+   },
+   "identity": "W^(-1)[p+e_i] = p_i * omega_p exactly (binary64) and sum_i p_i b^(-4)[p+e_i, r] = 0 for every row r at both rational charts; hence sum_w W^(-1)_w b^(-4)_{w,r} = omega_p * 0 per triple. The eps^-3 coefficients of sum_i p_i b[p+e_i] do not vanish.",
+   "all_triples_weight_p_i_times_omega": true,
+   "all_triples_sum_p_i_b^-4_vanishes_500GeV": true,
+   "all_triples_sum_p_i_b^-4_vanishes_paper1": true,
+   "triple_list": [
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      47,
+      49,
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      1
+     ],
+     "p_i": [
+      1,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -2,
+       0,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       -1,
+       -1,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -5
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -4
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -3
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -2
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 16,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 16,
+     "rows_with_b^-4": [
+      37,
+      45,
+      47,
+      49,
+      51,
+      80,
+      81
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       -1
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    },
+    {
+     "words": [
+      [
+       0,
+       1,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -2,
+       0
+      ]
+     ],
+     "parent_powers_lines_3_4_5": [
+      1,
+      1,
+      2
+     ],
+     "p_i": [
+      2,
+      1,
+      1
+     ],
+     "weight_eps^-1_equals_p_i_times_common_omega": true,
+     "sum_p_i_b^-4_vanishes_all_rows_500GeV": true,
+     "sum_p_i_b^-3_nonzero_rows_500GeV": 7,
+     "sum_p_i_b^-4_vanishes_all_rows_paper1": true,
+     "sum_p_i_b^-3_nonzero_rows_paper1": 7,
+     "rows_with_b^-4": [
+      80
+     ]
+    }
+   ]
+  }
+ },
+ "roots": {
+  "500_GeV": {
+   "native_chart": [
+    "2343056035488559/4503599627370496",
+    "2343056035488559/281474976710656",
+    "-3963452720962105/2251799813685248",
+    "-2978458279212177/2251799813685248",
+    "-4671626480743829/2251799813685248",
+    "-6149756259985921/2251799813685248"
+   ],
+   "derived_top_crossed_paper_chart_equals_bank": true,
+   "labels_whose_radicand_differs_on_uncrossed_native_paper_chart": [
+    "sqrtG1",
+    "sqrtG2",
+    "sqrtG3",
+    "sqrtG4",
+    "sqrtG5",
+    "sqrtR2"
+   ],
+   "roots": {
+    "sqrtC1": {
+     "radicand": "-36718833567898500404321628724575/20282409603651670423947251286016",
+     "radicand_sign": "-",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      13,
+      19
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtC2": {
+     "radicand": "18378031943684152357586258822571599313290298654920184978834993/401734511064747568885490523085290650630550748445698208825344",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      38
+     ],
+     "checks": [
+      "six-line target master 78: independent native radicand exact, root to 1e-40"
+     ]
+    },
+    "sqrtD5": {
+     "radicand": "-344014624946294497739209056543591058517838525544149271045989/1606938044258990275541962092341162602522202993782792835301376",
+     "radicand_sign": "-",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      81
+     ],
+     "checks": [
+      "six-line target master 79: independent native radicand exact, root to 1e-40",
+      "six-line target master 81: independent native radicand exact, root to 1e-40"
+     ]
+    },
+    "sqrtG1": {
+     "radicand": "36441243336206716932581060404569/20282409603651670423947251286016",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      12
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtG2": {
+     "radicand": "19920523999740662396293513671753/20282409603651670423947251286016",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      37,
+      45
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtG3": {
+     "radicand": "4247844214627188904664678163153/1267650600228229401496703205376",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      14
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtG4": {
+     "radicand": "947475190067433565334246765169/1267650600228229401496703205376",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      16
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtG5": {
+     "radicand": "119392865608301100005366267242041/20282409603651670423947251286016",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      18
+     ],
+     "checks": [
+      "D0409 subsector-roots: radicand exact, principal sheet, value to 1e-60"
+     ]
+    },
+    "sqrtR2": {
+     "radicand": "181142574277117074440795134197190588942817796712873817513419473/6427752177035961102167848369364650410088811975131171341205504",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      80
+     ],
+     "checks": [
+      "six-line target master 80: independent native radicand exact, root to 1e-40"
+     ]
+    }
+   },
+   "unvalidated_sheets": []
+  },
+  "fixed_mass_paper1": {
+   "native_chart": [
+    "1562500/3003289",
+    "778/21",
+    "-376063/14448",
+    "-159/25",
+    "-103/16",
+    "-134237/8925"
+   ],
+   "derived_top_crossed_paper_chart_equals_bank": true,
+   "labels_whose_radicand_differs_on_uncrossed_native_paper_chart": [
+    "sqrtG1",
+    "sqrtG2",
+    "sqrtG3",
+    "sqrtG4",
+    "sqrtG5",
+    "sqrtR2"
+   ],
+   "roots": {
+    "sqrtC1": {
+     "radicand": "-16329150000000/9019744817521",
+     "radicand_sign": "-",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      13,
+      19
+     ],
+     "checks": []
+    },
+    "sqrtC2": {
+     "radicand": "618471180828144966147072/236170193161331614969",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      38
+     ],
+     "checks": [
+      "six-line target master 78: independent native radicand exact, root to 1e-40"
+     ]
+    },
+    "sqrtD5": {
+     "radicand": "-12975526549173384086920511807/12145895648297054484120000",
+     "radicand_sign": "-",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      81
+     ],
+     "checks": [
+      "six-line target master 79: independent native radicand exact, root to 1e-40",
+      "six-line target master 81: independent native radicand exact, root to 1e-40"
+     ]
+    },
+    "sqrtG1": {
+     "radicand": "36143745056051241/16677508167596329",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      12
+     ],
+     "checks": []
+    },
+    "sqrtG2": {
+     "radicand": "443744083783250304/2606706252263569",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      37,
+      45
+     ],
+     "checks": []
+    },
+    "sqrtG3": {
+     "radicand": "50902588/127449",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      14
+     ],
+     "checks": []
+    },
+    "sqrtG4": {
+     "radicand": "847805281/815409",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      16
+     ],
+     "checks": []
+    },
+    "sqrtG5": {
+     "radicand": "2651757749949422722744082461/16194527531062739312160000",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      18
+     ],
+     "checks": []
+    },
+    "sqrtR2": {
+     "radicand": "6616471655631488746283651/38318581908274464300",
+     "radicand_sign": "+",
+     "root_used": "principal sqrt (real >0 or +i|.|)",
+     "rows": [
+      80
+     ],
+     "checks": [
+      "six-line target master 80: independent native radicand exact, root to 1e-40"
+     ]
+    }
+   },
+   "unvalidated_sheets": [
+    "sqrtC1",
+    "sqrtG1",
+    "sqrtG2",
+    "sqrtG3",
+    "sqrtG4",
+    "sqrtG5"
+   ]
+  }
+ },
+ "input_ledger": {
+  "shared_transported_T1_input": {
+   "files": [
+    "benchmarks/two-loop-D0937-planar-daughters.json",
+    "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json"
+   ],
+   "what": "canonical T1 rows 1-81 (weights 0-4) transported by the published T1 differential equation from the published benchmark points s4 (primary) and s0 (alternate); every result and every T1-based check uses these values",
+   "note": "s4 vs s0 agreement validates the transport/sheet bookkeeping only; both share the published DE, boundary constants and alphabet, so it is not an independent check of T1 itself"
+  },
+  "external_validations": [
+   "exact X/Y integrands vs the tracked analytic inner evaluator (reduce_s126_tensor_triangle.evaluate)",
+   "modular pairing conditions (8 surplus directions) and unit/Z identities at paper1, 500 GeV and a random chart",
+   "two-word fixture (two-loop-gg-s126-two-word-physical.json): independent reduction of the unit and Z words; shares the T1 values of rows 37, 45, 80 (so it tests reduction/assembly, not T1)",
+   "root radicands vs benchmarks/two-loop-D0409-subsector-roots.json (500 GeV) and the six-line targets' independent native radicands (both charts)",
+   "campaign-only (not replayed here): alternate Laporta ordering at a fresh chart, 50-digit decimal control, modular regulator-structure fits"
+  ]
+ },
+ "regulator_reconstruction": {
+  "newton_points": 16,
+  "verification_points": 7,
+  "max_numerator_degree": {
+   "500_GeV": 14,
+   "fixed_mass_paper1": 14
+  },
+  "status": "exact interpolation at two fixed rational charts, checked at 7 extra eps; the universal denominator comes from mod-p fits at 500 GeV; no a-priori degree bound is proved, so this is not a proof for generic kinematics or even for these charts"
+ }
+}
