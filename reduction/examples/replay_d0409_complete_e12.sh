@@ -38,6 +38,12 @@ combine() {
     "$fx/two-loop-gg-d0409-complete-215-affine.json" "$3" "$4" \
     "$fx/two-loop-gg-d0409-complete-215-leading-pole.json" "$work/e12.json"
   cmp "$work/e12.json" "$fx/two-loop-gg-d0409-complete-e12.json"
+  if [[ $mode == regenerate ]]; then
+    python3 -B reduction/cluster/d0409_shared_master_errors.py "$src/difference" > "$work/shared-master-errors.json"
+  else
+    python3 -B reduction/cluster/d0409_shared_master_errors.py > "$work/shared-master-errors.json"
+  fi
+  cmp "$work/shared-master-errors.json" "$fx/two-loop-gg-d0409-e12-shared-master-errors.json"
 }
 if [[ $mode == verify ]]; then
   combine "$work/physical.json" "$work/difference_physical.json" "$work/pole.json" "$work/difference_pole.json"

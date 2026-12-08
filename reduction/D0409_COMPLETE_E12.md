@@ -1,18 +1,20 @@
 # Complete D0409 edge-12 contact contribution at 500 GeV
 
-The native eight-line numerator induced onto edge 12 and the native single-face edge-12 contacts give a bare finite contribution of **$206921.94842869308433+54162.24059288474959i$** at the archived 500 GeV event for helicity 5 and ordered colour 0. The source is one oriented light-quark graph with unit couplings, $m_t^2=\mu^2=1$, $D=4-2\epsilon$ and measure $d^Dk/(i\pi^{D/2})$ per loop. The exact seven-line identity assigns 180 signed tensors to paper T1 sector 95 and 90 to sector 215. Both daughters and every one of their lower-sector integrals enter these numbers. Native numerator monomials on other faces, mixed contacts and the companion orientation also enter the whole-graph or amplitude result. [Signed physical scope and daughter identity](D0409_E12.md) · [Combined machine-readable Laurent coefficients](fixtures/two-loop-gg-d0409-complete-e12.json)
+At the archived 500 GeV event the bare edge-12 contribution is **$206921.9484+54162.2406i$** for native helicity 5 and ordered colour 0, using the spin fit constrained by the graph's affine dependence on $D_s$. The source includes the eight-line numerator induced onto edge 12 and the native contacts on that face. An exact seven-line identity assigns 180 signed tensors to paper T1 sector 95 and 90 to sector 215. The calculation includes all descendants of both daughters. The two-loop measure is $d^Dk/(i\pi^{D/2})$ per loop, with unit couplings, $m_t^2=\mu^2=1$, and $D=4-2\epsilon$. This is one oriented light-quark graph projection. Other faces, mixed contacts and the companion orientation enter the full amplitude. [Signed scope and daughter identity](D0409_E12.md) · [Both fixed-input Laurent series at replay precision](fixtures/two-loop-gg-d0409-complete-e12.json)
 
-| Laurent order | Real part | Imaginary part |
+| Laurent order, affine spin fit | Real part | Imaginary part |
 | ---: | ---: | ---: |
-| $\epsilon^{-4}$ | $5.09640378520\times10^{-11}$ | $-1.19824007212\times10^{-10}$ |
-| $\epsilon^{-3}$ | $-511.248905502189$ | $129.925720616986$ |
-| $\epsilon^{-2}$ | $-11442.194450819124$ | $-5080.116100193353$ |
-| $\epsilon^{-1}$ | $13319.853484146453$ | $-34498.748661362993$ |
-| $\epsilon^0$ | $206921.948428693084$ | $54162.240592884750$ |
+| $\epsilon^{-4}$, cancellation residual | $-1.16\times10^{-11}$ | $-9.47\times10^{-12}$ |
+| $\epsilon^{-3}$ | $-511.24891$ | $129.92572$ |
+| $\epsilon^{-2}$ | $-11442.19445$ | $-5080.11610$ |
+| $\epsilon^{-1}$ | $13319.8535$ | $-34498.7487$ |
+| $\epsilon^0$ | $206921.9484$ | $54162.2406$ |
 
-Sector 95 contributes $41655.12838031733692+105507.57418959737099i$ at finite order. Sector 215 contributes $165266.82004837574742-51345.33359671262141i$. Transport from the two published physical sources gives a signed finite difference of $3.0571\times10^{-23}+8.7104\times10^{-24}i$ for the combined chart. The sum of the per-master transport error bounds is $5.94\times10^{-17}$. The convolution reaches canonical weight four. [Complete sector-215 calculation](D0409_COMPLETE_215.md) · [Signed sector-95 reductions and scalar convolutions](fixtures/two-loop-gg-d0409-complete-95-ordinary.json.gz)
+The finite contributions from sectors 95 and 215 are $41655.1284+105507.5742i$ and $165266.8200-51345.3336i$, respectively. Enforcing affine spin dependence changes their sum by $+1.40\times10^{-6}-1.22\times10^{-6}i$. Both fits use the same binary64 $D_s=6,8$ samples. The affine fit removes a spurious quadratic term and improves the held-out $D_s=9$ checks, whose largest scaled residual is $7.58\times10^{-11}$. The observed shift measures sensitivity to the fit. A total numerator uncertainty still requires an independent higher-precision calculation. The fourth-order magnitude drops from $1.30\times10^{-10}$ to $1.50\times10^{-11}$. The archived rational fractions certify the residuals for the stored dyadic samples. These data are consistent with numerical cancellation and leave the exact physical coefficient undetermined. [Native spin certificate](../benchmarks/two-loop-D0409-spin-dimension-bound.json) · [Complete sector-215 calculation](D0409_COMPLETE_215.md)
 
-The alternative fit to the native $D_s=6,8$ spin samples enforces the graph's proved affine spin dependence. It shifts the finite result by $+1.40256372301980\times10^{-6}-1.22489713029435\times10^{-6}i$. The alternative fourth-order pole is $-1.16023054633\times10^{-11}-9.46962595724\times10^{-12}i$. Both original and alternative fourth-order coefficients are exactly nonzero for their specific dyadic inputs and the rational canonical weight-zero constants published in Appendix A. The compact result contains the rational fractions. These statements concern the selected native chart. The physical value's sensitivity to the numerator fit is larger than the scalar transport error. [Native spin certificate](../benchmarks/two-loop-D0409-spin-dimension-bound.json) · [Complete sector-215 source comparison](fixtures/two-loop-gg-d0409-complete-215-affine.json) · [Published normalization constants](https://arxiv.org/abs/2312.08131)
+The two scalar transports use the same canonical differential equations, separate published boundaries $s_4,s_0$ and different contours. The finite path difference has magnitude $3.18\times10^{-23}$. For each canonical master and Laurent order, summing all signed coefficients before propagating its scalar error gives finite per-component allowances of $3.69\times10^{-19}$ from $s_4$ and $3.55\times10^{-20}$ from $s_0$ for either fit. These are conditional on the reported scalar errors. The earlier piecewise sum was $5.93\times10^{-17}$ and counted large cancelling coefficients of T1[4] separately. The convolution uses canonical weights through four. An independent audit checked all 270 daughter assignments and all 66 signed lower weights at the fresh field point $p=1000000447$, $\epsilon=11/37$. The rational reconstruction varies $\epsilon$ at this fixed physical event. [Signed-weight error propagation and both paths](fixtures/two-loop-gg-d0409-e12-shared-master-errors.json) · [Canonical scalar sources](../benchmarks/two-loop-D0409-independent-sources.json) · [Sector-95 fits](fixtures/two-loop-gg-d0409-complete-95-ordinary.json.gz)
+
+The signed combination with edge 9 evaluates the eight-line terms once and includes the native single-face contacts on both edges. The joint calculation records the separate Laurent towers and the direct test of their relative sign. [Physical result for the two native faces](D0409_COMPLETE_E9.md)
 
 ## Returning sector 95 to the ordinary family
 
@@ -31,7 +33,7 @@ The 17 lower directions use T1[5–8,17–21,39–46]. The original T1 insertion
 
 ## Reproduction
 
-From the repository root, build the isolated native examples. The quick replay verifies the ordinary tensor identities, the exchanged dot placement, the one-scale subfamily and the final combined output.
+From the repository root, build the isolated native examples. The quick replay verifies the ordinary tensor identities, the exchanged dot placement, the one-scale subfamily, the final combined output and the path-specific scalar error propagation. The scalar error check also runs on its own with `python3 -B reduction/cluster/d0409_shared_master_errors.py`.
 
 ```bash
 cargo build --release --locked --offline -j2 --manifest-path reduction/Cargo.toml \
