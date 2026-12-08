@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EPS, X, Y = sp.symbols("eps x y")
 
 
-def requests(graph):
+def sector_targets(graph):
     fx = ROOT / "reduction/fixtures"
 
     def read(tag):
@@ -38,9 +38,14 @@ def requests(graph):
     sector = [
         n for n in rows if sum(1 << i for i, v in enumerate(n[:8]) if v > 0) == 222
     ]
+    return upper["source_graph"], sector
+
+
+def requests(graph):
+    graph_id, sector = sector_targets(graph)
     scalar = sorted(n for n in sector if n[5] == n[8] == n[9] == 0)
     return {
-        "source_graph": upper["source_graph"],
+        "source_graph": graph_id,
         "sector_targets": len(sector),
         "scalar_targets": len(scalar),
         "remaining_inner_tensor_targets": len(sector) - len(scalar),

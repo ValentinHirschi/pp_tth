@@ -136,6 +136,18 @@ The two paths agree on 38 canonical masters through weight four, or 190 complex 
 
 The combined replay reconstructs and validates the three scalar maps, evaluates the sector 95 coefficient functions at $D=23/5$, and transports the masters in $D=4-2\epsilon$. Its timing starts after admission to the shared worker. The inputs are the archived graph projections, the published T1 ancillary directory and compiled release executables.
 
+A fresh one-worker run took **31.206 s end to end** from these inputs, after a 621.26 s wait for the worker. Both boundary transports, file I/O, and comparisons against the stored scalar maps and 380 complex boundary values are included. The two S126 subintegrations are timed separately. [Full timing record with probe, reconstruction and validation costs](fixtures/two-loop-gg-five-invariant-end-to-end.json)
+
+| Stage in the combined run | Wall time |
+| --- | ---: |
+| Seven-line modular reconstruction and independent polynomial check | 2.480 + 0.151 s |
+| Three six-line builds, then packed polynomial and native checks | 1.321 + 0.288 + 0.463 s |
+| Sector 95 symbolic construction with seven native controls | 5.150 s |
+| Sector 95 exact rational evaluation and digest at the new point | 0.145 s |
+| Two physical T1 boundary transports, including preparation and file output | 20.456 s |
+
+Within the seven-line process, the 330 training probes took 1.593 s, interpolation 0.114 s and CRT with rational reconstruction 0.051 s. Four fresh native comparisons took 0.050 s and exact rational validation took 0.174 s. Within sector 95 the closed-form inner map took 0.053 s and the outer substitutions took 0.019 s. The physical integrations from $s_4$ and $s_0$ took 10.164 s and 6.008 s after 1.305 s and 2.762 s of preparation, respectively. The five-invariant coefficient check uses $D=23/5$. The masters are Laurent series about $D=4$.
+
 ```sh
 cargo build --release --locked --offline --manifest-path reduction/Cargo.toml \
   --example two_loop_mask223 --example two_loop_s95_fibre

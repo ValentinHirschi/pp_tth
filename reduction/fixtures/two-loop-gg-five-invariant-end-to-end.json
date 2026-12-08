@@ -1,0 +1,663 @@
+{
+  "scope": "Starting from stored graph projections, numerical momentum-point ancillaries and built executables. Rebuild the three scalar maps, check their coefficients and transport 38 T1 canonical masters. Remaining proper integrals and the two graph amplitudes are outside this replay.",
+  "fixed_mass_ratio": "1562500/3003289",
+  "kinematics": [
+    "778/21",
+    "-376063/14448",
+    "-159/25",
+    "-103/16",
+    "-134237/8925"
+  ],
+  "validation_D_for_rational_coefficients": "23/5",
+  "stage_wall_seconds": {
+    "triangle_modular": 2.4802066329866648,
+    "triangle_exact_proof": 0.1510831294581294,
+    "three_six_line_build": 1.3209396339952946,
+    "three_six_line_packed_polynomial_proof": 0.2880529584363103,
+    "three_six_line_packed_native_proof": 0.46307953260838985,
+    "S95_build_and_seven_native_controls": 5.150079656392336,
+    "S95_fixed_point_rational_coefficients": 0.14501953404396772,
+    "T1_both_boundaries_process": 20.455621912144125
+  },
+  "triangle_internal": {
+    "all_exact_rational_check_seconds": 0.174139219,
+    "cleared_nonzero_monomial_occurrences": 165899,
+    "dimension_degree_bound": 10,
+    "distinct_reconstructed_integer_coefficients": 1572,
+    "elapsed_before_JSON_serialization_seconds": 2.165681069,
+    "input_preparation_seconds": 0.096861207,
+    "kinematic_total_degree_bound": 4,
+    "maximum_absolute_integer_coefficient": 18524160,
+    "native_RustRed_CRT_and_rational_reconstruction_seconds": 0.05095895,
+    "native_compile_and_sparsity_setup_seconds": 0.007802864,
+    "nonzero_matrix_cells": 8656,
+    "observed_degrees_D_t14_t23": [
+      9,
+      4,
+      4
+    ],
+    "tests": [
+      {
+        "D": "37/10",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "event": "archived",
+        "exact_rational_check_seconds": 0.0510127,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.019725285,
+        "native_forward_seconds": 0.002887713,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.003959577,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": false,
+        "prime": 998244353,
+        "warm_loaded_polynomial_at_point_seconds": 0.007175741
+      },
+      {
+        "D": "23/5",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "2343056035488559/4503599627370496",
+          "2343068920390447/281474976710656",
+          "-3963624519653945/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149515741817345/2251799813685248"
+        ],
+        "event": "archived",
+        "exact_rational_check_seconds": 0.048047306,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.010853497,
+        "native_forward_seconds": 0.001118555,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.001366676,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": true,
+        "prime": 1004535809,
+        "warm_loaded_polynomial_at_point_seconds": 0.00211874
+      },
+      {
+        "D": "37/10",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "12/23",
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "event": "Agarwal-paper1",
+        "exact_rational_check_seconds": 0.036697218,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.00948956,
+        "native_forward_seconds": 0.000867104,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.000925654,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": false,
+        "prime": 998244353,
+        "warm_loaded_polynomial_at_point_seconds": 0.00210893
+      },
+      {
+        "D": "23/5",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "12/23",
+          "50987071/1376256",
+          "-1540358563/59179008",
+          "-159/25",
+          "-103/16",
+          "-8797293557/584908800"
+        ],
+        "event": "Agarwal-paper1",
+        "exact_rational_check_seconds": 0.038381995,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.009559271,
+        "native_forward_seconds": 0.000880714,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.000909874,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": true,
+        "prime": 1004535809,
+        "warm_loaded_polynomial_at_point_seconds": 0.002024329
+      }
+    ],
+    "training": [
+      {
+        "distinct_physical_charts": 165,
+        "finite_field_interpolation_seconds": 0.056456812,
+        "fitted_nonzero_matrix_entries": 8656,
+        "forward_elimination_seconds": 0.15608873500000006,
+        "native_probe_wall_seconds": 0.791472106,
+        "prime": 4611686018427387847,
+        "probes": 165,
+        "raw_equation_terms_range": [
+          2463,
+          2463
+        ],
+        "raw_generation_seconds": 0.29884260000000024
+      },
+      {
+        "distinct_physical_charts": 165,
+        "finite_field_interpolation_seconds": 0.057722909,
+        "fitted_nonzero_matrix_entries": 8656,
+        "forward_elimination_seconds": 0.155575068,
+        "native_probe_wall_seconds": 0.801049847,
+        "prime": 4611686018427387817,
+        "probes": 165,
+        "raw_equation_terms_range": [
+          2463,
+          2463
+        ],
+        "raw_generation_seconds": 0.29971611000000004
+      }
+    ],
+    "warm_loaded_polynomial_seconds_total_four_points": 0.01342774
+  },
+  "S95_internal": {
+    "all_five_symbolic_subintegration_seconds": 0.053361709,
+    "candidate_outer_coefficient_cells": 21274,
+    "distinct_outer_powers": 545,
+    "elapsed_before_serialization_seconds": 5.073670808,
+    "exact_changes_under_each_independent_invariant": [
+      12922,
+      7522,
+      7924,
+      2084,
+      7924
+    ],
+    "final_candidate_sparse_cells": 38586,
+    "final_distinct_outer_labels": 612,
+    "full_four_spectator_integer_c": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "pack_circuit_seconds": 0.068246143,
+    "physical_targets": 438,
+    "portable_circuit_nodes": 117747,
+    "samples": [
+      {
+        "D": "37/10",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "13/11",
+          "17/11",
+          "29/11",
+          "31/11",
+          "43/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.069005567,
+        "composed_BLAKE3": "d133623ba431d4f52c5bce515d6d5a9bf88a1b6e179d31c60c39abc0cf5ec1d7",
+        "event_free_kinematics": "archived",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.019196282,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.16734621,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.02094087,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000286051,
+            "fresh_reverse_elimination_seconds": 0.000289381,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001556667
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 998244353,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.303327285,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005886985
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "d8e1ef30fdb34f085b8af4a2724455950617f67a33c2b9656dc4c0376ce0f5d5",
+        "standalone_warm_prime_field_matrix_seconds": 0.002214249
+      },
+      {
+        "D": "23/5",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.046886992,
+        "composed_BLAKE3": "92b0a75033200914fd34431dfd777200fde75dd00d02e83bbcfef124239b0916",
+        "event_free_kinematics": "paper1",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.017569796,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.12546621,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "12/23",
+        "native": {
+          "composition_and_comparison_seconds": 0.018857521,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000293642,
+            "fresh_reverse_elimination_seconds": 0.000297011,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001606257
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 1004535809,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.2742956,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005106902
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "raw_tensor_BLAKE3": "ccfa2c8ffe0835bb3bca6f06ed3d76ed18b8e3cff3857416f1472d90115ee14b",
+        "standalone_warm_prime_field_matrix_seconds": 0.001537046
+      },
+      {
+        "D": "31/7",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.057188086,
+        "composed_BLAKE3": "b8ab9c2c0131ad7e7b6031ac0a3741753240997bbecd0600533c489a459ab528",
+        "event_free_kinematics": "shift_s",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.018914142,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.17210846,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.023417271,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000295182,
+            "fresh_reverse_elimination_seconds": 0.000289062,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001675567
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 469762049,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.305075293,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005097452
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343058182972207/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "e71ede1df78caf353c707b21e0077e4520cb35d5f89184a1be816bb536459104",
+        "standalone_warm_prime_field_matrix_seconds": 0.001600306
+      },
+      {
+        "D": "43/11",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.058700442,
+        "composed_BLAKE3": "49d1fda3b1d4d875cc09616008fe7200f222bde9269ca588a3fa4cc5aceeb4ff",
+        "event_free_kinematics": "shift_t13",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.017877677,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.168398245,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.020820239,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000278711,
+            "fresh_reverse_elimination_seconds": 0.000271381,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001565337
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 167772161,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.299670649,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005145422
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963418361223737/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "f4bc6ec171cc61dfb8dfd42e384e58c75b025de1877484a67479094b57b5a8d2",
+        "standalone_warm_prime_field_matrix_seconds": 0.001543527
+      },
+      {
+        "D": "37/8",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.08370434,
+        "composed_BLAKE3": "423f59866bdeb657b673e93b53e1072c8d5db0751475454126739b14c18b9f24",
+        "event_free_kinematics": "shift_t14",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.019219242,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.168084093,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.02081602,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000287751,
+            "fresh_reverse_elimination_seconds": 0.000302142,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001552407
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 754974721,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.30447004,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005057322
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978406739604625/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "9205e25280258c2dbd5e719d4482ebe8708384c9f0c8c515a000bb91b6dbc59e",
+        "standalone_warm_prime_field_matrix_seconds": 0.001529537
+      },
+      {
+        "D": "61/13",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.059265095,
+        "composed_BLAKE3": "a4dd086a9f444b09f86f9d7bf37f1a6a140848c78518dd06a9da8cbdecfb04a2",
+        "event_free_kinematics": "shift_t23",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.019691525,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.172251861,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.024320415,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000315892,
+            "fresh_reverse_elimination_seconds": 0.000301201,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001666977
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 1224736769,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.303647316,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005056292
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671557761267093/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "8c2ac1571f4f540edc9cfad96ff9ca677c3628f3ff115c7e2dda681b03ed5f6c",
+        "standalone_warm_prime_field_matrix_seconds": 0.001525166
+      },
+      {
+        "D": "55/12",
+        "all_exact_to_modular_coefficient_cells": 59860,
+        "arbitrary_outer_denominators": [
+          "19/11",
+          "23/11",
+          "37/11",
+          "41/11",
+          "53/11"
+        ],
+        "archived_source_target_count": 438,
+        "circuit_Q_point_evaluation_seconds": 0.060625681,
+        "composed_BLAKE3": "e84112db79bcb359e7e3fa67c9142fba5f0133e923ab37b436b95dbaf88169ed",
+        "event_free_kinematics": "shift_t24",
+        "exact_composed_nonzero_cells": 38586,
+        "exact_to_modular_comparison_seconds": 0.020223877,
+        "exact_transverse_nonzero_outer_cells": 21274,
+        "independent_Q_tensor_checks_seconds": 0.169183238,
+        "independent_full_space_beta_values": 438,
+        "mass_ratio_in_original_reference": "2343056035488559/4503599627370496",
+        "native": {
+          "composition_and_comparison_seconds": 0.02094419,
+          "distinct_subintegral_evaluations": 4902,
+          "full_composed_nonzero_coefficients_checked": 38586,
+          "outer_native": {
+            "first_elimination_seconds": 0.000288451,
+            "fresh_reverse_elimination_seconds": 0.000283112,
+            "rank_and_shape": {
+              "columns": 131,
+              "nuisance_top_columns": 4,
+              "ordered_boundary_columns": 98,
+              "rank_on_top_unknowns": 30,
+              "rows": 30,
+              "terms": 330
+            },
+            "template_seconds": 0.001549457
+          },
+          "outer_native_nonzero_coefficients": 234,
+          "prime": 2013265921,
+          "raw_integral_coefficients": 20298,
+          "row_generation_and_independent_integration_seconds": 0.299168567,
+          "six_natural_contractions_verified": 2628,
+          "template_setup_seconds": 0.005022141
+        },
+        "outer_coefficients_compared_including_circuit_zeros": 21274,
+        "rationalized_chart_used": [
+          "1562500/3003289",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149670360640001/2251799813685248"
+        ],
+        "raw_tensor_BLAKE3": "7101dd89a580f53d43c511497ced71028635e096edce3da5a1bb9d5d2130ea06",
+        "standalone_warm_prime_field_matrix_seconds": 0.001537327
+      }
+    ],
+    "source_preparation_seconds": 0.167972703,
+    "symbolic_fractional_rule_and_all_input_substitution_seconds": 0.018943662
+  },
+  "T1_boundaries": [
+    {
+      "accepted_charts": 42,
+      "all_physical_destination_sheets_checked": true,
+      "equation": "canonical derivative closure of every published T1 basis row with support contained in sector 127",
+      "positive_threshold_height": "0",
+      "preparation_seconds": 1.304502051,
+      "rank": 38,
+      "root_labels": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5",
+        "sqrtR2"
+      ],
+      "source": "s4",
+      "source_coordinates": [
+        "73781",
+        "74098",
+        "-82315",
+        "307009",
+        "-76978",
+        "29929",
+        "15625"
+      ],
+      "source_digits": 28,
+      "source_file": "T1/benchmarks/s4.m",
+      "transport_seconds": 10.164205033,
+      "verified_digits": 20
+    },
+    {
+      "accepted_charts": 56,
+      "all_physical_destination_sheets_checked": true,
+      "equation": "canonical derivative closure of every published T1 basis row with support contained in sector 127",
+      "positive_threshold_height": "1/8",
+      "preparation_seconds": 2.762239907,
+      "rank": 38,
+      "root_labels": [
+        "sqrtC1",
+        "sqrtC2",
+        "sqrtD5",
+        "sqrtG1",
+        "sqrtG2",
+        "sqrtG3",
+        "sqrtG4",
+        "sqrtG5",
+        "sqrtR2"
+      ],
+      "source": "s0",
+      "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+      ],
+      "source_digits": 95,
+      "source_file": "T1/boundaries.m",
+      "transport_seconds": 6.008158769,
+      "verified_digits": 21
+    }
+  ],
+  "stored_T1_complex_comparisons": {
+    "re": 190,
+    "alternate_re": 190
+  },
+  "T1_max_scaled_source_difference": 7.580731029303675e-27,
+  "end_to_end_seconds_after_admission": 31.20621335785836,
+  "queue_seconds": 621.2562976516783
+}

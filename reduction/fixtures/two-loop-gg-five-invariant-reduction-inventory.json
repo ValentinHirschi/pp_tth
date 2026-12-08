@@ -121,7 +121,7 @@
         56,
         57
       ],
-      "remaining_inner_tensor_targets_per_graph": 476,
+      "remaining_inner_tensor_targets_per_graph": 363,
       "seven_analytic_scalar_triangle_rules": true,
       "outer_integration": "open",
       "scalar_inner_replay_wall_seconds": 2.362214030697942,
@@ -131,6 +131,21 @@
         "exact_IBP_validation_seconds": 0.7601307583972812,
         "quadrature_validation_seconds": 0.6146154180169106,
         "selection_build_validation_and_encoding_seconds": 1.9237166251987219
+      },
+      "first_moment_targets_per_graph": 113,
+      "integrated_inner_targets_D0937_D0496": [
+        169,
+        170
+      ],
+      "first_moment_exact_Gram_residuals": 28,
+      "first_moment_parameter_components": 42,
+      "first_moment_replay_wall_seconds": 2.491934954188764,
+      "first_moment_phases": {
+        "source_selection_seconds": 0.4757347386330366,
+        "symbolic_build_seconds": 0.2603186583146453,
+        "exact_Gram_validation_seconds": 0.1978440321981907,
+        "quadrature_validation_seconds": 1.12397482059896,
+        "selection_build_validation_and_encoding_seconds": 2.0741376616060734
       }
     },
     "physical_master_transport": {
@@ -178,6 +193,13 @@
       "elapsed_seconds_after_admission": 21.4227164266631,
       "queue_seconds": 1098.9838847164065,
       "exit": 0
+    },
+    "combined_replay": {
+      "scope": "Starting from stored graph projections, numerical momentum-point ancillaries and built executables. Rebuild the three scalar maps, check their coefficients and transport 38 T1 canonical masters. Remaining proper integrals and the two graph amplitudes are outside this replay.",
+      "seconds_after_worker_admission": 31.20621335785836,
+      "queue_seconds": 621.2562976516783,
+      "both_boundary_transport_process_seconds": 20.455621912144125,
+      "receipt": "reduction/fixtures/two-loop-gg-five-invariant-end-to-end.json"
     }
   },
   "new_or_changed_reduction_sources": {
@@ -262,12 +284,16 @@
       "bytes": 5423
     },
     "reduction/cluster/reduce_s126_scalar_triangle.py": {
-      "sha256": "f5b1eb30dcc099ddf7d16126ecf9b4f5ddf913f0bae1c9c63a6dfd99679929a5",
-      "bytes": 8421
+      "sha256": "c26184f93e0b64cf52c06a5219354e6da9cfd43b65e5a2361adf969219f4c4e1",
+      "bytes": 8523
     },
     "reduction/examples/replay_d0937_five_invariant.py": {
       "sha256": "afc51eb18dcc86e65c672e018cb1fd7355e4e8c0fa9cae47133c46e4aaa61835",
       "bytes": 9354
+    },
+    "reduction/cluster/reduce_s126_vector_triangle.py": {
+      "sha256": "8f2a34d488b7c6ba60f3b4a3d725dda2df17e3e59fdba310940b1ce56af19529",
+      "bytes": 7119
     }
   },
   "reproducible_existing_inputs": {
@@ -438,12 +464,20 @@
     "reduction/fixtures/two-loop-gg-s126-scalar-triangle.json": {
       "sha256": "2b88f04baf9893e0097759620fb8ef0c1242e669179809a4c0e77f024b279a6f",
       "bytes": 22221
+    },
+    "reduction/fixtures/two-loop-gg-s126-vector-triangle.json": {
+      "sha256": "502da0755d6b7322080ccc951a031d8bf885b77fec6ca9f7f9cedfdf3aa78929",
+      "bytes": 42573
+    },
+    "reduction/fixtures/two-loop-gg-five-invariant-end-to-end.json": {
+      "sha256": "4eb6e857ed173ec38c7914c66468d23d856696d3ee8f40d2f9138500f49281e7",
+      "bytes": 25112
     }
   },
   "reproduction_documents": {
     "reduction/NONPLANAR_MASK223.md": {
-      "sha256": "d282e311720e80516f4aa7efa79781057c8708db3566dfaa735288043c70ed1d",
-      "bytes": 17967
+      "sha256": "b3b65ccb8b12191cbe22f36d8346fd05af2509b973a407f4cb5e9a126826f8a1",
+      "bytes": 19409
     },
     "reduction/NONPLANAR_S95.md": {
       "sha256": "0e8086f17ddc7c2ff969bb95960bbd00a450c4a1394f9b531ddbc3a4c3bc3c1b",
@@ -454,8 +488,8 @@
       "bytes": 21707
     },
     "reduction/NONPLANAR_S126.md": {
-      "sha256": "f170c1f59c13f2484c0e6ca047153f3788ff3b56ac7a4ad49e3a7b5ecda0a572",
-      "bytes": 3027
+      "sha256": "9e65d908353cf84a376e51056a274c731aad416e01dca3f88dfe926c7040431a",
+      "bytes": 5199
     }
   },
   "crosscheck_reproduction": {
