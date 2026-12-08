@@ -97,7 +97,7 @@ That is 2 endpoints × 2 boundaries × 50 entries = 200 strict comparisons. The 
 
 - **Partial cumulatives.** These are not physical amplitudes. 2,722 five-line daughters in masks 87, 151, 220, 94 and 158 remain open, as do the open six-, seven- and eight-line words, the other labelled graphs and the other flavour projections.
 - **No fit error bound.** Neither numerator packet carries a fit error bound. The D0496 sensitivity columns were deliberately not read, so this release gives no sensitivity estimate for the D0496 increment.
-- **Rows 39/40 are not independently checked.** Their T1 transports (sqrtG1 normalisation) are input to both this calculation and the black box, and the black box's direct controls do not cover them. The event lies above threshold, so a direct Feynman-parameter check would need contour deformation.
+- **Physical normalization of rows 39/40.** The reduction and its black-box comparison share the transported T1 values. A subsequent calculation evaluated rows 39/40 directly from the Minkowski propagators, using the causal prescription to continue the parameter integral through its threshold. It checked the normalization and the square-root sheet through canonical weight four at both endpoints. The largest weight-four difference for row 39 at 500 GeV is about $10^{-14}$. [Direct results, numerical errors and sheet controls](https://lvwerra-physics-board.hf.space/v1/storage/codex-msgboard/pp-tth/2026-12-08/physical-amplitudes/direct-box-check.json)
 - **Fixed kinematics.** The bubble map and the IBP system are generic, but the $\epsilon$ reconstruction is redone chart by chart. Both endpoints are fixed rational charts.
 
 ## Reproduction and measured cost
