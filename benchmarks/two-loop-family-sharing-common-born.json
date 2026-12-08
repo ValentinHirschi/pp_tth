@@ -1,0 +1,1552 @@
+{
+ "schema": "ttH-family-sharing-common-born-v1",
+ "python": "3.14.8",
+ "mpmath_dps": 82,
+ "inputs": {
+  "event": {
+   "external_momenta_GeV": [
+    [
+     250.0,
+     0.0,
+     0.0,
+     250.0
+    ],
+    [
+     250.0,
+     0.0,
+     0.0,
+     -250.0
+    ],
+    [
+     175.2342697698334,
+     -4.433226676655815,
+     -23.77594657580581,
+     9.445113415123416
+    ],
+    [
+     181.81135502226388,
+     -35.12091059704763,
+     -0.08258223783436236,
+     42.29649671119161
+    ],
+    [
+     142.95437520790279,
+     39.55413727370344,
+     23.85852881364017,
+     -51.74161012631501
+    ]
+   ],
+   "higgs_mass_GeV": 125.0,
+   "top_mass_GeV": 173.3
+  },
+  "kinematic_chart": [
+   "2343056035488559/4503599627370496",
+   "2343056035488559/281474976710656",
+   "-3963452720962105/2251799813685248",
+   "-2978458279212177/2251799813685248",
+   "-4671626480743829/2251799813685248",
+   "-6149756259985921/2251799813685248"
+  ],
+  "graphs": {
+   "D0934": {
+    "native_id": "f8fce767abf4d63bd9fe92c28543fa48",
+    "flavour": "n_l^1",
+    "family": "planar D0934-family",
+    "data": "native binary64 hi+low scalar conversions, 16 helicities x 3 ordered colours",
+    "native_words": 7962,
+    "real_columns": 192,
+    "files_sha256": {
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h0-c0.json": "5b76180f14ad1c1c0185f0a1913856e3782c8e769294a039dfebe4f3fa989bb1",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h0-c1.json": "639bdfd3124576ee126069d0583eaa41e981a2287dd30a382a9c8e201c2f6a8a",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h0-c2.json": "a5952a1be25f67dbe08bdec83b2c5bab2e5f69cfdcd81077aad6f3c554e41aec",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h1-c0.json": "b5d1858f8e303261334bf786693642f0f6ae21e68b67b040ba3939251605558a",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h1-c1.json": "4f6fc66f26f019a35f4fbf3d1ac31121ae83df71a48b0f680c063cd002ac6d96",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h1-c2.json": "9aea49272adc6dd222324ad29a2a620bf16a48b9018ef6e963cf08d8d07b41f5",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h2-c0.json": "86040d9bcd36eaaca059477508a003730fff578a4bef1aab1f697e23b1bca146",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h2-c1.json": "d34eb1c1b0683484e55e2a7288ddbf4c9e803aaeb3a7f7395139ad9b5fd77703",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h2-c2.json": "ab1794374d780d1868e7dcb8589b78e6064ecdcd8cb67d8296d1c5dabe927be1",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h3-c0.json": "b4353bc35dc203f4ca29f5a6af6ad74f444c84d6e97a462f912e46832a043fcb",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h3-c1.json": "3dd07dc560a04e340087818678db5bfda98ba7c914dedf6c456862af48a4e8c0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h3-c2.json": "345d3c3bc4fd38b7fb077a2c91e818ea499f1ebcdd5271fafade326aa33eacb0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h4-c0.json": "522c60c7ae1d0659bd8541ab4b581cac400af0f6a4f323c760b3e2549f93719d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h4-c1.json": "bc73a2ef923d1ca8e9614a535370bec5e20f5b97fffedd8540aa09f09bc5fa83",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h4-c2.json": "90968876d8b0bf96c18f2e09fa713b809ca05209538fc6ca874ba65a566766b1",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h5-c0.json": "b5f38e94e571fe3e3034eb84c430bdecc313f1f7165040228f2e768bf61024f5",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h5-c1.json": "6f7dd8b426e522afb04191fc7b935f9a4e37b96de3eed4065c77faf7c40f0878",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h5-c2.json": "07affbbbc24fb310b7e7fcb29f2b00f09080a7e39af455af090514e867b80ba9",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h6-c0.json": "62a188fb7982d00a4762aebee7eb967575d3e1c998a67e7578eacf8cf1844f1d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h6-c1.json": "bd28c05739a286fb17194f27d00cc932ba2227e53f72e645fbc43c4bd12845b0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h6-c2.json": "760bcadd4258787e9b6deb45c66d2047475fcc6a858a8f43ad17ab102e9d531d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h7-c0.json": "0e18111ccc380fd1a63923d1965a7ef4680d9a5f7ed7095086b23028626aa028",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h7-c1.json": "9ca5b3ad6a567268a8bdfeb9e60068f385cebb390b661c5feae96b0bcafc6747",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h7-c2.json": "11148c4b716d976b014485fd079a3a84da8fff526bb89eba45ec6d56fee870f1",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h8-c0.json": "c08a6ec6d518c3c3b144122e78b12a6d2b8329e113fa546b7eeb19e38d193f71",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h8-c1.json": "3d85f03836d2181bdf90f5cdf34b7169a5e1d2b41b9fe7dbefff96d39f0ad84c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h8-c2.json": "2fecccf73c2e6aee9a3ab03fdc9f1bef1464c9e6c30d7edec8304229715e237f",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h9-c0.json": "dea0ab47f3ec37d366bb47f41a64bcde54fa54a0024f1b4cd607cbb2dacc3c87",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h9-c1.json": "6224a5edb806c6307b40b6660291c58a22e196196926920b5d3bf071add5994f",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h9-c2.json": "b1447511b96ba7e0be7e729c8f72bf6a31e947dfaf6d24c5872f6906fe46d7fa",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h10-c0.json": "482b774ef99465c1e5235f76fa4788584cdc124fea2b96559a1b0bf7ea921fdb",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h10-c1.json": "126164908e6121ee48fe0df97409fa802c270414c38f83113b0d533d7e82238c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h10-c2.json": "09a0ab467a6c37a6fea484136dee2cb24d3b8b0c6cf07e12aaa7fd0ef755f0f4",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h11-c0.json": "f3291d0558795a5bcee25016a2c868b991afe909327d3d3eb1ec7bf26e14ff3d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h11-c1.json": "8e46ca98637b6b7f0e8d226c132ef134967f783af9142898c660964cedee25f0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h11-c2.json": "cfee28bedcc0fe940247ed6f506c6cab003d6f6c3d1cc7998fae56566d2a3fbb",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h12-c0.json": "c8e344f6dbfe714c7ac436d1ef02d914facae75c820221374e0f04f4921a7f11",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h12-c1.json": "4e760861345c8238c0953a4246ce7a755944f901f451c39acf32d9ce9564f663",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h12-c2.json": "f8c49b9cfacf3e98fdbc298c04ecfb260360fd842a8cde66383e89379739ae4a",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h13-c0.json": "fe357c167b5d39673f83e66b539be9896254c26afddd5d57883509aae283632c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h13-c1.json": "5f85197459458412c35f66748ae731f69942e9287f9d1001b5a239d84e72f0c6",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h13-c2.json": "4bf34effed7b4e17f76d13639d41c00720b62b0731b86f41af918b18d73c21bb",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h14-c0.json": "b3a6adc63a2837788cb31cca91faccfa063077b92e4d9dc6a84bf2f82077a782",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h14-c1.json": "b08e5addb37a319527ace5fba580cc965df0b9b4d42011d0318a462aef43ed42",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h14-c2.json": "b1898cf11c5fe05250cd3222f88f082119610cd0d0ce67a56ad2a62833fef1f7",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h15-c0.json": "1c0c5d5f78e0afd20c8aef480441836c8c831784ecdfad5aa9e8b875d69dbbe7",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h15-c1.json": "5f33006dd3c469c2a4d9a6652549cbf448454e6a09dde026b8da39d9b279c61b",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0934-h15-c2.json": "bb5ded3a0ffc424dce702239e0f0cee282de694ba2fedf64f26182045097f7a6"
+    }
+   },
+   "D0938": {
+    "native_id": "c7fcfef6d831c71dd760f7f6d1aba5ee",
+    "flavour": "n_l^1",
+    "family": "planar D0934-family",
+    "data": "native binary64 hi+low scalar conversions, 16 helicities x 3 ordered colours",
+    "native_words": 7962,
+    "real_columns": 192,
+    "files_sha256": {
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h0-c0.json": "fe4740ca6b5655e8ff4415133fba2bcbf9c33adfc825403c8f75c1bd172c63df",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h0-c1.json": "8b1f0062f6cc0d7065370d8736431dff36321b6931d567e070b2fa9318ef7a91",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h0-c2.json": "26e88cc675f6da7c078261f1e9ab4cf8c26028f7b618999b45416dba8bba7359",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h1-c0.json": "e3ee29834335f48d1e9535032035b913632fea0506bd362a2e41c45f9da6e93d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h1-c1.json": "9b573db227cc998df058aff46acc2f0e869266aea34b347c54ba1985f5482b61",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h1-c2.json": "878a5b99a86a4539a3e927bf90d45491efacdebe3c8d04d61fe7ba548b792b63",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h2-c0.json": "e92004d2a8ceb9d755aeb71404dac203241f83f2dd34d3b0f96513defdcab4d3",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h2-c1.json": "79301b7845f83ac99fd394b2bc395d6a20920a16670eedbe2076591ffd133df7",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h2-c2.json": "b03503022a3862be976d3053b3646fbf666748f3611e3525dbb9c7971be87298",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h3-c0.json": "820d41ee7394f3e352e6aa6ad96e055f172665350ca0e702452b6a176aeaf9d7",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h3-c1.json": "fb1d8f0a566dfc10ff0e3dd287d56522f3132dd6b6a6dda546adef965a49da07",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h3-c2.json": "a6a9c42969f667756b161b8e6e752af83594ce075e9056e2ba163f54591a9adf",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h4-c0.json": "c98f39c592ede3c38d4eebaa549f556402648429db3440b1a624572974a0150c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h4-c1.json": "6a27b3c8d095ab073b4b9e035f0ec2f8d8076f558f2acd97566bbf39ce178385",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h4-c2.json": "47c17c941fa7a3e1f685fd4b361cbe2aef0dd09226ab4822de5faed4ac6d2908",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h5-c0.json": "1f13cdf812358f173757be4af6bcc92dd3c2e7baf9317a675369b29be07cdd5b",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h5-c1.json": "c1aec8bea4febfab0ce6ec05101e248088635792f43c0331339a5051da18b226",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h5-c2.json": "b9f15ead710f50a62c6256e565f5fe94d772fc3cb3fa354c5123d326b6c98469",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h6-c0.json": "e73d25212eb2a65d0df45fcc146760c80a6d5f3bee00c4cfb14b0afd753a4e5c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h6-c1.json": "b0081fa208b8678f8b8bfd4ea17319362917019ecd5946cd0a36cb751efe0e34",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h6-c2.json": "3ae20f20e393a1d02e59097dcae67879c975546e5be4f55c1d01dc55dc19dfb6",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h7-c0.json": "5c4f53b78096c30a7b1f2aece112f6a4b094b682a2eacc30f3e24bec387244e0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h7-c1.json": "5debcd558b2895bd7cafe8386d0b33a4f9f7395d0c6131ec5f262bc4032595a9",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h7-c2.json": "4b440bf18609ac3ee90fbd8a5fc1aa1124ead91680faee4a1e25ed6604797a3d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h8-c0.json": "f21a842e1bf859db81aca54d9d1c6360a0b12a3fd0fa2f86094f51f57422378f",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h8-c1.json": "62364f663ab542fcaa5e994f2c685bea40535a883e81dbeb987492afc00479d8",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h8-c2.json": "b9b1c217c7b31094d720be046f780b86ee3b22f80256768e4e3c1e1016af5d9c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h9-c0.json": "fd55ab9a91931d17e847c6e9c0502cd4a329b811327f50234169ca6068f32dce",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h9-c1.json": "56e39ca72dd28d1272c1a8fbceb09ffaad33e782913a964898d8b9e5dfefb5a7",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h9-c2.json": "bb8422bf25941679c8c1fa6916779d3f2b8d29c5ca23070c4a8b57959b3a5259",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h10-c0.json": "497136d95f2eac7fe51fab3e7e709441c2eac0e8498de8e029f2f5e262b44bec",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h10-c1.json": "88f88975a663c4f1f3babe00545f7bff663d4c9d7aad9cfe6a00bc53c014ff4a",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h10-c2.json": "4897fe8d92ecf34caee296f84ab5fe8e813a75902ff6f1ea81da967a39489409",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h11-c0.json": "29ecc1092e042f8aa8e6547a79fb11586f4e9b42a673a36634cee46ed1185e3d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h11-c1.json": "e19d8bf090e27934efd4caff1bfbd32c99c697bb31ce349578c3f2e62553f17d",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h11-c2.json": "3961e50c9df9018547e3897ad211393b20be75d4b5771aa7713f042a0aaae7b5",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h12-c0.json": "7d928a4d222659270c6c9acd249e0073f0b5ba3bc48fcbfbf783fc245efd7d59",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h12-c1.json": "1f8f6d8356970f1f7597556e40ededc49427f35553ce03b576da0448800ce73e",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h12-c2.json": "924ea3fb27229fb3dde1fe46e226c07c8bbf4dfb673e14055abd5c9c75c5be24",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h13-c0.json": "c3cb912ddb6a6900536a76a5307c6d686f5e3c628e5c49855c9986408cda9d93",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h13-c1.json": "9c62911c9b7ce1c81026f8b3bcbf660192e234b182f03e7b672c30aa2544761c",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h13-c2.json": "443540a47b3ec39f845f052bc5aae576af173780521df0562360e0442e80b5e0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h14-c0.json": "a859cd20e03e8ab793bc866655e8e9a022552d5cacf0ea89c52e15eb5cedd800",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h14-c1.json": "5938de6b8cfa5c3547df946675642f3ea0f9c7e80a4cfd7152d0d1eb8641dea0",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h14-c2.json": "7a2db183b96e145184d3f83654f2aef5070f9ae025c47810ccc78962c879ba85",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h15-c0.json": "608ad3a598c729ad8d9d17c11edeead580ab7ead0b5d2dec5f2e7c8d3383b00f",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h15-c1.json": "331560dcc3ac2fa89c7d20263d289810b825f2d6c8e83779e18834465ad46f25",
+     "checks/native-campaign/planar-box-native-Ey5QzbVJ/scalar/D0938-h15-c2.json": "cd0dbd9be4b98a5bdf5d8208fdd5bf699a40a257fed2fd3ac57222d4068eae27"
+    }
+   },
+   "D0937": {
+    "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+    "flavour": "n_l^1",
+    "family": "nonplanar D0937-family",
+    "data": "exact dyadic pair archive in the D0937 chart; colour = multiplier x singlet",
+    "native_words": 9870,
+    "real_columns": 192,
+    "files_sha256": {
+     "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+     "benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz": "80bd246ff75b14c8a2eaba07d7076d5cf67491599955d2f96c020c1bae950bdf",
+     "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e"
+    }
+   },
+   "D0939": {
+    "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+    "flavour": "n_l^1",
+    "family": "nonplanar D0937-family",
+    "data": "exact dyadic pair archive in the D0937 chart; colour = multiplier x singlet",
+    "native_words": 9870,
+    "real_columns": 192,
+    "files_sha256": {
+     "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+     "benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz": "80bd246ff75b14c8a2eaba07d7076d5cf67491599955d2f96c020c1bae950bdf",
+     "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e"
+    }
+   },
+   "D0496": {
+    "native_id": "0506b4a19e9837e954e4db7920bb4796",
+    "flavour": "n_l^0",
+    "family": "nonplanar D0937-family",
+    "data": "public all-helicity packet v2, colour 2 x multipliers (0,0,1)",
+    "native_words": 10318,
+    "real_columns": 64,
+    "files_sha256": {
+     "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc"
+    }
+   }
+  },
+  "D0496_packet_logical_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652",
+  "D0496_packet_H11_equals_committed_uncut_conversion_exactly": true,
+  "D0496_packet_H11_mismatched_coefficients": 0,
+  "seconds": 32.57561136689037
+ },
+ "colour": {
+  "basis": [
+   "(T^aT^b)_ij",
+   "(T^bT^a)_ij",
+   "delta^ab delta_ij"
+  ],
+  "Gram": [
+   [
+    "16/3",
+    "-2/3",
+    "4"
+   ],
+   [
+    "-2/3",
+    "16/3",
+    "4"
+   ],
+   [
+    "4",
+    "4",
+    "24"
+   ]
+  ],
+  "per_orientation": {
+   "D0934": {
+    "fitted_ratio_to_colour_2": [
+     [
+      41.99999999999987,
+      -3.924917449840988e-15
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "identified_multipliers": [
+     "42",
+     "0",
+     "1"
+    ],
+    "max_abs_imaginary_part": 3.924917449840988e-15,
+    "max_deviation_from_rational": 1.279579020914729e-13,
+    "max_factorisation_residual_scaled": 6.134682138457274e-14,
+    "monomials": 2749,
+    "components_tested": 395856,
+    "scalar_rows_all_three_colours_supplied": true,
+    "scalar_rows_max_abs_factorisation_residual_over_max_colour2": 5.119319018066312e-10
+   },
+   "D0938": {
+    "fitted_ratio_to_colour_2": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -1.2000000000000068,
+      7.944411223774542e-17
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "identified_multipliers": [
+     "0",
+     "-6/5",
+     "1"
+    ],
+    "max_abs_imaginary_part": 7.944411223774542e-17,
+    "max_deviation_from_rational": 6.883841186925093e-15,
+    "max_factorisation_residual_scaled": 3.8950610885647964e-14,
+    "monomials": 2749,
+    "components_tested": 395856,
+    "scalar_rows_all_three_colours_supplied": true,
+    "scalar_rows_max_abs_factorisation_residual_over_max_colour2": 2.5523187723545558e-11
+   },
+   "D0937": {
+    "fitted_ratio_to_colour_2": [
+     [
+      -5.9999999999998685,
+      -7.260635083487635e-16
+     ],
+     [
+      -5.999999999999865,
+      5.049826064721849e-16
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "identified_multipliers": [
+     "-6",
+     "-6",
+     "1"
+    ],
+    "max_abs_imaginary_part": 7.260635083487635e-16,
+    "max_deviation_from_rational": 1.350040642412631e-13,
+    "max_factorisation_residual_scaled": 5.748320800608375e-14,
+    "monomials": 3616,
+    "components_tested": 520704,
+    "archive_multipliers_used_to_resolve_missing_colours": [
+     "-6",
+     "-6",
+     "1"
+    ],
+    "data_identified_equals_archive_multipliers": true
+   },
+   "D0939": {
+    "fitted_ratio_to_colour_2": [
+     [
+      -5.999999999999877,
+      -9.60433426185138e-16
+     ],
+     [
+      -5.999999999999878,
+      -7.357282472286151e-16
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "identified_multipliers": [
+     "-6",
+     "-6",
+     "1"
+    ],
+    "max_abs_imaginary_part": 9.60433426185138e-16,
+    "max_deviation_from_rational": 1.2257238478301334e-13,
+    "max_factorisation_residual_scaled": 9.019574699166795e-14,
+    "monomials": 3616,
+    "components_tested": 520704,
+    "archive_multipliers_used_to_resolve_missing_colours": [
+     "-6",
+     "-6",
+     "1"
+    ],
+    "data_identified_equals_archive_multipliers": true
+   },
+   "D0496": {
+    "fitted_ratio_to_colour_2": [
+     [
+      -6.246218730495134e-16,
+      1.239915303051507e-31
+     ],
+     [
+      -2.4860765084846313e-16,
+      -1.3284806818409005e-32
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "identified_multipliers": [
+     "0",
+     "0",
+     "1"
+    ],
+    "max_abs_imaginary_part": 1.239915303051507e-31,
+    "max_deviation_from_rational": 6.246218730495134e-16,
+    "max_factorisation_residual_scaled": 2.7225735865514864e-16,
+    "monomials": 4062,
+    "components_tested": 584928,
+    "archive_multipliers_used_to_resolve_missing_colours": [
+     "0",
+     "0",
+     "1"
+    ],
+    "data_identified_equals_archive_multipliers": true
+   }
+  },
+  "missing_three_colour_inputs": {
+   "D0937, D0939": "pair archive stores only the colour-2 singlet; colours 0,1 = (-6,-6) x singlet, identified independently from each graph's 48-component Cartesian fit (above)",
+   "D0496": "packet stores colour 2 only; colours 0,1 vanish, identified from the Cartesian fit (above)",
+   "D0934, D0938": "none missing: all 16 x 3 native conversions used as supplied"
+  },
+  "seconds": 10.07879037130624
+ },
+ "born_projector": {
+  "definition": "sum_{h,c} [conj(B_h) G]_c N_{h,c}; B from the light-box Born fixture (binary64 trees, exact)",
+  "packet_projectors_equal_fixture_route_exactly": true,
+  "common_denominator_bits": 65
+ },
+ "common_subset": {
+  "definition": "canonical requests in the identity-crossing D0937 chart with 3 or 4 propagators, outside the certified scaleless sectors, with an existing kernel, whose support is needed by at least one planar (D0934, D0938) AND one nonplanar (D0937, D0939) n_l^1 graph; D0496 (n_l^0) contributes its own flavour block on the same integrals",
+  "requests": 919,
+  "by_lines": {
+   "3": 68,
+   "4": 851
+  },
+  "by_contributing_graphs": {
+   "D0934+D0938+D0937+D0939+D0496": 919
+  },
+  "sectors": 35,
+  "five_line_T1_requests_needed_by_both_families": 6,
+  "crossed_kinematics_3_4_line_requests": 0,
+  "census_all_requests": [
+   [
+    "D0934/id",
+    3,
+    "no_kernel",
+    "planar_only",
+    1
+   ],
+   [
+    "D0934/id",
+    4,
+    "no_kernel",
+    "planar_only",
+    173
+   ],
+   [
+    "D0934/id",
+    5,
+    "no_kernel",
+    "planar_only",
+    1060
+   ],
+   [
+    "D0934/id",
+    6,
+    "no_kernel",
+    "planar_only",
+    1375
+   ],
+   [
+    "D0934/id",
+    7,
+    "no_kernel",
+    "planar_only",
+    566
+   ],
+   [
+    "D0934/id",
+    8,
+    "no_kernel",
+    "planar_only",
+    55
+   ],
+   [
+    "D0937/id",
+    2,
+    "no_kernel",
+    "planar&nonplanar",
+    2
+   ],
+   [
+    "D0937/id",
+    2,
+    "no_kernel",
+    "planar_only",
+    13
+   ],
+   [
+    "D0937/id",
+    3,
+    "kernel",
+    "nonplanar_n_l^1",
+    18
+   ],
+   [
+    "D0937/id",
+    3,
+    "kernel",
+    "planar&nonplanar",
+    68
+   ],
+   [
+    "D0937/id",
+    3,
+    "kernel",
+    "planar_only",
+    4
+   ],
+   [
+    "D0937/id",
+    3,
+    "scaleless",
+    "D0496_only",
+    2
+   ],
+   [
+    "D0937/id",
+    3,
+    "scaleless",
+    "nonplanar_n_l^1",
+    13
+   ],
+   [
+    "D0937/id",
+    3,
+    "scaleless",
+    "planar&nonplanar",
+    200
+   ],
+   [
+    "D0937/id",
+    3,
+    "scaleless",
+    "planar_only",
+    128
+   ],
+   [
+    "D0937/id",
+    4,
+    "kernel",
+    "D0496_only",
+    29
+   ],
+   [
+    "D0937/id",
+    4,
+    "kernel",
+    "nonplanar_n_l^1",
+    351
+   ],
+   [
+    "D0937/id",
+    4,
+    "kernel",
+    "planar&nonplanar",
+    851
+   ],
+   [
+    "D0937/id",
+    4,
+    "kernel",
+    "planar_only",
+    60
+   ],
+   [
+    "D0937/id",
+    4,
+    "scaleless",
+    "D0496_only",
+    20
+   ],
+   [
+    "D0937/id",
+    4,
+    "scaleless",
+    "nonplanar_n_l^1",
+    31
+   ],
+   [
+    "D0937/id",
+    4,
+    "scaleless",
+    "planar&nonplanar",
+    709
+   ],
+   [
+    "D0937/id",
+    4,
+    "scaleless",
+    "planar_only",
+    143
+   ],
+   [
+    "D0937/id",
+    5,
+    "kernel",
+    "planar&nonplanar",
+    6
+   ],
+   [
+    "D0937/id",
+    5,
+    "no_kernel",
+    "D0496_only",
+    139
+   ],
+   [
+    "D0937/id",
+    5,
+    "no_kernel",
+    "nonplanar_n_l^1",
+    1333
+   ],
+   [
+    "D0937/id",
+    5,
+    "no_kernel",
+    "planar&nonplanar",
+    2353
+   ],
+   [
+    "D0937/id",
+    5,
+    "no_kernel",
+    "planar_only",
+    82
+   ],
+   [
+    "D0937/id",
+    6,
+    "no_kernel",
+    "D0496_only",
+    104
+   ],
+   [
+    "D0937/id",
+    6,
+    "no_kernel",
+    "nonplanar_n_l^1",
+    1562
+   ],
+   [
+    "D0937/id",
+    6,
+    "no_kernel",
+    "planar&nonplanar",
+    1134
+   ],
+   [
+    "D0937/id",
+    6,
+    "no_kernel",
+    "planar_only",
+    8
+   ],
+   [
+    "D0937/id",
+    7,
+    "no_kernel",
+    "D0496_only",
+    16
+   ],
+   [
+    "D0937/id",
+    7,
+    "no_kernel",
+    "nonplanar_n_l^1",
+    610
+   ],
+   [
+    "D0937/id",
+    7,
+    "no_kernel",
+    "planar&nonplanar",
+    150
+   ],
+   [
+    "D0937/id",
+    8,
+    "no_kernel",
+    "nonplanar_n_l^1",
+    65
+   ]
+  ]
+ },
+ "results": {
+  "n_l^1": {
+   "common_subset_sum": {
+    "twice_real_raw_measure_GeV_minus2": {
+     "-4": "0.0",
+     "-3": "1.1536018252987734647e-62",
+     "-2": "-0.00015034488665488526388",
+     "-1": "-0.0041364985037467834452",
+     "0": "-0.011060695468632817353"
+    },
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.015936182131423171124"
+   },
+   "raw_complex_series": {
+    "-4": [
+     "0",
+     "0"
+    ],
+    "-3": [
+     "-120277353022638068929993162483147365625514109945124741649992481326125039746669072582371509777264690128570217986982455117523063669725991858882080036194463631801389814658328181179621184768415942524974363468985083858328160963/228405797142187478445782399715824726036161566974882988910966557590928484939838111776537853106609615450593083974173640660549824293715697516716671577257327814520264321092729836637596632550548132383268740472169180754852006201376442381540930397237553881550650128197756505009730357577935486976",
+     "1897797304488634199956477124666857038724968126528524054742324213721070967574995697263219959259318939972527386347880557423282146281142353841117503911152580768277878610290578571295776698298811414889253497409614300598317615852316153239/76135265714062492815260799905274908678720522324960996303655519196976161646612703925512617702203205150197694658057880220183274764571899172238890525752442604840088107030909945545865544183516044127756246824056393584950668733792147460513643465745851293850216709399252168336576785859311828992"
+    ],
+    "-2": [
+     "-3051859219224845429690141963732615282205451027291202832473715547655048525741292389988447870077660887082835730600376526042339394964751411369876027200415560235090851765753252955806329174353793621392907941417782990055990921154468049057339870196704791697968032505359301558004765670943/228405797142187478445782399715824726036161566974882988910966557590928484939838111776537853106609615450593083974173640660549824293715697516716671577257327814520264321092729836637596632550548132383268740472169180754852006201376442381540930397237553881550650128197756505009730357577935486976",
+     "-593599866532930698822645402988474908625522535387640219065355256233199991704748273414267169292393517746281235273879299037442400271124711558234458467004228656152623636935521891882871551240466103949562228368317530518780324085640050932876124015157585372560465477886945453661993861425309820853697/1827246377137499827566259197726597808289292535799063911287732460727427879518704894212302824852876923604744671793389125284398594349725580133733372618058622516162114568741838693100773060404385059066149923777353446038816049611011539052327443177900431052405201025582052040077842860623483895808"
+    ],
+    "-1": [
+     "-55508554241180724728061319021564332137801081847292141997790491031770309233825048397428051474679055747079333372263256782405728074709704331641179931904031198266512533769970380473043623006200144920051719602776128510940831559874287393467244559399207414960966838205/11261275243207050344956736543263885291967639390324255305016849086143947343928847561921115297870497071272831028777058193928774035999453364892642191359959857740059590383886353866004942524833718118479969651876853939231495508567026925678896920830859396499111936",
+     "-100653404291908122844996927817542591639394979585657358193732030117403465323951733708822720861249506648391960670721338859603295854679891912807808357658905679632371921663132389448839223505849880576047615453600513216412933490397726729630703068774525276159269539197/11261275243207050344956736543263885291967639390324255305016849086143947343928847561921115297870497071272831028777058193928774035999453364892642191359959857740059590383886353866004942524833718118479969651876853939231495508567026925678896920830859396499111936"
+    ],
+    "0": [
+     "62547916218835925635240933772026041730338845333650125735023816423388026366266947303541347714031622425958324491006369222141293816375002303883927436333840672949298382142105629521579684644840796428112877599991573341618037975295688765741952314796129962097476611/1374667388086798137812101628816392247554643480264191321413189585710931072256939399648573644759582162020609256442511986563571049316339522081621361249995099821784617966783002180908806460550990981259761920395123771878844666573123404013537221781110766174208",
+     "-65707975082686458053228447247592734566292123330639360338169167650869897063846021028754295194931723393753052251901780750850922128091105373356235744293329980841609776930902262384072769846049478000408559346421771312942016375605808892826633937989912889840299373/2749334776173596275624203257632784495109286960528382642826379171421862144513878799297147289519164324041218512885023973127142098632679044163242722499990199643569235933566004361817612921101981962519523840790247543757689333146246808027074443562221532348416"
+    ]
+   },
+   "raw_series_sha256": "df42ca83a575d67140b554d352c7281312b22eb922d610196d314b7b345d1fae",
+   "per_graph": {
+    "D0934": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "1.0596893005742197704e-62",
+      "-2": "-0.0001320964028910460613",
+      "-1": "-0.0038098860413099695528",
+      "0": "-0.0103456602907695667"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.014831935310352585941"
+    },
+    "D0938": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "1.0681781586257819836e-63",
+      "-2": "-0.000016865766382150090246",
+      "-1": "-0.00040661343812280061511",
+      "0": "-0.00098021299445363625906"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.0014608588885947991239"
+    },
+    "D0937": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "-6.4526455690104472583e-65",
+      "-2": "-6.9135869103652630888e-7",
+      "-1": "0.00004000048784287479034",
+      "0": "0.00013258890829492287247"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.00017830603376157223673"
+    },
+    "D0939": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "-6.4526455690140568042e-65",
+      "-2": "-6.9135869065258602872e-7",
+      "-1": "0.000040000487843111932414",
+      "0": "0.00013258890829546273396"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0001783060337626417033"
+    }
+   },
+   "merged_equals_sum_of_separate_exactly": true,
+   "rounding": {
+    "binary64_merged_equals_separate_bitwise": false,
+    "binary64_max_abs_merged_minus_separate": 7.275957614183426e-12,
+    "binary64_merged_max_abs_error_vs_exact": 8.134767913360665e-12,
+    "binary64_separate_max_abs_error_vs_exact": 3.637978807091713e-12,
+    "binary64_a_priori_bound_n_eps_sum_abs": 6.855524489487404e-08
+   },
+   "requests_with_nonzero_weight": 925,
+   "by_line_count": {
+    "3": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "0.0",
+      "-2": "2.654952520212859411e-6",
+      "-1": "3.1045328010111637953e-6",
+      "0": "0.00001807723724379379394"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.00002343035031066752967"
+    },
+    "4": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "0.0",
+      "-2": "-0.00015299983917509812329",
+      "-1": "0.00026912349390032104999",
+      "0": "0.0038306954317565088902"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0040394276871825556596"
+    },
+    "5": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "1.1536018252987734647e-62",
+      "-2": "7.492314050693688942e-43",
+      "-1": "-0.004408726530448115659",
+      "0": "-0.014909468137633120037"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.019999040168916394314"
+    }
+   }
+  },
+  "n_l^0": {
+   "common_subset_sum": {
+    "twice_real_raw_measure_GeV_minus2": {
+     "-4": "0.0",
+     "-3": "1.0078845650229141107e-63",
+     "-2": "-0.0021795984316491215426",
+     "-1": "-0.020794543723675167949",
+     "0": "-0.016198324469101854862"
+    },
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.041656585393055001286"
+   },
+   "raw_complex_series": {
+    "-4": [
+     "0",
+     "0"
+    ],
+    "-3": [
+     "1732559506733624713911623381228286065054128341513075245513654471587052441744259383147387970707416109280136269326451092251844684544755426037531016224304103369911/5922386521532855740161817506647119732883018558947359509044845726112560091729648156474603305162988578607512400425457279991804428268870599332596921062626576000993556884845161077691136496092218188572933193945756793025561702170624",
+     "12897797838976500427878028530360718800051820032219885446324567315669874281667824626482990303000003767806623100514982717077597735902477046268751694721807552315400300904039/5922386521532855740161817506647119732883018558947359509044845726112560091729648156474603305162988578607512400425457279991804428268870599332596921062626576000993556884845161077691136496092218188572933193945756793025561702170624"
+    ],
+    "-2": [
+     "2985427242170115858059038211893708883707658631747246578757240157812568076594648843055233664151072314142975597514237457163219254633387571693323577555907743488723593119065762920823788050657574287740828672527906436107458647/379032737378102767370356320425415662904513187772631008578870126471203845870697482014374611530431269030880793627229265919475483409207718357286202948008100864063587640630090308972232735749901964068667724412528434753635948938919936",
+     "-223136822744549018272989855432375885670158081468877383546186980793273261836971019241874737782432875303498120269185888669622923163115181674609461678670016217860650893617046421032177317732603251282666436235452800451281212514779442285/47379092172262845921294540053176957863064148471578876072358765808900480733837185251796826441303908628860099203403658239934435426150964794660775368501012608007948455078761288621529091968737745508583465551566054344204493617364992"
+    ],
+    "-1": [
+     "4290150281590441985011725778819654182673325716937536096541848294408659646820717023200248831050021841088947565103817447351500432491224163166358348743454212278949312454615548589318603430270040756587123127980771525027683608235195/180736893357325919804742965901096183254486650358500961579737723575212405143116703993975930943694719806137463391890175780999890999416217020648099397663164550811570949854893831716648452639533025774320471006645409943407034368",
+     "-8120901289632487176990695708752978331102758041631956783384055761546046801227803628786495677720432133173166369353487161869183674259579020813684915339720584749170040949443625725360500290366709578820357844524563723788810134942333/180736893357325919804742965901096183254486650358500961579737723575212405143116703993975930943694719806137463391890175780999890999416217020648099397663164550811570949854893831716648452639533025774320471006645409943407034368"
+    ],
+    "0": [
+     "39574866574544123812990466637953395327534121626678428419493687297500484443785400171590119324395493935292374035898999550434303500667000566326590420825205588399942130410775741313077574861165969796918102976151136145519044423267/176500872419263593559319302637789241459459619490723595292712620678918364397574906244117120062201874810681116593642749786132706054117399434226659568030434131651924755717669757535789504530793970482734834967427158147858432",
+     "-6177673815762442220067555770129144275375742709378444859512159727864158466761356683930048949554639763091174520025544823198147052073507524750391630887798682764358513174520032671516815496725316742859040719859905987319704980411/176500872419263593559319302637789241459459619490723595292712620678918364397574906244117120062201874810681116593642749786132706054117399434226659568030434131651924755717669757535789504530793970482734834967427158147858432"
+    ]
+   },
+   "raw_series_sha256": "c60cdf68cbb24d66bae8c3b82b10641e170eff9fec3b2415c3b69269c068739b",
+   "per_graph": {
+    "D0496": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "1.0078845650229141107e-63",
+      "-2": "-0.0021795984316491215426",
+      "-1": "-0.020794543723675167949",
+      "0": "-0.016198324469101854862"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.041656585393055001286"
+    }
+   },
+   "merged_equals_sum_of_separate_exactly": true,
+   "rounding": {
+    "binary64_merged_equals_separate_bitwise": true,
+    "binary64_max_abs_merged_minus_separate": 0.0,
+    "binary64_merged_max_abs_error_vs_exact": 9.203439287865708e-11,
+    "binary64_separate_max_abs_error_vs_exact": 9.203439287865708e-11,
+    "binary64_a_priori_bound_n_eps_sum_abs": 3.6359766243033783e-07
+   },
+   "requests_with_nonzero_weight": 925,
+   "by_line_count": {
+    "3": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "0.0",
+      "-2": "1.3266817395168506188e-15",
+      "-1": "-4.4293989327878030351e-6",
+      "0": "7.7653690561534637359e-7"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-4.3368999937071150727e-6"
+    },
+    "4": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "0.0",
+      "-2": "-0.0021795984316504482243",
+      "-1": "-0.0096851986844153699439",
+      "0": "-0.011430743026326984505"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.024064027983367234999"
+    },
+    "5": {
+     "twice_real_raw_measure_GeV_minus2": {
+      "-4": "0.0",
+      "-3": "1.0078845650229141107e-63",
+      "-2": "8.8943673583103011975e-44",
+      "-1": "-0.011104915640327010202",
+      "0": "-0.0047683579796804857029"
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-0.017588220509694059173"
+    }
+   }
+  }
+ },
+ "results_units": "2 Re sum_h conj(B_h) G M_h restricted to the common subset, GeV^-2, bare, unaveraged, native factor -i/[(16 pi^2)^2 mt], unit couplings, mt=mu=173.3 GeV; per flavour coefficient (n_l^1 per light species; physical five-flavour result is 5x)",
+ "disjoint_relation_to_previous_partial_values": {
+  "five_line_T1_direct_words": {
+   "D0934": {
+    "T1_words_needed_directly": 6,
+    "in_common_subset": 6
+   },
+   "D0938": {
+    "T1_words_needed_directly": 6,
+    "in_common_subset": 6
+   },
+   "D0937": {
+    "T1_words_needed_directly": 6,
+    "in_common_subset": 6
+   },
+   "D0939": {
+    "T1_words_needed_directly": 6,
+    "in_common_subset": 6
+   },
+   "D0496": {
+    "T1_words_needed_directly": 6,
+    "in_common_subset": 6
+   }
+  },
+  "five_line_T1_relation": "previous T1 values (e.g. D0496 twelve T1, direct + induced) include IBP-induced weights; here only the direct native-word weights on the shared T1 words enter, so previous T1 = this direct common part + direct T1 words outside it + induced weights",
+  "statement": "For each graph, its previously reported direct three-/four-line Born sum = its part on the common subset + its part on requests outside it; the subsets are disjoint request sets, so adding this common-subset sum to the complements reproduces, never double counts, the earlier partial values. Only DIRECT native-word weights enter; IBP-induced daughter weights (e.g. D0496's 204 direct four-line words that are also induced daughters) are not included here and stay in the induced-chain results.",
+  "every_graph_all_equals_common_plus_complement_exactly": true,
+  "comparisons": {
+   "D0496_direct_three_line": {
+    "previous_twice_real_by_order_-2_-1_0": [
+     "-8.6057786514923769e-35",
+     "-3.3506238403769445e-6",
+     "-7.650928681961221e-7"
+    ],
+    "canonical_all_requests": [
+     "-8.6057786514923769e-35",
+     "-3.3506238403769445e-6",
+     "-7.650928681961221e-7"
+    ],
+    "max_abs_difference": "1.0402e-41",
+    "in_common_subset": [
+     "1.3266817395168506e-15",
+     "-4.429398932787803e-6",
+     "7.7653690561534637e-7"
+    ],
+    "complement_D0496_only_requests": [
+     "-1.3266817395168506e-15",
+     "1.0787750924108586e-6",
+     "-1.5416297738114685e-6"
+    ],
+    "requests_total_in_common": [
+     86,
+     68
+    ]
+   },
+   "D0496_direct_four_line": {
+    "previous_twice_real_by_order_-2_-1_0": [
+     "1.7112266993928497e-5",
+     "-3.117562188965641e-5",
+     "0.0080221105147732544"
+    ],
+    "canonical_all_requests": [
+     "1.7112266993928497e-5",
+     "-3.117562188965641e-5",
+     "0.0080221105147732544"
+    ],
+    "max_abs_difference": "1.4684e-38",
+    "in_common_subset": [
+     "-0.0021795984316504482",
+     "-0.0096851986844153699",
+     "-0.011430743026326985"
+    ],
+    "complement_D0496_only_requests": [
+     "0.0021967106986443767",
+     "0.0096540230625257135",
+     "0.019452853541100239"
+    ],
+    "requests_total_in_common": [
+     1272,
+     851
+    ]
+   },
+   "D0937+D0939_direct_3_line_raw": {
+    "previous_raw_complex_by_order": {
+     "-2": [
+      1.4266482068817857e-29,
+      -3.52062330746912e-31
+     ],
+     "-1": [
+      -5.047550421471208e-11,
+      -0.9255526732960917
+     ],
+     "0": [
+      5.372417902768058,
+      -0.5642785806716083
+     ]
+    },
+    "canonical_all_requests": {
+     "0": [
+      5.372417902768058,
+      -0.5642785806716083
+     ],
+     "-1": [
+      -5.047550421471208e-11,
+      -0.9255526732960917
+     ],
+     "-2": [
+      1.4266482068817857e-29,
+      -3.52062330746912e-31
+     ]
+    },
+    "max_abs_difference": 0.0,
+    "max_relative_difference": 0.0,
+    "in_common_subset": {
+     "0": [
+      5.3724179023920575,
+      -0.3268060399783961
+     ],
+     "-1": [
+      -1.6569020950131587e-10,
+      -1.4139161449914566
+     ],
+     "-2": [
+      -3.313331651114433e-11,
+      2.1705227046079446e-11
+     ]
+    },
+    "complement": {
+     "0": [
+      3.7600013997385494e-10,
+      -0.23747254069321222
+     ],
+     "-1": [
+      1.1521470528660379e-10,
+      0.48836347169536487
+     ],
+     "-2": [
+      3.313331651114433e-11,
+      -2.1705227046079446e-11
+     ]
+    },
+    "previous_integrated_words": 90
+   },
+   "D0937+D0939_direct_4_line_raw": {
+    "previous_raw_complex_by_order": {
+     "-2": [
+      -3.221912458602605e-11,
+      -12.357830462265298
+     ],
+     "-1": [
+      -26.003601489667098,
+      12.695647028726212
+     ],
+     "0": [
+      203.84966416503008,
+      -207.0743979138011
+     ]
+    },
+    "canonical_all_requests": {
+     "0": [
+      203.84966416503008,
+      -207.0743979138011
+     ],
+     "-1": [
+      -26.003601489667098,
+      12.695647028726212
+     ],
+     "-2": [
+      -3.221912458602605e-11,
+      -12.357830462265298
+     ]
+    },
+    "max_abs_difference": 0.0,
+    "max_relative_difference": 0.0,
+    "in_common_subset": {
+     "0": [
+      -208.84453082671428,
+      394.467613215025
+     ],
+     "-1": [
+      67.30928381646976,
+      165.39291549969482
+     ],
+     "-2": [
+      2.0595084410115728e-10,
+      -2.9877306707604974
+     ]
+    },
+    "complement": {
+     "0": [
+      412.6941949917443,
+      -601.5420111288261
+     ],
+     "-1": [
+      -93.31288530613685,
+      -152.69726847096862
+     ],
+     "-2": [
+      -2.3816996868718334e-10,
+      -9.370099791504801
+     ]
+    },
+    "previous_integrated_words": 1224
+   }
+  },
+  "planar_low_line_requests": {
+   "D0934": {
+    "D0934 chart, no kernel yet": 174,
+    "D0937 chart, kernel, in common subset": 919,
+    "scaleless": 1180,
+    "D0937 chart, kernel, planar only": 64
+   },
+   "D0938": {
+    "D0934 chart, no kernel yet": 174,
+    "D0937 chart, kernel, in common subset": 919,
+    "scaleless": 1180,
+    "D0937 chart, kernel, planar only": 64
+   }
+  },
+  "non_D0937_chart_3_4_line_requests": 348,
+  "seconds": 1.7680189767852426
+ },
+ "controls": {
+  "physical_native_chart_lookup_vs_canonical_relabel": {
+   "D0937": {
+    "native_words": 1314,
+    "relative_difference_native_lookup_vs_canonical": 0.0,
+    "identical_exactly": true
+   },
+   "D0939": {
+    "native_words": 1314,
+    "relative_difference_native_lookup_vs_canonical": 0.0,
+    "identical_exactly": true
+   },
+   "D0496": {
+    "native_words": 1386,
+    "relative_difference_native_lookup_vs_canonical": 0.0,
+    "identical_exactly": true
+   }
+  },
+  "physical_IBP_symmetry_identities_of_kernel_tables": {
+   "description": "every non-trivial sector automorphism image of each common-subset word, evaluated with the independent kernel tables, must equal the word's own kernel",
+   "identities_tested": 1082,
+   "multi_term_identities": 1047,
+   "images_with_a_word_outside_the_kernel_tables": 0,
+   "max_scaled_difference": 6.640396372013833e-21,
+   "failures_above_1e-20": [],
+   "failure_count": 0
+  },
+  "label_flips": {
+   "D0938_without_loop_reversal_integration_variable_invariance": {
+    "relative_change_of_n_l^1_sum": 0.0,
+    "identical_exactly": true,
+    "common_requests_still_hit": 925,
+    "meaning": "l -> -l is a change of integration variable: pointwise the integrand is wrong (the request census control misses native witnesses by 98-149%), but every integral, hence this sum, is unchanged. This is a physical invariance check, not a discriminating flip."
+   },
+   "beam_helicity_labels_swapped_n_l^1": {
+    "relative_change_of_n_l^1_sum": 0.021995045186884228
+   },
+   "planar_ordered_colours_swapped": {
+    "relative_change_of_n_l^1_sum": 0.20541021585750865
+   },
+   "D0496_with_light_box_colour_vector": {
+    "exact_ratio_to_correct_by_order_real_part": {
+     "-4": null,
+     "-3": "-6",
+     "-2": "-6",
+     "-1": "-6",
+     "0": "-6"
+    }
+   },
+   "D0496_relabelled_n_l^1": {
+    "n_l^1_shift_equals_D0496_block_exactly": true,
+    "relative_change_of_n_l^1_sum": 4.415471601967454
+   },
+   "beam_crossed_kinematics": {
+    "common_sectors": 35,
+    "common_sectors_whose_beam_crossing_is_the_same_integral_family_key": 20,
+    "three_line_part_relative_change_with_beam_crossed_kernels": 0.03031532707948422,
+    "note": "crossed requests are never merged with identity ones: none of the five graphs produces a crossed 3/4-line request, and the registry keeps D0934/beam etc. as separate targets"
+   }
+  }
+ },
+ "mapping_checks": {
+  "inverse_roundtrip_exact": {
+   "D0934": {
+    "source_words_checked": 7962,
+    "mismatched_words": 0,
+    "stray_nonzero_words": 0,
+    "exact": true,
+    "seconds": 3.5751123623922467
+   },
+   "D0938": {
+    "source_words_checked": 7962,
+    "mismatched_words": 0,
+    "stray_nonzero_words": 0,
+    "exact": true,
+    "seconds": 3.0167703004553914
+   },
+   "D0937": {
+    "source_words_checked": 9870,
+    "mismatched_words": 0,
+    "stray_nonzero_words": 0,
+    "exact": true,
+    "seconds": 1.7187894498929381
+   },
+   "D0939": {
+    "source_words_checked": 9870,
+    "mismatched_words": 0,
+    "stray_nonzero_words": 0,
+    "exact": true,
+    "seconds": 1.6824605762958527
+   },
+   "D0496": {
+    "source_words_checked": 10318,
+    "mismatched_words": 0,
+    "stray_nonzero_words": 0,
+    "exact": true,
+    "seconds": 1.266157265752554
+   }
+  },
+  "projection_commutes_with_mapping": {
+   "D0934": {
+    "requests_compared": 9141,
+    "mismatches": 0,
+    "exact": true,
+    "seconds_project_native_then_map_2_numbers_per_word": 7.272675620391965,
+    "seconds_map_all_columns_then_project": 8.529920624569058
+   },
+   "D0938": {
+    "requests_compared": 9141,
+    "mismatches": 0,
+    "exact": true,
+    "seconds_project_native_then_map_2_numbers_per_word": 8.812828684225678,
+    "seconds_map_all_columns_then_project": 7.412996520288289
+   },
+   "D0937": {
+    "requests_compared": 9456,
+    "mismatches": 0,
+    "exact": true,
+    "seconds_project_native_then_map_2_numbers_per_word": 14.89168341178447,
+    "seconds_map_all_columns_then_project": 10.666925283148885
+   },
+   "D0939": {
+    "requests_compared": 9456,
+    "mismatches": 0,
+    "exact": true,
+    "seconds_project_native_then_map_2_numbers_per_word": 12.88242772128433,
+    "seconds_map_all_columns_then_project": 11.499924896284938
+   },
+   "D0496": {
+    "requests_compared": 9890,
+    "mismatches": 0,
+    "exact": true,
+    "seconds_project_native_then_map_2_numbers_per_word": 11.181610605679452,
+    "seconds_map_all_columns_then_project": 10.603181861341
+   }
+  }
+ },
+ "coverage": {
+  "D0934": {
+   "flavour": "n_l^1",
+   "canonical_requests": 9141,
+   "in_common_subset": 925,
+   "by_lines": {
+    "2": [
+     15,
+     0
+    ],
+    "3": [
+     401,
+     68
+    ],
+    "4": [
+     1936,
+     851
+    ],
+    "5": [
+     3501,
+     6
+    ],
+    "6": [
+     2517,
+     0
+    ],
+    "7": [
+     716,
+     0
+    ],
+    "8": [
+     55,
+     0
+    ]
+   }
+  },
+  "D0938": {
+   "flavour": "n_l^1",
+   "canonical_requests": 9141,
+   "in_common_subset": 925,
+   "by_lines": {
+    "2": [
+     15,
+     0
+    ],
+    "3": [
+     401,
+     68
+    ],
+    "4": [
+     1936,
+     851
+    ],
+    "5": [
+     3501,
+     6
+    ],
+    "6": [
+     2517,
+     0
+    ],
+    "7": [
+     716,
+     0
+    ],
+    "8": [
+     55,
+     0
+    ]
+   }
+  },
+  "D0937": {
+   "flavour": "n_l^1",
+   "canonical_requests": 9456,
+   "in_common_subset": 925,
+   "by_lines": {
+    "2": [
+     2,
+     0
+    ],
+    "3": [
+     299,
+     68
+    ],
+    "4": [
+     1942,
+     851
+    ],
+    "5": [
+     3692,
+     6
+    ],
+    "6": [
+     2696,
+     0
+    ],
+    "7": [
+     760,
+     0
+    ],
+    "8": [
+     65,
+     0
+    ]
+   }
+  },
+  "D0939": {
+   "flavour": "n_l^1",
+   "canonical_requests": 9456,
+   "in_common_subset": 925,
+   "by_lines": {
+    "2": [
+     2,
+     0
+    ],
+    "3": [
+     299,
+     68
+    ],
+    "4": [
+     1942,
+     851
+    ],
+    "5": [
+     3692,
+     6
+    ],
+    "6": [
+     2696,
+     0
+    ],
+    "7": [
+     760,
+     0
+    ],
+    "8": [
+     65,
+     0
+    ]
+   }
+  },
+  "D0496": {
+   "flavour": "n_l^0",
+   "canonical_requests": 9890,
+   "in_common_subset": 925,
+   "by_lines": {
+    "2": [
+     2,
+     0
+    ],
+    "3": [
+     307,
+     68
+    ],
+    "4": [
+     2049,
+     851
+    ],
+    "5": [
+     3883,
+     6
+    ],
+    "6": [
+     2808,
+     0
+    ],
+    "7": [
+     776,
+     0
+    ],
+    "8": [
+     65,
+     0
+    ]
+   }
+  },
+  "union_all_five_graphs": {
+   "requests": 13434,
+   "in_common_subset": 925,
+   "remaining": 12509,
+   "remaining_by_lines": {
+    "6": 4183,
+    "5": 4967,
+    "3": 366,
+    "7": 1342,
+    "4": 1516,
+    "8": 120,
+    "2": 15
+   }
+  }
+ },
+ "benchmark": {
+  "repeats_min_of": 3,
+  "threads": 1,
+  "identical_physical_output_all_routes_exact": true,
+  "end_to_end_seconds": {
+   "no_reuse_kernels_evaluated_per_graph_then_contract_each_graph": 3.380032061599195,
+   "reuse_kernels_evaluated_once_born_collected_then_one_contraction_per_flavour": 0.7633969085291028,
+   "reuse_kernels_from_exact_cache_file_then_one_contraction_per_flavour": 0.29620723333209753
+  },
+  "component_seconds": {
+   "kernel_evaluation_and_exact_conversion_once_per_event": 0.6519108265638351,
+   "exact_contraction_graph_separate": 0.6355887483805418,
+   "exact_contraction_merged": 0.3048708997666836,
+   "binary64_contraction_graph_separate": 0.0099929915741086,
+   "binary64_contraction_merged": 0.00416047777980566
+  },
+  "kernel_evaluations": {
+   "no_reuse": 5,
+   "reuse": 1,
+   "cached": 0
+  },
+  "request_kernel_products": {
+   "separate": 4625,
+   "merged": 1850
+  },
+  "one_time_mapping_seconds": {
+   "map_full_colour_D0934": 7.361065360717475,
+   "map_full_colour_D0938": 6.459049754776061,
+   "map_full_colour_D0937": 9.94704887829721,
+   "map_full_colour_D0939": 10.620001263916492,
+   "map_full_colour_D0496": 10.17357413470745,
+   "registry": 4.784981654025614
+  },
+  "born_projection_seconds_after_full_colour_map": {
+   "D0934": 1.168855263851583,
+   "D0938": 0.953946765512228,
+   "D0937": 0.719876404851675,
+   "D0939": 0.8799236323684454,
+   "D0496": 0.42960772663354874
+  },
+  "note": "kernel evaluation (sunset formulae, massless endpoint and tensor tables at the event) dominates; the Born-collected merged contraction removes the repeated per-graph kernel work and the duplicated request products. Mapping/projection are per event-chart setup costs, listed separately."
+ },
+ "timings_seconds": {
+  "load_sources": 32.57561136689037,
+  "colour_identification": 10.07879037130624,
+  "registry": 4.784981654025614,
+  "map_full_colour_D0934": 7.361065360717475,
+  "map_full_colour_D0938": 6.459049754776061,
+  "map_full_colour_D0937": 9.94704887829721,
+  "map_full_colour_D0939": 10.620001263916492,
+  "map_full_colour_D0496": 10.17357413470745,
+  "kernel_evaluation_at_event": 0.9717045482248068,
+  "kernel_exact_conversion": 0.0659766998142004,
+  "controls": 19.118937043473125,
+  "total": 222.47893586661667
+ },
+ "peak_rss_MiB": 1334.44921875,
+ "fixture": {
+  "file": "family-sharing-common-born-fixture.json.gz",
+  "logical_sha256": "ea0332095c4f8e87b3eb6693573675395c4436ea39ef7a6584271bcb783f425a",
+  "requests": 925
+ },
+ "input_sensitivity_checks": {
+  "n_l^1": {
+   "T1_boundary_s0_minus_s4_abs": 1.6236083646684572e-24,
+   "D0934_supplied_colours_minus_identified_vector_abs_raw": 1.0209342923544688e-06,
+   "D0938_supplied_colours_minus_identified_vector_abs_raw": 2.706515269335227e-07,
+   "largest_raw_coefficient_of_the_sum": 51395.299739596674,
+   "measured_variations_GeV_minus2": {
+    "T1_boundary_s0_minus_s4": 7.514035749172062e-31,
+    "D0934_supplied_colours_minus_identified_vector": 4.724868963011075e-13,
+    "D0938_supplied_colours_minus_identified_vector": 1.252571305495692e-13
+   },
+   "sum_of_original_listed_variations_GeV_minus2": 5.977440268506767e-13
+  },
+  "n_l^0": {
+   "T1_boundary_s0_minus_s4_abs": 2.510734529607038e-24,
+   "D0496_route_C_minus_route_A_abs_raw": 2.146767483765291e-10,
+   "D0496_vanishing_colour_components_fit_noise_abs_raw": 9.892721941981572e-11,
+   "largest_raw_coefficient_of_the_sum": 226934.4864747944,
+   "measured_variations_GeV_minus2": {
+    "T1_boundary_s0_minus_s4": 1.1619642656867189e-30,
+    "D0496_route_C_minus_route_A": 9.935208495594624e-17,
+    "D0496_vanishing_colour_components_fit_noise": 4.5783372361380725e-17,
+    "D0496_2c_plus_3c_epsilon": 5.804741340499658e-12
+   },
+   "sum_of_original_listed_variations_GeV_minus2": 5.8048864759569756e-12,
+   "D0496_2c_plus_3c_epsilon_abs_raw": 1.2542695975608709e-05,
+   "full_D0496_spin_fit_comparison": {
+    "canonical_requests_checked_exactly": 925,
+    "native_source_words_reaching_subset": 948,
+    "fitted_numerator_variation": "unconstrained quadratic minus affine through Ds = 6, 8",
+    "affine_terms_2c_plus_3c_epsilon": {
+     "raw_by_order_GeV_minus2": {
+      "-4": 0.0,
+      "-3": 7.601816591069729e-73,
+      "-2": 5.795171281704672e-14,
+      "-1": 3.7516799675065394e-14,
+      "0": -5.522669514641184e-12
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": -5.440742482987373e-12
+    },
+    "additional_c_epsilon_squared": {
+     "raw_by_order_GeV_minus2": {
+      "-4": 0.0,
+      "-3": 0.0,
+      "-2": 0.0,
+      "-1": 3.8009082955348647e-73,
+      "0": 2.897585640852336e-14
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": 2.897585640852336e-14
+    },
+    "full_empirical_shift": {
+     "raw_by_order_GeV_minus2": {
+      "-4": 0.0,
+      "-3": 7.601816591069729e-73,
+      "-2": 5.795171281704672e-14,
+      "-1": 3.7516799675065394e-14,
+      "0": -5.49369365823266e-12
+     },
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": -5.41176662657885e-12
+    },
+    "scope": "One D0496 all-spin subset at the archived event. Common numerator-fit bias is unmeasured."
+   }
+  }
+ },
+ "precision_scope": "Empirical colour, fit and transport variations on the selected inputs. The complete quadratic fit comparison includes c times epsilon squared. Shared numerator and scalar biases are unmeasured."
+}
