@@ -1,6 +1,6 @@
-# Complete inner-triangle reduction for the current T1 sector 126 requests
+# Triangle reduction and two integrated scalar words in T1 sector 126
 
-The analytic inner-loop reduction covers **532/532 D0937 single-light and 533/533 D0496 zero-light requests** selected by the 500 GeV helicity-11 singlet projection. The two graphs share 105 distinct inner numerators and propagator-power combinations in native sector 222. Each reduces to a pair of scalar bubble functions, with a regular one-bubble limit when their arguments coincide. The five external scattering invariants remain symbolic at $m_t^2=1$ and $m_H^2/m_t^2=1562500/3003289$. The outer loop still needs to be integrated. [Complete signed table](fixtures/two-loop-gg-s126-complete-inner.json.gz) · [Independent checks and timings](fixtures/two-loop-gg-s126-complete-inner-checks.json)
+The analytic inner-loop reduction covers **532/532 D0937 single-light and 533/533 D0496 zero-light requests** selected by the 500 GeV helicity-11 singlet projection. The two graphs share 105 distinct inner numerators and propagator-power combinations in native sector 222. Each reduces to a pair of scalar bubble functions, with a regular one-bubble limit when their arguments coincide. The five external scattering invariants remain symbolic at $m_t^2=1$ and $m_H^2/m_t^2=1562500/3003289$. The unit scalar word and the same word weighted by $Z=\ell\cdot p_2$ have been integrated through both loops. [Inner table](fixtures/two-loop-gg-s126-complete-inner.json.gz) · [Inner validation](fixtures/two-loop-gg-s126-complete-inner-checks.json) · [Signed two-word results](fixtures/two-loop-gg-s126-two-word-physical.json)
 
 The source counts combine 110 D0937 or 111 D0496 native contact integrals with 457 daughters of mask 223. There are 35 shared labels in each union. Another seven-line sector, mask 254, has 327 and 331 raw requests respectively. Its subsequent reduction can supply additional integrals in this sector.
 
@@ -92,4 +92,47 @@ The complete tensor builder, its independent checker and point evaluator use the
 
 ```sh
 python -B reduction/cluster/replay_s126_tensor_triangle.py "$work/fresh" > "$work/receipt.json"
+```
+
+## Eliminating the outer numerator and evaluating two complete integrals
+
+The lightlike external leg gives $x-y=s-2Z$, where $s=(p_1+p_2)^2$. For a shifted scalar kernel put $D'=D+2d$. Integrate the derivative of $t^{a-1}(1-t)^{b-1}[y+t(x-y)]^{D'/2-a-b-c+1}$ from zero to one and include the beta and gamma prefactors above. The endpoint at $a=1$ or $b=1$ gives a pinched bubble. For $w>0$ the resulting recurrence is
+
+$$
+Z^w I^{D'}_{abc}
+=\frac{s}{2}Z^{w-1} I^{D'}_{abc}
++\frac{D'-a-b-c}{D'-2a-2b}Z^{w-1}
+\left(I^{D'}_{a-1,b,c}-I^{D'}_{a,b-1,c}\right).
+$$
+
+Each step lowers $w$ by one. The recurrence retains both signed daughters, all spectator powers and the external dot products in the tensor reduction. It eliminates explicit $Z$ on the full triangle for the 393 affected words in each graph. The 559 requested kernel and $Z$ combinations share 769 nodes. They end in 109 full-triangle kernels at $w=0$ and 324 pinched bubble kernels. These counts describe intermediate integrands. Independent momentum-space IBP and the original tensor table give 5,325 exact rational coefficient comparisons at two unequal-scale samples and one coincident sample. Reversing the relative contact sign failed on all 393 affected words in both graphs at each unequal-scale sample. [Transfer table](fixtures/two-loop-gg-s126-outer-isp.json.gz) · [Builder and exact checks](cluster/reduce_s126_outer_isp.py)
+
+With unit powers on the six propagators, let $J_1$ and $J_Z$ denote the two-loop integrals with numerators $1$ and $Z$. In the top-exchanged routing, pinching $A$ takes native mask 222 to 218 (paper mask 62, $T_1[37]$), and pinching $B$ takes it to 214 (paper mask 94, $T_1[45]$). The two canonical bubble normalizations are $(1-2\epsilon)\epsilon^3\sqrt{G_2}$ and $T_1[80]=\epsilon^4\sqrt{R_2}\,J_1$. On the recorded physical sheets,
+
+$$
+2\epsilon^4 J_Z=\frac{s\,T_1[80]}{\sqrt{R_2}}
+                 +\frac{T_1[45]-T_1[37]}{\sqrt{G_2}} .
+$$
+
+The evaluation checks the native routing and positive roots. The separate bubble Laurent series also reproduce the formula before cancellation of their $(1-2\epsilon)$ factors. The measure is $d^Dk/(i\pi^{D/2})$ for each loop, $m_t^2=\mu^2=1$, with the raw gamma-function normalization. The 500 GeV point uses the exact rational representation of the stored binary64 event. The second point uses the five paper1 invariants with the fixed rational Higgs mass ratio $1562500/3003289$. [Canonical basis and boundary data](https://arxiv.org/abs/2312.08131) · [Scalar projection and convolution](cluster/evaluate_s126_isp_corner.py)
+
+| Scalar integral $J_Z$ | Simple pole | Finite coefficient | Finite difference between $s_4$ and $s_0$ boundaries |
+|---|---:|---:|---:|
+| Archived 500 GeV | $1.15229772-0.40382637i$ | $1.43866293+3.72629910i$ | $1.02\times 10^{-28}$ |
+| Fixed-mass paper1 | $0.37229371-0.10022826i$ | $-0.71396951+1.26781978i$ | $6.17\times 10^{-29}$ |
+
+At 500 GeV the signed helicity-11 singlet coefficients combine the direct graph weights and the daughters already induced by mask 223. Both words have regulator weights regular at $\epsilon=0$, so scalar weight four suffices for their finite terms.
+
+| Graph and light-flavour power | Finite $Z$ word alone | Simple pole of the two words | Finite sum of the two words |
+|---|---:|---:|---:|
+| D0937, $n_l^1$ | $1100.41708+938.95720i$ | $1357.13924-283.73238i$ | $2125.70390+5160.21382i$ |
+| D0496, $n_l^0$ | $-41489.19134-83757.61913i$ | $-170941.68824+65080.38502i$ | $-306121.78109-776155.79442i$ |
+
+The propagated finite scalar uncertainties of the two sums are $5.70\times10^{-20}$ and $5.96\times10^{-18}$, conditional on the archived binary64 numerator fits. This graph pair contributes only to the displayed flavour powers. There are 530 and 531 other current sector-126 words respectively, and further weights can enter from mask 254. [Endpoint coefficients, native weights, signed results and source hashes](fixtures/two-loop-gg-s126-two-word-physical.json)
+
+Starting from the stored inner table, numerator weights and transported scalar masters, the local replay took **1.433 s** end to end. Symbolic construction took 0.00320 s, exact validation took 0.710 s, and constructing the two endpoints and convolving the graph weights took 0.620 s. The rules are analytic and require zero interpolation probes. A one-CPU UBELIX gratis job reproduced both outputs byte for byte after decoding the symbolic table, in **3.577 s** of worker time and **8 s** of Slurm elapsed time. The earlier 38-master transports from $s_4$ and $s_0$ took 24.06 and 28.42 s at 500 GeV (preparation 1.81 and 3.22 s). At fixed-mass paper1 they took 10.39 and 6.21 s (preparation 1.41 and 2.81 s). [Measurements and 17 input hashes](fixtures/two-loop-gg-s126-outer-isp-checks.json) · [UBELIX batch script](cluster/s126_outer_isp.sbatch)
+
+```sh
+work=$(mktemp -d)
+python -B reduction/cluster/replay_s126_outer_isp.py "$work/replay" > "$work/receipt.json"
 ```

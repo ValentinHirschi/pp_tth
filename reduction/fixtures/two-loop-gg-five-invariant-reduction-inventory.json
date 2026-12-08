@@ -123,7 +123,7 @@
       ],
       "remaining_inner_tensor_targets_per_graph": 0,
       "seven_analytic_scalar_triangle_rules": true,
-      "outer_integration": "open",
+      "outer_integration": "Two six-line unit-spectator words integrated for each 500 GeV H11 singlet source, the unit corner and its Z-weighted first moment.",
       "scalar_inner_replay_wall_seconds": 2.362214030697942,
       "scalar_inner_phases": {
         "source_selection_seconds": 0.4968286817893386,
@@ -180,7 +180,19 @@
           "cpus": 1,
           "receipt": "reduction/fixtures/two-loop-gg-s126-ubelix.json"
         }
-      }
+      },
+      "outer_integrated_words_D0937_D0496": [
+        2,
+        2
+      ],
+      "remaining_current_words_D0937_D0496": [
+        530,
+        531
+      ],
+      "outer_Z_recurrence_active_words_per_graph": 393,
+      "outer_Z_checks": 5325,
+      "outer_Z_local_replay_seconds": 1.4333206275478005,
+      "outer_Z_ubelix_worker_seconds": 3.577075889101252
     },
     "physical_master_transport": {
       "coordinates": "archived 500 GeV, top-exchanged, exact archived binary64 masses and invariants",
@@ -348,6 +360,22 @@
     "reduction/cluster/s126_inner.sbatch": {
       "sha256": "1d836f739108748626a0f3e039626465a3573bcbac66c18cd52da81e460f6a64",
       "bytes": 491
+    },
+    "reduction/cluster/replay_s126_outer_isp.py": {
+      "sha256": "c8d896da7b2ee399a4a04582cbc8b497742b6086d2440fc6453c42af129d424c",
+      "bytes": 2159
+    },
+    "reduction/cluster/reduce_s126_outer_isp.py": {
+      "sha256": "bd94aac44e722892797cb97e0d2dbd9922146f006bdd02506416b3f5cfaf8516",
+      "bytes": 7816
+    },
+    "reduction/cluster/evaluate_s126_isp_corner.py": {
+      "sha256": "aa7ac9c3ec4a5eef12b8ba9822504211d2313c59e8a06144f6959a4444bd971e",
+      "bytes": 10645
+    },
+    "reduction/cluster/s126_outer_isp.sbatch": {
+      "sha256": "641df3dadc7c649e4ca9212e747748a69bac06a9382da656a37eaa4d37bcf710",
+      "bytes": 485
     }
   },
   "reproducible_existing_inputs": {
@@ -538,6 +566,20 @@
     "reduction/fixtures/two-loop-gg-s126-ubelix.json": {
       "sha256": "cbdfe47b6f7e1e6637f5ee1bbba2e1184fde3a339384b20a787232490baea32f",
       "bytes": 8115
+    },
+    "reduction/fixtures/two-loop-gg-s126-outer-isp.json.gz": {
+      "sha256": "11f9cf4b0411051bb141d4904f13e4b45c15bdb7646f141d67080685280f0993",
+      "bytes": 6992,
+      "uncompressed_sha256": "1439b2fc1624057c22e79edcf6dd82f8156dbc17b18d13e208f1032cf5dc6568",
+      "uncompressed_bytes": 21531
+    },
+    "reduction/fixtures/two-loop-gg-s126-outer-isp-checks.json": {
+      "sha256": "8d0ae59954fdb3e02d9b6578e3e71bbbbfc5e529856cb9a3c100e517016c6efc",
+      "bytes": 7754
+    },
+    "reduction/fixtures/two-loop-gg-s126-two-word-physical.json": {
+      "sha256": "2498f4b3821e351d44b25c9220a953c5fb2a10b635a414e07ff460f3486512b4",
+      "bytes": 39516
     }
   },
   "reproduction_documents": {
@@ -554,8 +596,8 @@
       "bytes": 21707
     },
     "reduction/NONPLANAR_S126.md": {
-      "sha256": "d23f62dfd084a47e3040cce0add7f22d3abf5b585a852780ebc61e1a80074462",
-      "bytes": 9918
+      "sha256": "d64bbaa65c4f55c3e0dcf073be882a381eb479a3ed52d15a18b3f6bec8d05518",
+      "bytes": 14980
     }
   },
   "crosscheck_reproduction": {
