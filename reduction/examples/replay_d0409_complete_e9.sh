@@ -33,6 +33,9 @@ done
 python3 -B reduction/cluster/verify_d0409_t2_integrals.py "$work/pinned/physical-edge10.json" "$work/plan.json" \
   "$fx/two-loop-gg-d0409-one-scale-components.json" "$fx/two-loop-gg-d0409-e9-onshell-increment.json" "$bin/d0409_deep" "$work/gamma" > "$work/checked-gamma.json"
 python3 -B reduction/cluster/verify_d0409_e9_e12_partition.py "$root" > "$work/checked-partition.json"
+python3 -B reduction/cluster/verify_d0409_scaleless.py "$root" > "$work/scaleless.json"
+cmp "$work/scaleless.json" "$fx/two-loop-gg-d0409-scaleless-sectors.json"
+python3 -B reduction/cluster/verify_d0409_e9_quartic.py --root "$root" > "$work/quartic.json"
 python3 -B - "$work" <<'PY'
 import json,pathlib,sys
 d=pathlib.Path(sys.argv[1]);get=lambda k:json.loads((d/(k+".json")).read_bytes())
