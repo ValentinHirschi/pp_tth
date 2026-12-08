@@ -77,6 +77,15 @@ def combine(inputs):
     common_zero = [g for g in common if short[g]["class"].startswith("scaleless")]
     if len(common_zero) != 4:
         raise ValueError("Expected four scaleless graphs in the overlap")
+    # D0310 and D0312 carry a scale. Their four-gluon tensor vanishes for the
+    # transverse beam reference vectors used at this event.
+    reference_zero = {"c32606de3841dc290798c2e0545ab862", "abd81756e9f45d83089a0c65a667ff04"}
+    nonzero_overlap = common.difference(common_zero, reference_zero)
+    if not reference_zero <= common or len(nonzero_overlap) != 4:
+        raise ValueError("Incorrect polarization-dependent overlap")
+    for g in reference_zero:
+        if any(Decimal(v) != 0 for m in MEASURES for v in short[g][m]):
+            raise ValueError("Shared four-gluon tensor should vanish for these reference vectors")
     shared_error = max(abs(Decimal(partners[g][measure][i]) - Decimal(short[g][measure][i]))
                        for g in common for measure in MEASURES for i in range(len(ORDERS)))
     if shared_error > Decimal("2e-20"):
@@ -101,6 +110,9 @@ def combine(inputs):
     return {
         "scope": inputs["scope"], "orders": list(ORDERS), "unique_graphs": len(combined),
         "overlap_ids": sorted(common), "scaleless_overlap_ids": sorted(common_zero),
+        "polarization_zero_overlap_ids": sorted(reference_zero),
+        "nonzero_overlap_ids": sorted(nonzero_overlap),
+        "overlap_graphs_across_five_flavour_assignments": 5 * len(common),
         "overlap_largest_abs_difference_GeV_minus2": str(shared_error),
         "measure_largest_abs_difference_GeV_minus2": str(worst_exp),
         "new_short": write_series(source_sums[0]),
