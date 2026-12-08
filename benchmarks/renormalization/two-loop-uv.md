@@ -16,7 +16,7 @@ All two-loop constants are taken from Agarwal et al., App. A.1, eqs. (39)–(46)
 | --- | --- | --- | --- |
 | $1$ ($C_F^2$, $C_FC_A$, $C_A^2$) | complete (new: $Z_Q$, $Z_m$) | complete | bare $M^2$, $D M^1_{\rm gauge}$, $D^2B$ |
 | $n_l$ | complete | complete | $gg$: $DM^1_l$ (with the native bare $M^2$) |
-| $n_h$ | complete (new: $Z_q$, $Z_Q$, $Z_m$, $\zeta^{(2)}$, two-loop $\alpha_s$) | missing: two-loop heavy-loop gluon residue | $DM^1_h$ |
+| $n_h$ | complete (new: $Z_q$, $Z_Q$, $Z_m$, $\zeta^{(2)}$, two-loop $\alpha_s$) | missing: two-loop heavy-loop gluon residue | $q\bar q$ mass insertion evaluated at 500 GeV and three published points. $gg$ still requires $DM^1_h$. |
 | $n_l^2$, $n_ln_h$, $n_h^2$ | complete | complete | none |
 
 The printed $C_F^2$ and $C_A$ constants contain `4 ln(2π²)`, `−2 ln(2π²)` ($Z_Q$) and `2 ln(2π²)`, `−ln(2π²)` ($Z_m$). This is read as multiples of $\pi^2\ln 2$. The pole-mass control below fixes that reading: the literal logarithm misses it by 0.43 in the $x^2$ coefficient.
@@ -66,7 +66,7 @@ The largest ratio to the allowance is 0.17.
 
 The new $n_hC_A$ component uses the $C_F=0$ slice, where $\delta^1=0$ and $DM^1_h$ drops out exactly. It tests the two-loop $\alpha_s$ $C_AT_Fn_h$ term, $\zeta^{(2)}_{C_A}$, the $2z_0z_h$ cross term and the decoupling re-expansion against the published finite values.
 
-For $n_hC_F$, the leading part of the missing term is exact: $(DM^1_h)_{-1}=-\tfrac43T_F(DB)_0$. With it, the renormalized ε⁻² equals the infrared prediction $-2C_F\,M^1_{h,\rm ren}$, which uses the published one-loop $h$. The ratios are 1.02, 1.92 and 0.78 across the three points. The implied finite value of the missing $\delta^1DM^1_h$ is 375.13, 378.60 and 599.99 (±0.09–0.13). These are derived from the publication and are not checked.
+For $n_hC_F$, the leading part of the missing term is exact: $(DM^1_h)_{-1}=-\tfrac43T_F(DB)_0$. With it, the renormalized ε⁻² equals the infrared prediction $-2C_F\,M^1_{h,\rm ren}$, which uses the published one-loop $h$. The ratios are 1.02, 1.92 and 0.78 across the three points. The bare and renormalized reference columns imply finite values of 375.13, 378.60 and 599.99 for $\delta^1DM^1_h$. An explicit internal-mass derivative gives **375.1265, 378.6068 and 599.9933**. With that native input the $n_hC_F$ finite coefficients agree within 0.074 of the published comparison allowance. The comparison uses the reference bare two-loop amplitude. [Native derivative, independent mass variation and three-point comparison](mass-insertion-nh.md)
 
 **Strict-bound exceptions.** Five pole entries exceed ratio 1. In every case the bound is dominated by a single published two-loop bare pole entry, and the counterterm side contributes about $10^{-10}$:
 
