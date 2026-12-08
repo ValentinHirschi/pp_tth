@@ -57,7 +57,7 @@ The 18 paired unit-source fits used 16 to 112 lifting primes. The opposite dot p
 
 ## Scaleless terms in the remaining numerator
 
-Of the other 5,204 native words, **1,294 integrate to zero at every Laurent order** in dimensional regularization. They occupy 136 of the 218 denominator sectors in the complete uncut numerator. Together with the 105 words evaluated above, this leaves **3,910 words in 79 sectors** of this oriented graph at the selected helicity and colour. The zero integrals are disjoint from the two-face value. [Sector-by-sector certificates and input hashes](fixtures/two-loop-gg-d0409-scaleless-sectors.json) · [Reproducible verifier](cluster/verify_d0409_scaleless.py)
+Of the other 5,204 native words, **1,294 integrate to zero at every Laurent order** in dimensional regularization. They occupy 136 of the 218 denominator sectors in the complete uncut numerator. The initial two faces and the scaleless certificate leave 3,910 words in 79 sectors. The subsequent lower light-bubble reduction integrates 1,135 of them, leaving **2,775 words in 52 sectors** at the selected helicity and colour. [Lower bubble and combined Born projection](D0409_NEXT_E9_DAUGHTERS.md) The zero integrals are disjoint from the two-face value. [Sector-by-sector certificates and input hashes](fixtures/two-loop-gg-d0409-scaleless-sectors.json) · [Reproducible verifier](cluster/verify_d0409_scaleless.py)
 
 | Momentum-space proof | Native words | Occupied sectors |
 | --- | ---: | ---: |
