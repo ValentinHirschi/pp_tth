@@ -1,11 +1,13 @@
 # Eight four-propagator sectors with a massless pair separated by a null beam
 
-At the 500 GeV helicity-11 colour singlet, all direct numerators in these eight sectors have been integrated through finite order. The table gives the signed bare contribution with one massive top, unit couplings, $m_t^2=\mu^2=1$, and measure $d^Dk/(i\pi^{D/2})$ per loop. The scalar reduction retains $h=m_H^2/m_t^2$ and the five kinematic invariants. Both numerical endpoints use $h=1562500/3003289$. Only the 500 GeV endpoint has signed graph weights. [All Laurent coefficients, per-sector contributions and fitted-degree subtotals](fixtures/two-loop-gg-null-pair-complete-physical.json)
+At the 500 GeV helicity-11 colour singlet, all direct numerators in these eight sectors have been integrated through finite order. The table gives the signed bare contribution with one massive top, unit couplings, $m_t^2=\mu^2=1$, and measure $d^Dk/(i\pi^{D/2})$ per loop. The scalar reduction retains $h=m_H^2/m_t^2$ and the five kinematic invariants. The signed 500 GeV graph weights use their archived event value $h=2343056035488559/4503599627370496$. Fixed-mass paper1 uses $h=1562500/3003289$, from $m_H=125$ GeV and $m_t=173.3$ GeV. [All Laurent coefficients, per-sector contributions and fitted-degree subtotals](fixtures/two-loop-gg-null-pair-complete-physical.json)
 
 | Graph | Direct terms | Double pole | Simple pole | Finite contribution |
 |---|---:|---:|---:|---:|
 | D0937, $n_l^1$ | 240 | $30.816845+16.974429i$ | $-91.386520+49.391764i$ | $3.357019625+67.598954093i$ |
 | D0496, $n_l^0$ | 288 | $1676.059919+909.607061i$ | $4236.712455-10546.942864i$ | $27693.631953+14783.634703i$ |
+
+Substituting the exact mass ratio $1562500/3003289$ at the same five 500 GeV invariants increases $h$ by $8.35\times10^{-17}$. The scalar table has 120 mass-dependent rows among 288. The largest absolute shift of an individual finite scalar is $6.73\times10^{-16}$. Holding the archived numerator weights fixed changes the finite D0937 contraction by $-5.70\times10^{-17}-6.76\times10^{-17}i$ and D0496 by $3.42\times10^{-15}+5.36\times10^{-15}i$. These fixed-weight shifts quantify the scalar mass dependence. The signed graph values in the table use the matching archived mass and numerator weights. [All 288 tensors at the exact rational mass](fixtures/two-loop-gg-null-pair-rational-mass-500.json.gz)
 
 The native sector masks are 92, 108, 116, 120, 156, 172, 180 and 184. The 176 and 224 terms with two numerator factors add $9.16\times10^{-12}+1.98\times10^{-10}i$ to D0937 and $-1.46\times10^{-7}+1.42\times10^{-7}i$ to D0496 at finite order. Both additions come from degree six in the fitted source. Reaccumulation of the entire sums at binary64 shifts the finite values by $1.09\times10^{-13}$ and $3.51\times10^{-11}$ respectively. These diagnostics hold the upstream numerator fits fixed. Their fit error remains unquantified.
 
@@ -52,15 +54,18 @@ A separate deformed-contour quadrature at $\epsilon=1/9,-2/13$ tests all 288 wor
 | Derive and simplify the complete symbolic coefficients | 0.456 s |
 | Full build subprocess including compressed output | 1.212 s |
 | Separate exact probe of 288 words at one chart, regulator and pair parameter, in process / full CLI | 0.201 s / 0.361 s |
-| Evaluate all 288 tensors at 500 GeV / fixed-mass paper1 | 7.760 s / 5.347 s |
+| Evaluate all 288 tensors at the archived 500 GeV mass / fixed-mass paper1 | 7.760 s / 5.347 s |
 | Contract both signed 500 GeV graph results | 0.0784 s |
 | Validation subprocess including imports | 32.451 s |
 | **Complete local replay**, from native inputs and chart files through validation and output comparison | **47.465 s** |
+
+A separate cold scalar evaluation of the exact physical mass ratio at the five archived 500 GeV invariants took **7.860 s**. The full mass-convention check took 9.299 s in process, including the fixed-mass result, three additional mass points sharing scalar primitives, and both fixed-weight contractions. A three-point quadratic interpolation in $h$ reproduces all 864 exact-mass tensor orders within $4.34\times10^{-78}$ scaled. [Mass-convention replay](cluster/check_null_pair_mass_charts.py)
 
 The standalone fixed-mass paper1 command took 5.605 s in process and 5.780 s including startup. Its output matched the point in the full replay. The one-core UBELIX gratis replay reproduced both logical output hashes in 50.540 s inside the worker, with 59 s recorded by Slurm. The end-to-end replays include reading previously generated signed numerators, both point evaluations and validation against the previous 64-word reference. Generating the upstream graph numerators is a separate cost. [Replay](cluster/replay_null_pair_four_line.py) · [Cluster job mode `null-pair-all`](cluster/massless_four_line.sbatch)
 
 ```sh
 uv run --offline --with mpmath python -B reduction/cluster/replay_null_pair_four_line.py --all "$(mktemp -d)/replay"
+uv run --offline --with mpmath python -B reduction/cluster/check_null_pair_mass_charts.py /tmp/ttH-null-pair-mass-check.json.gz
 uv run --offline --with mpmath python -B reduction/cluster/null_pair_tensor.py point reduction/fixtures/two-loop-gg-null-pair-complete.json.gz --chart=1562500/3003289,778/21,-376063/14448,-159/25,-103/16,-134237/8925 --output /tmp/ttH-null-pair-all-paper1.json
 ```
 
