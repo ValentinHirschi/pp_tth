@@ -40,21 +40,11 @@ def binom(x, n):
     return prod((x - i) for i in range(n)) / factorial(n) if n else Q(1)
 
 
-class Schwinger:
-    def __init__(self, m, chart):
-        self.order, self.shape = (
-            ([0, 1, 2, 4], "AB") if m == 23 else ([2, 3, 1, 4], "B")
-        )
-        self.s = chart[1]
-        u, f, self.labels = forms(self.order, chart)
-        self.inputs = []
-        for poly in (u, f):
-            parts = defaultdict(dict)
-            for monomial, c in poly.items():
-                marker = tuple(i for i in monomial if i >= 4)
-                if marker:
-                    parts[marker][tuple(i for i in monomial if i < 4)] = c
-            self.inputs.append(parts)
+class SchwingerSources:
+    """Extract mixed numerator-source coefficients of the two Symanzik polynomials."""
+
+    def __init__(self, inputs):
+        self.inputs = inputs
         self.powers = cache(self.power)
         self.terms = cache(self.coefficients)
 
@@ -69,7 +59,7 @@ class Schwinger:
                 )
         return {k: v for k, v in result.items() if v}
 
-    def coefficients(self, markers):
+    def coefficient_polynomials(self, markers):
         terms = defaultdict(Counter)
         for us, fs in partitions(markers):
             for j in range(len(us) + 1):
@@ -80,6 +70,10 @@ class Schwinger:
                     f = self.powers(1, k, fs)
                     if f:
                         terms[j, k].update(mul(u, f))
+        return terms
+
+    def coefficients(self, markers):
+        terms = self.coefficient_polynomials(markers)
         return [
             (
                 j,
@@ -92,6 +86,24 @@ class Schwinger:
             )
             for (j, k), p in terms.items()
         ]
+
+
+class Schwinger(SchwingerSources):
+    def __init__(self, m, chart):
+        self.order, self.shape = (
+            ([0, 1, 2, 4], "AB") if m == 23 else ([2, 3, 1, 4], "B")
+        )
+        self.s = chart[1]
+        u, f, self.labels = forms(self.order, chart)
+        inputs = []
+        for poly in (u, f):
+            parts = defaultdict(dict)
+            for monomial, c in poly.items():
+                marker = tuple(i for i in monomial if i >= 4)
+                if marker:
+                    parts[marker][tuple(i for i in monomial if i < 4)] = c
+            inputs.append(parts)
+        super().__init__(inputs)
 
     def evaluate(self, word, e):
         markers = tuple(
