@@ -18,6 +18,8 @@ The HV comparison uses the authors’ unmodified one-loop tensors, helicity and 
 
 The extra-polarization hard coefficient is the sum of the bare term and the ultraviolet counterterm minus the minimal infrared subtraction. At ε¹ the independent trace gives an ultraviolet contribution of −15.71858374129 and an infrared subtraction of $106.05001920435-49.58136807087i$. These agree with the native complex values to $1.52\times10^{-11}$ and $7.25\times10^{-14}$ in absolute units. Holding the shared-scalar HV result fixed then requires a real bare extra-polarization contribution of **279.24935747**, compared with the native **337.99996314**. This inference still depends on the scalar inputs in the HV calculation. [Counterterm calculation](wang_evanescent_counterterms.py) · [Independent values at 2, 5 and 10 TeV](wang-evanescent-counterterms.json)
 
+The external Born tensor multiplying this bare loop also admits a componentwise check. Explicit products of the eight ordered tree diagrams reproduce 98,496 open Lorentz, spin and colour components of its extra-polarization density at integer spin dimensions 5 through 8. The maximum difference in each dimension is $1.02\times10^{-15}$ times that dimension’s largest component. The two calculations share the Clifford basis and the colour metric. This tests the external tensor for any attached loop amplitude. The loop numerator, its reduction and the scalar integrals enter separately. [Component counts and reproduction](boost1-open-tree-density.json)
+
 From the crate directory, replay the independent comparisons with
 
 ```sh
@@ -28,6 +30,8 @@ uv run --offline --with mpmath python -B tests/check_buccioni_transported.py \
     benchmarks/renormalization/full-gluon-cdr-boost1.json \
     benchmarks/oracle/two_loop_gg/boosted_gg_one_loop.csv
 ```
+
+With one BLAS thread the three commands took 0.25 s, 0.45 s and 0.14 s respectively on the benchmark host. The helicity comparison starts from the saved eight regulator samples. Generating the samples and transporting the scalar integrals are separate costs.
 
 To regenerate the eight samples, set `TTH_PUBLIC_DIRECTORY` to the directory containing the authors’ `TTH.wl` and `input_files`. Set `TTH_SCALAR_DEFINITIONS` to their `one_loop_amflow` directory containing `calc.wl`. The kernel uses the locally configured Wolfram license.
 

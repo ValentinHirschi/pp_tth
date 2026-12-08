@@ -137,6 +137,10 @@ impl EvanescentDensity {
 }
 
 #[cfg(test)]
+#[path = "evanescent/density_check.rs"]
+mod density_check;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::{

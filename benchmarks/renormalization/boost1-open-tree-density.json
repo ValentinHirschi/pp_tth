@@ -1,0 +1,34 @@
+{
+  "point": "boost1",
+  "observable": "Extra-polarization part of the external 2 Born\u2020 interference density in ordered gluon colours at the 2 TeV Wang event, physical axial reference, m_t=1. At least one incoming gluon has an extra-dimensional polarization. The top and antitop spectator spin trace is normalized to two physical spin states.",
+  "independent_construction": "All eight ordered Feynman tree graphs as full Dirac matrices with an explicit linear-polarization basis and two massive spin-completeness matrices. Every open two-gluon, top, antitop and ordered-colour component is checked against the factored native external density. Both evaluations use the same Clifford basis and SU(3) colour metric.",
+  "scope": "This compares the external Born density coupled to an arbitrary open loop tensor. Loop diagrams, tensor reduction and scalar integrals are not inputs. The tree density is independent of light-flavour multiplicity.",
+  "total_components": 98496,
+  "integer_spin_dimensions": [
+    {
+      "spin_dimension": 5,
+      "open_components": 4800,
+      "maximum_absolute_difference": 5.0680070301743294e-15,
+      "maximum_relative_to_largest_component": 1.017e-15
+    },
+    {
+      "spin_dimension": 6,
+      "open_components": 6912,
+      "maximum_absolute_difference": 5.0680070301743294e-15,
+      "maximum_relative_to_largest_component": 1.017e-15
+    },
+    {
+      "spin_dimension": 7,
+      "open_components": 37632,
+      "maximum_absolute_difference": 2.5340035150871647e-15,
+      "maximum_relative_to_largest_component": 1.017e-15
+    },
+    {
+      "spin_dimension": 8,
+      "open_components": 49152,
+      "maximum_absolute_difference": 2.5340035150871647e-15,
+      "maximum_relative_to_largest_component": 1.017e-15
+    }
+  ],
+  "reproduce": "cargo test --release --offline --locked --lib full_tree_completeness_matches_every_open_loop_component_at_two_tev -- --nocapture"
+}
