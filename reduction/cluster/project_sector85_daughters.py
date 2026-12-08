@@ -1,4 +1,4 @@
-"""Apply the shared higher-sector equations to the 366 previously open sector-85 weights."""
+"""Apply the shared higher-sector equations to the sector-85 or null-pair daughter weights."""
 
 from pathlib import Path
 from time import perf_counter
@@ -18,11 +18,15 @@ from reduce_shared_triangle_chain import convolve, eliminate, pack, start_weight
 from shared_triangle_chain import FIVE, SIX, chain, load_sources, path_denominator
 
 
-def run(scalar_path, out_path):
+def run(scalar_path, out_path, null_pair=False):
     start = perf_counter()
     mp.mp.dps = 82
     doc = json.loads(scalar_path.read_bytes())
-    prev = fixture("undotted-massive-daughters.json")
+    name = (
+        "sector85-dotted-born.json" if null_pair else "undotted-massive-daughters.json"
+    )
+    prev = fixture(name)
+    masks = (92, 156) if null_pair else (85,)
     weights, digest = induced_weights()
     if (
         doc["point"] != "500_GeV"
@@ -30,21 +34,44 @@ def run(scalar_path, out_path):
         or doc["scalar_orders"] != list(range(-4, 2))
     ):
         raise ValueError("need all six scalar orders at the signed physical point")
+    rows = (
+        [r for m in masks for r in doc["sectors"][str(m)]["words"]]
+        if null_pair
+        else doc["words"]
+    )
     scalar = {
-        tuple(row["word"]): (-4, [mp.mpc(*z) for z in row["laurent"]])
-        for row in doc["words"]
+        tuple(row["word"]): (-4, [mp.mpc(*z) for z in row["laurent"]]) for row in rows
     }
     rows_old = {
-        tuple(r[0]): r for r in weights["four_line_induced"] if mask(r[0]) == 85
+        tuple(r[0]): r for r in weights["four_line_induced"] if mask(r[0]) in masks
     }
-    undotted = {tuple(w) for w in prev["new_labels_by_mask"]["85"]}
-    if (
-        scalar.keys() != rows_old.keys()
-        or undotted != {w for w in scalar if max(w) == 1}
-        or len(scalar) != 394
-    ):
-        raise ValueError("sector-85 scalar coverage does not match the signed sources")
-    selected = scalar.keys() - undotted
+    if scalar.keys() != rows_old.keys() or len(rows) != len(scalar):
+        raise ValueError("scalar support differs from the induced four-line weights")
+    if null_pair:
+        earlier = fixture("undotted-massive-daughters.json")
+        prior_scalars = fixture("five-line-dotted-null-pair-scalars.json.gz")
+        if (
+            prior_scalars["five_to_four_weights_logical_sha256"] != digest
+            or prev["five_to_four_weights_logical_sha256"] != digest
+        ):
+            raise ValueError(
+                "the previous partial results use different five-to-four weights"
+            )
+        old = {tuple(w) for m in masks for w in earlier["new_labels_by_mask"][str(m)]}
+        old.update(
+            tuple(r["word"]) for r in prior_scalars["points"]["500_GeV"]["scalars"]
+        )
+        if old != {w for w in scalar if max(w) == 1 or min(w) >= 0}:
+            raise ValueError(
+                "the old scalar and undotted contributions do not cover the expected overlaps"
+            )
+        if len(scalar) != 714 or len(old) != 68:
+            raise ValueError("unexpected null-pair word counts")
+    else:
+        old = {tuple(w) for w in prev["new_labels_by_mask"]["85"]}
+        if old != {w for w in scalar if max(w) == 1} or len(scalar) != 394:
+            raise ValueError("unexpected sector-85 daughter counts")
+    selected = scalar.keys() - old
     raw = gzip.decompress(
         (
             ROOT / "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz"
@@ -74,7 +101,10 @@ def run(scalar_path, out_path):
     )
     all_derived = set.union(*(daughters[m] for m in FIVE))
     seeds = {w for w, _ in equations}
-    if scalar.keys() != {w for w in all_derived if mask(w) == 85} or selected & seeds:
+    if (
+        scalar.keys() != {w for w in all_derived if mask(w) in masks}
+        or selected & seeds
+    ):
         raise ValueError("five-to-four support changed")
     roots = path_denominator(equations)
     factors = [[-r.numerator, r.denominator] for r, _ in roots]
@@ -98,29 +128,36 @@ def run(scalar_path, out_path):
     for c in range(19):
         rows = [[w, powers, cols[c]] for w, powers, *cols in packed]
         increments.append(weighted_jets(rows, factors, scalar))
-    reference = prev["n_l^1_D0937_plus_D0939"]
 
     def add(old, inc):
         return [
             text_pair(mp.mpc(*a) + mp.mpc(*b)) for a, b in zip(old, inc, strict=True)
         ]
 
+    if null_pair:
+        previous_born = prev["complex_Born_cumulative"]
+        previous_spins = [
+            (h["helicities"], h["cumulative"]) for h in prev["n_l^1_helicities"]
+        ]
+    else:
+        reference = prev["n_l^1_D0937_plus_D0939"]
+        previous_born = reference["complex_Born_cumulative_before_phase"]
+        previous_spins = [
+            (h["helicities"], h["selected_cumulative"])
+            for h in reference["all_helicity_singlets"]
+        ]
     born_sums = {
-        key: add(terms, increments[16])
-        for key, terms in reference["complex_Born_cumulative_before_phase"].items()
+        key: add(terms, increments[16]) for key, terms in previous_born.items()
     }
     helicities = [
         {
             "index": h,
-            "helicities": old["helicities"],
+            "helicities": labels,
             "increment": inc,
-            "cumulative": {
-                key: add(terms, inc)
-                for key, terms in old["selected_cumulative"].items()
-            },
+            "cumulative": {key: add(terms, inc) for key, terms in old.items()},
         }
-        for h, (old, inc) in enumerate(
-            zip(reference["all_helicity_singlets"], increments[:16], strict=True)
+        for h, ((labels, old), inc) in enumerate(
+            zip(previous_spins, increments[:16], strict=True)
         )
     ]
     gaps = []
@@ -134,20 +171,27 @@ def run(scalar_path, out_path):
     if max(gaps) > mp.mpf("1e-35"):
         raise ValueError("Born and explicit helicity sum disagree")
     out = {
-        "schema": "pp-tth-sector85-induced-dotted-Born-v1",
-        "scope": "Five-to-four induced weights only for 366 previously open repeated-denominator labels; the 28 undotted weights and direct four-line terms enter only in the previous sum. Bare unaveraged interference of D0937+D0939 per light flavour at the archived 500 GeV event.",
+        "schema": "pp-tth-null-pair-induced-dotted-Born-v1"
+        if null_pair
+        else "pp-tth-sector85-induced-dotted-Born-v1",
+        "scope": "Five-to-four induced weights for 646 new tensor terms with repeated propagators in sectors 92 and 156. The 68 prior overlaps and direct four-line terms enter through the previous subtotal. Bare unaveraged D0937+D0939 interference per light flavour at 500 GeV."
+        if null_pair
+        else "Five-to-four induced weights only for 366 previously open repeated-denominator labels; the 28 undotted weights and direct four-line terms enter only in the previous sum. Bare unaveraged interference of D0937+D0939 per light flavour at the archived 500 GeV event.",
         "chart": chart,
         "scalar_input_sha256": hashlib.sha256(scalar_path.read_bytes()).hexdigest(),
         "flavours": weights["flavours"],
         "packed_pair_logical_sha256": prev["packed_pair_logical_sha256"],
         "five_to_four_weights_logical_sha256": digest,
         "previous_signed_sha256": hashlib.sha256(
-            (
-                ROOT / "reduction/fixtures/two-loop-gg-undotted-massive-daughters.json"
-            ).read_bytes()
+            (ROOT / "reduction/fixtures" / ("two-loop-gg-" + name)).read_bytes()
         ).hexdigest(),
         "word_count": len(selected),
-        "remaining_dotted": prev["remaining_massive_daughter_labels"] - len(selected),
+        "remaining_dotted": (
+            prev["remaining_dotted"]
+            if null_pair
+            else prev["remaining_massive_daughter_labels"]
+        )
+        - len(selected),
         "Laurent_orders": ORDERS,
         "n_l^1_Born_increment": interference(increments[16], mt),
         "n_l^1_Born_cumulative": {k: interference(z, mt) for k, z in born_sums.items()},
@@ -159,6 +203,35 @@ def run(scalar_path, out_path):
         "colour_multipliers": packet["colour_multipliers"],
         "max_scaled_cumulative_helicity_residual": mp.nstr(max(gaps), 12),
     }
+    if null_pair:
+        by_sector = {}
+        subtotals = []
+        for m in masks:
+            part = [row for row in packed if mask(row[0]) == m]
+            if len(part) != 323:
+                raise ValueError("unexpected new repeated-propagator tensor count")
+            series = []
+            for c in (16, 17, 18):
+                component = [[w, powers, cols[c]] for w, powers, *cols in part]
+                series.append(weighted_jets(component, factors, scalar))
+            subtotals.append(series)
+            by_sector[str(m)] = {
+                "word_count": len(part),
+                "n_l^1_Born_increment": interference(series[0], mt),
+                "H11_singlet_increment": dict(
+                    zip(("n_l^0_D0496", "n_l^1_D0937"), series[1:], strict=True)
+                ),
+            }
+        residual = max(
+            abs(mp.mpc(*a) + mp.mpc(*b) - mp.mpc(*z))
+            / max(1, abs(mp.mpc(*a)) + abs(mp.mpc(*b)))
+            for first, second, total in zip(*subtotals, increments[16:], strict=True)
+            for a, b, z in zip(first, second, total, strict=True)
+        )
+        if residual > mp.mpf("2e-36"):
+            raise ValueError("individual sector projections do not recombine")
+        out["sector_increments"] = by_sector
+        out["max_scaled_sector_recombination"] = mp.nstr(residual, 12)
     out_path.write_text(json.dumps(out, indent=2) + "\n")
     print(
         json.dumps(
@@ -178,5 +251,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scalars", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--null-pair",
+        action="store_true",
+        help="contract the 646 new tensors in sectors 92 and 156",
+    )
     args = parser.parse_args()
-    run(args.scalars, args.output)
+    run(args.scalars, args.output, args.null_pair)

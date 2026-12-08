@@ -19,7 +19,8 @@ from sector85_daughters import (
     number,
     point_charts,
     relative,
-    sheet,
+    require_unit_outer_lines,
+    upper_gauss,
 )
 from massless_triangle_daughters import MasslessDaughters, pairings
 
@@ -60,7 +61,7 @@ class Tensor:
         return (
             (-1) ** (b + j)
             * mp.gammaprod([g, h - nu + j + n], [b, h + j + n])
-            * mp.hyp2f1(g, nu, h + j + n, sheet(self.z))
+            * upper_gauss(g, nu, h + j + n, self.z)
             / 2**j
         )
 
@@ -116,6 +117,7 @@ class Tensor:
         return result
 
     def evaluate(self, word):
+        require_unit_outer_lines(word)
         nums = tuple(i for i, n in enumerate(word) for _ in range(-n))
         total = 0
         for mon, coef in self.forms.expansions(nums).items():

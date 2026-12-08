@@ -144,7 +144,15 @@ def sheet(z):
     return mp.mpc(z, mp.mpf("1e-65")) if z > 1 else z
 
 
-def massive_integral(a, b, c, z, e, moment=0):
+def upper_gauss(a, b, c, z):
+    """Take the physical upper lip of the real Gauss cut, including at complex regulator."""
+    if z > 1:
+        # mpmath assigns its real argument on the cut to the lower lip.
+        return mp.conj(mp.hyp2f1(mp.conj(a), mp.conj(b), mp.conj(c), z))
+    return mp.hyp2f1(a, b, c, z)
+
+
+def massive_integral(a, b, c, z, e, moment=0, *, gauss=None):
     # Integrate the two massless denominators (b,c), then combine
     # their fractional propagator with the massive line of power a.
     half = 2-e
@@ -152,8 +160,9 @@ def massive_integral(a, b, c, z, e, moment=0):
     gamma = a+b+c-2*half
     pref = ((-1)**(a+b+c) * mp.gamma(gamma) * mp.gamma(half-b) * mp.gamma(half-c)
             * mp.gamma(beta) / (mp.factorial(a-1)*mp.factorial(b-1)*mp.factorial(c-1)*mp.gamma(half)))
-    return (pref * mp.rf(beta,moment)/mp.rf(half,moment)
-            * mp.hyp2f1(gamma,beta+moment,half+moment,sheet(z)))
+    hyper = (mp.hyp2f1(gamma,beta+moment,half+moment,sheet(z)) if gauss is None
+             else gauss(gamma,beta+moment,half+moment,z))
+    return pref * mp.rf(beta,moment)/mp.rf(half,moment) * hyper
 
 
 def massless_integral(z,e):

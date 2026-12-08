@@ -12,7 +12,7 @@ from time import perf_counter
 HERE = Path(__file__).resolve().parent
 
 
-def replay(directory):
+def replay(directory, null_pair=False):
     directory.mkdir(parents=True, exist_ok=False)
     directory = directory.resolve()
     start = perf_counter()
@@ -35,24 +35,35 @@ def replay(directory):
             )
 
     table = directory / "five-invariants.json.gz"
-    run(
-        "symbolic",
-        "generic_sector85_daughters.py",
-        table,
-        "--fixed-mass",
-        "1562500/3003289",
-    )
+    if null_pair:
+        run("symbolic", "evaluate_induced_null_pair.py", "build", table)
+    else:
+        run(
+            "symbolic",
+            "generic_sector85_daughters.py",
+            table,
+            "--fixed-mass",
+            "1562500/3003289",
+        )
     points = {}
     for name in ("500_GeV", "rational_mass_500_GeV", "fixed_mass_paper1"):
         path = directory / f"{name}.json"
         extra = () if name == "500_GeV" else ("--table", table)
-        run(name, "sector85_daughters.py", path, "--point", name, *extra)
+        script = (
+            ("evaluate_induced_null_pair.py", "point")
+            if null_pair
+            else ("sector85_daughters.py",)
+        )
+        run(name, *script, path, "--point", name, *extra)
         points[name] = path
     signed = directory / "signed.json"
-    run("signed", "project_sector85_daughters.py", points["500_GeV"], signed)
+    selection = ("--null-pair",) if null_pair else ()
+    run(
+        "signed", "project_sector85_daughters.py", points["500_GeV"], signed, *selection
+    )
     run(
         "independent",
-        "verify_sector85_daughters.py",
+        "verify_induced_null_pair.py" if null_pair else "verify_sector85_daughters.py",
         *points.values(),
         "--output",
         directory / "validation.json",
@@ -83,5 +94,10 @@ def replay(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument(
+        "--null-pair",
+        action="store_true",
+        help="replay the 714 integrals in sectors 92 and 156",
+    )
     args = parser.parse_args()
-    print(json.dumps(replay(args.directory), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.directory, args.null_pair), indent=2, allow_nan=False))

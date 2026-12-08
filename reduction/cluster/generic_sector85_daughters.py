@@ -20,15 +20,17 @@ from sector85_daughters import (
 
 
 class Generic(DaughterExpansion):
-    def __init__(self, mass):
+    def __init__(self, mass, order=ORDER, symmetric_tail=True):
+        self.order = order
+        self.symmetric_tail = symmetric_tail
         chart = [Q(0)] * 6
         active = range(6) if mass is None else range(1, 6)
         if mass is not None:
             chart[0] = mass
-        base = forms(ORDER, chart)
+        base = forms(order, chart)
         self.labels = base[2]
         shifts = [
-            forms(ORDER, tuple(v + int(i == axis) for i, v in enumerate(chart)))
+            forms(order, tuple(v + int(i == axis) for i, v in enumerate(chart)))
             for axis in active
         ]
         self.atoms = []

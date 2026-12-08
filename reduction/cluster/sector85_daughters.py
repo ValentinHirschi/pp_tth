@@ -19,12 +19,27 @@ from shared_nonplanar_requests import mask
 from sunset_integrals import number
 from verify_massless_four_line import forms
 from verify_massless_triangle_daughters import SchwingerSources, binom
-from verify_three_line_sunsets import massive_integral, relative, sheet
+from verify_three_line_sunsets import massive_integral, relative, upper_gauss
 
 ORDER = (0, 6, 4, 2)  # A=(l-P)^2, B=(l-P+ptbar)^2-1, K=(k-p1)^2, C=(k-l)^2.
 
 
 class DaughterExpansion(SchwingerSources):
+    order = ORDER
+    symmetric_tail = True
+
+    @staticmethod
+    def source_terms(u, f):
+        inputs = []
+        for poly in (u, f):
+            parts = defaultdict(dict)
+            for monomial, coefficient in poly.items():
+                source = tuple(i for i in monomial if i >= 4)
+                if source:
+                    parts[source][tuple(i for i in monomial if i < 4)] = coefficient
+            inputs.append(parts)
+        return inputs
+
     def coefficients(self, markers):
         polynomials = self.coefficient_polynomials(markers)
         return [
@@ -48,7 +63,7 @@ class DaughterExpansion(SchwingerSources):
         markers = tuple(
             sorted(self.labels[i] for i, n in enumerate(word) for _ in range(-n))
         )
-        dots = tuple(word[i] - 1 for i in ORDER)
+        dots = tuple(word[i] - 1 for i in self.order)
         delta = len(markers) - sum(dots)
         norm = Q(
             (-1) ** sum(dots) * prod(factorial(n) for n in Counter(markers).values()),
@@ -58,10 +73,16 @@ class DaughterExpansion(SchwingerSources):
         for j, k, terms in self.terms(markers):
             for exps, atoms, weight in terms:
                 x, y, t, u = (a + b for a, b in zip(exps, dots, strict=True))
-                # t and u label the two bubble lines. After integrating the loop scale
-                # their beta function is symmetric under t <-> u.
-                out[(delta, j, k, x, y, min(t, u), max(t, u)), atoms] += norm * weight
+                # Only the exchangeable bubble lines of sector 85 have a symmetric beta integral.
+                if self.symmetric_tail and t > u:
+                    t, u = u, t
+                out[(delta, j, k, x, y, t, u), atoms] += norm * weight
         return {key: value for key, value in out.items() if value}
+
+    def rule(self, word):
+        return {
+            key: coefficient for (key, _), coefficient in self.integral(word).items()
+        }
 
 
 class Sources(DaughterExpansion):
@@ -76,20 +97,7 @@ class Sources(DaughterExpansion):
             t: v for t, v in expected.items() if v
         }:
             raise ValueError("native F disagrees with the on-shell and null shifts")
-        inputs = []
-        for poly in (u, f):
-            parts = defaultdict(dict)
-            for monomial, coefficient in poly.items():
-                source = tuple(i for i in monomial if i >= 4)
-                if source:
-                    parts[source][tuple(i for i in monomial if i < 4)] = coefficient
-            inputs.append(parts)
-        super().__init__(inputs)
-
-    def rule(self, word):
-        return {
-            key: coefficient for (key, _), coefficient in self.integral(word).items()
-        }
+        super().__init__(self.source_terms(u, f))
 
 
 def node_values(keys, epsilon, z):
@@ -99,7 +107,7 @@ def node_values(keys, epsilon, z):
 
     @cache
     def gauss(a, b, c):
-        return mp.hyp2f1(a + 2 * epsilon, b + epsilon, c - epsilon, sheet(z))
+        return upper_gauss(a + 2 * epsilon, b + epsilon, c - epsilon, z)
 
     @cache
     def derivatives(delta, j, k):
@@ -129,17 +137,27 @@ def node_values(keys, epsilon, z):
     return result
 
 
+def require_unit_outer_lines(word):
+    if len(word) != 11 or mask(word) != 85 or word[0] != 1 or word[6] != 1:
+        raise ValueError(
+            "the sector-85 pinch identity requires unit powers on both outer lines"
+        )
+
+
 def pinched_scalar(word, z, epsilon):
     # Outer Euler IBP along y=l-P. 2y.(y+p2)=A+T; 2y.(y+ptbar)=A+B.
+    require_unit_outer_lines(word)
+    if min(word) < 0:
+        raise ValueError("the scalar pinch identity requires a numerator-free integral")
     c, d = word[4], word[2]
     h = 2 - epsilon
     alpha = c + d - h
     return (
-        massive_integral(2, c, d, z, epsilon)
+        massive_integral(2, c, d, z, epsilon, gauss=upper_gauss)
         + c
         * (h - c - 1)
         / (2 * h - c - d - 1)
-        * massive_integral(1, c + 1, d, z, epsilon)
+        * massive_integral(1, c + 1, d, z, epsilon, gauss=upper_gauss)
     ) / (2 * h - alpha - 3)
 
 
