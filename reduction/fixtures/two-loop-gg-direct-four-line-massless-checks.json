@@ -1,0 +1,82 @@
+{
+  "scope": "From the stored native numerator weights, routed denominators and two transported T1 comparison endpoints. Four local Python processes including I/O.",
+  "scaleless": {
+    "symbolic_construction_and_polynomial_checks_seconds": 0.16438884381204844,
+    "sector_certification_seconds": 0.03003539238125086,
+    "source_census_seconds": 0.39883298240602016,
+    "end_to_end_seconds": 0.607658576220274
+  },
+  "symbolic": {
+    "source_and_routing_seconds": 0.3708750791847706,
+    "symbolic_integration_and_cancellation_seconds": 1.7670639436692,
+    "build_and_write_seconds": 2.1640239683911204,
+    "uncompressed_sha256": "d316e94229adf1ddfd758667c696ba05cb3e6416a52f922e94907cb7317c6d53",
+    "graphs": {
+      "d0937": {
+        "source_sha256": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+        "direct_massless_four_line_words": 466
+      },
+      "d0496": {
+        "source_sha256": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+        "direct_massless_four_line_words": 530
+      }
+    },
+    "nonzero_rational_cells": 1362
+  },
+  "independent_Symanzik_derivatives": {
+    "regulators": [
+      "3/11",
+      "-2/13"
+    ],
+    "kinematic_determining_charts_per_regulator": 28,
+    "exact_nonzero_sector_comparisons": 16128,
+    "scaleless_row_comparisons": 13552,
+    "max_native_Lorentz_rank": 4,
+    "verification_seconds": 5.705730175599456
+  },
+  "physical": {
+    "input_seconds": 0.3747180048376322,
+    "500_GeV_point_evaluation_seconds": 0.06559535581618547,
+    "signed_graph_seconds": 0.08724887296557426,
+    "500_GeV_independent_integration_seconds": 1.553806720301509,
+    "fixed_mass_paper1_point_evaluation_seconds": 0.058378166519105434,
+    "fixed_mass_paper1_independent_integration_seconds": 0.07957954239100218,
+    "evaluation_and_independent_checks_seconds": 2.221801331266761,
+    "finite": {
+      "d0937": [
+        "-10.603936072107899495573429550525834823",
+        "159.84737756079404169642174085470989272"
+      ],
+      "d0496": [
+        "12672.086919776323490298367868259517",
+        "17436.310540161113935217584964395825668"
+      ]
+    }
+  },
+  "logical_sha256": {
+    "two-loop-gg-d0937-d0496-scaleless.json": "e55b8afd78736576e1b35edf2b6d6c5df02da76cbcb609831411d3fc2459968b",
+    "two-loop-gg-direct-four-line-massless.json.gz": "d316e94229adf1ddfd758667c696ba05cb3e6416a52f922e94907cb7317c6d53",
+    "two-loop-gg-direct-four-line-massless-physical.json": "72b7e1584b56a31d219352314f12af7eaf4a09f327d229c3722ba3c5c02df2d7"
+  },
+  "census_process_seconds": 0.6744916765019298,
+  "symbolic_process_seconds": 2.237094243057072,
+  "exact_validation_process_seconds": 5.785798858851194,
+  "physical_and_scalar_checks_process_seconds": 2.331022873520851,
+  "end_to_end_seconds": 11.032953459769487,
+  "UBELIX": {
+    "job": "24647832",
+    "account": "gratis",
+    "cpus": 1,
+    "slurm_state": "COMPLETED",
+    "slurm_elapsed_seconds": 34,
+    "exit": "0:0",
+    "python_module": "Python/3.12.3-GCCcore-13.3.0",
+    "mpmath": "1.4.1",
+    "identical_logical_hashes_and_signed_results": true,
+    "census_process_seconds": 1.0780440068338066,
+    "symbolic_process_seconds": 4.169318301137537,
+    "exact_validation_process_seconds": 11.608392311027274,
+    "physical_and_scalar_checks_process_seconds": 5.572893972042948,
+    "end_to_end_seconds": 22.43149769701995
+  }
+}
