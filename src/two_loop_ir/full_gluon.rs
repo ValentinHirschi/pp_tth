@@ -16,6 +16,8 @@ use crate::{
 use serde::Serialize;
 use std::{array, f64::consts::PI};
 
+pub mod abelian;
+pub mod colour;
 mod cusp;
 mod flavours;
 mod hard;

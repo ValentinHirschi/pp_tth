@@ -15,6 +15,9 @@ pub enum EvanescentColour {
     All,
     /// Project the loop onto the [T^a,T^b] colour subspace before interference.
     AntisymmetricOctet,
+    /// Independent weights for each ordered Born colour and the two ordered
+    /// plus singlet loop colours, before the doubled spin interference.
+    OrderedWeights([[f64; 3]; 2]),
 }
 
 pub(super) struct EvanescentDensity {
@@ -35,6 +38,11 @@ impl EvanescentDensity {
                 "the external gluon density requires integer dimension 5 through 10".into(),
             );
         }
+        if let EvanescentColour::OrderedWeights(w) = colour
+            && w.iter().flatten().any(|v| !v.is_finite())
+        {
+            return Err("every ordered external colour weight must be finite".into());
+        }
         let c = Clifford::new(dim)?;
         let mut out = Self {
             dim,
@@ -45,14 +53,19 @@ impl EvanescentDensity {
         let tau = |i, r, s| c.element(4 + i, 4 * r, 4 * s) * C64::new(0., 1.);
         visit_evanescent_external(point, |state, u, v, beams, different| {
             let [a, b] = state.amplitudes;
-            let born = match colour {
-                EvanescentColour::All => [a, b],
-                EvanescentColour::AntisymmetricOctet => [(a - b) * 0.5, (b - a) * 0.5],
+            let metric = |born: [C64; 2]| {
+                array::from_fn(|j| {
+                    born[0].conj() * GG_COLOUR_GRAM[0][j] + born[1].conj() * GG_COLOUR_GRAM[1][j]
+                })
             };
-            let colours: [C64; 3] = array::from_fn(|j| {
-                (born[0].conj() * GG_COLOUR_GRAM[0][j] + born[1].conj() * GG_COLOUR_GRAM[1][j])
-                    * (2. / c.copies as f64)
-            });
+            let weights: [C64; 3] = match colour {
+                EvanescentColour::All => metric([a, b]),
+                EvanescentColour::AntisymmetricOctet => metric([(a - b) * 0.5, (b - a) * 0.5]),
+                EvanescentColour::OrderedWeights(w) => {
+                    array::from_fn(|j| a.conj() * w[0][j] + b.conj() * w[1][j])
+                }
+            };
+            let colours = weights.map(|v| v * (2. / c.copies as f64));
             // The Born and loop share both spectator endpoints: keep τ_i τ_j
             // inside Tr(B†M). Two separate normalized spinor traces would
             // erase the one-axis and orthogonal-axis amplitudes.
@@ -150,6 +163,38 @@ mod tests {
         families::{Channel, generate_diagrams, tt_h_model},
     };
     use std::sync::Arc;
+
+    #[test]
+    fn ordered_weights_recover_the_full_and_commutator_external_densities() {
+        let point = published_anchor().unwrap();
+        let gram = [GG_COLOUR_GRAM[0], GG_COLOUR_GRAM[1]];
+        let commutator =
+            array::from_fn(|i| array::from_fn(|j| (gram[i][j] - gram[1 - i][j]) * 0.5));
+        for (selector, weights) in [
+            (EvanescentColour::All, gram),
+            (EvanescentColour::AntisymmetricOctet, commutator),
+        ] {
+            let standard = EvanescentDensity::new(&point, 6, selector).unwrap();
+            let explicit =
+                EvanescentDensity::new(&point, 6, EvanescentColour::OrderedWeights(weights))
+                    .unwrap();
+            let (worst, scale) = standard
+                .tensors
+                .iter()
+                .flatten()
+                .zip(explicit.tensors.iter().flatten())
+                .fold((0f64, 0f64), |(worst, scale), (a, b)| {
+                    let d = *a - *b;
+                    (worst.max(d.re.hypot(d.im)), scale.max(a.re.hypot(a.im)))
+                });
+            assert!(scale > 0. && worst < 5e-15 * scale);
+        }
+        let mut invalid = gram;
+        invalid[1][2] = f64::NAN;
+        assert!(
+            EvanescentDensity::new(&point, 6, EvanescentColour::OrderedWeights(invalid)).is_err()
+        );
+    }
 
     #[test]
     fn joint_spectator_trace_preserves_the_order_of_two_gluon_vertices() {
