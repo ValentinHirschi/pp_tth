@@ -657,6 +657,576 @@
           }
         }
       ]
+    },
+    "gg_construction": {
+      "completed_local_rows_by_denominator_count": {
+        "1": 1,
+        "2": 12,
+        "3": 26,
+        "4": 36,
+        "5": 12
+      },
+      "total_local_rows_required": 87,
+      "independent_physical_masters": 82,
+      "pentagon_row_seconds": [
+        76.602129281,
+        77.243638691,
+        168.722664391,
+        87.531741793,
+        92.575937993,
+        3.103724984,
+        114.076318579,
+        0.043212989,
+        0.044526034,
+        0.036853309,
+        89.991766896,
+        0.035873687
+      ],
+      "whole_row_bounded_slice_seconds": 440,
+      "status": "The complete 82-master five-coordinate gluon system was transported from one measured source to three ordinary physical events using six compiled kernels for twelve exactly closed subsystems. Numerical values were checked at fixed external labels after transforming both measured rows and coordinates for each crossing.",
+      "independently_validated_complete_mixed_ray": "full-virtual-transport-mixed.json",
+      "independently_validated_general_five_variable_pentagon": "transport/d099-prepared-kernel.json",
+      "finite_field_exact_check": "All twelve pentagon rows on five coordinates agree with projective differentiation at three primes and three explicitly chosen samples.",
+      "first_per_axis_bounded_slice_seconds": 395,
+      "raw_pentagon_checkpoints": [
+        {
+          "file": "row-d8cca2219027fe80cca057c2ccd589190d00b354480b9f61f1cea580ec1acc9b.json",
+          "seconds": 76.602129281,
+          "payload_bytes": 54900920,
+          "external_crossing": false
+        },
+        {
+          "file": "row-ff7e204257e31b3abbe9ce5ec728cee6668adcaaf03018f2f35e971806b57bd9.json",
+          "seconds": 77.243638691,
+          "payload_bytes": 54900920,
+          "external_crossing": false
+        },
+        {
+          "file": "row-09d10990888465ceb36f8139fd75f0d4cbdb7abfbebc5eb95d9dff025dba909a.json",
+          "seconds": 168.722664391,
+          "payload_bytes": 108472590,
+          "external_crossing": false
+        },
+        {
+          "file": "row-1e270f08ba74143feee153457758cf73a6455c17291b4a7532c1d1031ff9830c.json",
+          "seconds": 87.531741793,
+          "payload_bytes": 108472672,
+          "external_crossing": false
+        },
+        {
+          "file": "row-1139b3b89b58fb9d4724a49c3d5db34f571d84f5d12df13f0a2ed32040ba3c48.json",
+          "seconds": 92.575937993,
+          "payload_bytes": 108472672,
+          "external_crossing": false
+        },
+        {
+          "file": "row-e457fd3efc6643f638aab9479dbd75ab56f710c501ab3e4143a484e9eb4277c2.json",
+          "seconds": 3.103724984,
+          "payload_bytes": 108473008,
+          "external_crossing": true
+        },
+        {
+          "file": "row-4bac723b439d4430d7292f9342fbff05c1f5c404c14e457c277ed7e16ec529de.json",
+          "seconds": 114.076318579,
+          "payload_bytes": 440650015,
+          "external_crossing": false
+        },
+        {
+          "file": "row-2d2b244133b34c756eaef4060a9f507cdfe7d72f02b121d9091a85b5d0dd0d25.json",
+          "seconds": 0.043212989,
+          "payload_bytes": 440650354,
+          "external_crossing": true
+        },
+        {
+          "file": "row-36ff42e126d6cdf4faf41f8e9aef34765e9662ae072c31a7906c92f66549f8d2.json",
+          "seconds": 0.044526034,
+          "payload_bytes": 440650354,
+          "external_crossing": true
+        },
+        {
+          "file": "row-70a9af242e2580f96087a8cf1ad5a384662a9423fe6f587185595c13ddb2f159.json",
+          "seconds": 0.036853309,
+          "payload_bytes": 440650354,
+          "external_crossing": true
+        },
+        {
+          "file": "row-d63a0b30ee3039d339f8b934911f01a28dd42ebe4e9cfacd894adb0c6f8b275d.json",
+          "seconds": 89.991766896,
+          "payload_bytes": 308947707,
+          "external_crossing": false
+        },
+        {
+          "file": "row-4b917dfc7f08650c86b3afbdd6b084a882efe1d1e07c28cd15549a8cc3b18c1d.json",
+          "seconds": 0.035873687,
+          "payload_bytes": 308948049,
+          "external_crossing": true
+        }
+      ],
+      "independent_dotted_pinches_checkpointed": 84,
+      "individual_partial_derivatives_checkpointed": 20,
+      "sector_local_factored_slice_seconds": 210,
+      "independent_crossing_validation": {
+        "method": "compare every coprime numerator and denominator polynomial coefficient in two separately reduced native five-variable pentagon rows after permuting the external labels, column basis and derivative axes",
+        "test": "master_bank::row_cache::crossings::tests::independent_full_pentagon_checkpoints_are_exact_crossings",
+        "comparison": {
+          "axes": [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          "checked_nonzero_multivariate_coefficients": 100,
+          "destination_column": 79,
+          "destination_key": {
+            "intervals": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                -1,
+                -1,
+                -1,
+                0,
+                0
+              ]
+            ],
+            "masses": [
+              "zero",
+              "zero",
+              "top",
+              "top",
+              "top"
+            ]
+          },
+          "exchange_beams": true,
+          "exchange_top_pair": true,
+          "seconds": 5.854545717,
+          "source_column": 78,
+          "source_key": {
+            "intervals": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                -1,
+                0,
+                0,
+                -1,
+                -1
+              ]
+            ],
+            "masses": [
+              "zero",
+              "zero",
+              "top",
+              "top",
+              "top"
+            ]
+          }
+        }
+      },
+      "complete_multivariate_chart": {
+        "independent_coordinates": 5,
+        "raw_rows": 87,
+        "global_rows": 82,
+        "seconds_restore_all_raw_rows": 78.184,
+        "seconds_project_87_to_82": 8.713,
+        "total_seconds_including_serialization": 175.849,
+        "portable_projected_chart_bytes": 3051814927,
+        "payload_blake3": "72cd3147e7752bc87ef64073d92f8325f7eb3b00cf7fdf0f5e67b9581aa79880",
+        "cold_run_limit_seconds": 480,
+        "native_identity_bound_seconds": 304.151,
+        "native_identity_bound_scope": "no portable prepared-kernel record was created during the remaining slot"
+      },
+      "verified_equation_content_key": {
+        "raw_rows": 87,
+        "global_rows": 82,
+        "independent_coordinates": 5,
+        "projected_chart_bytes": 3051814927,
+        "projected_payload_blake3": "e68e28feb161699793ccb6e68cf961634f68bf20d419d27b78ee08561dce6234",
+        "seconds_restore_all_raw_rows": 81.636,
+        "seconds_project_87_to_82": 12.341,
+        "total_seconds_including_serialization": 218.633,
+        "single_worker_slot_seconds": 480,
+        "source": "one shared ordered published AMF vector; exact equation digest independent of numerical source or build timings",
+        "available_wall_after_connection_seconds": 261.36699999999996,
+        "monolithic_kernel_lower_bound_seconds": 260.0,
+        "bound_scope": "The portable kernel lock was created at 00:36:52.702 UTC, six milliseconds after the chart-completion diagnostic. The worker expired at 00:41:14 UTC. The 260 s lower bound rounds down."
+      },
+      "exact_closed_subsystems": {
+        "source": "benchmarks/transport/five-coordinate-gg-closed-layout.json",
+        "maximal_blocks": 12,
+        "sizes": [
+          18,
+          18,
+          20,
+          20,
+          21,
+          21,
+          22,
+          22,
+          25,
+          25,
+          26,
+          26
+        ],
+        "full_nonzero_entries": 2805,
+        "total_possible_entries": 33620,
+        "exact_top_exchange_pairs": 6,
+        "independent_layout_replay_seconds": 11.69403746,
+        "chart_payload_blake3": "e68e28feb161699793ccb6e68cf961634f68bf20d419d27b78ee08561dce6234"
+      }
+    },
+    "gg_shared_closed_blocks": {
+      "benchmark": "benchmarks/transport/five-coordinate-gg-closed-transport.json",
+      "masters": 82,
+      "maximal_closed_subsystems": 12,
+      "distinct_compiled_kernels": 6,
+      "independent_coordinates": 5,
+      "source": {
+        "kind": "supplied_measurements",
+        "one_shared_ordered_source": true
+      },
+      "source_and_kernel_bind_seconds_for_this_partially_restored_run": 200.497086814,
+      "overlapping_complex_coefficients_checked": 2730,
+      "maximum_overlap_difference_over_transport_only_allowance": 0.00017562925270043518,
+      "transport": [
+        {
+          "certified_subdivisions": 1,
+          "certified_surfaces": 102,
+          "charts_summed_over_blocks": 12,
+          "coordinates": [
+            "17180395317493760001/526133493760001000",
+            "-49585044180923580413053/4651546218332168841000",
+            "-136947020159861443835447/98170196333691066588000",
+            "-115345390461895311355171/12703493206835224145000",
+            "-553682394734430344545781/39294806114959434686000"
+          ],
+          "event": "authors_mix1",
+          "independent_elementary_positive_check": {
+            "complex_coefficients": 26,
+            "maximum_difference_over_combined_allowance": 4.444136478324143e-10,
+            "maximum_scaled_absolute_difference_by_order": [
+              5.366329963867418e-23,
+              1.0458926391169884e-18
+            ],
+            "orders": [
+              1,
+              2
+            ],
+            "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+          },
+          "independent_scalar_check": {
+            "complex_coefficients": 246,
+            "maximum_difference_over_combined_allowance": 9.19680068121938e-17,
+            "maximum_scaled_absolute_difference_by_order": [
+              2.0249492536094942e-31,
+              1.5459487681476814e-26,
+              5.1797995070998105e-22
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          },
+          "transport_seconds": 8.818071134,
+          "verified_digits": 4,
+          "working_bits_across_blocks": [
+            107,
+            107
+          ]
+        },
+        {
+          "certified_subdivisions": 1,
+          "certified_surfaces": 102,
+          "charts_summed_over_blocks": 12,
+          "coordinates": [
+            "8590460725493760001/263066746880000500",
+            "-24791746832758734845053/2325773109166084420500",
+            "-68485781354472433301047/49085098166845533294000",
+            "-57671424881626972155171/6351746603417612072500",
+            "-830533415803174256677343/58942209172439152029000"
+          ],
+          "event": "authors_mix2",
+          "independent_elementary_positive_check": {
+            "complex_coefficients": 26,
+            "maximum_difference_over_combined_allowance": 4.444005776041892e-10,
+            "maximum_scaled_absolute_difference_by_order": [
+              5.366146110802164e-23,
+              1.0458926391169884e-18
+            ],
+            "orders": [
+              1,
+              2
+            ],
+            "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+          },
+          "independent_scalar_check": {
+            "complex_coefficients": 246,
+            "maximum_difference_over_combined_allowance": 9.180671406160096e-17,
+            "maximum_scaled_absolute_difference_by_order": [
+              2.0654276800795886e-31,
+              1.545837390206476e-26,
+              5.179417624267879e-22
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          },
+          "transport_seconds": 8.7872717,
+          "verified_digits": 4,
+          "working_bits_across_blocks": [
+            107,
+            107
+          ]
+        },
+        {
+          "certified_subdivisions": 1,
+          "certified_surfaces": 102,
+          "charts_summed_over_blocks": 12,
+          "coordinates": [
+            "17181447584481280003/526133493760001000",
+            "-16527314383370452989053/1550515406110722947000",
+            "-136996105258028289368741/98170196333691066588000",
+            "-115340309064612577265513/12703493206835224145000",
+            "-1661086479009405993072029/117884418344878304058000"
+          ],
+          "event": "authors_mix3",
+          "independent_elementary_positive_check": {
+            "complex_coefficients": 26,
+            "maximum_difference_over_combined_allowance": 4.443875083447747e-10,
+            "maximum_scaled_absolute_difference_by_order": [
+              5.365962272765424e-23,
+              1.0458926391169884e-18
+            ],
+            "orders": [
+              1,
+              2
+            ],
+            "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+          },
+          "independent_scalar_check": {
+            "complex_coefficients": 246,
+            "maximum_difference_over_combined_allowance": 9.164604299802963e-17,
+            "maximum_scaled_absolute_difference_by_order": [
+              2.0194089098495133e-31,
+              1.5457180895056186e-26,
+              5.1790366195957955e-22
+            ],
+            "orders": [
+              -2,
+              -1,
+              0
+            ],
+            "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+          },
+          "transport_seconds": 8.339830527,
+          "verified_digits": 4,
+          "working_bits_across_blocks": [
+            107,
+            107
+          ]
+        }
+      ]
+    },
+    "gg_public_blocked_runtime": {
+      "all_kernels_restored": true,
+      "closed_subsystems": 12,
+      "compiled_kernels": 6,
+      "kernel_key": "blocks-dd1f9d7e0c2f410e4d156a0882693eda2ac3614402e1621b3ac44d3677444c4e",
+      "masters": 82,
+      "native_kernel_seconds": 1.9111959330000001,
+      "raw_laurent_range": [
+        -2,
+        2
+      ],
+      "source": {
+        "kind": "supplied_measurements"
+      },
+      "stationary_complex_values_and_errors_equal": 410,
+      "stationary_seconds": 0.002824332,
+      "total_bind_seconds": 2.753685428,
+      "benchmark": "benchmarks/transport/five-coordinate-gg-public-runtime.json",
+      "warm_seconds": [
+        6.94447593,
+        6.72412592,
+        6.771411595
+      ],
+      "certified_causal_crosscheck": {
+        "charts_summed_over_blocks": 24,
+        "checked_surfaces": 102,
+        "complex_coefficients": 410,
+        "maximum_difference_over_transport_only_allowance": 0.0025185075727113316,
+        "subdivisions": 2,
+        "transport_seconds": 49.943608917,
+        "waypoints": 1
+      }
     }
   }
 }

@@ -3,12 +3,18 @@
 mod box_oracle;
 #[path = "master_bank/campaign.rs"]
 mod campaign;
+#[path = "master_bank/closed_layout.rs"]
+mod closed_layout;
 #[path = "master_bank/physical.rs"]
 mod physical;
+#[path = "master_bank/physical_blocks.rs"]
+mod physical_blocks;
 #[path = "master_bank/physical_t0.rs"]
 mod physical_t0;
 #[path = "master_bank/projective_pentagon.rs"]
 mod projective_pentagon;
+#[path = "master_bank/public_blocks.rs"]
+mod public_blocks;
 #[path = "master_bank/published.rs"]
 mod published;
 #[path = "master_bank/two_loop_event.rs"]
@@ -46,6 +52,31 @@ fn main() -> Result<(), String> {
         println!(
             "{}",
             serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
+    if first == "chart-crosscheck" {
+        let file = args
+            .next()
+            .ok_or("supply the labelled derivative-closure layout JSON")?;
+        let profile = closed_layout::verify_crossings(std::path::Path::new(&file))?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&profile).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
+    if first == "chart-layout" {
+        let file = args.next().ok_or("supply an exact projected chart file")?;
+        let channel = args.next().unwrap_or_else(|| "gg".into());
+        let profile = closed_layout::inspect(
+            std::path::Path::new(&file),
+            &channel,
+            std::path::Path::new("benchmarks/one-loop-families.json"),
+        )?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&profile).map_err(|e| e.to_string())?
         );
         return Ok(());
     }

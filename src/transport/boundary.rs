@@ -81,6 +81,24 @@ pub(super) fn lock_file(path: &Path) -> std::io::Result<std::fs::File> {
 }
 
 impl SharedMasters {
+    /// Bind validated measurements at a new exact point of the same
+    /// path-independent kernel. The caller checks its physical chart, sheet
+    /// and scalar labels before entering this numerical boundary layer.
+    pub(crate) fn replace_boundary_at(
+        &mut self,
+        source: Coordinates,
+        series: &[LaurentExpansion],
+    ) -> Result<()> {
+        if !source.keys().eq(self.source.keys()) {
+            return Err(Error::InvalidInput(
+                "replacement scalar boundary has different coordinate symbols".into(),
+            ));
+        }
+        self.replace_boundary(series)?;
+        self.source = source;
+        Ok(())
+    }
+
     /// Restore exactly the requested AMF anchor or compute and merge it into a RustFlow bank.
     /// Different master systems can solve concurrently. Published banks are readable without
     /// creating lock files. The cache codec validates source fingerprints, errors and precision.
@@ -103,6 +121,36 @@ impl SharedMasters {
     pub(crate) fn cached_or_prepare_window(
         directory: &Path,
         identity: BoundaryIdentity,
+        source: &Coordinates,
+        system: &AlgebraicKinematicSystem,
+        options: &FlowOptions,
+        context: &RunContext,
+        first: i32,
+        last: i32,
+        solve: impl FnOnce() -> Result<Self>,
+    ) -> Result<(Self, bool)> {
+        let kernel_key = identity.key().to_owned();
+        Self::cached_or_prepare_window_keyed(
+            directory,
+            identity,
+            &kernel_key,
+            source,
+            system,
+            options,
+            context,
+            first,
+            last,
+            solve,
+        )
+    }
+
+    /// The exact numerical boundary always uses RustFlow's native identity.
+    /// A verified projected chart can supply the separate portable kernel key.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn cached_or_prepare_window_keyed(
+        directory: &Path,
+        identity: BoundaryIdentity,
+        kernel_key: &str,
         source: &Coordinates,
         system: &AlgebraicKinematicSystem,
         options: &FlowOptions,
@@ -135,13 +183,10 @@ impl SharedMasters {
                 return Ok(None);
             };
             let start = Instant::now();
-            let stored = kernel_cache::prepare(
-                system,
-                first,
-                last,
-                Some((directory, identity.key())),
-                || system.prepare_connection(orders - 1, options.workers, context),
-            )?;
+            let stored =
+                kernel_cache::prepare(system, first, last, Some((directory, kernel_key)), || {
+                    system.prepare_connection(orders - 1, options.workers, context)
+                })?;
             let kernel = AlgebraicKernel::from_prepared(&stored.connection);
             Ok(Some(Self {
                 window: (first, last),
@@ -185,13 +230,10 @@ impl SharedMasters {
             // A caller may already have compiled this connection while solving
             // its boundary. Save that exact object without repeating its algebra.
             let start = Instant::now();
-            let stored = kernel_cache::prepare(
-                system,
-                first,
-                last,
-                Some((directory, identity.key())),
-                || Ok(masters.prepared.clone()),
-            )?;
+            let stored =
+                kernel_cache::prepare(system, first, last, Some((directory, kernel_key)), || {
+                    Ok(masters.prepared.clone())
+                })?;
             masters.prep.kernel_cache_key = stored.key;
             masters.prep.physical_connection += start.elapsed();
         }

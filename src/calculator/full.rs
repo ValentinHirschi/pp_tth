@@ -1,11 +1,11 @@
+mod bank;
 use crate::contraction::PointReductionTable;
-use crate::families::Channel;
+use crate::families::{Channel, ScalarSector};
 use crate::kinematics::{Invariants, Orientation, PhaseSpacePoint};
-use crate::master_bank::{
-    BankPoint, BankSource, PhysicalConnection, PreparedBank, PublishedBoundary,
-};
+use crate::master_bank::{BankPoint, BankSource, PhysicalConnection, PublishedBoundary};
 use crate::transport::CausalDomain;
 use crate::virtual_amplitude::{FullVirtual, VirtualProcess, VirtualProjection};
+use bank::EventBank;
 use serde::{Deserialize, Serialize};
 use std::{path::Path, sync::OnceLock, time::Instant};
 use symbolica::prelude::{Complex, Matrix, Q, Rational};
@@ -219,6 +219,10 @@ pub struct FullVirtualPreparation {
     pub restored_derivative_rows: usize,
     /// The exact transport-kernel preparation was reopened from a portable disk record.
     pub kernel_cache_hit: bool,
+    /// Independently compiled scalar kernels after exact crossing equivalences.
+    pub compiled_kernels: usize,
+    /// Labelled closed scalar subsystems covered by the prepared kernels.
+    pub closed_subsystems: usize,
     pub kernel_cache_key: Option<String>,
     pub kernel_preparation_seconds: f64,
     /// Includes source acquisition and compilation of the numerical transport kernel.
@@ -249,7 +253,10 @@ pub struct FullVirtualResult {
 /// complete five-dimensional physical chart at the anchor's exact squared mass ratio.
 pub struct FullVirtualCalculator {
     process: VirtualProcess,
-    bank: PreparedBank,
+    bank: EventBank,
+    scalar_anchor: BankPoint,
+    scalar_directions: Vec<[Rational; 5]>,
+    masters: Vec<ScalarSector>,
     event_anchor: BankPoint,
     causal_domain: OnceLock<Result<CausalDomain, String>>,
     warm: FlowOptions,
@@ -466,39 +473,32 @@ impl FullVirtualCalculator {
             );
         }
         let physical_connection_seconds = connection.construction.as_secs_f64();
+        let scalar_anchor = connection.anchor.clone();
+        let scalar_directions = connection.directions.clone();
+        let scalar_geometry_seconds = connection.scalar_geometry.as_secs_f64();
+        let scalar_derivative_seconds = connection.scalar_derivatives.as_secs_f64();
+        let restored_derivative_rows = connection.restored_derivative_rows;
         let ctx = RunContext::default();
         let t = Instant::now();
         let mut published_measurements = None;
         let (bank, hit) = match source_kind {
-            FullVirtualSource::NativeAmf {
-                boundary_cache: Some(dir),
-            } => connection.prepare_cached(dir, depth, &source, &ctx),
-            FullVirtualSource::NativeAmf {
-                boundary_cache: None,
-            } => connection.prepare(depth, &source, &ctx).map(|b| (b, false)),
+            FullVirtualSource::NativeAmf { boundary_cache } => EventBank::native(channel, connection, &process.catalog, boundary_cache, depth, &source, &ctx),
             FullVirtualSource::Buccioni { directory, .. } => {
                 let padded = depth + connection.epsilon_shear.iter().copied().max().unwrap_or(0);
-                let data = PublishedBoundary::load(directory, &master_order, padded)
+                let mut data = PublishedBoundary::load(directory, &master_order, padded)
                     .map_err(|e| format!("published scalar source through ε^{padded} (event needs ε^{depth} before the connection shear): {e}"))?;
                 let available = data.ordered.iter().map(|s| s.verified_digits.unwrap_or(0)).min().unwrap_or(0);
                 if available < source.digits {
                     return Err(format!("published scalar source verifies {available} decimal digits through ε^{padded}; requested {} digits", source.digits));
                 }
-                published_measurements = Some(data.report);
-                connection
-                    .prepare_supplied(
-                        &data.point,
-                        &data.masters,
-                        data.ordered,
-                        depth,
-                        &source,
-                        &ctx,
-                    )
+                published_measurements = Some(std::mem::take(&mut data.report));
+                EventBank::supplied(channel, connection, &process.catalog, data, depth, &source, &ctx)
                     .map(|b| (b, false))
             }
         }
         .map_err(|e| e.to_string())?;
-        let prep = bank.preparation();
+        let (provenance, prep) = bank.preparation();
+        let (compiled_kernels, closed_subsystems) = bank.kernel_counts();
         if prep.source_verified_digits < source.digits {
             return Err(format!(
                 "scalar source verified {} decimal digits against a request for {}",
@@ -511,14 +511,9 @@ impl FullVirtualCalculator {
             last_epsilon_power: options.last_epsilon_power,
             highest_master_power: depth,
             master_count: master_order.len(),
-            source: bank.source_provenance(),
-            scalar_anchor_coordinates: bank
-                .connection
-                .anchor
-                .coordinates
-                .each_ref()
-                .map(|q| q.to_string()),
-            scalar_anchor_higgs_mass_squared: bank.connection.anchor.higgs_mass_squared.to_string(),
+            source: provenance,
+            scalar_anchor_coordinates: scalar_anchor.coordinates.each_ref().map(|q| q.to_string()),
+            scalar_anchor_higgs_mass_squared: scalar_anchor.higgs_mass_squared.to_string(),
             published_measurements,
             boundary_cache_hit: hit,
             source_digits: source.digits,
@@ -528,10 +523,12 @@ impl FullVirtualCalculator {
             diagram_compilation_seconds,
             anchor_projection_seconds,
             physical_connection_seconds,
-            scalar_geometry_seconds: bank.connection.scalar_geometry.as_secs_f64(),
-            scalar_derivative_seconds: bank.connection.scalar_derivatives.as_secs_f64(),
-            restored_derivative_rows: bank.connection.restored_derivative_rows,
+            scalar_geometry_seconds,
+            scalar_derivative_seconds,
+            restored_derivative_rows,
             kernel_cache_hit: prep.kernel_cache_hit,
+            compiled_kernels,
+            closed_subsystems,
             kernel_cache_key: prep.kernel_cache_key.clone(),
             kernel_preparation_seconds: prep.physical_connection.as_secs_f64(),
             bank_preparation_seconds: t.elapsed().as_secs_f64(),
@@ -540,6 +537,9 @@ impl FullVirtualCalculator {
         Ok(Self {
             process,
             bank,
+            scalar_anchor,
+            scalar_directions,
+            masters: master_order,
             event_anchor: at,
             causal_domain: OnceLock::new(),
             warm,
@@ -604,7 +604,7 @@ impl FullVirtualCalculator {
                 )?;
                 weights.hard_from_solution(
                     at,
-                    &self.bank.connection.masters,
+                    &self.masters,
                     values,
                     &amplitude.diagnostics.master_source,
                     amplitude,
@@ -646,9 +646,9 @@ impl FullVirtualCalculator {
         // retains its exact rational origin, even when that origin needs
         // rounding to construct binary64 external four-momenta.
         let delta = TransportPath::new(&self.event_anchor, &target, &[])?.end;
-        let scalar_anchor = &self.bank.connection.anchor;
+        let scalar_anchor = &self.scalar_anchor;
         let scalar_target = scalar_anchor
-            .displaced(&self.bank.connection.directions, &delta)
+            .displaced(&self.scalar_directions, &delta)
             .map_err(|e| e.to_string())?;
         let (waypoints, route) = if !event.waypoints.is_empty() {
             (
@@ -700,7 +700,7 @@ impl FullVirtualCalculator {
             weights.highest_master_power_needed(),
             self.preparation.highest_master_power,
         )?;
-        if weights.master_order() != self.bank.connection.masters {
+        if weights.master_order() != self.masters {
             return Err("event projection differs from the prepared master basis".into());
         }
         let t = Instant::now();
@@ -709,8 +709,7 @@ impl FullVirtualCalculator {
             .evaluate(&path.end, &path.waypoints, &warm, &RunContext::default())
             .map_err(|e| format!("transport from the fixed physical anchor failed: {e}"))?;
         let seconds = t.elapsed().as_secs_f64();
-        let mut amplitude =
-            weights.assemble(&self.bank.connection.masters, &masters, mu_squared)?;
+        let mut amplitude = weights.assemble(&self.masters, &masters, mu_squared)?;
         amplitude.diagnostics.master_transport_seconds = seconds;
         let exact_source_lookup = target == self.event_anchor && masters.diagnostics.steps == 0;
         amplitude.diagnostics.master_source = match (self.preparation.source, exact_source_lookup) {

@@ -1,0 +1,175 @@
+{
+  "channel": "gg",
+  "physical_transport": "benchmarks/transport/five-coordinate-gg-closed-transport.json",
+  "physical_transport_sha256": "9d87519458f12dad5ce0137564db0d2e8d5e4f118e13885af7fb3e0b6a561030",
+  "exact_closed_subsystems": "benchmarks/transport/five-coordinate-gg-closed-layout.json",
+  "replay": "PP_TTH_BENCH_CACHE=<chart-cache> master_bank published gg <authors-ancillary> full-warm-runtime benchmarks/oracle/ordered_scalar_authors_mixed.csv",
+  "workers": 1,
+  "public_fresh_process": {
+    "connection": {
+      "cumulative_raw_derivative_seconds": 715.798834762,
+      "independent_variables": 5,
+      "restored_projected_system": true,
+      "restored_raw_derivative_rows": 87,
+      "scalar_derivatives_seconds": 0.0,
+      "scalar_geometry_seconds": 0.0,
+      "seconds": 66.960484032
+    },
+    "public_blocked_bank": {
+      "all_kernels_restored": true,
+      "closed_subsystems": 12,
+      "compiled_kernels": 6,
+      "kernel_key": "blocks-dd1f9d7e0c2f410e4d156a0882693eda2ac3614402e1621b3ac44d3677444c4e",
+      "masters": 82,
+      "native_kernel_seconds": 1.9111959330000001,
+      "raw_laurent_range": [
+        -2,
+        2
+      ],
+      "source": {
+        "kind": "supplied_measurements"
+      },
+      "stationary_complex_values_and_errors_equal": 410,
+      "stationary_seconds": 0.002824332,
+      "total_bind_seconds": 2.753685428
+    },
+    "transport": [
+      {
+        "certified_subdivisions": 1,
+        "certified_surfaces": 102,
+        "charts_summed_over_blocks": 12,
+        "event": "authors_mix1",
+        "independent_causal_waypoint_replay": {
+          "charts_summed_over_blocks": 24,
+          "checked_surfaces": 102,
+          "complex_coefficients": 410,
+          "maximum_difference_over_transport_only_allowance": 0.0025185075727113316,
+          "subdivisions": 2,
+          "transport_seconds": 49.943608917,
+          "waypoints": 1
+        },
+        "independent_elementary_positive_check": {
+          "complex_coefficients": 26,
+          "maximum_difference_over_combined_allowance": 4.444136478324143e-10,
+          "maximum_scaled_absolute_difference_by_order": [
+            5.366329963867418e-23,
+            1.0458926391169884e-18
+          ],
+          "orders": [
+            1,
+            2
+          ],
+          "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+        },
+        "independent_scalar_check": {
+          "complex_coefficients": 246,
+          "maximum_difference_over_combined_allowance": 9.19680068121938e-17,
+          "maximum_scaled_absolute_difference_by_order": [
+            2.0249492536094942e-31,
+            1.5459487681476814e-26,
+            5.1797995070998105e-22
+          ],
+          "orders": [
+            -2,
+            -1,
+            0
+          ],
+          "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+        },
+        "transport_seconds": 6.94447593,
+        "verified_digits": 4,
+        "working_bits": 107
+      },
+      {
+        "certified_subdivisions": 1,
+        "certified_surfaces": 102,
+        "charts_summed_over_blocks": 12,
+        "event": "authors_mix2",
+        "independent_elementary_positive_check": {
+          "complex_coefficients": 26,
+          "maximum_difference_over_combined_allowance": 4.444005776041892e-10,
+          "maximum_scaled_absolute_difference_by_order": [
+            5.366146110802164e-23,
+            1.0458926391169884e-18
+          ],
+          "orders": [
+            1,
+            2
+          ],
+          "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+        },
+        "independent_scalar_check": {
+          "complex_coefficients": 246,
+          "maximum_difference_over_combined_allowance": 9.180671406160096e-17,
+          "maximum_scaled_absolute_difference_by_order": [
+            2.0654276800795886e-31,
+            1.545837390206476e-26,
+            5.179417624267879e-22
+          ],
+          "orders": [
+            -2,
+            -1,
+            0
+          ],
+          "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+        },
+        "transport_seconds": 6.72412592,
+        "verified_digits": 4,
+        "working_bits": 107
+      },
+      {
+        "certified_subdivisions": 1,
+        "certified_surfaces": 102,
+        "charts_summed_over_blocks": 12,
+        "event": "authors_mix3",
+        "independent_elementary_positive_check": {
+          "complex_coefficients": 26,
+          "maximum_difference_over_combined_allowance": 4.443875083447747e-10,
+          "maximum_scaled_absolute_difference_by_order": [
+            5.365962272765424e-23,
+            1.0458926391169884e-18
+          ],
+          "orders": [
+            1,
+            2
+          ],
+          "reference": "independent massive-tadpole and physical Feynman parameter bubble quadrature"
+        },
+        "independent_scalar_check": {
+          "complex_coefficients": 246,
+          "maximum_difference_over_combined_allowance": 9.164604299802963e-17,
+          "maximum_scaled_absolute_difference_by_order": [
+            2.0194089098495133e-31,
+            1.5457180895056186e-26,
+            5.1790366195957955e-22
+          ],
+          "orders": [
+            -2,
+            -1,
+            0
+          ],
+          "reference": "quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"
+        },
+        "transport_seconds": 6.771411595,
+        "verified_digits": 4,
+        "working_bits": 107
+      }
+    ],
+    "release_executable_sha256": "a70893a48bfcaa50e5f642558b96bd218d9753419ee27630bc524d69f243ca15",
+    "portable_kernel_files": {
+      "bytes_by_prepared_key": {
+        "a5ae9bfe46d43a0a9d05766ccde6c9914f0675370e562fff3a9f43d646743584": 8450485,
+        "a7bf0e1a5c4f17578e23a6c01041b3ddee62cc3a0471269b3fad99d716c005f8": 17235449,
+        "f0d98904447d9bedc4e95bedf49e99162f87c8edff7db5bf1dddb6bb9b2efdde": 46904877,
+        "d866efe9ddc41df6062ee13df9e69e53cc80088bcbdfc3a369424971b2a6edce": 69536765,
+        "04f315a84172c5bcd859a9ba90b6ae3e3064d063964bc73af71e27570fc0057b": 18478220,
+        "58a95a2d574cddae78a869898fd540cd4ea946ba1ed7e422ab0ba6112af49371": 74462641
+      },
+      "total_logical_bytes": 235068437
+    }
+  },
+  "independent_modular_covariance": {
+    "file": "benchmarks/transport/five-coordinate-gg-closed-covariance.json",
+    "sha256": "db03d039285137d06529687d6e28b8e2f9348fb5918ea76135fbe6a9bada99c8"
+  }
+}

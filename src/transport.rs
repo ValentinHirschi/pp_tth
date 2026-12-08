@@ -402,6 +402,17 @@ impl SharedMasters {
         options: &FlowOptions,
         context: &RunContext,
     ) -> Result<MasterSolution> {
+        self.evaluate_with_error_budget(end, waypoints, options, context, false)
+    }
+
+    pub(crate) fn evaluate_with_error_budget(
+        &self,
+        end: &Coordinates,
+        waypoints: &[Coordinates],
+        options: &FlowOptions,
+        context: &RunContext,
+        complete_measured_errors: bool,
+    ) -> Result<MasterSolution> {
         if options.prescription != Prescription::PlusI0 || options.dimension != 4 {
             return Err(Error::InvalidInput(
                 "physical transport requires D=4−2 epsilon and Feynman +i0".into(),
@@ -412,7 +423,7 @@ impl SharedMasters {
             context.cancellation.check()?;
             return self.at_source(options.digits);
         }
-        let request = KernelRequest::new(
+        let mut request = KernelRequest::new(
             &self.source,
             end,
             None,
@@ -420,6 +431,7 @@ impl SharedMasters {
             &self.errors,
             self.prep.source_verified_digits,
         );
+        request.errors_are_complete = complete_measured_errors;
         self.kernel
             .transport_path(&request, waypoints, options, context)
             .map(MasterSolution::from)

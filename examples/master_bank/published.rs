@@ -1,11 +1,10 @@
 use super::*;
+use pp_tth::contraction::MasterValues;
+use pp_tth::kinematics::{Orientation, PhaseSpacePoint};
 use pp_tth::master_bank::{LowerControls, PhysicalConnection, PublishedBoundary};
-use pp_tth::{
-    kinematics::{Orientation, PhaseSpacePoint},
-    transport::MasterSolution,
-};
+use sha2::{Digest, Sha256};
 use std::path::Path;
-use symbolica::prelude::{Complex, Float, Rational, RealLike};
+use symbolica::prelude::{Complex, Float, Rational, RealLike, SingleFloat};
 use symbolica_amflow::{FlowOptions, Precision, RunContext};
 
 pub fn run(
@@ -32,6 +31,22 @@ pub fn run(
     if mode == "keys" {
         return Ok(json!({"masters":keys}));
     }
+    let elementary = if matches!(
+        mode,
+        "full-warm-blocks" | "full-warm-crossings" | "full-warm-runtime"
+    ) {
+        oracle
+            .filter(|path| {
+                path.file_stem().and_then(|x| x.to_str()) == Some("ordered_scalar_authors_mixed")
+            })
+            .map(|path| {
+                std::fs::read_to_string(path.with_file_name("ordered_elementary_authors_mixed.csv"))
+                    .map_err(|e| e.to_string())
+            })
+            .transpose()?
+    } else {
+        None
+    };
     let oracle = oracle
         .map(|path| -> Result<_, String> {
             let name = path
@@ -95,15 +110,18 @@ pub fn run(
     if matches!(mode, "source" | "condition") {
         return Ok(report);
     }
-    if !matches!(mode, "warm" | "full-warm") {
+    if !matches!(
+        mode,
+        "warm" | "full-warm" | "full-warm-blocks" | "full-warm-crossings" | "full-warm-runtime"
+    ) {
         return Err(
-            "expected source, keys, values, condition, condition-values, warm or full-warm".into(),
+            "expected source, keys, values, condition, condition-values, warm, full-warm, full-warm-blocks, full-warm-crossings or full-warm-runtime".into(),
         );
     }
     let mt = published.top_mass_squared.to_f64().sqrt();
     let mh = mt * point.higgs_mass_squared.to_f64().sqrt();
     let start = Instant::now();
-    let full = mode == "full-warm";
+    let full = mode != "warm";
     let cache = std::env::var_os("PP_TTH_BENCH_CACHE").map(std::path::PathBuf::from);
     let connection = if full {
         match &cache {
@@ -131,6 +149,29 @@ pub fn run(
         "{channel} connection completed in {:.3}s",
         connection.construction.as_secs_f64()
     );
+    if mode == "full-warm-runtime" {
+        return super::public_blocks::run(
+            report,
+            channel,
+            &catalog,
+            connection,
+            published,
+            oracle.as_ref(),
+            elementary.as_deref(),
+        );
+    }
+    if matches!(mode, "full-warm-blocks" | "full-warm-crossings") {
+        return super::physical_blocks::run(
+            report,
+            channel,
+            &catalog,
+            connection,
+            published,
+            oracle.as_ref(),
+            elementary.as_deref(),
+            mode == "full-warm-crossings",
+        );
+    }
     let options = FlowOptions {
         digits: 4,
         guard_digits: 8,
@@ -214,15 +255,41 @@ pub fn run(
     Ok(report)
 }
 
-fn compare(
+pub(super) fn matches_scalar_key(
+    printed: &str,
+    key: &pp_tth::families::ScalarSector,
+) -> Result<bool, String> {
+    let key = serde_json::to_value(key).map_err(|e| e.to_string())?;
+    let bytes = serde_json::to_vec(&key).map_err(|e| e.to_string())?;
+    Ok(printed == format!("{:x}", Sha256::digest(bytes)))
+}
+
+pub(super) fn compare(
     table: &str,
     errors: &str,
     event: &str,
     channel: &str,
     keys: &[pp_tth::families::ScalarSector],
-    solution: &MasterSolution,
+    solution: &impl MasterValues,
     p: Precision,
 ) -> Result<Value, String> {
+    compare_selected(table, errors, event, channel, keys, solution, p, None)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn compare_selected(
+    table: &str,
+    errors: &str,
+    event: &str,
+    channel: &str,
+    keys: &[pp_tth::families::ScalarSector],
+    solution: &impl MasterValues,
+    p: Precision,
+    selected: Option<&[bool]>,
+) -> Result<Value, String> {
+    if selected.is_some_and(|s| s.len() != keys.len() || !s.contains(&true)) {
+        return Err("empty or incorrectly sized scalar comparison selection".into());
+    }
     let mut seen = vec![false; keys.len()];
     let mut max_error = [0f64; 3];
     let mut max_ratio = 0f64;
@@ -243,27 +310,26 @@ fn compare(
         let col = cells[2].parse::<usize>().map_err(|e| e.to_string())?;
         if col >= keys.len()
             || seen[col]
+            || !matches_scalar_key(cells[4], &keys[col])?
             || cells[3].parse::<usize>().map_err(|e| e.to_string())? != keys[col].masses.len()
         {
             return Err("inconsistent independent scalar order or repeated column".into());
         }
         seen[col] = true;
+        if selected.is_some_and(|selection| !selection[col]) {
+            continue;
+        }
         for k in 0..3 {
-            let parse = |s: &str| {
-                rug::Float::parse(s)
-                    .map(|v| Float::with_val(p.bits, rug::Float::with_val(p.bits, v)))
-                    .map_err(|e| e.to_string())
-            };
-            let want = Complex::new(parse(cells[5 + k * 2])?, parse(cells[6 + k * 2])?);
+            let want = Complex::new(decimal(p, cells[5 + k * 2])?, decimal(p, cells[6 + k * 2])?);
             let diff = p
-                .norm(&p.sub(&solution.coefficients[k][col], &want))
+                .norm(&p.sub(&solution.coefficients()[k][col], &want))
                 .to_f64();
             let scale = p.norm(&want).to_f64().max(1.);
             max_error[k] = max_error[k].max(diff / scale);
             let oracle_error = uncertainties[5 + k]
                 .parse::<f64>()
                 .map_err(|e| e.to_string())?;
-            let bound = solution.errors[k][col].to_f64() + oracle_error;
+            let bound = solution.errors()[k][col].to_f64() + oracle_error;
             max_ratio = max_ratio.max(diff / bound);
             if diff > bound {
                 return Err(format!(
@@ -279,8 +345,78 @@ fn compare(
         ));
     }
     Ok(
-        json!({"complex_coefficients":3*keys.len(),"orders":[-2,-1,0],"maximum_scaled_absolute_difference_by_order":max_error,
+        json!({"complex_coefficients":3*selected.map_or(keys.len(),|s|s.iter().filter(|v|**v).count()),"orders":[-2,-1,0],"maximum_scaled_absolute_difference_by_order":max_error,
         "maximum_difference_over_combined_allowance":max_ratio,"reference":"quadruple-precision OneLOop, normalized to d^Dk/(i pi^(D/2)) and compared with the transported complex coefficient"}),
+    )
+}
+
+fn decimal(p: Precision, cell: &str) -> Result<Float, String> {
+    rug::Float::parse(cell)
+        .map(|v| Float::with_val(p.bits, rug::Float::with_val(p.bits, v)))
+        .map_err(|e| e.to_string())
+}
+
+/// Positive orders in every one- or two-propagator physical master have
+/// separate high-precision Feynman parameter integrals at the destination.
+pub(super) fn compare_elementary(
+    table: &str,
+    event: &str,
+    channel: &str,
+    keys: &[pp_tth::families::ScalarSector],
+    solution: &impl MasterValues,
+    p: Precision,
+) -> Result<Value, String> {
+    let count = solution.coefficients().len().saturating_sub(3).min(3);
+    let mut seen = vec![false; keys.len()];
+    let mut residuals = vec![0f64; count];
+    let mut bound_ratio = 0f64;
+    for line in table.lines().skip(1) {
+        let cells: Vec<_> = line.split(',').collect();
+        if cells.len() != 14 {
+            return Err("malformed positive-order scalar CSV row".into());
+        }
+        if cells[0] != event || cells[1] != channel {
+            continue;
+        }
+        let col = cells[2].parse::<usize>().map_err(|e| e.to_string())?;
+        if col >= keys.len()
+            || seen[col]
+            || keys[col].masses.len() > 2
+            || cells[3].parse::<usize>().map_err(|e| e.to_string())? != keys[col].masses.len()
+            || !matches_scalar_key(cells[4], &keys[col])?
+        {
+            return Err("invalid or repeated independent elementary scalar column".into());
+        }
+        seen[col] = true;
+        for (offset, max) in residuals.iter_mut().enumerate() {
+            let want = Complex::new(
+                decimal(p, cells[5 + 2 * offset])?,
+                decimal(p, cells[6 + 2 * offset])?,
+            );
+            let diff = p.norm(&p.sub(&solution.coefficients()[3 + offset][col], &want));
+            let reference_error = decimal(p, cells[11 + offset])?;
+            let bound = solution.errors()[3 + offset][col].clone() + &reference_error;
+            if diff > bound {
+                return Err(format!(
+                    "{event} {channel} column {col}, positive order {} differs by {diff}, allowance {bound}",
+                    offset + 1
+                ));
+            }
+            *max = max.max(diff.to_f64() / p.norm(&want).to_f64().max(1.));
+            if !bound.is_zero() {
+                bound_ratio = bound_ratio.max(diff.to_f64() / bound.to_f64());
+            }
+        }
+    }
+    if keys
+        .iter()
+        .zip(&seen)
+        .any(|(k, &present)| (k.masses.len() <= 2) != present)
+    {
+        return Err("missing independently integrated tadpole or bubble".into());
+    }
+    Ok(
+        json!({"complex_coefficients":seen.iter().filter(|v|**v).count()*count,"orders":(1..=count).collect::<Vec<_>>(),"maximum_scaled_absolute_difference_by_order":residuals,"maximum_difference_over_combined_allowance":bound_ratio,"reference":"independent massive-tadpole and physical Feynman parameter bubble quadrature"}),
     )
 }
 
@@ -314,6 +450,7 @@ fn read_controls(
         let index = cols[2].parse::<usize>().map_err(|e| e.to_string())?;
         if index >= keys.len()
             || !rows[index].is_empty()
+            || !matches_scalar_key(cols[4], &keys[index])?
             || cols[3].parse::<usize>().map_err(|e| e.to_string())? != keys[index].masses.len()
         {
             return Err("invalid lower reference column".into());

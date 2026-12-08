@@ -309,4 +309,41 @@ impl<'a, F: Field> CommonBank<'a, F> {
         }
         Ok(matrices.map(|rows| self.kept.iter().map(|&i| self.project(&rows[i])).collect()))
     }
+
+    pub(super) fn connection_in_direction(
+        &mut self,
+        direction: &[F::Element; 7],
+    ) -> Result<Vec<Expansion<F::Element>>, String> {
+        let rows = (0..self.local.masters.len())
+            .map(|i| super::row_cache::pentagon::directional(&mut self.local, i, direction))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.project_directional(direction, &rows)
+    }
+
+    pub(super) fn project_directional(
+        &self,
+        direction: &[F::Element; 7],
+        rows: &[Expansion<F::Element>],
+    ) -> Result<Vec<Expansion<F::Element>>, String> {
+        let f = &self.local.field;
+        for (index, relation) in self.relations.iter().enumerate() {
+            let mut derivative = Expansion::new();
+            for &(i, c) in relation {
+                let delta = linear(f, c, direction);
+                f.add_assign(derivative.entry(i).or_insert_with(|| f.zero()), delta);
+                add_scaled(
+                    f,
+                    &mut derivative,
+                    &rows[i],
+                    &linear(f, c, &self.local.invariants),
+                );
+            }
+            if !self.project(&derivative).is_empty() {
+                return Err(format!(
+                    "nonzero derivative of physical identity {index} along mass-varying direction"
+                ));
+            }
+        }
+        Ok(self.kept.iter().map(|&i| self.project(&rows[i])).collect())
+    }
 }

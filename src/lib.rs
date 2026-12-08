@@ -1,6 +1,7 @@
 //! QCD amplitudes and scalar integrals for top-pair and Higgs production.
 
 pub mod amplitude;
+pub mod blocked_bank;
 pub mod calculator;
 pub mod contraction;
 pub mod families;

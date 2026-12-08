@@ -128,6 +128,8 @@ pub struct PhysicalConnection {
     pub masters: Vec<ScalarSector>,
     pub anchor: BankPoint,
     pub directions: Vec<[Rational; 5]>,
+    /// Change of mH²/mt² per affine parameter, in the same order as directions.
+    pub higgs_mass_directions: Vec<Rational>,
     /// Kernel transports J_i = ε^shear_i I_i. The public result undoes this.
     pub epsilon_shear: Vec<i32>,
     pub construction: Duration,
@@ -138,6 +140,7 @@ pub struct PhysicalConnection {
     pub cumulative_raw_derivatives: Duration,
     pub source_plan: BoundaryPlan,
     cache_directory: Option<PathBuf>,
+    cached_equation_digest: Option<blake3::Hash>,
     system: AlgebraicKinematicSystem,
     parameters: Vec<Symbol>,
     parameter_origins: Vec<Rational>,
@@ -171,7 +174,7 @@ impl PhysicalConnection {
         anchor: BankPoint,
         directions: Vec<[Rational; 5]>,
     ) -> Result<Self> {
-        Self::new_inner(Some(directory), catalog, anchor, directions)
+        Self::new_inner(Some(directory), catalog, anchor, directions, None)
     }
 
     pub fn new(
@@ -179,7 +182,26 @@ impl PhysicalConnection {
         anchor: BankPoint,
         directions: Vec<[Rational; 5]>,
     ) -> Result<Self> {
-        Self::new_inner(None, catalog, anchor, directions)
+        Self::new_inner(None, catalog, anchor, directions, None)
+    }
+
+    /// Exact single-parameter physical DE from source at t=0 to target at t=1,
+    /// allowing the five Mandelstam invariants and mH²/mt² to vary together.
+    /// Every Cayley and Gram determinant is certified on the real segment.
+    pub fn certified_mass_ray(
+        catalog: &SectorCatalog,
+        anchor: BankPoint,
+        target: &BankPoint,
+        directory: Option<&Path>,
+    ) -> Result<(Self, crate::transport::CertifiedCausalRoute)> {
+        let certificate = crate::transport::CausalDomain::new(catalog)?
+            .certify_varying_mass_real(&anchor, target)?;
+        let dh = &target.higgs_mass_squared - &anchor.higgs_mass_squared;
+        let dx = std::array::from_fn(|i| &target.coordinates[i] - &anchor.coordinates[i]);
+        Ok((
+            Self::new_inner(directory, catalog, anchor, vec![dx], Some(vec![dh]))?,
+            certificate,
+        ))
     }
 
     fn new_inner(
@@ -187,20 +209,33 @@ impl PhysicalConnection {
         catalog: &SectorCatalog,
         anchor: BankPoint,
         directions: Vec<[Rational; 5]>,
+        mass_slopes: Option<Vec<Rational>>,
     ) -> Result<Self> {
         let start = Instant::now();
+        let directional = mass_slopes.is_some();
+        let higgs_mass_directions =
+            mass_slopes.unwrap_or_else(|| vec![Rational::from(0); directions.len()]);
         if directions.is_empty()
             || directions.len() > 5
             || directions
                 .iter()
-                .any(|d| d.iter().all(|v| *v == Rational::from(0)))
+                .zip(&higgs_mass_directions)
+                .any(|(d, h)| h == &Rational::from(0) && d.iter().all(|v| *v == Rational::from(0)))
         {
             return Err(Error::InvalidInput(
                 "a physical chart requires one to five nonzero directions".into(),
             ));
         }
-        let mut rank_check = directions.iter().map(|r| r.to_vec()).collect::<Vec<_>>();
-        if super::algebra::eliminate(&Q, &mut rank_check, 5).len() != directions.len() {
+        let mut rank_check = directions
+            .iter()
+            .zip(&higgs_mass_directions)
+            .map(|(r, h)| {
+                let mut all = r.to_vec();
+                all.push(h.clone());
+                all
+            })
+            .collect::<Vec<_>>();
+        if super::algebra::eliminate(&Q, &mut rank_check, 6).len() != directions.len() {
             return Err(Error::InvalidInput("dependent affine directions".into()));
         }
         if anchor.higgs_mass_squared <= Rational::from(0) {
@@ -213,7 +248,11 @@ impl PhysicalConnection {
         // around a large rational anchor. General path parameters start at zero.
         let parameter_origins = directions
             .iter()
-            .map(|r| {
+            .zip(&higgs_mass_directions)
+            .map(|(r, h)| {
+                if h != &Rational::from(0) {
+                    return Rational::from(0);
+                }
                 let nonzero: Vec<_> = r
                     .iter()
                     .enumerate()
@@ -240,7 +279,17 @@ impl PhysicalConnection {
         });
         let x = [
             poly(Atom::one()),
-            poly(Atom::num(anchor.higgs_mass_squared.clone())),
+            poly(
+                higgs_mass_directions
+                    .iter()
+                    .zip(parameters.iter().zip(&parameter_origins))
+                    .fold(
+                        Atom::num(anchor.higgs_mass_squared.clone()),
+                        |val, (slope, (&z, z0))| {
+                            val + Atom::num(slope.clone()) * (Atom::var(z) - Atom::num(z0.clone()))
+                        },
+                    ),
+            ),
             coords[0].clone(),
             coords[1].clone(),
             coords[2].clone(),
@@ -263,6 +312,7 @@ impl PhysicalConnection {
                 masters: chart.masters,
                 anchor,
                 directions,
+                higgs_mass_directions,
                 epsilon_shear: chart.shear,
                 construction: start.elapsed(),
                 scalar_geometry: Duration::ZERO,
@@ -272,6 +322,7 @@ impl PhysicalConnection {
                 cumulative_raw_derivatives: chart.cumulative,
                 source_plan,
                 cache_directory: directory.map(Path::to_path_buf),
+                cached_equation_digest: Some(chart.equation_digest),
                 system: chart.system,
                 parameters,
                 parameter_origins,
@@ -290,36 +341,62 @@ impl PhysicalConnection {
         let scalar_geometry = start.elapsed();
         let masters = common.masters().cloned().collect::<Vec<_>>();
         let n = masters.len();
-        let (connection, restored_derivative_rows, cumulative_raw_derivatives) = match directory {
-            Some(path) => super::row_cache::assemble(path, &mut common)?,
-            None => (
-                common.connection().map_err(Error::IncompleteReduction)?,
-                0,
-                Duration::ZERO,
-            ),
+        let mut sparse = Vec::new();
+        let (restored_derivative_rows, cumulative_raw_derivatives) = if directional {
+            let mut cumulative = Duration::ZERO;
+            let mut hits = 0;
+            for (d, h) in directions.iter().zip(&higgs_mass_directions) {
+                let slope = std::array::from_fn(|i| {
+                    poly(Atom::num(match i {
+                        0 => Rational::from(0),
+                        1 => h.clone(),
+                        _ => d[i - 2].clone(),
+                    }))
+                });
+                let (matrix, restored, time) = if let Some(path) = directory {
+                    super::row_cache::directional(path, &mut common, &slope)?
+                } else {
+                    let timer = Instant::now();
+                    let matrix = common
+                        .connection_in_direction(&slope)
+                        .map_err(Error::IncompleteReduction)?;
+                    (matrix, 0, timer.elapsed())
+                };
+                sparse.push(matrix);
+                hits += restored;
+                cumulative += time;
+            }
+            (hits, cumulative)
+        } else {
+            let (connection, restored, cumulative) = match directory {
+                Some(path) => super::row_cache::assemble(path, &mut common)?,
+                None => (super::row_cache::in_memory(&mut common)?, 0, Duration::ZERO),
+            };
+            for dir in &directions {
+                let mut matrix = vec![BTreeMap::new(); n];
+                for (i, dx) in dir
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, dx)| **dx != Rational::from(0))
+                {
+                    let weight = poly(Atom::num(dx.clone()));
+                    for (row, coeff) in matrix.iter_mut().zip(&connection[i]) {
+                        super::algebra::add_scaled(&field, row, coeff, &weight);
+                    }
+                }
+                sparse.push(matrix);
+            }
+            (restored, cumulative)
         };
         let scalar_derivatives = start.elapsed() - scalar_geometry;
-        let mut sparse = Vec::new();
         let mut constraints = Vec::new();
-        for dir in &directions {
-            let mut matrix = vec![BTreeMap::new(); n];
-            for (i, dx) in dir
-                .iter()
-                .enumerate()
-                .filter(|(_, dx)| **dx != Rational::from(0))
-            {
-                let weight = poly(Atom::num(dx.clone()));
-                for (row, coeff) in matrix.iter_mut().zip(&connection[i]) {
-                    super::algebra::add_scaled(&field, row, coeff, &weight);
-                }
-            }
+        for matrix in &mut sparse {
             for (i, row) in matrix.iter_mut().enumerate() {
                 row.retain(|_, v| !field.is_zero(v));
                 for (&j, v) in row.iter() {
                     constraints.push((i, j, epsilon_order(v, eps)));
                 }
             }
-            sparse.push(matrix);
         }
         // Since each master differentiates to itself and lower sectors,
         // this normally converges after one increasing-sector pass.
@@ -374,6 +451,7 @@ impl PhysicalConnection {
             masters,
             anchor,
             directions,
+            higgs_mass_directions,
             epsilon_shear: shear,
             construction: start.elapsed(),
             scalar_geometry,
@@ -383,12 +461,13 @@ impl PhysicalConnection {
             cumulative_raw_derivatives,
             source_plan,
             cache_directory: directory.map(Path::to_path_buf),
+            cached_equation_digest: None,
             system,
             parameters,
             parameter_origins,
         };
         if let Some(file) = saved {
-            file.write(&result, local_rows)?;
+            result.cached_equation_digest = Some(file.write(&result, local_rows)?);
             result.construction = start.elapsed();
         }
         Ok(result)
@@ -437,6 +516,46 @@ impl PhysicalConnection {
             .collect()
     }
 
+    fn physical_domain(&self) -> String {
+        // General affine parameters can share an origin between distinct
+        // physical points. Include the complete labelled physical identity.
+        let mut domain = serde_json::json!({"schema":"ttH-physical-bank-v1","anchor":self.anchor.coordinates.clone().map(|x|x.to_string()),
+            "h":self.anchor.higgs_mass_squared.to_string(),"directions":self.directions.iter().map(|r|r.clone().map(|x|x.to_string())).collect::<Vec<_>>(),
+            "ordered_scalar_keys":self.masters});
+        if self
+            .higgs_mass_directions
+            .iter()
+            .any(|h| h != &Rational::from(0))
+        {
+            domain["higgs_mass_directions"] = serde_json::json!(
+                self.higgs_mass_directions
+                    .iter()
+                    .map(|h| h.to_string())
+                    .collect::<Vec<_>>()
+            );
+        }
+        domain.to_string()
+    }
+
+    /// A portable kernel contains only the projected connection and its
+    /// epsilon window. A measured numerical boundary has its own identity.
+    fn projected_kernel_key(&self) -> Option<String> {
+        let equations = self.cached_equation_digest?;
+        let mut h = blake3::Hasher::new();
+        h.update(b"ttH projected scalar kernel v1\0raw d^Dk/(i pi^(D/2)), +i0, D=4-2epsilon\0");
+        h.update(equations.as_bytes());
+        h.update(self.physical_domain().as_bytes());
+        for &w in &self.epsilon_shear {
+            h.update(&w.to_le_bytes());
+        }
+        for a in std::iter::once(self.system.epsilon).chain(self.parameters.iter().copied()) {
+            let label = Atom::var(a).to_canonical_string();
+            h.update(&(label.len() as u64).to_le_bytes());
+            h.update(label.as_bytes());
+        }
+        Some(h.finalize().to_hex().to_string())
+    }
+
     fn boundary_identity(&self) -> Result<BoundaryIdentity> {
         let labels = self
             .epsilon_shear
@@ -447,17 +566,12 @@ impl PhysicalConnection {
                     * Atom::var(self.system.epsilon).pow(i64::from(w))
             })
             .collect::<Vec<_>>();
-        // General affine parameters can share an origin between distinct
-        // physical points. Include the complete labelled physical identity.
-        let domain=serde_json::json!({"schema":"ttH-physical-bank-v1","anchor":self.anchor.coordinates.clone().map(|x|x.to_string()),
-            "h":self.anchor.higgs_mass_squared.to_string(),"directions":self.directions.iter().map(|r|r.clone().map(|x|x.to_string())).collect::<Vec<_>>(),
-            "ordered_scalar_keys":self.masters}).to_string();
         BoundaryIdentity::with_algebraic_conditions(
             &self.system,
             &labels,
             &Atom::var(symbol!("pp_tth::dDk_over_i_pi_D_over_2")),
             Prescription::PlusI0,
-            &domain,
+            &self.physical_domain(),
             &[],
         )
     }
@@ -560,15 +674,8 @@ impl PhysicalConnection {
             ));
         }
         let padded = self.padded(last)?;
-        let id = self
-            .cache_directory
-            .as_ref()
-            .map(|_| self.boundary_identity())
-            .transpose()?;
-        let kernel_cache = self
-            .cache_directory
-            .as_deref()
-            .zip(id.as_ref().map(BoundaryIdentity::key));
+        let id = self.projected_kernel_key();
+        let kernel_cache = self.cache_directory.as_deref().zip(id.as_deref());
         let runtime =
             self.bind_series(series, padded, Duration::ZERO, options, ctx, kernel_cache)?;
         Ok(PreparedBank {
@@ -591,7 +698,11 @@ impl PhysicalConnection {
         let source = self.source();
         let de_dir = directory.or(self.cache_directory.as_deref());
         let id = de_dir.map(|_| self.boundary_identity()).transpose()?;
-        let kernel_cache = de_dir.zip(id.as_ref().map(BoundaryIdentity::key));
+        let projected_key = self.projected_kernel_key();
+        let kernel_key = projected_key
+            .as_deref()
+            .or_else(|| id.as_ref().map(BoundaryIdentity::key));
+        let kernel_cache = de_dir.zip(kernel_key);
         let mut groups = Vec::new();
         let mut solve = || {
             let mut opts = options.clone();
@@ -623,9 +734,10 @@ impl PhysicalConnection {
                 .as_ref()
                 .expect("selected directory has a source identity")
                 .clone();
-            SharedMasters::cached_or_prepare_window(
+            SharedMasters::cached_or_prepare_window_keyed(
                 dir,
                 identity,
+                kernel_key.expect("a selected directory has a verified connection key"),
                 &source,
                 &self.system,
                 options,
@@ -710,7 +822,36 @@ impl PreparedBank {
         options: &FlowOptions,
         ctx: &RunContext,
     ) -> Result<MasterSolution> {
-        if target.higgs_mass_squared != self.connection.anchor.higgs_mass_squared {
+        self.evaluate(&self.displacements_to(target)?, &[], options, ctx)
+    }
+
+    /// Use each supplied coefficient's absolute error as its complete
+    /// inherited uncertainty. The caller must have supplied measurement and
+    /// fit errors for every coefficient. Numerical transport errors are added
+    /// independently by the kernel.
+    pub fn evaluate_at_with_measured_errors(
+        &self,
+        target: &BankPoint,
+        options: &FlowOptions,
+        ctx: &RunContext,
+    ) -> Result<MasterSolution> {
+        if self.source != BankSource::SuppliedMeasurements {
+            return Err(Error::InvalidInput(
+                "a complete per-coefficient measurement budget requires a supplied scalar boundary"
+                    .into(),
+            ));
+        }
+        self.evaluate_with_error_budget(&self.displacements_to(target)?, &[], options, ctx, true)
+    }
+
+    fn displacements_to(&self, target: &BankPoint) -> Result<Vec<Rational>> {
+        if self
+            .connection
+            .higgs_mass_directions
+            .iter()
+            .all(|h| h == &Rational::from(0))
+            && target.higgs_mass_squared != self.connection.anchor.higgs_mass_squared
+        {
             return Err(Error::InvalidInput(
                 "target Higgs mass differs from its anchor".into(),
             ));
@@ -728,6 +869,9 @@ impl PreparedBank {
                 row
             })
             .collect::<Vec<_>>();
+        let mut mass_row = self.connection.higgs_mass_directions.clone();
+        mass_row.push(&target.higgs_mass_squared - &self.connection.anchor.higgs_mass_squared);
+        block.push(mass_row);
         if super::algebra::eliminate(&Q, &mut block, n).len() != n
             || block[n..].iter().any(|r| r[n] != Rational::from(0))
         {
@@ -735,8 +879,7 @@ impl PreparedBank {
                 "destination lies outside the prepared affine chart".into(),
             ));
         }
-        let end = (0..n).map(|i| block[i][n].clone()).collect::<Vec<_>>();
-        self.evaluate(&end, &[], options, ctx)
+        Ok((0..n).map(|i| block[i][n].clone()).collect())
     }
 
     /// For a real chart segment the caller supplies its affine displacements.
@@ -748,6 +891,17 @@ impl PreparedBank {
         waypoints: &[Vec<Complex<Rational>>],
         options: &FlowOptions,
         ctx: &RunContext,
+    ) -> Result<MasterSolution> {
+        self.evaluate_with_error_budget(end, waypoints, options, ctx, false)
+    }
+
+    fn evaluate_with_error_budget(
+        &self,
+        end: &[Rational],
+        waypoints: &[Vec<Complex<Rational>>],
+        options: &FlowOptions,
+        ctx: &RunContext,
+        complete_measured_errors: bool,
     ) -> Result<MasterSolution> {
         let z = &self.connection.parameters;
         if end.len() != z.len() || waypoints.iter().any(|p| p.len() != z.len()) {
@@ -769,7 +923,13 @@ impl PreparedBank {
                     .collect()
             })
             .collect::<Vec<_>>();
-        let mut result = self.runtime.evaluate(&target, &waypoints, options, ctx)?;
+        let mut result = self.runtime.evaluate_with_error_budget(
+            &target,
+            &waypoints,
+            options,
+            ctx,
+            complete_measured_errors,
+        )?;
         fn undo<T: Clone>(series: &[Vec<T>], last: i32, shear: &[i32]) -> Vec<Vec<T>> {
             (-2..=last)
                 .map(|order| {
