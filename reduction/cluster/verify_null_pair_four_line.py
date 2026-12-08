@@ -102,6 +102,28 @@ def direct_moments(z0, z1, e, nodes, degree=1):
     common = mp.gamma(1 - e) ** 2 / mp.gamma(H)
     dotted = common * mp.gamma(2 * e) * mp.gamma(1 + e) * mp.gamma(-e) / mp.gamma(1 - e)
     ordinary = -common * mp.gamma(2 * e - 1) * mp.gamma(e)
+
+    def integrands(z):
+        M = dotted * mp.hyp2f1(2 * e, 1 + e, H, z)
+        V = dotted * (1 + e) / H * mp.hyp2f1(2 * e, 2 + e, H + 1, z)
+        J = ordinary * mp.hyp2f1(2 * e - 1, e, H, z)
+        functions = [M / sig, J, (M - V) / sig]
+        if degree == 2:
+            V2 = (
+                dotted
+                * (1 + e)
+                * (2 + e)
+                / (H * (H + 1))
+                * mp.hyp2f1(2 * e, 3 + e, H + 2, z)
+            )
+            functions.append((M - 2 * V + V2) / sig)
+        return functions
+
+    if z0 == z1:
+        # mpmath takes the lower lip at real z>1. Select the physical upper lip explicitly.
+        z = mp.mpc(z0, mp.eps * max(1, abs(z0))) if z0 > 1 else z0
+        return [[v / (k + 1) for k in range(degree + 1)] for v in integrands(z)]
+
     moments0 = [[mp.mpc(0)] * (degree + 1) for _ in range(3 if degree == 1 else 4)]
     dz = z1 - z0
     split = [0, 1]
@@ -115,19 +137,7 @@ def direct_moments(z0, z1, e, nodes, degree=1):
                 t = lo + width * (u + height * u * (1 - u))
                 dt = width * (1 + height * (1 - 2 * u)) * 7 * v**6 / 2
                 z = z0 + t * dz
-                M = dotted * mp.hyp2f1(2 * e, 1 + e, H, z)
-                V = dotted * (1 + e) / H * mp.hyp2f1(2 * e, 2 + e, H + 1, z)
-                J = ordinary * mp.hyp2f1(2 * e - 1, e, H, z)
-                functions = [M / sig, J, (M - V) / sig]
-                if degree == 2:
-                    V2 = (
-                        dotted
-                        * (1 + e)
-                        * (2 + e)
-                        / (H * (H + 1))
-                        * mp.hyp2f1(2 * e, 3 + e, H + 2, z)
-                    )
-                    functions.append((M - 2 * V + V2) / sig)
+                functions = integrands(z)
                 for i, value in enumerate(functions):
                     for k in range(degree + 1):
                         moments0[i][k] += weight * dt * t**k * value

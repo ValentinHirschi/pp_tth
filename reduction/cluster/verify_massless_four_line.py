@@ -163,6 +163,17 @@ def evaluate_rule(rule, chart, e):
     return total
 
 
+def quadratic_charts(
+    values=(Q(5, 13), Q(41, 3), Q(-23, 7), Q(-29, 11), Q(-17, 5), Q(-37, 9)),
+):
+    # Finite differences on this stencil determine the constant, six linear,
+    # six pure quadratic and fifteen mixed coefficients independently.
+    axes = [(), *((i,) for i in range(6)), *combinations_with_replacement(range(6), 2)]
+    return tuple(
+        tuple(Q(v) + shift.count(i) for i, v in enumerate(values)) for shift in axes
+    )
+
+
 def check(rules, census):
     baseline = {s["mask"]: s for s in census["sectors"]}
     checks = zeros = 0
@@ -172,16 +183,7 @@ def check(rules, census):
         ([Q(2, 3), 7, -2, -3, -5, -4], Q(3, 11)),
         ([Q(5, 9), -11, 3, -8, -6, 2], Q(-2, 13)),
     ]:
-        # The constant, six first, six pure second, and fifteen mixed
-        # differences determine a polynomial of total degree at most two.
-        for axes in [
-            (),
-            *((i,) for i in range(6)),
-            *combinations_with_replacement(range(6), 2),
-        ]:
-            configurations.append(
-                ([Q(v) + axes.count(i) for i, v in enumerate(values)], e)
-            )
+        configurations.extend((chart, e) for chart in quadratic_charts(values))
     for chart, e in configurations:
         s = chart[1]
         for sector in rules["sectors"]:

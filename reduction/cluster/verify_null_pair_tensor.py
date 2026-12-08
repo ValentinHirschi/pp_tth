@@ -15,17 +15,14 @@ from null_pair_four_line import form, moments
 from null_pair_tensor import point, polynomial
 from sunset_integrals import number
 from three_line_sunsets import LINES, P2, TB, ZERO, F, T, add, dot, scale
+from verify_massless_four_line import quadratic_charts
 from verify_null_pair_four_line import direct_moments
 from verify_three_line_sunsets import relative
 
 PARAMETERS = (Q(2, 11), Q(3, 7), Q(4, 5))
 REGULATORS = (Q(1, 9), Q(-2, 13), Q(5, 17))
 RADII_SQUARED = (-2, 1, 4)
-CHARTS = (
-    (Q(4, 7), 17, -2, -4, -3, -6),
-    (Q(5, 9), 37, -26, -6, Q(-13, 2), -15),
-    (Q(8, 15), -16, -1, 3, 5, -2),
-)
+CHARTS = quadratic_charts()
 
 
 def native_vectors(sec, parameter):
@@ -184,6 +181,27 @@ def physical_quadrature(table):
     return count, mp.nstr(worst, 12)
 
 
+def coincident_cut():
+    mp.mp.dps = 65
+    z = mp.mpf(5) / 2
+    gaps = []
+    for reg in REGULATORS[:2]:
+        e = number(reg)
+        for degree in (1, 2):
+            direct = direct_moments(z, z, e, (), degree)
+            for f, row in enumerate(direct):
+                for obtained, reference in zip(
+                    row, moments(f, z, z, e, degree), strict=True
+                ):
+                    gaps.append(relative(obtained, reference))
+    if max(gaps) > mp.mpf("1e-55"):
+        raise ValueError("coincident timelike quadrature on the wrong sheet")
+    return {
+        "coincident_timelike_checks": len(gaps),
+        "coincident_timelike_max_scaled_difference": mp.nstr(max(gaps), 12),
+    }
+
+
 def laurent_checks(table, reference):
     mp.mp.dps = 85
     phases = [mp.exp(2j * mp.pi * k / 24) for k in range(24)]
@@ -259,6 +277,7 @@ def verify(table, reference):
         "exact_regulators": list(map(str, REGULATORS)),
         "exact_pair_parameters": list(map(str, PARAMETERS)),
         "formal_outer_squared_momenta": RADII_SQUARED,
+        **coincident_cut(),
         "physical_quadrature_word_checks": quad,
         "physical_quadrature_max_scaled_difference": residual,
         **refined,
