@@ -1,4 +1,4 @@
-//! Replay the first pentagon sample of the independent 500 GeV regulator grid.
+//! Replay one pentagon sample of the independent 500 GeV regulator grid.
 use pp_tth::families::Channel;
 use pp_tth::master_bank::{BankPoint, PhysicalConnection};
 use pp_tth::virtual_amplitude::VirtualProcess;
@@ -17,9 +17,12 @@ mod full_comparison;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [cache, limit] = args.as_slice() else {
-        return Err("expected gg_amf_refinement CACHE MAX_TAYLOR_PROPOSALS".into());
+    let (cache, limit, node) = match args.as_slice() {
+        [cache, limit] => (cache, limit, 1usize),
+        [cache, limit, n] => (cache, limit, n.parse::<usize>()?),
+        _ => return Err("expected gg_amf_refinement CACHE MAX_TAYLOR_PROPOSALS [NODE]".into()),
     };
+    let index = node.checked_sub(1).ok_or("NODE is numbered from 1")?;
     let base = FlowOptions {
         digits: 12,
         max_steps: limit.parse()?,
@@ -70,9 +73,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut refined = base.clone();
     refined.guard_digits = working_digits - base.digits;
     refined.series_order += 16;
-    let epsilon = &independent.samples[0];
+    let epsilon = independent.samples.get(index).ok_or("NODE exceeds the independent grid")?;
     eprintln!(
-        "Refined sample 1/{} at epsilon={epsilon}, {working_digits} working digits, order {}, proposal cap {}",
+        "Refined sample {node}/{} at epsilon={epsilon}, {working_digits} working digits, order {}, proposal cap {}",
         independent.samples.len(), refined.series_order, refined.max_steps
     );
     let setup_seconds = start.elapsed().as_secs_f64();
@@ -85,7 +88,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "event": events[0].0, "channel": "gg", "prescription": "+i0",
         "scalar_group": 1, "target": target.0, "parent": group.parent,
         "invariants_mt2_mh2_s_t13_t14_t23_t24": invariants.map(|v| v.to_string()),
-        "scalar_laurent_last": last, "node": 1, "grid_size": independent.samples.len(),
+        "scalar_laurent_last": last, "node": node, "grid_size": independent.samples.len(),
         "epsilon": epsilon.to_string(), "fit_digits": base.digits, "working_digits": working_digits,
         "series_order": refined.series_order, "max_proposals": refined.max_steps,
         "value": [value.re.to_string(), value.im.to_string()],

@@ -93,15 +93,21 @@ def check(measurement, executable):
     grid = measurement["initial"]
     node = measurement["refined"]
     rows = grid["base_grid"]
-    if node["node"] != 1 or node["target"] != [1] * 5 or node["grid_size"] != 36 or Fraction(node["epsilon"]) != Fraction(1, 180000):
-        raise ValueError("the diagnostic requires the first refined unit-pentagon sample")
+    index = node["node"] - 1
+    if (not 0 <= index < 36 or node["target"] != [1] * 5 or node["grid_size"] != 36
+            or Fraction(node["epsilon"]) != Fraction((index // 2 + 1) * (-1)**index, 180000)):
+        raise ValueError("the diagnostic requires a refined D061 unit-pentagon node")
     if len(rows) != 32:
         raise ValueError("missing base samples")
     for i, row in enumerate(rows):
         expected = Fraction((i // 2 + 1) * (-1)**i, 16000)
         if Fraction(row["epsilon"]) != expected or row["n"] != i + 1 or len(row["values"]) != 1:
             raise ValueError("wrong grid, node order or scalar multiplicity")
+    seen = set()
     for replay in grid["retry_checked_nodes"]:
+        if replay["n"] in seen or not 1 <= replay["n"] <= len(rows):
+            raise ValueError("invalid repeated base-grid node")
+        seen.add(replay["n"])
         reference = rows[replay["n"] - 1]
         if replay["key"] == reference["key"] or replay["payload_blake3"] != reference["payload_blake3"]:
             raise ValueError("base-grid cache comparison failed")
@@ -114,6 +120,35 @@ def check(measurement, executable):
     relative = difference / max(Decimal(1), norm(measured))
     if relative > Decimal(10) ** -node["fit_digits"]:
         raise ValueError("the independent regulator node exceeds the requested fit precision")
+    holdouts = measurement.get("refined_checkpoints")
+    extra = {}
+    if holdouts:
+        if holdouts["system_key"] != grid["system_key"] or holdouts["max_steps"] != grid["retry_max_proposals"]:
+            raise ValueError("refined checkpoints belong to a different flow")
+        residuals_by_node = []
+        for k, row in enumerate(holdouts["rows"]):
+            at = Fraction((k // 2 + 1) * (-1)**k, 180000)
+            if k >= node["grid_size"] or row["n"] != k + 1 or Fraction(row["epsilon"]) != at or len(row["values"]) != 1:
+                raise ValueError("invalid production refinement sequence")
+            x = decimal(at)
+            value = [Decimal(v) for v in row["values"][0]]
+            if k == index and value != measured:
+                raise ValueError("standalone and production sample values differ")
+            gap = norm([polynomial(f, x) / x**2 - a for f, a in zip(fitted, value, strict=True)])
+            residuals_by_node.append(gap / max(Decimal(1), norm(value)))
+        if max(residuals_by_node) > Decimal(10) ** -node["fit_digits"]:
+            raise ValueError("a production refinement exceeds the requested fit precision")
+        extra = {"refined_checkpoint_count": len(residuals_by_node),
+                 "max_relative_refined_difference": str(max(residuals_by_node))}
+        if len(holdouts["rows"]) >= 5:
+            # The first four regular coefficients of epsilon² I give poles through epsilon¹.
+            fine = [interpolate(holdouts["rows"], j) for j in range(2)]
+            extra["refined_laurent_minus_two_to_one"] = [
+                [str(fine[0][i]), str(fine[1][i])] for i in range(4)
+            ]
+            extra["absolute_base_refined_laurent_differences"] = [
+                str(norm([fine[j][i] - fitted[j][i] for j in range(2)])) for i in range(4)
+            ]
     independent = collier_coefficients(node, props, executable) if executable else measurement["collier_raw_laurent"]
     if set(independent) != {"DD", "COLI"}:
         raise ValueError("both scalar algorithms are required")
@@ -127,6 +162,7 @@ def check(measurement, executable):
         "absolute_difference": str(difference), "relative_difference": str(relative),
         "raw_initial_grid_laurent_minus_two_to_zero": [[z.real, z.imag] for z in laurent],
         "collier_raw_laurent": independent, "collier_absolute_differences": residuals,
+        **extra,
     }
 
 
