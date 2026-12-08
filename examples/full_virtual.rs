@@ -1,5 +1,5 @@
 //! Run a complete native channel at the archived and a nearby physical point.
-//! Usage: full_virtual qqbar|gg CACHE [last_epsilon_power] [source_digits]
+//! Usage: full_virtual qqbar|gg CACHE [last_epsilon_power] [source_digits] [source_max_steps]
 
 use pp_tth::families::Channel;
 use pp_tth::master_bank::{BankPoint, PhysicalConnection, PublishedBoundary};
@@ -33,8 +33,11 @@ fn main() -> Result<(), String> {
             .map_err(|e| e.to_string())?;
         return published(Path::new(&args[1]), last, elementary);
     }
-    if !(2..=4).contains(&args.len()) {
-        return Err("expected qqbar|gg CACHE [last epsilon power] [source digits]".into());
+    if !(2..=5).contains(&args.len()) {
+        return Err(
+            "expected qqbar|gg CACHE [last epsilon power] [source digits] [source max steps]"
+                .into(),
+        );
     }
     let channel = match args[0].as_str() {
         "gg" => Channel::Gg,
@@ -49,6 +52,20 @@ fn main() -> Result<(), String> {
         .get(3)
         .map_or(Ok(12), |s| s.parse::<u32>())
         .map_err(|e| e.to_string())?;
+    let source = FlowOptions {
+        digits,
+        workers: 1,
+        max_steps: args
+            .get(4)
+            .map_or(Ok(FlowOptions::default().max_steps), |s| s.parse::<usize>())
+            .map_err(|e| e.to_string())?,
+        ..Default::default()
+    };
+    source.validate().map_err(|e| e.to_string())?;
+    eprintln!(
+        "Native AMF source requests {digits} digits with up to {} Taylor proposals per continuation",
+        source.max_steps
+    );
     let events = physical_events()?;
     let points = events
         .iter()
@@ -73,11 +90,6 @@ fn main() -> Result<(), String> {
     let anchor = BankPoint::from_point(&points[0]).map_err(|e| e.to_string())?;
     let nearby = BankPoint::from_point(&points[1]).map_err(|e| e.to_string())?;
     let direction = array::from_fn(|i| &nearby.coordinates[i] - &anchor.coordinates[i]);
-    let source = FlowOptions {
-        digits,
-        workers: 1,
-        ..Default::default()
-    };
     let warm = FlowOptions {
         digits: digits.saturating_sub(3).max(1),
         guard_digits: 6,
@@ -122,7 +134,7 @@ fn main() -> Result<(), String> {
         results.push(json!({"point":name,"madloop_comparison":comparison,"result":value}));
     }
     println!("{}",serde_json::to_string(&json!({"compiled_program_seconds":preparation,"physical_connection_seconds":connection_seconds,
-        "boundary_seconds":boundary_seconds,"boundary_cache_hit":hit,"source_digits":digits,"amf_group_sizes":group_sizes,"points":results})).map_err(|e|e.to_string())?);
+        "boundary_seconds":boundary_seconds,"boundary_cache_hit":hit,"source_digits":digits,"source_max_steps":source.max_steps,"amf_group_sizes":group_sizes,"points":results})).map_err(|e|e.to_string())?);
     if worst > 1e-7 {
         return Err(format!(
             "full native Born-scaled MadLoop discrepancy {worst:e} exceeds 1e-7"

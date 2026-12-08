@@ -139,7 +139,7 @@ impl PreparedBank {
             .zip(&anchor.coordinates)
             .map(|(&s, v)| (s, Atom::num(v.clone())))
             .collect();
-        let sheared = c.shear_series(rows, c.padded(self.last)?)?;
+        let sheared = c.shear_series(rows, c.source_last_power(self.last)?)?;
         self.runtime.replace_boundary_at(source, &sheared)?;
         self.connection.parameter_origins = anchor.coordinates.to_vec();
         self.connection.anchor = anchor.clone();

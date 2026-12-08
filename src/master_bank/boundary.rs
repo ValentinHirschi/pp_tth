@@ -19,6 +19,14 @@ pub struct BoundaryFamily {
     pub targets: Vec<(usize, Vec<i16>)>,
 }
 
+impl BoundaryFamily {
+    /// One-loop AMF family for source group `id`, in the invariant order
+    /// mt², mH², s, t13, t14, t23, t24 used by the bank.
+    pub fn integral_family(&self, id: usize, invariants: &[Rational; 7]) -> Result<IntegralFamily> {
+        numeric_family(&self.parent, invariants, id)
+    }
+}
+
 pub struct BoundaryPlan {
     pub groups: Vec<BoundaryFamily>,
     masters: Vec<ScalarSector>,
@@ -154,7 +162,7 @@ impl BoundaryPlan {
             ctx.emit(symbolica_amflow::Progress::Stage {name:format!(
                 "ttH native AMF group {}/{}: {}-line parent, {} shared columns, {} in scalar cache",group_id+1,self.groups.len(),group.parent.masses.len(),group.targets.len(),reused_columns)})?;
             if !missing.is_empty() {
-                let family = numeric_family(&group.parent, &inv, group_id)?;
+                let family = group.integral_family(group_id, &inv)?;
                 // Each native identity projection checkpoints its completed finite-ε samples.
                 let rows = missing
                     .iter()

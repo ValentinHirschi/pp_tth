@@ -497,7 +497,8 @@ impl PhysicalConnection {
         self.prepare_inner(Some(directory), last, options, ctx)
     }
 
-    fn padded(&self, last: i32) -> Result<i32> {
+    /// Highest scalar Laurent power needed at the source before the epsilon shear.
+    pub fn source_last_power(&self, last: i32) -> Result<i32> {
         if last < -2 {
             return Err(Error::InvalidInput(
                 "one-loop window ends below ε^-2".into(),
@@ -673,7 +674,7 @@ impl PhysicalConnection {
                 "supplied scalar source does not match this physical point or ordered basis".into(),
             ));
         }
-        let padded = self.padded(last)?;
+        let padded = self.source_last_power(last)?;
         let id = self.projected_kernel_key();
         let kernel_cache = self.cache_directory.as_deref().zip(id.as_deref());
         let runtime =
@@ -694,7 +695,7 @@ impl PhysicalConnection {
         options: &FlowOptions,
         ctx: &RunContext,
     ) -> Result<(PreparedBank, bool)> {
-        let padded = self.padded(last)?;
+        let padded = self.source_last_power(last)?;
         let source = self.source();
         let de_dir = directory.or(self.cache_directory.as_deref());
         let id = de_dir.map(|_| self.boundary_identity()).transpose()?;
@@ -798,7 +799,7 @@ impl PreparedBank {
                 "replacement source point or ordered scalar basis differs".into(),
             ));
         }
-        let padded = self.connection.padded(self.last)?;
+        let padded = self.connection.source_last_power(self.last)?;
         let sheared = self.connection.shear_series(series, padded)?;
         self.runtime.replace_boundary(&sheared)?;
         self.groups.clear();
