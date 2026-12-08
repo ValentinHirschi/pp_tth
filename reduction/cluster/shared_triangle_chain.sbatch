@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=tth-triangle-chain
+#SBATCH --account=gratis
+#SBATCH --partition=epyc2
+#SBATCH --qos=job_debug
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=1G
+#SBATCH --time=00:05:00
+#SBATCH --output=slurm-%j.log
+
+set -eu
+cd "${SLURM_SUBMIT_DIR:?}"
+module load Python/3.12.3-GCCcore-13.3.0
+sha256sum --check --status inputs_sha256
+export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
+python3 -B reduction/cluster/replay_shared_triangle_chain.py "replay-${SLURM_JOB_ID:?}" \
+    --ancillary checks/oracle/two-loop/2312.08131v2/anc > "result-${SLURM_JOB_ID}.json"
+if [[ "${1:-}" == benchmark ]]; then
+    python3 -B reduction/cluster/benchmark_shared_triangle_chain.py \
+        "replay-${SLURM_JOB_ID}/two-loop-gg-d0937-d0496-shared-triangle-chain.json.gz" \
+        > "benchmark-${SLURM_JOB_ID}.json"
+fi
