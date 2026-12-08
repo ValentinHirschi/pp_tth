@@ -247,6 +247,25 @@ impl<'a, F: Field> CommonBank<'a, F> {
         Ok(self.project(&row))
     }
 
+    /// Express the same unit corner at D+2 times the requested shift in
+    /// the D-dimensional physical basis, using the modified Cayley equation.
+    pub fn dimension_shifted_corner(
+        &mut self,
+        key: &ScalarSector,
+        shift: u16,
+    ) -> Result<Expansion<F::Element>, String> {
+        let id = *self
+            .local
+            .catalog
+            .index
+            .get(key)
+            .ok_or("dimension-shifted scalar corner absent from this physical catalogue")?;
+        let row = self
+            .local
+            .reduce_to_base(shift, id, vec![1; key.masses.len()])?;
+        Ok(self.project(&row))
+    }
+
     pub fn reduce(&mut self, f: &Family, powers: &[u16]) -> Result<Expansion<F::Element>, String> {
         let row = self.local.reduce(f, powers)?;
         Ok(self.project(&row))

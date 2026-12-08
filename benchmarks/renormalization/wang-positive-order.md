@@ -20,6 +20,8 @@ The extra-polarization hard coefficient is the sum of the bare term and the ultr
 
 The external Born tensor multiplying this bare loop also admits a componentwise check. Explicit products of the eight ordered tree diagrams reproduce 98,496 open Lorentz, spin and colour components of its extra-polarization density at integer spin dimensions 5 through 8. The maximum difference in each dimension is $1.02\times10^{-15}$ times that dimension’s largest component. The two calculations share the Clifford basis and the colour metric. This tests the external tensor for any attached loop amplitude. The loop numerator, its reduction and the scalar integrals enter separately. [Component counts and reproduction](boost1-open-tree-density.json)
 
+Replacing all 91 required positive-order scalar coefficients by independent integrations changes the real CDR hard value from 291.11798197 to 291.11779503. The summed absolute change between integration grids is 0.00306. The numerator, coefficients through ε⁰ and counterterms are shared. [Integral coverage, signed changes and quadrature commands](boost1-independent-positive.md)
+
 From the crate directory, replay the independent comparisons with
 
 ```sh

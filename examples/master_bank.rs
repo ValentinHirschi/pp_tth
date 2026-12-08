@@ -5,6 +5,8 @@ mod box_oracle;
 mod campaign;
 #[path = "master_bank/physical.rs"]
 mod physical;
+#[path = "master_bank/projective_pentagon.rs"]
+mod projective_pentagon;
 #[path = "master_bank/published.rs"]
 mod published;
 #[path = "master_bank/two_loop_event.rs"]
@@ -32,6 +34,50 @@ fn main() -> Result<(), String> {
         .unwrap_or_else(|| "benchmarks/one-loop-families.json".into());
     if first == "box-oracle" {
         return box_oracle::stream();
+    }
+    if first == "pentagon-parameter-check" {
+        let file = args
+            .next()
+            .ok_or("supply the ordered physical scalar solution")?;
+        let grids = args.map(std::path::PathBuf::from).collect::<Vec<_>>();
+        let result = projective_pentagon::check(std::path::Path::new(&file), &grids)?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
+    if first == "pentagon-parameters" {
+        let file = args
+            .next()
+            .ok_or("supply the ordered physical scalar solution")?;
+        let order = args
+            .next()
+            .unwrap_or_else(|| "24".into())
+            .parse::<usize>()
+            .map_err(|e| e.to_string())?;
+        let strength = args
+            .next()
+            .unwrap_or_else(|| "2".into())
+            .parse::<f64>()
+            .map_err(|e| e.to_string())?;
+        let power = args
+            .next()
+            .unwrap_or_else(|| "2".into())
+            .parse::<i32>()
+            .map_err(|e| e.to_string())?;
+        let epsilon = args
+            .next()
+            .unwrap_or_else(|| "0".into())
+            .parse::<usize>()
+            .map_err(|e| e.to_string())?;
+        let result =
+            projective_pentagon::run(std::path::Path::new(&file), order, strength, power, epsilon)?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+        );
+        return Ok(());
     }
     if first == "d0409-analytic" {
         let path = args
