@@ -107,9 +107,16 @@ def build(path, graphs, sectors, header):
 
 def verify(path, graphs, sectors, header):
     raw = gzip.decompress(path.read_bytes())
-    doc = json.loads(raw)
-    rows = doc.pop("rows")
-    if doc != header:
+    return {
+        **verify_contents(json.loads(raw), graphs, sectors, header),
+        "compressed_bytes": path.stat().st_size,
+        "logical_sha256": hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def verify_contents(doc, graphs, sectors, header):
+    rows = doc["rows"]
+    if {k: v for k, v in doc.items() if k != "rows"} != header:
         raise ValueError("different source, mass, flavour or normalization")
     found = {}
     by_line = {}
@@ -156,8 +163,6 @@ def verify(path, graphs, sectors, header):
             c[label] for c in by_line.values() for _, label in SOURCES
         ),
         "weights_per_source_series": 14,
-        "compressed_bytes": path.stat().st_size,
-        "logical_sha256": hashlib.sha256(raw).hexdigest(),
     }
 
 

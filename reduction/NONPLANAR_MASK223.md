@@ -179,3 +179,14 @@ The joint source took **0.407 s** to assemble and write after 0.530 s reading an
 ```sh
 python -B reduction/cluster/replay_shared_nonplanar.py "$(mktemp -d)/replay"
 ```
+
+An independent review reproduced all 40,152 stored rational real and imaginary components. Of the 40,152 complex Rust comparisons above, 17,208 compare vanishing coefficients at orders $-4,-3,-2$. Adding the direct term changes 700 complex entries. The two primes check modular residues of stored rationals whose numerators and denominators can exceed 300 bits.
+
+Every one of the 8,656 matrix numerators contains the factor $2(D-2)(D-3)(D-4)(D-5)$ over the integer kinematic polynomial ring. Cancelling it leaves at most a simple pole at $D=4$, so the same incoming coefficients determine one further order, $\epsilon^3$. The compact seven-line file above stores through $\epsilon^2$. The checks below verify the common factor term by term and reject an omitted request, exchanged flavour weights, a changed parent weight and a daughter perturbation of $2^{-210}$.
+
+```sh
+fx=reduction/fixtures
+python -B reduction/cluster/verify_shared_mask223.py \
+    "$fx/two-loop-gg-d0937-d0496-shared-high-requests.json.gz" \
+    "$fx/two-loop-gg-d0937-d0496-shared-mask223.json.gz" --review-controls
+```

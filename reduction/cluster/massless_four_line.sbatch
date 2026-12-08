@@ -16,6 +16,9 @@ module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
 case "${1:-massless}" in
+    fractional-native)
+        python3 -B reduction/cluster/project_fractional_numerators.py > "result-${SLURM_JOB_ID:?}.json"
+        exit ;;
     fractional-projection)
         python3 -B reduction/cluster/project_fractional_numerators.py \
             --benchmark --compare reduction/fixtures/two-loop-gg-fractional-triangle-projected.json.gz \
@@ -26,7 +29,7 @@ case "${1:-massless}" in
     coincident) replay=reduction/cluster/replay_coincident_four_line.py ;;
     projector) replay=reduction/cluster/replay_coincident_four_line.py ;;
     null-pair|null-pair-all) replay=reduction/cluster/replay_null_pair_four_line.py ;;
-    *) echo "Expected massless, coincident, projector, null-pair, null-pair-all, fractional-triangle or fractional-projection" >&2; exit 2 ;;
+    *) echo "Expected massless, coincident, projector, null-pair, null-pair-all, fractional-triangle, fractional-projection or fractional-native" >&2; exit 2 ;;
 esac
 replay_args=("replay-${SLURM_JOB_ID:?}")
 if [[ "${1:-}" == projector ]]; then replay_args+=(--projector); fi

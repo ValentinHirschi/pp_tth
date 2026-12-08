@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 from fractions import Fraction
 from pathlib import Path
@@ -131,17 +132,99 @@ def load(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def reviewed_controls(packet, matrix, output):
+    from copy import deepcopy
+    from shared_nonplanar_requests import inputs, verify_contents
+    from transfer_shared_mask223 import apply_matrix, check_and_pack
+
+    for _, _, terms in matrix["rows"]:
+        at_roots = {}
+        for d, a, b, c in terms:
+            if c % 2:
+                raise ValueError("missing common integer factor in the scalar matrix")
+            for r in (2, 3, 4, 5):
+                key = (r, a, b)
+                at_roots[key] = at_roots.get(key, 0) + c * r**d
+        if any(at_roots.values()):
+            raise ValueError("matrix numerator lacks the common dimension factor")
+    sources, sectors, header = inputs()
+
+    def rejected(call, reason):
+        try:
+            call()
+        except ValueError as err:
+            if reason in str(err):
+                return True
+            raise
+        raise ValueError("a deliberate corruption passed")
+
+    rows = packet["rows"]
+    omitted = rejected(
+        lambda: verify_contents({**packet, "rows": rows[1:]}, sources, sectors, header),
+        "incomplete high-sector support",
+    )
+    swapped = list(rows)
+    i = next(
+        i
+        for i, (_, a, b) in enumerate(rows)
+        if a is not None and b is not None and a != b
+    )
+    w, a, b = rows[i]
+    swapped[i] = [w, b, a]
+    exchanged = rejected(
+        lambda: verify_contents({**packet, "rows": swapped}, sources, sectors, header),
+        "altered native weights",
+    )
+    altered = deepcopy(output)
+    jet = altered["rows"][0][1][4]
+    jet[0] = str(Fraction(jet[0]) + Fraction(1, 2**210))
+    small = rejected(
+        lambda: check_prime(packet, matrix, altered, 1000000007),
+        "modular coefficient mismatch",
+    )
+    changed = deepcopy(packet)
+    targets = {tuple(w) for w in matrix["ordered_targets"]}
+    parent = next(r for r in changed["rows"] if tuple(r[0]) in targets)
+    parent[1][2][0] += 1.0
+    weights, labels, induced = apply_matrix(matrix, changed)
+    large = rejected(
+        lambda: check_and_pack(weights, labels, induced, changed),
+        "disagrees with the individual graph",
+    )
+    return {
+        "universally_divisible_matrix_cells": len(matrix["rows"]),
+        "common_factor": "2*(D-2)*(D-3)*(D-4)*(D-5)",
+        "omitted_word_rejected": omitted,
+        "swapped_flavours_rejected": exchanged,
+        "2^-210_daughter_change_rejected": small,
+        "changed_parent_rejected": large,
+    }
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("packet", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--review-controls", action="store_true")
     args = p.parse_args()
     start = perf_counter()
-    packet = load(args.packet)
+    packet_raw = gzip.decompress(args.packet.read_bytes())
+    packet = json.loads(packet_raw)
     output = load(args.output)
-    matrix = load(F / "two-loop-gg-mask223-all-five-reduction.json.gz")
+    matrix_raw = gzip.decompress(
+        (F / "two-loop-gg-mask223-all-five-reduction.json.gz").read_bytes()
+    )
+    matrix = json.loads(matrix_raw)
     if (
         output["epsilon_orders"] != list(range(-4, 3))
+        or packet["epsilon_orders"] != list(range(-2, 5))
+        or packet["chart_coordinates"] != matrix["external_chart"]
+        or packet["row_order"] != ["scalar_word", "n_l^0", "n_l^1"]
+        or output["scalar_matrix_logical_sha256"]
+        != hashlib.sha256(matrix_raw).hexdigest()
+        or output["source_packet_logical_sha256"]
+        != hashlib.sha256(packet_raw).hexdigest()
+        or [r[0] for r in output["rows"]] != matrix["ordered_six_line_labels"]
         or output["row_order"] != packet["row_order"]
         or output["source"] != packet["source"]
         or output["chart"] != packet["chart"]
@@ -151,12 +234,22 @@ if __name__ == "__main__":
     results = [
         check_prime(packet, matrix, output, prime) for prime in (1000000007, 2013265921)
     ]
+    validated = perf_counter()
+    extra = reviewed_controls(packet, matrix, output) if args.review_controls else None
     print(
         json.dumps(
             {
                 "checks": results,
                 "read_inputs_seconds": ready - start,
-                "validation_seconds": perf_counter() - ready,
+                "validation_seconds": validated - ready,
+                **(
+                    {
+                        "review_controls": extra,
+                        "review_controls_seconds": perf_counter() - validated,
+                    }
+                    if extra
+                    else {}
+                ),
             },
             indent=2,
         )
