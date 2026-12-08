@@ -27,7 +27,7 @@ The 247 occupied line sets of the native family include **122 scaleless sectors*
 
 The generic Symanzik polynomials have 20 terms in $U$ and 32 in $F$. Their coefficients are affine in the six chart coordinates. Seven independent symbolic coefficient evaluations and two archived endpoints give 1,080 exact comparisons with direct completion of the square. The supports agree for both rational masses and both endpoint charts. Thirteen sectors have a free loop direction. For the other 109 zero sectors a rational vector $w$ satisfies $\sum_i w_i\alpha_i\partial_i(U+F)=U+F$. Seventy-two sectors factor a massless tadpole and 27 factor a massless null bubble. The remaining ten admit loop translations after which only one null beam occurs. In all these cases a polynomial numerator can be expanded in tensor moments of the scale-free loop integrals. Those moments vanish in dimensional regularization.
 
-Together with the ten surviving three-line sunsets, this gives disjoint direct contributions for 2,347 D0937 words and 2,427 D0496 words. Among four-line terms alone 960 D0937 and 1,008 D0496 words in 28 sectors with an internal massive line still require integration. [Three-line signed results](NONPLANAR_THREE_LINE.md)
+Together with the ten surviving three-line sunsets, this gives disjoint direct contributions for 2,347 D0937 words and 2,427 D0496 words. This leaves 960 D0937 and 1,008 D0496 words in 28 four-line sectors containing a massive line. A subsequent integration covers 144 words in four of those sectors for each graph. [Massive four-line contributions](NONPLANAR_COINCIDENT_FOUR_LINE.md) [Three-line signed results](NONPLANAR_THREE_LINE.md)
 
 ## Analytic tensor reduction
 

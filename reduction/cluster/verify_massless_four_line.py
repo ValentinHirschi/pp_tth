@@ -39,7 +39,7 @@ def beta_pairs(shape, K, L, powers):
     if shape.startswith("B") and shape != "AB":
         i, j = j, i
     H = i + j + 2 - K + 2 * L
-    I = i + L
+    I = i + (2 if shape == "A²" else 1) * L
     J = j + (L if shape == "AB" else 0)
     extra = L if "+" in shape else 0
     return [(1 + k + H, 1 + l + H), (I + 1, K - I - 1), (J + 1, K - I - J - extra - 2)]
@@ -212,7 +212,7 @@ def check(rules, census):
                         powers = tuple(term.count(i) for i in range(4))
                         actual += (
                             c
-                            * (-s) ** (n - nf)
+                            * (1 if sector["shape"] == "A²" else -s) ** (n - nf)
                             * integral_ratio(sector["shape"], e, n, nu, nf, powers)
                         )
                 expected = evaluate_rule(row["coefficient"], chart, e)

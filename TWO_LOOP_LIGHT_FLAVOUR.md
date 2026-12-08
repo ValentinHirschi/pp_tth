@@ -16,7 +16,7 @@ The one-light D0937 and zero-light D0496 graphs share a seven-line triangle. Its
 
 At 500 GeV all 464 direct three-propagator words in the D0937 helicity-11 singlet and all 480 in D0496 have been integrated through the finite order. The signed finite sums are $-1.3343985+26.5028091i$ per $n_l$ and $341.30173-2364.30078i$ at $n_l^0$. Higher-sector reductions can supply further coefficients to these propagator sectors. [Signed three-propagator results, conventions and checks](reduction/NONPLANAR_THREE_LINE.md)
 
-The same two singlets now have signed results for every direct four-propagator word with massless internal lines. Their finite sums are $-10.6039361+159.8473776i$ for D0937 and $12672.0869+17436.3105i$ for D0496. Across the full graphs, 122 scaleless sectors remove 1,993 and 2,049 direct words. There are 28 surviving four-propagator sectors with internal mass. [Four-line results, full scaleless census and replay](reduction/NONPLANAR_MASSLESS_FOUR_LINE.md)
+The same two singlets now have signed results for every direct four-propagator word with massless internal lines. Their finite sums are $-10.6039361+159.8473776i$ for D0937 and $12672.0869+17436.3105i$ for D0496. Across the full graphs, 122 scaleless sectors remove 1,993 and 2,049 direct words. Four additional sectors with a massive internal line have complete direct contributions of $294.9989446-946.6485473i$ and $-7545.43303+30630.40182i$ respectively. This leaves 24 four-line sectors in these two direct projections. [Massive bubble-insertion results](reduction/NONPLANAR_COINCIDENT_FOUR_LINE.md) [Four-line results, full scaleless census and replay](reduction/NONPLANAR_MASSLESS_FOUR_LINE.md)
 
 ## Complete quadratic light-flavour coefficient
 

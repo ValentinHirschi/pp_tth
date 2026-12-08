@@ -178,6 +178,7 @@ def scalar_and_transport_checks(table, report):
     eps = [radius*p for p in phases]
     worst = graph_gap = canonical_worst = error_ratio = mp.mpf(0)
     canonical_checks = scalar_checks = graph_checks = 0
+    distinct = set()
     for name,path in POINTS:
         doc = json.loads(path.read_bytes())
         point = report["points"][name]
@@ -194,6 +195,7 @@ def scalar_and_transport_checks(table, report):
                 for value, pair in zip(actual,sector[tag],strict=True):
                     worst = max(worst,relative(value,mp.mpc(*pair)))
                     scalar_checks += 1
+                distinct.add((name,z,massive,tag))
         if name == "500_GeV":
             for g,receipt in report["signed_graphs_at_500_GeV"].items():
                 _,weights,_ = source(g)
@@ -244,7 +246,9 @@ def scalar_and_transport_checks(table, report):
                     canonical_checks += 1
     if max(worst,graph_gap) > mp.mpf("1e-25") or canonical_worst > mp.mpf("1e-18") or error_ratio > 2:
         raise ValueError(f"independent scalar or transport mismatch: {worst}, {graph_gap}, {canonical_worst}, {error_ratio}")
-    return {"unexpanded_scalar_laurent_checks":scalar_checks,"max_scaled_scalar_difference":mp.nstr(worst,10),
+    return {"unexpanded_scalar_laurent_checks":scalar_checks,
+            "distinct_scalar_orders_within_endpoint":3*len(distinct),
+            "distinct_scalar_orders_across_endpoints":3*len({x[1:] for x in distinct}),"max_scaled_scalar_difference":mp.nstr(worst,10),
             "unexpanded_signed_graph_checks":graph_checks,"max_scaled_graph_difference":mp.nstr(graph_gap,10),
             "T1_rows":list(range(1,9)),"T1_both_source_weight_0_to_4_checks":canonical_checks,
             "max_scaled_T1_difference":mp.nstr(canonical_worst,10),

@@ -61,7 +61,7 @@ def mul(a, b):
     return {k: v for k, v in out.items() if v}
 
 
-def inputs():
+def inputs(selected_masks=None):
     data = {}
     targets = defaultdict(set)
     for g in ("d0937", "d0496"):
@@ -77,7 +77,12 @@ def inputs():
         weights = {}
         for w, cs in src["top_and_proper_laurent_weights_binary64"]:
             slots = tuple(i for i, n in enumerate(w[:8]) if n > 0)
-            if len(slots) != 4 or any(i >= 6 for i in slots):
+            if len(slots) != 4:
+                continue
+            if selected_masks is None:
+                if any(i >= 6 for i in slots):
+                    continue
+            elif sum(1 << i for i in slots) not in selected_masks:
                 continue
             if (
                 max(w) != 1
@@ -127,6 +132,9 @@ class Sector:
             frozenset(ab | bf): "B(A+1)",
         }
         self.shape = shapes[frozenset(f)]
+        self.prepare_tensors(order, edges, u)
+
+    def prepare_tensors(self, order, edges, u):
         self.order = order
         un = {q: int(v) for q, v in u.items()}
         xx, xy, yy = [
@@ -249,7 +257,10 @@ class Sector:
                 pref, factors = ratio(self.shape, p, r, powers, monomial.count(10))
                 # Kinematic variable 1 is the normalized invariant s.
                 coords = tuple(
-                    sorted([v - 4 for v in monomial if 4 <= v < 10] + [1] * p)
+                    sorted(
+                        [v - 4 for v in monomial if 4 <= v < 10]
+                        + ([1] * p if self.shape != "A²" else [])
+                    )
                 )
                 cells[coords][factors] += value * pref
         out = []

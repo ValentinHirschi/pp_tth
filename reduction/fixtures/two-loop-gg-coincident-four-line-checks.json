@@ -1,0 +1,116 @@
+{
+  "scope": "From the existing native H11 singlet numerators, routing, scaleless census and T1 endpoint inputs. All three processes, file I/O, integration and validation included.",
+  "build": {
+    "routing_and_source_seconds": 0.3863036809489131,
+    "symbolic_integration_seconds": 1.2580352565273643,
+    "build_and_input_seconds": 1.7033164743334055,
+    "rows": 144,
+    "uncompressed_sha256": "d66b1a9ba1fce14a702398b596510fa109bcb3d7dd173112a4fcceb477bbf2cf"
+  },
+  "derivative_checks": {
+    "on_shell_exact": {
+      "regulators": [
+        "3/11",
+        "-2/13"
+      ],
+      "kinematic_determining_charts_per_regulator": 28,
+      "exact_nonzero_sector_comparisons": 4032,
+      "scaleless_row_comparisons": 0,
+      "max_native_Lorentz_rank": 4
+    },
+    "off_shell_derivative_comparisons": 432,
+    "off_shell_regulators": [
+      "1/9",
+      "-2/13"
+    ],
+    "off_shell_charts": [
+      "500 GeV",
+      "fixed-mass paper1",
+      "two spacelike virtualities"
+    ],
+    "off_shell_max_scaled_difference": "3.45983846645e-66",
+    "on_shell_exact_seconds": 1.9036019053310156,
+    "off_shell_independent_seconds": 0.9729101425036788,
+    "total_seconds": 2.8765123086050153
+  },
+  "physical": {
+    "500_GeV_evaluation_seconds": 4.897076955996454,
+    "500_GeV_convolution_seconds": 0.041205717250704765,
+    "500_GeV_independent_scalar_validation_seconds": 0.2355541018769145,
+    "fixed_mass_paper1_evaluation_seconds": 4.197663349099457,
+    "fixed_mass_paper1_convolution_seconds": 1.0402873158454895e-06,
+    "fixed_mass_paper1_independent_scalar_validation_seconds": 0.13721758406609297,
+    "total_seconds": 9.896507215686142,
+    "finite": {
+      "d0937": [
+        "294.99894457172422710025499016074324606",
+        "-946.6485472917592025992450175582878833"
+      ],
+      "d0496": [
+        "-7545.4330304185318466494522010319807406",
+        "30630.401819845578084180843260529578254"
+      ]
+    }
+  },
+  "logical_sha256": {
+    "two-loop-gg-coincident-four-line.json.gz": "d66b1a9ba1fce14a702398b596510fa109bcb3d7dd173112a4fcceb477bbf2cf",
+    "two-loop-gg-coincident-four-line-physical.json": "7bb12262196d21227271e5caa8490a3862a6ee3dc34d5bac5df9be927cc88a0c"
+  },
+  "build_process_seconds": 1.82979881670326,
+  "derivative_process_seconds": 3.007867129519582,
+  "physical_process_seconds": 10.039382084272802,
+  "end_to_end_seconds": 14.885360413230956,
+  "deliberate_single_coefficient_corruption": {
+    "A\u00b2": {
+      "rejected": true,
+      "word": [
+        1,
+        -2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase_seconds": 0.005566872656345367,
+      "reason": "Schwinger derivative disagreement in [1, -2, 0, 1, 1, 0, 1, 0, 0, 0, 0] at 3/11: 8597/156 vs 18283/312"
+    },
+    "coincident": {
+      "rejected": true,
+      "word": [
+        1,
+        -2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "phase_seconds": 2.8358059534803033,
+      "reason": "massive off-shell tensor mismatch 0.0822093240191271332190955093778780185119683464044631762229458147042125194553"
+    }
+  },
+  "UBELIX": {
+    "job": "24647944",
+    "account": "gratis",
+    "cpus": 1,
+    "slurm_state": "COMPLETED",
+    "slurm_elapsed_seconds": 30,
+    "exit": "0:0",
+    "python_module": "Python/3.12.3-GCCcore-13.3.0",
+    "mpmath": "1.4.1",
+    "identical_symbolic_and_signed_physical_results": true,
+    "build_process_seconds": 4.238684901036322,
+    "derivative_process_seconds": 6.365703128976747,
+    "physical_process_seconds": 18.209726279135793,
+    "end_to_end_seconds": 28.81961017404683
+  }
+}

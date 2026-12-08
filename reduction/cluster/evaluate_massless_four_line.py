@@ -22,7 +22,7 @@ from verify_three_line_sunsets import cauchy, relative
 
 
 def unit_jet(shape, s):
-    log = mp.log(abs(s)) - (mp.j * mp.pi if s > 0 else 0)
+    log = 0 if shape == "A²" else mp.log(abs(s)) - (mp.j * mp.pi if s > 0 else 0)
     c = mp.mpf(1)
     l1, l2 = -2 * log, mp.mpf(0)
     power = 0

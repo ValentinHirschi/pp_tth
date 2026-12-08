@@ -15,4 +15,9 @@ cd "${SLURM_SUBMIT_DIR:?}"
 module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
-python3 -B reduction/cluster/replay_massless_four_line.py "replay-${SLURM_JOB_ID:?}" > "result-${SLURM_JOB_ID}.json"
+case "${1:-massless}" in
+    massless) replay=reduction/cluster/replay_massless_four_line.py ;;
+    coincident) replay=reduction/cluster/replay_coincident_four_line.py ;;
+    *) echo "Expected massless or coincident" >&2; exit 2 ;;
+esac
+python3 -B "$replay" "replay-${SLURM_JOB_ID:?}" > "result-${SLURM_JOB_ID}.json"

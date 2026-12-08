@@ -1,4 +1,4 @@
-"""Exact ratios of massless four-line Schwinger parameter moments to the sector's unit integral."""
+"""Exact ratios of single-scale four-line Schwinger parameter moments to the sector's unit integral."""
 
 from collections import Counter
 from fractions import Fraction as Q
@@ -20,13 +20,17 @@ def gamma_arguments(shape, p, r, powers):
         (1 + l + H, -1, 1),
         (2 + k + l + 2 * H, -2, -1),
     ]
-    if shape in ("AB", "A"):
-        both = int(shape == "AB")
+    if shape == "coincident":
+        values.extend(
+            [(j + 1, 0, 1), (r - i - j, 1, 1), (1 + i + p, -2, 1), (2 + r + p, -1, -1)]
+        )
+    elif shape in ("AB", "A", "A²"):
+        left, right = (2 if shape == "A²" else 1), int(shape == "AB")
         values.extend(
             [
-                (1 + i + p, -2, 1),
-                (1 + j + both * p, -2 * both, 1),
-                (K - i - j - (1 + both) * p - 2, -3 + 2 * (1 + both), 1),
+                (1 + i + left * p, -2 * left, 1),
+                (1 + j + right * p, -2 * right, 1),
+                (K - i - j - (left + right) * p - 2, -3 + 2 * (left + right), 1),
                 (K, -3, -1),
             ]
         )
@@ -51,7 +55,7 @@ def ratio(shape, p, r, powers, d_powers):
     base = gamma_arguments(shape, 0, 0, (0, 0, 0, 0))
     shifted = gamma_arguments(shape, p, r, powers)
     # (-1/2)^p times (-s-i0)^p supplies (s/2)^p. The s powers go into the kinematic monomial.
-    pref = Q((-2) ** d_powers, 2**p)
+    pref = Q((-2) ** d_powers, (-2 if shape in ("A²", "coincident") else 2) ** p)
     poles = Counter({Q(2): d_powers})
     for (a, s, sign), (b, s0, sign0) in zip(shifted, base, strict=True):
         if (s, sign) != (s0, sign0):
