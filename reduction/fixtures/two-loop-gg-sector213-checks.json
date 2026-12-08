@@ -1,0 +1,2994 @@
+{
+ "schema": "ttH-sector213-release-checks-v1",
+ "boundaries": {
+  "published_T1_kernels": {
+   "file": "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json",
+   "sha256": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442"
+  },
+  "points": {
+   "500_GeV": {
+    "provenance": {
+     "transport_file": "benchmarks/two-loop-D0937-planar-daughters.json",
+     "transport_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+     "native_event": [
+      "2343056035488559/4503599627370496",
+      "2343056035488559/281474976710656",
+      "-3963452720962105/2251799813685248",
+      "-2978458279212177/2251799813685248",
+      "-4671626480743829/2251799813685248",
+      "-6149756259985921/2251799813685248"
+     ],
+     "graph_stable_id": "9c3ea7907140e0a1bf78134d2919657a",
+     "max_difference_over_combined_errors": 0.021023309593555816,
+     "boundaries": [
+      {
+       "source": "s4",
+       "source_file": "T1/benchmarks/s4.m",
+       "source_coordinates": [
+        "73781",
+        "74098",
+        "-82315",
+        "307009",
+        "-76978",
+        "29929",
+        "15625"
+       ],
+       "source_digits": 28,
+       "verified_digits": 20,
+       "positive_threshold_height": "0",
+       "accepted_charts": 47,
+       "rank": 38,
+       "all_physical_destination_sheets_checked": true
+      },
+      {
+       "source": "s0",
+       "source_file": "T1/boundaries.m",
+       "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+       ],
+       "source_digits": 95,
+       "verified_digits": 21,
+       "positive_threshold_height": "1/8",
+       "accepted_charts": 60,
+       "rank": 38,
+       "all_physical_destination_sheets_checked": true
+      }
+     ],
+     "rows_used_weights_0_4": [
+      5,
+      6,
+      7,
+      8,
+      17,
+      18,
+      19,
+      39,
+      40
+     ]
+    },
+    "words": 571,
+    "comparisons": 3426,
+    "max_abs_boundary_difference": "1.00076e-23",
+    "max_fraction_of_combined_estimate": "0.0194655",
+    "known_words_T1_rows": {
+     "[1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0]": 39,
+     "[1, 0, 1, 0, 2, 0, 1, 1, 0, 0, 0]": 40
+    },
+    "known_words_max_scaled_difference": "4.28737e-38"
+   },
+   "fixed_mass_paper1": {
+    "provenance": {
+     "transport_file": "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json",
+     "transport_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+     "native_event": [
+      "1562500/3003289",
+      "778/21",
+      "-376063/14448",
+      "-159/25",
+      "-103/16",
+      "-134237/8925"
+     ],
+     "graph_stable_id": "9c3ea7907140e0a1bf78134d2919657a",
+     "max_difference_over_combined_errors": 0.020190621999167168,
+     "boundaries": [
+      {
+       "source": "s4",
+       "source_file": "T1/benchmarks/s4.m",
+       "source_coordinates": [
+        "73781",
+        "74098",
+        "-82315",
+        "307009",
+        "-76978",
+        "29929",
+        "15625"
+       ],
+       "source_digits": 28,
+       "verified_digits": 20,
+       "positive_threshold_height": "0",
+       "accepted_charts": 42,
+       "rank": 38,
+       "all_physical_destination_sheets_checked": true
+      },
+      {
+       "source": "s0",
+       "source_file": "T1/boundaries.m",
+       "source_coordinates": [
+        "562/11",
+        "89/11",
+        "-36/13",
+        "305/3",
+        "-52/21",
+        "9/56",
+        "360/197"
+       ],
+       "source_digits": 95,
+       "verified_digits": 21,
+       "positive_threshold_height": "1/8",
+       "accepted_charts": 56,
+       "rank": 38,
+       "all_physical_destination_sheets_checked": true
+      }
+     ],
+     "rows_used_weights_0_4": [
+      5,
+      6,
+      7,
+      8,
+      17,
+      18,
+      19,
+      39,
+      40
+     ]
+    },
+    "words": 571,
+    "comparisons": 3426,
+    "max_abs_boundary_difference": "1.88263e-20",
+    "max_fraction_of_combined_estimate": "0.0143346",
+    "known_words_T1_rows": {
+     "[1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0]": 39,
+     "[1, 0, 1, 0, 2, 0, 1, 1, 0, 0, 0]": 40
+    },
+    "known_words_max_scaled_difference": "3.07872e-38"
+   }
+  }
+ },
+ "blackbox": {
+  "reference": {
+   "pinned_inputs_sha256": "cb1eac840ca6dba8695df0bc27f54bca354ef84bec39e7d89a8b45b8b4537983",
+   "original_sha256": {
+    "check_blackbox.py": "cfe6622b8548bbe7e53d2c0797e0cb2b748d59848c6a53455b2ada0e8eb2b3f5",
+    "reference-500_GeV.json": "a3a299b6b6ea2ba872980709fad912674c6b162d84e34b580310ac8a932982cd",
+    "reference-fixed_mass_paper1.json": "4efe639f427090c2b7491fc068d80b116b8521f9fc508c23c099e71363096cad"
+   }
+  },
+  "strict_entries_total": 200,
+  "weight_two_double_dot_entries_eps2": {
+   "500_GeV": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "label": "213 slot-4 double dot (new)",
+     "order": 2
+    }
+   ],
+   "fixed_mass_paper1": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "label": "213 slot-4 double dot (new)",
+     "order": 2
+    }
+   ]
+  },
+  "points": {
+   "500_GeV": {
+    "tables_and_scalar_file": {
+     "reduction_tables_sha256": "ff19b6f487df252698163df158fba4fc028d928d80c160d2f92e1bc47bb7abc7",
+     "tables_stats": {
+      "points": 16,
+      "divisions": 3386,
+      "pivots": 3386,
+      "targets": 247,
+      "seeds": 1233,
+      "max_numerator_or_denominator_degree": 4,
+      "coefficients": 865
+     },
+     "scalar_file_entries_compared": 98,
+     "scalar_file_max_scaled_difference": "3.9045e-40"
+    },
+    "boundaries": {
+     "s4": {
+      "entries_checked": 50,
+      "entries_failed": 0,
+      "max_difference_over_allowed": 5.846655458373229e-05,
+      "exit": 0,
+      "producer_file": "sector213-blackbox-producer-500_GeV-s4.json",
+      "mask213_reference_entries": 50
+     },
+     "s0": {
+      "against_s4_reference_value": {
+       "entries_checked": 50,
+       "entries_failed": 0,
+       "max_difference_over_allowed": 0.00197669839253697,
+       "exit": 0
+      },
+      "against_s0_reference_value": {
+       "entries_checked": 50,
+       "entries_failed": 0,
+       "max_difference_over_allowed": 5.846655458373229e-05,
+       "entries_expected": 50
+      },
+      "producer_file": "sector213-blackbox-producer-500_GeV-s0.json",
+      "mask213_reference_entries": 50
+     }
+    },
+    "orders": [
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 unit (=T1[39]/N39, normalization control)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-4 dot (=T1[40]/N40, normalization control)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       2,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-2 dot (new; equals slot-4 dot by bubble symmetry)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      "label": "213 ISP l_n.pt (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       -1
+      ],
+      "label": "213 ISP k_n.p2+s/2 (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       -1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-1 numerator (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       0,
+       -1
+      ],
+      "label": "213 slot-4 dot x ISP k_n.p2+s/2 (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       2,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      "label": "213 slot-2 dot x ISP l_n.pb (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      "label": "213 slot-4 dot x ISP l_n.pb (new; dot-placement partner)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-4 double dot (new)",
+      "producer_orders": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "reference_orders": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "overlap": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 2
+     }
+    ],
+    "negative_checks": {
+     "threshold_conjugate": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 36,
+      "max_difference_over_allowed": 1.592788500807344e+26
+     },
+     "exp_2gammaE_eps_measure": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 33,
+      "max_difference_over_allowed": 9.75495101707387e+24
+     },
+     "dot_moved_slot2_slot4_with_ISP": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 10,
+      "max_difference_over_allowed": 2.6559847684697246e+28
+     },
+     "other_endpoint_values": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 42,
+      "max_difference_over_allowed": 1.5259014299653338e+28
+     },
+     "one_word_relative_1e-15": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 3,
+      "max_difference_over_allowed": 8498147636.05489
+     },
+     "orders_shifted_by_one": {
+      "exit": 1,
+      "entries_checked": 40,
+      "entries_failed": 37,
+      "max_difference_over_allowed": 1.0839739743571388e+26
+     },
+     "odd_ISP_power_sign_flipped": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 21,
+      "max_difference_over_allowed": 3.325908302897415e+28
+     }
+    }
+   },
+   "fixed_mass_paper1": {
+    "tables_and_scalar_file": {
+     "reduction_tables_sha256": "8972c5e92e404fb632d0e5ba06dc0d764fc1853e171b54216ed33190e9102dec",
+     "tables_stats": {
+      "points": 16,
+      "divisions": 3386,
+      "pivots": 3386,
+      "targets": 247,
+      "seeds": 1233,
+      "max_numerator_or_denominator_degree": 4,
+      "coefficients": 865
+     },
+     "scalar_file_entries_compared": 98,
+     "scalar_file_max_scaled_difference": "3.15497e-40"
+    },
+    "boundaries": {
+     "s4": {
+      "entries_checked": 50,
+      "entries_failed": 0,
+      "max_difference_over_allowed": 0.00011017702834182942,
+      "exit": 0,
+      "producer_file": "sector213-blackbox-producer-fixed_mass_paper1-s4.json",
+      "mask213_reference_entries": 50
+     },
+     "s0": {
+      "against_s4_reference_value": {
+       "entries_checked": 50,
+       "entries_failed": 0,
+       "max_difference_over_allowed": 0.0019835217812729307,
+       "exit": 0
+      },
+      "against_s0_reference_value": {
+       "entries_checked": 50,
+       "entries_failed": 0,
+       "max_difference_over_allowed": 0.00011017702834182942,
+       "entries_expected": 50
+      },
+      "producer_file": "sector213-blackbox-producer-fixed_mass_paper1-s0.json",
+      "mask213_reference_entries": 50
+     }
+    },
+    "orders": [
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 unit (=T1[39]/N39, normalization control)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-4 dot (=T1[40]/N40, normalization control)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       2,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-2 dot (new; equals slot-4 dot by bubble symmetry)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       -1,
+       0,
+       0
+      ],
+      "label": "213 ISP l_n.pt (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       -1
+      ],
+      "label": "213 ISP k_n.p2+s/2 (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       -1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-1 numerator (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       0,
+       -1
+      ],
+      "label": "213 slot-4 dot x ISP k_n.p2+s/2 (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       2,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      "label": "213 slot-2 dot x ISP l_n.pb (new)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0
+      ],
+      "label": "213 slot-4 dot x ISP l_n.pb (new; dot-placement partner)",
+      "producer_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "overlap": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 1
+     },
+     {
+      "word": [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "label": "213 slot-4 double dot (new)",
+      "producer_orders": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "reference_orders": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "overlap": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "reference_orders_not_produced": [],
+      "producer_only_orders": [],
+      "producer_only_max_abs": "0.0",
+      "canonical_depth_reaches": 2
+     }
+    ],
+    "negative_checks": {
+     "threshold_conjugate": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 36,
+      "max_difference_over_allowed": 1.4861776062159471e+26
+     },
+     "exp_2gammaE_eps_measure": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 33,
+      "max_difference_over_allowed": 9.102018092144818e+24
+     },
+     "dot_moved_slot2_slot4_with_ISP": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 10,
+      "max_difference_over_allowed": 1.2326186438443026e+27
+     },
+     "other_endpoint_values": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 42,
+      "max_difference_over_allowed": 2.9900409696165745e+28
+     },
+     "one_word_relative_1e-15": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 3,
+      "max_difference_over_allowed": 1321355827.2540066
+     },
+     "orders_shifted_by_one": {
+      "exit": 1,
+      "entries_checked": 40,
+      "entries_failed": 37,
+      "max_difference_over_allowed": 1.1554939015333773e+26
+     },
+     "odd_ISP_power_sign_flipped": {
+      "exit": 1,
+      "entries_checked": 50,
+      "entries_failed": 21,
+      "max_difference_over_allowed": 1.1314861522506889e+27
+     }
+    }
+   }
+  }
+ },
+ "blackbox_producers": {
+  "500_GeV-s4": {
+   "point": "500_GeV",
+   "words": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-3.229258795111237672287782049259017530055e-59",
+       "0.0"
+      ],
+      [
+       "-0.1826781138369194577652058502873779417609",
+       "-1.647647683618733278970288312446107523565"
+      ],
+      [
+       "4.897729261847235763969604064366492726875",
+       "-3.054023536750917750238606734250896303592"
+      ],
+      [
+       "10.4760760419157875250042598555521566785",
+       "-5.126809423175169007364314059980934918393"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01794375555219074804236984602027037390953",
+       "0.0"
+      ],
+      [
+       "-0.1096641543519355799722257509995692379749",
+       "0.1691159118617205534053755800749401817742"
+      ],
+      [
+       "-0.1900049744396524158320272918440132689505",
+       "-0.7074000864953591615063580779993622422019"
+      ],
+      [
+       "1.16423134009727013954575225020818621917",
+       "-0.04081303819504392045859125648215405299391"
+      ],
+      [
+       "0.5886624905042996704371991546301788476916",
+       "0.07257648884709717695256463259225885285339"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01794375555219074804236984602027037390953",
+       "0.0"
+      ],
+      [
+       "-0.1096641543519355799722257509995692379749",
+       "0.1691159118617205534053755800749401817742"
+      ],
+      [
+       "-0.1900049744396524158320272918440132689505",
+       "-0.7074000864953591615063580779993622422019"
+      ],
+      [
+       "1.16423134009727013954575225020818621917",
+       "-0.04081303819504392045859125648215405299391"
+      ],
+      [
+       "0.5886624905042996704371991546301788476916",
+       "0.07257648884709717695256463259225885285339"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-6.476919162928562117812500573474395325328e-59",
+       "0.0"
+      ],
+      [
+       "-0.07597941363314289422705036805281457186678",
+       "-2.985450335370981115279794479750312318533"
+      ],
+      [
+       "9.680257588002158262690713828513595369878",
+       "-5.521225081434331123156181100834116442755"
+      ],
+      [
+       "22.41735434596522282528476709065494567411",
+       "-9.24072748936552313471246742322112600127"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-1.241102609478431449218544274725773528233e-58",
+       "0.0"
+      ],
+      [
+       "0.2534298943785903177457406952905025841594",
+       "-5.182461670464474421782935313302425385675"
+      ],
+      [
+       "17.10523407609266990747839835159414263114",
+       "-10.23820186593227249498576743716079370252"
+      ],
+      [
+       "43.79794104442062139947872749239218458873",
+       "-18.32623217104633320078252776192178381912"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "0.5",
+       "0.0"
+      ],
+      [
+       "2.12308139945396362005518112851029169938",
+       "-7.394085163704466337710570517703359047476"
+      ],
+      [
+       "32.80473468563422410656632933560462661022",
+       "-13.65540876422988833446986587659883159742"
+      ],
+      [
+       "85.18546227775148292852925784934561643691",
+       "-22.81226696140696179457031744449972721684"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.07468376982780688589376059221906594402586",
+       "0.0"
+      ],
+      [
+       "-0.4564335731257280034099749835220880564889",
+       "0.703877947900287510881965478026585062558"
+      ],
+      [
+       "-0.9723211850908176216833757673067256514051",
+       "-2.120448614551638944582699575311994160588"
+      ],
+      [
+       "2.796246901069556037119394071554240580268",
+       "-0.2905040090024993481866816819115792858455"
+      ],
+      [
+       "0.5084628539452080140745157252523752397271",
+       "-0.1885479586604044354108939686580111891319"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.05431342956225775414459552989549254641014",
+       "0.0"
+      ],
+      [
+       "-0.3033799359625124929423350663741505013963",
+       "0.3622806317845377172449411211229783981321"
+      ],
+      [
+       "-0.4766254828100978655912022686260996622203",
+       "-1.519123067118257291188277587812796321746"
+      ],
+      [
+       "2.330511027085043196586570720250313003234",
+       "-0.6124929687338381865948725466316770838579"
+      ],
+      [
+       "2.443087059138038289923778410812914059461",
+       "-0.8628099348977568254000179745963644291133"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.02083899113132642602121143495047236942795",
+       "0.0"
+      ],
+      [
+       "-0.1608329689970361135724022295855063631694",
+       "0.1964028643391938625958755507974127301394"
+      ],
+      [
+       "-0.07811542256269601362611200596366885818021",
+       "-0.9874172766021407529168398781414850306478"
+      ],
+      [
+       "1.750590816170162082069704220533598004416",
+       "0.4843075444513361177933271953886155050699"
+      ],
+      [
+       "0.1037233208577046179781991111668307574393",
+       "1.181087261465292192602804724863134855061"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "laurent": [
+      [
+       "-0.002231679077993189417317902427346673454335",
+       "0.0"
+      ],
+      [
+       "0.004210500104239411622385298340577101114172",
+       "-0.02103307978978034126430660755564185589404"
+      ],
+      [
+       "0.1272828815006474249723234477203016011189",
+       "-0.05645928063708140301006012927202331034772"
+      ],
+      [
+       "-0.03772740915977075177912312973650088737435",
+       "0.6940095711252463575612463199512448788976"
+      ],
+      [
+       "-1.306521599963537534021767486759918685264",
+       "-1.328428232671701385612895030168917633572"
+      ]
+     ]
+    }
+   ]
+  },
+  "500_GeV-s0": {
+   "point": "500_GeV",
+   "words": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "5.569676578203725218673824581282516012706e-47",
+       "-9.39099648143875407636809602689709917468e-50"
+      ],
+      [
+       "-0.1826781138369194577652058502884069705875",
+       "-1.647647683618733278970288312435652452124"
+      ],
+      [
+       "4.897729261847235763969604064338027104724",
+       "-3.054023536750917750238606734559680340385"
+      ],
+      [
+       "10.47607604191578752500425985613786756263",
+       "-5.126809423175169007364314063317743320575"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01794375555219074804236984602027037390953",
+       "0.0"
+      ],
+      [
+       "-0.1096641543519355799722257509953716794044",
+       "0.1691159118617205534053755800749401687819"
+      ],
+      [
+       "-0.1900049744396524158320272918378272897754",
+       "-0.707400086495359161506358077961132129067"
+      ],
+      [
+       "1.164231340097270139545752250086126398151",
+       "-0.04081303819504392045859125634690360288495"
+      ],
+      [
+       "0.5886624905042996704371991540905627502811",
+       "0.07257648884709717695256463239586315456377"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01794375555219074804236984602027037390953",
+       "0.0"
+      ],
+      [
+       "-0.1096641543519355799722257509953716794044",
+       "0.1691159118617205534053755800749401687819"
+      ],
+      [
+       "-0.1900049744396524158320272918378272897754",
+       "-0.707400086495359161506358077961132129067"
+      ],
+      [
+       "1.164231340097270139545752250086126398151",
+       "-0.04081303819504392045859125634690360288495"
+      ],
+      [
+       "0.5886624905042996704371991540905627502811",
+       "0.07257648884709717695256463239586315456377"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-1.0635990159466836709877587929073913801e-46",
+       "-1.821225279249190102038804341551720522935e-49"
+      ],
+      [
+       "-0.07597941363314289422705036805399726325603",
+       "-2.985450335370981115279794479732252466099"
+      ],
+      [
+       "9.680257588002158262690713828533870615786",
+       "-5.521225081434331123156181101374399759736"
+      ],
+      [
+       "22.41735434596522282528476709242525465312",
+       "-9.240727489365523134712467429100892832829"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-8.550588988359268910219892738604367406849e-45",
+       "-1.10450578718878459118832510315013331409e-49"
+      ],
+      [
+       "0.253429894378590317745740695281227055558",
+       "-5.18246167046447442178293531328703423653"
+      ],
+      [
+       "17.10523407609266990747839835163556057963",
+       "-10.23820186593227249498576743819130043834"
+      ],
+      [
+       "43.79794104442062139947872749633000733831",
+       "-18.32623217104633320078252777262186540232"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "0.5",
+       "-4.692867210190288465416618015530532844196e-49"
+      ],
+      [
+       "2.123081399453963620055181128627990273542",
+       "-7.394085163704466337710570517659976958396"
+      ],
+      [
+       "32.80473468563422410656632933720745902727",
+       "-13.65540876422988833446986587790768183571"
+      ],
+      [
+       "85.18546227775148292852925786404581635563",
+       "-22.81226696140696179457031745880878095605"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.07468376982780688589376059221906594402586",
+       "0.0"
+      ],
+      [
+       "-0.456433573125728003409974983504617382794",
+       "0.7038779479002875108819654780265850084829"
+      ],
+      [
+       "-0.9723211850908176216833757672810592902528",
+       "-2.120448614551638944582699575159260632669"
+      ],
+      [
+       "2.796246901069556037119394070979450528838",
+       "-0.2905040090024993481866816811606733645009"
+      ],
+      [
+       "0.5084628539452080140745157222276487823465",
+       "-0.1885479586604044354108939680762741904604"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.05431342956225775414459552989549254641014",
+       "0.0"
+      ],
+      [
+       "-0.3033799359625124929423350663616317290337",
+       "0.3622806317845377172449411211229783703"
+      ],
+      [
+       "-0.4766254828100978655912022686026585753417",
+       "-1.519123067118257291188277587736238894736"
+      ],
+      [
+       "2.330511027085043196586570719942724201009",
+       "-0.6124929687338381865948725463639013858886"
+      ],
+      [
+       "2.443087059138038289923778409265141596463",
+       "-0.8628099348977568254000179752076523618068"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.02083899113132642602121143495047236942795",
+       "0.0"
+      ],
+      [
+       "-0.1608329689970361135724022295806315260391",
+       "0.1964028643391938625958755507974127150509"
+      ],
+      [
+       "-0.07811542256269601362611200596412870283614",
+       "-0.9874172766021407529168398780970864533869"
+      ],
+      [
+       "1.750590816170162082069704220367942827493",
+       "0.4843075444513361177933271955135298456088"
+      ],
+      [
+       "0.1037233208577046179781991106820809086191",
+       "1.181087261465292192602804724492189237176"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "laurent": [
+      [
+       "-0.002231679077993189417317902427346673454335",
+       "0.0"
+      ],
+      [
+       "0.004210500104239411622385298340055047432987",
+       "-0.02103307978978034126430660755564185427818"
+      ],
+      [
+       "0.1272828815006474249723234477172102953134",
+       "-0.05645928063708140301006012927703595449616"
+      ],
+      [
+       "-0.03772740915977075177912312971392826831249",
+       "0.6940095711252463575612463199017770292926"
+      ],
+      [
+       "-1.3065215999635375340217674865291743973",
+       "-1.328428232671701385612895030255458127277"
+      ]
+     ]
+    }
+   ]
+  },
+  "fixed_mass_paper1-s4": {
+   "point": "fixed_mass_paper1",
+   "words": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "2.852134012868652405625784531661610256312e-48",
+       "0.0"
+      ],
+      [
+       "-0.1654291233291320579704262749971500129281",
+       "-1.620820056401794044135939010937568706935"
+      ],
+      [
+       "4.556168990447311805895524714324525030305",
+       "-0.3423252448832507418524121823333415517572"
+      ],
+      [
+       "3.397395918125158537314612709823071312939",
+       "-2.61093576133473707728589855014722091766"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.004025081646936608448741556689196425998091",
+       "0.0"
+      ],
+      [
+       "-0.02096746850566153719470521400003978146005",
+       "0.03793550079634546499678248217819676654919"
+      ],
+      [
+       "-0.04575114403083945023551809555523447471687",
+       "-0.1872327587074864536533421269930704873954"
+      ],
+      [
+       "0.2867110432896884726546263933704195307169",
+       "0.2468992211769160045002283219060659686561"
+      ],
+      [
+       "-0.3978486291386745283536833794336343066592",
+       "-0.2042703792652819181878423074295322242825"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.004025081646936608448741556689196425998091",
+       "0.0"
+      ],
+      [
+       "-0.02096746850566153719470521400003978146005",
+       "0.03793550079634546499678248217819676654919"
+      ],
+      [
+       "-0.04575114403083945023551809555523447471687",
+       "-0.1872327587074864536533421269930704873954"
+      ],
+      [
+       "0.2867110432896884726546263933704195307169",
+       "0.2468992211769160045002283219060659686561"
+      ],
+      [
+       "-0.3978486291386745283536833794336343066592",
+       "-0.2042703792652819181878423074295322242825"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-1.701462636799038624211614978915698383195e-44",
+       "0.0"
+      ],
+      [
+       "0.1795963730932282286974373946333040791451",
+       "-20.09394635007693963728879321695623833137"
+      ],
+      [
+       "58.39321882007042289620690720732455637202",
+       "-6.422619555300216379568104938199994306731"
+      ],
+      [
+       "65.60004081247889396150641593752354349822",
+       "-36.13156777217200400710548293244076837479"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "-3.180072928754265609967971088738628261669e-44",
+       "0.0"
+      ],
+      [
+       "1.64020172569970337623494743785731045584",
+       "-21.5089506134477919309764475592469222337"
+      ],
+      [
+       "63.329110143032983624938369864752820111",
+       "-8.898556180863743839431602408322809215558"
+      ],
+      [
+       "87.50742084507580853160680183729155232127",
+       "-41.8721676554614287490921134434011898719"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "0.5",
+       "0.0"
+      ],
+      [
+       "7.112507893666195190540458908272755574975",
+       "-36.56708793037967203409636340629111519467"
+      ],
+      [
+       "114.5863380708490161615048360795482700339",
+       "-16.43786376213364995545906608895892360578"
+      ],
+      [
+       "190.5917020063647401275760808485423106584",
+       "-73.95600980030280625627398539002460535299"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.07455984574563527078859359771892427205988",
+       "0.0"
+      ],
+      [
+       "-0.3883973927953494270828727736197845232363",
+       "0.7027099909418278992261135984437401041731"
+      ],
+      [
+       "-0.8424364411046732253095788397045852490442",
+       "-2.657853930713971095605844180259997532095"
+      ],
+      [
+       "3.271774380746844451946645938314174753276",
+       "3.123856710697942076818305995536705012145"
+      ],
+      [
+       "-5.7435827025637645453487328576432761639",
+       "-2.820722961082294878212827554406780390351"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.04709458274300900137365121089852512995526",
+       "0.0"
+      ],
+      [
+       "-0.2328720894380207147320991654427013862085",
+       "0.4173313314822559388761442316527225780558"
+      ],
+      [
+       "-0.533920422879459405915499278083142708043",
+       "-1.784672938240611717427467563078670794832"
+      ],
+      [
+       "2.517266923964572433547498368841759583741",
+       "1.891587403779864506370391267032906867693"
+      ],
+      [
+       "-3.144917410393041879156383355713445357321",
+       "-2.081632530682350920518446242778428614043"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01481230046072671909136892861624284767298",
+       "0.0"
+      ],
+      [
+       "-0.1094425663831167391587974698024286780553",
+       "0.139602642930551311188159534415764100901"
+      ],
+      [
+       "-0.04493468697858520129340489600299015880481",
+       "-0.96674524059525477713228372457145787077"
+      ],
+      [
+       "1.544082375206927783991119509683296422276",
+       "1.726516831576407836856024063121535688717"
+      ],
+      [
+       "-2.43726750398796691389793369547423740997",
+       "-0.9167855678996941284456268952520497643355"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "laurent": [
+      [
+       "-0.00003589166125877420121719952742975579536007",
+       "0.0"
+      ],
+      [
+       "-0.0004490849826798160101314107671308715516674",
+       "-0.0003382709380070952643725429727542887657608"
+      ],
+      [
+       "0.003290322287218797522146991929202153164909",
+       "-0.005174786517287248158532872142908211039392"
+      ],
+      [
+       "0.01082921349318998605881422934064616356224",
+       "0.03702937452081743359011887306327647655095"
+      ],
+      [
+       "-0.09639034086436760284290429773616000805473",
+       "-0.1088731917565807234336472388049205582022"
+      ]
+     ]
+    }
+   ]
+  },
+  "fixed_mass_paper1-s0": {
+   "point": "fixed_mass_paper1",
+   "words": [
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "4.978241943859851802011571748848455997824e-34",
+       "-2.443972775492228216507012148711066451763e-36"
+      ],
+      [
+       "-0.165429123329132057970426274999128385974",
+       "-1.62082005640179404413593901093247536405"
+      ],
+      [
+       "4.556168990447311805895524714252269553375",
+       "-0.3423252448832507418524121826347526162451"
+      ],
+      [
+       "3.397395918125158537314612710216381000454",
+       "-2.610935761334737077285898552810274682627"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.004025081646936608448741556689196264994825",
+       "0.0"
+      ],
+      [
+       "-0.02096746850566153719470521399902717253408",
+       "0.03793550079634546499678248217819552419731"
+      ],
+      [
+       "-0.04575114403083945023551809555323029250175",
+       "-0.1872327587074864536533421269851451842309"
+      ],
+      [
+       "0.2867110432896884726546263933469111112831",
+       "0.2468992211769160045002283219295956300876"
+      ],
+      [
+       "-0.3978486291386745283536833795311004741557",
+       "-0.204270379265281918187842307465825008014"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.004025081646936608448741556689196264994825",
+       "0.0"
+      ],
+      [
+       "-0.02096746850566153719470521399902717253408",
+       "0.03793550079634546499678248217819552419731"
+      ],
+      [
+       "-0.04575114403083945023551809555323029250175",
+       "-0.1872327587074864536533421269851451842309"
+      ],
+      [
+       "0.2867110432896884726546263933469111112831",
+       "0.2468992211769160045002283219295956300876"
+      ],
+      [
+       "-0.3978486291386745283536833795311004741557",
+       "-0.204270379265281918187842307465825008014"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "3.973005824969060987205256741862027843057e-32",
+       "-2.766996210532083898661603053780973662359e-35"
+      ],
+      [
+       "0.1795963730932282286974373946085808531869",
+       "-20.09394635007693963728879321690155722303"
+      ],
+      [
+       "58.39321882007042289620690720706778042025",
+       "-6.422619555300216379568104942044750933348"
+      ],
+      [
+       "65.6000408124788939615064159474695478582",
+       "-36.13156777217200400710548296560318779907"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "7.115265824261175094696484025924432681893e-32",
+       "-3.66512079999371616738438952450481445075e-35"
+      ],
+      [
+       "1.640201725699703376234947437830102957606",
+       "-21.50895061344779193097644755918052622336"
+      ],
+      [
+       "63.32911014303298362493836986486775751893",
+       "-8.898556180863743839431602412523392230898"
+      ],
+      [
+       "87.50742084507580853160680185031664218123",
+       "-41.87216765546142874909211347886645819793"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.0",
+       "0.0"
+      ],
+      [
+       "0.5000000000000000000000000000001454646804",
+       "-4.462238354515894197523143795928800026346e-35"
+      ],
+      [
+       "7.112507893666195190540458908353577810248",
+       "-36.56708793037967203409636340621005731884"
+      ],
+      [
+       "114.5863380708490161615048360818196876031",
+       "-16.43786376213364995545906609619119373045"
+      ],
+      [
+       "190.591702006364740127576080885069572159",
+       "-73.9560098003028062562739854506953386418"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.07455984574563527078859359771892128966605",
+       "0.0"
+      ],
+      [
+       "-0.3883973927953494270828727736010273972815",
+       "0.7027099909418278992261135984437170923055"
+      ],
+      [
+       "-0.8424364411046732253095788396671440784115",
+       "-2.657853930713971095605844180115687697691"
+      ],
+      [
+       "3.271774380746844451946645937897566739529",
+       "3.123856710697942076818305996126687917114"
+      ],
+      [
+       "-5.743582702563764545348732859754769088183",
+       "-2.820722961082294878212827554050693180447"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.04709458274300900137365121089852324617195",
+       "0.0"
+      ],
+      [
+       "-0.232872089438020714732099165431303663088",
+       "0.4173313314822559388761442316527089108482"
+      ],
+      [
+       "-0.5339204228794594059154992780573595098025",
+       "-1.784672938240611717427467562991785294672"
+      ],
+      [
+       "2.517266923964572433547498368588331483925",
+       "1.891587403779864506370391267345322727924"
+      ],
+      [
+       "-3.144917410393041879156383356962115629283",
+       "-2.081632530682350920518446242905750079924"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     "orders": [
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "laurent": [
+      [
+       "0.01481230046072671909136892861624225518096",
+       "0.0"
+      ],
+      [
+       "-0.1094425663831167391587974697987009859164",
+       "0.1396026429305513111881595344157595290461"
+      ],
+      [
+       "-0.04493468697858520129340489600328479923484",
+       "-0.9667452405952547771322837245422836597719"
+      ],
+      [
+       "1.54408237520692778399111950957070760009",
+       "1.726516831576407836856024063150413553623"
+      ],
+      [
+       "-2.437267503987966913897933695692073628729",
+       "-0.9167855678996941284456268956691452037925"
+      ]
+     ]
+    },
+    {
+     "word": [
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "orders": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "laurent": [
+      [
+       "-0.00003589166125877420121719952742975435969362",
+       "0.0"
+      ],
+      [
+       "-0.0004490849826798160101314107671398966805271",
+       "-0.0003382709380070952643725429727542776877065"
+      ],
+      [
+       "0.00329032228721879752214699192901867556711",
+       "-0.005174786517287248158532872142979709465445"
+      ],
+      [
+       "0.01082921349318998605881422934034194213827",
+       "0.03702937452081743359011887306153691809905"
+      ],
+      [
+       "-0.09639034086436760284290429773103570210612",
+       "-0.1088731917565807234336472388079518755407"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
