@@ -10,6 +10,8 @@ from math import comb, factorial, prod
 from pathlib import Path
 from time import perf_counter
 
+from s126_sources import sector_targets
+
 # E=0,1,2 denotes p1, top, antitop. Factors in a term represent L.E, p2.E,
 # r.E and E.F in that order, with L=l-p2 and r=l-P. Squared top masses are 1.
 FACTORS = [
@@ -64,8 +66,6 @@ def reduction(a, b, c, t, u, v):
 
 
 def build_table(timings):
-    from reduce_s126_scalar_triangle import sector_targets
-
     start = perf_counter()
     requests = {}
     for graph in ("d0937", "d0496"):

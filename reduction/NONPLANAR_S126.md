@@ -80,11 +80,16 @@ One local process built the compressed symbolic table from the two stored graph 
 
 ```sh
 work=$(mktemp -d)
-uv run --offline --with sympy --with mpmath python -B \
-  reduction/cluster/reduce_s126_tensor_triangle.py build "$work/inner.json.gz" \
+python -B reduction/cluster/reduce_s126_tensor_triangle.py build "$work/inner.json.gz" \
   --timings "$work/build.json"
 cmp "$work/inner.json.gz" reduction/fixtures/two-loop-gg-s126-complete-inner.json.gz
 python -B reduction/cluster/verify_s126_tensor_triangle.py "$work/inner.json.gz"
 python -B reduction/cluster/reduce_s126_tensor_triangle.py evaluate "$work/inner.json.gz" -- \
   1/5 778/21 -376063/14448 -159/25 -103/16 -134237/8925 -3 2 -5 3/2 -7/3
+```
+
+The complete tensor builder, its independent checker and point evaluator use the Python standard library. A second replay on one UBELIX EPYC core in the gratis account regenerated the symbolic table and all 210 rational point coefficients byte for byte after decoding the table. Build, validation and evaluation took 0.976, 1.463 and 0.100 s, respectively. The worker measured 2.541 s end to end and Slurm recorded 5 s including the job environment and input verification. Using the same portable driver locally took 2.034 s. The record includes all ten input hashes, all 630 exact comparisons and both output digests. [Local and UBELIX measurements](fixtures/two-loop-gg-s126-ubelix.json) · [Batch script](cluster/s126_inner.sbatch)
+
+```sh
+python -B reduction/cluster/replay_s126_tensor_triangle.py "$work/fresh" > "$work/receipt.json"
 ```

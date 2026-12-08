@@ -1,0 +1,231 @@
+{
+  "scope": "Build the symbolic S126 inner map from stored H11 singlet projections, verify independently and evaluate the coefficients at one outer-loop sample. Outer integration and graph assembly remain open.",
+  "slurm": {
+    "account": "gratis",
+    "partition": "epyc2",
+    "qos": "job_debug",
+    "nodes": 1,
+    "allocated_cpus": 1,
+    "memory_requested_MiB": 1024,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 5
+  },
+  "input_manifest_sha256": "87c82cbc6d257eefd86c4b1e05782d4a099e8dfbac8e6e55fc7401a637f4c25e",
+  "inputs": {
+    "reduction/cluster/reduce_s126_tensor_triangle.py": "214184bff51411cf14f6b9f1c3334d3b1ab2cd7611fcdfd8047498d76489f341",
+    "reduction/cluster/replay_s126_tensor_triangle.py": "dcb31cf682cada125eff8449d436e3285dff8cbec49078b19311f1b74e19c139",
+    "reduction/cluster/s126_inner.sbatch": "1d836f739108748626a0f3e039626465a3573bcbac66c18cd52da81e460f6a64",
+    "reduction/cluster/s126_sources.py": "d7d64cbd9be217e177becca598c837bfe5862bddb63cc4dfd0154c94519927f7",
+    "reduction/cluster/verify_s126_tensor_triangle.py": "518021201a98cbeda5a97443ab6125ac2d0b399cd5d44c9740171e24ecf6011b",
+    "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+    "reduction/fixtures/two-loop-gg-d0496-mask223-physical.json.gz": "7cd11969e7babdae90bdb281e1c81281eb36f3a3d83510353b789569162fff54",
+    "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+    "reduction/fixtures/two-loop-gg-d0937-mask223-physical.json.gz": "e36224d9d2961545e3ea8f96a7d1190e2b3f24904c993f11f113d0c24d67f1d9",
+    "reduction/fixtures/two-loop-gg-s126-complete-inner.json.gz": "d5143540a96987f7f787f729cc39e5a9d6ab2c955a654fcd291bad4aec1f4cfe"
+  },
+  "local_replay": {
+    "scope": "Build the symbolic S126 inner map from stored H11 singlet projections, verify independently and evaluate the coefficients at one outer-loop sample. Outer integration and graph assembly remain open.",
+    "python": "3.14.10",
+    "exact_table_uncompressed_sha256": "69a2acb79eeb23ed43ea5ec6ea5fda169f5193e46d3a4ab95b6570f6995057c6",
+    "point_values": 210,
+    "point_file_sha256": "00fc93a42adf9e84dc6e913ec1d7a0b625a1012c7d366e215c0f257c8558c87c",
+    "symbolic_build_process_seconds": 0.7248778929933906,
+    "independent_validation_process_seconds": 1.2034073835238814,
+    "exact_point_coefficient_process_seconds": 0.10362203884869814,
+    "build_phases": {
+      "read_sources_and_select_signed_rows_seconds": 0.6371096521615982,
+      "symbolic_rule_build_seconds": 0.00321202352643013,
+      "serialization_compression_and_write_seconds": 0.008498145267367363,
+      "build_total_seconds": 0.6488983621820807
+    },
+    "validation": {
+      "independent_tensor_checks": [
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "778/21",
+            "-376063/14448",
+            "-159/25",
+            "-103/16",
+            "-134237/8925"
+          ],
+          "outer_scalar_products": [
+            "-3",
+            "2",
+            "-5",
+            "3/2",
+            "-7/3"
+          ],
+          "epsilon": "1/5",
+          "validation_seconds": 0.08212170656770468
+        },
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "31",
+            "-15",
+            "-6",
+            "-5",
+            "-11"
+          ],
+          "outer_scalar_products": [
+            "-7/3",
+            "1/2",
+            "6/5",
+            "2",
+            "-4"
+          ],
+          "epsilon": "-3/11",
+          "validation_seconds": 0.07553132902830839
+        },
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "43",
+            "-19",
+            "-7",
+            "-8",
+            "-13"
+          ],
+          "outer_scalar_products": [
+            "-4",
+            "-2/3",
+            "13/7",
+            "-2",
+            "9/7"
+          ],
+          "epsilon": "2/7",
+          "validation_seconds": 0.07663119398057461
+        }
+      ],
+      "matched_signed_source_rows": {
+        "d0937": 532,
+        "d0496": 533
+      },
+      "changed_bubble_coefficients_under_individual_invariant_shifts": [
+        210,
+        124,
+        124,
+        124,
+        124
+      ],
+      "coincident_limit": {
+        "matched_limits": 105,
+        "relative_scale_perturbation": 5e-24,
+        "largest_scaled_difference": 1.7773033211958113e-23,
+        "seconds": 0.09980472177267075
+      },
+      "validation_seconds": 1.117091049440205
+    },
+    "end_to_end_seconds": 2.033614821732044
+  },
+  "ubelix_replay": {
+    "scope": "Build the symbolic S126 inner map from stored H11 singlet projections, verify independently and evaluate the coefficients at one outer-loop sample. Outer integration and graph assembly remain open.",
+    "python": "3.12.3",
+    "exact_table_uncompressed_sha256": "69a2acb79eeb23ed43ea5ec6ea5fda169f5193e46d3a4ab95b6570f6995057c6",
+    "point_values": 210,
+    "point_file_sha256": "00fc93a42adf9e84dc6e913ec1d7a0b625a1012c7d366e215c0f257c8558c87c",
+    "symbolic_build_process_seconds": 0.9757279669865966,
+    "independent_validation_process_seconds": 1.4625504629220814,
+    "exact_point_coefficient_process_seconds": 0.10007171705365181,
+    "build_phases": {
+      "read_sources_and_select_signed_rows_seconds": 0.7241369269322604,
+      "symbolic_rule_build_seconds": 0.004836261970922351,
+      "serialization_compression_and_write_seconds": 0.047601733123883605,
+      "build_total_seconds": 0.7766648510005325
+    },
+    "validation": {
+      "independent_tensor_checks": [
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "778/21",
+            "-376063/14448",
+            "-159/25",
+            "-103/16",
+            "-134237/8925"
+          ],
+          "outer_scalar_products": [
+            "-3",
+            "2",
+            "-5",
+            "3/2",
+            "-7/3"
+          ],
+          "epsilon": "1/5",
+          "validation_seconds": 0.10831619799137115
+        },
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "31",
+            "-15",
+            "-6",
+            "-5",
+            "-11"
+          ],
+          "outer_scalar_products": [
+            "-7/3",
+            "1/2",
+            "6/5",
+            "2",
+            "-4"
+          ],
+          "epsilon": "-3/11",
+          "validation_seconds": 0.10054138186387718
+        },
+        {
+          "distinct_rules": 105,
+          "matched_bubble_coefficients": 210,
+          "wrong_metric_sign_rejected_by_rules": 82,
+          "invariants": [
+            "43",
+            "-19",
+            "-7",
+            "-8",
+            "-13"
+          ],
+          "outer_scalar_products": [
+            "-4",
+            "-2/3",
+            "13/7",
+            "-2",
+            "9/7"
+          ],
+          "epsilon": "2/7",
+          "validation_seconds": 0.10268092714250088
+        }
+      ],
+      "matched_signed_source_rows": {
+        "d0937": 532,
+        "d0496": 533
+      },
+      "changed_bubble_coefficients_under_individual_invariant_shifts": [
+        210,
+        124,
+        124,
+        124,
+        124
+      ],
+      "coincident_limit": {
+        "matched_limits": 105,
+        "relative_scale_perturbation": 5e-24,
+        "largest_scaled_difference": 1.7773033211958113e-23,
+        "seconds": 0.1237907640170306
+      },
+      "validation_seconds": 1.397043745033443
+    },
+    "end_to_end_seconds": 2.540714489063248
+  }
+}

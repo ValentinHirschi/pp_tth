@@ -170,7 +170,16 @@
         "independent_exact_coefficients": 630,
         "coincident_limits": 105,
         "end_to_end_seconds": 2.162670570425689,
-        "timing_scope": "Full available S126 inner tensor map from stored H11 singlet projections, including symbolic build, independent scalar and tensor validation, and one fresh exact coefficient evaluation. The outer integrals and graph assembly are open."
+        "timing_scope": "Full available S126 inner tensor map from stored H11 singlet projections, including symbolic build, independent scalar and tensor validation, and one fresh exact coefficient evaluation. The outer integrals and graph assembly are open.",
+        "portable_replay": {
+          "local_seconds": 2.033614821732044,
+          "ubelix_worker_seconds": 2.540714489063248,
+          "ubelix_slurm_seconds": 5,
+          "identical_point_and_symbolic_outputs": true,
+          "account": "gratis",
+          "cpus": 1,
+          "receipt": "reduction/fixtures/two-loop-gg-s126-ubelix.json"
+        }
       }
     },
     "physical_master_transport": {
@@ -309,8 +318,8 @@
       "bytes": 5423
     },
     "reduction/cluster/reduce_s126_scalar_triangle.py": {
-      "sha256": "c26184f93e0b64cf52c06a5219354e6da9cfd43b65e5a2361adf969219f4c4e1",
-      "bytes": 8523
+      "sha256": "9d85fd222eb48e18fd275a5a33a20b1ec1ed56eb9b77bd8160e42225b06b1515",
+      "bytes": 7599
     },
     "reduction/examples/replay_d0937_five_invariant.py": {
       "sha256": "afc51eb18dcc86e65c672e018cb1fd7355e4e8c0fa9cae47133c46e4aaa61835",
@@ -321,12 +330,24 @@
       "bytes": 7119
     },
     "reduction/cluster/reduce_s126_tensor_triangle.py": {
-      "sha256": "6b491cd5331fbd7ad2bf01de0e705eeb9a9f2eeb9dffac03f42af6824d25d278",
-      "bytes": 9187
+      "sha256": "214184bff51411cf14f6b9f1c3334d3b1ab2cd7611fcdfd8047498d76489f341",
+      "bytes": 9168
     },
     "reduction/cluster/verify_s126_tensor_triangle.py": {
       "sha256": "518021201a98cbeda5a97443ab6125ac2d0b399cd5d44c9740171e24ecf6011b",
       "bytes": 13233
+    },
+    "reduction/cluster/s126_sources.py": {
+      "sha256": "d7d64cbd9be217e177becca598c837bfe5862bddb63cc4dfd0154c94519927f7",
+      "bytes": 1087
+    },
+    "reduction/cluster/replay_s126_tensor_triangle.py": {
+      "sha256": "dcb31cf682cada125eff8449d436e3285dff8cbec49078b19311f1b74e19c139",
+      "bytes": 3325
+    },
+    "reduction/cluster/s126_inner.sbatch": {
+      "sha256": "1d836f739108748626a0f3e039626465a3573bcbac66c18cd52da81e460f6a64",
+      "bytes": 491
     }
   },
   "reproducible_existing_inputs": {
@@ -513,6 +534,10 @@
     "reduction/fixtures/two-loop-gg-s126-complete-inner-checks.json": {
       "sha256": "d46d0b402d52e95a00ec60d69bb7ad419d6971a2d3b3d90e32f4c3c8f7577299",
       "bytes": 2700
+    },
+    "reduction/fixtures/two-loop-gg-s126-ubelix.json": {
+      "sha256": "cbdfe47b6f7e1e6637f5ee1bbba2e1184fde3a339384b20a787232490baea32f",
+      "bytes": 8115
     }
   },
   "reproduction_documents": {
@@ -529,8 +554,8 @@
       "bytes": 21707
     },
     "reduction/NONPLANAR_S126.md": {
-      "sha256": "48d962546a401f062ff2c382a75ad609b9f8981d031a80347e7091dbcc62019e",
-      "bytes": 9123
+      "sha256": "d23f62dfd084a47e3040cce0add7f22d3abf5b585a852780ebc61e1a80074462",
+      "bytes": 9918
     }
   },
   "crosscheck_reproduction": {

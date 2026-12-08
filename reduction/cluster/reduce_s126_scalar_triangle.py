@@ -1,7 +1,6 @@
 """Integrate the inner scalar triangle of native sector 222 for both physical graph sources."""
 
 import argparse
-import gzip
 import json
 from collections import Counter
 from functools import cache
@@ -11,34 +10,9 @@ from time import perf_counter
 
 import mpmath as mp
 import sympy as sp
+from s126_sources import sector_targets
 
-ROOT = Path(__file__).resolve().parents[2]
 EPS, X, Y = sp.symbols("eps x y")
-
-
-def sector_targets(graph):
-    fx = ROOT / "reduction/fixtures"
-
-    def read(tag):
-        with gzip.open(fx / f"two-loop-gg-{graph}-{tag}.json.gz", "rt") as handle:
-            return json.load(handle)
-
-    upper, seven = read("complete-native-physical"), read("mask223-physical")
-    if upper["source_graph"] != seven["graph"] or any(
-        upper[k] != seven[k] for k in ("chart", "colour", "helicity")
-    ):
-        raise ValueError(
-            "the two inputs must have the same graph, point, colour and helicity"
-        )
-    old = upper["exact_uncut"]["uncut_physical_laurent"][
-        "top_and_proper_laurent_weights_binary64"
-    ]
-    rows = {tuple(r[0]) for r in old}
-    rows.update(map(tuple, seven["triangular_ledger"]["unweighted_terminal_labels"]))
-    sector = [
-        n for n in rows if sum(1 << i for i, v in enumerate(n[:8]) if v > 0) == 222
-    ]
-    return upper["source_graph"], sector
 
 
 def requests(graph):
@@ -160,7 +134,7 @@ def quadrature(a, b, c, equal, coeffs):
             normalization
             * beta_integral
             * mp.quad(
-                lambda t: (
+                lambda t, x=x, y=y: (
                     t ** (a - 1) * (1 - t) ** (b - 1) * (t * x + (1 - t) * y) ** (-nu)
                 ),
                 [0, mp.mpf("0.5"), 1],
