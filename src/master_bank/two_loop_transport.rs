@@ -154,9 +154,12 @@ pub fn selection(name: &str) -> Result<(&'static str, usize, Vec<usize>)> {
         "T1-251" => Ok(("T1", 111, (99..=101).collect())),
         "T1-253" => Ok(("T1", 111, (102..=104).collect())),
         "T1-95-215" => Ok(("T1", 111, vec![78, 79, 85, 86])),
+        // Sector 127 has no independent top corner; the highest masters of
+        // its six-line daughters are the two pairs in sectors 95 and 126.
+        "T1-127" => Ok(("T1", 111, vec![78, 79, 80, 81])),
         "T1" | "T1-255" | "T1-aux" | "T1-255-canonical" => Ok(("T1", 111, (109..=111).collect())),
         _ => Err(bad(
-            "expected T0, T1, T2, ZT2, T1-95-215, T1-251, T1-253, T1-255, T1-aux, or T1-255-canonical",
+            "expected T0, T1, T2, ZT2, T1-95-215, T1-127, T1-251, T1-253, T1-255, T1-aux, or T1-255-canonical",
         )),
     }
 }
@@ -301,6 +304,9 @@ impl CanonicalMasterRay {
     /// The canonical dlog adapter lifts q² by +i*height*t*(1−t).
     /// The auxiliary T1 adapter continues the exact affine parameter through
     /// a complex midpoint with Im(q²−4mt²)=height/4. Both endpoints remain real.
+    /// In the auxiliary representation all seven imaginary displacements are
+    /// proportional to the same affine direction. A path crossing additional
+    /// physical thresholds may need separate legs with verified endpoint sheets.
     pub fn prepare_with_prescription(
         directory: &Path,
         family: &str,
@@ -317,8 +323,15 @@ impl CanonicalMasterRay {
         if matches!(family, "T1" | "T1-255" | "T1-aux") {
             return auxiliary::prepare(directory, start, end, &height);
         }
+        let all_127_daughters = family == "T1-127";
         let (family, rank, highest_sector_rows) = selection(family)?;
-        let initial = if rank <= 19 {
+        let initial = if all_127_daughters {
+            t1_propagator_sectors(directory)?
+                .into_iter()
+                .enumerate()
+                .filter_map(|(i, mask)| (mask & !127 == 0).then_some(i + 1))
+                .collect()
+        } else if rank <= 19 {
             (1..=rank).collect::<Vec<_>>()
         } else {
             highest_sector_rows.clone()
@@ -518,6 +531,12 @@ impl CanonicalMasterRay {
         }
         Ok(solution)
     }
+}
+
+/// Ordered sector mask of each of the 111 T1 basis integrals, as read from
+/// the propagator powers in the original basis.m definitions.
+pub fn t1_propagator_sectors(directory: &Path) -> Result<Vec<u8>> {
+    input::t1_sector_masks(&std::fs::read_to_string(directory.join("T1/basis.m"))?)
 }
 
 #[cfg(test)]

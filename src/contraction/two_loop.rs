@@ -574,7 +574,71 @@ pub struct TwoLoopNumerator {
     pub check: TwoLoopCheck,
 }
 
+fn complex_line(degree: usize) -> Vec<(f64, C64)> {
+    let nodes = (0..=degree)
+        .map(|i| {
+            if degree == 0 {
+                0.
+            } else {
+                4. * i as f64 / degree as f64 - 2.
+            }
+        })
+        .collect::<Vec<_>>();
+    let imaginary = C64::new(0., 1.);
+    let continue_to_i = nodes
+        .iter()
+        .enumerate()
+        .map(|(i, &v)| {
+            nodes
+                .iter()
+                .enumerate()
+                .filter(|(j, _)| *j != i)
+                .fold(C64::new(1., 0.), |factor, (_, &w)| {
+                    factor * (imaginary - w) / (v - w)
+                })
+        })
+        .collect::<Vec<_>>();
+    nodes.into_iter().zip(continue_to_i).collect()
+}
+
 impl TwoLoopNumerator {
+    /// Direct four-dimensional helicity/colour evaluation at complex on-shell
+    /// loop momenta. Interpolate the native tensor on the real line Re(k)+t Im(k)
+    /// for both loops, then evaluate the degree-bounded result at t=i.
+    pub fn direct_at_complex_four_momenta(
+        diagram: &FeynmanDiagram,
+        channel: Channel,
+        point: &PhaseSpacePoint,
+        momenta: &[([C64; 4], [C64; 4])],
+    ) -> Result<Vec<ColourHelicities>, String> {
+        let graph = TwoLoopGraphInfo::from_diagram(diagram)?;
+        let point = top_units(point)?;
+        let states = spin_states(channel, &point)?;
+        let bound = BoundGraph::new(diagram, &graph, channel, 4, &point, &states)?;
+        let line = complex_line(bound.ranks[0]);
+        momenta
+            .iter()
+            .map(|(a, b)| {
+                if a.iter()
+                    .chain(b)
+                    .any(|z| !z.re.is_finite() || !z.im.is_finite())
+                {
+                    return Err("nonfinite complex four-dimensional loop momentum".into());
+                }
+                let mut result = ZERO;
+                for &(t, weight) in &line {
+                    let k = a.map(|z| z.re + t * z.im);
+                    let l = b.map(|z| z.re + t * z.im);
+                    let value = bound.evaluate(&graph, channel, &point, &states, &k, &l, true)?;
+                    for (out, v) in result.iter_mut().flatten().zip(value.into_iter().flatten()) {
+                        *out += v * weight;
+                    }
+                }
+                Ok(result)
+            })
+            .collect()
+    }
+
     /// Direct Clifford and colour evaluation at real Cartesian coordinates and
     /// any real transverse Gram matrix. An indefinite Gram matrix on a cut
     /// needs complex transverse vectors. Continue the *direct* tensor along
@@ -597,29 +661,7 @@ impl TwoLoopNumerator {
         let states = spin_states(channel, &point)?;
         let bound = BoundGraph::new(diagram, &graph, channel, spin_dimension, &point, &states)?;
         let degree = bound.ranks[0];
-        let nodes = (0..=degree)
-            .map(|i| {
-                if degree == 0 {
-                    0.
-                } else {
-                    4. * i as f64 / degree as f64 - 2.
-                }
-            })
-            .collect::<Vec<_>>();
-        let imaginary = C64::new(0., 1.);
-        let continue_to_i = nodes
-            .iter()
-            .enumerate()
-            .map(|(i, &v)| {
-                nodes
-                    .iter()
-                    .enumerate()
-                    .filter(|(j, _)| *j != i)
-                    .fold(C64::new(1., 0.), |factor, (_, &w)| {
-                        factor * (imaginary - w) / (v - w)
-                    })
-            })
-            .collect::<Vec<_>>();
+        let line = complex_line(degree);
         coordinates
             .iter()
             .map(|x| {
@@ -633,7 +675,7 @@ impl TwoLoopNumerator {
                 let eigen = [(a + c + spread) * 0.5, (a + c - spread) * 0.5];
                 let vectors = [[cosine, sine], [-sine, cosine]];
                 let mut out = ZERO;
-                for (&t, weight) in nodes.iter().zip(&continue_to_i) {
+                for &(t, weight) in &line {
                     let mut k = vec![0.; spin_dimension];
                     let mut l = vec![0.; spin_dimension];
                     k[..4].copy_from_slice(&x[..4]);
@@ -645,7 +687,7 @@ impl TwoLoopNumerator {
                     }
                     let at = bound.evaluate(&graph, channel, &point, &states, &k, &l, true)?;
                     for (sum, val) in out.iter_mut().flatten().zip(at.into_iter().flatten()) {
-                        *sum += val * *weight;
+                        *sum += val * weight;
                     }
                 }
                 Ok(out)

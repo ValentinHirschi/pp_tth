@@ -262,3 +262,39 @@ pub fn measured_values(path: &Path, p: Precision) -> Result<CanonicalValues> {
         verified_digits: verified,
     })
 }
+/// Literal support of the published T1 masters in a propagator sector.
+/// The first eight topology indices correspond to rho1 through rho8.
+pub(super) fn t1_sector_masks(text: &str) -> Result<Vec<u8>> {
+    let mut result = Vec::new();
+    for line in text
+        .lines()
+        .filter_map(|s| s.trim().strip_prefix("Topology[{"))
+    {
+        let indices = line
+            .split_once('}')
+            .ok_or_else(|| bad("missing end of T1 topology indices"))?
+            .0
+            .split(',')
+            .map(|p| {
+                p.trim()
+                    .parse::<i32>()
+                    .map_err(|_| bad("malformed T1 topology power"))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        if indices.len() != 11 || indices[8..].iter().any(|p| *p != 0) {
+            return Err(bad(
+                "expected eight propagators and three unused ISP slots in T1 basis",
+            ));
+        }
+        result.push(
+            indices[..8]
+                .iter()
+                .enumerate()
+                .fold(0u8, |mask, (i, p)| mask | ((u8::from(*p > 0)) << i)),
+        );
+    }
+    if result.len() != 111 {
+        return Err(bad("incomplete 111-master published T1 basis"));
+    }
+    Ok(result)
+}

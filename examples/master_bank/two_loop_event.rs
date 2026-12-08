@@ -177,6 +177,9 @@ fn sample(
             x,
             match selection {
                 "T2" => "complete 19-master canonical T2 system",
+                "T1-127" => {
+                    "canonical derivative closure of every published T1 basis row with support contained in sector 127"
+                }
                 _ => "canonical derivative closure of published rows 78,79,85,86",
             },
         ),
@@ -216,6 +219,77 @@ fn sample(
     Ok((ray.master_rows, solution, info))
 }
 
+/// Carry the native retained edges through the exact seven-line embedding.
+/// Signed numerator placements can remove another line besides a corner pinch.
+fn nonplanar_sectors(
+    dir: &Path,
+    native: &Value,
+    witness: &Value,
+    rows: &[usize],
+) -> Result<Value, String> {
+    let slots = native["edges_in_native_slot_order"]
+        .as_array()
+        .filter(|s| s.len() == 8)
+        .ok_or("missing eight native propagator slots")?;
+    let edges = witness["edges"]
+        .as_array()
+        .filter(|s| s.len() == 7)
+        .ok_or("missing seven mapped paper propagators")?;
+    let sectors = de::t1_propagator_sectors(dir).map_err(|e| e.to_string())?;
+    let mut records = Vec::new();
+    for (mask, expected) in [
+        (223u8, 127u8),
+        (215, 95),
+        (222, 126),
+        (214, 94),
+        (221, 119),
+        (159, 125),
+        (95, 123),
+    ] {
+        let mut paper = 0u8;
+        for (i, slot) in slots
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| mask & (1 << i) != 0)
+        {
+            let edge = slot[0].as_u64().ok_or("missing native edge ID")?;
+            let rho = edges
+                .iter()
+                .find(|e| e["edge"] == edge)
+                .and_then(|e| e["rho"].as_u64())
+                .filter(|r| (1..=8).contains(r))
+                .ok_or_else(|| format!("native edge {edge} in slot {i} has no paper propagator"))?;
+            let bit = 1u8 << (rho - 1);
+            if paper & bit != 0 {
+                return Err("repeated mapped paper line".into());
+            }
+            paper |= bit;
+        }
+        if paper != expected {
+            return Err(format!(
+                "native mask {mask} mapped to paper mask {paper}, expected {expected}"
+            ));
+        }
+        let support = sectors
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &s)| (s & !paper == 0).then_some(i + 1))
+            .collect::<Vec<_>>();
+        if support.iter().any(|r| rows.binary_search(r).is_err()) {
+            return Err(format!(
+                "the numerical closure missed a submaster of paper mask {paper}"
+            ));
+        }
+        let own = sectors
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &s)| (s == paper).then_some(i + 1))
+            .collect::<Vec<_>>();
+        records.push(json!({"native_mask":mask,"paper_mask":paper,"masters_in_top_sector":own,"complete_literal_subsector_rows":support}));
+    }
+    Ok(json!(records))
+}
+
 pub fn run(
     dir: &Path,
     event_path: &Path,
@@ -223,19 +297,40 @@ pub fn run(
     selection: &str,
 ) -> Result<Value, String> {
     let event = data(event_path)?;
-    let (t2, selector, expected_native, expected_paper) = match selection {
-        "d0409-daughters" => (false, "T1-95-215", 253, 223),
-        "d0409-t2" => (true, "T2", 235, 63),
-        _ => return Err(format!("unknown D0409 selection {selection}")),
+    let chart = json!(["h", "s", "t13", "t14", "t23", "t24"]);
+    let nonplanar = selection == "d0937-daughters";
+    let t2 = selection == "d0409-t2";
+    let (name, graph_id, selector, expected_native, expected_paper, source) = if nonplanar {
+        let graph_id = "9c3ea7907140e0a1bf78134d2919657a";
+        if event["native_id"] != graph_id {
+            return Err("expected the native D0937 physical projection fixture".into());
+        }
+        (
+            "D0937",
+            graph_id,
+            "T1-127",
+            223,
+            127,
+            json!({"chart":chart,"coordinates":event["mt2_normalized_chart_h_s_t13_t14_t23_t24"]}),
+        )
+    } else {
+        let graph_id = "03d24d5e579365973675dfdb14728450";
+        if event["native_graph"]["name"] != "D0409" || event["native_graph"]["id"] != graph_id {
+            return Err(
+                "the requested source does not identify the routed native D0409 graph".into(),
+            );
+        }
+        (
+            "D0409",
+            graph_id,
+            if t2 { "T2" } else { "T1-95-215" },
+            if t2 { 235 } else { 253 },
+            if t2 { 63 } else { 223 },
+            event["physical_point"].clone(),
+        )
     };
-    let name = "D0409";
-    let graph_id = "03d24d5e579365973675dfdb14728450";
-    if event["native_graph"]["name"] != "D0409" || event["native_graph"]["id"] != graph_id {
-        return Err("the requested source does not identify the routed native D0409 graph".into());
-    }
-    let source = &event["physical_point"];
-    if source["chart"] != json!(["h", "s", "t13", "t14", "t23", "t24"]) {
-        return Err("expected the ordered D0409 native invariant chart".into());
+    if source["chart"] != chart {
+        return Err("expected the ordered native invariant chart".into());
     }
     let coords = source["coordinates"]
         .as_array()
@@ -365,12 +460,22 @@ pub fn run(
             .try_into()
             .map_err(|_| "six native invariants required")?,
     );
-    for (row, sector, root_name, eps, geom, what) in [
+    let mut definitions = vec![
         (78, 95, "sqrtC2", 3, 2, "all unit scalar"),
         (79, 95, "sqrtD5", 3, 0, "mu11 numerator, rho5 squared"),
-        (85, 215, "sqrtR3", 4, 0, "all unit scalar"),
-        (86, 215, "sqrtD5", 3, 0, "mu11 numerator, rho5 squared"),
-    ] {
+    ];
+    if nonplanar {
+        definitions.extend([
+            (80, 126, "sqrtR2", 4, 0, "all unit scalar"),
+            (81, 126, "sqrtD5", 3, 0, "mu11 numerator, rho5 squared"),
+        ]);
+    } else {
+        definitions.extend([
+            (85, 215, "sqrtR3", 4, 0, "all unit scalar"),
+            (86, 215, "sqrtD5", 3, 0, "mu11 numerator, rho5 squared"),
+        ]);
+    }
+    for (row, sector, root_name, eps, geom, what) in definitions {
         let i = rows
             .binary_search(&row)
             .map_err(|_| "missing matched six-line canonical row")?;
@@ -378,7 +483,9 @@ pub fn run(
         let radicand = match root_name {
             "sqrtC2" => &arithmetic[0],
             "sqrtD5" => &arithmetic[1],
-            _ => &arithmetic[2],
+            "sqrtR3" => &arithmetic[2],
+            "sqrtR2" => &arithmetic[3],
+            _ => return Err("unknown native scalar prefactor".into()),
         };
         let wanted = p.rational(&Rational::from(radicand.clone()));
         let mismatch = p.norm(&p.sub(&p.mul(&factor, &factor), &wanted));
@@ -406,5 +513,8 @@ pub fn run(
     }
     table["six_line_targets"] = json!(targets);
     table["independent_exact_subtopologies"] = check_analytic(&table)?;
+    if nonplanar {
+        table["matched_native_daughters"] = nonplanar_sectors(dir, graph, witness, &rows)?;
+    }
     Ok(table)
 }

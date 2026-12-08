@@ -1,7 +1,7 @@
 //! Independent rational Gram and Cayley evaluation in the native momentum basis.
 use rug::Rational;
 
-pub fn radicands(native: &[Rational; 6]) -> [Rational; 3] {
+pub fn radicands(native: &[Rational; 6]) -> [Rational; 4] {
     let [h, s, a, b, c, d] = native.clone();
     let v12: Rational = s.clone() + &a + &c - 2 - &h;
     let v23: Rational = s.clone() + &b + &d - 2 - &h;
@@ -11,7 +11,11 @@ pub fn radicands(native: &[Rational; 6]) -> [Rational; 3] {
     let h23: Rational = h.clone() + v23;
     let first: Rational = h12.clone() * &h23 - s.clone() * &h;
     let second: Rational = first.clone() + s.clone() * 4;
-    let r: Rational = h23 - v15;
+    let r: Rational = h23.clone() - &v15;
+    let other: Rational = h12.clone() - &v34;
+    let r2: Rational = h23.clone().square() * other.clone().square()
+        - 2 * h23.clone() * ((h.clone() - 2) * other - 2 * v15.clone()) * &s
+        + h.clone() * (h.clone() - 4) * s.clone().square();
     let r3: Rational = h12.clone().square() * r.clone().square()
         - 2 * h12 * ((h.clone() - 2) * r - 2 * v34) * &s
         + h.clone() * (h.clone() - 4) * s.clone().square();
@@ -49,7 +53,7 @@ pub fn radicands(native: &[Rational; 6]) -> [Rational; 3] {
             }
         }
     }
-    [first * second, determinant, r3]
+    [first * second, determinant, r3, r2]
 }
 
 /// A massless bubble followed by one beta integral evaluates two members of
@@ -91,4 +95,36 @@ pub fn gamma_controls(mt: &Rational, s: &Rational, bits: u32) -> [Vec<rug::Compl
         }
         value
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn native_r2_and_r3_are_related_by_simultaneous_beam_and_top_exchange() {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../../benchmarks/two-loop-D0409-matched-masters.json"
+        ))
+        .unwrap();
+        let x: [Rational; 6] = fixture["native_event"]["coordinates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap().parse().unwrap())
+            .collect::<Vec<_>>()
+            .try_into()
+            .unwrap();
+        let [h, s, a, b, c, d] = x.clone();
+        let r = radicands(&x);
+        let crossed = radicands(&[h, s, d, c, b, a]);
+        assert_eq!(r[3], crossed[2]);
+        assert_eq!(r[2], crossed[3]);
+        assert_eq!(r[1], crossed[1]);
+        assert!(r[3] > 0 && r[1] < 0);
+        println!(
+            "{}",
+            serde_json::json!({"sqrtR2_radicand":r[3].to_string(),"sqrtR2_positive_real":rug::Float::with_val(300,&r[3]).sqrt().to_string(),"sqrtD5_positive_imaginary":rug::Float::with_val(300,-r[1].clone()).sqrt().to_string()})
+        );
+    }
 }

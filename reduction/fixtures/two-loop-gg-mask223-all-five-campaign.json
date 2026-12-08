@@ -1,0 +1,226 @@
+{
+  "schema": "pp-tth-mask223-all-five-campaign-v1",
+  "native_RustRed_rev": "af92d53d7db0a6c53e1b14c98bbce10569c8edd4",
+  "Symbolica_rev": "394f6e16d97823ac3920e95a5537741a26622dcd",
+  "ordinary_native_table": {
+    "file": "two-loop-gg-mask223-all-five-reduction.json.gz",
+    "raw_sha256": "0ff436d7938e91e636cc19595184d39b11acd689c1b363203e9b535aec6b905a",
+    "compressed_sha256": "49d79206914ae49ae73549d0f73cb1cbd654030489815a2124f6109ca76494ed",
+    "raw_bytes": 2515224,
+    "gzip_bytes": 167276
+  },
+  "training_weight_source": "H11 singlet, 500 GeV, D0937 and D0496 select the same ordered scalar targets",
+  "full_source_witnesses": {
+    "D0937": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+    "D0496": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55"
+  },
+  "exact_mass_m_t_squared": 1,
+  "exact_training_mass_m_H_squared": "1562500/3003289",
+  "free_kinematics": [
+    "s",
+    "t13",
+    "t14",
+    "t23",
+    "t24"
+  ],
+  "algebraically_present_in_scalar_coefficients": [
+    "t14",
+    "t23"
+  ],
+  "power_sectors": {
+    "nf^0": "genuine D0496",
+    "nf^1": "genuine D0937",
+    "nf^2": "no member of this family"
+  },
+  "matching_exact_persisted_coefficients": 165899,
+  "coefficient_cells_with_a_mixed_t14_t23_monomial": 1296,
+  "regular_and_rejected_training_probes": [
+    330,
+    0
+  ],
+  "training_native_probe_wall_seconds": 1.578881624,
+  "training_reconstruction_seconds": 0.151694237,
+  "four_fresh_native_reselect_and_compare_seconds": 0.039932472000000004,
+  "fresh_cells_including_zeros": 1789632,
+  "cargo_incremental_release_build_wall_user_sys_seconds": {
+    "real": 98.98,
+    "user": 222.87,
+    "sys": 7.33
+  },
+  "modular": {
+    "all_exact_rational_check_seconds": 0.166640501,
+    "cleared_nonzero_monomial_occurrences": 165899,
+    "dimension_degree_bound": 10,
+    "distinct_reconstructed_integer_coefficients": 1572,
+    "elapsed_before_JSON_serialization_seconds": 2.141681279,
+    "input_preparation_seconds": 0.097326345,
+    "kinematic_total_degree_bound": 4,
+    "maximum_absolute_integer_coefficient": 18524160,
+    "native_RustRed_CRT_and_rational_reconstruction_seconds": 0.040414213,
+    "native_compile_and_sparsity_setup_seconds": 0.032926196,
+    "nonzero_matrix_cells": 8656,
+    "observed_degrees_D_t14_t23": [
+      9,
+      4,
+      4
+    ],
+    "tests": [
+      {
+        "D": "37/10",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "2343056035488559/4503599627370496",
+          "2343056035488559/281474976710656",
+          "-3963452720962105/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149756259985921/2251799813685248"
+        ],
+        "event": "archived",
+        "exact_rational_check_seconds": 0.048670823,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.010432557,
+        "native_forward_seconds": 0.001192294,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.001213414,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": false,
+        "prime": 998244353,
+        "warm_loaded_polynomial_at_point_seconds": 0.00270464
+      },
+      {
+        "D": "23/5",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "2343056035488559/4503599627370496",
+          "2343068920390447/281474976710656",
+          "-3963624519653945/2251799813685248",
+          "-2978458279212177/2251799813685248",
+          "-4671626480743829/2251799813685248",
+          "-6149515741817345/2251799813685248"
+        ],
+        "event": "archived",
+        "exact_rational_check_seconds": 0.046754635,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.009912916,
+        "native_forward_seconds": 0.000880483,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.000941894,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": true,
+        "prime": 1004535809,
+        "warm_loaded_polynomial_at_point_seconds": 0.002340168
+      },
+      {
+        "D": "37/10",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "12/23",
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "event": "Agarwal-paper1",
+        "exact_rational_check_seconds": 0.034988684,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.009718584,
+        "native_forward_seconds": 0.000888873,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.000928684,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": false,
+        "prime": 998244353,
+        "warm_loaded_polynomial_at_point_seconds": 0.002339609
+      },
+      {
+        "D": "23/5",
+        "all_target_and_terminal_cells": 447408,
+        "chart": [
+          "12/23",
+          "50987071/1376256",
+          "-1540358563/59179008",
+          "-159/25",
+          "-103/16",
+          "-8797293557/584908800"
+        ],
+        "event": "Agarwal-paper1",
+        "exact_rational_check_seconds": 0.036226359,
+        "exact_rational_matrix_nonzeros": 8656,
+        "independent_raw_and_two_schedules_seconds": 0.009868415,
+        "native_forward_seconds": 0.000912153,
+        "native_raw_terms": 2463,
+        "native_reverse_seconds": 0.000954113,
+        "nonzero_full_coefficients": 8656,
+        "off_grid_spectator_shift": true,
+        "prime": 1004535809,
+        "warm_loaded_polynomial_at_point_seconds": 0.002359369
+      }
+    ],
+    "training": [
+      {
+        "distinct_physical_charts": 165,
+        "finite_field_interpolation_seconds": 0.055167005,
+        "fitted_nonzero_matrix_entries": 8656,
+        "forward_elimination_seconds": 0.14507855400000008,
+        "native_probe_wall_seconds": 0.787116509,
+        "prime": 4611686018427387847,
+        "probes": 165,
+        "raw_equation_terms_range": [
+          2463,
+          2463
+        ],
+        "raw_generation_seconds": 0.300553885
+      },
+      {
+        "distinct_physical_charts": 165,
+        "finite_field_interpolation_seconds": 0.056113019,
+        "fitted_nonzero_matrix_entries": 8656,
+        "forward_elimination_seconds": 0.1418181769999999,
+        "native_probe_wall_seconds": 0.791765115,
+        "prime": 4611686018427387817,
+        "probes": 165,
+        "raw_equation_terms_range": [
+          2463,
+          2463
+        ],
+        "raw_generation_seconds": 0.3005915090000001
+      }
+    ],
+    "warm_loaded_polynomial_seconds_total_four_points": 0.009743785999999999
+  },
+  "direct_symbolic": {
+    "exact_symbolic_elimination_seconds": 0.047921016,
+    "exact_univariate_divisions": 21468,
+    "fitted_monomial_occurrences": 165899,
+    "integer_monomial_products_before_exact_division": 337991,
+    "maximum_absolute_integer": 18524160,
+    "maximum_degrees_D_t14_t23": [
+      9,
+      4,
+      4
+    ],
+    "nonzero_matrix_cells": 8656,
+    "raw_rows": 312,
+    "raw_terms": 2463,
+    "seconds": 0.324045279,
+    "source_checks_and_preparation_seconds": 0.105731078,
+    "structural_setup_seconds": 0.001577226
+  },
+  "direct_polynomial_verifier": {
+    "exact_polynomial_substitution_seconds": 0.044489698,
+    "integer_monomial_products_accumulated": 669789,
+    "nonzero_checksums_after_unit_coefficient_corruption": 2,
+    "parse_seconds": 0.030636039,
+    "proper_labels": 1434,
+    "proper_line_count": 6,
+    "raw_terms": 2463,
+    "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+    "rows_with_identically_zero_residual": 312,
+    "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+    "seconds": 0.075134937
+  },
+  "per_event_master_transport_source_file": "benchmarks/two-loop-D0937-planar-daughters.json",
+  "master_transport_coverage": "38 canonical T1 entries through four, signed routing top-exchanged; the dotted/ISP daughter matrix must still be reduced to them. Separate from fitted-table point use."
+}

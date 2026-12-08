@@ -133,7 +133,10 @@ fn main() -> Result<(), String> {
         );
         return Ok(());
     }
-    if matches!(first.as_str(), "d0409-daughters" | "d0409-t2") {
+    if matches!(
+        first.as_str(),
+        "d0409-daughters" | "d0937-daughters" | "d0409-t2"
+    ) {
         let directory = args
             .next()
             .ok_or("supply the 2312.08131v2 ancillary directory")?;

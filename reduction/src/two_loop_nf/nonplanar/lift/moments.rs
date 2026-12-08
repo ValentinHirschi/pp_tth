@@ -58,7 +58,7 @@ fn input_weights(raw: Vec<[f64; 2]>) -> Result<Vec<Complex>, String> {
     }
     Ok(w)
 }
-fn evaluate(a: &[Q], x: &Q) -> Q {
+pub(in crate::two_loop_nf::nonplanar) fn evaluate(a: &[Q], x: &Q) -> Q {
     a.iter().rev().fold(Q::new(), |v, c| v * x + c)
 }
 fn zeros() -> Weighted {
@@ -320,7 +320,7 @@ fn common_denominator() -> Vec<Q> {
     }
     result
 }
-fn series(n: &[Q], d: &[Q], last: usize) -> Vec<Q> {
+pub(in crate::two_loop_nf::nonplanar) fn series(n: &[Q], d: &[Q], last: usize) -> Vec<Q> {
     let mut a = Vec::with_capacity(last + 1);
     for i in 0..=last {
         let mut c = n.get(i).cloned().unwrap_or_default();

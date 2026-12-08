@@ -379,8 +379,8 @@ pub fn s95_native_corners(
     floor: i16,
     highest: i16,
 ) -> Result<(BTreeMap<i16, BTreeMap<[i16; 5], u64>>, Value), String> {
-    if !(-20..=-1).contains(&floor) || !(1..=20).contains(&highest) {
-        return Err("S95 verification takes at least one corner on each side of the basis".into());
+    if floor > -1 || floor == i16::MIN || highest < 1 {
+        return Err("S95 verification needs both adjacent pivot directions and a representable lower neighbour".into());
     }
     let at = Instant::now();
     let ops = GeneratedRows::<5>::compile(&source(PentagonRoute::D0409Paper95), &ROUTED_VARS, 5)?;

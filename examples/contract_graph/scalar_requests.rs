@@ -1,4 +1,6 @@
 //! Convert native Cartesian and transverse numerators to signed propagator and ISP powers.
+#[path = "scalar_requests/closed_box.rs"]
+mod closed_box;
 #[path = "scalar_requests/uncut.rs"]
 mod uncut;
 use super::*;
@@ -32,6 +34,12 @@ struct Completion {
     retain_all_propagators: bool,
     #[serde(default)]
     cartesian_probes: Vec<[f64; 11]>,
+    #[serde(default)]
+    scalar_probes: Vec<[f64; 11]>,
+    #[serde(default)]
+    d4_box_functional: Option<String>,
+    #[serde(default)]
+    d4_box_native_cartesian_frame: bool,
     #[serde(default)]
     full_cut_reference: Option<String>,
     helicity: usize,
@@ -514,6 +522,10 @@ pub(super) fn run(
         }
         output["cubic_spin_degree_certificate"] = json!({"bound":bound,"maximum_unconstrained_cartesian_weight_by_epsilon_power":maximum_unconstrained,"construction":"At most one D_s per closed metric path, plus one when the two open-line gamma indices are contracted with each other. Fit the allowed epsilon degree to the native D_s=6 and 8 values."});
     }
+    if let Some(path) = spec.d4_box_functional.as_deref() {
+        output["independent_D4_box_trace"] =
+            closed_box::verify(point, &spec, &variables, path, &output)?;
+    }
     if let Some(slot) = spec.retained_physical_slot {
         output["retained_physical_slot"] = json!(slot);
         output["retained_native_edge"] = json!(spec.edge_order[slot]);
@@ -537,8 +549,7 @@ pub(super) fn run(
     Ok(())
 }
 
-/// Re-read the generated HEPKit graph, build the physical wavefunctions, and
-/// directly contract at four scalar-chart controls using the held-out D=9.
+/// Contract a fresh HEPKit graph at real scalar-chart or complex four-dimensional controls.
 pub(super) fn check_native(
     point: &PhaseSpacePoint,
     model: std::sync::Arc<feynkit_model::Model>,
@@ -552,15 +563,37 @@ pub(super) fn check_native(
         epsilon_coefficients: [[f64; 2]; 3],
     }
     #[derive(Deserialize)]
+    struct FourDimensionalCut {
+        loop_momenta: ([C64; 4], [C64; 4]),
+        analytic_numerator: C64,
+        absolute_scalar_terms: f64,
+    }
+    #[derive(Deserialize)]
     struct Report {
         native_id: String,
         helicity_index: usize,
         ordered_colour_index: usize,
+        #[serde(default)]
+        spin_dimension: Option<usize>,
+        #[serde(default)]
         witnesses: Vec<Witness>,
+        #[serde(default)]
+        four_dimensional_maximal_cut: Vec<FourDimensionalCut>,
+        #[serde(default)]
+        point: Option<serde_json::Value>,
     }
     let report: Report =
         serde_json::from_reader(File::open(scalar_path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
+    let physical = point_identity(point);
+    if report
+        .point
+        .as_ref()
+        .is_some_and(|observed| observed != &physical)
+        || (report.point.is_none() && physical != point_identity(&super::physical_point(0)?))
+    {
+        return Err("the signed two-loop cut controls were prepared at a different event".into());
+    }
     let diagram = feynkit_graph::FeynmanDiagram::from_dot(
         model,
         &std::fs::read_to_string(graph_path).map_err(|e| e.to_string())?,
@@ -570,19 +603,59 @@ pub(super) fn check_native(
     if graph.id != report.native_id
         || report.helicity_index >= 16
         || report.ordered_colour_index >= 3
-        || report.witnesses.is_empty()
+        || (report.witnesses.is_empty() && report.four_dimensional_maximal_cut.is_empty())
     {
         return Err(
             "the scalar-cut witness must match a native graph and a physical helicity/colour"
                 .into(),
         );
     }
+    if !report.four_dimensional_maximal_cut.is_empty() {
+        let coordinates = report
+            .four_dimensional_maximal_cut
+            .iter()
+            .map(|r| r.loop_momenta)
+            .collect::<Vec<_>>();
+        let start = Instant::now();
+        let results = pp_tth::contraction::TwoLoopNumerator::direct_at_complex_four_momenta(
+            &diagram,
+            Channel::Gg,
+            point,
+            &coordinates,
+        )?;
+        let mut largest = 0_f64;
+        let rows = results.iter().zip(&report.four_dimensional_maximal_cut)
+            .map(|(amplitudes, cut)| {
+                let actual = amplitudes[report.helicity_index][report.ordered_colour_index];
+                let scaled = norm(actual - cut.analytic_numerator) / (1. + cut.absolute_scalar_terms);
+                largest = largest.max(scaled);
+                json!({
+                    "loop_momenta": cut.loop_momenta, "direct_HEPKit_D4": actual,
+                    "direct_HEPKit_D4_by_helicity": amplitudes.map(|colours| colours[report.ordered_colour_index]),
+                    "analytic_D4": cut.analytic_numerator, "absolute_scalar_terms": cut.absolute_scalar_terms,
+                    "scaled_error": scaled,
+                })
+            }).collect::<Vec<_>>();
+        if largest > 1e-8 {
+            return Err(format!(
+                "native four-dimensional cut disagrees with the analytic trace by {largest}"
+            ));
+        }
+        println!(
+            "{}",
+            json!({"native_id":graph.id,"helicity_index":report.helicity_index,"ordered_colour_index":report.ordered_colour_index,"spin_dimension":4,"checks":rows,"largest_scaled_error":largest,"seconds":start.elapsed().as_secs_f64()})
+        );
+        return Ok(());
+    }
     let coordinates = report
         .witnesses
         .iter()
         .map(|r| r.cartesian_and_mu)
         .collect::<Vec<_>>();
-    let dimension = 9;
+    let dimension = report.spin_dimension.unwrap_or(9);
+    if !(6..=9).contains(&dimension) {
+        return Err("native scalar Gram checks support D_s=6,7,8,9".into());
+    }
     let eps = (4. - dimension as f64) * 0.5;
     let start = Instant::now();
     let direct = pp_tth::contraction::TwoLoopNumerator::direct_at_transverse_grams(
@@ -594,21 +667,23 @@ pub(super) fn check_native(
     )?;
     let seconds = start.elapsed().as_secs_f64();
     let mut worst = 0_f64;
-    let rows=report.witnesses.iter().zip(&direct).map(|(w,full)| {
-        let measured=full[report.helicity_index][report.ordered_colour_index];
-        let expected=w.epsilon_coefficients.iter().rev().fold(C64::default(),|acc,[r,i]|acc*eps+C64::new(*r,*i));
-        let residual=norm(measured-expected)/(1.+norm(measured));
-        worst=worst.max(residual);
-        json!({"scalar_coordinates":w.scalar_coordinates,"cartesian_and_mu":w.cartesian_and_mu,"direct_HEPKit":measured,"from_scalar_coefficients":expected,"scaled_error":residual})
+    let rows = report.witnesses.iter().zip(&direct).map(|(witness, amplitudes)| {
+        let measured = amplitudes[report.helicity_index][report.ordered_colour_index];
+        let expected = witness.epsilon_coefficients.iter().rev()
+            .fold(C64::default(), |acc, [re, im]| acc * eps + C64::new(*re, *im));
+        let residual = norm(measured - expected) / (1. + norm(measured));
+        worst = worst.max(residual);
+        json!({
+            "scalar_coordinates": witness.scalar_coordinates, "cartesian_and_mu": witness.cartesian_and_mu,
+            "direct_HEPKit": measured, "from_scalar_coefficients": expected, "scaled_error": residual,
+        })
     }).collect::<Vec<_>>();
     println!(
         "{}",
         json!({"native_id":graph.id,"helicity_index":report.helicity_index,"ordered_colour_index":report.ordered_colour_index,"spin_dimension":dimension,"epsilon":eps,"seconds":seconds,"largest_scaled_error":worst,"points":rows})
     );
     if worst > 1e-7 {
-        return Err(
-            "direct nine-dimensional HEPKit scalar-cut witness exceeded its tolerance".into(),
-        );
+        return Err("direct HEPKit scalar-cut witness exceeded its tolerance".into());
     }
     Ok(())
 }

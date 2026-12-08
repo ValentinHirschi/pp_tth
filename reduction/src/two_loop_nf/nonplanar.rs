@@ -1,5 +1,6 @@
 //! Uncut ordinary momentum-space IBPs on the nonplanar light box D0937/D0939.
 mod lift;
+pub mod mask223;
 use super::{GeneratedRows, Zp, image};
 use crate::routed::ROUTED_VARS;
 pub use lift::moments::project;
@@ -453,4 +454,54 @@ pub fn measure(
     Ok(
         json!({"schema":"pp-tth-D0937-D0939-uncut-ordinary-v1","denominators":chords,"source":source,"candidate_master_powers":three,"isp_names":["k.pt","k.ptbar","l.p2"],"graphs":selected["graphs"],"full_native_routings":maps,"undotted_seed_rank":rank,"one_dot_seed_rank":dotted_rank,"source_demand_count":physical_targets.map(<[_]>::len),"finite_laporta_box_run":!certificate_only,"seeds":if certificate_only{0}else{generated.len()},"one_line_pinched_seeds":if certificate_only{0}else{8},"scope":"All terms and all generated daughters of the seeded ordinary row system are retained. Unresolved top columns are explicitly identified.","setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
     )
+}
+
+/// The six contractions differentiating the first loop of the complete, routed
+/// eleven-coordinate family. Proper daughters retain their signed propagators.
+pub struct FirstLoopProbe {
+    field: Zp64,
+    point: Vec<Zp>,
+    rules: GeneratedRows<11>,
+}
+impl FirstLoopProbe {
+    pub fn new(
+        classification: &Value,
+        prime: u64,
+        dimension: &rug::Rational,
+        chart: &[rug::Rational; 6],
+    ) -> Result<Self, String> {
+        let (_, chords, _) = physical_family(classification)?;
+        let field = Zp64::new(prime);
+        let point = std::iter::once(dimension)
+            .chain(chart)
+            .map(|x| image(&field, &Rational::from(x.clone())))
+            .collect::<Result<Vec<_>, _>>()?;
+        let rules = GeneratedRows::compile(&family(&chords)?, &ROUTED_VARS, 12)?;
+        Ok(Self {
+            field,
+            point,
+            rules,
+        })
+    }
+    pub fn row(
+        &self,
+        target: [i16; 11],
+        direction: usize,
+    ) -> Result<BTreeMap<[i16; 11], u64>, String> {
+        if direction >= 6 {
+            return Err("first-loop contraction must be k,l,p1,p2,t,tb".into());
+        }
+        let row = self
+            .rules
+            .row(&self.field, &self.point, target, &[(2 * direction, 1)])?;
+        Ok(row
+            .into_iter()
+            .map(|(k, v)| (k, self.field.from_element(&v)))
+            .collect())
+    }
+    pub fn residue(&self, value: &rug::Rational) -> Result<u64, String> {
+        Ok(self
+            .field
+            .from_element(&image(&self.field, &Rational::from(value.clone()))?))
+    }
 }

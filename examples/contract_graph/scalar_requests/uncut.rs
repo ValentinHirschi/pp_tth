@@ -203,6 +203,12 @@ pub(super) fn project(
             Some(at.map(F::from)),
         ));
     }
+    for at in &spec.scalar_probes {
+        if at.iter().any(|v| !v.is_finite()) {
+            return Err("nonfinite inverse propagator or ISP in a direct control".into());
+        }
+        cases.push((at.map(F::from), None));
+    }
     let mut witnesses = Vec::new();
     let mut worst = 0_f64;
     for (at, requested) in cases {

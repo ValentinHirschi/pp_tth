@@ -1,0 +1,494 @@
+{
+  "schema": "pp-tth-physical-nonplanar-five-invariant-reduction-inventory-v1",
+  "mass_ratio_for_unrestricted_S95_and_mask223_training": "1562500/3003289",
+  "free_mandelstams": [
+    "s",
+    "t13",
+    "t14",
+    "t23",
+    "t24"
+  ],
+  "ordered_sources": {
+    "nf^0": {
+      "graph": "D0496",
+      "id": "0506b4a19e9837e954e4db7920bb4796",
+      "source": "genuine gg zero-closed-quark 500 GeV H11 singlet numerator"
+    },
+    "nf^1": {
+      "graph": "D0937",
+      "id": "9c3ea7907140e0a1bf78134d2919657a",
+      "source": "genuine gg single-light 500 GeV H11 singlet numerator"
+    },
+    "nf^2": {
+      "members_in_this_shared_nonplanar_geometry": 0,
+      "separate_light_double_polarization_results": "TWO_LOOP_LIGHT_FLAVOUR.md"
+    }
+  },
+  "milestones": {
+    "native_eight_line_control": {
+      "basis": [
+        "1",
+        "Z",
+        "Z^2"
+      ],
+      "signed_target_powers": 84,
+      "rank7_seed_rows": 1920,
+      "rank": 1916,
+      "columns": 8370,
+      "ordinary_four_configuration_seconds": 12.405805161,
+      "three_top_coefficients_checked": 1008
+    },
+    "seven_line_mask223": {
+      "physically_requested_per_graph": 312,
+      "proper_labels": 1434,
+      "fully_reconstructed_nonzero_functions": 8656,
+      "terms_proven_as_polynomials": 165899,
+      "distinct_phase_dependent_invariants": [
+        "t14",
+        "t23"
+      ],
+      "native_training_probes": 330,
+      "fresh_native_checked_cells": 1789632,
+      "full_modular_seconds": 2.141681279,
+      "independent_full_symbolic_elimination_seconds": 0.047921016
+    },
+    "three_six_line_to_five_line": {
+      "native_masks": [
+        95,
+        159,
+        221
+      ],
+      "paper_masks": [
+        123,
+        125,
+        119
+      ],
+      "D0937_D0496_physically_requested": [
+        780,
+        783
+      ],
+      "scalar_equations": 1188,
+      "nonzero_scalar_functions": 25859,
+      "three_scenario_surviving_weighted_five_line_labels": 4044,
+      "independent_native_values_including_zeros": 6923664,
+      "independent_native_seconds": 0.317576136
+    },
+    "master_bearing_S95": {
+      "native_mask": 215,
+      "paper_mask": 95,
+      "real_targets_per_graph": 438,
+      "all_five_independently_observed": [
+        12922,
+        7522,
+        7924,
+        2084,
+        7924
+      ],
+      "tensor_functions": 21274,
+      "final_five_invariant_functions": 38586,
+      "terminal_signed_integrals": 612,
+      "full_spectator_masters_U_indices": [
+        -1,
+        0
+      ],
+      "remaining_proper_fractional_integrals": 610,
+      "native_physical_charts": 7,
+      "ordinary_inner_identities": 18396,
+      "independently_verified_complete_matrix_entries": 270102,
+      "independent_pure_analytic_replay": {
+        "executable_including_input_output_seconds": 1.39410016592592,
+        "reading_and_comparing_all_algebra_seconds": 0.161750259809196,
+        "end_to_end_with_archive_check_seconds": 1.555850425735116,
+        "internal_symbolic_inner_seconds": 0.061117211,
+        "internal_symbolic_outer_seconds": 0.022292456,
+        "circuit_nodes": 117747,
+        "terminal_coefficients": 38586
+      }
+    },
+    "unreduced_master_bearing_S126": {
+      "native_mask": 222,
+      "paper_mask": 126,
+      "D0937_D0496_physically_requested": [
+        532,
+        533
+      ],
+      "known_raw_master_rows": [
+        80,
+        81
+      ],
+      "remaining": "signed daughter-to-canonical reduction",
+      "inner_scalar_targets_D0937_D0496": [
+        56,
+        57
+      ],
+      "remaining_inner_tensor_targets_per_graph": 476,
+      "seven_analytic_scalar_triangle_rules": true,
+      "outer_integration": "open",
+      "scalar_inner_replay_wall_seconds": 2.362214030697942,
+      "scalar_inner_phases": {
+        "source_selection_seconds": 0.4968286817893386,
+        "symbolic_build_seconds": 0.04334143456071615,
+        "exact_IBP_validation_seconds": 0.7601307583972812,
+        "quadrature_validation_seconds": 0.6146154180169106,
+        "selection_build_validation_and_encoding_seconds": 1.9237166251987219
+      }
+    },
+    "physical_master_transport": {
+      "coordinates": "archived 500 GeV, top-exchanged, exact archived binary64 masses and invariants",
+      "canonical_T1_rows": 38,
+      "weights_per_row": 5,
+      "max_scaled_difference": "7.126e-27",
+      "s4_prepare_transport_seconds": [
+        1.809,
+        24.062
+      ],
+      "s0_prepare_transport_seconds": [
+        3.222,
+        28.422
+      ],
+      "independent_data": "benchmarks/two-loop-D0937-planar-daughters.json"
+    },
+    "circuit_mass_T1_transport": {
+      "fixed_mH2_over_mt2": "1562500/3003289",
+      "coordinates": [
+        "778/21",
+        "-376063/14448",
+        "-159/25",
+        "-103/16",
+        "-134237/8925"
+      ],
+      "projected_numerator_at_this_event": false,
+      "canonical_rows": 38,
+      "complex_entries_per_source": 190,
+      "primary_and_alternate_boundary": [
+        {
+          "source": "s4",
+          "preparation_seconds": 1.411357013,
+          "transport_seconds": 10.385381069,
+          "verified_digits": 20
+        },
+        {
+          "source": "s0",
+          "preparation_seconds": 2.806019655,
+          "transport_seconds": 6.205025592,
+          "verified_digits": 21
+        }
+      ],
+      "max_scaled_source_difference": 7.580731029303675e-27,
+      "elapsed_seconds_after_admission": 21.4227164266631,
+      "queue_seconds": 1098.9838847164065,
+      "exit": 0
+    }
+  },
+  "new_or_changed_reduction_sources": {
+    "reduction/examples/two_loop_mask223.rs": {
+      "sha256": "5d2c65b0313ee0d0dd488a6c391c39d17d8325a6191cd8ca28b5de1e25b2cc4f",
+      "bytes": 4158
+    },
+    "reduction/examples/two_loop_s95_fibre.rs": {
+      "sha256": "ac993328c6bca4df428d485ae2e2e51918f5c967aca994068b4568b9d2ec3f54",
+      "bytes": 21213
+    },
+    "reduction/examples/two_loop_s95_fibre/control.rs": {
+      "sha256": "b7a59b164900a8f290b7a6fbd7e1ccf21dc56e3beab5c244a3dd2dedc7fe8586",
+      "bytes": 7620
+    },
+    "reduction/examples/two_loop_s95_fibre/corners.rs": {
+      "sha256": "2119539a59c593c5749618da50b063bc37f159c75a2ff026b6c117a1f8958292",
+      "bytes": 5967
+    },
+    "reduction/examples/two_loop_s95_fibre/expression.rs": {
+      "sha256": "17bc24928ae911f09a6336cfdc225409a01b0a63f91bf7df25e3b5a4c0c589da",
+      "bytes": 6957
+    },
+    "reduction/examples/two_loop_s95_fibre/fibre.rs": {
+      "sha256": "92fe61c38f031849f861d43bc362fdf1742ac90dda00d7395a6b0c6991e9a159",
+      "bytes": 8215
+    },
+    "reduction/examples/two_loop_s95_fibre/outer.rs": {
+      "sha256": "6167f5be2124a8b04aa24f92906e0418b41bab57ed201afa0027d13a374d8b6b",
+      "bytes": 1419
+    },
+    "reduction/examples/two_loop_s95_fibre/packet.rs": {
+      "sha256": "074b754168fa6d4a0cb88055e3d9009e78897fcdff81ba675bce72bc43990618",
+      "bytes": 5477
+    },
+    "reduction/src/two_loop_nf/fractional.rs": {
+      "sha256": "5b5e36747a907b4f855ef8264b927bcb160ea58bb45ad79b2551fba40ab1f3cb",
+      "bytes": 15731
+    },
+    "reduction/src/two_loop_nf/nonplanar.rs": {
+      "sha256": "b7c256a983d912ee9bdb9475ad6297bc1bbabb7d84e56c7f38ad16c9a913185a",
+      "bytes": 19712
+    },
+    "reduction/src/two_loop_nf/nonplanar/lift.rs": {
+      "sha256": "a43d8f1b580ad5e79e5432efeaabb53fa860a628004e54bcc91e164ed5e4e7a1",
+      "bytes": 22705
+    },
+    "reduction/src/two_loop_nf/nonplanar/lift/moments.rs": {
+      "sha256": "d985ff656bea4d64f6aab053a887fdb995c1e0651e97b6b47726a42d851c9b34",
+      "bytes": 25977
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223.rs": {
+      "sha256": "5673b6f4f93a761a54227655a85e9e9313608f871d80adb9bd783df16fa858de",
+      "bytes": 16983
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/offcut.rs": {
+      "sha256": "6a266504e102faceb3db9ea548fe5d9387745fb518df7240959b87ce82131435",
+      "bytes": 3354
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/parametric.rs": {
+      "sha256": "02ba185914a2204056f6bba2ee1aeea13fc0a2283be27fa9f5b827505764ee33",
+      "bytes": 17661
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/parametric/certificate.rs": {
+      "sha256": "55e43ca5a5655e7e02b0ddd86552fde460cac09ff86c1ac1d4b57a6b303a0354",
+      "bytes": 16055
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/parametric/daughters.rs": {
+      "sha256": "0baf363dedb9a504d65047bf78bdef277fc0176e441ee1fc46dc74c23ac2fb6c",
+      "bytes": 12597
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/parametric/interpolation.rs": {
+      "sha256": "0336f503b54d6ed227024468a34045bbe60646b60d89d4c5b5b52759f690372d",
+      "bytes": 8934
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/physical.rs": {
+      "sha256": "e63ba6f6593a512b3ec78b5b97804f98cc53818d0d592fc1e221767272f97869",
+      "bytes": 11498
+    },
+    "reduction/src/two_loop_nf/nonplanar/mask223/regulator.rs": {
+      "sha256": "f80f7285acea9707fbebbfeb4ba64a83dabdd6e809ca725dfde507c3fafa468f",
+      "bytes": 5423
+    },
+    "reduction/cluster/reduce_s126_scalar_triangle.py": {
+      "sha256": "f5b1eb30dcc099ddf7d16126ecf9b4f5ddf913f0bae1c9c63a6dfd99679929a5",
+      "bytes": 8421
+    },
+    "reduction/examples/replay_d0937_five_invariant.py": {
+      "sha256": "afc51eb18dcc86e65c672e018cb1fd7355e4e8c0fa9cae47133c46e4aaa61835",
+      "bytes": 9354
+    }
+  },
+  "reproducible_existing_inputs": {
+    "reduction/Cargo.toml": {
+      "sha256": "0cb8a873fc2d98d443b2cda9b4ddb89b0862520eb3d24428a59a48635d4cf5a7",
+      "bytes": 1015
+    },
+    "reduction/Cargo.lock": {
+      "sha256": "2c9dfe3be1abeebaee0812b3d3b61b3148667dcf8d8343201c43d15b0ea9b9c2",
+      "bytes": 29590
+    },
+    "reduction/examples/d0409_bubble/algebra.rs": {
+      "sha256": "480aeb45ebd24661dd4e44346169d83397dacb479576e4bfe5820862b0bc49ae",
+      "bytes": 1802
+    },
+    "reduction/examples/d0409_bubble/feynman.rs": {
+      "sha256": "7674f58c230f1b184d53a853869bab975e67a224427e86a39bff895c32d05748",
+      "bytes": 5123
+    },
+    "reduction/examples/d0409_bubble/project.rs": {
+      "sha256": "bccbf1938ea44833454a404ebaf188fcd14e8db46befe92a183bdcbecd2025bb",
+      "bytes": 5953
+    },
+    "benchmarks/two-loop-eight-line-classification.json": {
+      "sha256": "4ad1a1d79dcc7382ed0baf2341b234bb0220c18b542e6cef0996ce751d0bdb3f",
+      "bytes": 175205
+    },
+    "benchmarks/oracle/two_loop/amplitude_points.json": {
+      "sha256": "804e654d00ce334896821588faa377761dbbc27339a9742231f473b7d8a2d527",
+      "bytes": 2088
+    },
+    "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": {
+      "sha256": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+      "bytes": 715974,
+      "uncompressed_sha256": "dbe8115674b5109a26a6e39fec67e5e18b830a5f6dd542859d8ce012ac113202",
+      "uncompressed_bytes": 2953491
+    },
+    "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": {
+      "sha256": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+      "bytes": 1454200,
+      "uncompressed_sha256": "4b76326725deb9509d0e010f80ee8a0ee655d4c4144e654cd86ab8a6ddb7e8ca",
+      "uncompressed_bytes": 19676488
+    },
+    "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz": {
+      "sha256": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55",
+      "bytes": 752478,
+      "uncompressed_sha256": "eed1326b620b0992e2ee1d9473e07b4ec03e017b88c0cc8ad9b9980d1bc9de10",
+      "uncompressed_bytes": 3061663
+    },
+    "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": {
+      "sha256": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+      "bytes": 1506654,
+      "uncompressed_sha256": "228f5311e81d445e8606489d97033c69726580499ee7d2e48a02db8a74e9b8db",
+      "uncompressed_bytes": 20261328
+    },
+    "reduction/fixtures/two-loop-gg-d0937-fixed-mass-paper1-point.json": {
+      "sha256": "01c2ef58c675f63181853e925132f08ca348898fe541a4d47a13542b1e9065b3",
+      "bytes": 404
+    }
+  },
+  "physics_crosschecks_from_other_components": {
+    "benchmarks/two-loop-D0937-planar-daughters.json": {
+      "sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+      "bytes": 170656
+    },
+    "benchmarks/two-loop-D0937-four-dimensional-response.json": {
+      "sha256": "92b11033f49876775f90c20410bddc063bca6942aaa2ca6f0e6626afa88f5c9c",
+      "bytes": 93659
+    },
+    "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": {
+      "sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+      "bytes": 132504
+    }
+  },
+  "evidence_and_public_tables": {
+    "reduction/fixtures/two-loop-gg-d0496-mask223-physical.json.gz": {
+      "sha256": "7cd11969e7babdae90bdb281e1c81281eb36f3a3d83510353b789569162fff54",
+      "bytes": 247257,
+      "uncompressed_sha256": "ad5da1a671f2f085a4a62e501842379cd4ae4421f7e3890efbcfc8a5002b20c1",
+      "uncompressed_bytes": 1264089
+    },
+    "reduction/fixtures/two-loop-gg-d0496-mask223-six-to-five-weights.json.gz": {
+      "sha256": "caad61eb3f472fd3f2cc6964c22912ceb15dcebe6704702b3d384d78033ca8c0",
+      "bytes": 280422,
+      "uncompressed_sha256": "4dbd0a47f804c0c075b86a91ed2b3b6ff5e00e828bdd3a2ec8823e4c14ee7fc6",
+      "uncompressed_bytes": 1390652
+    },
+    "reduction/fixtures/two-loop-gg-d0937-four-dimensional-functional.json.gz": {
+      "sha256": "00b52e112898b14037584e47514946b658112696a22b5216e107c3fee780d56f",
+      "bytes": 41274,
+      "uncompressed_sha256": "e5d62a8e26cb9b9f630c9e0ca41a2e70b5f5e7b6dc55a1bea533f573e4d04f09",
+      "uncompressed_bytes": 102817
+    },
+    "reduction/fixtures/two-loop-gg-d0937-mask223-ordinary-control.json.gz": {
+      "sha256": "46ee34c54bf2f4fa65c5d2cc91f3cffbdcca1206d6bb979f8dedba43027b2c6a",
+      "bytes": 477,
+      "uncompressed_sha256": "0ead67652408efc12354fb1dce0591030a14af2508ea4b05c37279a70e337b8c",
+      "uncompressed_bytes": 1928
+    },
+    "reduction/fixtures/two-loop-gg-d0937-mask223-physical.json.gz": {
+      "sha256": "e36224d9d2961545e3ea8f96a7d1190e2b3f24904c993f11f113d0c24d67f1d9",
+      "bytes": 245397,
+      "uncompressed_sha256": "6614462ea2ab01deb299dd87de09414f4cf4233a08e9593ea715efb75ed4584f",
+      "uncompressed_bytes": 1270330
+    },
+    "reduction/fixtures/two-loop-gg-d0937-mask223-six-to-five-weights.json.gz": {
+      "sha256": "915d5ddfd3612bfd9204abdd6d3249c707a3c1850bc7e0db3105987b102256da",
+      "bytes": 277900,
+      "uncompressed_sha256": "e8b0f7f32f49905c4ceb8468c9e0cb53ce38fad0d2f8786d4e4bb237d8919078",
+      "uncompressed_bytes": 1396545
+    },
+    "reduction/fixtures/two-loop-gg-d0937-rank-seven-laporta-controls.json.gz": {
+      "sha256": "904c24b9d24dbb16909dcae6317fd24ef79869fe8d75678052858931574c7c90",
+      "bytes": 22701,
+      "uncompressed_sha256": "6420d2365ad55476713802f2a7df787f9b461b1159dffbe1a41854e3fc602177",
+      "uncompressed_bytes": 94601
+    },
+    "reduction/fixtures/two-loop-gg-d0937-rank-six-laporta-controls.json.gz": {
+      "sha256": "fccf84f0cb64a8ad001d1d9696a3e8d2a01461ef9cddc433054094106519a1dc",
+      "bytes": 20900,
+      "uncompressed_sha256": "d384551b6bc8ed8217b45a3f0aae53b7234235262bb9aed014c25e8b680818b6",
+      "uncompressed_bytes": 99294
+    },
+    "reduction/fixtures/two-loop-gg-d0937-rank-six-uncut-native-campaign.json": {
+      "sha256": "16a513968baada13bf7869b531a56b35cbb0b58728ea24fabef470967f8089da",
+      "bytes": 1826
+    },
+    "reduction/fixtures/two-loop-gg-d0937-rank-six-uncut-native.json.gz": {
+      "sha256": "57268eb20d9298e5093aa7395752815be396319fa0e65ba99edab12123d82915",
+      "bytes": 6726,
+      "uncompressed_sha256": "877d74c8aacf4b4a8afcc6f36670705aa335b0ad5b42f39e060aae7bd23f87a5",
+      "uncompressed_bytes": 273521
+    },
+    "reduction/fixtures/two-loop-gg-mask223-all-five-campaign.json": {
+      "sha256": "3e85e5d38dfc143aa96df7d029aebd2d99c3de99e6ca7ad88738e64b3829d029",
+      "bytes": 8178
+    },
+    "reduction/fixtures/two-loop-gg-mask223-all-five-reduction.json.gz": {
+      "sha256": "49d79206914ae49ae73549d0f73cb1cbd654030489815a2124f6109ca76494ed",
+      "bytes": 167276,
+      "uncompressed_sha256": "0ff436d7938e91e636cc19595184d39b11acd689c1b363203e9b535aec6b905a",
+      "uncompressed_bytes": 2515224
+    },
+    "reduction/fixtures/two-loop-gg-mask223-campaign.json": {
+      "sha256": "10a28aacf7823f514a639dcf35ffdd250243a85624fc910f9a7530cd460ae185",
+      "bytes": 4263
+    },
+    "reduction/fixtures/two-loop-gg-mask223-six-to-five-campaign.json": {
+      "sha256": "71c68e0f1ff287936b23a8921812edc692de339df4025f953ee2d05c323e3181",
+      "bytes": 10817
+    },
+    "reduction/fixtures/two-loop-gg-mask223-six-to-five-reduction.json.gz": {
+      "sha256": "c0a582bc6f8361e38835ef004e141959816605ad4e49973e562bc89604b91929",
+      "bytes": 334821,
+      "uncompressed_sha256": "9fae4b5a2e66a9022f1a6e96df2513d538f29fb70eae196d762bec65d8fb3a60",
+      "uncompressed_bytes": 5012449
+    },
+    "reduction/fixtures/two-loop-gg-s95-all-five-campaign.json": {
+      "sha256": "daebfeb7f861a4b68fc371ff9a914e5c0839835f7c0e148f7b50b5870826e3f0",
+      "bytes": 24903
+    },
+    "reduction/fixtures/two-loop-gg-s95-all-five-outer-reduction.json.gz": {
+      "sha256": "0ba061d96f3f7c06bdf71796db8217f9a459d96b2f2815c9c341d0a1d9ddeddb",
+      "bytes": 671620,
+      "uncompressed_sha256": "7a5208ea726a87166cc73e42e7d9b267265519850c45814acba7a4952c42d5c5",
+      "uncompressed_bytes": 2801405
+    },
+    "reduction/fixtures/two-loop-gg-s126-scalar-triangle.json": {
+      "sha256": "2b88f04baf9893e0097759620fb8ef0c1242e669179809a4c0e77f024b279a6f",
+      "bytes": 22221
+    }
+  },
+  "reproduction_documents": {
+    "reduction/NONPLANAR_MASK223.md": {
+      "sha256": "d282e311720e80516f4aa7efa79781057c8708db3566dfaa735288043c70ed1d",
+      "bytes": 17967
+    },
+    "reduction/NONPLANAR_S95.md": {
+      "sha256": "0e8086f17ddc7c2ff969bb95960bbd00a450c4a1394f9b531ddbc3a4c3bc3c1b",
+      "bytes": 8022
+    },
+    "reduction/NONPLANAR_UNCUT.md": {
+      "sha256": "2dee476964376cb7430ab6f57d872787111f6b6fa3647a5ad8d1664217272c1f",
+      "bytes": 21707
+    },
+    "reduction/NONPLANAR_S126.md": {
+      "sha256": "f170c1f59c13f2484c0e6ca047153f3788ff3b56ac7a4ad49e3a7b5ecda0a572",
+      "bytes": 3027
+    }
+  },
+  "crosscheck_reproduction": {
+    "T1_daughters": {
+      "project": "root pp_tth Cargo workspace",
+      "source": [
+        "examples/master_bank.rs",
+        "examples/master_bank/two_loop_event.rs",
+        "examples/master_bank/daughter_roots.rs",
+        "src/master_bank/two_loop_transport.rs",
+        "src/master_bank/two_loop_transport/input.rs"
+      ],
+      "published_ancillaries": "arXiv:2312.08131v2, anc/",
+      "arguments": [
+        "d0937-daughters",
+        "checks/oracle/two-loop/2312.08131v2/anc",
+        "reduction/fixtures/two-loop-gg-d0937-complete-native-physical-campaign.json",
+        "benchmarks/two-loop-eight-line-classification.json"
+      ]
+    },
+    "independent_four_dimensional_H11": {
+      "project": "root pp_tth Cargo workspace",
+      "source": [
+        "examples/contract_graph/scalar_requests/closed_box.rs",
+        "examples/contract_graph/scalar_requests.rs",
+        "src/contraction/two_loop.rs"
+      ],
+      "single_clean_replay": [
+        "benchmarks/reproduce-two-loop-d0937-four-dimensional.sh",
+        "/tmp/pp-tth-d0937-response"
+      ],
+      "native_graph_replay_script": "benchmarks/reproduce-two-loop-nonplanar-numerators.sh",
+      "configuration": "d4_box_functional and two-loop-scalar-native-check; the scalar matrix is in reduction/fixtures/two-loop-gg-d0937-four-dimensional-functional.json.gz"
+    }
+  }
+}

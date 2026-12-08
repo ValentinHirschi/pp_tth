@@ -53,7 +53,7 @@ fn inverse(g: &Matrix4) -> Result<Matrix4, String> {
         std::array::from_fn(|j| a[i][j + 4].clone())
     }))
 }
-fn lagrange(xs: &[Q], ys: &[Q]) -> Vec<Q> {
+pub(super) fn lagrange(xs: &[Q], ys: &[Q]) -> Vec<Q> {
     let n = xs.len();
     let mut p = vec![Q::from(0); n];
     for i in 0..n {
@@ -438,6 +438,10 @@ fn check_divergence(
         return Err("insufficient regular independent off-cut loop samples".into());
     }
     Ok(trials)
+}
+
+pub(super) fn external_matrix(chart: [Q; 6]) -> Result<[[Q; 4]; 4], String> {
+    Ok(Geometry::from_exact(chart)?.g)
 }
 
 pub(super) fn exact(chart: [Q; 6], chords: &[super::Chord]) -> Result<Value, String> {
