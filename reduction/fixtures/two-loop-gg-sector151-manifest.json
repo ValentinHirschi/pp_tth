@@ -1,0 +1,107 @@
+{
+ "schema": "ttH-sector151-manifest-v1",
+ "replay": "reduction/cluster/replay_sector151.sh OUTDIR [WORKERS]",
+ "scope": "native sector 151 (paper T1 sector 93): 551 new daughters of the six-line chains 95/159/221 + 18 direct-only native words (+2 T1 corners, rows 43/44, not added), 39 columns (16 helicities + Born per flavour, route C, 2 H11, 2 D0496 fit columns), 500 GeV event; cumulative prior + 87 + 213 + 151 for both flavours",
+ "tracked_inputs_sha256": {
+  "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+  "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+  "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+  "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+  "reduction/fixtures/two-loop-gg-d0937-d0496-shared-triangle-chain.json.gz": "5d2556b2179d9b87f1a4e13f4054543d60f000c9edabbfb13637ad3d230e9d13",
+  "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442",
+  "reduction/fixtures/two-loop-gg-sector149-dotted-born.json": "20e29cc667baff3c20bd93a0cd1d318c1119c31a38890dc0b1d6d845bd22abff",
+  "reduction/fixtures/two-loop-gg-d0496-all-helicity-born.json": "af26351fcef2e0d724f3192b51050c2a4f3503d51e9689dc77560e7f8c8ddc25",
+  "reduction/fixtures/two-loop-gg-sector149-scalar-points.json.gz": "595af34192262ffde09fa80e885341cc328e0736d83172e9af676c7bb4bf086e",
+  "reduction/fixtures/two-loop-gg-sector87-pinned-basis.json": "314bb81402df5a2c8b12e07e9ad118b8a6f2382695227b9ae0ad87ef3f5f2658",
+  "reduction/fixtures/two-loop-gg-sector87-cumulative.json": "2ce4a0d826584c94139e9bf5ef12e3403eacf109bbde5e932da698f95228c16b",
+  "reduction/fixtures/two-loop-gg-sector87-scalars-500.json.gz": "8123b5bd0bbf77cae687df943700f3ec571c62c6f5d2e8c19f7a794196b50d54",
+  "reduction/fixtures/two-loop-gg-sector87-ledger.json": "a0a8bd6f3cb531ae8a9afe35bc76f7c6919ad5459bf93de4d54424b467056ec6",
+  "reduction/fixtures/two-loop-gg-sector213-cumulative.json": "48d9c85a011d22aca2d6bb0676e98666a61c8e2fcaecb13f871f3a0f03d87b7e",
+  "reduction/fixtures/two-loop-gg-sector213-scalars-500.json.gz": "8a2375a964f225ee9e74db87874280da8df9b0a9331716c5b4e4ece1596add6a",
+  "reduction/fixtures/two-loop-gg-sector213-ledger.json": "2e78034b8788b191bdc34f8da96eb64abc285b59e29ee49a9cc9d059f6b85e43",
+  "reduction/fixtures/two-loop-gg-sector94-158-summary.json": "9236c536033ab449650c0318f94d9e4dc3bad08642e1f56a2f89a2ba72804153",
+  "reduction/fixtures/two-loop-gg-sector151-first-run.json": "685c81dbfd2fa41f8d4eb17e9b90a3609c02a30c1c77d95f799c7c6c7a0fe582"
+ },
+ "sources_sha256": {
+  "sector151_check_boundaries.py": "98690e7299e2faa24a92a49c7fc143f6cafe9974235961e5c18a70bc1e02a4f3",
+  "sector151_costs.py": "dea1fb90f5a875c27958c0a6d63b2eea0d91115080535c6983ba3ec875f1bdd7",
+  "sector151_evaluate.py": "7fe193810caeac6bf057dc7bd8cf3ab6a09356a8bd676aa6e1f2521203141425",
+  "sector151_family.py": "8742167ee95ba2b18bd6c83b7f629055277d53e8169a8b7c307d21ffd0b1b816",
+  "sector151_masters.py": "39984258a9f56274ca1750d83bba79828dd284d777ef327fa8bfe659112c56f2",
+  "sector151_mutations.py": "14c2d20484c8a403ea698f1ba5027aec5ebd288ee2012a253275e5f2cfac20b9",
+  "sector151_pinned.py": "07b1376d62646288effcc1a2d3c2af6d80df11e28b1bf89d7edba6215d08c772",
+  "sector151_rebind.py": "b9598d25d393c88de288d980eb1da736b619441d38c472dfa9494f4b1a7e4241",
+  "sector151_release.py": "ebcb58b8abf8efebad67b71b3a3ebeb32ae53807f37f6570c38090b152d08f93",
+  "sector151_release_cumulative.py": "acdd91d6209753722843c26633ceae09552765606e694a970c8aa3034d254d05",
+  "sector151_scalars.py": "fc38190fd317a1b44703b79bbc4b88be8f1f9209d76087eaa033871f16cb6f14",
+  "sector151_support.py": "04324585a0504df21ca0d080be34b846803066fe6eb0ce90c41c4e632f9816be",
+  "sector151_tables.py": "54278b136dc0678747777783607eb90080d2d11528d2d84baacfe05c278bdcfc",
+  "sector151_verify_ibp.py": "cc1d8362f794c7e4c3748afefe9b86b793328769d338b2ed0dd96af25e2955a0",
+  "sector151_verify_physical.py": "99719e322f16bc10cfafb7c8e48cf4e3b19f0effd4dece807f09237bec5e9c2e",
+  "sector151_verify_subsectors.py": "2906ad81ebdc46c52e1d450a2bc7c2a5eb183f464577e429d0efd19df42be146",
+  "sector151_weights.py": "bd3d76a684c3a6bb4af6804ef61917d00e4e886d444d11087600077ef57f1f5e",
+  "replay_sector151.sh": "6c8ea2c797e6678a7bcfb3a4bd55c8b97b1e2953ce112c33b095258b702845b2"
+ },
+ "reused_release_modules_sha256": {
+  "sector87_tables.py": "84b2ada60845433e902fa00919afbcc26b26bd82cb5ed251eabdbd8e05353a05",
+  "sector87_evaluate.py": "cb46eb86d2ae3d25095f59ff836bfd46d0a4540effa9efdee27455dcc06b4363",
+  "sector87_scalars.py": "e9a074f388ea067ada196662f91412471a0ee9e5f1d2d9578a93bd261a3a343d",
+  "sector87_weights.py": "f09ea710be4d8b17796cac697b1203b600347dce9ae5c617f72e811cddc22963",
+  "sector87_verify_ibp.py": "613816c62f83616663e6b84c8d78c30078e9feb179f0d45c1275ce169c15324a",
+  "sector87_check_boundaries.py": "afe0d7adc4f771f1bcb5d12420b65b0a23c66786cebf7f7e52f84c2288d00daa",
+  "sector87_release.py": "e7e298f162ed39e08c163177d611b121cd116182d3d9b57575a1e0d24590e493",
+  "sector87_family.py": "1c478900cb23ff487bb20e079a2f508de0104366f814c87710c96d58a578f75c",
+  "sector87_masters.py": "eb1b9c7be1fa6ed2e74852731b2440db2354aec1a4dd4b962bc1ff70a03dae2d",
+  "sector87_laporta.py": "b72930d6b18f415da272215ae34a191f3a995f1c47252f5f44cf8e48618a1810",
+  "sector87_twoloop_ibp.py": "e52acc8029e3db44bb49f182c2197457055dc4d880124e27b1619f3c1d308332",
+  "sector213_check_boundaries.py": "7b94241c14c68b73a6d818dd158d4f35fb0864ff4397e77027a105ee41dd64a0",
+  "sector213_fast.py": "40a1c9a963ba8fc160347445ad2b07fdee78d3e585f64810a357dd8c267b16b8",
+  "sector213_rational.py": "e0d5ed53ccd280d7751da3a379c47cff97c21c09c37deb498fa5d95fa35fb2a7",
+  "sector213_release.py": "1cf8840778f3a77a46398a6cf0ca275b4effc804a262d5917d4cc47bfd8654cc",
+  "sector213_support.py": "989e0a62bf1266ba7d39bd6ceace7e989d195e9f3a8a5cd5c1a354799d7cc2f3",
+  "shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+  "reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+  "project_d0496_helicities.py": "46d89b8a8c15fbbf0f470397629ac726e39e7a82df89b217ff943c962488de6c",
+  "project_light_box_helicities.py": "b538139292184241395bd110612d63df3236cce062a7288a0ce62000dd35887b",
+  "project_light_box_pair.py": "b29abbc0230965321c82d270ef706cd70412bbe926cc848f30f4953f2f304c2b",
+  "project_undotted_daughters.py": "25e08cc86263f1d420b9356093fe7eee761e070d7a14bda2ff27a2748ec7148e",
+  "dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+  "light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+  "light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84"
+ },
+ "fixture_sha256": {
+  "two-loop-gg-sector151-release.json.gz": "71c1fe8d06fe905fdc45a421d417343176d3a5372dead6d75557d7e2d72f9b24",
+  "two-loop-gg-sector151-cumulative.json": "f2029e86dae966d01c10ae083a4a0c9e950600b022dd7b187b2cc2fcf42a524b",
+  "two-loop-gg-sector151-ledger.json": "68258182f68f734a3e299c68916dc92363d2a8441ca001d9bd1d9ed4e30c0218",
+  "two-loop-gg-sector151-checks.json": "6e939c4ef7f230f9a7c30f1ad55f18903a54b575289d76f05f3e4fa7cc809f7c",
+  "two-loop-gg-sector151-physical-checks.json": "6194d1525f7c76d1a993fb785933a8e59a7e563ddf5a6fd4f921e5833cc12253"
+ },
+ "intermediate_sha256": {
+  "tables-500.json.gz": "e93c83175a0b08973b4979afc4ace9a4fd3818350356078b8c03908cd7898277",
+  "tables-paper1.json.gz": "9f6356e435427ae9d1e1567ba3f6fae62a1604dd058ec1638273843ef1a53cdf",
+  "scalars-500.json.gz": "3fc0ff6d53c141c3d8958093b47ffad52f5da92ea488119a10dbfa915f151b96",
+  "scalars-paper1.json.gz": "35a84a8ce506b7d24ff178e5282831343e5e62dc6629dfbe8cb8b90a30fc9c6a",
+  "sector151-signed-input.json.gz": "d14ebc73e36905e91867affc86ba01383af54bb4eb3c57c7a0c95a442ee6983f"
+ },
+ "intermediate_bytes": {
+  "tables-500.json.gz": 142898,
+  "tables-paper1.json.gz": 57628,
+  "scalars-500.json.gz": 187991,
+  "scalars-paper1.json.gz": 191045,
+  "sector151-signed-input.json.gz": 5624828
+ },
+ "external_evidence_not_replayed_from_clean_archive": {
+  "path": "reduction/t1_box_direct (untracked, maintained by the direct-master release; read only here)",
+  "pinned_sha256": {
+   "receipts/direct.json": "633c38cd0e84e4bbb05f35d36e464a577f1120d5ba820be9617b05ae3c3d27a7",
+   "receipts/compare.json": "aa9bdbac9fe24bdf46485f1d8f7bd62104cba06f3fcf9552ce03a53e7e93ed10",
+   "check.py": "d0d2941925f611bba0709fdfaa78f011f44332ec17551df63ac9f8c1b21e79c6"
+  },
+  "this_replay": {
+   "receipts/direct.json": "equal",
+   "receipts/compare.json": "equal",
+   "check.py": "differs",
+   "check_py_exit": "pass"
+  }
+ }
+}

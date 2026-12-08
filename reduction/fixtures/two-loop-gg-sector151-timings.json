@@ -1,0 +1,309 @@
+{
+ "schema": "ttH-sector151-timings-v1",
+ "run": "clean git archive of HEAD 1aaa969 + the sector-151 files only (no checks/, no reduction/t1_box_direct); reduction/cluster/replay_sector151.sh OUT 12; shared login node, 384 cores; not deterministic",
+ "command_wall_seconds_incl_uv_and_interpreter_start": {
+  "loadavg_start": [
+   552.3271484375,
+   535.81005859375,
+   558.80615234375
+  ],
+  "pins": 0.2,
+  "basis": 0.563,
+  "tables500": 20.454,
+  "tablesP1": 18.239,
+  "scalars500": 19.98,
+  "scalarsP1": 18.231,
+  "boundaries": 1.366,
+  "ledger": 10.516,
+  "release": 88.397,
+  "cumulative": 22.698,
+  "mutations": 46.904,
+  "ibp": 105.05,
+  "subsectors": 20.369,
+  "physical": 76.343,
+  "costs": 74.085,
+  "compare": 0.781,
+  "loadavg_end": [
+   413.32666015625,
+   444.3984375,
+   505.826171875
+  ],
+  "total": 525.039
+ },
+ "stage_internal": {
+  "tables_500": {
+   "elimination_seconds": [
+    1.909456036053598,
+    2.0315902093425393,
+    1.9063796233385801,
+    1.811035935766995,
+    1.9671130534261465,
+    1.8400449007749557,
+    1.8753895899280906,
+    1.816093205474317,
+    1.9874042943120003,
+    1.8915978539735079,
+    1.9781553568318486,
+    1.8547711204737425,
+    1.892016845755279,
+    1.9260505512356758,
+    1.9676880249753594,
+    1.9074659766629338,
+    1.967170543037355,
+    2.0737115843221545,
+    2.02694985922426,
+    2.2710657753050327,
+    1.9778899252414703,
+    2.1393666742369533,
+    2.1841240115463734,
+    1.9431030172854662,
+    2.0031333547085524,
+    2.0042613092809916,
+    1.999049429781735,
+    2.032933413051069,
+    1.9783913549035788,
+    1.820588981732726,
+    1.8688120124861598,
+    1.9842583294957876
+   ],
+   "reconstruction_wall_seconds": 8.039504958316684,
+   "workers": 12
+  },
+  "tables_paper1": {
+   "elimination_seconds": [
+    1.6164429197087884,
+    1.638183786533773,
+    1.6198887526988983,
+    1.5958032989874482,
+    1.638849237933755,
+    1.4821404190734029,
+    1.5405982602387667,
+    1.608215207234025,
+    1.5882729683071375,
+    1.5498758759349585,
+    1.7684922199696302,
+    1.6004518456757069,
+    1.3039129143580794,
+    1.3117412449792027,
+    1.4013447677716613,
+    1.4657647926360369,
+    1.5436355704441667,
+    1.3952761851251125,
+    2.1408862713724375,
+    1.4644658584147692,
+    1.3627922665327787,
+    1.5160135719925165,
+    1.7067918758839369,
+    1.3580309068784118,
+    1.4013126390054822,
+    1.3667835118249059,
+    1.4319014390930533,
+    1.5137754026800394,
+    1.618919998407364,
+    1.392937595024705,
+    1.4214797178283334,
+    1.4674329897388816
+   ],
+   "reconstruction_wall_seconds": 6.279448850080371,
+   "workers": 12
+  },
+  "scalars_500": {
+   "tables_seconds": 5.699694156646729e-07,
+   "master_matrix_and_bank_seconds": 0.0871201641857624,
+   "word_series_seconds": 8.222884240560234,
+   "total_seconds": 8.462873837910593
+  },
+  "scalars_paper1": {
+   "tables_seconds": 2.7008354663848877e-07,
+   "master_matrix_and_bank_seconds": 0.05046683829277754,
+   "word_series_seconds": 6.067088536918163,
+   "total_seconds": 6.331190916709602
+  },
+  "release": {
+   "weights_read_decode_and_born_seconds": 9.35091703478247,
+   "weights_chain_reduction_and_packing_37_columns_seconds": 9.735310643911362,
+   "weights_archive_checks_seconds": 0.5940523399040103,
+   "load_tables_and_master_matrix_seconds": 0.10336382687091827,
+   "word_series_571_seconds": 6.479329816065729,
+   "fast_contraction_37_columns_seconds": 8.700996853411198,
+   "signed_series_from_contractions_seconds": 1.2242367379367352,
+   "per_word_route_scalars_seconds": 36.455647602677345,
+   "regulator_contour_seconds": 8.379937475547194,
+   "closure_controls_physical_seconds": 0.23845829721540213,
+   "total_seconds": 84.32619881816208
+  }
+ },
+ "costs": {
+  "words": 571,
+  "workers": 12,
+  "loadavg_start": [
+   438.57373046875,
+   454.49755859375,
+   513.5341796875
+  ],
+  "cpu_count": 384,
+  "normal_entry": {
+   "python_imports_of_the_sector151_stack_seconds": 0.716530341655016,
+   "verify_basis_seconds": 0.008669024333357811,
+   "support_decode_packets_and_chain_seconds": 8.093196489848197,
+   "note": "uv environment resolution and interpreter start are in the replay's per-command walls"
+  },
+  "charts": {
+   "evaluation_500_GeV": {
+    "chart": [
+     "2343056035488559/4503599627370496",
+     "2343056035488559/281474976710656",
+     "-3963452720962105/2251799813685248",
+     "-2978458279212177/2251799813685248",
+     "-4671626480743829/2251799813685248",
+     "-6149756259985921/2251799813685248"
+    ],
+    "seconds": {
+     "crossing_derivation_seconds": 0.001169305294752121,
+     "cold_setup_one_worker_seconds": 0.24079952854663134,
+     "probe_one_exact_elimination_seconds": 1.883935747668147,
+     "probe_divisions_pivots": [
+      3245,
+      3245
+     ],
+     "reconstruction_wall_seconds": 8.05362109746784,
+     "reconstruction_summed_elimination_cpu_seconds": 63.713899930007756,
+     "regulator_points": 32,
+     "master_matrix_inversion_seconds": 0.055836438201367855,
+     "word_series_571_seconds": 5.434238223358989,
+     "numeric_scalar_series_both_boundaries_seconds": 1.492182700894773,
+     "exact_per_point_total_seconds": 13.544865064322948
+    }
+   },
+   "rational_mass_500_GeV": {
+    "chart": [
+     "1562500/3003289",
+     "2343056035488559/281474976710656",
+     "-3963452720962105/2251799813685248",
+     "-2978458279212177/2251799813685248",
+     "-4671626480743829/2251799813685248",
+     "-6149756259985921/2251799813685248"
+    ],
+    "seconds": {
+     "crossing_derivation_seconds": 0.001055723987519741,
+     "cold_setup_one_worker_seconds": 0.2123850779607892,
+     "probe_one_exact_elimination_seconds": 1.8372527146711946,
+     "probe_divisions_pivots": [
+      3245,
+      3245
+     ],
+     "reconstruction_wall_seconds": 8.999930859543383,
+     "reconstruction_summed_elimination_cpu_seconds": 69.425652067177,
+     "regulator_points": 32,
+     "master_matrix_inversion_seconds": 0.0779457539319992,
+     "word_series_571_seconds": 6.362158887088299,
+     "numeric_scalar_series_both_boundaries_seconds": null,
+     "missing_prerequisite": "T1 rows 7,8,17,20,43,44 transported to this chart",
+     "exact_per_point_total_seconds": 15.4410912245512
+    }
+   },
+   "fixed_mass_paper1": {
+    "chart": [
+     "1562500/3003289",
+     "778/21",
+     "-376063/14448",
+     "-159/25",
+     "-103/16",
+     "-134237/8925"
+    ],
+    "seconds": {
+     "crossing_derivation_seconds": 0.0013582166284322739,
+     "cold_setup_one_worker_seconds": 0.24686240125447512,
+     "probe_one_exact_elimination_seconds": 1.6069212658330798,
+     "probe_divisions_pivots": [
+      3245,
+      3245
+     ],
+     "reconstruction_wall_seconds": 7.878328242339194,
+     "reconstruction_summed_elimination_cpu_seconds": 58.99309417232871,
+     "regulator_points": 32,
+     "master_matrix_inversion_seconds": 0.06578471604734659,
+     "word_series_571_seconds": 3.9826414696872234,
+     "numeric_scalar_series_both_boundaries_seconds": 1.7234097458422184,
+     "exact_per_point_total_seconds": 11.928112644702196
+    }
+   },
+   "generic_five_invariant": {
+    "chart": [
+     "1562500/3003289",
+     "75487/2037",
+     "-37967915/1459248",
+     "-3334/525",
+     "-11211/1744",
+     "-15159856/1008525"
+    ],
+    "seconds": {
+     "crossing_derivation_seconds": 0.0012330245226621628,
+     "cold_setup_one_worker_seconds": 0.25478243082761765,
+     "probe_one_exact_elimination_seconds": 1.6755712600424886,
+     "probe_divisions_pivots": [
+      3245,
+      3245
+     ],
+     "reconstruction_wall_seconds": 8.179612596519291,
+     "reconstruction_summed_elimination_cpu_seconds": 63.463658886030316,
+     "regulator_points": 32,
+     "master_matrix_inversion_seconds": 0.050245475955307484,
+     "word_series_571_seconds": 4.552135549485683,
+     "numeric_scalar_series_both_boundaries_seconds": null,
+     "missing_prerequisite": "T1 rows 7,8,17,20,43,44 transported to this chart",
+     "exact_per_point_total_seconds": 12.783226646482944
+    }
+   }
+  },
+  "archived_T1_transport_costs_for_reference": {
+   "500_GeV_s4_prepare_plus_transport_seconds": [
+    1.809,
+    24.062
+   ],
+   "500_GeV_s0_prepare_plus_transport_seconds": [
+    3.222,
+    28.422
+   ],
+   "fixed_mass_paper1_s4_prepare_plus_transport_seconds": [
+    1.411,
+    10.385
+   ],
+   "fixed_mass_paper1_s0_prepare_plus_transport_seconds": [
+    2.806,
+    6.205
+   ],
+   "source": "reduction/NONPLANAR_FIVE_LINE_T1.md (38 T1 entries, prerequisite, not re-run here)"
+  },
+  "loadavg_end": [
+   413.32666015625,
+   444.3984375,
+   505.826171875
+  ]
+ },
+ "physical": {
+  "direct_parallel_wall": 52.039099742658436,
+  "row44_wall": 22.97983621340245,
+  "total": 75.08293389435858
+ },
+ "row44_jobs": {
+  "500_GeV eps=-1/10 n=128": 21.6,
+  "500_GeV eps=-1/10 n=96": 14.0,
+  "500_GeV eps=-3/40 n=128": 22.6,
+  "500_GeV eps=-3/40 n=96": 12.1,
+  "500_GeV eps=-1/20 n=128": 22.5,
+  "500_GeV eps=-1/20 n=96": 11.8,
+  "fixed_mass_paper1 eps=-1/10 n=128": 21.7,
+  "fixed_mass_paper1 eps=-1/10 n=96": 12.3,
+  "fixed_mass_paper1 eps=-3/40 n=128": 21.4,
+  "fixed_mass_paper1 eps=-3/40 n=96": 12.0,
+  "fixed_mass_paper1 eps=-1/20 n=128": 21.6,
+  "fixed_mass_paper1 eps=-1/20 n=96": 11.7
+ },
+ "mutations": {
+  "signed_recomputation": 4.587758103385568,
+  "total": 45.653793102130294
+ },
+ "ibp_total_seconds": 95.28287424333394,
+ "bootstrap_run_total_seconds": 618.489
+}
