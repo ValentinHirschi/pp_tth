@@ -11,7 +11,7 @@ Substituting the exact mass ratio $1562500/3003289$ at the same five 500 GeV inv
 
 The native sector masks are 92, 108, 116, 120, 156, 172, 180 and 184. The 176 and 224 terms with two numerator factors add $9.16\times10^{-12}+1.98\times10^{-10}i$ to D0937 and $-1.46\times10^{-7}+1.42\times10^{-7}i$ to D0496 at finite order. Both additions come from degree six in the fitted source. Reaccumulation of the entire sums at binary64 shifts the finite values by $1.09\times10^{-13}$ and $3.51\times10^{-11}$ respectively. These diagnostics hold the upstream numerator fits fixed. Their fit error remains unquantified.
 
-Together with the scaleless certificates, the three-line terms and the previous four-line results, the disjoint direct coverage is 2,731 of 11,295 words for D0937 and 2,859 of 11,743 for D0496. Sixteen other four-line sectors contain 576 direct words in each graph. Higher sectors also produce lower-sector terms under reduction. [Whole-graph zero-sector census](NONPLANAR_MASSLESS_FOUR_LINE.md) · [Earlier massive four-line sectors](NONPLANAR_COINCIDENT_FOUR_LINE.md)
+Together with the scaleless certificates, the three-line terms and the previous four-line results, the disjoint direct coverage is 2,731 of 11,295 words for D0937 and 2,859 of 11,743 for D0496. The subsequent calculation integrated the 576 direct words per graph in the other sixteen four-line sectors. Higher sectors also produce lower-sector terms under reduction. [Whole-graph zero-sector census](NONPLANAR_MASSLESS_FOUR_LINE.md) · [Earlier massive four-line sectors](NONPLANAR_COINCIDENT_FOUR_LINE.md) · [Complete direct four-line results](NONPLANAR_FRACTIONAL_TRIANGLES.md)
 
 ## Tensor integrals with two numerator factors
 
