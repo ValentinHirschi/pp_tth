@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
-from math import prod
+from math import isfinite, prod
 from pathlib import Path
 
 from replay_d0409_sector215 import read
@@ -175,6 +175,7 @@ def verify(root):
         labels != numerator["physical_edge_order"]
         or labels != list(range(5, 13))
         or graph["native_graph"]["edges"] != numerator["native_graph_edges"]
+        or graph["physical_point"]["chart"] != ["h", "s", "t13", "t14", "t23", "t24"]
         or chart != numerator["exact_kinematic_chart"]
         or numerator["native_id"] != graph["native_graph"]["id"]
         or any(abs(e["pdg"]) != 6 for e in edges if not e["massless"])
@@ -185,10 +186,16 @@ def verify(root):
     checked_polynomials = check_polynomials(edges, gram, first, second)
     powers = [tuple(r["powers"]) for r in numerator["rows"]]
     for row in numerator["rows"]:
-        pairs = zip(
-            row["epsilon_coefficients"], row["epsilon_coefficients_low"], strict=True
-        )
-        if all(h == -l for high, low in pairs for h, l in zip(high, low, strict=True)):
+        components = [
+            (h, l)
+            for high, low in zip(
+                row["epsilon_coefficients"], row["epsilon_coefficients_low"], strict=True
+            )
+            for h, l in zip(high, low, strict=True)
+        ]
+        if any(not isfinite(h) or not isfinite(l) for h, l in components):
+            raise ValueError("non-finite coefficient in the archived numerator")
+        if all(h == -l for h, l in components):
             raise ValueError(
                 "a word in the archived numerator has an identically zero coefficient"
             )
