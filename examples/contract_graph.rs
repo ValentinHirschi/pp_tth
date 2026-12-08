@@ -75,6 +75,14 @@ fn main() -> Result<(), String> {
     } else {
         physical_point(archived_index)?
     };
+    if mode == "gg-born-colours" {
+        let born = GgBorn::from_point(&p)?;
+        let rows = born.helicities.map(|h| {
+            json!({"helicities": h.helicities, "ordered": h.amplitudes, "colour_sum": h.colour_sum})
+        });
+        println!("{}", json!({"point": point_identity(&p), "helicities": rows}));
+        return Ok(());
+    }
     if mode == "two-loop-triangle-reversal" {
         return triangle_reversal::check(&p, &std::env::args().skip(2).collect::<Vec<_>>());
     }

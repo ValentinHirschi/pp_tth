@@ -29,7 +29,8 @@
       "max_coherent_spin_error": 4.478876092771815e-15,
       "max_rotation_error": 6.395582060666729e-16,
       "largest_unconstrained_weight_above_spin_degree": 1.0261981328693119e-11,
-      "certified_maximum_spin_degree": 1
+      "certified_maximum_spin_degree": 1,
+      "constrained_Cartesian_sha256": "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6"
     },
     "D0939": {
       "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
@@ -57,7 +58,8 @@
       "max_coherent_spin_error": 6.703136808229184e-15,
       "max_rotation_error": 1.1738851513444725e-15,
       "largest_unconstrained_weight_above_spin_degree": 1.8810396071621504e-11,
-      "certified_maximum_spin_degree": 1
+      "certified_maximum_spin_degree": 1,
+      "constrained_Cartesian_sha256": "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
     }
   },
   "D0939_command": {
@@ -92,7 +94,7 @@
     "exact_spin_trace_comparisons": 40,
     "numerator_comparison": {
       "independent_Cartesian_input_sha256": [
-        "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+        "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6",
         "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
       ],
       "monomial_counts_left_right_union": [
@@ -101,24 +103,30 @@
         3616
       ],
       "real_and_imaginary_components_compared": 1041408,
+      "real_and_imaginary_components_at_affine_orders": 694272,
+      "degree_two_components_zero_by_certificate": 347136,
+      "quadratic_input_maximum_before_conversion": [
+        0.0,
+        0.0
+      ],
       "absolute_difference_by_regulator_order": [
-        1.909615824370269e-11,
-        2.946697505475669e-11,
-        1.0261981328693119e-11
+        6.472038341108615e-12,
+        5.96246788505397e-12,
+        0.0
       ],
       "largest_coefficient_by_regulator_order": [
         90.97545576837663,
-        35.40342749819773,
-        1.0261981328693119e-11
+        35.403427498188535,
+        0.0
       ],
       "max_difference_scaled_per_spin_colour_and_regulator_order": [
-        5.177778929515411e-13,
-        9.20381506960488e-13,
-        1.0261981328693119e-11
+        1.6707890923885115e-13,
+        1.6841498991472076e-13,
+        0.0
       ],
-      "no_loop_reversal_max_absolute_difference": 181.95091153675224
+      "no_loop_reversal_max_absolute_difference": 181.9509115367514
     },
-    "seconds_including_inputs": 1.3700876841321588
+    "seconds_including_inputs": 1.2695484068244696
   },
   "signed_projection_sha256": "f277dd18fbb2e2071fe97c9ed578e1fb3fe1d5c6d26810813bdb7ce9a6f78359",
   "H11_input_uncompressed_sha256": {
@@ -359,5 +367,96 @@
     },
     "driver_seconds": 13.273786591365933
   },
-  "timing_boundaries": "The paired medians include additions and the selected rational substitutions. The equations are common and prebuilt. Source decoding, generic matrix build, master transport, numerical contraction, verification and I/O are outside the medians. The driver totals include local validation and I/O and use archived scalar data. Numerator fits and original master transports are separate prerequisites. End-to-end cost of the full amplitude is unmeasured."
+  "timing_boundaries": "The paired medians include additions and the selected rational substitutions. The equations are common and prebuilt. Source decoding, generic matrix build, master transport, numerical contraction, verification and I/O are outside the medians. The driver totals include local validation and I/O and use archived scalar data. Numerator fits and original master transports are separate prerequisites. End-to-end cost of the full amplitude is unmeasured.",
+  "Cartesian_validation_history": {
+    "initial_source_conventions": "The first reversal comparison used unconstrained D0937 weights alongside constrained D0939 weights. Its orientation residuals included the legacy polynomial degree convention.",
+    "initial_source_hashes": [
+      "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+      "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+    ],
+    "legacy_conversion_check": {
+      "independent_Cartesian_input_sha256": [
+        "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+        "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+      ],
+      "monomial_counts_left_right_union": [
+        3616,
+        3616,
+        3616
+      ],
+      "real_and_imaginary_components_compared": 1041408,
+      "real_and_imaginary_components_at_affine_orders": 694272,
+      "degree_two_components_zero_by_certificate": 347136,
+      "quadratic_input_maximum_before_conversion": [
+        1.0261981328693119e-11,
+        0.0
+      ],
+      "absolute_difference_by_regulator_order": [
+        6.472038341108615e-12,
+        5.96246788505397e-12,
+        0.0
+      ],
+      "largest_coefficient_by_regulator_order": [
+        90.97545576837663,
+        35.403427498188535,
+        0.0
+      ],
+      "max_difference_scaled_per_spin_colour_and_regulator_order": [
+        1.6707890923885115e-13,
+        1.6841498991472076e-13,
+        0.0
+      ],
+      "no_loop_reversal_max_absolute_difference": 181.9509115367514
+    },
+    "method": "Use the affine certificate and preserve the native values at spin dimensions 6 and 8. The map (a,b,c) to (a-2c,b-3c,0) puts both fits in the same convention before comparing them. D0937 and D0939 pre-constraint noise is stored separately in native_fits.",
+    "H11_signed_and_D0939_numerator_byte_identical": true,
+    "paired_constrained_local_driver": {
+      "from_existing_Cartesian_inputs": true,
+      "D0939_scalar_logical_sha256": "5d275e54317a7b6daff15b391225610751c8432384e5eca93387a4e4e5209e0c",
+      "phases_seconds": {
+        "check_spin_colour_and_Cartesian_inputs": 1.5720643159002066,
+        "D0937_scalar_conversion_and_readback": 0.611575910821557,
+        "D0939_scalar_conversion_and_readback": 0.6089765913784504,
+        "signed_projection": {
+          "native_numerators_and_common_upper_equations": 1.0731623880565166,
+          "add_native_complex_weights": 0.13976728916168213,
+          "prepare_direct_three_and_four_line_scalars": 0.4238217417150736,
+          "contract_direct_sums_and_graph_checks": 0.3739645443856716,
+          "common_equations_and_pivot_bound": 0.20747679099440575,
+          "precombined_initialization_and_substitution": 0.2913327692076564,
+          "two_separate_columns_initialization_and_substitution": 0.5196170741692185,
+          "exact_polynomial_addition_check": 0.060619696974754333,
+          "pack_precombined_weights": 0.17209469340741634,
+          "compose_selected_physical_subtotals_from_existing_scalar_data": 0.5309461243450642,
+          "compare_fits_and_individually_archived_subtotals": 0.42247967794537544,
+          "end_to_end_seconds_including_io": 4.281835007481277
+        }
+      },
+      "wall_seconds_including_io": 7.856722495518625
+    },
+    "legacy_converted_local_driver": {
+      "from_existing_Cartesian_inputs": true,
+      "D0939_scalar_logical_sha256": "5d275e54317a7b6daff15b391225610751c8432384e5eca93387a4e4e5209e0c",
+      "phases_seconds": {
+        "check_spin_colour_and_Cartesian_inputs": 1.873392236419022,
+        "D0937_scalar_conversion_and_readback": 0.6774042379111052,
+        "D0939_scalar_conversion_and_readback": 0.6112417727708817,
+        "signed_projection": {
+          "native_numerators_and_common_upper_equations": 1.0663437182083726,
+          "add_native_complex_weights": 0.11173906829208136,
+          "prepare_direct_three_and_four_line_scalars": 0.44885501358658075,
+          "contract_direct_sums_and_graph_checks": 0.368135723285377,
+          "common_equations_and_pivot_bound": 0.2020779112353921,
+          "precombined_initialization_and_substitution": 0.3041567476466298,
+          "two_separate_columns_initialization_and_substitution": 0.5088582867756486,
+          "exact_polynomial_addition_check": 0.06206388212740421,
+          "pack_precombined_weights": 0.17160468269139528,
+          "compose_selected_physical_subtotals_from_existing_scalar_data": 0.515569182112813,
+          "compare_fits_and_individually_archived_subtotals": 0.4522186852991581,
+          "end_to_end_seconds_including_io": 4.294110417366028
+        }
+      },
+      "wall_seconds_including_io": 8.279869364574552
+    }
+  }
 }

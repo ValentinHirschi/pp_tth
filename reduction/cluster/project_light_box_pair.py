@@ -208,6 +208,7 @@ def reduce_pair(left, right, summed, chart, upper, t1_words, benchmark=False):
 def weighted_jets(rows, factors, table):
     """Contract the single complex source with available Laurent orders of each scalar."""
     sums = [mp.mpc(0) for _ in ORDERS]
+    deeper = {}
     for row in rows:
         word = tuple(row[0])
         if word not in table:
@@ -218,10 +219,16 @@ def weighted_jets(rows, factors, table):
         if min(weight_orders, default=0) < -(first + len(scalar) - 1):
             raise ValueError(f"insufficient scalar depth for {word}")
         for j, z in enumerate(scalar, first):
+            for k in weight_orders:
+                if j + k < ORDERS[0]:
+                    coefficient = mp.mpc(number(re.get(k, 0)), number(im.get(k, 0)))
+                    deeper[j + k] = deeper.get(j + k, 0) + coefficient * z
             for i, n in enumerate(ORDERS):
                 sums[i] += z * mp.mpc(
                     number(re.get(n - j, 0)), number(im.get(n - j, 0))
                 )
+    if any(abs(v) > mp.mpf("1e-45") * max(1, *map(abs, sums)) for v in deeper.values()):
+        raise ValueError("a daughter contribution has a pole deeper than fourth order")
     return list(map(text_pair, sums))
 
 

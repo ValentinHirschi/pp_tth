@@ -1,0 +1,900 @@
+{
+  "schema": "ttH-light-box-all-helicity-checks-v1",
+  "scope": "Bare, per light flavour, one massive top and unit couplings. All 16 physical helicities and three ordered SU(3) colour components of the two orientations. All direct three- and four-line terms plus the twelve T1 terms, current sector 31 and fourteen induced massive four-line terms.",
+  "source_sha256": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+  "uncompressed_source_sha256": "90a441b649b3b002da3c81842dd961e2f63878058ab74237ca4057568236b33b",
+  "physical_sha256": "882cfa4c11e99bc7fe07b31dceacdc5e88900966197c665f557315f35dad6e76",
+  "direct_Born_json_sha256": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+  "native_colour_tests": {
+    "monomials_per_graph": 3616,
+    "quadratic_input_maximum_before_conversion": [
+      0.0,
+      0.0
+    ],
+    "ordered_colour_multipliers_from_singlet": [
+      -6,
+      -6,
+      1
+    ],
+    "colour_comparisons_complex": 694272,
+    "max_colour_absolute_error_by_epsilon": [
+      8.19445622257269e-12,
+      7.053334137419974e-12,
+      0.0
+    ],
+    "max_colour_scaled_per_helicity_by_epsilon": [
+      1.9068538907876478e-13,
+      2.0287965798009694e-13,
+      0.0
+    ],
+    "max_reversal_scaled_per_component_by_epsilon": [
+      1.6707890923885115e-13,
+      1.6841498991472076e-13,
+      0.0
+    ],
+    "closed_loop_orders": [
+      "adbc",
+      "acbd"
+    ],
+    "explicit_colour_trace_checks": {
+      "2": [
+        0.0,
+        0.0
+      ],
+      "3": [
+        2.7755575615628914e-17,
+        2.7755575615628914e-17
+      ],
+      "4": [
+        3.469446951953614e-17,
+        3.469446951953614e-17
+      ],
+      "5": [
+        3.122502256758253e-17,
+        3.122502256758253e-17
+      ]
+    },
+    "exact_spin_trace_comparisons": 40
+  },
+  "fitted_inputs": {
+    "canonical_Cartesian_sha256": [
+      "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6",
+      "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+    ],
+    "archive_physical_fit_report": "two-loop-gg-light-box-pair-checks.json",
+    "original_fit_seconds_separately": {
+      "D0937": 31.459816312,
+      "D0939": 30.832429792
+    }
+  },
+  "paired_reduction": {
+    "upper_equations": 81,
+    "triangle_sectors": {
+      "223": {
+        "physical_input_union": 312,
+        "triangular_equations": 312,
+        "daughters": 1434
+      },
+      "95": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "159": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "221": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "31": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      },
+      "93": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      },
+      "157": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      }
+    },
+    "scalar_labels": 2376,
+    "spin_columns_nonzero_divisions": 77056,
+    "Born_projection_nonzero_divisions": 4816,
+    "exact_integer_coefficient_comparisons": 70320,
+    "summed_native_words": 9870
+  },
+  "input_preparation_and_physical_computation_local": {
+    "from_existing_Cartesian_fits": true,
+    "logical_sha256": "90a441b649b3b002da3c81842dd961e2f63878058ab74237ca4057568236b33b",
+    "native_checks": {
+      "monomials_per_graph": 3616,
+      "quadratic_input_maximum_before_conversion": [
+        0.0,
+        0.0
+      ],
+      "ordered_colour_multipliers_from_singlet": [
+        -6,
+        -6,
+        1
+      ],
+      "colour_comparisons_complex": 694272,
+      "max_colour_absolute_error_by_epsilon": [
+        8.19445622257269e-12,
+        7.053334137419974e-12,
+        0.0
+      ],
+      "max_colour_scaled_per_helicity_by_epsilon": [
+        1.9068538907876478e-13,
+        2.0287965798009694e-13,
+        0.0
+      ],
+      "max_reversal_scaled_per_component_by_epsilon": [
+        1.6707890923885115e-13,
+        1.6841498991472076e-13,
+        0.0
+      ],
+      "closed_loop_orders": [
+        "adbc",
+        "acbd"
+      ],
+      "explicit_colour_trace_checks": {
+        "2": [
+          0.0,
+          0.0
+        ],
+        "3": [
+          2.7755575615628914e-17,
+          2.7755575615628914e-17
+        ],
+        "4": [
+          3.469446951953614e-17,
+          3.469446951953614e-17
+        ],
+        "5": [
+          3.122502256758253e-17,
+          3.122502256758253e-17
+        ]
+      },
+      "exact_spin_trace_comparisons": 40
+    },
+    "phases_seconds": {
+      "Cartesian_spin_colour_validation_seconds": 1.4082642700523138
+    },
+    "scalar_conversion_measurements": [
+      {
+        "helicity": 0,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.448752873,
+        "conversion_and_readback_seconds": 0.6251716837286949
+      },
+      {
+        "helicity": 0,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.423105262,
+        "conversion_and_readback_seconds": 0.6169985048472881
+      },
+      {
+        "helicity": 1,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.457585895,
+        "conversion_and_readback_seconds": 0.7611993188038468
+      },
+      {
+        "helicity": 1,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.425055709,
+        "conversion_and_readback_seconds": 0.6828955598175526
+      },
+      {
+        "helicity": 2,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.499045643,
+        "conversion_and_readback_seconds": 0.7229007827118039
+      },
+      {
+        "helicity": 2,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.465513214,
+        "conversion_and_readback_seconds": 0.6687125898897648
+      },
+      {
+        "helicity": 3,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.47532521,
+        "conversion_and_readback_seconds": 0.6771495016291738
+      },
+      {
+        "helicity": 3,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.453838693,
+        "conversion_and_readback_seconds": 0.6402914989739656
+      },
+      {
+        "helicity": 4,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.446185416,
+        "conversion_and_readback_seconds": 0.7056663334369659
+      },
+      {
+        "helicity": 4,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.400637653,
+        "conversion_and_readback_seconds": 0.6133435321971774
+      },
+      {
+        "helicity": 5,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.461974902,
+        "conversion_and_readback_seconds": 0.8115445924922824
+      },
+      {
+        "helicity": 5,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.444696641,
+        "conversion_and_readback_seconds": 0.6134485136717558
+      },
+      {
+        "helicity": 6,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.406012952,
+        "conversion_and_readback_seconds": 0.6252172272652388
+      },
+      {
+        "helicity": 6,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.433776512,
+        "conversion_and_readback_seconds": 0.6020772447809577
+      },
+      {
+        "helicity": 7,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.431698665,
+        "conversion_and_readback_seconds": 0.5950508285313845
+      },
+      {
+        "helicity": 7,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.421713809,
+        "conversion_and_readback_seconds": 0.5930554233491421
+      },
+      {
+        "helicity": 8,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.439252822,
+        "conversion_and_readback_seconds": 0.6088825585320592
+      },
+      {
+        "helicity": 8,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.44434176,
+        "conversion_and_readback_seconds": 0.6187017047777772
+      },
+      {
+        "helicity": 9,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.41363126,
+        "conversion_and_readback_seconds": 0.5877197636291385
+      },
+      {
+        "helicity": 9,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.457674559,
+        "conversion_and_readback_seconds": 0.6487309634685516
+      },
+      {
+        "helicity": 10,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.552906769,
+        "conversion_and_readback_seconds": 0.816379314288497
+      },
+      {
+        "helicity": 10,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.521361568,
+        "conversion_and_readback_seconds": 0.7466233046725392
+      },
+      {
+        "helicity": 11,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.452821882,
+        "conversion_and_readback_seconds": 1.0126194171607494
+      },
+      {
+        "helicity": 11,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.507330078,
+        "conversion_and_readback_seconds": 0.7160162953659892
+      },
+      {
+        "helicity": 12,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.447062662,
+        "conversion_and_readback_seconds": 0.6819639345631003
+      },
+      {
+        "helicity": 12,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.490897929,
+        "conversion_and_readback_seconds": 0.7042733635753393
+      },
+      {
+        "helicity": 13,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.427898594,
+        "conversion_and_readback_seconds": 0.6346580749377608
+      },
+      {
+        "helicity": 13,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.433029962,
+        "conversion_and_readback_seconds": 0.64049974642694
+      },
+      {
+        "helicity": 14,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.434786059,
+        "conversion_and_readback_seconds": 0.671969679184258
+      },
+      {
+        "helicity": 14,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.449119321,
+        "conversion_and_readback_seconds": 0.6484969956800342
+      },
+      {
+        "helicity": 15,
+        "graph": "D0937",
+        "native_substitution_seconds": 0.389884179,
+        "conversion_and_readback_seconds": 0.895673562772572
+      },
+      {
+        "helicity": 15,
+        "graph": "D0939",
+        "native_substitution_seconds": 0.425588817,
+        "conversion_and_readback_seconds": 0.6254713339731097
+      }
+    ],
+    "end_to_end_driver_seconds": 42.10681752115488,
+    "all_helicity_integration": {
+      "read_and_decode_input_Born_checks_and_prepare_scalar_kernels": 2.7147427573800087,
+      "build_ordinary_equations_and_bound": 0.420053337700665,
+      "reduce_16_singlets": 3.3257282422855496,
+      "project_all_native_words_onto_Born": 3.839049629867077,
+      "reduce_Born_single_column": 0.3046281049028039,
+      "project_reduced_helicity_weights_onto_Born": 1.1414521103724837,
+      "verify_all_requested_polynomial_coefficients": 0.03185299411416054,
+      "higher_reduction_benchmark": {},
+      "integrate_all_16_helicities": 11.05459825694561,
+      "integrate_Born_first_projection": 0.6513005625456572,
+      "verify_H11_spin_sum_and_write": 0.030494420789182186,
+      "driver_wall_seconds": 23.513901957310736
+    },
+    "full_driver_seconds": 66.45420952234417
+  },
+  "local_external_wall": {
+    "external_command_seconds": 67.14699512720108,
+    "legacy_and_constrained_derived_weights_identical": true,
+    "legacy_and_constrained_signed_values_identical": true
+  },
+  "direct_native_Born": {
+    "event_verified": true,
+    "both_ordered_components_at_all_helicities_verified": true,
+    "prebuilt_solver_used_for_the_timed_replay": true,
+    "build_release_example_seconds_separately": 26.92
+  },
+  "local_from_packed_numerator_with_interleaved_benchmarks": {
+    "read_and_decode_input_Born_checks_and_prepare_scalar_kernels": 2.874265553429723,
+    "build_ordinary_equations_and_bound": 0.58446613419801,
+    "reduce_16_singlets": 3.2038386799395084,
+    "project_all_native_words_onto_Born": 3.7235430143773556,
+    "reduce_Born_single_column": 0.3094056397676468,
+    "project_reduced_helicity_weights_onto_Born": 1.1630190489813685,
+    "verify_all_requested_polynomial_coefficients": 0.0372284147888422,
+    "higher_reduction_benchmark": {
+      "decoded_native_words_entering_the_selected_higher_equations": 713,
+      "requested_higher_outputs": 2376,
+      "seconds": {
+        "project_then_reduce": [
+          0.5708598271012306,
+          0.6183442203328013,
+          0.5449333535507321
+        ],
+        "reduce_16_then_project": [
+          4.397746942937374,
+          4.5119196232408285,
+          4.396658464334905
+        ]
+      },
+      "median_seconds": {
+        "project_then_reduce": 0.5708598271012306,
+        "reduce_16_then_project": 4.397746942937374
+      }
+    },
+    "integrate_all_16_helicities": 10.101395991630852,
+    "integrate_Born_first_projection": 0.8918239958584309,
+    "verify_H11_spin_sum_and_write": 0.029193914495408535,
+    "driver_wall_seconds": 38.01672020833939
+  },
+  "local_benchmark_command_wall": {
+    "external_seconds": 38.71104827430099,
+    "MaxRSS_KiB": 493576
+  },
+  "UBELIX": {
+    "job_id": "24666048",
+    "account": "gratis",
+    "cores": 1,
+    "elapsed_raw_seconds": 69,
+    "total_cpu_seconds": 61.321,
+    "batch_MaxRSS_KiB": 450325,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "input_manifest_sha256": "eca0bd79f32219546bbd91f87ee308e942952df980b5ab2581b5eaf34c17f12f",
+    "input_sha256": {
+      "benchmarks/oracle/gg_madloop.csv": "d6dbe884ecc066ab0fb67c2627508d5c2043b6445d08ed772a9e57a4277ddb25",
+      "benchmarks/two-loop-D0409-D0410-charge-conjugation.json": "e53d7ce5f3350a3f2b553aedb9f3f5260d4f0aac9f182684745f6bd72b79951e",
+      "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+      "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+      "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+      "benchmarks/two-loop-D0939-uncut-scalar-numerator.json.gz": "153c68aa428fa127f1bc63632130f7f8f25300fc6483126bd0ddfcfe1bd197d5",
+      "benchmarks/two-loop-complete-mixed-gg-helicities.json.gz": "a98c09d5fdde8bdd2d50c0ac03405ac29cde0eb3c0b76ab91b76da4a8ca010fe",
+      "mpmath.zip": "db855c1ec845aae14d211c1aac33914ca387d988e5847cba6d4cd89750307e00",
+      "reduction/cluster/build_massless_four_line.py": "a0ce9f141b72eecd39cffea4cbb79337597aed692f60597417b9024a908e4daa",
+      "reduction/cluster/dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+      "reduction/cluster/evaluate_massless_five_line.py": "65e46f81da00327df1404d453427b10341dc58d311d85461a34b70a5859cdd89",
+      "reduction/cluster/evaluate_massless_four_line.py": "87419576af49bab37b38125f035d794909fa47283ab9d092250decc293937ac3",
+      "reduction/cluster/evaluate_shared_five_masters.py": "69df807b6598480c473817ac6d326df2c4ad72ebdfdd44cc08d5e29339d9992c",
+      "reduction/cluster/evaluate_three_line_sunsets.py": "55cf4996a251b37edb978db9a448be64174c03c0feb9a652365a1cdc83b15469",
+      "reduction/cluster/four_line_moments.py": "8e0125ca30819b999c77863f9dea0f0d21448862a84a5584a32280914ffd8b38",
+      "reduction/cluster/light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+      "reduction/cluster/light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84",
+      "reduction/cluster/massless_triangle_daughters.py": "4c75c29cfafe8a5f28e629e8c234e436495f160902d462a711fc87fac643f3fe",
+      "reduction/cluster/native_fit_sensitivity.py": "aba8af184acec93e88079816961e0a4c24582feb5c1cd2986f06ccce67bd777c",
+      "reduction/cluster/null_pair_four_line.py": "f158cd5d2ad32c484d8f62b23370c755c880784ad51bdd65c0adb02db674ab20",
+      "reduction/cluster/on_shell_four_line.py": "32212dd335d546c2e3665a48bdc1974b2b1a9921eea044d9430691d7613e3115",
+      "reduction/cluster/project_bubble_tensors.py": "65cb7dead145c3f602947ea21ce698ee1b4207f2bed93ab7deaf49f4a90ca4ba",
+      "reduction/cluster/project_d0409_reversed_pair.py": "9ea65f43fbea847a00bf5ea38b9556f1c6536de9bfe4599256ac13499ae1fb68",
+      "reduction/cluster/project_light_box_helicities.py": "9167928f1df979323e766615630f9ae8eb604c0cb1fad3c8a5565132a5621933",
+      "reduction/cluster/project_light_box_pair.py": "ebe79aaae874cb636445b01f422b555336a2d1edc4b4cb6008a102a6b9728050",
+      "reduction/cluster/reduce_five_line_triangles.py": "48ad431af9ea6d18f9898c7ad430809af3031e80e9e922f2e36f5147f5626825",
+      "reduction/cluster/reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+      "reduction/cluster/replay_d0409_sector215.py": "7d0dd7f83b37ebe4505ec44734f2dc96ff9f8c5a0461deb1f1a25e1aaa713124",
+      "reduction/cluster/shared_nonplanar_requests.py": "04cea348138023ca8322938c5bf195a99c7ca0fc12df40ba1cd5fc7e2c9c0a99",
+      "reduction/cluster/shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+      "reduction/cluster/shared_triangle_chain.sbatch": "0f97e9e47ce6aedc3486480f4bdaaed27040b785977a98724e53fb988a24365d",
+      "reduction/cluster/sunset_integrals.py": "e7dd4a7acf5a7758b6c95283610588b30e92d96b9626630be0c793102605ad5f",
+      "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+      "reduction/cluster/verify_d0409_scaleless.py": "8ac4d20a602d3e07b0e5790b040f9bc7a5ff09070a0776396379f769362a8139",
+      "reduction/cluster/verify_massless_four_published.py": "eb31dcb5f07a42606b75af1ca4ef76dc6ce7f344d4f6f208ff8d0d9dd776089b",
+      "reduction/cluster/verify_shared_triangle_chain.py": "defa14f4ccad0b03555d3d59f65eba58a39c87ee42b717c819e93ca92f2c1569",
+      "reduction/cluster/verify_three_line_sunsets.py": "01d55e5012ae11793826695082b2bf63fc8b6991eae2851ae59dd02fd85e0972",
+      "reduction/fixtures/two-loop-gg-coincident-two-master.json.gz": "893c260a40f0e0c1d39cdc17cb8ce81f16447982c71e949b9f4757cf5fc41d8f",
+      "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+      "reduction/fixtures/two-loop-gg-d0937-d0496-scaleless.json": "e55b8afd78736576e1b35edf2b6d6c5df02da76cbcb609831411d3fc2459968b",
+      "reduction/fixtures/two-loop-gg-direct-four-line-massless.json.gz": "970282662d45c40de6024301e96bbeed60c1b36d9717480616819ccfac88fe12",
+      "reduction/fixtures/two-loop-gg-direct-three-line-sunsets.json.gz": "0ec39dae7442dd9bd84c4e7caa857a05d633b2308b19a343b8d3672aceafe21c",
+      "reduction/fixtures/two-loop-gg-five-line-dotted-null-pair-scalars.json.gz": "e91250662e6de8e9a527f7527df20cd897e4c891e31b2256e82a648c8af8f7d6",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line-physical.json.gz": "1725d7b1ae441ad33b94564946f6d569f828dc651b50d33cbf6636b56b0af001",
+      "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+      "reduction/fixtures/two-loop-gg-light-box-pair-projection.json": "f277dd18fbb2e2071fe97c9ed578e1fb3fe1d5c6d26810813bdb7ce9a6f78359",
+      "reduction/fixtures/two-loop-gg-massless-five-line-sector-31.json.gz": "79f079b829b362578739528a02ef5c7042e2fdbb91a0bb5678f25703e860e559",
+      "reduction/fixtures/two-loop-gg-null-pair-complete-physical.json": "9c712b5b63d4714b5ba0e28b0881cceb416db6e740384cd8cb822212bd827b68",
+      "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442"
+    },
+    "signed_result_sha256": "882cfa4c11e99bc7fe07b31dceacdc5e88900966197c665f557315f35dad6e76",
+    "identical_to_local_bytes": true,
+    "numerator_to_physical_and_benchmark": {
+      "read_and_decode_input_Born_checks_and_prepare_scalar_kernels": 4.647643766133115,
+      "build_ordinary_equations_and_bound": 0.3268093289807439,
+      "reduce_16_singlets": 4.921539421891794,
+      "project_all_native_words_onto_Born": 5.781056273030117,
+      "reduce_Born_single_column": 0.4755213661119342,
+      "project_reduced_helicity_weights_onto_Born": 1.7906460189260542,
+      "verify_all_requested_polynomial_coefficients": 0.05386942788027227,
+      "higher_reduction_benchmark": {
+        "decoded_native_words_entering_the_selected_higher_equations": 713,
+        "requested_higher_outputs": 2376,
+        "seconds": {
+          "project_then_reduce": [
+            0.8838604551274329,
+            0.981172732077539,
+            1.4423047250602394
+          ],
+          "reduce_16_then_project": [
+            6.5866439929232,
+            6.672568766865879,
+            6.56941658211872
+          ]
+        },
+        "median_seconds": {
+          "project_then_reduce": 0.981172732077539,
+          "reduce_16_then_project": 6.5866439929232
+        }
+      },
+      "integrate_all_16_helicities": 18.375231275102124,
+      "integrate_Born_first_projection": 1.1352345300838351,
+      "verify_H11_spin_sum_and_write": 0.53876016382128,
+      "driver_wall_seconds": 61.226524404017255
+    }
+  },
+  "fit_sensitivity_and_sector31_independent_boundary_checks": {
+    "orientation_difference": "D0939 minus D0937, equal to the pair sum minus twice D0937. Shared numerator fit error is not bounded by this comparison.",
+    "point": [
+      "2343056035488559/4503599627370496",
+      "2343056035488559/281474976710656",
+      "-3963452720962105/2251799813685248",
+      "-2978458279212177/2251799813685248",
+      "-4671626480743829/2251799813685248",
+      "-6149756259985921/2251799813685248"
+    ],
+    "orders": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "data": {
+      "H11_sum": {
+        "sector31_T1": {
+          "s4": {
+            "absolute_differences": [
+              "2.8470105639611e-37",
+              "1.4135467435163e-26",
+              "1.6047586644909e-25",
+              "9.2289562250895e-25",
+              "3.5344360525908e-24"
+            ],
+            "propagated_T1_errors_L1": [
+              "2.8353504883316e-28",
+              "1.7390842803037e-24",
+              "5.5947923208339e-23",
+              "9.9103308299784e-22",
+              "1.2409731915337e-20"
+            ]
+          },
+          "s0": {
+            "absolute_differences": [
+              "2.8470105639611e-37",
+              "1.7176613228277e-32",
+              "1.9683136968708e-31",
+              "1.1426066309513e-30",
+              "4.4206641831172e-30"
+            ],
+            "propagated_T1_errors_L1": [
+              "9.535613484292e-41",
+              "2.03197751915e-30",
+              "2.7769660225651e-29",
+              "2.0885453691684e-28",
+              "1.1530649722578e-27"
+            ]
+          }
+        },
+        "raw_complex_total": {
+          "s4": [
+            [
+              "-13.573163948593420716324803443457194358",
+              "-66.396360930702587330092140011395706511"
+            ],
+            [
+              "600.38109392700270622877204028023252067",
+              "132.68301806022867203179143529938436746"
+            ],
+            [
+              "3182.5932962132365393317546878882090136",
+              "5042.9946112618685894030377545245280222"
+            ],
+            [
+              "-13912.37406777934423048618505277086512",
+              "8040.3695957647143072394736682037138994"
+            ],
+            [
+              "-26748.449958765842217197810992851997798",
+              "25908.1321339903073322311483773052565"
+            ]
+          ],
+          "s0": [
+            [
+              "-13.573163948593420716324803443457194358",
+              "-66.396360930702587330092140011395706511"
+            ],
+            [
+              "600.38109392700270622877204026282128954",
+              "132.68301806022867203179143529569793521"
+            ],
+            [
+              "3182.5932962132365393317546879309419938",
+              "5042.9946112618685894030377545391675082"
+            ],
+            [
+              "-13912.374067779344230486185052227602329",
+              "8040.3695957647143072394736691272516244"
+            ],
+            [
+              "-26748.449958765842217197810994109371633",
+              "25908.132133990307332231148383533016181"
+            ]
+          ]
+        }
+      },
+      "H11_difference": {
+        "sector31_T1": {
+          "s4": {
+            "absolute_differences": [
+              "4.1899533937194e-48",
+              "2.0602740425289e-37",
+              "2.1172606228714e-36",
+              "1.0935351430882e-35",
+              "3.7906177290196e-35"
+            ],
+            "propagated_T1_errors_L1": [
+              "2.1496357592463e-39",
+              "1.3185599505175e-35",
+              "4.2810107272952e-34",
+              "7.613047093766e-33",
+              "9.5445213511241e-32"
+            ]
+          },
+          "s0": {
+            "absolute_differences": [
+              "4.1899533937194e-48",
+              "2.5037713443737e-43",
+              "2.5977062672337e-42",
+              "1.3539502207963e-41",
+              "4.7340501854248e-41"
+            ],
+            "propagated_T1_errors_L1": [
+              "7.2294750918949e-52",
+              "1.5405543530461e-41",
+              "2.1513334221275e-40",
+              "1.6063049310933e-39",
+              "8.6831179408733e-39"
+            ]
+          }
+        },
+        "raw_complex_total": {
+          "s4": [
+            [
+              "0.0000000011789034334956789082639471374350818578",
+              "-0.00000000062136176653959428082281432656309826495"
+            ],
+            [
+              "-0.0000000013701683871459835862804850155404430973",
+              "-0.0000000014854489377329541690332142565827203247"
+            ],
+            [
+              "-0.0000001941059650373068065352892250064070608",
+              "0.0000000017669574184911783741846920890189810055"
+            ],
+            [
+              "0.00000062628101921067766926860171260176118588",
+              "-0.0000006326095699605404335135859426198339331"
+            ],
+            [
+              "-0.00000076387412245569987749127700065937515307",
+              "0.0000018568411980653658886183270328861295195"
+            ]
+          ],
+          "s0": [
+            [
+              "0.0000000011789034334956789082639471374350818578",
+              "-0.00000000062136176653959428082281432656309826495"
+            ],
+            [
+              "-0.0000000013701683871459835862804850153089921073",
+              "-0.0000000014854489377329541690332142566581107757"
+            ],
+            [
+              "-0.00000019410596503730680653528922500759031618",
+              "0.0000000017669574184911783741846920856947822715"
+            ],
+            [
+              "0.00000062628101921067766926860171259956428531",
+              "-0.00000063260956996054043351358594265380315145"
+            ],
+            [
+              "-0.00000076387412245569987749127700058035660539",
+              "0.0000018568411980653658886183270327613051376"
+            ]
+          ]
+        }
+      },
+      "Born_sum": {
+        "sector31_T1": {
+          "s4": {
+            "absolute_differences": [
+              "7.7230507218802e-38",
+              "3.9854249574019e-27",
+              "4.4133417932328e-26",
+              "2.4724770017748e-25",
+              "9.3553054562564e-25"
+            ],
+            "propagated_T1_errors_L1": [
+              "9.2276974975747e-29",
+              "5.6592393001117e-25",
+              "1.7815520871509e-23",
+              "3.1098808327242e-22",
+              "3.8491992097923e-21"
+            ]
+          },
+          "s0": {
+            "absolute_differences": [
+              "7.7230507218802e-38",
+              "4.8424431557481e-33",
+              "5.4133129191959e-32",
+              "3.062123627776e-31",
+              "1.1699740205109e-30"
+            ],
+            "propagated_T1_errors_L1": [
+              "3.1033819998253e-41",
+              "6.6131061909777e-31",
+              "8.5784860642202e-30",
+              "6.3013817250946e-29",
+              "3.4408553060166e-28"
+            ]
+          }
+        },
+        "raw_complex_total": {
+          "s4": [
+            [
+              "-0.0000000024247736493234128014128633303314933973",
+              "11.805196949926132248482887026973001413"
+            ],
+            [
+              "-42.186001308934809690173076488392359565",
+              "32.008129599357476214877593196622070075"
+            ],
+            [
+              "336.1510921726761304500027925603190459",
+              "-610.30955375922167264297329743471979079"
+            ],
+            [
+              "890.92270475582337899172875073732974026",
+              "4579.8750261026359765857027345060953041"
+            ],
+            [
+              "-5442.9273230776146340400363109817143544",
+              "-4327.0017547384252086232553106593839249"
+            ]
+          ],
+          "s0": [
+            [
+              "-0.0000000024247736493234128014128633303314933973",
+              "11.805196949926132248482887026973001413"
+            ],
+            [
+              "-42.186001308934809690173076488392364801",
+              "32.008129599357476214877593199301746908"
+            ],
+            [
+              "336.15109217267613045000279256714075423",
+              "-610.30955375922167264297329742529973847"
+            ],
+            [
+              "890.92270475582337899172875083487281039",
+              "4579.8750261026359765857027345593488723"
+            ],
+            [
+              "-5442.927323077614634040036310554194108",
+              "-4327.0017547384252086232553101847960714"
+            ]
+          ]
+        },
+        "twice_real_raw_measure_GeV_minus2": [
+          "0.000005463427870789243003965",
+          "0.00001481331553270341570307",
+          "-0.0002824503682539528893672",
+          "0.002119559459149668849005",
+          "-0.002002530079257999596701"
+        ],
+        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0002603460728792268616853"
+      },
+      "Born_difference": {
+        "sector31_T1": {
+          "s4": {
+            "absolute_differences": [
+              "5.2161656313485e-48",
+              "6.8048249092934e-38",
+              "7.1952657455184e-37",
+              "3.7193767596466e-36",
+              "1.1968390593422e-35"
+            ],
+            "propagated_T1_errors_L1": [
+              "6.4308795789378e-40",
+              "3.9453834427631e-36",
+              "1.3274604857591e-34",
+              "2.4506337428128e-33",
+              "3.1966603888894e-32"
+            ]
+          },
+          "s0": {
+            "absolute_differences": [
+              "5.2161656313485e-48",
+              "8.269417530754e-44",
+              "8.8299416403609e-43",
+              "4.6131731158309e-42",
+              "1.5050889866386e-41"
+            ],
+            "propagated_T1_errors_L1": [
+              "2.1627796027736e-52",
+              "4.608743359048e-42",
+              "6.9817354757407e-41",
+              "5.8049505560777e-40",
+              "3.5154979725078e-39"
+            ]
+          }
+        },
+        "raw_complex_total": {
+          "s4": [
+            [
+              "-0.00000000066849509983932557234185149229405289658",
+              "0.00000000060119320434430936073893980615946157019"
+            ],
+            [
+              "0.0000000005160297704790872040813715776484103265",
+              "-0.0000000014641060380837239117443049537171271299"
+            ],
+            [
+              "0.000000047643492463334509038129483950156126793",
+              "-0.0000000062351498059720972092973957658591226637"
+            ],
+            [
+              "-0.00000019668405714966439444986058070984148754",
+              "0.00000023669511803174834331801012814666141945"
+            ],
+            [
+              "-0.000000041391936221661136382319550822915004391",
+              "-0.0000010559336465659123982659519708345359954"
+            ]
+          ],
+          "s0": [
+            [
+              "-0.00000000066849509983932557234185149229405289658",
+              "0.00000000060119320434430936073893980615946157019"
+            ],
+            [
+              "0.000000000516029770479087204081371577496326472",
+              "-0.00000000146410603808372391174430495367926057"
+            ],
+            [
+              "0.000000047643492463334509038129483949668378055",
+              "-0.0000000062351498059720972092973957645420792117"
+            ],
+            [
+              "-0.00000019668405714966439444986058071486126933",
+              "0.00000023669511803174834331801012815893373178"
+            ],
+            [
+              "-0.00000004139193622166113638231955087399841086",
+              "-0.0000010559336465659123982659519707952487764"
+            ]
+          ]
+        },
+        "twice_real_raw_measure_GeV_minus2": [
+          "2.7823133508707321406e-16",
+          "-6.775861316153209815303e-16",
+          "-2.885618204676140606632e-15",
+          "1.095421542071345995051e-13",
+          "-4.886845462064418891798e-13"
+        ],
+        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.643016566077523786859e-13"
+      }
+    }
+  },
+  "sensitivity_timing": {
+    "read_and_project_native_32_sources_seconds": 34.748408917337656,
+    "reduce_contract_and_compare_seconds": 5.951406662352383,
+    "driver_seconds_before_writing": 40.69981591030955,
+    "external_seconds": 40.97937608603388
+  },
+  "remaining_scope": "1,488 massive integral labels in the three-sector five-to-four chain, the remaining higher sectors of this same family, and the other single-light and zero-light graphs. Common fit and missing-sector error are unquantified. Complete-amplitude time is unmeasured.",
+  "timing_boundaries": "The physical replay starts from the two native Cartesian fits or from their packed spin numerator as specified. The three paired higher-sector trials use 713 physical input words and compare the 2,376 requested outputs from the same prebuilt equations. The Born-first trial forms the complex spin sum before the substitutions. The other trial reduces all 16 helicities before forming the identical outputs. Generic five-variable matrix construction and numerical master transports are prior costs."
+}

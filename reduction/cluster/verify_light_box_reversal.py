@@ -69,6 +69,11 @@ def check_routings(left, right):
             or [(-v if rev else v) for v in q] != y["loops"] + y["shift"]
         ):
             raise ValueError(f"edge {x['edge']} fails the native reversal")
+    for report in (left, right):
+        if report["check"].get("cubic_spin_degree", {}).get("maximum_degree") != 1:
+            raise ValueError(
+                "the two light boxes need their affine metric-routing certificates"
+            )
     orders = [colour_word(g) for g in (a, b)]
     if orders != ["adbc", "acbd"]:
         raise ValueError("unexpected ordering on the light loop")
@@ -176,8 +181,20 @@ def cartesian(path):
     return coefficients
 
 
+def affine_cartesian(path):
+    coefficients = cartesian(path)
+    largest_quadratic = max(float(abs(v[2]).max()) for v in coefficients.values())
+    if largest_quadratic:
+        # The native degree-one interpolation uses Ds=6,8, i.e. epsilon=-1,-2.
+        for value in coefficients.values():
+            value[0] -= 2 * value[2]
+            value[1] -= 3 * value[2]
+            value[2] = 0
+    return coefficients, largest_quadratic
+
+
 def compare_cartesian(paths):
-    left, right = map(cartesian, paths)
+    (left, left_raw), (right, right_raw) = map(affine_cartesian, paths)
     scale = np.zeros((3, 16, 3))
     residual = np.zeros_like(scale)
     unflipped = np.zeros_like(scale)
@@ -200,6 +217,9 @@ def compare_cartesian(paths):
         ],
         "monomial_counts_left_right_union": [len(left), len(right), len(words)],
         "real_and_imaginary_components_compared": 2 * 3 * 16 * 3 * len(words),
+        "real_and_imaginary_components_at_affine_orders": 2 * 2 * 16 * 3 * len(words),
+        "degree_two_components_zero_by_certificate": 2 * 16 * 3 * len(words),
+        "quadratic_input_maximum_before_conversion": [left_raw, right_raw],
         "absolute_difference_by_regulator_order": residual.max(axis=(1, 2)).tolist(),
         "largest_coefficient_by_regulator_order": scale.max(axis=(1, 2)).tolist(),
         "max_difference_scaled_per_spin_colour_and_regulator_order": error.tolist(),
