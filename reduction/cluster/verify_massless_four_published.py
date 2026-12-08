@@ -13,7 +13,10 @@ from evaluate_massless_four_line import (
     jet_mul,
     outer_geometry,
 )
-from evaluate_three_line_sunsets import POINTS
+from evaluate_massless_four_line import (
+    endpoint as analytic_endpoint,
+)
+from evaluate_three_line_sunsets import POINTS, text_pair
 from sunset_integrals import number
 from verify_three_line_sunsets import cauchy, relative
 
@@ -111,10 +114,23 @@ def verify_endpoint(table, reference, endpoint, graphs):
     }, signed_weights
 
 
+def unrounded_sum(weights, kernels, archived):
+    total = [mp.mpc(0)] * 3
+    for word, coefficients in weights.items():
+        if word in kernels:
+            for i, value in enumerate(
+                jet_mul([mp.mpc(*coefficients[j]) for j in range(3)], kernels[word])
+            ):
+                total[i] += value
+    if list(map(text_pair, total)) != archived:
+        raise ValueError("Unrounded signed sum disagrees with the archived digits")
+    return total
+
+
 def signed_comparison(graphs, reference, endpoint):
     results = {}
     for graph, weights in graphs.items():
-        expected = [mp.mpc(*q) for q in reference[graph]["signed_laurent"]]
+        expected = reference[graph]
         results[graph] = {}
         for source in ("primary", "alternate"):
             result = [mp.mpc(0)] * 3
@@ -126,7 +142,7 @@ def signed_comparison(graphs, reference, endpoint):
                     bound[j] += sum(abs(coeff[j - i]) * error[i] for i in range(j + 1))
             diff = [abs(z - v) for z, v in zip(result, expected, strict=True)]
             if any(
-                delta > tol + mp.mpf("1e-36") * max(1, abs(z))
+                delta > tol + mp.mpf("1e-70") * max(1, abs(z))
                 for delta, tol, z in zip(diff, bound, expected, strict=True)
             ):
                 raise ValueError(
@@ -175,8 +191,17 @@ def main():
             "transport_sha256": hashlib.sha256(data).hexdigest(),
         }
         if weights:
+            _, _, kernels = analytic_endpoint(table, endpoint)
+            reference_sums = {
+                g: unrounded_sum(
+                    data[2],
+                    kernels,
+                    physical["signed_graphs_at_500_GeV"][g]["signed_laurent"],
+                )
+                for g, data in graph_inputs.items()
+            }
             result["signed_reconstruction"] = signed_comparison(
-                weights, physical["signed_graphs_at_500_GeV"], endpoint
+                weights, reference_sums, endpoint
             )
     print(json.dumps(result, indent=2))
 

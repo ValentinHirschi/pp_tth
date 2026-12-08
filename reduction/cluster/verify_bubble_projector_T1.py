@@ -12,9 +12,9 @@ from build_massless_four_line import F, inputs
 from evaluate_massless_four_line import jet_mul
 from evaluate_three_line_sunsets import POINTS, text_pair
 from on_shell_four_line import corner
-from project_bubble_tensors import coefficients, surface
+from project_bubble_tensors import coefficients, point_kernels, surface
 from sunset_integrals import number
-from verify_massless_four_published import master_data
+from verify_massless_four_published import master_data, unrounded_sum
 from verify_three_line_sunsets import cauchy, massive_integral, relative
 
 
@@ -62,10 +62,10 @@ def transported_sum(coefficients_by_row, sources, boundary, count):
     return total, error
 
 
-def check_with_errors(observed, expected, errors):
+def check_with_errors(observed, expected, errors, floor="1e-54"):
     gaps = [abs(a - b) for a, b in zip(observed, expected, strict=True)]
     for gap, a, uncertainty in zip(gaps, expected, errors, strict=True):
-        if gap > 2 * uncertainty + mp.mpf("2e-35") * max(1, abs(a)):
+        if gap > 2 * uncertainty + mp.mpf(floor) * max(1, abs(a)):
             raise ValueError(
                 f"Transport residual {gap} exceeds estimated uncertainty {uncertainty}"
             )
@@ -74,7 +74,7 @@ def check_with_errors(observed, expected, errors):
 
 def endpoint_check(doc, sources, analytic, graphs):
     coords = tuple(map(Q, sources["original"]["native_event"]["coordinates"]))
-    kernels = analytic["points"]
+    masters, kernels = point_kernels(doc, (Q(1), *coords))
     grouped = {g: {} for g in graphs}
     for g, (chart, sha, _) in graphs.items():
         if tuple(map(Q, chart)) != coords or doc["graphs"][g] != sha:
@@ -99,8 +99,8 @@ def endpoint_check(doc, sources, analytic, graphs):
             (orientation, row): tuple(tuple(map(number, jet)) for jet in pair)
             for row, pair in canonical_coefficients(z).items()
         }
-        if z not in checked:
-            checked.add(z)
+        if (orientation, z) not in checked:
+            checked.add((orientation, z))
             virtuality = number(z)
             scalar_samples = (
                 [e**2 * corner(virtuality, e) for e in eps],
@@ -120,10 +120,7 @@ def endpoint_check(doc, sources, analytic, graphs):
                         ),
                     )
                     master_checks += 5
-        i0, i1 = [
-            tuple(mp.mpc(*x) for x in q)
-            for q in kernels["shared_scalar_masters"][str(z)]
-        ]
+        i0, i1 = masters[z]
         for word, poly in polys.items():
             a, b = (tuple(map(number, r)) for r in coefficients(poly, z))
             word_coeff = {
@@ -153,14 +150,26 @@ def endpoint_check(doc, sources, analytic, graphs):
         "individual_tensor_coefficients_checked": word_checks,
         "max_scaled_tensor_difference": mp.nstr(tensor_gap, 12),
     }
+    on_shell = cauchy(
+        [2 * e**2 * (1 - 2 * e) * (1 - 3 * e) * corner(1, e) for e in eps],
+        phases,
+        radius,
+        4,
+    )
+    for source in ("primary", "alternate"):
+        data, errors = master_data(sources["complementary"], 1, source)
+        check_with_errors(data, on_shell, errors)
+    out["additional_complementary_on_shell_anchor_checks"] = 2 * len(on_shell)
     if graphs:
         signed = {}
         for g, coeff in grouped.items():
-            ref = [mp.mpc(*q) for q in analytic["signed"][g]["signed_laurent"]]
+            ref = unrounded_sum(
+                graphs[g][2], kernels, analytic["signed"][g]["signed_laurent"]
+            )
             signed[g] = {}
             for source in ("primary", "alternate"):
                 values, errors = transported_sum(coeff, sources, source, 3)
-                gaps = check_with_errors(values, ref, errors)
+                gaps = check_with_errors(values, ref, errors, "1e-70")
                 signed[g][source] = {
                     "signed_laurent": list(map(text_pair, values)),
                     "absolute_difference_from_analytic": [mp.nstr(x, 12) for x in gaps],
@@ -198,11 +207,25 @@ def main():
         raw = path.read_bytes()
         original = json.loads(raw)
         crossed = crossings[name]
+        h, s, t13, t14, t23, t24 = original["native_event"]["coordinates"]
+        expected_event = {
+            **original["native_event"],
+            "coordinates": [h, s, t14, t13, t24, t23],
+        }
         if (
             crossed["original_endpoint_sha256"] != hashlib.sha256(raw).hexdigest()
             or crossed["top_crossed_paper_chart"] != original["native_paper_chart"]
+            or crossed["complementary_native_event"] != expected_event
         ):
             raise ValueError("Complementary T1 endpoint provenance differs")
+        for endpoint in (original, crossed):
+            if [b["source"] for b in endpoint["sources"]] != ["s4", "s0"] or not all(
+                b["all_physical_destination_sheets_checked"]
+                for b in endpoint["sources"]
+            ):
+                raise ValueError(
+                    "Invalid T1 boundary ordering or unverified physical sheet"
+                )
         result["points"][name] = endpoint_check(
             table,
             {"original": original, "complementary": crossed},

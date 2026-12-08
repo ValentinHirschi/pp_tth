@@ -59,7 +59,7 @@ def main():
         json.dumps(
             {
                 "scope": (
-                    "From the native H11 singlet numerators, routing, census and two endpoint charts. The verifier additionally uses the previous parameter table and signed reference. Build, exact rational probe, validation, integration, file I/O and hash comparisons included."
+                    "From the native H11 singlet numerators, routing, census and two endpoint charts. The independent tensor verifier reads the previous parameter table. The signed evaluation reads and checks the previous signed graph result. Build, exact rational probe, validation, integration, file I/O and hash comparisons included."
                     if args.projector
                     else "From the existing native H11 singlet numerators, routing, scaleless census and T1 endpoint inputs. All three processes, file I/O, integration and validation included."
                 ),
