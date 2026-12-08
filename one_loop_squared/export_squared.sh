@@ -9,7 +9,7 @@
 # Boundaries:
 #   1. build   cargo build --release --locked --offline --example one_loop_squared
 #              (no Symbolica permit; uses the exported Cargo build-dir unchanged)
-#   2. export  the example, inside the per-user Symbolica permit, one thread. A fresh
+#   2. export  the example with benchmarks/with-symbolica, using one thread. A fresh
 #              light-quark boundary is solved unless OUT_DIR/light-boundary-cache exists.
 #   3. archive python -B one_loop_squared/archive_squared.py OUT_DIR OUT_DIR/masters OUT_DIR/fixtures
 #   4. compare byte-for-byte with one_loop_squared/fixtures (exit 3 on a difference)
@@ -43,7 +43,7 @@ BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release/examples/one_loop_squared"
 sha256sum "$BIN" | sed "s#  .*#  one_loop_squared (example binary)#" | tee -a "$LOG"
 
 echo "queued $(stamp)" | tee -a "$LOG"
-flock "/tmp/pp-tth-symbolica-$UID.lock" bash -c '
+"$ROOT/benchmarks/with-symbolica" bash -c '
   echo "acquired $(date -u +%FT%T.%NZ)" >> "$3"
   s=$(date +%s.%N)
   set +e

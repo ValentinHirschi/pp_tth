@@ -51,9 +51,14 @@ Build the native projection once, then supply the signed reduction table on stan
 ```sh
 cargo build --release --locked --offline --example contract_graph
 gzip -dc reduction/fixtures/two-loop-pure-gluon-completion-propagator-rows.json.gz |
-  RAYON_NUM_THREADS=1 flock "/tmp/pp-tth-symbolica-$UID.lock" \
+  RAYON_NUM_THREADS=1 benchmarks/with-symbolica \
     target/release/examples/contract_graph two-loop-kite-evaluate proper -
 ```
+
+`benchmarks/with-symbolica` uses `SYMBOLICA_LICENSE` from the environment or sources
+`~/.config/pp-tth/symbolica.env`. Licensed commands can run concurrently on independent
+outputs. A run without a licence acquires the shared single-process lock. Use the same
+launcher inside a Slurm batch script on UBELIX.
 
 ## Evaluate a physical point
 

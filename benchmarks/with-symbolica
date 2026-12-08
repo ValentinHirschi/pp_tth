@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run a native Symbolica command locally or in a Slurm allocation.
+set -euo pipefail
+if (( $# == 0 )); then
+    echo "usage: with-symbolica COMMAND [ARG ...]" >&2
+    exit 2
+fi
+
+license_env="${XDG_CONFIG_HOME:-$HOME/.config}/pp-tth/symbolica.env"
+if [[ -z ${SYMBOLICA_LICENSE:-} && -r "$license_env" ]]; then
+    set +x
+    source "$license_env"
+fi
+if [[ -n ${SYMBOLICA_LICENSE:-} ]]; then
+    exec "$@"
+fi
+exec flock "/tmp/pp-tth-symbolica-$UID.lock" "$@"

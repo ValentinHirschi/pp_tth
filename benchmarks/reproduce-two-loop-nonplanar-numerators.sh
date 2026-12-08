@@ -27,7 +27,7 @@ for name in D0496 D0937; do
     esac
     out="$replay_dir/$name"
     mkdir -p "$out"
-    flock "/tmp/pp-tth-symbolica-$UID.lock" env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
+    benchmarks/with-symbolica env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
         PP_TTH_TWO_LOOP_DOTS="$out/dots" PP_TTH_TWO_LOOP_WEIGHTS="$out/weights" \
         "$binary" "$mode" "$id" 8000 > "$out/graph.jsonl"
     jq '.input_chart' "$reference" > "$out/top-chart.json"
@@ -60,7 +60,7 @@ for name in D0496 D0937; do
     compare "$name eight-line" "$out/top.json" "$reference"
     compare "$name all seven-line faces" "$out/seven-line.json" "$contacts"
     compare "$name complete uncut" "$out/uncut.json" "$out/published-uncut.json"
-    flock "/tmp/pp-tth-symbolica-$UID.lock" env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
+    benchmarks/with-symbolica env RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1 \
         "$binary" two-loop-scalar-native-check "$out/dots/$id.dot" "$out/uncut.json" > "$out/direct-D9.json"
     jq '{native_id,spin_dimension,largest_scaled_error}' "$out/direct-D9.json"
 done

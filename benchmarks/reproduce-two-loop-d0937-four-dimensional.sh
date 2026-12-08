@@ -18,13 +18,12 @@ binary="${CARGO_TARGET_DIR:-target}/release/examples/contract_graph"
 id=9c3ea7907140e0a1bf78134d2919657a
 reference=benchmarks/two-loop-D0937-four-dimensional-response.json
 fixture=reduction/fixtures/two-loop-gg-d0937-four-dimensional-functional.json.gz
-permit="/tmp/pp-tth-symbolica-$UID.lock"
 export RAYON_NUM_THREADS=1 SYMBOLICA_HIDE_BANNER=1
 if [[ $# == 1 ]]; then
     graph="$out/native-graph.jsonl"
     weights="$out/weights/$id.jsonl"
     dot="$out/dots/$id.dot"
-    flock "$permit" env PP_TTH_TWO_LOOP_DOTS="$out/dots" PP_TTH_TWO_LOOP_WEIGHTS="$out/weights" \
+    benchmarks/with-symbolica env PP_TTH_TWO_LOOP_DOTS="$out/dots" PP_TTH_TWO_LOOP_WEIGHTS="$out/weights" \
         "$binary" two-loop-gg "$id" 8000 > "$graph"
 fi
 gzip -dc "$fixture" > "$out/functional.json"
@@ -40,12 +39,9 @@ cut_input='{native_id,point,helicity_index,ordered_colour_index,
             four_dimensional_maximal_cut:.independent_D4_box_trace.four_dimensional_maximal_cut}'
 jq "$cut_input" "$out/h-11.json" > "$out/exact-cut.json"
 jq "$cut_input" "$out/native-frame.json" > "$out/native-cut.json"
-(
-    flock 9
-    "$binary" two-loop-scalar-native-check "$dot" "$out/exact-cut.json" > "$out/direct-D4.json"
-    "$binary" two-loop-scalar-native-check "$dot" "$out/native-cut.json" > "$out/direct-D4-native-frame.json"
-    "$binary" two-loop-scalar-native-check "$dot" "$out/h-11.json" > "$out/direct-D9.json"
-) 9>"$permit"
+benchmarks/with-symbolica "$binary" two-loop-scalar-native-check "$dot" "$out/exact-cut.json" > "$out/direct-D4.json"
+benchmarks/with-symbolica "$binary" two-loop-scalar-native-check "$dot" "$out/native-cut.json" > "$out/direct-D4-native-frame.json"
+benchmarks/with-symbolica "$binary" two-loop-scalar-native-check "$dot" "$out/h-11.json" > "$out/direct-D9.json"
 jq -s 'sort_by(.helicity_index) | map({
     helicity_index, helicities:.helicities_beam1_beam2_top_antitop,
     homogeneous_master_weights:.independent_D4_box_trace.homogeneous_master_weights,
