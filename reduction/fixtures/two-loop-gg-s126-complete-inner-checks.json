@@ -1,0 +1,98 @@
+{
+  "scope": "Full available S126 inner tensor map from stored H11 singlet projections, including symbolic build, independent scalar and tensor validation, and one fresh exact coefficient evaluation. The outer integrals and graph assembly are open.",
+  "symbolic_build_process_seconds": 0.8867691522464156,
+  "independent_validation_process_seconds": 1.1754374327138066,
+  "exact_point_coefficient_process_seconds": 0.1004397151991725,
+  "end_to_end_seconds": 2.162670570425689,
+  "build_phases": {
+    "read_sources_and_select_signed_rows_seconds": 0.50280970800668,
+    "symbolic_rule_build_seconds": 0.0023639099672436714,
+    "serialization_compression_and_write_seconds": 0.007632492110133171,
+    "build_total_seconds": 0.7123759035021067
+  },
+  "validation": {
+    "independent_tensor_checks": [
+      {
+        "distinct_rules": 105,
+        "matched_bubble_coefficients": 210,
+        "wrong_metric_sign_rejected_by_rules": 82,
+        "invariants": [
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "outer_scalar_products": [
+          "-3",
+          "2",
+          "-5",
+          "3/2",
+          "-7/3"
+        ],
+        "epsilon": "1/5",
+        "validation_seconds": 0.08181437663733959
+      },
+      {
+        "distinct_rules": 105,
+        "matched_bubble_coefficients": 210,
+        "wrong_metric_sign_rejected_by_rules": 82,
+        "invariants": [
+          "31",
+          "-15",
+          "-6",
+          "-5",
+          "-11"
+        ],
+        "outer_scalar_products": [
+          "-7/3",
+          "1/2",
+          "6/5",
+          "2",
+          "-4"
+        ],
+        "epsilon": "-3/11",
+        "validation_seconds": 0.0759333623573184
+      },
+      {
+        "distinct_rules": 105,
+        "matched_bubble_coefficients": 210,
+        "wrong_metric_sign_rejected_by_rules": 82,
+        "invariants": [
+          "43",
+          "-19",
+          "-7",
+          "-8",
+          "-13"
+        ],
+        "outer_scalar_products": [
+          "-4",
+          "-2/3",
+          "13/7",
+          "-2",
+          "9/7"
+        ],
+        "epsilon": "2/7",
+        "validation_seconds": 0.07743590697646141
+      }
+    ],
+    "matched_signed_source_rows": {
+      "d0937": 532,
+      "d0496": 533
+    },
+    "changed_bubble_coefficients_under_individual_invariant_shifts": [
+      210,
+      124,
+      124,
+      124,
+      124
+    ],
+    "coincident_limit": {
+      "matched_limits": 105,
+      "relative_scale_perturbation": 5e-24,
+      "largest_scaled_difference": 1.7773033211958113e-23,
+      "seconds": 0.10003284364938736
+    },
+    "validation_seconds": 1.0981782861053944
+  }
+}

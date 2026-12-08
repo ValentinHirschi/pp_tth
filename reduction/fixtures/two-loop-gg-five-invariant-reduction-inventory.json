@@ -121,7 +121,7 @@
         56,
         57
       ],
-      "remaining_inner_tensor_targets_per_graph": 363,
+      "remaining_inner_tensor_targets_per_graph": 0,
       "seven_analytic_scalar_triangle_rules": true,
       "outer_integration": "open",
       "scalar_inner_replay_wall_seconds": 2.362214030697942,
@@ -134,8 +134,8 @@
       },
       "first_moment_targets_per_graph": 113,
       "integrated_inner_targets_D0937_D0496": [
-        169,
-        170
+        532,
+        533
       ],
       "first_moment_exact_Gram_residuals": 28,
       "first_moment_parameter_components": 42,
@@ -158,6 +158,19 @@
           327,
           331
         ]
+      },
+      "complete_inner": {
+        "rules": 105,
+        "kernels": 118,
+        "terms": 1710,
+        "source_rows": {
+          "d0937": 532,
+          "d0496": 533
+        },
+        "independent_exact_coefficients": 630,
+        "coincident_limits": 105,
+        "end_to_end_seconds": 2.162670570425689,
+        "timing_scope": "Full available S126 inner tensor map from stored H11 singlet projections, including symbolic build, independent scalar and tensor validation, and one fresh exact coefficient evaluation. The outer integrals and graph assembly are open."
       }
     },
     "physical_master_transport": {
@@ -306,6 +319,14 @@
     "reduction/cluster/reduce_s126_vector_triangle.py": {
       "sha256": "8f2a34d488b7c6ba60f3b4a3d725dda2df17e3e59fdba310940b1ce56af19529",
       "bytes": 7119
+    },
+    "reduction/cluster/reduce_s126_tensor_triangle.py": {
+      "sha256": "6b491cd5331fbd7ad2bf01de0e705eeb9a9f2eeb9dffac03f42af6824d25d278",
+      "bytes": 9187
+    },
+    "reduction/cluster/verify_s126_tensor_triangle.py": {
+      "sha256": "518021201a98cbeda5a97443ab6125ac2d0b399cd5d44c9740171e24ecf6011b",
+      "bytes": 13233
     }
   },
   "reproducible_existing_inputs": {
@@ -484,6 +505,14 @@
     "reduction/fixtures/two-loop-gg-five-invariant-end-to-end.json": {
       "sha256": "4eb6e857ed173ec38c7914c66468d23d856696d3ee8f40d2f9138500f49281e7",
       "bytes": 25112
+    },
+    "reduction/fixtures/two-loop-gg-s126-complete-inner.json.gz": {
+      "sha256": "d5143540a96987f7f787f729cc39e5a9d6ab2c955a654fcd291bad4aec1f4cfe",
+      "bytes": 8747
+    },
+    "reduction/fixtures/two-loop-gg-s126-complete-inner-checks.json": {
+      "sha256": "d46d0b402d52e95a00ec60d69bb7ad419d6971a2d3b3d90e32f4c3c8f7577299",
+      "bytes": 2700
     }
   },
   "reproduction_documents": {
@@ -500,8 +529,8 @@
       "bytes": 21707
     },
     "reduction/NONPLANAR_S126.md": {
-      "sha256": "322b7ffaeba02e524b7a8582e99fe62a3e9936769e09899e1c349281e9d11bea",
-      "bytes": 5501
+      "sha256": "48d962546a401f062ff2c382a75ad609b9f8981d031a80347e7091dbcc62019e",
+      "bytes": 9123
     }
   },
   "crosscheck_reproduction": {
