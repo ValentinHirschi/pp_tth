@@ -234,6 +234,7 @@ def event_result(source, event, madloop, references, heavy):
         held_out.append(residual)
     hv, hv_hold = split_colours({n: v[3] for n, v in h_physical.items()}, HARD_POWERS)
     cdr, cdr_hold = split_colours({n: v[3] for n, v in h_conventional.items()}, HARD_POWERS)
+    finite_spin_difference = max(abs(h_conventional[n][2] - h_physical[n][2]) for n in h_physical)
     ancillary, ref_hold = split_colours(positive_ancillary, HARD_POWERS)
     held_out.extend([hv_hold, cdr_hold, ref_hold])
     if (
@@ -241,6 +242,7 @@ def event_result(source, event, madloop, references, heavy):
         or finite_error > mp.mpf("1e-6") * physical_born
         or max(lower_residuals) > mp.mpf("1e-4") * max(1, physical_born)
         or max(second_pole) > mp.mpf("1e-4") * max(1, physical_born)
+        or finite_spin_difference > mp.mpf("2e-8") * max(1, physical_born)
     ):
         raise ValueError(f"{name} failed an independent spin, colour, UV or IR control")
     # Compute all four signed poles before opening the printed reference rows.
@@ -334,6 +336,7 @@ def event_result(source, event, madloop, references, heavy):
         "abelian_independent_projection": abelian,
         "max_generic_N_signed_physical_discrepancy_by_epsilon": list(map(float, lower_residuals)),
         "max_pole_in_finite_HV_and_CDR_hard": list(map(float, second_pole)),
+        "max_absolute_finite_HV_CDR_hard_difference": float(finite_spin_difference),
         "max_native_Born_density_minus_dirac_trace": float(tree_error),
         "max_SU3_open_finite_angular_minus_MadLoop_over_Born": float(finite_error / physical_born),
         "max_relative_held_out_colour_discrepancy": max(held_out),
@@ -373,9 +376,22 @@ def main():
         for source in json.loads(input_bytes):
             name = source["event"]
             with archive.extractfile(f"{name}-gg.json") as member:
-                scalar_hash = hashlib.sha256(member.read()).hexdigest()
+                scalar_bytes = member.read()
+            scalar_hash = hashlib.sha256(scalar_bytes).hexdigest()
+            scalar_point = json.loads(scalar_bytes)["point"]
             if source["scalar_member_sha256"] != scalar_hash:
                 raise ValueError(f"{name} refers to a different ordered scalar source")
+            if "scalar_point" in source and source["scalar_point"] != scalar_point:
+                raise ValueError(f"{name} input kinematics disagree with the scalar archive")
+            for key in ("native", "abelian", "one_light"):
+                if key not in source:
+                    continue
+                record = source[key]
+                if record["event"] != name:
+                    raise ValueError(f"{name} uses a {key} projection from another event")
+                if "scalar_member_sha256" in record or "scalar_point" in record:
+                    if record.get("scalar_member_sha256") != scalar_hash or record.get("scalar_point") != scalar_point:
+                        raise ValueError(f"{name} {key} scalar source differs from the archived input")
             events.append(event_result(source, momenta(name, chen, wang), madloop, references, heavy))
     print(
         json.dumps(

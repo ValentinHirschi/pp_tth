@@ -7,7 +7,8 @@ use pp_tth::{
         colour::{PureGluonBareColour, light_positive_control},
     },
 };
-use std::{error::Error, path::Path};
+use sha2::{Digest, Sha256};
+use std::{error::Error, fs};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -22,7 +23,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         "negative" => Orientation::Negative,
         _ => return Err("expected positive or negative orientation".into()),
     };
-    let bank = OrderedPhysicalSolution::load(Path::new(file))?;
+    let bytes = fs::read(file)?;
+    let bank = OrderedPhysicalSolution::read(bytes.as_slice())?;
     let point = PhaseSpacePoint::from_invariants(
         bank.point.coordinates.each_ref().map(|x| x.to_f64()),
         1.,
@@ -43,7 +45,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     serde_json::to_writer_pretty(
         std::io::stdout().lock(),
-        &serde_json::json!({"event":bank.event,"result":result}),
+        &serde_json::json!({"event":bank.event,"result":result,
+            "channel":bank.channel,"scalar_member_sha256":format!("{:x}",Sha256::digest(&bytes)),
+            "scalar_point":{"h":bank.point.higgs_mass_squared.to_string(),
+                "coordinates":bank.point.coordinates.each_ref().map(ToString::to_string)},
+            "orientation":sign,"first_scalar_power":bank.first_power,"last_scalar_power":bank.last_power}),
     )?;
     println!();
     Ok(())
