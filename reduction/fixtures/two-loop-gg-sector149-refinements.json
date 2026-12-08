@@ -1,0 +1,456 @@
+{
+ "schema": "pp-tth-sector149-audit-refinements-v1",
+ "scope": "Endpoint-stable Euler periods of sector 149 and the 56 undotted sector-85/149 scalars refined once in the bare 500 GeV D0937+D0939 n_l^1 Born and both H11 projections. Archived fixtures are unchanged.",
+ "module_sha256": {
+  "sector149_appell.py": "89ae9b61d5aa65679e6ccab24ce473fd8fd97ae20a9bb21360a430850c7dc989",
+  "check_sector149_refinements.py": "8a3a509f3e92cd3152e05d6fa75bd7c14715a314c49f511613fedb7d5f25cddc"
+ },
+ "endpoints": {
+  "digits": 40,
+  "tolerance": "1.0e-32",
+  "masters": {
+   "500_GeV": {
+    "3/11": {
+     "min_real_endpoint_power": "-0.81818182",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.35e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.553",
+     "auto_masters_vs_gauss_and_m2_reference": "2.44e-41",
+     "archived_direct_contour_vs_m2_reference": "6.82e-9"
+    },
+    "-2/13": {
+     "min_real_endpoint_power": "-0.30769231",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "5.74e-42",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "1.94",
+     "auto_masters_vs_gauss_and_m2_reference": "1.85e-41",
+     "archived_direct_contour_vs_m2_reference": "1.03e-31"
+    },
+    "1/3-1/100": {
+     "min_real_endpoint_power": "-0.97",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "3.18e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.0987",
+     "auto_masters_vs_gauss_and_m2_reference": "1.16e-42",
+     "archived_direct_contour_vs_m2_reference": "0.0449"
+    },
+    "1/3-1/1000": {
+     "min_real_endpoint_power": "-0.997",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.24e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.01",
+     "auto_masters_vs_gauss_and_m2_reference": "1.9e-39",
+     "archived_direct_contour_vs_m2_reference": "0.733"
+    },
+    "-1/2+1/1000": {
+     "min_real_endpoint_power": "-0.998",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.18e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.00928",
+     "auto_masters_vs_gauss_and_m2_reference": "9.19e-44",
+     "archived_direct_contour_vs_m2_reference": "0.815"
+    },
+    "1/3-10^-6": {
+     "min_real_endpoint_power": "-0.999997",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "2.53e-41",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "1.58e-41",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    },
+    "-1/2+10^-6": {
+     "min_real_endpoint_power": "-0.999998",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "5.74e-42",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "1.2e-41",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    },
+    "continued 2/5+i/10": {
+     "min_real_endpoint_power": "-1.2",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.45e-41",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "1.18e-41",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    }
+   },
+   "fixed_mass_paper1": {
+    "3/11": {
+     "min_real_endpoint_power": "-0.81818182",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "6.85e-43",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.628",
+     "auto_masters_vs_gauss_and_m2_reference": "3.41e-41",
+     "archived_direct_contour_vs_m2_reference": "6.7e-9"
+    },
+    "-2/13": {
+     "min_real_endpoint_power": "-0.30769231",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.15e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "1.98",
+     "auto_masters_vs_gauss_and_m2_reference": "6.43e-41",
+     "archived_direct_contour_vs_m2_reference": "1.13e-31"
+    },
+    "1/3-1/100": {
+     "min_real_endpoint_power": "-0.97",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "3.24e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.117",
+     "auto_masters_vs_gauss_and_m2_reference": "2.01e-41",
+     "archived_direct_contour_vs_m2_reference": "0.0448"
+    },
+    "1/3-1/1000": {
+     "min_real_endpoint_power": "-0.997",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.32e-41",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.0119",
+     "auto_masters_vs_gauss_and_m2_reference": "1.9e-39",
+     "archived_direct_contour_vs_m2_reference": "0.733"
+    },
+    "-1/2+1/1000": {
+     "min_real_endpoint_power": "-0.998",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.14e-44",
+     "m2_reference": "causal cut on the real axis",
+     "X_minus_i0_separation": "0.022",
+     "auto_masters_vs_gauss_and_m2_reference": "1.17e-41",
+     "archived_direct_contour_vs_m2_reference": "0.812"
+    },
+    "1/3-10^-6": {
+     "min_real_endpoint_power": "-0.999997",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "2.71e-41",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "3.5e-41",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    },
+    "-1/2+10^-6": {
+     "min_real_endpoint_power": "-0.999998",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "2.11e-41",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "0.0",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    },
+    "continued 2/5+i/10": {
+     "min_real_endpoint_power": "-1.2",
+     "auto_route": "subtracted",
+     "gauss_vs_subtracted_contour": "1.28e-41",
+     "m2_reference": "subtracted contour with kappa 4/5",
+     "auto_masters_vs_gauss_and_m2_reference": "5.74e-42",
+     "archived_direct_contour_vs_m2_reference": "1.0"
+    }
+   }
+  },
+  "negative_control_archived_direct_contour_rejected": {
+   "3/11": true,
+   "1/3-1/100": true,
+   "1/3-1/1000": true,
+   "-1/2+1/1000": true,
+   "1/3-10^-6": true,
+   "-1/2+10^-6": true,
+   "continued 2/5+i/10": true
+  },
+  "invalid_route_and_continuation_pole_refused": 2,
+  "all_euler_vectors_500_GeV": {
+   "3/11": {
+    "euler_vectors": 221,
+    "with_an_endpoint_power_at_or_below_minus_1": 44,
+    "skipped_by_the_archived_holdout_rule": 96,
+    "max_scaled_reduced_vs_direct": "1.96e-39",
+    "negative_control_m2_relative_bump_1e-25_detected": "3.62e-25",
+    "wall_seconds": 13.87993142940104
+   },
+   "holdout 3/50+i*1/25": {
+    "euler_vectors": 221,
+    "with_an_endpoint_power_at_or_below_minus_1": 44,
+    "skipped_by_the_archived_holdout_rule": 96,
+    "max_scaled_reduced_vs_direct": "2.59e-37",
+    "negative_control_m2_relative_bump_1e-25_detected": "1.8e-25",
+    "wall_seconds": 13.94531793706119
+   }
+  },
+  "production_domain_direct_vs_subtracted": {
+   "archived_regulator_values_on_direct_route": 82,
+   "first 500_GeV contour node, 90 digits": "1.23e-91",
+   "holdout 0.06+0.04i, 40 digits": "1.13e-37"
+  },
+  "timing_seconds": {
+   "finite_regulator_masters": 25.326568440534174,
+   "all_euler_vectors_two_regulators": 28.503245648927987,
+   "production_domain": 4.1209056209772825,
+   "total": 57.950784211046994,
+   "workers": 8
+  }
+ },
+ "undotted_refinement": {
+  "refined_words": {
+   "85": 28,
+   "149": 28
+  },
+  "scalar_sources": {
+   "archived": "fractional-triangle-four-line-physical.json.gz (60 working digits, ~21 correct)",
+   "refined": [
+    "sector85-scalar-points.json.gz",
+    "sector149-scalar-points.json.gz"
+   ],
+   "max_scaled_scalar_change_eps^-2..eps^0": "6.34e-21"
+  },
+  "excluded_92_156_undotted_max_scaled_change": "9.03e-61",
+  "direct_induced_disjointness": {
+   "seed_words": 2427,
+   "seeds_with_four_lines": 0,
+   "initialized_columns_outside_seeds": 0,
+   "induced_rows_total": 2364,
+   "refined_words_with_direct_native_weight_pair_Born_D0496_D0937": [
+    56,
+    56,
+    56,
+    56
+   ],
+   "refined_words_with_induced_weight": 56,
+   "refined_words_in_archived_undotted_labels": 56,
+   "refined_words_with_a_dot": 0
+  },
+  "open_native_word_ledger_D0937_plus_D0939": {
+   "native_words": 9870,
+   "higher_sector_native_words": 7253,
+   "in_selected_substitutions": 707,
+   "native_five_line_T1_words": 6,
+   "open": 6540,
+   "open_in_certified_scaleless_sectors": 690
+  },
+  "archived_reference_reproduced": {
+   "undotted_increments_19_columns": true,
+   "isolated_chain_fixture": true
+  },
+  "induced_change_by_mask_Born": {
+   "85": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "0.0",
+     "0.0",
+     "8.9942875612932123639884065376426925e-86",
+     "-1.3673062062528059156359721102758242e-27",
+     "-2.0254208226713000367949276789119134e-25"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-2.0412054338906241526730291862919852e-25"
+   },
+   "149": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "0.0",
+     "0.0",
+     "4.8778875057214736509959668867482773e-92",
+     "-4.3004455126213900031680520698829034e-28",
+     "-3.2195467411620261038051188243707622e-26"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.2691924314808374829282710104103828e-26"
+   }
+  },
+  "change": {
+   "induced_Born": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "0.0",
+     "0.0",
+     "8.9942924391807180854620575336095792e-86",
+     "-1.7973507575149449159527773172641146e-27",
+     "-2.3473754967875026471754395613489896e-25"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-2.3681246770387079009658562873330234e-25"
+   },
+   "direct_four_line_Born": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "0.0",
+     "0.0",
+     "-3.8084958117714741023007610383480663e-86",
+     "-8.8238918769492092840365818550291186e-27",
+     "-9.8230601175193810331090359067690362e-25"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-9.9249258898548304854424104271943689e-25"
+   },
+   "largest_induced_singlet_finite_change_16_helicities": "1.21425e-18",
+   "largest_direct_singlet_finite_change_16_helicities": "8.04654e-18",
+   "max_scaled_linearity_archived_plus_change_vs_refined": "1.7e-83",
+   "max_scaled_helicity_sum_vs_Born_change": "8.34e-102"
+  },
+  "cumulative_D0937_plus_D0939_Born": {
+   "archived": {
+    "s4": {
+     "twice_real_raw_measure_GeV_minus2": [
+      "0.000004541335867504925352902104745552177",
+      "0.000032612272382396412922546367795223818",
+      "0.00019123239412485853969488620786260327",
+      "0.0027104175639525944970523280602954903",
+      "0.0014870811240285333269185770101814413"
+     ],
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0047521994437881674215201650008559196"
+    },
+    "s0": {
+     "twice_real_raw_measure_GeV_minus2": [
+      "0.000004541335867504925352902104745552177",
+      "0.000032612272382396412922546367796463969",
+      "0.00019123239412485853969488620786696286",
+      "0.002710417563952594497052328060320136",
+      "0.0014870811240285333269185770104010799"
+     ],
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.004752199443788167421520165001107233"
+    }
+   },
+   "refined": {
+    "s4": {
+     "twice_real_raw_measure_GeV_minus2": [
+      "0.000004541335867504925352902104745552177",
+      "0.000032612272382396412922546367795223818",
+      "0.00019123239412485853969488620786260327",
+      "0.0027104175639525944970523174390528558",
+      "0.0014870811240285333269173599666200106"
+     ],
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0047521994437881674215189356957992303"
+    },
+    "s0": {
+     "twice_real_raw_measure_GeV_minus2": [
+      "0.000004541335867504925352902104745552177",
+      "0.000032612272382396412922546367796463969",
+      "0.00019123239412485853969488620786696286",
+      "0.0027104175639525944970523174390775015",
+      "0.0014870811240285333269173599668396492"
+     ],
+     "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0047521994437881674215189356960505436"
+    }
+   }
+  },
+  "isolated_chain_Born": {
+   "archived": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "-0.00000048003741069426031929232296572544392",
+     "0.000056528152590313914642415990511973023",
+     "0.000057726042551507469803672568022764384",
+     "0.0025666130988363846602612001650893869",
+     "0.0014133967508812827083287637161751815"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.004429300872337471588574212998649014"
+   },
+   "refined": {
+    "twice_real_raw_measure_GeV_minus2": [
+     "-0.00000048003741069426031929232296572544392",
+     "0.000056528152590313914642415990511973023",
+     "0.000057726042551507469803672568022764384",
+     "0.0025666130988363846602611983677386294",
+     "0.0014133967508812827083285289786255028"
+    ],
+    "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0044293008723374715885739761861813101"
+   }
+  },
+  "refined_chain_closure_against_refined_cumulative": "4.8612188126508e-37",
+  "closure_negative_controls": {
+   "change_added_twice_to_cumulative": "rejected: induced four-line chain and its complement fail to close",
+   "direct_change_missing_from_cumulative": "rejected: induced four-line chain and its complement fail to close",
+   "refined_cumulative_with_archived_pieces": "rejected: induced four-line chain and its complement fail to close"
+  },
+  "independent_H11_all_1502_massive_daughters": {
+   "n_l^0_D0496": {
+    "archived_pieces_vs_direct_contraction": "3.02e-23",
+    "refined_pieces_vs_direct_contraction": "6.13e-38",
+    "chain_finite_archived": [
+     "959880.10471674482184205879973840497872",
+     "-72595.025845098783897797762804270803671"
+    ],
+    "chain_finite_refined": [
+     "959880.10471674482184209040507569163657",
+     "-72595.025845098783897801775740317295386"
+    ],
+    "induced_finite_change": [
+     "3.1605337286657846921096417442877853917e-17",
+     "-4.0129360464917145056673235053584329574e-18"
+    ],
+    "induced_relative_finite_change": "3.31e-23",
+    "direct_four_line_finite_change": [
+     "7.3907169768991751787758717016831796737e-17",
+     "4.9054554858456461967187258707139353757e-17"
+    ]
+   },
+   "n_l^1_D0937": {
+    "archived_pieces_vs_direct_contraction": "3.65e-23",
+    "refined_pieces_vs_direct_contraction": "6.27e-38",
+    "chain_finite_archived": [
+     "4338.5733515829687041310195876207164991",
+     "11931.385489939502201037580807125234117"
+    ],
+    "chain_finite_refined": [
+     "4338.5733515829687041305694705628127304",
+     "11931.385489939502201037612040729121628"
+    ],
+    "induced_finite_change": [
+     "-4.5011705790376873473681833085685119767e-19",
+     "3.1233603887510408223032229387354428807e-20"
+    ],
+    "induced_relative_finite_change": "3.55e-23",
+    "direct_four_line_finite_change": [
+     "-1.4704301777868195675908610622372134542e-18",
+     "-6.9856286291452567435981681505434037546e-19"
+    ]
+   }
+  },
+  "finite_raw_Born_error_budget_GeV_minus2": {
+   "scalar_refinement_induced_chain": "-2.34738e-25",
+   "scalar_refinement_direct_four_line": "-9.82306e-25",
+   "scalar_refinement_cumulative": "-1.21704e-24",
+   "boundary_s4_minus_s0_archived": "-2.19639e-31",
+   "boundary_s4_minus_s0_refined": "-2.19639e-31",
+   "orientation_fit_difference_cumulative_s4": "-1.73578e-13",
+   "serialization_38_digits_of_cumulative_finite": "7.44e-41",
+   "unrefined_direct_four_line_words_same_table": 520,
+   "of_which_in_sectors_85_149": 16,
+   "their_summed_absolute_finite_contribution": "0.00511388",
+   "times_largest_measured_relative_scalar_change": "3.24e-23"
+  },
+  "timing_seconds": {
+   "read_and_prepare": 6.480608697980642,
+   "common_equations_and_elimination": 8.597251656465232,
+   "exact_contractions_and_checks": 1.6020468389615417,
+   "assemble_archived_refined_and_controls": 0.7911349879577756,
+   "independent_H11_1502_words": 4.295304506085813,
+   "total": 22.615854118950665
+  }
+ },
+ "production_replay_with_final_verifier": {
+  "logical_sha256": {
+   "generic_table": "c644a013b46d5befcb3b8f8ce502d28b41166857167a61006bbf1b70605d662f",
+   "scalar_points": "51380622d6c465799c82fb01ac083689b2a957a1ff4dacc1df2ab6d99e61faaa",
+   "signed": "20e29cc667baff3c20bd93a0cd1d318c1119c31a38890dc0b1d6d845bd22abff"
+  },
+  "verifier_sha256": "096e551e7b1e81f52296a5824b0673c7a5115a95c651203027e5acde846dbba0",
+  "independent_comparisons": {
+   "500_GeV": {
+    "comparisons": 2364,
+    "max_scaled_difference": "1.3742e-34",
+    "passed": true
+   },
+   "rational_mass_500_GeV": {
+    "comparisons": 2364,
+    "max_scaled_difference": "1.37423e-34",
+    "passed": true
+   },
+   "fixed_mass_paper1": {
+    "comparisons": 2364,
+    "max_scaled_difference": "5.62079e-34",
+    "passed": true
+   }
+  },
+  "seconds": {
+   "three_points": 93.3209931962192,
+   "signed": 24.999828366562724,
+   "compare_three_tables": 6.402140176855028,
+   "end_to_end_driver": 127.79305533505976
+  }
+ }
+}

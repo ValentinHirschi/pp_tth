@@ -305,11 +305,108 @@ def contour_period(eps, X, Y, rational, kappa=mp.mpf(1) / 2, maxdegree=None):
     )
 
 
-def masters(eps, X, Y, kappa=mp.mpf(1) / 2):
-    """int Phi, int Phi u (Gauss functions, Y<0) and int Phi/(1-(X+i0)u)."""
+def _binomial_series(factors, order):
+    """Taylor coefficients of prod (1 + c z)^p through z^(order-1)."""
+    out = [mp.mpf(1)] + [mp.mpf(0)] * (order - 1)
+    for c, p in factors:
+        term, series = mp.mpf(1), [mp.mpf(1)]
+        for k in range(1, order):
+            term *= (p - k + 1) * c / k
+            series.append(term)
+        out = [
+            mp.fsum(out[m] * series[n - m] for m in range(n + 1)) for n in range(order)
+        ]
+    return out
+
+
+def _endpoint_piece(b, const, factors, sign, kappa):
+    """int_0^{z_mid} z^b H(z) dz along z = x(1 + sign*i*kappa*(1-x)), x in [0, 1/2].
+
+    H = const * prod (1 + c z)^p is analytic at z = 0.  The first K Taylor terms
+    are integrated in closed form, z^(b+k+1)/(b+k+1), which is also their analytic
+    continuation to Re b <= -1.  The remainder vanishes like z^(Re b + K) with
+    Re b + K >= 1/2, so the quadrature has no endpoint singularity.  Near z = 0
+    the remainder is summed from its Taylor tail to avoid cancellation.
+    """
+    K = max(0, int(mp.ceil(mp.mpf(1) / 2 - mp.re(b))))
+    # polynomial factors (integer p >= 0) do not limit the Taylor radius
+    singular = [c for c, p in factors if c and not (p == int(mp.re(p)) >= 0)]
+    radius = min([1 / abs(c) for c in singular] or [mp.inf])
+    small = radius / 4
+    tail = K + int(mp.ceil((mp.mp.dps + 10) / mp.log10(4)))
+    coeff = _binomial_series(factors, tail)
+    for k in range(K):
+        if abs(b + k + 1) < mp.mpf(10) ** (-mp.mp.dps // 2):
+            raise ValueError("endpoint exponent at a pole of the continuation")
+    z_mid = mp.mpf(1) / 2 + sign * 1j * kappa / 4
+    closed = mp.fsum(coeff[k] * z_mid ** (b + k + 1) / (b + k + 1) for k in range(K))
+
+    def integrand(x):
+        c = 1 + sign * 1j * kappa * (1 - x)
+        z = x * c
+        if abs(z) < small:
+            # the tail terms fall off at least like (|z|/radius)^k
+            need = int((mp.mp.dps + 10) / mp.log10(radius / abs(z))) + 1
+            rem = mp.polyval(coeff[K : K + need][::-1], z) * z**K
+        else:
+            rem = mp.fprod((1 + cc * z) ** p for cc, p in factors)
+            rem -= mp.polyval(coeff[:K][::-1], z) if K else 0
+        return x**b * c**b * rem * (1 + sign * 1j * kappa * (1 - 2 * x))
+
+    return const * (closed + mp.quad(integrand, [0, mp.mpf(1) / 2]))
+
+
+def euler_period(eps, X, Y, n=(0, 0, -1, 0), kappa=mp.mpf(1) / 2):
+    """Endpoint-stable int_gamma Phi u^n0 (1-u)^n1 (1-(X+i0)u)^nX (1-Yu)^nY du.
+
+    Same upper bulge (X+i0) as contour_period.  Each half is written as
+    z^b H(z) from its own endpoint: z = u, b = 2eps+n0 at u = 0 and z = 1-u,
+    b = -3eps+n1 at u = 1.  _endpoint_piece subtracts the Taylor terms that make
+    the endpoint singular, so the result is accurate for Re b close to -1 and
+    equals the analytic continuation (the value IBP reduction assumes) for
+    Re b <= -1, e.g. for the Euler vectors with n0 <= -1.
+    """
+    n0, n1, nX, nY = n
+    at_zero = _endpoint_piece(
+        2 * eps + n0, 1, [(-1, -3 * eps + n1), (-X, nX), (-Y, -eps + nY)], 1, kappa
+    )
+    at_one = _endpoint_piece(
+        -3 * eps + n1,
+        (1 - X) ** nX * (1 - Y) ** (-eps + nY),
+        [(-1, 2 * eps + n0), (X / (1 - X), nX), (Y / (1 - Y), -eps + nY)],
+        -1,
+        kappa,
+    )
+    return at_zero + at_one
+
+
+# masters() keeps the archived direct quadrature while both endpoint exponents
+# (2eps at u=0, -3eps at u=1) have real part above this floor, i.e. for
+# -1/10 < Re eps < 1/15.  Below it tanh-sinh truncation loses digits: 1e-31 at
+# eps=-2/13 and 7e-9 at eps=3/11 with 40 digits, O(1) as an exponent nears -1.
+DIRECT_ENDPOINT_FLOOR = mp.mpf(-1) / 5
+
+
+def masters(eps, X, Y, kappa=mp.mpf(1) / 2, endpoint="auto"):
+    """int Phi, int Phi u (Gauss functions, Y<0) and int Phi/(1-(X+i0)u).
+
+    endpoint="direct" is the archived contour_period quadrature, "subtracted" the
+    endpoint-stable euler_period, and "auto" uses the direct form only while both
+    endpoint exponents have real part above DIRECT_ENDPOINT_FLOOR.  All archived
+    production contour nodes (|eps| <= 1e-3) and both holdouts lie there, so the
+    archived scalar tables are reproduced bit for bit.
+    """
     m0 = mp.beta(1 + 2 * eps, 1 - 3 * eps) * mp.hyp2f1(eps, 1 + 2 * eps, 2 - eps, Y)
     m1 = mp.beta(2 + 2 * eps, 1 - 3 * eps) * mp.hyp2f1(eps, 2 + 2 * eps, 3 - eps, Y)
-    m2 = contour_period(eps, X, Y, lambda u, w: 1 / (1 - X * u), kappa)
+    if endpoint == "auto":
+        low = min(mp.re(2 * eps), mp.re(-3 * eps))
+        endpoint = "direct" if low > DIRECT_ENDPOINT_FLOOR else "subtracted"
+    if endpoint == "direct":
+        m2 = contour_period(eps, X, Y, lambda u, w: 1 / (1 - X * u), kappa)
+    elif endpoint == "subtracted":
+        m2 = euler_period(eps, X, Y, (0, 0, -1, 0), kappa)
+    else:
+        raise ValueError(endpoint)
     return m0, m1, m2
 
 
