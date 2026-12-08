@@ -7,35 +7,60 @@ const TRY: [(i16, i16, i16); 6] = [
     (4, 7, 8),
     (5, 7, 8),
 ];
-fn active(m: u16) -> Vec<usize> {
-    RHO.iter()
+fn active(m: u16, family: Family) -> Vec<usize> {
+    family
+        .rhos()
+        .iter()
         .enumerate()
-        .filter(|(_, r)| m & (1 << (**r - 1)) != 0)
+        .filter(|(_, r)| **r != 0 && m & (1 << (**r - 1)) != 0)
         .map(|(j, _)| j)
         .collect()
 }
-fn corner(m: u16) -> Powers {
+fn corner(m: u16, family: Family) -> Powers {
     let mut n = [0; 11];
-    for j in active(m) {
+    for j in active(m, family) {
         n[j] = 1;
     }
     n
 }
-fn dotted(c: Powers, dots: &[usize]) -> Powers {
+fn dotted(c: Powers, dots: &[usize], family: Family) -> Powers {
     let mut n = c;
     for &d in dots {
-        let j = RHO.iter().position(|&k| k == d).unwrap();
+        let j = family.rhos().iter().position(|&k| k == d).unwrap();
         assert!(n[j] > 0);
         n[j] += 1;
     }
     n
 }
-fn defs(m: u16) -> Vec<Def> {
-    let c = corner(m);
+fn defs(m: u16, family: Family) -> Vec<Def> {
+    let c = corner(m, family);
     let d = |k: &str, words: &[&[usize]]| Def {
         key: format!("S{m}_{k}"),
-        terms: words.iter().map(|ds| (dotted(c, ds), 1)).collect(),
+        terms: words.iter().map(|ds| (dotted(c, ds, family), 1)).collect(),
     };
+    if family == Family::T2 {
+        return match m {
+            51 => vec![],
+            50 | 55 | 56 | 59 => vec![d("unit", &[&[]])],
+            52 => vec![d("36", &[&[3, 6]]), d("56", &[&[5, 6]])],
+            53 | 54 | 57 => vec![d("5", &[&[5]])],
+            58 => vec![d("5", &[&[5]]), d("4", &[&[4]])],
+            60 => vec![d("5", &[&[5]]), d("3plus4", &[&[3], &[4]])],
+            61 | 62 => vec![d("unit", &[&[]]), d("5", &[&[5]])],
+            63 => {
+                let mut numerator = c;
+                numerator[3] = -1;
+                vec![
+                    d("unit", &[&[]]),
+                    Def {
+                        key: "S63_X".into(),
+                        terms: vec![(numerator, 1)],
+                    },
+                ]
+            }
+            _ => unreachable!(),
+        };
+    }
     match m {
         83 | 92 | 209 | 210 | 212 => vec![],
         87 | 91 | 93 | 94 | 151 | 211 | 213 | 214 => vec![d("unit", &[&[]]), d("5", &[&[5]])],
@@ -66,11 +91,11 @@ fn grade(n: &Powers) -> (i16, i16) {
         n.iter().filter(|z| **z < 0).map(|z| -*z).sum(),
     )
 }
-fn seeds(m: u16, d: i16, r: i16, total: i16) -> Vec<Powers> {
-    let a = active(m);
+fn seeds(m: u16, d: i16, r: i16, total: i16, family: Family) -> Vec<Powers> {
+    let a = active(m, family);
     let isp = (0..11).filter(|i| !a.contains(i)).collect::<Vec<_>>();
     let mut pos = vec![];
-    bounds(corner(m), &a, d, 1, &mut pos);
+    bounds(corner(m, family), &a, d, 1, &mut pos);
     let mut out = vec![];
     for n in pos {
         let dots = grade(&n).0;
@@ -97,6 +122,7 @@ fn seek(
     definitions: &[Def],
     bounds: (i16, i16, i16),
     cap: usize,
+    family: Family,
 ) -> Result<Candidate, String> {
     let t = Instant::now();
     let nm = definitions.len();
@@ -105,13 +131,13 @@ fn seek(
         cols.extend(r.terms.iter().map(|(n, _)| *n));
     }
     let mut rows = vec![];
-    let seeds = seeds(sec, bounds.0, bounds.1, bounds.2);
+    let seeds = seeds(sec, bounds.0, bounds.1, bounds.2, family);
     for (i, &seed) in seeds.iter().enumerate() {
         for op in 0..12 {
             let raw = oracle.row(seed, op);
             let mut row = vec![];
             for (n, c) in raw {
-                if mask(&n)? == sec {
+                if mask(&n, family)? == sec {
                     cols.insert(n);
                     row.push((n, c));
                 }
@@ -185,11 +211,14 @@ pub(super) fn discover(
     out: &str,
     all_proper: bool,
     s95: bool,
+    family: Family,
 ) -> Result<(), String> {
     let started = Instant::now();
     let input: Input = load(path)?;
     let oracle = oracle(&input.event, p, image(&q(epsilon)?, p)?)?;
-    let sectors = if s95 {
+    let sectors = if family == Family::T2 {
+        &T2_SECTORS[..]
+    } else if s95 {
         &S95_SECTORS[..]
     } else if all_proper {
         &ALL_PROPER_SECTORS[..]
@@ -205,8 +234,8 @@ pub(super) fn discover(
     let mut scaleless = 0;
     let mut solved209 = 0;
     for t in input.terms {
-        let s = mask(&t.powers)?;
-        if is_zero(s) {
+        let s = mask(&t.powers, family)?;
+        if is_zero(s, family) {
             scaleless += 1;
             continue;
         }
@@ -221,6 +250,7 @@ pub(super) fn discover(
         remaining += 1;
     }
     let mut report = Campaign {
+        family,
         all_proper,
         s95,
         event: input.event,
@@ -237,12 +267,21 @@ pub(super) fn discover(
         if targets.is_empty() {
             continue;
         }
-        let definitions = defs(sector);
+        let definitions = defs(sector, family);
         let mut attempts = vec![];
         let mut solved = None;
         let mut missing = vec![];
         for limits in TRY {
-            let r = seek(&targets, &oracle, p, sector, &definitions, limits, cap)?;
+            let r = seek(
+                &targets,
+                &oracle,
+                p,
+                sector,
+                &definitions,
+                limits,
+                cap,
+                family,
+            )?;
             eprintln!(
                 "S{sector} {} input, {} missing: {}",
                 targets.len(),
@@ -266,8 +305,8 @@ pub(super) fn discover(
         let mut proper = BTreeSet::new();
         for (n, op) in &selected {
             for (k, _) in oracle.row(*n, *op) {
-                let s = mask(&k)?;
-                if s == sector || is_zero(s) {
+                let s = mask(&k, family)?;
+                if s == sector || is_zero(s, family) {
                     continue;
                 }
                 if s & !sector != 0 {

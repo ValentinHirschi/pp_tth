@@ -55,6 +55,13 @@ struct Shape {
     max_b: f64,
 }
 
+#[derive(Copy, Clone)]
+enum Moment {
+    Finite,
+    First,
+    DottedBubbleFirst,
+}
+
 impl Shape {
     fn new(key: &ScalarSector, point: &BankPoint, light: usize) -> Result<Self, String> {
         if key.masses.len() != 5 || key.masses[light] != Mass::Zero {
@@ -110,7 +117,7 @@ impl Shape {
         })
     }
 
-    fn integrand(&self, x: [f64; 4], lambda: f64, epsilon_power: usize) -> Result<C64, String> {
+    fn integrand(&self, x: [f64; 4], lambda: f64, moment: Moment) -> Result<C64, String> {
         let a: [f64; 4] = self
             .cayley
             .map(|row| row.iter().zip(x).map(|(y, x)| y * x).sum());
@@ -185,10 +192,13 @@ impl Shape {
             b.im = 0.;
         }
         let base = massless_parameter(f, b);
-        let value = if epsilon_power == 0 {
-            base
-        } else {
-            logarithm::first_order(f, b, base, self.scale.ln())
+        let value = match moment {
+            Moment::Finite => base,
+            Moment::First => logarithm::first_order(f, b, base, self.scale.ln()),
+            Moment::DottedBubbleFirst => {
+                -(logarithm::first_order(f, b, base, self.scale.ln()) * 2.
+                    + logarithm::log_massless_fraction(f, b))
+            }
         };
         Ok(det * value * (-1. / (self.scale * self.scale)))
     }
@@ -198,7 +208,7 @@ impl Shape {
         order: usize,
         lambda: f64,
         power: i32,
-        epsilon_power: usize,
+        moment: Moment,
     ) -> Result<C64, String> {
         let nodes = gauss_legendre(order)
             .into_iter()
@@ -216,8 +226,7 @@ impl Shape {
                         for (j, t) in other.iter().zip([u, v, w]) {
                             x[*j] = k * t;
                         }
-                        let term =
-                            self.integrand(x, lambda, epsilon_power)? * (wu * wv * ww * k.powi(4));
+                        let term = self.integrand(x, lambda, moment)? * (wu * wv * ww * k.powi(4));
                         let corrected = term - compensation;
                         let next = value + corrected;
                         compensation = (next - value) - corrected;
@@ -231,6 +240,19 @@ impl Shape {
         }
         Ok(value)
     }
+}
+
+/// Raw epsilon coefficient of T2's mu11 integral with the bubble line rho5
+/// dotted. The analytically eliminated outer line carries power 1+epsilon.
+pub(crate) fn dotted_bubble_first(
+    key: &ScalarSector,
+    point: &BankPoint,
+    light: usize,
+    order: usize,
+    strength: f64,
+    endpoint: i32,
+) -> Result<C64, String> {
+    Shape::new(key, point, light)?.integrate(order, strength, endpoint, Moment::DottedBubbleFirst)
 }
 
 pub fn run(
@@ -265,7 +287,12 @@ pub fn run(
             .ok_or("pentagon has no massless parameter to integrate")?;
         let shape = Shape::new(key, &event.point, light)?;
         let start = Instant::now();
-        let z = shape.integrate(order, lambda, power, epsilon_power)?;
+        let moment = if epsilon_power == 0 {
+            Moment::Finite
+        } else {
+            Moment::First
+        };
+        let z = shape.integrate(order, lambda, power, moment)?;
         values.push(json!({"column":i,"light_slot":light,"re":z.re,"im":z.im,"seconds":start.elapsed().as_secs_f64()}));
     }
     Ok(

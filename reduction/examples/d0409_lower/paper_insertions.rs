@@ -1,4 +1,4 @@
-//! Evaluate the original T1 Insertion expressions at exact regulator and independent propagator values.
+//! Evaluate the published T1 and T2 insertions at exact regulator and independent propagator values.
 use super::*;
 struct Parser<'a> {
     s: &'a [u8],
@@ -124,9 +124,16 @@ fn raw_insertion(key: &str, env: &BTreeMap<String, C>) -> Result<C, String> {
     let prop = |k: char| inv(&env[&format!("z{k}")]);
     if word == "unit" {
         Ok([Q::from(1), Q::new()])
-    } else if word == "2plus3" {
-        let mut v = prop('2');
-        add(&mut v, &prop('3'));
+    } else if word == "mu5" {
+        Ok(mul(&env["Mu11"], &prop('5')))
+    } else if matches!(word, "2plus3" | "3plus4") {
+        let (a, b) = if word == "2plus3" {
+            ('2', '3')
+        } else {
+            ('3', '4')
+        };
+        let mut v = prop(a);
+        add(&mut v, &prop(b));
         Ok(v)
     } else {
         Ok(word
@@ -158,6 +165,7 @@ pub(super) fn check(
         for seed in [5, 13, 19] {
             let mut env = env.clone();
             env.insert("ep".into(), [e.clone(), Q::new()]);
+            env.insert("Mu11".into(), [Q::from((seed + 2, seed + 7)), Q::new()]);
             for i in 1..=11 {
                 env.insert(
                     format!("z{i}"),

@@ -1,6 +1,8 @@
 //! Native, fixed-label D0409 daughters at the actual supplied event.
 #[path = "daughter_roots.rs"]
 mod daughter_roots;
+#[path = "t2_daughter.rs"]
+mod t2_daughter;
 use pp_tth::{
     kinematics::{Orientation, PhaseSpacePoint},
     master_bank::{
@@ -27,6 +29,61 @@ fn q(s: &str) -> Result<Rational, String> {
         .map_err(|e| e.to_string())
 }
 
+pub fn transverse_daughter(table: &Value) -> Result<Value, String> {
+    t2_daughter::from_crossed_event(table)
+}
+
+pub fn simple_roots(table: &Value) -> Result<Value, String> {
+    const LABELS: [&str; 6] = ["sqrtC1", "sqrtG1", "sqrtG2", "sqrtG3", "sqrtG4", "sqrtG5"];
+    let origins = table["sources"]
+        .as_array()
+        .filter(|a| a.len() == 2)
+        .ok_or("two independently checked source routes required")?;
+    for source in origins {
+        let labels = source["root_labels"]
+            .as_array()
+            .ok_or("missing transported roots")?;
+        if source["all_physical_destination_sheets_checked"] != true
+            || LABELS
+                .iter()
+                .any(|s| !labels.iter().any(|l| l.as_str() == Some(s)))
+        {
+            return Err("the source report does not verify the requested endpoint sheets".into());
+        }
+    }
+    let x = table["top_crossed_paper_chart"]
+        .as_array()
+        .ok_or("missing crossed T1 coordinates")?
+        .iter()
+        .map(|v| {
+            v.as_str()
+                .ok_or("expected rational coordinates".to_string())?
+                .parse::<rug::Rational>()
+                .map_err(|e| e.to_string())
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let [a, b, c, s, d, m, h]: [rug::Rational; 7] = x
+        .try_into()
+        .map_err(|_| "seven paper coordinates required")?;
+    let four_m: rug::Rational = m.clone() * 4;
+    let radicands = [
+        h.clone() * (h.clone() - &four_m),
+        a.clone().square() - four_m.clone() * &h,
+        b.clone().square() - four_m.clone() * &h,
+        (h.clone() + &b - &s).square() - four_m.clone() * &s,
+        (h.clone() + &a - &s).square() - four_m * &s,
+        (h.clone() + &c - &d).square() - h.clone() * 4 * (m + &c),
+    ];
+    let roots=LABELS.into_iter().zip(radicands).map(|(name,v)| {
+        let positive=v>=0;
+        let r=rug::Float::with_val(300,v.clone().abs()).sqrt().to_string();
+        json!({"root":name,"radicand":v.to_string(),"re":if positive{&r}else{"0"},"im":if positive{"0"}else{&r},"physical_sheet":"principal"})
+    }).collect::<Vec<_>>();
+    Ok(
+        json!({"top_crossed_paper_chart":table["top_crossed_paper_chart"],"source_endpoints_checked":2,"working_bits":300,"roots":roots}),
+    )
+}
+
 pub fn check_analytic(table: &Value) -> Result<Value, String> {
     const BITS: u32 = 336;
     let x = &table["top_crossed_paper_chart"];
@@ -51,7 +108,9 @@ pub fn check_analytic(table: &Value) -> Result<Value, String> {
             .map_err(|e| e.to_string())
     };
     let mut checks = Vec::new();
-    for (i, expected) in [1, 4].into_iter().zip(gamma) {
+    let t2 = table["native_routing_witness"]["parent"] == "T2";
+    let indices = if t2 { [4, 1] } else { [1, 4] };
+    for (i, expected) in indices.into_iter().zip(gamma) {
         let weights = rows
             .iter()
             .find(|r| r["published_row"] == i)
@@ -69,7 +128,7 @@ pub fn check_analytic(table: &Value) -> Result<Value, String> {
             let bound = number(&cell["absolute_error"])? + rug::Float::with_val(BITS, 1e-80);
             if residual > bound {
                 return Err(format!(
-                    "T1[{i}] at weight {w} differs from the separate gamma integration by {residual}; bound {bound}"
+                    "canonical row {i} at weight {w} differs from the separate gamma integration by {residual}; bound {bound}"
                 ));
             }
             max_ratio = max_ratio.max(residual.to_f64() / bound.to_f64());
@@ -77,22 +136,26 @@ pub fn check_analytic(table: &Value) -> Result<Value, String> {
         }
         checks.push(json!({"published_row":i,"weights":[0,1,2,3,4],"max_scaled_difference":max_error,"max_difference_over_combined_allowance":max_ratio}));
     }
-    Ok(
-        json!({"description":"independent gamma expansion after integrating the massless subloop and the outer beta integral; raw d-dimensional measure","T1_1":"(mt²)^(-2ε) Γ(1+ε) Γ(1+2ε) Γ(1−ε)^2 Γ(1−4ε)/(Γ(1−2ε) Γ(1−3ε))","T1_4":"−1/2 (−s−i0)^(-2ε) Γ(1+2ε) Γ(1−ε)^3/Γ(1−3ε)","working_bits":BITS,"rows":checks}),
-    )
+    let mut report = json!({"description":"independent gamma expansion after integrating the massless subloop and the outer beta integral; raw d-dimensional measure","working_bits":BITS,"rows":checks});
+    report[if t2 { "T2_4" } else { "T1_1" }] =
+        json!("(mt²)^(-2ε) Γ(1+ε) Γ(1+2ε) Γ(1−ε)^2 Γ(1−4ε)/(Γ(1−2ε) Γ(1−3ε))");
+    report[if t2 { "T2_1" } else { "T1_4" }] = json!("−1/2 (−s−i0)^(-2ε) Γ(1+2ε) Γ(1−ε)^3/Γ(1−3ε)");
+    Ok(report)
 }
 
 fn sample(
     dir: &Path,
     end: &Coordinates,
     origin: usize,
+    selection: &str,
 ) -> Result<(Vec<usize>, KernelSolution, Value), String> {
+    let (family, _, _) = de::selection(selection).map_err(|e| e.to_string())?;
     let (start, file) = if origin == 0 {
-        (de::amflow_anchor(), dir.join("T1/boundaries.m"))
+        (de::amflow_anchor(), dir.join(family).join("boundaries.m"))
     } else {
         (
             de::benchmark_points(dir).map_err(|e| e.to_string())?[origin - 1].clone(),
-            dir.join(format!("T1/benchmarks/s{origin}.m")),
+            dir.join(family).join(format!("benchmarks/s{origin}.m")),
         )
     };
     let p = Precision::decimal(105).map_err(|e| e.to_string())?;
@@ -105,16 +168,19 @@ fn sample(
     };
     let (ray, representation) = match CanonicalMasterRay::prepare_with_prescription(
         dir,
-        "T1-95-215",
+        selection,
         &start,
         end,
         height.clone(),
     ) {
         Ok(x) => (
             x,
-            "canonical derivative closure of published rows 78,79,85,86",
+            match selection {
+                "T2" => "complete 19-master canonical T2 system",
+                _ => "canonical derivative closure of published rows 78,79,85,86",
+            },
         ),
-        Err(Error::Unsupported(_)) => (
+        Err(Error::Unsupported(_)) if family == "T1" => (
             CanonicalMasterRay::prepare_with_prescription(dir, "T1", &start, end, height.clone())
                 .map_err(|e| e.to_string())?,
             "full auxiliary T1 system",
@@ -143,15 +209,26 @@ fn sample(
         "positive_threshold_height":height.to_string(),"equation":representation,"rank":ray.master_rows.len(),"root_labels":ray.square_roots,"all_physical_destination_sheets_checked":true,
         "preparation_seconds":ray.preparation.as_secs_f64(),"transport_seconds":seconds,"accepted_charts":solution.diagnostics.steps,"verified_digits":solution.verified_digits});
     eprintln!(
-        "D0409 daughters from s{origin}: {} masters, {:.3}s preparation, {seconds:.3}s transport",
+        "{selection} daughters from s{origin}: {} masters, {:.3}s preparation, {seconds:.3}s transport",
         ray.master_rows.len(),
         ray.preparation.as_secs_f64()
     );
     Ok((ray.master_rows, solution, info))
 }
 
-pub fn run(dir: &Path, event_path: &Path, routing_path: &Path) -> Result<Value, String> {
+pub fn run(
+    dir: &Path,
+    event_path: &Path,
+    routing_path: &Path,
+    selection: &str,
+) -> Result<Value, String> {
     let event = data(event_path)?;
+    let (t2, selector, expected_native, expected_paper) = match selection {
+        "d0409-daughters" => (false, "T1-95-215", 253, 223),
+        "d0409-t2" => (true, "T2", 235, 63),
+        _ => return Err(format!("unknown D0409 selection {selection}")),
+    };
+    let name = "D0409";
     let graph_id = "03d24d5e579365973675dfdb14728450";
     if event["native_graph"]["name"] != "D0409" || event["native_graph"]["id"] != graph_id {
         return Err("the requested source does not identify the routed native D0409 graph".into());
@@ -204,22 +281,34 @@ pub fn run(dir: &Path, event_path: &Path, routing_path: &Path) -> Result<Value, 
         .ok_or("missing graph families")?
         .iter()
         .find(|g| {
-            g["graphs"].as_array().is_some_and(|gs| {
-                gs.iter()
-                    .any(|x| x["name"] == "D0409" && x["id"] == graph_id)
-            })
+            g["graphs"]
+                .as_array()
+                .is_some_and(|gs| gs.iter().any(|x| x["name"] == name && x["id"] == graph_id))
         })
-        .ok_or("missing native D0409 stable record")?;
-    let witness = &found["representative_signed_witnesses"]["T1_7_lines"];
-    if witness["native_mask"] != 253
-        || witness["paper_mask"] != 223
+        .ok_or("missing fixed-label native routing for the requested graph")?;
+    let graph = found["graphs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["id"] == graph_id)
+        .unwrap();
+    let witness = if t2 {
+        &graph["signed_witness"]
+    } else {
+        &found["representative_signed_witnesses"]["T1_7_lines"]
+    };
+    if witness["native_mask"] != expected_native
+        || witness["paper_mask"] != expected_paper
         || witness["top_exchange"] != true
         || witness["beam_exchange"] != false
     {
-        return Err("native seven-line routing does not match the requested crossed event".into());
+        return Err("native fixed-label routing does not match the requested crossed event".into());
     }
-    let (rows, first, first_info) = sample(dir, &end, 4)?;
-    let (rows2, second, second_info) = sample(dir, &end, 0)?;
+    if t2 {
+        t2_daughter::verify_routing(graph, witness)?;
+    }
+    let (rows, first, first_info) = sample(dir, &end, 4, selector)?;
+    let (rows2, second, second_info) = sample(dir, &end, 0, selector)?;
     if rows != rows2 {
         return Err("independent transports changed the master ordering".into());
     }
@@ -237,7 +326,7 @@ pub fn run(dir: &Path, event_path: &Path, routing_path: &Path) -> Result<Value, 
             let bound = first.errors[w][i].clone() + &second.errors[w][i];
             if diff > bound {
                 return Err(format!(
-                    "physical T1 row {row} weight {w}: source-to-source difference {diff} exceeds {bound}"
+                    "physical {selector} row {row} weight {w}: source-to-source difference {diff} exceeds {bound}"
                 ));
             }
             worst = worst.max(diff.to_f64() / p.norm(z).to_f64().max(1.));
@@ -251,6 +340,14 @@ pub fn run(dir: &Path, event_path: &Path, routing_path: &Path) -> Result<Value, 
             weights.push(json!({"weight":w,"re":z.re.to_string(),"im":z.im.to_string(),"absolute_error":errors[w][i].to_string(),"primary_error":first.errors[w][i].to_string(),"alternate_re":alt.re.to_string(),"alternate_im":alt.im.to_string(),"alternate_error":second.errors[w][i].to_string(),"source_difference":diff.to_string()}));
         }
         records.push(json!({"published_row":row,"coefficients":weights}));
+    }
+    let mut table = json!({"graph":name,"graph_stable_id":graph_id,"native_event":source,"native_paper_chart":de::from_bank_point(&native,&Rational::from(1)).map_err(|e|e.to_string())?.map(|x|x.to_string()),
+        "top_crossed_paper_chart":end.clone().map(|x|x.to_string()),"ordering":["v12","v23","v34","v45","v15","mt²","q²"],"native_routing_witness":witness,"mass_shell_and_chart_checked":true,
+        "measure":"d^Dk/(i pi^(D/2)) per loop, D=4-2epsilon; mt²=mu²=1, without exp(EulerGamma*epsilon). mu11=k_perp.k_perp with the published metric.",
+        "sources":[first_info,second_info],"max_scaled_source_difference":worst,"max_difference_over_combined_errors":ratio,"checked_complex_entries":rows.len()*5,
+        "canonical":records});
+    if t2 {
+        return t2_daughter::finish(dir, &end, &rows, table);
     }
     let mut targets = Vec::new();
     let native_rationals = source["coordinates"]
@@ -307,11 +404,7 @@ pub fn run(dir: &Path, event_path: &Path, routing_path: &Path) -> Result<Value, 
         }
         targets.push(json!({"paper_sector_mask":sector,"master":row,"integral":what,"canonical_epsilon_power":eps,"canonical_factor_one_minus_two_epsilon":geom==2,"physical_square_root":root_name,"independent_native_radicand":radicand.to_string(),"root_re":factor.re.to_string(),"root_im":factor.im.to_string(),"raw_integral_laurent":raw}));
     }
-    let mut table = json!({"graph":"D0409","graph_stable_id":graph_id,"native_event":source,"native_paper_chart":de::from_bank_point(&native,&Rational::from(1)).map_err(|e|e.to_string())?.map(|x|x.to_string()),
-        "top_crossed_paper_chart":end.map(|x|x.to_string()),"ordering":["v12","v23","v34","v45","v15","mt²","q²"],"native_routing_witness":witness,"mass_shell_and_chart_checked":true,
-        "measure":"d^Dk/(i pi^(D/2)) per loop, D=4-2epsilon; mt²=mu²=1, without exp(EulerGamma*epsilon). mu11=k_perp.k_perp with the published metric.",
-        "sources":[first_info,second_info],"max_scaled_source_difference":worst,"max_difference_over_combined_errors":ratio,"checked_complex_entries":rows.len()*5,
-        "canonical":records,"six_line_targets":targets});
+    table["six_line_targets"] = json!(targets);
     table["independent_exact_subtopologies"] = check_analytic(&table)?;
     Ok(table)
 }

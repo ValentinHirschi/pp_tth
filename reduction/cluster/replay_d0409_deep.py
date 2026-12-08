@@ -8,10 +8,17 @@ from replay_d0409_sector215 import add, axpy, ordinary, read, residue
 from replay_d0409_lower import polynomial, sector
 
 
-def no_scale(mask):
+def no_scale(mask, t2=False):
     def positive(rho):
         return bool(mask & (1 << (rho - 1)))
 
+    if t2:
+        return (
+            mask.bit_count() <= 2
+            or not (positive(5) and positive(6))
+            or not any(positive(r) for r in (1, 2, 3, 4))
+            or mask == 49
+        )
     return (
         mask.bit_count() <= 2
         or not positive(5)
@@ -21,15 +28,15 @@ def no_scale(mask):
     )
 
 
-def raw_source(packed, e, p, all_proper=False):
+def raw_source(packed, e, p, all_proper=False, classify=sector, t2=False):
     denominators = [polynomial(a, e, p) for a in packed.get("denominators", [])]
     source = [{}, {}]
     count = 0
     for term in packed["terms"]:
         if isinstance(term, dict):
             n = tuple(term["powers"])
-            m = sector(n)
-            if no_scale(m) or (m == 209 and not all_proper):
+            m = classify(n)
+            if no_scale(m, t2) or (m == 209 and not all_proper):
                 continue
             count += 1
             for j, c in enumerate(term["coefficient"]):
@@ -39,8 +46,8 @@ def raw_source(packed, e, p, all_proper=False):
             continue
         n, pair = term
         n = tuple(n)
-        m = sector(n)
-        if no_scale(m) or (m == 209 and not all_proper):
+        m = classify(n)
+        if no_scale(m, t2) or (m == 209 and not all_proper):
             continue
         count += 1
         for j, (den, scale, powers) in enumerate(pair):
@@ -85,7 +92,26 @@ def verify(source, packed, plan, prime, epsilon, reverse=False):
         key=lambda e: e["edge"],
     )
     derive, _ = ordinary(edges, [residue(k, prime) for k in plan["event"]], prime, d)
-    physical, count = raw_source(packed, e, prime, plan.get("all_proper", False))
+    t2 = plan.get("family") == "T2"
+    classify = sector
+    if t2:
+        witness = packed.get("witness", {})
+        if (
+            witness.get("parent") != "T2"
+            or witness.get("paper_mask") != 63
+            or witness.get("native_mask") != 235
+        ):
+            raise ValueError("missing signed T2 witness for the e9 projection")
+        slot_order = {v["edge"] - 5: v["rho"] for v in witness["edges"]}
+
+        def classify(n):
+            if any(i not in slot_order and k > 0 for i, k in enumerate(n)):
+                raise ValueError("positive denominator outside T2 witness")
+            return sum(1 << (r - 1) for i, r in slot_order.items() if n[i] > 0)
+
+    physical, count = raw_source(
+        packed, e, prime, plan.get("all_proper", False), classify, t2
+    )
     raw_masters = [{}, {}]
     counts = []
     fit_order = []
@@ -93,7 +119,7 @@ def verify(source, packed, plan, prime, epsilon, reverse=False):
         sec = block["paper_sector"]
 
         def local(n):
-            return isinstance(n, tuple) and sector(n) == sec
+            return isinstance(n, tuple) and classify(n) == sec
 
         def priority(n):
             return (sum(k - 1 for k in n if k > 0), sum(-k for k in n if k < 0), n)
@@ -107,7 +133,9 @@ def verify(source, packed, plan, prime, epsilon, reverse=False):
         for n, op in block["selected_ordinary_seed_and_operator"]:
             # Keep every lower-sector entry, including it in the same row as the cut coefficients.
             r = derive(tuple(n), op)
-            equations.append({j: c for j, c in r.items() if not no_scale(sector(j))})
+            equations.append(
+                {j: c for j, c in r.items() if not no_scale(classify(j), t2)}
+            )
         if reverse:
             equations.reverse()
         cols = sorted(
@@ -177,6 +205,39 @@ def verify(source, packed, plan, prime, epsilon, reverse=False):
     }
 
 
+def require_held_out_prime(prime, fit):
+    previous = set(fit["primes"])
+    previous.add(fit["initial_independent_constraint"]["prime"])
+    previous.update(field["prime"] for field in fit["final_independent_fields"])
+    if prime in previous:
+        raise ValueError(f"prime {prime} already occurs in this reconstruction or its controls")
+
+
+def check_fit(result, fit, *, require_unused_prime=False):
+    prime = result["prime"]
+    if require_unused_prime:
+        require_held_out_prime(prime, fit)
+        result["prime_absent_from_reconstruction_and_controls"] = True
+    e = residue(result["epsilon"], prime)
+    for i, r in enumerate(fit["terms"]):
+        if r["raw_master"] != result["names"][i // 2] or r["component"] != (
+            "real" if i % 2 == 0 else "imaginary"
+        ):
+            raise ValueError("fitted raw direction order differs")
+        v = (
+            polynomial(r["numerator"], e, prime)
+            * pow(polynomial(r["denominator"], e, prime), -1, prime)
+            % prime
+        )
+        if v != result["weights_real_imaginary"][i]:
+            raise ValueError(
+                "exact reconstructed weight differs from independent original-row reduction"
+            )
+    if len(fit["terms"]) != len(result["weights_real_imaginary"]):
+        raise ValueError("incomplete fitted source directions")
+    result["verified_exact_regulator_coefficients"] = len(fit["terms"])
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source")
@@ -189,7 +250,11 @@ def main():
         "--fit", help="also check every exact complex Q(epsilon) coefficient"
     )
     cli.add_argument("--reverse", action="store_true")
+    cli.add_argument("--unused-prime", action="store_true",
+                     help="require the prime to be absent from the fit and its recorded controls")
     a = cli.parse_args()
+    if a.unused_prime and not a.fit:
+        cli.error("--unused-prime requires the fit to check")
     result = verify(
         read(a.source), read(a.packed), read(a.plan), a.prime, a.epsilon, a.reverse
     )
@@ -206,25 +271,7 @@ def main():
                 raise ValueError(f"independent comparison failed for {k}")
         result["matched_full_Rust_probe"] = True
     if a.fit:
-        fit = read(a.fit)
-        e = residue(a.epsilon, a.prime)
-        for i, r in enumerate(fit["terms"]):
-            if r["raw_master"] != result["names"][i // 2] or r["component"] != (
-                "real" if i % 2 == 0 else "imaginary"
-            ):
-                raise ValueError("fitted raw direction order differs")
-            v = (
-                polynomial(r["numerator"], e, a.prime)
-                * pow(polynomial(r["denominator"], e, a.prime), -1, a.prime)
-                % a.prime
-            )
-            if v != result["weights_real_imaginary"][i]:
-                raise ValueError(
-                    "exact reconstructed weight differs from independent original-row reduction"
-                )
-        if len(fit["terms"]) != len(result["weights_real_imaginary"]):
-            raise ValueError("incomplete fitted source directions")
-        result["verified_exact_regulator_coefficients"] = len(fit["terms"])
+        check_fit(result, read(a.fit), require_unused_prime=a.unused_prime)
     print(json.dumps(result, separators=(",", ":")))
 
 

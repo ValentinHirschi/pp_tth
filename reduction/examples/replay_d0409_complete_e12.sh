@@ -44,6 +44,8 @@ combine() {
     python3 -B reduction/cluster/d0409_shared_master_errors.py > "$work/shared-master-errors.json"
   fi
   cmp "$work/shared-master-errors.json" "$fx/two-loop-gg-d0409-e12-shared-master-errors.json"
+  python3 -B reduction/cluster/verify_d0409_e12_fresh.py "$fx" "$work/dot11.json" > "$work/fresh-field.json"
+  cmp "$work/fresh-field.json" "$fx/two-loop-gg-d0409-e12-fresh-field.json"
 }
 if [[ $mode == verify ]]; then
   combine "$work/physical.json" "$work/difference_physical.json" "$work/pole.json" "$work/difference_pole.json"

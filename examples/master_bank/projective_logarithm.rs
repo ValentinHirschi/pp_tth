@@ -79,6 +79,27 @@ pub(super) fn first_order(a: C64, b: C64, finite: C64, log_scale: f64) -> C64 {
     finite * (1. - EULER - log_scale) - log_t - log_c
 }
 
+/// The logarithm of the eliminated line's normalized Feynman parameter is
+/// log(z/U)=log(1-t). Its exact integral uses the same physical log branches.
+pub(super) fn log_massless_fraction(a: C64, b: C64) -> C64 {
+    let one = C64::new(1., 0.);
+    let delta = a - b;
+    if norm(delta) < 0.125 * norm(b) {
+        let z = -delta / b;
+        let mut power = one;
+        let mut harmonic = 1.;
+        let mut sum = C64::new(0., 0.);
+        for k in 0..22 {
+            let n = k as f64;
+            harmonic += 1. / (n + 2.);
+            sum -= power * ((n + 1.) * harmonic / (n + 2.));
+            power *= z;
+        }
+        return sum / (b * b);
+    }
+    ((b / a) * (log_lower(a) - log_lower(b)) - dilog(one - b / a)) / (delta * delta)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -115,6 +136,7 @@ mod tests {
         ] {
             let exact = first_order(a, b, super::super::massless_parameter(a, b), 0.);
             let mut measured = C64::new(0., 0.);
+            let mut fraction = C64::new(0., 0.);
             let grid = super::super::gauss_legendre(128);
             for panel in 0..8 {
                 for &(node, weight) in &grid {
@@ -123,6 +145,9 @@ mod tests {
                     let c = b + (a - b) * t;
                     measured += (one * (1. - 0.5772156649015329 - t.ln()) - log_lower(c)) / (c * c)
                         * (2. * u * weight * t / 8.);
+                    let t = 1. - u * u;
+                    let c = b + (a - b) * t;
+                    fraction += one / (c * c) * (4. * u * weight * t * u.ln() / 8.);
                 }
             }
             assert!(
@@ -130,6 +155,7 @@ mod tests {
                 "A={a}, B={b}, closed form {exact}, quadrature {measured}, difference {}",
                 norm(exact - measured)
             );
+            assert!(norm(log_massless_fraction(a, b) - fraction) < 4e-11);
         }
     }
 }

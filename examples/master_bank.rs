@@ -5,6 +5,8 @@ mod box_oracle;
 mod campaign;
 #[path = "master_bank/physical.rs"]
 mod physical;
+#[path = "master_bank/physical_t0.rs"]
+mod physical_t0;
 #[path = "master_bank/projective_pentagon.rs"]
 mod projective_pentagon;
 #[path = "master_bank/published.rs"]
@@ -79,25 +81,34 @@ fn main() -> Result<(), String> {
         );
         return Ok(());
     }
-    if first == "d0409-analytic" {
+    if matches!(
+        first.as_str(),
+        "d0409-analytic" | "d0409-roots" | "d0409-t2-hv"
+    ) {
         let path = args
             .next()
             .unwrap_or_else(|| "benchmarks/two-loop-D0409-matched-masters.json".into());
         let data: Value =
             serde_json::from_reader(std::fs::File::open(path).map_err(|e| e.to_string())?)
                 .map_err(|e| e.to_string())?;
-        let report = two_loop_event::check_analytic(&data)?;
+        let report = match first.as_str() {
+            "d0409-roots" => two_loop_event::simple_roots(&data)?,
+            "d0409-t2-hv" => two_loop_event::transverse_daughter(&data)?,
+            _ => two_loop_event::check_analytic(&data)?,
+        };
         println!(
             "{}",
             serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
         );
         return Ok(());
     }
-    if first == "d0409-daughters" {
+    if matches!(first.as_str(), "d0409-daughters" | "d0409-t2") {
         let directory = args
             .next()
-            .ok_or("d0409-daughters requires the 2312.08131v2 ancillary directory")?;
-        let event = args.next().ok_or("supply the native D0409 source file")?;
+            .ok_or("supply the 2312.08131v2 ancillary directory")?;
+        let event = args
+            .next()
+            .ok_or("supply the matching native graph projection file")?;
         let routing = args
             .next()
             .ok_or("supply the native eight-line classification")?;
@@ -105,6 +116,7 @@ fn main() -> Result<(), String> {
             std::path::Path::new(&directory),
             std::path::Path::new(&event),
             std::path::Path::new(&routing),
+            &first,
         )?;
         println!(
             "{}",

@@ -1,4 +1,4 @@
-//! Modular evaluation of the full sector-215 daughter projection with the complete proper row tails.
+//! Reconstruct the ordinary daughter coefficients in the regulator, including their lower sectors.
 use super::*;
 use crate::regulator::{QQ, V, crt, fit, next_prime, pol_from, val};
 use rug::Integer;
@@ -30,7 +30,9 @@ impl Data {
         let plan: Campaign = load(plan)?;
         if plan.event != source.event
             || plan.sectors.len()
-                != if plan.s95 {
+                != if plan.family == Family::T2 {
+                    T2_SECTORS.len()
+                } else if plan.s95 {
                     S95_SECTORS.len()
                 } else if plan.all_proper {
                     ALL_PROPER_SECTORS.len()
@@ -42,8 +44,8 @@ impl Data {
         }
         let mut input = vec![];
         for t in source.terms.drain(..) {
-            let m = mask(&t.powers)?;
-            if is_zero(m) || (m == 209 && !plan.all_proper) {
+            let m = mask(&t.powers, plan.family)?;
+            if is_zero(m, plan.family) || (m == 209 && !plan.all_proper) {
                 continue;
             }
             let [a, b] = t.coefficient;
@@ -86,11 +88,11 @@ impl Data {
                 let mut top = vec![];
                 let mut proper = vec![];
                 for (n, c) in row {
-                    let m = mask(&n)?;
+                    let m = mask(&n, self.plan.family)?;
                     if m == sec {
                         cols.insert(n);
                         top.push((n, c));
-                    } else if !is_zero(m) {
+                    } else if !is_zero(m, self.plan.family) {
                         proper.push((n, c));
                     }
                 }
@@ -408,6 +410,9 @@ pub(super) fn run(bank: &str, plan: &str, budget: usize, out: &str) -> Result<()
         let mut report = json!({"schema":"pp-tth.d0409.deeper-ordinary-weights.v1","all_original_S215_proper":data.plan.all_proper,"event":data.plan.event,"source_targets":data.input.len(),"raw_labels":names,"terms":terms,"primes":primes,"CRT_bits":modulus.significant_bits(),"num_den_lengths":shape,"training_regulators":training,"off_training_regulators":heldouts,"all_regulator_attempts":attempted,"initial_independent_constraint":{"prime":control1,"epsilon_residues":check_x,"weights":check_y},"final_independent_fields":test,"remaining_by_batch":progress,"seconds":begin.elapsed().as_secs_f64()});
         if data.plan.s95 {
             report["complete_S95_proper"] = json!(true);
+        }
+        if data.plan.family == Family::T2 {
+            report["full_e9_T2_projection"] = json!(true);
         }
         write(out, &report)?;
         return Ok(());
