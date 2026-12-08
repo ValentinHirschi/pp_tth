@@ -28,10 +28,13 @@ fn dot(c: i16, i: usize) -> Powers {
     n
 }
 fn targets(floor: i16) -> Vec<Powers> {
-    [corner(1), corner(2), corner(3)]
-        .into_iter()
+    target_range(floor, 2)
+}
+fn target_range(floor: i16, highest_seed: i16) -> Vec<Powers> {
+    (1..=highest_seed + 1)
+        .map(corner)
         .chain((floor..-1).map(corner))
-        .chain((floor..=2).flat_map(|c| (1..5).map(move |i| dot(c, i))))
+        .chain((floor..=highest_seed).flat_map(|c| (1..5).map(move |i| dot(c, i))))
         .collect()
 }
 fn add(f: &Zp64, r: &mut Row, n: Powers, v: Zp) {
@@ -217,9 +220,20 @@ fn native(
     reverse: bool,
     floor: i16,
 ) -> Result<(Vec<Row>, Value), String> {
-    let inputs = targets(floor);
+    native_range(f, point, templates, beta, reverse, floor, 2)
+}
+fn native_range(
+    f: &Zp64,
+    point: [Zp; 7],
+    templates: &GeneratedRows<5>,
+    beta: Zp,
+    reverse: bool,
+    floor: i16,
+    highest_seed: i16,
+) -> Result<(Vec<Row>, Value), String> {
+    let inputs = target_range(floor, highest_seed);
     let mut rows = vec![];
-    for c in floor..=2i16 {
+    for c in floor..=highest_seed {
         let n = corner(c);
         let mut vals = n.map(|v| signed(f, v));
         vals[0] = f.add(&vals[0], &beta);
@@ -355,4 +369,51 @@ pub fn measure_range(
     Ok(
         json!({"schema":"pp-tth-two-loop-integrated-fractional-outer-v1","sector":route.name(),"source":source,"first_integer_label":"c in I(A,B,X^c,T1^a1,...,T4^a4); after integrating k, the outer X exponent is c+2-d/2.","undotted_top_basis":[corner(-1),corner(0)],"all_proper_spectator_pinches_retained":true,"targets":targets(floor),"setup_seconds":setup,"samples":samples,"total_seconds":start.elapsed().as_secs_f64()}),
     )
+}
+
+/// Fresh ordinary fractional-index rows for the full-spectator S95 corner range.
+pub fn s95_native_corners(
+    prime: u64,
+    dimension: &rug::Rational,
+    chart: &[rug::Rational; 6],
+    floor: i16,
+    highest: i16,
+) -> Result<(BTreeMap<i16, BTreeMap<[i16; 5], u64>>, Value), String> {
+    if !(-20..=-1).contains(&floor) || !(1..=20).contains(&highest) {
+        return Err("S95 verification takes at least one corner on each side of the basis".into());
+    }
+    let at = Instant::now();
+    let ops = GeneratedRows::<5>::compile(&source(PentagonRoute::D0409Paper95), &ROUTED_VARS, 5)?;
+    let f = Zp64::new(prime);
+    let mut pt = [f.zero(); 7];
+    for (dst, src) in pt.iter_mut().zip(std::iter::once(dimension).chain(chart)) {
+        *dst = image(&f, &Rational::from(src.clone()))?;
+    }
+    let beta = f.sub(&f.to_element(2), &f.div(&pt[0], &f.to_element(2)));
+    let setup = at.elapsed().as_secs_f64();
+    let at = Instant::now();
+    let (direct, stats) = native_range(&f, pt, &ops, beta, false, floor, highest - 1)?;
+    let forward = at.elapsed().as_secs_f64();
+    let at = Instant::now();
+    let (reverse, _) = native_range(&f, pt, &ops, beta, true, floor, highest - 1)?;
+    if direct != reverse {
+        return Err("S95 independently selected outer IBP rows disagree".into());
+    }
+    let result = target_range(floor, highest - 1)
+        .into_iter()
+        .zip(direct)
+        .filter(|(n, _)| n[1..] == [1; 4])
+        .map(|(n, r)| {
+            (
+                n[0],
+                r.into_iter()
+                    .map(|(k, v)| (k, f.from_element(&v)))
+                    .collect(),
+            )
+        })
+        .collect();
+    Ok((
+        result,
+        json!({"rank_and_shape":stats,"template_seconds":setup,"first_elimination_seconds":forward,"fresh_reverse_elimination_seconds":at.elapsed().as_secs_f64()}),
+    ))
 }

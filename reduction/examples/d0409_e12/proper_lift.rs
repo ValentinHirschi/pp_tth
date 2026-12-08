@@ -1,5 +1,7 @@
 //! Lift all sector-215 lower-sector weights. Regulator denominators are discovered in three prime fields.
 use super::*;
+#[path = "proper_denominators.rs"]
+mod denominators;
 struct Entry {
     powers: Powers,
     component: usize,
@@ -107,30 +109,15 @@ pub(in super::super) fn exact(args: &[String]) -> Result<(), String> {
     if fields.len() < 3 || data["event"] != json!(inputs.event) {
         return Err("proper profiles need a common event and three fields".into());
     }
-    let p0 = fields[0]["prime"].as_u64().unwrap();
-    let m0 = Integer::from(p0);
+    let (denominators, den_probes, den_metrics) = denominators::recover(&inputs, fields, max)?;
     let mut entries = vec![];
-    for (i, t) in fields[0]["terms"].as_array().unwrap().iter().enumerate() {
+    for t in fields[0]["terms"].as_array().unwrap() {
         let k: Powers = serde_json::from_value(t["powers"].clone()).map_err(|e| e.to_string())?;
         for z in 0..2 {
             let c = &t["coefficient"][z];
             let d =
                 serde_json::from_value::<V>(c["denominator"].clone()).map_err(|e| e.to_string())?;
-            let den = d
-                .iter()
-                .map(|a| rr(&Integer::from(*a), &m0))
-                .collect::<Option<Vec<Q>>>()
-                .ok_or("a denominator needs a larger CRT bound")?;
-            for f in &fields[1..] {
-                let p = f["prime"].as_u64().unwrap();
-                let q = &f["terms"][i];
-                if q["powers"] != t["powers"]
-                    || q["coefficient"][z]["denominator"]
-                        != json!(den.iter().map(|v| image(v, p)).collect::<V>())
-                {
-                    return Err("failed exact denominator cross-prime verification".into());
-                }
-            }
+            let den = denominators[&d].clone();
             let degree = c["numerator"]
                 .as_array()
                 .ok_or("missing modular numerator")?
@@ -156,7 +143,7 @@ pub(in super::super) fn exact(args: &[String]) -> Result<(), String> {
     let mut m = Integer::from(1);
     let mut primes = vec![];
     let mut p = 1_000_000_007;
-    let mut probes = nref;
+    let mut probes = nref + den_probes;
     let mut bins = vec![];
     let mut remaining = entries.len();
     for i in 0..max {
@@ -227,7 +214,12 @@ pub(in super::super) fn exact(args: &[String]) -> Result<(), String> {
         let c=pair.iter().map(|r|json!({"numerator":poly::text(r.exact.as_ref().unwrap()),"denominator":poly::text(&r.den),"pole_order_at_zero":r.den.iter().position(|v|v!=&0).unwrap()})).collect::<Vec<_>>();
         terms.push(json!({"powers":pair[0].powers,"coefficient":c}));
     }
-    let result = json!({"schema":"pp-tth.d0409.e12.sector215-exact-proper.v1","event":inputs.event,"variable":"epsilon","dimension":"4-2*epsilon","integral_order":"native D1,...,D8,Z1,Z2,Z3","coefficient_order":["real","imaginary"],"terms":terms,"proper_integrals":entries.len()/2,"three_field_discovery_primes":fields.iter().map(|v|&v["prime"]).collect::<Vec<_>>(),"lifting_primes":primes,"crt_bits":m.significant_bits(),"two_unused_primes":[known,fresh],"probes_beyond_discovery":probes,"progress_components_remaining":bins,"seconds":start.elapsed().as_secs_f64()});
+    let mut result = json!({"schema":"pp-tth.d0409.e12.sector215-exact-proper.v1","event":inputs.event,"variable":"epsilon","dimension":"4-2*epsilon","integral_order":"native D1,...,D8,Z1,Z2,Z3","coefficient_order":["real","imaginary"],"terms":terms,"proper_integrals":entries.len()/2,"three_field_discovery_primes":fields.iter().map(|v|&v["prime"]).collect::<Vec<_>>(),"lifting_primes":primes,"crt_bits":m.significant_bits(),"two_unused_primes":[known,fresh],"probes_beyond_discovery":probes,"progress_components_remaining":bins,"seconds":start.elapsed().as_secs_f64()});
+    if let Some(sec) = inputs.daughter {
+        result["schema"] = json!("pp-tth.d0409.below215.exact-proper.v1");
+        result["paper_sector"] = json!(sec);
+        result["regulator_denominators"] = den_metrics;
+    }
     write(&args[4], &result)?;
     println!(
         "{} fully lifted lower integrals, {} primes, {probes} probes, {:.3}s",

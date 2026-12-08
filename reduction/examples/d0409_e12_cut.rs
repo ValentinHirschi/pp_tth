@@ -353,6 +353,9 @@ fn run(
 }
 fn main() -> Result<(), String> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().is_some_and(|s| s == "sunset209") {
+        return fit215::sunset209(&args[1..]);
+    }
     if args.first().is_some_and(|s| s == "fit") {
         return fit215::main(&args[1..]);
     }

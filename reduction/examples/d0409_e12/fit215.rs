@@ -1,7 +1,5 @@
 //! Reconstruct the four physical coefficients of the two actual sector-215 masters over Q(epsilon).
-use super::{
-    Bank, Edge, Powers, Source, algebra, corner, degree, mu, on_cut, poly, reference, seeds, sparse,
-};
+use super::{Bank, Edge, Powers, Source, algebra, corner, mu, poly, reference, seeds, sparse};
 use rug::{Integer, Rational as Q};
 use serde_json::{Value, json};
 use std::{
@@ -10,9 +8,9 @@ use std::{
     path::Path,
     time::Instant,
 };
-type V = Vec<u64>;
-type Rat = (V, V);
-type QQ = (Vec<Q>, Vec<Q>);
+#[path = "regulator.rs"]
+mod regulator;
+use regulator::*;
 struct Weight {
     n: Powers,
     coeff: [Vec<Q>; 3],
@@ -21,7 +19,10 @@ struct Inputs {
     edges: Vec<Edge>,
     event: [String; 6],
     targets: Vec<Weight>,
-    mu: BTreeMap<Powers, Q>,
+    masters: Vec<BTreeMap<Powers, Q>>,
+    active: Vec<usize>,
+    daughter: Option<u16>,
+    published_rows: Vec<u16>,
     seeds: Vec<Powers>,
     sources: Vec<usize>,
 }
@@ -30,6 +31,7 @@ struct Probe {
     raw: Vec<(sparse::Row, Option<usize>)>,
     weights: Vec<(usize, [V; 3])>,
     m0: usize,
+    nmasters: usize,
     lower: Vec<Powers>,
     lower_rows: Vec<sparse::Row>,
 }
@@ -38,13 +40,108 @@ fn image(q: &Q, p: u64) -> u64 {
     let d = u64::from(q.denom().mod_u(p as u32));
     n * sparse::inverse(d, p) % p
 }
-fn val(c: &V, e: u64, p: u64) -> u64 {
-    c.iter().rev().fold(0, |s, a| (s * e + a) % p)
-}
 impl Inputs {
     fn read(input: &str, plan: &str) -> Result<Self, String> {
         let v: Value = serde_json::from_slice(&std::fs::read(plan).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
+        let src: Source =
+            serde_json::from_str(include_str!("../../fixtures/two-loop-gg-d0409-source.json"))
+                .map_err(|e| e.to_string())?;
+        let mut edges = src
+            .native_graph
+            .edges
+            .into_iter()
+            .filter(|e| !e.external)
+            .collect::<Vec<_>>();
+        edges.sort_by_key(|e| e.edge);
+        if let Some(sec) = v["paper_sector"].as_u64() {
+            #[derive(serde::Deserialize)]
+            struct F {
+                numerator: Vec<String>,
+                denominator: Vec<String>,
+            }
+            #[derive(serde::Deserialize)]
+            struct Entry {
+                powers: Powers,
+                coefficient: [F; 2],
+            }
+            #[derive(serde::Deserialize)]
+            struct Lower {
+                event: [String; 6],
+                terms: Vec<Entry>,
+            }
+            if v["target_count_resolved"] != v["physical_targets"]
+                || v["target_count_unresolved"] != 0
+            {
+                return Err("unresolved lower sector plan".into());
+            }
+            let lower: Lower =
+                serde_json::from_slice(&std::fs::read(input).map_err(|e| e.to_string())?)
+                    .map_err(|e| e.to_string())?;
+            let paper = [2, 3, 1, 4, 7, 8, 5];
+            let active = paper
+                .iter()
+                .enumerate()
+                .filter(|(_, k)| sec & (1 << (**k - 1)) != 0)
+                .map(|(i, _)| i)
+                .collect::<Vec<_>>();
+            let mut targets = vec![];
+            for t in lower.terms {
+                if t.powers[7] > 0 {
+                    return Err("positive e12 index outside the routed e12 daughter".into());
+                }
+                let mask = paper
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| t.powers[*i] > 0)
+                    .fold(0u64, |a, (_, k)| a | 1 << (k - 1));
+                if mask != sec {
+                    continue;
+                }
+                let [re, im] = t.coefficient;
+                let dre = poly::from_strings(&re.denominator)?;
+                let dim = poly::from_strings(&im.denominator)?;
+                let d = poly::lcm(&dre, &dim)?;
+                let nr = poly::mul(&poly::from_strings(&re.numerator)?, &poly::exact(&d, &dre)?);
+                let ni = poly::mul(&poly::from_strings(&im.numerator)?, &poly::exact(&d, &dim)?);
+                targets.push(Weight {
+                    n: t.powers,
+                    coeff: [nr, ni, d],
+                });
+            }
+            if targets.len() != v["physical_targets"].as_u64().unwrap() as usize {
+                return Err("lower weight count mismatch".into());
+            }
+            let mut masters = vec![];
+            let mut published_rows = vec![];
+            for m in v["published_definitions"]
+                .as_array()
+                .ok_or("missing master definitions")?
+            {
+                let n: Powers = serde_json::from_value(m["raw_native_indices"].clone())
+                    .map_err(|e| e.to_string())?;
+                masters.push(BTreeMap::from([(n, Q::from(1))]));
+                published_rows.push(m["published_T1_row"].as_u64().unwrap() as u16);
+            }
+            let rows: Vec<(Powers, usize)> =
+                serde_json::from_value(v["selected_ordinary_seed_and_operator"].clone())
+                    .map_err(|e| e.to_string())?;
+            let nm = masters.len();
+            let mut sources = (0..nm).collect::<Vec<_>>();
+            sources.extend(rows.iter().enumerate().map(|(i, x)| nm + 12 * i + x.1));
+            let seeds = rows.into_iter().map(|x| x.0).collect();
+            return Ok(Self {
+                edges,
+                event: lower.event,
+                targets,
+                masters,
+                active,
+                daughter: Some(sec as u16),
+                published_rows,
+                seeds,
+                sources,
+            });
+        }
         let roots: Vec<usize> =
             serde_json::from_value(v["selected_sources"].clone()).map_err(|e| e.to_string())?;
         if v["resolved_target_count"] != 90 || v["unresolved_target_count"] != 0 {
@@ -63,22 +160,15 @@ impl Inputs {
                 ],
             });
         }
-        let src: Source =
-            serde_json::from_str(include_str!("../../fixtures/two-loop-gg-d0409-source.json"))
-                .map_err(|e| e.to_string())?;
-        let mut edges = src
-            .native_graph
-            .edges
-            .into_iter()
-            .filter(|e| !e.external)
-            .collect::<Vec<_>>();
-        edges.sort_by_key(|e| e.edge);
         let chart = bank.event.each_ref().map(|s| algebra::q(s).unwrap());
         Ok(Self {
             edges,
             event: bank.event,
             targets,
-            mu: mu(&chart)?,
+            masters: vec![BTreeMap::from([(corner(), Q::from(1))]), mu(&chart)?],
+            active: super::ACTIVE.to_vec(),
+            daughter: None,
+            published_rows: vec![85, 86],
             seeds: seeds(
                 v["dots"].as_i64().unwrap() as i16,
                 v["isp_degree"].as_i64().unwrap() as i16,
@@ -93,20 +183,25 @@ impl Inputs {
             point[i + 1] = f.rational(s)?;
         }
         let oracle = reference::Reference::new(f, point, &self.edges)?;
-        let mut ids = BTreeSet::from([corner()]);
-        ids.extend(self.mu.keys().copied().filter(|n| on_cut(*n)));
-        ids.extend(self.targets.iter().map(|w| w.n));
+        let nmasters = self.masters.len();
+        let on_cut = |n: Powers| self.active.iter().all(|&i| n[i] > 0);
+        let mut ids = self.targets.iter().map(|w| w.n).collect::<BTreeSet<_>>();
+        for def in &self.masters {
+            ids.extend(def.keys().copied().filter(|n| on_cut(*n)));
+        }
         let mut r = vec![];
-        let mut low = vec![
-            BTreeMap::new(),
-            self.mu
-                .iter()
-                .filter(|(n, _)| !on_cut(**n))
-                .map(|(n, c)| (*n, image(c, p)))
-                .collect(),
-        ];
-        for &source in self.sources.iter().filter(|i| **i >= 2) {
-            let u = source - 2;
+        let mut low = self
+            .masters
+            .iter()
+            .map(|def| {
+                def.iter()
+                    .filter(|(n, _)| !on_cut(**n))
+                    .map(|(n, q)| (*n, image(q, p)))
+                    .collect::<BTreeMap<_, _>>()
+            })
+            .collect::<Vec<_>>();
+        for &source in self.sources.iter().filter(|i| **i >= nmasters) {
+            let u = source - nmasters;
             let ord = u % 12;
             let seed = self.seeds[u / 12];
             let mut row = oracle.row(seed, ord);
@@ -126,7 +221,11 @@ impl Inputs {
         }
         let mut cols = ids.into_iter().collect::<Vec<_>>();
         cols.sort_by_key(|&n| {
-            let (d, g) = degree(n);
+            let d: i16 = self.active.iter().map(|&i| n[i] - 1).sum();
+            let g: i16 = (0..n.len())
+                .filter(|i| !self.active.contains(i))
+                .map(|i| -n[i])
+                .sum();
             Reverse((d, g, n))
         });
         let ids = cols
@@ -135,15 +234,17 @@ impl Inputs {
             .map(|(i, &n)| (n, i))
             .collect::<BTreeMap<_, _>>();
         let m0 = cols.len();
-        let mut bmu = self
-            .mu
-            .iter()
-            .filter(|(n, _)| on_cut(**n))
-            .map(|(n, c)| (ids[n], image(c, p)))
-            .collect::<sparse::Row>();
-        bmu.sort_unstable_by_key(|x| x.0);
-        bmu.push((m0 + 1, p - 1));
-        let mut raw = vec![(vec![(ids[&corner()], 1), (m0, p - 1)], None), (bmu, None)];
+        let mut raw = vec![];
+        for (j, def) in self.masters.iter().enumerate() {
+            let mut bound = def
+                .iter()
+                .filter(|(n, _)| on_cut(**n))
+                .map(|(n, c)| (ids[n], image(c, p)))
+                .collect::<sparse::Row>();
+            bound.sort_unstable_by_key(|x| x.0);
+            bound.push((m0 + j, p - 1));
+            raw.push((bound, None));
+        }
         for (row, div) in r {
             let mut v = row
                 .into_iter()
@@ -185,6 +286,7 @@ impl Inputs {
             raw,
             weights,
             m0,
+            nmasters,
             lower,
             lower_rows,
         })
@@ -194,7 +296,7 @@ impl Probe {
     fn solve(&self, e: u64, with_lower: bool) -> Result<([u64; 4], Vec<[u64; 2]>), String> {
         let p = self.p;
         let d = (p + 4 - 2 * e % p) % p;
-        let mut elim = sparse::Echelon::new(self.m0 + 2, p);
+        let mut elim = sparse::Echelon::new(self.m0 + self.nmasters, p);
         for (j, (v, at)) in self.raw.iter().enumerate() {
             if let Some(i) = at {
                 let mut r = v.clone();
@@ -245,131 +347,6 @@ impl Probe {
     fn at(&self, e: u64) -> Result<[u64; 4], String> {
         Ok(self.solve(e, false)?.0)
     }
-}
-fn trim(v: &mut V) {
-    while v.last() == Some(&0) {
-        v.pop();
-    }
-}
-fn add_scaled(a: &mut V, b: &V, s: u64, p: u64) {
-    if a.len() < b.len() {
-        a.resize(b.len(), 0);
-    }
-    for (x, y) in a.iter_mut().zip(b) {
-        *x = (*x + s * y) % p;
-    }
-    trim(a);
-}
-fn product(a: &V, b: &V, p: u64) -> V {
-    if a.is_empty() || b.is_empty() {
-        return vec![];
-    }
-    let mut v = vec![0; a.len() + b.len() - 1];
-    for (i, x) in a.iter().enumerate() {
-        for (j, y) in b.iter().enumerate() {
-            v[i + j] = (v[i + j] + x * y) % p;
-        }
-    }
-    trim(&mut v);
-    v
-}
-fn divrem(mut a: V, b: &V, p: u64) -> (V, V) {
-    assert!(!b.is_empty());
-    let mut q = vec![0; a.len().saturating_sub(b.len()) + 1];
-    let lead = sparse::inverse(*b.last().unwrap(), p);
-    while a.len() >= b.len() {
-        let j = a.len() - b.len();
-        let t = a.last().unwrap() * lead % p;
-        q[j] = t;
-        for (k, x) in b.iter().enumerate() {
-            a[j + k] = (a[j + k] + (p - t) * x) % p;
-        }
-        trim(&mut a);
-    }
-    trim(&mut q);
-    (q, a)
-}
-/// Cauchy rational interpolation via the extended Euclidean algorithm with a monic denominator.
-fn fit(x: &V, y: &V, p: u64) -> Result<Rat, String> {
-    let mut a = vec![1];
-    let mut b = vec![];
-    for (&x, &y) in x.iter().zip(y) {
-        let scale = (p + y - val(&b, x, p)) % p * sparse::inverse(val(&a, x, p), p) % p;
-        add_scaled(&mut b, &a, scale, p);
-        a = product(&a, &vec![p - x, 1], p);
-    }
-    if b.is_empty() {
-        return Ok((vec![], vec![1]));
-    }
-    let mut s = vec![];
-    let mut t = vec![1];
-    let bound = (x.len() - 1) / 2;
-    while b.len() > bound + 1 {
-        let (q, r) = divrem(a, &b, p);
-        a = b;
-        b = r;
-        let mut z = s;
-        add_scaled(&mut z, &product(&q, &t, p), p - 1, p);
-        s = t;
-        t = z;
-    }
-    if t.is_empty() {
-        return Err("zero rational denominator".into());
-    }
-    let lead = sparse::inverse(*t.last().unwrap(), p);
-    for a in b.iter_mut().chain(&mut t) {
-        *a = *a * lead % p;
-    }
-    for (&x, &y) in x.iter().zip(y) {
-        if val(&b, x, p) != y * val(&t, x, p) % p {
-            return Err("specialized rational fit failed".into());
-        }
-    }
-    Ok((b, t))
-}
-fn rr(x: &Integer, m: &Integer) -> Option<Q> {
-    if x == &0 {
-        return Some(Q::new());
-    }
-    let threshold = Integer::from(m / 2u32).sqrt();
-    let (mut a, mut b) = (m.clone(), x.clone());
-    let (mut s, mut t) = (Integer::new(), Integer::from(1));
-    while b > threshold {
-        let q = Integer::from(&a / &b);
-        let r = a - &q * &b;
-        a = b;
-        b = r;
-        let u = s - &q * &t;
-        s = t;
-        t = u;
-    }
-    if t == 0 || t.clone().abs() > threshold || b.clone().gcd(&t) != 1 {
-        return None;
-    }
-    Some(Q::from((b, t)))
-}
-fn next_prime(mut n: u64) -> u64 {
-    if n % 2 == 0 {
-        n += 1;
-    }
-    loop {
-        if (3..)
-            .step_by(2)
-            .take_while(|i| i * i <= n)
-            .all(|i| n % i != 0)
-        {
-            return n;
-        }
-        n += 2;
-    }
-}
-fn crt(x: &mut Integer, m: &Integer, a: u64, p: u64, inv: u64) {
-    let r = u64::from(x.mod_u(p as u32));
-    let k = (p + a - r) % p * inv % p;
-    *x += Integer::from(m * k);
-}
-fn pol_from(v: &[Integer], m: &Integer) -> Option<Vec<Q>> {
-    v.iter().map(|x| rr(x, m)).collect()
 }
 fn evalrat(r: &QQ, p: u64, x: u64) -> Option<u64> {
     let n = r.0.iter().map(|c| image(c, p)).collect();
@@ -508,8 +485,21 @@ pub(super) fn main(args: &[String]) -> Result<(), String> {
                 qs += 2;
             }
             if passed {
-                let terms=rec.into_iter().enumerate().map(|(i,(n,d))|json!({"raw_basis":if i<2{"undotted_215"}else{"paper_mu11_over_D7_215"},"component":if i%2==0{"real"}else{"imaginary"},"numerator":poly::text(&n),"denominator":poly::text(&d),"pole_order_at_zero":d.iter().position(|v|v!=&0).unwrap()})).collect::<Vec<_>>();
-                let report = json!({"schema":"pp-tth.d0409.e12.215.physical-coefficients.v1","complete":true,"event":inputs.event,"physical_source":"all 90 sector-215 weighted daughter integrals","terms":terms,"variable":"epsilon","d":"4-2*epsilon","raw_master_convention":"undotted=canonical T1[85]/(epsilon^4 sqrtR3); mu11/D7=canonical T1[86]/(epsilon^3 sqrtDelta5)","signed_source_closure":inputs.sources.len(),"crt_primes":primes,"crt_modulus_bits":m.significant_bits(),"num_den_lengths":shape,"training_evaluations":training,"per_prime_off_fit_verifications":controls,"attempted_evaluations":attempts,"singular_or_rank_changed_points":singular,"heldout_fresh_primes":fresh,"seconds":start.elapsed().as_secs_f64()});
+                let terms=rec.into_iter().enumerate().map(|(i,(n,d))|json!({"raw_basis":if let Some(sec)=inputs.daughter{format!("{}_{}",if i<2{"undotted"}else{"rho5_dot"},sec)}else if i<2{"undotted_215".into()}else{"paper_mu11_over_D7_215".into()},"component":if i%2==0{"real"}else{"imaginary"},"numerator":poly::text(&n),"denominator":poly::text(&d),"pole_order_at_zero":d.iter().position(|v|v!=&0).unwrap()})).collect::<Vec<_>>();
+                let mut report = json!({"schema":"pp-tth.d0409.e12.215.physical-coefficients.v1","complete":true,"event":inputs.event,"physical_source":"all 90 sector-215 weighted daughter integrals","terms":terms,"variable":"epsilon","d":"4-2*epsilon","raw_master_convention":"undotted=canonical T1[85]/(epsilon^4 sqrtR3); mu11/D7=canonical T1[86]/(epsilon^3 sqrtDelta5)","signed_source_closure":inputs.sources.len(),"crt_primes":primes,"crt_modulus_bits":m.significant_bits(),"num_den_lengths":shape,"training_evaluations":training,"per_prime_off_fit_verifications":controls,"attempted_evaluations":attempts,"singular_or_rank_changed_points":singular,"heldout_fresh_primes":fresh,"seconds":start.elapsed().as_secs_f64()});
+                if let Some(sec) = inputs.daughter {
+                    report["schema"] = json!("pp-tth.d0409.below215.master-coefficients.v1");
+                    report["paper_sector"] = json!(sec);
+                    report["published_rows"] = json!(inputs.published_rows);
+                    report["physical_source"] = json!(format!(
+                        "{} signed sector {} proper integrals from D0409",
+                        inputs.targets.len(),
+                        sec
+                    ));
+                    report["raw_master_convention"] = json!(
+                        "undotted and one additional rho5=D7 propagator, with canonical normalization applied separately"
+                    );
+                }
                 write(out, &report)?;
                 println!(
                     "exact four coefficients lifted from {} primes / {} bits; {attempts} probes; {:.3}s",
@@ -611,7 +601,14 @@ pub(super) fn tails(args: &[String]) -> Result<(), String> {
         }
         fields.push(json!({"prime":p,"training_regulators":fitx,"heldout_regulators":x[train..],"rejected":bad,"nonzero_columns":terms.len(),"required_depth_histogram":hist,"terms":terms}));
     }
-    let report = json!({"schema":"pp-tth.d0409.e12.sector215-proper-profiles.v1","event":input.event,"d":"4-2*epsilon","source":"914-source ordinary cut elimination with fully restored uncut original-row tails; both weighted components fitted independently in epsilon at three primes. Coefficient arrays are ascending integer residues. Poles at epsilon zero specify the highest needed raw integral coefficient.","fields":fields,"seconds":start.elapsed().as_secs_f64()});
+    let mut report = json!({"schema":"pp-tth.d0409.e12.sector215-proper-profiles.v1","event":input.event,"d":"4-2*epsilon","source":"914-source ordinary cut elimination with fully restored uncut original-row tails; both weighted components fitted independently in epsilon at three primes. Coefficient arrays are ascending integer residues. Poles at epsilon zero specify the highest needed raw integral coefficient.","fields":fields,"seconds":start.elapsed().as_secs_f64()});
+    if let Some(sec) = input.daughter {
+        report["schema"] = json!("pp-tth.d0409.below215.proper-profiles.v1");
+        report["paper_sector"] = json!(sec);
+        report["source"] = json!(
+            "Restored original ordinary momentum IBP tails for the retained source seeds and operators. The complex weighted coefficients are fitted separately over three fields."
+        );
+    }
     println!(
         "{} proper integrals, {:?}, {:.3}s",
         report["fields"][0]["nonzero_columns"],
@@ -624,3 +621,7 @@ pub(super) fn tails(args: &[String]) -> Result<(), String> {
 #[path = "proper_lift.rs"]
 mod proper_lift;
 pub(super) use proper_lift::exact as exact_tails;
+
+#[path = "sunset.rs"]
+mod sunset;
+pub(super) use sunset::run as sunset209;
