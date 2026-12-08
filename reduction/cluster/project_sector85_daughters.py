@@ -1,4 +1,4 @@
-"""Apply the shared higher-sector equations to the sector-85 or null-pair daughter weights."""
+"""Apply the shared higher-sector equations to the massive four-line daughter weights."""
 
 from pathlib import Path
 from time import perf_counter
@@ -18,15 +18,24 @@ from reduce_shared_triangle_chain import convolve, eliminate, pack, start_weight
 from shared_triangle_chain import FIVE, SIX, chain, load_sources, path_denominator
 
 
-def run(scalar_path, out_path, null_pair=False):
+def run(scalar_path, out_path, null_pair=False, sector149=False):
     start = perf_counter()
     mp.mp.dps = 82
-    doc = json.loads(scalar_path.read_bytes())
-    name = (
-        "sector85-dotted-born.json" if null_pair else "undotted-massive-daughters.json"
-    )
+    scalar_bytes = scalar_path.read_bytes()
+    doc = json.loads(scalar_bytes)
+    if sector149 and null_pair:
+        raise ValueError("choose one set of daughter sectors")
+    if sector149:
+        name, masks = "induced-null-pair-dotted-born.json", (149,)
+        # A fresh sector-149 run includes machine timings alongside its scalar data.
+        scalar_bytes = json.dumps(
+            {k: v for k, v in doc.items() if k != "timing"}, separators=(",", ":")
+        ).encode()
+    elif null_pair:
+        name, masks = "sector85-dotted-born.json", (92, 156)
+    else:
+        name, masks = "undotted-massive-daughters.json", (85,)
     prev = fixture(name)
-    masks = (92, 156) if null_pair else (85,)
     weights, digest = induced_weights()
     if (
         doc["point"] != "500_GeV"
@@ -68,9 +77,17 @@ def run(scalar_path, out_path, null_pair=False):
         if len(scalar) != 714 or len(old) != 68:
             raise ValueError("unexpected null-pair word counts")
     else:
-        old = {tuple(w) for w in prev["new_labels_by_mask"]["85"]}
+        undotted = fixture("undotted-massive-daughters.json") if sector149 else prev
+        if undotted["two_flavour_H11_weight_table_logical_sha256"] != digest:
+            raise ValueError("inconsistent undotted weight table")
+        if sector149 and (
+            prev["five_to_four_weights_logical_sha256"] != digest
+            or prev["remaining_dotted"] != 366
+        ):
+            raise ValueError("unexpected preceding null-pair subtotal")
+        old = {tuple(w) for w in undotted["new_labels_by_mask"][str(masks[0])]}
         if old != {w for w in scalar if max(w) == 1} or len(scalar) != 394:
-            raise ValueError("unexpected sector-85 daughter counts")
+            raise ValueError("unexpected massive sector daughter counts")
     selected = scalar.keys() - old
     raw = gzip.decompress(
         (
@@ -134,7 +151,7 @@ def run(scalar_path, out_path, null_pair=False):
             text_pair(mp.mpc(*a) + mp.mpc(*b)) for a, b in zip(old, inc, strict=True)
         ]
 
-    if null_pair:
+    if null_pair or sector149:
         previous_born = prev["complex_Born_cumulative"]
         previous_spins = [
             (h["helicities"], h["cumulative"]) for h in prev["n_l^1_helicities"]
@@ -173,12 +190,12 @@ def run(scalar_path, out_path, null_pair=False):
     out = {
         "schema": "pp-tth-null-pair-induced-dotted-Born-v1"
         if null_pair
-        else "pp-tth-sector85-induced-dotted-Born-v1",
+        else f"pp-tth-sector{masks[0]}-induced-dotted-Born-v1",
         "scope": "Five-to-four induced weights for 646 new tensor terms with repeated propagators in sectors 92 and 156. The 68 prior overlaps and direct four-line terms enter through the previous subtotal. Bare unaveraged D0937+D0939 interference per light flavour at 500 GeV."
         if null_pair
         else "Five-to-four induced weights only for 366 previously open repeated-denominator labels; the 28 undotted weights and direct four-line terms enter only in the previous sum. Bare unaveraged interference of D0937+D0939 per light flavour at the archived 500 GeV event.",
         "chart": chart,
-        "scalar_input_sha256": hashlib.sha256(scalar_path.read_bytes()).hexdigest(),
+        "scalar_input_sha256": hashlib.sha256(scalar_bytes).hexdigest(),
         "flavours": weights["flavours"],
         "packed_pair_logical_sha256": prev["packed_pair_logical_sha256"],
         "five_to_four_weights_logical_sha256": digest,
@@ -188,7 +205,7 @@ def run(scalar_path, out_path, null_pair=False):
         "word_count": len(selected),
         "remaining_dotted": (
             prev["remaining_dotted"]
-            if null_pair
+            if null_pair or sector149
             else prev["remaining_massive_daughter_labels"]
         )
         - len(selected),
@@ -251,10 +268,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scalars", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--null-pair",
         action="store_true",
         help="contract the 646 new tensors in sectors 92 and 156",
     )
+    group.add_argument(
+        "--sector149",
+        action="store_true",
+        help="contract the 366 remaining massive daughters",
+    )
     args = parser.parse_args()
-    run(args.scalars, args.output, args.null_pair)
+    run(args.scalars, args.output, args.null_pair, args.sector149)

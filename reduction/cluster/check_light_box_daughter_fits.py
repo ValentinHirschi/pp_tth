@@ -31,14 +31,17 @@ from shared_triangle_chain import FIVE, SIX, chain, load_sources, path_denominat
 from sunset_integrals import number
 
 
-def scalar_groups(chart):
+def scalar_groups(chart, sector149):
     weights, digest = induced_weights()
     undotted, overlap, _ = select_words(weights, digest)
     old = archived_kernels("500_GeV", chart, undotted - overlap)
     groups = {
         "undotted_110": {w: (-2, [mp.mpc(*z) for z in jet]) for w, jet in old.items()}
     }
-    for name, sectors in (("sector85", (85,)), ("induced-null-pair", (92, 156))):
+    sources = [("sector85", (85,)), ("induced-null-pair", (92, 156))]
+    if sector149:
+        sources.append(("sector149", (149,)))
+    for name, sectors in sources:
         point = fixture(name + "-scalar-points.json.gz")["500_GeV"]
         if (
             point["chart"] != chart
@@ -47,18 +50,19 @@ def scalar_groups(chart):
         ):
             raise ValueError("wrong event, source weights or Laurent depth")
         for sector in sectors:
-            data = point if sector == 85 else point["sectors"][str(sector)]
+            data = point if len(sectors) == 1 else point["sectors"][str(sector)]
             rows = {
                 tuple(r["word"]): (-4, [mp.mpc(*z) for z in r["laurent"]])
                 for r in data["words"]
-                if max(r["word"]) > 1 and (sector == 85 or min(r["word"]) < 0)
+                if max(r["word"]) > 1 and (len(sectors) == 1 or min(r["word"]) < 0)
             }
             if any(mask(w) != sector for w in rows):
                 raise ValueError("wrong scalar sector")
             groups[f"sector_{sector}"] = rows
-    if [len(g) for g in groups.values()] != [110, 366, 323, 323] or len(
+    counts = [110, 366, 323, 323] + ([366] if sector149 else [])
+    if [len(g) for g in groups.values()] != counts or len(
         set.union(*(set(g) for g in groups.values()))
-    ) != 1122:
+    ) != sum(counts):
         raise ValueError("unexpected or overlapping daughter sets")
     return groups
 
@@ -81,7 +85,7 @@ def check_series(actual, expected):
         )
 
 
-def run(difference_path, output):
+def run(difference_path, output, sector149=False):
     start = perf_counter()
     mp.mp.dps = 82
     raw = gzip.decompress(difference_path.read_bytes())
@@ -90,7 +94,8 @@ def run(difference_path, output):
     summed_raw = gzip.decompress(SUM_FILE.read_bytes())
     pair_sha = hashlib.sha256(summed_raw).hexdigest()
     packet = json.loads(summed_raw)
-    final = fixture("induced-null-pair-dotted-born.json")
+    null_pair = fixture("induced-null-pair-dotted-born.json")
+    final = fixture("sector149-dotted-born.json") if sector149 else null_pair
     if (
         pair_sha != difference["pair_sum_logical_sha256"]
         or pair_sha != final["packed_pair_logical_sha256"]
@@ -113,7 +118,7 @@ def run(difference_path, output):
     _, chart, upper, _ = load_sources((("d0937", "n_l^1"),))
     if chart != packet["chart"] or chart != final["chart"]:
         raise ValueError("inconsistent event")
-    groups = scalar_groups(chart)
+    groups = scalar_groups(chart, sector149)
     _, born, _ = born_projectors(packet["point"], fixture("light-box-born.json"))
     mt = packet["point"]["top_mass_GeV"]
     zeros, kernels = low_sector_kernels(chart)
@@ -179,7 +184,7 @@ def run(difference_path, output):
         "induced_increment"
     ]
     # Independent numerator anchor: pair sum minus twice D0937 equals the measured difference.
-    for key, pair, one in (
+    anchors = [
         (
             "undotted_110",
             h11_undotted,
@@ -192,10 +197,19 @@ def run(difference_path, output):
         ),
         (
             "null_pair_646",
-            final["n_l^1_helicities"][11]["increment"],
-            final["H11_singlet_increment"]["n_l^1_D0937"],
+            null_pair["n_l^1_helicities"][11]["increment"],
+            null_pair["H11_singlet_increment"]["n_l^1_D0937"],
         ),
-    ):
+    ]
+    if sector149:
+        anchors.append(
+            (
+                "sector_149",
+                final["n_l^1_helicities"][11]["increment"],
+                final["H11_singlet_increment"]["n_l^1_D0937"],
+            )
+        )
+    for key, pair, one in anchors:
         check_series(h11_sum[key], pair)
         for z, s, a in zip(h11_delta[key], pair, one, strict=True):
             if abs(mp.mpc(*z) - mp.mpc(*s) + 2 * mp.mpc(*a)) > mp.mpf("2e-35") * max(
@@ -265,5 +279,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--difference", type=Path, default=DIFFERENCE_FILE)
+    parser.add_argument(
+        "--sector149",
+        action="store_true",
+        help="include the last 366 massive daughters",
+    )
     args = parser.parse_args()
-    run(args.difference, args.output)
+    run(args.difference, args.output, args.sector149)

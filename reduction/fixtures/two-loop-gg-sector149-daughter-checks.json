@@ -1,0 +1,806 @@
+{
+  "schema": "pp-tth-sector149-complete-daughters-checks-v1",
+  "scope": "394 sector-149 scalar labels at three endpoints. The signed increment contains 366 new induced labels at the archived 500 GeV event.",
+  "local": {
+    "logical_sha256": {
+      "generic_table": "c644a013b46d5befcb3b8f8ce502d28b41166857167a61006bbf1b70605d662f",
+      "scalar_points": "51380622d6c465799c82fb01ac083689b2a957a1ff4dacc1df2ab6d99e61faaa",
+      "signed": "20e29cc667baff3c20bd93a0cd1d318c1119c31a38890dc0b1d6d845bd22abff"
+    },
+    "point_workers": 3,
+    "symbolic_process_seconds": 2.4246031688526273,
+    "symbolic": {
+      "source_weights_digest": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+      "table_sha256_decompressed": "c644a013b46d5befcb3b8f8ce502d28b41166857167a61006bbf1b70605d662f",
+      "read_weights_seconds": 0.040915767662227154,
+      "affine_probe_construction_seconds": 0.013441810384392738,
+      "construction_probes": 6,
+      "exact_symbolic_composition_seconds": 0.41785088647156954,
+      "symbolic_cells": 34871,
+      "distinct_affine_factors": 17,
+      "specialization_and_independent_validation": {
+        "rational_mass_500_GeV": {
+          "specialize_seconds": 0.19995726086199284,
+          "independent_rows_and_compare_seconds": 0.33699059672653675,
+          "nonzero_coefficients": 17035,
+          "distinct_kernels": 672
+        },
+        "fixed_mass_paper1": {
+          "specialize_seconds": 0.09735832456499338,
+          "independent_rows_and_compare_seconds": 0.29514394607394934,
+          "nonzero_coefficients": 17035,
+          "distinct_kernels": 672
+        }
+      },
+      "write_compressed_seconds": 0.4692478198558092,
+      "total_seconds": 1.9030088894069195
+    },
+    "three_point_wall_seconds": 81.7640341380611,
+    "points": {
+      "500_GeV": {
+        "command_wall_seconds": 80.96246486157179,
+        "read_and_route": 0.07526284363120794,
+        "rules_and_partial_fractions": 0.5577518828213215,
+        "holdout_period_control": 34.528452165424824,
+        "masters_at_nodes": 19.66064046137035,
+        "reduce_and_kernels_at_nodes": 23.669434585608542,
+        "laurent_and_archive_checks": 2.0268957559019327,
+        "total": 80.52138892561197,
+        "peak_rss_MiB": 53.9453125
+      },
+      "rational_mass_500_GeV": {
+        "command_wall_seconds": 69.87869342323393,
+        "read_and_route": 0.08910959679633379,
+        "rules_and_partial_fractions": 0.7198572820052505,
+        "holdout_period_control": 29.884362090379,
+        "masters_at_nodes": 16.783548844978213,
+        "reduce_and_kernels_at_nodes": 20.137857924215496,
+        "laurent_and_archive_checks": 1.841968092136085,
+        "total": 69.45793006848544,
+        "peak_rss_MiB": 62.4296875
+      },
+      "fixed_mass_paper1": {
+        "command_wall_seconds": 81.75747749768198,
+        "read_and_route": 0.08303053956478834,
+        "rules_and_partial_fractions": 0.8009462719783187,
+        "holdout_period_control": 35.36606509052217,
+        "masters_at_nodes": 19.38961637020111,
+        "reduce_and_kernels_at_nodes": 23.32069872226566,
+        "laurent_and_archive_checks": 2.266324106603861,
+        "total": 81.2288711797446,
+        "peak_rss_MiB": 50.7734375
+      }
+    },
+    "signed_process_seconds": 15.052224528975785,
+    "signed": {
+      "read_and_prepare_seconds": 3.789337769150734,
+      "common_reduction_and_packing_seconds": 4.938868382014334,
+      "validate_contract_and_write_seconds": 5.712441021576524,
+      "ordinary_polynomial_divisions": 91504,
+      "total_seconds": 14.4406478125602
+    },
+    "production_through_signed_and_compressed_points_seconds": 99.30921321269125,
+    "independent_reference_mode": "precomputed",
+    "independent_validation": {
+      "500_GeV": {
+        "reference_calculation_in_this_run_seconds": null,
+        "reference_node_wall_seconds_when_generated": 69.57031032256782,
+        "reference_parameters": {
+          "dps": 50,
+          "nodes": 20,
+          "radius": "1/100",
+          "M": 160,
+          "K": 72,
+          "order": 20
+        },
+        "compare_process_seconds": 1.9517459264025092,
+        "comparison": {
+          "conjugated_input_words_failing": 394,
+          "words_compared": 394,
+          "missing_from_input": 0,
+          "unexpected_in_input": 0,
+          "orders": [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "comparisons": 2364,
+          "vanishing_reference_coefficients_compared": 844,
+          "max_scaled_difference": "1.3742e-34",
+          "tolerance": 1e-20,
+          "failure_count": 0,
+          "words_without_poles_beyond_input_depth": 394,
+          "false_positive_controls": {
+            "relative_1e-10_bump_detected": true,
+            "swapped_word_detected": true,
+            "conjugated_input_detected": true
+          },
+          "passed": true
+        }
+      },
+      "rational_mass_500_GeV": {
+        "reference_calculation_in_this_run_seconds": null,
+        "reference_node_wall_seconds_when_generated": 87.30005949642509,
+        "reference_parameters": {
+          "dps": 50,
+          "nodes": 20,
+          "radius": "1/100",
+          "M": 160,
+          "K": 72,
+          "order": 20
+        },
+        "compare_process_seconds": 1.6542371260002255,
+        "comparison": {
+          "conjugated_input_words_failing": 394,
+          "words_compared": 394,
+          "missing_from_input": 0,
+          "unexpected_in_input": 0,
+          "orders": [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "comparisons": 2364,
+          "vanishing_reference_coefficients_compared": 844,
+          "max_scaled_difference": "1.37423e-34",
+          "tolerance": 1e-20,
+          "failure_count": 0,
+          "words_without_poles_beyond_input_depth": 394,
+          "false_positive_controls": {
+            "relative_1e-10_bump_detected": true,
+            "swapped_word_detected": true,
+            "conjugated_input_detected": true
+          },
+          "passed": true
+        }
+      },
+      "fixed_mass_paper1": {
+        "reference_calculation_in_this_run_seconds": null,
+        "reference_node_wall_seconds_when_generated": 237.8661506427452,
+        "reference_parameters": {
+          "dps": 50,
+          "nodes": 20,
+          "radius": "1/100",
+          "M": 160,
+          "K": 72,
+          "order": 20
+        },
+        "compare_process_seconds": 1.5389208551496267,
+        "comparison": {
+          "conjugated_input_words_failing": 394,
+          "words_compared": 394,
+          "missing_from_input": 0,
+          "unexpected_in_input": 0,
+          "orders": [
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "comparisons": 2364,
+          "vanishing_reference_coefficients_compared": 844,
+          "max_scaled_difference": "5.62079e-34",
+          "tolerance": 1e-20,
+          "failure_count": 0,
+          "words_without_poles_beyond_input_depth": 394,
+          "false_positive_controls": {
+            "relative_1e-10_bump_detected": true,
+            "swapped_word_detected": true,
+            "conjugated_input_detected": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "end_to_end_driver_seconds": 104.46967931184918
+  },
+  "local_command_wall_seconds": 104.64,
+  "UBELIX": {
+    "job": "24694098",
+    "manifest_sha256": "5063372437b986efc201624b18742094659b91b4e1bb8525f802c5e7ee923733",
+    "accounting_JobIDRaw_Account_State_ExitCode_ElapsedRaw_AllocCPUS_MaxRSS": [
+      "24694098|gratis|COMPLETED|0:0|197|3|",
+      "24694098.batch|gratis|COMPLETED|0:0|197|3|338504K",
+      "24694098.extern|gratis|COMPLETED|0:0|197|3|"
+    ],
+    "input_sha256": {
+      "benchmarks/oracle/gg_madloop.csv": "d6dbe884ecc066ab0fb67c2627508d5c2043b6445d08ed772a9e57a4277ddb25",
+      "benchmarks/two-loop-D0409-D0410-charge-conjugation.json": "e53d7ce5f3350a3f2b553aedb9f3f5260d4f0aac9f182684745f6bd72b79951e",
+      "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+      "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55",
+      "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+      "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+      "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+      "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+      "benchmarks/two-loop-complete-mixed-gg-helicities.json.gz": "a98c09d5fdde8bdd2d50c0ac03405ac29cde0eb3c0b76ab91b76da4a8ca010fe",
+      "independent/laurent-500_GeV-A-induced-dps50.json": "56aab32e373f19e985a113902a217ba25024d5199cba51151f1da8cb77846d70",
+      "independent/laurent-fixed_mass_paper1-A-induced-dps50.json": "f70dbf87a21ef0fa2873de75fd8031738c10c88d46f45ee782098f7c72645775",
+      "independent/laurent-rational_mass_500_GeV-A-induced-dps50.json": "b38ee194021075b9a662ba15d56c6d1d88e6dffaa693b8038b7a31033d40b1b4",
+      "mpmath.zip": "db855c1ec845aae14d211c1aac33914ca387d988e5847cba6d4cd89750307e00",
+      "reduction/cluster/build_massless_four_line.py": "a0ce9f141b72eecd39cffea4cbb79337597aed692f60597417b9024a908e4daa",
+      "reduction/cluster/dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+      "reduction/cluster/evaluate_fractional_triangle.py": "7e4e8282bafb79a6f7a6d016284cf43793f9586dd6a84f67b6ac3623100f8098",
+      "reduction/cluster/evaluate_induced_null_pair.py": "27c8161c70c856bd4c92805f212f29ad0e88b95a24d5107e003a8f94a2b65d75",
+      "reduction/cluster/evaluate_massless_five_line.py": "40e69341bb75fdc950b29e60c3ccc454b0bc7a404dfb40eb429a75c13aa49b86",
+      "reduction/cluster/evaluate_massless_four_line.py": "87419576af49bab37b38125f035d794909fa47283ab9d092250decc293937ac3",
+      "reduction/cluster/evaluate_shared_five_masters.py": "69df807b6598480c473817ac6d326df2c4ad72ebdfdd44cc08d5e29339d9992c",
+      "reduction/cluster/evaluate_three_line_sunsets.py": "55cf4996a251b37edb978db9a448be64174c03c0feb9a652365a1cdc83b15469",
+      "reduction/cluster/four_line_moments.py": "8e0125ca30819b999c77863f9dea0f0d21448862a84a5584a32280914ffd8b38",
+      "reduction/cluster/fractional_triangle_four_line.py": "4f3c01e294aaf98213746caeea68dc45d060fb6e3122720c0036db37bc6e6b5c",
+      "reduction/cluster/fractional_triangle_kernels.py": "36eaeaced2430d33df4a99a05d8d9bfdb527cdf1b2fde67954b808b8e85cab08",
+      "reduction/cluster/fractional_triangle_scalar_check.py": "8dec99d7487b0d21f31b82209a02119cf4c5d2201eb3e0590a9812711c0e9859",
+      "reduction/cluster/generic_sector85_daughters.py": "3a49083488b9bd4595fd9374805901b88b449b27f020c375b00efa8ee47e9cf8",
+      "reduction/cluster/induced_null_pair.py": "87e6cc7ecab30a168da899199a6e21f7a379250f70e6448fdf5d5d483ca431ab",
+      "reduction/cluster/light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+      "reduction/cluster/light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84",
+      "reduction/cluster/massless_triangle_daughters.py": "4c75c29cfafe8a5f28e629e8c234e436495f160902d462a711fc87fac643f3fe",
+      "reduction/cluster/native_fit_sensitivity.py": "aba8af184acec93e88079816961e0a4c24582feb5c1cd2986f06ccce67bd777c",
+      "reduction/cluster/null_pair_contiguous_gauss.py": "25fa02ef6e5222e874e85fa0b748f66d812bdd0facb7276e8e3c462bd2c63ad9",
+      "reduction/cluster/null_pair_four_line.py": "f158cd5d2ad32c484d8f62b23370c755c880784ad51bdd65c0adb02db674ab20",
+      "reduction/cluster/null_pair_tensor.py": "96cc634d345999754e18fd8e4b12246ef4282da6bcebc3fce05b0144b574b649",
+      "reduction/cluster/on_shell_four_line.py": "32212dd335d546c2e3665a48bdc1974b2b1a9921eea044d9430691d7613e3115",
+      "reduction/cluster/project_bubble_tensors.py": "65cb7dead145c3f602947ea21ce698ee1b4207f2bed93ab7deaf49f4a90ca4ba",
+      "reduction/cluster/project_d0409_reversed_pair.py": "9ea65f43fbea847a00bf5ea38b9556f1c6536de9bfe4599256ac13499ae1fb68",
+      "reduction/cluster/project_light_box_helicities.py": "b538139292184241395bd110612d63df3236cce062a7288a0ce62000dd35887b",
+      "reduction/cluster/project_light_box_pair.py": "b29abbc0230965321c82d270ef706cd70412bbe926cc848f30f4953f2f304c2b",
+      "reduction/cluster/project_sector85_daughters.py": "47be11406eab6440017742b77a90a567f5c48fd2020c9a61715223ad3a763ab7",
+      "reduction/cluster/project_undotted_daughters.py": "25e08cc86263f1d420b9356093fe7eee761e070d7a14bda2ff27a2748ec7148e",
+      "reduction/cluster/reduce_five_line_triangles.py": "48ad431af9ea6d18f9898c7ad430809af3031e80e9e922f2e36f5147f5626825",
+      "reduction/cluster/reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+      "reduction/cluster/replay_d0409_sector215.py": "7d0dd7f83b37ebe4505ec44734f2dc96ff9f8c5a0461deb1f1a25e1aaa713124",
+      "reduction/cluster/replay_sector149_daughters.py": "b684468d819a6f1995e5d5b06ace73fb5754e5b60265c25c3d9bcf6217528b24",
+      "reduction/cluster/replay_sector85_daughters.py": "256715d554590bff5e635d21379ae02f5d73b3030a7cf1427c112efa7cb01aa3",
+      "reduction/cluster/sector149_appell.py": "b6f2c135cf3b875f665345b92b2c4fb38a7ffac27842dfc9558b14a6663fee4d",
+      "reduction/cluster/sector149_daughters.py": "0fcab356d88c8f49ac0c0f18c2e56c27e75284b03d8c2c66b912d31e93ae409f",
+      "reduction/cluster/sector85_daughters.py": "0adca6ab9e99ebffc50e0a4bc6762061e0f19576ad6fa64ae7ec457448c7420f",
+      "reduction/cluster/shared_nonplanar_requests.py": "04cea348138023ca8322938c5bf195a99c7ca0fc12df40ba1cd5fc7e2c9c0a99",
+      "reduction/cluster/shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+      "reduction/cluster/shared_triangle_chain.sbatch": "ed9d8d0d65bd1ab9bc7a0e059138ca10eb0aa8e7c3be92b6c40e881f9fb9fd3c",
+      "reduction/cluster/sunset_integrals.py": "e7dd4a7acf5a7758b6c95283610588b30e92d96b9626630be0c793102605ad5f",
+      "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+      "reduction/cluster/verify_d0409_scaleless.py": "8ac4d20a602d3e07b0e5790b040f9bc7a5ff09070a0776396379f769362a8139",
+      "reduction/cluster/verify_fractional_triangle.py": "649e37999e74c1eeeecea163cda77c2c26111a906f747a6508a054b3a30accab",
+      "reduction/cluster/verify_induced_null_pair.py": "ab1e17c75155bd31f03353ec4e4445804198e6d4f807eb26f94823070519143a",
+      "reduction/cluster/verify_massless_four_line.py": "2fd60b6b23e8e6a895ad50df90b6e6cb3890035398604a35d5081464aea955ba",
+      "reduction/cluster/verify_massless_four_published.py": "eb31dcb5f07a42606b75af1ca4ef76dc6ce7f344d4f6f208ff8d0d9dd776089b",
+      "reduction/cluster/verify_massless_triangle_daughters.py": "913824435ee470966ded69141006bd96aba53b76a6a29d3921f59db22506518a",
+      "reduction/cluster/verify_null_pair_four_line.py": "ffea810de813b5889cbd5012bec507818b1a97610ece3ebc4b7a2e009c7a9e0a",
+      "reduction/cluster/verify_null_pair_tensor.py": "0d7f07a4563e609049fcc110dcefb59664cbf99181d0010eabf491a03a46b629",
+      "reduction/cluster/verify_sector149_daughters.py": "2626f4bb8c1832301117c134f4c4fa5504a35f8f05203367f221a00c1350efab",
+      "reduction/cluster/verify_sector85_daughters.py": "6799ec38e265b647cfce70820c6ded9359a4a0c0e389663dbe3c4fd5e301a684",
+      "reduction/cluster/verify_shared_triangle_chain.py": "defa14f4ccad0b03555d3d59f65eba58a39c87ee42b717c819e93ca92f2c1569",
+      "reduction/cluster/verify_three_line_sunsets.py": "3b8d701adab8b1b39cc6544b59c7c82ee7fe0bb6d5631a91fff3998ea68d543b",
+      "reduction/cluster/verify_undotted_daughters.py": "b8bcd245b751d8dca5e6930e318a21341646ce7a3a3a13cc3fc2eae50281f37c",
+      "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+      "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+      "reduction/fixtures/two-loop-gg-d0937-d0496-scaleless.json": "e55b8afd78736576e1b35edf2b6d6c5df02da76cbcb609831411d3fc2459968b",
+      "reduction/fixtures/two-loop-gg-five-line-dotted-null-pair-scalars.json.gz": "e91250662e6de8e9a527f7527df20cd897e4c891e31b2256e82a648c8af8f7d6",
+      "reduction/fixtures/two-loop-gg-five-to-four-triangle-weights.json.gz": "e72fd36d9fb81fbdbb2929af917f956aa31d05ed6635c4f857980356f9f6c2c1",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line-physical.json.gz": "1725d7b1ae441ad33b94564946f6d569f828dc651b50d33cbf6636b56b0af001",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line.json.gz": "15916b06f3a753d5fbf6d4954924967eb6fb1c853a3bd7aa564a1120b878ca10",
+      "reduction/fixtures/two-loop-gg-induced-null-pair-dotted-born.json": "ea272483dad44213ba48d30c0984715fd097fc96c07a952b208be03d9dc7d968",
+      "reduction/fixtures/two-loop-gg-light-box-all-helicity-projection.json": "882cfa4c11e99bc7fe07b31dceacdc5e88900966197c665f557315f35dad6e76",
+      "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+      "reduction/fixtures/two-loop-gg-null-pair-complete-physical.json": "9c712b5b63d4714b5ba0e28b0881cceb416db6e740384cd8cb822212bd827b68",
+      "reduction/fixtures/two-loop-gg-null-pair-complete.json.gz": "a495b10d091805462c7454d8171af744c127a709446697a62033e8871e2e4cb8",
+      "reduction/fixtures/two-loop-gg-null-pair-rational-mass-500.json.gz": "e6c6dab0aa9b9f8545b98e17b0137a592dc749247a4aa74ea48a50bb594e7153",
+      "reduction/fixtures/two-loop-gg-sector85-dotted-born.json": "c6488a612aad3cbd696bb26db09b2748f30d1de5699e6f82654de5df9877f196",
+      "reduction/fixtures/two-loop-gg-undotted-massive-daughters.json": "a9bdf865cb49a1607d14b932b6bed2cae47152f4f1c41ba95fcae3350f81caa8"
+    },
+    "replay": {
+      "logical_sha256": {
+        "generic_table": "c644a013b46d5befcb3b8f8ce502d28b41166857167a61006bbf1b70605d662f",
+        "scalar_points": "51380622d6c465799c82fb01ac083689b2a957a1ff4dacc1df2ab6d99e61faaa",
+        "signed": "20e29cc667baff3c20bd93a0cd1d318c1119c31a38890dc0b1d6d845bd22abff"
+      },
+      "point_workers": 3,
+      "symbolic_process_seconds": 4.505258264951408,
+      "symbolic": {
+        "source_weights_digest": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+        "table_sha256_decompressed": "c644a013b46d5befcb3b8f8ce502d28b41166857167a61006bbf1b70605d662f",
+        "read_weights_seconds": 0.03795901918783784,
+        "affine_probe_construction_seconds": 0.025478321826085448,
+        "construction_probes": 6,
+        "exact_symbolic_composition_seconds": 0.6410029630642384,
+        "symbolic_cells": 34871,
+        "distinct_affine_factors": 17,
+        "specialization_and_independent_validation": {
+          "rational_mass_500_GeV": {
+            "specialize_seconds": 0.1885557770729065,
+            "independent_rows_and_compare_seconds": 0.4558919579721987,
+            "nonzero_coefficients": 17035,
+            "distinct_kernels": 672
+          },
+          "fixed_mass_paper1": {
+            "specialize_seconds": 0.15439174603670835,
+            "independent_rows_and_compare_seconds": 0.4003034739289433,
+            "nonzero_coefficients": 17035,
+            "distinct_kernels": 672
+          }
+        },
+        "write_compressed_seconds": 0.5166390109807253,
+        "total_seconds": 2.445985230151564
+      },
+      "three_point_wall_seconds": 145.89821718190797,
+      "points": {
+        "500_GeV": {
+          "command_wall_seconds": 144.7828321789857,
+          "read_and_route": 0.042117936071008444,
+          "rules_and_partial_fractions": 0.8550782909151167,
+          "holdout_period_control": 63.87441486818716,
+          "masters_at_nodes": 37.20853180042468,
+          "reduce_and_kernels_at_nodes": 38.12004766589962,
+          "laurent_and_archive_checks": 3.674623804166913,
+          "total": 143.77662374218926,
+          "peak_rss_MiB": 69.55078125
+        },
+        "rational_mass_500_GeV": {
+          "command_wall_seconds": 145.45843249186873,
+          "read_and_route": 0.04070066590793431,
+          "rules_and_partial_fractions": 0.9867004239931703,
+          "holdout_period_control": 64.15349051705562,
+          "masters_at_nodes": 37.19631159119308,
+          "reduce_and_kernels_at_nodes": 38.28735211887397,
+          "laurent_and_archive_checks": 3.7030574020463973,
+          "total": 144.36939294287004,
+          "peak_rss_MiB": 68.8515625
+        },
+        "fixed_mass_paper1": {
+          "command_wall_seconds": 145.89429599395953,
+          "read_and_route": 0.041009675012901425,
+          "rules_and_partial_fractions": 0.8813390859868377,
+          "holdout_period_control": 64.73762735188939,
+          "masters_at_nodes": 37.08095918642357,
+          "reduce_and_kernels_at_nodes": 38.21210874035023,
+          "laurent_and_archive_checks": 3.7316579399630427,
+          "total": 144.68646831484511,
+          "peak_rss_MiB": 71.60546875
+        }
+      },
+      "signed_process_seconds": 27.464026771020144,
+      "signed": {
+        "read_and_prepare_seconds": 5.276201408822089,
+        "common_reduction_and_packing_seconds": 7.4448337100911885,
+        "validate_contract_and_write_seconds": 12.991508973063901,
+        "ordinary_polynomial_divisions": 91504,
+        "total_seconds": 25.712545631919056
+      },
+      "production_through_signed_and_compressed_points_seconds": 178.02578568295576,
+      "independent_reference_mode": "precomputed",
+      "independent_validation": {
+        "500_GeV": {
+          "reference_calculation_in_this_run_seconds": null,
+          "reference_node_wall_seconds_when_generated": 69.57031032256782,
+          "reference_parameters": {
+            "dps": 50,
+            "nodes": 20,
+            "radius": "1/100",
+            "M": 160,
+            "K": 72,
+            "order": 20
+          },
+          "compare_process_seconds": 4.7600281201303005,
+          "comparison": {
+            "conjugated_input_words_failing": 394,
+            "words_compared": 394,
+            "missing_from_input": 0,
+            "unexpected_in_input": 0,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "comparisons": 2364,
+            "vanishing_reference_coefficients_compared": 844,
+            "max_scaled_difference": "1.3742e-34",
+            "tolerance": 1e-20,
+            "failure_count": 0,
+            "words_without_poles_beyond_input_depth": 394,
+            "false_positive_controls": {
+              "relative_1e-10_bump_detected": true,
+              "swapped_word_detected": true,
+              "conjugated_input_detected": true
+            },
+            "passed": true
+          }
+        },
+        "rational_mass_500_GeV": {
+          "reference_calculation_in_this_run_seconds": null,
+          "reference_node_wall_seconds_when_generated": 87.30005949642509,
+          "reference_parameters": {
+            "dps": 50,
+            "nodes": 20,
+            "radius": "1/100",
+            "M": 160,
+            "K": 72,
+            "order": 20
+          },
+          "compare_process_seconds": 3.386780260829255,
+          "comparison": {
+            "conjugated_input_words_failing": 394,
+            "words_compared": 394,
+            "missing_from_input": 0,
+            "unexpected_in_input": 0,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "comparisons": 2364,
+            "vanishing_reference_coefficients_compared": 844,
+            "max_scaled_difference": "1.37423e-34",
+            "tolerance": 1e-20,
+            "failure_count": 0,
+            "words_without_poles_beyond_input_depth": 394,
+            "false_positive_controls": {
+              "relative_1e-10_bump_detected": true,
+              "swapped_word_detected": true,
+              "conjugated_input_detected": true
+            },
+            "passed": true
+          }
+        },
+        "fixed_mass_paper1": {
+          "reference_calculation_in_this_run_seconds": null,
+          "reference_node_wall_seconds_when_generated": 237.8661506427452,
+          "reference_parameters": {
+            "dps": 50,
+            "nodes": 20,
+            "radius": "1/100",
+            "M": 160,
+            "K": 72,
+            "order": 20
+          },
+          "compare_process_seconds": 3.390943197067827,
+          "comparison": {
+            "conjugated_input_words_failing": 394,
+            "words_compared": 394,
+            "missing_from_input": 0,
+            "unexpected_in_input": 0,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1
+            ],
+            "comparisons": 2364,
+            "vanishing_reference_coefficients_compared": 844,
+            "max_scaled_difference": "5.62079e-34",
+            "tolerance": 1e-20,
+            "failure_count": 0,
+            "words_without_poles_beyond_input_depth": 394,
+            "false_positive_controls": {
+              "relative_1e-10_bump_detected": true,
+              "swapped_word_detected": true,
+              "conjugated_input_detected": true
+            },
+            "passed": true
+          }
+        }
+      },
+      "end_to_end_driver_seconds": 189.58423394197598
+    }
+  },
+  "independent_reference_per_coefficient_normalization": {
+    "500_GeV": {
+      "words": 394,
+      "compared": 2364,
+      "above_1e_minus30": 1520,
+      "max_scaled_difference": "2.39034401206864e-32"
+    },
+    "rational_mass_500_GeV": {
+      "words": 394,
+      "compared": 2364,
+      "above_1e_minus30": 1520,
+      "max_scaled_difference": "2.39034401206864e-32"
+    },
+    "fixed_mass_paper1": {
+      "words": 394,
+      "compared": 2364,
+      "above_1e_minus30": 1577,
+      "max_scaled_difference": "1.93996938160669e-29"
+    }
+  },
+  "independent_finite_regulator_route_controls": {
+    "500_GeV eps=3/11": {
+      "route_A_vs_B_max_scaled": "2.43e-25",
+      "min_abs": "0.04314",
+      "max_abs": "7812.0"
+    },
+    "paper1 eps=-2/13": {
+      "route_A_vs_B_max_scaled": "6.587e-25",
+      "min_abs": "0.02194",
+      "max_abs": "9.093e+6"
+    },
+    "500_GeV absorb-x2 vs expand-x2": "5.086e-37"
+  },
+  "native_kernel_refinement": {
+    "500_GeV": {
+      "parameters": {
+        "digits": 110,
+        "nodes": 32,
+        "radius": "0.0003",
+        "kappa": "0.8"
+      },
+      "compared": 2364,
+      "above_1e_minus30": 1520,
+      "max_scaled_difference": "3.47186454221e-72",
+      "holdout_checks": {
+        "euler_vectors": 221,
+        "holdout_epsilon": "(-0.05 + 0.03j)",
+        "holdout_reduced_vs_direct_periods": 125,
+        "max_relative_period_gap": "2.62176e-39",
+        "gauss_master_vs_contour": "1.66259e-40",
+        "archived_unit_power_orders": 84,
+        "max_scaled_unit_power": "5.50164e-21",
+        "max_abs_eps^-6_eps^-5": "4.53565e-102"
+      }
+    },
+    "rational_mass_500_GeV": {
+      "parameters": {
+        "digits": 110,
+        "nodes": 32,
+        "radius": "0.0003",
+        "kappa": "0.8"
+      },
+      "compared": 2364,
+      "above_1e_minus30": 1520,
+      "max_scaled_difference": "3.47186454221e-72",
+      "holdout_checks": {
+        "euler_vectors": 221,
+        "holdout_epsilon": "(-0.05 + 0.03j)",
+        "holdout_reduced_vs_direct_periods": 125,
+        "max_relative_period_gap": "2.62176e-39",
+        "gauss_master_vs_contour": "1.66259e-40",
+        "archived_unit_power_orders": 84,
+        "max_scaled_unit_power": "5.50164e-21",
+        "max_abs_eps^-6_eps^-5": "4.53565e-102"
+      }
+    },
+    "fixed_mass_paper1": {
+      "parameters": {
+        "digits": 110,
+        "nodes": 32,
+        "radius": "0.0003",
+        "kappa": "0.8"
+      },
+      "compared": 2364,
+      "above_1e_minus30": 1520,
+      "max_scaled_difference": "2.81772602418e-69",
+      "holdout_checks": {
+        "euler_vectors": 221,
+        "holdout_epsilon": "(-0.05 + 0.03j)",
+        "holdout_reduced_vs_direct_periods": 125,
+        "max_relative_period_gap": "4.79054e-38",
+        "gauss_master_vs_contour": "1.03325e-40",
+        "archived_unit_power_orders": 84,
+        "max_scaled_unit_power": "5.09693e-21",
+        "max_abs_eps^-6_eps^-5": "3.68109e-99"
+      }
+    }
+  },
+  "refined_signed": {
+    "max_scaled_across_80_singlet_coefficients": "2.809328090760847e-72",
+    "max_scaled_separate_H11_graphs": {
+      "n_l^0_D0496": "1.246568083637512e-70",
+      "n_l^1_D0937": "1.018064202290378e-72"
+    },
+    "max_absolute_Born_shift_across_all_five_orders_GeV_minus2": "5.377190142249132e-81",
+    "finite_raw_Born_change_GeV_minus2": "0.0",
+    "finite_exp_measure_Born_change_GeV_minus2": "0.0"
+  },
+  "refined_signed_process_seconds": 17.95,
+  "regulator_depth": {
+    "signed_columns": 19,
+    "new_rows_per_column": {
+      "-1": 238,
+      "0": 128
+    },
+    "H11_components_against_independent_weight_records": 1576,
+    "checked_complex_Born_weights": 394
+  },
+  "public_T1_row17": {
+    "basis_sha256": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+    "native_dot_words": [
+      [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "points": {
+      "500_GeV": {
+        "transport_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+        "q_squared_plus_v12_minus_v34": "11821021989479395/2251799813685248",
+        "boundaries": {
+          "s4": {
+            "comparisons": 10,
+            "max_absolute_difference": "1.42943466941969e-27",
+            "max_fraction_of_transport_and_roundoff_allowance": "0.0177945543475213"
+          },
+          "s0": {
+            "comparisons": 10,
+            "max_absolute_difference": "2.81028724960065e-30",
+            "max_fraction_of_transport_and_roundoff_allowance": "0.0216117516689319"
+          }
+        }
+      },
+      "fixed_mass_paper1": {
+        "transport_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+        "q_squared_plus_v12_minus_v34": "9949/336",
+        "boundaries": {
+          "s4": {
+            "comparisons": 10,
+            "max_absolute_difference": "1.42841072719671e-28",
+            "max_fraction_of_transport_and_roundoff_allowance": "0.0208548902729359"
+          },
+          "s0": {
+            "comparisons": 10,
+            "max_absolute_difference": "2.22698871699267e-31",
+            "max_fraction_of_transport_and_roundoff_allowance": "0.000134834720900445"
+          }
+        }
+      }
+    }
+  },
+  "T1_cached_transport_check_wall_seconds": 0.3,
+  "isolated_five_to_four_chain": {
+    "signed_sha256": "d754de4be720e04182a028b9251a4545493b2664c238f8e0943c89da40d72619",
+    "assembly_wall_seconds": 0.42
+  },
+  "orientation_sensitivity": {
+    "receipt_sha256": "dc6935b56e6d04b95ded56529d360df601bc02d1542b7276b5d6f6a7a626913c",
+    "timings": {
+      "read_inputs_prepare_kernels_and_equations_seconds": 5.791543181985617,
+      "project_reduce_and_check_weights_seconds": 7.966055027209222,
+      "contract_19_columns_seconds": 31.661989166401327,
+      "validate_against_signed_series_and_write_seconds": 0.08672028593719006,
+      "total_in_process_seconds": 45.50630819238722
+    },
+    "command_wall_seconds": 46.65
+  },
+  "independent_refined_signed": {
+    "parameters": {
+      "dps": 78,
+      "nodes": 24,
+      "radius": "1/1000",
+      "M": 200,
+      "K": 90,
+      "order": 24
+    },
+    "driver_in_process_seconds": 269.59100157395005,
+    "contraction_wall_seconds": 17.3,
+    "scalar_orders": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1
+    ],
+    "scalar_checks": {
+      "prior_unit_power": {
+        "words": 28,
+        "orders": [
+          -2,
+          -1,
+          0
+        ],
+        "max_scaled_difference": "5.50164e-21",
+        "max_abs_eps^-3..-6_in_these_words": "1.34782e-64",
+        "prior_digest": "36f562eb12c64c93bb443247e9dd0c60fc2aa594fe730d45235b69c56bb7db84"
+      },
+      "leading_order_census": {
+        "-2": 338,
+        "-1": 56
+      },
+      "max_abs_eps^-6,-5": "9.56137e-64"
+    },
+    "signed_comparison": {
+      "max_scaled_across_80_singlet_coefficients": "1.651840787405791e-37",
+      "max_scaled_separate_H11_graphs": {
+        "n_l^0_D0496": "6.887289953699983e-38",
+        "n_l^1_D0937": "7.168346977519283e-38"
+      },
+      "max_absolute_Born_shift_across_all_five_orders_GeV_minus2": "9.402754689165565e-71",
+      "finite_raw_Born_change_GeV_minus2": "0.0",
+      "finite_exp_measure_Born_change_GeV_minus2": "0.0"
+    },
+    "scope": "Independently recomputed the full complex-regulator grid at 500 GeV and used all its Laurent coefficients without clipping in the standard signed depth guard. The original 20-node contour left approximately 1e-32 in nominally zero scalar poles and did not pass that signed guard."
+  },
+  "standalone_verifier_after_cluster_run": {
+    "cluster_verifier_sha256": "2626f4bb8c1832301117c134f4c4fa5504a35f8f05203367f221a00c1350efab",
+    "final_verifier_sha256": "096e551e7b1e81f52296a5824b0673c7a5115a95c651203027e5acde846dbba0",
+    "change": "The standalone comparison also enforces finite, unique and complete series, exact reference support, the requested chart, the absence of unexpected rows and the stated pole depth. The scalar and tensor algorithms are the same as the cluster run.",
+    "rechecks": {
+      "500_GeV": {
+        "orders": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "comparisons": 2364,
+        "passed": true
+      },
+      "rational_mass_500_GeV": {
+        "orders": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "comparisons": 2364,
+        "passed": true
+      },
+      "fixed_mass_paper1": {
+        "orders": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "comparisons": 2364,
+        "passed": true
+      }
+    },
+    "mutation_controls_rejected": [
+      "duplicate_word",
+      "nonfinite",
+      "duplicate_order",
+      "missing_coefficient",
+      "wrong_chart",
+      "extra_word"
+    ]
+  },
+  "previous_outputs_replayed_byte_identical": [
+    "sector85-dotted-born",
+    "induced-null-pair-dotted-born",
+    "light-box-orientation-sensitivity"
+  ]
+}

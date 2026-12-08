@@ -15,6 +15,12 @@ cd "${SLURM_SUBMIT_DIR:?}"
 module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check --status inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "${1:-}" == sector149-daughters ]]; then
+    python3 -B reduction/cluster/replay_sector149_daughters.py "replay-${SLURM_JOB_ID:?}" \
+        --point-workers "${SLURM_CPUS_PER_TASK:-1}" --independent-directory independent \
+        > "result-${SLURM_JOB_ID}.json"
+    exit
+fi
 if [[ "${1:-}" == null-pair-daughters ]]; then
     python3 -B reduction/cluster/replay_sector85_daughters.py "replay-${SLURM_JOB_ID:?}" --null-pair > "result-${SLURM_JOB_ID}.json"
     exit
