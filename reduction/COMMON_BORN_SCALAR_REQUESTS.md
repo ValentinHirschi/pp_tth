@@ -20,11 +20,30 @@ The map uses exact rational masses and scalar products at the specified event. I
 | Read the event's cached exact kernel representations and contract | 0.30 s |
 | Full campaign, including all source decoding, graph maps, three-way benchmark and checks | 225 s |
 
-The first three rows give the best of three runs from prepared projected inputs. Constructing the registry took 4.8 s and mapping a graph took 6.5–10.6 s at this event. The five-graph result uses existing low-sector reductions and T1 transports. A five-invariant analytic interpolation and a fresh full-amplitude point transport were outside this measurement.
+The first three rows give the best of three runs from prepared projected inputs. Re-evaluating the kernels for each graph includes re-reading the scalar tables. With identical in-memory inputs, the 925-request contraction alone took 0.636 s graph by graph and 0.305 s after merging within each flavour. Constructing the registry took 4.8 s and mapping a graph took 6.5–10.6 s at this event. The five-graph result uses existing low-sector reductions and T1 transports. A five-invariant analytic interpolation and a fresh full-amplitude point transport were outside this measurement.
 
 To replay the shared contraction and then the independent native fit test from the project root, run the following commands. Both use the Python standard library.
 
 ```sh
 python -B -I benchmarks/verify-two-loop-family-sharing-common-born.py
 python -B -I benchmarks/verify-two-loop-family-sharing-fit.py
+```
+
+## Extending the direct projections to 1,513 integrals
+
+The five graphs have 13,434 distinct canonical requests. Each graph is assigned to a request only when its own projected weight is nonzero. Adding 22 three-line, 440 four-line and 126 five-line requests to the original 925 gives the bare finite results below at the same 500 GeV event. The five-line extension uses existing scalar values obtained from the higher-sector calculation for masks 213 and 87. All weights in this table come directly from the five native graph numerators. [Complete census and graph memberships](../benchmarks/two-loop-family-born-union-extension-census.json.gz)
+
+| Graphs / flavour | Raw finite (GeV$^{-2}$) | Finite with $e^{2\gamma_E\epsilon}$ (GeV$^{-2}$) |
+|---|---:|---:|
+| Four single-light graphs, per light flavour | $-0.017067081$ | $-0.022503478$ |
+| D0496, zero light flavours | $-0.018054741$ | $-0.034578491$ |
+
+The two planar graphs D0934 and D0938 gain $-0.005695327$ GeV$^{-2}$ raw, or $-0.006091985$ GeV$^{-2}$ with the exponential factor, beyond the 925-request result. All nonplanar additions already occur as direct terms in published project subtotals. In particular, 41 four-line requests are used by both planar graphs and D0496, and 29 four-line requests are used only by D0496. The other planar pair D0935/D0936, new kinematic charts and additional scalar kernels remain outside this evaluation. [Per-graph overlaps, signed sums and numerical sensitivities](../benchmarks/two-loop-family-born-union-extension.json)
+
+For 1,513 requests, contracting identical in-memory data took **0.792 s** for 6,560 graph-level products and **0.366 s** for 2,974 products after collection by flavour. Reading the kernels once brings those times to 1.33 s and 0.90 s. Preparing the graph maps and Born projections for this event took 45.61 s. Including that step gives **46.95 s** and **46.52 s**, respectively. The producer and its checks took 148.11 s in process from stored native input. These measurements use the prepared scalar kernels. A full-amplitude cost at a new event is unmeasured.
+
+To verify the census, exact merged and separate contractions, overlap with the 925-request result, and sign and labelling controls, run the following command from the project root. The fixture stores the numerical scalar inputs and projected weights as exact rationals for this replay. [Portable input](../benchmarks/two-loop-family-born-union-extension-fixture.json.gz)
+
+```sh
+python -B -I benchmarks/verify-two-loop-family-born-union-extension.py
 ```
