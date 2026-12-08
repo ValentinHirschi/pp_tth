@@ -18,6 +18,7 @@ import hashlib
 import json
 import math
 import sys
+import time
 from fractions import Fraction
 from pathlib import Path
 
@@ -169,11 +170,71 @@ def check_census(data, census_path):
     return len(indexed)
 
 
+def check_five_line_sources(data):
+    sources = json.loads(RECEIPT.read_text())["checks"]["five_line_tables"]
+    checks = 0
+    for mask in (87, 213):
+        name = f"S{mask}"
+        entry = sources[name]
+        path = ROOT / entry["file"]
+        manifest = json.loads((ROOT / entry["pinned_by"]).read_text())
+        pinned = (manifest["intermediate_sha256"]["scalars-500.json.gz"] if mask == 213
+                  else manifest["fixture_sha256"][path.name])
+        packed = path.read_bytes()
+        if hashlib.sha256(packed).hexdigest() != pinned or entry["sha256"] != pinned:
+            raise ValueError(f"Source digest differs for {name}")
+        table = json.loads(gzip.decompress(packed))
+        rows = {tuple(row["word"]): row for row in table["words"]}
+        keys = [key for key, req in data.req.items() if req["set"] == f"E5_sector{mask}_induced_table"]
+        if len(rows) != len(table["words"]) or len(rows) != entry["words"] or len(keys) != 63:
+            raise ValueError(f"Incomplete scalar table or projection in {name}")
+        for key in keys:
+            if data.req[key]["kernel_source"] != name:
+                raise ValueError(f"Different scalar source for {key}")
+            for boundary, kernels in (("s4", data.K), ("s0", data.K0)):
+                expected = dict(zip(table["scalar_orders"], map(cq, rows[key[1]][boundary]["laurent"]), strict=True))
+                if kernels[key] != expected:
+                    raise ValueError(f"{boundary} Laurent coefficients differ for {key}")
+                checks += len(expected)
+    return checks
+
+
+def benchmark_contraction(data, repeats):
+    """Time both complete routes from decoded graph weights and kernels, checking exact equality."""
+    times = {"separate": [], "collection_and_contraction": []}
+    for _ in range(repeats):
+        start = time.perf_counter()
+        separate = {}
+        for flavour, graphs in data.flavours.items():
+            result = {order: (0, 0) for order in data.orders}
+            for graph in graphs:
+                result = add(result, contract(data.W[graph], data.K, data.orders))
+            separate[flavour] = result
+        times["separate"].append(time.perf_counter() - start)
+
+        start = time.perf_counter()
+        combined = {}
+        for flavour, graphs in data.flavours.items():
+            weights = {}
+            for graph in graphs:
+                for key, terms in data.W[graph].items():
+                    if key not in weights:
+                        weights[key] = terms
+                    else:
+                        weights[key] = [(a + c, b + d) for (a, b), (c, d) in zip(weights[key], terms, strict=True)]
+            combined[flavour] = contract(weights, data.K, data.orders)
+        times["collection_and_contraction"].append(time.perf_counter() - start)
+        if combined != separate:
+            raise ValueError("Collected and separate amplitudes differ in the timing run")
+    return times
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", type=Path, default=FIXTURE)
     ap.add_argument("--base", type=Path, default=BASE)
     ap.add_argument("--census", type=Path, default=CENSUS)
+    ap.add_argument("--benchmark", action="store_true", help="Time three complete in-memory contractions per route")
     a = ap.parse_args()
     raw = gzip.decompress(a.fixture.read_bytes())
     fx = json.loads(raw)
@@ -183,6 +244,7 @@ def main():
         raise SystemExit("b02333de fixture on disk differs from the one the extension was built on")
     d = Data(fx)
     census_size = check_census(d, a.census)
+    source_checks = check_five_line_sources(d)
     errs = check_structure(d, base)
     got = recontract(d)
     errs += check_values(d, base, got)
@@ -196,7 +258,10 @@ def main():
         return {"raw_by_order": {str(o): tr[o] for o in O}, "finite_e2gammaE": finite(tr)}
 
     report = {"full_census_requests": census_size, "fixture_logical_sha256": hashlib.sha256(raw).hexdigest(), "requests": len(d.req),
+              "five_line_complex_source_coefficients": source_checks,
               "by_set": {}, "per_flavour": {}, "sensitivities": {}, "negative_controls": {}}
+    if a.benchmark:
+        report["in_memory_contraction_seconds"] = benchmark_contraction(d, 3)
     for s in d.sets:
         e = {"requests": sum(1 for r in d.req.values() if r["set"] == s), "by_graph": {}, "by_flavour": {}}
         for n in GRAPHS:

@@ -3541,7 +3541,7 @@
     "encoding": "82-digit mpf -> exact dyadic (as b02333de)"
    },
    "S213": {
-    "file": "checks/native-campaign/coordinator-sector213-portable-LqZexksE/out/scalars-500.json.gz",
+    "file": "reduction/fixtures/two-loop-gg-sector213-scalars-500.json.gz",
     "sha256": "8a2375a964f225ee9e74db87874280da8df9b0a9331716c5b4e4ece1596add6a",
     "pinned_by": "reduction/fixtures/two-loop-gg-sector213-manifest.json",
     "words": 571,
@@ -3572,7 +3572,8 @@
     "exact_merged_per_flavour": 0.213953978382051,
     "exact_born_collection_across_graphs": 0.042530245147645473,
     "binary64_graph_separate": 0.009578675962984562,
-    "binary64_merged_per_flavour": 0.0036139674484729767
+    "binary64_merged_per_flavour": 0.0036139674484729767,
+    "sum_of_exact_collection_and_contraction_seconds": 0.25648422352969646
    },
    "identical_exact_output": true
   },
@@ -3587,7 +3588,8 @@
     "exact_merged_per_flavour": 0.3663355493918061,
     "exact_born_collection_across_graphs": 0.05934769567102194,
     "binary64_graph_separate": 0.019581444561481476,
-    "binary64_merged_per_flavour": 0.008130158297717571
+    "binary64_merged_per_flavour": 0.008130158297717571,
+    "sum_of_exact_collection_and_contraction_seconds": 0.42568324506282806
    },
    "identical_exact_output": true
   },
@@ -3616,7 +3618,10 @@
    "mapping_plus_projection_total_seconds": 45.61460227612406,
    "per_event_end_to_end_separate_seconds": 46.94645424652845,
    "per_event_end_to_end_merged_seconds": 46.51701724343002,
-   "note": "mapping and Born projection are the same work in both routes (each graph is mapped once); amortised over N events sharing one chart only the kernel load + contraction recur"
+   "note": "The per-event figures start with decoded native sources and identified colours. The estimates including initial setup sum the measured stages. The producer total also includes repeated benchmarks and controls.",
+   "initial_decoding_and_colour_identification_seconds": 38.38412284292281,
+   "sum_of_stages_from_stored_native_separate_seconds": 85.33057708945125,
+   "sum_of_stages_from_stored_native_merged_seconds": 84.90114008635283
   },
   "repeats_min_of": 3,
   "threads": 1
