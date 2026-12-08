@@ -12,7 +12,12 @@ from time import perf_counter
 
 import mpmath as mp
 from dotted_null_pair_scalars import weight_parts
-from evaluate_massless_five_line import collect, gamma_contraction, laurent
+from evaluate_massless_five_line import (
+    canonical_jets,
+    collect,
+    gamma_contraction,
+    laurent,
+)
 from evaluate_three_line_sunsets import text_pair
 from light_box_direct import direct_contributions, fixture, low_sector_kernels
 from reduce_shared_triangle_chain import (
@@ -247,6 +252,7 @@ def higher_contributions(rows, factors, chart, t1):
     for sector in (23, 30):
         selected = [r for r in rows if mask(r[0]) == sector]
         coefficients = collect(selected, factors, ratios, component_count=2)
+        canonical_jets(coefficients)
         terms = gamma_contraction(
             sector, Q(chart[1]), coefficients, mp.mpf(".00032"), phases
         )

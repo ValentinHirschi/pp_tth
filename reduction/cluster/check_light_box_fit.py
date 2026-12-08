@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from fractions import Fraction as Q
 from pathlib import Path
 from time import perf_counter
 
@@ -11,15 +12,16 @@ from evaluate_massless_five_line import (
     CANONICAL,
     MASKS,
     boundary_data,
+    canonical_jets,
     collect,
-    laurent,
+    gamma_contraction,
     outer_geometry,
 )
 from light_box_born import born_projectors
 from light_box_direct import fixture, low_sector_kernels
 from project_light_box_helicities import integrated, physical, project_native
 from project_light_box_pair import IDS, ORDERS, sum_numerators
-from reduce_shared_triangle_chain import convolve, eliminate, pack, start_weights
+from reduce_shared_triangle_chain import ZERO, eliminate, pack, start_weights
 from shared_nonplanar_requests import mask
 from shared_triangle_chain import (
     FIVE,
@@ -36,13 +38,24 @@ from sunset_integrals import number
 def compare_transports(weights, roots, labels, expected, endpoint):
     massless = fixture("massless-five-line-sector-31.json.gz")["points"]["500_GeV"]
     ratios = {tuple(w): v for w, v in massless["scalar_ratios_to_unit"]}
-    rows = pack(weights, {w for w in labels if mask(w) in MASKS}, roots)
+    rows = pack(
+        weights,
+        {
+            w
+            for w in labels
+            if mask(w) in MASKS and any(v != ZERO for v in weights.get(w, ()))
+        },
+        roots,
+    )
     factors = [[-r.numerator, r.denominator] for r, _ in roots]
     bank = {
         entry["published_row"]: entry["coefficients"] for entry in endpoint["canonical"]
     }
     res = {b: [mp.mpc(0) for _ in ORDERS] for b in ("s4", "s0")}
     errors = {b: [mp.mpf(0) for _ in ORDERS] for b in res}
+    phases = [mp.expj(2 * mp.pi * (i + mp.mpf(".13")) / 28) for i in range(28)]
+    s = Q(endpoint["native_event"]["coordinates"][1])
+    analytic = [mp.mpc(0) for _ in ORDERS]
     for sector in MASKS:
         parts = collect(
             [r for r in rows if mask(r[0]) == sector],
@@ -50,9 +63,11 @@ def compare_transports(weights, roots, labels, expected, endpoint):
             ratios,
             component_count=2,
         )
-        q = [laurent(p, convolve(d, (0, 0, 1, -5, 6)), 0) for p, d in parts]
-        if min(q[0].keys() | q[1].keys(), default=0) < -4:
-            raise ValueError("insufficient T1 master weight")
+        q = canonical_jets(parts)
+        for i, v in enumerate(
+            gamma_contraction(sector, s, parts, mp.mpf(".00032"), phases)
+        ):
+            analytic[i] += v
         row, sign = CANONICAL[
             outer_geometry([i for i in range(8) if sector & (1 << i)])
         ]
@@ -64,15 +79,32 @@ def compare_transports(weights, roots, labels, expected, endpoint):
                     series[i] += c * val
                     errors[b][i] += abs(c) * uncertainty
     out = {}
+    reference = [mp.mpc(*v) for v in expected]
+    rounding = [abs(v - r) for v, r in zip(analytic, reference, strict=True)]
+    if any(
+        g > mp.mpf("1e-37") * max(1, abs(v))
+        for g, v in zip(rounding, analytic, strict=True)
+    ):
+        raise ValueError(
+            "stored sector-31 Gamma result differs beyond its serialization precision"
+        )
     for b, sums in res.items():
-        gaps = [abs(a - mp.mpc(*v)) for a, v in zip(sums, expected, strict=True)]
-        for g, e, v in zip(gaps, errors[b], sums, strict=True):
-            if g > e + mp.mpf("1e-36") * max(1, abs(v)):
-                raise ValueError(
-                    "transported sector 31 differs from analytic Gamma result"
-                )
+        precise = [abs(v - a) for v, a in zip(sums, analytic, strict=True)]
+        if any(
+            g > e + mp.mpf("1e-68") * max(1, abs(v))
+            for g, e, v in zip(precise, errors[b], analytic, strict=True)
+        ):
+            raise ValueError(
+                "transported sector 31 differs from the unrounded Gamma result"
+            )
         out[b] = {
-            "absolute_differences": [mp.nstr(x, 14) for x in gaps],
+            "absolute_differences": [
+                mp.nstr(abs(v - r), 14) for v, r in zip(sums, reference, strict=True)
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+                mp.nstr(x, 14) for x in precise
+            ],
+            "stored_Gamma_roundoff": [mp.nstr(x, 14) for x in rounding],
             "propagated_T1_errors_L1": [mp.nstr(x, 14) for x in errors[b]],
         }
     return out
@@ -115,7 +147,13 @@ def verify(directory, signed_path):
             fixed = sum_numerators(*pair)
             fixed_delta = project_native(pair, [(-1, 0), (1, 0)], pair[0].keys())
     decoded = perf_counter()
-    equations, ds, _ = chain([total], chart, upper, (223, *SIX, *FIVE))
+    projections = {
+        "H11_sum": fixed,
+        "H11_difference": fixed_delta,
+        "Born_sum": total,
+        "Born_difference": delta,
+    }
+    equations, ds, _ = chain(projections.values(), chart, upper, (223, *SIX, *FIVE))
     roots = path_denominator(equations)
     t1 = fixture("shared-five-line-T1-physical.json")["points"]["500_GeV"]
     words_t1 = {tuple(r["word"]) for r in t1["two_boundary_scalar_integrals"]}
@@ -131,12 +169,7 @@ def verify(directory, signed_path):
         raise ValueError("T1 source hashes differ")
     endpoint = json.loads(file.read_bytes())
     record = {}
-    for name, source in (
-        ("H11_sum", fixed),
-        ("H11_difference", fixed_delta),
-        ("Born_sum", total),
-        ("Born_difference", delta),
-    ):
+    for name, source in projections.items():
         weights = start_weights([source], seeds | words_t1, roots)
         eliminate(weights, equations, seeds | labels)
         result = integrated(source, weights, roots, labels, zeros, kernels, chart, t1)
@@ -154,15 +187,19 @@ def verify(directory, signed_path):
             raise ValueError("reassembled Born projection differs")
         row = {"sector31_T1": comparison, "raw_complex_total": result["total"]}
         if name.startswith("Born"):
-            re = physical(result["total"]["s4"], mt)
-            finite = mp.fsum(
-                x * (2 * mp.euler) ** (-n) / mp.factorial(-n)
-                for x, n in zip(re, ORDERS, strict=True)
-            )
-            row.update(
-                twice_real_raw_measure_GeV_minus2=[mp.nstr(x, 22) for x in re],
-                finite_with_exp_2gammaE_epsilon_GeV_minus2=mp.nstr(finite, 22),
-            )
+            boundaries = {}
+            for b, raw in result["total"].items():
+                re = physical(raw, mt)
+                finite = mp.fsum(
+                    x * (2 * mp.euler) ** (-n) / mp.factorial(-n)
+                    for x, n in zip(re, ORDERS, strict=True)
+                )
+                boundaries[b] = {
+                    "twice_real_raw_measure_GeV_minus2": [mp.nstr(x, 22) for x in re],
+                    "finite_with_exp_2gammaE_epsilon_GeV_minus2": mp.nstr(finite, 22),
+                }
+            row.update(boundaries["s4"])
+            row["physical_by_boundary"] = boundaries
         record[name] = row
     return {
         "orientation_difference": "D0939 minus D0937, equal to the pair sum minus twice D0937. Shared numerator fit error is not bounded by this comparison.",

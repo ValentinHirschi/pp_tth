@@ -77,6 +77,14 @@ def laurent(p, d, max_order):
     return {i - pole: v for i, v in enumerate(q) if v}
 
 
+def canonical_jets(parts):
+    # The published canonical masters include epsilon²(1-2epsilon)(1-3epsilon).
+    jets = [laurent(p, convolve(d, (0, 0, 1, -5, 6)), 0) for p, d in parts]
+    if any(n < ORDERS[0] for jet in jets for n in jet):
+        raise ValueError("sector 31 needs canonical master weights above four")
+    return jets
+
+
 def direct_five_weights(sources, chart):
     subset = [{w: cs for w, cs in g.items() if mask(w) == 31} for g in sources]
     eq, ds, _ = chain(subset, chart, [], (31,))
@@ -120,13 +128,8 @@ def signed(aggregate, endpoint):
                 parts = cols[2 * i : 2 * i + 2]
                 geom = outer_geometry([j for j in range(8) if m & (1 << j)])
                 row, sign = CANONICAL[geom]
-                canon_den = (0, 0, 1, -5, 6)  # epsilon²(1-2epsilon)(1-3epsilon)
-                jets = [laurent(p, convolve(d, canon_den), 0) for p, d in parts]
+                jets = canonical_jets(parts)
                 lowest = min(set(jets[0]) | set(jets[1]), default=0)
-                if lowest < ORDERS[0]:
-                    raise ValueError(
-                        "the two-boundary comparison needs higher canonical orders"
-                    )
                 leading[m] = lowest
                 for k, z in enumerate(gamma_contraction(m, s, parts, radius, phases)):
                     analytic[k] += z

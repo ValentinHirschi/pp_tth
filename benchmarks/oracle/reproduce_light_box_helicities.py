@@ -48,11 +48,14 @@ def check_colours(paths):
     reversal_error = (reversal / np.maximum(1, norm)).max(axis=(1, 2))
     if max(max(colour_error), max(reversal_error)) > 1e-8:
         raise ValueError("native colours or charge reversal fail the full spin check")
+    comparisons_per_order = len(maps) * len(maps[0]) * 16 * 2
     return {
         "monomials_per_graph": len(maps[0]),
         "quadratic_input_maximum_before_conversion": raw_quadratic,
         "ordered_colour_multipliers_from_singlet": [-6, -6, 1],
-        "colour_comparisons_complex": 2 * len(maps[0]) * 16 * 3 * 2,
+        "colour_comparisons_complex": 3 * comparisons_per_order,
+        "colour_comparisons_at_affine_orders": 2 * comparisons_per_order,
+        "colour_comparisons_zero_by_degree_certificate": comparisons_per_order,
         "max_colour_absolute_error_by_epsilon": residual.max(axis=1).tolist(),
         "max_colour_scaled_per_helicity_by_epsilon": colour_error.tolist(),
         "max_reversal_scaled_per_component_by_epsilon": reversal_error.tolist(),

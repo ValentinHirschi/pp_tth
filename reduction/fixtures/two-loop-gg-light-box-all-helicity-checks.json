@@ -54,7 +54,9 @@
         3.122502256758253e-17
       ]
     },
-    "exact_spin_trace_comparisons": 40
+    "exact_spin_trace_comparisons": 40,
+    "colour_comparisons_at_affine_orders": 462848,
+    "colour_comparisons_zero_by_degree_certificate": 231424
   },
   "fitted_inputs": {
     "canonical_Cartesian_sha256": [
@@ -164,7 +166,9 @@
           3.122502256758253e-17
         ]
       },
-      "exact_spin_trace_comparisons": 40
+      "exact_spin_trace_comparisons": 40,
+      "colour_comparisons_at_affine_orders": 462848,
+      "colour_comparisons_zero_by_degree_certificate": 231424
     },
     "phases_seconds": {
       "Cartesian_spin_colour_validation_seconds": 1.4082642700523138
@@ -553,6 +557,20 @@
               "9.2289562250895e-25",
               "3.5344360525908e-24"
             ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "1.0542197943231e-81",
+              "1.4135467434717e-26",
+              "1.6047586644756e-25",
+              "9.2289562250979e-25",
+              "3.5344360525944e-24"
+            ],
+            "stored_Gamma_roundoff": [
+              "2.8470105639611e-37",
+              "7.017668264884e-37",
+              "1.6534274875875e-36",
+              "2.8798503491741e-36",
+              "3.5782434926935e-36"
+            ],
             "propagated_T1_errors_L1": [
               "2.8353504883316e-28",
               "1.7390842803037e-24",
@@ -568,6 +586,20 @@
               "1.9683136968708e-31",
               "1.1426066309513e-30",
               "4.4206641831172e-30"
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "1.0542197943231e-81",
+              "1.7176167176831e-32",
+              "1.9682984730453e-31",
+              "1.1426074377453e-30",
+              "4.4206677515325e-30"
+            ],
+            "stored_Gamma_roundoff": [
+              "2.8470105639611e-37",
+              "7.017668264884e-37",
+              "1.6534274875875e-36",
+              "2.8798503491741e-36",
+              "3.5782434926935e-36"
             ],
             "propagated_T1_errors_L1": [
               "9.535613484292e-41",
@@ -635,6 +667,20 @@
               "1.0935351430882e-35",
               "3.7906177290196e-35"
             ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "2.1695332992441e-92",
+              "2.06027404222e-37",
+              "2.1172606227795e-36",
+              "1.0935351431192e-35",
+              "3.7906177290052e-35"
+            ],
+            "stored_Gamma_roundoff": [
+              "4.1899533937194e-48",
+              "3.6924865422606e-47",
+              "4.6759856048278e-46",
+              "3.2059762238924e-46",
+              "1.4599290920789e-46"
+            ],
             "propagated_T1_errors_L1": [
               "2.1496357592463e-39",
               "1.3185599505175e-35",
@@ -650,6 +696,20 @@
               "2.5977062672337e-42",
               "1.3539502207963e-41",
               "4.7340501854248e-41"
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "2.1695332992441e-92",
+              "2.5034624106128e-43",
+              "2.5976178398766e-42",
+              "1.3539810349585e-41",
+              "4.7340359496017e-41"
+            ],
+            "stored_Gamma_roundoff": [
+              "4.1899533937194e-48",
+              "3.6924865422606e-47",
+              "4.6759856048278e-46",
+              "3.2059762238924e-46",
+              "1.4599290920789e-46"
             ],
             "propagated_T1_errors_L1": [
               "7.2294750918949e-52",
@@ -717,6 +777,20 @@
               "2.4724770017748e-25",
               "9.3553054562564e-25"
             ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "2.6366833731444e-82",
+              "3.9854249576939e-27",
+              "4.4133417935824e-26",
+              "2.4724770017937e-25",
+              "9.3553054562222e-25"
+            ],
+            "stored_Gamma_roundoff": [
+              "7.7230507218802e-38",
+              "2.9287769518125e-37",
+              "3.9796114739904e-36",
+              "4.7951649853012e-36",
+              "3.5874024939496e-36"
+            ],
             "propagated_T1_errors_L1": [
               "9.2276974975747e-29",
               "5.6592393001117e-25",
@@ -732,6 +806,20 @@
               "5.4133129191959e-32",
               "3.062123627776e-31",
               "1.1699740205109e-30"
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "2.6366833731444e-82",
+              "4.8427351737898e-33",
+              "5.413663689109e-32",
+              "3.0621430520697e-31",
+              "1.1699706173539e-30"
+            ],
+            "stored_Gamma_roundoff": [
+              "7.7230507218802e-38",
+              "2.9287769518125e-37",
+              "3.9796114739904e-36",
+              "4.7951649853012e-36",
+              "3.5874024939496e-36"
             ],
             "propagated_T1_errors_L1": [
               "3.1033819998253e-41",
@@ -795,7 +883,29 @@
           "0.002119559459149668849005",
           "-0.002002530079257999596701"
         ],
-        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0002603460728792268616853"
+        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0002603460728792268616853",
+        "physical_by_boundary": {
+          "s4": {
+            "twice_real_raw_measure_GeV_minus2": [
+              "0.000005463427870789243003965",
+              "0.00001481331553270341570307",
+              "-0.0002824503682539528893672",
+              "0.002119559459149668849005",
+              "-0.002002530079257999596701"
+            ],
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0002603460728792268616853"
+          },
+          "s0": {
+            "twice_real_raw_measure_GeV_minus2": [
+              "0.000005463427870789243003965",
+              "0.00001481331553270341570307",
+              "-0.0002824503682539528893672",
+              "0.002119559459149668849005",
+              "-0.002002530079257999596701"
+            ],
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2": "0.0002603460728792268616853"
+          }
+        }
       },
       "Born_difference": {
         "sector31_T1": {
@@ -806,6 +916,20 @@
               "7.1952657455184e-37",
               "3.7193767596466e-36",
               "1.1968390593422e-35"
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "4.2879166782444e-93",
+              "6.8048249084959e-38",
+              "7.1952657454494e-37",
+              "3.7193767596708e-36",
+              "1.1968390593385e-35"
+            ],
+            "stored_Gamma_roundoff": [
+              "5.2161656313485e-48",
+              "8.5239635670347e-48",
+              "9.2594900444383e-48",
+              "5.4763400928869e-47",
+              "9.4965492720765e-47"
             ],
             "propagated_T1_errors_L1": [
               "6.4308795789378e-40",
@@ -822,6 +946,20 @@
               "8.8299416403609e-43",
               "4.6131731158309e-42",
               "1.5050889866386e-41"
+            ],
+            "absolute_differences_from_unrounded_Gamma": [
+              "4.2879166782444e-93",
+              "8.2686201059278e-44",
+              "8.8298729765068e-43",
+              "4.6131979804929e-42",
+              "1.5050850814401e-41"
+            ],
+            "stored_Gamma_roundoff": [
+              "5.2161656313485e-48",
+              "8.5239635670347e-48",
+              "9.2594900444383e-48",
+              "5.4763400928869e-47",
+              "9.4965492720765e-47"
             ],
             "propagated_T1_errors_L1": [
               "2.1627796027736e-52",
@@ -885,7 +1023,29 @@
           "1.095421542071345995051e-13",
           "-4.886845462064418891798e-13"
         ],
-        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.643016566077523786859e-13"
+        "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.643016566077523786859e-13",
+        "physical_by_boundary": {
+          "s4": {
+            "twice_real_raw_measure_GeV_minus2": [
+              "2.7823133508707321406e-16",
+              "-6.775861316153209815303e-16",
+              "-2.885618204676140606632e-15",
+              "1.095421542071345995051e-13",
+              "-4.886845462064418891798e-13"
+            ],
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.643016566077523786859e-13"
+          },
+          "s0": {
+            "twice_real_raw_measure_GeV_minus2": [
+              "2.7823133508707321406e-16",
+              "-6.775861316153209815303e-16",
+              "-2.885618204676140606632e-15",
+              "1.095421542071345995051e-13",
+              "-4.886845462064418891798e-13"
+            ],
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2": "-3.643016566077523786859e-13"
+          }
+        }
       }
     }
   },
@@ -896,5 +1056,17 @@
     "external_seconds": 40.97937608603388
   },
   "remaining_scope": "1,488 massive integral labels in the three-sector five-to-four chain, the remaining higher sectors of this same family, and the other single-light and zero-light graphs. Common fit and missing-sector error are unquantified. Complete-amplitude time is unmeasured.",
-  "timing_boundaries": "The physical replay starts from the two native Cartesian fits or from their packed spin numerator as specified. The three paired higher-sector trials use 713 physical input words and compare the 2,376 requested outputs from the same prebuilt equations. The Born-first trial forms the complex spin sum before the substitutions. The other trial reduces all 16 helicities before forming the identical outputs. Generic five-variable matrix construction and numerical master transports are prior costs."
+  "timing_boundaries": "The physical replay starts from the two native Cartesian fits or from their packed spin numerator as specified. The three paired higher-sector trials use 713 physical input words and compare the 2,376 requested outputs from the same prebuilt equations. The Born-first trial forms the complex spin sum before the substitutions. The other trial reduces all 16 helicities before forming the identical outputs. Generic five-variable matrix construction and numerical master transports are prior costs.",
+  "review_replay": {
+    "native_affine_colour_comparison_count": 462848,
+    "verified_all_spin_physical_sha256": "882cfa4c11e99bc7fe07b31dceacdc5e88900966197c665f557315f35dad6e76",
+    "all_spin_physical_command_seconds": 22.426920113153756,
+    "native_orientation_and_unrounded_Gamma_T1_check_command_seconds": 38.26090006530285,
+    "native_orientation_and_unrounded_Gamma_T1_phases_seconds": {
+      "read_and_project_native_32_sources_seconds": 31.52206275612116,
+      "reduce_contract_and_compare_seconds": 6.471422370523214,
+      "driver_seconds_before_writing": 37.993485456332564
+    },
+    "sector31_denominator_guard": "The real and imaginary canonical regulator coefficients may start at epsilon^-4. Both are checked for every spin, mask and projection before integration."
+  }
 }
