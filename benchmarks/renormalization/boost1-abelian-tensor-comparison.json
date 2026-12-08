@@ -1,0 +1,343 @@
+{
+  "event": "Wang Table 2, 2 TeV, positive orientation",
+  "observable": "48 open-line one-loop gg graphs. Coefficient of (N\u00b2\u22121)/N\u00b2 in the doubled signed bare CDR\u2212HV interference. mt=mu=1, exp(gamma_E epsilon) measure, alpha_s^(5)/(4 pi) stripped.",
+  "flavour": "Zero closed light and top loops. This component is independent of n_l and has zero n_l or n_l\u00b2 coefficient.",
+  "spin_and_colour": "Both ordered Born and loop amplitudes are added before multiplying by their Abelian Fierz weights. CDR contains D\u22122 external gluon polarizations and normalized massive top spins.",
+  "integration": "COLLIER provides the Cartesian tensor integrals in two backends. A deformed five-point Feynman-parameter integral supplies the remaining positive-order metric terms. The HEPKit numerator and joint external spin density are shared with the scalar reduction.",
+  "uncertainty": "Digital-shift standard errors are empirical. The known angular hard, soft operator, mass and Yukawa counterterm, and phase-space uncertainties are shared when substituting this spin correction.",
+  "cartesian_input_sha256": "620add4df66f3b23bdff7d7966d24e8d4a24412438adb9301ad6b3b866042706",
+  "kinematic_manifest_sha256": "ed08b7173a9d74efe5ede48e64ff61f78c25d588fa0df91a95c1fce52177e738",
+  "scalar_point": {
+    "h": "15625/29929",
+    "coordinates": [
+      "2351189287235257/17592186044416",
+      "-2866148465208569/70368744177664",
+      "-6082205954706297/140737488355328",
+      "-6379726737008339/140737488355328",
+      "-6113138055739797/140737488355328"
+    ]
+  },
+  "orientation": "positive determinant of (p1,p2,pt,ptbar)",
+  "scalar_member_sha256": "d0c9d28ecb92821c8b62ebb4c310c32a67fc8840252bd5ac828e3c3a6b8077aa",
+  "scalar_source_use": "The scalar member supplies the earlier native comparison and the shared pole terms. The Cartesian exporter uses the kinematic manifest alone.",
+  "graph_counts_by_enclosed_beams": [
+    18,
+    20,
+    10
+  ],
+  "tensor_families": 36,
+  "epsilon_powers": [
+    -2,
+    -1,
+    0,
+    1
+  ],
+  "native_bare_cdr_minus_hv": [
+    [
+      -1.0089348943138683e-43,
+      3.363116314379561e-44
+    ],
+    [
+      -4.233805859159255e-11,
+      4.19122917465421e-11
+    ],
+    [
+      -2.026747569987518,
+      1.0934563215004842
+    ],
+    [
+      -0.07807826089578018,
+      -6.3692284623178335
+    ]
+  ],
+  "physical_hard_epsilon_one": [
+    -3.0860230927253705,
+    -4.7080236593216105
+  ],
+  "extra_spin_ultraviolet": [
+    0.4357636384766934,
+    6.830473686658678e-18
+  ],
+  "extra_spin_minimal_infrared": [
+    0.8720302689698495,
+    -1.0041071945451132
+  ],
+  "universal_C_simple_before_positive_hard": [
+    -31.078838735279763,
+    50.33935235375739
+  ],
+  "C_real_published": 7.341535813599999,
+  "C_real_printing_half_width": 2.9928999999999998e-06,
+  "extra_spin_bare_epsilon_one_real_required_by_Wang_with_other_terms_fixed": -15.687897551221354,
+  "native_CDR_positive_hard_scalar_bound": 8.104935776734586e-11,
+  "refinements": [
+    {
+      "sites_per_primary_sector": 8192,
+      "digital_shifts": 4,
+      "wall_seconds": 5.28464,
+      "direct_bare_cdr_minus_hv": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -2.0267475698774837,
+          1.0934563216075315
+        ],
+        [
+          -0.07526548343686935,
+          -6.366451382063768
+        ]
+      ],
+      "independent_signed_DD_minus_COLI": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -1.7460077301024283e-14,
+          -4.6351811278097906e-14
+        ],
+        [
+          -1.4779844015322396e-14,
+          4.7976948615549845e-14
+        ]
+      ],
+      "maximum_two_tensor_algorithm_difference_scaled": 4.652601607146777e-14,
+      "epsilon_one_direct_minus_native": [
+        0.0028127774589108284,
+        0.0027770802540656447
+      ],
+      "epsilon_one_standard_errors": [
+        0.001590910442325363,
+        0.0026072195181983514
+      ],
+      "epsilon_one_difference_in_empirical_standard_errors": [
+        1.768030043727362,
+        1.0651501473817866
+      ],
+      "one_loop_hard_CDR_with_direct_extra_spin": [
+        -3.597555206655396,
+        -10.070367846840265
+      ],
+      "two_loop_simple_C_with_direct_extra_spin": [
+        -23.88372832196897,
+        70.48008804743792
+      ],
+      "direct_C_real_minus_Wang": -31.22526413556897,
+      "direct_C_empirical_standard_errors": [
+        0.003181820884650726,
+        0.005214439036396703
+      ]
+    },
+    {
+      "sites_per_primary_sector": 16384,
+      "digital_shifts": 4,
+      "wall_seconds": 2.652036275714636,
+      "direct_bare_cdr_minus_hv": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -2.0267475698774837,
+          1.0934563216075315
+        ],
+        [
+          -0.07635529830203848,
+          -6.36763819348066
+        ]
+      ],
+      "independent_signed_DD_minus_COLI": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -1.7460077301024283e-14,
+          -4.6351811278097906e-14
+        ],
+        [
+          -1.4779844015322396e-14,
+          4.7976948615549845e-14
+        ]
+      ],
+      "maximum_two_tensor_algorithm_difference_scaled": 4.652601607146777e-14,
+      "epsilon_one_direct_minus_native": [
+        0.0017229625937417031,
+        0.00159026883717317
+      ],
+      "epsilon_one_standard_errors": [
+        0.0016586461382092094,
+        0.0020548359749650016
+      ],
+      "epsilon_one_difference_in_empirical_standard_errors": [
+        1.0387764780267925,
+        0.7739152207515034
+      ],
+      "one_loop_hard_CDR_with_direct_extra_spin": [
+        -3.598645021520565,
+        -10.071554658257158
+      ],
+      "two_loop_simple_C_with_direct_extra_spin": [
+        -23.88154869223863,
+        70.4824616702717
+      ],
+      "direct_C_real_minus_Wang": -31.22308450583863,
+      "direct_C_empirical_standard_errors": [
+        0.003317292276418419,
+        0.004109671949930003
+      ]
+    },
+    {
+      "sites_per_primary_sector": 65536,
+      "digital_shifts": 8,
+      "wall_seconds": 22.930379142984748,
+      "direct_bare_cdr_minus_hv": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -2.0267475698774837,
+          1.0934563216075315
+        ],
+        [
+          -0.07806645985672621,
+          -6.368980181735951
+        ]
+      ],
+      "independent_signed_DD_minus_COLI": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -1.7460077301024283e-14,
+          -4.6351811278097906e-14
+        ],
+        [
+          -1.4779844015322396e-14,
+          4.7976948615549845e-14
+        ]
+      ],
+      "maximum_two_tensor_algorithm_difference_scaled": 4.652601607146777e-14,
+      "epsilon_one_direct_minus_native": [
+        1.1801039053974116e-05,
+        0.0002482805818821987
+      ],
+      "epsilon_one_standard_errors": [
+        0.0005391336114760469,
+        0.0005002814443720548
+      ],
+      "epsilon_one_difference_in_empirical_standard_errors": [
+        0.021888895076797532,
+        0.4962818123183371
+      ],
+      "one_loop_hard_CDR_with_direct_extra_spin": [
+        -3.600356183075253,
+        -10.072896646512449
+      ],
+      "two_loop_simple_C_with_direct_extra_spin": [
+        -23.87812636912926,
+        70.48514564678229
+      ],
+      "direct_C_real_minus_Wang": -31.21966218272926,
+      "direct_C_empirical_standard_errors": [
+        0.0010782672229520938,
+        0.0010005628887441095
+      ]
+    },
+    {
+      "sites_per_primary_sector": 262144,
+      "digital_shifts": 12,
+      "wall_seconds": 103.13724390976131,
+      "direct_bare_cdr_minus_hv": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -2.0267475698774837,
+          1.0934563216075315
+        ],
+        [
+          -0.07801295176620521,
+          -6.369197693063018
+        ]
+      ],
+      "independent_signed_DD_minus_COLI": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          -1.7460077301024283e-14,
+          -4.6351811278097906e-14
+        ],
+        [
+          -1.4779844015322396e-14,
+          4.7976948615549845e-14
+        ]
+      ],
+      "maximum_two_tensor_algorithm_difference_scaled": 4.652601607146777e-14,
+      "epsilon_one_direct_minus_native": [
+        6.530912957497526e-05,
+        3.076925481515502e-05
+      ],
+      "epsilon_one_standard_errors": [
+        0.00014439987031462283,
+        0.00015195348468066816
+      ],
+      "epsilon_one_difference_in_empirical_standard_errors": [
+        0.45227969687699676,
+        0.20249127474645898
+      ],
+      "one_loop_hard_CDR_with_direct_extra_spin": [
+        -3.6003026749847318,
+        -10.073114157839516
+      ],
+      "two_loop_simple_C_with_direct_extra_spin": [
+        -23.8782333853103,
+        70.48558066943642
+      ],
+      "direct_C_real_minus_Wang": -31.2197691989103,
+      "direct_C_empirical_standard_errors": [
+        0.00028879974062924566,
+        0.0003039069693613363
+      ]
+    }
+  ]
+}
