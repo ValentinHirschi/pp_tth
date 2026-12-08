@@ -1,0 +1,82 @@
+{
+ "schema": "ttH-sector94-158-manifest-v1",
+ "replay": "uv run --offline --with mpmath python -B reduction/cluster/replay_sector94_158.py OUTDIR [--workers N]",
+ "scope": "native masks 94/158 (T1 sectors 122/124), daughters of the six-line chains 95/159/221 plus direct-only native words, 36 columns (16 helicities + Born per flavour, 2 H11), 500 GeV event",
+ "tracked_inputs_sha256": {
+  "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+  "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+  "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+  "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55",
+  "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+  "benchmarks/two-loop-D0409-D0410-charge-conjugation.json": "e53d7ce5f3350a3f2b553aedb9f3f5260d4f0aac9f182684745f6bd72b79951e",
+  "benchmarks/two-loop-complete-mixed-gg-helicities.json.gz": "a98c09d5fdde8bdd2d50c0ac03405ac29cde0eb3c0b76ab91b76da4a8ca010fe",
+  "benchmarks/oracle/gg_madloop.csv": "d6dbe884ecc066ab0fb67c2627508d5c2043b6445d08ed772a9e57a4277ddb25",
+  "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+  "benchmarks/two-loop-D0409-subsector-roots.json": "53841a40585244f8d35ef768686c57728b85f63f686f649517560df1bda405bf",
+  "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+  "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+  "reduction/fixtures/two-loop-gg-d0937-d0496-shared-triangle-chain.json.gz": "5d2556b2179d9b87f1a4e13f4054543d60f000c9edabbfb13637ad3d230e9d13",
+  "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+  "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442",
+  "reduction/fixtures/two-loop-gg-sector126-pinned-inputs.json.gz": "0b695d9a5591807d2fd9abc6820ff88b0d19e429b00ff6bfbb31947d0a70eb65"
+ },
+ "sources_sha256": {
+  "sector94_158_weights.py": "7df2bb56a063fe9acdc67241ddc5aefadc963d7b244e3ce718aca7f9118ee199",
+  "sector94_158_map.py": "4797b01c9719b8f5ddbcd6ce85e9992c5a2c24abf994414e9c257e2ce4b551fc",
+  "sector94_158_physical.py": "6ea263a1195236ae803210cfab1a883cf9a9ab46787e775d6d9b63e4c3c01a78",
+  "sector94_158_checks.py": "dcf07e25fd4c421b1f3460f36d86b9bdd27687110bf0c2bd468677c352048cdf",
+  "sector94_158_native.py": "13af49598bf9debf14e2206f01ffa7ae41ef91b003d9efb8aba6226a2acb3078",
+  "sector94_158_release.py": "54f8577e5de925898dde1506ad301890e06bd4e8ad6eed420f903d93d9ce5084",
+  "replay_sector94_158.py": "5021963899caee4301498a3c558a6acf2a5b528d2d86c6bfcb5b30a6e5eb5c45"
+ },
+ "imported_release_modules_sha256": {
+  "sector126_pinned.py": "f16c9a9d474b2367157f1d440f01ec479e9204232dac87dadcc97942f5f757b6",
+  "sector126_map.py": "9c652dbd2580946cc57c08de18e8e84db88084fed3d2110e739163d8b836baa2",
+  "sector126_family.py": "8afbc54daada1ac5da09644d39fcfa1f31d3c4d5eee06f919cfa3e97da298bf6",
+  "sector126_ibp.py": "81c0ea115b8435866d066c3745ae0ecc47acf5d243bab161327233822732982d",
+  "sector126_rows.py": "89c2f00ae1c8a5c4f7f7456a3733de55b341f36cf493851899ae865c69db4078",
+  "reduce_s126_tensor_triangle.py": "214184bff51411cf14f6b9f1c3334d3b1ab2cd7611fcdfd8047498d76489f341",
+  "verify_s126_tensor_triangle.py": "518021201a98cbeda5a97443ab6125ac2d0b399cd5d44c9740171e24ecf6011b",
+  "sector213_fast.py": "40a1c9a963ba8fc160347445ad2b07fdee78d3e585f64810a357dd8c267b16b8",
+  "sector213_rational.py": "e0d5ed53ccd280d7751da3a379c47cff97c21c09c37deb498fa5d95fa35fb2a7",
+  "sector213_release_weights.py": "eaf9e1c561c03b576356bfe53bbb66d619c7a058b7ef3e3b472ce56142e6cfdc",
+  "shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+  "reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+  "project_light_box_helicities.py": "b538139292184241395bd110612d63df3236cce062a7288a0ce62000dd35887b",
+  "project_undotted_daughters.py": "25e08cc86263f1d420b9356093fe7eee761e070d7a14bda2ff27a2748ec7148e",
+  "light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+  "light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84",
+  "dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+  "shared_nonplanar_requests.py": "04cea348138023ca8322938c5bf195a99c7ca0fc12df40ba1cd5fc7e2c9c0a99"
+ },
+ "fixture_sha256": {
+  "reduction/fixtures/two-loop-gg-sector94-158-summary.json": "9236c536033ab449650c0318f94d9e4dc3bad08642e1f56a2f89a2ba72804153"
+ },
+ "regenerated_sha256": {
+  "weights.json.gz": "93ecb3a86d6ed14dbb742487f78a32b2d0e8eebea430778e043ff4d8cacc0194",
+  "inner-94.json.gz": "04c7eed719bdcc02513ff0b899da17de8658c8c0c0a45eda7711ca7b2920c507",
+  "inner-158.json.gz": "e8c369a1e6e868c902126f3fbab3b7df92e741ec0d761eb76dbac7948c857ca4",
+  "plan-94.json.gz": "026e9d6f2bfeff568d5d4d08c5f5790291f10652fcb103489d8b834de61a3aa6",
+  "plan-158.json.gz": "a653fb84f92a418d8f9af481f05884f0c7ed8e760441944f69f01886f56c5ec7",
+  "plan-94-alternate.json.gz": "a8adf62ba83cc0311673a652f8a48c034d4ad61b674a8edbec5600699ec91b99",
+  "plan-158-alternate.json.gz": "c0f134b4fa2da722613dc13762bc4442c55ee9b99bfbf37a598e67539f2ead88",
+  "map-94-500.json.gz": "d2c3b4f8d6e38b1add511add41b51e9b3f78cadc38c94212589316ce5bf7948b",
+  "map-158-500.json.gz": "b30cf3bae917b8bc0c2cea5fba824c557849302a0cb557a83dd6ef3d087a5060",
+  "physical.json.gz": "c0bb5d3b8c11bb9f228402045b265ef3db971d3bc6d465d257301ccb6cd43ee1"
+ },
+ "regenerated_bytes": {
+  "weights.json.gz": 10957841,
+  "inner-94.json.gz": 5548,
+  "inner-158.json.gz": 5547,
+  "plan-94.json.gz": 32714,
+  "plan-158.json.gz": 22416,
+  "plan-94-alternate.json.gz": 35671,
+  "plan-158-alternate.json.gz": 27721,
+  "map-94-500.json.gz": 8377637,
+  "map-158-500.json.gz": 4694837,
+  "physical.json.gz": 164710
+ },
+ "campaign_provenance": {
+  "directory": "checks/native-campaign/sector94-158-yS42G3Bk/release (local, untracked)"
+ }
+}
