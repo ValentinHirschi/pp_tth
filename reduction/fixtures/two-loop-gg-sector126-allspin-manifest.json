@@ -1,0 +1,43 @@
+{
+ "schema": "ttH-sector126-allspin-manifest-v1",
+ "replay": "reduction/cluster/replay_sector126_allspin.sh OUTDIR [WORKERS] [MAP_500]",
+ "scope": "native mask 222 (published T1 sector 126), all 16 helicities projected on the Born, n_l^1 (D0937+D0939) and n_l^0 (D0496), 500 GeV event; direct native + mask-223 induced weights; mask-254 feed-down NOT included",
+ "tracked_inputs_sha256": {
+  "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+  "benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz": "80bd246ff75b14c8a2eaba07d7076d5cf67491599955d2f96c020c1bae950bdf",
+  "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+  "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+  "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz": "1b361c01ac220101bc49a68908cdd293b7d58e8916699403a6dda0008b4b5b55",
+  "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+  "benchmarks/two-loop-D0409-subsector-roots.json": "53841a40585244f8d35ef768686c57728b85f63f686f649517560df1bda405bf",
+  "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+  "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c",
+  "reduction/fixtures/two-loop-gg-d0937-mask223-physical.json.gz": "e36224d9d2961545e3ea8f96a7d1190e2b3f24904c993f11f113d0c24d67f1d9",
+  "reduction/fixtures/two-loop-gg-d0496-mask223-physical.json.gz": "7cd11969e7babdae90bdb281e1c81281eb36f3a3d83510353b789569162fff54",
+  "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1",
+  "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442",
+  "reduction/fixtures/two-loop-gg-sector126-manifest.json": "15e7411ab3fd1c8becc7ef4b55211f75ae34f4c4fdb7f2bc87cccd37387ad513",
+  "reduction/fixtures/two-loop-gg-sector126-summary.json": "2991e5977b719ebce3a7c296ef8c78748a1fa5d7d0350d237aedc65e1a5e8818",
+  "reduction/fixtures/two-loop-gg-sector126-pinned-inputs.json.gz": "0b695d9a5591807d2fd9abc6820ff88b0d19e429b00ff6bfbb31947d0a70eb65",
+  "reduction/fixtures/two-loop-gg-sector126-plan.json.gz": "1a1d04efa42845801f62da5a515f29f96ee6fe362cab6f30a7fc5c4a893423b0",
+  "reduction/fixtures/two-loop-gg-sector149-dotted-born.json": "20e29cc667baff3c20bd93a0cd1d318c1119c31a38890dc0b1d6d845bd22abff",
+  "reduction/fixtures/two-loop-gg-d0496-all-helicity-born.json": "af26351fcef2e0d724f3192b51050c2a4f3503d51e9689dc77560e7f8c8ddc25",
+  "reduction/fixtures/two-loop-gg-d0496-all-helicity-checks.json": "812c2acfefa590f3381da21a9ebf940535f79c1ffa4ad85d80bb1aedaf9c2a1c",
+  "reduction/fixtures/two-loop-gg-sector213-cumulative.json": "48d9c85a011d22aca2d6bb0676e98666a61c8e2fcaecb13f871f3a0f03d87b7e",
+  "reduction/fixtures/two-loop-gg-sector213-release.json.gz": "3b8131156ee15ccc0dea5fde8c285eeea9e9e174d682ecd1961284668964e61e"
+ },
+ "map_500GeV_sha256": "e9c9deb093d2d4400503a6fca8ff8aeb7c63d03b5659422510b2473f0a2deff1",
+ "regenerated_sha256": {
+  "weights.json.gz": "d8106cdff528510de5ddefec83021b284e776c66e613a6a800e90f70b68cb629",
+  "weights.json": "8a5e414e9ef7dde7da50383134a35daa35330aaafc93b7f775f9cfb47d0dcdb4"
+ },
+ "regenerated_bytes": {
+  "weights.json.gz": 42612900
+ },
+ "fixture_sha256": {
+  "reduction/fixtures/two-loop-gg-sector126-allspin-weights-receipt.json": "2bad6fa945952484c0470216a787c01470110c1f3e3c2689a82974dc53a7ac1e",
+  "reduction/fixtures/two-loop-gg-sector126-allspin-born.json": "d40c281eadae5a11469cd1e1c393f2af9da7634f7d0c41c02427765ff24f8ddb",
+  "reduction/fixtures/two-loop-gg-sector126-allspin-checks.json": "b95df54c776077b55c81761fa20b00d3d8be1f950fbdfd0e67045979285aace7",
+  "reduction/fixtures/two-loop-gg-sector126-allspin-degree.json": "e4b2acde062dfad837447be1db697631011002ab22e1605f87afcb68f56e13d8"
+ }
+}

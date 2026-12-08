@@ -1,0 +1,4441 @@
+{
+ "schema": "ttH-sector126-allspin-checks-v1",
+ "weights_sha256": "d8106cdff528510de5ddefec83021b284e776c66e613a6a800e90f70b68cb629",
+ "map_sha256": "e9c9deb093d2d4400503a6fca8ff8aeb7c63d03b5659422510b2473f0a2deff1",
+ "born_sha256": "d40c281eadae5a11469cd1e1c393f2af9da7634f7d0c41c02427765ff24f8ddb",
+ "H11_weights_vs_tracked_ledger": {
+  "d0937": {
+   "ledger_sha256": "e36224d9d2961545e3ea8f96a7d1190e2b3f24904c993f11f113d0c24d67f1d9",
+   "words": 532,
+   "ledger_origin_counts": {
+    "direct": 75,
+    "direct+induced": 35,
+    "induced": 422
+   },
+   "binary64_components_compared": 9276,
+   "exact_rounds_to_identical_double": 6590,
+   "max_scaled_difference": "2.16666e-16"
+  },
+  "d0496": {
+   "ledger_sha256": "7cd11969e7babdae90bdb281e1c81281eb36f3a3d83510353b789569162fff54",
+   "words": 533,
+   "ledger_origin_counts": {
+    "direct": 76,
+    "direct+induced": 35,
+    "induced": 422
+   },
+   "binary64_components_compared": 9290,
+   "exact_rounds_to_identical_double": 6609,
+   "max_scaled_difference": "2.14319e-16"
+  }
+ },
+ "support_and_disjointness": {
+  "n_l^1": {
+   "mask222_labels": 532,
+   "direct_only": 75,
+   "induced_only": 422,
+   "direct_and_induced": 35,
+   "all_labels_mask222": true,
+   "overlap_with_previous_chain_pivots": 0,
+   "overlap_with_2364_five_to_four_daughters": 0,
+   "overlap_with_twelve_T1_words": 0,
+   "overlap_with_direct_three_four_line_words": 0,
+   "overlap_with_sector213_words(mask 213)": 0,
+   "mask222_words_in_previous_label_sets": 0,
+   "mask222_daughters_of_mask223_dropped_by_previous_chain": 457,
+   "previous_chain_daughters_dropped_equal_these_induced_daughters": true,
+   "seven_line_parents_of_mask222": [
+    223,
+    254
+   ],
+   "mask254": {
+    "labels_with_mask254": 0,
+    "mask254_pivots_in_previous_chain": 0,
+    "mask254_words_open_in_native_or_eight_line_rows": 390,
+    "meaning": "mask 254 is never reduced, neither by the previous chain nor here; its mask-222 descendants are in no previous total and not in this one, so adding them later cannot double count."
+   },
+   "previous_chain_sector_counts": {
+    "223": {
+     "physical_input_union": 312,
+     "triangular_equations": 312,
+     "daughters": 1434
+    },
+    "95": {
+     "physical_input_union": 260,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "159": {
+     "physical_input_union": 260,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "221": {
+     "physical_input_union": 260,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "31": {
+     "physical_input_union": 268,
+     "triangular_equations": 282,
+     "daughters": 842
+    },
+    "93": {
+     "physical_input_union": 268,
+     "triangular_equations": 282,
+     "daughters": 842
+    },
+    "157": {
+     "physical_input_union": 268,
+     "triangular_equations": 282,
+     "daughters": 842
+    }
+   }
+  },
+  "n_l^0": {
+   "mask222_labels": 533,
+   "direct_only": 76,
+   "induced_only": 422,
+   "direct_and_induced": 35,
+   "all_labels_mask222": true,
+   "overlap_with_previous_chain_pivots": 0,
+   "overlap_with_2364_five_to_four_daughters": 0,
+   "overlap_with_twelve_T1_words": 0,
+   "overlap_with_direct_three_four_line_words": 0,
+   "overlap_with_sector213_words(mask 213)": 0,
+   "mask222_words_in_previous_label_sets": 0,
+   "mask222_daughters_of_mask223_dropped_by_previous_chain": 457,
+   "previous_chain_daughters_dropped_equal_these_induced_daughters": true,
+   "seven_line_parents_of_mask222": [
+    223,
+    254
+   ],
+   "mask254": {
+    "labels_with_mask254": 0,
+    "mask254_pivots_in_previous_chain": 0,
+    "mask254_words_open_in_native_or_eight_line_rows": 394,
+    "meaning": "mask 254 is never reduced, neither by the previous chain nor here; its mask-222 descendants are in no previous total and not in this one, so adding them later cannot double count."
+   },
+   "previous_chain_sector_counts": {
+    "223": {
+     "physical_input_union": 312,
+     "triangular_equations": 312,
+     "daughters": 1434
+    },
+    "95": {
+     "physical_input_union": 261,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "159": {
+     "physical_input_union": 261,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "221": {
+     "physical_input_union": 261,
+     "triangular_equations": 396,
+     "daughters": 1457
+    },
+    "31": {
+     "physical_input_union": 270,
+     "triangular_equations": 282,
+     "daughters": 842
+    },
+    "93": {
+     "physical_input_union": 270,
+     "triangular_equations": 282,
+     "daughters": 842
+    },
+    "157": {
+     "physical_input_union": 270,
+     "triangular_equations": 282,
+     "daughters": 842
+    }
+   }
+  }
+ },
+ "weight5_structure": {
+  "n_l^1": {
+   "direct_class": {
+    "lowest_eps_order_of_any_direct_weight": 0,
+    "lowest_b_valuation": -4,
+    "conclusion": "direct weights start at eps^0 and b at eps^-4, so the direct class has no eps^-5 coefficient by valuation alone: its weight-5 vanishing is trivial",
+    "W_total^-1_equals_W_induced^-1_every_word_and_column": true
+   },
+   "induced_class": {
+    "open_words_union_over_columns": 90,
+    "all_open_words_induced_only": true,
+    "triples_identical_in_every_column": true,
+    "triples": 30,
+    "parent_powers_lines_3_4_5_sorted": {
+     "[1, 1, 1]": 12,
+     "[1, 1, 2]": 18
+    },
+    "exhaustive_route_A": {
+     "zero_singletons": 0,
+     "zero_pairs": 0,
+     "zero_triples": 30,
+     "identical_to_construction": true
+    },
+    "conclusion": "the cancellation is non-trivial: every column has 90 induced-only words with nonzero W^-1 b^-4 terms that cancel only inside the 30 triples"
+   },
+   "per_column": {
+    "helicity 0 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "149.906"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "149.906"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "233.936"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "81.8108"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "25.7686"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "864.809"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "16.0649"
+      }
+     }
+    },
+    "helicity 1 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "134.724"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "134.724"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "210.243"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "73.525"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "19.727"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "777.222"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "14.4378"
+      }
+     }
+    },
+    "helicity 2 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "150.617"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "150.617"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "235.044"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "82.1985"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "22.0542"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "868.908"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "16.141"
+      }
+     }
+    },
+    "helicity 3 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "94.9019"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "94.9019"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "161.422"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "53.9459"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "13.8961"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "547.49"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "10.1703"
+      }
+     }
+    },
+    "helicity 4 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "145.056"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "145.056"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "245.043"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "82.4919"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "28.3809"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "852.722"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "14.7055"
+      }
+     }
+    },
+    "helicity 5 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "165.168"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "165.168"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "279.019"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "93.9297"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "32.316"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "970.955"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "13.3398"
+      }
+     }
+    },
+    "helicity 6 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "164.985"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "164.985"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "278.71"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "93.8254"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "32.2801"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "969.877"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "13.0547"
+      }
+     }
+    },
+    "helicity 7 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "156.732"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "156.732"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "264.768"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "89.1321"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "30.6654"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "921.362"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "12.1479"
+      }
+     }
+    },
+    "helicity 8 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "156.732"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "156.732"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "264.768"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "89.1321"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "30.6654"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "921.362"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "12.1479"
+      }
+     }
+    },
+    "helicity 9 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "164.985"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "164.985"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "278.71"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "93.8254"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "32.2801"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "969.877"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "13.0547"
+      }
+     }
+    },
+    "helicity 10 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "165.168"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "165.168"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "279.019"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "93.9297"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "32.316"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "970.955"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "13.3398"
+      }
+     }
+    },
+    "helicity 11 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "145.056"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "145.056"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "245.043"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "82.4919"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "28.3809"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "852.722"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "14.7055"
+      }
+     }
+    },
+    "helicity 12 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "94.9019"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "94.9019"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "161.422"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "53.9459"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "13.8961"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "547.49"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "10.1703"
+      }
+     }
+    },
+    "helicity 13 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "150.617"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "150.617"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "235.044"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "82.1985"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "22.0542"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "868.908"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "16.141"
+      }
+     }
+    },
+    "helicity 14 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "134.724"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "134.724"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "210.243"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "73.525"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "19.727"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "777.222"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "14.4378"
+      }
+     }
+    },
+    "helicity 15 singlet, D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "149.906"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "149.906"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "233.936"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "81.8108"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "25.7686"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "864.809"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "16.0649"
+      }
+     }
+    },
+    "Born route A (-24 conj(B1+B2) before IBP), D0937+D0939": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "143.022"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "143.022"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "190.205"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "66.5175"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "26.2678"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "870.487"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "13.0618"
+      }
+     }
+    },
+    "D0937 helicity 11": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "72.5278"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "72.5278"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "122.522"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "41.2459"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "14.1904"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "426.361"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "7.35275"
+      }
+     }
+    },
+    "D0939 helicity 11": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "72.5278"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "72.5278"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "122.522"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "41.2459"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "14.1904"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "426.361"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "7.35275"
+      }
+     }
+    },
+    "Born route A of D0939-D0937 (orientation sensitivity: pair - 2 D0937)": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "8.46655e-10"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "8.46655e-10"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "1.05523e-9"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "3.55235e-10"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1.22217e-10"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "8.25802e-9"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "4.1886e-11"
+      }
+     }
+    }
+   },
+   "triple_list": [
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ]
+    ]
+   ]
+  },
+  "n_l^0": {
+   "direct_class": {
+    "lowest_eps_order_of_any_direct_weight": 0,
+    "lowest_b_valuation": -4,
+    "conclusion": "direct weights start at eps^0 and b at eps^-4, so the direct class has no eps^-5 coefficient by valuation alone: its weight-5 vanishing is trivial",
+    "W_total^-1_equals_W_induced^-1_every_word_and_column": true
+   },
+   "induced_class": {
+    "open_words_union_over_columns": 90,
+    "all_open_words_induced_only": true,
+    "triples_identical_in_every_column": true,
+    "triples": 30,
+    "parent_powers_lines_3_4_5_sorted": {
+     "[1, 1, 1]": 12,
+     "[1, 1, 2]": 18
+    },
+    "exhaustive_route_A": {
+     "zero_singletons": 0,
+     "zero_pairs": 0,
+     "zero_triples": 30,
+     "identical_to_construction": true
+    },
+    "conclusion": "the cancellation is non-trivial: every column has 90 induced-only words with nonzero W^-1 b^-4 terms that cancel only inside the 30 triples"
+   },
+   "per_column": {
+    "helicity 0 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "6534.88"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "6534.88"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "10197.2"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "3566.1"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1061.14"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "73873.1"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "700.261"
+      }
+     }
+    },
+    "helicity 1 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "8662.94"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "8662.94"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "13518.9"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "4727.78"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1268.48"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "107399.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "928.374"
+      }
+     }
+    },
+    "helicity 2 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "8689.19"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "8689.19"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "13635.4"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "4768.49"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1272.32"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "120245.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "936.369"
+      }
+     }
+    },
+    "helicity 3 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4625.44"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4625.44"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "8683.92"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "3036.9"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "703.331"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "77282.5"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "596.344"
+      }
+     }
+    },
+    "helicity 4 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4666.98"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4666.98"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "7883.95"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2654.07"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "913.118"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "42954.7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "435.961"
+      }
+     }
+    },
+    "helicity 5 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4823.1"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4823.1"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "8147.69"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2742.85"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "943.664"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "28353.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "378.369"
+      }
+     }
+    },
+    "helicity 6 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4362.54"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4362.54"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "7369.66"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2480.94"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "853.553"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "26162.1"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "379.429"
+      }
+     }
+    },
+    "helicity 7 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4058.33"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4058.33"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "6855.76"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2307.94"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "794.033"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "23857.2"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "292.221"
+      }
+     }
+    },
+    "helicity 8 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4058.33"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4058.33"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "6855.76"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2307.94"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "794.033"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "23857.2"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "292.221"
+      }
+     }
+    },
+    "helicity 9 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4362.54"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4362.54"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "7369.66"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2480.94"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "853.553"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "26162.1"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "379.429"
+      }
+     }
+    },
+    "helicity 10 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4823.1"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4823.1"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "8147.69"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2742.85"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "943.664"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "28353.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "378.369"
+      }
+     }
+    },
+    "helicity 11 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4666.98"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4666.98"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "7883.95"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2654.07"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "913.118"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "42954.7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "435.961"
+      }
+     }
+    },
+    "helicity 12 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4625.44"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4625.44"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "8683.92"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "3036.9"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "703.331"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "77282.5"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "596.344"
+      }
+     }
+    },
+    "helicity 13 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "8689.19"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "8689.19"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "13635.4"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "4768.49"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1272.32"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "120245.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "936.369"
+      }
+     }
+    },
+    "helicity 14 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "8662.94"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "8662.94"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "13518.9"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "4727.78"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1268.48"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "107399.0"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "928.374"
+      }
+     }
+    },
+    "helicity 15 singlet colour 2, D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "6534.88"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "6534.88"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "10197.2"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "3566.1"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1061.14"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "73873.1"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "700.261"
+      }
+     }
+    },
+    "Born route A (conj(B)G(0,0,1) before IBP), D0496": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "2473.1"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "2473.1"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "4115.87"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "1439.38"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "387.383"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "36925.7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "282.646"
+      }
+     }
+    },
+    "Cartesian-level sum_{h,c} conj(B)G N_{h,c} (all 48 components) then one conversion": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "2473.1"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "2473.1"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "4115.87"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "1439.38"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "387.383"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "36925.7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "282.646"
+      }
+     }
+    },
+    "Cartesian-level sum_{h, c=0,1} conj(B)G N_{h,c} (colour components that vanish exactly)": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "1.26912e-12"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "1.26912e-12"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "1.98053e-12"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "6.92621e-13"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1.85833e-13"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "1.65572e-11"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "1.36007e-13"
+      }
+     }
+    },
+    "Cartesian-level sum_{h,c} conj(B)G (2c,3c) of the raw quadratic order removed by the affine spin bound": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "9.79868e-8"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "9.79868e-8"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "1.6553e-7"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "5.57242e-8"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "1.91716e-8"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "6.19722e-7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "4.83834e-9"
+      }
+     }
+    },
+    "c' = half the eps^0 part of the (2c,3c) column (raw quadratic order, converted)": {
+     "open_words": 90,
+     "all_induced_only": true,
+     "triples": 30,
+     "W^-1_equals_p_i_times_omega_exactly": true,
+     "sum_p_i_b^-4_vanishes_every_row": true,
+     "triple_rows_with_nonzero_sum_p_i_b^-3": 390,
+     "individual_terms_per_row": {
+      "37": {
+       "words": 59,
+       "largest_abs": "4.89934e-8"
+      },
+      "45": {
+       "words": 59,
+       "largest_abs": "4.89934e-8"
+      },
+      "47": {
+       "words": 44,
+       "largest_abs": "8.27648e-8"
+      },
+      "49": {
+       "words": 44,
+       "largest_abs": "2.78621e-8"
+      },
+      "51": {
+       "words": 40,
+       "largest_abs": "9.5858e-9"
+      },
+      "80": {
+       "words": 90,
+       "largest_abs": "3.09861e-7"
+      },
+      "81": {
+       "words": 40,
+       "largest_abs": "2.41917e-9"
+      }
+     }
+    }
+   },
+   "triple_list": [
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -2,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      -2,
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "fit_definition": {
+  "interpolation_algebra_D_s_6_7_8_at_eps_-1_-3/2_-2": {
+   "a": {
+    "P_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L67_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L78_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L68": [
+     "1",
+     "0",
+     "0"
+    ]
+   },
+   "b": {
+    "P_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L67_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L78_minus_L68": [
+     "0",
+     "0",
+     "0"
+    ],
+    "L68": [
+     "0",
+     "1",
+     "0"
+    ]
+   },
+   "c": {
+    "P_minus_L68": [
+     "2",
+     "3",
+     "1"
+    ],
+    "L67_minus_L68": [
+     "1/2",
+     "1/2",
+     "0"
+    ],
+    "L78_minus_L68": [
+     "-1",
+     "-1/2",
+     "0"
+    ],
+    "L68": [
+     "-2",
+     "-3",
+     "0"
+    ]
+   }
+  },
+  "packed_shift_column": {
+   "words": 10318,
+   "max_abs_eps1_minus_3/2_eps0": "1.36687e-21",
+   "max_rel_eps1_minus_3/2_eps0": "3.824e-13",
+   "meaning": "eps^0 part = 2c' exactly; eps^1 part = fl(3c') (binary64 rounding of 3c')"
+  },
+  "tracked_raw_Cartesian_controls": {
+   "source": "reduction/fixtures/two-loop-gg-d0496-all-helicity-checks.json",
+   "sha256": "812c2acfefa590f3381da21a9ebf940535f79c1ffa4ad85d80bb1aedaf9c2a1c",
+   "c_at_eps0_converts_to_half_of_2c_column_exactly": true,
+   "c_at_eps2_returns_from_the_native_bound_as_minus_2c_column_exactly": true,
+   "meaning": "The native converter (spin_degree.rs) maps raw (0,0,c) to (-2c,-3c): P-L = 2c+3c eps+c eps^2. Each epsilon order is converted by the same eps-independent linear map, so c eps^2 converts to eps^2 times the converted c, which is half of the packed epsilon^0 shift column."
+  },
+  "mutations": {
+   "decimal_1733/10": {
+    "full_finite_raw_s4": "-8.7124444504e-13",
+    "full_finite_exp_s4": "7.59857576885e-12",
+    "linear_only_(earlier_probe)": {
+     "finite_raw": "-1.4536388e-12",
+     "finite_exp": "7.1815786e-12",
+     "differs_from_full_by_raw": "-5.82394e-13",
+     "differs_from_full_by_exp": "-4.16997e-13"
+    },
+    "c_eps^1_instead_of_eps^2": {
+     "finite_raw": "1.2312276e-12",
+     "finite_exp": "1.0444019e-11",
+     "differs_from_full_by_raw": "2.10247e-12",
+     "differs_from_full_by_exp": "2.84544e-12"
+    },
+    "minus_c_eps^2": {
+     "finite_raw": "-2.0360332e-12",
+     "finite_exp": "6.7645814e-12",
+     "differs_from_full_by_raw": "-1.16479e-12",
+     "differs_from_full_by_exp": "-8.33994e-13"
+    },
+    "2c_eps^2_(c read as the eps^0 coefficient 2c)": {
+     "finite_raw": "-2.8885004e-13",
+     "finite_exp": "8.0155729e-12",
+     "differs_from_full_by_raw": "5.82394e-13",
+     "differs_from_full_by_exp": "4.16997e-13"
+    },
+    "c_eps^3": {
+     "finite_raw": "-1.5937159e-12",
+     "finite_exp": "7.0351124e-12",
+     "differs_from_full_by_raw": "-7.22471e-13",
+     "differs_from_full_by_exp": "-5.63463e-13"
+    }
+   },
+   "binary64_173.3": {
+    "full_finite_raw_s4": "-8.7124444504e-13",
+    "full_finite_exp_s4": "7.59857576885e-12",
+    "linear_only_(earlier_probe)": {
+     "finite_raw": "-1.4536388e-12",
+     "finite_exp": "7.1815786e-12",
+     "differs_from_full_by_raw": "-5.82394e-13",
+     "differs_from_full_by_exp": "-4.16997e-13"
+    },
+    "c_eps^1_instead_of_eps^2": {
+     "finite_raw": "1.2312276e-12",
+     "finite_exp": "1.0444019e-11",
+     "differs_from_full_by_raw": "2.10247e-12",
+     "differs_from_full_by_exp": "2.84544e-12"
+    },
+    "minus_c_eps^2": {
+     "finite_raw": "-2.0360332e-12",
+     "finite_exp": "6.7645814e-12",
+     "differs_from_full_by_raw": "-1.16479e-12",
+     "differs_from_full_by_exp": "-8.33994e-13"
+    },
+    "2c_eps^2_(c read as the eps^0 coefficient 2c)": {
+     "finite_raw": "-2.8885004e-13",
+     "finite_exp": "8.0155729e-12",
+     "differs_from_full_by_raw": "5.82394e-13",
+     "differs_from_full_by_exp": "4.16997e-13"
+    },
+    "c_eps^3": {
+     "finite_raw": "-1.5937159e-12",
+     "finite_exp": "7.0351124e-12",
+     "differs_from_full_by_raw": "-7.22471e-13",
+     "differs_from_full_by_exp": "-5.63463e-13"
+    }
+   }
+  },
+  "independent_audit_values_reproduced": {
+   "raw": {
+    "here": "-8.7124444504e-13",
+    "audit": "-8.71244445e-13",
+    "relative_difference": "4.58e-11"
+   },
+   "exp": {
+    "here": "7.59857576885e-12",
+    "audit": "7.598575769e-12",
+    "relative_difference": "1.95e-11"
+   }
+  }
+ },
+ "negative_controls": {
+  "perturb_one_open_word_eps^-1_weight_by_2^-60": {
+   "detected": true,
+   "message": "2^-60 change of one eps^-1 weight gives 3 weight-5 coefficients"
+  },
+  "drop_one_open_word": {
+   "detected": true,
+   "message": "dropping one open word leaves 3 weight-5 coefficients"
+  },
+  "drop_its_whole_triple_still_cancels(control)": true,
+  "weight_with_eps^-2_needs_unstored_b_order": {
+   "detected": true,
+   "message": "weight pole eps^-2 deeper than eps^-1: stored b orders are insufficient"
+  },
+  "inject_mask254_word": {
+   "detected": true,
+   "message": "'mask-254 word [0, 1, 1, 1, 2, 1, 1, 1, -1, 0, -5] has no sector-126 map entry: refused'"
+  },
+  "D0496_with_light_box_colour": {
+   "detected": true,
+   "message": "pair colour (-6,-6,1) on D0496 multiplies its projector by exactly -6 at every helicity"
+  },
+  "reversed_helicity_projectors": {
+   "detected": true,
+   "message": "reversed helicity order misses route A (finite, relative): n_l^0 0.04459, n_l^1 1.376"
+  },
+  "D0939_H11_against_D0937_ledger": {
+   "detected": true,
+   "message": "D0939 H11 used as the D0937 anchor differs by 2.696e-7 scaled"
+  },
+  "paper1_T1_bank_on_500GeV_map": {
+   "detected": true,
+   "message": "fixed_mass_paper1: chart differs from the map"
+  },
+  "mass_normalisation": {
+   "binary64_173.3_exact": "3048725841497293/17592186044416",
+   "relative_difference_binary64_vs_decimal": "6.56012e-17",
+   "results_scale_by_the_inverse_mass_ratio_max_gap": "3.12955e-35"
+  }
+ }
+}
