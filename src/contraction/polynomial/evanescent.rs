@@ -45,6 +45,21 @@ impl EvanescentProjector {
         &self,
         diagram: &FeynmanDiagram,
     ) -> Result<(HelicityTargets, EvanescentGraphCheck), String> {
+        self.audited_graph_with_cartesian(diagram, |_, _| {})
+    }
+
+    /// Visit the polynomial *before* changing to inverse propagators or
+    /// reducing to scalar masters. Its Cartesian variables are the four
+    /// contravariant components of the canonical loop momentum and μ²,
+    /// with μ² the positive Euclidean norm of its extra components. The
+    /// four complex coefficients multiply ε⁰, ε¹, ε² and ε³. Tree
+    /// denominators, graph weights and the joint external-spin sum are
+    /// included, in the same phase convention as the returned targets.
+    pub fn audited_graph_with_cartesian(
+        &self,
+        diagram: &FeynmanDiagram,
+        mut visit: impl FnMut([u8; 5], [C64; 4]),
+    ) -> Result<(HelicityTargets, EvanescentGraphCheck), String> {
         let graphs = self
             .densities
             .iter()
@@ -89,6 +104,9 @@ impl EvanescentProjector {
             fitted.insert(*site, packed);
         }
         divided_differences(&mut fitted, &sites);
+        for (powers, coefficients) in &fitted {
+            visit(*powers, std::array::from_fn(|i| coefficients[i][0]));
+        }
         let (coordinates, slots, scalar_slots) = ProjectionFrame::coordinate_layout(&low.family)?;
         let mut result = signed_targets(
             low,
