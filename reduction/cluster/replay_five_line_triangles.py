@@ -13,6 +13,28 @@ from replay_massless_four_line import FX, run
 MATRIX = "two-loop-gg-five-to-four-triangle-reduction.json.gz"
 WEIGHTS = "two-loop-gg-five-to-four-triangle-weights.json.gz"
 PHYSICAL = "two-loop-gg-massless-five-line-sector-31.json.gz"
+DOTTED = "two-loop-gg-five-line-dotted-null-pair-scalars.json.gz"
+
+
+def replay_dotted(directory):
+    directory.mkdir(parents=True, exist_ok=False)
+    start = perf_counter()
+    destination = directory / DOTTED
+    physical = run("dotted_null_pair_scalars.py", FX / WEIGHTS, destination)
+    built = perf_counter()
+    checks = run("verify_dotted_null_pair_scalars.py", FX / WEIGHTS, destination)
+    verified = perf_counter()
+    payload = gzip.decompress(destination.read_bytes())
+    if payload != gzip.decompress((FX / DOTTED).read_bytes()):
+        raise ValueError("different dotted null-pair result")
+    return {
+        "physical": physical,
+        "checks": checks,
+        "physical_process_seconds": built - start,
+        "verification_process_seconds": verified - built,
+        "output_logical_sha256": hashlib.sha256(payload).hexdigest(),
+        "end_to_end_driver_seconds": perf_counter() - start,
+    }
 
 
 def replay(directory, binary):
@@ -104,10 +126,21 @@ def replay(directory, binary):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("new_directory", type=Path)
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--dotted-null-pair",
+        action="store_true",
+        help="replay and verify the fourteen massive scalar daughter terms",
+    )
+    mode.add_argument(
         "--binary",
         type=Path,
         help="release two_loop_mask223 executable for regeneration of the generic scalar matrices",
     )
     a = p.parse_args()
-    print(json.dumps(replay(a.new_directory, a.binary), indent=2))
+    result = (
+        replay_dotted(a.new_directory)
+        if a.dotted_null_pair
+        else replay(a.new_directory, a.binary)
+    )
+    print(json.dumps(result, indent=2))

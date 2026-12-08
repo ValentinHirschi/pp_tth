@@ -1,0 +1,94 @@
+{
+  "schema": "ttH-five-line-daughters-dotted-null-pair-checks-v1",
+  "scope": "From the previously projected four-line weights of both graphs. Derive the 14 scalar parameter rules, evaluate both endpoints, assemble the two 500 GeV flavour projections, validate, and compare decompressed output. Each endpoint reuses one-corner integrals already evaluated there for the archived-unit check. No fitting probes or job queue in the driver timing.",
+  "local": {
+    "physical": {
+      "read_weights_seconds": 0.0282974885776639,
+      "symbolic_scalar_parameter_map_seconds": 0.005099196918308735,
+      "500_GeV_point_with_output_assembly_seconds": 3.079341284930706,
+      "fixed_mass_paper1_point_with_output_assembly_seconds": 2.0243414724245667,
+      "logical_sha256": "721ae0bf8ca3f75726c90623b90b8d5f6a1f663955e5531f6a8ed4a7e09dd203",
+      "in_process_including_output_seconds": 5.141553347930312
+    },
+    "checks": {
+      "checks": {
+        "Euler_quadrature_at_two_regulators_and_two_endpoints": {
+          "comparisons": 56,
+          "max_scaled_difference": "6.618666357e-20"
+        },
+        "archived_unit_scalar_orders": {
+          "comparisons": 12,
+          "max_scaled_difference": "1.14286593e-61"
+        },
+        "refined_scalar_Laurent_orders": {
+          "comparisons": 168,
+          "max_scaled_difference": "2.024276456e-67"
+        },
+        "refined_signed_Laurent_orders": {
+          "comparisons": 10,
+          "max_scaled_difference": "0.0"
+        }
+      },
+      "quadrature_order_per_half_interval": 64,
+      "Euler_regulators": [
+        "-2/3",
+        "-5/8"
+      ],
+      "seconds_including_inputs": 13.475669781677425
+    },
+    "physical_process_seconds": 5.297602283768356,
+    "verification_process_seconds": 13.698607911355793,
+    "output_logical_sha256": "721ae0bf8ca3f75726c90623b90b8d5f6a1f663955e5531f6a8ed4a7e09dd203",
+    "end_to_end_driver_seconds": 18.9968306068331,
+    "command_wall_seconds": 19.105601051822305
+  },
+  "UBELIX": {
+    "job_id": "24662889",
+    "Slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 44,
+    "batch_MaxRSS": "57440K",
+    "cpus": 1,
+    "account": "gratis",
+    "staged_input_files": 33,
+    "staged_manifest_sha256": "c52a2ed3c9121dfdcb69318312b2b2173887017889d8fa86307b9512719b928b",
+    "physical": {
+      "read_weights_seconds": 0.032326465006917715,
+      "symbolic_scalar_parameter_map_seconds": 0.011376917827874422,
+      "500_GeV_point_with_output_assembly_seconds": 5.465568452840671,
+      "fixed_mass_paper1_point_with_output_assembly_seconds": 3.8220860310830176,
+      "logical_sha256": "721ae0bf8ca3f75726c90623b90b8d5f6a1f663955e5531f6a8ed4a7e09dd203",
+      "in_process_including_output_seconds": 11.453976034885272
+    },
+    "checks": {
+      "checks": {
+        "Euler_quadrature_at_two_regulators_and_two_endpoints": {
+          "comparisons": 56,
+          "max_scaled_difference": "6.618666357e-20"
+        },
+        "archived_unit_scalar_orders": {
+          "comparisons": 12,
+          "max_scaled_difference": "1.14286593e-61"
+        },
+        "refined_scalar_Laurent_orders": {
+          "comparisons": 168,
+          "max_scaled_difference": "2.024276456e-67"
+        },
+        "refined_signed_Laurent_orders": {
+          "comparisons": 10,
+          "max_scaled_difference": "0.0"
+        }
+      },
+      "quadrature_order_per_half_interval": 64,
+      "Euler_regulators": [
+        "-2/3",
+        "-5/8"
+      ],
+      "seconds_including_inputs": 26.534626139095053
+    },
+    "physical_process_seconds": 12.400757554918528,
+    "verification_process_seconds": 29.05212159291841,
+    "output_logical_sha256": "721ae0bf8ca3f75726c90623b90b8d5f6a1f663955e5531f6a8ed4a7e09dd203",
+    "end_to_end_driver_seconds": 41.45352485985495
+  }
+}
