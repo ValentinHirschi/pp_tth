@@ -1,0 +1,74 @@
+{
+  "scope": "Two pre-existing native H11 singlet numerators, graph routing and rational endpoint charts through symbolic rules, 128 point tensors, both signed 500 GeV results, independent validation and output checks.",
+  "build": {
+    "routing_and_inputs_seconds": 0.3822024092078209,
+    "symbolic_build_and_affinity_checks_seconds": 0.028604356572031975,
+    "overall_seconds": 0.41546058282256126
+  },
+  "physical": {
+    "read_inputs_seconds": 0.3702167347073555,
+    "500_GeV_numeric_seconds": 3.990820277482271,
+    "signed_convolution_seconds": 0.020192334428429604,
+    "fixed_mass_paper1_numeric_seconds": 2.695393885485828,
+    "overall_seconds": 7.082675265148282
+  },
+  "validation": {
+    "exact_native_tensor_checks": 5376,
+    "exact_kinematic_charts": 7,
+    "exact_pair_parameters": [
+      "-1/2",
+      "1/4",
+      "4/5"
+    ],
+    "noninteger_regulators": [
+      "1/9",
+      "-2/13"
+    ],
+    "quadrature_word_checks": 256,
+    "physical_sheet_quad_max_scaled_difference": "2.8268240243e-17",
+    "refined_contour_word_coefficients": 384,
+    "refined_contour_scaled_difference": "3.93035829996e-38",
+    "signed_Laurent_coefficients": 6,
+    "signed_max_scaled_difference": "1.4202574433e-38",
+    "exact_seconds": 1.4881486231461167,
+    "physical_quadrature_seconds": 7.5626990692690015,
+    "regulator_refinement_seconds": 9.171864284202456
+  },
+  "logical_sha256": {
+    "two-loop-gg-null-pair-four-line.json.gz": "9703a5a3be0cb02e9a3805c97db082124644bf0b0e9dd283b309671b87fd972f",
+    "two-loop-gg-null-pair-four-line-physical.json": "51efd21a37ec151dac6b8914c763aa29159b67dad04af594ef55d140965c7d37"
+  },
+  "build_process_seconds": 0.5377742806449533,
+  "evaluation_process_seconds": 7.209992210380733,
+  "validation_process_seconds": 18.36413276568055,
+  "end_to_end_seconds": 26.112989271059632,
+  "standalone_point_and_probe": {
+    "probe": {
+      "words": 64,
+      "overall_seconds": 0.009396295994520187,
+      "external_wall_seconds": 0.15557335130870342
+    },
+    "point": {
+      "words": 64,
+      "overall_seconds": 2.902923113666475,
+      "external_wall_seconds": 3.0507777174934745
+    }
+  },
+  "UBELIX": {
+    "job": "24653404",
+    "account": "gratis",
+    "cpus": 1,
+    "elapsed_seconds_slurm": 50,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds_worker": 48.08630103478208,
+    "matching_logical_digests": true,
+    "physical": {
+      "read_inputs_seconds": 0.5562499680090696,
+      "500_GeV_numeric_seconds": 6.8309740799013525,
+      "signed_convolution_seconds": 0.04827564978040755,
+      "fixed_mass_paper1_numeric_seconds": 4.726037425920367,
+      "overall_seconds": 12.354690483072773
+    }
+  }
+}
