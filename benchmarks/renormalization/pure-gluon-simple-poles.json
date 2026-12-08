@@ -5,7 +5,7 @@
   "uncertainties": "The scalar bounds propagate a common 82-master source. Binary64 projection estimates and fitted-numerator sensitivities are separate quantities. The angular calculation shares the scalar source. Primary entries supply rounded real values; imaginary parts are predictions.",
   "flavour_scope": "Strict zero closed fermions. The n_l and n_l^2 coefficients and the n_h-bearing structures are measured separately.",
   "finite_two_loop": null,
-  "input_sha256": "ffc84895b3a6c5716e6fe57c0f32a2431bb2176269bbcece8ddfc0cfd9b48b90",
+  "input_sha256": "03ee1a614944f211ea4aedeb11eed13ffd47d29ad140388b4c1bd368eeddc259",
   "events": [
     {
       "point": "chen1",
@@ -388,7 +388,9 @@
             "im": -9.029712033954034
           },
           "paper_inferred_CDR_real": 5.880887244789454,
-          "propagated_scalar_bound": 7.76057898897786e-08
+          "propagated_scalar_bound": 7.76057898897786e-08,
+          "projection_roundoff_estimate": 1.5985431573688065e-15,
+          "fitted_numerator_sensitivity": 1.2236396690314535e-12
         },
         {
           "Nc_power": 0,
@@ -406,7 +408,9 @@
             "im": 0.2817890640948511
           },
           "paper_inferred_CDR_real": -20.300246012561153,
-          "propagated_scalar_bound": 3.1239025938888494e-07
+          "propagated_scalar_bound": 3.1239025938888494e-07,
+          "projection_roundoff_estimate": 4.322328902502659e-15,
+          "fitted_numerator_sensitivity": 7.491929924548065e-12
         },
         {
           "Nc_power": -2,
@@ -424,7 +428,9 @@
             "im": -10.073144926626018
           },
           "paper_inferred_CDR_real": -19.210187274439882,
-          "propagated_scalar_bound": 7.753860253722366e-11
+          "propagated_scalar_bound": 7.753860253722366e-11,
+          "projection_roundoff_estimate": 1.3748112375910915e-15,
+          "fitted_numerator_sensitivity": 3.299554464077152e-12
         }
       ],
       "SU3_single_split_hard_check": {
@@ -495,7 +501,7 @@
         22,
         34
       ],
-      "native_seconds": 222.786716934,
+      "native_seconds": 223.77640061,
       "angular_code_sha256": "516462b04cb6d6a7c81490348ffbacdb2cb85f9b282c47de4f7b3772f0f79dc2",
       "angular_scalar_input_sha256": "6ab400e2295d3f10b1d45dafab76f1efe7286ab81f194298cffac7ae70081b22",
       "ordered_scalar_member_sha256": "d0c9d28ecb92821c8b62ebb4c310c32a67fc8840252bd5ac828e3c3a6b8077aa"

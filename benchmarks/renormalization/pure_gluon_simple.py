@@ -389,7 +389,8 @@ def main():
                 record = source[key]
                 if record["event"] != name:
                     raise ValueError(f"{name} uses a {key} projection from another event")
-                if "scalar_member_sha256" in record or "scalar_point" in record:
+                replayed_native = key == "native" and "initial_native_wall_seconds" in source
+                if replayed_native or "scalar_member_sha256" in record or "scalar_point" in record:
                     if record.get("scalar_member_sha256") != scalar_hash or record.get("scalar_point") != scalar_point:
                         raise ValueError(f"{name} {key} scalar source differs from the archived input")
             events.append(event_result(source, momenta(name, chen, wang), madloop, references, heavy))

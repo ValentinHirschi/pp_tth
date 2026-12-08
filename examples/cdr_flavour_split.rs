@@ -9,10 +9,10 @@ use pp_tth::{
     two_loop_ir::full_gluon::evanescent::EvanescentProcess,
 };
 use serde_json::json;
+use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
     error::Error,
-    path::Path,
     time::Instant,
 };
 
@@ -29,7 +29,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         _ => return Err("expected positive or negative orientation".into()),
     };
     let start = Instant::now();
-    let bank = OrderedPhysicalSolution::load(Path::new(source))?;
+    let scalar_bytes = std::fs::read(source)?;
+    let scalar_hash = format!("{:x}", Sha256::digest(&scalar_bytes));
+    let bank = OrderedPhysicalSolution::read(&scalar_bytes[..])?;
     if bank.channel.as_deref() != Some("gg") {
         return Err("the scalar solution must identify gluon fusion".into());
     }
@@ -86,9 +88,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     // The light sum is a finite massless commutator with weight −2T_F/3
     // at ε⁰. Its evanescent density starts at ε¹. It has no bare pole.
     let exact_light = tree.cdr_commutator_interference()?[1] * (-1. / 3.);
-    let result = json!({"schema":"ttH-gg-bare-external-flavour-partition-v1",
+    let result = json!({"schema":"ttH-gg-bare-external-flavour-partition-v2",
         "observable":"CDR minus HV, signed doubled bare one-loop/Born spin and colour interference in top-mass units; alpha_s/(4 pi) stripped, mu=mt, physical +i0",
-        "event":bank.event,"orientation":sign,"first_scalar_power":bank.first_power,
+        "event":bank.event,"orientation":sign,"scalar_member_sha256":scalar_hash,
+        "scalar_point":{"h":chart.higgs_mass_squared.to_string(),
+                        "coordinates":chart.coordinates.each_ref().map(ToString::to_string)},
+        "first_scalar_power":bank.first_power,
         "last_scalar_power":bank.last_power,"scalar_columns":bank.masters.len(),
         "scalar_working_bits":bank.working_bits, "scalar_verified_digits":bank.verified_digits,
         "exact_one_light_bare_epsilon_one":exact_light, "groups":rows,"seconds":start.elapsed().as_secs_f64()});

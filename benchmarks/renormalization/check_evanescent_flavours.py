@@ -33,7 +33,8 @@ def compare(raw_path, manifest, massive, event_definitions, archive):
     complete_path = HERE / f"full-gluon-cdr-{point}.json"
     complete = read(complete_path)
     old = complete["hard"]["bare"]
-    if raw["schema"] != "ttH-gg-bare-external-flavour-partition-v1":
+    versions = {"ttH-gg-bare-external-flavour-partition-v1", "ttH-gg-bare-external-flavour-partition-v2"}
+    if raw["schema"] not in versions:
         raise ValueError("unsupported flavour input")
     if (raw["orientation"], raw["scalar_columns"], old["graphs"]) != ("positive", 82, 164):
         raise ValueError("the direct groups and full matrix require the same boosted gluon event")
@@ -102,14 +103,22 @@ def compare(raw_path, manifest, massive, event_definitions, archive):
     inferred = value(old["signed"][3]) - 5 * light - heavy
     direct = value(classes[None]["bare"]["signed"][3])
     member = archive.extractfile(f"{point}-gg.json").read()
-    if json.loads(member)["point"]["coordinates"] != complete["scalar_source"]["coordinates"]:
-        raise ValueError(f"{point} scalar archive and full amplitude refer to different coordinates")
+    scalar_point = json.loads(member)["point"]
+    member_hash = digest(member)
+    if any(scalar_point[key] != complete["scalar_source"][key] for key in ("h", "coordinates")):
+        raise ValueError(f"{point} scalar archive and full amplitude refer to different kinematics")
+    recorded_source = raw["schema"].endswith("-v2") or any(
+        key in raw for key in ("scalar_member_sha256", "scalar_point")
+    )
+    if recorded_source and (raw.get("scalar_member_sha256") != member_hash or raw.get("scalar_point") != scalar_point):
+        raise ValueError(f"{point} direct partition scalar hash or kinematics disagree with the archive")
     return {
         "point": point,
         "born": event["native_born_unit_mt_higgs_vertex"],
         "raw_sha256": digest(raw_path.read_bytes()),
         "full_native_sha256": digest(complete_path.read_bytes()),
-        "scalar_member_sha256": digest(member),
+        "scalar_member_sha256": member_hash,
+        "direct_partition_scalar_source_verified": recorded_source,
         "counts": {str(p) if p else "no_closed_fermion": len(r["labels"]) for p, r in classes.items()},
         "epsilon_powers": [-2, -1, 0, 1],
         "signed_by_class": signed,
