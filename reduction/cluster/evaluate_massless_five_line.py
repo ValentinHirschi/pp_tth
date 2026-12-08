@@ -31,7 +31,7 @@ def monic_product(factors):
     return factor_polynomial(tuple(sorted((r, n) for r, n in factors.items() if n)))
 
 
-def collect(rows, factors, ratios):
+def collect(rows, factors, ratios, component_count=4):
     """Collect exact Re/Im coefficients of a single scalar before evaluating it."""
     pieces = []
     envelope = Counter()
@@ -48,7 +48,7 @@ def collect(rows, factors, ratios):
             (roots, tuple(map(Q, rule["epsilon_numerator"])), scale, components)
         )
         envelope |= roots
-    outputs = [[] for _ in range(4)]
+    outputs = [[] for _ in range(component_count)]
     for roots, scalar, scale, components in pieces:
         common = convolve(scalar, monic_product(envelope - roots))
         for dest, (d, p) in zip(

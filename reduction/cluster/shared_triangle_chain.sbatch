@@ -15,6 +15,12 @@ cd "${SLURM_SUBMIT_DIR:?}"
 module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check --status inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "${1:-}" == light-box-pair ]]; then
+    python3 -B reduction/cluster/project_light_box_pair.py \
+        benchmarks/two-loop-D0939-uncut-scalar-numerator.json.gz "signed-${SLURM_JOB_ID:?}.json" --benchmark \
+        > "result-${SLURM_JOB_ID}.json"
+    exit
+fi
 if [[ "${1:-}" == dotted-null-pair ]]; then
     python3 -B reduction/cluster/replay_five_line_triangles.py "replay-${SLURM_JOB_ID:?}" \
         --dotted-null-pair > "result-${SLURM_JOB_ID}.json"

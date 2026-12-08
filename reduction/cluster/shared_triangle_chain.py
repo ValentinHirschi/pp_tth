@@ -20,11 +20,32 @@ def read_gzip(path):
     ).hexdigest()
 
 
-def load_sources():
+def native_weights(native):
+    """Reconstruct the complex numerator coefficients from both binary64 components."""
+    weights = {}
+    seen = set()
+    for row in native["rows"]:
+        word = tuple(row["powers"])
+        high, low = row["epsilon_coefficients"], row["epsilon_coefficients_low"]
+        if len(word) != 11 or word in seen or len(high) != len(low) or not high:
+            raise ValueError("malformed or repeated native numerator word")
+        seen.add(word)
+        pairs = [
+            tuple(Q(h) + Q(l) for h, l in zip(a, b, strict=True))
+            for a, b in zip(high, low, strict=True)
+        ]
+        if any(len(p) != 2 for p in pairs):
+            raise ValueError("malformed complex numerator coefficient")
+        if any(any(p) for p in pairs):
+            weights[word] = pairs
+    return weights
+
+
+def load_sources(graphs=SOURCES):
     check_routing()
     sources, metadata = [], {}
     chart, upper_rows = None, None
-    for graph, flavour in SOURCES:
+    for graph, flavour in graphs:
         native, native_sha = read_gzip(
             ROOT
             / "benchmarks"
@@ -54,21 +75,7 @@ def load_sources():
         if upper_rows is not None and rules != upper_rows:
             raise ValueError("the two graphs require different eight-line equations")
         upper_rows = rules
-        weights = {}
-        for row in native["rows"]:
-            word = tuple(row["powers"])
-            high, low = row["epsilon_coefficients"], row["epsilon_coefficients_low"]
-            if len(word) != 11 or word in weights or len(high) != len(low) or not high:
-                raise ValueError("malformed or repeated native numerator word")
-            pairs = [
-                tuple(Q(h) + Q(l) for h, l in zip(a, b, strict=True))
-                for a, b in zip(high, low, strict=True)
-            ]
-            if any(len(p) != 2 for p in pairs):
-                raise ValueError("malformed complex numerator coefficient")
-            if any(any(p) for p in pairs):
-                weights[word] = pairs
-        sources.append(weights)
+        sources.append(native_weights(native))
         metadata[flavour] = {
             "graph": graph,
             "native_id": native["native_id"],

@@ -1,0 +1,363 @@
+{
+  "schema": "pp-tth-opposite-single-light-box-reduction-checks-v1",
+  "scope": "One light-flavour coefficient of the two opposite light boxes, one massive top, bare 500 GeV H11 colour singlet. Unit couplings, mt2=mu2=1 and measure d^Dk/(i pi^(D/2)) per loop.",
+  "boundary": "All direct three- and four-line contributions of the two native numerators, plus twelve five-line T1 terms, current sector 31 and fourteen massive terms induced by the selected parents. Other contributions of the same graphs and other families remain open.",
+  "native_fits": {
+    "D0937": {
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+      "training_spin_dimensions": [
+        6,
+        7,
+        8
+      ],
+      "heldout_spin_dimension": 9,
+      "graph_generation_seconds": 2.954300361,
+      "training_sites_per_dimension": 3616,
+      "held_out_vectors": 2,
+      "ranks_total_l1_l2": [
+        6,
+        4,
+        4
+      ],
+      "compile_seconds": 0.037411633,
+      "interpolation_seconds": 31.459816312,
+      "heldout_seconds": 0.382434033,
+      "max_absolute_error": 1.3996790161449707e-12,
+      "max_scaled_error": 1.0514066024781053e-14,
+      "max_independent_colour_error": 7.510540908058214e-15,
+      "max_coherent_spin_error": 4.478876092771815e-15,
+      "max_rotation_error": 6.395582060666729e-16,
+      "largest_unconstrained_weight_above_spin_degree": 1.0261981328693119e-11,
+      "certified_maximum_spin_degree": 1
+    },
+    "D0939": {
+      "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+      "model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+      "training_spin_dimensions": [
+        6,
+        7,
+        8
+      ],
+      "heldout_spin_dimension": 9,
+      "graph_generation_seconds": 2.948955935,
+      "training_sites_per_dimension": 3616,
+      "held_out_vectors": 2,
+      "ranks_total_l1_l2": [
+        6,
+        4,
+        4
+      ],
+      "compile_seconds": 0.039533642,
+      "interpolation_seconds": 30.832429792,
+      "heldout_seconds": 0.387203278,
+      "max_absolute_error": 1.7170011967580321e-12,
+      "max_scaled_error": 2.553777541442755e-14,
+      "max_independent_colour_error": 1.1581926067681953e-14,
+      "max_coherent_spin_error": 6.703136808229184e-15,
+      "max_rotation_error": 1.1738851513444725e-15,
+      "largest_unconstrained_weight_above_spin_degree": 1.8810396071621504e-11,
+      "certified_maximum_spin_degree": 1
+    }
+  },
+  "D0939_command": {
+    "shared_solver_wait_seconds": 1942,
+    "command_wall_seconds": 35,
+    "clock_resolution_seconds": 1
+  },
+  "native_orientation_validation": {
+    "closed_loop_orders": [
+      "adbc",
+      "acbd"
+    ],
+    "native_edges_checked": 13,
+    "componentwise_colour_residual_against_Fierz": {
+      "2": [
+        0.0,
+        0.0
+      ],
+      "3": [
+        2.7755575615628914e-17,
+        2.7755575615628914e-17
+      ],
+      "4": [
+        3.469446951953614e-17,
+        3.469446951953614e-17
+      ],
+      "5": [
+        3.122502256758253e-17,
+        3.122502256758253e-17
+      ]
+    },
+    "exact_spin_trace_comparisons": 40,
+    "numerator_comparison": {
+      "independent_Cartesian_input_sha256": [
+        "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+        "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+      ],
+      "monomial_counts_left_right_union": [
+        3616,
+        3616,
+        3616
+      ],
+      "real_and_imaginary_components_compared": 1041408,
+      "absolute_difference_by_regulator_order": [
+        1.909615824370269e-11,
+        2.946697505475669e-11,
+        1.0261981328693119e-11
+      ],
+      "largest_coefficient_by_regulator_order": [
+        90.97545576837663,
+        35.40342749819773,
+        1.0261981328693119e-11
+      ],
+      "max_difference_scaled_per_spin_colour_and_regulator_order": [
+        5.177778929515411e-13,
+        9.20381506960488e-13,
+        1.0261981328693119e-11
+      ],
+      "no_loop_reversal_max_absolute_difference": 181.95091153675224
+    },
+    "seconds_including_inputs": 1.3700876841321588
+  },
+  "signed_projection_sha256": "f277dd18fbb2e2071fe97c9ed578e1fb3fe1d5c6d26810813bdb7ce9a6f78359",
+  "H11_input_uncompressed_sha256": {
+    "D0937": "dbe8115674b5109a26a6e39fec67e5e18b830a5f6dd542859d8ce012ac113202",
+    "D0939": "5d275e54317a7b6daff15b391225610751c8432384e5eca93387a4e4e5209e0c"
+  },
+  "reduction_counts": {
+    "upper_equations": 81,
+    "triangle_sectors": {
+      "223": {
+        "physical_input_union": 312,
+        "triangular_equations": 312,
+        "daughters": 1434
+      },
+      "95": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "159": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "221": {
+        "physical_input_union": 260,
+        "triangular_equations": 396,
+        "daughters": 1457
+      },
+      "31": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      },
+      "93": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      },
+      "157": {
+        "physical_input_union": 268,
+        "triangular_equations": 282,
+        "daughters": 842
+      }
+    },
+    "four_line_labels": 2364,
+    "five_line_T1_labels": 12,
+    "exact_integer_coefficient_comparisons": 70320,
+    "nonzero_divisions_precombined": 4816,
+    "nonzero_divisions_separate": 9632
+  },
+  "local_native_replay": {
+    "inputs": "Two separately generated Cartesian fits and prebuilt contract_graph. Includes both scalar conversions, spin/colour/routing checks, archived scalar rules, direct and selected higher-sector projections and output.",
+    "timings": {
+      "from_existing_Cartesian_inputs": true,
+      "D0939_scalar_logical_sha256": "5d275e54317a7b6daff15b391225610751c8432384e5eca93387a4e4e5209e0c",
+      "phases_seconds": {
+        "check_spin_colour_and_Cartesian_inputs": 1.6743433829396963,
+        "D0937_scalar_conversion_and_readback": 0.6536901406943798,
+        "D0939_scalar_conversion_and_readback": 0.5863924212753773,
+        "signed_projection": {
+          "native_numerators_and_common_upper_equations": 0.9969567898660898,
+          "add_native_complex_weights": 0.10288575571030378,
+          "prepare_direct_three_and_four_line_scalars": 0.4020944442600012,
+          "contract_direct_sums_and_graph_checks": 0.33505535684525967,
+          "common_equations_and_pivot_bound": 0.1813355265185237,
+          "precombined_initialization_and_substitution": 0.2600650293752551,
+          "two_separate_columns_initialization_and_substitution": 0.4860320668667555,
+          "exact_polynomial_addition_check": 0.056192805990576744,
+          "pack_precombined_weights": 0.15779476705938578,
+          "compose_selected_physical_subtotals_from_existing_scalar_data": 0.4601408280432224,
+          "compare_fits_and_individually_archived_subtotals": 0.42290587443858385,
+          "end_to_end_seconds_including_io": 3.9090410489588976
+        }
+      },
+      "wall_seconds_including_io": 7.566139059141278
+    },
+    "second_repetition": {
+      "driver": {
+        "from_existing_Cartesian_inputs": true,
+        "D0939_scalar_logical_sha256": "5d275e54317a7b6daff15b391225610751c8432384e5eca93387a4e4e5209e0c",
+        "phases_seconds": {
+          "check_spin_colour_and_Cartesian_inputs": 1.6664985744282603,
+          "D0937_scalar_conversion_and_readback": 0.6503798505291343,
+          "D0939_scalar_conversion_and_readback": 0.5970865041017532,
+          "signed_projection": {
+            "native_numerators_and_common_upper_equations": 0.9484051149338484,
+            "add_native_complex_weights": 0.13371462374925613,
+            "prepare_direct_three_and_four_line_scalars": 0.39223394729197025,
+            "contract_direct_sums_and_graph_checks": 0.3126898221671581,
+            "common_equations_and_pivot_bound": 0.18651364650577307,
+            "precombined_initialization_and_substitution": 0.25906192511320114,
+            "two_separate_columns_initialization_and_substitution": 0.46290584933012724,
+            "exact_polynomial_addition_check": 0.05498286057263613,
+            "pack_precombined_weights": 0.15438122395426035,
+            "compose_selected_physical_subtotals_from_existing_scalar_data": 0.4440437462180853,
+            "compare_fits_and_individually_archived_subtotals": 0.3779336726292968,
+            "end_to_end_seconds_including_io": 3.793593288399279
+          }
+        },
+        "wall_seconds_including_io": 7.453440464101732
+      },
+      "uv_launch_to_checked_command_exit_seconds": 7.564755440689623,
+      "both_numerator_and_signed_result_byte_identical": true
+    }
+  },
+  "local_H11_with_three_benchmark_repetitions": {
+    "native_numerators_and_common_upper_equations": 1.006462057121098,
+    "add_native_complex_weights": 0.10483971331268549,
+    "prepare_direct_three_and_four_line_scalars": 0.4216758292168379,
+    "contract_direct_sums_and_graph_checks": 0.31113864574581385,
+    "common_equations_and_pivot_bound": 0.18897536676377058,
+    "precombined_initialization_and_substitution": 0.25774883944541216,
+    "two_separate_columns_initialization_and_substitution": 0.4587118625640869,
+    "exact_polynomial_addition_check": 0.05288884323090315,
+    "pack_precombined_weights": 0.154140111990273,
+    "addition_benchmark": {
+      "scope": "From decoded native numerators and common prebuilt ordinary equations through the summed rational weights. Includes complex additions. Scalar evaluation and output are timed separately.",
+      "seconds": {
+        "add_before": [
+          0.4701725272461772,
+          0.3749697804450989,
+          0.4561442928388715
+        ],
+        "two_graph_reductions_then_add": [
+          0.5750259095802903,
+          0.5739909652620554,
+          0.5874395063146949
+        ]
+      },
+      "median_seconds": {
+        "add_before": 0.4561442928388715,
+        "two_graph_reductions_then_add": 0.5750259095802903
+      }
+    },
+    "compose_selected_physical_subtotals_from_existing_scalar_data": 0.47847478836774826,
+    "compare_fits_and_individually_archived_subtotals": 0.3884987533092499,
+    "end_to_end_seconds_including_io": 6.9525120528414845
+  },
+  "UBELIX": {
+    "account": "gratis",
+    "cpus": 1,
+    "job_id": "24664778",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_raw_seconds": 14,
+    "cpu_seconds": 12.03,
+    "project_input_manifest_sha256": "e4411e6ce43f873b7ad6593aa0c96950764afa145d73184b94b5cbfe09652770",
+    "input_sha256": {
+      "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+      "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz": "4a76cd06227c02a083459e4fd5f2a83e3e0ac0f89e68aaa7dcac2fd85a183a2e",
+      "benchmarks/two-loop-D0939-uncut-scalar-numerator.json.gz": "153c68aa428fa127f1bc63632130f7f8f25300fc6483126bd0ddfcfe1bd197d5",
+      "mpmath.zip": "db855c1ec845aae14d211c1aac33914ca387d988e5847cba6d4cd89750307e00",
+      "reduction/cluster/build_massless_four_line.py": "a0ce9f141b72eecd39cffea4cbb79337597aed692f60597417b9024a908e4daa",
+      "reduction/cluster/dotted_null_pair_scalars.py": "2993b1101b29951a7703ea05e9f71ea53f17910d6382ff53e78bb8779ed61939",
+      "reduction/cluster/evaluate_massless_five_line.py": "65e46f81da00327df1404d453427b10341dc58d311d85461a34b70a5859cdd89",
+      "reduction/cluster/evaluate_massless_four_line.py": "87419576af49bab37b38125f035d794909fa47283ab9d092250decc293937ac3",
+      "reduction/cluster/evaluate_shared_five_masters.py": "69df807b6598480c473817ac6d326df2c4ad72ebdfdd44cc08d5e29339d9992c",
+      "reduction/cluster/evaluate_three_line_sunsets.py": "55cf4996a251b37edb978db9a448be64174c03c0feb9a652365a1cdc83b15469",
+      "reduction/cluster/four_line_moments.py": "8e0125ca30819b999c77863f9dea0f0d21448862a84a5584a32280914ffd8b38",
+      "reduction/cluster/light_box_direct.py": "600e9a6b5ee99cdf01c1b03a14671db173807c56d6f2354bef26a0e5241fad84",
+      "reduction/cluster/massless_triangle_daughters.py": "4c75c29cfafe8a5f28e629e8c234e436495f160902d462a711fc87fac643f3fe",
+      "reduction/cluster/native_fit_sensitivity.py": "aba8af184acec93e88079816961e0a4c24582feb5c1cd2986f06ccce67bd777c",
+      "reduction/cluster/null_pair_four_line.py": "f158cd5d2ad32c484d8f62b23370c755c880784ad51bdd65c0adb02db674ab20",
+      "reduction/cluster/on_shell_four_line.py": "32212dd335d546c2e3665a48bdc1974b2b1a9921eea044d9430691d7613e3115",
+      "reduction/cluster/project_bubble_tensors.py": "65cb7dead145c3f602947ea21ce698ee1b4207f2bed93ab7deaf49f4a90ca4ba",
+      "reduction/cluster/project_light_box_pair.py": "8a1e2f38c1423b9d13ef60999bb9f195e42f165ef93a44e065022b74473a994c",
+      "reduction/cluster/reduce_five_line_triangles.py": "48ad431af9ea6d18f9898c7ad430809af3031e80e9e922f2e36f5147f5626825",
+      "reduction/cluster/reduce_shared_triangle_chain.py": "da048be15ff0713b6f1fb27178f1520ffb0f1b3c1475f57fc73558d06e3c9b6e",
+      "reduction/cluster/replay_d0409_sector215.py": "7d0dd7f83b37ebe4505ec44734f2dc96ff9f8c5a0461deb1f1a25e1aaa713124",
+      "reduction/cluster/shared_nonplanar_requests.py": "04cea348138023ca8322938c5bf195a99c7ca0fc12df40ba1cd5fc7e2c9c0a99",
+      "reduction/cluster/shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+      "reduction/cluster/shared_triangle_chain.sbatch": "8839d7b4021e86f36c2f1f7d49996cf856d866089aef52a251e6dcd3f2fdf445",
+      "reduction/cluster/sunset_integrals.py": "e7dd4a7acf5a7758b6c95283610588b30e92d96b9626630be0c793102605ad5f",
+      "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+      "reduction/cluster/verify_d0409_scaleless.py": "8ac4d20a602d3e07b0e5790b040f9bc7a5ff09070a0776396379f769362a8139",
+      "reduction/cluster/verify_massless_four_published.py": "eb31dcb5f07a42606b75af1ca4ef76dc6ce7f344d4f6f208ff8d0d9dd776089b",
+      "reduction/cluster/verify_shared_triangle_chain.py": "defa14f4ccad0b03555d3d59f65eba58a39c87ee42b717c819e93ca92f2c1569",
+      "reduction/cluster/verify_three_line_sunsets.py": "01d55e5012ae11793826695082b2bf63fc8b6991eae2851ae59dd02fd85e0972",
+      "reduction/fixtures/two-loop-gg-coincident-two-master.json.gz": "893c260a40f0e0c1d39cdc17cb8ce81f16447982c71e949b9f4757cf5fc41d8f",
+      "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
+      "reduction/fixtures/two-loop-gg-d0937-d0496-scaleless.json": "e55b8afd78736576e1b35edf2b6d6c5df02da76cbcb609831411d3fc2459968b",
+      "reduction/fixtures/two-loop-gg-direct-four-line-massless.json.gz": "970282662d45c40de6024301e96bbeed60c1b36d9717480616819ccfac88fe12",
+      "reduction/fixtures/two-loop-gg-direct-three-line-sunsets.json.gz": "0ec39dae7442dd9bd84c4e7caa857a05d633b2308b19a343b8d3672aceafe21c",
+      "reduction/fixtures/two-loop-gg-five-line-dotted-null-pair-scalars.json.gz": "e91250662e6de8e9a527f7527df20cd897e4c891e31b2256e82a648c8af8f7d6",
+      "reduction/fixtures/two-loop-gg-fractional-triangle-four-line-physical.json.gz": "1725d7b1ae441ad33b94564946f6d569f828dc651b50d33cbf6636b56b0af001",
+      "reduction/fixtures/two-loop-gg-massless-five-line-sector-31.json.gz": "79f079b829b362578739528a02ef5c7042e2fdbb91a0bb5678f25703e860e559",
+      "reduction/fixtures/two-loop-gg-null-pair-complete-physical.json": "9c712b5b63d4714b5ba0e28b0881cceb416db6e740384cd8cb822212bd827b68",
+      "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442"
+    },
+    "result_sha256": "f277dd18fbb2e2071fe97c9ed578e1fb3fe1d5c6d26810813bdb7ce9a6f78359",
+    "signed_bytes_identical_to_local": true,
+    "timings_from_archived_H11_inputs": {
+      "native_numerators_and_common_upper_equations": 1.367427570046857,
+      "add_native_complex_weights": 0.2303898090030998,
+      "prepare_direct_three_and_four_line_scalars": 0.9039658289402723,
+      "contract_direct_sums_and_graph_checks": 0.6578190641012043,
+      "common_equations_and_pivot_bound": 0.29976654215715826,
+      "precombined_initialization_and_substitution": 0.4400411699898541,
+      "two_separate_columns_initialization_and_substitution": 0.7256758909206837,
+      "exact_polynomial_addition_check": 0.07727058487944305,
+      "pack_precombined_weights": 0.28809567214921117,
+      "addition_benchmark": {
+        "scope": "From decoded native numerators and common prebuilt ordinary equations through the summed rational weights. Includes complex additions. Scalar evaluation and output are timed separately.",
+        "seconds": {
+          "add_before": [
+            0.6127293067984283,
+            0.6124803288839757,
+            0.7054648401681334
+          ],
+          "two_graph_reductions_then_add": [
+            1.0271556668449193,
+            0.933909336104989,
+            0.9378665920812637
+          ]
+        },
+        "median_seconds": {
+          "add_before": 0.6127293067984283,
+          "two_graph_reductions_then_add": 0.9378665920812637
+        }
+      },
+      "compose_selected_physical_subtotals_from_existing_scalar_data": 0.7596983041148633,
+      "compare_fits_and_individually_archived_subtotals": 0.631083054933697,
+      "end_to_end_seconds_including_io": 11.387703506974503
+    },
+    "first_job": {
+      "job_id": "24664757",
+      "elapsed_raw_seconds": 13,
+      "all_signed_coefficients_matched": true,
+      "observation": "The first run found a one-ULP platform difference in a binary64 coefficient-norm diagnostic. The final run uses exact squared norms and high-precision square roots for this diagnostic."
+    }
+  },
+  "regression_on_original_two_flavours": {
+    "logical_sha256": {
+      "two-loop-gg-five-to-four-triangle-reduction.json.gz": "92fca47fd53109ac96a44aa7e20ae5659ea8ba71495061446a64ccf52c8951ea",
+      "two-loop-gg-five-to-four-triangle-weights.json.gz": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+      "two-loop-gg-massless-five-line-sector-31.json.gz": "738c0b57eb2a094a479970a8ba165864eec4711f24a3a2e72fd0096edef44e44"
+    },
+    "driver_seconds": 13.273786591365933
+  },
+  "timing_boundaries": "The paired medians include additions and the selected rational substitutions. The equations are common and prebuilt. Source decoding, generic matrix build, master transport, numerical contraction, verification and I/O are outside the medians. The driver totals include local validation and I/O and use archived scalar data. Numerator fits and original master transports are separate prerequisites. End-to-end cost of the full amplitude is unmeasured."
+}
