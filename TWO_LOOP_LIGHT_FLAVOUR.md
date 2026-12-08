@@ -2,6 +2,8 @@
 
 We extract the coefficients of $n_l$ and $n_l^2$ in the interference $2\langle M_0|M_2\rangle$ with one massive top, $n_h=1$. The linear coefficient includes diagrams proportional to $n_l n_h$. The physical multiplicities are five and 25. The squared one-loop amplitude enters a separate part of the NNLO result.
 
+The complete $n_l^2$ double-virtual coefficient includes both $2\operatorname{Re}\langle M_0|M_2\rangle$ and $\langle M_1|M_1\rangle$. In the four-dimensional external-helicity scheme, its UV-renormalized finite coefficient per $n_l^2$ at 500 GeV ($\mu=1$ GeV) is $+9.349611971\times10^{-6}$ GeV$^{-2}$ for quark annihilation and $+9.475859022\times10^{-8}$ GeV$^{-2}$ for gluon fusion. Minimal infrared subtraction gives the same quark result and $-9.776841507\times10^{-8}$ GeV$^{-2}$ for gluon fusion. At the authors’ 1 TeV point ($\mu=m_t=175$ GeV), the corresponding hard coefficients are $+9.094358533\times10^{-11}$ and $-1.123490244\times10^{-9}$ GeV$^{-2}$. [Two-channel double virtual, scheme conventions and replay](light_squared_double_virtual/README.md)
+
 ## Gluon fusion by power of the light-flavour multiplicity
 
 The labelled five-flavour inventory retains diagrams before removing scaleless contributions or identifying beam symmetries. Counts refer to labelled graph representatives. A single family can serve several graphs or flavour powers. [Complete inventory and definitions](benchmarks/two-loop-gg-full-family-inventory.json)

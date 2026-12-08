@@ -1,0 +1,24 @@
+{
+ "schema": "pp_tth.light_squared_double_virtual.manifest/1",
+ "sha256": {
+  "light_squared_double_virtual/fixtures/native_double_virtual.json.gz": "c9c992e9a3aa4a9461b842a0833ae973f09e9d8e224238bca3d2886cfd471f68",
+  "light_squared_double_virtual/fixtures/summary.json": "6d5bc3437351e6e60a6fa6df970c2c3dbb7f841b7b55375d4f3d223816b5545b",
+  "one_loop_squared/fixtures/squared_amplitudes_500gev.json": "442bd896a17670c143082b210feb690d5da33dd14d78d990ca07d1ea21344ef4",
+  "one_loop_squared/fixtures/squared_amplitudes_1tev.json": "c7c0c696638d85c5226296a9c67e2ca5f5ec9ce9bd08f18f5cc9d6e922ca2a7d",
+  "one_loop_squared/fixtures/squared_expected.json": "1542aa904b2caa6dfeffa220db5037b544273c2e3af156376b165bdcaabbb6cb",
+  "benchmarks/transport/bubble.json": "c022abb13b4e8a675176a39718b8e4bcc35a638ef97d65d4eae6b6cbc4a60090",
+  "data/reductions/bubble-reconstruction.json": "7e6bd58eda050b1b5696e9119d483c779969d892ec078354b164e571742a5dbb",
+  "data/reductions/gluon-triangle-reconstruction.json": "e17626254782dfb83641a43378aae92d23e7fd77fc75c93ba5ce4eec3650d4b1"
+ },
+ "generator": {
+  "revision": "53f691a4b0fbfb9e42ee360779d48b90f70a5884",
+  "uncommitted_sources_sha256": {
+   "src/two_loop/double_polarization/light_squared_double_virtual.rs": "29da4ba731a5ef6e56102c45165530e2398e3eeef361d361c35bd4b765e0a465",
+   "src/two_loop/double_polarization/light_squared.rs": "2b5db86a17acca9c1e53a7bdfb9395b77c3da65cf4b905efb5c06df6012be44d",
+   "examples/light_squared_double_virtual.rs": "987b8f17003ac556cb83b43455065c4b47f13d67c74eb54fb370fd2f41a189ac"
+  },
+  "command": "RAYON_NUM_THREADS=1 target/release/examples/light_squared_double_virtual OUT.json TIMINGS.json; gzip -n -9",
+  "determinism": "two independent runs of the same binary were byte-identical"
+ },
+ "timings": "fixtures/timings.json is a measurement and is not hashed"
+}

@@ -8,6 +8,7 @@ mod bank;
 pub mod closed_higgs;
 pub mod complete_gg;
 pub mod light_squared;
+pub mod light_squared_double_virtual;
 mod uncertainty;
 use crate::{
     amplitude::{
