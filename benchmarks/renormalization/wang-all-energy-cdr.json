@@ -1,0 +1,447 @@
+{
+  "observable": "Spin- and colour-summed, unaveraged signed 2<B|M2> UV-renormalized interference, in units of 1/mt\u00b2 with a\u00b2 stripped. The one-loop-squared term is excluded.",
+  "couplings": "a = alpha_s^(5)/(4 pi), unit gs and Htt, five massless quarks, one decoupled massive top, on-shell top mass and Yukawa.",
+  "spins": "CDR sums D\u22122 polarizations for each incoming gluon and two normalized on-shell massive-top spin states. HV uses two physical beam polarizations.",
+  "paper_conversion": "Each unaveraged Wang colour sum is multiplied by 2*(0.173 TeV)^2. At mu=mt, six-to-five-flavour matching shifts the real simple pole by \u22124 pi\u00b2 B/3 solely in the one-closed-top coefficient. The published targets are real.",
+  "uncertainties": "The numerical scalar bound is propagated through the amplitude. The displayed-numbers rounding allowance and estimated effect of rounded phase-space coordinates are separate. The numerator condition and final arithmetic estimates are diagnostics. Off-scale benchmarks evolve the published central value with independent lower-loop controls.",
+  "scalar_archive": "benchmarks/transport/six-invariant-master-solutions.tar.gz",
+  "scalar_archive_sha256": "96d1e75f1697a994269c7e9913251268d54f221c710e24ea8376eed62a065c44",
+  "primary_component_table_sha256": "1dda9b252ef19b4904c129da0cfc6dab4fe140585407eba8ecaf883724d99d40",
+  "events": [
+    {
+      "event": "boost1",
+      "sqrt_s_TeV": 2,
+      "Wang_table": 2,
+      "scalar_archive_member": "boost1-gg.json",
+      "scalar_input_sha256": "d0c9d28ecb92821c8b62ebb4c310c32a67fc8840252bd5ac828e3c3a6b8077aa",
+      "native_report_sha256": "65962c7ef8a1e029dbd99f49f2e62c334d27f45360e5086e3c23a9d946b8fc8f",
+      "Buccioni_finite_regulator_samples_sha256": "f70ea8c3101b77b9cd78cd1a6f540c145fdfb0632aa2190c7c327fa4d23335f5",
+      "Buccioni_HV_comparison_sha256": "dfb3faf1afaf0df1583709fb94f8968fcb48e1f423e76cfb101124423e83be7c",
+      "born": 1.8375483959582497,
+      "mu_squared_over_mt_squared": 1.0,
+      "HV_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -367.32179635547396,
+          "re": 74.88662177836599
+        },
+        "published_ancillary": {
+          "re": 74.88662177842214,
+          "im": -367.3217963554999
+        },
+        "independent_minus_native_over_born": 3.36523540829741e-11,
+        "maximum_leave_one_regulator_out_change": 2.774178019017749e-12
+      },
+      "CDR_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -654.294506295696,
+          "re": 291.1179819700229
+        },
+        "real_required_by_Wang_using_independent_Born_and_finite_mixing": 232.3673763027366,
+        "propagated_scalar_abs_error": 4.546588034767005e-06
+      },
+      "CDR_two_loop_simple": {
+        "native": {
+          "im": 13215.744226278948,
+          "re": -4329.82745015423
+        },
+        "Wang_converted_real": -3977.3238161504796,
+        "native_minus_Wang_real": -352.50363400375045,
+        "difference_over_born": -191.8336598802479,
+        "paper_rounding_half_width": 0.0016721221451851853,
+        "estimated_published_geometry_allowance": 0.00795464763230096,
+        "propagated_scalar_abs_error": 2.7290298975018446e-05,
+        "projection_roundoff_estimate": 1.5731492222149289e-12,
+        "numerator_roundoff_sensitivity": 2.2072581868321692e-09,
+        "independent_signed_lower_loop_coefficients": 102,
+        "maximum_lower_loop_error_over_its_born": 2.4486967139207997e-11
+      },
+      "light_flavour_coefficients_with_one_top": {
+        "constant": {
+          "re": -2840.2349111873204,
+          "im": 12149.021542376737
+        },
+        "linear": {
+          "re": -288.8095677452916,
+          "im": 213.34453678044247
+        },
+        "quadratic": {
+          "re": -1.8217880096180632,
+          "im": -8.646512325571898e-18
+        }
+      },
+      "no_closed_fermion_inferred_after_independent_fermion_projections": {
+        "native_re": -3003.723507927029,
+        "native_im": 12209.315441959277,
+        "reference_re": -2651.219935369896,
+        "difference_re": -352.5035725571329,
+        "absolute_print_half_width": 0.0013736302518518517,
+        "inferred_from_inclusive": true
+      },
+      "individual_fermion_monomials": {
+        "nl_nh": {
+          "native_re": 2.6622608074787744,
+          "native_im": -0.19063920004273588,
+          "reference_re": 2.6622611682399997,
+          "difference_re": -3.6076122533756916e-07,
+          "absolute_print_half_width": 7.981066666666666e-07,
+          "inferred_from_inclusive": false
+        },
+        "nh": {
+          "native_re": 163.48859673970838,
+          "native_im": -60.29389958254152,
+          "reference_re": 163.48863376897214,
+          "difference_re": -3.702926375126481e-05,
+          "absolute_print_half_width": 4.575811555555555e-05,
+          "inferred_from_inclusive": false
+        },
+        "nh2": {
+          "native_re": 0.0,
+          "native_im": 0.0,
+          "reference_re": 0.0,
+          "difference_re": 0.0,
+          "absolute_print_half_width": 0.0,
+          "inferred_from_inclusive": false
+        },
+        "nl": {
+          "native_re": -291.4718285527704,
+          "native_im": 213.5351759804852,
+          "reference_re": -291.4718210512177,
+          "difference_re": -7.501552659050503e-06,
+          "absolute_print_half_width": 4.575811555555555e-05,
+          "inferred_from_inclusive": false
+        },
+        "nl2": {
+          "native_re": -1.8217880096180632,
+          "native_im": -8.646512325571898e-18,
+          "reference_re": -1.8217886053866663,
+          "difference_re": 5.95768603117719e-07,
+          "absolute_print_half_width": 7.981066666666666e-07,
+          "inferred_from_inclusive": false
+        }
+      },
+      "off_scale_CDR_two_loop_simple": [
+        {
+          "mu_over_mt": 0.5,
+          "mu_squared": 0.25,
+          "signed": {
+            "im": 22531.63731272873,
+            "re": -16447.84054325387
+          },
+          "reference_real": -16095.33555540809,
+          "real_difference": -352.5049878457812,
+          "source_and_geometry_allowance": 0.021252563406645962,
+          "scaled_complex_rg_change_difference": 7.625435132755989e-13,
+          "scalar_abs_error": 2.72947905782366e-05,
+          "projection_roundoff_estimate": 3.327333089852804e-12,
+          "numerator_roundoff_sensitivity": 2.6887574526035813e-09
+        },
+        {
+          "mu_over_mt": 2.0,
+          "mu_squared": 4.0,
+          "signed": {
+            "im": 5990.532756201005,
+            "re": 1722.0517397634821
+          },
+          "reference_real": 2074.553741626626,
+          "real_difference": -352.50200186314396,
+          "source_and_geometry_allowance": 0.011209105409014975,
+          "scaled_complex_rg_change_difference": 2.00685483850778e-12,
+          "scalar_abs_error": 2.7289417774244428e-05,
+          "projection_roundoff_estimate": 7.419568334366445e-13,
+          "numerator_roundoff_sensitivity": 2.8258937574491907e-09
+        }
+      ],
+      "native_two_loop_pole_assembly_seconds": 137.993346829
+    },
+    {
+      "event": "boost2",
+      "sqrt_s_TeV": 5,
+      "Wang_table": 4,
+      "scalar_archive_member": "boost2-gg.json",
+      "scalar_input_sha256": "e06009a3e7fdd926e34e5acc13a4af90d7d3dde15f9d9afc50334df15ed0c348",
+      "native_report_sha256": "df99183065a9ba1e9311cda8051f54014b6391070d502d3f3439a71185782eeb",
+      "Buccioni_finite_regulator_samples_sha256": "9fa9459300bc59c7f61c62b63ece823b82e5ddfbdd5ba2de89bea1d802e78fca",
+      "Buccioni_HV_comparison_sha256": "677c773ec045272c38d58d25fb39fbca8bbec66a56c942b1541c59f56270326f",
+      "born": 0.6645448770189745,
+      "mu_squared_over_mt_squared": 1.0,
+      "HV_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -207.24251800664473,
+          "re": 182.35063843217495
+        },
+        "published_ancillary": {
+          "re": 182.3506384322502,
+          "im": -207.24251800682018
+        },
+        "independent_minus_native_over_born": 2.8726726148531883e-10,
+        "maximum_leave_one_regulator_out_change": 9.417580930349988e-12
+      },
+      "CDR_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -353.43918755009247,
+          "re": 407.5930870764746
+        },
+        "real_required_by_Wang_using_independent_Born_and_finite_mixing": 397.4430463224926,
+        "propagated_scalar_abs_error": 1.2373032018797863e-06
+      },
+      "CDR_two_loop_simple": {
+        "native": {
+          "im": 7632.190988091978,
+          "re": -7836.193476309642
+        },
+        "Wang_converted_real": -7775.293231785383,
+        "native_minus_Wang_real": -60.900244524259506,
+        "difference_over_born": -91.64203446642436,
+        "paper_rounding_half_width": 0.0014986137558518518,
+        "estimated_published_geometry_allowance": 0.015550586463570767,
+        "propagated_scalar_abs_error": 7.429790647613587e-06,
+        "projection_roundoff_estimate": 1.155263096317347e-12,
+        "numerator_roundoff_sensitivity": 1.6460831978732142e-09,
+        "independent_signed_lower_loop_coefficients": 102,
+        "maximum_lower_loop_error_over_its_born": 3.92281437868276e-09
+      },
+      "light_flavour_coefficients_with_one_top": {
+        "constant": {
+          "re": -6821.889968485665,
+          "im": 7209.34655813536
+        },
+        "linear": {
+          "re": -198.21113245297423,
+          "im": 84.5688859913237
+        },
+        "quadratic": {
+          "re": -0.9299138223642562,
+          "im": 0.0
+        }
+      },
+      "no_closed_fermion_inferred_after_independent_fermion_projections": {
+        "native_re": -6835.406490122451,
+        "native_im": 7214.350260061556,
+        "reference_re": -6774.506264892911,
+        "difference_re": -60.90022522954041,
+        "absolute_print_half_width": 0.0013727523345185184,
+        "inferred_from_inclusive": true
+      },
+      "individual_fermion_monomials": {
+        "nl_nh": {
+          "native_re": 0.17936976248428751,
+          "native_im": -0.012289338028823503,
+          "reference_re": 0.17936973257973332,
+          "difference_re": 2.990455419404903e-08,
+          "absolute_print_half_width": 7.981066666666666e-08,
+          "inferred_from_inclusive": false
+        },
+        "nh": {
+          "native_re": 13.51652163678595,
+          "native_im": -5.003701926195744,
+          "reference_re": 13.516523236873079,
+          "difference_re": -1.6000871294608032e-06,
+          "absolute_print_half_width": 2.4209235555555553e-06,
+          "inferred_from_inclusive": false
+        },
+        "nh2": {
+          "native_re": 0.0,
+          "native_im": 0.0,
+          "reference_re": 0.0,
+          "difference_re": 0.0,
+          "absolute_print_half_width": 0.0,
+          "inferred_from_inclusive": false
+        },
+        "nl": {
+          "native_re": -198.39050221545853,
+          "native_im": 84.58117532935252,
+          "reference_re": -198.39049904227554,
+          "difference_re": -3.173182989257839e-06,
+          "absolute_print_half_width": 2.420923555555555e-05,
+          "inferred_from_inclusive": false
+        },
+        "nl2": {
+          "native_re": -0.9299138223642562,
+          "native_im": 0.0,
+          "reference_re": -0.9299137432346666,
+          "difference_re": -7.912958965849981e-08,
+          "absolute_print_half_width": 7.981066666666666e-08,
+          "inferred_from_inclusive": false
+        }
+      },
+      "off_scale_CDR_two_loop_simple": [
+        {
+          "mu_over_mt": 0.5,
+          "mu_squared": 0.25,
+          "signed": {
+            "im": 11400.122992898348,
+            "re": -16012.90265235108
+          },
+          "reference_real": -15952.00120568382,
+          "real_difference": -60.901446667259734,
+          "source_and_geometry_allowance": 0.020752907887109425,
+          "scaled_complex_rg_change_difference": 1.3956357928516826e-11,
+          "scalar_abs_error": 7.430689552864003e-06,
+          "projection_roundoff_estimate": 2.1766398470420763e-12,
+          "numerator_roundoff_sensitivity": 1.931753308477321e-09
+        },
+        {
+          "mu_over_mt": 2.0,
+          "mu_squared": 4.0,
+          "signed": {
+            "im": 4538.905876114598,
+            "re": -2595.05979473027
+          },
+          "reference_real": -2534.1604725976877,
+          "real_difference": -60.899322132582256,
+          "source_and_geometry_allowance": 0.012576199913210987,
+          "scaled_complex_rg_change_difference": 6.895502903879862e-11,
+          "scalar_abs_error": 7.42919806490921e-06,
+          "projection_roundoff_estimate": 5.15239758757721e-13,
+          "numerator_roundoff_sensitivity": 2.008874648218349e-09
+        }
+      ],
+      "native_two_loop_pole_assembly_seconds": 142.719728863
+    },
+    {
+      "event": "boost3",
+      "sqrt_s_TeV": 10,
+      "Wang_table": 6,
+      "scalar_archive_member": "boost3-gg.json",
+      "scalar_input_sha256": "0e81bb6ab0a2661cdf164c5a9a5d0ea9f8c6c7a9dc7fc741bdf2c3bf5a9824a5",
+      "native_report_sha256": "1bb8e32473e89ce70cd6d9ed65594a937fe46e24ac123f93d2dbd05f73c4ec7f",
+      "Buccioni_finite_regulator_samples_sha256": "9120450fb1e3ca7692a385143098e97ae3ecab05c483e9744c7baf01faa5b136",
+      "Buccioni_HV_comparison_sha256": "c63fef023f42ddd52afb1a213b9314b0598ab9a55caa31ae288b49d64316e7b3",
+      "born": 0.17122682177359047,
+      "mu_squared_over_mt_squared": 1.0,
+      "HV_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -86.20526082301338,
+          "re": 115.36661322851764
+        },
+        "published_ancillary": {
+          "re": 115.36661322867364,
+          "im": -86.20526082660948
+        },
+        "independent_minus_native_over_born": 2.1021700063843012e-08,
+        "maximum_leave_one_regulator_out_change": 5.0944626253250145e-12
+      },
+      "CDR_one_loop_hard_epsilon_one": {
+        "native": {
+          "im": -131.97799898452593,
+          "re": 214.24339936459995
+        },
+        "real_required_by_Wang_using_independent_Born_and_finite_mixing": 210.92790172801074,
+        "propagated_scalar_abs_error": 2.983655183152605e-07
+      },
+      "CDR_two_loop_simple": {
+        "native": {
+          "im": 3075.2127216655385,
+          "re": -4559.257573486325
+        },
+        "Wang_converted_real": -4539.364587757522,
+        "native_minus_Wang_real": -19.89298572880307,
+        "difference_over_born": -116.17914484862155,
+        "paper_rounding_half_width": 0.0008506469153185186,
+        "estimated_published_geometry_allowance": 0.009078729175515042,
+        "propagated_scalar_abs_error": 1.7920952480116985e-06,
+        "projection_roundoff_estimate": 5.794462059738981e-13,
+        "numerator_roundoff_sensitivity": 7.111765369944671e-10,
+        "independent_signed_lower_loop_coefficients": 102,
+        "maximum_lower_loop_error_over_its_born": 3.593716581911528e-07
+      },
+      "light_flavour_coefficients_with_one_top": {
+        "constant": {
+          "re": -4171.549541051578,
+          "im": 2948.9034095205775
+        },
+        "linear": {
+          "re": -76.3559566506691,
+          "im": 25.261862428992185
+        },
+        "quadratic": {
+          "re": -0.23712996725606392,
+          "im": -8.673617379884035e-19
+        }
+      },
+      "no_closed_fermion_inferred_after_independent_fermion_projections": {
+        "native_re": -4174.024674497574,
+        "native_im": 2949.721010033667,
+        "reference_re": -4154.131609307608,
+        "difference_re": -19.893065189965455,
+        "absolute_print_half_width": 0.0007263657451851851,
+        "inferred_from_inclusive": true
+      },
+      "individual_fermion_monomials": {
+        "nl_nh": {
+          "native_re": 0.024891172299152598,
+          "native_im": -0.0010825789786851393,
+          "reference_re": 0.02489117513653333,
+          "difference_re": -2.8373807331449896e-09,
+          "absolute_print_half_width": 7.981066666666666e-09,
+          "inferred_from_inclusive": false
+        },
+        "nh": {
+          "native_re": 2.475133445995691,
+          "native_im": -0.817600513089279,
+          "reference_re": 2.47513208730617,
+          "difference_re": 1.3586895208916872e-06,
+          "absolute_print_half_width": 2.396980355555555e-06,
+          "inferred_from_inclusive": false
+        },
+        "nh2": {
+          "native_re": 0.0,
+          "native_im": 0.0,
+          "reference_re": 0.0,
+          "difference_re": 0.0,
+          "absolute_print_half_width": 0.0,
+          "inferred_from_inclusive": false
+        },
+        "nl": {
+          "native_re": -76.38084782296825,
+          "native_im": 25.26294500797087,
+          "reference_re": -76.38086365673777,
+          "difference_re": 1.5833769523965202e-05,
+          "absolute_print_half_width": 2.396980355555555e-05,
+          "inferred_from_inclusive": false
+        },
+        "nl2": {
+          "native_re": -0.23712996725606392,
+          "native_im": -8.673617379884035e-19,
+          "reference_re": -0.23712992516853332,
+          "difference_re": -4.208753059953274e-08,
+          "absolute_print_half_width": 7.981066666666666e-08,
+          "inferred_from_inclusive": false
+        }
+      },
+      "off_scale_CDR_two_loop_simple": [
+        {
+          "mu_over_mt": 0.5,
+          "mu_squared": 0.25,
+          "signed": {
+            "im": 4257.298763996668,
+            "re": -7822.238026092198
+          },
+          "reference_real": -7802.345132856054,
+          "real_difference": -19.89289323614412,
+          "source_and_geometry_allowance": 0.009238445982397024,
+          "scaled_complex_rg_change_difference": 8.17363968031801e-11,
+          "scalar_abs_error": 1.7923179899540421e-06,
+          "projection_roundoff_estimate": 9.748895113913411e-13,
+          "numerator_roundoff_sensitivity": 8.115974522808298e-10
+        },
+        {
+          "mu_over_mt": 2.0,
+          "mu_squared": 4.0,
+          "signed": {
+            "im": 2066.7224618144623,
+            "re": -2240.591813982519
+          },
+          "reference_real": -2220.6987239936084,
+          "real_difference": -19.89308998891056,
+          "source_and_geometry_allowance": 0.005975465437298492,
+          "scaled_complex_rg_change_difference": 2.6877162199495116e-10,
+          "scalar_abs_error": 1.7919302261590392e-06,
+          "projection_roundoff_estimate": 3.0061021297855437e-13,
+          "numerator_roundoff_sensitivity": 8.379364019144808e-10
+        }
+      ],
+      "native_two_loop_pole_assembly_seconds": 142.016625436
+    }
+  ]
+}
