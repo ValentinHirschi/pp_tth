@@ -199,7 +199,7 @@ def project():
                 "pair_raw_conditional_scalar_bounds_GeV_minus2": {
                     source: 2
                     * (abs(multiplier.real) + abs(multiplier.imag))
-                    * bound["common_T1_input_bounds"][source]
+                    * bound["separate_family_bounds"][source]
                     for source in ("s4", "s0")
                 },
             }
@@ -215,15 +215,24 @@ def project():
         w * r["pair_raw_affine_minus_pinned_GeV_minus2"]
         for w, r in zip(weights, output, strict=True)
     )
+    ms_bounds = {
+        source: fsum(
+            abs(w) * r["pair_raw_conditional_scalar_bounds_GeV_minus2"][source]
+            for w, r in zip(weights, output, strict=True)
+        )
+        for source in ("s4", "s0")
+    }
     return {
         "event": scalar["event"]["id"],
         "helicity": h["helicities"],
         "raw_measure": scalar["measure"],
-        "scope": "Bare n_l per massless species at n_h=1, two orientations of the edge-9 and edge-12 projection, fixed spin and no averages. Quartic residual is fit-dependent.",
+        "scope": "Bare n_l^1 n_h^0 per massless species, with an external top pair, two orientations of the edge-9 and edge-12 projection, fixed spin and no averages. Quartic residual is fit-dependent.",
+        "scalar_error_source": "The signed central value uses the separate T2 edge-9 and T1 edge-12 projections from s4. The s4 and s0 bounds propagate each boundary's master errors at fixed numerator. The finite measure conversion uses the triangle inequality across Laurent orders.",
         "input_check": coverage,
         "independent_Born_max_relative_difference": residual,
         "finite_pair_with_exp_2gammaE_epsilon_GeV_minus2": ms_finite,
         "finite_pair_with_exp_2gammaE_epsilon_affine_minus_pinned_GeV_minus2": ms_shift,
+        "finite_pair_with_exp_2gammaE_epsilon_conditional_scalar_bounds_GeV_minus2": ms_bounds,
         "laurent": output,
     }
 

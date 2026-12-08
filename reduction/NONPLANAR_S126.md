@@ -2,6 +2,8 @@
 
 For the 500 GeV helicity-11 singlet projection, 56 of the 532 requested D0937 integrals and 57 of the 533 D0496 integrals in native sector 222 have no inner-loop numerator. Seven scalar triangle rules integrate the inner loop of every one of those requests. The first tensor moment supplies 113 more requests per graph. Together these rules cover 169 single-light and 170 zero-light requests. There are 363 higher-degree inner numerators per graph, and the outer integrations remain open. D0937 contributes to the single-light coefficient and D0496 to the zero-light coefficient. The geometry has no double-light member. [Signed targets and all seven coefficient pairs](fixtures/two-loop-gg-s126-scalar-triangle.json)
 
+The source counts combine 110 D0937 or 111 D0496 native contact integrals with 457 daughters of mask 223. There are 35 shared labels in each union. Another seven-line sector, mask 254, has 327 and 331 raw requests respectively. Its subsequent reduction can supply additional integrals in this sector.
+
 Let $P=p_1+p_2$, $q=k-l+p_2$ and $p_2^2=0$. The three inverse propagators are $A=(q-p_2)^2$, $B=q^2$ and $C=(q+l-P)^2$. Write $x=-(l-p_1)^2-i0$, $y=-(l-P)^2-i0$, $D=4-2\epsilon$, and define the two-point function in the raw loop measure by
 
 $$

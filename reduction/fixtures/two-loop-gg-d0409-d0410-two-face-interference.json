@@ -7,7 +7,8 @@
     1
   ],
   "raw_measure": "d^Dk/(i pi^(D/2)) per loop, D=4-2epsilon; mt\u00b2=mu\u00b2=1, without exp(EulerGamma*epsilon). mu11=k_perp.k_perp with the published metric.",
-  "scope": "Bare n_l per massless species at n_h=1, two orientations of the edge-9 and edge-12 projection, fixed spin and no averages. Quartic residual is fit-dependent.",
+  "scope": "Bare n_l^1 n_h^0 per massless species, with an external top pair, two orientations of the edge-9 and edge-12 projection, fixed spin and no averages. Quartic residual is fit-dependent.",
+  "scalar_error_source": "The signed central value uses the separate T2 edge-9 and T1 edge-12 projections from s4. The s4 and s0 bounds propagate each boundary's master errors at fixed numerator. The finite measure conversion uses the triangle inequality across Laurent orders.",
   "input_check": {
     "signed_words_per_orientation": 5309,
     "scaled_max_per_epsilon": [
@@ -19,6 +20,10 @@
   "independent_Born_max_relative_difference": 2.400133851321531e-16,
   "finite_pair_with_exp_2gammaE_epsilon_GeV_minus2": 6.187236838581074e-06,
   "finite_pair_with_exp_2gammaE_epsilon_affine_minus_pinned_GeV_minus2": -9.526396591533958e-16,
+  "finite_pair_with_exp_2gammaE_epsilon_conditional_scalar_bounds_GeV_minus2": {
+    "s4": 9.6729260345545e-28,
+    "s0": 9.330254084701472e-29
+  },
   "laurent": [
     {
       "epsilon": -4,
@@ -43,7 +48,7 @@
       },
       "pair_raw_affine_minus_pinned_GeV_minus2": 8.574473929879874e-20,
       "pair_raw_conditional_scalar_bounds_GeV_minus2": {
-        "s4": 6.317736844396306e-48,
+        "s4": 6.31773684439645e-48,
         "s0": 9.221098871442673e-61
       }
     },
@@ -70,8 +75,8 @@
       },
       "pair_raw_affine_minus_pinned_GeV_minus2": -1.499091686302708e-18,
       "pair_raw_conditional_scalar_bounds_GeV_minus2": {
-        "s4": 4.305964429569376e-34,
-        "s0": 6.480638708147783e-35
+        "s4": 4.431229290573934e-34,
+        "s0": 6.480638708158909e-35
       }
     },
     {
@@ -97,8 +102,8 @@
       },
       "pair_raw_affine_minus_pinned_GeV_minus2": 3.575205619127069e-17,
       "pair_raw_conditional_scalar_bounds_GeV_minus2": {
-        "s4": 6.267120409246134e-31,
-        "s0": 7.880012553041512e-32
+        "s4": 1.1767827354206377e-30,
+        "s0": 2.112694316271687e-31
       }
     },
     {
@@ -124,8 +129,8 @@
       },
       "pair_raw_affine_minus_pinned_GeV_minus2": -6.694738627468367e-17,
       "pair_raw_conditional_scalar_bounds_GeV_minus2": {
-        "s4": 2.3958597842878366e-29,
-        "s0": 2.0886894847297903e-30
+        "s4": 4.51616013310849e-29,
+        "s0": 5.481694848795372e-30
       }
     },
     {
@@ -151,8 +156,8 @@
       },
       "pair_raw_affine_minus_pinned_GeV_minus2": -8.987990381146685e-16,
       "pair_raw_conditional_scalar_bounds_GeV_minus2": {
-        "s4": 4.898889352533889e-28,
-        "s0": 3.43261588464268e-29
+        "s4": 9.143723662917626e-28,
+        "s0": 8.683350333425967e-29
       }
     }
   ]
