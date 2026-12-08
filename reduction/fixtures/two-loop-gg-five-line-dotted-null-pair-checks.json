@@ -90,5 +90,62 @@
     "verification_process_seconds": 29.05212159291841,
     "output_logical_sha256": "721ae0bf8ca3f75726c90623b90b8d5f6a1f663955e5531f6a8ed4a7e09dd203",
     "end_to_end_driver_seconds": 41.45352485985495
+  },
+  "on_shell_I112_published_T1_check": {
+    "T1_rows": [
+      1,
+      6
+    ],
+    "native_word": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "points": {
+      "500_GeV": {
+        "T1_comparisons": 10,
+        "analytic_triple_pole": "562949953421312/8401556073671169",
+        "other_scalar_upper_pole_residual": "1.43843637933e-69",
+        "boundaries": {
+          "s4": {
+            "max_absolute_difference": "1.77436815405e-27",
+            "max_propagated_scalar_error": "6.07055803737e-24"
+          },
+          "s0": {
+            "max_absolute_difference": "6.51125848611e-29",
+            "max_propagated_scalar_error": "1.56070988891e-26"
+          }
+        },
+        "signed_quartic_absolute_differences": {
+          "n_l^0": "4.95654255205e-35",
+          "n_l^1": "2.21241874807e-37"
+        }
+      },
+      "fixed_mass_paper1": {
+        "T1_comparisons": 10,
+        "analytic_triple_pole": "8925/572648",
+        "other_scalar_upper_pole_residual": "4.51144469897e-70",
+        "boundaries": {
+          "s4": {
+            "max_absolute_difference": "4.9787127551e-28",
+            "max_propagated_scalar_error": "1.11679973632e-24"
+          },
+          "s0": {
+            "max_absolute_difference": "8.99616052332e-32",
+            "max_propagated_scalar_error": "1.34165469043e-27"
+          }
+        },
+        "signed_quartic_absolute_differences": {}
+      }
+    },
+    "seconds_including_inputs": 0.042476460337638855
   }
 }

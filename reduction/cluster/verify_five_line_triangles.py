@@ -12,7 +12,13 @@ from time import perf_counter
 from reduce_five_line_triangles import MATRIX_SCHEMA, PREVIOUS, demand
 from shared_nonplanar_requests import mask
 from shared_triangle_chain import FIVE, ROOT, load_sources, read_gzip
-from verify_shared_triangle_chain import apply_table, compare, prepare_matrix, value
+from verify_shared_triangle_chain import (
+    apply_table,
+    check_source_degree,
+    compare,
+    prepare_matrix,
+    value,
+)
 
 
 def degrees(rows, factors):
@@ -54,6 +60,7 @@ def weights_at(incoming, factors, direct, e):
 def verify(matrix_path, projected_path):
     clock = perf_counter()
     sources, chart, _, meta = load_sources()
+    check_source_degree(sources)
     prev, _ = read_gzip(PREVIOUS)
     requested = demand(sources, chart, meta, prev)
     table, _ = read_gzip(matrix_path)

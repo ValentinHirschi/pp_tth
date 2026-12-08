@@ -12,7 +12,10 @@ from pathlib import Path
 from time import perf_counter
 
 import mpmath as mp
-from dotted_null_pair_scalars import MASKS, build, evaluate, scalar
+from dotted_null_pair_scalars import MASKS, build, evaluate, scalar, weight_parts
+from evaluate_massless_five_line import laurent
+from evaluate_shared_five_masters import boundary_data, kinematics
+from evaluate_three_line_sunsets import POINTS
 from fractional_triangle_kernels import gauss_nodes
 from shared_triangle_chain import F, read_gzip
 from sunset_integrals import number
@@ -81,6 +84,94 @@ def euler(a, b, c, z0, z1, e, nodes):
 def explicit_virtualities(m, chart):
     _, s, t13, _, t23, t24 = chart
     return (t24, Q(1)) if m == 92 else (t13, s + t13 + t23 - 1)
+
+
+def threshold_T1(weights, physical):
+    """Check the exact I112 identity against both published T1 boundary transports."""
+    start = perf_counter()
+    mp.mp.dps = 85
+    raw = gzip.decompress(weights.read_bytes())
+    doc = json.loads(raw)
+    actual, _ = read_gzip(physical)
+    if hashlib.sha256(raw).hexdigest() != actual["five_to_four_weights_logical_sha256"]:
+        raise ValueError("unexpected projected weights")
+    rules = build(doc["four_line_induced"])[92]["rules"]
+    (word,) = [rule["word"] for rule in rules if rule["a_b_c"] == [1, 1, 2]]
+    (row,) = [r for r in doc["four_line_induced"] if r[0] == word]
+    weights_jet = [
+        laurent(p, d, 0)
+        for p, d in weight_parts(row, doc["epsilon_factors_constant_then_linear"])
+    ]
+    points = {}
+    for name, path in POINTS:
+        table = json.loads(path.read_bytes())
+        kinematics(table)
+        point = actual["points"][name]
+        if point["chart"] != table["native_event"]["coordinates"] or actual[
+            "scalar_orders"
+        ] != list(range(-4, 2)):
+            raise ValueError("incompatible endpoint or scalar regulator orders")
+        norm = number(1 / (4 * (1 - Q(point["chart"][5]))))
+        scalars = {
+            tuple(r["word"]): [mp.mpc(*z) for z in r["laurent"]]
+            for r in point["scalars"]
+        }
+        reference = scalars[tuple(word)]
+        residual = max(
+            abs(jet[index])
+            for w, jet in scalars.items()
+            for index in (0, 1)
+            if index == 0 or w != tuple(word)
+        )
+        if residual > mp.mpf("1e-37") or abs(reference[1] - norm) > mp.mpf("1e-37"):
+            raise ValueError("unexpected scalar triple or quartic pole")
+        masters = {r["published_row"]: r["coefficients"] for r in table["canonical"]}
+        bounds = {}
+        for source in ("s4", "s0"):
+            one, e1 = boundary_data(masters[1], source)
+            six, e6 = boundary_data(masters[6], source)
+            differences = [
+                abs(got + norm * (a + 2 * b))
+                for got, a, b in zip(reference[1:], one, six, strict=True)
+            ]
+            errors = [norm * (a + 2 * b) for a, b in zip(e1, e6, strict=True)]
+            if any(
+                gap > error + mp.mpf("1e-36") * max(1, abs(z))
+                for gap, error, z in zip(
+                    differences, errors, reference[1:], strict=True
+                )
+            ):
+                raise ValueError(
+                    f"T1 threshold identity failed at {name} from {source}"
+                )
+            bounds[source] = {
+                "max_absolute_difference": mp.nstr(max(differences), 12),
+                "max_propagated_scalar_error": mp.nstr(max(errors), 12),
+            }
+        signed = {}
+        for i, flavour in enumerate(doc["flavours"]):
+            if not point["signed"]:
+                continue
+            residue = mp.mpc(
+                *(number(weights_jet[2 * i + j].get(-1, 0)) for j in range(2))
+            )
+            gap = abs(residue * norm - mp.mpc(*point["signed"][flavour][0]))
+            if gap > mp.mpf("5e-37") * max(1, abs(residue * norm)):
+                raise ValueError(f"wrong signed quartic pole in {flavour}")
+            signed[flavour] = mp.nstr(gap, 12)
+        points[name] = {
+            "T1_comparisons": 10,
+            "analytic_triple_pole": str(1 / (4 * (1 - Q(point["chart"][5])))),
+            "other_scalar_upper_pole_residual": mp.nstr(residual, 12),
+            "boundaries": bounds,
+            "signed_quartic_absolute_differences": signed,
+        }
+    return {
+        "T1_rows": [1, 6],
+        "native_word": word,
+        "points": points,
+        "seconds_including_inputs": perf_counter() - start,
+    }
 
 
 def physical_controls(weights, physical):
@@ -176,5 +267,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("weights", type=Path)
     parser.add_argument("physical", type=Path)
+    parser.add_argument(
+        "--T1-threshold",
+        action="store_true",
+        help="compare the on-shell I112 integral and signed leading poles to published masters",
+    )
     args = parser.parse_args()
-    print(json.dumps(physical_controls(args.weights, args.physical), indent=2))
+    check = threshold_T1 if args.T1_threshold else physical_controls
+    print(json.dumps(check(args.weights, args.physical), indent=2))

@@ -25,6 +25,14 @@ The squared momentum runs from $z_0=t_{24}$ to $z_1=1$ in sector 92 and from $z_
 
 As an independent physical-sheet check, we integrated $t$ first in the Euler representation of the Gauss function. Integer polynomial moments reduce the $t$ integral to elementary powers, and one real quadrature remains. For $z_1>1$ it is split at $1/z_1$, taking the lower lip of the power $(1-\beta z-i0)^{-u}$. At $\epsilon=-2/3,-5/8$ all beta endpoints and the cut are integrable for all fourteen powers. These 56 comparisons at the two event charts have maximum scaled difference $6.62\times10^{-20}$. The two unit scalars also reproduce all twelve previously archived pole and finite entries. A 32-node regulator contour reproduced the 168 stored scalar coefficients and ten signed coefficients from the 24-node calculation. The ten signed values agree at the stored 38-digit precision. The refinement shares the Gauss formula, and the quadrature shares the upstream kinematics. [Reversed parameter calculation and checks](cluster/verify_dotted_null_pair_scalars.py)
 
+## The on-shell triple pole
+
+One integral supplies the entire fourth-order pole in each signed projection. In sector 92, call the word with $(a,b,c)=(1,1,2)$ and $z_0=t_{24}$ by $I_{112}$. Momentum-space integration by parts gives
+
+$$I_{112}(z_0,1)=-\frac{\mathrm{T1}[1]+2\,\mathrm{T1}[6]}{4(1-z_0)\epsilon^3}.$$
+
+The leading canonical entries are $+1$ and $-1$, so the triple-pole residue of the scalar is $1/[4(1-z_0)]$. Multiplying by its graph weight at $\epsilon^{-1}$ reproduces both signed fourth-order poles. A separate 0.0425 s check used both published T1 boundary transports at each endpoint and compared the five scalar coefficients from $\epsilon^{-3}$ through $\epsilon^1$. The largest absolute discrepancy was below $1.78\times10^{-27}$. The two-boundary and exact-pole checks share the event and the numerator inputs. [Threshold and signed-pole checks](fixtures/two-loop-gg-five-line-dotted-null-pair-checks.json)
+
 ## Measured cost
 
 | Local stage | Time |
@@ -43,4 +51,7 @@ The formulas use zero interpolation or reconstruction probes. These times start 
 work=$(mktemp -d)
 uv run --offline --with mpmath python -B reduction/cluster/replay_five_line_triangles.py \
   "$work/dotted-null-pair" --dotted-null-pair
+uv run --offline --with mpmath python -B reduction/cluster/verify_dotted_null_pair_scalars.py \
+  reduction/fixtures/two-loop-gg-five-to-four-triangle-weights.json.gz \
+  reduction/fixtures/two-loop-gg-five-line-dotted-null-pair-scalars.json.gz --T1-threshold
 ~~~

@@ -576,5 +576,162 @@
         "template_and_support_seconds": 0.006158119
       }
     ]
+  },
+  "reduced_generic_representation": {
+    "method": "Factor the integer content and divide each kinematic coefficient by all common dimension factors. The input is the previously built three-matrix artifact. The Rust polynomial certificate and independent signed-weight determining comparisons run on the compact matrices.",
+    "build": {
+      "input_compressed_sha256": "85f335bf24f1424da43198c8859219a5b9fa01ab703821a8354e9810e6e59618",
+      "output_logical_sha256": "54c0e51c97ca54c0dc94ebc52fae3ebdbccddf62cd5963efbb2713b607111cce",
+      "sectors": {
+        "157": {
+          "cancelled_integer": 4,
+          "cancelled_dimension_roots": [
+            4,
+            5
+          ],
+          "denominator": {
+            "factor": 4,
+            "D_plus_shift_multiplicities": {
+              "-1": 1,
+              "-2": 1,
+              "-3": 1,
+              "-4": 1,
+              "-5": 1,
+              "-6": 1
+            }
+          },
+          "nonzero_cells": 4288,
+          "monomials_before": 40320,
+          "monomials_after": 27996,
+          "seconds": 0.05257716029882431
+        },
+        "31": {
+          "cancelled_integer": 4,
+          "cancelled_dimension_roots": [
+            4,
+            5
+          ],
+          "denominator": {
+            "factor": 4,
+            "D_plus_shift_multiplicities": {
+              "-1": 1,
+              "-2": 1,
+              "-3": 1,
+              "-4": 1,
+              "-5": 1,
+              "-6": 1
+            }
+          },
+          "nonzero_cells": 4054,
+          "monomials_before": 38628,
+          "monomials_after": 26904,
+          "seconds": 0.03646292816847563
+        },
+        "93": {
+          "cancelled_integer": 4,
+          "cancelled_dimension_roots": [
+            4,
+            5
+          ],
+          "denominator": {
+            "factor": 4,
+            "D_plus_shift_multiplicities": {
+              "-1": 1,
+              "-2": 1,
+              "-3": 1,
+              "-4": 1,
+              "-5": 1,
+              "-6": 1
+            }
+          },
+          "nonzero_cells": 4288,
+          "monomials_before": 40320,
+          "monomials_after": 27996,
+          "seconds": 0.038150656037032604
+        }
+      },
+      "seconds_including_io": 0.3766081454232335
+    },
+    "polynomial_certificate": {
+      "schema": "pp-tth-mask223-three-polynomial-certificates-v1",
+      "tables": {
+        "157": {
+          "exact_polynomial_substitution_seconds": 0.009109695,
+          "integer_monomial_products_accumulated": 105498,
+          "nonzero_checksums_after_unit_coefficient_corruption": 2,
+          "parse_seconds": 0.00522736,
+          "proper_labels": 842,
+          "proper_line_count": 4,
+          "raw_terms": 1758,
+          "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+          "rows_with_identically_zero_residual": 282,
+          "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+          "seconds": 0.014342084
+        },
+        "31": {
+          "exact_polynomial_substitution_seconds": 0.008727453,
+          "integer_monomial_products_accumulated": 100515,
+          "nonzero_checksums_after_unit_coefficient_corruption": 2,
+          "parse_seconds": 0.005787092,
+          "proper_labels": 842,
+          "proper_line_count": 4,
+          "raw_terms": 1758,
+          "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+          "rows_with_identically_zero_residual": 282,
+          "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+          "seconds": 0.014520575
+        },
+        "93": {
+          "exact_polynomial_substitution_seconds": 0.009163495,
+          "integer_monomial_products_accumulated": 105498,
+          "nonzero_checksums_after_unit_coefficient_corruption": 2,
+          "parse_seconds": 0.005180519,
+          "proper_labels": 842,
+          "proper_line_count": 4,
+          "raw_terms": 1758,
+          "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+          "rows_with_identically_zero_residual": 282,
+          "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+          "seconds": 0.014348734
+        }
+      }
+    },
+    "projected_weight_and_point_checks": {
+      "degree_bound_after_clearing": 12,
+      "matrix_denominator_degree": 6,
+      "distinct_determining_points": 13,
+      "exact_component_equalities_at_determining_points": 122928,
+      "additional_fractional_holdout": "7/19",
+      "component_equalities_at_holdout": 9456,
+      "single_coefficient_mutation_rejected": true,
+      "prepared_independent_sources_and_matrices_seconds": 1.5835267156362534,
+      "determining_and_holdout_evaluations_seconds": 1.4204310746863484,
+      "fixed_mass_paper1": {
+        "chart": [
+          "1562500/3003289",
+          "778/21",
+          "-376063/14448",
+          "-159/25",
+          "-103/16",
+          "-134237/8925"
+        ],
+        "D": "34/9",
+        "cells": 12630,
+        "rational_digest": "1a45fe98b8bbaa22fcdf86f7845d40412e95a6d690c6b3cf3bb269679283f6d0",
+        "kinematic_specialization_seconds": 0.03553881496191025,
+        "evaluate_and_digest_seconds": 0.03800440579652786
+      },
+      "in_process_seconds": 3.07889402564615
+    },
+    "compressed_bytes_original_and_reduced": [
+      136296,
+      107647
+    ],
+    "wall_seconds": {
+      "read_cancel_and_write": 0.47134032659232616,
+      "Rust_polynomial_certificate_including_launch": 0.08393514063209295,
+      "signed_weights_and_fixed_mass_point_including_launch": 3.196402173489332,
+      "end_to_end_from_archived_matrices": 3.7516776407137513
+    }
   }
 }

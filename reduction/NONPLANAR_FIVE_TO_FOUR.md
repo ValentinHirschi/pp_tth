@@ -24,6 +24,10 @@ Only sector 31 produces daughters in 23 and 30, and its remaining daughter secto
 
 ## Massless tensor integration and independent checks
 
+All 12,630 matrix entries have a common numerator factor $4(D-4)(D-5)$. Cancelling it makes the shared denominator $4\prod_{j=1}^6(D-j)$ and reduces the numerator from 119,268 to 82,896 monomials. The largest degrees in $(D,t_{14},t_{23})$ become $(5,3,3)$. An exact check substituted the reduced matrix into all 846 original polynomial equations. Thirteen regulator values then determined the signed four-line weights, giving 122,928 exact component equalities plus 9,456 at a further fractional point. The validator also checks the degree of the raw numerators and the roots of the eight-line denominator against the ordinary equations. [Common-factor cancellation](cluster/compact_triangle_matrix.py) · [Polynomial, weight and point checks](fixtures/two-loop-gg-five-to-four-triangle-checks.json)
+
+The direct four-line numerators already contain 189 of these daughter labels in D0937 and 204 in D0496. Direct and induced weights can therefore multiply the same integral. The five-to-four calculation starts only from parents with five or more lines. In the direct five-line sector-31 subtotal the fourth- and third-order poles vanish algebraically. The small values below $5\times10^{-86}$ in these entries of the stored contour calculation measure numerical cancellation.
+
 With $y=k-p_1$, the inner propagators become $y^2$ and $(y-x)^2$. The outer momentum is $x=l-p_1$ in sector 23 and $x=k-l-p_1$ in sector 30. Feynman parameters integrate the tensor bubble and then the one-scale triangle with two null external legs. The two integrations express every word, including dotted propagators up to power three and tensors through Lorentz rank seven, as a rational multiple of its scalar corner. The physical branch is $(-s-i0)^{-2\epsilon}$. The two unit corners are respectively $\mathrm{T1}[20]$ and $\mathrm{T1}[4]$ divided by $\epsilon^2(1-2\epsilon)(1-3\epsilon)$. The five-line all-unit scalar itself satisfies
 
 $$ I_{11111000} = \frac{\mathrm{T1}[20]+\mathrm{T1}[4]}{2s\,\epsilon^4}. $$
@@ -67,4 +71,17 @@ uv run --offline --with mpmath python -B reduction/cluster/replay_five_line_tria
 python -B reduction/cluster/verify_sector31_contraction.py \
   "$work/replay/two-loop-gg-five-to-four-triangle-weights.json.gz" \
   "$work/replay/two-loop-gg-massless-five-line-sector-31.json.gz"
+~~~
+
+Starting from the archived symbolic matrices, writing the reduced representation took 0.471 s. Its independent Rust polynomial certificate took 0.084 s. Checking the signed weights and the exact-mass paper1 point took 3.196 s including startup and input, for 3.752 s end to end. Within the last stage, kinematic specialization took 0.0355 s and evaluating and hashing all 12,630 rational entries took 0.0380 s. The compact and original matrices give the same entries at that point. Reproduction uses the same existing release binary.
+
+~~~sh
+work=$(mktemp -d)
+f=reduction/fixtures
+python -B reduction/cluster/compact_triangle_matrix.py \
+  "$f/two-loop-gg-five-to-four-triangle-reduction.json.gz" "$work/compact.json.gz"
+reduction/target/release/examples/two_loop_mask223 verify-polynomial \
+  benchmarks/two-loop-eight-line-classification.json "$work/compact.json.gz" "$work/certificate.json"
+python -B reduction/cluster/verify_five_line_triangles.py "$work/compact.json.gz" \
+  "$f/two-loop-gg-five-to-four-triangle-weights.json.gz"
 ~~~

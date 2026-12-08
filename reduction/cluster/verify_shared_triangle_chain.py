@@ -11,7 +11,14 @@ from pathlib import Path
 from time import perf_counter
 
 from shared_nonplanar_requests import mask
-from shared_triangle_chain import SIX, SOURCES, F, load_sources, read_gzip
+from shared_triangle_chain import (
+    SIX,
+    SOURCES,
+    F,
+    load_sources,
+    path_denominator,
+    read_gzip,
+)
 
 EMPTY = (Q(0),) * 4
 
@@ -98,7 +105,16 @@ def source_at(sources, upper, retained, e):
     return weights
 
 
-def five_denominator_bound(seven, six, upper_certificates):
+def check_source_degree(sources):
+    for weights in sources:
+        for word, coeffs in weights.items():
+            if any(any(c) for c in coeffs[2:]):
+                raise ValueError(
+                    f"raw numerator exceeds first degree in epsilon at {word}"
+                )
+
+
+def five_denominator_bound(seven, six, upper_certificates, upper):
     # The eight-line upper source has its own certified denominator and degree.
     certs = [
         (
@@ -112,6 +128,14 @@ def five_denominator_bound(seven, six, upper_certificates):
     coeff, degree = certs[0]
     if degree > len(coeff) or not coeff[-1]:
         raise ValueError("upper numerator degree exceeds denominator degree plus one")
+    pivots = [Q(1)]
+    for root, count in path_denominator(upper):
+        for _ in range(count):
+            pivots = [
+                a - root * b for a, b in zip([0, *pivots], [*pivots, 0], strict=True)
+            ]
+    if pivots != [v / coeff[-1] for v in coeff]:
+        raise ValueError("upper certificate does not match the ordinary pivot factors")
     den_roots = Counter()
     for shift, m in seven[-1].items():
         den_roots[Q(4 + shift, 2)] += m
@@ -161,6 +185,8 @@ def compare(weights, rows, factors, e):
         if key not in denominators:
             denominators[key] = prod(v**k for k, v in zip(key, vals, strict=True))
         den = denominators[key]
+        if not den:
+            raise ValueError(f"singular comparison at epsilon={e} for {w}")
         expected = weights[tuple(w)]
         for ref, (scale, poly) in zip(expected, (*jets[0], *jets[1]), strict=True):
             if ref.numerator * scale * den != ref.denominator * value(poly, e):
@@ -271,6 +297,7 @@ def verify(path):
     start = perf_counter()
     out = json.loads(gzip.decompress(path.read_bytes()))
     sources, chart, upper, meta = load_sources()
+    check_source_degree(sources)
     if (
         out["schema"] != "ttH-shared-native-ordinary-triangle-chain-v1"
         or out["sources"] != meta
@@ -313,6 +340,7 @@ def verify(path):
             ]["uncut_physical_laurent"]
             for graph, _ in SOURCES
         ],
+        upper,
     )
     degree = certify_degrees(out, *bounds)
     setup = perf_counter()
