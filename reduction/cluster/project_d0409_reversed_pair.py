@@ -19,6 +19,30 @@ def number(value):
     return complex(value["re"], value["im"])
 
 
+def project_orientation_series(tree, factors, first, reverse):
+    """Project the two separately fitted first colour components and their transport errors."""
+    ordered = [0j, 0j, 0j]
+    interferences = {}
+    delta = 0j
+    bound = 0.0
+    for name, scalar in (("D0409", first), ("D0410", reverse)):
+        colours = factors[name]
+        normalization = colours[0]
+        projection = number(tree[name]) / normalization
+        for i, colour in enumerate(colours):
+            ordered[i] += scalar["value"] * (colour / normalization)
+        interferences[name] = 2 * (projection * scalar["value"]).real
+        delta += projection * scalar["difference"]
+        bound += 2 * (abs(projection.real) + abs(projection.imag)) * scalar["bound"]
+    interferences["pair"] = fsum(interferences.values())
+    return {
+        "pair_ordered_raw": [[v.real, v.imag] for v in ordered],
+        "twice_real_Born_interference_GeV_minus2": interferences,
+        "pair_s4_minus_s0_GeV_minus2": 2 * delta.real,
+        "pair_transport_bound_GeV_minus2": bound,
+    }
+
+
 def verify_two_sources(left, right, point):
     for key in (
         "point",

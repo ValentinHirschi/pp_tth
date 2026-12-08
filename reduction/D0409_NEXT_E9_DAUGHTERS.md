@@ -1,6 +1,6 @@
 # D0409/D0410 words with a cancelled edge 9 and a surviving light bubble
 
-At the archived 500 GeV event, helicity 5 and ordered colour 0, the **1,135 native D0409 words that cancel edge 9 but keep the light bubble e10,e11 give $-11546.7604813-136934.4438863i$ at finite order**. These words were outside the committed edge-9 and edge-12 faces. The calculation uses unit couplings, $m_t^2=\mu^2=1$, $D=4-2\epsilon$, two raw $d^Dk/(i\pi^{D/2})$ measures and the stored binary64 numerator, which equals the affine spin fit used for the two faces. [Laurent table and both transports](fixtures/two-loop-gg-d0409-next-e9-daughters-physical.json) · [Checks, word accounting and timings](fixtures/two-loop-gg-d0409-next-e9-daughters-checks.json)
+At the archived 500 GeV event, helicity 5 and ordered colour 0, the **1,135 native D0409 words that cancel edge 9 but keep the light bubble e10,e11 give $-11546.7604813-136934.4438863i$ at finite order**. These words were outside the committed edge-9 and edge-12 faces. The calculation uses unit couplings, $m_t^2=\mu^2=1$, $D=4-2\epsilon$, two raw $d^Dk/(i\pi^{D/2})$ measures and the high binary64 component of the stored double-double numerator. The input uses the affine spin fit of the two faces. [Laurent table and both transports](fixtures/two-loop-gg-d0409-next-e9-daughters-physical.json) · [Checks, word accounting and timings](fixtures/two-loop-gg-d0409-next-e9-daughters-checks.json)
 
 | Power of $\epsilon$ | Real | Imaginary | $s_4-s_0$ transport difference, real / imaginary | Propagated transport bound |
 |---:|---:|---:|---:|---:|
@@ -22,9 +22,9 @@ The classes partition all 5,309 signed words of the uncut numerator. Each word i
 | Scaleless | 1,294 | 136 | Committed [certificate](fixtures/two-loop-gg-d0409-scaleless-sectors.json) |
 | **No e9, undotted e10 and e11** | **1,135** | **27** | **This calculation** |
 | Full light triangle e9,e10,e11 below eight lines | 1,660 | 26 | Open |
-| No e10, light bubble e9,e11 | 1,115 | 26 | Open |
+| No e10, light bubble e9,e11 | 1,115 | 26 | [Integrated separately](D0409_E10_BUBBLE.md) |
 
-The selected words have inner tensor rank at most two in $D_5=l^2$ and the three ISPs, and outer numerator degree at most four. Of them, 650 carry a positive power of $D_4=k^2$ (native e8) and 485 do not.
+The selected words have inner tensor rank at most two in $D_5=l^2$ and the three ISPs, and outer numerator degree at most three before the inner integration. The resulting outer words reach degree four. Of them, 650 carry a positive power of $D_4=k^2$ (native e8) and 485 do not.
 
 ## Native signed reduction
 
@@ -41,7 +41,7 @@ The 251 outer words become 390 native T2 targets, including the shared transvers
 
 ## Both light-loop orientations
 
-D0410 reverses the light triangle. Its archived words use the D0409 loop chart and the same signed scalar words. Its ordered-colour-0 coefficient is one eighth of the D0409 coefficient. The largest deviation for this class is $3.3\times10^{-8}$ against component magnitudes up to $1.35\times10^4$. The physical value therefore uses the D0409 scalar weights for both orientations, with colour multipliers $(1,1/8,0)$ and $(1/8,-1/8,3/16)$. As a check, the D0410 numerator was reduced independently through the same pipeline. Eight times its result minus the D0409 value is $-1.6\times10^{-7}+1.4\times10^{-7}i$ at finite order and at most $6.2\times10^{-8}$ in any pole coefficient. [Orientation projection](cluster/project_d0409_next_pair.py)
+D0410 reverses the light triangle. After normalizing by their first ordered-colour components, D0409 has colour multipliers $(1,1/8,0)$ and D0410 has $(1,-1,3/2)$. The two fits use the same scalar labels. Their first components satisfy $M_{410}=M_{409}/8$ up to fit precision. For the finite class, $8M_{410}-M_{409}=-1.6\times10^{-7}+1.4\times10^{-7}i$. The pair projection uses each fitted numerator and its own transport from both boundaries. Replacing D0410 by the charge-conjugation prediction shifts the raw finite interference by $-4.80\times10^{-17}$ GeV$^{-2}$. [Orientation projection](cluster/project_d0409_next_pair.py)
 
 | $\epsilon$ power | $2\,\mathrm{Re}(M_0^\dagger M_2)$ D0409 [GeV$^{-2}$] | D0410 | Pair |
 |---:|---:|---:|---:|
@@ -52,7 +52,7 @@ D0410 reverses the light triangle. Its archived words use the D0409 loop chart a
 
 The values are for helicity $(-,+,-,+)$, summed over colours and not averaged. They contain the factor $-i/[(16\pi^2)^2m_t]$, $n_l^1$, and no UV renormalization. With $e^{2\gamma_E\epsilon}$ the finite pair term is $1.2725336\times10^{-6}$ GeV$^{-2}$. The Born weights are again checked independently to $2.4\times10^{-16}$ relative. [Pair interference](fixtures/two-loop-gg-d0409-next-e9-daughters-pair.json)
 
-For the two faces and the additional bubble together, the bare finite Born interference is $-3.8904399\times10^{-5}$ GeV$^{-2}$, or $+7.4597705\times10^{-6}$ GeV$^{-2}$ with $e^{2\gamma_E\epsilon}$ at $\mu=m_t$. The check counts 1,240 non-scaleless native words per orientation, adds the three ordered-colour amplitudes before contracting with the archived helicity-5 Born vector, and compares with the sum of the two separate interferences at every Laurent order. The physical fourth-order pole of the two faces remains unresolved. Run `python -B reduction/cluster/combine_d0409_pair_projections.py` from the project root. [Cumulative check](cluster/combine_d0409_pair_projections.py) · [Two-face input](fixtures/two-loop-gg-d0409-d0410-two-face-interference.json)
+For the two faces and this bubble, the combined bare finite Born interference is $-3.8904399\times10^{-5}$ GeV$^{-2}$, or $+7.4597705\times10^{-6}$ GeV$^{-2}$ with $e^{2\gamma_E\epsilon}$ at $\mu=m_t$. These three contributions cover 1,240 non-scaleless words per orientation. The cumulative check also includes the subsequent e10-cancelled bubble. The physical fourth-order pole of the two faces remains unresolved. [Cumulative check](cluster/combine_d0409_pair_projections.py) · [Second bubble](D0409_E10_BUBBLE.md)
 
 ## Rational masses and other kinematics
 
@@ -77,7 +77,7 @@ The measurements come from one regenerate replay on a shared, heavily loaded log
 | Canonical projection and transports, per orientation | 4.3 |
 | Orientation and Born projection | 0.8 |
 
-The full regeneration took about 7.6 minutes. With the archived plans and fits, `verify` takes about 45 s.
+The 27 component timings in the archived receipt sum to 403.05 s. A separate cold regeneration from the same numerator and prebuilt binaries took **456.49 s external wall time**, including 453.88 s in timed stages. It rebuilt both fits, compared the derived tables and projected the two independent orientations. A prior replay from archived plans and fits spent 33.15 s in its timed validation stages.
 
 ## Replay
 

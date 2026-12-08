@@ -1,10 +1,8 @@
-"""Project the e9-cancelled light-bubble class of D0409 onto both light-loop orientations.
+"""Project the e9-cancelled bubble using each orientation's fitted numerator.
 
-D0410 reverses the massless triangle. Its signed scalar words coincide with those of D0409
-and the stored ordered-colour-0 coefficients are exactly one eighth of the D0409 ones, so a
-single scalar reduction serves both graphs; only the colour multipliers differ. Usage:
+    python -B project_d0409_next_pair.py physical-D0409.json census.json physical-D0410.json
 
-    python -B project_d0409_next_pair.py physical.json census.json
+The original two-argument invocation reproduces the common-numerator estimate.
 """
 
 import json
@@ -13,12 +11,18 @@ from fractions import Fraction
 from math import factorial, fsum
 from pathlib import Path
 
-from project_d0409_reversed_pair import ROOT, born_check, number, read, verify_two_sources
+from project_d0409_reversed_pair import ROOT, born_check, number, project_orientation_series, read, verify_two_sources
 
 
-def main(physical_path, census_path):
+def main(physical_path, census_path, reverse_path=None):
     physical = read(Path(physical_path))
     census = read(Path(census_path))
+    reverse = read(Path(reverse_path)) if reverse_path is not None else None
+    if reverse is not None:
+        if (reverse["event"] != physical["event"]
+                or [v["epsilon"] for v in reverse["laurent"]] != [v["epsilon"] for v in physical["laurent"]]):
+            raise ValueError("Incompatible D0410 kinematics or Laurent orders")
+        reverse_rows = {v["epsilon"]: v for v in reverse["laurent"]}
     bench = ROOT / "benchmarks"
     pair = read(bench / "two-loop-D0409-D0410-charge-conjugation.json")
     sources = [read(ROOT / item["file"]) for item in pair["native_source_files"]]
@@ -47,7 +51,7 @@ def main(physical_path, census_path):
     if tree["index"] != spin or tree["helicities"] != h["helicities"]:
         raise ValueError("helicity mismatch")
     residual = born_check(h, tree, factors, a["point"]["top_mass_GeV"])
-    # The selected words are D0410 words too: same powers, coefficient one eighth.
+    # Compare the two fitted coefficients after the known colour normalization.
     by = [{tuple(r["powers"]): r for r in s["rows"]} for s in sources]
     zero = {
         tuple(c["native_edges"])
@@ -95,6 +99,15 @@ def main(physical_path, census_path):
                 "pair_transport_bound_GeV_minus2": 2 * (abs(m.real) + abs(m.imag)) * bound,
             }
         )
+        if reverse is not None:
+            other = reverse_rows[row["epsilon"]]
+            rv = complex(*map(float, other["decimal"]))
+            first = {"value": value, "difference": delta, "bound": bound}
+            second = {"value": rv, "difference": complex(*map(float, other["signed_source_difference"])),
+                      "bound": other["transport_error_bound"]}
+            out[-1].update(project_orientation_series(tree, factors, first, second))
+            out[-1]["D0410_ordered_colour_0_raw"] = [rv.real, rv.imag]
+            out[-1]["common_numerator_estimate_GeV_minus2"] = inter["pair"]
     weights = [twice_gamma**k / factorial(k) for k in range(4, -1, -1)]
     ms = fsum(w * r["twice_real_Born_interference_GeV_minus2"]["pair"] for w, r in zip(weights, out))
     return {
@@ -111,7 +124,9 @@ def main(physical_path, census_path):
         "independent_Born_max_relative_difference": residual,
         "colour_multipliers": {k: [str(x) for x in v] for k, v in factors.items()},
         "finite_pair_with_exp_2gammaE_epsilon_GeV_minus2": ms,
-        "scope": "Bare n_l^1, both orientations of this class only, fixed helicity, no averages, before renormalization.",
+        "scope": ("Bare n_l^1, both independently fitted orientations, fixed helicity and unaveraged colours."
+                  if reverse is not None else
+                  "Bare n_l^1, both orientations of this class only, fixed helicity, no averages, before renormalization."),
         "laurent": out,
     }
 

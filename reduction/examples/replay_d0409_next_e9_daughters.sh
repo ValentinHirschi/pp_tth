@@ -113,7 +113,7 @@ json.dump(d, open(sys.argv[1], "w"), indent=2); open(sys.argv[1], "a").write("\n
 PY
 done
 same "$work/physical-D0409.json" "$fx/two-loop-gg-d0409-next-e9-daughters-physical.json"
-(cd reduction/cluster && step pair python3 -B project_d0409_next_pair.py "$work/physical-D0409.json" "$work/D0409/source/census.json" > "$work/pair.json")
+(cd reduction/cluster && step pair python3 -B project_d0409_next_pair.py "$work/physical-D0409.json" "$work/D0409/source/census.json" "$work/physical-D0410.json" > "$work/pair.json")
 same "$work/pair.json" "$fx/two-loop-gg-d0409-next-e9-daughters-pair.json"
 python3 -B reduction/cluster/d0409_next_report.py "$work" > "$work/checks.json"
 same "$work/checks.json" "$fx/two-loop-gg-d0409-next-e9-daughters-checks.json"
