@@ -1,0 +1,260 @@
+{
+  "schema": "ttH-mask223-shared-induction-v1",
+  "chart": [
+    "2343056035488559/4503599627370496",
+    "2343056035488559/281474976710656",
+    "-3963452720962105/2251799813685248",
+    "-2978458279212177/2251799813685248",
+    "-4671626480743829/2251799813685248",
+    "-6149756259985921/2251799813685248"
+  ],
+  "source": {
+    "n_l^0": {
+      "graph": "d0496",
+      "native_graph_id": "0506b4a19e9837e954e4db7920bb4796",
+      "sha256": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c"
+    },
+    "n_l^1": {
+      "graph": "d0937",
+      "native_graph_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "sha256": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5"
+    }
+  },
+  "epsilon_orders": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "row_order": [
+    "scalar_word",
+    "n_l^0",
+    "n_l^1"
+  ],
+  "scope": "Exact rational arithmetic on the seven supplied binary64 incoming coefficients. Rows are induced six-line weights before adding pre-existing lower terms.",
+  "scalar_matrix_logical_sha256": "0ff436d7938e91e636cc19595184d39b11acd689c1b363203e9b535aec6b905a",
+  "source_packet_logical_sha256": "e2011e5cf528c3db1aa5c00cb9dac69c43b4d8973a438e9e2daf7ff07e44d8cf",
+  "targets": 312,
+  "daughters": 1434,
+  "daughters_already_in_packet": 175,
+  "joint_candidate_labels_after_substitution": 9255,
+  "matrix_nonzero_cells": 8656,
+  "physical_orders_checked": {
+    "complex_comparisons": 40152,
+    "max_absolute_differences": {
+      "n_l^0": {
+        "induced": 9.19667478716287e-10,
+        "after_adding_direct": 9.19667478716287e-10
+      },
+      "n_l^1": {
+        "induced": 8.275849292972321e-12,
+        "after_adding_direct": 8.275849292972321e-12
+      }
+    },
+    "max_scaled_differences": {
+      "n_l^0": {
+        "induced": 4.187079565204473e-15,
+        "after_adding_direct": 4.187079565204473e-15
+      },
+      "n_l^1": {
+        "induced": 1.6018918306469789e-15,
+        "after_adding_direct": 1.6018918306469789e-15
+      }
+    },
+    "nonzero_daughters_through_epsilon_squared": {
+      "n_l^0": {
+        "induced": 1434,
+        "after_adding_direct": 1434
+      },
+      "n_l^1": {
+        "induced": 1434,
+        "after_adding_direct": 1434
+      }
+    }
+  },
+  "exact_result_logical_sha256": "300f68a7908f043711a8a8045e495e271d6bd5e464357f5cf7e3fe4a134d12a0",
+  "read_inputs_seconds": 0.1672917352989316,
+  "joint_kinematic_evaluation_and_application_seconds": 0.8997522126883268,
+  "validation_and_convert_exact_strings_seconds": 0.4342605983838439,
+  "in_process_seconds": 1.613394170999527,
+  "command_wall_seconds": 1.870737973600626,
+  "second_run": {
+    "read_inputs_seconds": 0.17434609401971102,
+    "joint_kinematic_evaluation_and_application_seconds": 0.9178986577317119,
+    "validation_and_convert_exact_strings_seconds": 0.43676955718547106,
+    "in_process_seconds": 1.6416619252413511,
+    "command_wall_seconds": 1.9072775626555085
+  },
+  "repeat_output_logically_identical": true,
+  "unit_change_to_finite_parent_weight_rejected": true,
+  "complete_replay_with_independent_modular_validation": {
+    "scope": "Read two archived native sources, verify and save the joint five- to eight-line request list, apply one existing symbolic seven-line map, check both graph transfers and two independent modular interpolations, then compare both logical outputs.",
+    "source_packet": {
+      "scope": "Bare 500 GeV helicity-11 colour singlet, one massive top. Direct words with at least five propagators after removal of certified scaleless sectors, before higher-sector reductions.",
+      "complete_raw_graph_words": {
+        "n_l^0": 11743,
+        "n_l^1": 11295
+      },
+      "raw_intersection": 11295,
+      "raw_union": 11743,
+      "surviving_by_number_of_propagators": {
+        "5": {
+          "distinct": 3336,
+          "both": 3144,
+          "n_l^0": 3336,
+          "n_l^1": 3144
+        },
+        "6": {
+          "distinct": 2706,
+          "both": 2594,
+          "n_l^0": 2706,
+          "n_l^1": 2594
+        },
+        "7": {
+          "distinct": 2263,
+          "both": 2247,
+          "n_l^0": 2263,
+          "n_l^1": 2247
+        },
+        "8": {
+          "distinct": 3,
+          "both": 3,
+          "n_l^0": 3,
+          "n_l^1": 3
+        }
+      },
+      "surviving_sectors": 79,
+      "distinct_requests": 8308,
+      "source_series_bitwise_checked": 16296,
+      "weights_per_source_series": 14,
+      "compressed_bytes": 907559,
+      "logical_sha256": "e2011e5cf528c3db1aa5c00cb9dac69c43b4d8973a438e9e2daf7ff07e44d8cf",
+      "read_and_validate_native_sources_seconds": 0.5298444619402289,
+      "collect_and_write_seconds": 0.40741882380098104,
+      "read_back_and_compare_seconds": 0.2832638369873166,
+      "in_process_seconds": 1.2205271227285266
+    },
+    "seven_line_reduction": {
+      "schema": "ttH-mask223-shared-induction-v1",
+      "chart": [
+        "2343056035488559/4503599627370496",
+        "2343056035488559/281474976710656",
+        "-3963452720962105/2251799813685248",
+        "-2978458279212177/2251799813685248",
+        "-4671626480743829/2251799813685248",
+        "-6149756259985921/2251799813685248"
+      ],
+      "source": {
+        "n_l^0": {
+          "graph": "d0496",
+          "native_graph_id": "0506b4a19e9837e954e4db7920bb4796",
+          "sha256": "56db808da20a7387f080d46583b839710e6f03419e540e2904bfeb76435ada5c"
+        },
+        "n_l^1": {
+          "graph": "d0937",
+          "native_graph_id": "9c3ea7907140e0a1bf78134d2919657a",
+          "sha256": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5"
+        }
+      },
+      "epsilon_orders": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "row_order": [
+        "scalar_word",
+        "n_l^0",
+        "n_l^1"
+      ],
+      "scope": "Exact rational arithmetic on the seven supplied binary64 incoming coefficients. Rows are induced six-line weights before adding pre-existing lower terms.",
+      "scalar_matrix_logical_sha256": "0ff436d7938e91e636cc19595184d39b11acd689c1b363203e9b535aec6b905a",
+      "source_packet_logical_sha256": "e2011e5cf528c3db1aa5c00cb9dac69c43b4d8973a438e9e2daf7ff07e44d8cf",
+      "targets": 312,
+      "daughters": 1434,
+      "daughters_already_in_packet": 175,
+      "joint_candidate_labels_after_substitution": 9255,
+      "matrix_nonzero_cells": 8656,
+      "physical_orders_checked": {
+        "complex_comparisons": 40152,
+        "max_absolute_differences": {
+          "n_l^0": {
+            "induced": 9.19667478716287e-10,
+            "after_adding_direct": 9.19667478716287e-10
+          },
+          "n_l^1": {
+            "induced": 8.275849292972321e-12,
+            "after_adding_direct": 8.275849292972321e-12
+          }
+        },
+        "max_scaled_differences": {
+          "n_l^0": {
+            "induced": 4.187079565204473e-15,
+            "after_adding_direct": 4.187079565204473e-15
+          },
+          "n_l^1": {
+            "induced": 1.6018918306469789e-15,
+            "after_adding_direct": 1.6018918306469789e-15
+          }
+        },
+        "nonzero_daughters_through_epsilon_squared": {
+          "n_l^0": {
+            "induced": 1434,
+            "after_adding_direct": 1434
+          },
+          "n_l^1": {
+            "induced": 1434,
+            "after_adding_direct": 1434
+          }
+        }
+      },
+      "exact_result_logical_sha256": "300f68a7908f043711a8a8045e495e271d6bd5e464357f5cf7e3fe4a134d12a0",
+      "read_inputs_seconds": 0.16864569019526243,
+      "joint_kinematic_evaluation_and_application_seconds": 0.9197768643498421,
+      "validation_and_convert_exact_strings_seconds": 0.44458459690213203,
+      "in_process_seconds": 1.6450401600450277
+    },
+    "modular_validation": {
+      "checks": [
+        {
+          "prime": 1000000007,
+          "distinct_interpolation_nodes": 16,
+          "real_or_imaginary_residues": 40152
+        },
+        {
+          "prime": 2013265921,
+          "distinct_interpolation_nodes": 16,
+          "real_or_imaginary_residues": 40152
+        }
+      ],
+      "read_inputs_seconds": 0.21996849961578846,
+      "validation_seconds": 1.3272388018667698
+    },
+    "source_process_seconds": 1.5252718050032854,
+    "reduction_process_seconds": 1.9235140774399042,
+    "modular_validation_process_seconds": 1.8063057027757168,
+    "end_to_end_seconds": 5.290890985168517,
+    "command_wall_seconds": 5.3618748635053635,
+    "one_exact_daughter_weight_shifted_by_2_to_minus_210_rejected": true
+  },
+  "UBELIX_full_replay": {
+    "job": "24658563",
+    "account": "gratis",
+    "cpus": 1,
+    "slurm_elapsed_seconds": 7,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "staged_inputs_manifest_sha256": "1667dde36a72d29dfef5f22ec817976390b23b7da341f5d6d44489835bf87ff0",
+    "worker_end_to_end_seconds": 7.000390919856727,
+    "collection_process_seconds": 1.8500327488873154,
+    "transfer_process_seconds": 2.7263300251215696,
+    "modular_validation_process_seconds": 2.3886594239156693,
+    "same_logical_digests_and_independent_residues": true
+  }
+}

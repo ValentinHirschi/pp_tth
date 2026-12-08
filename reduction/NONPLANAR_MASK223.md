@@ -155,3 +155,27 @@ cargo build --release --locked --offline --example master_bank
 python -B reduction/examples/replay_d0937_five_invariant.py /tmp/d0937-five-invariant \
   checks/oracle/two-loop/2312.08131v2/anc
 ```
+
+## A common higher-sector reduction for the two flavour projections
+
+At the archived 500 GeV helicity-11 colour singlet, every one of the 11,295 scalar words in D0937 ($n_l^1$) also occurs among the 11,743 in D0496 ($n_l^0$). With one massive top, the flavour coefficients remain independent. The joint input stores each integral once, with its two signed complex Laurent series in separate columns. It preserves every binary64 input component from $\epsilon^{-2}$ to $\epsilon^4$, including fitted terms close to zero. The table counts direct requests after the 122 certified scaleless sectors and all direct terms with four or fewer propagators have been set aside. [Joint input for the remaining sectors](fixtures/two-loop-gg-d0937-d0496-shared-high-requests.json.gz) · [Direct four-line result](NONPLANAR_FRACTIONAL_TRIANGLES.md)
+
+| Propagators | D0937, $n_l^1$ | D0496, $n_l^0$ | Distinct requests |
+|---:|---:|---:|---:|
+| 5 | 3,144 | 3,336 | 3,336 |
+| 6 | 2,594 | 2,706 | 2,706 |
+| 7 | 2,247 | 2,263 | 2,263 |
+| 8 | 3 | 3 | 3 |
+| **Total across 79 sectors** | **7,988** | **8,308** | **8,308** |
+
+The first joint substitution applies the previously reconstructed seven-line mask-223 matrix to both sets of weights. At fixed kinematics its 8,656 nonzero cells depend on $D,t_{14},t_{23}$. The code clears the rational kinematic and weight denominators once, accumulates both complex numerators with integer arithmetic at $D=4-2\epsilon$ and divides by the common dimensional denominator. Its double zero at $\epsilon=0$ makes orders $-4$ through $+2$ available from the supplied incoming coefficients. All 1,434 daughters carry nonzero weights within those orders in each graph, including after adding pre-existing direct terms. [Joint matrix application](cluster/transfer_shared_mask223.py) · [Exact induced coefficients](fixtures/two-loop-gg-d0937-d0496-shared-mask223.json.gz)
+
+Replacing the 312 shared seven-line inputs with these daughters adds 1,259 new six-line labels and reuses 175 already present. The joint list grows from **8,308 to 9,255** candidate integrals. Shared projection avoids applying the same matrix twice, while the observed increase in lower-sector requests shows why the initial label count alone cannot predict the full reduction cost. The new entries are weights multiplying unevaluated six-line integrals. The generic matrix reconstruction and physical T1 master transports have their own costs above.
+
+The reconstructed weights agree with the two individual graph reductions in 40,152 complex comparisons, induced and recombined, to $4.19\times10^{-15}$ scaled. An independent check samples the cleared polynomial at 16 regulator values in each of two fresh prime fields, interpolates the low-order coefficients and checks all **80,304** real or imaginary residues. It rejects changing a single rational daughter weight by $2^{-210}$. [Modular check](cluster/verify_shared_mask223.py) · [Validation and timing receipt](fixtures/two-loop-gg-d0937-d0496-shared-mask223-checks.json)
+
+The joint source took **0.407 s** to assemble and write after 0.530 s reading and checking the inputs. Verification compared 16,296 input series bit for bit. The fixed-point evaluation and application of the prebuilt matrix took **0.920 s** for both flavours. Comparing the graph references and preparing the exact coefficients for output took 0.445 s. The separate modular verification took 1.327 s after loading the inputs. The full replay from both native sources and the existing matrix through both verified files took **5.291 s** in the driver, **5.362 s** including process startup. A one-core UBELIX gratis run reproduced the two hashes and all modular checks in **7.000 s** in the driver (7 s recorded by Slurm, job 24658563). [Source counts and timing](fixtures/two-loop-gg-d0937-d0496-shared-high-checks.json) · [End-to-end replay](cluster/replay_shared_nonplanar.py)
+
+```sh
+python -B reduction/cluster/replay_shared_nonplanar.py "$(mktemp -d)/replay"
+```
