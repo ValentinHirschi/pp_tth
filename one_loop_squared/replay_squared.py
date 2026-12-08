@@ -331,7 +331,7 @@ def l_error(r, s, kind):
     if kind is None:
         return None
     return [(r["light_err_reported"][k] if "reported" in kind else 0) + (r["light_err_ulp"][s][k] if "ulp" in kind else 0)
-            for k in range(5)]
+            for k in range(len(r["light_err_ulp"][s]))]
 
 
 # --------------------------------------------------------------------------- analytic
@@ -793,11 +793,16 @@ def summary(rep):
     return s
 
 
+HISTORICAL_FIXTURES = ("squared_amplitudes_500gev.json", "squared_amplitudes_1tev.json",
+                       "squared_masters_qqbar_1tev.json.gz", "squared_masters_gg_1tev.json.gz")
+
+
 def write_manifest():
     files = {}
     import gzip
     for f in sorted(FIXTURES.iterdir()):
-        if f.name in ("squared_manifest.json", "squared_expected.json") or f.name.startswith("."):
+        # only the historical fixtures; the 500gev-positive release has its own manifest
+        if f.name not in HISTORICAL_FIXTURES:
             continue
         entry = {"sha256": sha256_bytes(f.read_bytes()), "bytes": f.stat().st_size}
         if f.suffix == ".gz":

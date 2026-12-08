@@ -6,6 +6,197 @@ It is **not** the Born–two-loop interference 2 Re⟨M⁽⁰⁾|M⁽²⁾⟩. T
 
 The replay starts from small archived complex colour/helicity amplitudes. It needs no Rust build, Symbolica or permit. The native exporter is a regular cargo example.
 
+## Current release: `500gev-positive` (start here)
+
+```sh
+python -B one_loop_squared/release_squared.py            # finite tables for both events
+python -B one_loop_squared/release_squared.py --check    # 178 pinned entries + demand proof, exit 1 on any difference
+python -B one_loop_squared/release_squared.py --out F.json   # full report: every order, helicity, control
+python -B -m unittest discover -s one_loop_squared -p 'test_release_squared.py' -v
+```
+
+This release completes the archived 500 GeV event. M⁽¹⁾ is now known through ε² in both channels, so |M1|² is complete through ε⁰ for every n_l power and both schemes. The authors' 1 TeV event is unchanged and is replayed from the historical fixtures. Everything below [Files](#files) describes the historical release. Its fixtures, `squared_expected.json` and `squared_manifest.json`, keep their bytes because other components pin them by SHA-256 (`light_squared_double_virtual/fixtures/manifest.json`), and `replay_squared.py --check` still passes.
+
+The replay needs Python 3 and NumPy only, and reads only tracked files. A replay from `git archive HEAD` with the release files overlaid passes `--check` without `checks/`.
+
+### Physical all-flavour |M1|², archived 500 GeV, ε⁰
+
+Units are native GeV⁻², with μ² = 1 GeV², m_t = 173.3 GeV, HV, summed over spin and colour with no average, and total = nl0 + 5 nl1 + 25 nl2. ± is the **conditional modelled** error described in [Uncertainty](#uncertainty-500gev-positive). It is not a certified bound.
+
+| Channel | Scheme | total (n_l = 5) | n_l⁰ | n_l¹ (= 2Re⟨A\|L⟩) | n_l² (= \|L\|²) |
+|---|---|---:|---:|---:|---:|
+| q q̄ | renormalized | 8.2016502808e-03 ± 2.4e-08 | 9.9594371355e-03 ± 2.4e-08 | −3.6896212251e-04 ± 2.4e-16 | 3.4809503171e-06 ± 2.5e-20 |
+| q q̄ | bare | 1.8061136399e-02 ± 2.4e-08 | 2.1458460590e-02 ± 2.4e-08 | −7.1179040462e-04 ± 7.4e-13 | 6.4651133057e-06 ± 5.0e-20 |
+| gg | renormalized | 5.8161412239e-02 ± 1.0e-06 | 5.7014437915e-02 ± 1.0e-06 | 2.2881121413e-04 ± 3.1e-11 | 1.1673016420e-07 ± 4.7e-21 |
+| gg | bare | 8.9793047878e-02 ± 1.0e-06 | 8.9674028561e-02 ± 1.0e-06 | 2.3701530202e-05 ± 1.8e-15 | 2.0466661556e-08 ± 1.5e-22 |
+
+The total poles are:
+
+| Channel | Scheme | ε⁻⁴ | ε⁻³ | ε⁻² | ε⁻¹ |
+|---|---|---:|---:|---:|---:|
+| q q̄ | renormalized | 4.430730700e-07 | −8.815931138e-06 | 1.217284234e-04 | −1.134565612e-03 ± 2.5e-12 |
+| q q̄ | bare | 4.430730700e-07 | −1.538180035e-05 | 2.471494441e-04 | −2.491929586e-03 ± 2.5e-12 |
+| gg | renormalized | 3.962935833e-06 | −8.553094184e-05 | 1.070635081e-03 | −9.138034566e-03 ± 1.1e-10 |
+| gg | bare | 3.962935833e-06 | −1.129849860e-04 | 1.570001695e-03 | −1.395128642e-02 ± 1.1e-10 |
+
+- **Conversions.** Native × (16π²)² is the coefficient of (α_s/4π)² with the Born couplings stripped. For q q̄ renormalized that gives 204.522. Divide by 36 (q q̄) or 256 (gg) for the initial-state average.
+- **ε¹.** |M1|² at ε¹ needs M1 at ε³. The 3-, 4- and 5-line masters are not available at ε³ (see [Limits](#limits-500gev-positive)), so ε¹ is reported as `incomplete`, with a null value.
+- **Scheme.** Bare and renormalized HV only, at μ² = 1 GeV². The μ = m_t projection is used only as a scale control.
+
+### Per-n_l² double virtual (a separate quantity)
+
+`per_nl2_double_virtual` gives **only the coefficient of n_l²** of (α_s/4π)²[2Re⟨M0|M2⟩ + |M1|²]:
+
+- The 2Re⟨M0|M2⟩ piece is `light_squared_double_virtual/fixtures/summary.json`. It is read only if it matches that component's manifest, and skipped with a status message when the directory is absent.
+- The |M1|² piece is this release's nl2.
+
+At 500 GeV, HV, the finite per-n_l² sums are:
+
+| Channel | Scheme | Finite sum |
+|---|---|---:|
+| q q̄ | renormalized | 9.349611971e-06 |
+| q q̄ | bare | 1.830210094e-05 |
+| gg | renormalized | 9.475859022e-08 |
+| gg | bare | −1.940319177e-07 |
+
+The nl2 of this release equals the |M1|² recorded in `light_squared_double_virtual` to 5.7e-16.
+
+These numbers are **not** the full double virtual. 2Re⟨M0|M2⟩ at n_l⁰ and n_l¹ is not provided here. Never add the per-n_l² sum to the all-flavour |M1|² total, because that counts |L|² twice.
+
+### Which master orders the finite term needs (proved)
+
+Column j enters M1 at ε^n through I_j at ε^(n−v_j), where v_j is the lowest ε power with a nonzero IBP weight (`required_master_orders`). M1 through ε² therefore needs I_j through ε^(2−v_j). `demand_proof` re-derives v_j from four sources and requires all of them to agree:
+
+1. **Rust demand at 500 GeV.** The historical fixture `squared_amplitudes_500gev.json` lists every 3-, 4- and 5-line column (22 q q̄, 69 gg) with `required_through: 2` and missing orders [1, 2].
+2. **Rust weight valuations stored at the archived point.** These are in `benchmarks/one-loop-graph-projections.json`:
+   - q q̄ (`qq_master_weight_valuations`): v = −1 exactly for columns 0–7 and 10, and all other columns start at ε⁰.
+   - gg (`initial_binary64_gg_master_matrix`): v = −1 for columns 0–7 and 12.
+3. **Exact Q(ε) reduction (`one_loop_squared/demand_exact.py`, ported from the independent depth audit).** It reduces all 385 q q̄ and 3049 gg unique targets.
+   - No 3-, 4- or 5-line column has a negative power, which is an upper bound on the demand.
+   - The negative powers sit in exactly the columns listed in source 2.
+4. **gg 1 TeV Rust demand.** `benchmarks/full-virtual-buccioni.json` has `required_master_orders` with the same columns.
+
+Result:
+
+| Channel | Need ε³ (tadpoles/bubbles) | Need only ε² (bubbles) | 3/4/5-line, all need exactly ε² |
+|---|---|---|---|
+| q q̄ | 0–7, 10 | 8, 9 | 9 + 11 + 2 = 22 columns (11–32) |
+| gg | 0–7, 12 | 8–11 | 23 + 34 + 12 = 69 columns (13–81) |
+
+Every needed cell is supplied:
+
+- ε⁻²…ε⁰ come from OneLOop.
+- Tadpole and bubble ε¹…ε³ come from the exact Feynman-parameter table.
+- 3–5-line ε¹ and ε² come from the transport.
+
+The tests remove single cells: each ε² of a 3–5-line column, and each ε³ of an ε³ column. Every removal drops M1 to ε¹. Removing ε³ of the ε²-only bubbles leaves M1 at ε².
+
+### Sources, chart and provenance
+
+- **Hybrid amplitudes (primary).** These are the same exports as `checks/native-campaign/pp-loop-squared-500gev-20261208`, compacted by `archive_positive.py`:
+  - OneLOop 3.6 binary128 for ε⁻²…ε⁰ of every master;
+  - the exact elementary table for tadpole and bubble ε¹…ε³;
+  - the native `master_bank mass-ray` transport for ε¹ and ε² of the 3–5-line masters.
+- **Corrected provenance.** The exporter's `diagnostics.master_source` said "transport ε¹..3 for 3–5-line masters". That is wrong. The fixture stores the corrected statement and quotes the exported one in `master_source_as_exported`.
+- **Transport-only amplitudes (control).** Every coefficient comes from the transport, except the tadpole and bubble ε³ cells.
+- **Boundary.** The prior 1 TeV point serves as the external boundary: Buccioni, Kreer, Liu and Tancredi's published one_loop_amflow finite-ε AMF results (8 regulators), refit through ε² inside the transport.
+  - These are the same published files, by `original_sha256`, as the conditioned masters of the 1 TeV release.
+  - There is one straight six-coordinate ray to 500 GeV.
+- **Path certification.** `certify_varying_mass_real` checked 54 (q q̄) and 102 (gg) Landau, Cayley and Gram surfaces, with 1 subdivision and no waypoints. The run used 30 accepted charts at 107 bits.
+  - An independent two-leg route (1 TeV → √490 → 500 GeV) agrees to ≤ 9.3e-5 of the combined allowance.
+  - The transported masters, certificates, two-leg comparison, ε³ refusals and costs are archived in `squared_transport_500gev.json.gz`.
+- **Mixed charts.** Two charts are in play:
+  - The IBP weights, the transport and the D061 record use the **binary64** chart `BankPoint::from_point`, with h = fl((125/173.3)²) = 2343056035488559/2⁵².
+  - OneLOop ran on the **exact-decimal** chart of the printed momenta.
+  - They differ by ≤ 3.55e-16 relative per coordinate. Neither error budget contains this offset (see [Controls](#controls-500gev-positive)).
+- **Build.** The campaign binaries were built from a shared working tree with other workers' uncommitted edits (git head 183e71e). Native regeneration from a clean checkout is therefore **not** claimed. The replay is.
+
+### Uncertainty (500gev-positive)
+
+`modelled_abs_error` is the tracked `replay_squared` model: colour scalar errors, projection roundoff, numerator roundoff, and the light-source error plus 16 ulp. The ε⁻⁴ term uses the colour errors of M₋₂ only. It is a linear worst-case sum, **conditional** on the sources' own uncertainty models:
+
+- the OneLOop error column;
+- the exact-table error;
+- the transported error, which is the eight-sample boundary-fit uncertainty (input roundoff + twice the largest leave-one-out change) propagated by the native kernel.
+
+The roundoff components are binary64 estimates, not proofs.
+
+- **Dominant term.** At the finite total, `scalar_sources` dominates (q q̄ 2.4e-8, gg 1.0e-6). It comes from the transported ε² masters. Numerator roundoff is 8e-15 to 3e-12, projection roundoff ≤ 2e-16 and the light source ≤ 2e-16.
+- **Enforced.** All 14 exact pole identities hold inside the modelled error (largest ratio 0.075, gg renormalized nl2 ε⁻²). Every nonzero complete entry has a nonzero error. Every entry containing L has a nonzero light error.
+- **Superseded model.** This model supersedes the campaign script's model, which `controls.uncertainty_model_regression` rebuilds. That model:
+  - set every n_l² error to 0, including at a nonzero gg ε⁻² residual;
+  - made the finite n_l¹ errors 5.4× (q q̄ renormalized) and 11.9× (gg bare) too small;
+  - in the transport-only variant, violated the nl1 ε⁻³ identity by 12.9× and the ε⁻⁴ identity by 9.3×.
+- **Still valid.** The campaign's total errors (±2.4e-8 q q̄, ±1.0e-6 gg) remain valid as conditional estimates.
+- **Not in the budget:**
+  - the decimal/binary64 chart offset;
+  - correlations;
+  - systematics of the published AMF measurements beyond their printed digits;
+  - the unavailable ε³ of the 3–5-line masters, which only affects ε¹.
+
+### Controls (500gev-positive)
+
+Each limit is stated next to its control.
+
+| Control | Result | What it does not test |
+|---|---|---|
+| Transport vs OneLOop, every master, ε⁻²…ε⁰. Subtracted in 60-digit decimals, against the **combined** error (OneLOop + transport). | ≤ 4.1e-15 scaled; up to 4.5× the combined error at ε⁻¹. The excess is the chart offset; rounding to binary64 first gives the same ratios. | Positive orders |
+| Transport vs exact Feynman-parameter tadpoles/bubbles, ε¹ and ε² | ≤ 2.3e-15 scaled; ≤ 0.58 (ε¹) and 7e-5 (ε²) of the combined error | Triangles and up |
+| Independent Feynman-parameter anchors (`anchor_squared.py`): Euclidean triangles q q̄ 17, 18 and gg 21, 24, 32, plus the timelike (0, 0, s; m_t³) triangle gg 31 on the +i0 sheet, ε⁰…ε² | All within transport error + quadrature error, worst 0.26 of the allowance; ε⁰ agrees with OneLOop to 1e-14 | Boxes and pentagons (none is Euclidean here); 17 of 23 gg triangles |
+| Anchor mutations: col 31 ε² × (1 + 1e-6), conjugated col 31 ε¹ or ε², q q̄ col 17 ε¹ + 1e-12, swapped ε¹/ε² | All caught | |
+| D061 native AMF record, gg column 72, same binary64 chart, 12 digits, ε⁻²…ε¹ | ε¹ differs by 2.8e-17, 4e-8 of the transport error | Pentagon ε² (no external value exists) |
+| MadLoop: 2Re⟨M₋₂\|M_k⟩ = r Re V_k, k ≤ 0, μ = 1 GeV | 2.4e-13 (q q̄), 2.7e-11 (gg) | ε¹, ε² of M1 |
+| Quadratic light coefficient: q q̄ L vs closed form ε⁻¹…ε²; \|L\|² spin sum; gg L vs MadLoop | 3.5e-16; 3.9e-16; 1.0e-12 of the Born | nl0, nl1 |
+| Historical OneLOop release (`squared_expected.json`, 62 complete archived entries) | Reproduced exactly; its 8 incomplete totals equal known_part + the new terms to 1.9e-16 | |
+| Hybrid vs transport-only \|M1\|² | ≤ 1.3e-15 absolute, ≤ 1.5e-3 of the combined error | |
+| μ law: bare M1(1 GeV) vs (1/m_t²)^ε M1(m_t), ε⁻²…ε² | ≤ 5.5e-16 | Internal (same projector) |
+| Signed all-colour, all-helicity convolution with explicit SU(3) indices vs Gram, both schemes, ε⁻⁴…ε⁰; DFT finite regulator; positivity at real ε | ≤ 5.5e-16 with signs agreeing (coefficients of both signs); 1e-9; min 0.37 / 0.20 | |
+| Phase and missing-order mutations: conjugated M1 at ε¹ or ε², one helicity dropped, no conjugation, truncated M1 or L | All caught or reported `incomplete` | |
+
+No published or independent |M1|² exists at this point. All |M1|² values here are new.
+
+### Limits (500gev-positive)
+
+- **ε³ of the 3–5-line masters.** It is not available to 2 digits from the published boundary. The ε³ fit uncertainty is 6.6e-3, and the native kernel propagates it to 0.19 (q q̄) and 0.26 (gg), so the run refused it. As a result |M1|² at ε¹ is incomplete.
+- **External positive-order checks.** No external value exists for ε² of boxes and pentagons. Only D061 (ε¹, one pentagon), the two-leg route and the boundary-fit model test them. Triangles are anchored independently.
+- **Events and schemes.** The release covers one event per energy. There is no CDR, FDH or IR-subtracted (hard) |M1|², and no q g channel.
+
+### Release files (all new except `replay_squared.py`)
+
+| Path | Role |
+|---|---|
+| `one_loop_squared/release_squared.py` | Entry point: replay, demand proof, controls, separation, costs |
+| `one_loop_squared/anchor_squared.py` | Independent Feynman-parameter anchors (NumPy tanh-sinh / Gauss-Legendre) |
+| `one_loop_squared/demand_exact.py` | Exact Q(ε) valuation of every column (≈ 45 s) |
+| `one_loop_squared/archive_positive.py` | Maintainer: compacts the campaign outputs into the fixtures below (deterministic, `gzip -n` bytes) |
+| `one_loop_squared/test_release_squared.py` | 32 tests; `SQUARED_SKIP_SLOW=1` skips the exact reduction and the clean-archive replay |
+| `one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json` | Hybrid M1 through ε², light loop through ε² |
+| `one_loop_squared/fixtures/squared_controls_500gev_positive.json.gz` | Transport-only amplitudes and the μ = m_t projection |
+| `one_loop_squared/fixtures/squared_transport_500gev.json.gz` | Transported masters, certificates, two-leg route, ε³ refusals, measured costs |
+| `one_loop_squared/fixtures/squared_demand_500gev.json` | Per-column demand and its four sources |
+| `one_loop_squared/fixtures/squared_expected_500gev_positive.json` | 178 pinned entries |
+| `one_loop_squared/fixtures/squared_release_manifest.json` | SHA-256 of the release files, pins of the historical fixtures, provenance |
+| `one_loop_squared/replay_squared.py` (changed) | `--write-manifest` lists only the historical fixtures; `l_error` accepts any number of light orders. The historical output is unchanged. |
+
+### Costs
+
+Measured on the shared login node, one thread unless noted.
+
+| Step | Cost |
+|---|---|
+| `release_squared.py` (replay, anchors, controls) | 2–4 s |
+| Tests: fast (`SQUARED_SKIP_SLOW=1`) / full | ≈ 7 s / 104 s (wall, NumPy threads) |
+| Exact Q(ε) demand recomputation | 47 s |
+| Clean `git archive HEAD` replay | 2.4 s extract + overlay; `--check` 3.8 s; historical `--check` 1.4 s |
+| `archive_positive.py` (includes the exact reduction) | 48 s |
+| Campaign (not repeated here) | Symbolica permit: 3183 s queued, 93.1 s held. Transports: q q̄ 1.6 s, gg 15.2 s cold; 0.8 / 1.7 s warm. Refused ε³ attempts: 0.7 / 6.6 s. √490 legs and two-leg checks: 3.6 + 2.3 / 12.3 + 9.4 s. Exporter: 38.9 s. Builds: master_bank 210 s, exporter dependencies 8 min. |
+
+No native, transport or Symbolica work was repeated for this release.
+
+# Historical release (500 GeV through ε⁻², 1 TeV complete)
+
+The sections below describe the original release. Its 500 GeV numbers stop at ε⁻² by construction and are superseded by the section above. Its 1 TeV numbers are current.
+
 ## Files
 
 All new files have square-named paths.

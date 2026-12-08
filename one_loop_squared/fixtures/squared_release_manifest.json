@@ -1,0 +1,212 @@
+{
+ "files": {
+  "squared_amplitudes_500gev_positive.json": {
+   "bytes": 94003,
+   "sha256": "d99fea86b18f50725318bb3825fe20070fbe80fa3081572fb26f9e4f9245cc40"
+  },
+  "squared_controls_500gev_positive.json.gz": {
+   "bytes": 38507,
+   "sha256": "b0e6558f4ffcdb9f704d7c7bc0b4000493ce05e7f48f28f0e0fc3c2bfca8b055"
+  },
+  "squared_demand_500gev.json": {
+   "bytes": 14691,
+   "sha256": "f1ad861c21b28a725ef4754ef5660c96a07f33eaf5836a0516ca4f1dd1d51953"
+  },
+  "squared_expected_500gev_positive.json": {
+   "bytes": 8657,
+   "sha256": "3837c5a72a17884ec0e0c387680306bea53b0b32022777aa9e6e94d15906c936"
+  },
+  "squared_transport_500gev.json.gz": {
+   "bytes": 44137,
+   "sha256": "588e6b2d599d818333d32ca27f44a7ed54b3222524bcab711a8cdb51f69d37c4"
+  }
+ },
+ "historical_pins": {
+  "squared_amplitudes_1tev.json": "c7c0c696638d85c5226296a9c67e2ca5f5ec9ce9bd08f18f5cc9d6e922ca2a7d",
+  "squared_amplitudes_500gev.json": "442bd896a17670c143082b210feb690d5da33dd14d78d990ca07d1ea21344ef4",
+  "squared_expected.json": "1542aa904b2caa6dfeffa220db5037b544273c2e3af156376b165bdcaabbb6cb",
+  "squared_manifest.json": "3deff33ef71f7ccad184bcf258c7a845b15a311ce664b10d63eb3eec8b3cf821",
+  "squared_masters_gg_1tev.json.gz": "0b0b13f832e797393b68cd98a4eb0a24fccdcfb93580b5373c1d906512139b36",
+  "squared_masters_qqbar_1tev.json.gz": "1637296fa534efd7a6b0f28c653f9982514468c91fe073f99de95bc381dd949e"
+ },
+ "provenance": {
+  "boundary": {
+   "description": "published Buccioni, Kreer, Liu, Tancredi (arXiv:2312.10015) one_loop_amflow finite-eps AMF measurements at their exact 1 TeV ancillary point; eight regulators refit through eps^2 inside master_bank mass-ray (source_fit in each solution)",
+   "files_sha256": {
+    "calc.wl": "707cee2bd37a045b1f4bf8166c17b8dabd094d094d6a1b1ff8f582eb75634e98",
+    "config": "a9d3d7f9a4f0fb16c3de3db853dbf9c797408d6c0229cc47fe102b55024f667c",
+    "results": "73c95118b0c3c38257227be57857bf76d55e948b3820b8b145c9c391b2b5aeef"
+   }
+  },
+  "campaign_build": {
+   "git_head": "183e71eb5a6e9115d36a49473d45a6140e7f218d",
+   "light_loop": "data/light_archived.json, byte-identical to the historical raw export (sha256 23034bd7...)",
+   "note": "built from a shared working tree with other workers' uncommitted edits (examples/master_bank.rs and others); master_bank sha256 47ff889fbe1f8a0d8ca9c668bfc78c3c6e2a4e7ea946caf05806e8c6c645b273, exporter a478fdec24bfc26e2baa84028538f9d5ae0c63ccbd835b4030a6f0d5bd979e70. Native regeneration from a clean checkout is therefore NOT claimed; the replay is."
+  },
+  "chart": "binary64 BankPoint::from_point of the archived momenta (h = fl((125/173.3)^2)); identical to the D061 record chart; exact-decimal OneLOop chart within 3.6e-16 relative",
+  "costs": {
+   "exporter_seconds": {
+    "gg_compile_seconds": 4.927174619,
+    "gg_hybrid_mu_mt_projection_seconds": 0.014239405,
+    "gg_hybrid_projection_seconds": 0.017241514,
+    "gg_series_seconds": 30.728707326,
+    "gg_transport_projection_seconds": 0.013235113,
+    "qqbar_compile_seconds": 1.074508969,
+    "qqbar_hybrid_mu_mt_projection_seconds": 0.00316915,
+    "qqbar_hybrid_projection_seconds": 0.004794366,
+    "qqbar_series_seconds": 1.687897065,
+    "qqbar_transport_projection_seconds": 0.002762899
+   },
+   "note": "measured on the shared login node under load; not hashed into any expectation",
+   "per_unit_transport": {
+    "gg-2-cold": {
+     "accepted_charts": 30,
+     "boundary_and_kernel_seconds": 5.361098365,
+     "construction_seconds": 7.891211385,
+     "real_contour_certificate": {
+      "checked_surfaces": 102,
+      "subdivisions": 1,
+      "waypoints": []
+     },
+     "source_fit_seconds": null,
+     "transport_seconds": 1.750424764,
+     "verified_digits": 2,
+     "working_bits": 107
+    },
+    "gg-2-warm": {
+     "accepted_charts": 30,
+     "boundary_and_kernel_seconds": 0.035712751,
+     "construction_seconds": 0.281288033,
+     "real_contour_certificate": {
+      "checked_surfaces": 102,
+      "subdivisions": 1,
+      "waypoints": []
+     },
+     "source_fit_seconds": null,
+     "transport_seconds": 1.132020251,
+     "verified_digits": 2,
+     "working_bits": 107
+    },
+    "qqbar-2-cold": {
+     "accepted_charts": 30,
+     "boundary_and_kernel_seconds": 0.850171112,
+     "construction_seconds": 0.04880212,
+     "real_contour_certificate": {
+      "checked_surfaces": 54,
+      "subdivisions": 1,
+      "waypoints": []
+     },
+     "source_fit_seconds": null,
+     "transport_seconds": 0.382923952,
+     "verified_digits": 2,
+     "working_bits": 107
+    },
+    "qqbar-2-warm": {
+     "accepted_charts": 30,
+     "boundary_and_kernel_seconds": 0.01611532,
+     "construction_seconds": 0.072101183,
+     "real_contour_certificate": {
+      "checked_surfaces": 54,
+      "subdivisions": 1,
+      "waypoints": []
+     },
+     "source_fit_seconds": null,
+     "transport_seconds": 0.528099618,
+     "verified_digits": 2,
+     "working_bits": 107
+    }
+   },
+   "symbolica_permit": {
+    "acquired_utc": "2026-12-08T22:29:59Z",
+    "lock_held_wall_s": 93.097,
+    "lock_wait_s": 3183.267
+   },
+   "threads": 1,
+   "units": [
+    {
+     "cpu_s": 1.228,
+     "exit": 0,
+     "max_rss_kb_any_child": 3088,
+     "unit": "archived-qqbar-2-cold",
+     "wall_s": 1.636
+    },
+    {
+     "cpu_s": 12.837,
+     "exit": 0,
+     "max_rss_kb_any_child": 24684,
+     "unit": "archived-gg-2-cold",
+     "wall_s": 15.222
+    },
+    {
+     "cpu_s": 0.617,
+     "exit": 0,
+     "max_rss_kb_any_child": 24684,
+     "unit": "archived-qqbar-2-warm",
+     "wall_s": 0.809
+    },
+    {
+     "cpu_s": 1.566,
+     "exit": 0,
+     "max_rss_kb_any_child": 24684,
+     "unit": "archived-gg-2-warm",
+     "wall_s": 1.684
+    },
+    {
+     "cpu_s": 0.663,
+     "exit": 1,
+     "max_rss_kb_any_child": 24684,
+     "unit": "archived-qqbar-3-attempt",
+     "wall_s": 0.697
+    },
+    {
+     "cpu_s": 5.717,
+     "exit": 1,
+     "max_rss_kb_any_child": 27072,
+     "unit": "archived-gg-3-attempt",
+     "wall_s": 6.589
+    },
+    {
+     "cpu_s": 3.245,
+     "exit": 0,
+     "max_rss_kb_any_child": 27072,
+     "unit": "sqrt490-qqbar-2",
+     "wall_s": 3.602
+    },
+    {
+     "cpu_s": 2.087,
+     "exit": 0,
+     "max_rss_kb_any_child": 27072,
+     "unit": "two-leg-qqbar",
+     "wall_s": 2.32
+    },
+    {
+     "cpu_s": 11.238,
+     "exit": 0,
+     "max_rss_kb_any_child": 27688,
+     "unit": "sqrt490-gg-2",
+     "wall_s": 12.253
+    },
+    {
+     "cpu_s": 7.846,
+     "exit": 0,
+     "max_rss_kb_any_child": 27688,
+     "unit": "two-leg-gg",
+     "wall_s": 9.375
+    },
+    {
+     "cpu_s": 37.029,
+     "exit": 0,
+     "max_rss_kb_any_child": 931460,
+     "unit": "export",
+     "wall_s": 38.903
+    }
+   ]
+  },
+  "generator": "one_loop_squared/archive_positive.py on the stored outputs of the native campaign checks/native-campaign/pp-loop-squared-500gev-20261208 (master_bank mass-ray + a standalone cargo exporter using VirtualProcess::project_at(point, 2) and assemble_supplied); no native or Symbolica work was repeated for this packaging",
+  "release": "500gev-positive",
+  "transport_raw_sha256": {
+   "gg": "684ce1f03ea77a77a9441d3f26b1cd95356850d63399fb7cd0ed0695d5bcf300",
+   "qqbar": "cc99b968ba993da38241b9fd8992d6108e292c54e1ece8c5b02b68381ce69bf2"
+  }
+ }
+}
