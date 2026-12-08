@@ -67,6 +67,8 @@ def compare(graph_path, levels):
     output = []
     for level in levels:
         direct = level["measurement"]
+        if not header.get("colour_projection") or direct.get("colour_projection") != header["colour_projection"]:
+            raise ValueError("the integration and Cartesian export must use the same Abelian colour projection")
         graph_set = {g for group in direct["by_family"] for g in group["graphs"]}
         if (
             graph_set != set(rows)

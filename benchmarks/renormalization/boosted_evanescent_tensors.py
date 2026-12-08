@@ -90,6 +90,30 @@ def read_polynomials(path, flavours=None):
     return header, groups
 
 
+def observable_metadata(header, groups):
+    graphs = {name for group in groups.values() for name in group["graphs"]}
+    reference = json.loads(Path(__file__).with_name("gg-one-loop-closed-pdgs.json").read_bytes())
+    observable = "Spin-summed 2<B|M1_bare> CDR minus HV"
+    projection = header.get("colour_projection")
+    if projection is None and graphs == reference.keys():
+        return {
+            "observable": observable + " in 5F gluon fusion",
+            "light_flavour_scope": "Five massless flavours and one massive top. The result includes the flavour-independent and linear terms. The quadratic light-flavour coefficient at one loop is zero.",
+        }
+    if graphs <= reference.keys() and all(reference[name] is None for name in graphs):
+        flavour = "Zero closed light or top loops. These graphs contribute to n_l^0 only."
+    else:
+        flavour = "Only the supplied graph subset is integrated. Its quadratic light-flavour coefficient at one loop is zero."
+    metadata = {
+        "observable": f"{observable} for {len(graphs)} gluon-fusion graphs",
+        "light_flavour_scope": flavour,
+    }
+    if projection is not None:
+        metadata["observable"] += " with the exported colour projection"
+        metadata["colour_projection"] = projection
+    return metadata
+
+
 def group_kinematics(key, header):
     masses = [float(m == "top") for m, q in key]
     if any(m not in ("top", "zero") for m, q in key):
@@ -495,8 +519,7 @@ def main():
                 "COLLIER_COLI_families": len(coli),
                 "maximum_two_algorithm_tensor_difference_over_max_one_or_tensor": agreement,
                 "measure": "exp(gamma_E epsilon), m_t=mu=1, a stripped",
-                "observable": "Spin-summed 2<B|M1_bare> CDR minus HV in 5F gluon fusion",
-                "light_flavour_scope": "Five massless flavours and one massive top. The result includes the flavour-independent and linear terms. The quadratic light-flavour coefficient at one loop is zero.",
+                **observable_metadata(header, groups),
                 "shared_inputs": "The pre-IBP HEPKit graph polynomials and external spin density are shared with the native contraction. COLLIER integrates the ordinary tensors. The metric terms of every five-point family use direct Feynman-parameter integration.",
                 "powers": [-2, -1, 0, 1],
                 "total": [pair(z) for z in total],

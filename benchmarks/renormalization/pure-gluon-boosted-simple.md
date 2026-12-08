@@ -21,6 +21,8 @@ Both boosted events use the reconstructed angular parameter $\theta_t=5\pi/18$ a
 
 The native positive-order HV hard coefficients differ from the independent angular contraction by at most $3.96\times10^{-11}$ and $2.28\times10^{-10}$ in absolute units. Both calculations share their 82 scalar integrals. At finite order the largest HV–CDR hard differences over $N=2,\ldots,8$ are $1.73\times10^{-9}$ and $1.35\times10^{-8}$. At $N=3$ the three independent pure hard coefficients reconstruct the complete CDR hard minus the separately computed five light and one top terms within $9.64\times10^{-8}$ and $5.11\times10^{-8}$. The resulting pure two-loop complex poles are $-6835.4064907+7214.3502599i$ and $-4174.0246744+2949.7210104i$. Their absolute differences from the earlier subtraction of all closed fermion monomials are $5.81\times10^{-7}$ and $3.69\times10^{-7}$. [Earlier flavour subtraction](wang-all-energy-flavour-poles.json) · [Raw physical and CDR hard projections](pure-gluon-boosted-simple-inputs.json)
 
+At 10 TeV the absolute finite CDR minus HV residuals in the three open colour powers are approximately $2.25\times10^{-10}$, $4.24\times10^{-9}$ and $2.65\times10^{-9}$. The corresponding propagated scalar errors are $1.85\times10^{-13}$, $1.36\times10^{-13}$ and $7.47\times10^{-17}$. The numerator sensitivity estimates range from $3.18\times10^{-14}$ to $1.05\times10^{-13}$. The larger observed residual sets an empirical precision scale for the finite-spin cancellation. The source of the positive-order discrepancy in $B$ and $C$ remains unresolved. [Per-order scalar and numerator diagnostics](pure-gluon-boosted-simple-inputs.json)
+
 The conservative absolute scalar bounds from the positive hard input, propagated to $A,B,C$, are $(8.21\times10^{-8},2.19\times10^{-7},4.87\times10^{-11})$ at 5 TeV and $(2.05\times10^{-8},5.45\times10^{-8},1.23\times10^{-11})$ at 10 TeV. Separate binary64 projection estimates and fitted-numerator sensitivities are available for each hard coefficient. The native calculations took 216.84 s and 213.22 s. The parameter $\epsilon^1$ here labels a required one-loop hard input. The two-loop observable in the table is a pole, with no finite two-loop term evaluated by this method.
 
 The archived positive hard and raw bare powers can be verified using the same standalone comparison as the 2 TeV result. The physical integrals for both events are in the signed six-invariant scalar archive. [Two-energy raw measurements](pure-gluon-boosted-simple-inputs.json) · [Physical scalar archive](../transport/six-invariant-master-solutions.tar.gz)
@@ -29,6 +31,6 @@ Both input records give the exact rational `scalar_point` and the SHA-256 of the
 
 ```sh
 report=benchmarks/renormalization
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B "$report/pure_gluon_simple.py" \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --with numpy --with mpmath python -B "$report/pure_gluon_simple.py" \
     "$report/pure-gluon-boosted-simple-inputs.json"
 ```
