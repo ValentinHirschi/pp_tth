@@ -98,11 +98,19 @@ def source_at(sources, upper, retained, e):
     return weights
 
 
-def five_denominator_bound(seven, six, graph):
+def five_denominator_bound(seven, six, upper_certificates):
     # The eight-line upper source has its own certified denominator and degree.
-    u = graph["exact_uncut"]["uncut_physical_laurent"]
-    coeff = list(map(Q, u["common_denominator_epsilon_low_to_high"]))
-    if u["bounded_numerator_degree"] > len(coeff):
+    certs = [
+        (
+            list(map(Q, u["common_denominator_epsilon_low_to_high"])),
+            u["bounded_numerator_degree"],
+        )
+        for u in upper_certificates
+    ]
+    if len(certs) != len(SOURCES) or any(c != certs[0] for c in certs):
+        raise ValueError("the two graph-specific upper degree certificates differ")
+    coeff, degree = certs[0]
+    if degree > len(coeff) or not coeff[-1]:
         raise ValueError("upper numerator degree exceeds denominator degree plus one")
     den_roots = Counter()
     for shift, m in seven[-1].items():
@@ -164,7 +172,7 @@ def rust_checks(output, sources):
         tuple(w): (powers, parts)
         for w, powers, *parts in output["five_line_weights_after_95_159_221"]
     }
-    checks, by_flavour = 0, {}
+    checks, distinct, by_flavour = 0, 0, {}
     for i, (graph, flavour) in enumerate(SOURCES):
         reference, _ = read_gzip(
             F / f"two-loop-gg-{graph}-mask223-six-to-five-weights.json.gz"
@@ -203,6 +211,7 @@ def rust_checks(output, sources):
                     value(col, e)
                     for col in zip(*sources[i].get(w, [(0, 0)]), strict=True)
                 ]
+                distinct += 1 + int(any(base))
                 for want, actual in (
                     (total, got),
                     (induced, [v - b for v, b in zip(got, base, strict=True)]),
@@ -222,6 +231,7 @@ def rust_checks(output, sources):
         raise ValueError("independent Rust graph sample does not reproduce")
     return {
         "induced_and_recombined_complex_comparisons": checks,
+        "comparisons_after_counting_equal_induced_and_total_once_per_word_and_dimension": distinct,
         "max_scaled_difference": by_flavour,
     }
 
@@ -297,7 +307,12 @@ def verify(path):
     bounds = five_denominator_bound(
         seven,
         six,
-        read_gzip(F / "two-loop-gg-d0937-complete-native-physical.json.gz")[0],
+        [
+            read_gzip(F / f"two-loop-gg-{graph}-complete-native-physical.json.gz")[0][
+                "exact_uncut"
+            ]["uncut_physical_laurent"]
+            for graph, _ in SOURCES
+        ],
     )
     degree = certify_degrees(out, *bounds)
     setup = perf_counter()
