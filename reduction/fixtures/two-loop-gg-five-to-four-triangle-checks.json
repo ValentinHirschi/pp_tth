@@ -1,0 +1,430 @@
+{
+  "schema": "ttH-shared-five-to-four-triangles-sector31-checks-v1",
+  "scope": "Two archived native 500 GeV graph fits and crossing, prior five-line weights for the independent comparison, and two pre-existing T1 endpoint transports. A supplied Rust executable additionally rebuilds and certifies the generic five-to-four matrices. No compile, queue wait, or RustRed fresh-prime run is included.",
+  "local_replay": {
+    "scope": "Two archived native 500 GeV graph fits and crossing, prior five-line weights for the independent comparison, and two pre-existing T1 endpoint transports. A supplied Rust executable additionally rebuilds and certifies the generic five-to-four matrices. No compile, queue wait, or RustRed fresh-prime run is included.",
+    "generic_matrices_regenerated": true,
+    "stages": {
+      "native_demand": {
+        "projected_demands": {
+          "31": {
+            "from_six_lines": 253,
+            "direct_only_by_flavour_nl0_nl1": [
+              17,
+              15
+            ],
+            "union_by_flavour_nl0_nl1": [
+              270,
+              268
+            ]
+          },
+          "93": {
+            "from_six_lines": 253,
+            "direct_only_by_flavour_nl0_nl1": [
+              17,
+              15
+            ],
+            "union_by_flavour_nl0_nl1": [
+              270,
+              268
+            ]
+          },
+          "157": {
+            "from_six_lines": 253,
+            "direct_only_by_flavour_nl0_nl1": [
+              17,
+              15
+            ],
+            "union_by_flavour_nl0_nl1": [
+              270,
+              268
+            ]
+          }
+        },
+        "in_process_including_io_seconds": 1.2437044652178884
+      },
+      "native_demand_wall_seconds": 1.3315118020400405,
+      "Rust_symbolic_build_with_polynomial_and_off_shell_checks_wall_seconds": 0.21738703083246946,
+      "pack_matrices": {
+        "checks": {
+          "157": {
+            "direct_off_shell_divergences": 1692,
+            "off_shell_including_system_setup_seconds": 0.008419851,
+            "polynomial_check": {
+              "exact_polynomial_substitution_seconds": 0.011709049,
+              "integer_monomial_products_accumulated": 149106,
+              "nonzero_checksums_after_unit_coefficient_corruption": 2,
+              "parse_seconds": 0.007600498,
+              "proper_labels": 842,
+              "proper_line_count": 4,
+              "raw_terms": 1758,
+              "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+              "rows_with_identically_zero_residual": 282,
+              "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+              "seconds": 0.019317387
+            },
+            "symbolic_build": {
+              "demanded_targets": 270,
+              "exact_symbolic_elimination_seconds": 0.011202576,
+              "exact_univariate_divisions": 6162,
+              "fitted_monomial_occurrences": 40320,
+              "integer_monomial_products_before_exact_division": 68466,
+              "maximum_absolute_integer": 1935360,
+              "maximum_degrees_D_t14_t23": [
+                7,
+                3,
+                3
+              ],
+              "nonzero_matrix_cells": 4288,
+              "raw_rows": 282,
+              "raw_terms": 1758,
+              "seconds": 0.04440211,
+              "source_checks_and_preparation_seconds": 1.49e-07,
+              "structural_setup_seconds": 0.000802233
+            }
+          },
+          "31": {
+            "direct_off_shell_divergences": 1692,
+            "off_shell_including_system_setup_seconds": 0.008533772,
+            "polynomial_check": {
+              "exact_polynomial_substitution_seconds": 0.010771384,
+              "integer_monomial_products_accumulated": 141693,
+              "nonzero_checksums_after_unit_coefficient_corruption": 2,
+              "parse_seconds": 0.007209196,
+              "proper_labels": 842,
+              "proper_line_count": 4,
+              "raw_terms": 1758,
+              "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+              "rows_with_identically_zero_residual": 282,
+              "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+              "seconds": 0.01798791
+            },
+            "symbolic_build": {
+              "demanded_targets": 270,
+              "exact_symbolic_elimination_seconds": 0.01203473,
+              "exact_univariate_divisions": 5862,
+              "fitted_monomial_occurrences": 38628,
+              "integer_monomial_products_before_exact_division": 64437,
+              "maximum_absolute_integer": 1935360,
+              "maximum_degrees_D_t14_t23": [
+                7,
+                3,
+                3
+              ],
+              "nonzero_matrix_cells": 4054,
+              "raw_rows": 282,
+              "raw_terms": 1758,
+              "seconds": 0.052102649,
+              "source_checks_and_preparation_seconds": 3.63e-06,
+              "structural_setup_seconds": 0.001083616
+            }
+          },
+          "93": {
+            "direct_off_shell_divergences": 1692,
+            "off_shell_including_system_setup_seconds": 0.008418822,
+            "polynomial_check": {
+              "exact_polynomial_substitution_seconds": 0.011611388,
+              "integer_monomial_products_accumulated": 149106,
+              "nonzero_checksums_after_unit_coefficient_corruption": 2,
+              "parse_seconds": 0.007922389,
+              "proper_labels": 842,
+              "proper_line_count": 4,
+              "raw_terms": 1758,
+              "ring": "Z[D,t14,t23], independent of s,t13,t24,h by the uncut divergence in the eleven scalar coordinates",
+              "rows_with_identically_zero_residual": 282,
+              "schema": "pp-tth-mask223-all-five-exact-polynomial-certificate-v1",
+              "seconds": 0.019539986
+            },
+            "symbolic_build": {
+              "demanded_targets": 270,
+              "exact_symbolic_elimination_seconds": 0.011109976,
+              "exact_univariate_divisions": 6162,
+              "fitted_monomial_occurrences": 40320,
+              "integer_monomial_products_before_exact_division": 68466,
+              "maximum_absolute_integer": 1935360,
+              "maximum_degrees_D_t14_t23": [
+                7,
+                3,
+                3
+              ],
+              "nonzero_matrix_cells": 4288,
+              "raw_rows": 282,
+              "raw_terms": 1758,
+              "seconds": 0.045006894,
+              "source_checks_and_preparation_seconds": 5e-08,
+              "structural_setup_seconds": 0.000808054
+            }
+          }
+        },
+        "rust_seconds": 0.191460962,
+        "logical_sha256": "92fca47fd53109ac96a44aa7e20ae5659ea8ba71495061446a64ccf52c8951ea",
+        "in_process_including_io_seconds": 0.2708869967609644
+      },
+      "pack_matrices_wall_seconds": 0.3413905967026949,
+      "signed_reduction": {
+        "logical_sha256": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+        "source_and_routing_seconds": 1.0746299801394343,
+        "common_equation_and_bound_seconds": 0.1894367914646864,
+        "exact_projected_elimination_and_packing_seconds": 0.7272512726485729,
+        "serialize_and_compress_seconds": 0.1620575450360775,
+        "nonzero_polynomial_divisions": 9632,
+        "counts": {
+          "223": {
+            "physical_input_union": 312,
+            "triangular_equations": 312,
+            "daughters": 1434
+          },
+          "95": {
+            "physical_input_union": 261,
+            "triangular_equations": 396,
+            "daughters": 1457
+          },
+          "159": {
+            "physical_input_union": 261,
+            "triangular_equations": 396,
+            "daughters": 1457
+          },
+          "221": {
+            "physical_input_union": 261,
+            "triangular_equations": 396,
+            "daughters": 1457
+          },
+          "31": {
+            "physical_input_union": 270,
+            "triangular_equations": 282,
+            "daughters": 842
+          },
+          "93": {
+            "physical_input_union": 270,
+            "triangular_equations": 282,
+            "daughters": 842
+          },
+          "157": {
+            "physical_input_union": 270,
+            "triangular_equations": 282,
+            "daughters": 842
+          }
+        },
+        "four_line_labels_by_mask": {
+          "23": 394,
+          "29": 111,
+          "30": 357,
+          "85": 394,
+          "92": 357,
+          "149": 394,
+          "156": 357
+        },
+        "weight_poles_by_mask": {
+          "23": {
+            "0": 156,
+            "1": 238
+          },
+          "29": {
+            "0": 36,
+            "1": 75
+          },
+          "30": {
+            "0": 86,
+            "1": 271
+          },
+          "85": {
+            "0": 156,
+            "1": 238
+          },
+          "92": {
+            "0": 86,
+            "1": 271
+          },
+          "149": {
+            "0": 156,
+            "1": 238
+          },
+          "156": {
+            "0": 86,
+            "1": 271
+          }
+        },
+        "in_process_including_io_seconds": 2.1852634185925126
+      },
+      "signed_reduction_wall_seconds": 2.251455777324736,
+      "determining_comparisons": {
+        "degree_bound_after_clearing": 14,
+        "matrix_denominator_degree": 8,
+        "distinct_determining_points": 15,
+        "exact_component_equalities_at_determining_points": 141840,
+        "additional_fractional_holdout": "7/19",
+        "component_equalities_at_holdout": 9456,
+        "single_coefficient_mutation_rejected": true,
+        "prepared_independent_sources_and_matrices_seconds": 1.3391323490068316,
+        "determining_and_holdout_evaluations_seconds": 1.2799179228022695,
+        "fixed_mass_paper1": {
+          "chart": [
+            "1562500/3003289",
+            "778/21",
+            "-376063/14448",
+            "-159/25",
+            "-103/16",
+            "-134237/8925"
+          ],
+          "D": "34/9",
+          "cells": 12630,
+          "rational_digest": "1a45fe98b8bbaa22fcdf86f7845d40412e95a6d690c6b3cf3bb269679283f6d0",
+          "kinematic_specialization_seconds": 0.1017218241468072,
+          "evaluate_and_digest_seconds": 0.029743808321654797
+        },
+        "in_process_seconds": 2.7520401822403073
+      },
+      "determining_comparisons_wall_seconds": 2.851978037506342,
+      "independent_tensor_check": {
+        "checks": [
+          {
+            "mask": 23,
+            "chart": [
+              "2/3",
+              "7",
+              "-2",
+              "-3",
+              "-5",
+              "-4"
+            ],
+            "epsilon": "3/11",
+            "exact_tensor_identities": 394,
+            "maximum_native_Lorentz_rank": 7,
+            "seconds": 0.35273750964552164
+          },
+          {
+            "mask": 30,
+            "chart": [
+              "2/3",
+              "7",
+              "-2",
+              "-3",
+              "-5",
+              "-4"
+            ],
+            "epsilon": "3/11",
+            "exact_tensor_identities": 357,
+            "maximum_native_Lorentz_rank": 7,
+            "seconds": 0.6078814966604114
+          },
+          {
+            "mask": 23,
+            "chart": [
+              "5/9",
+              "-11",
+              "3",
+              "-8",
+              "-6",
+              "2"
+            ],
+            "epsilon": "-2/13",
+            "exact_tensor_identities": 394,
+            "maximum_native_Lorentz_rank": 7,
+            "seconds": 0.31850667018443346
+          },
+          {
+            "mask": 30,
+            "chart": [
+              "5/9",
+              "-11",
+              "3",
+              "-8",
+              "-6",
+              "2"
+            ],
+            "epsilon": "-2/13",
+            "exact_tensor_identities": 357,
+            "maximum_native_Lorentz_rank": 7,
+            "seconds": 0.5857018837705255
+          }
+        ],
+        "in_process_seconds": 1.8915300723165274
+      },
+      "independent_tensor_check_wall_seconds": 2.0070014353841543,
+      "physical": {
+        "read_sources_and_prepare_native_only_weights_seconds": 1.095839492045343,
+        "500_GeV_scalar_point_seconds": 0.8418121319264174,
+        "exact_collection_onto_two_scalar_corners_seconds": 0.6815649569034576,
+        "Gamma_and_two_boundary_signed_contractions_seconds": 0.20167438872158527,
+        "fixed_mass_paper1_scalar_point_seconds": 0.6237286292016506,
+        "logical_sha256": "738c0b57eb2a094a479970a8ba165864eec4711f24a3a2e72fd0096edef44e44",
+        "output_seconds": 0.02846665121614933,
+        "in_process_including_output_seconds": 3.4796441216021776
+      },
+      "physical_wall_seconds": 3.6784281069412827
+    },
+    "output_logical_sha256": {
+      "two-loop-gg-five-to-four-triangle-reduction.json.gz": "92fca47fd53109ac96a44aa7e20ae5659ea8ba71495061446a64ccf52c8951ea",
+      "two-loop-gg-five-to-four-triangle-weights.json.gz": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+      "two-loop-gg-massless-five-line-sector-31.json.gz": "738c0b57eb2a094a479970a8ba165864eec4711f24a3a2e72fd0096edef44e44"
+    },
+    "end_to_end_driver_seconds": 12.710409400984645,
+    "command_wall_seconds": 12.81
+  },
+  "UBELIX_replay": {
+    "job": "24662431",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 17,
+    "cpus": 1,
+    "account": "gratis",
+    "reported_batch_MaxRSS": "0",
+    "max_rss_note": "Slurm reported zero for this short allocation. Peak memory is unmeasured.",
+    "verified_staged_files": 45,
+    "staged_manifest_sha256": "5f5fbfd0ffafa4cc6292149c9cf448d698fb420ae425e7f0ae7eadb888ca3d07",
+    "output_logical_sha256": {
+      "two-loop-gg-five-to-four-triangle-reduction.json.gz": "92fca47fd53109ac96a44aa7e20ae5659ea8ba71495061446a64ccf52c8951ea",
+      "two-loop-gg-five-to-four-triangle-weights.json.gz": "f9179edfa092809b8a1628f61149fb763ed505fb34ebe18b0e85986b7da53d4b",
+      "two-loop-gg-massless-five-line-sector-31.json.gz": "738c0b57eb2a094a479970a8ba165864eec4711f24a3a2e72fd0096edef44e44"
+    },
+    "driver_seconds": 14.764013153966516,
+    "stage_wall_seconds": {
+      "native_demand_wall_seconds": 1.4381748270243406,
+      "Rust_symbolic_build_with_polynomial_and_off_shell_checks_wall_seconds": 0.27487690292764455,
+      "pack_matrices_wall_seconds": 0.36340992199257016,
+      "signed_reduction_wall_seconds": 2.2962614570278674,
+      "determining_comparisons_wall_seconds": 3.0473543179687113,
+      "independent_tensor_check_wall_seconds": 2.5319227899890393,
+      "physical_wall_seconds": 4.4453091219766065
+    },
+    "earlier_attempt": {
+      "job": "24661576",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed_seconds": 2,
+      "cpus": 1,
+      "account": "gratis",
+      "reported_batch_MaxRSS": "0",
+      "max_rss_note": "Slurm reported zero for this short allocation. Peak memory is unmeasured.",
+      "reason": "An executable staged via the mirror was readable but lacked execute permission for the compute account. The retry used account-owned copies with the same inputs and hashes."
+    }
+  },
+  "exact_contraction_checked_separately": {
+    "unit_scalar_triangle_identity_at_endpoints": [
+      "500_GeV",
+      "fixed_mass_paper1"
+    ],
+    "sectors": {
+      "23": {
+        "words": 394,
+        "cleared_degree_bound": 25,
+        "determining_nodes": 26,
+        "exact_real_or_imaginary_comparisons": 104
+      },
+      "30": {
+        "words": 357,
+        "cleared_degree_bound": 25,
+        "determining_nodes": 26,
+        "exact_real_or_imaginary_comparisons": 104
+      }
+    },
+    "seconds_including_io": 1.4237142084166408
+  },
+  "regression": {
+    "previous_shared_chain_driver_seconds": 15.975022717379034,
+    "previous_regenerated_weight_sha256": "416b3c03e412a597a408c3443c5145fe36c8ecdf8f1c76db19897542aae8a81d",
+    "previous_physical_sha256": "32fcb1da9b6f6465aee559af476affc9fd45e695bdf3d2576b5abdae1aebd442",
+    "packed_previous_three_six_line_matrices_passed": true
+  },
+  "input_scope": "The signed contributions are for the two archived H11 colour-singlet numerator fits at 500 GeV with their original mass ratio. Prior directly integrated four-line weights are separate. Scalar ratios at paper1 use exact rational masses and carry no event numerator weights."
+}

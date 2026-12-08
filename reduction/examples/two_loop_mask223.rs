@@ -39,18 +39,35 @@ fn published(points: &Value, name: &str) -> Result<[rug::Rational; 6], String> {
 }
 fn main() -> Result<(), String> {
     let a: Vec<_> = std::env::args().skip(1).collect();
+    if a.len() == 4 && a[0] == "five-to-four" {
+        let out = daughters::five_to_four(&read(&a[1])?, &read(&a[2])?)?;
+        return fs::write(&a[3], serde_json::to_vec(&out).map_err(|e| e.to_string())?)
+            .map_err(|e| e.to_string());
+    }
     if a.len() == 5 && a[0] == "six-line" {
         let out =
             mask223::parametric::daughters::transfer(&read(&a[1])?, &read(&a[2])?, &read(&a[3])?)?;
         return fs::write(&a[4], serde_json::to_vec(&out).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string());
     }
-    if a.len() == 5 && a[0] == "verify-six-line" {
+    if a.len() == 5 && (a[0] == "verify-six-line" || a[0] == "verify-descendants") {
         let points = read(&a[3])?;
         let class = read(&a[1])?;
         let table = read(&a[2])?;
-        let first = published(&points, "paper1")?;
-        let out = if table["schema"] == daughters::PACKED_SCHEMA {
+        let mut first = published(&points, "paper1")?;
+        let out = if table["schema"] == daughters::FOUR_LINE_SCHEMA {
+            let mut second = published(&points, "paper2")?;
+            first[0] = rug::Rational::from((1_562_500, 3_003_289));
+            second[0] = first[0].clone();
+            daughters::verify_at_points(
+                &class,
+                &table,
+                [
+                    ("fixed-mass-paper1", &first),
+                    ("fixed-mass-paper2", &second),
+                ],
+            )?
+        } else if table["schema"] == daughters::PACKED_SCHEMA {
             let second = published(&points, "paper2")?;
             daughters::verify_at_points(
                 &class,
@@ -74,7 +91,9 @@ fn main() -> Result<(), String> {
     if a.len() == 4 && a[0] == "verify-polynomial" {
         let class = read(&a[1])?;
         let table = read(&a[2])?;
-        let proof = if table["schema"] == daughters::PACKED_SCHEMA {
+        let proof = if table["schema"] == daughters::PACKED_SCHEMA
+            || table["schema"] == daughters::FOUR_LINE_SCHEMA
+        {
             daughters::certify_packed(&class, &table)?
         } else {
             mask223::parametric::certify(&class, &table)?

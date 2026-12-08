@@ -17,19 +17,17 @@ fn integer(x: Q) -> Result<i64, String> {
 }
 impl Fits {
     fn parse(fit: &Value) -> Result<Self, String> {
-        if fit["schema"] != "pp-tth-two-loop-mask223-all-five-invariants-signed-rustred-v1"
-            && fit["schema"] != "pp-tth-mask223-six-line-descendant-all-five-v1"
-        {
-            return Err("unsupported reduction schema".into());
-        }
+        let labels = match fit["schema"].as_str() {
+            Some("pp-tth-two-loop-mask223-all-five-invariants-signed-rustred-v1") => {
+                "ordered_six_line_labels"
+            }
+            Some("pp-tth-mask223-six-line-descendant-all-five-v1") => "ordered_five_line_labels",
+            Some("pp-tth-mask223-five-line-descendant-all-five-v1") => "ordered_four_line_labels",
+            _ => return Err("unsupported reduction schema".into()),
+        };
         let targets: Vec<Integral> =
             serde_json::from_value(fit["ordered_targets"].clone()).map_err(|e| e.to_string())?;
         let sector = mask(targets.first().ok_or("empty persisted transfer")?);
-        let labels = if sector == SECTOR {
-            "ordered_six_line_labels"
-        } else {
-            "ordered_five_line_labels"
-        };
         let terminal: Vec<Integral> =
             serde_json::from_value(fit[labels].clone()).map_err(|e| e.to_string())?;
         let lower: BTreeMap<_, _> = terminal
@@ -384,11 +382,17 @@ pub(super) fn exact_targets(
         },
         "rows": rows
     });
-    if structure.sector == SECTOR {
-        export["ordered_six_line_labels"] = json!(terminal);
-    } else {
-        export["ordered_five_line_labels"] = json!(terminal);
-        export["schema"] = json!("pp-tth-mask223-six-line-descendant-all-five-v1");
+    match structure.sector.count_ones() {
+        7 => export["ordered_six_line_labels"] = json!(terminal),
+        6 => {
+            export["ordered_five_line_labels"] = json!(terminal);
+            export["schema"] = json!("pp-tth-mask223-six-line-descendant-all-five-v1");
+        }
+        5 => {
+            export["ordered_four_line_labels"] = json!(terminal);
+            export["schema"] = json!("pp-tth-mask223-five-line-descendant-all-five-v1");
+        }
+        _ => return Err("unsupported number of triangle propagators".into()),
     }
 
     let proof = certify(classification, &export)?;

@@ -2,8 +2,60 @@
 //! physical sources contain native lower numerators as well as the induced ones.
 use super::*;
 const MASKS: [u16; 3] = [95, 159, 221];
+const FIVE_LINE: [u16; 3] = [31, 93, 157];
 pub const PACKED_SCHEMA: &str = "pp-tth-mask223-descendants-signed-all-five-matrix-v1";
+pub const FOUR_LINE_SCHEMA: &str = "pp-tth-triangle-five-to-four-all-invariants-v1";
 type Weighted = BTreeMap<Integral, Complex>;
+
+/// Reduce every requested five-line word and its triangular closure over Q[D,t14,t23].
+pub fn five_to_four(classification: &Value, demand: &Value) -> Result<Value, String> {
+    let start = Instant::now();
+    if demand["schema"] != "ttH-shared-five-line-triangle-demand-v1" {
+        return Err("expected the joint native five-line triangle demand".into());
+    }
+    let coords: [String; 6] =
+        serde_json::from_value(demand["chart"].clone()).map_err(|e| e.to_string())?;
+    let chart = coords
+        .map(|s| s.parse::<Q>())
+        .into_iter()
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| e.to_string())?;
+    let chart: [Q; 6] = chart.try_into().map_err(|_| "invalid triangle chart")?;
+    let (_, chords, _) = physical_family(classification)?;
+    let mut tables = BTreeMap::new();
+    let mut checks = BTreeMap::new();
+    for sector in FIVE_LINE {
+        let requested: Vec<Integral> =
+            serde_json::from_value(demand["targets"][sector.to_string()].clone())
+                .map_err(|e| e.to_string())?;
+        if requested.is_empty()
+            || requested.iter().any(|w| mask(w) != sector)
+            || requested.windows(2).any(|w| w[0] >= w[1])
+        {
+            return Err(format!(
+                "invalid ordered native five-line requests for {sector}"
+            ));
+        }
+        let mut result =
+            certificate::exact_targets(classification, &chart, requested.clone(), Instant::now())?;
+        let at = Instant::now();
+        let system = System::new(&Triangle::new(&chords, &chart)?, &requested)?;
+        let checks_at = [Q::from((37, 10)), Q::from((23, 5))];
+        let mut off_shell = 0;
+        for d in checks_at {
+            off_shell += offcut::check(&system, &chords, &chart, &d)?;
+        }
+        tables.insert(sector, result["transfer"].take());
+        checks.insert(sector, json!({
+            "symbolic_build": result["metrics"], "polynomial_check": result["substitution_check"],
+            "direct_off_shell_divergences": off_shell,
+            "off_shell_including_system_setup_seconds": at.elapsed().as_secs_f64()
+        }));
+    }
+    Ok(
+        json!({"schema":FOUR_LINE_SCHEMA,"tables":tables,"checks":checks,"seconds":start.elapsed().as_secs_f64()}),
+    )
+}
 fn full_at(data: &physical::Source, upper: &System, e: &Q) -> Result<Weighted, String> {
     let mut before = data.upper_at(e)?;
     before.retain(|n, _| mask(n) != SECTOR);
@@ -229,7 +281,11 @@ pub fn verify(classification: &Value, report: &Value, paper: [Q; 6]) -> Result<V
 /// Exact integer-polynomial substitution in each sector of the portable three-table file.
 pub fn certify_packed(classification: &Value, report: &Value) -> Result<Value, String> {
     let mut certificates = BTreeMap::new();
-    for m in MASKS {
+    for m in if report["schema"] == FOUR_LINE_SCHEMA {
+        FIVE_LINE
+    } else {
+        MASKS
+    } {
         let table = &report["tables"][m.to_string()];
         if table["native_mask"] != m {
             return Err(format!("missing or mislabeled daughter table for mask {m}"));
@@ -247,9 +303,10 @@ pub fn verify_at_points(
 ) -> Result<Value, String> {
     let start = Instant::now();
     let (_, chords, _) = physical_family(classification)?;
-    let packed = report["schema"] == PACKED_SCHEMA;
+    let four = report["schema"] == FOUR_LINE_SCHEMA;
+    let packed = four || report["schema"] == PACKED_SCHEMA;
     let mut all = vec![];
-    for m in MASKS {
+    for m in if four { FIVE_LINE } else { MASKS } {
         let table = &report["tables"][m.to_string()];
         let fit = if packed {
             table
@@ -261,15 +318,19 @@ pub fn verify_at_points(
         }
         let targets: Vec<Integral> =
             serde_json::from_value(fit["ordered_targets"].clone()).map_err(|e| e.to_string())?;
+        let field = if four {
+            "ordered_four_line_labels"
+        } else {
+            "ordered_five_line_labels"
+        };
         let terminal: Vec<Integral> =
-            serde_json::from_value(fit["ordered_five_line_labels"].clone())
-                .map_err(|e| e.to_string())?;
+            serde_json::from_value(fit[field].clone()).map_err(|e| e.to_string())?;
         let clock = Instant::now();
         let plan = Plan::new(&chords, charts[0].1, targets)?;
         let setup = clock.elapsed().as_secs_f64();
         if plan.terminal != terminal {
             return Err(
-                "stored five-line labels differ from independently generated support".into(),
+                "stored daughter labels differ from independently generated support".into(),
             );
         }
         let mut probes = vec![];
@@ -285,12 +346,12 @@ pub fn verify_at_points(
                 same(
                     &rev.table,
                     &fwd.table,
-                    "two freshly selected six-line ordinary row bases",
+                    "two freshly selected ordinary row bases",
                 )?;
                 let native = at.elapsed().as_secs_f64();
                 let at = Instant::now();
                 let got = evaluate(fit, &plan.pivots, &d, c, &f)?;
-                same(&got, &rev.table, "full fitted six-line signed coefficients")?;
+                same(&got, &rev.table, "stored signed daughter coefficients")?;
                 let replay = at.elapsed().as_secs_f64();
                 probes.push(json!({
                     "event": tag,
@@ -306,7 +367,10 @@ pub fn verify_at_points(
         }
         all.push(json!({"mask":m,"template_and_support_seconds":setup,"rows":plan.seeds.len(),"columns":plan.columns.len(),"probes":probes}));
     }
-    Ok(
-        json!({"schema":"pp-tth-mask223-six-to-five-native-check-v1","tables":all,"seconds":start.elapsed().as_secs_f64()}),
-    )
+    let schema = if four {
+        "pp-tth-triangle-five-to-four-native-check-v1"
+    } else {
+        "pp-tth-mask223-six-to-five-native-check-v1"
+    };
+    Ok(json!({"schema":schema,"tables":all,"seconds":start.elapsed().as_secs_f64()}))
 }

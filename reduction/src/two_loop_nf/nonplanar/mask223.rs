@@ -74,7 +74,7 @@ impl Triangle {
     /// ∂k·[(k−l+p2) F], in the actual eleven scalar coordinates.
     fn equation(&self, n: Integral) -> Result<Equation, String> {
         let sector = mask(&n);
-        if ![SECTOR, 95, 159, 221].contains(&sector) || n[8..].iter().any(|&a| a > 0) {
+        if sector & 0b0001_1101 != 0b0001_1101 || n[5] > 0 || n[8..].iter().any(|&a| a > 0) {
             return Err(
                 "triangle source requires A, B, C and D1 with signed numerator coordinates".into(),
             );

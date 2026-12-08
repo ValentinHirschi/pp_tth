@@ -15,6 +15,11 @@ cd "${SLURM_SUBMIT_DIR:?}"
 module load Python/3.12.3-GCCcore-13.3.0
 sha256sum --check --status inputs_sha256
 export PYTHONPATH="$PWD/mpmath.zip${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "${1:-}" == five-to-four ]]; then
+    python3 -B reduction/cluster/replay_five_line_triangles.py "replay-${SLURM_JOB_ID:?}" \
+        --binary "$PWD/run-triangle-binary" > "result-${SLURM_JOB_ID}.json"
+    exit
+fi
 python3 -B reduction/cluster/replay_shared_triangle_chain.py "replay-${SLURM_JOB_ID:?}" \
     --ancillary checks/oracle/two-loop/2312.08131v2/anc > "result-${SLURM_JOB_ID}.json"
 if [[ "${1:-}" == benchmark ]]; then

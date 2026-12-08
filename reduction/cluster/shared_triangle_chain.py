@@ -10,6 +10,7 @@ from shared_nonplanar_requests import SOURCES, mask
 from three_line_sunsets import EDGES, ROOT, F, check_routing
 
 SIX = (95, 159, 221)
+FIVE = (31, 93, 157)
 
 
 def read_gzip(path):
@@ -92,11 +93,7 @@ def triangle_equation(word, chart):
     # Divergence of (k-l+p2) in the inner loop. Coefficients are in epsilon.
     a, b, c = word[2:5]
     r, x, y = -word[5], -word[8], -word[9]
-    if (
-        mask(word) not in (223, *SIX)
-        or min(a, b, c) <= 0
-        or min(r, x, y, -word[10]) < 0
-    ):
+    if word[0] <= 0 or min(a, b, c) <= 0 or min(r, x, y, -word[10]) < 0:
         raise ValueError("unsupported triangle word")
     shifts = defaultdict(int)
 
@@ -130,7 +127,7 @@ def triangle_order(w):
     return (w[0] + w[3], -w[5] - w[8] - w[9], w)
 
 
-def chain(sources, chart, upper):
+def chain(sources, chart, upper, sectors=(223, *SIX)):
     labels = set.union(*(set(weights) for weights in sources))
     for seed, row in upper:
         if seed in labels:
@@ -139,7 +136,7 @@ def chain(sources, chart, upper):
     equations = list(upper)
     counts, daughters = {}, {}
     chart = tuple(map(Q, chart))
-    for sector in (223, *SIX):
+    for sector in sectors:
         requested = {w for w in labels if mask(w) == sector}
         todo = list(requested)
         rows, terminal = {}, set()

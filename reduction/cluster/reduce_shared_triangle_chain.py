@@ -104,13 +104,11 @@ def pack(weights, words, roots):
     return rows
 
 
-def reduce(sources, equations, daughters, roots, seven_end):
+def start_weights(sources, retained, roots):
     envelope = [1]
     for r, count in roots:
         for _ in range(count):
             envelope = convolve(envelope, [-r.numerator, r.denominator])
-    final = set.union(*(daughters[m] for m in SIX))
-    retained = {w for w, _ in equations} | daughters[223] | final
     weights = {}
     for w in retained:
         values = []
@@ -123,12 +121,12 @@ def reduce(sources, equations, daughters, roots, seven_end):
                 values.extend((ZERO, ZERO))
         if any(v != ZERO for v in values):
             weights[w] = values
+    return weights
+
+
+def eliminate(weights, equations, retained):
     divisions = 0
-    clock = perf_counter()
-    for i, (w, row) in enumerate(equations):
-        if i == seven_end:
-            after_seven = pack(weights, daughters[223], roots)
-            six_weights_ready = perf_counter()
+    for w, row in equations:
         values = weights.pop(w, None)
         if values is None:
             continue
@@ -151,6 +149,18 @@ def reduce(sources, equations, daughters, roots, seven_end):
             weights[k] = [
                 accumulate(v, q, c, s, den) for v, q in zip(old, quotients, strict=True)
             ]
+    return divisions
+
+
+def reduce(sources, equations, daughters, roots, seven_end):
+    final = set.union(*(daughters[m] for m in SIX))
+    retained = {w for w, _ in equations} | daughters[223] | final
+    weights = start_weights(sources, retained, roots)
+    clock = perf_counter()
+    divisions = eliminate(weights, equations[:seven_end], retained)
+    after_seven = pack(weights, daughters[223], roots)
+    six_weights_ready = perf_counter()
+    divisions += eliminate(weights, equations[seven_end:], retained)
     done = perf_counter()
     five_rows = pack(weights, final, roots)
     return (
