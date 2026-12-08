@@ -1,0 +1,106 @@
+{
+ "files": {
+  "squared_amplitudes_1tev.json": {
+   "bytes": 93212,
+   "sha256": "c7c0c696638d85c5226296a9c67e2ca5f5ec9ce9bd08f18f5cc9d6e922ca2a7d"
+  },
+  "squared_amplitudes_500gev.json": {
+   "bytes": 73886,
+   "sha256": "442bd896a17670c143082b210feb690d5da33dd14d78d990ca07d1ea21344ef4"
+  },
+  "squared_masters_gg_1tev.json.gz": {
+   "bytes": 65568,
+   "decompressed_sha256": "acf95015d1b0007638d6daf1c917772c840b2a69dae87ff2a97b43d00d7817ac",
+   "sha256": "0b0b13f832e797393b68cd98a4eb0a24fccdcfb93580b5373c1d906512139b36"
+  },
+  "squared_masters_qqbar_1tev.json.gz": {
+   "bytes": 29453,
+   "decompressed_sha256": "08ca0f7f3f823898a350ba24806944588c33f88d1680c2f37e9125d2071968b2",
+   "sha256": "1637296fa534efd7a6b0f28c653f9982514468c91fe073f99de95bc381dd949e"
+  }
+ },
+ "provenance": {
+  "archived_fixtures": {
+   "exporter_binary_sha256": "730898bfa1a4fb763070e60d43123e8738914eec15c410b60e4ede408184ddbe",
+   "exporter_source_sha256": "5898efa2a42a6ecb3022b564849557337ac49cded8487dd0dfd8ad50cbd4c16b",
+   "generator": "predecessor of examples/one_loop_squared.rs: the same amplitude assembly compiled with rustc against a cached pp_tth release rlib in a scratch campaign (absolute paths, no cargo); its raw export was compacted by one_loop_squared/archive_squared.py",
+   "library_revision": "not recorded for the cached rlib; see native_regeneration for a cargo build at a recorded revision",
+   "linked_pp_tth_rlib_sha256": "1b3f578123fc1235d01b2e636e0d13fcf6fde6ad7adacce01f45e6afa24fe777",
+   "raw_export_sha256": {
+    "full_gg_archived.json": "60438216a416a107948978f24c59c4398dceca8bf4423e3120bbe3dcd92a5cf4",
+    "full_gg_authors.json": "3ab1fd4515a94e19cacf331dc067d9157e4adf5ef1f5d56dc1f9430c543d2209",
+    "full_qqbar_archived.json": "de3705a09d5e59580708f5e6f588146b698f135beb3aa5bae46e1b6e63c02e03",
+    "full_qqbar_authors.json": "8490c76a9511b854d99c3107eac641df88c2e10a325d542ccb79b61f28c6f971",
+    "light_archived.json": "23034bd7a3c747cc4041bab34d88eaee2e8d68581aa126e662ea357eb155ee94",
+    "light_authors.json": "73c438a6a99278f020417851d932dfcd7b04288c3de53a85d5edafa54e0d35e1"
+   },
+   "run": {
+    "date": "2026-12-08",
+    "export_wall_seconds": 333.952,
+    "permit_wait_seconds": 2758,
+    "steps_seconds": {
+     "gg_1tev_projection": 25.471,
+     "gg_500gev_projection_three_depth_probes": 98.558,
+     "light_boundary_fresh_22_digits": 194.697,
+     "light_loops_both_points": 0.247,
+     "numerator_compilation": 5.876,
+     "qqbar_1tev_projection": 1.341,
+     "qqbar_500gev_projection": 6.826
+    },
+    "threads": 1
+   }
+  },
+  "inputs_sha256": {
+   "benchmarks/master-bank-keys.json": "5827e29558302a59cf3246a0de64ec0bd445cb9e9f36c537e826c8e2628faedc",
+   "benchmarks/one-loop-probes.json": "b3fd0c2b39260de424a81d7dc0844f5e2b3a65ab2ea4b122cbd7eb5f634e02c1",
+   "benchmarks/oracle/ordered_elementary_positive.csv": "a0169617162ce0db8a7ed53e6090c841df5de46b4b50ce0b69baf6cc4f35b536",
+   "benchmarks/oracle/ordered_scalar_bank.csv": "06edea3e56c749975295645b5c214bdb3ecbb7be6ad3157d3836026ed06831c0",
+   "benchmarks/oracle/ordered_scalar_errors.csv": "c6ef3d3cd0988d33b0d14be49c89f5b2a9545f33057d377479550fe1711af850",
+   "benchmarks/renormalization/buccioni-one-loop.json": "c64a03bd27e8a8ccd2d53708a7220271757241b0f43f1edc6a89adb624f1ee45",
+   "master-bank-gg-conditioned-values.json (1 TeV masters, archived as squared_masters_gg_1tev.json.gz)": "acf95015d1b0007638d6daf1c917772c840b2a69dae87ff2a97b43d00d7817ac",
+   "master-bank-qqbar-conditioned-values.json (1 TeV masters, archived as squared_masters_qqbar_1tev.json.gz)": "08ca0f7f3f823898a350ba24806944588c33f88d1680c2f37e9125d2071968b2"
+  },
+  "masters_origin": "Buccioni, Kreer, Liu and Tancredi, arXiv:2312.10015, https://github.com/Philipp-Alexander-Kreer/TTH/tree/13118efec74c5bfc81fba7c3df6194fea185f748/one_loop_amflow, conditioned through eps^3 in pp_tth (fit and uncertainty description inside each file)",
+  "native_regeneration": {
+   "build_wall_seconds": 89.7,
+   "comparison": "archive_squared.py output equals the archived fixtures byte for byte; the raw exports differ from the earlier ones only in wall-clock diagnostics, which the archive drops",
+   "date": "2026-12-08",
+   "dirty_src_diff_sha256": "8e928c36d9c6472d9ae39613705c8f8934e1eecdaddb93690f843a3c4932311e",
+   "example_binary_sha256": "9e55bfb200c8bae673ef349aee019f87db2a97717a3f134c88f1e5f1b4abc6e9",
+   "example_source_sha256": "363ecd8327f33402ba58f294944f13e9253584550da1090df2f88f0abe18702d",
+   "export_wall_seconds": 323.2,
+   "generator": "cargo build --release --locked --offline --example one_loop_squared; export inside the Symbolica permit, RAYON_NUM_THREADS=1, fresh light-quark boundary (empty cache)",
+   "git_head_at_build": "183e71eb5a6e9115d36a49473d45a6140e7f218d (working tree had uncommitted edits by other work in src/{contraction/evanescent/density_check,families/couplings,renormalization,transport}.rs and an untracked src/renormalization/two_loop.rs)",
+   "light_boundary_reused_from_cache": false,
+   "permit_wait_seconds": 2314.5,
+   "raw_export_sha256": {
+    "export_timing.json": "ffa9d768228430e5011b1486880561d8be7af6afe7a6bffc24d09d4c148c50cd",
+    "full_gg_archived.json": "936f5cb0d90b3d05d8b05c6f5e8b33b92140e96cceca82953a8764f581ffb598",
+    "full_gg_authors.json": "426f60546d3cbfbcd780ba30bc953cb93a73b5af2cabc71697c2b2cc167422f5",
+    "full_qqbar_archived.json": "e2c480e99ca268809434965518a29ee9aab31f25f5d8c2b76485f4ec7ea6bb40",
+    "full_qqbar_authors.json": "c39421c5d625eccc73a98a42d157822fe3c16e8d2e1df18a74678a282484a9a2",
+    "light_archived.json": "6e1095f1e2297a261f672ad9b558bf8d244e1ef3023eeab077aafae1dd3c531a",
+    "light_authors.json": "367a10d747d7146e02f659f5e93f78e38ca4da1939f8080fb020db55e870abeb"
+   },
+   "status": "byte-identical fixtures",
+   "steps_seconds": {
+    "gg_archived_projection_seconds": 90.398,
+    "gg_authors_projection_seconds": 24.795,
+    "gg_compile_seconds": 4.315,
+    "light_archived_seconds": 0.014,
+    "light_authors_seconds": 0.001,
+    "light_boundary_seconds": 195.708,
+    "qqbar_archived_projection_seconds": 5.442,
+    "qqbar_authors_projection_seconds": 1.349,
+    "qqbar_compile_seconds": 0.729,
+    "total_seconds": 323.122
+   }
+  },
+  "validation_inputs_sha256": {
+   "benchmarks/full-virtual-buccioni.json": "ffe0da30244e50651455b71d5744a6da239cb6cffe91c01269e6d949dfa66f46",
+   "benchmarks/oracle/full_laurent.csv": "e42a018649bae7ddf06f817c7324b0637498000695b1b520be99182898670ec7",
+   "benchmarks/oracle/gg_light.csv": "328778df39e3eb1723ee017987988f004957b8e8b7a07d4f60c880e9c9818dab",
+   "benchmarks/oracle/gg_light_ren.csv": "dc30bb49262388f2eaf5c1cf7b7e6956ab0e71c23f430789a7dd4ac066899e7f"
+  }
+ }
+}
