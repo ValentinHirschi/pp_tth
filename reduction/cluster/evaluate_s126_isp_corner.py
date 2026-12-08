@@ -1,5 +1,6 @@
 """Integrate the six-line S126 unit corner with numerator Z=l.p2 using two T1 boundaries."""
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -12,6 +13,19 @@ from s126_sources import ROOT
 WORD = [0, 1, 1, 1, 1, 0, 1, 1, 0, 0, -1]
 UNIT = WORD[:-1] + [0]
 getcontext().prec = 90
+
+
+def check_basis(path):
+    # Check the one-based definition order and the exact published insertions.
+    rows = ["".join(line.split()).rstrip(",") for line in path.read_text().splitlines()
+            if line.lstrip().startswith("Topology[")]
+    if len(rows) != 111:
+        raise ValueError("expected 111 rows in the published T1 basis")
+    for slot, mask, factor in [(37, 62, "(1-2*ep)*ep^3*sqrtG2"),
+                               (45, 94, "(1-2*ep)*ep^3*sqrtG2"), (80, 126, "ep^4*sqrtR2")]:
+        indices = ",".join(str((mask >> k) & 1) for k in range(11))
+        if rows[slot - 1] != f"Topology[{{{indices}}},Insertion[{factor}]]":
+            raise ValueError(f"canonical row {slot} differs from its expected sector or insertion")
 
 
 def decimal(value):
@@ -32,7 +46,8 @@ def from_masters(path):
     v12, v23, v34, v45, v15, mt, h = map(Fraction, table["top_crossed_paper_chart"])
     native_h, native_s, *_ = map(Fraction, table["native_event"]["coordinates"])
     if (mt, h, v45) != (1, native_h, native_s) or not all(
-        v["all_physical_destination_sheets_checked"] for v in table["sources"]
+        v["all_physical_destination_sheets_checked"] and {"sqrtR2", "sqrtG2"} <= set(v["root_labels"])
+        for v in table["sources"]
     ):
         raise ValueError("the crossed T1 chart or physical root sheets disagree")
     s = decimal(native_s)
@@ -44,7 +59,8 @@ def from_masters(path):
         raise ValueError("these two physical endpoints require positive real ordinary roots")
     g, r = decimal(g2).sqrt(), decimal(r2).sqrt()
     unit = next(v for v in table["six_line_targets"] if v["master"] == 80)
-    if r2 != Fraction(unit["independent_native_radicand"]) or abs(r - D(unit["root_re"])) > D("1e-38"):
+    if (r2 != Fraction(unit["independent_native_radicand"]) or D(unit["root_im"]) != 0
+        or abs(r - D(unit["root_re"])) > D("1e-38")):
         raise ValueError("independent native S126 radicand or branch disagrees")
     rows = {v["published_row"]: v["coefficients"] for v in table["canonical"]}
     out, plain = [], []
@@ -80,9 +96,13 @@ def from_masters(path):
         out.append({"power": w - 4, "value": sides[0], "alternate": sides[1],
                     "boundary_difference": difference, "conditional_scalar_bound": error})
         unit_row = unit["raw_integral_laurent"][w]
-        plain.append({"power": w - 4, "value": tuple(D(unit_row[q]) for q in ("re", "im")),
-                      "alternate": tuple(D(rows[80][w]["alternate_" + q]) / r for q in ("re", "im")),
-                      "conditional_scalar_bound": D(unit_row["absolute_error"])})
+        primary = tuple(D(unit_row[q]) for q in ("re", "im"))
+        alternate = tuple(D(rows[80][w]["alternate_" + q]) / r for q in ("re", "im"))
+        gap = norm([a - b for a, b in zip(primary, alternate)])
+        if gap > D(unit_row["absolute_error"]):
+            raise ValueError("the unit scalar exceeds its propagated two-boundary uncertainty")
+        plain.append({"power": w - 4, "value": primary, "alternate": alternate,
+                      "boundary_difference": gap, "conditional_scalar_bound": D(unit_row["absolute_error"])})
     return table, {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                    "native_chart": table["native_event"], "source_labels": [v["source"] for v in table["sources"]],
                    "sqrtG2_positive": g, "sqrtR2_positive": r, "unit_raw_laurent": plain, "Z_raw_laurent": out}
@@ -137,14 +157,28 @@ def graph_contribution(graph, table, endpoint):
             raise ValueError("preexisting and induced graph weights do not reproduce the combined word")
         terms[label] = weighted(ledger, row, endpoint[label + "_raw_laurent"])
         terms[label]["largest_binary64_recombination_residual"] = residual
+        shifts = []
+        for scalar in endpoint[label + "_raw_laurent"]:
+            power = -scalar["power"]
+            index = power - ledger["first_stored_laurent_order"]
+            delta = tuple(D.from_float(a) + D.from_float(b) - D.from_float(c) for a, b, c in
+                          zip(by_power.get(power, (0., 0.)), row[1][index], row[2][index], strict=True))
+            shifts.append(times(delta, scalar["value"]))
+        if any(a != -b for power, induced in enumerate(row[1], ledger["first_stored_laurent_order"])
+               if power < 0 for a, b in zip(by_power.get(power, (0., 0.)), induced, strict=True)):
+            raise ValueError("separate direct and induced weights require more scalar orders")
+        terms[label]["finite_shift_adding_direct_and_induced_at_90_digits"] = tuple(map(sum, zip(*shifts)))
     together = []
     for a, b in zip(terms["unit"]["raw_contribution"], terms["Z"]["raw_contribution"], strict=True):
         together.append({"power": a["power"], **{label: [x + y for x, y in zip(a[label], b[label], strict=True)]
                          for label in ("value", "alternate")},
                          "conditional_scalar_bound": a["conditional_scalar_bound"] + b["conditional_scalar_bound"]})
+    combined_shift = tuple(map(sum, zip(*(v["finite_shift_adding_direct_and_induced_at_90_digits"] for v in terms.values()))))
     return {"stable_id": source["graph"], "numerator_file": path.name,
             "numerator_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "direct_numerator_sha256": hashlib.sha256(native_path.read_bytes()).hexdigest(),
+            "finite_two_word_recombination_shift": combined_shift,
+            "finite_two_word_recombination_shift_magnitude": norm(combined_shift),
             "words": terms, "sum_of_two_words": together}
 
 
@@ -167,19 +201,24 @@ def weighted(ledger, row, scalar):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-basis", type=Path, help="also verify the definitions in the published T1/basis.m")
+    args = parser.parse_args()
+    if args.check_basis:
+        check_basis(args.check_basis)
     directory = ROOT / "benchmarks"
     table, physical = from_masters(directory / "two-loop-D0937-planar-daughters.json")
     _, fixed = from_masters(directory / "two-loop-D0937-fixed-mass-paper1-T1.json")
     results = {g: graph_contribution(g, table, physical) for g in ("d0937", "d0496")}
     print(json.dumps({
-        "schema": "ttH-S126-unit-and-Z-integrated-corners-v1",
+        "schema": "ttH-S126-unit-and-Z-integrated-corners-v2",
         "measure": table["measure"], "colour": "H11, ordered colour component 2 (singlet)",
         "canonical_identity": "2 epsilon^4 J[Z] = s T1[80]/sqrtR2 + (T1[45]-T1[37])/sqrtG2",
         "scope": "Two bare scalar words per graph, including the native and mask-223 weights at 500 GeV. Other rows, mask-254 descendants and other graphs remain open.",
-        "uncertainty": "Triangle-inequality propagation of scalar-source estimates conditional on the archived fitted binary64 numerator.",
+        "uncertainty": "Scalar bounds condition on the stored binary64 numerator weights. The recombination shift measures adding the two binary64 input weights at 90 decimal digits before multiplication. Additional digits in signed outputs retain arithmetic replay precision.",
         "scalar_endpoints": [physical, fixed], "single_light": results["d0937"],
         "zero_light": results["d0496"], "double_light": "No graph from this class",
-    }, indent=2, default=str))
+    }, indent=2, default=lambda value: "0" if isinstance(value, D) and value.is_zero() else str(value)))
 
 
 if __name__ == "__main__":

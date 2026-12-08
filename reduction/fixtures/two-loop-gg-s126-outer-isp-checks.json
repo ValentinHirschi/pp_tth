@@ -2,15 +2,15 @@
   "schema": "ttH-S126-outer-ISP-local-and-UBELIX-v1",
   "scope": "Explicit outer Z removal on every current S126 request. Two unit-spectator words integrated through both loops from transported T1 masters. H11 colour singlet graph weights at 500 GeV only.",
   "inputs_sha256": {
-    "reduction/cluster/reduce_s126_outer_isp.py": "bd94aac44e722892797cb97e0d2dbd9922146f006bdd02506416b3f5cfaf8516",
-    "reduction/cluster/evaluate_s126_isp_corner.py": "aa7ac9c3ec4a5eef12b8ba9822504211d2313c59e8a06144f6959a4444bd971e",
+    "reduction/cluster/reduce_s126_outer_isp.py": "5d68d16cbf5eed04cbd6a94786d6a8175919a8840c757641f3bc0c6eafa8f76b",
+    "reduction/cluster/evaluate_s126_isp_corner.py": "6535b90f5f003d75937bdbee50ba070ed915e0c8a0a66a762ba35662e8074c0f",
     "reduction/cluster/replay_s126_outer_isp.py": "c8d896da7b2ee399a4a04582cbc8b497742b6086d2440fc6453c42af129d424c",
     "reduction/cluster/s126_outer_isp.sbatch": "641df3dadc7c649e4ca9212e747748a69bac06a9382da656a37eaa4d37bcf710",
     "reduction/cluster/reduce_s126_tensor_triangle.py": "214184bff51411cf14f6b9f1c3334d3b1ab2cd7611fcdfd8047498d76489f341",
     "reduction/cluster/verify_s126_tensor_triangle.py": "518021201a98cbeda5a97443ab6125ac2d0b399cd5d44c9740171e24ecf6011b",
     "reduction/cluster/s126_sources.py": "d7d64cbd9be217e177becca598c837bfe5862bddb63cc4dfd0154c94519927f7",
     "reduction/fixtures/two-loop-gg-s126-outer-isp.json.gz": "11f9cf4b0411051bb141d4904f13e4b45c15bdb7646f141d67080685280f0993",
-    "reduction/fixtures/two-loop-gg-s126-two-word-physical.json": "2498f4b3821e351d44b25c9220a953c5fb2a10b635a414e07ff460f3486512b4",
+    "reduction/fixtures/two-loop-gg-s126-two-word-physical.json": "d820db0e3fa1db5d553b8abe1b5f9c2cfb99d985579a9430ba4ddfc50a903faa",
     "reduction/fixtures/two-loop-gg-s126-complete-inner.json.gz": "d5143540a96987f7f787f729cc39e5a9d6ab2c955a654fcd291bad4aec1f4cfe",
     "reduction/fixtures/two-loop-gg-d0937-mask223-physical.json.gz": "e36224d9d2961545e3ea8f96a7d1190e2b3f24904c993f11f113d0c24d67f1d9",
     "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz": "0fe051ecd8f3506aa7daf109caa501ff72da3b34b6eaac2dc4115b95f967bff5",
@@ -23,15 +23,18 @@
   "symbolic_method": "Feynman-parameter integration by parts at arbitrary dimension and five free invariants. Direct rational construction, zero interpolation probes and zero reconstruction time.",
   "local": {
     "reduction": {
-      "read_inner_seconds": 0.003002392128109932,
-      "symbolic_build_seconds": 0.0032022325322031975,
-      "serialization_seconds": 0.004829850047826767,
-      "exact_validation_seconds": 0.7103996770456433,
-      "total_seconds": 0.7214341517537832,
+      "read_inner_seconds": 0.002532210201025009,
+      "symbolic_build_seconds": 0.0028597209602594376,
+      "serialization_seconds": 0.004317278042435646,
+      "exact_validation_seconds": 0.6350631499662995,
+      "total_seconds": 0.6447723591700196,
       "nodes": 769,
       "active_kernel_Z_pairs": 559,
       "full_triangle_terminals": 109,
       "pinched_bubble_terminals": 324,
+      "pinched_bubble_terminals_with_Z": 229,
+      "distinct_tensor_rule_and_Z_pairs": 477,
+      "distinct_pairs_applying_recurrence": 372,
       "checks": [
         {
           "d0937": {
@@ -71,33 +74,36 @@
         }
       ]
     },
-    "build_and_validate_process_seconds": 0.8129626819863915,
-    "two_endpoint_and_graph_contraction_process_seconds": 0.6195707712322474,
-    "output_comparison_seconds": 0.000787174329161644,
-    "end_to_end_seconds": 1.4333206275478005,
+    "build_and_validate_process_seconds": 0.7235576994717121,
+    "two_endpoint_and_graph_contraction_process_seconds": 0.5605539185926318,
+    "output_comparison_seconds": 0.00044830236583948135,
+    "end_to_end_seconds": 1.2845599204301834,
     "scope": "From the archived inner table, transported T1 masters and signed numerator weights. The master transports have separate timings.",
     "symbolic_json_sha256": "1439b2fc1624057c22e79edcf6dd82f8156dbc17b18d13e208f1032cf5dc6568",
-    "signed_physical_json_sha256": "2498f4b3821e351d44b25c9220a953c5fb2a10b635a414e07ff460f3486512b4"
+    "signed_physical_json_sha256": "d820db0e3fa1db5d553b8abe1b5f9c2cfb99d985579a9430ba4ddfc50a903faa"
   },
   "UBELIX": {
-    "job_id": 24647351,
+    "job_id": 24647490,
     "account": "gratis",
     "allocated_cpus": 1,
     "state": "COMPLETED",
     "exit_code": "0:0",
-    "elapsed_seconds": 8,
-    "total_cpu_seconds": 1.91,
+    "elapsed_seconds": 5,
+    "total_cpu_seconds": 2.045,
     "worker": {
       "reduction": {
-        "read_inner_seconds": 0.0031443519983440638,
-        "symbolic_build_seconds": 0.0036125381011515856,
-        "serialization_seconds": 1.4540913358796388,
-        "exact_validation_seconds": 0.8541920371353626,
-        "total_seconds": 2.315040263114497,
+        "read_inner_seconds": 0.0033386019058525562,
+        "symbolic_build_seconds": 0.0039005849976092577,
+        "serialization_seconds": 0.1252329871058464,
+        "exact_validation_seconds": 0.8901524520479143,
+        "total_seconds": 1.0226246260572225,
         "nodes": 769,
         "active_kernel_Z_pairs": 559,
         "full_triangle_terminals": 109,
         "pinched_bubble_terminals": 324,
+        "pinched_bubble_terminals_with_Z": 229,
+        "distinct_tensor_rule_and_Z_pairs": 477,
+        "distinct_pairs_applying_recurrence": 372,
         "checks": [
           {
             "d0937": {
@@ -137,13 +143,13 @@
           }
         ]
       },
-      "build_and_validate_process_seconds": 2.8443547470960766,
-      "two_endpoint_and_graph_contraction_process_seconds": 0.7319150308612734,
-      "output_comparison_seconds": 0.0008061111439019442,
-      "end_to_end_seconds": 3.577075889101252,
+      "build_and_validate_process_seconds": 1.192820438183844,
+      "two_endpoint_and_graph_contraction_process_seconds": 0.7087409389205277,
+      "output_comparison_seconds": 0.000821670051664114,
+      "end_to_end_seconds": 1.902383047156036,
       "scope": "From the archived inner table, transported T1 masters and signed numerator weights. The master transports have separate timings.",
       "symbolic_json_sha256": "1439b2fc1624057c22e79edcf6dd82f8156dbc17b18d13e208f1032cf5dc6568",
-      "signed_physical_json_sha256": "2498f4b3821e351d44b25c9220a953c5fb2a10b635a414e07ff460f3486512b4"
+      "signed_physical_json_sha256": "d820db0e3fa1db5d553b8abe1b5f9c2cfb99d985579a9430ba4ddfc50a903faa"
     }
   },
   "previous_38_master_T1_transports": {
@@ -167,5 +173,37 @@
         "transport_seconds": 6.205025592
       }
     }
+  },
+  "original_bd4db11_replay": {
+    "symbolic_json_sha256": "1439b2fc1624057c22e79edcf6dd82f8156dbc17b18d13e208f1032cf5dc6568",
+    "signed_physical_json_sha256": "2498f4b3821e351d44b25c9220a953c5fb2a10b635a414e07ff460f3486512b4",
+    "local_worker_seconds": 1.4333206275478005,
+    "local_phases": {
+      "symbolic_build_seconds": 0.0032022325322031975,
+      "exact_validation_seconds": 0.7103996770456433
+    },
+    "local_endpoint_contraction_seconds": 0.6195707712322474,
+    "UBELIX_job_id": 24647351,
+    "UBELIX_worker_seconds": 3.577075889101252,
+    "UBELIX_elapsed_seconds": 8
+  },
+  "published_basis_check": {
+    "archive": "arXiv:2312.08131v2",
+    "path": "anc/T1/basis.m",
+    "sha256": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+    "one_based_rows": [
+      37,
+      45,
+      80
+    ],
+    "sectors": [
+      62,
+      94,
+      126
+    ],
+    "matched": [
+      "integer indices of all eleven lines",
+      "canonical insertion including sign and root"
+    ]
   }
 }

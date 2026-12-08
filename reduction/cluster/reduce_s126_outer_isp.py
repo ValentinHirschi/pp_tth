@@ -168,12 +168,17 @@ def main():
     checks = [verify_point(inner, transfer, e, list(map(Q, q)), list(map(Q, l))) for e, q, l in samples]
     end = perf_counter()
     leaves = [n for n in transfer["nodes"] if not n[-1]]
+    row_powers = {(row, -n[10]) for graph in inner["graph_sources"].values()
+                  for n, row in graph["signed_targets_with_map_row"]}
     print(json.dumps({"read_inner_seconds": loaded - start, "symbolic_build_seconds": built - loaded,
                       "serialization_seconds": written - built, "exact_validation_seconds": end - written,
                       "total_seconds": end - start, "nodes": len(transfer["nodes"]),
                       "active_kernel_Z_pairs": len(transfer["roots_inner_kernel_Z_power_node"]),
                       "full_triangle_terminals": sum(a > 0 and b > 0 for _, a, b, *_ in leaves),
                       "pinched_bubble_terminals": sum(a == 0 or b == 0 for _, a, b, *_ in leaves),
+                      "pinched_bubble_terminals_with_Z": sum((a == 0 or b == 0) and w > 0 for _, a, b, _, w, _ in leaves),
+                      "distinct_tensor_rule_and_Z_pairs": len(row_powers),
+                      "distinct_pairs_applying_recurrence": sum(w > 0 for _, w in row_powers),
                       "checks": checks}, indent=2))
 
 

@@ -105,7 +105,7 @@ Z^w I^{D'}_{abc}
 \left(I^{D'}_{a-1,b,c}-I^{D'}_{a,b-1,c}\right).
 $$
 
-Each step lowers $w$ by one. The recurrence retains both signed daughters, all spectator powers and the external dot products in the tensor reduction. It eliminates explicit $Z$ on the full triangle for the 393 affected words in each graph. The 559 requested kernel and $Z$ combinations share 769 nodes. They end in 109 full-triangle kernels at $w=0$ and 324 pinched bubble kernels. These counts describe intermediate integrands. Independent momentum-space IBP and the original tensor table give 5,325 exact rational coefficient comparisons at two unequal-scale samples and one coincident sample. Reversing the relative contact sign failed on all 393 affected words in both graphs at each unequal-scale sample. [Transfer table](fixtures/two-loop-gg-s126-outer-isp.json.gz) · [Builder and exact checks](cluster/reduce_s126_outer_isp.py)
+Each step lowers $w$ by one. The recurrence retains both signed daughters, all spectator powers and the external dot products in the tensor reduction. It eliminates explicit $Z$ on the full triangle for the 393 affected words in each graph. The 559 requested kernel and $Z$ combinations share 769 nodes. They end in 109 full-triangle kernels at $w=0$ and 324 pinched bubble kernels. Of the pinched bubbles, 229 still have an explicit $Z$ power. Other outer dependence remains in tensor contractions and spectator numerators. Across the two graphs there are 477 distinct inner tensor rule and $Z$-power pairs. Of these, 372 require a recurrence step. Counting both graph ledgers, the checker makes 5,325 rational coefficient comparisons at two unequal-scale samples and one coincident sample. The coincident pinch difference vanishes identically. Independent momentum-space IBP supplies the unequal-scale scalar checks. Reversing the relative contact sign failed on all 393 affected words in both graphs at each unequal-scale sample. [Transfer table](fixtures/two-loop-gg-s126-outer-isp.json.gz) · [Builder and exact checks](cluster/reduce_s126_outer_isp.py)
 
 With unit powers on the six propagators, let $J_1$ and $J_Z$ denote the two-loop integrals with numerators $1$ and $Z$. In the top-exchanged routing, pinching $A$ takes native mask 222 to 218 (paper mask 62, $T_1[37]$), and pinching $B$ takes it to 214 (paper mask 94, $T_1[45]$). The two canonical bubble normalizations are $(1-2\epsilon)\epsilon^3\sqrt{G_2}$ and $T_1[80]=\epsilon^4\sqrt{R_2}\,J_1$. On the recorded physical sheets,
 
@@ -114,7 +114,7 @@ $$
                  +\frac{T_1[45]-T_1[37]}{\sqrt{G_2}} .
 $$
 
-The evaluation checks the native routing and positive roots. The separate bubble Laurent series also reproduce the formula before cancellation of their $(1-2\epsilon)$ factors. The measure is $d^Dk/(i\pi^{D/2})$ for each loop, $m_t^2=\mu^2=1$, with the raw gamma-function normalization. The 500 GeV point uses the exact rational representation of the stored binary64 event. The second point uses the five paper1 invariants with the fixed rational Higgs mass ratio $1562500/3003289$. [Canonical basis and boundary data](https://arxiv.org/abs/2312.08131) · [Scalar projection and convolution](cluster/evaluate_s126_isp_corner.py)
+The evaluation checks the native routing, both transported root labels and the positive roots. The optional ancillary check reads all 111 definitions in the original T1 basis and matches the three row numbers, propagator masks and insertions. The separate bubble Laurent series also reproduce the formula before cancellation of their $(1-2\epsilon)$ factors. The measure is $d^Dk/(i\pi^{D/2})$ for each loop, $m_t^2=\mu^2=1$, with the raw gamma-function normalization. The 500 GeV point uses the exact rational representation of the stored binary64 event. The second point uses the five paper1 invariants with the fixed rational Higgs mass ratio $1562500/3003289$. [Canonical basis and boundary data](https://arxiv.org/abs/2312.08131) · [Scalar projection and convolution](cluster/evaluate_s126_isp_corner.py)
 
 | Scalar integral $J_Z$ | Simple pole | Finite coefficient | Finite difference between $s_4$ and $s_0$ boundaries |
 |---|---:|---:|---:|
@@ -128,11 +128,41 @@ At 500 GeV the signed helicity-11 singlet coefficients combine the direct graph 
 | D0937, $n_l^1$ | $1100.41708+938.95720i$ | $1357.13924-283.73238i$ | $2125.70390+5160.21382i$ |
 | D0496, $n_l^0$ | $-41489.19134-83757.61913i$ | $-170941.68824+65080.38502i$ | $-306121.78109-776155.79442i$ |
 
-The propagated finite scalar uncertainties of the two sums are $5.70\times10^{-20}$ and $5.96\times10^{-18}$, conditional on the archived binary64 numerator fits. This graph pair contributes only to the displayed flavour powers. There are 530 and 531 other current sector-126 words respectively, and further weights can enter from mask 254. [Endpoint coefficients, native weights, signed results and source hashes](fixtures/two-loop-gg-s126-two-word-physical.json)
+The propagated finite scalar uncertainties of the two sums are $5.70\times10^{-20}$ and $5.96\times10^{-18}$, conditional on the archived binary64 numerator fits. Re-adding the original direct and induced binary64 weights at 90 decimal digits before convolution changes the finite sums by $5.79\times10^{-14}$ (D0937) and $5.73\times10^{-11}$ (D0496) in complex magnitude. This measures sensitivity to recombination. The additional digits in the archived signed sums are retained for arithmetic replay. This graph pair contributes only to the displayed flavour powers. There are 530 and 531 other current sector-126 words respectively, and further weights can enter from mask 254. [Endpoint coefficients, native weights, signed results and source hashes](fixtures/two-loop-gg-s126-two-word-physical.json)
 
 Starting from the stored inner table, numerator weights and transported scalar masters, the local replay took **1.433 s** end to end. Symbolic construction took 0.00320 s, exact validation took 0.710 s, and constructing the two endpoints and convolving the graph weights took 0.620 s. The rules are analytic and require zero interpolation probes. A one-CPU UBELIX gratis job reproduced both outputs byte for byte after decoding the symbolic table, in **3.577 s** of worker time and **8 s** of Slurm elapsed time. The earlier 38-master transports from $s_4$ and $s_0$ took 24.06 and 28.42 s at 500 GeV (preparation 1.81 and 3.22 s). At fixed-mass paper1 they took 10.39 and 6.21 s (preparation 1.41 and 2.81 s). [Measurements and 17 input hashes](fixtures/two-loop-gg-s126-outer-isp-checks.json) · [UBELIX batch script](cluster/s126_outer_isp.sbatch)
 
 ```sh
 work=$(mktemp -d)
 python -B reduction/cluster/replay_s126_outer_isp.py "$work/replay" > "$work/receipt.json"
+```
+
+The review replay adds unit-word boundary checks, verifies both transported root labels, and measures the effect of recombining the signed binary64 weights. It took 1.285 s locally (0.00286 s symbolic assembly, 0.635 s exact validation, 0.561 s for both endpoints and the signed contractions) and 1.902 s on one UBELIX gratis core, with 5 s of Slurm elapsed time. The receipt retains the original measurement above. The independent audit also tested the 769 recurrence nodes by direct Feynman-parameter quadrature and checked the pole through canonical weight three by integration in the paper routing. The reported two-loop finite values use both physical boundary transports.
+
+With the published ancillary archive unpacked, the following check verifies the exact masks and canonical factors of rows 37, 45 and 80. The SHA-256 of the version-2 T1 basis is `fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4`. [Published ancillary source](https://arxiv.org/abs/2312.08131)
+
+```sh
+python -B reduction/cluster/evaluate_s126_isp_corner.py --check-basis "$anc/T1/basis.m" \
+    | cmp - reduction/fixtures/two-loop-gg-s126-two-word-physical.json
+```
+
+To stage a fresh UBELIX run, set `run` to a new directory under the project mirror. Run this from the checkout containing the recorded inputs. Submit `sbatch --parsable reduction/cluster/s126_outer_isp.sbatch` from the staged directory on UBELIX.
+
+```sh
+python -B - "$run" <<'PY'
+import hashlib, json, shutil, sys
+from pathlib import Path
+run = Path(sys.argv[1])
+run.mkdir(parents=True, exist_ok=False)
+receipt = json.loads(Path("reduction/fixtures/two-loop-gg-s126-outer-isp-checks.json").read_bytes())
+lines = []
+for name, expected in receipt["inputs_sha256"].items():
+    target = run / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(name, target)
+    if hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"changed input {name}")
+    lines.append(f"{expected}  {name}")
+(run / "inputs_sha256").write_text("\n".join(lines) + "\n")
+PY
 ```
