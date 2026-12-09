@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T01:34:16Z",
-    "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
+    "timestamp": "2026-12-09T01:58:01Z",
+    "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -346,15 +346,19 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "open",
-      "summary": "Two-loop UV constants and selected massive-top insertions are available. The project has no released full-colour finite Born interference at this flavour power.",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open.",
       "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations.",
       "measurements": [],
       "source_ids": [
         "uv",
         "qq-finite-reference",
         "agarwal",
-        "chen-qq"
-      ]
+        "chen-qq",
+        "qq-gauge-uv",
+        "qq-gauge-golden"
+      ],
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
     },
     {
       "id": "qqbar-one_loop_square-2",
@@ -1222,9 +1226,330 @@
         "gg-nh-sign-fixed-values",
         "gg-nh-reproduction"
       ]
+    },
+    {
+      "id": "qq-gauge-rustred",
+      "stage": "IBP reduction",
+      "workload": "Two independent quark-channel signed RustRed table exports",
+      "summary": "Each export reconstructs the 544 undotted and 640 dotted targets across 19 families. The native recurrence checked every pushed-forward row in the shared ordered master basis. The extraction times exclude compilation.",
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "These are independent fixed-event table construction wall times.",
+      "measurements": [
+        {
+          "label": "500 GeV · table construction",
+          "kind": "wall",
+          "unit": "s",
+          "value": 19.877724571
+        },
+        {
+          "label": "1 TeV · table construction",
+          "kind": "wall",
+          "unit": "s",
+          "value": 20.49073657
+        },
+        {
+          "label": "Export CPU time",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The release recorded wall time only."
+        }
+      ],
+      "source_ids": [
+        "qq-gauge-golden",
+        "qq-gauge-tables",
+        "qq-gauge-uv"
+      ]
+    },
+    {
+      "id": "qq-gauge-native",
+      "stage": "Amplitude evaluation",
+      "workload": "Quark-channel gauge mass insertion and UV assembly, native production and replay",
+      "summary": "The single-thread native producer evaluated both events from fresh tables. A clean native CLI run used the released tables and reproduced all non-timing fields. The per-event components and cached contractions below come from the first run.",
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "The two total wall times are separate executions. Both exclude compilation and table construction. A hot contraction uses prepared numerators and scalar inputs.",
+      "measurements": [
+        {
+          "label": "Native total with fresh tables",
+          "kind": "wall",
+          "unit": "s",
+          "value": 47.070046335
+        },
+        {
+          "label": "Clean native total with bundled tables",
+          "kind": "wall",
+          "unit": "s",
+          "value": 50.871085785
+        },
+        {
+          "label": "500 GeV · native event evaluation",
+          "kind": "wall",
+          "unit": "s",
+          "value": 22.311313562
+        },
+        {
+          "label": "1 TeV · native event evaluation",
+          "kind": "wall",
+          "unit": "s",
+          "value": 23.876493385
+        },
+        {
+          "label": "500 GeV · hot gauge derivative contraction",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.0045318954
+        },
+        {
+          "label": "1 TeV · hot gauge derivative contraction",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.0027855529
+        },
+        {
+          "label": "Native CPU time",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The native receipts record elapsed wall time only."
+        }
+      ],
+      "source_ids": [
+        "qq-gauge-uv",
+        "qq-gauge-report",
+        "qq-run-comparison"
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "qq-gauge-heavy-uv",
+      "kind": "internal",
+      "label": "Quark-channel pure-gauge and single-heavy UV counterterms",
+      "summary": "The signed, bare-to-renormalized UV additions for the pure-gauge and unit single-heavy terms are complete through ε⁰ at both events. The finite gauge UV sum requires both the one-loop gauge amplitude and its mass derivative through ε¹. The bare two-loop and full renormalized values are open for both terms.",
+      "scope": "The conditional absolute estimates propagate the one-loop scalar, projection and conditioning errors with fixed Born projections and counterterm formulas. Shared graph and scalar systematics, the 1 TeV binary64 event displacement and final helicity-sum roundoff have no separate allowance.",
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization.",
+      "measurements": [
+        {
+          "label": "500 GeV · gauge · finite real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.016221382896206532
+        },
+        {
+          "label": "500 GeV · gauge · finite imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0009960415543944661
+        },
+        {
+          "label": "500 GeV · gauge · conditional absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.803340514599091e-11
+        },
+        {
+          "label": "500 GeV · unit-heavy · finite real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0012911857710770362
+        },
+        {
+          "label": "500 GeV · unit-heavy · finite imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.00032352013688381135
+        },
+        {
+          "label": "500 GeV · unit-heavy · conditional absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4809057251199813e-12
+        },
+        {
+          "label": "1 TeV · gauge · finite real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.6581015280542347e-05
+        },
+        {
+          "label": "1 TeV · gauge · finite imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.940204140696884e-07
+        },
+        {
+          "label": "1 TeV · gauge · conditional absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.652776448222997e-12
+        },
+        {
+          "label": "1 TeV · unit-heavy · finite real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.125583424188685e-07
+        },
+        {
+          "label": "1 TeV · unit-heavy · finite imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.2750741898409706e-07
+        },
+        {
+          "label": "1 TeV · unit-heavy · conditional absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4677791564464833e-13
+        }
+      ],
+      "source_ids": [
+        "qq-gauge-uv",
+        "qq-gauge-golden",
+        "qq-gauge-oracles",
+        "qq-gauge-replay"
+      ]
+    },
+    {
+      "id": "qq-gauge-positive",
+      "kind": "internal",
+      "label": "Quark-channel bare one-loop gauge amplitude and mass derivative through ε²",
+      "summary": "The central one-loop gauge amplitude and its internal-top-mass derivative reach ε² at both events. At 500 GeV the central and derivative projections each need 9 of 11 available elementary ε³ columns. Lower scalar orders use the existing 33-master transported bank.",
+      "scope": "The internal derivative holds on-shell spinors, momenta, couplings and μ fixed. At 1 TeV the scalar bank uses a fit to published finite-ε data. At 500 GeV the positive-order full amplitude and a separate heavy/light subtraction check the direct central ε² result. The ordinary D7 numerator holdout has zero sampling sites for derivative targets. Separate signed-integrand probes test the derivative.",
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization.",
+      "measurements": [
+        {
+          "label": "500 GeV · gauge amplitude · ε² real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.11347865114632671
+        },
+        {
+          "label": "500 GeV · gauge amplitude · ε² imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.009611991284982293
+        },
+        {
+          "label": "500 GeV · gauge amplitude · modeled absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.6700094105241287e-06
+        },
+        {
+          "label": "500 GeV · internal mass derivative · ε² real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.08445029713830003
+        },
+        {
+          "label": "500 GeV · internal mass derivative · ε² imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.17156447616276924
+        },
+        {
+          "label": "500 GeV · internal mass derivative · modeled absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.7912272972163751e-06
+        },
+        {
+          "label": "1 TeV · gauge amplitude · ε² real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.4605549549901777e-05
+        },
+        {
+          "label": "1 TeV · gauge amplitude · ε² imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.3693231160014932e-06
+        },
+        {
+          "label": "1 TeV · gauge amplitude · modeled absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.6620998277612506e-07
+        },
+        {
+          "label": "1 TeV · internal mass derivative · ε² real",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.921733703498582e-05
+        },
+        {
+          "label": "1 TeV · internal mass derivative · ε² imaginary",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.035061547682178e-06
+        },
+        {
+          "label": "1 TeV · internal mass derivative · modeled absolute error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.335469472487529e-07
+        }
+      ],
+      "source_ids": [
+        "qq-gauge-golden",
+        "qq-gauge-report",
+        "qq-gauge-uv",
+        "qq-numerator-holdout",
+        "qq-gauge-replay"
+      ]
+    },
+    {
+      "id": "qq-gauge-independent",
+      "kind": "internal",
+      "label": "Quark-channel signed rows, closure and derivative checks",
+      "summary": "A separate RustRed calculation matched every rational target row for both events. A Dirac trace checks the Born and leading pole signs. A closed-top Feynman-parameter mass variation checks the heavy derivative. At each event ten physics controls and eight corrupted acceptance inputs test the replay.",
+      "scope": "The 39 one-loop graphs comprise 25 gauge, 10 closed light and four closed top. Two reduction routes share the final scalar contraction and Born projection. The closed-top finite-difference stencil and scalar input uncertainties have distinct scopes. The library release check passed 108 tests with two pre-existing ignores.",
+      "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
+      "convention": "The input scale and unit conventions match the quark-channel UV counterterm. Absolute interference differences are in GeV⁻². The integrand discrepancy uses the native scaled metric.",
+      "measurements": [
+        {
+          "label": "Exact signed target rows per event",
+          "kind": "count",
+          "unit": "rows",
+          "value": 1184
+        },
+        {
+          "label": "Independent reduction families per event",
+          "kind": "count",
+          "unit": "families",
+          "value": 19
+        },
+        {
+          "label": "500 GeV · central ε² disagreement with flavour subtraction",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.3537638261772797e-16
+        },
+        {
+          "label": "500 GeV · largest scaled integrand derivative difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 3.782849294073288e-12
+        },
+        {
+          "label": "1 TeV · largest scaled integrand derivative difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 3.5983456355062554e-11
+        }
+      ],
+      "source_ids": [
+        "qq-gauge-uv",
+        "qq-gauge-golden",
+        "qq-gauge-report",
+        "qq-gauge-tables",
+        "qq-gauge-oracles",
+        "qq-gauge-mutations",
+        "qq-run-comparison"
+      ]
+    },
     {
       "id": "internal-mass-integrand",
       "kind": "internal",
@@ -2275,6 +2600,67 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7/benchmarks/renormalization/gg-heavy-mass-insertion/README.md",
       "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
       "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-uv",
+      "title": "Quark-channel gauge mass insertion, counterterms and uncertainty scope",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/README.md",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-golden",
+      "title": "Quark-channel fixed-event signed coefficients, budgets and table costs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/golden.json",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-report",
+      "title": "Quark-channel native projection, per-master demand and timing records",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/native-report.json.gz",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-oracles",
+      "title": "Independent quark-channel Born trace, pole and UV calculations",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/oracles.py",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-replay",
+      "title": "Quark-channel independent projection and acceptance replay",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/replay.py",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-tables",
+      "title": "Independent signed RustRed tables for the quark-channel projections",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/signed-tables.json.gz",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-gauge-mutations",
+      "title": "Quark-channel acceptance tests on deliberately perturbed inputs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/38beb9979cfabbf55b95620357fd3d6bb3c1d5ac/benchmarks/renormalization/qqbar-gauge-mass-insertion/mutation_checks.py",
+      "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-numerator-holdout",
+      "title": "Explicit numerator holdout and per-master sensitivity coverage",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/01fed77f0a89d5d3fc25a13cbede75427cbe8e2e/src/contraction/assembly.rs",
+      "revision": "01fed77f0a89d5d3fc25a13cbede75427cbe8e2e",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qq-run-comparison",
+      "title": "Fresh-table and clean native quark wall times and release test counts",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/0e001b92884925d1993d0c6a2045cf79f23a898d"
     }
   ]
 }

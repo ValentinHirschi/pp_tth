@@ -1,0 +1,31 @@
+{
+  "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+  "measurement_utc": "2026-12-09T01:58:59.389618+00:00",
+  "scope": "Native producer wall time over both events, excluding compilation and RustRed table construction. The first run consumed freshly rebuilt tables. The independent clean CLI run reused the released signed tables.",
+  "fresh_tables_native_wall_s": 47.070046335,
+  "bundled_tables_native_wall_s": 50.871085785,
+  "cpu_seconds": null,
+  "cpu_scope": "No CPU time recorded.",
+  "stable_report_sha256_after_removing_timing": "3d6dfd2d717b4c4be2e1682eb407e098f370b8982957644813480443789c6eb7",
+  "removed_timing_fields": [
+    "boundary_and_kernel_seconds",
+    "construction_seconds",
+    "contraction_seconds",
+    "load_seconds",
+    "reduction_seconds",
+    "seconds",
+    "setup_seconds",
+    "total_seconds",
+    "transport_seconds",
+    "verify_seconds"
+  ],
+  "library_release_tests": {
+    "passed": 108,
+    "failed": 0,
+    "preexisting_ignored": 2
+  },
+  "release_receipt_sha256": {
+    "clean_cli_comparison": "338d9e504d59065144456b09fbf02fa492a2b66a671210853aa69c4bb7ba19bd",
+    "verification": "3a96aac6ffdb3969fd67a10a4d0acdb5ad3cda13b9a33adffcdc126f02ea37d6"
+  }
+}
