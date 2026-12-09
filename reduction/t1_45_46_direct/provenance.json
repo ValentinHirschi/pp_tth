@@ -1,0 +1,131 @@
+{
+ "schema": "ttH-t1-45-46-direct-release-provenance-v1",
+ "original_review": {
+  "role": "independent review agent (no T1 DE, transport, compiled or witness247 input before the freeze)",
+  "token_free_milestone": "milestones/t1-45-46-direct-independent.json in the private campaign directory post-maintenance-20261209T0909Z (not shipped)",
+  "milestone_sha256": "4a4a0f08b149e07955aa30e1ba6897ebb124bae9587f1af4f3b60a3219fbd252",
+  "verdict": "PASS-NO-DEFECT",
+  "frozen_utc": "2026-12-09T10:32:31Z",
+  "compared_utc": "2026-12-09T10:38:05Z",
+  "freeze_strictly_precedes_comparison": true,
+  "original_files_sha256": {
+   "derive_map.py": "2a8f298c84ef084756a0c33ca0f1e147ebe6bce9b21436c6689794a43f31b00f",
+   "direct_eval.py": "e755b2df983453db7bfec6ef24b8e43fccba5f9f1ac82e7eea4c263340127e46",
+   "compare_and_propagate.py": "7c68e6ca814a7d93354137fa4b995b1ea2928e2e446c5b3c8301716ff8ff1489",
+   "derived_map.json": "87473839d1c3a52813e4628b3de6d63f8664317c722b6a7536db7d54af45acc9",
+   "frozen_reference.json": "253f0a840269f18919964ada6d8afb90a1082c7242e03b2e0e385898c6616b89",
+   "FROZEN.sha256": "fca130091a9188ad5013db734d735372ac0e83ce8e17d41570e493a1ab841c59",
+   "post_freeze_comparison.json": "6efe06b1725af84d6b19fd9517f0c66dff8403387bf6b14646ea26eabc276b81"
+  },
+  "shipped_unchanged": [
+   "receipts/derived_map.json",
+   "receipts/frozen_reference.json",
+   "receipts/FROZEN.sha256"
+  ]
+ },
+ "release_port": {
+  "statement": "The three review scripts are shipped with only input/output path changes. Numerical code is unchanged.",
+  "derive_map.py": "reads the T1 propagator lines from upstream-paper-lines.json and basis.m/roots.m text from ../sector247_common_five_line/paper-tables.json (same pinned upstream SHA-256) instead of the unshipped arXiv source; output is byte-identical (sha256 8747...acc9) to the derived_map.json the freeze records.",
+  "direct_eval.py": "reads receipts/derived_map.json; writes only into T1_DIRECT_OUT and refuses receipts/, so the committed freeze cannot be overwritten.",
+  "compare_and_propagate.py": "reads the 247->214 coefficients from the public 9740de1 package (target 214, class 'combined', byte-identical records to the producer rows '|16|<class>|all' the review read) and cross-checks against public projections.json instead of the private common-247 milestone. Every numerical field of the regenerated comparison equals the review's own file; only timestamps, timings and two provenance key names differ."
+ },
+ "inputs_sha256": {
+  "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": {
+   "sha256": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+   "use": "native propagators and archived chart (map derivation)"
+  },
+  "benchmarks/oracle/native_planar/events.json": {
+   "sha256": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+   "use": "three chart coordinates, no master values (map derivation)"
+  },
+  "reduction/sector247_common_five_line/paper-tables.json": {
+   "sha256": "5d9826f4c971843abbdfb1d652dd33c5a71a86f82bbe76cd6e47e97ae117dd21",
+   "use": "literal basis.m rows 39,40,45,46 and roots.m radicands (map derivation)"
+  },
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": {
+   "sha256": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+   "use": "post-freeze comparator: native RustFlow bank e951f88"
+  },
+  "benchmarks/oracle/native_planar/bank-paper1.json.gz": {
+   "sha256": "253ac7333295f770a3dcb70698a48da43f5bcc240a9303419b8214021b4fea2b",
+   "use": "post-freeze comparator: native RustFlow bank e951f88"
+  },
+  "benchmarks/oracle/native_planar/bank-fresh.json.gz": {
+   "sha256": "c0ce217505decae51c6c4746bea776d10f47f0c7112c4f1ddaaae0a5ba1d5761",
+   "use": "post-freeze comparator: native RustFlow bank e951f88"
+  },
+  "benchmarks/two-loop-D0409-matched-masters.json": {
+   "sha256": "74bd4dfb1e3f8a81e74a8364803b32596f342d81f61603fe27761b2229247b11",
+   "use": "post-freeze comparator: archived s4 transport"
+  },
+  "benchmarks/two-loop-D0409-independent-sources.json": {
+   "sha256": "22fcf4e362213aec52b67969e2fdc2ca45cdafe3d05e99b5a5307084941198ac",
+   "use": "post-freeze comparator: archived s0 independent boundary"
+  },
+  "benchmarks/two-loop-D0937-planar-daughters.json": {
+   "sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+   "use": "post-freeze comparator: archived s4 D0937 transport"
+  },
+  "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": {
+   "sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+   "use": "post-freeze comparator: paper1 s4 transport"
+  },
+  "benchmarks/oracle/compiled_tth/comparison.py": {
+   "sha256": "25c4bb6e3f32d6424115748840d5e46934e1b657ef1af0bd6cefb4935acb7c82",
+   "use": "post-freeze comparator: compiled PentagonFunctions++ reader (run read-only)"
+  },
+  "benchmarks/oracle/compiled_tth/compiled-values.json.gz": {
+   "sha256": "0cc6527547bb3fdbe8a3109efcc2f1b4ff65749791e31de4273992ddf98e4026",
+   "use": "post-freeze comparator: compiled quad-double values"
+  },
+  "benchmarks/oracle/compiled_tth/public-basis.json.gz": {
+   "sha256": "91de707b395a08972eaa289ad6323b7b9669ec8a16a295310928e4aed80100dd",
+   "use": "post-freeze comparator: compiled basis projection"
+  },
+  "benchmarks/oracle/compiled_tth/points.py": {
+   "sha256": "d6a18ca2f35d082e90def175222cc77642262b5d4e49e752bc67fc41462e134e",
+   "use": "post-freeze comparator: compiled chart points"
+  },
+  "benchmarks/oracle/two_loop/check_planar_masters.py": {
+   "sha256": "b9ad4f8e90954884a8bfa7baae7a9e9610e37081c77b2b1a08e8b3d8f65512de",
+   "use": "imported by compiled_tth/comparison.py"
+  },
+  "reduction/sector215_born/coefficients.json.gz": {
+   "sha256": "7e748eebf073b4a0f413053550a8831bbc60b8b2372f04b0c7ad873e267bac31",
+   "use": "fixed #197 sector-215 coefficients (two-row propagation)"
+  },
+  "reduction/sector215_born/born.json": {
+   "sha256": "ccad38f3a519ef58a54c60ade5e4fce77b7f9d0c00a3b5d0ccff464913098aab",
+   "use": "published #197 per-row values (contraction cross-check)"
+  },
+  "reduction/sector247_common_five_line/coefficients.json.gz": {
+   "sha256": "19d7b4901280ccdd72f605e5ff04f05514dbc8374aab7c600b07ca900e594ae1",
+   "use": "fixed 9740de1 247->214 coefficients (two-row propagation)"
+  },
+  "reduction/sector247_common_five_line/projections.json": {
+   "sha256": "41aa7baede83c566ef8c9fe0ad5fbc597d7f29512083d2cbfa1113bcf9179662",
+   "use": "published 9740de1 214->T1[45,46] Born values (contraction cross-check)"
+  },
+  "benchmarks/oracle/native_planar/manifest.json": {
+   "sha256": "00ca92ab6176a5de4fa2ea4e43a294f6b3c5d8a544aba673ad1af515e86f44ee",
+   "use": "credited bank manifest (not read by the code)"
+  },
+  "benchmarks/oracle/compiled_tth/manifest.json": {
+   "sha256": "b6e3c6a22ea2ddd8c5575c2c30603b2c90e236e8fd6b846f39a4c7ff7f3fd1ec",
+   "use": "credited compiled manifest (not read by the code)"
+  }
+ },
+ "credited_prior_evidence": {
+  "native_planar_bank_e951f88": "Native RustFlow DE bank (s0 AMFlow primary, s1/s4 DiffExp) for all 111 T1 rows at the three charts. Post-freeze comparator only.",
+  "compiled_tth": "PentagonFunctions++ v5.0.1 quad-double evaluation with its own AMFlow boundary. Shares the published canonical basis and DE-derived functions. Post-freeze comparator only.",
+  "common_247_9740de1": "Fixed exact 247->214 coefficients and published Born values; the review notes rows 41-46 lack a published D0409 anchor.",
+  "sector215_born": "#197 fixed coefficients; its README lists T1[45,46] as transport-only before this control.",
+  "t1_box_direct": "Earlier direct Feynman/Lee-Pomeransky control of T1 rows 39-44 (and sector-118 prototype rows). It does not cover rows 45/46, is not public, and is not used or shipped here.",
+  "NONPLANAR_S126": "Uses T1[45] via the outer-ISP identity through weight 3 in paper routing; no direct weight-4 native mask-214 control."
+ },
+ "not_claimed": [
+  "No new Born increment: the Born numbers are fixed-coefficient two-row effects of replacing transported T1[45,46] by the direct values.",
+  "No independent upstream IBP or D0409 anchor for rows 45/46: the coefficients of #197 and 9740de1 are held fixed and not re-derived.",
+  "Not the native mask-94/158 five-invariant project (T1 rows 49-52), which is a separate integral family."
+ ]
+}
