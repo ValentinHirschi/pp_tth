@@ -144,7 +144,9 @@ Each limit is stated next to its control.
 | Transport vs exact Feynman-parameter tadpoles/bubbles, ε¹ and ε² | ≤ 2.3e-15 scaled; ≤ 0.58 (ε¹) and 7e-5 (ε²) of the combined error | Triangles and up |
 | Independent Feynman-parameter anchors (`anchor_squared.py`): Euclidean triangles q q̄ 17, 18 and gg 21, 24, 32, plus the timelike (0, 0, s; m_t³) triangle gg 31 on the +i0 sheet, ε⁰…ε² | All within transport error + quadrature error, worst 0.26 of the allowance; ε⁰ agrees with OneLOop to 1e-14 | Boxes and pentagons (none is Euclidean here); 17 of 23 gg triangles |
 | Anchor mutations: col 31 ε² × (1 + 1e-6), conjugated col 31 ε¹ or ε², q q̄ col 17 ε¹ + 1e-12, swapped ε¹/ε² | All caught | |
-| D061 native AMF record, gg column 72, same binary64 chart, 12 digits, ε⁻²…ε¹ | ε¹ differs by 2.8e-17, 4e-8 of the transport error | Pentagon ε² (no external value exists) |
+| Direct physical-sheet ε¹/ε² parameter integrals for four boxes and five pentagons at 500 GeV (nine gg master columns, six identical q q̄ definitions) | ε² differences from transport 3.41e−10 to 2.21e−7. The checked directions account for 98.02% of the gg and 98.99% of the q q̄ modelled box/pentagon ε² contribution to the finite square. | Remaining box/pentagon directions, ε³ and other 500 GeV kinematic points |
+| Independent Cheng–Wu/hypergeometric box integrals with real Gauss–Legendre quadrature, gg 41, 44 and 45 | At 500 GeV, ε² differs from native transport by 8.32e−13 to 1.10e−11. At 1 TeV gg 44 agrees with the conditioned published boundary to 8.64e−13. | Other box geometries and the dimension-shifted pentagon integral |
+| D061 native AMF record, gg column 72, same binary64 chart, 12 digits, ε⁻²…ε¹ | ε¹ differs by 2.8e-17, 4e-8 of the transport error | D061 stops at ε¹ |
 | MadLoop: 2Re⟨M₋₂\|M_k⟩ = r Re V_k, k ≤ 0, μ = 1 GeV | 2.4e-13 (q q̄), 2.7e-11 (gg) | ε¹, ε² of M1 |
 | Quadratic light coefficient: q q̄ L vs closed form ε⁻¹…ε²; \|L\|² spin sum; gg L vs MadLoop | 3.5e-16; 3.9e-16; 1.0e-12 of the Born | nl0, nl1 |
 | Historical OneLOop release (`squared_expected.json`, 62 complete archived entries) | Reproduced exactly; its 8 incomplete totals equal known_part + the new terms to 1.9e-16 | |
@@ -158,7 +160,7 @@ No published or independent |M1|² exists at this point. All |M1|² values here 
 ### Limits (500gev-positive)
 
 - **ε³ of the 3–5-line masters.** It is not available to 2 digits from the published boundary. The ε³ fit uncertainty is 6.6e-3, and the native kernel propagates it to 0.19 (q q̄) and 0.26 (gg), so the run refused it. As a result |M1|² at ε¹ is incomplete.
-- **External positive-order checks.** No external value exists for ε² of boxes and pentagons. Only D061 (ε¹, one pentagon), the two-leg route and the boundary-fit model test them. Triangles are anchored independently.
+- **Independent positive-order checks.** Direct physical-sheet integrations now test ε¹ and ε² for nine 500 GeV box/pentagon masters. Together the corresponding columns cover 98.02% (gg) and 98.99% (q q̄) of the modelled ε² contribution from 46 and 13 measured box/pentagon directions. Replacing the selected ε¹ and ε² coefficients simultaneously would shift the renormalized finite totals by +1.19e−9 and +2.68e−12 GeV⁻². The selected fractions of the entire renormalized finite-error model are 97.55% and 98.75%. The published finite-square uncertainties still apply. D061 supplies an additional gg 72 check through ε¹, with its post-freeze integration refinement reported separately. [Frozen coefficients, sensitivity denominators and replay](one_loop_squared/physical_box_pentagon/README.md)
 - **Events and schemes.** The release covers one event per energy. There is no CDR, FDH or IR-subtracted (hard) |M1|², and no q g channel.
 
 ### Release files (all new except `replay_squared.py`)
