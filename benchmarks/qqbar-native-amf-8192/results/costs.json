@@ -1,0 +1,128 @@
+{
+ "tier_a_default_step_campaign": {
+  "slices": 29,
+  "solver_wall_seconds": "13813.4",
+  "new_samples": 168,
+  "exit_codes": [
+   1,
+   124
+  ],
+  "last_slice": {
+   "stamp": "20261208-070033",
+   "epoch": "29",
+   "seconds": "373.4",
+   "exit": "1",
+   "new_samples": "0"
+  },
+  "last_slice_error": [
+   "Error: \"resource limit: Taylor continuation step budget exhausted\""
+  ],
+  "columns_cached_when_8192_campaign_started": [
+   2,
+   5,
+   0
+  ]
+ },
+ "tier_b_8192_step_campaign": {
+  "slices": 46,
+  "solver_wall_seconds": "54421.1",
+  "new_samples": 136,
+  "timeouts_exit_124": 45,
+  "successes_exit_0": 1,
+  "supervisors": [
+   {
+    "slices": 7,
+    "solver_wall_seconds": "8400.0",
+    "new_samples": 37,
+    "first": "20261208-073356",
+    "last": "20261208-112723"
+   },
+   {
+    "slices": 39,
+    "solver_wall_seconds": "46021.1",
+    "new_samples": 99,
+    "first": "20261208-163318",
+    "last": "20261209-194639"
+   }
+  ]
+ },
+ "tiers_a_plus_b_total_cold": {
+  "slices": 75,
+  "solver_wall_seconds": "68234.5",
+  "hours": 18.954027777777778
+ },
+ "tier_c_final_incremental_epoch": {
+  "slice_wall_seconds": "420.6",
+  "new_samples": 1,
+  "boundary_seconds": 416.549137587,
+  "boundary_cache_hit": false,
+  "columns_already_in_scalar_cache": 15,
+  "group_sizes": [
+   2,
+   5,
+   8,
+   18
+  ]
+ },
+ "tier_d_warm_per_event": {
+  "in_event_seconds": {
+   "archived": {
+    "numerator": 0.4212211039999999,
+    "reduction": 0.9805546039999999,
+    "master_transport": 0.001187935,
+    "projection": 0.005370514,
+    "sum": 1.4083341569999999,
+    "charts": 0
+   },
+   "nearby2": {
+    "numerator": 0.350407321,
+    "reduction": 0.9126590909999999,
+    "master_transport": 0.023379652,
+    "projection": 0.001448187,
+    "sum": 1.2878942509999998,
+    "charts": 1
+   }
+  },
+  "cache_hit_replay_whole_process_seconds": 3.775874935090542,
+  "cache_hit_replay_boundary_load_seconds": 0.089606522,
+  "cache_hit_replay_one_time_setup_seconds": {
+   "compile_numerator_programs": 0.298605338,
+   "physical_connection": 0.708641118
+  },
+  "cache_hit_replay_in_event_seconds": {
+   "archived": 1.3218064,
+   "nearby2": 1.2919238159999997
+  },
+  "cache_hit_replay_max_rss_MiB": 57.1,
+  "text_table_reassembly_whole_process_seconds": 1.547
+ },
+ "madloop_median_seconds": {
+  "archived": {
+   "one_summed_call": 0.0029356244,
+   "sixteen_fixed_calls": 0.0219508822
+  },
+  "nearby2": {
+   "one_summed_call": 0.002925418,
+   "sixteen_fixed_calls": 0.0219012578
+  }
+ },
+ "slowdown_native_warm_nearby2_over_madloop": {
+  "archived": {
+   "sixteen_helicities": 58.67163967560264,
+   "one_summed_call": 438.7122041225709,
+   "transport_only_over_sixteen_helicities": 1.0650894021926827
+  },
+  "nearby2": {
+   "sixteen_helicities": 58.80457929681097,
+   "one_summed_call": 440.24281350562546,
+   "transport_only_over_sixteen_helicities": 1.0675027075385597
+  }
+ },
+ "cold_total_over_madloop_sixteen_nearby2": 3115551.6556679225,
+ "exclusions": [
+  "solver wall time inside the solver lock only; waits for the shared lock are excluded",
+  "timed-out slices discard in-flight work, which is counted because it was spent",
+  "one interrupted 8192-step epoch left an empty log and is not counted",
+  "single Rayon worker on a shared AMD EPYC 9754 host"
+ ]
+}
