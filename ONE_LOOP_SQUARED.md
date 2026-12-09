@@ -40,7 +40,7 @@ The total poles are:
 | gg | bare | 3.962935833e-06 | −1.129849860e-04 | 1.570001695e-03 | −1.395128642e-02 ± 1.1e-10 |
 
 - **Conversions.** Native × (16π²)² is the coefficient of (α_s/4π)² with the Born couplings stripped. For q q̄ renormalized that gives 204.522. Divide by 36 (q q̄) or 256 (gg) for the initial-state average.
-- **ε¹.** |M1|² at ε¹ needs M1 at ε³. The 3-, 4- and 5-line masters are not available at ε³ (see [Limits](#limits-500gev-positive)), so ε¹ is reported as `incomplete`, with a null value.
+- **ε¹.** |M1|² at ε¹ needs M1 at ε³. The transported 3-, 4- and 5-line masters are not available at ε³ (see [Limits](#limits-500gev-positive)), so this release reports ε¹ as `incomplete`, with a null value. The ε¹ coefficient is provided separately by the follow-on package [`eps1_500gev`](#follow-on-ε¹-of-the-archived-500-gev-event-eps1_500gev), which integrates those masters directly through ε³.
 - **Scheme.** Bare and renormalized HV only, at μ² = 1 GeV². The μ = m_t projection is used only as a scale control.
 
 ### Per-n_l² double virtual (a separate quantity)
@@ -159,7 +159,7 @@ No published or independent |M1|² exists at this point. All |M1|² values here 
 
 ### Limits (500gev-positive)
 
-- **ε³ of the 3–5-line masters.** It is not available to 2 digits from the published boundary. The ε³ fit uncertainty is 6.6e-3, and the native kernel propagates it to 0.19 (q q̄) and 0.26 (gg), so the run refused it. As a result |M1|² at ε¹ is incomplete.
+- **ε³ of the 3–5-line masters.** It is not available to 2 digits from the published boundary. The ε³ fit uncertainty is 6.6e-3, and the native kernel propagates it to 0.19 (q q̄) and 0.26 (gg), so the run refused it. As a result |M1|² at ε¹ is incomplete in this release. The follow-on [`eps1_500gev`](one_loop_squared/eps1_500gev/README.md) obtains ε³ by direct integration instead (estimated errors, no independent ε³ reference).
 - **Independent positive-order checks.** Direct physical-sheet integrations now test ε¹ and ε² for nine 500 GeV box/pentagon masters. Together the corresponding columns cover 98.02% (gg) and 98.99% (q q̄) of the modelled ε² contribution from 46 and 13 measured box/pentagon directions. Replacing the selected ε¹ and ε² coefficients simultaneously would shift the renormalized finite totals by +1.19e−9 and +2.68e−12 GeV⁻². The selected fractions of the entire renormalized finite-error model are 97.55% and 98.75%. The published finite-square uncertainties still apply. D061 supplies an additional gg 72 check through ε¹, with its post-freeze integration refinement reported separately. [Frozen coefficients, sensitivity denominators and replay](one_loop_squared/physical_box_pentagon/README.md)
 - **Events and schemes.** The release covers one event per energy. There is no CDR, FDH or IR-subtracted (hard) |M1|², and no q g channel.
 
@@ -194,6 +194,23 @@ Measured on the shared login node, one thread unless noted.
 | Campaign (not repeated here) | Symbolica permit: 3183 s queued, 93.1 s held. Transports: q q̄ 1.6 s, gg 15.2 s cold; 0.8 / 1.7 s warm. Refused ε³ attempts: 0.7 / 6.6 s. √490 legs and two-leg checks: 3.6 + 2.3 / 12.3 + 9.4 s. Exporter: 38.9 s. Builds: master_bank 210 s, exporter dependencies 8 min. |
 
 No native, transport or Symbolica work was repeated for this release.
+
+## Follow-on: ε¹ of the archived 500 GeV event (`eps1_500gev`)
+
+```sh
+python -B one_loop_squared/eps1_500gev/release_eps1.py --check
+```
+
+[`one_loop_squared/eps1_500gev`](one_loop_squared/eps1_500gev/README.md) gives S[1], the ε¹ coefficient of |M1|² at the same event with the same conventions. It has both channels and both schemes with the n_l split, the pair decomposition, signed per-helicity values with their own errors, and the scope of every ε³ test. M1 at ε³ comes from native depth-5 IBP weights and direct physical-sheet integrations of all 69 distinct 3–5-line masters. ± is an **estimated** (empirical two-representation) error, not a rigorous bound, and no independent ε³ reference exists.
+
+| Channel | Scheme | S[1] total (n_l = 5) | ± (estimated) |
+|---|---|---:|---:|
+| q q̄ | renormalized | −4.6680276571e−02 | 2.9e−09 |
+| q q̄ | bare | −1.0172567349e−01 | 4.0e−09 |
+| gg | renormalized | −2.9024082930e−01 | 3.9e−07 |
+| gg | bare | −4.5015043987e−01 | 4.5e−07 |
+
+The tables, pins and `--check` of `500gev-positive` above are unchanged and still report ε¹ as `incomplete`.
 
 # Historical release (500 GeV through ε⁻², 1 TeV complete)
 
