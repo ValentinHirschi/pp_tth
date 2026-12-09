@@ -5,6 +5,7 @@ At the archived 500 GeV and 750 GeV events, this release gives the signed real a
 - Class values, uncertainty budgets, per-graph fragments, pole tests and timings. [Release data](qqbar-topline-nl.json)
 - The driver, two numerical integration engines and analytic checks. [Source](qqbar_topline_nl/)
 - Eight graph records frozen from the native inventory. [Graph records](qqbar-topline-nl-graphs.jsonl)
+- Independent numerical review and tests for each publication correction. [Review receipt](qqbar_topline_nl/REVIEW.md)
 
 ## Results
 
@@ -129,6 +130,8 @@ The n_l coefficient is the same whether the top quark is decoupled from α_s or 
 
 **Bare, UV-renormalised and hard coefficients.** The bare series uses d^Dk/(iπ^{D/2}) per loop at μ² = 1 GeV². The UV-renormalised series includes e^{εγ_E}(μ²)^ε per loop and the counterterms listed above. Write M_ren = Z H in the minimal Becher–Neubert IR scheme. At two loops H₂ = M₂,ren − Z₁H₁ − Z₂B. In this projection Z₁H₁ has no term with the light bubble on the top-line gluon. Z₂ consists of poles, and the four-dimensional HV Born B is independent of ε. Consequently Z₂B removes the predicted infrared poles and contributes zero at ε⁰. The finite hard coefficient therefore equals the ε⁰ entry of the UV-renormalised series. A different subtraction scheme or an ε-dependent Born requires its own finite conversion. [Becher and Neubert, Eqs. (14)–(18)](https://arxiv.org/pdf/0904.1021)
 
+The UV coupling counterterm (4/3)T_F n_l/ε multiplies the renormalised one-loop top-line amplitude. Its ε¹ coefficient enters the two-loop ε⁰ quoted here. In the full quark channel the separate one-loop light bubble on the s-channel gluon also has positive ε powers. Its product with the simple pole of Z₁ contributes a finite IR subtraction in that separate topology.
+
 ## Precision
 
 **Uncertainty model.** Every reported component has its own uncertainty, given separately for Re and Im, per event:
@@ -159,7 +162,7 @@ For the six finite results, the following entries show signed differences and th
 | 750 GeV | μ = m_t | -6.22e-15 / +8.77e-13 | 1.76e-12 / 8.10e-11 | 2.87e-13 / 1.17e-12 |
 | 750 GeV | μ = 1 GeV | +4.44e-13 / +2.39e-13 | 2.84e-11 / 5.59e-11 | 8.13e-14 / 1.18e-13 |
 
-The tables show absolute deviations in GeV⁻² for Re / Im. A radial variant is compared with R and a projective variant with P. The producer-settings row is a historical diagnostic. The reported δ is an empirical error estimate on R and carries no statistical confidence level.
+The tables show absolute deviations in GeV⁻² for Re / Im. A radial variant is compared with R and a projective variant with P. The producer-settings row is a historical diagnostic. The reported δ is an empirical error estimate on R and carries no statistical confidence level. Eleven significant digits identify the displayed central values for replay. Across the twelve finite components, −log₁₀(δ/|component|) ranges from **3.1 to 6.4 digits**. The smaller P − R differences alone give 5.0 to 7.5 digits. At 750 GeV and μ = m_t the imaginary component has the lowest accuracy, about 3.1 digits.
 
 **500 GeV (archive_index 0)**
 
@@ -236,16 +239,16 @@ The analytic eikonal pole tests the raw box integral at gluon powers 1 and 1+ε,
 
 The radial box is therefore the more accurate route at the poles.
 
-**What dominates δ.** At the finite parts δ is dominated by one variant: BOX_A (D132) at deformation λ = 2. It moves that box's raw ε⁰ by 3.8×10⁻⁶ (500 GeV) and 1.9×10⁻⁵ (750 GeV) relative. Everything else agrees with the λ = 4 central value:
+**What dominates δ.** Changing the radial deformation from λ = 4 to 2 on D132 gives the largest finite class variation. Every cell below compares the complex **dressed** bare two-loop ε⁰ of a box with its radial central value, using |difference|/|central|. The bubble has an ε⁻¹ pole, so the ε¹ coefficient of the raw box integral contributes to the dressed ε⁰. The fixture records these diagnostics under `events.*.dressed_box_finite_relative_deviations`.
 
-| check against the central box | relative difference at ε⁰ |
-|---|---|
-| BOX_B at λ = 2 | ≤ 1.2×10⁻⁸ |
-| order variant (q = 7) | ≤ 9.6×10⁻⁸ |
-| ladder variant (depth 8) | ≤ 2×10⁻¹⁷ |
-| independent route | ≤ 1.6×10⁻⁷ |
+| event | dressed box | radial λ = 2 | radial q = 7 | radial ladder depth 8 | radial ε-circle variation | projective − radial |
+|---|---|---:|---:|---:|---:|---:|
+| 500 GeV | D132 (BOX_A) | 2.84e-06 | 2.32e-08 | 6.12e-10 | 8.50e-16 | 1.58e-07 |
+| 500 GeV | D131 (BOX_B) | 1.28e-08 | 9.81e-09 | 9.31e-10 | 6.01e-16 | 1.23e-07 |
+| 750 GeV | D132 (BOX_A) | 2.35e-05 | 1.21e-07 | 5.57e-09 | 7.90e-16 | 1.50e-07 |
+| 750 GeV | D131 (BOX_B) | 2.57e-08 | 1.96e-08 | 4.21e-09 | 8.66e-16 | 1.40e-08 |
 
-The λ = 2 BOX_A run passes the contour sign audit and enters δ. Across the twelve real and imaginary finite components in the results table, δ is 2.0 to 284 times the absolute P − R difference.
+The λ = 2 BOX_A run passes the contour sign audit and enters δ. Across the twelve real and imaginary finite components in the results table, δ is 2.05 to 283.22 times the absolute P − R difference.
 
 **Two-route agreement after the refinement.**
 
@@ -385,10 +388,10 @@ The environment helper tries importable mpmath, then `MPMATH_PATH` as a site-pac
 | step | wall | summed integration task time | coverage |
 |---|---:|---:|---|
 | producer’s original `--check` | 119 s | — | radial samples and controls |
-| release `--check` from a clean source archive | 417.6 s | — | 116 checks passed, including sampled P integrations and component-budget checks |
+| release `--check` with projective samples and component budgets | 417.6 s | — | 116 checks passed in a clean source archive, before the two chart-admission controls |
 | `--full`, 80 local workers | 8,066.2 s total (8,016.6 s pool) | 150,543 s R + 160,874 s P | both archived events, 192 radial tasks and 736 projective sectors, including variations |
 | producer’s analysis of the saved raw values | 47.9 s | — | both events and all variations |
-| release reanalysis of the same raw values | 35.9 s | — | both routes, new diagnostics and fixture provenance |
+| reviewed release reanalysis of the same raw values | 38.0 s | — | both routes, dressed box diagnostics and fixture provenance |
 | rational-mass `--point`, 16 local workers | 7,432.9 s total (7,431.3 s pool) | 39,220 s R | central + order at a third chart, concurrent with the full run |
 
 R accounted for 14,380 summed task-seconds on the two central archived points, and P for 46,585. Boxes accounted for over 99% of the aggregate task time in each route. The fixture records totals by setting and the integration, analysis and worker timings separately.
@@ -401,7 +404,7 @@ The original radial source `topline.py` has SHA-256 `63d4cdf1242bc30e5f50a402fa7
 
 ## Reach: rational mass, five invariants
 
-The input chart accepts six rationals, h = m_H²/m_t² and the five invariants s, t₁₃, t₁₄, t₂₃ and t₂₄ in units of m_t², plus a rational top mass. It converts the chart to numerical four-momenta for integration. The demonstrated point uses **h = 12/23**, m_t = 1733/10 GeV and the five invariants from archive event 0. This gives m_H ≈ 125.177 GeV. It shares the mass ratio with Agarwal et al. Their published finite amplitudes refer to different phase-space points and colour combinations. [Agarwal et al., Appendix A.6](https://arxiv.org/html/2402.03301v3)
+The input chart accepts six rationals, h = m_H²/m_t² and the five invariants s, t₁₃, t₁₄, t₂₃ and t₂₄ in units of m_t², plus a rational top mass. For a regular physical point, all outgoing energies and the two-dimensional transverse Gram determinant must be positive. The driver checks those conditions with rational arithmetic before constructing numerical four-momenta and checks p_H²/m_t² against h to 10⁻¹¹. The demonstrated point uses **h = 12/23**, m_t = 1733/10 GeV and the five invariants from archive event 0. This gives m_H ≈ 125.177 GeV. It shares the mass ratio with Agarwal et al. Their published finite amplitudes refer to different phase-space points and colour combinations. [Agarwal et al., Appendix A.6](https://arxiv.org/html/2402.03301v3)
 
 ```sh
 python3 -B benchmarks/qqbar_topline_nl/tl_release.py --point --mt 1733/10 -j 16 \
@@ -417,6 +420,8 @@ python3 -B benchmarks/qqbar_topline_nl/tl_release.py --point --mt 1733/10 -j 16 
 
 Born ⟨B|B⟩ = 1.5533424388214402e-03 GeV⁻². Becher–Neubert ε⁻²/ε⁻¹ deviations: 3.1e-14 / 1.3e-13 at μ = m_t and 2.7e-14 / 1.4e-13 at μ = 1 GeV.
 At this chart the central R integration took **9,694 summed task-seconds** (2.69 task-hours), with 29,526 more for the order variant. The full `--point` command took **39,220 summed task-seconds** (10.89 task-hours) and 2 h 3 min 53 s elapsed on 16 workers. The run timed the central integrals inside that combined job. A standalone central wall time and a new-point two-route budget remain unmeasured. The component shifts in this table compare only the two radial orders. Threshold neighbourhoods and a phase-space scan remain untested. The original point output has SHA-256 `d7f11426fa4a376a0e4ab4bef92a7f8a04e614bb03b8104aeedfc31059e0b41f`.
+
+Both radial settings use λ = 4. Their order difference leaves the deformation sensitivity unmeasured, which matters for D132 at the archived events. The current point command records the number of bad contour-sign samples for each setting and rejects a run with any violations. The original full run at h = 12/23 did not save these counters in its point output.
 
 ## Remaining contributions
 

@@ -130,6 +130,29 @@ def radial_process(chart, mt=R.MT):
     return R.Process(P_, m, mh)
 
 
+def checked_point_process(chart, mt):
+    """Require a regular physical point before either square root in the radial reconstruction is taken."""
+    if len(chart) != 6:
+        raise ValueError('expected six rational coordinates h,s,t13,t14,t23,t24')
+    h, s, t13, t14, t23, t24 = map(Fraction, chart)
+    if not math.isfinite(mt) or mt <= 0 or h <= 0 or s <= 0:
+        raise ValueError('m_t, h and s must be positive and finite')
+    # In units of m_t the light-cone components are a_i/sqrt(s) and b_i/sqrt(s).
+    a3, b3, a4, b4 = 1 - t13, 1 - t23, 1 - t14, 1 - t24
+    if min(a3, b3, a4, b4) <= 0 or 2 * s <= a3 + b3 + a4 + b4:
+        raise ValueError('the outgoing particles must have positive energies')
+    r3sq, r4sq = a3 * b3 / s - 1, a4 * b4 / s - 1
+    p3p4 = (h + 2 - s - t13 - t14 - t23 - t24) / 2
+    transverse_dot = (a3 * b4 + a4 * b3) / (2 * s) - p3p4
+    if min(r3sq, r4sq) <= 0 or r3sq * r4sq <= transverse_dot ** 2:
+        raise ValueError('the transverse Gram determinant must be positive (regular physical phase space)')
+    proc = radial_process(chart, mt)
+    h_rebuilt = R.mdot(proc.P[4], proc.P[4]) / mt ** 2
+    if not np.isfinite(proc.P).all() or not math.isfinite(h_rebuilt) or abs(h_rebuilt - float(h)) > 1e-11:
+        raise ValueError('numerical four-momenta do not reproduce the requested Higgs mass ratio within 1e-11')
+    return proc
+
+
 # ------------------------------------------------------------------------------------- series algebra
 def ser_mul(a, b, jmin=JMIN, jmax=JMAX):
     out = {}
@@ -576,6 +599,13 @@ def analyse_event(evt, chart, mt, rres, pres, pspecs, zR, zP, dres):
               for d in DIAGS for nu in (0, 1)}
     main_p = {s['id']: s['diag'] for s in pspecs if s['evt'] == evt and s['tag'] == 'main' and s['nu_s'] == 1}
     p_samples = {main_p[r['spec_id']]: r['values'][0] for r in pres if r['spec_id'] in main_p and r['sector'] == 1}
+    box_shifts = {}
+    for d in ('BOX_A', 'BOX_B'):
+        central_box = central['per_graph_bare_two_loop'][d][0]
+        variants = {'R_' + tag: a for tag, a in rvar.items()}
+        variants['P_minus_R'] = pmain
+        box_shifts[d] = {tag: abs(a['per_graph_bare_two_loop'][d][0] - central_box) / abs(central_box)
+                         for tag, a in variants.items()}
     rep = dict(archive_index=evt, chart=list(chart), sqrt_s_GeV=math.sqrt(proc.s), mt_GeV=m, mh_GeV=proc.mh,
                born_colour_summed=2 * BR, born_colour_summed_P=2 * BP, born_mass_derivative=2 * BdmR,
                born_mass_derivative_P=2 * BdmP, dipole=dict(w=w, Gamma0=cplx(G0), Gamma1_nl=cplx(G1)),
@@ -587,6 +617,7 @@ def analyse_event(evt, chart, mt, rres, pres, pspecs, zR, zP, dres):
                                           projective_rel_dev=pmain['ren'][lab2]['bn_rel_dev'])
                                for lab2, r in central['ren'].items()},
                per_graph=pg,
+               dressed_box_finite_relative_deviations=box_shifts,
                stored_raw_laurent=stored,
                stored_raw_central_circle=circ,
                projective_check=dict(sector_index=1, epsilon_index=0, nu_s=1, values=p_samples),
@@ -1039,6 +1070,16 @@ def mode_check(args):
         return 1
     gm, ok = native_map()
     check('eight native IDs and routed chains match the fixture', ok and rel['native_graph_map'] == dict(map=gm, all_eight_matched=True))
+    invariants = chart_of(0)[0][1:]
+    reach = checked_point_process(['12/23', *invariants], R.MT)
+    check('new-point physical rational chart h=12/23 reconstructs the Higgs mass',
+          abs(R.mdot(reach.P[4], reach.P[4]) / R.MT ** 2 - 12 / 23) < 1e-11)
+    try:
+        checked_point_process(['2', *invariants], R.MT)
+    except ValueError:
+        check('new-point unphysical h=2 at event-0 invariants rejected', True)
+    else:
+        check('new-point unphysical h=2 at event-0 invariants rejected', False)
     for evt in EVENTS:
         ev = rel['events']['archive_index_%d' % evt]
         dev = ev['deviations']
@@ -1192,13 +1233,12 @@ def mode_check(args):
 def mode_point(args):
     """Reach: class at an arbitrary rational chart point (route R central + one order variant)."""
     chart = [c.strip() for c in args.chart.split(',')]
-    if len(chart) != 6:
-        raise ValueError('expected h,s,t13,t14,t23,t24 as six rational coordinates')
-    for c in chart:
-        Fraction(c)   # rational check
-    mt = float(Fraction(args.mt)) if args.mt else R.MT
     t0 = time.perf_counter()
-    proc = radial_process(chart, mt)
+    try:
+        mt = float(Fraction(args.mt)) if args.mt else R.MT
+        proc = checked_point_process(chart, mt)
+    except (ValueError, ZeroDivisionError, OverflowError) as exc:
+        raise SystemExit('Invalid --point chart: %s' % exc) from exc
     dres = dressing_series()
     zR = z_series(mt, 'R')
     tasks = []
@@ -1208,6 +1248,15 @@ def mode_point(args):
             for nu in (0, 1):
                 tasks.append(('pt/' + name, tuple(chart), mt, d, nu, st))
     rres, _, wall = run_pool(tasks, [], args.jobs, print)
+    bad_by_setting = {tag: sum(r['audit']['bad_sign_points'] for r in rres if r['label'] == 'pt/' + tag)
+                      for tag in ('central', 'order')}
+    audit = dict(bad_sign_points=sum(bad_by_setting.values()), bad_sign_points_by_setting=bad_by_setting,
+                 integration_tasks=len(rres))
+    if audit['bad_sign_points']:
+        if args.out:
+            with open(args.out, 'w') as f:
+                json.dump(dict(status='failed_contour_sign', chart=chart, mt=mt, audit=audit), f, indent=1)
+        raise SystemExit('POINT FAILED: %d bad contour-sign samples' % audit['bad_sign_points'])
     BR, BdmR = born_R(proc)
     w, G0, G1 = dipole(proc.pt, proc.ptb, proc.m)
     res = {}
@@ -1215,7 +1264,8 @@ def mode_point(args):
         L = laurent_r(rres, 'pt/' + name, proc.m)
         res[name] = assemble(L[0], L[1], BR, BdmR, zR, dres, G0, G1, proc.m)
     cv, co = class_vector(res['central']), class_vector(res['order'])
-    out = dict(chart=chart, mt=mt, sqrt_s=math.sqrt(proc.s), born_colour_summed=2 * BR,
+    out = dict(chart=chart, mt=mt, sqrt_s=math.sqrt(proc.s), born_colour_summed=2 * BR, audit=audit,
+               radial_settings={name: r_box_settings(name) for name in ('central', 'order')},
                class_central={k: cplx(v) for k, v in cv.items()},
                order_variant_abs_dev={k: [abs(np.real(co[k] - cv[k])), abs(np.imag(co[k] - cv[k]))] for k in cv},
                becher_neubert={l: r['bn_rel_dev'] for l, r in res['central']['ren'].items()},
@@ -1281,6 +1331,13 @@ def mode_report(args):
             w('| %s | %s | %s | %s %s i | %.1e | %s |' % (
                 g['native'], d, g['full_qcd_colour'], e(c[0]), e(c[1]), math.hypot(*dd),
                 ('%s %s i' % (e(rem[0]), e(rem[1]))) if rem else '—'))
+        w('')
+        w('Relative shifts of the dressed bare two-loop box ε⁰ from the radial central value\n')
+        w('| dressed box | radial λ = 2 | radial q = 7 | radial ladder depth 8 | radial ε-circle variation | projective − radial |')
+        w('|---|---:|---:|---:|---:|---:|')
+        for d, shifts in ev['dressed_box_finite_relative_deviations'].items():
+            values = [shifts[k] for k in ('R_deform', 'R_order', 'R_ladder', 'R_cycle', 'P_minus_R')]
+            w('| %s (%s) | %s |' % (NATIVE[d], d, ' | '.join('%.2e' % x for x in values)))
         w('')
         w('Deliberate variations and the front-factor identity\n')
         w('| control | result |')
