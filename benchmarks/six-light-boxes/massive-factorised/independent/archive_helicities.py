@@ -5,6 +5,7 @@ import gzip
 import json
 import sys
 from fractions import Fraction as Q
+from importlib import import_module
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -12,8 +13,9 @@ HERE = Path(__file__).resolve().parent
 
 def run(campaign_root, output):
     sys.path.insert(0, str(campaign_root / "six-box-shared-subtotal-UsvzbZW9"))
+    # The original campaign registers its native source and Born-projector paths on import.
+    L = import_module("six_lib")
     import born_sharing as bs
-    import six_lib as L
     from frs import CROSSINGS, Registry, gram_from_chart
     from merge import Mapped
     from sources import load_archive_pair, load_planar, load_uncut
