@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "9502f7ea76c1cfad0441fcc7b43fcf74c65d805b",
+  "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -3269,6 +3269,108 @@
       "title": "Native 247 → 23, 86 · T1[20], T1[21] · clean-archive verifier",
       "path": "reduction/sector247_common_native23_86/verify_archive.py",
       "revision": "6a418f31ef79f7e3f57da70ba05a85ea5c566c5c"
+    },
+    {
+      "id": "amf8192-readme",
+      "title": "q q̄ native AMF 8192 · README: gates, scalar bank, nearby2, observable, error statement, blind directions, costs (corrected)",
+      "path": "benchmarks/qqbar-native-amf-8192/README.md",
+      "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06"
+    },
+    {
+      "id": "amf8192-readme-release",
+      "title": "q q̄ native AMF 8192 · README as released (wording superseded by the corrections commit)",
+      "path": "benchmarks/qqbar-native-amf-8192/README.md",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-tables",
+      "title": "q q̄ native AMF 8192 · tables: 33 masters, 21 slots above the public bound, observables",
+      "path": "benchmarks/qqbar-native-amf-8192/TABLES.md",
+      "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06"
+    },
+    {
+      "id": "amf8192-verify",
+      "title": "q q̄ native AMF 8192 · verify.py: 56 checks, 5 negative controls (standard library)",
+      "path": "benchmarks/qqbar-native-amf-8192/verify.py",
+      "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06"
+    },
+    {
+      "id": "amf8192-manifest",
+      "title": "q q̄ native AMF 8192 · manifest: file, public-input and tool-input SHA-256",
+      "path": "benchmarks/qqbar-native-amf-8192/manifest.json",
+      "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06"
+    },
+    {
+      "id": "amf8192-summary",
+      "title": "q q̄ native AMF 8192 · summary: scalar closure, both events, error budget, blind directions, geometry, replays",
+      "path": "benchmarks/qqbar-native-amf-8192/results/summary.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-costs",
+      "title": "q q̄ native AMF 8192 · four cost tiers re-summed from the logs, MadLoop medians",
+      "path": "benchmarks/qqbar-native-amf-8192/results/costs.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-bank",
+      "title": "q q̄ native AMF 8192 · text bank: 33 masters × ε⁻²…ε¹ at the binary64 anchor (CSV)",
+      "path": "benchmarks/qqbar-native-amf-8192/results/scalar_bank.csv",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-bank-json",
+      "title": "q q̄ native AMF 8192 · text bank with ordered keys, anchor and provenance (JSON)",
+      "path": "benchmarks/qqbar-native-amf-8192/results/scalar_bank.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-comparison",
+      "title": "q q̄ native AMF 8192 · 99 slots and 11 elementary ε¹ cells vs public, binary128 OneLOop and quadrature",
+      "path": "benchmarks/qqbar-native-amf-8192/results/scalar_comparison.csv",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-anchor",
+      "title": "q q̄ native AMF 8192 · exact binary64 anchor and nearby2 direction",
+      "path": "benchmarks/qqbar-native-amf-8192/results/anchor.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-obs-archived",
+      "title": "q q̄ native AMF 8192 · signed 2⟨B|M₁⟩ per helicity vs MadLoop and external masters · archived",
+      "path": "benchmarks/qqbar-native-amf-8192/results/observables_archived.csv",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-obs-nearby2",
+      "title": "q q̄ native AMF 8192 · signed 2⟨B|M₁⟩ per helicity vs MadLoop and external masters · nearby2",
+      "path": "benchmarks/qqbar-native-amf-8192/results/observables_nearby2.csv",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-oneloop-anchor",
+      "title": "q q̄ native AMF 8192 · binary128 OneLOop and quadrature at the anchor: provenance",
+      "path": "benchmarks/qqbar-native-amf-8192/fixtures/oneloop-anchor/oneloop-provenance.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-campaign-log",
+      "title": "q q̄ native AMF 8192 · 8192-step campaign log (46 slices)",
+      "path": "benchmarks/qqbar-native-amf-8192/fixtures/logs/qqbar-8192-campaign.log",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "amf8192-adapter",
+      "title": "q q̄ native AMF 8192 · recorded text-table re-assembly and mutated-table adapter runs",
+      "path": "benchmarks/qqbar-native-amf-8192/fixtures/adapter-replay/meta.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "madloop-timing",
+      "title": "MadLoop q q̄ timing medians (MG5_aMC 3.7.0, one thread)",
+      "path": "benchmarks/oracle/madloop_timing.json",
+      "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
     }
   ],
   "milestones": [
@@ -15394,6 +15496,183 @@
         "n2386-provenance",
         "n2386-clean",
         "n2386-producer"
+      ]
+    },
+    {
+      "id": "qq-amf8192-cost",
+      "stage": "Boundary conditions",
+      "workload": "Native one-loop AMF · all 33 q q̄ masters through ε¹, 8192 Taylor steps (33d2f94, corrections 51ca579)",
+      "summary": "First in this repository: every q q̄ one-loop master comes from native auxiliary-mass-flow boundaries, in four groups of 2, 5, 8 and 18 masters including both pentagons. The earlier public one-loop comparisons used external OneLOop masters or an imported AMFlow boundary. Cold cost: 68,234.5 s (18.95 h) of solver wall time in 75 slices, from an earlier default-step campaign (29 slices, 13,813.4 s, which ended on the step budget after caching seven columns) and the 8192-step campaign (46 slices, 54,421.1 s, 45 timeouts and one success). The final incremental epoch took 420.6 s (boundary 416.5 s) with 15 of 33 columns already cached. A warm event takes 1.408 s at the archived event and 1.288 s at nearby2: 64.2 and 58.8 times MadLoop's 16-helicity evaluation at the same point (21.95 ms and 21.90 ms), and about 480 and 440 times one summed MadLoop call. The native route is slower than MadLoop at every tier; no speed-up is claimed.",
+      "scope": "Tiers must not be added: the cold total is tiers a + b; tier c is the last slice of tier b and is not the cold cost; tier d is the warm in-event time. Solver wall time inside the shared solver lock with one Rayon worker on a shared AMD EPYC 9754 host; lock waits and one interrupted epoch with an empty log are excluded, timed-out slices are counted. CPU time was not recorded. The cache-hit replay and the text-table re-assembly are recorded runs that need the Rust tools and a Symbolica licence. Masters are shipped at the archived anchor only; the nearby2 transport is inside the warm time but its masters were not written to disk.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "Solver wall seconds re-summed by export.py from the shipped supervisor logs. MadLoop medians from benchmarks/oracle/madloop_timing.json (MG5_aMC 3.7.0, one thread, same CPU, qqbar_full_ren).",
+      "measurements": [
+        {
+          "label": "Tier a · default-step campaign, 29 slices",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_a_default_step_campaign",
+            "solver_wall_seconds"
+          ]
+        },
+        {
+          "label": "Tier b · 8192-step campaign, 46 slices",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_b_8192_step_campaign",
+            "solver_wall_seconds"
+          ]
+        },
+        {
+          "label": "Tiers a + b · total cold AMF, 75 slices",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tiers_a_plus_b_total_cold",
+            "solver_wall_seconds"
+          ]
+        },
+        {
+          "label": "Tier c · final incremental epoch (last slice of tier b)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_c_final_incremental_epoch",
+            "slice_wall_seconds"
+          ]
+        },
+        {
+          "label": "Tier c · boundary within that slice",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_c_final_incremental_epoch",
+            "boundary_seconds"
+          ]
+        },
+        {
+          "label": "Tier d · warm in-event · archived (no chart)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_d_warm_per_event",
+            "in_event_seconds",
+            "archived",
+            "sum"
+          ]
+        },
+        {
+          "label": "Tier d · warm in-event · nearby2 (one chart)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_d_warm_per_event",
+            "in_event_seconds",
+            "nearby2",
+            "sum"
+          ]
+        },
+        {
+          "label": "Cache-hit replay of the frozen solver · whole process, both events (recorded)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_d_warm_per_event",
+            "cache_hit_replay_whole_process_seconds"
+          ]
+        },
+        {
+          "label": "Re-assembly from the text bank · whole process, archived (recorded)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tier_d_warm_per_event",
+            "text_table_reassembly_whole_process_seconds"
+          ]
+        },
+        {
+          "label": "MadLoop · 16 helicities · archived (median)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "madloop_median_seconds",
+            "archived",
+            "sixteen_fixed_calls"
+          ]
+        },
+        {
+          "label": "MadLoop · 16 helicities · nearby2 (median)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "madloop_median_seconds",
+            "nearby2",
+            "sixteen_fixed_calls"
+          ]
+        },
+        {
+          "label": "Native warm / MadLoop 16 helicities · archived (slower)",
+          "kind": "other",
+          "unit": "×",
+          "value": 64.2,
+          "detail": "Transcribed from the README costs table: 1.408 s / 21.95 ms at the same event."
+        },
+        {
+          "label": "Native warm / MadLoop 16 helicities · nearby2 (slower)",
+          "kind": "other",
+          "unit": "×",
+          "ref": [
+            "amf8192-costs",
+            "slowdown_native_warm_nearby2_over_madloop",
+            "nearby2",
+            "sixteen_helicities"
+          ]
+        },
+        {
+          "label": "Native warm / one summed MadLoop call · archived (slower)",
+          "kind": "other",
+          "unit": "×",
+          "value": 480,
+          "detail": "Approximate, transcribed from the README costs table (≈ 480 ×): 1.408 s / 2.936 ms."
+        },
+        {
+          "label": "Native warm / one summed MadLoop call · nearby2 (slower)",
+          "kind": "other",
+          "unit": "×",
+          "ref": [
+            "amf8192-costs",
+            "slowdown_native_warm_nearby2_over_madloop",
+            "nearby2",
+            "one_summed_call"
+          ]
+        },
+        {
+          "label": "Native boundary CPU time",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The runner recorded lock-held solver wall time on one worker; CPU was not recorded."
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-costs",
+        "amf8192-campaign-log",
+        "madloop-timing",
+        "amf8192-manifest"
       ]
     }
   ],
@@ -66998,6 +67277,637 @@
         "n2386-release",
         "n2386-projections"
       ]
+    },
+    {
+      "id": "qq-amf8192-bank",
+      "kind": "external",
+      "label": "33 native q q̄ masters through ε¹ vs binary128 OneLOop · binary64 anchor",
+      "summary": "All 33 ordered q q̄ masters through ε¹ (132 cells, 90 significant digits, raw measure, +i0) are shipped as a text bank at the exact binary64 anchor of the archived 500 GeV event, within 1.34e-15 of the decimal event in mₜ = 1 units. At the anchor all 99 slots ε⁻²…ε⁰ agree with binary128 OneLOop to ≤ 6.3e-33; 55 are non-trivial and 44 have reference values of exactly 0 or 1. The 11 tadpole and bubble masters agree with a 75-digit quadrature at ε⁻¹, ε⁰ and ε¹ to ≤ 5.8e-50.",
+      "scope": "The solver's internal AMF comparison errors (≤ 3.3e-75) are not external checks; the bank records 12 verified digits. ε¹ of the 22 masters with three or more propagators is not checked; only columns 0–7 and 10 carry ε¹ weight into ε⁻²…ε⁰, so 24 ε¹ slots enter no published observable. Transported masters at nearby2 were not written to disk and are not shipped. The OneLOop fixture was run at the anchor for this release and is pinned by SHA-256; verify.py cannot regenerate it (needs MG5_aMC and GNU Fortran).",
+      "event": "Archived 500 GeV q q̄ → tt̄H event, exact binary64 anchor (results/anchor.json).",
+      "convention": "Raw d^Dk/(iπ^{D/2}), D = 4 − 2ε, +i0, mₜ² = μ² = 1, no Γ-function or e^{γ_E ε} prefactor; dimensionless. Keys equal benchmarks/master-bank-keys.json[\"qqbar\"].",
+      "measurements": [
+        {
+          "label": "Masters",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "masters"
+          ]
+        },
+        {
+          "label": "Bank cells (33 × ε⁻²…ε¹), none missing",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "cells"
+          ]
+        },
+        {
+          "label": "Slots compared with binary128 OneLOop",
+          "kind": "count",
+          "unit": "slots",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "slots_compared_with_public_oneloop"
+          ]
+        },
+        {
+          "label": "Non-trivial slots (33 exact 0, 11 exact 1)",
+          "kind": "count",
+          "unit": "slots",
+          "value": 55,
+          "detail": "Counted by verify.py from the OneLOop fixture; stated in the README scalar-bank section."
+        },
+        {
+          "label": "max |native − binary128 OneLOop| at the anchor",
+          "kind": "accuracy",
+          "unit": "dimensionless",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "max_abs_native_minus_binary128_oneloop_at_anchor",
+            "value"
+          ]
+        },
+        {
+          "label": "max |native − 75-digit quadrature| · 11 elementary masters, ε⁻¹…ε¹",
+          "kind": "accuracy",
+          "unit": "dimensionless",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "max_abs_native_minus_quadrature_at_anchor_elementary_eps-1_to_eps1",
+            "value"
+          ]
+        },
+        {
+          "label": "Anchor − decimal event · largest coordinate difference",
+          "kind": "other",
+          "unit": "mₜ = 1 units",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "max_abs_anchor_minus_decimal_coordinate"
+          ]
+        },
+        {
+          "label": "Verified digits recorded by the bank",
+          "kind": "count",
+          "unit": "digits",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "error_budget",
+            "master_verified_digits"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-bank",
+        "amf8192-bank-json",
+        "amf8192-comparison",
+        "amf8192-anchor",
+        "amf8192-oneloop-anchor"
+      ]
+    },
+    {
+      "id": "qq-amf8192-exceedances",
+      "kind": "internal",
+      "label": "21 of 99 q q̄ master slots above the public OneLOop bound · binary64 coordinate shift",
+      "summary": "Against the public OneLOop table at the decimal event, 21 of 99 slots differ by more than its error column, an empirical spread of binary64 and binary128 OneLOop and COLLIER. The largest is column 29 at ε⁰, 3.58e-14 against a bound of 1.33e-14; the largest ratio is 4.23 × at column 25, ε⁰. In each of the 21, native and binary128 OneLOop agree at the anchor to ≤ 6.3e-33, so the difference equals OneLOop's own shift between the decimal event and the binary64 anchor: a coordinate effect, not an error of the masters.",
+      "scope": "The shift equality follows from the anchor closure and is not an independent test. An independent closed-form recomputation exists for 6 of the 21 slots; the other 15, including column 29 at ε⁰, rest on the shipped OneLOop fixture, pinned by SHA-256 but not regenerable by verify.py. The public ε¹ elementary table differs from native by up to 4.06e-15 for the same reason (≤ 5.8e-50 at the anchor).",
+      "event": "Archived 500 GeV q q̄ → tt̄H event: decimal momenta and their binary64 anchor.",
+      "convention": "Dimensionless scalar coefficients, mₜ = 1, raw measure.",
+      "measurements": [
+        {
+          "label": "Slots above the public bound",
+          "kind": "count",
+          "unit": "of 99",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "slots_beyond_public_bound"
+          ]
+        },
+        {
+          "label": "Worst slot · column 29, ε⁰ · |native − public|",
+          "kind": "accuracy",
+          "unit": "dimensionless",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "worst_beyond_bound",
+            2
+          ]
+        },
+        {
+          "label": "Worst slot · public bound",
+          "kind": "accuracy",
+          "unit": "dimensionless",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "worst_beyond_bound",
+            3
+          ]
+        },
+        {
+          "label": "Explained by the anchor coordinate shift",
+          "kind": "count",
+          "unit": "of 21",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "exceedances_explained_by_coordinate_shift"
+          ]
+        },
+        {
+          "label": "With an independent closed-form recomputation",
+          "kind": "count",
+          "unit": "of 21",
+          "value": 6,
+          "detail": "README, 'Why 21 of 99 slots exceed the public bound'; the other 15 rest on the OneLOop fixture."
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-tables",
+        "amf8192-summary",
+        "amf8192-comparison",
+        "amf8192-oneloop-anchor"
+      ]
+    },
+    {
+      "id": "qq-amf8192-madloop-archived",
+      "kind": "external",
+      "label": "q q̄ 2⟨B|M₁⟩ with native masters vs MadLoop · archived 500 GeV",
+      "summary": "Signed 2⟨B|M₁⟩ for 16 helicities, ε⁻²…ε⁰, bare and UV-renormalised, assembled from the native masters at the binary64 anchor. Against MadLoop the largest absolute difference is 2.9e-16 GeV⁻² (spin sum, bare ε⁰) and the worst helicity differs by 7.4e-13 of its own Born (−+++, bare ε⁰). 54 of the 102 complex cells are non-trivial; the other 48 are exact selection zeros in all sources.",
+      "scope": "Reproduces an amplitude already validated with external masters (shared numerators, IBP weights, Born, counterterms and IR operator); not a new amplitude validation. UV renormalisation is checked only through MadLoop's renormalised columns. 2⟨B|M₁⟩ does not probe the finite colour-singlet amplitude. The accuracy limit is binary64 numerator evaluation and invariants, not the masters.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "Colour- and spin-summed, unaveraged 2⟨B|M₁⟩ in GeV⁻², gₛ = 1, HV, five light flavours; five-flavour MS-bar coupling with the top decoupled, on-shell top mass, wave function and Yukawa. MadLoop's ε⁰ converted by −(π²/12)·V₋₂ to the native e^{γ_E ε} measure.",
+      "measurements": [
+        {
+          "label": "Born · spin sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "born_sum_GeV-2"
+          ]
+        },
+        {
+          "label": "Renormalised ε⁰ · spin sum · real part",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "interference_ren_GeV-2 [eps^-2,eps^-1,eps^0] (re,im)",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Renormalised ε⁰ · spin sum · imaginary part",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "interference_ren_GeV-2 [eps^-2,eps^-1,eps^0] (re,im)",
+            2,
+            1
+          ]
+        },
+        {
+          "label": "vs MadLoop · largest absolute difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "vs_madloop_max_abs",
+            "value_GeV-2"
+          ]
+        },
+        {
+          "label": "vs MadLoop · worst helicity over its own Born (−+++, bare ε⁰)",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "vs_madloop_worst_over_born",
+            "value"
+          ]
+        },
+        {
+          "label": "Complex cells compared",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "complex_cells"
+          ]
+        },
+        {
+          "label": "Non-trivial cells (others are exact selection zeros)",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "nontrivial_complex_cells"
+          ]
+        },
+        {
+          "label": "Binary64 numerator sensitivity · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "error_budget",
+            "numerator_roundoff_sensitivity_GeV-2",
+            2
+          ]
+        },
+        {
+          "label": "Solver master error propagated · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "error_budget",
+            "solver_master_abs_error_GeV-2 [eps^-2,eps^-1,eps^0]",
+            2
+          ]
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-obs-archived",
+        "madloop",
+        "amf8192-verify"
+      ]
+    },
+    {
+      "id": "qq-amf8192-madloop-nearby2",
+      "kind": "external",
+      "label": "q q̄ 2⟨B|M₁⟩ with native masters vs MadLoop · nearby2 (neighbouring point)",
+      "summary": "nearby2 is a neighbouring point, not an independent kinematic test: the tt̄ pair is rotated by 1.76e-3 rad in its rest frame at the same √s and Higgs 3-momentum, reached by one native transport chart whose masters are not shipped, so this point is anchored at observable level only. Against MadLoop the largest absolute difference is 2.7e-16 GeV⁻² (spin sum, renormalised ε⁰) and the worst helicity differs by 1.6e-12 of its own Born (+−−−, bare ε⁰); 54 of 102 cells are non-trivial.",
+      "scope": "Reproduces an amplitude already validated with external masters (shared numerators, IBP weights, Born, counterterms and IR operator); not a new amplitude validation. UV renormalisation is checked only through MadLoop's renormalised columns. 2⟨B|M₁⟩ does not probe the finite colour-singlet amplitude. The accuracy limit is binary64 numerator evaluation and invariants, not the masters.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "Colour- and spin-summed, unaveraged 2⟨B|M₁⟩ in GeV⁻², gₛ = 1, HV, five light flavours; five-flavour MS-bar coupling with the top decoupled, on-shell top mass, wave function and Yukawa. MadLoop's ε⁰ converted by −(π²/12)·V₋₂ to the native e^{γ_E ε} measure.",
+      "measurements": [
+        {
+          "label": "Born · spin sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "born_sum_GeV-2"
+          ]
+        },
+        {
+          "label": "Renormalised ε⁰ · spin sum · real part",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "interference_ren_GeV-2 [eps^-2,eps^-1,eps^0] (re,im)",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Renormalised ε⁰ · spin sum · imaginary part",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "interference_ren_GeV-2 [eps^-2,eps^-1,eps^0] (re,im)",
+            2,
+            1
+          ]
+        },
+        {
+          "label": "vs MadLoop · largest absolute difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "vs_madloop_max_abs",
+            "value_GeV-2"
+          ]
+        },
+        {
+          "label": "vs MadLoop · worst helicity over its own Born (+−−−, bare ε⁰)",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "vs_madloop_worst_over_born",
+            "value"
+          ]
+        },
+        {
+          "label": "Complex cells compared",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "complex_cells"
+          ]
+        },
+        {
+          "label": "Non-trivial cells (others are exact selection zeros)",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "nontrivial_complex_cells"
+          ]
+        },
+        {
+          "label": "Binary64 numerator sensitivity · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "error_budget",
+            "numerator_roundoff_sensitivity_GeV-2",
+            2
+          ]
+        },
+        {
+          "label": "Solver master error propagated · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "error_budget",
+            "solver_master_abs_error_GeV-2 [eps^-2,eps^-1,eps^0]",
+            2
+          ]
+        },
+        {
+          "label": "tt̄ rotation from the archived event",
+          "kind": "other",
+          "unit": "rad",
+          "ref": [
+            "amf8192-summary",
+            "geometry",
+            "rotation_rad"
+          ]
+        },
+        {
+          "label": "Transport charts",
+          "kind": "count",
+          "unit": "charts",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "error_budget",
+            "transport_charts"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-obs-nearby2",
+        "madloop",
+        "amf8192-verify"
+      ]
+    },
+    {
+      "id": "qq-amf8192-external-master",
+      "kind": "internal",
+      "label": "q q̄ 2⟨B|M₁⟩ · native masters vs the public external-master assembly · both events",
+      "summary": "The same 2⟨B|M₁⟩ assembled from the native masters and from the public external-master table agrees to 1.0e-17 GeV⁻² at the archived event and 1.1e-17 GeV⁻² at nearby2 (largest absolute, renormalised ε⁰ spin sum); the worst helicities differ by 7.5e-14 and 5.6e-14 of their own Born.",
+      "scope": "Shares the numerator programs, IBP reduction weights, Born amplitudes, UV counterterms and IR pole operator with benchmarks/oneloop-full-amplitude.md, so it tests the masters only.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "Colour- and spin-summed, unaveraged 2⟨B|M₁⟩ in GeV⁻², gₛ = 1, HV, five light flavours; five-flavour MS-bar coupling with the top decoupled, on-shell top mass, wave function and Yukawa. MadLoop's ε⁰ converted by −(π²/12)·V₋₂ to the native e^{γ_E ε} measure.",
+      "measurements": [
+        {
+          "label": "Archived · largest absolute difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "vs_external_master_max_abs",
+            "value_GeV-2"
+          ]
+        },
+        {
+          "label": "Archived · worst helicity over its own Born",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "vs_external_master_worst_over_born",
+            "value"
+          ]
+        },
+        {
+          "label": "nearby2 · largest absolute difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "vs_external_master_max_abs",
+            "value_GeV-2"
+          ]
+        },
+        {
+          "label": "nearby2 · worst helicity over its own Born",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "nearby2",
+            "vs_external_master_worst_over_born",
+            "value"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-obs-archived",
+        "amf8192-obs-nearby2",
+        "madloop"
+      ]
+    },
+    {
+      "id": "qq-amf8192-controls",
+      "kind": "internal",
+      "label": "q q̄ native AMF package · verify.py, negative controls and recorded replays",
+      "summary": "verify.py regenerates every table from the shipped fixtures with the Python standard library: 56 checks, 56 passed, 5 negative controls (drop the MS-bar conversion, conjugate i0, swap columns 4 and 5, truncate ε¹, corrupt a key hash). The dashboard steward reran it on a clean archive of 51ca579: 56 of 56 passed in 0.63 s, no bytecode written. Recorded runs: the cache-hit replay of the frozen solver reproduces every non-timing producer field at both events; the public adapter re-assembles the archived amplitude from the text bank with 102 of 102 cells bit-identical, and on mutated tables misses MadLoop by 1.30 × Born (conjugated i0) and 4.53 × Born (columns 4 and 5 swapped).",
+      "scope": "The negative controls stop at the scalar tables: verify.py does not re-assemble the amplitude, so no master mutation reaches the observable tables inside verify.py. The replays need the Rust tools and a Symbolica licence and are recorded, not repeated. Colour-amplitude re-assembly from the text bank is not demonstrated (the adapter prints interferences).",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "verify.py run as python3 -B from the repository root of a git archive.",
+      "measurements": [
+        {
+          "label": "Text-bank re-assembly · cells bit-identical to the producer",
+          "kind": "count",
+          "unit": "of 102",
+          "ref": [
+            "amf8192-summary",
+            "adapter_reassembly_from_text_table",
+            "none",
+            "per_helicity_cells_bit_identical_to_producer"
+          ]
+        },
+        {
+          "label": "Mutated bank · conjugated i0 · worst vs MadLoop",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "adapter_reassembly_from_text_table",
+            "conjugate_i0",
+            "madloop_maximum_over_born"
+          ]
+        },
+        {
+          "label": "Mutated bank · columns 4 and 5 swapped · worst vs MadLoop",
+          "kind": "accuracy",
+          "unit": "of Born",
+          "ref": [
+            "amf8192-summary",
+            "adapter_reassembly_from_text_table",
+            "swap_4_5",
+            "madloop_maximum_over_born"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amf8192-verify",
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-adapter",
+        "amf8192-manifest"
+      ]
+    },
+    {
+      "id": "qq-amf8192-blind",
+      "kind": "internal",
+      "label": "q q̄ native AMF · blind directions and what is not established",
+      "summary": "At both events each helicity's interference equals one common constant × conj(octet double pole) × octet amplitude to ≤ 1.3e-18 GeV⁻², so 2⟨B|M₁⟩ sees the colour-octet amplitude only. The renormalised finite singlet amplitude reaches 1.84e-4 GeV⁻¹, 0.89 % of the octet, and has no external anchor; only its poles are constrained, by the internal IR cancellation.",
+      "scope": "Not established: the finite colour-singlet amplitude; ε¹ of the 22 non-elementary masters; the transported masters at nearby2 (never written to disk; a rebuilt exporter would miss the stored boundary and restart the 19-hour cold AMF, so this was not attempted); a second kinematically independent native event; UV renormalisation beyond MadLoop's renormalised columns; amplitude orders beyond ε⁰; any speed advantage.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event at its exact binary64 anchor, and nearby2 (tt̄ pair rotated by 1.76e-3 rad at the same √s and Higgs 3-momentum); mₜ = 173.3 GeV, m_H = 125 GeV, μ = 1 GeV, 16 helicities.",
+      "convention": "Colour amplitudes in GeV⁻¹, interferences in GeV⁻², renormalised, gₛ = 1.",
+      "measurements": [
+        {
+          "label": "Archived · octet-only reconstruction residual",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "blind_directions",
+            "interference_equals_common_constant_times_conj(octet double pole)_times_octet",
+            "max_abs_residual_GeV-2"
+          ]
+        },
+        {
+          "label": "Archived · finite singlet amplitude, largest",
+          "kind": "other",
+          "unit": "GeV⁻¹",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "blind_directions",
+            "max_abs_singlet_finite_amplitude_ren_GeV-1"
+          ]
+        },
+        {
+          "label": "Archived · finite singlet over octet, largest",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "amf8192-summary",
+            "events",
+            "archived",
+            "blind_directions",
+            "max_singlet_over_octet_finite_ratio"
+          ]
+        },
+        {
+          "label": "ε¹ slots entering no published observable",
+          "kind": "count",
+          "unit": "of 33",
+          "ref": [
+            "amf8192-summary",
+            "eps1_demand",
+            "eps1_slots_not_entering_eps^-2..eps^0"
+          ]
+        },
+        {
+          "label": "Transported masters shipped at nearby2",
+          "kind": "count",
+          "unit": "masters",
+          "value": 0,
+          "detail": "GATE-1 unmet at nearby2 (README release gates)."
+        }
+      ],
+      "source_ids": [
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-readme-release"
+      ]
     }
   ],
   "campaigns": [
@@ -67030,26 +67940,57 @@
     {
       "id": "qqbar",
       "label": "Quark annihilation",
-      "stage": "Archived group report",
-      "observed_at": "2026-12-08T19:43:25Z",
-      "checkpoint_at": null,
-      "summary": "The first two groups supplied seven columns. Group three, with eight requested columns, reached the end of its initial 32-node grid under the original cap. The publication recorded a restart with a larger step budget.",
+      "stage": "Campaign finished · all 33 columns released",
+      "observed_at": "2026-12-09T20:38:50Z",
+      "checkpoint_at": "2026-12-09T20:13:40Z",
+      "summary": "Observed 9 Dec 2026: the 8192-step campaign finished. Its last slice (epoch 39, logged at 19:46:39 UTC, 420.6 s) returned the last group, and the coordinator's completion record dates the final producer result 20:13:40 UTC. All 33 columns in four groups (2, 5, 8, 18) were released in 33d2f94 with corrections 51ca579, after 68,234.5 s of cold solver time over 75 slices. Earlier observation (8 Dec 2026, 19:43:25 UTC, stage 'Archived group report'): The first two groups supplied seven columns. Group three, with eight requested columns, reached the end of its initial 32-node grid under the original cap. The publication recorded a restart with a larger step budget.",
       "measurements": [
         {
-          "label": "Accepted columns at release",
+          "label": "Columns released at completion (9 Dec)",
+          "kind": "count",
+          "unit": "of 33",
+          "ref": [
+            "amf8192-summary",
+            "scalar_bank",
+            "masters"
+          ]
+        },
+        {
+          "label": "Groups completed (9 Dec)",
+          "kind": "count",
+          "unit": "of 4",
+          "value": 4,
+          "detail": "Group sizes 2, 5, 8 and 18 (costs.json)."
+        },
+        {
+          "label": "Cold solver time to completion, 75 slices",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "amf8192-costs",
+            "tiers_a_plus_b_total_cold",
+            "solver_wall_seconds"
+          ]
+        },
+        {
+          "label": "Accepted columns at the 8 Dec release",
           "kind": "count",
           "unit": "of 33",
           "value": 7
         },
         {
-          "label": "Current group at release",
+          "label": "Current group at the 8 Dec release",
           "kind": "count",
           "unit": "of 4",
           "value": 3
         }
       ],
       "source_ids": [
-        "performance"
+        "performance",
+        "amf8192-readme",
+        "amf8192-summary",
+        "amf8192-costs",
+        "amf8192-campaign-log"
       ]
     },
     {
