@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "c1d1e35adc62c61c5e62311953fa5592538d7b90",
+  "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1895,6 +1895,84 @@
       "title": "T1[39–44] direct control · clean git-archive replay record of candidate 9189eb4",
       "path": "reduction/t1_39_44_direct/clean-replay.json",
       "revision": "c1d1e35adc62c61c5e62311953fa5592538d7b90"
+    },
+    {
+      "id": "s1e-readme",
+      "title": "One-loop square at ε¹ (eps1_500gev) · README: conventions, signed S[1] tables, error model, ε³ coverage tiers, shared inputs, costs, review and refinement",
+      "path": "one_loop_squared/eps1_500gev/README.md",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-results",
+      "title": "One-loop square at ε¹ · signed results: totals, nₗ pieces, Laurent pairs, per-helicity values, errors, controls, review and refinement digests, costs",
+      "path": "one_loop_squared/eps1_500gev/results_eps1.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-review",
+      "title": "One-loop square at ε¹ · independent physics review milestone (verbatim, SHA-256 0c1c322e…)",
+      "path": "one_loop_squared/eps1_500gev/fixtures/review_milestone.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-refine",
+      "title": "One-loop square at ε¹ · independent seven-pentagon and 21-box refinement milestone (verbatim, SHA-256 0bb44312…)",
+      "path": "one_loop_squared/eps1_500gev/fixtures/refinement_milestone.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-summary",
+      "title": "One-loop square at ε¹ · campaign summary: integration count, summed CPU, wall time by integral kind",
+      "path": "one_loop_squared/eps1_500gev/fixtures/campaign_summary.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-timing",
+      "title": "One-loop square at ε¹ · job start/end log and exporter build / weights export log lines",
+      "path": "one_loop_squared/eps1_500gev/fixtures/campaign_timing.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-masters",
+      "title": "One-loop square at ε¹ · two-representation ε¹–ε³ master table and lower-order calibration",
+      "path": "one_loop_squared/eps1_500gev/fixtures/masters_eps3.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-manifest",
+      "title": "One-loop square at ε¹ · SHA-256 manifest of every fixture and tracked public input",
+      "path": "one_loop_squared/eps1_500gev/fixtures/manifest.json",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-check",
+      "title": "One-loop square at ε¹ · release_eps1.py: table, --check replay and --fresh spot check",
+      "path": "one_loop_squared/eps1_500gev/release_eps1.py",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-qualify",
+      "title": "One-loop square at ε¹ · qualify_components.py: gg 49/54/60 ε³ component-error qualification",
+      "path": "one_loop_squared/eps1_500gev/qualify_components.py",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-records",
+      "title": "One-loop square at ε¹ · records_check.py: every integration record against the master it is filed under",
+      "path": "one_loop_squared/eps1_500gev/records_check.py",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-exporter",
+      "title": "One-loop square at ε¹ · native depth-5 IBP weight exporter (cargo example)",
+      "path": "examples/one_loop_squared_eps1_weights.rs",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "s1e-squares",
+      "title": "One-loop squares · follow-on section for ε¹ of the archived 500 GeV event",
+      "path": "ONE_LOOP_SQUARED.md",
+      "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
     }
   ],
   "milestones": [
@@ -2265,7 +2343,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The quadratic term is the square of the single-light component of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2304,7 +2382,8 @@
         "squares",
         "square500",
         "square1000",
-        "nine-data"
+        "nine-data",
+        "s1e-readme"
       ]
     },
     {
@@ -2314,7 +2393,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2359,7 +2438,8 @@
         "lh-pos-release",
         "lh-pos-cross",
         "cdrx-release",
-        "cdrx-product"
+        "cdrx-product",
+        "s1e-readme"
       ]
     },
     {
@@ -2369,7 +2449,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The flavour-independent square includes the gluon/ghost and massive-top pieces of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2409,7 +2489,8 @@
         "square500",
         "square1000",
         "hh-results",
-        "nine-data"
+        "nine-data",
+        "s1e-readme"
       ]
     },
     {
@@ -2883,7 +2964,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The quadratic term is the square of the single-light component of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2922,7 +3003,8 @@
         "squares",
         "square500",
         "square1000",
-        "nine-data"
+        "nine-data",
+        "s1e-readme"
       ]
     },
     {
@@ -2932,7 +3014,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2973,7 +3055,8 @@
         "square1000",
         "nine-data",
         "lh-release",
-        "lh-hv"
+        "lh-hv",
+        "s1e-readme"
       ]
     },
     {
@@ -2983,7 +3066,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The flavour-independent square includes the gluon/ghost and massive-top pieces of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -3023,7 +3106,8 @@
         "square500",
         "square1000",
         "hh-results",
-        "nine-data"
+        "nine-data",
+        "s1e-readme"
       ]
     },
     {
@@ -10287,6 +10371,227 @@
         "t139-clean",
         "t139-blind",
         "t139-verify"
+      ]
+    },
+    {
+      "id": "s1e-cost",
+      "stage": "Master integrals",
+      "workload": "One-loop square at ε¹ · direct ε¹–ε³ integrations of 69 masters at archived 500 GeV, replays, fresh spot checks, review and refinement",
+      "summary": "The complete integration ran 167 production processes for 30,147.1 CPU-s (summed per-record CPU); 155 of them, 29,442.6 CPU-s, enter the result and 12 superseded λ = 2 pentagon D6 runs (704.5 CPU-s) do not. The integration wall time of 1,861 s (≤ 46 concurrent workers) is reconstructed from the job start/end log; it excludes the exporter build and weights export, and no end-to-end time including them was measured. A cached replay (stored integrations and weights, no native code) of the public GitHub tarball of 11897a9 took 14 s. Fresh same-event spot checks from a clean archive of a78eda7, code-identical to the release, re-integrated one triangle in 6.4 s and one box in 782.2 s, bit-identical to the stored records. The independent review took 155.4 s wall and its follow-up refinement 61.25 s.",
+      "scope": "Costs at this one event only; not extrapolated to a new kinematic point or a full amplitude. Shared upstream inputs (OneLOop bank, released ε¹–ε³ tadpole/bubble table) were not recomputed. Stages are separate and not summed.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "Shared 384-core login node itphlies, load 342–532, nice 10, single-threaded workers. CPU = sum of per-process CPU in each record; wall includes contention.",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-summary",
+        "s1e-timing",
+        "s1e-review",
+        "s1e-refine",
+        "s1e-check",
+        "s1e-exporter"
+      ],
+      "measurements": [
+        {
+          "label": "Production integrations",
+          "kind": "count",
+          "unit": "runs",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "production_runs"
+          ]
+        },
+        {
+          "label": "All production integrations · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "cpu_s"
+          ]
+        },
+        {
+          "label": "Integrations used by the result",
+          "kind": "count",
+          "unit": "runs",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "used_by_result"
+          ]
+        },
+        {
+          "label": "Used integrations · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "used_cpu_s"
+          ]
+        },
+        {
+          "label": "Superseded D6 tag-a runs · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "superseded_cpu_s"
+          ]
+        },
+        {
+          "label": "Integrand evaluations (all 167)",
+          "kind": "count",
+          "unit": "evaluations",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "integrand_evaluations"
+          ]
+        },
+        {
+          "label": "Integration wall · reconstructed from the job log",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "end_to_end_wall",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Maximum concurrent workers",
+          "kind": "count",
+          "unit": "workers",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "integrations",
+            "end_to_end_wall",
+            "max_concurrent_workers"
+          ]
+        },
+        {
+          "label": "Slowest single integration (direct box)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "s1e-summary",
+            "costs",
+            "wall_s_max"
+          ]
+        },
+        {
+          "label": "End to end including exporter build and weights export",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured as one figure. The integration wall above is reconstructed from the job log only; the exporter cold build (1,413 s, -j6) and full weights export (29 s) are separate log lines in fixtures/campaign_timing.json (log_lines.build-exporter.log, log_lines.weights-L5b.err) and were not timed together with the integrations."
+        },
+        {
+          "label": "Exporter cold build · campaign · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1413,
+          "detail": "Transcribed from fixtures/campaign_timing.json, log_lines[\"build-exporter.log\"][1] = \"exit 0 wall 1413s\" (string field)."
+        },
+        {
+          "label": "Full depth-5 weights export · campaign · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 29,
+          "detail": "Transcribed from fixtures/campaign_timing.json, log_lines[\"weights-L5b.err\"][3] = \"rc=0 wall=29s\" (string field)."
+        },
+        {
+          "label": "Cached replay · review sandbox · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "s1e-review",
+            "driver_provenance_and_reproducibility",
+            "sandboxed_replay",
+            "total_replay_wall_s"
+          ]
+        },
+        {
+          "label": "Cached replay · public GitHub tarball of 11897a9 (release_eps1.py --check) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 14,
+          "detail": "Transcribed from milestones/one-loop-square-500-positive-release.json (SHA-256 346fcd47…68fea1), tests.public_archive_readback: release_eps1.py --check rc 0 (14 s) from the downloaded archive in a minimal environment. Stored integrations and weights; no integration and no native code."
+        },
+        {
+          "label": "Fresh spot check (clean archive of a78eda7) · gg 20 triangle · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.4,
+          "detail": "Transcribed from milestones/one-loop-square-500-positive-release.json (SHA-256 346fcd47…68fea1), timing_scopes.fresh_same_event_spot_check.a78eda7; also stated in the README cost table. Same event, bit-identical to the stored record."
+        },
+        {
+          "label": "Fresh spot check (clean archive of a78eda7) · gg 38 box · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 782.2,
+          "detail": "Transcribed from milestones/one-loop-square-500-positive-release.json (SHA-256 346fcd47…68fea1), timing_scopes.fresh_same_event_spot_check.a78eda7 (782.2 s wall / 757.1 CPU-s); README rounds to 782 s / 757 CPU-s. Same event, bit-identical; not a new-point cost."
+        },
+        {
+          "label": "Independent review · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "s1e-review",
+            "audit_timings_and_environment",
+            "total_audit_wall_s"
+          ]
+        },
+        {
+          "label": "Independent review · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "s1e-review",
+            "audit_timings_and_environment",
+            "total_audit_cpu_s"
+          ]
+        },
+        {
+          "label": "Independent refinement · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "s1e-refine",
+            "timings_and_environment",
+            "total_refinement_wall_s"
+          ]
+        },
+        {
+          "label": "Independent refinement · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "s1e-refine",
+            "timings_and_environment",
+            "total_refinement_cpu_s"
+          ]
+        },
+        {
+          "label": "New kinematic point",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured. The README estimates new lower-order inputs plus about 8 CPU-h of integrations; no figure is claimed here."
+        }
       ]
     }
   ],
@@ -19451,14 +19756,15 @@
       "kind": "independent",
       "label": "gg · finite one-loop square sensitivity to positive-order masters",
       "summary": "The independent positive-order replacements cover nine of the 46 gluon box and pentagon columns. The denominator in the first percentage is the sum of the magnitudes of their native ε² sensitivities times their modelled scalar errors. The Born-pole term and the full finite uncertainty have different denominators.",
-      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. The next order of the full square still requires open ε³ master inputs.",
+      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. Release 11897a9 later supplied that next order, S[1], at this event only, with direct ε³ integrations of all 69 distinct 3–5-line masters.",
       "event": "Archived 500 GeV event with mₜ = 173.3 GeV and five light flavours. One-loop square at μ = 1 GeV.",
       "convention": "Bare and UV-renormalized unaveraged HV spin/colour squares in GeV⁻². The model includes scalar and projection errors. Unknown common boundary, chart and correlation effects limit the interpretation.",
       "source_ids": [
         "nine-square",
         "nine-data",
         "nine-projections",
-        "square500"
+        "square500",
+        "s1e-readme"
       ],
       "measurements": [
         {
@@ -19630,14 +19936,15 @@
       "kind": "independent",
       "label": "qq̄ · finite one-loop square sensitivity to positive-order masters",
       "summary": "The independent positive-order replacements cover six of the 13 quark box and pentagon columns. The denominator in the first percentage is the sum of the magnitudes of their native ε² sensitivities times their modelled scalar errors. The Born-pole term and the full finite uncertainty have different denominators.",
-      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. The next order of the full square still requires open ε³ master inputs.",
+      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. Release 11897a9 later supplied that next order, S[1], at this event only, with direct ε³ integrations of all 69 distinct 3–5-line masters.",
       "event": "Archived 500 GeV event with mₜ = 173.3 GeV and five light flavours. One-loop square at μ = 1 GeV.",
       "convention": "Bare and UV-renormalized unaveraged HV spin/colour squares in GeV⁻². The model includes scalar and projection errors. Unknown common boundary, chart and correlation effects limit the interpretation.",
       "source_ids": [
         "nine-square",
         "nine-data",
         "nine-projections",
-        "square500"
+        "square500",
+        "s1e-readme"
       ],
       "measurements": [
         {
@@ -28790,6 +29097,1098 @@
         "t139-revised",
         "t139-routing",
         "t139-clean"
+      ]
+    },
+    {
+      "id": "s1e-gg",
+      "kind": "internal",
+      "label": "gg · S[1] = [ε¹]|M₁|² one order beyond the published finite square · archived 500 GeV",
+      "summary": "S[1] = Σ_{i+j=1}⟨M₁,ᵢ|M₁,ⱼ⟩ is the ε¹ coefficient of the one-loop square, one order beyond the released finite (ε⁰) square of this event, in both the bare and the UV-renormalized scheme with the full nₗ split and the three Laurent pairs. Only M₁ at ε³ is new: it enters through 2Re⟨M₋₂|M₃⟩ = r Re V₃ with M₋₂ = rB. Every ± is an estimated linear worst-case sum over master cells treated as uncorrelated (empirical 5 × two-representation spread for the 3–5-line masters at ε¹–ε³), not a rigorous bound. The nₗ errors are each piece’s own error and are not additive. The published gg errors, ±3.9 × 10⁻⁷ (UV) and ±4.5 × 10⁻⁷ (bare), are the native modelled errors and remain the public standard. The later refinement qualifies three box cells (gg 60, 49, 54) and adds only 4.1 × 10⁻¹⁴ to these totals; its coherent replacement agrees with the central values through eight significant digits, which is an observed agreement and does not certify eight digits.",
+      "scope": "Signed native values of release 11897a9, verified by an independent review that reconstructed every value from the shared inputs to ≤ 1.1 × 10⁻¹⁵. Not a two-loop Born interference, not a full double virtual, not CDR/FDH or IR-subtracted, no new kinematic point and no 1 TeV S[1]. M₁ through ε² is the released one, so no finite-order coverage cell changes. Shared upstream inputs: native depth-5 IBP weights and numerators (806e96a), the OneLOop ε⁻²…ε⁰ bank, the released tadpole/bubble ε¹…ε³ table, colour Grams and the UV counterterm formula. Outside the budget: the binary64 vs exact-decimal chart offset (≤ 3.55 × 10⁻¹⁶ relative per coordinate), projection roundoff, cell correlations and systematics shared by both representations.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "HV ('t Hooft–Veltman), 16 four-dimensional helicities and colours summed, no initial-state average (divide by 36 for qq̄, 256 for gg). Native GeV⁻² with unit couplings (g_s = 1, y_t/√2 = 1), 1/(16π²) and S_ε = (4π)^ε e^{−εγ_E} per loop. Total = nₗ⁰ + 5 nₗ¹ + 25 nₗ² with nₗ⁰ = |A|², nₗ¹ = 2Re⟨A|L⟩, nₗ² = |L|² per unit nₗ. UV = counterterms of pp_tth::renormalization at 806e96a (TopCoupling::Decoupled, on-shell top mass, top decoupled from α_s) extended by one order; bare = no counterterms. Each pair 2Re⟨M_i|M_{1−i}⟩ counts both orderings and the three pairs sum to S[1].",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-review",
+        "s1e-squares",
+        "square500"
+      ],
+      "measurements": [
+        {
+          "label": "UV · S[1] total, nₗ = 5 (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "S1_total_nl5"
+          ]
+        },
+        {
+          "label": "UV · S[1] total · estimated linear error (not a bound)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "error_linear_estimated"
+          ]
+        },
+        {
+          "label": "UV · nₗ⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "nl0"
+          ]
+        },
+        {
+          "label": "UV · nₗ⁰ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl0"
+          ]
+        },
+        {
+          "label": "UV · nₗ¹ (per unit nₗ)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "nl1"
+          ]
+        },
+        {
+          "label": "UV · nₗ¹ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl1"
+          ]
+        },
+        {
+          "label": "UV · nₗ² (per unit nₗ²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "nl2"
+          ]
+        },
+        {
+          "label": "UV · nₗ² · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl2"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₋₂|M₃⟩ = r Re V₃",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "pairs",
+            "2Re<M_-2|M_3>"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₋₁|M₂⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "pairs",
+            "2Re<M_-1|M_2>"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₀|M₁⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "pairs",
+            "2Re<M_0|M_1>"
+          ]
+        },
+        {
+          "label": "Bare · S[1] total, nₗ = 5 (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "S1_total_nl5"
+          ]
+        },
+        {
+          "label": "Bare · S[1] total · estimated linear error (not a bound)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "error_linear_estimated"
+          ]
+        },
+        {
+          "label": "Bare · nₗ⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "nl0"
+          ]
+        },
+        {
+          "label": "Bare · nₗ⁰ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "flavour_errors_linear_estimated",
+            "nl0"
+          ]
+        },
+        {
+          "label": "Bare · nₗ¹ (per unit nₗ)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "nl1"
+          ]
+        },
+        {
+          "label": "Bare · nₗ¹ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "flavour_errors_linear_estimated",
+            "nl1"
+          ]
+        },
+        {
+          "label": "Bare · nₗ² (per unit nₗ²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "nl2"
+          ]
+        },
+        {
+          "label": "Bare · nₗ² · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "flavour_errors_linear_estimated",
+            "nl2"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₋₂|M₃⟩ = r Re V₃",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "pairs",
+            "2Re<M_-2|M_3>"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₋₁|M₂⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "pairs",
+            "2Re<M_-1|M_2>"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₀|M₁⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "pairs",
+            "2Re<M_0|M_1>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1e-qqbar",
+      "kind": "internal",
+      "label": "qq̄ · S[1] = [ε¹]|M₁|² one order beyond the published finite square · archived 500 GeV",
+      "summary": "S[1] = Σ_{i+j=1}⟨M₁,ᵢ|M₁,ⱼ⟩ is the ε¹ coefficient of the one-loop square, one order beyond the released finite (ε⁰) square of this event, in both the bare and the UV-renormalized scheme with the full nₗ split and the three Laurent pairs. Only M₁ at ε³ is new: it enters through 2Re⟨M₋₂|M₃⟩ = r Re V₃ with M₋₂ = rB. Every ± is an estimated linear worst-case sum over master cells treated as uncorrelated (empirical 5 × two-representation spread for the 3–5-line masters at ε¹–ε³), not a rigorous bound. The nₗ errors are each piece’s own error and are not additive. The published qq̄ errors, ±2.9 × 10⁻⁹ (UV) and ±4.0 × 10⁻⁹ (bare), are the native modelled errors. The qq̄ light loop is the analytic bubble ratio times the Born, so its nₗ² piece carries no master error.",
+      "scope": "Signed native values of release 11897a9, verified by an independent review that reconstructed every value from the shared inputs to ≤ 1.1 × 10⁻¹⁵. Not a two-loop Born interference, not a full double virtual, not CDR/FDH or IR-subtracted, no new kinematic point and no 1 TeV S[1]. M₁ through ε² is the released one, so no finite-order coverage cell changes. Shared upstream inputs: native depth-5 IBP weights and numerators (806e96a), the OneLOop ε⁻²…ε⁰ bank, the released tadpole/bubble ε¹…ε³ table, colour Grams and the UV counterterm formula. Outside the budget: the binary64 vs exact-decimal chart offset (≤ 3.55 × 10⁻¹⁶ relative per coordinate), projection roundoff, cell correlations and systematics shared by both representations.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "HV ('t Hooft–Veltman), 16 four-dimensional helicities and colours summed, no initial-state average (divide by 36 for qq̄, 256 for gg). Native GeV⁻² with unit couplings (g_s = 1, y_t/√2 = 1), 1/(16π²) and S_ε = (4π)^ε e^{−εγ_E} per loop. Total = nₗ⁰ + 5 nₗ¹ + 25 nₗ² with nₗ⁰ = |A|², nₗ¹ = 2Re⟨A|L⟩, nₗ² = |L|² per unit nₗ. UV = counterterms of pp_tth::renormalization at 806e96a (TopCoupling::Decoupled, on-shell top mass, top decoupled from α_s) extended by one order; bare = no counterterms. Each pair 2Re⟨M_i|M_{1−i}⟩ counts both orderings and the three pairs sum to S[1].",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-review",
+        "s1e-squares",
+        "square500"
+      ],
+      "measurements": [
+        {
+          "label": "UV · S[1] total, nₗ = 5 (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "S1_total_nl5"
+          ]
+        },
+        {
+          "label": "UV · S[1] total · estimated linear error (not a bound)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "error_linear_estimated"
+          ]
+        },
+        {
+          "label": "UV · nₗ⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "nl0"
+          ]
+        },
+        {
+          "label": "UV · nₗ⁰ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl0"
+          ]
+        },
+        {
+          "label": "UV · nₗ¹ (per unit nₗ)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "nl1"
+          ]
+        },
+        {
+          "label": "UV · nₗ¹ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl1"
+          ]
+        },
+        {
+          "label": "UV · nₗ² (per unit nₗ²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "nl2"
+          ]
+        },
+        {
+          "label": "UV · nₗ² · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "flavour_errors_linear_estimated",
+            "nl2"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₋₂|M₃⟩ = r Re V₃",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "pairs",
+            "2Re<M_-2|M_3>"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₋₁|M₂⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "pairs",
+            "2Re<M_-1|M_2>"
+          ]
+        },
+        {
+          "label": "UV · Laurent pair 2Re⟨M₀|M₁⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/renormalized",
+            "pairs",
+            "2Re<M_0|M_1>"
+          ]
+        },
+        {
+          "label": "Bare · S[1] total, nₗ = 5 (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "S1_total_nl5"
+          ]
+        },
+        {
+          "label": "Bare · S[1] total · estimated linear error (not a bound)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "error_linear_estimated"
+          ]
+        },
+        {
+          "label": "Bare · nₗ⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "nl0"
+          ]
+        },
+        {
+          "label": "Bare · nₗ⁰ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "flavour_errors_linear_estimated",
+            "nl0"
+          ]
+        },
+        {
+          "label": "Bare · nₗ¹ (per unit nₗ)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "nl1"
+          ]
+        },
+        {
+          "label": "Bare · nₗ¹ · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "flavour_errors_linear_estimated",
+            "nl1"
+          ]
+        },
+        {
+          "label": "Bare · nₗ² (per unit nₗ²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "nl2"
+          ]
+        },
+        {
+          "label": "Bare · nₗ² · own estimated error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "flavour_errors_linear_estimated",
+            "nl2"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₋₂|M₃⟩ = r Re V₃",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "pairs",
+            "2Re<M_-2|M_3>"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₋₁|M₂⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "pairs",
+            "2Re<M_-1|M_2>"
+          ]
+        },
+        {
+          "label": "Bare · Laurent pair 2Re⟨M₀|M₁⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "pairs",
+            "2Re<M_0|M_1>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1e-coverage",
+      "kind": "independent",
+      "label": "S[1] · independent ε³ checks of the 69 distinct 3–5-line masters (review, then refinement)",
+      "summary": "S[1] needs 69 distinct 3–5-line masters (23 triangles, 34 boxes, 12 pentagons; all qq̄ masters lie in the gg bank) through ε³ and only 1–2-line tadpole/bubble inputs at ε⁴. Independent code with no secdec1l now checks every column at ε³: 82/82 gg and 33/33 qq̄, with 64 of the 69 masters in the tight tier; only the D6 parts of the gg pentagons 70, 71, 72, 74, 75 stay at macro level. The 76/82 gg figure (6 minor pentagons unchecked) is the state at the review of 2026-12-09 12:06 UTC and is historical. At ε⁴ all 13 gg and 11 qq̄ 1–2-line columns are exact. Tight means the independent precision resolves σ₅; medium/macro (finite-ε Cauchy circles, self-convergence 2 × 10⁻⁶…5 × 10⁻³) confirm value, sign and sheet only. The refinement found three genuine ε³ underestimates of the factor-5 scalar model in shared gg boxes: gg 60, 49, 54 at 2.218, 1.777, 1.168 σ₅ (common-mode evaluator bias; the other 18 boxes ≤ 0.535 σ₅). Qualifying them adds 4.1 × 10⁻¹⁴ to the gg errors.",
+      "scope": "Review: the 23 triangles reached ≤ 0.973 σ₅ at ε³ (gg 20 = qq̄ 16), a margin below 3 %; that result is historical. Refinement (61.25 s): recursive dimension shift to D = 14/16, exact rational recurrences, polynomial deformation, Gauss–Legendre; independent values were hash-frozen before comparison, but the refinement had seen the review’s candidate values and the ultrafine re-verification of gg 49, 54, 60 ran after unblinding. Both independent routes share the master definitions and the binary64 chart with the central value; the refinement also shares the weights, OneLOop and the review’s triangle pinches. Precision tiers differ by master: refinement pentagons 1.4 × 10⁻⁸…3.5 × 10⁻⁸, pre-frozen boxes 1.3 × 10⁻⁹…6.4 × 10⁻⁸ (not resolving σ₅ for gg 49, 54, 60), ultrafine ≤ 10⁻¹². The published values and errors are unchanged.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "σ₅ = 5 × |primary − secondary| two-representation spread of the published cell error. Ratios are |primary − independent| / σ₅ at ε³.",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-review",
+        "s1e-refine",
+        "s1e-qualify",
+        "s1e-masters"
+      ],
+      "measurements": [
+        {
+          "label": "Distinct 3–5-line masters needed through ε³",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "s1e-review",
+            "algebra_conventions_and_structure",
+            "unique_3_5_line_parents"
+          ]
+        },
+        {
+          "label": "… of which triangles",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "s1e-review",
+            "algebra_conventions_and_structure",
+            "unique_3_5_by_lines",
+            "3"
+          ]
+        },
+        {
+          "label": "… of which boxes",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "s1e-review",
+            "algebra_conventions_and_structure",
+            "unique_3_5_by_lines",
+            "4"
+          ]
+        },
+        {
+          "label": "… of which pentagons",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "s1e-review",
+            "algebra_conventions_and_structure",
+            "unique_3_5_by_lines",
+            "5"
+          ]
+        },
+        {
+          "label": "gg after refinement · exact 1–2-line columns",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coverage_eps3",
+            "gg",
+            "by_tier",
+            "elem_1_2"
+          ]
+        },
+        {
+          "label": "gg after refinement · tight",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coverage_eps3",
+            "gg",
+            "by_tier",
+            "tight"
+          ]
+        },
+        {
+          "label": "gg after refinement · macro (D6 parts of gg 70, 71, 72, 74, 75)",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coverage_eps3",
+            "gg",
+            "by_tier",
+            "macro"
+          ]
+        },
+        {
+          "label": "gg after refinement · unchecked",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coverage_eps3",
+            "gg",
+            "by_tier",
+            "unchecked"
+          ]
+        },
+        {
+          "label": "qq̄ (review) · exact 1–2-line columns",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "review",
+            "coverage_eps3",
+            "qqbar",
+            "by_tier",
+            "elem_1_2"
+          ]
+        },
+        {
+          "label": "qq̄ (review) · tight",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "review",
+            "coverage_eps3",
+            "qqbar",
+            "by_tier",
+            "tight"
+          ]
+        },
+        {
+          "label": "qq̄ (review) · macro",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "review",
+            "coverage_eps3",
+            "qqbar",
+            "by_tier",
+            "macro"
+          ]
+        },
+        {
+          "label": "qq̄ (review) · unchecked",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "review",
+            "coverage_eps3",
+            "qqbar",
+            "by_tier",
+            "unchecked"
+          ]
+        },
+        {
+          "label": "Historical (review 12:06 UTC) · gg unchecked columns",
+          "kind": "count",
+          "unit": "columns",
+          "ref": [
+            "s1e-results",
+            "review",
+            "coverage_eps3",
+            "gg",
+            "by_tier",
+            "unchecked"
+          ]
+        },
+        {
+          "label": "Historical (review) · worst triangle at ε³ (gg 20 = qq̄ 16)",
+          "kind": "accuracy",
+          "unit": "× σ₅",
+          "ref": [
+            "s1e-review",
+            "independent_zero_secdec1l_eps4_and_eps3_evidence",
+            "triangles_all_23",
+            "tightest_eps3_triangles",
+            {
+              "gg_col": 20,
+              "qq_col": 16
+            },
+            "ratio_sigma5"
+          ]
+        },
+        {
+          "label": "Refinement · gg 60 box at ε³ · ultrafine residual",
+          "kind": "accuracy",
+          "unit": "× σ₅",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "boxes",
+            "60",
+            "residual_ultrafine_over_sigma5"
+          ]
+        },
+        {
+          "label": "Refinement · gg 49 box at ε³ · ultrafine residual",
+          "kind": "accuracy",
+          "unit": "× σ₅",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "boxes",
+            "49",
+            "residual_ultrafine_over_sigma5"
+          ]
+        },
+        {
+          "label": "Refinement · gg 54 box at ε³ · ultrafine residual",
+          "kind": "accuracy",
+          "unit": "× σ₅",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "boxes",
+            "54",
+            "residual_ultrafine_over_sigma5"
+          ]
+        },
+        {
+          "label": "Refinement · worst of the other 18 shared boxes",
+          "kind": "accuracy",
+          "unit": "× σ₅",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "max_residual_over_sigma5_other_18_boxes"
+          ]
+        },
+        {
+          "label": "Qualified gg 49/54/60 errors · added to the gg UV S[1] error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "errors",
+            "gg/renormalized",
+            "total",
+            "added"
+          ]
+        },
+        {
+          "label": "Qualified gg 49/54/60 errors · added to the gg bare S[1] error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "errors",
+            "gg/bare",
+            "total",
+            "added"
+          ]
+        },
+        {
+          "label": "Three-cell substitution · gg UV S[1] shift",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "component_error_qualification",
+            "S1_shift",
+            "gg/renormalized"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1e-coherent",
+      "kind": "independent",
+      "label": "S[1] gg · coherent replacement by the independent inputs and its conditional radius",
+      "summary": "Replacing at once the exact ε⁴ cells, all 23 triangles and 34 boxes (propagated into the 12 pentagons) and the D6 parts of the seven refined pentagons by independent values shifts gg S[1] by −1.297 × 10⁻⁹ (UV) and −1.145 × 10⁻⁹ (bare), 0.33 % and 0.25 % of the published errors; gg 77 accounts for about 97 %. Native and substituted central values agree through eight significant digits (−0.29024083, −0.45015044). That is an observed agreement of two central values, not an eight-digit guarantee: the published conservative errors support 6–7 digits. The B2 radius 8.865 × 10⁻¹⁰ (UV) / 9.960 × 10⁻¹⁰ (bare) is a correlated raw-record L1 radius of the substituted inputs only. It is not the error of the published native values and does not replace it.",
+      "scope": "gg only; qq̄ inputs are the review’s simultaneous replacement (shift +2.7 × 10⁻¹² UV). The D6 parts of the five top pentagons and the two non-bank boxes were not re-integrated and are the leading coherent residual drivers. Shared with the central value: weights, OneLOop, master definitions, binary64 chart, the review’s triangle pinches.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "Same HV conventions, units and schemes as the gg S[1] record.",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-refine"
+      ],
+      "measurements": [
+        {
+          "label": "UV · published native S[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/renormalized",
+            "published"
+          ]
+        },
+        {
+          "label": "UV · with the independent inputs",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/renormalized",
+            "substituted"
+          ]
+        },
+        {
+          "label": "UV · coherent replacement shift",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/renormalized",
+            "shift"
+          ]
+        },
+        {
+          "label": "UV · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/renormalized",
+            "shift_over_published_error"
+          ]
+        },
+        {
+          "label": "Bare · coherent replacement shift",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/bare",
+            "shift"
+          ]
+        },
+        {
+          "label": "Bare · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "coherent_replacement_gg",
+            "results",
+            "gg/bare",
+            "shift_over_published_error"
+          ]
+        },
+        {
+          "label": "UV · B2 conditional radius (substituted inputs only)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "conditional_coherent_radius_gg",
+            "renormalized"
+          ]
+        },
+        {
+          "label": "Bare · B2 conditional radius (substituted inputs only)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "refinement",
+            "conditional_coherent_radius_gg",
+            "bare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1e-controls",
+      "kind": "internal",
+      "label": "S[1] · sheet, scale, index and provenance controls",
+      "summary": "The spin-summed square is blind to the +i0 sheet of the ε³ cells: conjugating them all moves the spin sum by ≤ 7 × 10⁻¹⁶. The sheet is therefore controlled per helicity, each shift divided by that helicity’s own error: at least 10.5 δS_h (gg bare) at every nonvanishing helicity. The bare μ law at μ = mₜ holds to 5 × 10⁻¹² relative; swapped or perturbed ε³ masters move S[1] by 40–9,640 σ and leave the other channel unchanged. The hybrid variant with released transported ε¹, ε² differs by −8.0 × 10⁻¹⁰ (gg UV). Provenance limitation: the campaign driver was edited in place 2 min 49 s into the run and its pre-edit source was not archived. 27 processes started before the edit; 3 records carry the pre-edit hash and 24 the post-edit hash stamped at write. records_check.py verifies from record content that all 167 records integrate the master they are filed under, and 4 pre-edit records were reproduced bit for bit.",
+      "scope": "Internal: all controls share the weights, projector, definitions and evaluator with the central value. The μ law tests weights and projector, not master values. Divide per-helicity values by their own errors, not by the spin-summed error.",
+      "event": "Archived 500 GeV event of release 500gev-positive on its binary64 chart (BankPoint::from_point), mₜ = 173.3 GeV on-shell, m_H = 125 GeV, μ² = 1 GeV², nₗ = 5. No other event or scale.",
+      "convention": "Ratios are |shift| / own linear error. Hybrid = released transported ε¹, ε² with the same ε³ cells.",
+      "source_ids": [
+        "s1e-readme",
+        "s1e-results",
+        "s1e-review",
+        "s1e-records",
+        "s1e-check"
+      ],
+      "measurements": [
+        {
+          "label": "gg UV · wrong ε³ sheet · spin-sum shift",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "helicity_wrong_sheet",
+            "wrong_sheet_spin_sum_shift"
+          ]
+        },
+        {
+          "label": "gg bare · wrong ε³ sheet · weakest helicity / own error",
+          "kind": "other",
+          "unit": "× δS_h",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/bare",
+            "helicity_wrong_sheet",
+            "wrong_sheet_min_abs_shift_over_helicity_error"
+          ]
+        },
+        {
+          "label": "gg UV · wrong ε³ sheet · weakest helicity / own error",
+          "kind": "other",
+          "unit": "× δS_h",
+          "ref": [
+            "s1e-results",
+            "results",
+            "gg/renormalized",
+            "helicity_wrong_sheet",
+            "wrong_sheet_min_abs_shift_over_helicity_error"
+          ]
+        },
+        {
+          "label": "qq̄ bare · wrong ε³ sheet · weakest nonvanishing helicity / own error",
+          "kind": "other",
+          "unit": "× δS_h",
+          "ref": [
+            "s1e-results",
+            "results",
+            "qqbar/bare",
+            "helicity_wrong_sheet",
+            "wrong_sheet_min_abs_shift_over_helicity_error"
+          ]
+        },
+        {
+          "label": "gg bare · μ = mₜ scale law · relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "s1e-results",
+            "controls",
+            "mu_law_bare_S1",
+            "gg",
+            "rel_diff"
+          ]
+        },
+        {
+          "label": "qq̄ bare · μ = mₜ scale law · relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "s1e-results",
+            "controls",
+            "mu_law_bare_S1",
+            "qqbar",
+            "rel_diff"
+          ]
+        },
+        {
+          "label": "gg UV · swap ε³ of gg 70 ↔ 71",
+          "kind": "other",
+          "unit": "σ",
+          "ref": [
+            "s1e-results",
+            "controls",
+            "shift_over_error",
+            "swap_eps3_gg70_gg71/independent",
+            "gg/renormalized"
+          ]
+        },
+        {
+          "label": "gg UV · hybrid − central",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "s1e-results",
+            "controls",
+            "hybrid_minus_independent",
+            "gg/renormalized",
+            "diff"
+          ]
+        },
+        {
+          "label": "Production records · started before the driver edit",
+          "kind": "count",
+          "unit": "processes",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "driver_edit",
+            "processes_started_pre_edit"
+          ]
+        },
+        {
+          "label": "… stamped with the pre-edit driver hash",
+          "kind": "count",
+          "unit": "records",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "driver_edit",
+            "stamped_pre_edit_hash"
+          ]
+        },
+        {
+          "label": "… stamped with the post-edit hash at write",
+          "kind": "count",
+          "unit": "records",
+          "ref": [
+            "s1e-results",
+            "costs_and_provenance",
+            "driver_edit",
+            "stamped_post_edit_hash_at_write"
+          ]
+        }
       ]
     }
   ],
