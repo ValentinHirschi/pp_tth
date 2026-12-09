@@ -43,7 +43,7 @@ Every ± is an **EMPIRICAL** linear worst-case estimate, not a rigorous or certi
 
 The flavour errors are **not additive**: use the total's own error for the total. Each flavour error is the exact first-order propagation of the same master-cell errors into that piece, plus the triangle term of REV-4 and the abs_term_sum roundoff of REV-1.
 
-- **Totals** are the producer handoff's values to the last digit. Their errors grow by at most 5.8e−12 (gg bare), i.e. by ≤ 8.3e−4 relative, from the roundoff and triangle revisions.
+- **Totals** are the producer handoff's values to the last digit. From the roundoff and triangle revisions their errors grow by at most 5.77e−12 absolute (gg bare, +8.29e−4 relative) and by at most 8.62e−4 relative (gg renormalized, +5.27e−12); q q̄ errors grow by ≤ 3.8e−15 (≤ 1.04e−5 relative).
 - **gg flavour split.** It now uses the exact light loop (REV-1). Relative to the handoff, gg nl2 moves by −7.5e−22 (bare) and −8.1e−22 (renormalized). nl0 and nl1 move by ≤ 7.5e−20, because the closure fixes them. nl2 now equals the public `light_squared_double_virtual` S[1] to ≤ 1.7e−24.
 - **q q̄ light loop.** It is the analytic massless bubble ratio times the Born. Its nl2 error is a 16-ulp binary64 allowance, 0 in the handoff.
 - **Flavour closure.** total − (nl0 + 5·nl1 + 25·nl2) is ≤ 1.7e−21 in every row.
