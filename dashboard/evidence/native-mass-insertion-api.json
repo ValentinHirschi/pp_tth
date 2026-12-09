@@ -1,0 +1,60 @@
+{
+  "revision": "11fcacbb1312caa021d327d7533cc11914f6a79f",
+  "test_suite": {
+    "passed": 108,
+    "failed": 0,
+    "ignored": 2,
+    "elapsed_s": 2.49
+  },
+  "direct_and_prepared": {
+    "event": "archived 500 GeV, index 0",
+    "helicities": 16,
+    "definition": "The archived inputs reuse on-shell external states and the physical internal mass. Elapsed seconds sum the individual evaluate calls. Graph construction and plan preparation occur before each timer.",
+    "channels": [
+      {
+        "channel": "qqbar",
+        "dimensions": [
+          5,
+          6,
+          7
+        ],
+        "direct_seconds": 0.278141682,
+        "graphs": 39,
+        "independent_loop_vectors": 2,
+        "numerically_unequal_components": 0,
+        "physical_components": 7488,
+        "prepared_seconds": 0.08869149399999997,
+        "worst_scaled_difference": 0.0
+      },
+      {
+        "channel": "gg",
+        "dimensions": [
+          5,
+          6,
+          7
+        ],
+        "direct_seconds": 7.152349824999987,
+        "graphs": 164,
+        "independent_loop_vectors": 2,
+        "numerically_unequal_components": 0,
+        "physical_components": 47232,
+        "prepared_seconds": 0.42793372099999993,
+        "worst_scaled_difference": 0.0
+      }
+    ]
+  },
+  "fixed_state_derivative": {
+    "graph": "qqbar D29",
+    "event": "published 1 TeV anchor",
+    "dimensions": [
+      5,
+      7
+    ],
+    "number_of_samples": 6,
+    "criterion": "The unit test compares signed targets to two-step, five-point mass differences at fixed external states. The maximum scaled derivative difference must be below 1e-8, and the central-integrand comparison below 1e-10."
+  },
+  "release_receipt_sha256": {
+    "library_tests": "cb3972c3cb44a0b1aab693b3079ebe18834277b34ee784a4c12fa94748ffa498",
+    "direct_and_prepared": "6ef98675084a89737b1b8dc98b0e2536de2f8b976e4a7ecccf0b76df85f6c100"
+  }
+}

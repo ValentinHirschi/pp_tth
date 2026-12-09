@@ -1,0 +1,68 @@
+{
+  "release_revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+  "review_date_utc": "2026-12-09",
+  "normalization": "Unaveraged HV Born interference divided by 2<B|B> (16π²)^−2. Absolute differences use these Born-scaled units.",
+  "finite_error_scope": "Modelled absolute error propagated from the supplied scalar and projection estimates. The original numerical pole residuals are retained. Shared scalar systematics, final rounding and decimal-to-binary event offsets have no separate fitted allowance.",
+  "finite_counterterms": [
+    {
+      "event": "authors_1tev",
+      "scale": "mu=mt",
+      "release_conditional_absolute_error": 7.483971524720861e-05,
+      "independent_recombination_absolute_error": 7.483971524062086e-05,
+      "independent_assembly_max_difference": 8.881784197001252e-16
+    },
+    {
+      "event": "authors_1tev",
+      "scale": "mu2=1GeV2",
+      "release_conditional_absolute_error": 0.0005522194833251458,
+      "independent_recombination_absolute_error": 0.000552219483277563,
+      "independent_assembly_max_difference": 2.2914314707516465e-13
+    },
+    {
+      "event": "archived_500gev",
+      "scale": "mu=mt",
+      "release_conditional_absolute_error": 5.4458266508624556e-05,
+      "independent_recombination_absolute_error": 5.445826649042431e-05,
+      "independent_assembly_max_difference": 7.105427357601002e-15
+    },
+    {
+      "event": "archived_500gev",
+      "scale": "mu2=1GeV2",
+      "release_conditional_absolute_error": 5.583322236886916e-05,
+      "independent_recombination_absolute_error": 5.58332223506689e-05,
+      "independent_assembly_max_difference": 1.2862197421537486e-12
+    }
+  ],
+  "largest_signed_series_difference": 1.2862197421537486e-12,
+  "largest_rg_residual": 3.637978807091713e-12,
+  "independent_integrated_derivative": {
+    "graphs": 20,
+    "available_graphs": 26,
+    "classes": [
+      "compton_R1",
+      "compton_R2",
+      "open_H",
+      "triangle_R1",
+      "triangle_R2",
+      "triangle_S"
+    ],
+    "orders": [
+      -1,
+      0,
+      1,
+      2
+    ],
+    "method": "Separate Feynman rules and Feynman-parameter integrals with finite differences. For each class at each event the reviewer selected its overall phase using the native finite central ratio. Every selected sign was +1. These class comparisons do not independently determine that sign."
+  },
+  "remaining_boxes": {
+    "graphs": 6,
+    "finite_central_largest_relative_difference": 3.41490926910364e-11,
+    "method": "External MadLoop finite central comparison. Independent integrated derivative verification remains open."
+  },
+  "release_receipt_sha256": {
+    "audit_ledger_and_portable": "3d6ef7c2f457609efeff03caf9e5a4a482d7faf75273c8ca09e9c06cb97e220b",
+    "audit_independent_physics": "d05d048891e4b09d99cdb6ba095ee8e3cab3b6dfc33525943a0fc4cfbdbc1b0a",
+    "audit_corruptions": "77e59f179ea667978a9c331684ece611a298df33c7206e389b4bfeefe5f89c36",
+    "independent_currents_script": "f2e548978626e726d9b303636730ec188c5e38d67fee7c64925164b2953d78c8"
+  }
+}

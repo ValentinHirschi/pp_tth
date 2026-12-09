@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T00:46:10Z",
-    "revision": "7b8f2ff46442dc510620c4e5a521b306ebeac59a",
+    "timestamp": "2026-12-09T01:17:14Z",
+    "revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -86,10 +86,10 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 also has selected all-helicity scalar-sector projections. The remaining finite graph families and higher-sector weights are open. The latest mask-215 result includes its mask-223 feed-down.",
+      "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The corresponding bare and full UV-renormalized single-heavy results are open, as are the remaining finite graph families and higher-sector weights.",
       "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately.",
-      "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
-      "convention": "Bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average.",
+      "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
+      "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
         {
           "label": "Finite 36-graph self-energy class",
@@ -110,7 +110,9 @@
         "sector151",
         "cdr-comparison",
         "mask215",
-        "mask215-values"
+        "mask215-values",
+        "gg-nh-uv",
+        "gg-nh-uv-values"
       ]
     },
     {
@@ -1117,9 +1119,253 @@
         "mixed-ray",
         "performance"
       ]
+    },
+    {
+      "id": "mass-integrand-sampling",
+      "stage": "Amplitude evaluation",
+      "workload": "Direct and prepared one-loop graph integrands",
+      "summary": "The release harness evaluates 39 qq̄ and 164 gg graphs at two loop vectors in each of three spin dimensions. Each elapsed time sums the ordinary integrand evaluation calls for that channel. It excludes graph construction, plan preparation, mass differentiation, IBP and integration.",
+      "event": "Archived 500 GeV event, on-shell internal mass mₜ = 173.3 GeV.",
+      "convention": "16 helicities, two quark colours or three gluon colours. CPU time was not recorded.",
+      "measurements": [
+        {
+          "label": "qq̄ direct evaluation",
+          "kind": "wall",
+          "value": 0.278141682,
+          "unit": "s"
+        },
+        {
+          "label": "qq̄ prepared evaluation",
+          "kind": "wall",
+          "value": 0.08869149399999997,
+          "unit": "s"
+        },
+        {
+          "label": "gg direct evaluation",
+          "kind": "wall",
+          "value": 7.152349824999987,
+          "unit": "s"
+        },
+        {
+          "label": "gg prepared evaluation",
+          "kind": "wall",
+          "value": 0.42793372099999993,
+          "unit": "s"
+        }
+      ],
+      "source_ids": [
+        "mass-integrand-plans",
+        "mass-integrand-run"
+      ]
+    },
+    {
+      "id": "gg-single-heavy-native",
+      "stage": "Amplitude evaluation",
+      "workload": "Closed-top one-loop mass insertion for the gg UV addition",
+      "summary": "The archived native driver measured the 26-graph mass-insertion calculation across both events together. The separate UV ledger uses its projections, the scalar inputs and the counterterms to assemble the one-heavy UV addition.",
+      "event": "Published 1 TeV and archived 500 GeV, combined producer run.",
+      "convention": "The archived driver predates a refinement of the finite-difference diagnostic step. Its timings are for the original native projection across both events.",
+      "measurements": [
+        {
+          "label": "Native producer wall time",
+          "kind": "wall",
+          "value": 104.363,
+          "unit": "s"
+        },
+        {
+          "label": "Native producer CPU time",
+          "kind": "cpu",
+          "value": 100.397,
+          "unit": "s"
+        },
+        {
+          "label": "Maximum resident memory",
+          "kind": "other",
+          "value": 95232,
+          "unit": "KiB"
+        }
+      ],
+      "source_ids": [
+        "gg-nh-uv"
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "internal-mass-integrand",
+      "kind": "internal",
+      "label": "Fixed-state top-mass insertion · one-loop integrands",
+      "summary": "The new m∂/∂M insertion differentiates the internal top numerator and both loop and tree denominators. External momenta, spinors, polarizations, couplings and μ stay fixed. For quark graph D29, six numerical mass differences test the signed insertion in spin dimensions 5 and 7.",
+      "event": "D29 at the published 1 TeV anchor. The ordinary contraction regression uses archived event 0 at 500 GeV.",
+      "convention": "For the regression, direct and prepared integrands at the physical mass were equal in all compared complex components across spin dimensions 5, 6 and 7. A finite UV contribution requires a subsequent reduction and assembly.",
+      "measurements": [
+        {
+          "label": "qq̄ ordinary integrand components",
+          "kind": "count",
+          "value": 7488,
+          "unit": "components"
+        },
+        {
+          "label": "gg ordinary integrand components",
+          "kind": "count",
+          "value": 47232,
+          "unit": "components"
+        },
+        {
+          "label": "Numerically unequal components",
+          "kind": "count",
+          "value": 0,
+          "unit": "components"
+        },
+        {
+          "label": "Library tests passed",
+          "kind": "count",
+          "value": 108,
+          "unit": "tests"
+        },
+        {
+          "label": "Pre-existing ignored library tests",
+          "kind": "count",
+          "value": 2,
+          "unit": "tests"
+        }
+      ],
+      "source_ids": [
+        "mass-integrand-api",
+        "mass-integrand-tests",
+        "mass-integrand-plans",
+        "mass-integrand-run"
+      ]
+    },
+    {
+      "id": "gg-single-heavy-uv",
+      "kind": "internal",
+      "label": "Single-heavy gg UV counterterm at 500 GeV and 1 TeV",
+      "summary": "All four signed counterterms were reconstructed from the one-loop projections and the six UV terms. One-loop coefficients through ε¹ determine the finite term. The conditional absolute estimates propagate the reported scalar and projection errors with the shared heavy amplitude combined before taking absolute values.",
+      "scope": "Unit single-heavy coefficient within nₗ⁰ at nₕ = 1. The bare two-loop interference and the full UV-renormalized single-heavy coefficient are unavailable. Shared scalar systematics, the decimal-to-binary event offset and final rounding have no separate fitted error.",
+      "event": "Archived 500 GeV and published 1 TeV, each at μ = mₜ and μ = 1 GeV.",
+      "convention": "Signed, unaveraged HV 2⟨B|ΔUV⁽²⁾⟩ divided by 2⟨B|B⟩ (16π²)⁻². The physical interference uses the real part. The single-heavy UV addition is reported for five-flavour decoupling with an on-shell top mass and Yukawa coupling.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · finite real",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": 58.0957505060244
+        },
+        {
+          "label": "500 GeV, μ = mₜ · finite imaginary",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": 2.434174119986861
+        },
+        {
+          "label": "500 GeV, μ = mₜ · conditional absolute error",
+          "kind": "accuracy",
+          "value": 5.4458266508624556e-05,
+          "unit": "Born-scaled"
+        },
+        {
+          "label": "500 GeV, μ = 1 GeV · finite real",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": 8038.4798412310465
+        },
+        {
+          "label": "500 GeV, μ = 1 GeV · finite imaginary",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": -2641.682584763481
+        },
+        {
+          "label": "500 GeV, μ = 1 GeV · conditional absolute error",
+          "kind": "accuracy",
+          "value": 5.583322236886916e-05,
+          "unit": "Born-scaled"
+        },
+        {
+          "label": "1 TeV, μ = mₜ · finite real",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": 50.26941752630809
+        },
+        {
+          "label": "1 TeV, μ = mₜ · finite imaginary",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": -1.8931565826368713
+        },
+        {
+          "label": "1 TeV, μ = mₜ · conditional absolute error",
+          "kind": "accuracy",
+          "value": 7.483971524720861e-05,
+          "unit": "Born-scaled"
+        },
+        {
+          "label": "1 TeV, μ = 1 GeV · finite real",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": 9929.245430322886
+        },
+        {
+          "label": "1 TeV, μ = 1 GeV · finite imaginary",
+          "kind": "other",
+          "unit": "Born-scaled",
+          "value": -1668.3154038788068
+        },
+        {
+          "label": "1 TeV, μ = 1 GeV · conditional absolute error",
+          "kind": "accuracy",
+          "value": 0.0005522194833251458,
+          "unit": "Born-scaled"
+        }
+      ],
+      "source_ids": [
+        "gg-nh-uv",
+        "gg-nh-uv-values",
+        "gg-nh-replay",
+        "gg-nh-independent"
+      ]
+    },
+    {
+      "id": "gg-single-heavy-independent",
+      "kind": "internal",
+      "label": "Independent assembly, scale evolution and heavy-graph checks",
+      "summary": "An independent UV assembly reproduced the signed Laurent series at both scales and events. The renormalization-group identity closes after propagation of the heavy simple-pole residual. Separately integrated Feynman-parameter currents match the central values and mass derivatives of 20 of 26 graphs through ε². For each class the reviewer selected its phase from the native ε⁰ ratio. Every selected sign was +1.",
+      "scope": "A sign check fixed before comparison is pending for the 20-graph review. The other six boxes have an external MadLoop finite central-value anchor. Their independent integrated derivatives remain open. The native producer checked all 26 integrands. Its post-integration control routes cover 14 graphs with shared tensor and quadrature inputs.",
+      "event": "Published 1 TeV and archived 500 GeV. The scale check relates μ = mₜ and μ = 1 GeV.",
+      "convention": "Absolute differences for the UV sums use the same unaveraged HV Born normalization as the signed counterterms. The box anchor reports relative error on the six-box contribution.",
+      "measurements": [
+        {
+          "label": "Largest difference across the four signed UV series",
+          "kind": "accuracy",
+          "value": 1.2862197421537486e-12,
+          "unit": "Born-scaled"
+        },
+        {
+          "label": "Largest scale-evolution residual",
+          "kind": "accuracy",
+          "value": 3.637978807091713e-12,
+          "unit": "Born-scaled"
+        },
+        {
+          "label": "Graphs in phase-matched integrated derivative checks",
+          "kind": "count",
+          "value": 20,
+          "unit": "of 26 graphs"
+        },
+        {
+          "label": "Six-box finite central comparison",
+          "kind": "accuracy",
+          "value": 3.41490926910364e-11,
+          "unit": "relative"
+        }
+      ],
+      "source_ids": [
+        "gg-nh-independent",
+        "gg-nh-uv",
+        "gg-nh-replay"
+      ]
+    },
     {
       "id": "external-madloop",
       "kind": "external",
@@ -1898,6 +2144,58 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/7b8f2ff46442dc510620c4e5a521b306ebeac59a/reduction/sector215_born/born.json",
       "revision": "7b8f2ff46442dc510620c4e5a521b306ebeac59a",
       "date": "2026-12-09"
+    },
+    {
+      "id": "mass-integrand-api",
+      "title": "Fixed-external-state mass derivative of one graph",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/11fcacbb1312caa021d327d7533cc11914f6a79f/src/contraction/polynomial/mass_insertion.rs",
+      "revision": "11fcacbb1312caa021d327d7533cc11914f6a79f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mass-integrand-tests",
+      "title": "D29 fixed-state and independent derivative controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/11fcacbb1312caa021d327d7533cc11914f6a79f/src/contraction/polynomial/mass_insertion/tests.rs",
+      "revision": "11fcacbb1312caa021d327d7533cc11914f6a79f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mass-integrand-plans",
+      "title": "Direct and prepared one-loop sampling harness",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/11fcacbb1312caa021d327d7533cc11914f6a79f/examples/contract_graph.rs",
+      "revision": "11fcacbb1312caa021d327d7533cc11914f6a79f",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "mass-integrand-run",
+      "title": "Mass-insertion release measurements · archived Git blob",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/a6557286b7727fb5147c3ca93a0ef13f12832e4b"
+    },
+    {
+      "id": "gg-nh-uv",
+      "title": "Single-heavy gg UV addition, comparisons and cost",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/0b0837e7e40906ad0d2dc2611b13143608517edd/benchmarks/renormalization/gg-heavy-mass-insertion/README.md",
+      "revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-nh-uv-values",
+      "title": "Signed gluon single-heavy counterterms at two scales and events",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/0b0837e7e40906ad0d2dc2611b13143608517edd/benchmarks/renormalization/gg-heavy-mass-insertion/golden.json",
+      "revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-nh-replay",
+      "title": "Offline replay of the signed gluon counterterms and conditional error model",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/0b0837e7e40906ad0d2dc2611b13143608517edd/benchmarks/renormalization/gg-heavy-mass-insertion/check.py",
+      "revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-nh-independent",
+      "title": "Numerical receipt for the independent gluon UV review and graph checks",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/c8a58a275ad7e07e88360565acec150c55bd304f"
     }
   ]
 }
