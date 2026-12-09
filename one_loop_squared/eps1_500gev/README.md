@@ -168,6 +168,12 @@ The following inputs are shared with the release and are not re-derived here:
 ## Checks run by `--check`
 
 - **Integrity.** Every fixture and every tracked public input is pinned by SHA-256 in `fixtures/manifest.json`. The decompressed weights and all 167 integration records are pinned to their original private bytes.
+- **Record identity.** `records_check.py` requires each integration record to integrate the integral it is filed under. A mismatch is refused (exit 2). The check uses the record's own content, not the driver hash (see [Provenance note](#provenance-note-driver-edit-during-the-run)):
+  - the stored masses and invariants canonicalize to the master key in the label;
+  - D0, N and the recurrence vector (b, B) match the definitions;
+  - P_HI = 3, and the evaluator and definitions hashes are the expected ones.
+
+  All 167 records pass.
 - **Intermediates.** The definitions, tadpole/bubble table and two-representation master table are recomputed from the raw integration records. They must equal the frozen ones.
 - **Hybrid reproduction.** The hybrid variant uses the released masters through ε² and must reproduce:
   - every released M1 cell at ε⁻²…ε² to 1e−12 of the amplitude scale (largest 4.5e−13), and the light loop to 1e−11 (largest 1.2e−13);
@@ -195,6 +201,7 @@ The tests corrupt copies of the inputs and require a refusal (exit 2) or a failu
 | A flipped byte (hash) | Refused (exit 2) |
 | A missing tadpole/bubble ε⁴ cell | Refused (exit 2) |
 | The sign of ε³ in one box integration, with its hash recomputed | Fails (exit 1) |
+| A pentagon record refiled under another master's key (wrong parent) | Refused (exit 2) |
 | Light-quark weights × 1.01 (flavour) | Fails (exit 1) |
 | A square at μ² = m_t² (scale) | Fails (exit 1) |
 | Exchanged bare/renormalized results (scheme) | Fails (exit 1) |
@@ -230,6 +237,16 @@ The measurements of this public package (clean build, regenerated weights, fresh
 
 The Python modules are the campaign scripts with only their path roots changed (`paths.py`). The private-source SHA-256 values are in `fixtures/origin.json`.
 
+### Provenance note: driver edit during the run
+
+The campaign driver `eval3.py` was edited at 10:54:51 UTC, 2 min 49 s after the first job list started. Its frozen version is the one shipped here. Each record stores sha256(eval3.py) as read **when the record was written**, so:
+
+- the 3 records written before the edit carry the old hash (2975b99d…);
+- the 24 other records whose processes started before the edit carry the new hash, but ran the pre-edit code;
+- the pre-edit source was not preserved.
+
+The evaluator, `secdec1l.py`, has a single hash across all records and is unchanged. Each record also stores its integration settings. `records_check.py` verifies from the record contents that every record integrates the integral it is filed under. The `--fresh` spot checks re-integrate with the shipped driver.
+
 ## Not claimed
 
 - No complete two-loop interference and no full double virtual: 2Re⟨M0|M2⟩ is not part of this package.
@@ -248,6 +265,7 @@ The Python modules are the campaign scripts with only their path roots changed (
 | `results_eps1.json` | Signed results with tags, error scope, pairs, per-helicity values and sensitivities, controls |
 | `defs.py`, `elementary.py`, `eval3.py`, `collect.py`, `square.py`, `assemble_square.py`, `controls.py`, `summarize.py` | Campaign pipeline, path roots changed only |
 | `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors (new) |
+| `records_check.py` | Record identity check, independent of the driver hash (new) |
 | `paths.py` | Repository root and work directory (`EPS1_WORKDIR`) |
 | `regen_weights.sh` | Native weights build, export and comparison |
 | `launch.sh`, `jobs-1..4.txt` | Integration job lists as run |

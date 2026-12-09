@@ -232,6 +232,21 @@ class SourceRefusals(unittest.TestCase):
             self.assertIn("masters_eps3.json differs", out)
             self.assertIn("gg/", out)
 
+    def test_wrong_parent_record_refused(self):
+        """Refile the gg 70 box record under gg 71's key (contents re-hashed): refused by records_check."""
+        with FixtureCopy() as fc:
+            raw = fc.gz_json("raw_integrations.json.gz")
+            m3 = fc.json("masters_eps3.json")["channels"]["gg"]
+            k70, k71 = m3["70"]["key"], m3["71"]["key"]
+            a, b = f"{k70}-d6-c", f"{k71}-d6-c"
+            if a not in raw["records"]:
+                a, b = f"{k70}-direct-a", f"{k71}-direct-a"
+            raw["records"][a], raw["records"][b] = raw["records"][b], raw["records"][a]
+            fc.write_gz_json("raw_integrations.json.gz", raw)
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 2, out)
+            self.assertIn("records_check", out)
+
     def test_flavour_light_weights_detected(self):
         """Scale the closed-light-quark gg weights by 1.01: the flavour split must be refused."""
         with FixtureCopy() as fc:

@@ -14,6 +14,7 @@ refused (hash, missing cell, missing file).
 Steps (each a separate `python -B` process, single-threaded BLAS/OpenMP):
   materialize  fixtures -> WORK/results (weights, light subset, 167 integration records; every SHA-256 checked)
   defs         value-free master definitions              -> compared with fixtures/definitions.json
+  records      each integration record integrates the integral it is filed under (refusal otherwise)
   elementary   tadpole/bubble eps^-1..eps^5               -> compared with fixtures/elementary.json
   collect      two representations per 3-5-line master   -> compared with fixtures/masters_eps3.json
   controls     assemble_square.py: hybrid, independent, 16 control variants, mu = m_t
@@ -55,7 +56,7 @@ PUBLIC_INPUTS = [  # tracked inputs of the 500gev-positive release read by this 
     "one_loop_squared/replay_squared.py", "one_loop_squared/physical_box_pentagon/secdec1l.py",
     "examples/one_loop_squared_eps1_weights.rs", "examples/support/full_comparison.rs"]
 PACKAGE_FILES = ["README.md", "paths.py", "defs.py", "elementary.py", "eval3.py", "collect.py", "square.py",
-                 "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "release_eps1.py",
+                 "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "records_check.py", "release_eps1.py",
                  "archive_eps1.py", "regen_weights.sh", "launch.sh", "jobs-1.txt", "jobs-2.txt", "jobs-3.txt",
                  "jobs-4.txt", "test_release_eps1.py", "results_eps1.json"]
 FRESH_DEFAULT = [  # (record key, eval3 arguments): the stored primaries are tag a
@@ -387,6 +388,7 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     step(work, [HERE / "defs.py"], log)
     if json.loads((R / "definitions.json").read_text()) != json.loads((fix / "definitions.json").read_text()):
         fails.append("definitions.json differs from the frozen definitions")
+    step(work, [HERE / "records_check.py"], log)   # every record integrates the integral it is filed under
     step(work, [HERE / "elementary.py"], log)
     el, el0 = json.loads((R / "elementary.json").read_text()), json.loads((fix / "elementary.json").read_text())
     if compare_docs(el, el0, "elementary", [], rel=1e-13):
