@@ -36,13 +36,24 @@ def membership(selected, routes):
     eight_lines = read(BENCH / "two-loop-eight-line-classification.json")["eight_line_fixed_label_families"]
     indexed = {g["id"]:g["name"] for family in eight_lines for g in family["graphs"]}
     require(all(indexed.get(g)==name for name,g in BOX_IDS.items()), "Six-box identity differs from eight-line native registry")
-    require(set(BOX_IDS.values()).isdisjoint(ids) and BOX_PAIR.isdisjoint(ids) and len(expand(BOX_IDS.values())&phys)==0,
+    extra_box_scan_id = "3ad7f165573015c917fa94c494825cbe"
+    require(routes[extra_box_scan_id]["name"]=="D0940" and routes[BOX_IDS["D0934"]]["name"]=="D0934",
+            "Historical six-box scan does not match the one-flavour generator namespace")
+    require(set(BOX_IDS.values()).isdisjoint(ids) and BOX_PAIR.isdisjoint(ids) and
+            not (expand(BOX_IDS.values())|expand(BOX_PAIR)) & phys,
             "Overlap with published box projections")
     require(set(old["factorized"]).isdisjoint(ids) and len(expand(old["factorized"]))==140, "Overlap with ghost/pure-gluon group")
+    union=old_ids|ids
+    ghost={g for g in union if orbits[g]["ghost_trace_count"]==1}
+    prior_ghost={g for g,row in old["factorized"].items() if row["class"]=="ghost_light"}
+    require(ghost==prior_ghost and len(ghost)==12 and len(union-ghost)==89 and
+            all(orbits[g]["light_trace_count"]==1 and orbits[g]["closed_heavy_trace_count"]==0 and
+                orbits[g]["ghost_trace_count"] in (0,1) for g in union),"Wrong trace content of the 101-graph union")
     return words, {
         "one_light_no_closed_top_or_ghost_census":381, "open_top_words":sorted({p[1] for p in pairs}),
         "directed_light_structures":sorted({p[0] for p in pairs}), "old70_ids":sorted(old_ids),
         "current33_ids":sorted(ids), "new31_ids":sorted(new), "shared_two_ids":sorted(SHARED),
+        "unique101_ids":sorted(union), "unique101_with_one_ghost_trace":sorted(ghost),
         "five_flavour_assignments":{"new":155,"current":165,"prior":350,"overlap":10,"union":505},
         "other_native_id_screens":{"published_six_light_boxes":BOX_IDS,"charge_conjugate_pair":sorted(BOX_PAIR),
                                    "mixed_parent_ids":50,"heavy_light_orbit_ids":250,"two_light_orbit_ids":150},
@@ -50,7 +61,7 @@ def membership(selected, routes):
                                  for label,g in BOX_IDS.items()},
         "shared_display_names":{g:{"linear_one_flavour":orbits[g]["name_in_linear_one_flavour_run"],
                                    "full_five_flavour_down":orbits[g]["members"][0]["name_in_full_run"]} for g in sorted(SHARED)},
-        "historical_extra_id_in_box_screen":"3ad7f165573015c917fa94c494825cbe",
+        "historical_extra_id_in_box_screen":extra_box_scan_id,
         "historical_missing_id_in_box_screen":BOX_IDS["D0934"]}
 
 

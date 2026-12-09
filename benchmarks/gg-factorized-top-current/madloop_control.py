@@ -16,6 +16,14 @@ from reproduce_full import install_projections
 SELECT = "set(loop_pdgs)==set([6,21])"
 
 
+def beam_momenta(momenta, axis):
+    energy = (float(momenta[0][0]) + float(momenta[1][0]))/2.
+    first,second = [energy,0.,0.,0.],[energy,0.,0.,0.]
+    spatial = {"x":1,"y":2,"z":3}[axis]
+    first[spatial],second[spatial] = energy,-energy
+    return [first,second,*momenta[2:]]
+
+
 def run(executable, work, jobs):
     start = time.perf_counter()
     work.mkdir(parents=True, exist_ok=True)
@@ -38,14 +46,17 @@ def run(executable, work, jobs):
         pt = read(FIXTURES / f"{name}-point.json")
         runs.append((pt["mt_GeV"], pt["mh_GeV"], [(name, 1., pt["momenta_GeV"])]))
     out = {"selector": SELECT, "generated": dict(zip(("born", "loops", "r2", "uv"), map(int, counts.groups()))),
-           "cuttools_loop_numbers": loop_ids, "r2_couplings": r2, "mu_R_GeV": 1., "rows": {}}
+           "cuttools_loop_numbers": loop_ids, "r2_couplings": r2, "mu_R_GeV": 1., "rows": {}, "rotated_rows":{}}
     for mt, mh, points in runs:
+        extra = [(name+"_"+axis,scale,beam_momenta(momenta,axis)) for name,scale,momenta in points
+                 if name in ("archived","le4","q5zr") for axis in ("x","y")]
         for mode in (2, 3):
             log_path = work / f"topcurrent-{points[0][0]}-{mode}.log"
-            rows = evaluate(sub, points, mt, mh, log_path, 9, projector=mode)
+            rows = evaluate(sub, points+extra, mt, mh, log_path, 9, projector=mode)
             for (pt, hel), vals in rows.items():
-                out["rows"].setdefault(f"{pt}|{hel}", {})[f"mode{mode}"] = list(vals)
-    require(len(out["rows"]) == 7*17, "Missing a MadLoop point or helicity")
+                axis_rows = out["rotated_rows"] if pt.endswith(("_x","_y")) else out["rows"]
+                axis_rows.setdefault(f"{pt}|{hel}", {})[f"mode{mode}"] = list(vals)
+    require(len(out["rows"]) == 7*17 and len(out["rotated_rows"]) == 6*17, "Missing a MadLoop point, beam or helicity")
     out["generation_build_evaluation_wall_seconds"] = time.perf_counter()-start
     (work / "topcurrent-madloop.json").write_text(json.dumps(out, indent=2) + "\n")
 

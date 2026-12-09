@@ -43,8 +43,9 @@ def family_key(fam, ndig=6):
 class KernelCache:
     """Common scalar kernels per canonical propagator family (shared by every graph)."""
 
-    def __init__(self, N=34, lam=8.0, kmax=4, Nface=64):
+    def __init__(self, N=34, lam=8.0, kmax=4, Nface=64, box_u_max=3.0):
         self.N, self.lam, self.kmax, self.Nface = N, lam, kmax, Nface
+        self.box_u_max = box_u_max
         self.fams = {}
         self.timing = defaultdict(float)
         self.cpu = defaultdict(float)
@@ -54,7 +55,8 @@ class KernelCache:
         key, perm = family_key(fam)
         if key not in self.fams:
             cf = ol.Family([fam.r[i] for i in perm], [fam.m2[i] for i in perm])
-            self.fams[key] = sectors.FamilyKernels(cf.A, DEG, self.kmax, N=self.N, lam=self.lam, Nface=self.Nface)
+            self.fams[key] = sectors.FamilyKernels(cf.A, DEG, self.kmax, N=self.N, lam=self.lam,
+                                                   Nface=self.Nface, box_u_max=self.box_u_max)
         FK = self.fams[key]
         t0, c0 = time.perf_counter(), time.process_time()
         ser = FK.get(a)

@@ -58,8 +58,8 @@ def family_name(key):
 class PhysicalKernels:
     """Save each canonical dimensionful family once; optionally load the quadrature from a prior run."""
 
-    def __init__(self, n, lam, saved=None):
-        self.native = engine.KernelCache(N=n, lam=lam)
+    def __init__(self, n, lam, saved=None, box_u_max=3.0):
+        self.native = engine.KernelCache(N=n, lam=lam, box_u_max=box_u_max)
         self.saved = saved
         self.families = {} if saved is None else saved
         self.decoded = {}
@@ -91,14 +91,16 @@ def projections(ser):
             "exp": [float(2*exp.coef(k).real) for k in range(-4, 2)]}
 
 
-def generate(point, mu2, n, lam, basis, scope, saved):
+def generate(point, mu2, n, lam, basis, scope, saved, box_u_max=3.0):
     t0, c0 = time.perf_counter(), time.process_time()
     pt = load_point(point)
     parameters = {"N_box": n, "N_triangle": 64, "N_bubble": 80, "N_face": 64,
                   "lambda": [1, 8, 8] if lam is None else [lam]*3}
+    if box_u_max != 3.0:
+        parameters["box_u_max"] = box_u_max
     if saved is not None:
         require(saved["event"] == event(pt) and saved["quadrature"] == parameters, "Saved kernel event or quadrature differs")
-    kc = PhysicalKernels(n, lam, saved and saved["families"])
+    kc = PhysicalKernels(n, lam, saved and saved["families"], box_u_max=box_u_max)
     ev = GroupEvaluator(pt, mu2 or pt["mt"]**2, kc=kc, basis=basis)
     native_routes = routes.load_routes()
     selected = [r for r in select() if scope == "current" or (scope == "new") == r["new"]]
@@ -139,6 +141,7 @@ def main():
     parser.add_argument("--mu2", type=float)
     parser.add_argument("--N", type=int, default=44)
     parser.add_argument("--lam", type=float)
+    parser.add_argument("--box-u-max", type=float, default=3.0, help="Tanh-sinh range for box interiors, with h=u_max/N; faces retain their production grid")
     parser.add_argument("--basis", choices=("helicity", "helicity_ref_top", "linear"), default="helicity")
     parser.add_argument("--scope", choices=("new", "current", "shared"), default="current")
     parser.add_argument("--reuse-kernels", type=Path, help="A weights file for exactly this event and quadrature")
@@ -146,9 +149,10 @@ def main():
     args = parser.parse_args()
     require(args.N > 0 and (args.mu2 is None or args.mu2 > 0), "Positive quadrature order and scale required")
     require(args.lam is None or (np.isfinite(args.lam) and args.lam > 0), "Positive Feynman contour deformation required")
+    require(np.isfinite(args.box_u_max) and args.box_u_max>0, "Positive finite tanh-sinh range required")
     require(not args.out.exists(), "Use a fresh output path")
     doc = generate(args.point, args.mu2, args.N, args.lam, args.basis, args.scope,
-                   read(args.reuse_kernels) if args.reuse_kernels else None)
+                   read(args.reuse_kernels) if args.reuse_kernels else None, args.box_u_max)
     write(args.out, doc)
     print(json.dumps(doc["timing_seconds"]), flush=True)
 

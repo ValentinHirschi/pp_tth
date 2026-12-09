@@ -4,7 +4,7 @@ from collections import Counter
 from decimal import Decimal, localcontext
 
 from inventory import BENCH, SHARED, published_module, read, require
-from kernel_replay import GAMMA, ORDERS, complex_rows, exponential
+from kernel_replay import GAMMA, ORDERS, complex_rows, exponential, sum_rows
 
 POINTS = ("archived", "archived_mu1", "le4", "q5zr")
 MEASURES = ("raw", "exp")
@@ -39,6 +39,20 @@ def total(graphs, ids, measure, size):
 
 def both(graphs, ids, size):
     return {m: total(graphs,ids,m,size) for m in MEASURES}
+
+
+def complex_totals(graphs, ids, size):
+    raw = sum_rows([complex_rows(graphs[gid]["complex_raw"])[:size] for gid in sorted(ids)])
+    return {m:[[z.real,z.imag] for z in values] for m,values in
+            (("raw",raw),("exp",exponential(raw,2*GAMMA)))}
+
+
+def imaginary_projections(graphs):
+    out = {}
+    for g,row in graphs.items():
+        raw = complex_rows(row["complex_raw"])
+        out[g]={"raw":[2*z.imag for z in raw],"exp":[2*z.imag for z in exponential(raw,2*GAMMA)]}
+    return out
 
 
 def difference_rows(a, b, ids, size=6):
@@ -99,7 +113,7 @@ def transported(rows, ratio):
     return {gid:{m:[z.real for z in exponential(project(row,m),scale)] for m in MEASURES} for gid,row in rows.items()}
 
 
-def uncertainty(runs, key, additionally=None):
+def uncertainty(runs, key, additionally=None, imaginary=False):
     # First difference changes N_box only. Second changes the contour at N34, including triangles and bubbles.
     # At mu2=1 the fixed-event two-loop exponential acts on each variant before taking differences.
     base = "archived" if key == "archived_mu1" else key
@@ -109,6 +123,9 @@ def uncertainty(runs, key, additionally=None):
     l = runs.get(base+"_N34_lambda4",{}).get("graphs")
     if additionally and base+"_N34_lambda4" in additionally:
         l = additionally[base+"_N34_lambda4"]["graphs"]
+    if imaginary:
+        central,base_central,n = (imaginary_projections(rows) for rows in (central,base_central,n))
+        l = imaginary_projections(l) if l is not None else None
     ids = set(central)
     require(ids == set(n) and (l is None or ids <= l.keys()), "Missing quadrature-control graph")
     comparison_central = base_central
@@ -133,6 +150,8 @@ def uncertainty(runs, key, additionally=None):
                      "sum_abs_graph_coefficients":[sum(abs(float(central[g][m][i])) for g in ids) for i in range(6)]}
         if additionally and base+"_N52_lambda6" in additionally:
             high = additionally[base+"_N52_lambda6"]["graphs"]
+            if imaginary:
+                high = imaginary_projections(high)
             if key == "archived_mu1":
                 high = transported(high,ratio)
             refined = total(high,ids,m,6)
@@ -196,7 +215,10 @@ def assemble(archive, analytic, selection, fixtures, extra=None):
                  "born_GeV_minus2":run["born"], "new31":new_total, "shared2":both(common,SHARED,6),
                  "current33":curr,"current_by_light_and_top_lines":groups, "physical_kernel_count":run["family_count"],
                  "physical_kernel_dimensions":dict(Counter(run["family_dimensions"])), "original_seconds":run["historical_seconds"],
-                 "stability_new31":uncertainty(runs,key,extra)}
+                 "stability_new31":uncertainty(runs,key,extra),
+                 "stability_2Im_new31":uncertainty(runs,key,extra,imaginary=True),
+                 "complex_new31":complex_totals(rows,new,6),"complex_shared2":complex_totals(common,SHARED,6),
+                 "complex_current33":complex_totals(prior_and_current,current,6)}
         if key in ("archived","archived_mu1"):
             old, overlap = checked_old(archive["prior"][key],packed,key)
             prior_rows[key] = old
@@ -204,7 +226,10 @@ def assemble(archive, analytic, selection, fixtures, extra=None):
             require(len(unique)==101 and set(unique)==old_ids|current and not old.keys() & rows.keys(),"Incorrect combined graph keys")
             union = both(unique,unique,5)
             entry.update({"old70":both(old,old,5),"unique101":union,"old_overlap_checks":overlap})
+            entry["complex_old70"] = complex_totals(old,old,5)
+            entry["complex_unique101"] = complex_totals(unique,unique,5)
             for m in MEASURES:
+                vector_check(union[m],[2*z[0] for z in entry["complex_unique101"][m]],"Complex and signed old/new union disagree")
                 alternative = [x+y-z for x,y,z in zip(entry["old70"][m],curr[m],entry["shared2"][m])]
                 vector_check(union[m],alternative,"Two shared graph contributions counted incorrectly")
                 conditional = entry["stability_new31"][m]["subtotal_sum_of_absolute_variations"]

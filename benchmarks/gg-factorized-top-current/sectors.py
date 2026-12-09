@@ -226,13 +226,14 @@ class FamilyKernels:
     LAM = {2: 1.0, 3: 8.0, 4: 8.0}
     NDIM = {2: 80, 3: 64}
 
-    def __init__(self, A_phys, deg, kmax, N=34, lam=None, Nface=64):
+    def __init__(self, A_phys, deg, kmax, N=34, lam=None, Nface=64, box_u_max=3.0):
         A_phys = np.asarray(A_phys, dtype=float)
         d = np.diag(A_phys)
         inv = -2 * A_phys + d[:, None] + d[None, :]
         self.scale = float(max(np.max(np.abs(inv)), np.max(np.abs(d)))) or 1.0
         self.A = _snap(A_phys, self.scale)
         self.n = self.A.shape[0]
+        self.box_u_max = box_u_max
         self.deg, self.kmax, self.N, self.Nface = deg, kmax, N, Nface
         self.lam_override = lam
         self.lam = lam if lam is not None else self.LAM[self.n]
@@ -252,8 +253,9 @@ class FamilyKernels:
         A = self.A if A is None else A
         n = A.shape[0]
         S = Sectorized(A / self.scale, lam=self.lam)
-        K = S.kernels(ol.monomials(n, self.deg), (a,), self.kmax, N=N or self.NDIM.get(n, self.N),
-                      logscale=math.log(self.scale), scale=self.scale)
+        order = N or self.NDIM.get(n, self.N)
+        K = S.kernels(ol.monomials(n, self.deg), (a,), self.kmax, N=order,
+                      h=self.box_u_max/order if n==4 else None, logscale=math.log(self.scale), scale=self.scale)
         self.meta.setdefault("max_rel_imQ", []).append(S.max_imQ)
         return self._taylor_to_ser(K[:, 0, :])
 

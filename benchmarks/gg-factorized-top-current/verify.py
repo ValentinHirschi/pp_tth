@@ -16,6 +16,8 @@ from diagnostics import check_direct_box, compare_madloop, current_checks, gauge
 from inventory import BENCH, FIXTURES, SHARED, by_id, read, require, select
 from kernel_replay import ORDERS
 from refinements import CASES
+from reviewed import (check_reference_ward, clean_export, compare_oracles, falsify_oracles,
+                      interior_range_check, internal_gauge_poles, numerical_sha256)
 from validation import add_floors, historical_invariance, membership, per_graph_stability
 
 PACKAGE = Path(__file__).resolve().parent
@@ -71,6 +73,15 @@ def main():
     analytic = read(FIXTURES/"shared-analytic.json.gz")
     refinements = read(FIXTURES/"refinements.json.gz")
     madloop = read(FIXTURES/"madloop.json.gz")
+    xyz = read(FIXTURES/"madloop-xyz.json.gz")
+    refs = read(FIXTURES/"review-primary.json.gz")
+    rot = read(FIXTURES/"rotated-madloop-current.json.gz")
+    cll = read(FIXTURES/"collier-triplets.json.gz")
+    external = read(FIXTURES/"external-ward.json.gz")
+    xy_and_z = {**xyz["rows"],**xyz["rotated_rows"]}
+    require(xyz["rows"]==madloop["rows"] and len(xyz["rotated_rows"])==6*17 and
+            len(refs["original_MadLoop_helicity_rows"])==9*17 and all(xy_and_z.get(k)==v for k,v in refs["original_MadLoop_helicity_rows"].items()),
+            "Independent rotated-beam helicity projectors disagree")
     audit_refinements(refinements,archive["runs"],set(words))
     result = {"schema":"gg-factorized-top-current-release-v1", "orders_new31_and_current33":list(ORDERS),
               "orders_prior70_and_unique101":list(ORDERS[:-1]),
@@ -79,7 +90,11 @@ def main():
               "exp_measure":"exp(2 gamma_E eps) times the entire raw Laurent series",
               "positive_order":"epsilon^1 for the new 31 and complete 33 has no independent external verification",
               "membership":ids, "configurations":assemble(archive,analytic,selected,FIXTURES,refinements),
-              "oracle":historical_controls(archive,madloop), "archived_N34_basis_and_rotation":historical_invariance(archive["runs"])}
+              "oracle":historical_controls(archive,madloop), "archived_N34_basis_and_rotation":historical_invariance(archive["runs"]),
+              "clean_export_regeneration":clean_export()}
+    result["oracle"]["MadLoop_extended_projectors"] = len(xy_and_z)*2
+    result["oracle"]["MadLoop_projectors_matching_independent_review_logs"] = 9*17*2
+    result["oracle"]["MadLoop_extended_generation_build_evaluation_seconds"] = xyz["generation_build_evaluation_wall_seconds"]
     if args.graph:
         require(args.graph in words,"Graph is outside the 33 directed representatives")
         ledger = {"id":args.graph, "word":words[args.graph], "native":next(g for g in selected if g["id"]==args.graph),"configurations":{}}
@@ -92,24 +107,42 @@ def main():
         assembled["fixed_sign_open_top_ward"]=ward_check(grid)
         kinematic_point = "archived" if point=="archived_mu1" else point
         assembled["open_top_MadLoop"]=compare_madloop(grid["quark_madloop_projection"],madloop,kinematic_point)
+        assembled["external_reference_and_ward"]=check_reference_ward(grid,words,external[point],xyz,kinematic_point)
+        assembled["independent_reviewed_coefficients"]=compare_oracles(point,assembled,grid,words,refs,cll[kinematic_point],rot[kinematic_point])
+        soft=assembled["independent_reviewed_coefficients"]["COLLIER"]["triplets"]
+        families={weights["graphs"][g]["family"] for v in soft.values() if v["soft_box"] for g in v["ids"]}
+        require(len(families)==(2 if kinematic_point=="archived" else 1),"Incorrect physical kernel count for the six soft-box graphs")
+        assembled["independent_reviewed_coefficients"]["COLLIER"]["physical_soft_box_kernels"]=sorted(families)
+        if point=="q5zr":
+            assembled["box_interior_range_stress"]=interior_range_check(assembled,read(FIXTURES/"q5zr-box-range.json.gz"),words)
         if args.graph:
             g=args.graph
             hist = run["graphs"].get(g) or archive["prior"].get(point,{}).get("short",{}).get(g) or analytic[point][g]
             row = {"historical_or_shared_analytic":hist, "physical_grid":grid["graphs"][g],
-                   "new_generation_graphwise":weights["graphs"][g]["graphwise"]}
+                   "new_generation_graphwise":weights["graphs"][g]["graphwise"],
+                   "independent_COLLIER_poles":assembled["independent_reviewed_coefficients"]["COLLIER"]["individual_complex_poles"][g]}
             if g not in SHARED:
                 row["convergence"]=per_graph_stability(archive,refinements,point,g)
             ledger["configurations"][point]=row
         if point=="archived":
+            result["internal_gluon_Rxi_check"]=internal_gauge_poles(grid,words)
             result["direct_Q_minus2_box_control"]=check_direct_box(weights,read(FIXTURES/"direct-box.json.gz"))
             alt = read(FIXTURES/"archived-helicity_ref_top-grid.json.gz")
             result["reference_vector_at_500_GeV"]=gauge(grid,alt,set(words))
             if args.controls:
                 rejected=negative_controls(selected,routes,weights,grid,archive,analytic,words,madloop)
+                rejected+=falsify_oracles(assembled,grid,words,refs,cll[point],rot[point])
     add_floors(result["configurations"])
     for point,file in args.regenerated:
         require(point in POINTS,"Unknown configuration")
-        current_checks(read(file),read(FIXTURES/f"{point}-helicity-grid.json.gz"),archive["runs"][point],analytic[point],selected,words)
+        fresh=read(file)
+        current_checks(fresh,read(FIXTURES/f"{point}-helicity-grid.json.gz"),archive["runs"][point],analytic[point],selected,words)
+        reference=read(FIXTURES/f"{point}-weights.json.gz")
+        for measurement in (fresh,reference):
+            measurement.pop("timing_seconds")
+        digest=numerical_sha256(fresh)
+        print(f"Fresh {point} full scientific SHA-256 {digest}, byte-identical numerical fields: "
+              f"{digest==numerical_sha256(reference)}",file=sys.stderr)
     expected = PACKAGE/"summary.json"
     # JSON converts dimension-count keys to strings, as in the published report.
     result = json.loads(json.dumps(result,allow_nan=False))

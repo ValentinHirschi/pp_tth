@@ -23,7 +23,7 @@ def dressed_colour(graph, top):
     return kappa
 
 
-def light_current(ev, graph, top, kappa):
+def light_current(ev, graph, top, kappa, polarizations=None):
     """Cut off the top block and keep all native tree-gluon propagators on the light side."""
     colour = 2*np.einsum("abij,cji->abc", graph.colour(), kin.TG)/kappa
     others = [b for b in graph.blocks if b is not top]
@@ -37,7 +37,7 @@ def light_current(ev, graph, top, kappa):
         label = x["h"][:2]
         if label in vectors:
             continue
-        pol = {"g1": x["st"]["e1"], "g2": x["st"]["e2"]}
+        pol = {"g1": x["st"]["e1"], "g2": x["st"]["e2"]} if polarizations is None else polarizations[label]
         light = [(b["opens"], ev.block_series(graph, b, pol)[0]) for b in others]
         vectors[label] = [engine.contract_network([(top["opens"], ol.Ser.const(axis))] + light, cuts)
                           for axis in np.eye(4)]
@@ -94,10 +94,11 @@ def ward(ev, tops):
     return result
 
 
-def quark_projection(ev, tops):
+def quark_projection(ev, tops, axis="z"):
     """2 Re and 2 Im B*J for a single quark species, projected in the independently generated MadLoop convention."""
     pt = ev.pt
-    p1, p2 = pt["momenta"][:2]
+    from madloop_control import beam_momenta
+    p1,p2 = map(np.asarray,beam_momenta(pt["momenta"],axis)[:2])
     q = p1+p2
     s = kin.mdot(q, q).real
     CFcolour = np.einsum("clk,cij->klij", kin.TG, kin.TG)
@@ -125,7 +126,7 @@ def quark_projection(ev, tops):
     return values
 
 
-def run(pt, weights, basis):
+def run(pt, weights, basis, checks=False):
     k = weights["quadrature"]
     require(event(pt) == weights["event"], "Kernel event mismatch")
     require(weights["scope"] == "current", "Complete physical current required")
@@ -151,9 +152,14 @@ def run(pt, weights, basis):
         g = physical[w, top_words[0]]
         b, = [b for b in g.blocks if b["mode"] == "string"]
         lights[w] = light_current(ev, g, b, dressed_colour(g, b))
-    return {"event": weights["event"], "mu2_GeV2": ev.mu2, "basis": basis, "quadrature": k,
+    result = {"event": weights["event"], "mu2_GeV2": ev.mu2, "basis": basis, "quadrature": k,
             "top_colour": {k: [v[0].real, v[0].imag] for k,v in tops.items()}, "graphs": contract_grid(ev, physical, tops, lights),
             "ward": ward(ev, tops), "quark_madloop_projection": quark_projection(ev, tops)}
+    if checks:
+        from ward_external import hard_ward, light_transversality
+        result["external"] = {"hard_ward":hard_ward(ev,physical,tops),"light_transversality":light_transversality(ev,lights),
+            "quark_axes":{axis:quark_projection(ev,tops,axis) for axis in ("x","y")}}
+    return result
 
 
 if __name__ == "__main__":

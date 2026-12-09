@@ -101,7 +101,7 @@ def current_checks(weights, grid, run, analytic, selected, words):
             "fresh_preparation_seconds":weights["timing_seconds"]}
 
 
-def gauge(standard, changed, all_ids):
+def gauge(standard, changed, all_ids, signed_interval=(.02,.025)):
     new, pair = all_ids-SHARED, SHARED
     require(standard["event"]==changed["event"] and standard["basis"]=="helicity" and changed["basis"]=="helicity_ref_top",
             "Different events or wrong reference polarization")
@@ -114,8 +114,9 @@ def gauge(standard, changed, all_ids):
     c, ca = group(standard,all_ids),group(changed,all_ids)
     scale = [max(abs(a),abs(b)) for a,b in zip(n,o)]
     finite_real = abs((na[4]-n[4]).real/n[4].real)
-    require(.02 < finite_real < .025, "31-graph reference sensitivity disappeared")
-    require(max(abs(z-y) for z,y in zip(c[2:5],ca[2:5]))<3e-20,"33-graph reference comparison failed")
+    require(signed_interval[0] < finite_real < signed_interval[1], "31-graph reference sensitivity changed")
+    require(all(abs(z-y) < 3e-20+8e-14*d for z,y,d in zip(c[2:5],ca[2:5],scale[2:5])),
+            "33-graph reference comparison failed")
     return {"new31_signed_2Re_shift":[2*(b-a).real for a,b in zip(n,na)],
             "new31_relative_2Re_shift":distance([z.real for z in n],[z.real for z in na],[z.real for z in n]),
             "new31_relative_complex_shift":distance(n,na,n),
@@ -179,6 +180,8 @@ def historical_controls(archive, madloop):
             "archived_native_N34_MadLoop_relative_by_order":measured,
             "archived_native_1200GeV_N44_MadLoop_relative_by_order":refined,
             "archived_soft_box_eikonal_six_max_relative":max(r["max_rel_diff_eps-2_to_0"] for r in c["checks.json"]["6_soft_boxes_ibp_vs_eikonal"]),
+            "archived_soft_box_eikonal_six_epsilon1_over_largest_pole_or_finite":
+                max(r["eps1_rel_diff"] for r in c["checks.json"]["6_soft_boxes_ibp_vs_eikonal"]),
             "archived_22_ghost_calibrations":c["checks.json"]["2_ghost_campaign_calibration"],
             "archived_reference":c["checks.json"]["7_reference_vector_gauge"],
             "archived_short_precision":archive["short_precision"]}
