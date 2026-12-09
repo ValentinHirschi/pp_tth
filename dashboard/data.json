@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T01:58:01Z",
-    "revision": "38beb9979cfabbf55b95620357fd3d6bb3c1d5ac",
+    "timestamp": "2026-12-09T02:12:01Z",
+    "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -46,7 +46,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the complete 50-graph mixed light–top finite coefficient are available. A gauge-fixed 70-graph union and a 1,740-request subtotal for six light boxes cover selected additional contributions. The full linear finite coefficient is open. Mask 215 contributes a separately scoped all-helicity D0937/D0939 projection.",
-      "scope": "The six-box subtotal shares direct D0937/D0939 terms with sector 151. The graph sets, selected scalar requests and induced weights must be matched before combining results.",
+      "scope": "The six-box subtotal shares direct D0937/D0939 terms with sector 151. The graph sets, selected scalar requests and induced weights must be matched before combining results. A released top-current graph inventory identifies 31 representatives outside the previous 70. Their signed finite contribution and the numerical sum with earlier results await independent review.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Six-box numbers use bare raw measure, HV, μ = mₜ, unit couplings and no initial average.",
       "measurements": [
@@ -77,7 +77,9 @@
         "sector151",
         "short-union",
         "mask215",
-        "mask215-values"
+        "mask215-values",
+        "gg-top-current-release",
+        "gg-top-current-ids"
       ]
     },
     {
@@ -1317,6 +1319,55 @@
         "qq-gauge-uv",
         "qq-gauge-report",
         "qq-run-comparison"
+      ]
+    },
+    {
+      "id": "gg-top-current-inventory",
+      "stage": "Graph selection",
+      "workload": "Single-light gluon-fusion top current · routed graph inventory",
+      "summary": "A light-quark bubble and the two triangle orientations each attach to eleven one-loop open-top currents. Two directed representatives, D0439 and D0447, already occur in the published 70-graph selection. The 31 additional representatives correspond to 155 labelled assignments over five massless flavours.",
+      "event": "Graph selection is independent of event kinematics. The signed finite 31-graph result and its union with the earlier calculation await independent scientific review.",
+      "convention": "A separate selection using the two primitive loop-momentum directions and a direct join on stable IDs reproduced every selected and shared ID. The receipt lists the 33 representatives and marks the two shared graphs.",
+      "measurements": [
+        {
+          "label": "Selected directed representatives",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 33
+        },
+        {
+          "label": "Shared with the earlier 70",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        },
+        {
+          "label": "Additional directed representatives",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 31
+        },
+        {
+          "label": "Additional explicit five-flavour assignments",
+          "kind": "count",
+          "unit": "assignments",
+          "value": 155
+        },
+        {
+          "label": "Full 31- or 33-graph numerical run",
+          "kind": "wall",
+          "value": null,
+          "unit": "s",
+          "detail": "The released generator defines separate run scopes. No archived elapsed measurement for either full scope accompanies this source release."
+        }
+      ],
+      "source_ids": [
+        "gg-top-current-release",
+        "gg-top-current-selector",
+        "gg-top-current-generator",
+        "gg-top-current-orbits",
+        "short-union",
+        "gg-top-current-ids"
       ]
     }
   ],
@@ -2661,6 +2712,39 @@
       "id": "qq-run-comparison",
       "title": "Fresh-table and clean native quark wall times and release test counts",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/0e001b92884925d1993d0c6a2045cf79f23a898d"
+    },
+    {
+      "id": "gg-top-current-release",
+      "title": "Single-light gluon-fusion top-current generator and released scope",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/72122649694f18539e6bfa98b0ceae8dffd02b49/benchmarks/gg-factorized-top-current/README.md",
+      "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-top-current-selector",
+      "title": "Stable-ID selection, flavour checks and overlap regression",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/72122649694f18539e6bfa98b0ceae8dffd02b49/benchmarks/gg-factorized-top-current/inventory.py",
+      "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-top-current-generator",
+      "title": "Born-projection generator and separate run scopes",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/72122649694f18539e6bfa98b0ceae8dffd02b49/benchmarks/gg-factorized-top-current/generate.py",
+      "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-top-current-orbits",
+      "title": "Published native gluon-fusion flavour orbits with explicit labelled members",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/72122649694f18539e6bfa98b0ceae8dffd02b49/benchmarks/two-loop-gg-flavour-orbits.json.gz",
+      "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "gg-top-current-ids",
+      "title": "The 33 selected stable IDs and their exact overlap with the earlier inventory",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/8318590039f6e17f711974846f0f015bf2c2278a"
     }
   ]
 }
