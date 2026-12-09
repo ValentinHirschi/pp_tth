@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T02:28:46Z",
-    "revision": "a77c3f9fb7eb513829925573890a5e72955477ac",
+    "timestamp": "2026-12-09T02:38:34Z",
+    "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -45,7 +45,7 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have a reproducible producer subtotal for 2,049 distinct direct integrals at P. Independent physical review of the 309-key extension is pending. The full linear finite coefficient is open.",
+      "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have a reproducible producer subtotal for 2,049 distinct direct integrals at P. The independent audit of the 309-key extension awaits its public numerical record. The full linear finite coefficient is open.",
       "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The earlier 70-graph light selection and the separate 31 top-current representatives retain their own published scopes.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
@@ -97,7 +97,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The corresponding bare and full UV-renormalized single-heavy results are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate two-closed-top (nₕ²) census identifies 44 directed graphs. A finite double-heavy interference is still open.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -123,7 +123,9 @@
         "mask215-values",
         "gg-nh-uv",
         "gg-nh-uv-values",
-        "gg-nh-reproduction"
+        "gg-nh-reproduction",
+        "dh-census",
+        "dh-census-ids"
       ]
     },
     {
@@ -357,7 +359,7 @@
       "observable": "two_loop_born",
       "status": "open",
       "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open.",
-      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations.",
+      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate two-closed-top (nₕ²) census identifies six directed graphs. A finite double-heavy interference is still open.",
       "measurements": [],
       "source_ids": [
         "uv",
@@ -365,7 +367,9 @@
         "agarwal",
         "chen-qq",
         "qq-gauge-uv",
-        "qq-gauge-golden"
+        "qq-gauge-golden",
+        "dh-census",
+        "dh-census-ids"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
@@ -1500,15 +1504,108 @@
         "six309-release",
         "six309-check"
       ]
+    },
+    {
+      "id": "double-heavy-census",
+      "stage": "Graph selection",
+      "workload": "Two closed top traces in qq̄ and gg · directed graph census",
+      "summary": "The quark sample contains 647 labelled fermionic graphs with at least one closed trace and includes all six double-heavy graphs. The unrestricted 5,678-graph gluon sample contains 44. The 50 selected IDs each contain two disjoint massive top cycles. Contracting the cycles leaves a tree whose gluon bridges carry fixed external momenta.",
+      "event": "Structural census across event kinematics, using five active light flavours and a massive top.",
+      "convention": "These are unintegrated nₕ² graph counts. The nₕ linear UV additions have their own numerical release. The census publishes no finite double-heavy coefficient or native generation duration.",
+      "measurements": [
+        {
+          "label": "Quark channel · double-heavy selection",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 6
+        },
+        {
+          "label": "Quark channel · labelled fermionic input",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 647
+        },
+        {
+          "label": "Gluon channel · double-heavy selection",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 44
+        },
+        {
+          "label": "Gluon channel · unrestricted labelled input",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 5678
+        }
+      ],
+      "source_ids": [
+        "dh-census",
+        "dh-census-ids",
+        "dh-directed-routes",
+        "dh-check"
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "six309-third-pole",
+      "kind": "independent",
+      "label": "Six-box third pole · exact rational kernel residues",
+      "summary": "At the stored chart a direct calculation multiplies the massless triangle’s double infrared pole by the other loop’s simple ultraviolet residue. It reproduces the support of all 496 factorised kernels using rational parameter integrals. Contracting these residues with the stored fitted Born weights gives a separate, small signed ε⁻³ residual.",
+      "scope": "The 496 rational residues cover the 187 earlier factorised kernels and the 309 new ones. A further 1,490 pinned direct keys give a negligible projected third pole. The 63 sector-151 additions give zero at both boundaries. The original production integral and the rational diagnostic have different numerical residuals. An exact amplitude-level cancellation remains open. The separate full physical audit awaits its public numerical record.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV.",
+      "convention": "Bare unaveraged HV Born interference per light flavour in GeV⁻². The scalar kernel residues are exact at the fixed chart, while the Born weights come from the archived numerical fits.",
+      "measurements": [
+        {
+          "label": "Original numerical-kernel ε⁻³ residual",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.49626350544555e-20
+        },
+        {
+          "label": "Rational-kernel diagnostic with pinned remaining keys",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.309327228105082e-23
+        },
+        {
+          "label": "Pinned contribution of the other 1,490 keys",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.1536018252987735e-62
+        },
+        {
+          "label": "Earlier factorised kernels with nonzero ε⁻³",
+          "kind": "count",
+          "unit": "of 187",
+          "value": 144
+        },
+        {
+          "label": "New massive-factorised kernels with nonzero ε⁻³",
+          "kind": "count",
+          "unit": "of 309",
+          "value": 149
+        },
+        {
+          "label": "309 · largest scaled difference from the numerical kernels",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 3.1876014432959046e-16
+        }
+      ],
+      "source_ids": [
+        "six309-rational-pole",
+        "six309-rational-method",
+        "six309-rational-scope",
+        "six309-sum"
+      ]
+    },
     {
       "id": "six309-coverage",
       "kind": "internal",
       "label": "Six-box direct integrals · reconciliation and producer subtotal",
       "summary": "The 1,677 original keys, the 63 sector-151 additions and the 309 new massive-factorised keys have empty pairwise intersections. The 1,986 subtotal combines the original keys with the 309 and omits the 63. The cumulative 2,049 includes all three sets. The 309 contribute on four light graphs.",
-      "scope": "The producer result is reproducible by separate graph contractions and by merged weights using the stored projected inputs. The new keys add zero to D0937, D0939 and the separate zero-light D0496 control. The complete six-graph integral and physical single-light interference are open. Independent physical review of the new increment is pending.",
+      "scope": "The producer result is reproducible by separate graph contractions and by merged weights using the stored projected inputs. The new keys add zero to D0937, D0939 and the separate zero-light D0496 control. The complete six-graph integral and physical single-light interference are open. The separate physical audit of the new increment awaits its public numerical record.",
       "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -3137,6 +3234,55 @@
       "id": "six309-clean-time",
       "title": "Clean-archive signed-replay timing and end-to-end cached producer duration",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/65a046d17cea76859841a670c6462b5a60504a2a"
+    },
+    {
+      "id": "dh-census",
+      "title": "Two-closed-top directed graphs in the quark and gluon channels",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3f386beeea8b6c1e705a79629e0249d11f3fb637/double_heavy_double_virtual/README.md",
+      "revision": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "dh-census-ids",
+      "title": "Classified stable IDs for every double-heavy graph",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3f386beeea8b6c1e705a79629e0249d11f3fb637/double_heavy_double_virtual/fixtures/census.json",
+      "revision": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "dh-directed-routes",
+      "title": "Native histograms, signs and directed fermion cycles for the double-heavy census",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3f386beeea8b6c1e705a79629e0249d11f3fb637/double_heavy_double_virtual/fixtures/directed_routes.json.gz",
+      "revision": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "dh-check",
+      "title": "Double-heavy graph and fixed-momentum bridge checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3f386beeea8b6c1e705a79629e0249d11f3fb637/double_heavy_double_virtual/census.py",
+      "revision": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "six309-rational-pole",
+      "title": "Exact scalar pole residues and projections using stored Born weights",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed/benchmarks/six-light-boxes/massive-factorised/leading-pole.json",
+      "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "six309-rational-method",
+      "title": "Rational calculation of the six-box third-pole residues",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed/benchmarks/six-light-boxes/massive-factorised/leading_pole.py",
+      "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "six309-rational-scope",
+      "title": "Third-pole derivation and the separate native-weight residual",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed/benchmarks/six-light-boxes/massive-factorised/README.md",
+      "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed",
+      "date": "2026-12-09"
     }
   ]
 }
