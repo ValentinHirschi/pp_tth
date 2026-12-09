@@ -1,0 +1,197 @@
+{
+ "inherited": {
+  "copied_byte_identical": {
+   "box_direct.py": "8aa8111abae1eff28ca286da43f1b56be52e9582a9cfb0450f86c67ddcfb0496",
+   "campaign.py": "ccd0f6ebba443b60484a927f3a9d325b0dc41628db60105846480ef30fb2142e",
+   "check.py": "9320efdd360e5b638626be6968683a20e5f4560a7d5936d5ea197feed5cad517",
+   "kinematics.py": "70c4f9d191f8dd9f348fa7e3b8307de361943dfc77de680c59dc42b2ff1caeee",
+   "receipts/direct.json": "633c38cd0e84e4bbb05f35d36e464a577f1120d5ba820be9617b05ae3c3d27a7",
+   "receipts/direct.log": "c92d243e4c979a186b4c289dcd0519604cea42ebcd89bb17098d625a61139e0e"
+  },
+  "frozen_direct_receipt": {
+   "path": "receipts/direct.json",
+   "pinned_in": "check.py DIRECT_SHA256",
+   "produced": "2026-12-08T22:28Z (file mtime of the original) before any T1 value was read; 8 workers, 106.4 s pool wall",
+   "sha256": "633c38cd0e84e4bbb05f35d36e464a577f1120d5ba820be9617b05ae3c3d27a7"
+  },
+  "modified_for_release": {
+   "pins.py": {
+    "change": "review PKG-1: ROWS = (39..44) and the matching docstring line; no other change",
+    "origin_sha256": "3fd1a72a12db583901cdbaee1b0f898a23b4888a1b5a028483dc73d3afc1f0ab",
+    "sha256": "f1f2c04d963251f3bba7e8034f429842db7b6e5760b3ab2f53a8d7d679e0e0c4"
+   },
+   "published_pins.json": {
+    "change": "review PKG-1: rebuilt with `pins.py build` from the full arXiv ancillary files for rows 39-44 only; source file digests, points, roots and every row-39..44 entry are identical to the draft file, rows 12, 13, 18, 19, 47, 48 dropped; validated 2026-12-09 against the full ancillary files (7 digests, 120 entries)",
+    "origin_sha256": "f4703ce22dfcab8d3f1118b82ff5be86ec33bdad2f2f52d2f0ab931ffa7f8759",
+    "sha256": "455ad45a10b4bfb83dd4e7630532fdce18214fe3accf0cfec8bc2e0b3d35e9df"
+   },
+   "receipts/compare.json": {
+    "change": "review PKG-2: regenerated with the current check.py against the frozen direct.json (633c38cd...), pins validated against the full ancillary files (path normalised); all 16 fields of the draft record are identical, new: published_pins, literal_insertion_check, direct_receipt.pinned_sha256/is_pinned_receipt",
+    "origin_sha256": "aa9bdbac9fe24bdf46485f1d8f7bd62104cba06f3fcf9552ce03a53e7e93ed10",
+    "sha256": "8061ca95ab2f377725e160d53c0c6a8193f552d9af10709f5830c11952e02890"
+   }
+  },
+  "not_copied": {
+   "README.md": "rewritten here with corrected precision statements (see README 'Corrections to the inherited draft')",
+   "clean_archive_check.sh": "replaced by the portable clean_archive_check.sh here (no sector-118 option, no git-ignored inputs, works on an extracted archive)",
+   "receipts/sector118_probe.log": "sector-118 probe",
+   "receipts/sector118_probe.py.txt": "sector-118 probe",
+   "sector118_campaign.py": "sector-118 prototype (other owner)",
+   "sector118_check.py": "sector-118 prototype",
+   "sector118_direct.py": "sector-118 prototype",
+   "sector118_orders.py": "sector-118 prototype"
+  },
+  "origin": "reduction/t1_box_direct/ of the shared campaign checkout (untracked, never published; left unchanged as the shared draft)",
+  "origin_commit_base": "da81c79 (HEAD of that checkout when copied; the directory itself is untracked)",
+  "origin_directory_sha256_at_copy": {
+   "README.md": "177fe40d45c3c76e41b42408ce933d3ba0ce1685c98471ddb54c681ac9f8a89a",
+   "box_direct.py": "8aa8111abae1eff28ca286da43f1b56be52e9582a9cfb0450f86c67ddcfb0496",
+   "campaign.py": "ccd0f6ebba443b60484a927f3a9d325b0dc41628db60105846480ef30fb2142e",
+   "check.py": "9320efdd360e5b638626be6968683a20e5f4560a7d5936d5ea197feed5cad517",
+   "clean_archive_check.sh": "b3bd744726bd4ac247babb357d3b3189693f3ce15b3a1b829b290ba9529b8c21",
+   "kinematics.py": "70c4f9d191f8dd9f348fa7e3b8307de361943dfc77de680c59dc42b2ff1caeee",
+   "pins.py": "3fd1a72a12db583901cdbaee1b0f898a23b4888a1b5a028483dc73d3afc1f0ab",
+   "published_pins.json": "f4703ce22dfcab8d3f1118b82ff5be86ec33bdad2f2f52d2f0ab931ffa7f8759",
+   "receipts/compare.json": "aa9bdbac9fe24bdf46485f1d8f7bd62104cba06f3fcf9552ce03a53e7e93ed10",
+   "receipts/direct.json": "633c38cd0e84e4bbb05f35d36e464a577f1120d5ba820be9617b05ae3c3d27a7",
+   "receipts/direct.log": "c92d243e4c979a186b4c289dcd0519604cea42ebcd89bb17098d625a61139e0e",
+   "receipts/sector118_probe.log": "6175f16c899e8011b33af9c9b95a465d0ea6ae928637d98e7c05e1f370032b5c",
+   "receipts/sector118_probe.py.txt": "7030ad9f4ce2827a638cbc7cea68e5db1314a13c59408d7f70d1d8b31f6cc604",
+   "sector118_campaign.py": "4d09bd3bfa3ace9deae22335dce9addc9b400cc696a2e1dd67a9f64ff7162e9f",
+   "sector118_check.py": "0ef37b883f453108ff275380e4173003209624b3b0d24707be56f8b2eccbfd2f",
+   "sector118_direct.py": "017780472c7d1a8c4e7a63631332b0fafdee39d89ca86856b1f9320c914a2d07",
+   "sector118_orders.py": "3f72f37210d92f3363d1b48779dec45b8a429e73252d70a13964072b19ed5209"
+  },
+  "prior_clean_replay": {
+   "record": "checks/native-campaign/maintenance-20261209/checkpoints/t1-box-direct-sector118-test-subagent.md (private campaign record)",
+   "result": "git archive HEAD + directory, checks/ absent: check passes with and without ancillary files; one-digit pin change detected; full regeneration with 4 workers 224 s wall / 714 s user CPU matched the pinned receipt bit for bit (218 row jobs, 24 native jobs, max |diff| 0)"
+  }
+ },
+ "new_here": {
+  "compiled": "compiled_rows.py -> receipts/compiled_rows.json: compiled PentagonFunctions++ qd rows 39-44 at the three charts, via the public unchanged compiled_tth/comparison.py",
+  "cross_check": "cross_check.py -> receipts/cross_check.json: post-freeze comparisons vs e951f88 banks and compiled, fresh native identity and controls (stdlib)",
+  "fresh": "fresh.py -> receipts/fresh_direct.json (+ FROZEN_FRESH.sha256, fresh_direct.log): direct evaluation at the exact fresh 500.774 GeV chart of e951f88 events.json",
+  "rescope": "rescope.py -> receipts/rescope.json (+ rescope.log): theta 0.35/1.15 at level 6 for all 38 evaluated (chart,row) and 7 added 1e-6 controls (review ERR-1); post-review, not blind",
+  "review": "review/: the independent review's blind fresh freeze (d128e9eb...), zero-rotation 1D polylog reference for rows 41-44 at all charts (466a0ed2...), its solver (step2, byte-identical) and step-3 driver and REVIEW.md, copied byte-identical; review_replay.py re-runs the solver portably",
+  "revised_check": "revised_check.py -> receipts/revised_check.json: release acceptance test with the converged error model, all references incl. the review's independent values, 105 controls, calibration of spreads vs true discrepancy",
+  "routing": "routing.py -> receipts/routing.json: independent routing/root/sheet derivation at all three charts (stdlib)",
+  "summary": "summarize.py -> results.json",
+  "verify": "verify_package.py, clean_archive_check.sh"
+ },
+ "package": "reduction/t1_39_44_direct/",
+ "public_inputs_sha256": {
+  "benchmarks/oracle/compiled_tth/comparison.py": "25c4bb6e3f32d6424115748840d5e46934e1b657ef1af0bd6cefb4935acb7c82",
+  "benchmarks/oracle/compiled_tth/compiled-values.json.gz": "0cc6527547bb3fdbe8a3109efcc2f1b4ff65749791e31de4273992ddf98e4026",
+  "benchmarks/oracle/compiled_tth/points.py": "d6a18ca2f35d082e90def175222cc77642262b5d4e49e752bc67fc41462e134e",
+  "benchmarks/oracle/compiled_tth/public-basis.json.gz": "91de707b395a08972eaa289ad6323b7b9669ec8a16a295310928e4aed80100dd",
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+  "benchmarks/oracle/native_planar/bank-fresh.json.gz": "c0ce217505decae51c6c4746bea776d10f47f0c7112c4f1ddaaae0a5ba1d5761",
+  "benchmarks/oracle/native_planar/bank-paper1.json.gz": "253ac7333295f770a3dcb70698a48da43f5bcc240a9303419b8214021b4fea2b",
+  "benchmarks/oracle/native_planar/events.json": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+  "benchmarks/oracle/two_loop/check_planar_masters.py": "b9ad4f8e90954884a8bfa7baae7a9e9610e37081c77b2b1a08e8b3d8f65512de",
+  "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+  "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+  "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+  "reduction/t1_45_46_direct/upstream-paper-lines.json": "a3cc2606a32e71c2aa0ef160b7d09217b026220a2260eb2104e047941358bb2d"
+ },
+ "release_files": [
+  "README.md",
+  "box_direct.py",
+  "campaign.py",
+  "check.py",
+  "clean-replay.json",
+  "clean_archive_check.sh",
+  "compiled_rows.py",
+  "cross_check.py",
+  "fresh.py",
+  "kinematics.py",
+  "pins.py",
+  "provenance.json",
+  "published_pins.json",
+  "receipts/FROZEN_FRESH.sha256",
+  "receipts/compare.json",
+  "receipts/compiled_rows.json",
+  "receipts/cross_check.json",
+  "receipts/direct.json",
+  "receipts/direct.log",
+  "receipts/fresh_direct.json",
+  "receipts/fresh_direct.log",
+  "receipts/rescope.json",
+  "receipts/rescope.log",
+  "receipts/revised_check.json",
+  "receipts/routing.json",
+  "rescope.py",
+  "results.json",
+  "review/REVIEW.md",
+  "review/blind_fresh_freeze.json",
+  "review/independent_reference_41_44_all_charts.json",
+  "review/step2_verify_1d_polylog.py",
+  "review/step3_blind_fresh_and_reference.py",
+  "review_replay.py",
+  "revised_check.py",
+  "routing.py",
+  "summarize.py",
+  "verify_package.py"
+ ],
+ "review": {
+  "files": {
+   "review/REVIEW.md": "280d2a9a0cd985a6f8d815c7e9dbc36b07e8d09a9eff46e5f017022c308ac727",
+   "review/blind_fresh_freeze.json": "d128e9eb29fa4696f3a075d206922f8ee6c697392301bb75952a587666c64f14",
+   "review/independent_reference_41_44_all_charts.json": "466a0ed29e8c8e4079ac4011e621746d2c33379f3a083e89bb9692706fef40d6",
+   "review/step2_verify_1d_polylog.py": "afdba58a3df2d9e6179f91096208846caeab7a66f5372d8238b00c1f433f74b8",
+   "review/step3_blind_fresh_and_reference.py": "b9bd2699694abb1fcf424d5f0f0bf9f9391b058a1fef3d028f3ff81e9d48e54e"
+  },
+  "milestone": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/t1-39-44-direct-review.json (campaign record)",
+  "sha256": "d3484f469ed30788a9597c2a59d5d0b31cbcbe600cc7e95688f3c6e82d3df7d8",
+  "verdict": "CONDITIONALLY_APPROVED; physics PASS-NO-DEFECT; release blockers PKG-1, PKG-2, DOC-1, ERR-1 (resolved in this package)"
+ },
+ "runtime": {
+  "needs_numpy_mpmath": [
+   "box_direct.py",
+   "campaign.py",
+   "fresh.py",
+   "compiled_rows.py (mpmath only)",
+   "rescope.py",
+   "review_replay.py (review/step2_verify_1d_polylog.py)"
+  ],
+  "private_dependencies": "none: the git-ignored anc/ is replaced by the byte-verified published_pins.json; pins.py validates against anc/ only if present",
+  "stdlib_only": [
+   "check.py",
+   "pins.py",
+   "kinematics.py",
+   "routing.py",
+   "cross_check.py",
+   "summarize.py",
+   "verify_package.py",
+   "revised_check.py"
+  ],
+  "used_versions": "Python 3.14.8, numpy 2.5.5, mpmath 1.4.1 (uv run --no-project --offline --with numpy --with mpmath)"
+ },
+ "schema": "ttH-t1-39-44-direct-provenance-v1",
+ "scope": "T1[39,40] (native sector 213), T1[41,42] (native 87), T1[43,44] (native 151) only. Not: sector 118 / mask 220 prototype, T1[45,46] package, UBELIX job, upstream Born projections (other owners).",
+ "upstream": {
+  "ancillary_file_sha256": {
+   "T1/basis.m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+   "T1/benchmarks/s1.m": "425731326712517c1d7c176f284b695b370e094d964b61a2036d74ebff508c1b",
+   "T1/benchmarks/s2.m": "38138096956a83d677016d3f772a73be43579b7308ded5590ba545e87be36a7e",
+   "T1/benchmarks/s3.m": "e96db1e2f09613ace57ae2fb7973e5a038bd6f348a06885fe34ba37276f55d61",
+   "T1/benchmarks/s4.m": "272f63adc808e97e8b6a361b37dbe1b14b49c4bf2bc0f2745cf865202d2133e1",
+   "points.m": "aa09a397a11ea8bb9cf1ef005cca9606e5bd68035f9224f6bac6d6edd8f1085a",
+   "roots.m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360"
+  },
+  "arxiv": "2312.08131v2",
+  "integral_families_tex_sha256": {
+   "equals_public_upstream_paper_lines": true,
+   "value": "bd98723387ab3e934a8041dd95af1c489c65156a908f366018550b1bc2e7360d"
+  },
+  "pins_file": {
+   "content": "exact s1..s4 coordinates, 30-digit benchmarks of T1 rows 39-44 at weights 0-4, literal basis.m rows 39-44 and roots.m radicands",
+   "path": "published_pins.json",
+   "sha256": "455ad45a10b4bfb83dd4e7630532fdce18214fe3accf0cfec8bc2e0b3d35e9df"
+  },
+  "validation_against_full_ancillary": {
+   "result": "ok: 7 file digests equal, 120 benchmark entries equal (pins.py validate against the git-ignored anc/ of the campaign checkout)",
+   "utc": "2026-12-09T12:03Z"
+  }
+ }
+}

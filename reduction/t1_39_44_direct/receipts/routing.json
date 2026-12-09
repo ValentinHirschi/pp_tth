@@ -1,0 +1,519 @@
+{
+ "charts": {
+  "500_GeV": {
+   "controls": [
+    {
+     "boxes_still_matching": 1,
+     "control": "native t13 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 1,
+     "control": "paper v15 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "paper crossing v12<->v23, v34<->v15",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "native beams swapped t13<->t23, t14<->t24",
+     "detected": true
+    }
+   ],
+   "matches": [
+    {
+     "native_lines": [
+      0,
+      6,
+      7
+     ],
+     "native_sector": 213,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "rows": [
+      39,
+      40
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      6
+     ],
+     "native_sector": 87,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       2
+      ]
+     ],
+     "rows": [
+      41,
+      42
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      7
+     ],
+     "native_sector": 151,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       3
+      ]
+     ],
+     "rows": [
+      43,
+      44
+     ]
+    }
+   ],
+   "native": [
+    "2343056035488559/4503599627370496",
+    "2343056035488559/281474976710656",
+    "-3963452720962105/2251799813685248",
+    "-2978458279212177/2251799813685248",
+    "-4671626480743829/2251799813685248",
+    "-6149756259985921/2251799813685248"
+   ],
+   "paper": {
+    "mTsq": "1",
+    "qsq": "2343056035488559/4503599627370496",
+    "v12": "8868482874175525/4503599627370496",
+    "v15": "-8401556073671169/2251799813685248",
+    "v23": "7882212199191197/4503599627370496",
+    "v34": "-6215252534647353/2251799813685248",
+    "v45": "2343056035488559/281474976710656"
+   },
+   "qsq_over_4mTsq": "2343056035488559/18014398509481984",
+   "roots": {
+    "sqrtG1": {
+     "equal": true,
+     "kallen_of_native_box": "36441243336206716932581060404569/20282409603651670423947251286016",
+     "native_sector": 213,
+     "radicand": "36441243336206716932581060404569/20282409603651670423947251286016",
+     "radicand_float": 1.7966920128486996,
+     "row": 39,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG3": {
+     "equal": true,
+     "kallen_of_native_box": "4247844214627188904664678163153/1267650600228229401496703205376",
+     "native_sector": 87,
+     "radicand": "4247844214627188904664678163153/1267650600228229401496703205376",
+     "radicand_float": 3.350958232388642,
+     "row": 41,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG4": {
+     "equal": true,
+     "kallen_of_native_box": "947475190067433565334246765169/1267650600228229401496703205376",
+     "native_sector": 151,
+     "radicand": "947475190067433565334246765169/1267650600228229401496703205376",
+     "radicand_float": 0.7474261361110458,
+     "row": 43,
+     "sheet": "real principal root (radicand > 0)"
+    }
+   },
+   "source": "benchmarks/two-loop-D0937-planar-daughters.json"
+  },
+  "fixed_mass_paper1": {
+   "controls": [
+    {
+     "boxes_still_matching": 1,
+     "control": "native t13 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 1,
+     "control": "paper v15 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "paper crossing v12<->v23, v34<->v15",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "native beams swapped t13<->t23, t14<->t24",
+     "detected": true
+    }
+   ],
+   "matches": [
+    {
+     "native_lines": [
+      0,
+      6,
+      7
+     ],
+     "native_sector": 213,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "rows": [
+      39,
+      40
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      6
+     ],
+     "native_sector": 87,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       2
+      ]
+     ],
+     "rows": [
+      41,
+      42
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      7
+     ],
+     "native_sector": 151,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       3
+      ]
+     ],
+     "rows": [
+      43,
+      44
+     ]
+    }
+   ],
+   "native": [
+    "1562500/3003289",
+    "778/21",
+    "-376063/14448",
+    "-159/25",
+    "-103/16",
+    "-134237/8925"
+   ],
+   "paper": {
+    "mTsq": "1",
+    "qsq": "1562500/3003289",
+    "v12": "266177579/129141427",
+    "v15": "-143162/8925",
+    "v23": "670200548/51055913",
+    "v34": "-390511/14448",
+    "v45": "778/21"
+   },
+   "qsq_over_4mTsq": "390625/3003289",
+   "roots": {
+    "sqrtG1": {
+     "equal": true,
+     "kallen_of_native_box": "36143745056051241/16677508167596329",
+     "native_sector": 213,
+     "radicand": "36143745056051241/16677508167596329",
+     "radicand_float": 2.167214951588329,
+     "row": 39,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG3": {
+     "equal": true,
+     "kallen_of_native_box": "50902588/127449",
+     "native_sector": 87,
+     "radicand": "50902588/127449",
+     "radicand_float": 399.3957426107698,
+     "row": 41,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG4": {
+     "equal": true,
+     "kallen_of_native_box": "847805281/815409",
+     "native_sector": 151,
+     "radicand": "847805281/815409",
+     "radicand_float": 1039.7300998639946,
+     "row": 43,
+     "sheet": "real principal root (radicand > 0)"
+    }
+   },
+   "source": "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json"
+  },
+  "fresh_500.774_GeV": {
+   "controls": [
+    {
+     "boxes_still_matching": 1,
+     "control": "native t13 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 1,
+     "control": "paper v15 x (1+1e-6)",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "paper crossing v12<->v23, v34<->v15",
+     "detected": true
+    },
+    {
+     "boxes_still_matching": 0,
+     "control": "native beams swapped t13<->t23, t14<->t24",
+     "detected": true
+    }
+   ],
+   "matches": [
+    {
+     "native_lines": [
+      0,
+      6,
+      7
+     ],
+     "native_sector": 213,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "rows": [
+      39,
+      40
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      6
+     ],
+     "native_sector": 87,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       2
+      ]
+     ],
+     "rows": [
+      41,
+      42
+     ]
+    },
+    {
+     "native_lines": [
+      0,
+      1,
+      7
+     ],
+     "native_sector": 151,
+     "paper_lines_in_native_order": [
+      [
+       1,
+       4,
+       3
+      ]
+     ],
+     "rows": [
+      43,
+      44
+     ]
+    }
+   ],
+   "native": [
+    "1562500/3003289",
+    "167/20",
+    "-7/4",
+    "-4/3",
+    "-21/10",
+    "-11/4"
+   ],
+   "paper": {
+    "mTsq": "1",
+    "qsq": "1562500/3003289",
+    "v12": "11891445/6006578",
+    "v15": "-15/4",
+    "v23": "78674326/45049335",
+    "v34": "-11/4",
+    "v45": "167/20"
+   },
+   "qsq_over_4mTsq": "390625/3003289",
+   "roots": {
+    "sqrtG1": {
+     "equal": true,
+     "kallen_of_native_box": "66324239188025/36078979270084",
+     "native_sector": 213,
+     "radicand": "66324239188025/36078979270084",
+     "radicand_float": 1.838306973474158,
+     "row": 39,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG3": {
+     "equal": true,
+     "kallen_of_native_box": "2597/720",
+     "native_sector": 87,
+     "radicand": "2597/720",
+     "radicand_float": 3.6069444444444443,
+     "row": 41,
+     "sheet": "real principal root (radicand > 0)"
+    },
+    "sqrtG4": {
+     "equal": true,
+     "kallen_of_native_box": "329/400",
+     "native_sector": 151,
+     "radicand": "329/400",
+     "radicand_float": 0.8225,
+     "row": 43,
+     "sheet": "real principal root (radicand > 0)"
+    }
+   },
+   "source": "benchmarks/oracle/native_planar/events.json[fresh]",
+   "sqrt_s_GeV": 500.77403237388415
+  }
+ },
+ "failures": [],
+ "inputs": {
+  "benchmarks/oracle/native_planar/events.json": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+  "benchmarks/two-loop-D0937-fixed-mass-paper1-T1.json": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+  "benchmarks/two-loop-D0937-planar-daughters.json": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+  "reduction/cluster/three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+  "reduction/t1_39_44_direct/published_pins.json": "455ad45a10b4bfb83dd4e7630532fdce18214fe3accf0cfec8bc2e0b3d35e9df",
+  "reduction/t1_45_46_direct/upstream-paper-lines.json": "a3cc2606a32e71c2aa0ef160b7d09217b026220a2260eb2104e047941358bb2d"
+ },
+ "paper_propagators": {
+  "1": {
+   "loops": [
+    1
+   ],
+   "massive": false,
+   "momenta": []
+  },
+  "2": {
+   "loops": [
+    1
+   ],
+   "massive": true,
+   "momenta": [
+    1
+   ]
+  },
+  "3": {
+   "loops": [
+    1
+   ],
+   "massive": true,
+   "momenta": [
+    1,
+    2
+   ]
+  },
+  "4": {
+   "loops": [
+    1
+   ],
+   "massive": false,
+   "momenta": [
+    1,
+    2,
+    3
+   ]
+  },
+  "5": {
+   "loops": [
+    1,
+    2
+   ],
+   "massive": false,
+   "momenta": []
+  },
+  "6": {
+   "loops": [
+    2
+   ],
+   "massive": false,
+   "momenta": []
+  },
+  "7": {
+   "loops": [
+    2
+   ],
+   "massive": false,
+   "momenta": [
+    5
+   ]
+  },
+  "8": {
+   "loops": [
+    2
+   ],
+   "massive": false,
+   "momenta": [
+    4,
+    5
+   ]
+  }
+ },
+ "passed": true,
+ "row_lines": {
+  "39": [
+   1,
+   2,
+   3
+  ],
+  "40": [
+   1,
+   2,
+   3
+  ],
+  "41": [
+   1,
+   2,
+   4
+  ],
+  "42": [
+   1,
+   2,
+   4
+  ],
+  "43": [
+   1,
+   3,
+   4
+  ],
+  "44": [
+   1,
+   3,
+   4
+  ]
+ },
+ "schema": "ttH-t1-39-44-routing-v1",
+ "upstream_hashes": {
+  "T1_basis_m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+  "integral_families_tex": "bd98723387ab3e934a8041dd95af1c489c65156a908f366018550b1bc2e7360d",
+  "roots_m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360"
+ }
+}
