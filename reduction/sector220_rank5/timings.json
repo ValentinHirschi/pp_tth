@@ -1,0 +1,81 @@
+{
+ "schema": "sector220-rank5-timings-v1",
+ "scope": "Clean git archive of the release content (tree fd7edb93729f898519da15fb8e8019d1287ee975, identical to this release apart from this file and two timing sentences in REPRODUCE.md), run sequentially with python -B and offline uv/mpmath on a shared 384-core host. Fixed 500 GeV event, stored scalar tables and stored T1 transports. No compiler, native solver or commercial library is used.",
+ "units": "seconds; wall is elapsed time; CPU is user+system time of the reaped child process and its descendants",
+ "host_load_average_at_end": [
+  346.1,
+  307.0,
+  218.5
+ ],
+ "logical_cpus": 384,
+ "python": "3.14.10",
+ "commands": {
+  "replay.py quick": {
+   "wall": 6.897,
+   "cpu": 6.73
+  },
+  "refit.py (64-prime CRT, bytewise repack)": {
+   "wall": 22.413,
+   "cpu": 21.916
+  },
+  "replay.py full": {
+   "wall": 458.454,
+   "cpu": 443.27
+  },
+  "test_release.py regression suite": {
+   "wall": 3.985,
+   "cpu": 3.752
+  },
+  "independent_ibp.py standalone": {
+   "wall": 54.951,
+   "cpu": 53.214
+  },
+  "solver.py --rank 5 --prepare-only": {
+   "wall": 4.637,
+   "cpu": 4.512
+  }
+ },
+ "sequential_total_wall": 551.337,
+ "full_internal_stage_wall": {
+  "physical_input_file_hashes": 0.132,
+  "load_scalar_500": 0.185,
+  "CRT_from_64_prime_images": 16.952,
+  "bytewise_pack_scalar_table": 2.163,
+  "word_level_weight_five": 0.559,
+  "scalar_controls_500_GeV": 0.857,
+  "scalar_controls_fixed_mass_paper1": 0.296,
+  "direct_lower_transport_controls": 0.031,
+  "both_boundary_signed_contraction": 4.936,
+  "all_scalar_words_500_GeV": 5.364,
+  "all_scalar_words_fixed_mass_paper1": 2.233,
+  "rebuild_36_weights": 21.791,
+  "rebuild_36_weighted_row_kernels": 156.237,
+  "rebuild_three_H11_weights": 5.48,
+  "rebuild_three_H11_kernels": 12.644,
+  "rebuild_direct_and_auxiliary_kernels": 57.462,
+  "build_momentum_identities_and_direction": 4.605,
+  "field_identities_and_canonical_direction": 5.551,
+  "complex_contour_six_columns": 58.331,
+  "complex_contour_three_H11": 50.007,
+  "independent_13_master_ibp": 49.152,
+  "end_to_end": 457.707
+ },
+ "quick_internal_stage_wall": {
+  "physical_input_file_hashes": 0.097,
+  "load_scalar_500": 0.137,
+  "word_level_weight_five": 0.417,
+  "scalar_controls_500_GeV": 0.824,
+  "scalar_controls_fixed_mass_paper1": 0.189,
+  "direct_lower_transport_controls": 0.019,
+  "both_boundary_signed_contraction": 3.968,
+  "end_to_end": 6.46
+ },
+ "native_example_build": {
+  "wall": 2005.07,
+  "scope": "cold cargo build --release --locked of sector220_rank5_table from a clean archive of the same example source, Cargo.toml and Cargo.lock at base 0f51247; reduction/src and Cargo inputs unchanged since. Not repeated for this release."
+ },
+ "not_measured": [
+  "A new phase-space point (new native numerators, RustRed selection and fit, and master transports)",
+  "Completion of the 60 rank-six words or a full mask-220 amplitude"
+ ]
+}
