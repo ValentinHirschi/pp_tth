@@ -1,0 +1,1044 @@
+{
+ "schema": "ttH-gg-closed-higgs-18-four-gluon-contacts-handoff-v1",
+ "written_utc": "2026-12-09T14:01:14Z",
+ "role": "producer (implementation sub-agent); no subagents, no push, no board post, no public edits; review/release separate",
+ "campaign_directory": "checks/native-campaign/gg-closed-higgs-contact-bubbles-20261209-X8dJQuyt",
+ "readme": "checks/native-campaign/gg-closed-higgs-contact-bubbles-20261209-X8dJQuyt/README.md",
+ "quota_check_file": "checks/native-campaign/post-maintenance-20261209T0909Z/quota-gg-closed-higgs-18-four-gluon-contacts.json",
+ "census": {
+  "file": "checks/two-loop-gg-full-labelled.json",
+  "sha256": "274c541839a8824c9be1b670aff9268f0c1aa06d94e80eb7991f85e0deee4994",
+  "stage_counts": {
+   "A_fail": 4659,
+   "B_fail": 778,
+   "C_fail": 61,
+   "D_contact": 18,
+   "D_cubic_bubble": 52,
+   "D_open_top_in_second_loop": 92,
+   "D_three_or_more_propagators": 18
+  }
+ },
+ "product": "bare n_h^1 n_l^0 gg -> ttH two-loop Born interference 2<B|M2> of the 18 closed-Higgs factorised routes with a two-gluon loop adjoining a four-gluon contact (frozen rejected['5_closed_H_contact_bubble']); 8 scaleless, 2 opposite-beam reference zeros, 8 scale-present nonzero",
+ "ids": {
+  "D1771": {
+   "id": "02acfeb07f623b146ec8142171f6938f",
+   "bubble_on": "g1",
+   "Q": "p1 (on-shell, Q^2=0)",
+   "orientation_partner": "D1772",
+   "bridge_parent": [
+    "Q00"
+   ]
+  },
+  "D1772": {
+   "id": "2abec48271dc1b807a6cca176d13b29b",
+   "bubble_on": "g1",
+   "Q": "p1 (on-shell, Q^2=0)",
+   "orientation_partner": "D1771",
+   "bridge_parent": [
+    "Q09"
+   ]
+  },
+  "D1793": {
+   "id": "d1bb6a156aa0e9fb9df63a5a028bfed4",
+   "bubble_on": "g1",
+   "Q": "p1 (on-shell, Q^2=0)",
+   "orientation_partner": "D1796",
+   "bridge_parent": [
+    "Q06"
+   ]
+  },
+  "D1796": {
+   "id": "881a6009b40f62434cbccda9976c7f28",
+   "bubble_on": "g1",
+   "Q": "p1 (on-shell, Q^2=0)",
+   "orientation_partner": "D1793",
+   "bridge_parent": [
+    "Q16"
+   ]
+  },
+  "D1816": {
+   "id": "2e910e5ba9c992c2edea16b77855091d",
+   "bubble_on": "L1100",
+   "Q": "p1+p2 (Q^2=s, timelike)",
+   "orientation_partner": "D1817",
+   "bridge_parent": [
+    "Q00"
+   ]
+  },
+  "D1817": {
+   "id": "e498395dc9a0a0ee212ab0df3f4f8981",
+   "bubble_on": "L1100",
+   "Q": "p1+p2 (Q^2=s, timelike)",
+   "orientation_partner": "D1816",
+   "bridge_parent": [
+    "Q09"
+   ]
+  },
+  "D1844": {
+   "id": "ca2a4cdefeed3720a058a7e7b2142b43",
+   "bubble_on": "g2",
+   "Q": "p2 (on-shell, Q^2=0)",
+   "orientation_partner": "D1845",
+   "bridge_parent": [
+    "Q00"
+   ]
+  },
+  "D1845": {
+   "id": "2cd92a7743c5248c94a3a8f1b8149b2f",
+   "bubble_on": "g2",
+   "Q": "p2 (on-shell, Q^2=0)",
+   "orientation_partner": "D1844",
+   "bridge_parent": [
+    "Q09"
+   ]
+  },
+  "D1868": {
+   "id": "0031adcb75b2fc5a860bd5e16cd27a3d",
+   "bubble_on": "L10-1-1",
+   "Q": "p1-p3-p4 = p_H-p2 (Q^2=R2, spacelike)",
+   "orientation_partner": "D1871",
+   "bridge_parent": [
+    "Q06"
+   ]
+  },
+  "D1871": {
+   "id": "ad14e2154f539c4e0f35da7d62f1c995",
+   "bubble_on": "L10-1-1",
+   "Q": "p1-p3-p4 = p_H-p2 (Q^2=R2, spacelike)",
+   "orientation_partner": "D1868",
+   "bridge_parent": [
+    "Q16"
+   ]
+  },
+  "D1874": {
+   "id": "9c9a939f46cc9c489a5e1c2784db2efb",
+   "bubble_on": "L0011",
+   "Q": "p3+p4 (Q^2=K, timelike)",
+   "orientation_partner": "D1877",
+   "bridge_parent": [
+    "Q06"
+   ]
+  },
+  "D1877": {
+   "id": "339f8a27e0dba4fc50bd121bce49a743",
+   "bubble_on": "L0011",
+   "Q": "p3+p4 (Q^2=K, timelike)",
+   "orientation_partner": "D1874",
+   "bridge_parent": [
+    "Q16"
+   ]
+  },
+  "D1894": {
+   "id": "80a29e065d97f3dbd72c2e34776b5ffc",
+   "bubble_on": "g2",
+   "Q": "p2 (on-shell, Q^2=0)",
+   "orientation_partner": "D1897",
+   "bridge_parent": [
+    "Q03"
+   ]
+  },
+  "D1897": {
+   "id": "0056468c2c36daa37453d473e48c7e50",
+   "bubble_on": "g2",
+   "Q": "p2 (on-shell, Q^2=0)",
+   "orientation_partner": "D1894",
+   "bridge_parent": [
+    "Q11"
+   ]
+  },
+  "D1910": {
+   "id": "893f26a6dc01a2c63ca87600ffa48c29",
+   "bubble_on": "L01-1-1",
+   "Q": "p2-p3-p4 = p_H-p1 (Q^2=R1, spacelike)",
+   "orientation_partner": "D1913",
+   "bridge_parent": [
+    "Q03"
+   ]
+  },
+  "D1913": {
+   "id": "5077f8c511703a1a3299f2e467aa6f71",
+   "bubble_on": "L01-1-1",
+   "Q": "p2-p3-p4 = p_H-p1 (Q^2=R1, spacelike)",
+   "orientation_partner": "D1910",
+   "bridge_parent": [
+    "Q11"
+   ]
+  },
+  "D1916": {
+   "id": "ca610c2a89e19de489f1e42a1b6d3567",
+   "bubble_on": "L0011",
+   "Q": "p3+p4 (Q^2=K, timelike)",
+   "orientation_partner": "D1919",
+   "bridge_parent": [
+    "Q03"
+   ]
+  },
+  "D1919": {
+   "id": "7be34ca41c0ce6f8ae52dc70497b386f",
+   "bubble_on": "L0011",
+   "Q": "p3+p4 (Q^2=K, timelike)",
+   "orientation_partner": "D1916",
+   "bridge_parent": [
+    "Q11"
+   ]
+  }
+ },
+ "intersections_by_directed_id": {
+  "bridge_vp52": 0,
+  "bridge_rejected_contact18": 18,
+  "bridge_rejected_triangle18": 0,
+  "bridge_rejected_open_top92": 0,
+  "fixture:outside_by_directed_id.closed_H|ghost0|3": 18,
+  "fixture:outside_by_directed_id.closed_H|ghost0|4": 0,
+  "fixture:outside_by_directed_id.closed_H|ghost1|3": 0,
+  "fixture:outside_by_directed_id.closed_H|ghost1|4": 0,
+  "fixture:outside_by_directed_id.nonfactorised|ghost0": 0,
+  "fixture:outside_by_directed_id.open_H_s_channel_x_ghost-loop|bubble": 0,
+  "fixture:outside_by_directed_id.open_H_s_channel_x_ghost-loop|triangle": 0,
+  "fixture:outside_by_directed_id.open_H_s_channel_x_gluon-loop|bubble": 0,
+  "fixture:outside_by_directed_id.open_H_s_channel_x_gluon-loop|triangle": 0,
+  "fixture:outside_with_scaleless_massless_subloop": 8,
+  "fixture:released_33_members": 0,
+  "fixture:open_H_28": 0,
+  "fixture:released_61 (33+28)": 0,
+  "fixture:on_shell_external_insertion": 0,
+  "fixture:scaleless_massless_subloop": 8
+ },
+ "analytic_contact": "Gamma = -(9 N_c/4)/(16pi^2) I2(Q^2) mu^{2eps} f^{abc}(g_{mu rho}Q_nu - g_{nu rho}Q_mu), Q = bubble-leg momentum; no D-dependent rational part (d=4..8 exact proof)",
+ "zeros": {
+  "scaleless_8": "bubble momentum = on-shell beam momentum; exact 0 in every run/control/colour component",
+  "reference_zero_2": "D1816/D1817 vanish identically for opposite-beam references (eps1.p2=eps2.p1=0); nonzero under ref_top/ref_shift/eps_generic; eps1->p1 relation to bridge D0712+D0322 (R=-(9/4)(D-1)/(3D-2)) holds to 7.3e-16",
+  "negative_control": "scaleless graphs remain exactly 0 under all reference changes while the TS pair becomes 2.3-25x the real-family amplitude scale"
+ },
+ "conventions": {
+  "amplitude": "bare HV Feynman gauge, unit couplings, per one top; M=-i(iM), prefactor i/(16pi^2)^2",
+  "measure_raw": "per loop (i/16pi^2) mu^{2eps} d^Dk/(i pi^{D/2})",
+  "measure_exp": "raw x e^{gamma eps} per loop",
+  "projection": "sum over 16 HV helicities, colour (TaTb,TbTa,delta) Gram metric; two_re=2Re, two_im=2Im",
+  "polarization": "eps^0=0, opposite-beam reference"
+ },
+ "all18_raw": {
+  "archived|mt": {
+   "-1": {
+    "two_re": -2.8468115629121203e-07,
+    "two_im": 1.5153250476240646e-38,
+    "u_two_re": 1.5932701917508262e-21,
+    "u_two_im": 4.135903476357108e-25
+   },
+   "0": {
+    "two_re": -3.2679991040490305e-08,
+    "two_im": -1.504219253911597e-07,
+    "u_two_re": 1.1428685062967867e-21,
+    "u_two_im": 7.666411340877583e-22
+   },
+   "1": {
+    "two_re": -3.8913912859555333e-07,
+    "two_im": 9.403235402616861e-08,
+    "u_two_re": 3.815086106053638e-21,
+    "u_two_im": 6.400378653788399e-22
+   }
+  },
+  "archived|mu1": {
+   "-1": {
+    "two_re": -2.8468115629121203e-07,
+    "two_im": 1.5153250476240646e-38,
+    "u_two_re": 1.5932701917508265e-21,
+    "u_two_im": 4.1363099655035335e-32
+   },
+   "0": {
+    "two_re": 5.837473005086991e-06,
+    "two_im": -1.504219253911597e-07,
+    "u_two_re": 2.2178820760680722e-20,
+    "u_two_im": 8.427417504426407e-22
+   },
+   "1": {
+    "two_re": -6.023683601733553e-05,
+    "two_im": 3.195747014461662e-06,
+    "u_two_re": 2.6794914794537064e-19,
+    "u_two_im": 1.4399532014271612e-20
+   }
+  },
+  "1TeV|mt": {
+   "-1": {
+    "two_re": -1.7730027971824827e-07,
+    "two_im": -4.126206448032243e-39,
+    "u_two_re": 1.8978011261231774e-21,
+    "u_two_im": 7.754818759684367e-26
+   },
+   "0": {
+    "two_re": 3.400955277100751e-07,
+    "two_im": -4.710956222665365e-07,
+    "u_two_re": 2.5366572017387092e-21,
+    "u_two_im": 2.9595133097415207e-21
+   },
+   "1": {
+    "two_re": 1.7519255100949795e-08,
+    "two_im": 6.869778575666227e-07,
+    "u_two_re": 6.3369955127505e-21,
+    "u_two_im": 2.912619418322802e-21
+   }
+  },
+  "1TeV|mu1": {
+   "-1": {
+    "two_re": -1.7730027971824827e-07,
+    "two_im": -4.126206448032243e-39,
+    "u_two_re": 1.897801126123179e-21,
+    "u_two_im": 5.172098614976626e-33
+   },
+   "0": {
+    "two_re": 4.002967519156173e-06,
+    "two_im": -4.710956222665365e-07,
+    "u_two_re": 2.0538804802017768e-20,
+    "u_two_im": 2.9576521533632376e-21
+   },
+   "1": {
+    "two_re": -4.4844462961539696e-05,
+    "two_im": 1.0419410106602535e-05,
+    "u_two_re": 4.761913819103716e-19,
+    "u_two_im": 3.0338526544323907e-20
+   }
+  }
+ },
+ "all18_exp": {
+  "archived|mt": {
+   "-1": {
+    "two_re": -2.8468115629121203e-07,
+    "two_im": 1.5153250476240646e-38
+   },
+   "0": {
+    "two_re": -3.613248368676286e-07,
+    "two_im": -1.504219253911597e-07
+   },
+   "1": {
+    "two_re": -6.165648873109522e-07,
+    "two_im": -7.961942933468538e-08
+   }
+  },
+  "archived|mu1": {
+   "-1": {
+    "two_re": -2.8468115629121203e-07,
+    "two_im": 1.5153250476240646e-38
+   },
+   "0": {
+    "two_re": 5.508828159259853e-06,
+    "two_im": -1.504219253911597e-07
+   },
+   "1": {
+    "two_re": -5.368757324658403e-05,
+    "two_im": 3.0220952311008084e-06
+   }
+  },
+  "1TeV|mt": {
+   "-1": {
+    "two_re": -1.7730027971824827e-07,
+    "two_im": -4.126206448032243e-39
+   },
+   "0": {
+    "two_re": 1.3541453002048225e-07,
+    "two_im": -4.710956222665365e-07
+   },
+   "1": {
+    "two_re": 2.9199110924125977e-07,
+    "two_im": 1.431303118890622e-07
+   }
+  },
+  "1TeV|mu1": {
+   "-1": {
+    "two_re": -1.7730027971824827e-07,
+    "two_im": -4.126206448032243e-39
+   },
+   "0": {
+    "two_re": 3.7982865214665803e-06,
+    "two_im": -4.710956222665365e-07
+   },
+   "1": {
+    "two_re": -4.0341456923415864e-05,
+    "two_im": 9.875562560924974e-06
+   }
+  }
+ },
+ "classes_raw": {
+  "archived|mt": {
+   "TR1_bubble_on_K": {
+    "-1": [
+     -5.110352668234609e-09,
+     7.346839692639297e-40
+    ],
+    "0": [
+     3.7019979946941033e-09,
+     -1.6054646399778845e-08
+    ],
+    "1": [
+     1.3599572927665283e-08,
+     1.1630169703735142e-08
+    ]
+   },
+   "TR1_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR1_bubble_on_q": {
+    "-1": [
+     -1.1293778920330447e-07,
+     0.0
+    ],
+    "0": [
+     3.5941765382497454e-08,
+     0.0
+    ],
+    "1": [
+     -2.3286359509360977e-07,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_K": {
+    "-1": [
+     -4.277043328257208e-08,
+     1.8367099231598242e-40
+    ],
+    "0": [
+     2.622942991296954e-08,
+     -1.3436727899138084e-07
+    ],
+    "1": [
+     1.1737163264310989e-07,
+     8.240218432243347e-08
+    ]
+   },
+   "TR2_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_q": {
+    "-1": [
+     -1.2386258113710088e-07,
+     0.0
+    ],
+    "0": [
+     -9.855318433065141e-08,
+     0.0
+    ],
+    "1": [
+     -2.8724673907271874e-07,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_s": {
+    "-1": [
+     -1.0365119221763848e-38,
+     1.4234895514660733e-38
+    ],
+    "0": [
+     -7.436260489634045e-38,
+     -5.852534520412738e-38
+    ],
+    "1": [
+     1.3973130902855195e-37,
+     -1.6519677545030194e-37
+    ]
+   },
+   "TS_reference_zero_2": {
+    "-1": [
+     -1.0365119221763848e-38,
+     1.4234895514660733e-38
+    ],
+    "0": [
+     -7.436260489634045e-38,
+     -5.852534520412738e-38
+    ],
+    "1": [
+     1.3973130902855195e-37,
+     -1.6519677545030194e-37
+    ]
+   },
+   "scaleless_8": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "archived|mu1": {
+   "TR1_bubble_on_K": {
+    "-1": [
+     -5.110352668234609e-09,
+     7.346839692639297e-40
+    ],
+    "0": [
+     1.0907796462881409e-07,
+     -1.6054646399778845e-08
+    ],
+    "1": [
+     -1.1491672995314107e-06,
+     3.4267853234640965e-07
+    ]
+   },
+   "TR1_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR1_bubble_on_q": {
+    "-1": [
+     -1.1293778920330447e-07,
+     0.0
+    ],
+    "0": [
+     2.3647299096515915e-06,
+     0.0
+    ],
+    "1": [
+     -2.4983904741463224e-05,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_K": {
+    "-1": [
+     -4.277043328257208e-08,
+     1.8367099231598242e-40
+    ],
+    "0": [
+     9.081599038166665e-07,
+     -1.3436727899138084e-07
+    ],
+    "1": [
+     -9.516227616426512e-06,
+     2.8530684821152525e-06
+    ]
+   },
+   "TR2_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_q": {
+    "-1": [
+     -1.2386258113710088e-07,
+     0.0
+    ],
+    "0": [
+     2.4555052269899187e-06,
+     0.0
+    ],
+    "1": [
+     -2.4587536359914382e-05,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_s": {
+    "-1": [
+     -1.0365119221763848e-38,
+     1.4234895514660733e-38
+    ],
+    "0": [
+     1.393671566640451e-37,
+     -3.5205026846764456e-37
+    ],
+    "1": [
+     -5.304687654905616e-37,
+     4.067857670673274e-36
+    ]
+   },
+   "TS_reference_zero_2": {
+    "-1": [
+     -1.0365119221763848e-38,
+     1.4234895514660733e-38
+    ],
+    "0": [
+     1.393671566640451e-37,
+     -3.5205026846764456e-37
+    ],
+    "1": [
+     -5.304687654905616e-37,
+     4.067857670673274e-36
+    ]
+   },
+   "scaleless_8": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "1TeV|mt": {
+   "TR1_bubble_on_K": {
+    "-1": [
+     4.270558213436961e-11,
+     0.0
+    ],
+    "0": [
+     -7.322883278692128e-11,
+     1.3416354310061108e-10
+    ],
+    "1": [
+     -5.7686047786805264e-11,
+     -2.300551631143473e-10
+    ]
+   },
+   "TR1_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR1_bubble_on_q": {
+    "-1": [
+     -6.776397592060271e-08,
+     0.0
+    ],
+    "0": [
+     1.7973435578634008e-07,
+     0.0
+    ],
+    "1": [
+     -3.81603281851803e-07,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_K": {
+    "-1": [
+     -1.4999709948747766e-07,
+     0.0
+    ],
+    "0": [
+     2.1874507248560294e-07,
+     -4.7122978580963716e-07
+    ],
+    "1": [
+     2.746484824521414e-07,
+     6.872079127297371e-07
+    ]
+   },
+   "TR2_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_q": {
+    "-1": [
+     4.041809010769773e-08,
+     -4.591774807899561e-41
+    ],
+    "0": [
+     -5.8310671729081e-08,
+     -9.183549615799121e-41
+    ],
+    "1": [
+     1.2453174054839817e-07,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_s": {
+    "-1": [
+     8.350049723712092e-39,
+     -4.080288699953247e-39
+    ],
+    "0": [
+     -4.4566962878888766e-39,
+     5.956509359333707e-38
+    ],
+    "1": [
+     -1.4283189360236048e-37,
+     -1.184112722915422e-37
+    ]
+   },
+   "TS_reference_zero_2": {
+    "-1": [
+     8.350049723712092e-39,
+     -4.080288699953247e-39
+    ],
+    "0": [
+     -4.4566962878888766e-39,
+     5.956509359333707e-38
+    ],
+    "1": [
+     -1.4283189360236048e-37,
+     -1.184112722915422e-37
+    ]
+   },
+   "scaleless_8": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "1TeV|mu1": {
+   "TR1_bubble_on_K": {
+    "-1": [
+     4.270558213436961e-11,
+     0.0
+    ],
+    "0": [
+     -9.554895992502446e-10,
+     1.3416354310061108e-10
+    ],
+    "1": [
+     1.0568535010017486e-08,
+     -3.0017591055860238e-09
+    ]
+   },
+   "TR1_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR1_bubble_on_q": {
+    "-1": [
+     -6.776397592060271e-08,
+     0.0
+    ],
+    "0": [
+     1.5796800852744187e-06,
+     0.0
+    ],
+    "1": [
+     -1.855560133686998e-05,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_K": {
+    "-1": [
+     -1.4999709948747766e-07,
+     0.0
+    ],
+    "0": [
+     3.3175567347341414e-06,
+     -4.7122978580963716e-07
+    ],
+    "1": [
+     -3.6253835464525686e-05,
+     1.0422411865708122e-05
+    ]
+   },
+   "TR2_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TR2_bubble_on_q": {
+    "-1": [
+     4.041809010769773e-08,
+     -4.591774807899561e-41
+    ],
+    "0": [
+     -8.93313811253137e-07,
+     0.0
+    ],
+    "1": [
+     9.954405304845951e-06,
+     2.350988701644575e-38
+    ]
+   },
+   "TS_bubble_on_g1": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_g2": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   },
+   "TS_bubble_on_s": {
+    "-1": [
+     8.350049723712092e-39,
+     -4.080288699953247e-39
+    ],
+    "0": [
+     -1.7696157506625743e-37,
+     1.4386036498164565e-37
+    ],
+    "1": [
+     1.73114119300433e-36,
+     -2.2197091826656018e-36
+    ]
+   },
+   "TS_reference_zero_2": {
+    "-1": [
+     8.350049723712092e-39,
+     -4.080288699953247e-39
+    ],
+    "0": [
+     -1.7696157506625743e-37,
+     1.4386036498164565e-37
+    ],
+    "1": [
+     1.73114119300433e-36,
+     -2.2197091826656018e-36
+    ]
+   },
+   "scaleless_8": {
+    "-1": [
+     0.0,
+     0.0
+    ],
+    "0": [
+     0.0,
+     0.0
+    ],
+    "1": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "validation": {
+  "A_vs_B_per_helicity_rel_max": "<=2.9e-15 production, <=5.7e-15 under reference changes",
+  "parents_vs_MadLoop_eps0_rel": "<=1e-12 (sums)",
+  "parents_vs_bridge_eps0_eps1_rel": "<=9e-15",
+  "mu_transport_rel": "1.5e-16 (A), 4.5e-15 (B)",
+  "orientation_partners_equal": "<=5e-22 abs",
+  "exp_vs_raw": "<=3e-22 abs"
+ },
+ "falsification": {
+  "tolerance": {
+   "abs": 3.518739698273786e-23,
+   "rel": 1.765529173877187e-15
+  },
+  "mutations": {
+   "coef_term3_sign": {
+    "rel": 0.3333333333333336,
+    "detected": true
+   },
+   "no_symmetry_half": {
+    "rel": 1.0000000000000024,
+    "detected": true
+   },
+   "X_first_term_only": {
+    "rel": 0.18468443098300663,
+    "detected": true
+   },
+   "X_Q_from_wrong_leg": {
+    "rel": 1.9264163914484644,
+    "detected": true
+   },
+   "i2_wrong_sheet": {
+    "rel": 1.8738994263102593,
+    "detected": true
+   },
+   "drop_hv_rational": {
+    "rel": 1.3520803154380898,
+    "detected": true
+   },
+   "heavy_drop_positive_orders": {
+    "rel": 0.6621198947526761,
+    "detected": true
+   },
+   "A_wrong_sym_engine": {
+    "rel": 0.5,
+    "detected": true
+   }
+  },
+  "omission_detected_for_all_8_nonzero_ids": true
+ },
+ "external_reach": "MadLoop: one-loop heavy parents at eps^0 per helicity only; no external two-loop or contact-graph value; archive scan (working tree + all git objects incl. public VP package) finds no existing numerical result for the 18 IDs",
+ "cost": {
+  "methodA_per_event_scale_wall_s": "410-463 (build 385-430, of which scaleless 160-227)",
+  "methodA_total_process_s": 4102,
+  "methodB_per_point_s": 3.5,
+  "archive_scan_s": 702,
+  "workers": "<=2 single-threaded, no cluster"
+ },
+ "not_claimed": "no physical or renormalised total; no combination with the 52, triangles, 92 or open-H sets; set is gauge/reference dependent"
+}
