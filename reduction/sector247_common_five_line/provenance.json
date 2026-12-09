@@ -1,0 +1,518 @@
+{
+ "audit_replay": {
+  "comparisons": {
+   "anchors": true,
+   "census": "equal_without_timings",
+   "cert245": "equal_without_timings",
+   "fresh_field_runs": {
+    "all_agreement_and_values_equal": true,
+    "cpu_seconds": 1018.6,
+    "files": 21,
+    "points": 53
+   },
+   "phys": true,
+   "plan_validation": {
+    "cpu_s": 1018.1,
+    "equal_wo_timings": true,
+    "identical_norm": 125235,
+    "matched": 125235,
+    "note": "one 32-plan receipt regenerated; equals the union of the three frozen receipt files apart from timing fields",
+    "plans": 32,
+    "rows": 125235,
+    "same_keys": true
+   },
+   "replay_sh_internal": "replay identical to recorded runs: True (fixture_agreement and values of all 21 run files)",
+   "row_extraction": {
+    "rows-k.pkl": {
+     "json_equal_wo_timing": true,
+     "pkl_bytes_equal": true
+    },
+    "rows-kalt.pkl": {
+     "json_equal_wo_timing": true,
+     "pkl_bytes_equal": true
+    }
+   },
+   "trace231": true,
+   "weight5": true
+  },
+  "finished_utc": "2026-12-09T10:12:54Z",
+  "frozen_audit_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/common-247-audit-X1R7yxZe",
+  "frozen_audit_files_hashed": 105,
+  "frozen_audit_unchanged": true,
+  "investigation": "no failure occurred; nothing to investigate. Note: replay.sh writes census.json, rows-*.pkl, cert245.json, anchors.json, weight5.json and trace231.json into its own directory, so running it inside the frozen audit directory would overwrite evidence; hence the sibling copy",
+  "method": "copied the audit's scripts, specs, jobs.txt, plans-rest.txt, fresh-points.json and recorded runs/*.json (for replay.sh's own comparison); no recorded outputs or row pickles copied; ran 'nice -n 10 bash replay.sh replay-out' (python3 -B; mpmath stages via uv run --offline)",
+  "node": "shared 384-core node, load average 450-600 during the run, niced",
+  "receipt": "checks/native-campaign/post-maintenance-20261209T0909Z/common-247-replay-20261209T1005Z/replay-receipt.json",
+  "receipt_sha256": "d302d7122cdb112877d8d0d66ff123479712facfec1927bc8db304a120484c45",
+  "replay_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/common-247-replay-20261209T1005Z",
+  "result": "PASS: every output reproduced",
+  "schema": "ttH-common247-independent-audit-replay-v1",
+  "started_utc": "2026-12-09T10:05:18Z",
+  "time_real_user_sys_seconds": [
+   455.6,
+   1150.1,
+   51.0
+  ],
+  "wall_seconds_reported_by_replay_sh": 456,
+  "what": "first end-to-end execution of the reviewer's replay.sh (previously unrun), in a fresh sibling directory; frozen audit directory read-only"
+ },
+ "count_reconciliation": {
+  "fresh_field_points": {
+   "alternate_plan_points": 1,
+   "default_ordering_combined_components": 576,
+   "default_ordering_points": 36,
+   "distinct_points": true,
+   "k_alt_combined_components": 256,
+   "k_alt_points": 16,
+   "late_244_runs": {
+    "t244-default-1": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 132.8,
+     "points": 2
+    },
+    "t244-default-2": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 181.6,
+     "points": 2
+    },
+    "t244-default-3": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 136.5,
+     "points": 2
+    }
+   },
+   "manifest_value": 53,
+   "narrative_value_47": "not a receipt total; 47 is reproduced if the six 244 default-ordering points of t244-default-1/2/3 (2 each) are left out, presumably counted before those runs were aggregated; the receipts give 53: 36 default points (incl. t244-test) x 16 = 576 combined components, 16 k-alt points x 16 = 256, 1 alternate-plan point x 16 = 16; every point is a distinct (target, ordering, prime, regulator)",
+   "per_run": {
+    "t117-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 62.4,
+     "points": 4
+    },
+    "t117-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 7.4,
+     "points": 2
+    },
+    "t151-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 36.5,
+     "points": 4
+    },
+    "t151-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 3.8,
+     "points": 2
+    },
+    "t181-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 91.5,
+     "points": 4
+    },
+    "t181-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 9.0,
+     "points": 2
+    },
+    "t213-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 68.0,
+     "points": 4
+    },
+    "t213-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 17.3,
+     "points": 2
+    },
+    "t214-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 84.8,
+     "points": 4
+    },
+    "t214-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 7.9,
+     "points": 2
+    },
+    "t229-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 68.1,
+     "points": 4
+    },
+    "t229-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 20.0,
+     "points": 2
+    },
+    "t244-alt": {
+     "combined_components": 16,
+     "combined_components_agreeing": 16,
+     "cpu_seconds": 16.0,
+     "points": 1
+    },
+    "t244-default-0": {
+     "combined_components": 16,
+     "combined_components_agreeing": 16,
+     "cpu_seconds": 74.1,
+     "points": 1
+    },
+    "t244-default-1": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 132.8,
+     "points": 2
+    },
+    "t244-default-2": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 181.6,
+     "points": 2
+    },
+    "t244-default-3": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 136.5,
+     "points": 2
+    },
+    "t244-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 19.8,
+     "points": 2
+    },
+    "t244-test": {
+     "combined_components": 16,
+     "combined_components_agreeing": 16,
+     "cpu_seconds": 61.9,
+     "points": 1
+    },
+    "t87-default-0": {
+     "combined_components": 64,
+     "combined_components_agreeing": 64,
+     "cpu_seconds": 18.6,
+     "points": 4
+    },
+    "t87-kalt": {
+     "combined_components": 32,
+     "combined_components_agreeing": 32,
+     "cpu_seconds": 4.1,
+     "points": 2
+    }
+   },
+   "total_points": 53
+  },
+  "label_counts_244": "milestone pair entry 244 quotes M/X/shared = 2099/802/698, which are the alternate-plan run's labels (t244-alt); the default-plan runs and the producer's counts244.json give 2008/1529/484; the release publishes the default counts",
+  "plan_validation": {
+   "narrative_value_101437": "not reproducible from any receipt: it is no file's total, no ordering class (default 72,690 in 14 plans; k-alt 37,445 in 14; alternate 12,143 in 3; ctl215 2,957 in 1) and no natural union; the release quotes the receipt value 125,235 rows in 32 plans",
+   "note": "lower/plan215.pkl and mask245 ctl215/plan215.pkl both have 2,957 pruned rows but different SHA-256; they are counted as two plans, as in the receipts",
+   "plans": 32,
+   "pruned_rows": 125235,
+   "pruned_rows_matched": 125235,
+   "receipt_files": {
+    "v246.json": {
+     "cpu_seconds": 9.8,
+     "identical_normalisation": 2083,
+     "matched": 2083,
+     "plans": 1,
+     "pruned_rows": 2083,
+     "sha256": "30ea079750167b23118a0f7e61bef484025af9ca3daf4a10610e967feec38dbb"
+    },
+    "validate_plans-rest.json": {
+     "cpu_seconds": 1003.0,
+     "identical_normalisation": 97634,
+     "matched": 97634,
+     "plans": 28,
+     "pruned_rows": 97634,
+     "sha256": "2a7467b93557c3eac891206dcb08c2462a0959820b546b3c36e70a1a9e0f551c"
+    },
+    "validate_plans.json": {
+     "cpu_seconds": 136.5,
+     "identical_normalisation": 25518,
+     "matched": 25518,
+     "plans": 3,
+     "pruned_rows": 25518,
+     "sha256": "ba86f1f881e27a021de33cbc542638d5fdcdc83ed35913cd4c32761ec867cf11"
+    }
+   },
+   "receipt_milestone_value": 125235
+  }
+ },
+ "existing_scalar_checks_outside_T1": "reduction/sector215_born/README.md: direct numerical checks outside the T1 transport cover masters 5-8, 17, 20 and 39-44 through weight four; reduction/NONPLANAR_SECTOR87.md (rows 41/42 corners) and NONPLANAR_SECTOR151.md (rows 43/44 corners). These check individual master inputs, not the pair projections of this release. In this eight-pair audit rows 41-46 have literal-definition checks only (no D0409 anchor); 45/46 have no direct scalar check yet (independent follow-up).",
+ "frozen_campaign_inputs_relative_to_checks": {
+  "base": "checks/native-campaign",
+  "sha256": {
+   "../../benchmarks/two-loop-D0409-independent-sources.json": "22fcf4e362213aec52b67969e2fdc2ca45cdafe3d05e99b5a5307084941198ac",
+   "../../benchmarks/two-loop-D0409-matched-masters.json": "74bd4dfb1e3f8a81e74a8364803b32596f342d81f61603fe27761b2229247b11",
+   "../../reduction/fixtures/two-loop-gg-d0409-below215-master-coefficients.json.gz": "78569f0ad1b03265f590a9de73163bd4e352b8167503c4e5e9a54e9d1309a357",
+   "../../reduction/fixtures/two-loop-gg-d0409-below215-matched-masters.json": "9b4d21ed181c625513456cae2fabd775214ccd54ffa121bd59a0dea5b6d5472e",
+   "../../reduction/sector245_feed/lower-alternate.json.gz": "7f9c83a3cf2a80e3f79d80b4788d321118dccf0e402ad46527f26917b5f36765",
+   "../../reduction/sector245_feed/lower-default.json.gz": "3cc36560b1cb5e23ee1ed072b0c6e02ff2f7df8a261b9a03570889fda9318935",
+   "../../reduction/sector245_feed/proper-correction.json": "0561e589bae55af2d61ec1f049511233c12db276d19e365c04a2fcfd57b5e821",
+   "../oracle/two-loop/2312.08131v2/anc/T1/basis.m": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+   "../oracle/two-loop/2312.08131v2/anc/roots.m": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
+   "maintenance-20261209/checkpoints/mask231-seven-line-daughter.md": "9a7652cfc3772068cdab0de179083d53f979c154453d3622cb38a1750d774439",
+   "maintenance-20261209/checkpoints/native244-common-lower.md": "29723a922ece424277f2bf22e2398a04784a7682954d2283d2d6243060accd3b",
+   "mask231-ShUi8GU2/fixtures/coefficients231.json.gz": "1f7e0c5ee90acb96d0d6300c59c231f2e312c81462b178e96fcc1f8c46443371",
+   "mask244-common-L6sjfdrL/counts244.json": "f6cca49e35a6a5b279b619666b9f3a4a3df3834d3669d04e01ca9d77ad36f23c",
+   "mask244-common-L6sjfdrL/cprime/fit-cprime.json": "858c54e7ec9b95d2f1f0bc06188b0f238515c2131ceb26874ff9a61e48690fc6",
+   "mask244-common-L6sjfdrL/cprime/top244-cprime-coefficients.json.gz": "d0bfbb836bb8dc505cfded114afc0cfe1c445671b7f41747e6174848af825a93",
+   "mask244-common-L6sjfdrL/diffx244.json": "34d9187b5e8d699f200f2652028c6181fa48fd582bfad189baee4908edded887",
+   "mask244-common-L6sjfdrL/fit244.json": "f43d65eafd700fa77b0917a8f3815f9e52e0ac72022ada0b26faded0ec0af24d",
+   "mask244-common-L6sjfdrL/fixtures/top244-coefficients.json.gz": "bacacd5b7963097ebf9e4949628695c036cb7c651c5a852c423ab616f0783a16",
+   "mask244-common-L6sjfdrL/lower/counts117.json": "2f0d0872ff0dd80ced5d0ea9153f896d06305ff04d78d1a1798b9ba2885c6db5",
+   "mask244-common-L6sjfdrL/lower/counts151.json": "f33dafcecfe24bcaaf89e4b41287664b5ea408f66742987a5bb18b31c2699200",
+   "mask244-common-L6sjfdrL/lower/counts181.json": "3674ca9b99530b2683d8b496a10b3534e53f46c2d5b0b67a75693c1fe685ffb0",
+   "mask244-common-L6sjfdrL/lower/counts213.json": "fbcce49f2bc862bcb0aff1164f72c4d61b9077e3ba8602db4b45afc518d1a0ca",
+   "mask244-common-L6sjfdrL/lower/counts214.json": "d818d9360ab2c3da30e9c4693d95e80683c8f920e679567c188fb2c18e29f23e",
+   "mask244-common-L6sjfdrL/lower/counts229.json": "8ae5ba64c6525e779daa8b9e4b54528f3e94fe2082f9ead8e0955abe1ccbd25c",
+   "mask244-common-L6sjfdrL/lower/counts87.json": "416f8bf8de94e682b4068125f82fc8ce967477c66aaa29cd21e10964e5d56b19",
+   "mask244-common-L6sjfdrL/lower/cprime/fit117-cprime.json": "aa2a0eb31098e07bfa066fcb5122af3a9fe07159337b0c43d7ba60cce43f74d5",
+   "mask244-common-L6sjfdrL/lower/cprime/fit151-cprime.json": "0df8694be659db218d92e20b9336a83e67b7b57f59bc64ef0b6b46f8a3cda174",
+   "mask244-common-L6sjfdrL/lower/cprime/fit181-cprime.json": "452614fe2a1efac416e70901aeaae6cb1198a803647ae794ea39b5615732307e",
+   "mask244-common-L6sjfdrL/lower/cprime/fit213-cprime.json": "d157382414f111c57a5567df30c0f3e9999e6f89dee86be5da3bf232773802e0",
+   "mask244-common-L6sjfdrL/lower/cprime/fit214-cprime.json": "2c182db20267da7cb9046a3b543586070fddcff2f2da78ecb436213f16fd25d9",
+   "mask244-common-L6sjfdrL/lower/cprime/fit229-cprime.json": "27fd4959f5a1edf26ca98ce55bc11590118134930943a9ffd40990142ac1a5a0",
+   "mask244-common-L6sjfdrL/lower/cprime/fit87-cprime.json": "1880014163075227f66d18af29460d5d4a8883137361af05ba57d47b04aa232e",
+   "mask244-common-L6sjfdrL/lower/cprime/top117-cprime-coefficients.json.gz": "1b10b34d56fcc289e021a3643f29b0045b7421c66ea80867c2668beca928bec0",
+   "mask244-common-L6sjfdrL/lower/cprime/top151-cprime-coefficients.json.gz": "19db3cb3fa5b3fe87d8d8a67d0b1701d79d16a71e3e1f1d2a9557419daf12f0e",
+   "mask244-common-L6sjfdrL/lower/cprime/top181-cprime-coefficients.json.gz": "59063d2cd7d7185418fb52d734ba85d7af870f38ee43217739462bb1ff1407b5",
+   "mask244-common-L6sjfdrL/lower/cprime/top213-cprime-coefficients.json.gz": "ef2f8e98946754bd6da2ea94935b3a32ac94779d62808b54722d5970cdcd6342",
+   "mask244-common-L6sjfdrL/lower/cprime/top214-cprime-coefficients.json.gz": "1c2babce862f6c240c99db62971efb0ba36f682b853da53e276ff387c02da529",
+   "mask244-common-L6sjfdrL/lower/cprime/top229-cprime-coefficients.json.gz": "19c6fe10bd7dac571b5bdca97ba7f4b4fd1ca9635f16b1168db88b66463fc96a",
+   "mask244-common-L6sjfdrL/lower/cprime/top87-cprime-coefficients.json.gz": "d67e710d800ea7e484b618beb42e30e25d794be313bf8849109a26dfecb59f19",
+   "mask244-common-L6sjfdrL/lower/diffx117.json": "618a46b83c546739b3ee9ddcce4c998deb6222a6446906d932bcaa4ed5722576",
+   "mask244-common-L6sjfdrL/lower/diffx151.json": "8b14d518c8a00b9a7967cecb2fe9bef46661ad195310dec226710f7e2b06a4df",
+   "mask244-common-L6sjfdrL/lower/diffx181.json": "4b73758cd8d1359f11f415bae49e839ffb3083fff2447675947e41dff6f4726c",
+   "mask244-common-L6sjfdrL/lower/diffx213.json": "4072cb096dbc5ebc0aee19970b2d47879b4e890e0e826c305be81b0a187ec50c",
+   "mask244-common-L6sjfdrL/lower/diffx214.json": "54414d937bcf9060b8e9251c40158044f3e36fea025e3623a687f84e78d9e804",
+   "mask244-common-L6sjfdrL/lower/diffx229.json": "f830c5399df7665e7ae0be7a93b8b27b70b2c7c8b6354199b65bdb1ce309ec8b",
+   "mask244-common-L6sjfdrL/lower/diffx87.json": "342e8c3893b53ed425d03380950dd73b9185e2a69de3a8916dad29726d3ce6ad",
+   "mask244-common-L6sjfdrL/lower/fit117.json": "1e9b532863b9b8f6b25675ea985d17fb89ebc2b3c6dab4ff0c560ac87c3f811b",
+   "mask244-common-L6sjfdrL/lower/fit151.json": "51153657fe83eaf29cc616504328bf8632de5e6733fa5e27ff18cbccbca57208",
+   "mask244-common-L6sjfdrL/lower/fit181.json": "b7791d57c0befb4a95d0cec5e26deadc079b5f77ea9708c397bb27c841a4f99f",
+   "mask244-common-L6sjfdrL/lower/fit213.json": "7569ebea1697842ec4281b167d9616f63cb0dc0396dc8f4a947efad25c5dc985",
+   "mask244-common-L6sjfdrL/lower/fit214.json": "f082c37180e57bd4d246b94e179d7c26eb3cf90fc2dc37c2d39a39f008007e28",
+   "mask244-common-L6sjfdrL/lower/fit229.json": "b86cbf20ad38249826247574e16933dbca325bb9c876c110036e988fe465b32e",
+   "mask244-common-L6sjfdrL/lower/fit87.json": "4a1e139509b810de42576a0bf07340fdd4e87121eb0f41e8d4d5d3b65cb379ba",
+   "mask244-common-L6sjfdrL/lower/top117-coefficients.json.gz": "4b01e47d29bc23f09fc4819b0ca29ddbd46f14c4dd59532b53bcf686814559e3",
+   "mask244-common-L6sjfdrL/lower/top117.json": "911d768aa33dddd8807b1fbd6652932d45ead147275b1432c04c098946828f51",
+   "mask244-common-L6sjfdrL/lower/top151-coefficients.json.gz": "192944639fa8b03d4ab3f4c2f9cd88867dfb658f80ce88d95a3ba0b8e6777a06",
+   "mask244-common-L6sjfdrL/lower/top151.json": "c601ad0f51a1bc959bbcc230dcce7374ee2ae81a05a5af213134813c21064438",
+   "mask244-common-L6sjfdrL/lower/top181-coefficients.json.gz": "941a00b4a2aba2e622f0bcca68f0d61cdc0058fc50fe5181c5bb1a841f1b47c0",
+   "mask244-common-L6sjfdrL/lower/top181.json": "6a1c71fd8e288b1815435ea1028da5a887682dd114e1f66cf34c8effa779ec87",
+   "mask244-common-L6sjfdrL/lower/top213-coefficients.json.gz": "73d836ce7bca7291c65471ff55dd80ad4a724b0a91fef5d100a182c314c05656",
+   "mask244-common-L6sjfdrL/lower/top213.json": "adb39bd5396cc5c2de5ae9e2bd07726865a1ba0976711ad1842af710aa6c32e4",
+   "mask244-common-L6sjfdrL/lower/top214-coefficients.json.gz": "5e4bfb69546da8896d368b2c2125633df0244051c01cbd4cbdc3134b13fdf155",
+   "mask244-common-L6sjfdrL/lower/top214.json": "a2dcd46870a0f30c8eb998d93117a6a9a18af085bdb8ec30dded4abadca630a7",
+   "mask244-common-L6sjfdrL/lower/top229-coefficients.json.gz": "d72e355c52646298549930e8aa81696a7679e853fabaa49b83d11e5b5a7ebfc4",
+   "mask244-common-L6sjfdrL/lower/top229.json": "60f1129c9513d73913eb7f69fa3d8acc53638716ad285b2210d45a58f237a4f3",
+   "mask244-common-L6sjfdrL/lower/top87-coefficients.json.gz": "c7524615e3b6801a060538532891d7609b839fcadd4e9c7c0d98376615b95930",
+   "mask244-common-L6sjfdrL/lower/top87.json": "82b5430c7fa5069c109aadc1e65fa60f1332ba3d9301e669155e312d593f79c6",
+   "mask244-common-L6sjfdrL/plan244.pkl": "1874d81efe7df0d88b975cd5a32f44d55504aabfb6b3f10e65e94e340c78b279",
+   "mask244-common-L6sjfdrL/plan246.pkl": "0d55783f2178450d9862cb06ff34ca37cc3e299c4cd109cb097fd96c85b79c98",
+   "mask244-common-L6sjfdrL/top244.json": "cb2f000bcb996bbf550fe209bbda0e4d9d92ad4b67f457685f3d61a29cc982f5",
+   "mask245-xvxxQWfK/plan245.pkl": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+   "mask247-cG2lN7Gs/weights247.json": "f34cae3c42e80c5821e204cd18b1344e592ec31b7477e7ff33bd259b95c01595"
+  }
+ },
+ "independent_review": {
+  "audit_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/common-247-audit-X1R7yxZe",
+  "conditions": [
+   "mother bases fixed as stated: 245 = (UNIT, MU = native expansion of T1[86], 21 words incl. 15 proper); 215 = (UNIT, mu11 binding of T1[79], 21 words); MU proper words added by membership",
+   "complete daughter source set of the fixed 247 row: {245,246,231,183,119,215} (+243, which contains no target); verified for both k-orderings",
+   "upper masters outside the 247 row (three mask-255 masters, native-direct words of other parents) are not part of these values: they are partial lower projections, not physical predictions",
+   "native-line -> T1 map (witness247 routing: k=L+p1, l=-K, outgoing top exchange, unit Jacobian) is inherited from the released 247/245 feeds; here it is checked through sector images, literal basis.m Topology vectors and the D0409 anchors, not re-derived from momenta"
+  ],
+  "finite_born_s4_combined": {
+   "117": {
+    "n_l^0": {
+     "exp_finite_s4": "0.03260539660496129",
+     "induced_raw_finite_s4": "0.0338178154503614",
+     "raw_finite_s4": "0.03245190010966364"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "-0.0005597828288986559",
+     "induced_raw_finite_s4": "0.0006248568405307019",
+     "raw_finite_s4": "0.0009016459206866379"
+    }
+   },
+   "151": {
+    "n_l^0": {
+     "exp_finite_s4": "0.01490190772277492",
+     "induced_raw_finite_s4": "0.02115209626248603",
+     "raw_finite_s4": "0.009855277057050066"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "0.000709196433542711",
+     "induced_raw_finite_s4": "-7.835581758794663e-5",
+     "raw_finite_s4": "0.0002876668217231199"
+    }
+   },
+   "181": {
+    "n_l^0": {
+     "exp_finite_s4": "-0.02781211736773319",
+     "induced_raw_finite_s4": "-0.0154639598195853",
+     "raw_finite_s4": "-0.02389413346913064"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "0.0006226513775424347",
+     "induced_raw_finite_s4": "0.0005589023576010883",
+     "raw_finite_s4": "0.0004912787725973378"
+    }
+   },
+   "213": {
+    "n_l^0": {
+     "exp_finite_s4": "0.01013127796670505",
+     "induced_raw_finite_s4": "0.01173057463732844",
+     "raw_finite_s4": "0.0002673299361329536"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "9.85417362325231e-5",
+     "induced_raw_finite_s4": "-0.0002668612182494449",
+     "raw_finite_s4": "0.0007258319780086554"
+    }
+   },
+   "214": {
+    "n_l^0": {
+     "exp_finite_s4": "-0.003676727872832386",
+     "induced_raw_finite_s4": "0.02145189828697154",
+     "raw_finite_s4": "0.006177098789736946"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "-0.0001029593601291885",
+     "induced_raw_finite_s4": "-9.41035230792166e-5",
+     "raw_finite_s4": "-0.0002535631988709687"
+    }
+   },
+   "229": {
+    "n_l^0": {
+     "exp_finite_s4": "-0.1118332842350017",
+     "induced_raw_finite_s4": "-0.09822337483816075",
+     "raw_finite_s4": "-0.1244290354267522"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "-0.006164759211148217",
+     "induced_raw_finite_s4": "-0.008461979170483276",
+     "raw_finite_s4": "-0.007531959696896907"
+    }
+   },
+   "244": {
+    "n_l^0": {
+     "exp_finite_s4": "0.05463992686732993",
+     "induced_raw_finite_s4": "0.03667591272451996",
+     "raw_finite_s4": "0.03784302736157776"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "0.0001027892348061842",
+     "induced_raw_finite_s4": "-0.0004947149395716516",
+     "raw_finite_s4": "-0.0002023464558833363"
+    }
+   },
+   "87": {
+    "n_l^0": {
+     "exp_finite_s4": "-0.04013735541641247",
+     "induced_raw_finite_s4": "-0.03323705686372357",
+     "raw_finite_s4": "-0.03868160912121146"
+    },
+    "n_l^1": {
+     "exp_finite_s4": "-0.0007244338746825119",
+     "induced_raw_finite_s4": "-0.0009232511565003471",
+     "raw_finite_s4": "-0.0006814864638485473"
+    }
+   }
+  },
+  "receipt": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/common-247-independent.json",
+  "receipt_sha256": "f5fc176b6628ba240751c1ec5a1978fdb065938323378df893d3d3400ea02f84",
+  "release_conditions": [
+   "publish only the combined (grouped) class per pair with its explicit conditions (mother bases, complete parent set, fixed chart, partial lower projection)",
+   "do not publish single-daughter shares or the isolated 231 share as values; if shown, label them ordering-dependent ledgers and state the missing T1[54]/T1 weight-5 term",
+   "state the supersession of the 215-only shares of rows 39-46 inside the released 247->215 whole-word diagnostic, and never add the two",
+   "quote the D0496 P - L68 spin-fit shift (~1e-12) as upstream numerator uncertainty, separate from the T1 transport bound",
+   "rows 41-46 must be marked as lacking a published D0409 anchor",
+   "physical 247 totals remain blocked on the 16 open four/three-line rows and the parents outside the 247 row"
+  ],
+  "verdict": "PASS-SCOPED"
+ },
+ "repository_inputs": {
+  "benchmarks/two-loop-D0409-independent-sources.json": "22fcf4e362213aec52b67969e2fdc2ca45cdafe3d05e99b5a5307084941198ac",
+  "benchmarks/two-loop-D0409-matched-masters.json": "74bd4dfb1e3f8a81e74a8364803b32596f342d81f61603fe27761b2229247b11",
+  "reduction/fixtures/two-loop-gg-d0409-below215-master-coefficients.json.gz": "78569f0ad1b03265f590a9de73163bd4e352b8167503c4e5e9a54e9d1309a357",
+  "reduction/fixtures/two-loop-gg-d0409-below215-matched-masters.json": "9b4d21ed181c625513456cae2fabd775214ccd54ffa121bd59a0dea5b6d5472e",
+  "reduction/sector245_feed/lower-alternate.json.gz": "7f9c83a3cf2a80e3f79d80b4788d321118dccf0e402ad46527f26917b5f36765",
+  "reduction/sector245_feed/lower-default.json.gz": "3cc36560b1cb5e23ee1ed072b0c6e02ff2f7df8a261b9a03570889fda9318935",
+  "reduction/sector245_feed/proper-correction.json": "0561e589bae55af2d61ec1f049511233c12db276d19e365c04a2fcfd57b5e821",
+  "reduction/sector247_common_five_line/coefficients.json.gz": "19d7b4901280ccdd72f605e5ff04f05514dbc8374aab7c600b07ca900e594ae1",
+  "reduction/sector247_common_five_line/paper-tables.json": "5d9826f4c971843abbdfb1d652dd33c5a71a86f82bbe76cd6e47e97ae117dd21",
+  "reduction/sector247_common_five_line/producer.json": "49605b3c3337f1031fe7199968ce368513897f364316d8bb8c4c373e68e8a7d7",
+  "reduction/sector247_feed/feed.json": "ea63cd4f5d87b5e0f8d356870cd42f8829a11911c424700b88a16a09da26b14f"
+ },
+ "schema": "ttH-common247-five-line-provenance-v1",
+ "timings_seconds": {
+  "independent_audit": {
+   "audit_total_wall": "approx 40 min including development",
+   "census_both_orderings_s": 50.4,
+   "cert245_s": 35.3,
+   "contraction_and_weight5_s": "< 15 each",
+   "extract_rows_s": {
+    "k": 83.10773968696594,
+    "kalt": 11.618592023849487
+   },
+   "fresh_field_244_seconds_per_point": 61.9,
+   "fresh_field_chain_cpu_s_total": 1142.7,
+   "fresh_field_chain_points": 53,
+   "fresh_field_matrix_wall_s_concurrent": "approx 190 (19 processes) + 25 (k-alt rerun)",
+   "node": "shared 384-core node, load 360-1300 during the audit",
+   "plan_validation_cpu_s_total": 1149.3,
+   "plan_validation_s_per_plan_max": 66.4
+  },
+  "producer": {
+   "clean_full_replay_244": 2718.0,
+   "clean_lower_replays": {
+    "lower-117": 1436.3,
+    "lower-181": 1953.5,
+    "lower-213": 1577.7,
+    "lower-229": 1913.8,
+    "lower2-151": 684.8,
+    "lower2-214": 1118.4,
+    "lower2-87": 670.9
+   },
+   "cprime_fit_wall": {
+    "117": 291.2,
+    "151": 219.0,
+    "181": 389.5,
+    "213": 263.9,
+    "214": 416.9,
+    "229": 367.1,
+    "244": 711.9,
+    "87": 191.3
+   },
+   "exact_fit_wall": {
+    "117": 620.5,
+    "151": 473.6,
+    "181": 1110.4,
+    "213": 907.6,
+    "214": 998.6,
+    "229": 1029.9,
+    "244": 1259.7,
+    "87": 391.1
+   },
+   "note": "historical production on a shared 384-core node (load 200-330); separate from audit and replay",
+   "plan244_discovery": 461
+  }
+ }
+}
