@@ -1,0 +1,252 @@
+{
+ "schema": "ttH-rank3-costs-v1",
+ "machine": "shared Linux login node, 384 logical CPUs, load averages roughly 150-700 during all runs",
+ "matched_single_word_dense_vs_sparse_158_prime_2147482951_8_workers": {
+  "B": {
+   "dense_original_variables": {
+    "probe_points": 1747200,
+    "wall_seconds": 840.688604587689,
+    "cpu_seconds": 6135.577039,
+    "peak_rss_largest_child_MB": 732.32421875
+   },
+   "sparse_adapted_lower_set": {
+    "probe_points": 124362,
+    "holdout_points": 40,
+    "wall_seconds": 86.5924003366381,
+    "cpu_seconds": 463.549901,
+    "peak_rss_largest_child_MB": 231.0546875
+   },
+   "identical_expanded_coefficients": 310294
+  },
+  "A": {
+   "dense_original_variables": {
+    "probe_points": 26880,
+    "wall_seconds": 15.857173648662865,
+    "cpu_seconds": 88.474785,
+    "peak_rss_largest_child_MB": 107.26171875
+   },
+   "sparse_adapted_lower_set": {
+    "probe_points": 2432,
+    "holdout_points": 40,
+    "wall_seconds": 6.396892573684454,
+    "cpu_seconds": 10.139565999999999,
+    "peak_rss_largest_child_MB": 100.01171875
+   },
+   "identical_expanded_coefficients": 6446
+  },
+  "source": "producer/out/dense/memtime-*.json, crosscheck-*.json"
+ },
+ "block_reconstruction_producer": {
+  "158": {
+   "union_probe_points_per_prime": 429136,
+   "block_dense_points_per_prime_not_run": 3628800,
+   "block_dense_value_array_GB_not_run": 39.57,
+   "primes": 4,
+   "cpu_seconds_per_prime": [
+    2159,
+    3452
+   ],
+   "peak_rss_GB": 1.8,
+   "probe_wall_seconds_per_prime_total": [
+    202,
+    221
+   ],
+   "lift_all_words_seconds": 225,
+   "two_holdout_primes_seconds": [
+    87,
+    143
+   ]
+  },
+  "94": {
+   "union_probe_points_per_prime": 878550,
+   "block_dense_points_per_prime_not_run": 7418880,
+   "block_dense_value_array_GB_not_run": 91.22,
+   "primes": 6,
+   "cpu_seconds_per_prime": [
+    4593,
+    7565
+   ],
+   "peak_rss_GB": [
+    2.4,
+    4.05
+   ],
+   "probe_wall_seconds_per_prime_total": [
+    460,
+    925
+   ],
+   "lift_all_words_seconds": 923,
+   "two_holdout_primes_seconds": 378
+  },
+  "probe_cost_per_point_ms": 4.7,
+  "source": "producer/README.md sections 6-8, independent review"
+ },
+ "validation": {
+  "producer_all_words_cpu_seconds": {
+   "158": 4257,
+   "94": 9927
+  },
+  "this_release_held_out": {
+   "158": {
+    "block_load_seconds": 60.47454147133976,
+    "fresh_field": {
+     "recorded_plan": {
+      "points": 2,
+      "seconds_oracle": 4.735129825770855,
+      "seconds_map_mod_p": 26.99204570055008
+     },
+     "alternate_plan": {
+      "points": 2,
+      "seconds_oracle": 6.190669358707964,
+      "seconds_map_mod_p": 23.618002456612885
+     }
+    },
+    "exact_Q": {
+     "random_h_and_x": {
+      "seconds_oracle": 1.287039308808744,
+      "seconds_map": 6.075171936303377
+     },
+     "paper1": {
+      "seconds_oracle": 1.1768364366143942,
+      "seconds_map": 8.267152845859528
+     },
+     "exotic_h_negative": {
+      "seconds_oracle": 0.8864735504612327,
+      "seconds_map": 6.309525624848902
+     },
+     "exotic_h_zero": {
+      "seconds_oracle": 1.258414065465331,
+      "seconds_map": 5.6550890086218715
+     }
+    }
+   },
+   "94": {
+    "block_load_seconds": 142.38823511544615,
+    "fresh_field": {
+     "recorded_plan": {
+      "points": 2,
+      "seconds_oracle": 7.949754732660949,
+      "seconds_map_mod_p": 73.06252861674875
+     },
+     "alternate_plan": {
+      "points": 2,
+      "seconds_oracle": 7.402621676214039,
+      "seconds_map_mod_p": 57.245760458521545
+     }
+    },
+    "exact_Q": {
+     "random_h_and_x": {
+      "seconds_oracle": 1.4878504890948534,
+      "seconds_map": 10.274320374242961
+     },
+     "paper1": {
+      "seconds_oracle": 1.5386239374056458,
+      "seconds_map": 16.365075005218387
+     },
+     "exotic_h_negative": {
+      "seconds_oracle": 2.4338888246566057,
+      "seconds_map": 13.996064719744027
+     },
+     "exotic_h_zero": {
+      "seconds_oracle": 1.5081124790012836,
+      "seconds_map": 13.697713436558843
+     }
+    }
+   }
+  },
+  "crt_audit_both_masks_12_processes_seconds": 196.01281703077257
+ },
+ "fresh_point_map_use_single_thread": {
+  "158": {
+   "load_seconds": 43.01977204531431,
+   "words": 171,
+   "entries": 1363,
+   "cold_first_point": {
+    "h": "-19/37",
+    "x": [
+     "43/11",
+     "-29/7",
+     "17/13",
+     "-31/19",
+     "53/23"
+    ],
+    "eps": "-23/97",
+    "exact_Q_all_entries_seconds": 127.2869462268427,
+    "restrict_to_Q(eps)_all_entries_seconds": 112.75691728200763,
+    "mod_p_all_entries_seconds": 16.945427981205285
+   },
+   "warm_second_point": {
+    "h": "701/1511",
+    "x": [
+     "97/5",
+     "-13/3",
+     "-7/2",
+     "-11/6",
+     "-5/4"
+    ],
+    "eps": "41/113",
+    "exact_Q_all_entries_seconds": 104.17987492587417,
+    "restrict_to_Q(eps)_all_entries_seconds": 124.50080620124936,
+    "mod_p_all_entries_seconds": 16.395310857333243
+   }
+  },
+  "94": {
+   "load_seconds": 285.1968550933525,
+   "words": 171,
+   "entries": 1537,
+   "cold_first_point": {
+    "h": "-19/37",
+    "x": [
+     "43/11",
+     "-29/7",
+     "17/13",
+     "-31/19",
+     "53/23"
+    ],
+    "eps": "-23/97",
+    "exact_Q_all_entries_seconds": 326.2068632254377,
+    "restrict_to_Q(eps)_all_entries_seconds": 316.0051042251289,
+    "mod_p_all_entries_seconds": 48.27518826443702
+   },
+   "warm_second_point": {
+    "h": "701/1511",
+    "x": [
+     "97/5",
+     "-13/3",
+     "-7/2",
+     "-11/6",
+     "-5/4"
+    ],
+    "eps": "41/113",
+    "exact_Q_all_entries_seconds": 266.73878385778517,
+    "restrict_to_Q(eps)_all_entries_seconds": 261.1779179312289,
+    "mod_p_all_entries_seconds": 42.79200563021004
+   }
+  }
+ },
+ "fixed_chart_500GeV_controls": {
+  "158": {
+   "map_load_171_words": 35.07242283411324,
+   "archived_map_read": 0.21199482027441263,
+   "map_specialisation_500GeV_171_words": 168.4156306758523,
+   "exact_block_kernels_object_and_archived": 1.9245195109397173,
+   "fold_block_both_boundaries_and_controls": 0.05783112347126007,
+   "single_word_kernels_and_folds": 3.7257940359413624
+  },
+  "94": {
+   "map_load_171_words": 184.86037155706435,
+   "archived_map_read": 0.38293497171252966,
+   "map_specialisation_500GeV_171_words": 561.2803327683359,
+   "exact_block_kernels_object_and_archived": 3.7482007816433907,
+   "fold_block_both_boundaries_and_controls": 0.09758689533919096,
+   "single_word_kernels_and_folds": 5.617265474051237
+  }
+ },
+ "master_transport_new_event": {
+  "status": "not measured in this release",
+  "inherited": "rank <= 2 release, data/master-transport.json: both boundary solves and bank construction 84.89 s at 500 GeV and 28.52 s at paper1 (shared T1 bank)"
+ },
+ "numerator_weights_new_event": {
+  "status": "not measured",
+  "note": "500 GeV fold uses the archived Born weights"
+ }
+}

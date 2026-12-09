@@ -1,0 +1,222 @@
+{
+ "source": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/rank3-independent.json (producing workspace, not in this archive)",
+ "sha256": "1e6f9c2f099e9bd9c12ce80df60be2e05b10b94b650ac88a13e9f7c182436b32",
+ "verdict": "CONDITIONALLY_APPROVED",
+ "verdict_summary": "All 342 reconstructed rank-3 sparse five-invariant objects (171 mask 158 + 171 mask 94; 2,900 entries; 34,250,260 monomials) pass every independent algebraic, oracle, fresh-prime, 3rd-Laporta-ordering, direct uncut 2-loop IBP, physical Born-projection, weight-5 cancellation, singular-surface, and corruption test with 0 mathematical mismatches. Five concrete documentation, CRT-hardening, and release-packaging items should be addressed before or alongside public staging.",
+ "reviewed_utc": "2026-12-09T09:46:00Z",
+ "frozen_inputs_verified": {
+  "manifest_campaign_sha256": "67e7e941c61bd7a04535b9da789b62ad973a452c41eea7867ac0ff4d2a1f6bbb",
+  "manifest_obj_all_158_sha256": "d200c83557e71bd9dd5d6820af08ac1806e3665dce339208bc2af2bba1dbdba4",
+  "manifest_obj_all_94_sha256": "538ae4b93fbfc75891aac605079d1b65f4aaa9fd8608aff190fa746ba9904447",
+  "readme_sha256": "cb7ce151df5a875f1cc0a44b6a1d331e19edbbc1e30871711eaea1abfce1ec4e",
+  "all_manifest_entries_matched": true,
+  "producer_and_build_cache_untouched": true
+ },
+ "object_inventory": {
+  "mask_158": {
+   "words": 171,
+   "entries": 1363,
+   "monomials": 9517434,
+   "max_scaled_int_bits": 39,
+   "max_unscaled_num_bits": 39,
+   "max_unscaled_den_bits": 11,
+   "gzip_MiB": 50.36,
+   "h_independent_words": 48,
+   "zero_row_words": 5,
+   "fit_prime_count_histogram": {
+    "1": 29,
+    "2": 126,
+    "3": 16
+   },
+   "tightest_wang_ratio": {
+    "wid": "w0_1_1_2_2_0_m2_1_0_m1_0",
+    "fit_primes_count": 2,
+    "ratio_max_nd_over_bound": 0.9806,
+    "margin_bits": 0.028
+   }
+  },
+  "mask_94": {
+   "words": 171,
+   "entries": 1537,
+   "monomials": 24732826,
+   "max_scaled_int_bits": 53,
+   "max_unscaled_num_bits": 53,
+   "max_unscaled_den_bits": 10,
+   "gzip_MiB": 154.29,
+   "h_independent_words": 48,
+   "zero_row_words": 2,
+   "fit_prime_count_histogram": {
+    "1": 9,
+    "2": 80,
+    "3": 76,
+    "4": 6
+   },
+   "tightest_wang_ratio": {
+    "wid": "w0_1_1_2_2_0_1_m2_0_m1_0",
+    "fit_primes_count": 2,
+    "ratio_max_nd_over_bound": 0.9575,
+    "margin_bits": 0.063
+   }
+  },
+  "mirror_symmetry_exact": true,
+  "disjoint_from_rank_le_2": true,
+  "standalone_AE_vs_grouped_AE_math_identical": true
+ },
+ "independent_checks": {
+  "adapted_coordinate_bijection": {
+   "exact_symbolic_inverse_both_masks": true,
+   "unimodular_jacobian_det": -1
+  },
+  "spurious_denominator_audit": {
+   "fresh_prime": 2147482697,
+   "mask_158_checked_kin_and_eps": [
+    4728,
+    5763
+   ],
+   "mask_94_checked_kin_and_eps": [
+    7279,
+    6615
+   ],
+   "spurious_factors_found": 0,
+   "cert_denominator_mismatches": 0
+  },
+  "unused_res_grp_prime_audit": {
+   "mask_158_extra_entry_prime_checks": 1462,
+   "mask_94_extra_entry_prime_checks": 3899,
+   "mismatches": 0
+  },
+  "exotic_exact_Q_charts": {
+   "charts": [
+    "h=-23/41",
+    "h=0",
+    "h=701/1511"
+   ],
+   "mask_158_entry_checks_and_mismatches": [
+    408,
+    0
+   ],
+   "mask_94_entry_checks_and_mismatches": [
+    486,
+    0
+   ],
+   "pairing_residuals_nonzero": 0
+  },
+  "fresh_prime_all_342_words_alternate_plan": {
+   "fresh_31bit_prime": 2147482681,
+   "mask_158_checks_and_mismatches": [
+    2736,
+    0
+   ],
+   "mask_94_checks_and_mismatches": [
+    3078,
+    0
+   ],
+   "pairing_residuals_nonzero": 0
+  },
+  "third_laporta_ordering_from_scratch": {
+   "fresh_61bit_prime": 2305843009213693907,
+   "mask_158_checks_and_mismatches": [
+    136,
+    0
+   ],
+   "mask_94_checks_and_mismatches": [
+    162,
+    0
+   ],
+   "pairing_residuals_nonzero": 0
+  },
+  "direct_uncut_twoloop_momentum_space_ibp": {
+   "fresh_61bit_prime": 2305843009213693907,
+   "shared_inner_or_xy_oracle": false,
+   "mask_158_identities_satisfied_of_total": [
+    34,
+    34
+   ],
+   "mask_158_rank3_words_tested": 75,
+   "mask_94_identities_satisfied_of_total": [
+    10,
+    10
+   ],
+   "mask_94_rank3_words_tested": 30,
+   "mutations_caught_of_total": [
+    44,
+    44
+   ]
+  },
+  "original_variable_expansion_and_singular_surfaces": {
+   "expanded_words_per_mask": 10,
+   "degree_mismatches_vs_cert_and_hsurvey": 0,
+   "exact_Q_value_mismatches": 0,
+   "kinematic_surfaces_tested": {
+    "mask_158": 9,
+    "mask_94": 10
+   },
+   "mask_94_t13_eq_1_and_t23_eq_1_confirmed_spurious_plan_pivot_loci": true
+  },
+  "physical_500GeV_overlaps": {
+   "note": "Overlaps with existing archived fixed-chart maps; not increments",
+   "archived_map_mismatches_158_and_94": [
+    0,
+    0
+   ],
+   "born_kernels_identical_over_Q_both_masks": true,
+   "mask_158_raw_s4_GeV_minus2": {
+    "n_l^1_D0937+D0939": "-0.00097376757081754050953",
+    "n_l^0_D0496": "-0.005701544113028831759"
+   },
+   "mask_158_exp_2gammaE_s4_GeV_minus2": {
+    "n_l^1_D0937+D0939": "0.00027524002819665198631",
+    "n_l^0_D0496": "0.0078420438615639991827"
+   },
+   "mask_94_raw_s4_GeV_minus2": {
+    "n_l^1_D0937+D0939": "0.0032614006795586858889",
+    "n_l^0_D0496": "-0.21583854878029039781"
+   },
+   "mask_94_exp_2gammaE_s4_GeV_minus2": {
+    "n_l^1_D0937+D0939": "0.0029494172517942208057",
+    "n_l^0_D0496": "-0.14352377500818563296"
+   },
+   "s4_vs_s0_within_L1_bounds_both_masks": true,
+   "weight5_cancellation": {
+    "isolated_words_with_eps_minus5_mask_158": 24,
+    "isolated_words_with_eps_minus5_mask_94": 24,
+    "exact_Q_block_sum_residual_zero_both_masks": true,
+    "drop_1_weight5_word_breaks_cancellation_both_masks": true
+   },
+   "sheet_controls": {
+    "mask_158_master_conj_complex_rel": [
+     0.954926,
+     1.70587
+    ],
+    "mask_158_master_conj_real_born_rel": [
+     3.68919e-11,
+     4.14767e-11
+    ],
+    "mask_158_root_flip_real_born_rel": [
+     8.89516,
+     27.2408
+    ],
+    "mask_94_master_conj_complex_rel": [
+     0.185101,
+     0.405087
+    ],
+    "mask_94_master_conj_real_born_rel": [
+     1.25751e-12,
+     7.96676e-13
+    ],
+    "mask_94_root_flip_real_born_rel": [
+     0.0704669,
+     0.1569
+    ]
+   }
+  },
+  "falsifying_corruptions_all_caught": true
+ },
+ "actionable_items_before_public_release": [
+  "Clarify in README (\u00a75, \u00a77, \u00a78) that the 19-171% master-conjugation shifts refer to the complex projected finite part, whereas real Born interference shifts by only 8.0e-13 to 4.1e-11 (due to ||K_re||_1/||K_im||_1 <= 2.3e-10); contrast with root-sign flips (7.0-2724% real Born shift).",
+  "Harden src/lift3.py to verify lifted rationals against all remaining primes[n:] (not only primes[n]) and guard q.denominator % pn != 0, given tightest Wang ratios of 98.06% (158) and 95.75% (94).",
+  "Tighten README wording: standalone vs grouped A-E are mathematically identical (different provenance metadata/SHA-256); per-word sum matches union to ~1e-39..1e-36 (not 1e-21); dotted minimums 3.2e-7/5.1e-8 are max over flavours (per-flavour mins 1.83e-8/5.19e-9); pin mask 94's exact 6-prime list in \u00a711.",
+  "Explicitly separate fresh-point rational-map evaluation time from external fresh-point numerator-weight generation and external T1 master transport, and note the inherited m_t=173.3 binary64 convention (6.56e-17 relative shift vs 1733/10).",
+  "When authorized by owner, stage src/, README.md, manifests, and out*/obj-all/ (50.4 + 154.3 MiB), excluding regenerable out*/res-grp/ residues."
+ ]
+}

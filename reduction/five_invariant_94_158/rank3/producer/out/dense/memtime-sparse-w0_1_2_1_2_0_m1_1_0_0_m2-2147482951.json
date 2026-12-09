@@ -1,0 +1,31 @@
+{
+ "cmd": [
+  "uv",
+  "run",
+  "--no-project",
+  "--offline",
+  "--with",
+  "numpy",
+  "--with",
+  "sympy",
+  "--with",
+  "mpmath",
+  "python",
+  "-B",
+  "src/sparse3.py",
+  "recon",
+  "w0_1_2_1_2_0_m1_1_0_0_m2",
+  "out/deg/w0_1_2_1_2_0_m1_1_0_0_m2.json",
+  "2147482951",
+  "out/res-matched",
+  "--workers",
+  "8",
+  "--chunk",
+  "1500"
+ ],
+ "returncode": 0,
+ "wall_seconds": 6.396892573684454,
+ "cpu_user_seconds": 9.379055,
+ "cpu_sys_seconds": 0.7605109999999999,
+ "peak_rss_largest_child_MB": 100.01171875
+}
