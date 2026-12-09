@@ -1,0 +1,51 @@
+{
+ "compares_release": {
+  "commit": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+  "earlier_500GeV_inputs": "eight-graph C_F top-line radial/projective eps^1 (rows BOX_A/BOX_B, mu^2 = 1), read from the pinned external-controls.json.gz entry radial-projective-eps1.json; its contents equal the campaign fixture with sha256 3e24015c96e3fc6028e7c2ff57159c48c3af9e9ce3f39563d4443c5388e2fefa used by the blind analysis. COLLIER per-word eps^-1/eps^0 from the same bundle (collier-qq.json) equal the campaign fixture 094f8bf16853d0bae95e34e5ca2a6e8cb3c2f6cfef556ba039f181e1ef1d4bc9.",
+  "package": "benchmarks/qqbar-bridge-top-current",
+  "pinned_inputs_sha256": {
+   "benchmarks/qqbar-bridge-top-current/fixtures/authors-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+   "benchmarks/qqbar-bridge-top-current/fixtures/external-controls.json.gz": "46a4480aa875405e03d1c0ec996aa0c57727789a4f57eef44e2e449996ac6d35",
+   "benchmarks/qqbar-bridge-top-current/fixtures/production-and-refinements.json.gz": "23c2461dc5588ad6f2a9a17399b32cdb6b076fdde0fa61a9df720a9ea9b2ea02",
+   "benchmarks/qqbar-bridge-top-current/results.json": "d8f009e4e7cf89048c63e99a5530d4aa69169cb43d4e1e376c83bba258a5fe37"
+  }
+ },
+ "fresh_rerun": {
+  "host_scope": "one shared 384-core host, 12 concurrent single-threaded jobs",
+  "mpmath": "1.4.1",
+  "numpy": "2.5.2",
+  "python": "3.14.7",
+  "sympy": "1.14.0",
+  "threads": "OPENBLAS/OMP/MKL/NUMEXPR = 1 per process",
+  "utc": [
+   "2026-12-09T10:32:34Z",
+   "2026-12-09T10:36:11Z"
+  ]
+ },
+ "frozen_origin": {
+  "blind_commit_utc": "2026-12-09T10:26:18Z",
+  "blind_results_sha256": "ce4401360d1e3da271cdb9ea5498246d8f600f8bb8599011dae82afa995f5860",
+  "campaign_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/qqbar-two-soft-boxes-independent (working tree, not in this repository)",
+  "milestone": "milestones/qqbar-two-soft-boxes-independent.json",
+  "milestone_sha256": "52ad24e50b93a0987a152779992202925d8be80fab3147f98692f64a44a50588",
+  "not_bundled": {
+   "analyze_blind.py": "6904ec571f1c3800b1f237aa8343fe43f1b3be6f9f16bd1da6b905b1716c5379",
+   "note": "campaign-path drivers; run_fresh.sh runs the same twelve jobs with package-relative paths, and verify.py reimplements the blind aggregation and the unblinded comparison from public inputs (it reproduces the frozen blind numbers exactly). Smoke runs (20) are listed only in the blind commit.",
+   "run_production.sh": "bd2973b13a0ec9373aa31da16998e4842e703c2c0843bf5a65c7f10fb62809ec",
+   "unblind_compare.py": "acc0aa25768772f918a213770f9e8df743536877eab08eab415b6b5f7f559dd0"
+  }
+ },
+ "schema": "qqbar-bridge-soft-box-check/provenance/1",
+ "sha256": {
+  "package": {
+   "collect.py": "3acc838f3babe1347e1192f32f035d6680fecd0485c3428bc4be583b337f3091",
+   "data/fresh-runs.json.gz": "2129d92b2dc9006d48960987fd32d1cc73b0cd1e319911604ec9e9533124e46c",
+   "data/frozen-runs.json.gz": "74e44f3013a19d67cdab03812985ed9ac8204a2c853ed63ad3f0dda718a2f4d7",
+   "inputs/archived-point.json": "6ddc008650baf2f7c0f9104fee6411d74853672e2a7e9a58752faa551b74a09f",
+   "inputs/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+   "propagate.py": "cdade523bf07b628d435d411cc39c7517a99480df9c703f92af9c9a83ef8c30a",
+   "run_fresh.sh": "87afc77ca788c735a3098a26fe365c8b2dbdbef4e2f6b31ea29623eb461937c9",
+   "soft_box_eps1.py": "5a168e9eca0f23aaa6603f379409ad8e3087f2c720c446343c9f9bec79befe3c"
+  }
+ }
+}

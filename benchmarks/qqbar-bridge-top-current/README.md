@@ -97,6 +97,8 @@ A comparison counts as transverse ε¹ coverage when $|J^{(1)}_\text{native}-J^{
 
 Propagated into the finite 2⟨B|M₂⟩, the sum of passing ε¹ differences is (3.2e−13, 9.8e−14) at 500 GeV and (5.8e−14, 1.0e−13) at 1 TeV, below the modelled errors. All comparisons, settings and differences are under `evidence.independent_eps1`. [Independent ε¹ data](fixtures/independent-eps1.json.gz) · [External controls](fixtures/external-controls.json.gz)
 
+> **Later check (2026-12-09).** The separate package [`qqbar-bridge-soft-box-check`](../qqbar-bridge-soft-box-check) adds independent transverse ε¹ values for D125 and D126 at 1 TeV, so all 11 graphs now have one there. The native ε¹ of the two boxes differs from them by 1.2e−4 and 2.7e−5 relative, which is above the 2e−6 per-graph rule. Propagated into the finite total, the difference is at most 0.19 of the modelled errors at both scales and in both measures. The tables, central values and errors on this page are unchanged, and `release.py` does not read that package.
+
 A third positive-order route — native graph-wise IBP reduction contracted with the authors’ published AMFlow master values — was built for this release but could not be run: the single restricted Symbolica thread was held by running native campaigns. It is not part of this release, and no claim rests on it.
 
 ## Uncertainty: empirical evidence
