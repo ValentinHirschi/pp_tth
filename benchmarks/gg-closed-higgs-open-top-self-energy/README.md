@@ -165,8 +165,11 @@ predictions to 1e−17 … 3e−16 relative. The release agrees with the blind w
   gives 2.0, dropping 1/16π² gives 156.9).
 - **Negative controls:** sign flip, dropped 1/(16π²), dropped mass term and D→4 algebra are all rejected (§7).
 - **Further checks:**
-  - Born vs MadLoop: ≤ 1.2e−14.
-  - One-loop parents (ε⁰…ε², the depth needed for two-loop ε¹) vs MadLoop: ≤ 4.9e−15 per helicity / Born.
+  - The largest relative difference between the Born and MadLoop across the three checks is 1.232e−14.
+  - MadLoop checks the ε⁰ coefficient of each one-loop Compton parent. The largest per-helicity differences
+    divided by the spin-summed Born are 2.443e−15 at 500 GeV, 3.460e−15 at 1 TeV and 4.870e−15 at 750 GeV.
+  - The finite and ε¹ two-loop terms also require the ε¹ and ε² parent coefficients, respectively. The
+    independent Compton calculation checks those coefficients at 500 GeV and 1 TeV.
   - Second route of the κ identities: ≤ 8e−30.
   - Assembly vs the producer's mp arithmetic with exact colour: ≤ 1.6e−29.
   - exp measure vs the producer's exp run: ≤ 1e−29.
