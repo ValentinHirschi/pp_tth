@@ -1022,7 +1022,7 @@ def run(results_path, out_json=None, cdr_out=None):
                     "scope": "both channels through eps^0; only real parts are physical",
                     "qqbar_method": "independent Dirac traces for the evanescent Born, metric and momentum overlaps",
                     "gg_method": "finite bare and hard cross limits; UV cross finite adds c times the three-class Born-heavy extra spin",
-                    "unavailable": "gg eps^1 bare/hard cross needs the evanescent J_c-heavy overlap. The UV cross also needs heavy HV eps^2 and the eps^2 CDR-HV Born-heavy shift. The mixed two-loop gg input ends at eps^0.",
+                    "unavailable": "The gg CDR eps^1 bare/hard cross needs the evanescent J_c-heavy overlap. Its UV cross also needs the eps^2 CDR-HV Born-heavy shift. The HV projection is available through eps^2. The mixed two-loop gg input ends at eps^0.",
                     "epsilon_powers": [-4, -3, -2, -1, 0],
                     "qqbar": cdr_rows,
                     "gg": gluon_cdr,

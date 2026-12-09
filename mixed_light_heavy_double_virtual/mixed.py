@@ -593,8 +593,10 @@ def main(argv=None):
             },
             "gg": {
                 "two_loop": 0,
-                "hv_bare_hard_cross": 1,
-                "hv_uv_cross": 0,
+                "hv_bare_hard_cross": 2,
+                "hv_uv_cross": 1,
+                "reported_hv_cross": 1,
+                "positive_hv_cross_fixture": "fixtures/gg-positive-cross.json",
                 "cdr_bare_hard_cross": 0,
                 "cdr_uv_cross": 0,
                 "complete_mixed_sum": 0,

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import mixed
+import positive_cross
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = "2182f8bb61ff6820ab17510b7750af131def6161"
@@ -19,6 +20,8 @@ FIXTURES = (
     "audit.json",
     "replay-times.json",
     "independent-review.json",
+    "gg-positive-cross.json",
+    "gg-positive-review.json",
 )
 SOURCES = (
     "arithmetic.py",
@@ -27,13 +30,18 @@ SOURCES = (
     "errors.py",
     "check.py",
     "audit.py",
+    "positive_cross.py",
     "monomials.py",
     "manifest.py",
     "test_mixed.py",
     "regenerate.sh",
     "README.md",
 )
-EXTRAS = ("benchmarks/oracle/qq_heavy.csv", "benchmarks/oracle/two_loop_gg/closed_higgs_colours.csv")
+EXTRAS = (
+    "benchmarks/oracle/qq_heavy.csv",
+    "benchmarks/oracle/two_loop_gg/closed_higgs_colours.csv",
+    positive_cross.SOURCE,
+)
 
 
 def digest(path):

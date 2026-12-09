@@ -14,9 +14,10 @@ python3 -B "$here/check.py" --results "$out/results.json" --json "$out/checks.js
 tail -1 "$out/check.txt"
 python3 -B "$here/monomials.py" --results "$out/results.json" --out "$out/monomials.json" > "$out/monomials.txt"
 python3 -B "$here/audit.py" --results "$out/results.json" --monomials "$out/monomials.json" --out "$out/audit.json"
+python3 -B "$here/positive_cross.py" --out "$out/gg-positive-cross.json"
 python3 -B -m unittest discover -s "$here" -p 'test_mixed.py' -v > "$out/unittest.txt" 2>&1 || { tail -12 "$out/unittest.txt"; exit 1; }
 tail -4 "$out/unittest.txt"
-for name in results.json cdr.json checks.json monomials.json audit.json; do
+for name in results.json cdr.json checks.json monomials.json audit.json gg-positive-cross.json; do
   if ! cmp -s "$here/fixtures/$name" "$out/$name"; then echo "DIFFERS $name"; exit 3; fi
   echo "identical $name"
 done

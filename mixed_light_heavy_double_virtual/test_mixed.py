@@ -12,6 +12,7 @@ one physics check, not only a bookkeeping identity.
 import copy
 import contextlib
 import json
+import math
 import os
 import sys
 import tempfile
@@ -24,6 +25,7 @@ import cdr
 import manifest
 import check  # noqa: E402
 import mixed  # noqa: E402
+import positive_cross
 
 
 def run_mixed(tmp):
@@ -275,6 +277,52 @@ class ReleaseControls(unittest.TestCase):
             self.assertLessEqual(abs(direct), budget["complex_absolute_by_source"][src][0])
         loose = budget["conditional_absolute_sum"][0]
         self.assertGreater(loose, budget["complex_absolute_by_source"]["bank_scalar"][0])
+
+
+class PositiveGluonCross(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.docs = {key: mixed.load(key) for key in positive_cross.INPUT_KEYS}
+        with open(os.path.join(mixed.ROOT, positive_cross.SOURCE)) as stream:
+            cls.native = json.load(stream)["native"]
+
+    def test_displaced_or_wrong_second_order_native_projection(self):
+        row = copy.deepcopy(self.native["archived_500gev"])
+        row["projections"]["all:central@mu2=1"] = row["projections"]["all:total@mu2=1"]
+        with self.assertRaisesRegex(ValueError, "direct-scale"):
+            positive_cross.event_result("archived", row, self.docs)
+
+    def test_second_order_colour_phase_is_checked(self):
+        row = copy.deepcopy(self.native["authors_1tev"])
+        row["projections"]["all:central"]["per_helicity_ordered_colour"][0][4][0][1] *= -1
+        with self.assertRaisesRegex(ValueError, "colour-to-Born"):
+            positive_cross.event_result("authors", row, self.docs)
+
+    def test_consistent_mass_derivative_substitution_at_second_order(self):
+        # Keep the total, each helicity, all ordered colours and both scales
+        # consistent with one another while substituting the wrong epsilon^2 slice.
+        row = copy.deepcopy(self.native["archived_500gev"])
+        central = row["projections"]["all:central"]
+        derivative = row["projections"]["all:total"]
+        central["2<B|.>_hv"][4] = derivative["2<B|.>_hv"][4]
+        for field in ("per_helicity_2<B|.>", "per_helicity_ordered_colour"):
+            for current, delta in zip(central[field], derivative[field], strict=True):
+                current[4] = delta[4]
+        raw = mixed.series_from_pairs(central["2<B|.>_hv"], range(-2, 3))
+        target = positive_cross.shifted(raw, math.log(1 / row["mu_squared"]), 2)
+        row["projections"]["all:central@mu2=1"]["2<B|.>_hv"][4] = mixed.pair(target)
+        with self.assertRaisesRegex(ValueError, "seven undisplaced"):
+            positive_cross.event_result("archived", row, self.docs)
+
+    def test_Born_projection_radius_contributes_only_to_uv(self):
+        row = copy.deepcopy(self.native["archived_500gev"])
+        before = positive_cross.event_result("archived", row, self.docs)
+        row["projections"]["all:central@mu2=1"]["abs_error"][4] += 1e-5
+        after = positive_cross.event_result("archived", row, self.docs)
+        self.assertEqual(after["oriented_cross_eps1"], before["oriented_cross_eps1"])
+        a, b = after["conditional_absolute_sum"], before["conditional_absolute_sum"]
+        self.assertEqual(a["bare_and_hard"], b["bare_and_hard"])
+        self.assertAlmostEqual(a["renormalized"] - b["renormalized"], mixed.C_LIGHT * 1e-5, delta=1e-22)
 
 
 if __name__ == "__main__":

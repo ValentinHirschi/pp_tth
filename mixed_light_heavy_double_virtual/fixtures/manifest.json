@@ -1,12 +1,14 @@
 {
  "fixtures_sha256": {
   "audit.json": "4c55c03ded55632cfceb6b052d30c9ec6c88d3be237f1eb2af65350de8c9a7b2",
-  "cdr.json": "df08e56eb7a3f8aac0ab6650607af126a64d05dea0596cd6736b8d066d772667",
+  "cdr.json": "71ade0392630d66f7052a81a544c285eb6ddb3706274039ecc44d9110c4ddf11",
   "checks.json": "306237bc828cb7e5cca3fdab59d7ff41ba57f0bd04b0ab7be236a9e119023728",
+  "gg-positive-cross.json": "ef35739bb96a996d8b7070c8cbe52b3067925a59bbe9d1d49da3f20a569fae6a",
+  "gg-positive-review.json": "f0dc7bab3f6e37dff1b78e48dcd29c2e140e0b20f3d2f1608831f8330181e923",
   "independent-review.json": "3ebdd2e9795ffa09e1085309a81ef1d00a42c9ec0c27bd8177ed9c6358484784",
   "monomials.json": "4b1a35aef2c215e40422d0be62e3865eff7826b8e785113f125489465e102649",
-  "replay-times.json": "621892e8dc41e0002c5d2156ed489bdc10f72e6910893b947e7e7e813a95a3a8",
-  "results.json": "a671797e84acde145f6309b86c210d3945773c437b9f7b01a2d80635bf855a72"
+  "replay-times.json": "0d07b272c0f4e3c5fb44b257c121c4e872ab5de8d99d65463b68ee26cb3e8bc3",
+  "results.json": "fc72dda0a849c94b0f3b4b2a000522c192c4e714133cd7f8c2503898334edac6"
  },
  "heavy_one_loop_identity": {
   "complex_coefficients": 448,
@@ -16,17 +18,18 @@
  "immutable_upstream_commit": "2182f8bb61ff6820ab17510b7750af131def6161",
  "schema": "pp_tth.mixed_light_heavy_double_virtual.manifest/2",
  "sources_sha256": {
-  "README.md": "a640498a336c1603e5ae1e529bacd6423c4795426ef9c01610e21346f333cc3a",
+  "README.md": "f41e3595206449bf0860cee1a19d439592a77f7a26c43a87feb2393c465d5e03",
   "arithmetic.py": "78827c854ebfe115f5f3fceebe79d12992f144758dedfc0d77868a498acd50c4",
   "audit.py": "95af601ef910fb4378330d6ba996e9c8fc68c294b7641e26ffaca4f8b6e2b724",
   "cdr.py": "723ddd957b5a62cf6a1c7976d4ea14d38fb8cee4ddee5b47fae78db638f7b3fe",
-  "check.py": "260b75139f0f2897e0df3dadb8c9a44bbdfcf729b719e7394b2a858142e8d949",
+  "check.py": "55ed3917c7d34947d1b4c8b3143c66232d274346fe644d6896fcf3583b71cb48",
   "errors.py": "7a52a6a6313cec57860926ff8e719dbeaea7f7e5300f4314523e50e587e43155",
-  "manifest.py": "e44f873c1481f643e580cd9082010b807eea3740e0964a24853e465fa601cec4",
-  "mixed.py": "e8e67d36d2453f5b962b2c801d24439e761b1e926091c50d20c2b18c45ba9f1f",
+  "manifest.py": "6e1b7325a3421c5a669ece8a0de0706f7c4f27259f35427997cf135de060a0cd",
+  "mixed.py": "6a1dfee15580c9261edd86c758d6252b6b9d498b90e93ce01f101cdc4f3c8386",
   "monomials.py": "2b485e15e000d8b50c8f59ecd065c602baac0b263a35870db77ee32dfc5dc73c",
-  "regenerate.sh": "9cde8254550d7aca224ed12d8e92a9da31d8d0ecd7c8ae2bd484da033b3e2163",
-  "test_mixed.py": "c1b336e693b7dcabe74eef9fc521cc4ad1de021aeae7fc2317988306974e5a13"
+  "positive_cross.py": "339f8165d9af012a4d892fe5a966f776ee5bd4f450e64a85dd2bfeebb409d1d5",
+  "regenerate.sh": "de3221bc7dde6c9424823cdb9b9120fb29dfe63db948f3ae5e9b2f2a83c98c0f",
+  "test_mixed.py": "8f73fb0ce91ccd61bcbd5cbe67f434b2fc55051d98bfb0ceb8687ffa97ca4415"
  },
  "upstream_blobs": {
   "benchmarks/oracle/qq_heavy.csv": {
@@ -40,6 +43,10 @@
   "benchmarks/renormalization/closed-higgs-commutator-cdr.json": {
    "git_blob_sha1": "d096c663b610e45c3ae50c70ade26948fa051ed1",
    "sha256": "5c652aa07a5b9935ce335b59398733f4dfcb3a637b67f79aefb986c6f86dc465"
+  },
+  "benchmarks/renormalization/gg-heavy-mass-insertion/inputs.json": {
+   "git_blob_sha1": "a1bb37d4286f757fe727bc8d583bfa69df0285d4",
+   "sha256": "bff2e5e59cde33016a5430cc1a31b20602dffab5e7cb9b9bebbdeb7c0f42f80d"
   },
   "benchmarks/two-loop-closed-higgs-compton.json": {
    "git_blob_sha1": "d781d57945f1bbefb4949ca3b66e5b2fe123cab9",

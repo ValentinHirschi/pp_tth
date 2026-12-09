@@ -98,6 +98,52 @@
   "user_s": 3.6209400000000005,
   "wall_s": 4.063041910529137
  },
+ "positive_order_followup": {
+  "archive_base_commit": "84a706d11addcb44a51595e1911dcda59b78f84b",
+  "clean_source_tree": "0bb24c72fccaebf22b70e5af2c0a31971d2a49c3",
+  "complete_replay": {
+   "exit": 0,
+   "system_s": 0.24288200000000004,
+   "user_s": 3.307838,
+   "wall_s": 3.5964904595166445
+  },
+  "complete_replay_coverage": "115 finite physics checks, 23 regression tests, 6 byte-identical products and native Born, scale, seven-class and four-norm checks at epsilon^1",
+  "immutable_upstream": "2182f8bb61ff6820ab17510b7750af131def6161",
+  "intended_scope": "Isolated HV gg one-loop cross at epsilon^1 at the archived and authors events, with frozen one-loop inputs",
+  "positive_product_sha256": "ef35739bb96a996d8b7070c8cbe52b3067925a59bbe9d1d49da3f20a569fae6a",
+  "standalone_gg_cross_including_checks": {
+   "exit": 0,
+   "system_s": 0.02769800000000011,
+   "user_s": 0.0952320000000002,
+   "wall_s": 0.12526906561106443
+  },
+  "versions_with_six_byte_identical_products": {
+   "Python 3.11.15": {
+    "exit": 0,
+    "system_s": 0.2321200000000001,
+    "user_s": 2.9132540000000002,
+    "wall_s": 3.241091139614582
+   },
+   "Python 3.12.12": {
+    "exit": 0,
+    "system_s": 0.26963899999999996,
+    "user_s": 3.2718490000000005,
+    "wall_s": 3.644369635730982
+   },
+   "Python 3.13.12": {
+    "exit": 0,
+    "system_s": 0.2531650000000001,
+    "user_s": 3.260288000000001,
+    "wall_s": 3.6147297751158476
+   },
+   "Python 3.14.6": {
+    "exit": 0,
+    "system_s": 0.2745139999999999,
+    "user_s": 3.2535239999999988,
+    "wall_s": 3.6214513294398785
+   }
+  }
+ },
  "regression_tests": 19,
  "schema": "pp_tth.mixed-double-virtual.portable-timings/1",
  "scope": "single local Python process at a time, clean Git archive of the intended package, frozen scalar/amplitude inputs, no compilation or integral generation",
