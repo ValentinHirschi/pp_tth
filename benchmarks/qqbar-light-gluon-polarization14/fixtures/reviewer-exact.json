@@ -1,0 +1,70 @@
+{
+ "schema": "qqbar-light-gluon-polarization14-reviewer-exact/1",
+ "provenance": {
+  "source": "private independent review milestone qqbar-coupled-light-gluon-propagator-independent.json (not shipped), key first_principles_exact_results",
+  "source_sha256": "211fd6a10180cbbfe2143b7ecc651bd690c8272b7795dd05b8b87edcf113c4c4",
+  "role": "external check only: exact strings derived by the reviewer (Method A symbolic over Q(D)); this package derives its own forms and compares"
+ },
+ "gauge_convention": "General covariant R_xi gauge: D_{mu nu}(q) = (-i/q^2)[g_{mu nu} - alpha q_mu q_nu / q^2], alpha = 1 - xi. Feynman gauge is xi = 1 (alpha = 0); Landau gauge is xi = 0 (alpha = 1).",
+ "measure_convention": {
+  "exp_msbar": "Stripped of colour and (16 pi^2)^{-2}; includes MS-bar factor exp(+2*gamma_E*eps) per two loops (canceling gamma_E). At Euclidean s = -1, mu^2 = 1.",
+  "raw_minkowski": "Stripped of colour and (16 pi^2)^{-2}; raw Minkowski measure [d^Dk/(i pi^{D/2})][d^Dl/(i pi^{D/2})] WITHOUT exp(+2*gamma_E*eps), equal to exp(-2*gamma_E*eps) * (exp_msbar)."
+ },
+ "sign_convention": "Pi_{mu nu}(p) = (p^2 g_{mu nu} - p_mu p_nu) Pi_T(p^2) + p_mu p_nu Pi_L(p^2); s-channel amplitude ratio M_2 / M_0 = +Pi_T(s) for conserved currents. Matches benchmarks/two-loop-abelian-vector-current.json.",
+ "euclidean_exp_msbar_exact": {
+  "CF_TF_total_alpha0": {
+   "-2": "0",
+   "-1": "-2",
+   "0": "-55/3 + 16*z3",
+   "1": "-1711/18 + 24*z4 + 152/3*z3 + 2*z2",
+   "2": "-42727/108 + 112*z5 + 76*z4 + 1576/9*z3 + 55/3*z2 - 16*z2*z3"
+  },
+  "CA_TF_total_alpha0_Feynman": {
+   "-2": "-5/3",
+   "-1": "-101/18",
+   "0": "-1961/108 - 8*z3 + 5/3*z2",
+   "1": "-32225/648 - 12*z4 + 4/9*z3 + 101/18*z2",
+   "2": "-521993/3888 - 56*z5 - 9/4*z4 + 332/27*z3 + 1961/108*z2 + 8*z2*z3"
+  },
+  "CA_TF_total_alpha1_linear_1_minus_xi": {
+   "-2": "2/3",
+   "-1": "-8/9",
+   "0": "-142/27 - 2/3*z2",
+   "1": "-1526/81 + 44/9*z3 + 8/9*z2",
+   "2": "-13906/243 + 17/2*z4 + 580/27*z3 + 142/27*z2"
+  },
+  "CA_TF_total_alpha2_quad_1_minus_xi": {
+   "-2": "0",
+   "-1": "2/3",
+   "0": "22/9",
+   "1": "188/27 - 2/3*z2",
+   "2": "1456/81 - 28/9*z3 - 22/9*z2"
+  },
+  "T2_exch_CA_TF_fragment_PiT_alpha0": {
+   "-2": "2/3",
+   "-1": "11/3",
+   "0": "37/2 - 8*z3 - 2/3*z2",
+   "1": "2815/36 - 12*z4 - 292/9*z3 - 11/3*z2",
+   "2": "63751/216 - 56*z5 - 95/2*z4 - 116*z3 - 37/2*z2 + 8*z2*z3"
+  },
+  "SU3_full_1PI_Feynman": {
+   "-2": "-5/2",
+   "-1": "-39/4",
+   "0": "-947/24 - 4/3*z3 + 5/2*z2",
+   "1": "-19867/144 - 2*z4 + 310/9*z3 + 39/4*z2",
+   "2": "-401875/864 - 28/3*z5 + 1135/24*z4 + 3650/27*z3 + 947/24*z2 + 4/3*z2*z3"
+  }
+ },
+ "graph_level_PiL_Feynman": {
+  "T1_qse_PiL_per_CF_TF": "(-(2/3)*D + 4/3) * U",
+  "T2_exch_PiL_unit_colour": "((4/3)*D - 8/3) * U",
+  "T2_exch_CA_fragment_PiL_per_CA_TF": "(-(2/3)*D + 4/3) * U",
+  "T3_gbub_PiL_per_CA_TF": "(-(2/3)*D^2 + (16/3)*D - 8)/(D - 4) * U",
+  "T4_tri_PiL_per_CA_TF": "((2/3)*D^2 - (14/3)*D + 20/3)/(D - 4) * U"
+ },
+ "renormalized_MSbar_finite_at_Q2_eq_mu2": {
+  "CF_TF": "-55/3 + 16*z3 (independent of xi)",
+  "CA_TF_Feynman_alpha0": "-451/36 - 8*z3",
+  "CA_TF_general_R_xi": "-451/36 - 8*z3 - (10/3)*alpha + (10/9)*alpha^2 = -59/4 - 8*z3 + (10/9)*xi_cov + (10/9)*xi_cov^2"
+ }
+}

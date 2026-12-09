@@ -1,0 +1,1263 @@
+{
+ "schema": "qqbar-light-gluon-polarization14-census/1",
+ "inputs": {
+  "one": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+   "bytes": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+   "decoded": "26784d9de8e778976fd0118b10dc317432a3fd6ed23a75306aff8a171f6c4490"
+  },
+  "five": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-five.json.gz",
+   "bytes": "cc463b2921e846b3d2723a3739f3341add6abe2435a638ee53398230d7076832",
+   "decoded": "273cae229f344a1735e01aecf0c5acf13cc44d345485af4831192b4db780405c"
+  }
+ },
+ "selection": "census_partners.analyse class 'coupled', q and qbar on one vertex, and no loop-momentum-dependent edge touching the q qbar vertex or a top-line vertex",
+ "coupled_with_q_qbar_on_one_vertex_but_loop_on_top_line": [
+  "D040",
+  "D041",
+  "D043",
+  "D044",
+  "D046",
+  "D047",
+  "D111",
+  "D112",
+  "D117",
+  "D118",
+  "D123",
+  "D124",
+  "D128",
+  "D130",
+  "D131",
+  "D132",
+  "D144",
+  "D151",
+  "D156",
+  "D160"
+ ],
+ "one_flavour_routes": 87,
+ "coupled_one_flavour": 56,
+ "current_self_energies": 14,
+ "nonzero": [
+  "D014",
+  "D017",
+  "D031",
+  "D033",
+  "D036",
+  "D038",
+  "D091",
+  "D092",
+  "D093",
+  "D099",
+  "D100",
+  "D101"
+ ],
+ "scaleless_native_proven": [
+  "D086",
+  "D087"
+ ],
+ "type_counts": {
+  "four-gluon tadpole with light bubble": 2,
+  "gluon loop with light bubble on one line": 2,
+  "light triangle + g g g": 4,
+  "quark loop + exchanged gluon (vertex type)": 2,
+  "quark loop + quark self-energy insertion": 4
+ },
+ "all_one_particle_irreducible": true,
+ "rows": {
+  "D014": {
+   "id": "42c31d674c5d96cd54294e7b5db0b880",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "gluon loop with light bubble on one line",
+   "block_vertices": {
+    "V_36": 2,
+    "V_74": 2
+   },
+   "light_loop_edges": 2,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "1",
+     "0"
+    ],
+    "SU3": [
+     "3/2",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D017": {
+   "id": "acd7e44e6c1e3c2d59ebbc7112596a8c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "gluon loop with light bubble on one line",
+   "block_vertices": {
+    "V_36": 2,
+    "V_74": 2
+   },
+   "light_loop_edges": 2,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "1",
+     "0"
+    ],
+    "SU3": [
+     "3/2",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D031": {
+   "id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "light triangle + g g g",
+   "block_vertices": {
+    "V_36": 1,
+    "V_74": 3
+   },
+   "light_loop_edges": 3,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "-1/2"
+    ],
+    "SU3": [
+     "0",
+     "-3/4"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  },
+  "D033": {
+   "id": "7b73a880e51a22b531de68fe3c64be4c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "light triangle + g g g",
+   "block_vertices": {
+    "V_36": 1,
+    "V_74": 3
+   },
+   "light_loop_edges": 3,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "-1/2"
+    ],
+    "SU3": [
+     "0",
+     "-3/4"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  },
+  "D036": {
+   "id": "7fb2a23dc509fd257149a1cb3ed72468",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "light triangle + g g g",
+   "block_vertices": {
+    "V_36": 1,
+    "V_74": 3
+   },
+   "light_loop_edges": 3,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "-1/2"
+    ],
+    "SU3": [
+     "0",
+     "-3/4"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  },
+  "D038": {
+   "id": "72784d84442fa855bef7dc0c47c80308",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "light triangle + g g g",
+   "block_vertices": {
+    "V_36": 1,
+    "V_74": 3
+   },
+   "light_loop_edges": 3,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "0",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "-1/2"
+    ],
+    "SU3": [
+     "0",
+     "-3/4"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  },
+  "D086": {
+   "id": "1df2413a8f3d1838e101463ea843a32b",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "AutG": 2,
+   "born_diagram": "H next to t",
+   "type": "four-gluon tadpole with light bubble",
+   "block_vertices": {
+    "V_37": 1,
+    "V_74": 2
+   },
+   "light_loop_edges": 2,
+   "internal_lines": 4,
+   "one_particle_irreducible": true,
+   "scaleless_block": true
+  },
+  "D087": {
+   "id": "99cae7bee4e2c49262d897b925581125",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "AutG": 2,
+   "born_diagram": "H next to tbar",
+   "type": "four-gluon tadpole with light bubble",
+   "block_vertices": {
+    "V_37": 1,
+    "V_74": 2
+   },
+   "light_loop_edges": 2,
+   "internal_lines": 4,
+   "one_particle_irreducible": true,
+   "scaleless_block": true
+  },
+  "D091": {
+   "id": "410e49c37a2fe94f307f0f631410c756",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "quark loop + quark self-energy insertion",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "0"
+    ],
+    "SU3": [
+     "2/3",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D092": {
+   "id": "59a4b93ae0d1493537f31ec5148c8ad0",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "quark loop + quark self-energy insertion",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "0"
+    ],
+    "SU3": [
+     "2/3",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D093": {
+   "id": "e210d68e707279af76684148dbf1f43a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to t",
+   "type": "quark loop + exchanged gluon (vertex type)",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "-1/2",
+     "0"
+    ],
+    "SU3": [
+     "-1/12",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  },
+  "D099": {
+   "id": "329007c0634c005f53afa9eec7950d02",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "quark loop + quark self-energy insertion",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "0"
+    ],
+    "SU3": [
+     "2/3",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D100": {
+   "id": "50a95e3e3fe6ced55a15be2895f9ff5c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "quark loop + quark self-energy insertion",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "0",
+     "0"
+    ],
+    "SU3": [
+     "2/3",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 8
+  },
+  "D101": {
+   "id": "cd515a2b764694bf161e389525c7cc96",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "AutG": 1,
+   "born_diagram": "H next to tbar",
+   "type": "quark loop + exchanged gluon (vertex type)",
+   "block_vertices": {
+    "V_74": 4
+   },
+   "light_loop_edges": 4,
+   "internal_lines": 5,
+   "one_particle_irreducible": true,
+   "scaleless_block": false,
+   "colour_exact": {
+    "x_CF_TF": [
+     "1",
+     "0"
+    ],
+    "y_CA_TF": [
+     "-1/2",
+     "0"
+    ],
+    "SU3": [
+     "-1/12",
+     "0"
+    ],
+    "checked_at_N": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "family_maps": 4
+  }
+ },
+ "colour_tag_ledger": [
+  {
+   "route": "D014",
+   "tag": "CA_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D017",
+   "tag": "CA_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D031",
+   "tag": "CA_TF",
+   "coefficient": [
+    "0",
+    "-1/2"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D033",
+   "tag": "CA_TF",
+   "coefficient": [
+    "0",
+    "-1/2"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D036",
+   "tag": "CA_TF",
+   "coefficient": [
+    "0",
+    "-1/2"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D038",
+   "tag": "CA_TF",
+   "coefficient": [
+    "0",
+    "-1/2"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D086",
+   "tag": "zero (scaleless)",
+   "status": "exact zero",
+   "in_all14": true
+  },
+  {
+   "route": "D087",
+   "tag": "zero (scaleless)",
+   "status": "exact zero",
+   "in_all14": true
+  },
+  {
+   "route": "D091",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D092",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D093",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D093",
+   "tag": "CA_TF",
+   "coefficient": [
+    "-1/2",
+    "0"
+   ],
+   "status": "new",
+   "in_all14": true
+  },
+  {
+   "route": "D099",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D100",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D101",
+   "tag": "CF_TF",
+   "coefficient": [
+    "1",
+    "0"
+   ],
+   "status": "public (C_F T_F projection of the six)",
+   "in_all14": true
+  },
+  {
+   "route": "D101",
+   "tag": "CA_TF",
+   "coefficient": [
+    "-1/2",
+    "0"
+   ],
+   "status": "new",
+   "in_all14": true
+  }
+ ],
+ "ledger_checks": {
+  "fragments": 16,
+  "duplicates": 0,
+  "missing_routes": 0,
+  "public_fragments": 6,
+  "new_fragments": 8,
+  "zero_routes": 2,
+  "identity": "all14 = published C_F T_F projection of six (6 fragments) + entire new C_A T_F (8 fragments), each once; zeros 2"
+ },
+ "groups": {
+  "public_whole (pure C_F T_F, entirely in the public six)": [
+   "D091",
+   "D092",
+   "D099",
+   "D100"
+  ],
+  "public_CF_plus_new_CA_fragment (-C_A T_F/2)": [
+   "D093",
+   "D101"
+  ],
+  "genuinely_new_contributing (pure C_A T_F)": [
+   "D014",
+   "D017",
+   "D031",
+   "D033",
+   "D036",
+   "D038"
+  ],
+  "exact_scaleless_zero": [
+   "D086",
+   "D087"
+  ]
+ },
+ "overlap_with_evaluated_sets": {
+  "released 12 partners": [],
+  "eleven (Vq0|Bq|T1)": [],
+  "23 union": [],
+  "incoming non-Abelian 8 (separate class, not part of the 14)": [],
+  "D098/D106 incoming vertex with light bubble": [],
+  "C_F top-line 8": [],
+  "n_l n_h factorised": [],
+  "all one-particle-reducible chains": [],
+  "public radiative six (C_F T_F projection)": [
+   "D091",
+   "D092",
+   "D093",
+   "D099",
+   "D100",
+   "D101"
+  ]
+ },
+ "evaluated_set_sizes": {
+  "released 12 partners": 12,
+  "eleven (Vq0|Bq|T1)": 11,
+  "23 union": 23,
+  "incoming non-Abelian 8 (separate class, not part of the 14)": 8,
+  "D098/D106 incoming vertex with light bubble": 2,
+  "C_F top-line 8": 8,
+  "n_l n_h factorised": 8,
+  "all one-particle-reducible chains": 27,
+  "public radiative six (C_F T_F projection)": 6
+ },
+ "five_flavour_copies": {
+  "D014": [
+   {
+    "id": "42c31d674c5d96cd54294e7b5db0b880",
+    "name": "D030",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "8399eaa9b8d96b6fdd5fb58b595bbe42",
+    "name": "D048",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "5feb030f99803fef2ccb9751d66e10ca",
+    "name": "D036",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "61715e80414f343f6aaf90183d198cde",
+    "name": "D054",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "f9552f44865fafb769104957d1778e02",
+    "name": "D042",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D017": [
+   {
+    "id": "acd7e44e6c1e3c2d59ebbc7112596a8c",
+    "name": "D033",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "630ab0755468217fdb48de027052493e",
+    "name": "D051",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "3f5bc8db350ef5ff0657bc1523236b26",
+    "name": "D039",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "6a75e31762e91c4f1f6763d1418b38ca",
+    "name": "D057",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "387b3159ecbf68676d4102d710e7cbfe",
+    "name": "D045",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D031": [
+   {
+    "id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+    "name": "D071",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "7b48bbe3574488b1e7f882dcfc6db886",
+    "name": "D151",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "ff01d5808dc2a85afefa65249e84da6b",
+    "name": "D125",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "43491cdc002812fc4fa6661c4a88e30f",
+    "name": "D164",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "a8242cbee1badfea729afc11713ed03b",
+    "name": "D138",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D033": [
+   {
+    "id": "7b73a880e51a22b531de68fe3c64be4c",
+    "name": "D073",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "41e3ee0d5a9d58b1b030d56c4bed6576",
+    "name": "D152",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "e12e0e6ca06578aa2d6074893630b033",
+    "name": "D126",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "bcc5d469d61d04c091bc41ad616d7a93",
+    "name": "D165",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "d8877040b02278324f3b6208f4bb7c6b",
+    "name": "D139",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D036": [
+   {
+    "id": "7fb2a23dc509fd257149a1cb3ed72468",
+    "name": "D076",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "b8ac0b0533047321d25408ca43a8ac32",
+    "name": "D153",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "6543678c0fe6823627ac42cc28da3deb",
+    "name": "D127",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "f0e6d8d2a4e421f8361f3286bf60a71f",
+    "name": "D166",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "203e695f3cff70c6069faa2740f61abb",
+    "name": "D140",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D038": [
+   {
+    "id": "72784d84442fa855bef7dc0c47c80308",
+    "name": "D078",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "7f473d2f365d43213119fb2966200922",
+    "name": "D154",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "9f530dc51c9623869ca2bfc260d49333",
+    "name": "D128",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "fa00451872c269ccbf6efa663a99df13",
+    "name": "D167",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "7e0d0a725e71612e77ed3fb07f10dfeb",
+    "name": "D141",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D086": [
+   {
+    "id": "1df2413a8f3d1838e101463ea843a32b",
+    "name": "D202",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "ab53f895fa4feefcddbcc7851265efeb",
+    "name": "D208",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "584704fffae4bfa46dba5cc73def9ed3",
+    "name": "D204",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "6d2fa9bf8e1c27dc44bce89251f0d4ff",
+    "name": "D210",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "470ad73dbca2e3e09d3f176b420c51f7",
+    "name": "D206",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D087": [
+   {
+    "id": "99cae7bee4e2c49262d897b925581125",
+    "name": "D203",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "928ba0d31e9581864a1185d6192acde5",
+    "name": "D209",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "d4992fb5b3a325ee1bda42ca15717ded",
+    "name": "D205",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "17278f37f2a58766cfd989e56255dd19",
+    "name": "D211",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "d1717df3a8a746ba2eb78b13f3949c91",
+    "name": "D207",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D091": [
+   {
+    "id": "410e49c37a2fe94f307f0f631410c756",
+    "name": "D215",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "46c597fc8393f75b1b4017ceca402266",
+    "name": "D507",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "bb30dfd6cec993eb5e9097b9263c6a16",
+    "name": "D411",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "1c2dbb6122ba30139bc2503293ed626e",
+    "name": "D549",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "7b87218dae0f8a33d89a65d49f14d066",
+    "name": "D461",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D092": [
+   {
+    "id": "59a4b93ae0d1493537f31ec5148c8ad0",
+    "name": "D216",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "fff185dc6c1e1fd5bfa2b25c48455988",
+    "name": "D508",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "80cf1ff703178d25ddd785928e5561e8",
+    "name": "D412",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "2917dea9c89849090ce9e6d13cef7dcc",
+    "name": "D550",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "374839ff7944dfb9aa4e3f56f6e3d29c",
+    "name": "D462",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D093": [
+   {
+    "id": "e210d68e707279af76684148dbf1f43a",
+    "name": "D217",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "df38a9306122d477ecdfeff7a37b864e",
+    "name": "D509",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "8e6d1952bd0fde17395a8fc70556807e",
+    "name": "D413",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "cb50401493b486737a9d24b4c75a48c2",
+    "name": "D551",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "2a867a98ef7727739e6d66cc926af15a",
+    "name": "D463",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D099": [
+   {
+    "id": "329007c0634c005f53afa9eec7950d02",
+    "name": "D223",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "a884cf74f79c78db05ed3005b7f96492",
+    "name": "D511",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "e3e2bd7e591ef76bdd61b8eb63371ec2",
+    "name": "D415",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "49e07419fbe69493b76015d6aae3ff5a",
+    "name": "D553",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "eac96cc6d8b36d33c3477e0b8cce1292",
+    "name": "D465",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D100": [
+   {
+    "id": "50a95e3e3fe6ced55a15be2895f9ff5c",
+    "name": "D224",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "13a817933aaf59f56d6f1064a0f0dbf4",
+    "name": "D512",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "c672f66719c56f4549337a6bbd51b0d4",
+    "name": "D416",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "a2bf85cd781084d99a0359df4852c288",
+    "name": "D554",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "5c87fdeee3cffa89c15d7fc6dc606698",
+    "name": "D466",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ],
+  "D101": [
+   {
+    "id": "cd515a2b764694bf161e389525c7cc96",
+    "name": "D225",
+    "closed_flavours": [
+     1
+    ]
+   },
+   {
+    "id": "3221d29d12897627a9f335cf4a2a3bba",
+    "name": "D513",
+    "closed_flavours": [
+     2
+    ]
+   },
+   {
+    "id": "7af4cf518a4ece477435e1dc910b036a",
+    "name": "D417",
+    "closed_flavours": [
+     3
+    ]
+   },
+   {
+    "id": "a57e525a205bd27378864d2bde50d3be",
+    "name": "D555",
+    "closed_flavours": [
+     4
+    ]
+   },
+   {
+    "id": "04b48cde7c1e737304aef8d8148ecb36",
+    "name": "D467",
+    "closed_flavours": [
+     5
+    ]
+   }
+  ]
+ },
+ "five_flavour_copy_count": 70,
+ "five_flavour_note": "five-flavour names differ from one-flavour names; copies are matched by flavour-blind structure (census_partners.norm_key)"
+}
