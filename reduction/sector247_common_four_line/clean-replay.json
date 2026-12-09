@@ -1,0 +1,127 @@
+{
+ "comparisons": {
+  "anchor_born_max_difference_relative_to_largest_order": "4.44e-22",
+  "anchor_born_values_compared": 8,
+  "producer_max_difference_relative_to_largest_order": "0",
+  "producer_values_compared": 168,
+  "review_max_difference_relative_to_largest_order": "6.1e-16",
+  "review_values_compared": 80
+ },
+ "cost_note": "elapsed, child CPU and peak RSS are separate measurements; no freeze guard applies to these local single-process stages",
+ "mpmath": "1.4.1",
+ "output_sha256": {
+  "projections.json": "c9ae1e247ad0fa5ead56a396b9c8f4d5b3f652531f1f0d53f6d009315616ac91"
+ },
+ "projections_byte_identical": true,
+ "python": "3.14.8",
+ "release_internal_stage_seconds": {
+  "anchors": 0.05,
+  "certify": 0.0,
+  "comparisons": 0.0,
+  "load": 0.07,
+  "numerator_diagnostics": 0.76,
+  "projections": 1.1,
+  "receipts": 0.08,
+  "replay_final_check": 0.03
+ },
+ "replay_final_check": {
+  "212": {
+   "convention": "authorized insertion",
+   "historical_strict_same_json_exit": 1,
+   "mutations_detected": "16/16",
+   "passed": true,
+   "rational_functions": 96
+  },
+  "228": {
+   "convention": "identical",
+   "historical_strict_same_json_exit": 0,
+   "mutations_detected": "17/17",
+   "passed": true,
+   "rational_functions": 64
+  },
+  "exit": 0
+ },
+ "result": "PASS",
+ "revision": "4de9502036d6d843e4d7bfeb8c7a76e9c98588f1",
+ "schema": "ttH-common247-four-line-clean-replay-v1",
+ "source_root_is_git_checkout": false,
+ "stage_costs": {
+  "corruption_tests": {
+   "cpu_s": 26.39,
+   "elapsed_s": 26.82,
+   "max_child_rss_kB_so_far": 55200
+  },
+  "release_replay": {
+   "cpu_s": 2.18,
+   "elapsed_s": 2.22,
+   "max_child_rss_kB_so_far": 39040
+  },
+  "replay_final_check": {
+   "cpu_s": 0.09,
+   "elapsed_s": 0.09,
+   "max_child_rss_kB_so_far": 39040
+  }
+ },
+ "stage_seconds": {
+  "corruption_tests": 26.82,
+  "release_replay": 2.22,
+  "replay_final_check": 0.09,
+  "total": 29.14
+ },
+ "tests": {
+  "count": 28,
+  "failed": 0,
+  "names": [
+   "test_change_outside_212_metadata_is_detected",
+   "test_changed_212_basis_coefficient_sign_is_detected",
+   "test_changed_212_numeric_field_is_detected",
+   "test_changed_212_row_and_normalization_are_detected",
+   "test_changed_spin_function_fails_the_fresh_prime_cross_check",
+   "test_conjugated_canonical_master_fails_anchor",
+   "test_corrected_final_check_passes_and_keeps_historical_failure",
+   "test_corrupted_anchor_value_is_detected",
+   "test_direction_without_eps_term_is_detected",
+   "test_dropped_mid_sector_is_detected",
+   "test_extra_contributing_parent_is_detected",
+   "test_failed_review_chain_receipt_is_detected",
+   "test_flipped_cprime_sign_changes_P_minus_L68_and_is_detected",
+   "test_flipped_native_phase_is_detected",
+   "test_forged_212_metadata_is_detected",
+   "test_full_replay_reproduces_tracked_projections",
+   "test_missing_transported_weight_is_detected",
+   "test_pinned_input_digest_is_enforced",
+   "test_portable_anchor_reproduces_tracked_values",
+   "test_review_prime_overlapping_producer_is_detected",
+   "test_self_pinning_summary_in_manifest_is_detected",
+   "test_single_coefficient_digit_is_detected",
+   "test_swapped_orientation_columns_are_detected",
+   "test_swapped_row_definitions_are_detected",
+   "test_tampered_full_product_receipt_is_detected",
+   "test_wrong_T1_sector_in_mapping_is_detected",
+   "test_wrong_radicand_is_detected",
+   "test_wrong_root_sheet_fails_anchor_and_s95"
+  ]
+ },
+ "tracked_sha256": {
+  "README.md": "22da05580a961c76ed1b9b8336b99d1b13e4ecd9f21b06a907c2be69b2deb123",
+  "anchor.json": "b5fe4560928d97994d2d5658f41cfd8a7223c837055c0b18fa53748128f5720e",
+  "anchor.py": "23508befa7b6d1c8169378da570e884c4ba710c8f8c246ffbaf34d0cdab3b53e",
+  "build.py": "8f6ee2c3565404b7c0565bb39b10cc7a393d513f8f78219d1eaecf8d335c5d5a",
+  "coefficients.json.gz": "1928278edc63b90c22d8c796be2bd93bba38438ae35df5b47efe53e78860d9f9",
+  "paper-tables.json": "f4897e25bd0006e7c2c32cad49e6515199e5e906a3e5eaa7a0070a8df3ce1f83",
+  "producer.json": "e6d09f6969ae63274b7f81b270c642f00893445aa98e448ec728af245822a98c",
+  "projections.json": "c9ae1e247ad0fa5ead56a396b9c8f4d5b3f652531f1f0d53f6d009315616ac91",
+  "provenance.json": "004594f8873b72b077adaa6ca9a024e604e5ab3f1db672c7eed933e166083aa1",
+  "provenance.py": "2051ec388391a1acb3c9b9cf3a9de587c3e237d2edffa87e52a7e7b0e4a9a827",
+  "release.py": "a633526740cb3dc3d647734b4f6c71dde89bec1c24ea3a9321808912fafb7d95",
+  "replay-check.json": "1ba8ca0775bcaa6f0944ea17abc47d784f22b63804326967a074e879aa38f6c5",
+  "replay-evidence.json.gz": "34c098493b161e3da768299bfaba415d91d9dfcfc0cdc64a09f83821f961cb6b",
+  "replay-spin-manifest.json": "04424462e4b53965e143f337981d08cc77851d48bc5befa68afbc00c669a7ee8",
+  "replay_check.py": "75279b4bfe0b57e92363c0116a57d29da355256dd9ab69beaa9e3d94f42041f6",
+  "review.json": "16afe1978a6f2c6723416f987eade4bce930cb274acd412716778d7aed535bd6",
+  "spin-coefficients.json.gz": "c5e71e2a85305524344e512d4617e7775bfa1855bde9ef72dc0b1c599f59d8ba",
+  "spin.json": "45d98aaa3b40b65eec85c90cfba37480d2e0b8b6cfbf60558f4d90bdb5f01b66",
+  "test_release.py": "9c0a9afffbbc294781013d29beae3a68301702cd944175d3254376e52404aeb1",
+  "verify_archive.py": "d6e66d8dcfae8a2149665389e24a034799be51284c9556d1462aa13c9d1213ff"
+ }
+}

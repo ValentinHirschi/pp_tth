@@ -1,0 +1,280 @@
+{
+ "basis": {
+  "path": "checks/oracle/two-loop/2312.08131v2/anc/T1/basis.m",
+  "sha256": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4"
+ },
+ "contractL_py_sha256": "9dea660eaa17e6409b7cc5bd76bc8e42ac642b48afdae6cc86b52a4dbaa09fb8",
+ "convention_sha256": "6c89385421b494756fb262ae4231b8db037fd80d268a852be9b9acf0485078e2",
+ "exit": 0,
+ "schema": "ttH-common247-four-line-replay-check-v1",
+ "stage": "corrected final checking stage of replay.sh (replaces the strict same_json of out/topQ.json)",
+ "targets": {
+  "212": {
+   "crt_primes": {
+    "note": "stopping granularity depends on NPROC; reported, the functions must be identical",
+    "original": 198,
+    "replay": 194
+   },
+   "failures": [],
+   "fit_receipt_equal": true,
+   "fixture_cmp_equal": true,
+   "fixture_sha256": [
+    "aa31327b344b47318a195d6bf17c908c12269fd5dc74a92438db2412f808768a",
+    "aa31327b344b47318a195d6bf17c908c12269fd5dc74a92438db2412f808768a"
+   ],
+   "historical_replay_sh_rc": 1,
+   "historical_strict_same_json_exit": 1,
+   "metadata": {
+    "authorized_extra_rows": [
+     "25",
+     "26"
+    ],
+    "basis_rows_original": [
+     "18",
+     "19"
+    ],
+    "basis_rows_replay": [
+     "18",
+     "19",
+     "25",
+     "26"
+    ],
+    "convention": "authorized insertion",
+    "keys": [
+     "basis_rows",
+     "columns",
+     "convention"
+    ],
+    "rows_equal_canonical_paper_basis": true
+   },
+   "mutations": {
+    "basis coefficient sign (1 - 2*ep) -> (1 + 2*ep) in the replay": {
+     "detected": true,
+     "first_failure": "basis_rows[19] of the replay is not the canonical paper basis row"
+    },
+    "basis coefficient sign, forged consistently on both sides": {
+     "detected": true,
+     "first_failure": "basis_rows[19] of the original is not the canonical paper basis row"
+    },
+    "basis normalization ep^3 -> ep^2": {
+     "detected": true,
+     "first_failure": "basis_rows[18] of the replay is not the canonical paper basis row"
+    },
+    "basis root sqrt swapped": {
+     "detected": true,
+     "first_failure": "basis_rows[18] of the replay is not the canonical paper basis row"
+    },
+    "dropped target row": {
+     "detected": true,
+     "first_failure": "replay basis rows ['19', '25', '26'] != those of the pinned contractL.py ['18', '19', '25', '26']"
+    },
+    "fixture bytes changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "coefficient fixture bytes differ"
+    },
+    "forged convention text": {
+     "detected": true,
+     "first_failure": "convention differs beyond the authorized insertion"
+    },
+    "forged extra metadata key": {
+     "detected": true,
+     "first_failure": "physical JSON keys of the replay: ['basis_rows', 'columns', 'convention', 'note'] (expected ['basis_rows', 'columns', 'convention'])"
+    },
+    "fresh prime changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "fresh primes differ"
+    },
+    "numeric field last digit": {
+     "detected": true,
+     "first_failure": "physical columns/212|n_l^0|16/all/total/born_GeV_minus2_s4/0: \"0.0002799963023411247\" != \"0.0002799963023411241\""
+    },
+    "numeric field sign flip": {
+     "detected": true,
+     "first_failure": "physical columns/212|n_l^0|16/all/total/born_GeV_minus2_s4/0: \"0.0002799963023411247\" != \"-0.0002799963023411247\""
+    },
+    "one rational function changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "rational function (('n_l^0', 16, 'induced', 0), 'all', 'A213') differs or is missing"
+    },
+    "one rational function dropped (outside metadata)": {
+     "detected": true,
+     "first_failure": "rational function (('n_l^1', 16, 'total', 1), 'beta245') differs or is missing"
+    },
+    "plan field changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "plan plan212/pruned_equations: 17063 != 17064"
+    },
+    "unauthorized extra canonical row 27": {
+     "detected": true,
+     "first_failure": "replay basis rows ['18', '19', '25', '26', '27'] != those of the pinned contractL.py ['18', '19', '25', '26']"
+    },
+    "wrong row under an authorized label": {
+     "detected": true,
+     "first_failure": "basis_rows[25] of the replay is not the canonical paper basis row"
+    }
+   },
+   "passed": true,
+   "paths": {
+    "original": "checks/native-campaign/gg-common-lower-YCXvWH4s",
+    "replay": "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/runs/replay212-np4"
+   },
+   "plan_pickles_logically_equal": {
+    "plan212": true
+   },
+   "plans_equal": {
+    "plan212": true
+   },
+   "rational_functions": {
+    "differing": [],
+    "exact_fraction_comparison_equal": true,
+    "identical": 96,
+    "original": 96,
+    "replay": 96,
+    "set_sha256": "aec330bcad81b48c31494be27c8a2d7d98d6c1fcf14d69caa1799debaefd5b1b"
+   },
+   "real_product_mutations": {
+    "numerator coefficient + 1 in one replayed function": "rational function (('n_l^0', 16, 'induced', 0), 'all', 'A213') differs or is missing",
+    "one flipped bit in the replayed fixture": "coefficient fixture bytes differ"
+   },
+   "signed_column_fields_compared": 234,
+   "signed_column_fields_differing": 0,
+   "target": "212"
+  },
+  "228": {
+   "crt_primes": {
+    "note": "stopping granularity depends on NPROC; reported, the functions must be identical",
+    "original": 198,
+    "replay": 194
+   },
+   "failures": [],
+   "fit_receipt_equal": true,
+   "fixture_cmp_equal": true,
+   "fixture_sha256": [
+    "e5aa934cd1d37afb7e426c5b1538a457c09d264798dc48e62f21a8f34b701c67",
+    "e5aa934cd1d37afb7e426c5b1538a457c09d264798dc48e62f21a8f34b701c67"
+   ],
+   "historical_replay_sh_rc": 0,
+   "historical_strict_same_json_exit": 0,
+   "metadata": {
+    "authorized_extra_rows": [],
+    "basis_rows_original": [
+     "18",
+     "19",
+     "25",
+     "26"
+    ],
+    "basis_rows_replay": [
+     "18",
+     "19",
+     "25",
+     "26"
+    ],
+    "convention": "identical",
+    "keys": [
+     "basis_rows",
+     "columns",
+     "convention"
+    ],
+    "rows_equal_canonical_paper_basis": true
+   },
+   "mutations": {
+    "212-style stale convention on 228 (not authorized)": {
+     "detected": true,
+     "first_failure": "convention differs and no insertion is authorized for this target"
+    },
+    "basis coefficient sign (1 - 2*ep) -> (1 + 2*ep) in the replay": {
+     "detected": true,
+     "first_failure": "basis_rows[26] of the replay is not the canonical paper basis row"
+    },
+    "basis coefficient sign, forged consistently on both sides": {
+     "detected": true,
+     "first_failure": "basis_rows[26] of the original is not the canonical paper basis row"
+    },
+    "basis normalization ep^3 -> ep^2": {
+     "detected": true,
+     "first_failure": "basis_rows[25] of the replay is not the canonical paper basis row"
+    },
+    "basis root sqrt swapped": {
+     "detected": true,
+     "first_failure": "basis_rows[25] of the replay is not the canonical paper basis row"
+    },
+    "dropped target row": {
+     "detected": true,
+     "first_failure": "replay basis rows ['18', '19', '26'] != those of the pinned contractL.py ['18', '19', '25', '26']"
+    },
+    "fixture bytes changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "coefficient fixture bytes differ"
+    },
+    "forged convention text": {
+     "detected": true,
+     "first_failure": "convention differs and no insertion is authorized for this target"
+    },
+    "forged extra metadata key": {
+     "detected": true,
+     "first_failure": "physical JSON keys of the replay: ['basis_rows', 'columns', 'convention', 'note'] (expected ['basis_rows', 'columns', 'convention'])"
+    },
+    "fresh prime changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "fresh primes differ"
+    },
+    "numeric field last digit": {
+     "detected": true,
+     "first_failure": "physical columns/228|n_l^0|16/all/total/born_GeV_minus2_s4/0: \"0.08798805317971063\" != \"0.08798805317971061\""
+    },
+    "numeric field sign flip": {
+     "detected": true,
+     "first_failure": "physical columns/228|n_l^0|16/all/total/born_GeV_minus2_s4/0: \"0.08798805317971063\" != \"-0.08798805317971063\""
+    },
+    "one rational function changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "rational function (('n_l^0', 16, 'induced', 0), 'all', 'A229') differs or is missing"
+    },
+    "one rational function dropped (outside metadata)": {
+     "detected": true,
+     "first_failure": "rational function (('n_l^1', 16, 'total', 1), 'beta245') differs or is missing"
+    },
+    "plan field changed (outside metadata)": {
+     "detected": true,
+     "first_failure": "plan plan228/pruned_equations: 14302 != 14303"
+    },
+    "unauthorized extra canonical row 27": {
+     "detected": true,
+     "first_failure": "replay basis rows ['18', '19', '25', '26', '27'] != those of the pinned contractL.py ['18', '19', '25', '26']"
+    },
+    "wrong row under an authorized label": {
+     "detected": true,
+     "first_failure": "basis_rows[25] of the replay is not the canonical paper basis row"
+    }
+   },
+   "passed": true,
+   "paths": {
+    "original": "checks/native-campaign/gg-common-lower-YCXvWH4s",
+    "replay": "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/runs/replay228-np4"
+   },
+   "plan_pickles_logically_equal": {
+    "plan228": true,
+    "plan230": true
+   },
+   "plans_equal": {
+    "plan228": true,
+    "plan230": true
+   },
+   "rational_functions": {
+    "differing": [],
+    "exact_fraction_comparison_equal": true,
+    "identical": 64,
+    "original": 64,
+    "replay": 64,
+    "set_sha256": "1fbee5cfb4b73ffa2eadeaa5adb4116ba1cb2748ef293b1ba4338cb889b7165b"
+   },
+   "real_product_mutations": {
+    "numerator coefficient + 1 in one replayed function": "rational function (('n_l^0', 16, 'induced', 0), 'all', 'A229') differs or is missing",
+    "one flipped bit in the replayed fixture": "coefficient fixture bytes differ"
+   },
+   "signed_column_fields_compared": 234,
+   "signed_column_fields_differing": 0,
+   "target": "228"
+  }
+ }
+}

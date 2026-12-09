@@ -1,0 +1,440 @@
+{
+ "cross_checks": {
+  "low_worker_repair": {
+   "defect": "chainL.py fit loop calls fit245.reconstruct(results, done[:-2]) after the first batch; with NPROC <= 2 that list is empty -> IndexError (replay.sh WORK Q 2 fails after the plan stage)",
+   "known_example_test": {
+    "PASS": true,
+    "functions": 6,
+    "max_coefficient_bits": 1390,
+    "patched_equals_original_rec_and_used_primes": {
+     "1": null,
+     "2": null,
+     "20": true,
+     "3": true,
+     "4": true
+    },
+    "runs": {
+     "original|1": {
+      "error": "IndexError: list index out of range"
+     },
+     "original|2": {
+      "error": "IndexError: list index out of range"
+     },
+     "original|20": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.16,
+      "stability": [
+       "4611686018427385243",
+       "4611686018427385229"
+      ],
+      "used_primes": 38
+     },
+     "original|3": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.13,
+      "stability": [
+       "4611686018427385763",
+       "4611686018427385717"
+      ],
+      "used_primes": 25
+     },
+     "original|4": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.11,
+      "stability": [
+       "4611686018427385717",
+       "4611686018427385687"
+      ],
+      "used_primes": 26
+     },
+     "patched|1": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.19,
+      "stability": [
+       "4611686018427385831",
+       "4611686018427385801"
+      ],
+      "used_primes": 23
+     },
+     "patched|2": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.14,
+      "stability": [
+       "4611686018427385801",
+       "4611686018427385763"
+      ],
+      "used_primes": 24
+     },
+     "patched|20": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.17,
+      "stability": [
+       "4611686018427385243",
+       "4611686018427385229"
+      ],
+      "used_primes": 38
+     },
+     "patched|3": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.13,
+      "stability": [
+       "4611686018427385763",
+       "4611686018427385717"
+      ],
+      "used_primes": 25
+     },
+     "patched|4": {
+      "exact_equal_known": true,
+      "fresh_ok": true,
+      "seconds": 0.15,
+      "stability": [
+       "4611686018427385717",
+       "4611686018427385687"
+      ],
+      "used_primes": 26
+     }
+    }
+   },
+   "note": "CRT prime count depends on NPROC batch granularity in both versions; the reconstructed functions are what is compared",
+   "repair": "private copy scripts/chainLp.py: prime loop extracted to fit_loop() with the first reconstruction deferred until len(done) >= 3 (>= 1 fit prime besides the 2 held-out stability primes); HERE points at the frozen producer; stopping checks, holdouts and the 4 fresh primes unchanged; frozen producer untouched"
+  },
+  "repaired_fit_loop_vs_original_chain_cells": [
+   144,
+   144
+  ],
+  "restricted_total_config_vs_full_12_key_config_cells": [
+   144,
+   144
+  ],
+  "row_inputs_cprime_col0_equals_main_nl0_col19": {
+   "215": {
+    "checked_cells": 2200,
+    "mismatches": 0
+   },
+   "231": {
+    "checked_cells": 1760,
+    "mismatches": 0
+   },
+   "245": {
+    "checked_cells": 2196,
+    "mismatches": 0
+   },
+   "246": {
+    "checked_cells": 1576,
+    "mismatches": 0
+   }
+  },
+  "selftest_column16_through_spin_path": {
+   "n_l^0_finite_raw": "0.000279996302341",
+   "n_l^0_radius_raw": "1.38e-27",
+   "n_l^1_finite_raw": "-0.000121029332644",
+   "n_l^1_radius_raw": "7.47e-29"
+  },
+  "sources": {
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/rows215-spin.json": "97c34a999cfb98f13e85ea4f234a2d88a3249192b67a32c20f75767a077f9bd7",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/rows231-spin.json": "5167eb3e4ee1fdb564c5e3726904717ff7f09339551b11ae7846be7954181f41",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/rows245-spin.json": "c835244e7bc9e84614dacc7df80d5e69919d5f7dc7e2565c6476eec5472762e8",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/rows246-spin.json": "5e4d483ba7e95248b3252bfaf57ddbb8ef4909da7dd5a149ba209671651de44c",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/selftest/fake212.json": "b06321661c75eda49c055c98ba363009c36da63ad9481196298220054fbaabb8",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/smoke/smoke212.json": "0448521101ffec853458272f5735bbc8bb58356fadb77ea8acf0233df5d85d4c",
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/smoke/smokeT212-patched.json": "83001b1ef2ba121c009dc54964e545577399a4a19260db46d5d74df7a9006ba5"
+  }
+ },
+ "note": "Producer's own spin/orientation numbers and receipts (private replay/spin campaign); comparison only.",
+ "schema": "ttH-common247-four-line-spin-reference-v1",
+ "targets": {
+  "212": {
+   "fit": {
+    "crt_bits": 12028,
+    "crt_primes": 194,
+    "fitter": "private scripts/chainLp.py (fit_loop repair of chainL.py)",
+    "fresh_primes": {
+     "4611686018427369941": true,
+     "4611686018427369971": true,
+     "4611686018427369989": true,
+     "4611686018427370037": true
+    },
+    "functions": 72,
+    "max_degrees": [
+     12,
+     12
+    ],
+    "nproc": 2,
+    "per_prime_mean_seconds": 68.3,
+    "wall_seconds": 8101.8
+   },
+   "result": {
+    "n_l^0": {
+     "P_minus_L68_full_spin_shift|total": {
+      "col16_subtotal_finite_exp": "0.00106374449474",
+      "col16_subtotal_finite_raw": "0.000279996302341",
+      "col16_transport_radius_exp": "1.469e-27",
+      "col16_transport_radius_finite_raw": "1.381e-27",
+      "effect_over_radius_exp": "6.893e+13",
+      "effect_over_radius_raw": "4.083e+14",
+      "effect_relative_to_subtotal_exp": "9.516e-11",
+      "effect_relative_to_subtotal_raw": "2.014e-9",
+      "finite_exp": "1.01229211597e-13",
+      "finite_raw": "5.63951174294e-13",
+      "laurent_raw_s4": {
+       "-1": "-4.12449253354e-13",
+       "-2": "2.01429572144e-14",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "5.63951174294e-13"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "3.67e-37",
+      "s4_minus_s0_max": "6.95e-41"
+     },
+     "cprime_eps2|total": {
+      "col16_subtotal_finite_exp": "0.00106374449474",
+      "col16_subtotal_finite_raw": "0.000279996302341",
+      "col16_transport_radius_exp": "1.469e-27",
+      "col16_transport_radius_finite_raw": "1.381e-27",
+      "effect_over_radius_exp": "6.858e+12",
+      "effect_over_radius_raw": "7.293e+12",
+      "effect_relative_to_subtotal_exp": "9.468e-12",
+      "effect_relative_to_subtotal_raw": "3.597e-11",
+      "finite_exp": "1.00714786072e-14",
+      "finite_raw": "1.00714786072e-14",
+      "laurent_raw_s4": {
+       "-1": "0.0",
+       "-2": "0.0",
+       "0": "1.00714786072e-14"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "4.32e-40",
+      "s4_minus_s0_max": "5.33e-44"
+     },
+     "cprime_unshifted|total": {
+      "L67_minus_L68_finite_exp": "7.52156867839e-14",
+      "L67_minus_L68_finite_raw": "1.93802885069e-13",
+      "L78_minus_L68_finite_exp": "-2.55283880641e-13",
+      "L78_minus_L68_finite_raw": "-4.98271692431e-13",
+      "laurent_raw_s4": {
+       "-1": "-2.21331844588e-13",
+       "-2": "1.00714786072e-14",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "6.08937614725e-13"
+      }
+     },
+     "packed_col19|total": {
+      "col16_subtotal_finite_exp": "0.00106374449474",
+      "col16_subtotal_finite_raw": "0.000279996302341",
+      "col16_transport_radius_exp": "1.469e-27",
+      "col16_transport_radius_finite_raw": "1.381e-27",
+      "effect_over_radius_exp": "6.207e+13",
+      "effect_over_radius_raw": "4.011e+14",
+      "effect_relative_to_subtotal_exp": "8.57e-11",
+      "effect_relative_to_subtotal_raw": "1.978e-9",
+      "finite_exp": "9.11577329895e-14",
+      "finite_raw": "5.53879695687e-13",
+      "laurent_raw_s4": {
+       "-1": "-4.12449253354e-13",
+       "-2": "2.01429572144e-14",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "5.53879695687e-13"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "3.67e-37",
+      "s4_minus_s0_max": "6.95e-41"
+     }
+    },
+    "n_l^1": {
+     "orientation_D0939_minus_D0937_col19|total": {
+      "col16_subtotal_finite_exp": "-0.000245890309919",
+      "col16_subtotal_finite_raw": "-0.000121029332644",
+      "col16_transport_radius_exp": "7.93e-29",
+      "col16_transport_radius_finite_raw": "7.466e-29",
+      "effect_over_radius_exp": "5.427e+13",
+      "effect_over_radius_raw": "2.603e+13",
+      "effect_relative_to_subtotal_exp": "1.75e-11",
+      "effect_relative_to_subtotal_raw": "1.605e-11",
+      "finite_exp": "-4.30357437707e-15",
+      "finite_raw": "-1.94308497213e-15",
+      "laurent_raw_s4": {
+       "-1": "-2.04477749051e-15",
+       "-2": "9.8734890344e-20",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "-1.94308497213e-15"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "2.31e-39",
+      "s4_minus_s0_max": "6.97e-43"
+     }
+    },
+    "spin_fit": {
+     "cols": [
+      19,
+      1
+     ],
+     "crt_primes": 194,
+     "fresh": [
+      4611686018427370037,
+      4611686018427369989,
+      4611686018427369971,
+      4611686018427369941
+     ]
+    },
+    "target": "212"
+   },
+   "sources": {
+    "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/spin212.json": "0df83bffad6ac49eab9053b923344f96029c908e6b7268b0cf4fd7aed72f78f2"
+   }
+  },
+  "228": {
+   "fit": {
+    "crt_bits": 12028,
+    "crt_primes": 194,
+    "fitter": "private scripts/chainLp.py (fit_loop repair of chainL.py)",
+    "fresh_primes": {
+     "4611686018427369941": true,
+     "4611686018427369971": true,
+     "4611686018427369989": true,
+     "4611686018427370037": true
+    },
+    "functions": 48,
+    "max_degrees": [
+     12,
+     12
+    ],
+    "nproc": 2,
+    "per_prime_mean_seconds": 59.9,
+    "wall_seconds": 6286.0
+   },
+   "result": {
+    "n_l^0": {
+     "P_minus_L68_full_spin_shift|total": {
+      "col16_subtotal_finite_exp": "0.084673166962",
+      "col16_subtotal_finite_raw": "0.0879880531797",
+      "col16_transport_radius_exp": "8.03e-27",
+      "col16_transport_radius_finite_raw": "7.587e-27",
+      "effect_over_radius_exp": "9.185e+14",
+      "effect_over_radius_raw": "8.909e+14",
+      "effect_relative_to_subtotal_exp": "8.711e-11",
+      "effect_relative_to_subtotal_raw": "7.682e-11",
+      "finite_exp": "-7.37598801691e-12",
+      "finite_raw": "-6.75906119496e-12",
+      "laurent_raw_s4": {
+       "-1": "-6.95014248001e-13",
+       "-2": "2.7825883312e-13",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "-6.75906119496e-12"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "1.82e-36",
+      "s4_minus_s0_max": "4.64e-40"
+     },
+     "cprime_eps2|total": {
+      "col16_subtotal_finite_exp": "0.084673166962",
+      "col16_subtotal_finite_raw": "0.0879880531797",
+      "col16_transport_radius_exp": "8.03e-27",
+      "col16_transport_radius_finite_raw": "7.587e-27",
+      "effect_over_radius_exp": "1.733e+13",
+      "effect_over_radius_raw": "1.834e+13",
+      "effect_relative_to_subtotal_exp": "1.643e-12",
+      "effect_relative_to_subtotal_raw": "1.581e-12",
+      "finite_exp": "1.3912941656e-13",
+      "finite_raw": "1.3912941656e-13",
+      "laurent_raw_s4": {
+       "-1": "0.0",
+       "-2": "0.0",
+       "0": "1.3912941656e-13"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "2.56e-39",
+      "s4_minus_s0_max": "1.95e-42"
+     },
+     "cprime_unshifted|total": {
+      "L67_minus_L68_finite_exp": "-1.7798828855e-12",
+      "L67_minus_L68_finite_raw": "-1.58549734067e-12",
+      "L78_minus_L68_finite_exp": "3.36197282527e-12",
+      "L78_minus_L68_finite_raw": "2.89289405692e-12",
+      "laurent_raw_s4": {
+       "-1": "-5.5620124884e-13",
+       "-2": "1.3912941656e-13",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "-2.6147934325e-12"
+      }
+     },
+     "packed_col19|total": {
+      "col16_subtotal_finite_exp": "0.084673166962",
+      "col16_subtotal_finite_raw": "0.0879880531797",
+      "col16_transport_radius_exp": "8.03e-27",
+      "col16_transport_radius_finite_raw": "7.587e-27",
+      "effect_over_radius_exp": "9.358e+14",
+      "effect_over_radius_raw": "9.092e+14",
+      "effect_relative_to_subtotal_exp": "8.875e-11",
+      "effect_relative_to_subtotal_raw": "7.84e-11",
+      "finite_exp": "-7.51511743347e-12",
+      "finite_raw": "-6.89819061152e-12",
+      "laurent_raw_s4": {
+       "-1": "-6.95014248001e-13",
+       "-2": "2.7825883312e-13",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "-6.89819061152e-12"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "1.82e-36",
+      "s4_minus_s0_max": "4.66e-40"
+     }
+    },
+    "n_l^1": {
+     "orientation_D0939_minus_D0937_col19|total": {
+      "col16_subtotal_finite_exp": "0.00410978338615",
+      "col16_subtotal_finite_raw": "0.00415747760951",
+      "col16_transport_radius_exp": "3.384e-28",
+      "col16_transport_radius_finite_raw": "3.199e-28",
+      "effect_over_radius_exp": "9.268e+14",
+      "effect_over_radius_raw": "8.004e+14",
+      "effect_relative_to_subtotal_exp": "7.631e-11",
+      "effect_relative_to_subtotal_raw": "6.158e-11",
+      "finite_exp": "-3.13619536205e-13",
+      "finite_raw": "-2.56011240458e-13",
+      "laurent_raw_s4": {
+       "-1": "-4.94613082613e-14",
+       "-2": "-7.63273674655e-16",
+       "-3": "0.0",
+       "-4": "0.0",
+       "0": "-2.56011240458e-13"
+      },
+      "missing_T1_weights_beyond_4": {},
+      "own_transport_radius_finite_raw": "2.71e-38",
+      "s4_minus_s0_max": "5.47e-42"
+     }
+    },
+    "spin_fit": {
+     "cols": [
+      19,
+      1
+     ],
+     "crt_primes": 194,
+     "fresh": [
+      4611686018427370037,
+      4611686018427369989,
+      4611686018427369971,
+      4611686018427369941
+     ]
+    },
+    "target": "228"
+   },
+   "sources": {
+    "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/spin228.json": "8c8b950e5f710f399b7b78d25bebffe385bc0183479aa0f7f7c4dabfbb9c60ff"
+   }
+  }
+ }
+}
