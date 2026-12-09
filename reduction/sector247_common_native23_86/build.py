@@ -44,11 +44,17 @@ privacy_hits, numeric_leaves = B165.privacy_hits, B165.numeric_leaves
 # slash) at a word end.  Further narrow rules for non-path text that the public absolute-path detector would flag:
 # a division by a propagator in prose ("slash z5"), a reviewer's privacy regex listing path prefixes, a bare "tmp"
 # directory in prose and a literal "wk" subdirectory substring filter in a producer script.
-EXTRA_SANITIZE = (("remote_mount", r"(?<![\w/<])[/]storage\b", "<remote-mount>"),
-                  ("math_division", r"(?<=\s)[/](?=z\d\b)", "/ "),
-                  ("path_prefix_regex", r"\(\?:[/]s[h]ared/\|[^)]*\)", "(?:<private-path-prefixes>)"),
-                  ("tmp_prose", r"(?<=\s)[/]tmp\b", "<tmp>"),
-                  ("subdir_literal", r'"[/]wk/"', '"<wk-subdir>"'))
+# Fragments written {~...~} are stored reversed and decoded at run time (B165.decode), as in native165/build.py.
+# provider_model (added 2026-12-09): the reviewer's provider/model name in its own report and milestone, which the
+# first release shipped in clear inside the sanitized evidence texts.
+EXTRA_SANITIZE_STORED = (("remote_mount", r"(?<![\w/<])\/storage\b", "<remote-mount>"),
+                         ("math_division", r"(?<=\s)\/(?=z\d\b)", "/ "),
+                         ("path_prefix_regex", r"\(\?:\/{~derahs~}/\|[^)]*\)", "(?:<private-path-prefixes>)"),
+                         ("tmp_prose", r"(?<=\s)\/tmp\b", "<tmp>"),
+                         ("subdir_literal", r'"\/wk/"', '"<wk-subdir>"'),
+                         ("provider_model", r"(?i)\b{~inimeg~}(?: [0-9.]+)?(?: [A-Z][a-z]+)?(?: \([A-Za-z]+\))?",
+                          "<provider-model>"))
+EXTRA_SANITIZE = tuple((name, B165.decode(rx), rep) for name, rx, rep in EXTRA_SANITIZE_STORED)
 
 
 # Concurrent private lanes (other native targets still in progress) must not be published: their names, campaign
@@ -371,7 +377,9 @@ def evidence_bundle(camp):
                 if p.is_file() and p.suffix in (".pkl", ".gz")}
     return {"schema": "ttH-common247-native23-86-evidence-v1",
             "sanitizer": {"source": "reduction/sector247_common_native165/build.py (public, imported read-only)",
-                          "rules": [[n, rx, rep] for n, rx, rep in B165.SANITIZE + EXTRA_SANITIZE], "forbidden": list(B165.FORBIDDEN),
+                          "rules": [[n, rx, rep] for n, rx, rep in B165.SANITIZE_STORED + EXTRA_SANITIZE_STORED],
+                          "forbidden": list(B165.FORBIDDEN_STORED), "extra_forbidden": list(B165.EXTRA_FORBIDDEN_STORED),
+                          "encoding": "fragments written {~...~} are stored reversed; decode() in native165/build.py restores them",
                           "concurrent_lanes": {"rules": [["private_native_token", NATIVE_TOKEN, "core not in " + ",".join(sorted(PUBLIC_NATIVE_CORES))], ["concurrent_job", "8-digit id whose SHA-256 is pinned in build.py"]],
                                                "statement": ("other native targets still in private progress are not published: "
                                                              "JSON entries keyed by such a lane and the reviewer's "

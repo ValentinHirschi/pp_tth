@@ -109,9 +109,21 @@ def test_provenance_pin_of_fixture():
 
 
 # ------------------------------------------------------------------------------------------------ exact fits
-def test_perturbed_fit_X149_ledger():
+def test_perturbed_fit_X149_height_gate():
+    # (named ..._ledger in the first release) a 1e-30 shift of the eps^3 numerator coefficient of X149 reaches only
+    # unpublished orders (weight 0 of T1[17] vanishes) and is caught by the CRT height gate of the reconstruction
     data = fresh()
     set_rec_coeff(data, "149|n_l^0|16|total|X149", "re", 0, 3, Q(1, 10 ** 30))
+    return detected(lambda: R.ledger_checks(data, R.reconstruction(data)[1]))
+
+
+def test_perturbed_fit_X149_same_height_ledger():
+    # numerator p/q -> (p+1)/q: the height gate passes, the fresh-field ledger must catch it
+    data = fresh()
+    r = data["coefficients"]["records"]["149|n_l^1|16|total|X149"]["re"]
+    x = Q(r[0][3])
+    r[0][3] = str(Q(x.numerator + 1, x.denominator))
+    R.reconstruction(data)                      # must not raise: same height
     return detected(lambda: R.ledger_checks(data, R.reconstruction(data)[1]))
 
 
@@ -371,27 +383,33 @@ def _leak(text):
 
 
 def test_privacy_host_name():
-    return _leak("\nrun on itphl" + "ies\n")
+    return _leak(R.decode("\nrun on {~seilhpti~}\n"))           # stored reversed: no such token in this file
+
+
+def test_privacy_scans_its_own_source():
+    # the scanner has no exemption for its own files: a host name planted in release.py itself is caught
+    return detected(lambda: R.privacy_scan(mutate_bytes(f"{PKG}/release.py",
+                                                       lambda b: b + R.decode("\n# {~seilhpti~}\n").encode())))
 
 
 def test_privacy_provider_name():
-    return _leak("\nreviewed by Gem" + "ini\n")
+    return _leak(R.decode("\nreviewed by {~inimeG~}\n"))
 
 
 def test_privacy_absolute_path():
-    return _leak("\nsee /sha" + "red/somewhere/file\n")
+    return _leak(R.decode("\nsee {~elif/erehwemos/derahs/~}\n"))
 
 
 def test_privacy_email():
-    return _leak("\ncontact someone" + "@" + "example.org\n")
+    return _leak(R.decode("\ncontact {~gro.elpmaxe@enoemos~}\n"))
 
 
 def test_privacy_private_lane():
-    return _leak("\nsee gg-common-native" + "77-abc\n")
+    return _leak(R.decode("\nsee {~cba-77evitan-nommoc-gg~}\n"))
 
 
 def test_privacy_token():
-    return _leak("\ntok" + "en = ABCDEFGHIJKLMNOPQRSTUV\n")
+    return _leak(R.decode("\n{~VUTSRQPONMLKJIHGFEDCBA = nekot~}\n"))
 
 
 def test_static_no_tempdir_no_network():

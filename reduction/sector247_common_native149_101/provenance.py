@@ -84,7 +84,9 @@ def public_union(parent):
         "rows": sorted(r for t in n2386["structure"]["targets"].values() for r in t["T1_rows"]),
         "how": "structure.targets[*].T1_rows"}
     for path, rx, rows in (("reduction/sector245_feed/README.md", r"T1\[85\] and T1\[86\]", [85, 86]),
-                           ("reduction/sector215_born/README.md", r"signed feed to T1\[78,79\]", [78, 79])):
+                           # rows 78/79 are published by the native-247 feed (via native 215); the sector-215 Born
+                           # release only cross-references them (attribution corrected 2026-12-09, count unchanged)
+                           ("reduction/sector247_feed/README.md", r"Fixed T1\[78\]\+T1\[79\] contribution", [78, 79])):
         assert re.search(rx, show(path)), (path, rx)
         entries[path] = {"blob": blob(path), "rows": rows, "how": f"literal '{rx}'"}
     rows = sorted({r for e in entries.values() for r in e["rows"]})

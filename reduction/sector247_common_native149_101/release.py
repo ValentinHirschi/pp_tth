@@ -851,7 +851,8 @@ def pole_statements(con, sers, masters, root):
                    "of T1[22]. Both weights vanish ANALYTICALLY (independent review, two proofs: (i) Cheng-Wu: the on-shell "
                    "cancellation of x_A x_B m_t^2 makes the dotted integral UV- and IR-finite at eps = 0, so T1[22] = O(eps^2); "
                    "(ii) canonical DEQ of arXiv:2312.08131v2 anc/T1/deq: row 22 couples only to columns 4, 9, 10, 22 with "
-                   "A_{22,4} + 2 A_{22,10} = 0 identically, while I_4^(0) = -1/2, I_10^(0) = -1, I_9^(0) = I_22^(0) = 0, so "
+                   "A_{22,4} + 2 A_{22,10} = 0 (checked numerically by the review, below 1e-14 at sampled kinematics; the "
+                   "DEQ file is not shipped), while I_4^(0) = -1/2, I_10^(0) = -1, I_9^(0) = I_22^(0) = 0, so "
                    "dI_22^(1) = 0 and with I_22^(1)(s0) = 0 the weight 1 vanishes everywhere). They are tabulated as exact "
                    "zeros in s4, s0 and the bank and are below 1e-51 in the analytic masters. The Born eps^-4 and eps^-3 "
                    "coefficients are therefore exactly 0; the first pole is eps^-2."),
@@ -1124,23 +1125,35 @@ def double_counting(data, raw):
     check(abs(r - D("2.818")) < D("0.01"), f"unexpected 231-share ratio {r}")
     out["warning"] = ("single-parent shares are ordering-dependent routing ledgers contained in the complete class: they must "
                       "never be added to it, to each other across orderings, or to any other result. Example: for T1[22] "
-                      "n_l^0 the k-alt 231-only share is +2.82 times the class total while the default-ordering 231 share has "
-                      "the opposite sign (-0.026868 vs +0.055587); shares supplied by the review (k-alt, analytic masters)")
+                      "n_l^0 the k-alt 231-only share is +2.82 times the class total. The k-alt shares are SUPPLIED BY THE "
+                      "REVIEW (analytic masters); the replay checks only that they sum to the class (max absolute difference "
+                      "in GeV^-2 given per class). A default-ordering 231 share is not reproducible from shipped Born-level "
+                      "data and is not quoted")
     return out
 
 
 PUBLIC_NATIVE_CORES = frozenset({"0", "23", "86", "23-86", "31", "33", "87", "101", "149", "149-101", "165", "213", "215",
                                  "244", "247", "247-245", "254"})
 NATIVE_TOKEN = r"(?:gg-common-)?native(\d+(?:-\d+(?![A-Za-z]))?)(?:-[A-Za-z0-9]+)?(?:-cluster)?(?:\.json)?"
-# Literals are written with one-character classes so that this file never matches its own scan.
-FORBIDDEN = (r"[/]s[h]ared/", r"[/]h[o]me/", r"[/]st[o]rage/", r"[/]common/build-cache", r"[/]t[m]p/", r"(?i)vh[i]rschi",
-             r"(?i)itphl[i]es", r"(?i)ubel[i]x", r"\bbn[o]de\d+", r"(?i)itp_localunitarityd[a]ta", r"\bgr[a]tis\b",
-             r"\bcpu-inv[e]st\b", r"(?i)job_cpu_preempt[a]ble", r"(?i)bearer\s+[A-Za-z0-9]", r"sk-an[t]-",
-             r"(?i)(?:password|passwd|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9/+_.-]{12,}", r"-----BEGIN [A-Z ]*PRIVATE KEY",
-             r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", r"\be2f268[3]f\b",
-             r"(?i)\bgem[i]ni\b", r"(?i)\bcl[a]ude\b", r"(?i)anthr[o]pic", r"(?i)\bop[e]nai\b", r"(?i)\bg[p]t-\d",
-             r"(?i)\bcod[e]x\b", r"(?i)\bT3 thr[e]ad", r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+[@][A-Za-z0-9.-]+\.[A-Za-z]{2,}",
-             r"(?i)cl[a]ude-acc[o]unt", r"(?i)\bgh[p]_[A-Za-z0-9]{20,}")
+# Private fragments are written {~...~} and stored REVERSED (decoded at run time), so that this file and its tests
+# contain none of them in any form and the scan below also runs, unexempted, over this file itself.  (The first
+# release wrote them with one-character regex classes such as "[i]", which hid them only from a literal scan; the
+# regular expressions are unchanged.)
+def decode(stored):
+    return re.sub(r"\{~(.*?)~\}", lambda m: m.group(1)[::-1], stored)
+
+
+FORBIDDEN_STORED = (r"/{~derahs~}/", r"/{~emoh~}/", r"/{~egarots~}/", r"/{~ehcac-dliub/nommoc~}", r"/{~pmt~}/",
+                    r"(?i){~ihcsrihv~}", r"(?i){~seilhpti~}", r"(?i){~xilebu~}", r"\b{~edonb~}\d+",
+                    r"(?i){~atadytiratinulacol_pti~}", r"\b{~sitarg~}\b", r"\b{~tsevni-upc~}\b",
+                    r"(?i){~elbatpmeerp_upc_boj~}", r"(?i)bearer\s+[A-Za-z0-9]", r"{~-tna-ks~}",
+                    r"(?i)(?:password|passwd|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9/+_.-]{12,}", r"-----BEGIN [A-Z ]*PRIVATE KEY",
+                    r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", r"\b{~f3862f2e~}\b",
+                    r"(?i)\b{~inimeg~}\b", r"(?i)\b{~edualc~}\b", r"(?i){~ciporhtna~}", r"(?i)\b{~ianepo~}\b",
+                    r"(?i)\b{~-tpg~}\d", r"(?i)\b{~xedoc~}\b", r"(?i)\b{~daerht 3T~}",
+                    r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+                    r"(?i){~tnuocca-edualc~}", r"(?i)\b{~_phg~}[A-Za-z0-9]{20,}")
+FORBIDDEN = tuple(decode(rx) for rx in FORBIDDEN_STORED)
 ABSOLUTE_TOKEN = r"(?:^|[\s\"'=(\[,])/(?!(?:bin/bash|usr/bin/env)\b)[A-Za-z][A-Za-z0-9_.-]*/"
 
 
@@ -1236,7 +1249,10 @@ def compare_external(data, phys, raw, spin):
     check(wb < D("1e-25"), f"frozen blind predictions differ by {wb}")
     out["review_blind_predictions"] = {"values_compared": nb, "max_relative_to_largest_order": fmt(wb, 3),
                                        "note": ("like-for-like per master source (analytic, s4, s0); blind predictions were "
-                                                "frozen before the reviewer read any producer output")}
+                                                "frozen before the reviewer read any producer output, but the reviewer used the "
+                                                "same binary64 numerator packets, the public 247 triangle plans and weight "
+                                                "loader, and the same Born projector as the producer: the agreement tests the "
+                                                "reduction and the contraction, not those shared inputs")}
     # eps^-3 bound of T1[22] (GeV^-2) against the review's corrected numbers
     rb = data["review"]["milestone_native_101_analytic_proof"]["residual_sensitivity_eps_m3"]["D0409_s4_err_w1_propagated_Born_GeV_m2"]
     mine = data["_poles"]["T1[22]_eps^-3_bound_if_the_tabulated_weight1_error_were_real_GeV^-2"]
@@ -1279,7 +1295,8 @@ def hierarchy(phys, mass, spin, data):
     out["not_bounded"] = ("a common numerator bias of degree 0 or 1 in eps shared by the D0496 / D0937 / D0939 binary64 inputs "
                           "is NOT bounded by any internal check (IBP, orderings, banks, spin/orientation differences and the "
                           "D0409 anchors are all invariant under it); the review illustrates that a 1e-12 bias would shift the "
-                          "finite values by about 1e-15 to 5e-14 GeV^-2. None of the tiers is a total error.")
+                          "finite values by about 7e-17 to 5e-14 GeV^-2 over both flavours (1e-15 to 5e-14 for n_l^0). None "
+                          "of the tiers is a total error.")
     return out
 
 

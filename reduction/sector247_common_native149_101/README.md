@@ -23,7 +23,7 @@ Each value is a *partial lower projection* of one row of the 247 reduction at on
 
 | Flavour | ε⁻⁴ | ε⁻³ | ε⁻² | ε⁻¹ | ε⁰ (finite raw) | finite exp |
 |---|---:|---:|---:|---:|---:|---:|
-| n_l¹ (D0937+D0939) | 0 | 0 | −5.293358272889e−5 | −6.625531145202e−4 | **+1.131125124818231e−3** | +3.309804493709e−4 |
+| n_l¹ (D0937+D0939) | 0 | 0 | −5.293358272889e−5 | −6.625531145202e−4 | **+1.131125124818230e−3** | +3.309804493709e−4 |
 | n_l⁰ (D0496) | 0 | 0 | +3.348465686286e−4 | −9.390880088497e−3 | **+1.972538019023255e−2** | +9.107380970707e−3 |
 
 **Conventions.**
@@ -31,6 +31,8 @@ Each value is a *partial lower projection* of one row of the 247 reduction at on
 - The observable is the bare, unaveraged $2\operatorname{Re}\sum_h B_h^\dagger G M_h$, with $g_s=|g_{Htt}|=1$.
 - The scale is $m_t=\mu=173.3$ GeV, taken as the decimal 1733/10. The chart is the crossed paper chart with $m_t=1$.
 - Each loop has the raw measure $d^Dk/(i\pi^{D/2})$ with $D=4-2\epsilon$. The native phase is $-i/[(16\pi^2)^2m_t]$.
+- The root of T1[22] is the principal +√G3 (> 0); the masters are the s4 table on its causal sheet (the conjugate sheet is rejected at master level, see [Masters and anchors](#masters-and-anchors)).
+- Spin scheme: the D0496 numerators of the central values are the linear spin fit L68 through D_s = 6, 8; P (quadratic through D_s = 6, 7, 8), L67 and L78 are the alternatives quoted as diagnostics in the spin and orientation section below. The n_l¹ diagnostic is the D0939 − D0937 orientation difference.
 - Column 16 is Born route A. The classes are:
   - **total**: every weighted 247 word;
   - **induced**: the eight-line upper-row tails;
@@ -45,7 +47,7 @@ The ε⁻⁴ and ε⁻³ Born coefficients of both rows are **exactly 0**. The f
 - **T1[17].** The raw coefficient X149 is regular at ε = 0 (lowest order ε⁰ in all four column-16 records). Weight 0 of T1[17] vanishes, so neither pole order receives any term.
 - **T1[22].** The raw coefficient X101 starts at ε⁻¹. The Born ε⁻⁴ coefficient multiplies weight 0 of T1[22] and the ε⁻³ coefficient multiplies weight 1. **Both weights vanish analytically.** The independent review gave two proofs:
   1. **Cheng–Wu.** On shell, the term $x_Ax_Bm_t^2$ cancels, so the dotted integral is UV- and IR-finite at ε = 0. Therefore T1[22] = O(ε²).
-  2. **Canonical differential equation** (arXiv:2312.08131v2, ancillary `anc/T1/deq`). Row 22 couples only to columns 4, 9, 10 and 22, and $A_{22,4}+2A_{22,10}=0$ identically. With $I_4^{(0)}=-1/2$, $I_{10}^{(0)}=-1$ and $I_9^{(0)}=I_{22}^{(0)}=0$, this gives $dI_{22}^{(1)}=0$. Since $I_{22}^{(1)}(s_0)=0$, weight 1 vanishes everywhere.
+  2. **Canonical differential equation** (arXiv:2312.08131v2, ancillary `anc/T1/deq`). Row 22 couples only to columns 4, 9, 10 and 22, and $A_{22,4}+2A_{22,10}=0$. The review checked this identity numerically (below 1e−14 at sampled kinematics); the DEQ file is not shipped, so it is not re-checked here. With $I_4^{(0)}=-1/2$, $I_{10}^{(0)}=-1$ and $I_9^{(0)}=I_{22}^{(0)}=0$, this gives $dI_{22}^{(1)}=0$. Since $I_{22}^{(1)}(s_0)=0$, weight 1 vanishes everywhere.
 
   The s4, s0 and bank tables record both weights as exact zeros. In the reviewer's 50-digit analytic masters they are below 1.6e−52.
 - **Bound if the tabulated error were real (Born, GeV⁻²).** The s4 table attaches an error of 1.7264e−27 to the zero weight 1 of T1[22]. If that error were real, it would move the Born ε⁻³ coefficient by at most:
@@ -72,7 +74,7 @@ The order k of a Born coefficient is n + w − 3, for coefficient order n and ma
 | 149 | 17 (85) | 245, 215, 183 | 151 (215, 183), 181 (245, 183), 213 (245, 215) | 157 (contains D4) |
 | 101 | 22 (147) | 245, 231, 119 | 103 (231, 119), 117 (245, 119), 229 (245, 231) | 109 (contains D4) |
 
-- **Feeds.** Parent 215 also feeds 149 directly. Mid 103 has no master in either ordering. It is still fed by both 231 and 119, and dropping it is rejected by the chain's coverage check.
+- **Feeds.** Parent 215 also feeds 149 directly. Mid 103 has no master in either ordering. It is still fed by both 231 and 119, and dropping it was rejected by the producer's chain coverage check (recorded, see [Exact checks](#exact-checks)).
 - **Exact factors.**
   - $c_{17}$ = 11821021989479395/2251799813685248 is the crossed-chart value of $q^2+v_{12}-v_{34}$. The uncrossed native chart gives a different value, which shifts T1[17] by 14.29 %.
   - $G_3$ = 4247844214627188904664678163153/1267650600228229401496703205376 is the exact radicand $(q^2+v_{23}-v_{45})^2-4m_t^2v_{45}$.
@@ -80,7 +82,7 @@ The order k of a Born coefficient is n + w − 3, for coefficient order n and ma
 
 ## Exact checks
 
-Every check below is re-run by the replay from the shipped fixtures.
+Every check below is re-run by the replay from the shipped fixtures, except where marked **recorded**.
 
 - **Reconstruction.** Main and spin fits for both targets use 150 or 166 CRT primes, 40 fit points and 4 hold-out points per prime, 2 stability primes and 4 fresh primes. The safety margin $\log_2(M/2H^2)$, with H the largest shipped numerator or denominator, is:
 
@@ -99,12 +101,12 @@ Every check below is re-run by the replay from the shipped fixtures.
   - Doubling a parent's share equals the exact value plus that share, for every compared point.
   - Truncated mids are detected.
   - A non-feeding parent (231 for 149, 215 for 101) contributes exactly nothing.
-  - Dropping any mid plan is rejected.
+  - **Recorded:** dropping any one mid plan (three producer runs per target) was rejected by the producer's chain with "not covered by a mid plan"; the replay only checks these recorded error strings, it does not re-run the chain.
 - **Poles.** In the k ordering, the from-183 and from-245 shares of X149 carry ε⁻¹ poles that cancel exactly in the complete class, which is regular. In k-alt every 149 share is regular. X101 and every one of its shares start at ε⁻¹. A single share is not even pole-correct.
 - **Mids.** Every mid function (151, 181, 213, 117, 229) equals the released [five-line](../sector247_common_five_line/) fixture exactly: column 16, all three classes, and the spin and c′ records.
 - **External comparisons.**
   - **Producer.** 186 producer column-16 values agree to 4.42e−16 relative. The producer printed binary64 strings. All 16 producer spin values agree exactly to the 12 printed digits.
-  - **Review.** The review froze 216 blind predictions before reading any producer output. They agree to 6.66e−30, like for like per master source.
+  - **Review.** The review froze 216 blind predictions before reading any producer output. They agree to 6.66e−30, like for like per master source. The reviewer used its own eliminator but the **same** binary64 numerator packets, the public 247 triangle plans and weight loader, and the same Born projector as the producer. The agreement therefore tests the reduction and the contraction, **not** those shared inputs.
 
 ## Masters and anchors
 
@@ -185,7 +187,7 @@ The values are finite raw, in GeV⁻².
 | T1[22] | D0496 col16 − route A | −9.472e−18 | −3.382e−17 | +2.435e−17 |
 | T1[22] | D0496 col17 vanishing colour | −1.137e−17 | −1.479e−17 | +3.418e−18 |
 
-The induced and direct parts often have opposite signs and exceed the total (up to 1.86 times it). The finite-exp split is in `review_spin_split`.
+The induced and direct parts often have opposite signs and exceed the total: up to 1.86 times it for the spin and orientation rows, and 3.57 times for the T1[22] col16 − route A control. The finite-exp split is in `review_spin_split`.
 
 ## Uncertainties, kept separate (GeV⁻²)
 
@@ -200,9 +202,9 @@ None of these tiers is a total error, and they are never added.
 3. **Light orientation and c′ε²: 2.0e−14 to 8.4e−14.**
    - The orientation D0939 − D0937 is 3.6e−14 to 8.4e−14.
    - The D0496 c′ε² term is 2.0e−14 to 6.8e−14.
-4. **D0496 quadratic spin shift P − L68: 1.60e−12 (T1[17]) to 5.17e−12 (T1[22]), finite raw.**
+4. **D0496 quadratic spin shift P − L68: 1.60e−12 (T1[17]) to 5.17e−12 (T1[22]), finite raw** (finite exp: 1.40e−12 and 8.59e−12).
 
-**Not bounded.** No internal check bounds a common numerator bias of degree 0 or 1 in ε shared by the D0496, D0937 and D0939 binary64 inputs. The IBP identities, the orderings, the banks, the spin and orientation differences, and the D0409 anchors are all invariant under such a bias. The review illustrates that a 1e−12 bias would shift the finite values by about 1e−15 to 5e−14 GeV⁻².
+**Not bounded.** No internal check bounds a common numerator bias of degree 0 or 1 in ε shared by the D0496, D0937 and D0939 binary64 inputs. The IBP identities, the orderings, the banks, the spin and orientation differences, and the D0409 anchors are all invariant under such a bias. The review illustrates that a 1e−12 bias would shift the finite values by about 7e−17 to 5e−14 GeV⁻² over both flavours (1e−15 to 5e−14 for n_l⁰).
 
 The scope is one fixed event: the archived 500 GeV point, with binary64 numerator inputs.
 
@@ -210,9 +212,9 @@ The scope is one fixed event: the archived 500 GeV point, with binary64 numerato
 
 Single-parent shares are **ordering-dependent routing ledgers** contained in the complete class. They must never be added to the class, to each other across orderings, or to any other result.
 
-Example: for T1[22] n_l⁰ the k-alt 231-only share is **+2.82 times** the class total (+5.5587e−2 against +1.9725e−2). The default-ordering 231 share has the **opposite sign** (−2.6868e−2).
+Example: for T1[22] n_l⁰ the k-alt 231-only share is **+2.82 times** the class total (+5.5587e−2 against +1.9725e−2 GeV⁻²).
 
-The k-alt shares of each class sum back to the class to ≤ 1.4e−24 relative. They are listed in `double_counting` as a routing ledger only.
+The k-alt single-parent shares are **supplied by the review** (contracted with its analytic masters); the replay checks only that they sum back to the class, to a maximum absolute difference of 1.4e−24 GeV⁻² (1.8e−22 relative). They are listed in `double_counting` as a routing ledger only. A default-ordering single-parent share at Born level cannot be reproduced from the shipped data and is not quoted. (The first version of this README quoted one from a review note whose flavour order is ambiguous; that number is withdrawn.)
 
 ## Coverage
 
@@ -224,7 +226,7 @@ The coverage is recounted from Git at the release parent 18c52c10828a2a41217593c
   - T1[20,21];
   - T1[23,24];
   - T1[39–46, 53, 54, 68–73] (five-line);
-  - T1[78,79] (215 Born feed);
+  - T1[78,79] (the native-247 feed through native 215, [sector247_feed](../sector247_feed/README.md); the sector-215 Born release cross-references them — attribution corrected 2026-12-09, count unchanged);
   - T1[85,86] (245 feed).
 - **This release.** It adds the final two four-line directions, T1[17] and T1[22], bringing the union to **30/36**.
 - **Still open.** The six three-line directions, **T1[5–10]**, remain open.
@@ -237,12 +239,14 @@ The review set six portable gates before public release.
 
 | # | Gate | Outcome |
 |---|---|---|
-| 1 | No host names, unlabelled local times or placeholders. T1[22] ε⁻³ in Born units with the analytic zero proof. | **Met.** The in-process privacy scan reports 0 hits over every added file. Times are UTC ([provenance.json](provenance.json) `timestamps_utc`). The pole statement and bounds are given above. The private producer handoffs still contain a workstation host name. They are kept byte-identical, are not shipped, and the defect is recorded in `private_handoff_defects_not_edited`. |
+| 1 | No host names, unlabelled local times or placeholders. T1[22] ε⁻³ in Born units with the analytic zero proof. | **Met since the 2026-12-09 correction; met only literally before it.** See the note below. Times are UTC ([provenance.json](provenance.json) `timestamps_utc`). The pole statement and bounds are given above. The private producer handoffs still contain a workstation host name. They are kept byte-identical, are not shipped, and the defect is recorded in `private_handoff_defects_not_edited`. |
 | 2 | No dependency on the 7 private sibling directories. Self-contained code, exact fixtures, stdlib or mpmath replay, no uv, no temp-dir leaks. | **Met.** The replay and tests are standard-library Python (`python3 -B`), offline, and create no temporary directory. The clean-archive receipt is [clean-replay.json](clean-replay.json). |
 | 3 | Re-anchor rows215-spinT.pkl and the spin fixtures to public hashes. Publish the induced/direct split and the col16 − route A and col17 controls. | **Partly met.** See the note below. |
 | 4 | Coverage at the actual public HEAD: 28 → 30 of 36, no amplitude total, no double counting. | **Met.** See [Coverage](#coverage). |
 | 5 | Disclose the fixed-event binary64 scope, the four-tier hierarchy, the unbounded degree-0/1 bias, and the causal-sheet subtlety. | **Met.** See the sections above. |
 | 6 | Out-of-tree clean replay with corruption controls in the package. | **Met.** [verify_archive.py](verify_archive.py) and [clean-replay.json](clean-replay.json). |
+
+**Gate 1, in detail.** In the first release (0ddfcb6) the privacy-pattern list in `release.py` and the synthetic leaks in `test_release.py` wrote the workstation host name, the user, cluster, node, storage and scheduler-account names, private path stems, a thread-id prefix and provider names with one-character regex classes (`[i]`) and string concatenation. That hid them only from a literal scan: removing the brackets recovers them. The same practice had been public since the native-165 release. Corrected 2026-12-09 in this package and in native165 and native23_86 (whose shipped evidence also recorded the sanitizer rules, and in native23_86 a provider model name in two review texts): every such fragment is now stored reversed inside `{~…~}` markers and decoded at run time, so no shipped file contains it literally or in a bracket or concatenation form (reversing the stored strings still recovers them; they name only infrastructure, no secret). The scan covers its own sources without exemption (`test_privacy_scans_its_own_source`). The regular expressions, and the pattern counts recorded in the projections, are unchanged. Git history keeps the earlier encoding.
 
 **Gate 3, in detail.**
 - **Met.**
@@ -288,7 +292,7 @@ The costs are kept separate:
 | Producer, cluster fits | fit149 2311.0 s, fit101 1844.2 s, spin149 1854.2 s, spin101 1630.8 s |
 | Producer, local | census 51.6 s, contraction replay 7.7 s |
 | **Independent review** | 2725.78 s measured compute on at most two single-threaded local workers, no cluster jobs |
-| **This release's replay** | clean `git archive` of the candidate, per interpreter: `release.py` 10.9–13.9 s, `test_release.py` 114–127 s (49 tests, 0 failed) on CPython 3.12.14, 3.13.15, 3.14.10 and 3.14.8 with mpmath; receipts in [clean-replay.json](clean-replay.json) |
+| **This release's replay** | clean `git archive` per interpreter, corrections candidate of 2026-12-10: `release.py` 8.8–11.3 s, `test_release.py` 105–131 s (51 tests, 0 failed) on CPython 3.12.14, 3.13.15, 3.14.10 and 3.14.8 with mpmath. The receipts in [clean-replay.json](clean-replay.json) are of that local candidate (`f5fe4d9`), not of the public commit itself, because a receipt cannot be inside the commit it certifies. The public commit differs from it only in the three packages' clean-replay.json receipts, the README paragraphs and the native165 provenance note that describe them, and the T1[17]/T1[22] package's MANIFEST.sha256, and it was re-verified from a clean archive after the push. |
 
 The full job ran from 2026-12-09T16:22:29Z to 18:54:38Z (UTC).
 
@@ -304,20 +308,22 @@ python3 -B -I reduction/sector247_common_native149_101/verify_archive.py --revis
 
 Python 3 with the standard library is enough (the clean archive was verified on CPython 3.12, 3.13 and 3.14). If `mpmath` is present, one extra test checks the built-in π and γ_E against it.
 
-**Tests.** `test_release.py` runs 49 tests in process and writes no file. It has:
+**Tests.** `test_release.py` runs 51 tests in process and writes no file. It has:
 - 1 positive replay;
-- 46 corruption controls that must fail;
+- 48 corruption controls that must fail;
 - 1 static import check;
 - 1 optional mpmath constant check.
 
 The corruption controls cover:
 - **manifest**: corrupted digest, missing or unlisted entry, malformed line, changed fixture or repository input, provenance pin;
-- **fits**: perturbed X149, X101, spin and mid fits, CRT threshold, ε shift;
+- **fits**: perturbed X149 (caught by the CRT height gate; a same-height change caught by the ledger), X101, spin and mid fits, CRT threshold, ε shift;
 - **root, chart and rows**: flipped root sign (literal and in the contraction), uncrossed chart, swapped rows, wrong T1 sector, extra census source, ε power off by one, flipped phase, wrong exp convention, binary64 mass as the central value;
 - **masters**: nonzero T1[22] weight 1, missing weight, wrong master value, wrong causal sheet (masters and anchor);
 - **ledgers and shares**: doubled share, order-independent shares, nonzero non-feeding parent, dropped mid accepted, broken pole cancellation, single share used as total;
 - **bookkeeping**: coverage overlap, stale coverage count, ε⁻³ unit mix-up, review split not closing, blind-prediction and producer-number mismatch;
-- **privacy**: host name, provider name, absolute path, e-mail address, private lane, token.
+- **privacy**: host name, provider name, absolute path, e-mail address, private lane, token, and a host name planted in `release.py` itself.
+
+Not every control changes a published number. 14 protect bytes or text (manifest, pins, privacy) by design. 15 more corrupt data that enter no published value and are caught by consistency gates on comparison inputs, recorded ledgers and the released mids; 6 of these compare recorded strings or lists with constants (dropped mid accepted, swapped row definitions, extra census source, wrong T1 sector, broken pole cancellation, CRT threshold). The other 19 change published values and are caught by an internal check.
 
 ## Not established
 

@@ -28,7 +28,7 @@
   },
   "review_blind_predictions": {
    "max_relative_to_largest_order": "6.66e-30",
-   "note": "like-for-like per master source (analytic, s4, s0); blind predictions were frozen before the reviewer read any producer output",
+   "note": "like-for-like per master source (analytic, s4, s0); blind predictions were frozen before the reviewer read any producer output, but the reviewer used the same binary64 numerator packets, the public 247 triangle plans and weight loader, and the same Born projector as the producer: the agreement tests the reduction and the contraction, not those shared inputs",
    "values_compared": 216
   }
  },
@@ -220,7 +220,7 @@
    },
    "sum_of_k_alt_shares_minus_total": "-2.22e-25"
   },
-  "warning": "single-parent shares are ordering-dependent routing ledgers contained in the complete class: they must never be added to it, to each other across orderings, or to any other result. Example: for T1[22] n_l^0 the k-alt 231-only share is +2.82 times the class total while the default-ordering 231 share has the opposite sign (-0.026868 vs +0.055587); shares supplied by the review (k-alt, analytic masters)"
+  "warning": "single-parent shares are ordering-dependent routing ledgers contained in the complete class: they must never be added to it, to each other across orderings, or to any other result. Example: for T1[22] n_l^0 the k-alt 231-only share is +2.82 times the class total. The k-alt shares are SUPPLIED BY THE REVIEW (analytic masters); the replay checks only that they sum to the class (max absolute difference in GeV^-2 given per class). A default-ordering 231 share is not reproducible from shipped Born-level data and is not quoted"
  },
  "ledger": {
   "101": {
@@ -1979,7 +1979,7 @@
  },
  "pole_structure": {
   "T1[17]": "X149 is regular at eps = 0 and the weight 0 of T1[17] vanishes exactly, so the Born eps^-4 and eps^-3 coefficients are exactly 0 (no term); the first pole is eps^-2",
-  "T1[22]": "X101 starts at eps^-1. The eps^-4 Born coefficient multiplies weight 0 of T1[22] and the eps^-3 one weight 1 of T1[22]. Both weights vanish ANALYTICALLY (independent review, two proofs: (i) Cheng-Wu: the on-shell cancellation of x_A x_B m_t^2 makes the dotted integral UV- and IR-finite at eps = 0, so T1[22] = O(eps^2); (ii) canonical DEQ of arXiv:2312.08131v2 anc/T1/deq: row 22 couples only to columns 4, 9, 10, 22 with A_{22,4} + 2 A_{22,10} = 0 identically, while I_4^(0) = -1/2, I_10^(0) = -1, I_9^(0) = I_22^(0) = 0, so dI_22^(1) = 0 and with I_22^(1)(s0) = 0 the weight 1 vanishes everywhere). They are tabulated as exact zeros in s4, s0 and the bank and are below 1e-51 in the analytic masters. The Born eps^-4 and eps^-3 coefficients are therefore exactly 0; the first pole is eps^-2.",
+  "T1[22]": "X101 starts at eps^-1. The eps^-4 Born coefficient multiplies weight 0 of T1[22] and the eps^-3 one weight 1 of T1[22]. Both weights vanish ANALYTICALLY (independent review, two proofs: (i) Cheng-Wu: the on-shell cancellation of x_A x_B m_t^2 makes the dotted integral UV- and IR-finite at eps = 0, so T1[22] = O(eps^2); (ii) canonical DEQ of arXiv:2312.08131v2 anc/T1/deq: row 22 couples only to columns 4, 9, 10, 22 with A_{22,4} + 2 A_{22,10} = 0 (checked numerically by the review, below 1e-14 at sampled kinematics; the DEQ file is not shipped), while I_4^(0) = -1/2, I_10^(0) = -1, I_9^(0) = I_22^(0) = 0, so dI_22^(1) = 0 and with I_22^(1)(s0) = 0 the weight 1 vanishes everywhere). They are tabulated as exact zeros in s4, s0 and the bank and are below 1e-51 in the analytic masters. The Born eps^-4 and eps^-3 coefficients are therefore exactly 0; the first pole is eps^-2.",
   "T1[22]_eps^-3_bound_if_the_tabulated_weight1_error_were_real_GeV^-2": {
    "n_l^0": {
     "abs_raw_coefficient_eps^-1_over_sqrtG3": "6.7314047e2",
@@ -2773,7 +2773,7 @@
    "n_l^1|s4_minus_s0": "2.2315e-31",
    "n_l^1|transport_radius_s4_table": "1.1473e-27"
   },
-  "not_bounded": "a common numerator bias of degree 0 or 1 in eps shared by the D0496 / D0937 / D0939 binary64 inputs is NOT bounded by any internal check (IBP, orderings, banks, spin/orientation differences and the D0409 anchors are all invariant under it); the review illustrates that a 1e-12 bias would shift the finite values by about 1e-15 to 5e-14 GeV^-2. None of the tiers is a total error.",
+  "not_bounded": "a common numerator bias of degree 0 or 1 in eps shared by the D0496 / D0937 / D0939 binary64 inputs is NOT bounded by any internal check (IBP, orderings, banks, spin/orientation differences and the D0409 anchors are all invariant under it); the review illustrates that a 1e-12 bias would shift the finite values by about 7e-17 to 5e-14 GeV^-2 over both flavours (1e-15 to 5e-14 for n_l^0). None of the tiers is a total error.",
   "tiers_GeV^-2": [
    "1. master transport: s4 - s0, s4 - bank, s4 - analytic about 1e-30 (s4 table radius up to 1.7e-26)",
    "2. binary64 m_t prefactor (6.56e-17 relative, up to 3.1e-18 absolute) and the review-only colour-route controls (col16 - route A, col17 vanishing colour) about 1e-17",

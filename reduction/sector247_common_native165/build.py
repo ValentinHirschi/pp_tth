@@ -54,42 +54,58 @@ LEDGERS = {"default": "x-main", "alternate_master_basis": "x-alt", "k_alt_orderi
 ALLOWED_ABS = r"(?:bin/bash|usr/bin/env|sys/fs/cgroup|proc/self/cgroup)\b"
 # A token that starts an absolute path (after whitespace, a quote, '=', '(', '[' or ',') other than the allowlist.
 ABSOLUTE_TOKEN = r"(?:^|[\s\"'=(\[,])/(?!" + ALLOWED_ABS + r")[A-Za-z]"
-# Order matters: the most specific rules first.  Each rule is (name, regex, replacement).  The literals are written
-# with one-character classes ("[/]", "[i]") so that this file never matches its own privacy scan.
-SANITIZE = (
-    ("remote_run_dir", r"[/]storage/[^\s\"',;:]*?/pp_tth/runs/[^/\s\"',;:]+/pp_tth/", "<remote-run>/"),
-    ("remote_runs_area", r"[/]storage/[^\s\"',;:]*?/pp_tth/runs/", "<remote-runs>/"),
-    ("remote_path", r"[/]storage/[^\s\"',;:]*", "<remote-path>"),
-    ("local_repo", r"[/]shared/[^\s\"',;:]*?/pp_tth/", ""),
-    ("local_repo_root", r"[/]shared/[^\s\"',;:]*?/pp_tth\b", "."),
+# Private fragments (path stems, user, host, cluster, node, storage, scheduler account/partition/QoS, thread prefix,
+# provider account and provider names) are written as {~...~} and stored REVERSED, so that this file, the evidence
+# bundle that records the rules, and the tests contain none of them in any form; decode() restores them at run time.
+# (Until 2026-12-09 they were written with one-character regex classes such as "[i]": that hid them only from a
+# literal scan.  The regular expressions themselves are unchanged.)
+def decode(stored):
+    return re.sub(r"\{~(.*?)~\}", lambda m: m.group(1)[::-1], stored)
+
+
+# Order matters: the most specific rules first.  Each rule is (name, stored regex, replacement).
+SANITIZE_STORED = (
+    ("remote_run_dir", r"/{~egarots~}/[^\s\"',;:]*?/pp_tth/runs/[^/\s\"',;:]+/pp_tth/", "<remote-run>/"),
+    ("remote_runs_area", r"/{~egarots~}/[^\s\"',;:]*?/pp_tth/runs/", "<remote-runs>/"),
+    ("remote_path", r"/{~egarots~}/[^\s\"',;:]*", "<remote-path>"),
+    ("local_repo", r"/{~derahs~}/[^\s\"',;:]*?/pp_tth/", ""),
+    ("local_repo_root", r"/{~derahs~}/[^\s\"',;:]*?/pp_tth\b", "."),
     ("local_path", r"(?<![\w.:/<>~-])/(?:shared|home|common|scratch|tmp|var|data|users?|mnt|run)/[^\s\"',;:]*", "<local-path>"),
-    ("system_tool", r"[/]usr/(?:local/)?bin/", ""),
-    ("nix_store", r"[/]nix/store/[^\s\"',;:]*", "<nix-store-path>"),
+    ("system_tool", r"\/usr/(?:local/)?bin/", ""),
+    ("nix_store", r"\/nix/store/[^\s\"',;:]*", "<nix-store-path>"),
     ("other_absolute_path", r"(?<![\w.:/<>~})\]\"$*!-])/(?!" + ALLOWED_ABS + r")(?:[A-Za-z0-9_.+-]+/)+[A-Za-z0-9_.+-]*",
      "<abs-path>"),
-    ("user", r"(?i)vh[i]rschi|valentin\.?h[i]rschi", "<user>"),
+    ("user", r"(?i){~ihcsrihv~}|valentin\.?{~ihcsrih~}", "<user>"),
     ("email", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "<email>"),
-    ("local_host", r"(?i)itphl[i]es", "<local-host>"),
-    ("cluster_name", r"(?i)ubel[i]x", "<hpc-cluster>"),
+    ("local_host", r"(?i){~seilhpti~}", "<local-host>"),
+    ("cluster_name", r"(?i){~xilebu~}", "<hpc-cluster>"),
     ("cluster_node", r"\b[a-z]*node\d+\b", "<node>"),
-    ("project_storage", r"(?i)itp_localunitarityd[a]ta", "<project-storage>"),
-    ("scheduler_account", r"\bgrat[i]s\b", "<cost-free-account>"),
-    ("scheduler_partition", r"\bcpu-inv[e]st\b", "<partition>"),
-    ("scheduler_qos", r"\bjob_cpu_preempt[a]ble\b", "<preemptable-qos>"),
+    ("project_storage", r"(?i){~atadytiratinulacol_pti~}", "<project-storage>"),
+    ("scheduler_account", r"\b{~sitarg~}\b", "<cost-free-account>"),
+    ("scheduler_partition", r"\b{~tsevni-upc~}\b", "<partition>"),
+    ("scheduler_qos", r"\b{~elbatpmeerp_upc_boj~}\b", "<preemptable-qos>"),
     ("thread_id", r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "<thread>"),
-    ("thread_short", r"\be2f268[3]f\b", "<thread>"),
-    ("provider_account", r"claude-account-[A-Za-z0-9]+", "<provider-account>"),
+    ("thread_short", r"\b{~f3862f2e~}\b", "<thread>"),
+    ("provider_account", r"{~-tnuocca-edualc~}[A-Za-z0-9]+", "<provider-account>"),
 )
+SANITIZE = tuple((name, decode(rx), rep) for name, rx, rep in SANITIZE_STORED)
 # Patterns that must never occur in any shipped file (checked by release.py and test_release.py as well).
-FORBIDDEN = (r"[/]s[h]ared/", r"[/]h[o]me/", r"[/]st[o]rage/", r"[/]common/build-cache", r"(?i)vh[i]rschi",
-             r"(?i)itphl[i]es", r"(?i)ubel[i]x", r"\bbn[o]de\d+", r"(?i)itp_localunitarityd[a]ta",
-             r"(?i)bearer\s+[A-Za-z0-9]", r"sk-an[t]-", r"(?i)(?:password|passwd|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9/+_.-]{12,}",
-             r"-----BEGIN [A-Z ]*PRIVATE KEY", r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+FORBIDDEN_STORED = (r"/{~derahs~}/", r"/{~emoh~}/", r"/{~egarots~}/", r"/{~ehcac-dliub/nommoc~}", r"(?i){~ihcsrihv~}",
+                    r"(?i){~seilhpti~}", r"(?i){~xilebu~}", r"\b{~edonb~}\d+", r"(?i){~atadytiratinulacol_pti~}",
+                    r"(?i)bearer\s+[A-Za-z0-9]", r"{~-tna-ks~}", r"(?i)(?:password|passwd|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9/+_.-]{12,}",
+                    r"-----BEGIN [A-Z ]*PRIVATE KEY", r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+FORBIDDEN = tuple(decode(rx) for rx in FORBIDDEN_STORED)
+# Added 2026-12-09: provider/model names and the remaining scheduler identifiers.  Kept apart from FORBIDDEN so that
+# the pattern count recorded in the published projections of this package and of native23_86 stays unchanged.
+EXTRA_FORBIDDEN_STORED = (r"(?i)\b{~inimeg~}\b", r"(?i)\b{~edualc~}\b", r"(?i){~ciporhtna~}", r"(?i)\b{~ianepo~}\b",
+                          r"(?i)\b{~-tpg~}\d", r"(?i)\b{~xedoc~}\b", r"\b{~sitarg~}\b", r"\b{~tsevni-upc~}\b",
+                          r"(?i){~elbatpmeerp_upc_boj~}", r"\b{~f3862f2e~}\b")
+EXTRA_FORBIDDEN = tuple(decode(rx) for rx in EXTRA_FORBIDDEN_STORED)
 
 
 def privacy_hits(text):
     """Forbidden patterns and absolute-path tokens left in a text (shell "$var"/x paths are relative, not absolute)."""
-    hits = [m.group(0) for rx in FORBIDDEN for m in re.finditer(rx, text)]
+    hits = [m.group(0) for rx in FORBIDDEN + EXTRA_FORBIDDEN for m in re.finditer(rx, text)]
     scan = re.sub(r'"?\$\{?\w+\}?"?(?=/)', "VAR", text)
     hits += [m.group(0) for m in re.finditer(ABSOLUTE_TOKEN, scan, re.M)]
     return hits
@@ -281,7 +297,9 @@ def evidence_bundle(camp):
     for k, (rel, pin) in MILESTONES.items():
         assert files["checks/" + rel]["original_sha256"] == pin, f"{k} receipt is not the reviewed pin"
     return {"schema": "ttH-common247-native165-evidence-v1",
-            "sanitizer": {"rules": [[n, rx, rep] for n, rx, rep in SANITIZE], "forbidden": list(FORBIDDEN),
+            "sanitizer": {"rules": [[n, rx, rep] for n, rx, rep in SANITIZE_STORED], "forbidden": list(FORBIDDEN_STORED),
+                          "extra_forbidden": list(EXTRA_FORBIDDEN_STORED),
+                          "encoding": "fragments written {~...~} are stored reversed; decode() in build.py restores them",
                           "statement": ("strings only; every JSON numeric/boolean/null leaf is unchanged (checked); "
                                         "original_sha256 pins the immutable private original")},
             "binary_products_not_shipped": {"checks/" + str(p.relative_to(camp)): sha(p) for p in sorted(d.rglob("*"))

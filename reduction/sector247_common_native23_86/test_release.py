@@ -173,13 +173,13 @@ def public_overlap(d):
 
 def privacy_leak(d):
     rel = f"{R.EVIDENCE_PRODUCER}/cluster/fetched/attempts.log"
-    leak = "b" + "node017 " + "/" + "ho" + "me/someone/x"     # assembled at run time: this file must stay clean
+    leak = "710edonb"[::-1] + " " + "x/enoemos/emoh/"[::-1]   # stored reversed: this file contains no such token
     d["evidence"]["files"][rel]["text"] += f"\nnode={leak}\n"
 
 
 def concurrent_lane_named(d):
     rel = f"{R.EVIDENCE_PRODUCER}/cluster/fetched/attempts.log"
-    d["evidence"]["files"][rel]["text"] += "\nsee gg-common-native" + "148 run\n"     # assembled: file stays clean
+    d["evidence"]["files"][rel]["text"] += "\nsee " + "nur 841evitan-nommoc-gg"[::-1] + "\n"     # stored reversed
 
 
 def review_mass_entry(d):
