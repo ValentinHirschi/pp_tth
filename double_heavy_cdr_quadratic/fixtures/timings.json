@@ -1,0 +1,82 @@
+{
+ "commands": {
+  "cold_process_compute_and_signed_golden": {
+   "exit_code": 0,
+   "system_seconds": 0.04038900000000001,
+   "user_seconds": 4.101418000000001,
+   "wall_seconds": 4.218059562146664
+  },
+  "immutable_git_reextract_and_verify": {
+   "exit_code": 0,
+   "system_seconds": 0.18961700000000004,
+   "user_seconds": 0.1746129999999999,
+   "wall_seconds": 0.35819681268185377
+  },
+  "standalone-make-check-3.14": {
+   "exit_code": 0,
+   "system_seconds": 0.20453999999999994,
+   "user_seconds": 13.543302999999998,
+   "wall_seconds": 14.085049958899617
+  }
+ },
+ "git_archive_and_unpack_wall_seconds": 0.015882247127592564,
+ "measurement": "Single-threaded prospective clean Git archive. The computational sources and signed/scientific inputs have the following SHA-256 digests. The final README, this receipt, and the file hash ledger are packaged after measurement.",
+ "measurement_receipt_sha256": "6ae0f85e556e0c4428c61c9a475c004fbf4fbfce13a760ecffbed99816d853a9",
+ "python_stages_seconds": {
+  "agarwal_three_points_complete": 1.1883737714961171,
+  "blind_reference_file_and_check": 0.0014093061909079552,
+  "clifford_spin_sums_D4_6_8_both_events": 0.34668381325900555,
+  "direct_flavour_polynomial_with_gg_integer_spin_and_contours": 0.6585663799196482,
+  "fixed_event_stages": {
+   "archived": {
+    "gluon_HV_reversal_and_radii": 0.0016280775889754295,
+    "quark_clifford": 0.17707558255642653,
+    "quark_new_contours_both_scales_and_CDR": 0.9738946398720145
+   },
+   "authors": {
+    "gluon_HV_reversal_and_radii": 0.0014992356300354004,
+    "quark_clifford": 0.16960823070257902,
+    "quark_new_contours_both_scales_and_CDR": 0.8833689950406551
+   }
+  },
+  "full_replay_wall": 4.078609558753669,
+  "gluon_assembly_both_events": 0.00312731321901083,
+  "in_process_cpu": 4.013225576,
+  "load_and_verify_inputs": 0.009664061479270458,
+  "one_vacuum_polarization_eps^-1..2": 0.0032718641062577567,
+  "quadratic_assembly_and_hv_holdout": 0.00248608086258173,
+  "quark_inputs_assembly_routes_scale_and_alternate_both_events": 1.8572636349126697
+ },
+ "replay_timestamp_utc": "2026-12-09T04:58:50Z",
+ "schema": "pp_tth.double_heavy_cdr_quadratic.timings/1",
+ "scope": "fresh git archive of the public package by itself; Python standard library only, warm host page cache; native heavy amplitudes and reused mixed two-loop data are archived inputs",
+ "signed_results_sha256": "0df5277d38469ebe4163b0050b11d216a2ad5a36f1a9f368575cd3fd1d7611da",
+ "source_sha256": {
+  "Makefile": "19ab5f774701815d65a9c67624744393dbe62dd49011611e218250bb0a6a7202",
+  "clifford.py": "9a1c635688854ce3872ab1a6a72301773552217ea2268adb2318166f25a8ea12",
+  "compute.py": "d0802dbc88d84c72227e89d706f84405109aa3dadd16a5c5b66cf1c31d00d8df",
+  "fixtures/control-inputs.json.gz": "d49e40ac2651ae1ae7a743e6382bf37f00543d42b4bba157b14a2f95bc0012d8",
+  "fixtures/independent.json": "25b544f7dbe246acfd471e5c1715e4372cc33353ed45528af52bad3dda4b6444",
+  "fixtures/inputs.json": "641cb7534b2df6526bbe4ad6b924fb4413fa670179f1f8fae26b963e8eab52b2",
+  "fixtures/results.json": "0df5277d38469ebe4163b0050b11d216a2ad5a36f1a9f368575cd3fd1d7611da",
+  "fixtures/sources.json": "cc8ba8aba4916771a6f87086f7c9c445fc721e5b430b390cade50a02d5191dd6",
+  "form_factors.py": "e566157a6667c476facc346757a1603bb073393fbd20427f2600f7e070f31c12",
+  "freeze.py": "9689c191b8113d4f2174718b75c225005a6f044c3a6eb5469d0729da26075d0f",
+  "gluon_spin.py": "17c2e08a207632c0efdc49a00189867f2d170540e967145e3057bbe53e91d558",
+  "integrity.py": "884f9a7ebf1cd8fc5df014a8ec269714b5476ef27b1fb7c3d5eb1e87c2b031cb",
+  "quark.py": "08da4140471a04f59657cf51dcaa11f132c90d094d6a556bc90bbb713b5dc72b",
+  "radii.py": "7538c26e2a2618aeb7c3a8f2d71f1ebf566a2be46dc6ae80db950474c4051f83",
+  "run.py": "4e553a1dca24b4b227a8badbdfd0376bbc63978db5956071c8a853baf8ad06d5",
+  "series.py": "d527a9751d5990e092fcbc22f91a8f5c8c3d9b6a57aaf0d35f97d5a82836c433",
+  "test_cdr.py": "b73298c8cb9f20b2a15b84de2e52cd8eb9fbfcd554025bf99fdddba7811e160e",
+  "test_release.py": "994eb239b3c6f96beec958ecca8ca901582c41347ebc9433e3510c472087ca88",
+  "vacuum.py": "5dd073e0e5e4c9df8ecc4853c6ef25b6a24ebe5bae6aefd0ea593fc7a43e2f56",
+  "verify_components.py": "1ade696d726bd7a7d06e160268283edea767cbae6346bda193470ce66cf7ea5a"
+ },
+ "versions": {
+  "3.11": "Python 3.11.15",
+  "3.12": "Python 3.12.13",
+  "3.13": "Python 3.13.13",
+  "3.14": "Python 3.14.10"
+ }
+}
