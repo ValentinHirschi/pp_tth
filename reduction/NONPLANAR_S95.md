@@ -2,6 +2,8 @@
 
 The complete H11 singlet sources of the zero-closed-quark gg graph D0496 and single-light gg graph D0937 both request 438 signed six-line integrals in native mask 215. This is paper T1 sector 95 after the top exchange. The mass ratio is fixed to $m_H^2/m_t^2=1562500/3003289$, $m_t^2=1$, and the reduction retains $D,s,t_{13},t_{14},t_{23},t_{24}$ as independent symbolic variables. Every one of the five kinematic variables changes some scalar reduction coefficients. The graph numerators used to select the requested powers belong to the archived 500 GeV event. [Complete signed sources and upper reduction](NONPLANAR_UNCUT.md) · [Upstream seven-line matrix](NONPLANAR_MASK223.md).
 
+The all-helicity reduction at the archived binary64 mass ratio carries these words through the ordinary T1 basis to the signed mask-215 Born result. [Native numerator-to-Born replay](sector215_upstream/METHOD.md)
+
 ## Integrating the inner tensor
 
 Set $K=p_1-l$, $u=k-p_1$, $T=K^2$, $A=u^2=D_5$ and $B=(u+K)^2=D_3$. The four outer spectators $(T_1,T_2,T_3,T_4)=(D_7,D_8,D_1,D_2)$ have unit powers in all 438 inputs. The inner powers $(a,b)$ cover $(1,1),(2,1),(1,2),(2,2),(3,1),(1,3)$. For $e_i=(p_2,p_t,p_{\bar t},p_1)$ let $v_i=2u\cdot e_i$ and $L_i=2K\cdot e_i$. The parent numerators become

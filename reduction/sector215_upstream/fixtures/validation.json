@@ -1,0 +1,357 @@
+{
+  "additional_two_review_fields": {
+    "independent_original_row_reductions": 26,
+    "reconstructed_components": 884,
+    "result": "review-fields.json",
+    "timing_outside_the_full_replay": {
+      "child_system_cpu_seconds": 2.999539,
+      "child_user_cpu_seconds": 236.172964,
+      "peak_child_rss_KiB": 52292,
+      "wall_seconds": 69.39881370961666
+    }
+  },
+  "cargo_preparation": {
+    "cold_build_before_final_source_consolidation": {
+      "child_system_cpu_seconds": 364.759601,
+      "child_user_cpu_seconds": 6148.707348,
+      "peak_child_rss_KiB": 12858872,
+      "wall_seconds": 2130.093911799602
+    },
+    "current_scoped_examples_relinked_before_timed_raw_to_signed_run": {
+      "child_system_cpu_seconds": 4.174227,
+      "child_user_cpu_seconds": 259.887254,
+      "peak_child_rss_KiB": 1123604,
+      "wall_seconds": 84.34575174096972
+    },
+    "scope": "Cold preparation started from a preliminary archived source snapshot in a new workspace. Final example build includes the legacy D0409 E10 compatibility executable. The complete tracked-plan measurement starts with the compiled current binaries and performs its normal Cargo check."
+  },
+  "entry": "bash reduction/sector215_upstream/replay.sh EMPTY_OUTPUT tracked 4",
+  "expected_output_set_sha256": "e4d24a06744c1d0193b25628dae12b49573b69e43976a72203c4803bbe104bed",
+  "external_source_trace": {
+    "signed": {
+      "live_repository_or_producer_scratch_opens": 0,
+      "openat_or_openat2_trace_lines": 1417,
+      "trace_sha256": "25055ee92f4235d864fc168dab75281df340eb8944ff069c3dfd4462ffdf2b41"
+    },
+    "weights": {
+      "live_repository_or_producer_scratch_opens": 0,
+      "openat_or_openat2_trace_lines": 1029,
+      "trace_sha256": "c30489e8191ff9bd497146db87a015524f32395cc7fefb6e1cd1f420c55cbb3a"
+    }
+  },
+  "full_clean_archive": {
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "cpu_scope": "sum of reaped subprocesses and descendants; includes parallel jobs, excludes the driver",
+    "end_to_end_wall_seconds": 1911.903181951493,
+    "fit_seconds_per_column": {
+      "n_l0-induced-16": 276.276,
+      "n_l0-induced-19": 268.468,
+      "n_l0-induced-20": 257.299,
+      "n_l0-total-16": 271.609,
+      "n_l0-total-17": 270.861,
+      "n_l0-total-18": 267.051,
+      "n_l0-total-19": 253.153,
+      "n_l0-total-20": 261.84,
+      "n_l1-induced-16": 289.072,
+      "n_l1-total-16": 280.13,
+      "n_l1-total-17": 282.014,
+      "n_l1-total-18": 289.116,
+      "n_l1-total-19": 269.044
+    },
+    "jobs": 4,
+    "loadavg_at_end": [
+      319.27197265625,
+      390.01904296875,
+      350.52197265625
+    ],
+    "logical_cpus": 384,
+    "mpmath": "1.4.1",
+    "outer_seconds_per_group": {
+      "n_l0/r0": 72.112,
+      "n_l0/r1": 95.108,
+      "n_l0/r2": 141.787,
+      "n_l0/r3": 140.729,
+      "n_l0/r4": 142.392,
+      "n_l0/r5": 141.786,
+      "n_l0/r6": 100.336,
+      "n_l1/r0": 71.8,
+      "n_l1/r1": 100.871,
+      "n_l1/r2": 134.118,
+      "n_l1/r3": 134.962,
+      "n_l1/r4": 132.643,
+      "n_l1/r5": 132.264
+    },
+    "plan_mode": "tracked",
+    "python": "3.14.8",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (built from a source tarball)",
+    "stages": {
+      "build": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.08465300000000003,
+        "user_cpu_seconds": 0.07346800000000009,
+        "wall_seconds": 0.16043839883059263
+      },
+      "check_anchor": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.39304500000000075,
+        "user_cpu_seconds": 2.003802000000178,
+        "wall_seconds": 2.4510145662352443
+      },
+      "check_fresh": {
+        "exit_status": 0,
+        "system_cpu_seconds": 3.5387439999999977,
+        "user_cpu_seconds": 242.06404399999974,
+        "wall_seconds": 71.5532644269988
+      },
+      "check_outer": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.8597930000000034,
+        "user_cpu_seconds": 25.070725999999922,
+        "wall_seconds": 26.3191657057032
+      },
+      "check_support": {
+        "exit_status": 0,
+        "system_cpu_seconds": 1.607528000000002,
+        "user_cpu_seconds": 18.9860290000006,
+        "wall_seconds": 21.019586044363678
+      },
+      "check_zero_support": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.14977899999999877,
+        "user_cpu_seconds": 4.083002999999735,
+        "wall_seconds": 4.308177364058793
+      },
+      "downstream": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.45546099999999967,
+        "user_cpu_seconds": 4.339625999999953,
+        "wall_seconds": 4.880399841815233
+      },
+      "fits": {
+        "exit_status": 0,
+        "system_cpu_seconds": 5.223399999999998,
+        "user_cpu_seconds": 3390.398625,
+        "wall_seconds": 1064.181426430121
+      },
+      "handoff": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.11111999999999966,
+        "user_cpu_seconds": 1.3058430000000953,
+        "wall_seconds": 1.4894425822421908
+      },
+      "handoff_controls": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.08268600000000248,
+        "user_cpu_seconds": 1.3750990000007732,
+        "wall_seconds": 1.481346276588738
+      },
+      "inputs": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.053439999999999994,
+        "user_cpu_seconds": 0.063314,
+        "wall_seconds": 0.11902655381709337
+      },
+      "merge": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.373545,
+        "user_cpu_seconds": 0.7957480000000032,
+        "wall_seconds": 1.2539895679801702
+      },
+      "negative": {
+        "exit_status": 0,
+        "system_cpu_seconds": 2.4629359999999956,
+        "user_cpu_seconds": 64.59402499999942,
+        "wall_seconds": 68.86504508182406
+      },
+      "outer": {
+        "exit_status": 0,
+        "system_cpu_seconds": 11.942017,
+        "user_cpu_seconds": 1503.013648,
+        "wall_seconds": 446.69090786296874
+      },
+      "plan": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.046036000000000854,
+        "user_cpu_seconds": 0.09308399999963513,
+        "wall_seconds": 0.18460659496486187
+      },
+      "plan_mode_control": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.22542500000000132,
+        "user_cpu_seconds": 4.58871500000032,
+        "wall_seconds": 4.9968423107638955
+      },
+      "provenance": {
+        "exit_status": 0,
+        "system_cpu_seconds": 0.22589199999999998,
+        "user_cpu_seconds": 1.1008129999999998,
+        "wall_seconds": 1.345685662701726
+      },
+      "sources": {
+        "exit_status": 0,
+        "system_cpu_seconds": 3.609780999999998,
+        "user_cpu_seconds": 501.0004520000002,
+        "wall_seconds": 136.68165904656053
+      },
+      "verify": {
+        "exit_status": 0,
+        "system_cpu_seconds": 1.5524079999999998,
+        "user_cpu_seconds": 0.5609609999992244,
+        "wall_seconds": 2.155780249275267
+      },
+      "weights": {
+        "exit_status": 0,
+        "system_cpu_seconds": 2.340903,
+        "user_cpu_seconds": 48.497767,
+        "wall_seconds": 51.52753260079771
+      }
+    },
+    "system_cpu_seconds": 35.338592,
+    "user_cpu_seconds": 5814.008792,
+    "weight_detail_seconds": {
+      "build_columns": 11.074288984760642,
+      "read_decode": 18.31661932822317,
+      "total": 49.68728749174625
+    }
+  },
+  "historical_measured_manifest_output_set_sha256": "f16845b10863d4144378e5e022a49cc03890fe112c109aec01ed6bb9b4ee75fb",
+  "identical_reduction_code_and_input_set_sha256": "4050b9365187b3cba8d107ee88a2975927804daec8ed083701d0dba5b9664adf",
+  "legacy_shared_promotion_and_ordinary_solver": {
+    "epsilon": "7/29",
+    "independent_e11_against_legacy_fit": true,
+    "ordinary_rational_components": 34,
+    "prime": 1400000023,
+    "published_census_identical_except_seconds": true,
+    "shared_promotion_entry": "d0409_e10_bubble",
+    "wall_seconds": 6.03287672996521
+  },
+  "manifest_strengthening": "The final verifier removes only the member named seconds. The recomputed output manifest additionally authenticates the physically meaningful native-word count containing the substring 'times'. Only the logical weights-receipt digest changed.",
+  "measured_reduction_paths": [
+    "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz",
+    "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz",
+    "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz",
+    "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz",
+    "benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz",
+    "benchmarks/two-loop-D0939-uncut-scalar-numerator.json.gz",
+    "reduction/Cargo.lock",
+    "reduction/Cargo.toml",
+    "reduction/cluster/build_massless_four_line.py",
+    "reduction/cluster/dotted_null_pair_scalars.py",
+    "reduction/cluster/evaluate_massless_five_line.py",
+    "reduction/cluster/evaluate_massless_four_line.py",
+    "reduction/cluster/evaluate_shared_five_masters.py",
+    "reduction/cluster/evaluate_three_line_sunsets.py",
+    "reduction/cluster/four_line_moments.py",
+    "reduction/cluster/light_box_born.py",
+    "reduction/cluster/light_box_direct.py",
+    "reduction/cluster/massless_triangle_daughters.py",
+    "reduction/cluster/native_fit_sensitivity.py",
+    "reduction/cluster/null_pair_four_line.py",
+    "reduction/cluster/on_shell_four_line.py",
+    "reduction/cluster/project_bubble_tensors.py",
+    "reduction/cluster/project_d0409_reversed_pair.py",
+    "reduction/cluster/project_light_box_helicities.py",
+    "reduction/cluster/project_light_box_pair.py",
+    "reduction/cluster/reduce_five_line_triangles.py",
+    "reduction/cluster/reduce_shared_triangle_chain.py",
+    "reduction/cluster/replay_d0409_deep.py",
+    "reduction/cluster/replay_d0409_lower.py",
+    "reduction/cluster/replay_d0409_sector215.py",
+    "reduction/cluster/sector126_allspin.py",
+    "reduction/cluster/sector126_family.py",
+    "reduction/cluster/sector126_ibp.py",
+    "reduction/cluster/sector126_map.py",
+    "reduction/cluster/sector126_physical.py",
+    "reduction/cluster/sector126_pinned.py",
+    "reduction/cluster/sector126_rows.py",
+    "reduction/cluster/shared_nonplanar_requests.py",
+    "reduction/cluster/shared_triangle_chain.py",
+    "reduction/cluster/sunset_integrals.py",
+    "reduction/cluster/three_line_sunsets.py",
+    "reduction/cluster/verify_d0409_scaleless.py",
+    "reduction/cluster/verify_massless_four_published.py",
+    "reduction/cluster/verify_shared_triangle_chain.py",
+    "reduction/cluster/verify_three_line_sunsets.py",
+    "reduction/examples/d0409_bubble/algebra.rs",
+    "reduction/examples/d0409_bubble/feynman.rs",
+    "reduction/examples/d0409_bubble/project.rs",
+    "reduction/examples/d0409_deep.rs",
+    "reduction/examples/d0409_e12/regulator.rs",
+    "reduction/examples/d0409_e12/s95_promotion.rs",
+    "reduction/examples/d0409_e12/sparse.rs",
+    "reduction/examples/d0409_e12/weight.rs",
+    "reduction/examples/d0409_lower/deep_fit.rs",
+    "reduction/examples/d0409_lower/deep_plan.rs",
+    "reduction/examples/d0409_outer_weights/poly.rs",
+    "reduction/examples/d0409_s95_input.rs",
+    "reduction/examples/sector215_outer.rs",
+    "reduction/examples/two_loop_s95_fibre/control.rs",
+    "reduction/examples/two_loop_s95_fibre/corners.rs",
+    "reduction/examples/two_loop_s95_fibre/expression.rs",
+    "reduction/examples/two_loop_s95_fibre/fibre.rs",
+    "reduction/examples/two_loop_s95_fibre/outer.rs",
+    "reduction/fixtures/two-loop-d0409-paper95-archived-recurrence.json.gz",
+    "reduction/fixtures/two-loop-gg-d0409-source.json",
+    "reduction/fixtures/two-loop-gg-d0496-all-helicity-checks.json",
+    "reduction/fixtures/two-loop-gg-d0496-complete-native-physical.json.gz",
+    "reduction/fixtures/two-loop-gg-d0496-mask223-physical.json.gz",
+    "reduction/fixtures/two-loop-gg-d0937-complete-native-physical.json.gz",
+    "reduction/fixtures/two-loop-gg-d0937-mask223-physical.json.gz",
+    "reduction/fixtures/two-loop-gg-light-box-born.json",
+    "reduction/fixtures/two-loop-gg-s95-all-five-outer-reduction.json.gz",
+    "reduction/fixtures/two-loop-gg-sector151-ledger.json",
+    "reduction/fixtures/two-loop-gg-sector213-ledger.json",
+    "reduction/fixtures/two-loop-gg-sector87-ledger.json",
+    "reduction/fixtures/two-loop-gg-shared-five-line-T1-physical.json",
+    "reduction/sector215_born/archive.py",
+    "reduction/sector215_born/born.json",
+    "reduction/sector215_born/inputs.json",
+    "reduction/sector215_born/replay.py",
+    "reduction/sector215_born/support.py",
+    "reduction/sector215_upstream/checks.py",
+    "reduction/sector215_upstream/fixtures/plan.json",
+    "reduction/sector215_upstream/pipeline.py",
+    "reduction/sector215_upstream/provenance.py",
+    "reduction/sector215_upstream/replay.py",
+    "reduction/sector215_upstream/replay.sh",
+    "reduction/sector215_upstream/weights.py",
+    "reduction/sector247_feed/daughter215-weights.json.gz",
+    "reduction/sector247_feed/triangle-plans.json.gz",
+    "reduction/sector254_feed/native-words.json.xz",
+    "reduction/src/d0409/reference.rs"
+  ],
+  "measured_worktree_git_tree": "1c644e9b972d7b9ef381253b1a238437396414c8",
+  "previous_full_plan_rediscovery": {
+    "cpu_time_recorded": false,
+    "logical_plan_sha256": "b4f5637727348eb10b83b4b1b5904e5a00a25ef3c5cb47ff02a0cb9e27fccf3b",
+    "wall_seconds": 2181.99
+  },
+  "reduction_digest_rule": "Look up the listed paths in the release manifest and hash the resulting path-to-digest mapping using json.dumps(sort_keys=True,separators=(',',':')). The later manifest authenticator and separate review utilities are outside the measured reduction paths.",
+  "schema": "pp-tth.native-215-upstream-archive-validation.v1",
+  "signed_coefficient_canonical_json_sha256": "5e9e58d9fa0a2be420fa2686944bb910d0227dfa13f6a424ebc15cadd0471a26",
+  "signed_replay_sha256": "ccad38f3a519ef58a54c60ade5e4fce77b7f9d0c00a3b5d0ccff464913098aab",
+  "source_and_input_set_sha256": "79cc27ab37082ea4021dfd1058e037a6998b8b175610fdbc1c887d1c41da9ee7",
+  "source_and_input_set_sha256_rule": "SHA-256 of UTF-8 json.dumps(measured manifest inputs minus Markdown, sort_keys=True, separators=(',',':')).",
+  "standalone_comparisons_with_cached_dependencies": {
+    "adapter_and_signed_entry_with_support_from_shipped_upstream_coefficients": {
+      "child_system_cpu_seconds": 0.40875,
+      "child_user_cpu_seconds": 4.261188,
+      "peak_child_rss_KiB": 194252,
+      "wall_seconds": 4.732907456345856
+    },
+    "signed_entry_from_published_coefficients_with_support": {
+      "child_system_cpu_seconds": 0.331773,
+      "child_user_cpu_seconds": 3.488465,
+      "peak_child_rss_KiB": 160268,
+      "wall_seconds": 3.870512933470309
+    },
+    "signed_entry_from_published_coefficients_without_support": {
+      "child_system_cpu_seconds": 0.095839,
+      "child_user_cpu_seconds": 1.171069,
+      "peak_child_rss_KiB": 52264,
+      "wall_seconds": 1.285144079476595
+    }
+  },
+  "trace_scope": "Native weight production and signed-packet adaptation tested in a separate Git export outside the live repository. Trace counts cover successful and attempted openat/openat2 calls, including the runtime.",
+  "validation_source_base": "fb5171cdb30cc2f2f746163a1fc9995fd9acc397"
+}

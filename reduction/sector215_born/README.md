@@ -34,22 +34,31 @@ poles are $6.07\times10^{-20}$ and $2.90\times10^{-18}$ GeV⁻² respectively,
 at the level of the numerator fits.
 
 The 312 reached mask-223 pivots produce 1,434 six-line daughters, including
-the 422 above. The archived T1 reduction has 610 proper outer labels, with
-46 carrying zero weight across the original 42 outer columns at this point.
-The remaining 564 feed the ordinary reduction. Of the 81 upper rows, 62
+the 422 above. The original 42 outer columns and the 45 columns in the
+upstream replay give the same 610 proper labels. At this event, 564 carry
+nonzero physical weight and 46 vanish across all columns. Generic integer
+weights at the same event activate all 46. [Same-chart controls](../sector215_upstream/fixtures/checks-zero-support.json)
+
+Of the 81 upper rows, 62
 carry weight. Native mask 247 has **297 active words** (75 native and 222
 active upper-row tails). Its separate release reduces the parent and gives its
 signed feed to T1[78,79], including the 115 labels shared with this selection.
-Five of its non-scaleless daughters and the three mask-255 masters
+Its native-245 daughter also has a signed projection onto T1[85,86]. The
+mask-247 ledger tracks that daughter’s proper remainder and the other four
+open daughter reductions. The three mask-255 masters
 `(1,1,1,1,1,1,1,1,0,0,j)` with $j=-2,-1,0$ remain open.
 [Native mask-247 feed](../sector247_feed/README.md)
 
 ## D0496 spin-fit variation
 
 The central affine spin fit uses samples at $D_s=6,8$, denoted $L_{68}$.
-The packed column is $2c'+{\rm fl}(3c')\epsilon$. Separate total and induced
-reductions of $c'$ supply the missing $c'\epsilon^2$, with $c'$ taken as
-exactly half the packed constant. At s4 and decimal $m_t$, the resulting
+The packed column has intercept $2c'$ and a slope converted separately from the
+Cartesian $3c$ coefficients. At the native-word level none of its 10,318 complex
+slopes equals exact $3c'$ or the binary64 product of rounded $c'$ by three.
+Separate total and induced reductions of $c'$ supply $c'\epsilon^2$, with $c'$
+exactly half the packed intercept. [Word-level measurements](../sector215_upstream/fixtures/weights-receipt.json)
+
+At s4 and decimal $m_t$, the resulting
 $P-L_{68}$ shifts are as follows, in GeV⁻².
 
 | D0496 weight | Raw finite shift | Exp finite shift |
@@ -122,13 +131,4 @@ The historical ten-column fixed-chart run took **2,743.4 s**, including
 took **454.8 s** with the existing plan. Both timings apply to the archived
 event. The planner and outer recurrence enforce the event identity.
 
-With the historical campaign and independent review artifacts on itphlies,
-the following stdlib command regenerates the 4,951,147-byte archive in about
-2 seconds. Its SHA-256 is `7e748eebf073b4a0f413053550a8831bbc60b8b2372f04b0c7ad873e267bac31`.
-
-```sh
-campaign=checks/native-campaign/s95-mask215-allspin-SnUxZaqX
-audit=checks/native-campaign/coordinator-mask215-review-O6e22V0D/audit
-python -B -I reduction/sector215_born/archive.py "$campaign" "$audit/spinfit_cprime" "$audit/fresh_field" /tmp/mask215-coefficients.json.gz
-cmp /tmp/mask215-coefficients.json.gz reduction/sector215_born/coefficients.json.gz
-```
+The full numerator replay starts from the tracked 16-helicity packets for D0937, D0939 and D0496. It reconstructs all 13 coefficient columns, adapts them to this entry and reproduces the signed result. Its short example runs the same entry directly on the shipped upstream coefficients. The historical archive assembly remains available in `archive.py`. [Portable numerator-to-Born replay](../sector215_upstream/METHOD.md#replay)

@@ -345,7 +345,7 @@ def spin_variations(cells, form):
         check_full_shift(
             fits[name]["packed_linear"], fits[name]["full_quadratic_minus_L68"]
         )
-        # The packed linear coefficient differs slightly from exactly 3*c' in binary64.
+        # Separate Cartesian-to-native conversion makes the packed slope differ slightly from 3*c'.
         roundoff = form(linear([(1, 0, lin), (-2, 0, c), (-3, 1, c)]))[BINARY]
         require(
             max(abs(mp.mpf(z)) for b in BOUNDARIES for z in roundoff[b]["raw"])
@@ -420,9 +420,15 @@ def cumulatives(flav, tag, central, priors):
     return out
 
 
-def replay():
+def replay(coefficient_path=None):
     mp.mp.dps = 80
-    packet = data("coefficients")
+    published = data("coefficients")
+    if coefficient_path is None:
+        packet = published
+    else:
+        raw = Path(coefficient_path).read_bytes()
+        packet = json.loads(gzip.decompress(raw) if raw.startswith(b"\x1f\x8b") else raw)
+        require(packet == published, "Recalculated coefficient packet differs from the published handoff")
     roots, masters, links = physics_inputs(packet)
     cells = {}
     root_names = None
@@ -524,8 +530,13 @@ if __name__ == "__main__":
         action="store_true",
         help="also check the native support of both flavours",
     )
+    parser.add_argument(
+        "--coefficients",
+        type=Path,
+        help="use a recalculated signed coefficient packet (JSON or gzip) for the archived event",
+    )
     args = parser.parse_args()
-    result = replay()
+    result = replay(args.coefficients)
     if args.support:
         import support
 

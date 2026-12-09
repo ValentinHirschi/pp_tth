@@ -212,6 +212,7 @@ pub(super) fn discover(
     all_proper: bool,
     s95: bool,
     family: Family,
+    extra_limits: &[(i16, i16, i16)],
 ) -> Result<(), String> {
     let started = Instant::now();
     let input: Input = load(path)?;
@@ -271,7 +272,7 @@ pub(super) fn discover(
         let mut attempts = vec![];
         let mut solved = None;
         let mut missing = vec![];
-        for limits in TRY {
+        for limits in TRY.into_iter().chain(extra_limits.iter().copied()) {
             let r = seek(
                 &targets,
                 &oracle,

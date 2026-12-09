@@ -1,0 +1,183 @@
+{
+ "plan_logical_sha256": "b4f5637727348eb10b83b4b1b5904e5a00a25ef3c5cb47ff02a0cb9e27fccf3b",
+ "event": [
+  "2343056035488559/4503599627370496",
+  "2343056035488559/281474976710656",
+  "-3963452720962105/2251799813685248",
+  "-2978458279212177/2251799813685248",
+  "-4671626480743829/2251799813685248",
+  "-6149756259985921/2251799813685248"
+ ],
+ "prime": 1000000007,
+ "epsilon": "3/17",
+ "targets": 685,
+ "scaleless": 158,
+ "sectors_and_final_ladder_rung": {
+  "87": [
+   2,
+   5,
+   6
+  ],
+  "91": [
+   2,
+   5,
+   6
+  ],
+  "93": [
+   2,
+   5,
+   6
+  ],
+  "94": [
+   4,
+   7,
+   8
+  ],
+  "83": [
+   2,
+   5,
+   6
+  ],
+  "85": [
+   2,
+   5,
+   6
+  ],
+  "86": [
+   3,
+   6,
+   9
+  ],
+  "89": [
+   2,
+   5,
+   6
+  ],
+  "90": [
+   4,
+   7,
+   8
+  ],
+  "92": [
+   4,
+   7,
+   8
+  ],
+  "82": [
+   3,
+   6,
+   9
+  ],
+  "84": [
+   3,
+   6,
+   9
+  ]
+ },
+ "source_sha256_relative_to_reduction_examples": {
+  "d0409_bubble/algebra.rs": "480aeb45ebd24661dd4e44346169d83397dacb479576e4bfe5820862b0bc49ae",
+  "d0409_bubble/feynman.rs": "7674f58c230f1b184d53a853869bab975e67a224427e86a39bff895c32d05748",
+  "d0409_bubble/project.rs": "bccbf1938ea44833454a404ebaf188fcd14e8db46befe92a183bdcbecd2025bb",
+  "d0409_deep.rs": "a3768e94c7b4cbe1b0360ff4325aa92baac2a12ff62f7515b888a263bad98d99",
+  "d0409_e12/s95_promotion.rs": "0496807612ac05a43d872b51aaae8b5efcd68f5080f50b9ce56abf07501540be",
+  "d0409_e12/weight.rs": "584c844064fb17df80a7db6a117de7860f837dcefcb687c761a99d27f874d5ba",
+  "d0409_lower/deep_fit.rs": "553c17fc94276c764c979cd821545d709acdf775b70ee170d7d78ccf28a74058",
+  "d0409_lower/deep_plan.rs": "b50f83489c53ce0d5392ecf9f77694ba1c1a0a19d8900f7ddd2de3b5133960fe",
+  "d0409_outer_weights/poly.rs": "b249bfdc5bd64752fc74550037401a8f51ac5a88c425cad20db103441f1ab4b4",
+  "d0409_s95_input.rs": "4209546be61fa216f69f632afa9d434207e7580cb42922bda0bf7dd11713d56d",
+  "sector215_outer.rs": "d01c474780da88f4dc445359d612649a3e26184312c502bee44ace85d8d05550",
+  "two_loop_s95_fibre/control.rs": "b7a59b164900a8f290b7a6fbd7e1ccf21dc56e3beab5c244a3dd2dedc7fe8586",
+  "two_loop_s95_fibre/corners.rs": "2119539a59c593c5749618da50b063bc37f159c75a2ff026b6c117a1f8958292",
+  "two_loop_s95_fibre/expression.rs": "17bc24928ae911f09a6336cfdc225409a01b0a63f91bf7df25e3b5a4c0c589da",
+  "two_loop_s95_fibre/fibre.rs": "92fe61c38f031849f861d43bc362fdf1742ac90dda00d7395a6b0c6991e9a159",
+  "two_loop_s95_fibre/outer.rs": "6167f5be2124a8b04aa24f92906e0418b41bab57ed201afa0027d13a374d8b6b"
+ },
+ "primitive_helicity_packets": {
+  "D0937-D0939": {
+   "path": "benchmarks/two-loop-D0937-D0939-all-helicity-numerator.json.gz",
+   "logical_json_sha256": "90a441b649b3b002da3c81842dd961e2f63878058ab74237ca4057568236b33b",
+   "Cartesian_source_sha256_recorded_by_producer": [
+    "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6",
+    "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+   ],
+   "rows": 9870,
+   "row_encoding": "[canonical integral, b, integers]. Divide integers by 2^b. Each of the 16 helicities stores Re N0, Im N0, Re N1, Im N1 in order.",
+   "spin_order": "h=8i1+4i2+2it+itbar, with bit 0 for negative helicity and 1 for positive.",
+   "model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+   "affine_regulator_degree": 1
+  },
+  "D0939-minus-D0937": {
+   "path": "benchmarks/two-loop-D0939-minus-D0937-all-helicity-numerator.json.gz",
+   "logical_json_sha256": "9325811e44aa4a8ae107e4968e1301cdaecc15ac6ac85679264a681e5e4c81bb",
+   "Cartesian_source_sha256_recorded_by_producer": [
+    "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6",
+    "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+   ],
+   "rows": 9870,
+   "row_encoding": "[canonical integral, b, integers]. Divide integers by 2^b. Each of the 16 helicities stores Re N0, Im N0, Re N1, Im N1 in order.",
+   "spin_order": "h=8i1+4i2+2it+itbar, with bit 0 for negative helicity and 1 for positive.",
+   "model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+   "affine_regulator_degree": 1
+  },
+  "D0496": {
+   "path": "benchmarks/two-loop-D0496-all-helicity-numerator.json.gz",
+   "logical_json_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652",
+   "Cartesian_source_sha256_recorded_by_producer": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb",
+   "rows": 10318,
+   "row_encoding": "[canonical integral, cells]. Each column has five integers b, Re N0, Im N0, Re N1, Im N1; divide each of the last four by 2^b. N0 and N1 are the epsilon^0 and epsilon^1 coefficients.",
+   "spin_order": "h=8i1+4i2+2it+itbar, with bit 0 for negative helicity and 1 for positive.",
+   "model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+   "affine_regulator_degree": 1
+  }
+ },
+ "single_helicity_native_anchors": {
+  "D0937": {
+   "path": "benchmarks/two-loop-D0937-uncut-scalar-numerator.json.gz",
+   "rows": 9870,
+   "source_cartesian_sha256": "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+   "cartesian_monomials_in_original_fit": 3616,
+   "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+   "helicity_index": 11,
+   "ordered_colour_index": 2,
+   "cubic_spin_degree_bound": 1
+  },
+  "D0939": {
+   "path": "benchmarks/two-loop-D0939-uncut-scalar-numerator.json.gz",
+   "rows": 9870,
+   "source_cartesian_sha256": "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c",
+   "cartesian_monomials_in_original_fit": 3616,
+   "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+   "helicity_index": 11,
+   "ordered_colour_index": 2,
+   "cubic_spin_degree_bound": 1
+  },
+  "D0496": {
+   "path": "benchmarks/two-loop-D0496-uncut-scalar-numerator.json.gz",
+   "rows": 10318,
+   "source_cartesian_sha256": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb",
+   "cartesian_monomials_in_original_fit": 4062,
+   "native_id": "0506b4a19e9837e954e4db7920bb4796",
+   "helicity_index": 11,
+   "ordered_colour_index": 2,
+   "cubic_spin_degree_bound": 1
+  }
+ },
+ "mass": {
+  "archived_h": "2343056035488559/4503599627370496",
+  "decimal_h": "1562500/3003289",
+  "binary64_mt_GeV": "3048725841497293/17592186044416",
+  "decimal_mt_GeV": "1733/10"
+ },
+ "earlier_D0496_Cartesian_conversion": {
+  "path": "reduction/fixtures/two-loop-gg-d0496-all-helicity-checks.json",
+  "degree_two_control": {
+   "words": 10318,
+   "c_at_epsilon0_equals_half_of_2c_column_exactly": true,
+   "c_at_epsilon2_minus_bound_equals_minus_2c_column_at_epsilon0_exactly": true,
+   "c_at_epsilon2_epsilon1_part_plus_3c_column_max_abs": 1.7343274426551435e-21,
+   "relative_to_largest_3c_coefficient": 4.942752648609465e-17,
+   "meaning": "The native converter (spin_degree.rs) maps raw (0,0,c) to (-2c,-3c): P-L = 2c+3c eps+c eps^2. Each epsilon order is converted by the same eps-independent linear map, so c eps^2 converts to eps^2 times the converted c, which is half of the packed epsilon^0 shift column."
+  },
+  "same_scalar_rows_across_fits_all_16": true
+ }
+}

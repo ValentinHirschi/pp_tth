@@ -189,7 +189,9 @@ fn oracle(point: &[String; 6], p: u64, e: u64) -> Result<reference::Reference, S
 fn main() -> Result<(), String> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(|s| s.as_str()) {
-        Some("plan" | "all-proper-plan" | "s95-plan" | "t2-plan") if args.len() == 6 => {
+        Some("plan" | "all-proper-plan" | "s95-plan" | "s95-extended-plan" | "t2-plan")
+            if args.len() == 6 =>
+        {
             plan::discover(
                 &args[1],
                 args[2].parse::<u64>().map_err(|e| e.to_string())?,
@@ -197,11 +199,16 @@ fn main() -> Result<(), String> {
                 args[4].parse::<usize>().map_err(|e| e.to_string())?,
                 &args[5],
                 args[0] == "all-proper-plan",
-                args[0] == "s95-plan",
+                matches!(args[0].as_str(), "s95-plan" | "s95-extended-plan"),
                 if args[0] == "t2-plan" {
                     Family::T2
                 } else {
                     Family::T1
+                },
+                if args[0] == "s95-extended-plan" {
+                    &[(3, 6, 9), (4, 7, 9)]
+                } else {
+                    &[]
                 },
             )
         }

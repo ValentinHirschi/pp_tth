@@ -1,0 +1,198 @@
+{
+ "description": "Historical elapsed-time records from the producer. The warmed 1,873.345 s comparison ended by comparing coefficient packets. The current clean full traversal into the signed normal entry with elapsed and child CPU times is recorded separately.",
+ "current_full_signed_timing": "validation.json",
+ "clean_archive_replay_tracked_plan": {
+  "git_head": "0447764d86d08fc38d5ee6c9a4c337627bec683d",
+  "note": "git archive of HEAD plus the release files only; cold Cargo build (new workspace path, intermediates in the inherited CARGO_BUILD_BUILD_DIR); 4 local jobs; load average 250-650 on 384 cores",
+  "end_to_end_wall_seconds": 4636.999,
+  "stage_wall_seconds": {
+   "inputs": 0.237,
+   "provenance": 0.084,
+   "build": 2436.783,
+   "weights": 84.614,
+   "outer": 587.197,
+   "merge": 2.096,
+   "sources": 168.126,
+   "plan": 0.257,
+   "fits": 1204.862,
+   "handoff": 1.563,
+   "check_outer": 35.64,
+   "check_anchor": 3.356,
+   "check_fresh": 67.146,
+   "check_support": 22.015,
+   "negative": 19.579,
+   "verify": 1.914,
+   "downstream": 0.699
+  },
+  "jobs": 4,
+  "plan_mode": "tracked",
+  "python": "3.14.10",
+  "cpus": 384,
+  "loadavg_at_end": [
+   268.65966796875,
+   297.75048828125,
+   336.501953125
+  ],
+  "outer_seconds_per_group": {
+   "n_l1/r0": 111.854,
+   "n_l1/r1": 157.716,
+   "n_l1/r2": 198.645,
+   "n_l1/r3": 203.859,
+   "n_l1/r4": 190.725,
+   "n_l1/r5": 147.389,
+   "n_l0/r0": 92.676,
+   "n_l0/r1": 136.258,
+   "n_l0/r2": 186.031,
+   "n_l0/r3": 164.201,
+   "n_l0/r4": 170.335,
+   "n_l0/r5": 167.417,
+   "n_l0/r6": 120.034
+  },
+  "fit_seconds_per_column": {
+   "n_l1-total-16": 307.635,
+   "n_l1-induced-16": 308.406,
+   "n_l1-total-17": 289.322,
+   "n_l1-total-18": 316.364,
+   "n_l1-total-19": 333.453,
+   "n_l0-total-16": 335.933,
+   "n_l0-induced-16": 343.559,
+   "n_l0-total-17": 335.63,
+   "n_l0-total-18": 336.466,
+   "n_l0-total-19": 270.798,
+   "n_l0-induced-19": 271.626,
+   "n_l0-total-20": 275.82,
+   "n_l0-induced-20": 290.352
+  },
+  "weights_seconds": {
+   "read_decode": 34.108166550286114,
+   "build_columns": 15.429268311709166,
+   "total": 81.24616043176502
+  }
+ },
+ "development_run_same_code": {
+  "fits_4_parallel_wall_seconds": 1290,
+  "per_column_fit_seconds": {
+   "n_l1-total-16": 343.742,
+   "n_l1-induced-16": 344.971,
+   "n_l1-total-17": 338.985,
+   "n_l1-total-18": 344.965,
+   "n_l1-total-19": 303.634,
+   "n_l0-total-16": 357.311,
+   "n_l0-induced-16": 279.495,
+   "n_l0-total-17": 328.912,
+   "n_l0-total-18": 327.914,
+   "n_l0-total-19": 442.552,
+   "n_l0-induced-19": 338.706,
+   "n_l0-total-20": 340.047,
+   "n_l0-induced-20": 334.028
+  },
+  "outer_6_parallel_wall_seconds": 354,
+  "sources_6_parallel_wall_seconds": 104,
+  "check_fresh_wall_seconds": 106
+ },
+ "archived_campaign_reference": {
+  "plan_discovery_seconds": 2455.2,
+  "full_campaign_replay_seconds": 2743.4
+ },
+ "clean_archive_replay_fresh_plan": {
+  "stage_wall_seconds": {
+   "inputs": 0.174,
+   "provenance": 0.061,
+   "build": 0.596,
+   "weights": 64.64,
+   "outer": 516.339,
+   "merge": 1.879,
+   "sources": 158.298,
+   "plan": 2181.99,
+   "fits": 1073.056,
+   "handoff": 1.537,
+   "check_outer": 35.291,
+   "check_anchor": 3.315,
+   "check_fresh": 59.08,
+   "check_support": 23.117,
+   "negative": 17.189
+  },
+  "fit_seconds_per_column": {
+   "n_l1-total-16": 308.116,
+   "n_l1-induced-16": 300.533,
+   "n_l1-total-17": 305.436,
+   "n_l1-total-18": 303.744,
+   "n_l1-total-19": 264.313,
+   "n_l0-total-16": 263.644,
+   "n_l0-induced-16": 246.864,
+   "n_l0-total-17": 261.424,
+   "n_l0-total-18": 266.059,
+   "n_l0-total-19": 268.133,
+   "n_l0-induced-19": 243.539,
+   "n_l0-total-20": 265.519,
+   "n_l0-induced-20": 261.994
+  },
+  "note": "warm Cargo target; plan rediscovered with sector215_deep_ext and equal to the tracked plan in content; first run stopped at the manifest stage because the plan digest then included its wall-time field (fixed: content digest); handoff, verify and downstream equality re-run on this work directory afterwards and pass"
+ },
+ "producer_final_tracked_plan_warm": {
+  "end_to_end_wall_seconds": 1873.345,
+  "stage_wall_seconds": {
+   "inputs": 0.21,
+   "provenance": 0.076,
+   "build": 0.52,
+   "weights": 74.293,
+   "outer": 466.816,
+   "merge": 1.337,
+   "sources": 134.075,
+   "plan": 0.15,
+   "fits": 1054.341,
+   "handoff": 1.797,
+   "check_outer": 36.01,
+   "check_anchor": 3.137,
+   "check_fresh": 54.361,
+   "check_support": 25.448,
+   "negative": 17.268,
+   "verify": 2.344,
+   "downstream": 0.44
+  },
+  "jobs": 4,
+  "plan_mode": "tracked",
+  "python": "3.14.10",
+  "cpus": 384,
+  "loadavg_at_end": [
+   245.705078125,
+   249.09912109375,
+   258.50439453125
+  ],
+  "outer_seconds_per_group": {
+   "n_l1/r0": 90.279,
+   "n_l1/r1": 117.946,
+   "n_l1/r2": 153.841,
+   "n_l1/r3": 156.404,
+   "n_l1/r4": 150.69,
+   "n_l1/r5": 148.924,
+   "n_l0/r0": 82.119,
+   "n_l0/r1": 114.122,
+   "n_l0/r2": 133.07,
+   "n_l0/r3": 144.292,
+   "n_l0/r4": 157.938,
+   "n_l0/r5": 146.55,
+   "n_l0/r6": 97.571
+  },
+  "fit_seconds_per_column": {
+   "n_l1-total-16": 261.294,
+   "n_l1-induced-16": 262.471,
+   "n_l1-total-17": 260.812,
+   "n_l1-total-18": 275.46,
+   "n_l1-total-19": 266.665,
+   "n_l0-total-16": 266.895,
+   "n_l0-induced-16": 259.015,
+   "n_l0-total-17": 273.958,
+   "n_l0-total-18": 257.016,
+   "n_l0-total-19": 259.297,
+   "n_l0-induced-19": 263.638,
+   "n_l0-total-20": 245.59,
+   "n_l0-induced-20": 275.697
+  },
+  "weights_seconds": {
+   "read_decode": 25.058653119951487,
+   "build_columns": 13.36164533905685,
+   "total": 71.38908704090863
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+  "clean_review": {
+    "clean_archive_has_untracked_campaigns": false,
+    "dots_matched": 90,
+    "dots_total": 90,
+    "merged_matched": 45,
+    "merged_total": 45,
+    "new_column_n_l0_total_20_full_384prime_fit_matched_manifest": true,
+    "plan_content_matched": true,
+    "reports_matched": {
+      "check-anchor.json": true,
+      "check-outer.json": true,
+      "check-support.json": true,
+      "outer-labels.json": true,
+      "weights-receipt.json": true
+    },
+    "weights_export_matched": 2,
+    "weights_export_total": 2
+  },
+  "corruption_controls": {
+    "S84_drop_last": {
+      "every_source_e11_rejected": true,
+      "unresolved_source": [
+        0,
+        1,
+        -6,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weighted_e11_rejected": false,
+      "weighted_e9_rejected": false
+    },
+    "S87_drop_first": {
+      "every_source_e11_rejected": true,
+      "weighted_e9_rejected": true
+    },
+    "cprime_halved_before_outer": {
+      "differs_from_exact_fit": true,
+      "propagated_exact_factor_half_mod_p1_all_34_components": true,
+      "rejected_by_stdlib_e11_replay": true
+    },
+    "outer_mutate_mass_rejected": true,
+    "outer_mutate_swap_rejected": true,
+    "plan_moved_event_rejected": true,
+    "plan_mutated_operator_rejected": true,
+    "plus_one_in_single_dot9_source": {
+      "components_changed": 2,
+      "detected": true
+    }
+  },
+  "fresh_fields": [
+    {
+      "epsilon": "41/107",
+      "prime": 1900000043
+    },
+    {
+      "epsilon": "-53/127",
+      "prime": 2000000011
+    }
+  ],
+  "fresh_fields_disjoint_from_prior_and_release": true,
+  "fresh_original_equation_and_fit_results": {
+    "H11_orientation_sum_at_p1": true,
+    "all_13_columns_dot9_probe_vs_handoff_fit_at_both_fresh_fields": true,
+    "all_13_columns_e11_stdlib_replay_fwd_at_p1_and_rev_at_p2": true,
+    "randomly_shuffled_row_order_elimination_e11_at_p1": {
+      "n_l0-induced-20": {
+        "matched_exact_fit_mod_p1": true,
+        "seed": 20261212
+      },
+      "n_l0-total-16": {
+        "matched_exact_fit_mod_p1": true,
+        "seed": 20261210
+      },
+      "n_l0-total-20": {
+        "matched_exact_fit_mod_p1": true,
+        "seed": 20261211
+      },
+      "n_l1-total-16": {
+        "matched_exact_fit_mod_p1": true,
+        "seed": 20261209
+      }
+    },
+    "route_B_equals_route_A_at_p1": {
+      "n_l^0": {
+        "conjugated_projector_detected": true,
+        "exact_match_34_components": true,
+        "single_helicity_drops_detected": 16
+      },
+      "n_l^1": {
+        "conjugated_projector_detected": true,
+        "exact_match_34_components": true,
+        "single_helicity_drops_detected": 16
+      }
+    },
+    "total_e11_replay_runs_passed": 26,
+    "total_probe_vs_fit_components_verified": 884
+  },
+  "full_384_prime_review_fits": [
+    "n_l0-total-20"
+  ],
+  "generic_rational_mass_inner_fibre_only": {
+    "circuit_nodes": 117747,
+    "distinct_outer_columns_hit_at_generic_point": 545,
+    "evaluation_seconds": 0.238,
+    "fixture_mass_ratio": "1562500/3003289",
+    "fixture_schema": "pp-tth-S95-all-five-tensor-bubble-v1",
+    "fixture_variables": [
+      "D",
+      "s",
+      "t13",
+      "t14",
+      "t23",
+      "t24"
+    ],
+    "generic_rational_point_D_s_t13_t14_t23_t24": [
+      "29/7",
+      "13/2",
+      "-7/5",
+      "-11/7",
+      "-17/9",
+      "-23/11"
+    ],
+    "nonzero_fibre_cells_at_generic_point": 21274,
+    "sector215_outer_mass_ratio": "2343056035488559/4503599627370496",
+    "singular_pivots_encountered": 0,
+    "total_fibre_cells_evaluated": 21274
+  },
+  "git_base_of_external_clean_archive": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+  "independence": "The e11 replay differentiates selected original identities and reduces each individual input. The alternate implementation uses a different dotted-slot embedding from the e9 Rust path. The review also permuted the selected equations in four runs. Both paths use the same selected plan and physical source.",
+  "native_direct_poles": {
+    "n_l^0": {
+      "eps_m3_master_weight0_vanishes_on_those_rows": true,
+      "eps_m3_nonzero_coeff_rows": [
+        39,
+        41,
+        43,
+        45,
+        78,
+        79
+      ],
+      "eps_m4_exact_zero_all_19_rows": true
+    },
+    "n_l^1": {
+      "eps_m3_master_weight0_vanishes_on_those_rows": true,
+      "eps_m3_nonzero_coeff_rows": [
+        39,
+        41,
+        43,
+        45,
+        78,
+        79
+      ],
+      "eps_m4_exact_zero_all_19_rows": true
+    }
+  },
+  "original_review_report_sha256": {
+    "audit_01_provenance_archive_freshness.json": "00dad02f55fa8b88b0da5a0aa39a90d3d68d07e612e73b49af4cc495cfb94d1d",
+    "audit_02_raw_packets_weights_spinfit_parents.json": "e6e1e1ad5be2c1d0cc329e02f4367167c4dcd8c0a25fca969266b5306ae3a257",
+    "audit_03_handoff_downstream_and_outer_split.json": "3ec39f5241bb67c7cb8f09e155a15184291207a3141bfeaed9cb124e63e4a647",
+    "audit_04_independent_clean_replay_and_fresh_probes.json": "6e8d48a50cee22384b64efe208f734e3a2f4a073d52934a95940c0cccd2ef891",
+    "audit_05_generic_5inv_and_rational_eps_audit.json": "86963ba070937af1ce5e7db1e05625ad7b3e985de5112dd66122617b8e48e2d8"
+  },
+  "original_review_script_sha256": {
+    "audit_01_provenance_archive_freshness.py": "b98c59ea63244c8406c841d6751b483ff381fc8c163bd0b7847e2a063ee49148",
+    "audit_02_raw_packets_weights_spinfit_parents.py": "e80cd99a59221696b14f880c1574494bb7b4bcb08164f1f61dd9963662be9606",
+    "audit_03_handoff_downstream_and_outer_split.py": "4a54c6393eac572df3648bac64f4caab46552baf249e5429d90449d7312b2eea",
+    "audit_04_independent_clean_replay_and_fresh_probes.py": "2fe228fb257a6c5cb61885cdaeb94b6052471be23db5b82804b8337f0951dbfd",
+    "audit_05_generic_5inv_and_rational_eps_audit.py": "3884194b5c2dab6c56e322fb8f76fcd64a2844aaf5064483c55f751af317cbec"
+  },
+  "parent247_word_overlap": {
+    "exact_match_with_active_297_mask247": true,
+    "new_in_sector247_feed_not_in_438": 435,
+    "only_in_sector215_upstream_438": 323,
+    "sector247_feed_daughter_mask215_words": 550,
+    "sector247_feed_parent_targets": 297,
+    "shared_with_sector215_upstream_438_labels": 115,
+    "union_of_438_and_550": 873
+  },
+  "physical_handoff": {
+    "all_13_downstream_fresh_probe_match": true,
+    "all_13_ordinary_exact_string_equal": true,
+    "all_13_six_line_exact_string_equal": true,
+    "max_ordinary_poly_degree_num_den": [
+      13,
+      14
+    ],
+    "max_six_line_poly_degree_num_den": [
+      9,
+      12
+    ],
+    "non_coprime_rational_functions": 0,
+    "ordinary_pole_order_histogram_across_442_components": {
+      "0": 26,
+      "1": 364,
+      "2": 52
+    },
+    "total_exact_rational_functions_verified": 494
+  },
+  "review_stage_seconds": {
+    "check_anchor": 2.711,
+    "check_outer": 33.796,
+    "check_support": 20.614,
+    "fit_n_l0_total_20_full_384_primes": 242.027,
+    "independent_fresh_field_checks": 117.147,
+    "inputs": 0.158,
+    "merge": 1.138,
+    "non_tautological_corruption_controls": 59.422,
+    "outer": 432.602,
+    "plan_tracked": 0.173,
+    "provenance": 0.049,
+    "sources": 129.673,
+    "stage_clean_archive": 1.164,
+    "weights": 52.238
+  },
+  "review_wall_time_seconds": 1094.341,
+  "same_chart_synthetic_weight_activation": {
+    "random_all_438": [
+      610,
+      46
+    ],
+    "random_only_n3_1_n5_1": [
+      150,
+      0
+    ],
+    "random_only_n3_1_n5_3": [
+      610,
+      46
+    ]
+  },
+  "same_chart_synthetic_weight_counts_order": [
+    "nonzero_proper_labels",
+    "physical_zeros_activated"
+  ],
+  "schema": "pp-tth.native-215-independent-review.v1",
+  "scope": "Independent fixed-500-GeV engineering and mathematical review of the producer package before release corrections.",
+  "shared_inputs_and_implementations": [
+    "archived dyadic graph numerators",
+    "event and masses",
+    "selected ordinary IBP definitions and operators",
+    "T1 basis, roots and physical master banks",
+    "physical downstream assembly code"
+  ],
+  "signed_at_80_digits": true,
+  "signed_finite_s4_decimal_normalization_GeV_minus2": {
+    "n_l0_from_223": "-0.034547601389078771539391219700377472",
+    "n_l0_native_direct": "-0.019187722295451699012081625154986259",
+    "n_l0_native_plus_223": "-0.053735323684530470551472844855363731",
+    "n_l0_spin_L67_minus_L68_total": "-2.3163573789605299747149156923749545e-12",
+    "n_l0_spin_L78_minus_L68_total": "5.4240733911350633741484929210706636e-12",
+    "n_l0_spin_P_minus_L68_total": "-7.4961111520195072961989469491596296e-12",
+    "n_l0_spin_c_eps2_total": "1.8660109739460544630216780472814325e-13",
+    "n_l1_from_223": "0.00082756743562792387919584585794282065",
+    "n_l1_native_direct": "-0.00027351438826578925602368830078034664",
+    "n_l1_native_plus_223": "0.00055405304736213462317215755716247401"
+  },
+  "spin_packing_minus_exact_2_plus_3eps_cprime": {
+    "induced": {
+      "max_rel_coeff_residual_across_19_T1_rows_orders_m4_to_0": "9.479e-16",
+      "physical_s4_raw_residual_GeV_minus2": [
+        "0.0",
+        "6.0467422139229869046680849263330016e-31",
+        "3.9544954665903047183814575678045826e-29",
+        "2.4380744690102891541647087024500466e-28",
+        "3.0507939926138472589012255026595598e-28"
+      ]
+    },
+    "total": {
+      "max_rel_coeff_residual_across_19_T1_rows_orders_m4_to_0": "3.390e-16",
+      "physical_s4_raw_residual_GeV_minus2": [
+        "0.0",
+        "6.0467422139229869046680849263330016e-31",
+        "3.9544954665903047183814575678045826e-29",
+        "2.4380991101612347771000107386350304e-28",
+        "3.0692122494297051554836017299794547e-28"
+      ]
+    }
+  },
+  "spin_residual_normalizations": {
+    "T1": "The coefficient relative difference is the complex one-norm divided by the corresponding nonzero packed shift coefficient, over 19 masters and powers -4 through 0.",
+    "inputs": "The packed slope is compared to exact three times half the packed intercept. Native word relative error is complex one-norm divided by the one-norm of that word’s cprime.",
+    "physical": "Raw s4 interference for the difference, evaluated with the binary64 mass normalization; powers run -4 through 0 in each array."
+  }
+}
