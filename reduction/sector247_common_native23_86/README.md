@@ -158,7 +158,8 @@ This controls one explicit external prefactor. It is **not** evidence about any 
   - every decimal-m_t entry of the frozen blind predictions (72 values, plus 12 exact ε⁻⁴ zeros);
   - the absolute values of the review milestone's `mt_decimal_vs_binary64` entries: 6.76845e−19, 1.16808e−19, 2.97823e−18 and 4.72245e−20.
 * **Superseded:**
-  - **The binary64 series in the frozen blind predictions.** They used 4877960949324185/2⁴⁴ = 17.33 GeV, ten times too small, instead of float(173.3). The replay reproduces every one of them as that wrong rescaling, to 4.8e−28 relative. The same constant as a central value is a corruption the replay rejects.
+  - **The binary64 series in the frozen blind predictions.** They used 4877960949324185/2⁴⁸ = 17.33 GeV, ten times too small, instead of float(173.3). The replay reproduces every one of them as that wrong rescaling, to 4.8e−28 relative. The same constant as a central value is a corruption the replay rejects.
+    *Correction (2026-12-09): this line first printed the exponent as 2⁴⁴ (≈ 277.28 GeV); the constant is 4877960949324185/2⁴⁸ = 17.329998589 GeV, as in projections.json (MT_FROZEN). Prose only: no number, fixture or test changed.*
   - **The spin file's** 0.0928582 and 0.408591, which follow from the same wrong constant.
   - **The report's** 4.230e−19 and 1.861e−18, which match neither the correct shift nor the wrong constant.
 
