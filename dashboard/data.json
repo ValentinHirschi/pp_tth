@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T15:53:33Z",
-    "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+    "timestamp": "2026-12-09T16:19:53Z",
+    "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -46,7 +46,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0937+D0939 per light flavour raw finite +0.007167698852780776 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -97,6 +97,12 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -0.006262932322484008
+        },
+        {
+          "label": "500 GeV · native 247 → 165, T1[23]+T1[24] (complete grouped class) · D0937+D0939 per light flavour · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007167698852780776
         }
       ],
       "source_ids": [
@@ -130,7 +136,9 @@
         "c247-projections",
         "t145-release",
         "r3-release",
-        "t139-release"
+        "t139-release",
+        "n165-readme",
+        "n165-projections"
       ]
     },
     {
@@ -140,7 +148,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) have no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) have no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -209,6 +217,12 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -7.184384791499741e-07
+        },
+        {
+          "label": "500 GeV · native 247 → 165, T1[23]+T1[24] (complete grouped class) · D0496 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3203731228289699
         }
       ],
       "source_ids": [
@@ -248,7 +262,9 @@
         "ot8-readme",
         "ot8-results",
         "tri18-readme",
-        "tri18-results"
+        "tri18-results",
+        "n165-readme",
+        "n165-projections"
       ]
     },
     {
@@ -4868,7 +4884,7 @@
           "kind": "wall",
           "unit": "s",
           "value": null,
-          "detail": "Not computed: rows 5–10, 17–26 and exterior parents remain open."
+          "detail": "Not computed: at 9740de1 rows 5–10, 17–26 and exterior parents were open; at bd1fb45 rows 5–10, 17–22, 25, 26 and exterior parents still have no public value."
         }
       ],
       "source_ids": [
@@ -6282,6 +6298,145 @@
           "value": null,
           "detail": "Not timed as one job. A production run at one event and scale took 170–206 s (producer timers); the clean replay jobs took 170–196 s each."
         }
+      ]
+    },
+    {
+      "id": "n165-cost",
+      "stage": "IBP reduction",
+      "workload": "Native 247 → native 165 · T1[23], T1[24] · cluster CRT fits, review, contraction and public replays",
+      "summary": "One cluster job on the cost-free allocation (8 CPUs, 48 GB reserved) ran 17 stages in 1 h 29 m 30 s wall and 5 h 21 m 14 s CPU: the main fit took 2,432 s wall (10,167 CPU s) and the spin fit 1,895 s (8,045 CPU s). A first launch failed after 18 s on a launcher bug. The independent review's nine stage wall times sum to 2,272.69 s, with up to two concurrent stages, so the sum is neither CPU nor elapsed time. Contracting all classes takes 0.77 s; the public replay about 4 s, the 24 tests about 39 s, and the optional anchor 174–186 s per event.",
+      "scope": "Separate measurements that must not be added. They cover rows 23 and 24 of this one 247 row only; no new-point, cold-reproduction or full-amplitude cost was measured. Producer-local census and contractions took seconds.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Cluster stage times from the job's own perf counters and scheduler accounting (CET 13:30:48–15:00:18 = 12:30:48Z–14:00:18Z). Review wall times by perf_counter. Clean-archive times on the shared release host, archive extraction excluded; the steward's bd1fb45 quick check ran on the same host under mpmath 1.4.1.",
+      "measurements": [
+        {
+          "label": "Cluster job · main CRT fit (170 primes, 4 workers) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2432.2
+        },
+        {
+          "label": "Cluster job · main CRT fit · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 10166.96
+        },
+        {
+          "label": "Cluster job · spin CRT fit (166 primes) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1894.5
+        },
+        {
+          "label": "Cluster job · spin CRT fit · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 8044.82
+        },
+        {
+          "label": "Cluster job · plan discovery 165 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 179.9
+        },
+        {
+          "label": "Cluster job · plan discovery 167 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 63.2
+        },
+        {
+          "label": "Cluster job · 17 stages, 8 CPUs reserved · elapsed (01:29:30)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5370
+        },
+        {
+          "label": "Cluster job · total CPU (05:21:14)",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 19274
+        },
+        {
+          "label": "Cluster job · cgroup memory peak",
+          "kind": "other",
+          "unit": "GiB",
+          "value": 9.58
+        },
+        {
+          "label": "First cluster launch (failed, launcher bug) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 18
+        },
+        {
+          "label": "Independent review · summed stage wall times (not CPU, not elapsed)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2272.69
+        },
+        {
+          "label": "Independent review · scalar anchor, three events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 631.62
+        },
+        {
+          "label": "Release replay · contractions of all classes with three master sources · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.77
+        },
+        {
+          "label": "Clean-archive check (e5e4588) · release replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.35
+        },
+        {
+          "label": "Clean-archive check (e5e4588) · 24 corruption tests · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 38.86
+        },
+        {
+          "label": "Clean-archive check (e5e4588) · optional scalar anchor, three events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 555.1
+        },
+        {
+          "label": "Clean-archive check (e5e4588) · total, excluding extraction · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 598.34
+        },
+        {
+          "label": "Clean-archive quick check of bd1fb45 by the dashboard steward (replay + 24 tests, no anchor) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 42.56
+        },
+        {
+          "label": "New phase-space point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: no second-point 247 reduction exists, and no cost is quoted."
+        },
+        {
+          "label": "Cold end-to-end reproduction or full amplitude",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: no cold reproduction (new rows, plans and fits) was timed, and the amplitude remains open."
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-provenance",
+        "n165-clean",
+        "n165-archive"
       ]
     }
   ],
@@ -14531,13 +14686,13 @@
           "value": -0.12442903542675218
         },
         {
-          "label": "Projected lower directions with released rows 78/79 and 85/86",
+          "label": "Projected lower directions with released rows 78/79 and 85/86 · at 9740de1 (20 through f0d0124; 22 at bd1fb45, n165-projections)",
           "kind": "count",
           "unit": "of 36",
           "value": 20
         },
         {
-          "label": "Open four- and three-line rows (5–10, 17–26)",
+          "label": "Open four- and three-line rows (5–10, 17–26) · at 9740de1 (rows 23, 24 public from bd1fb45)",
           "kind": "count",
           "unit": "rows",
           "value": 16
@@ -20528,7 +20683,7 @@
       "kind": "independent",
       "label": "gg closed-Higgs triangle vertices 18 · blind predictions, ε³-deep closed-top Higgs-triangle reference, +i0 branch, exact-D vertex and MadLoop parents (ε⁰ only)",
       "summary": "Before seeing any producer number the reviewer froze predictions for all four points, both measures, all classes and helicities (SHA-256 08485e78…30d2). They agree with production to ≤ 4.5 × 10⁻¹² relative except archived class A (≤ 2.7 × 10⁻⁸), where the blind contour had a kink near K/4mₜ² = 1.021 (own error 3 × 10⁻⁹…10⁻⁷); that record is historical, not the error reference. The reviewer's post-exposure 32-digit smooth-contour evaluation of the closed-top Higgs triangle carries the massive parent through ε³: the class-A gluon vertex starts at ε⁻², so its ε⁰ needs the parent through ε² and its ε¹ through ε³ (dropping ε² shifts class A ε⁰ by 14 % / 19 %, dropping ε³ the all-18 ε¹ by 9 % / 8 % at 500 GeV / 1 TeV); production agrees to about 10⁻¹⁴. Branch: the corrected +i0 control reverses the whole contour deformation (λ → −λ in Z, Jacobian, xⁿ and Δ(Z)); every class-A atom equals the exact conjugate of its −i0 atom (difference 0), flip and conjugate-atom routes agree, B/C are unchanged, and the class values match the reviewer's independent +i0 values to 9.6 × 10⁻¹⁵ / 6.6 × 10⁻¹⁵. The exact-D gluon and ghost form factors equal a Passarino–Veltman reduction in 144 comparisons (D = 5…8, zero residual). MadLoop checks the one-loop parents TriangleS/R2/R1 at ε⁰ only: class sums ≤ 2.1 × 10⁻¹² relative, per helicity ≤ 3.9 × 10⁻¹⁵ of the Born, parent poles exactly 0.",
-      "scope": "MadLoop says nothing about the positive ε orders of the parents or about the two-loop vertex; those rest on the reviewer's ε³ reference, which shares the public events and graph definitions with the producer and is post-exposure. The README's ≤ 2.3 × 10⁻¹⁵ per-helicity MadLoop figure is the 500 GeV maximum; results.json records up to 3.85 × 10⁻¹⁵ at 1 TeV (class B), shown here. The producer's two-scale engine is not defined at coincident virtualities A = B, which no graph reaches at either event (the reviewer showed the limit is smooth).",
+      "scope": "MadLoop says nothing about the positive ε orders of the parents or about the two-loop vertex; those rest on the reviewer's ε³ reference, which shares the public events and graph definitions with the producer and is post-exposure. At release 01434fb the README gave ≤ 2.3 × 10⁻¹⁵ per helicity, the 500 GeV maximum, while results.json records up to 3.85 × 10⁻¹⁵ at 1 TeV (class B). Docs-only 3a4576b corrects the README to the per-event values of results.json: largest per-helicity difference 2.26 × 10⁻¹⁵ (500 GeV) and 3.85 × 10⁻¹⁵ (1 TeV) of the Born, class sums 2.14 × 10⁻¹² and 8.16 × 10⁻¹³ relative; no number, fixture or verifier changed. The producer's two-scale engine is not defined at coincident virtualities A = B, which no graph reaches at either event (the reviewer showed the limit is smooth).",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -20538,7 +20693,8 @@
         "tri18-reference",
         "tri18-review",
         "tri18-plus-i0",
-        "tri18-verify"
+        "tri18-verify",
+        "tri18-readme-3a4576b"
       ],
       "measurements": [
         {
@@ -20653,6 +20809,12 @@
           "kind": "accuracy",
           "unit": "1",
           "value": 0.0
+        },
+        {
+          "label": "MadLoop parent TriangleR1 · 1 TeV class relative (largest at 1 TeV)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.158491209718532e-13
         }
       ]
     },
@@ -20738,6 +20900,880 @@
           "unit": "relative",
           "value": 1.2220010059018954e-65
         }
+      ]
+    },
+    {
+      "id": "n165-projections",
+      "kind": "independent",
+      "label": "Native 247 → native 165 · T1[23] and T1[24] · complete grouped class, finite projections",
+      "summary": "The complete grouped contribution of one fixed signed native-247 row on the two four-line directions T1[23] and T1[24] (native 165 = D1 D3 D6 D8 = T1 sector 149): sources 245, 231, 183 → mids 167, 181, 229 → 165, grouped by label before every reduction. Raw finite at s4: +0.3203731228289699 GeV⁻² for D0496 (nₗ⁰) and +0.007167698852780776 GeV⁻² for D0937+D0939 per light flavour (nₗ¹). The directions are X = Ḋ3 = T1[23]/(ε³√G4) and Y = (1−2ε) a Ḋ8 − ε (b/2) Ḋ3 = T1[24]/ε², with a = Q², b = Q² − mₜ² + P² and principal √G4 = +0.8645381056…. The release replay reproduces 126 producer values, 18 spin values and 16 independent central values; a clean-archive quick check of bd1fb45 by the dashboard steward passed (projections.json byte-identical, 24/24 tests).",
+      "scope": "A partial lower projection of one fixed signed 247 row at one chart: a building block, not a parent, channel or amplitude total and not a second-point result. Of the seven six-line daughters only 245, 231 and 183 contain 165; 173 contains D4 and is unreachable, so the mids are 167 ← {231, 183}, 181 ← {245, 183}, 229 ← {245, 231}. Mid 167 has no master but still feeds the target (715 mask-165 words); zeroing it changes all 16 X/Y comparisons. Mother basis 245 = (UNIT, MU) with the corrected membership; 165 masters [UNIT, I·D2]; mids 181/229 rotated to UNIT/DOT3. The private mask-231 rows-23/24 values are the order-dependent 231-only share; it is contained in this class (192/192 ledger cells) and is never added (adding it would wrongly give +0.4456 / +0.01148). Coverage of the 36 T1 rows below T1 223 (image of native 247): 22/36 public at bd1fb45, adding only rows 23 and 24 to the 20 public at f0d0124; rows 5–10, 17–22, 25, 26 and every exterior parent have no public value, so no physical 247 or channel total exists.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "T1[23]+T1[24] · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3203731228289699
+        },
+        {
+          "label": "T1[23]+T1[24] · D0496 (nₗ⁰) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3321113713630449
+        },
+        {
+          "label": "Direction X = T1[23]/(ε³√G4) · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.18585785360529306
+        },
+        {
+          "label": "Direction Y = T1[24]/ε² · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.13451526922367685
+        },
+        {
+          "label": "T1[23]+T1[24] · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007167698852780776
+        },
+        {
+          "label": "T1[23]+T1[24] · D0937+D0939 (nₗ¹) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007814966536635461
+        },
+        {
+          "label": "Direction X = T1[23]/(ε³√G4) · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0057752413440715624
+        },
+        {
+          "label": "Direction Y = T1[24]/ε² · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0013924575087092138
+        },
+        {
+          "label": "Producer values reproduced",
+          "kind": "count",
+          "unit": "values",
+          "value": 126
+        },
+        {
+          "label": "Producer · max difference / largest order",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.9e-16
+        },
+        {
+          "label": "Spin values reproduced (producer and reviewer)",
+          "kind": "count",
+          "unit": "values",
+          "value": 18
+        },
+        {
+          "label": "Independent central values reproduced",
+          "kind": "count",
+          "unit": "values",
+          "value": 16
+        },
+        {
+          "label": "Independent · max relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.9e-16
+        },
+        {
+          "label": "Public lower directions of the 247 row at bd1fb45 (20 at f0d0124 + T1[23], T1[24])",
+          "kind": "count",
+          "unit": "of 36",
+          "value": 22
+        },
+        {
+          "label": "Lower directions without a public value at bd1fb45 (5–10, 17–22, 25, 26)",
+          "kind": "count",
+          "unit": "rows",
+          "value": 14
+        },
+        {
+          "label": "Contained 231-only share · D0496 T1[23] · default ordering (never added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.06400678062984239
+        },
+        {
+          "label": "Contained 231-only share · D0496 T1[23] · k-alt ordering (never added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.1227756891956894
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections",
+        "n165-verify",
+        "n165-tables",
+        "c247-release"
+      ]
+    },
+    {
+      "id": "n165-orders",
+      "kind": "internal",
+      "label": "Native 247 → native 165 · Laurent orders and induced/direct decomposition at s4",
+      "summary": "Signed raw ε⁻², ε⁻¹, ε⁰ and the exponential finite part of the total, the induced class (222 eight-line upper-row tails) and the direct class (75 native-direct words), both flavours, with s4 masters. Direct is formed exactly on the coefficients before contraction. ε⁻⁴ and ε⁻³ vanish exactly: every raw coefficient starts at ε⁻¹, T1[23] has zero weights 0 and 1 and T1[24] a zero weight 0. Finite raw nₗ⁰: induced +0.30659, direct +0.013787; nₗ¹: induced +0.0092001, direct −0.0020324 GeV⁻².",
+      "scope": "Bare, unsubtracted coefficients of a partial projection: the poles are not an IR or UV pole check of any amplitude. The induced/direct split of the spin and orientation effects is not computed. Same scope as n165-projections; never combined with other 247 rows into a parent total.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "D0496 (nₗ⁰) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.00041451589517419005
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.010407257075051314
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3203731228289699
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3321113713630449
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced (222 eight-line tails) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.00041567555468244365
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced (222 eight-line tails) · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0048419198069254744
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced (222 eight-line tails) · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3065865119232462
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced (222 eight-line tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3124531636813284
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct = total − induced (75 words) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0008301914498566337
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct = total − induced (75 words) · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.005565337268125839
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct = total − induced (75 words) · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.013786610905723685
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct = total − induced (75 words) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.01965820768171645
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5793307919935303e-05
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0005457926738703261
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007167698852780776
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007814966536635461
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced (222 eight-line tails) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.0603613389269636e-06
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced (222 eight-line tails) · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0010636062859688317
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced (222 eight-line tails) · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.00920007090683688
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced (222 eight-line tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.010432636038999249
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct = total − induced (75 words) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.873294658100834e-05
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct = total − induced (75 words) · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0005178136120985057
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct = total − induced (75 words) · raw ε⁰, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0020323720540561026
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct = total − induced (75 words) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.002617669502363787
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections"
+      ]
+    },
+    {
+      "id": "n165-sources",
+      "kind": "internal",
+      "label": "Native 247 → native 165 · three master sources (s4, s0, e951f88 bank)",
+      "summary": "The exact coefficients are contracted with three master sources: s4 (primary D0409 transport), s0 (independent boundary) and the e951f88 native planar bank. The signed differences are near-zeros: s4 − s0 is +1.08 × 10⁻²⁹ (nₗ⁰) and +2.08 × 10⁻³¹ GeV⁻² (nₗ¹) on the total finite raw, s4 − bank +1.08 × 10⁻²⁹ and +2.09 × 10⁻³¹, with the induced and direct classes shown separately.",
+      "scope": "The three sources share the T1 differential equations and test only the masters, not the reduction coefficients or the binary64 numerators. These measured spreads are not a total error (n165-uncertainty).",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "D0496 (nₗ⁰) · total · raw finite, s0 masters",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3203731228289699
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · raw finite, e951f88 bank masters",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.3203731228289699
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0799e-29
+        },
+        {
+          "label": "D0496 (nₗ⁰) · total · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.079e-29
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1891e-29
+        },
+        {
+          "label": "D0496 (nₗ⁰) · induced · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1864e-29
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": -1.0921e-30
+        },
+        {
+          "label": "D0496 (nₗ⁰) · direct · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": -1.0734e-30
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw finite, s0 masters",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007167698852780776
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · raw finite, e951f88 bank masters",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.007167698852780776
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.0813e-31
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · total · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.089e-31
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.904e-31
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · induced · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.8752e-31
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.7734e-32
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · direct · s4 − bank, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.1376e-32
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections"
+      ]
+    },
+    {
+      "id": "n165-exact",
+      "kind": "internal",
+      "label": "Native 247 → native 165 · exact reconstruction, finite-field ledgers, orderings and target bases",
+      "summary": "Two CRT fits (main: 170 primes, 64 functions, 10,540 bits; spin: 166 primes, 48 functions, 10,292 bits) satisfy M > 2H² with exact margins log₂(M/2H²) = 232.79 and 1.95 bits. At three primes and four regulators used by no fit, the shipped exact functions equal the sum of the three single-source shares in 96/96 cells per function for the default chain, the alternate target basis [UNIT, I·z] and the k-alt ordering, while every single share differs between orderings (0/192). Doubling 183 or 231 moves exactly the expected functions (576/576 equal to class plus one share). The independent review verified 58,840/58,840 pruned IBP rows of 14 plans, a from-scratch modular chain at three new primes, a third master basis (UNIT, Ḋ8) on 1,491/1,491 words, and the 181/229 mids against the released five-line package (16/16, 12/12).",
+      "scope": "The CRT test is a reconstruction check conditional on the recovered height and the held-out primes, not an a-priori bound; the spin fit has only a two-bit margin. Finite-field checks cover the default chain, the alternate target basis and the alternate ordering at their own fresh points. The cluster CRT fits were not rerun for publication. Y165 alone is blind to two consequential mutations (b sign of the −ε(b/2)Ḋ3 term, dropped 245 μ-extra membership); X and Y are always checked together.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Exact Q(ε) coefficients; finite-field ledgers modulo the listed primes. A cell is one function at one prime and one regulator value.",
+      "measurements": [
+        {
+          "label": "Main fit · CRT modulus",
+          "kind": "count",
+          "unit": "bits",
+          "value": 10540
+        },
+        {
+          "label": "Main fit · primes",
+          "kind": "count",
+          "unit": "primes",
+          "value": 170
+        },
+        {
+          "label": "Main fit · largest recovered height H",
+          "kind": "count",
+          "unit": "bits",
+          "value": 5154
+        },
+        {
+          "label": "Main fit · log₂(M/2H²)",
+          "kind": "accuracy",
+          "unit": "bits",
+          "value": 232.7876
+        },
+        {
+          "label": "Spin fit · CRT modulus",
+          "kind": "count",
+          "unit": "bits",
+          "value": 10292
+        },
+        {
+          "label": "Spin fit · primes",
+          "kind": "count",
+          "unit": "primes",
+          "value": 166
+        },
+        {
+          "label": "Spin fit · largest recovered height H",
+          "kind": "count",
+          "unit": "bits",
+          "value": 5145
+        },
+        {
+          "label": "Spin fit · log₂(M/2H²) (two-bit margin)",
+          "kind": "accuracy",
+          "unit": "bits",
+          "value": 1.9479
+        },
+        {
+          "label": "Fresh field, default chain · X165 cells equal to the sum of shares",
+          "kind": "count",
+          "unit": "of 96",
+          "value": 96
+        },
+        {
+          "label": "Fresh field, default chain · Y165 cells equal",
+          "kind": "count",
+          "unit": "of 96",
+          "value": 96
+        },
+        {
+          "label": "Fresh field, alternate target basis [UNIT, I·z] · Y165 cells equal",
+          "kind": "count",
+          "unit": "of 96",
+          "value": 96
+        },
+        {
+          "label": "Fresh field, k-alt ordering · X165 cells equal",
+          "kind": "count",
+          "unit": "of 96",
+          "value": 96
+        },
+        {
+          "label": "231 share · default vs k-alt cells equal (ordering-dependent)",
+          "kind": "count",
+          "unit": "of 192",
+          "value": 0
+        },
+        {
+          "label": "Independent IBP · pruned rows verified (14 plans)",
+          "kind": "count",
+          "unit": "rows",
+          "value": 58840
+        },
+        {
+          "label": "Independent IBP · mismatches",
+          "kind": "count",
+          "unit": "rows",
+          "value": 0
+        },
+        {
+          "label": "Third master basis (UNIT, Ḋ8) · target words matched",
+          "kind": "count",
+          "unit": "words",
+          "value": 1491
+        },
+        {
+          "label": "Independent modular chain, default · X165 equal (three new 62-bit primes)",
+          "kind": "count",
+          "unit": "of 32",
+          "value": 32
+        },
+        {
+          "label": "Zero mid 167 · X165 comparisons still equal",
+          "kind": "count",
+          "unit": "of 8",
+          "value": 0
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections",
+        "n165-verify"
+      ]
+    },
+    {
+      "id": "n165-anchor",
+      "kind": "independent",
+      "label": "Native 247 → native 165 · three-event scalar ₂F₁ anchor of the masters T1[23], T1[24]",
+      "summary": "The reviewer evaluated T1[23] and T1[24] without IBP, differential equations or T1 transport: the massless k-loop bubble analytically and the massive triangle with Feynman parameters as an exact ₂F₁ on a complex contour, ε expansion from a Cauchy circle. Through weight 4 it agrees with s4, s0 and the bank to ≤ 1.7 × 10⁻²⁶ at the archived event and with the bank to ≤ 1.6 × 10⁻²⁶ at fresh and paper1. This anchors the masters, the principal √G4 root and the crossed-chart (a, b) factors of row 24; mutations fail as they must (flipped √G4 2.0, un-crossed (a, b) 0.061, flipped b 0.11 relative at ε = 0.04). With anchor masters the complete class differs from s4 by −8.97 × 10⁻²⁷ (nₗ⁰) and −3.13 × 10⁻²⁸ GeV⁻² (nₗ¹).",
+      "scope": "The anchor checks masters and the row-24 factors, not the complete-247 coefficient: the 247 coefficient has no external anchor and no second-point Born value. The anchor shares the public event kinematics and literal T1 definitions with the producer. The metric is max over weights 0–4 of |anchor − reference| / max(1, |reference|).",
+      "event": "Archived 500 GeV Born point (s4, s0, bank) plus fresh 500.77 GeV and paper1 1054.8 GeV (bank only; D0409 transports exist only at the archived event).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "Archived · T1[23] anchor vs s4 (max over weights 0–4)",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 1.6617e-26
+        },
+        {
+          "label": "Archived · T1[24] anchor vs s4",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 8.4163e-27
+        },
+        {
+          "label": "Archived · T1[23] anchor vs s0",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 1.6427e-26
+        },
+        {
+          "label": "Archived · T1[23] anchor vs e951f88 bank",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 1.6418e-26
+        },
+        {
+          "label": "Fresh 500.77 GeV · T1[23] anchor vs bank",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 1.6368e-26
+        },
+        {
+          "label": "Fresh 500.77 GeV · T1[24] anchor vs bank",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 7.9936e-27
+        },
+        {
+          "label": "Paper1 1054.8 GeV · T1[23] anchor vs bank",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 1.1119e-26
+        },
+        {
+          "label": "Paper1 1054.8 GeV · T1[24] anchor vs bank",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "value": 2.8972e-27
+        },
+        {
+          "label": "D0496 · total with anchor masters − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": -8.9727e-27
+        },
+        {
+          "label": "D0937+D0939 · total with anchor masters − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": -3.1298e-28
+        },
+        {
+          "label": "₂F₁ vs contour integral · max",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 5.5572e-34
+        },
+        {
+          "label": "Mutation · flipped √G4 · T1[23] relative change",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.002
+        },
+        {
+          "label": "Mutation · un-crossed (a, b) · T1[24] relative change",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 0.0606
+        },
+        {
+          "label": "Mutation · flipped b sign · T1[24] relative change",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 0.1118
+        },
+        {
+          "label": "Clean-archive anchor values reproduced exactly",
+          "kind": "count",
+          "unit": "values",
+          "value": 30
+        },
+        {
+          "label": "External anchor of the complete-247 coefficient",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": null,
+          "detail": "None exists: T1 sector 149 contains ρ8, so neither D0409 nor S95 reaches it."
+        },
+        {
+          "label": "Second Born point for the 247 coefficient",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": null,
+          "detail": "None: the masters exist at fresh and paper1, but the signed 247 reduction is specific to the archived chart."
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections",
+        "n165-anchor",
+        "n165-clean"
+      ]
+    },
+    {
+      "id": "n165-uncertainty",
+      "kind": "internal",
+      "label": "Native 247 → native 165 · master transport model versus signed numerator diagnostics, kept separate",
+      "summary": "Reduction, projection and CRT are exact. The only modelled radii are the masters' T1 transport radii: 4.7825 × 10⁻²⁶ (nₗ⁰) and 1.7965 × 10⁻²⁷ GeV⁻² (nₗ¹) raw finite. The distinct signed numerator diagnostics are D0496 P − L68 = +2.52256 × 10⁻¹¹ and D0939 − D0937 = −5.21843 × 10⁻¹⁴ GeV⁻² raw finite, about 5 × 10¹⁴ and 3 × 10¹³ times the transport radii; the c′ column splits and the binary64 quantization are shown separately.",
+      "scope": "The transport radii cover masters only and are not an overall uncertainty of the value. P − L68 tests one analytically zero quadratic c′ mode of the binary64 D0496 spin fit; it is not a bound on the degree-0/1 numerator bias, which is unmeasured, as are D0496 columns 17 − 16 and 18 for this target and the induced/direct split of these effects. All effects are formed exactly on the coefficients before contraction (total kind).",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "D0496 (nₗ⁰) · modelled T1 transport radius (masters only), raw finite, s4 table",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.7825e-26
+        },
+        {
+          "label": "D0496 (nₗ⁰) · modelled T1 transport radius (masters only), exp finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.0139e-26
+        },
+        {
+          "label": "D0496 (nₗ⁰) · modelled radius with bank masters, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.3878e-26
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · modelled T1 transport radius (masters only), raw finite, s4 table",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.7965e-27
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · modelled T1 transport radius (masters only), exp finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.8963e-27
+        },
+        {
+          "label": "D0937+D0939 (nₗ¹) · modelled radius with bank masters, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.6384e-28
+        },
+        {
+          "label": "D0496 · P − L68 = packed + c′ε², raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.52256299674e-11
+        },
+        {
+          "label": "D0496 · P − L68, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.0521230576e-11
+        },
+        {
+          "label": "D0496 · packed column 19 (2c′ + 3c′ε), raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5124649079e-11
+        },
+        {
+          "label": "D0496 · c′ε², raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.00980888337e-13
+        },
+        {
+          "label": "D0496 · L67 − L68 = c′(1+ε)/2, raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.76020277547e-12
+        },
+        {
+          "label": "D0496 · L78 − L68 = −c′(1+ε/2), raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.04784865623e-11
+        },
+        {
+          "label": "D0496 · column 19 − (2+3ε)c′ (binary64 quantization), raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0851907481e-27
+        },
+        {
+          "label": "D0496 · P − L68 over the transport radius",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 527500000000000.0
+        },
+        {
+          "label": "D0939 − D0937 orientation (column 19), raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.21842953459e-14
+        },
+        {
+          "label": "D0939 − D0937 orientation, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.24222068244e-14
+        },
+        {
+          "label": "D0939 − D0937 over the transport radius",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 29050000000000.0
+        },
+        {
+          "label": "Common degree-0/1 bias of the binary64 numerator fits",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Unmeasured; P − L68 tests one analytically zero quadratic c′ mode and is not a bound on it."
+        },
+        {
+          "label": "D0496 column 17 − 16 and column 18",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Unmeasured for this target."
+        },
+        {
+          "label": "Induced/direct split of the spin and orientation effects",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Not computed; effects are given for the total only."
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections"
+      ]
+    },
+    {
+      "id": "n165-controls",
+      "kind": "internal",
+      "label": "Native 247 → native 165 · negative controls and corruption tests",
+      "summary": "Each control moves the reviewed totals or is rejected: flipped √G4 (nₗ⁰ −0.0513), un-crossed (a, b) (+0.3287), flipped b sign in Y (+0.3504), swapped X/Y (−0.5296), ε power of X lowered (+0.1446), wrong-sector masters (+0.1152), dropped induced tails (+0.0138) and a flipped native phase; raising the ε power of X or dropping weight 4 is rejected (needs T1 weight 5 / an untransported weight). The release tests reject 23 corruptions, among them doubled 183, the 231 share added again, order-independent shares, a silent drop of mid 167, the wrong root sheet and a public-union overlap.",
+      "scope": "Controls use the same shipped coefficients and masters; they test the replay's sensitivity, not the upstream numerators.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
+      "measurements": [
+        {
+          "label": "Flipped √G4 · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0513425843816
+        },
+        {
+          "label": "Un-crossed chart for (a, b) · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.328700262419
+        },
+        {
+          "label": "Flipped b sign in Y · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.35037001001
+        },
+        {
+          "label": "Swapped X/Y · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.52960856924
+        },
+        {
+          "label": "ε power of X lowered by one · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.144553825135
+        },
+        {
+          "label": "Wrong-sector masters substituted · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.115226307843
+        },
+        {
+          "label": "Induced tails dropped · D0496 raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0137866109057
+        },
+        {
+          "label": "Clean-archive corruption tests passed",
+          "kind": "count",
+          "unit": "tests",
+          "value": 24
+        },
+        {
+          "label": "Clean-archive corruption tests failed",
+          "kind": "count",
+          "unit": "tests",
+          "value": 0
+        },
+        {
+          "label": "Privacy scan · shipped texts scanned",
+          "kind": "count",
+          "unit": "files",
+          "value": 176
+        }
+      ],
+      "source_ids": [
+        "n165-readme",
+        "n165-projections",
+        "n165-tests",
+        "n165-clean"
       ]
     }
   ],
@@ -21116,43 +22152,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/METHOD.md",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/METHOD.md",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     },
     {
@@ -23581,6 +24617,76 @@
       "title": "gg open-top self-energies 8 · README after the docs-only correction 106aa13: MadLoop checks only the ε⁰ coefficient of each undressed one-loop parent",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3/benchmarks/gg-closed-higgs-open-top-self-energy/README.md",
       "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-readme",
+      "title": "Native 247 → native 165 · T1[23], T1[24] · README: complete grouped class, mapping and literal rows, census, exact checks, scalar anchor, spin/orientation, uncertainties kept separate, overlap, coverage 22/36, costs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/README.md",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-projections",
+      "title": "Native 247 → native 165 · projections: Laurent series (s4, s0, bank) for total/induced/direct and both directions, ledgers, review, anchor, spin and uncertainty records",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/projections.json",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-provenance",
+      "title": "Native 247 → native 165 · provenance: cluster job, review and clean-archive costs, timestamps, public row union, pinned inputs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/provenance.json",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-clean",
+      "title": "Native 247 → native 165 · clean-archive replay receipt (release candidate e5e4588): replay, 24 tests, scalar anchor at three events",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/clean-replay.json",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-verify",
+      "title": "Native 247 → native 165 · release replay: crossing, census, CRT threshold, fresh-field ledger, contractions, spin ledger, anchor re-score, controls, comparisons",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/release.py",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-tests",
+      "title": "Native 247 → native 165 · positive replay and corruption tests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/test_release.py",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-anchor",
+      "title": "Native 247 → native 165 · independent scalar anchor of T1[23], T1[24] (analytic bubble × massive-triangle ₂F₁, no IBP/DEQ/transport)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/scalar_anchor.py",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-archive",
+      "title": "Native 247 → native 165 · clean Git-archive verifier",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/verify_archive.py",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "n165-tables",
+      "title": "Native 247 → native 165 · literal basis.m rows, root and T1 tables used by the replay",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f/reduction/sector247_common_native165/paper-tables.json",
+      "revision": "bd1fb4598b1acdc00ec2d1528fd48a7ea569e86f",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "tri18-readme-3a4576b",
+      "title": "gg closed-Higgs triangle vertices 18 · README after the docs-only correction 3a4576b: MadLoop parent differences per event (2.26 × 10⁻¹⁵ / 3.85 × 10⁻¹⁵ of the Born, class sums 2.14 × 10⁻¹² / 8.16 × 10⁻¹³)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3a4576b1b2c4bad02bf2037f573b4d492f80c7df/benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/README.md",
+      "revision": "3a4576b1b2c4bad02bf2037f573b4d492f80c7df",
       "date": "2026-12-09"
     }
   ]
