@@ -56,6 +56,9 @@ PUBLIC = {
     "benchmarks/gg-single-heavy-closed-higgs-vp/results.json": None,
     "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/results.json": None,
     "benchmarks/gg-closed-higgs-four-gluon-contacts/results.json": None,
+    "benchmarks/gg-closed-higgs-open-top-self-energy/colour_exact.py": None,
+    "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz": None,
+    "benchmarks/gg-single-heavy-gluon-ghost/results.json": None,
 }
 PUBLIC_PINS_FILE = HERE / "fixtures" / "public-pins.json"
 # Forbidden content, by category.  Literal fragments are stored reversed so that this file does not itself contain
@@ -73,21 +76,58 @@ HEL_SETS = ["all28", "V1", "V2", "V3"]
 # review targets that this release does not meet (measured values are recomputed and printed by the gate)
 KNOWN_UNMET = {
     "G8(strict)": "direct mu^2 = 1 float64 recomputation differs from the exact transport by more than 1e-14 of the "
-                  "cell value in two places: the boxes, by up to 2.2e-14 (500 GeV) and 5.3e-13 (1 TeV) -- the box "
-                  "tensors themselves agree to 2.7e-15 of their scale and the contraction with the open-top current "
-                  "cancels ~150x -- and, at 1 TeV only, the ComptonR1 graphs, by up to 4.4e-14, for which no cause "
-                  "has been identified (the box explanation does not cover them).  All other classes stay <= 1.8e-15.  "
-                  "The transport is exact (gate G8, 1e-47) and every difference is inside the allowance (max ratio "
-                  "0.028 at 500 GeV, 0.109 at 1 TeV)"}
+                  "cell value in the boxes, by up to 2.2e-14 (500 GeV) and 5.3e-13 (1 TeV), and, at 1 TeV, in the "
+                  "ComptonR1 graphs, by up to 4.4e-14; all other classes stay <= 1.8e-15.  No cause is established "
+                  "from the shipped files (no box tensor is shipped).  The transport is exact (G8 bookkeeping line, "
+                  "1e-47) and every difference is inside the allowance (max ratio 0.028 at 500 GeV, 0.109 at 1 TeV)",
+    "G1(c)(review wording)": "the review's G1(c) asks 2 |prod - var| <= u for every variation; the release's u is "
+                             "the 1x sum over sources of max(L0, chart) |var - prod| plus rho, so a variation that "
+                             "dominates its cell gives up to 2.  Replaced by the refined-rule (L2) coverage test "
+                             "without the factor 2 (G1(c) gates)",
+    "G5(Route 2)": "the review's Route 2 asks an independent second algorithm at <= 1e-22; only the single "
+                   "multiprecision route is shipped (it reaches the level, see the G5 Route 1 gate)",
+    "G7(two stacks)": "the review asks all outputs on at least two stacks; the second stack replays the nominal cells "
+                      "and parents only (variations, ref_top, direct mu^2 = 1, controls and anchors exist on one "
+                      "stack)",
+    "G9(published allowance)": "the timed G9 subset carries nominal + L0 variations; the published allowance is "
+                               "max(L0, chart), and adding the chart variations of the full run gives more than 300 s "
+                               "at 500 GeV (sum of self-reported timings of two runs, not a single timed run)",
+}
 
 
 class Gates:
+    """Rows (name, ok, detail, kind).  kind "test": a gate that tests a non-trivial quantity.  kind "book": a
+    bookkeeping / consistency line (holds by construction, compares exact zeros or literals, or restates another
+    gate); it must hold, a failure is a failure, but it is not counted as a gate."""
     def __init__(self):
         self.rows = []
 
-    def __call__(self, name, ok, detail=""):
-        self.rows.append((name, bool(ok), str(detail)))
+    def __call__(self, name, ok, detail="", kind="test"):
+        detail = str(detail)
+        if kind == "test":
+            for key, why in BOOKKEEPING.items():
+                if key in name:
+                    kind, detail = "book", (detail + "; " if detail else "") + "bookkeeping: " + why
+        if any(key in name for key in STORED_SCALAR):
+            name += " [scalar stored by the calculator in the run file; not recomputed by verify.py]"
+        self.rows.append((name, bool(ok), detail, kind))
         return ok
+
+
+# lines that cannot fail for a correct implementation or carry no numerical information: kept as consistency checks
+# (a failure is still a failure, and some catch mutations), but not counted as gates
+BOOKKEEPING = {
+    "zeros:Z1 no factorised cell": "structural; no cell has o+k = -2, so every eps^-2 sum is empty",
+    "G1(d):mu^2 = 1 and exp allowances": "by construction; the allowance is built by this transport",
+    "G1:every L0/chart difference": "by construction; u is the sum over sources of the maximum of these differences "
+                                    "plus rho",
+    "G1/OBJ-2:set allowances add": "by construction of the aggregation",
+    "controls:vertex sign flip": "exact by IEEE negation and multiplication; linearity of the cells, no numerical test",
+    "G8:transport is exact series algebra": "algebraic identity of the transport in 50-digit decimals",
+}
+# gates that compare a scalar the calculator stored in the run file (verify.py does not recompute it)
+STORED_SCALAR = ["G4:Schwinger", "G4:timelike F2", "G4:wrong-sheet", "G5:all 8 off-shell", "anchors:closed-triangle",
+                 "G9:production subset"]
 
 
 def sha(b):
@@ -117,8 +157,13 @@ class Inputs:
           f"{len(self.pins)} fixtures, bad={bad}")
         for name, h in MILESTONES.items():
             rec = self.pins[name]
-            G(f"provenance:{name} is the pinned milestone {h[:12]}...",
-              rec.get("original_sha256", rec["sha256"]) == h, rec.get("original_sha256", rec["sha256"]))
+            if "original_sha256" in rec:  # scrubbed copy: the original hash is a recorded string, not checkable here
+                G(f"provenance:{name} (scrubbed copy) records the original milestone hash {h[:12]}...",
+                  rec["original_sha256"] == h, "bookkeeping: compares two recorded strings; the shipped copy hashes to "
+                  f"{rec['sha256'][:12]}... and the original cannot be checked from the public tree", kind="book")
+            else:
+                G(f"provenance:{name} is the pinned milestone {h[:12]}... (content hash)", rec["sha256"] == h,
+                  rec["sha256"])
         self.pub = {}
         pp = json.loads(PUBLIC_PINS_FILE.read_text())
         badp = []
@@ -129,7 +174,7 @@ class Inputs:
                 badp.append(rel_)
             self.pub[rel_] = b
         G("provenance:public inputs match their pins (native census, points, MadLoop classes, six-box, selection and "
-          "released class packages)", not badp, f"bad={badp}")
+          "released class packages, and the three files the coverage code imports or reads)", not badp, f"bad={badp}")
         self.runpins = json.loads((RUNS / "pins.json").read_text())
         self.runs_raw = {}
         for pt in CB.POINTS:
@@ -163,8 +208,17 @@ def census_gates(G, I):
     d = C.derive()
     routes = d["routes"]
     G("census:28 Class-B routes re-derived from the pinned public native census", len(routes) == 28)
-    G("G6:every route's exact colour coordinates = -1/6 x parent (exact Gaussian rationals, zero residual)",
-      all(r["colour_ratio_to_parent"] == "-1/6" for r in routes) and d["colour_verification"].startswith("ALL 28"))
+    # explicit re-check of the exact coordinates (independent of the assert statements in calc/census.py, which
+    # python -O would remove): C_route = (-1/6) C_parent componentwise, parent nonzero
+    col_bad = []
+    for r in routes:
+        cr = [[Fraction(x) for x in c] for c in r["colour_coords"]]
+        cp = [[Fraction(x) for x in c] for c in r["parent_colour_coords"]]
+        if any(cr[i][j] != Fraction(-1, 6) * cp[i][j] for i in range(3) for j in (0, 1)) or \
+                not any(cp[i][j] for i in range(3) for j in (0, 1)):
+            col_bad.append(r["id"])
+    G("G6:every route's exact colour coordinates = -1/6 x parent (exact Gaussian rationals, zero residual; re-checked "
+      "here from the coordinates, not from the census asserts)", not col_bad and len(routes) == 28, f"bad={col_bad}")
     G("G6:exact SU(3) Gram matrix of (T^aT^b, T^bT^a, delta) is [[16/3,-2/3,4],[-2/3,16/3,4],[4,4,24]]",
       C.GRAM == [[Fraction(16, 3), Fraction(-2, 3), Fraction(4)], [Fraction(-2, 3), Fraction(16, 3), Fraction(4)],
                  [Fraction(4), Fraction(4), Fraction(24)]])
@@ -743,6 +797,67 @@ def point_analysis(G, I, pt, routes, kinds, mut=None, full=True):
             "helicity x scale x measure x order x component cells and on every set",
       nf == 0 and sw <= 1, f"{nc} cells, max ratio {w:.3e}, sets {sw:.3e}")
     if full:
+        # ---- what the allowance is made of (mt raw, every cell that is not an exact zero): reported ----
+        n_all = n_rho_supplies = n_rho90 = 0
+        ratios_informative = []
+        for g in M.graphs:
+            for h in range(M.nh):
+                for n in CB.ORDERS:
+                    dl2 = comb[g][h][n] - R.V[g][h][n]
+                    for c in (0, 1):
+                        if M.zero([g], h, n, c):
+                            continue
+                        n_all += 1
+                        u = M.base_u[g][h][n][c]
+                        ur = M.rho * R.A[g][h][n]
+                        n_rho90 += ur >= 0.9 * u
+                        dd = abs(CB.comp(dl2, c))
+                        n_rho_supplies += dd > u - ur
+                        if dd > 0 and u - ur > 0:
+                            ratios_informative.append(dd / u)
+        cov["allowance_composition_mt_raw"] = {
+            "cells": n_all, "cells_where_rho_supplies_the_L2_coverage": n_rho_supplies,
+            "cells_where_rho_is_at_least_90pct_of_u": n_rho90,
+            "statement": "L0 and chart differences are inside u by construction (u is their maximum plus rho); the "
+                         "informative test is the refined rule L2"}
+        # ---- the review's own wording of G1(c): 2 |prod - var| <= u for every L0/chart variation (UNMET line) ----
+        keys_u = [k for k in Pt.dl if k.rsplit("_", 1)[1] in CB.U_LEVELS]
+        n2, v2, w2 = 0, 0, 0.0
+        for g in M.graphs:
+            for h in range(M.nh):
+                for n in (-1, 0, 1):
+                    for c in (0, 1):
+                        if M.zero([g], h, n, c):
+                            continue
+                        n2 += 1
+                        u = M.base_u[g][h][n][c]
+                        r = max(2 * abs(CB.comp(Pt.dl[k][g][h][n] - R.V[g][h][n], c)) for k in keys_u) / u
+                        w2 = max(w2, r)
+                        v2 += r > 1
+        # graph level (helicity-summed), every scale and measure, every nonzero comparison
+        ng, vg, wg = 0, 0, 0.0
+        for g in M.graphs:
+            for tag in CB.TAGS:
+                for k in keys_u:
+                    acc = {n: sum((CB.transport_f({m: Pt.dl[k][g][h][m] - R.V[g][h][m] for m in CB.ORDERS},
+                                                  M.cf[tag])[n] for h in range(M.nh)), 0j) for n in (-1, 0, 1)}
+                    for n in (-1, 0, 1):
+                        cell = Pt.cell([g], tag, n)
+                        for c in (0, 1):
+                            dd = abs(CB.comp(acc[n], c))
+                            if cell[c][3] or dd == 0:
+                                continue
+                            ng += 1
+                            r = 2 * dd / cell[c][1]
+                            wg = max(wg, r)
+                            vg += r > 1
+        cov["review_wording_2x_criterion_mt_raw"] = {"cells": n2, "violations": v2, "max_ratio": w2}
+        cov["review_wording_2x_criterion_graph_level"] = {"comparisons": ng, "violations": vg, "max_ratio": wg}
+        G(pre + "G1(c)(review wording):2 |prod - var| <= u for every L0/chart variation (the release substitutes the "
+                "refined-rule L2 test without the factor 2)", v2 == 0 and vg == 0,
+          f"mt-raw graph x helicity x order x component cells: {v2} of {n2} violate it (max {w2:.3f}); graph level, "
+          f"all scales and measures, nonzero comparisons: {vg} of {ng} (max {wg:.3f}); 2 is the largest possible "
+          f"ratio by construction")
         an_ = d["anchors"]["rule_level_spread_mp"]
         mp_spread = {"onshell": max(v for lv in an_["onshell_F1_F2_rel_to_L1"].values() for v in lv.values()),
                      "compton": max(w[f"eps{k}"] for lv in an_["compton_wti_rel"].values() for w in lv.values()
@@ -819,6 +934,11 @@ def point_analysis(G, I, pt, routes, kinds, mut=None, full=True):
                                      "max_abs_diff_over_sum_abs_cells": w, "max_value_rel": wv}
         G(pre + "G7:second Python/NumPy/mpmath stack reproduces every nominal cell inside the allowance",
           nfail == 0, f"{pv['python']}/{pv['numpy']}/{pv['mpmath']}: scale-rel {w:.2e}, value-rel {wv:.2e}")
+        blocks = ["variations", "parent_variations", "ref_top", "direct_mu1_cells", "controls", "anchors"]
+        missing = [b for b in blocks if d.get(b) and not A.d.get(b)]
+        G(pre + "G7(two stacks):every output block of the run (nominal cells, parents, variations, ref_top, direct "
+                "mu^2 = 1, controls, anchors) exists on the second stack",
+          not missing, f"second stack has nominal cells and parents only; missing: {', '.join(missing)}")
     M.Pt = Pt
     return M, Pt, out
 
@@ -928,8 +1048,8 @@ def anchor_gates(G, I, M, Pt, out):
             "(Box), <= 1e-12 (other classes; 1.2e-11 for the MadLoop-limited 1 TeV ComptonR1)",
       all(g3[pc]["two_loop_eps_m1_rel"] <= lim[pc] for pc in PCLASSES),
       ", ".join(f"{pc} {g3[pc]['two_loop_eps_m1_rel']:.1e}" for pc in PCLASSES))
-    G(pre + "G3:parent eps^0 class sums and every helicity (both-zero reference-selected TriangleS helicities "
-            "excepted) match MadLoop to <= 1e-10",
+    G(pre + "G3:parent eps^0 class sums match MadLoop to <= 1e-10 and every helicity (both-zero reference-selected "
+            "TriangleS helicities excepted) to <= 1e-9",
       all(g3[pc]["parent_eps0_rel"] <= 1e-10 and g3[pc]["parent_eps0_worst_helicity_rel"] <= 1e-9 for pc in PCLASSES),
       ", ".join(f"{pc} {g3[pc]['parent_eps0_rel']:.1e}/{g3[pc]['parent_eps0_worst_helicity_rel']:.1e}" for pc in PCLASSES))
     # reach of MadLoop: where it deviates from the release by more than the release allowance, an independent
@@ -986,8 +1106,8 @@ def anchor_gates(G, I, M, Pt, out):
     G(pre + "G5:all 8 off-shell Compton vertices satisfy q.Gamma = -(Sigma_out - Sigma_in) to <= 1e-13 through eps^1 "
             "(colour stripped; longitudinal only), and a sign-flipped vertex violates it by ~2",
       ww <= 1e-13 and wf >= 1.9, f"max {ww:.1e}, sign flip min {wf:.3f}")
-    G(pre + "G5:the same WTI holds to <= 1e-22 at the production rule (the review's Route-2 level, reached here by "
-            "the single mp route with exactly on-shell legs)", ww <= 1e-22, f"max {ww:.1e}")
+    G(pre + "G5(Route 2):an independent second algorithm satisfies the WTI to <= 1e-22",
+      False, f"no second algorithm is shipped; the single mp route of the line above reaches {ww:.1e}")
     wl = {lv: max(v[f"eps{k}"] for v in w.values() for k in (-1, 0, 1))
           for lv, w in an["rule_level_spread_mp"]["compton_wti_rel"].items()}
     out["G5_wti_max_by_level"] = dict(wl, L1=ww)
@@ -1011,7 +1131,7 @@ def anchor_gates(G, I, M, Pt, out):
     for name in d["controls"]:
         c_ = R.block("controls", name)
         row = {}
-        for sname in ("all28", "V1", "V2", "V3"):
+        for sname in ("all28", "V1", "V2", "V3", "Box"):  # Box: the F2 share the 759b99e anchor does not fix
             mem = M.sets[sname]
             row[sname] = {}
             for n in (-1, 0, 1):
@@ -1119,7 +1239,7 @@ def old_vs_new(G, I, M, Pt, kinds):
     summ = I.fj("producer/results/summary.json")
     msu = milestone_u(I, pt, kinds)
     rows = []
-    worst_nb, worst_b, nfail = 0.0, 0.0, 0
+    worst_nb, worst_b, nfail, zmax = 0.0, 0.0, 0, 0.0
     for g in M.graphs:
         for tag in CB.TAGS:
             sc, meas = tag
@@ -1135,6 +1255,7 @@ def old_vs_new(G, I, M, Pt, kinds):
                     allow = u_new + u_ms
                     if z:  # exact zero of the release: the producer's value is its own rounding noise
                         allow += EPS64 * Pt.scale([g], tag, n)
+                        zmax = max(zmax, abs(old))
                     r = diff / allow if allow > 0 else (0.0 if diff == 0 else float("inf"))
                     if g in M.sets["Box"]:
                         worst_b = max(worst_b, r)
@@ -1182,7 +1303,7 @@ def old_vs_new(G, I, M, Pt, kinds):
                                        diff / u_new if u_new > 0 else (0.0 if diff == 0 else float("inf"))})
     alone["sets"] = sets_alone
     return {"rows": rows, "max_ratio_non_box": worst_nb, "max_ratio_box": worst_b, "n_outside": nfail,
-            "against_release_u_alone": alone}
+            "against_release_u_alone": alone, "max_abs_producer_value_in_release_exact_zero_cells": zmax}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1364,6 +1485,12 @@ def portability_gates(G, I):
           f"scales and measures by exact transport) <= 300 s wall on one single-threaded worker, <= 2 GB RSS",
           pr["wall_s"] <= 300 and pr["max_rss_MiB"] <= 2048 and pr["threads_env"]["OMP_NUM_THREADS"] == "1",
           f"wall {pr['wall_s']} s, cpu {pr['cpu_s']} s, rss {pr['max_rss_MiB']} MiB")
+        chart = sum(v["wall_s"] for k, v in runs[pt]["timing"].items() if k.endswith("_chart"))
+        cost[pt]["published_allowance_estimate_wall_s"] = {"g9_subset": pr["wall_s"], "chart_variations_full_run": chart,
+                                                           "sum": pr["wall_s"] + chart}
+        G(f"{pt}:G9(published allowance):nominal + all variations the published allowance needs (L0 and chart) "
+          f"<= 300 s wall [sum of self-reported timings: G9 subset + chart variations of the full run]",
+          pr["wall_s"] + chart <= 300, f"{pr['wall_s']:.1f} + {chart:.1f} = {pr['wall_s'] + chart:.1f} s")
     return cost
 
 
@@ -1419,21 +1546,37 @@ def build(G, I, mut=None, full=True):
     return res
 
 
-GATE_RE = re.compile(r"(?:^|:)(G\d+)(?:\(([a-z]+)\))?[:/]")
+GATE_RE = re.compile(r"(?:^|:)(G\d+)(?:\(([a-z]+)\))?(?:\([A-Za-z0-9 ,.-]+\))?[:/]")
+
+
+def is_unmet(name):
+    return any(f":{k}:" in f":{name}" for k in KNOWN_UNMET)
+
+
+def tally(G):
+    t = {"tests_pass": sum(1 for n, ok, _, k in G.rows if ok and k == "test"),
+         "book_hold": sum(1 for n, ok, _, k in G.rows if ok and k == "book"),
+         "unmet_lines": sum(1 for n, ok, _, k in G.rows if not ok and k == "test" and is_unmet(n)),
+         "fail": sum(1 for n, ok, _, k in G.rows if not ok and (k == "book" or not is_unmet(n)))}
+    t["unmet_targets"] = sorted({k for n, ok, _, kk in G.rows if not ok and kk == "test" for k in KNOWN_UNMET
+                                 if f":{k}:" in f":{n}"})
+    return t
 
 
 def target_summary(G):
     tg = {}
-    for name, ok, det in G.rows:
+    for name, ok, det, kind in G.rows:
         m = GATE_RE.search(name)
         if not m:
             continue
         t = m.group(1)
-        tg.setdefault(t, {"gates": 0, "passed": 0, "failed": []})
-        tg[t]["gates"] += 1
-        if ok:
-            tg[t]["passed"] += 1
+        tg.setdefault(t, {"gates": 0, "passed": 0, "bookkeeping_lines": 0, "failed": []})
+        if kind == "book":
+            tg[t]["bookkeeping_lines"] += 1
         else:
+            tg[t]["gates"] += 1
+            tg[t]["passed"] += bool(ok)
+        if not ok:
             tg[t]["failed"].append({"gate": name, "measured": det})
     return {k: tg[k] for k in sorted(tg, key=lambda x: int(x[1:]))}
 
@@ -1521,25 +1664,41 @@ def main():
             G(f"rebuild:{name} is reproduced byte for byte" + (" (decompressed content)" if name.endswith(".gz") else ""),
               cur == b)
     # gates on the gates
-    fails = [(n, d) for n, ok, d in G.rows if not ok and not any(f":{k}:" in f":{n}" for k in KNOWN_UNMET)]
-    for n, ok, d in G.rows:
-        print(("PASS " if ok else ("UNMET" if (n, d) not in fails else "FAIL ")) + " " + n + (f"  [{d}]" if d else ""))
-    print(f"\n{sum(ok for _, ok, _ in G.rows)} / {len(G.rows)} gates pass; "
-          f"{len(G.rows) - sum(ok for _, ok, _ in G.rows) - len(fails)} declared unmet review targets; "
-          f"{len(fails)} failures; {time.perf_counter() - t0:.1f} s")
+    fails = [(n, d) for n, ok, d, kind in G.rows if not ok and (kind == "book" or not is_unmet(n))]
+    for n, ok, d, kind in G.rows:
+        tag = ("PASS " if kind == "test" else "BOOK ") if ok else ("UNMET" if (n, d) not in fails else "FAIL ")
+        print(tag + " " + n + (f"  [{d}]" if d else ""))
+    t = tally(G)
+    print(f"\n{t['tests_pass']} gates that test a non-trivial quantity pass; {t['book_hold']} bookkeeping lines hold; "
+          f"{t['unmet_lines']} lines show {len(t['unmet_targets'])} unmet review targets "
+          f"({', '.join(t['unmet_targets'])}); {len(fails)} failures; {time.perf_counter() - t0:.1f} s")
     rc = 1 if fails else 0
     if a.mutations:
-        base_fail = {n for n, ok, _ in G.rows if not ok}
+        base_fail = {n for n, ok, _, _ in G.rows if not ok}
+        reached = set()
         muts = json.loads((HERE / "mutations.json").read_text())
         survived = []
         for name, spec in muts.items():
             Gm, _, _ = run_all(mut=spec["mutation"], full=False)
-            new = sorted(n for n, ok, _ in Gm.rows if not ok and n not in base_fail)
+            new = sorted(n for n, ok, _, _ in Gm.rows if not ok and n not in base_fail)
+            reached |= set(new)
             print(("REJECTED " if new else "SURVIVED ") + name + f": {len(new)} gates fail, e.g. "
                   + "; ".join(x[:80] for x in new[:2]))
             if not new:
                 survived.append(name)
         print(f"\n{len(muts) - len(survived)} / {len(muts)} mutations rejected")
+        tests = [n for n, ok, _, kind in G.rows if kind == "test" and ok]
+        books = [n for n, ok, _, kind in G.rows if kind == "book"]
+        rt, rb = [n for n in tests if n in reached], [n for n in books if n in reached]
+        print(f"mutation reach: {len(rt)} of {len(tests)} passing test gates and {len(rb)} of {len(books)} bookkeeping "
+              f"lines fail under at least one mutation; never reached ({len(tests) - len(rt)} test gates):")
+        fam = {}
+        for n in tests:
+            if n not in reached:
+                k = re.sub(r"^(archived|authors1TeV):", "", n).split(":")[0]
+                fam[k] = fam.get(k, 0) + 1
+        print("  " + ", ".join(f"{k} x{v}" for k, v in sorted(fam.items())))
+        print("reached: " + "; ".join(x[:70] for x in rt))
         rc = rc or (1 if survived else 0)
     return rc
 

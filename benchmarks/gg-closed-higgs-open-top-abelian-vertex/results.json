@@ -322,6 +322,11 @@
     "max_rss_MiB": 124.2,
     "wall_s": 252.246
    },
+   "published_allowance_estimate_wall_s": {
+    "chart_variations_full_run": 62.333999999999996,
+    "g9_subset": 252.246,
+    "sum": 314.58
+   },
    "stack": {
     "mpmath": "1.4.1",
     "numpy": "2.5.1",
@@ -411,6 +416,11 @@
     "cpu_s": 191.09,
     "max_rss_MiB": 120.7,
     "wall_s": 207.845
+   },
+   "published_allowance_estimate_wall_s": {
+    "chart_variations_full_run": 27.255,
+    "g9_subset": 207.845,
+    "sum": 235.1
    },
    "stack": {
     "mpmath": "1.4.1",
@@ -1241,6 +1251,11 @@
    "born_sum_GeV_minus2": 0.002745073616646907,
    "controls_relative_shift": {
     "colour_CF_instead_of_CF_minus_CA_half": {
+     "Box": {
+      "eps-1": 9.0,
+      "eps0": 9.0,
+      "eps1": 9.0
+     },
      "V1": {
       "eps-1": 9.0,
       "eps0": 9.0,
@@ -1263,6 +1278,11 @@
      }
     },
     "drop_pauli_F2": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.17549745408997922,
+      "eps1": 0.5270428999993816
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.33432773257551723,
@@ -1285,6 +1305,11 @@
      }
     },
     "offshell_vertex_born_projection_only": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.0,
+      "eps1": 0.0
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.0,
@@ -1307,6 +1332,11 @@
      }
     },
     "vertex_sign_flip": {
+     "Box": {
+      "eps-1": 2.0,
+      "eps0": 2.0,
+      "eps1": 2.0
+     },
      "V1": {
       "eps-1": 2.0,
       "eps0": 2.0,
@@ -1329,6 +1359,11 @@
      }
     },
     "vertex_without_hv_evanescent": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.0,
+      "eps1": 0.06484016896691062
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.0,
@@ -1351,6 +1386,11 @@
      }
     },
     "wrong_sheet_plus_i0": {
+     "Box": {
+      "eps-1": 1.1175713020508231,
+      "eps0": 1.9877758012500104,
+      "eps1": 1.0179994879215801
+     },
      "V1": {
       "eps-1": 1.9933542168550789,
       "eps0": 1.3596946332566464,
@@ -1374,6 +1414,12 @@
     }
    },
    "coverage": {
+    "allowance_composition_mt_raw": {
+     "cells": 2592,
+     "cells_where_rho_is_at_least_90pct_of_u": 2304,
+     "cells_where_rho_supplies_the_L2_coverage": 1783,
+     "statement": "L0 and chart differences are inside u by construction (u is their maximum plus rho); the informative test is the refined rule L2"
+    },
     "direct_mu1_vs_transport": {
      "max_ratio_to_u": 0.028362332964081603,
      "scale_rel_by_parent_class": {
@@ -1425,6 +1471,16 @@
      "component_cells": 10752,
      "max_ratio_cell": 0.6968550915203763,
      "max_ratio_sets": 0.12151957524596316
+    },
+    "review_wording_2x_criterion_graph_level": {
+     "comparisons": 672,
+     "max_ratio": 1.9612743161352637,
+     "violations": 32
+    },
+    "review_wording_2x_criterion_mt_raw": {
+     "cells": 2592,
+     "max_ratio": 1.989096223545136,
+     "violations": 284
     }
    },
    "event": "archived",
@@ -8129,6 +8185,7 @@
       }
      ]
     },
+    "max_abs_producer_value_in_release_exact_zero_cells": 2.350988701644575e-38,
     "max_ratio_box": 0.007366487019135907,
     "max_ratio_non_box": 0.10007443639234898,
     "n_outside": 0,
@@ -25944,6 +26001,11 @@
    "born_sum_GeV_minus2": 0.00016286684918670038,
    "controls_relative_shift": {
     "colour_CF_instead_of_CF_minus_CA_half": {
+     "Box": {
+      "eps-1": 9.000000000000002,
+      "eps0": 9.0,
+      "eps1": 9.0
+     },
      "V1": {
       "eps-1": 9.0,
       "eps0": 9.0,
@@ -25966,6 +26028,11 @@
      }
     },
     "drop_pauli_F2": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.039542208441985485,
+      "eps1": 0.21379777315914927
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.22483403086938872,
@@ -25988,6 +26055,11 @@
      }
     },
     "offshell_vertex_born_projection_only": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.0,
+      "eps1": 0.0
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.0,
@@ -26010,6 +26082,11 @@
      }
     },
     "vertex_sign_flip": {
+     "Box": {
+      "eps-1": 2.0,
+      "eps0": 2.0,
+      "eps1": 2.0
+     },
      "V1": {
       "eps-1": 2.0,
       "eps0": 2.0,
@@ -26032,6 +26109,11 @@
      }
     },
     "vertex_without_hv_evanescent": {
+     "Box": {
+      "eps-1": 0.0,
+      "eps0": 0.0,
+      "eps1": 0.018331960807622973
+     },
      "V1": {
       "eps-1": 0.0,
       "eps0": 0.0,
@@ -26054,6 +26136,11 @@
      }
     },
     "wrong_sheet_plus_i0": {
+     "Box": {
+      "eps-1": 1.6012236191914173,
+      "eps0": 0.8347991152179977,
+      "eps1": 1.7441775943734834
+     },
      "V1": {
       "eps-1": 1.5047931634322156,
       "eps0": 1.713007301674814,
@@ -26077,6 +26164,12 @@
     }
    },
    "coverage": {
+    "allowance_composition_mt_raw": {
+     "cells": 2592,
+     "cells_where_rho_is_at_least_90pct_of_u": 1637,
+     "cells_where_rho_supplies_the_L2_coverage": 866,
+     "statement": "L0 and chart differences are inside u by construction (u is their maximum plus rho); the informative test is the refined rule L2"
+    },
     "direct_mu1_vs_transport": {
      "max_ratio_to_u": 0.10897468445748455,
      "scale_rel_by_parent_class": {
@@ -26128,6 +26221,16 @@
      "component_cells": 10752,
      "max_ratio_cell": 0.0029946218476466146,
      "max_ratio_sets": 0.0009638836058538105
+    },
+    "review_wording_2x_criterion_graph_level": {
+     "comparisons": 672,
+     "max_ratio": 1.9996862417795207,
+     "violations": 77
+    },
+    "review_wording_2x_criterion_mt_raw": {
+     "cells": 2592,
+     "max_ratio": 1.9997159113476963,
+     "violations": 560
     }
    },
    "event": "authors1TeV",
@@ -32825,6 +32928,7 @@
       }
      ]
     },
+    "max_abs_producer_value_in_release_exact_zero_cells": 5.877471754111438e-39,
     "max_ratio_box": 0.003743627001973248,
     "max_ratio_non_box": 0.018409880916700462,
     "n_outside": 0,
@@ -49856,12 +49960,15 @@
    "benchmarks/gg-closed-higgs-open-top-boxes/results.json": "dc726cd920e654f4862e01cf9eaafa52111d9d9aa151659d4966a30c1c545595",
    "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/results.json": "39a053e4aea51219733c5407c264f233e32269ad07af585040efa2bfab29321c",
    "benchmarks/gg-closed-higgs-open-top-self-energy/census_classA.py": "3617eac5bc0aac885d5aeec306b282f7923d3b2048c6fd7a6ee5259e6d3a051e",
+   "benchmarks/gg-closed-higgs-open-top-self-energy/colour_exact.py": "b735c32955c60130a96ed089708650b43f31152c21709d0c8d72696e2f7c7d08",
    "benchmarks/gg-closed-higgs-open-top-self-energy/results.json": "52025ce7fe325b756e3953dc104ebf502eca1f3f94043e44a770b1d983e600ef",
    "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
    "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/results.json": "01f7360530cff5236ae50a5e5d67dcffb7db536cf6ee1cbefbc137294ae5d02a",
    "benchmarks/gg-single-heavy-closed-higgs-vp/results.json": "6284d70175c55e7dbcc3be345fe313aa7f4e81ec4320b9a47e25f10f51384925",
    "benchmarks/gg-single-heavy-closed-higgs-vp/selection.py": "72e4ff4c9a3c36befd536a947823865b77ee099ffcb48e657d9ce5fb80a079f2",
    "benchmarks/gg-single-heavy-gluon-ghost/fixtures/points.json": "9ded8d36767d7d58fc5eca40a967aab0a79d081b2591543993d42d139a973fa2",
+   "benchmarks/gg-single-heavy-gluon-ghost/results.json": "928a36300eec876b6ade34e544890d7e4de03817dd004256134df555cd6f1c57",
+   "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz": "89457fc842a5fcb6d2e08674fa624da9e109318631f99297d8f464d4cfa98dce",
    "benchmarks/oracle/two_loop_gg/closed_higgs_classes.csv": "85c2ea0c926f7cec5d7e958d6314bae0329b6317d99e9439d4a82e94f12218f3",
    "benchmarks/renormalization/gg-heavy-six-boxes-check/results.json": "137fb961465415833a153c7154e26f17fac5ed49e0ef0356618a2ed2be172382"
   },
@@ -49977,46 +50084,82 @@
  },
  "targets": {
   "G1": {
-   "failed": [],
-   "gates": 18,
-   "passed": 18
+   "bookkeeping_lines": 6,
+   "failed": [
+    {
+     "gate": "archived:G1(c)(review wording):2 |prod - var| <= u for every L0/chart variation (the release substitutes the refined-rule L2 test without the factor 2)",
+     "measured": "mt-raw graph x helicity x order x component cells: 284 of 2592 violate it (max 1.989); graph level, all scales and measures, nonzero comparisons: 32 of 672 (max 1.961); 2 is the largest possible ratio by construction"
+    },
+    {
+     "gate": "authors1TeV:G1(c)(review wording):2 |prod - var| <= u for every L0/chart variation (the release substitutes the refined-rule L2 test without the factor 2)",
+     "measured": "mt-raw graph x helicity x order x component cells: 560 of 2592 violate it (max 2.000); graph level, all scales and measures, nonzero comparisons: 77 of 672 (max 2.000); 2 is the largest possible ratio by construction"
+    }
+   ],
+   "gates": 14,
+   "passed": 12
   },
   "G10": {
+   "bookkeeping_lines": 0,
    "failed": [],
    "gates": 2,
    "passed": 2
   },
   "G2": {
+   "bookkeeping_lines": 0,
    "failed": [],
    "gates": 8,
    "passed": 8
   },
   "G3": {
+   "bookkeeping_lines": 0,
    "failed": [],
    "gates": 6,
    "passed": 6
   },
   "G4": {
+   "bookkeeping_lines": 0,
    "failed": [],
    "gates": 6,
    "passed": 6
   },
   "G5": {
-   "failed": [],
+   "bookkeeping_lines": 0,
+   "failed": [
+    {
+     "gate": "archived:G5(Route 2):an independent second algorithm satisfies the WTI to <= 1e-22",
+     "measured": "no second algorithm is shipped; the single mp route of the line above reaches 5.1e-32"
+    },
+    {
+     "gate": "authors1TeV:G5(Route 2):an independent second algorithm satisfies the WTI to <= 1e-22",
+     "measured": "no second algorithm is shipped; the single mp route of the line above reaches 2.2e-25"
+    }
+   ],
    "gates": 6,
-   "passed": 6
+   "passed": 4
   },
   "G6": {
+   "bookkeeping_lines": 0,
    "failed": [],
    "gates": 3,
    "passed": 3
   },
   "G7": {
-   "failed": [],
-   "gates": 11,
+   "bookkeeping_lines": 0,
+   "failed": [
+    {
+     "gate": "archived:G7(two stacks):every output block of the run (nominal cells, parents, variations, ref_top, direct mu^2 = 1, controls, anchors) exists on the second stack",
+     "measured": "second stack has nominal cells and parents only; missing: variations, parent_variations, ref_top, direct_mu1_cells, controls, anchors"
+    },
+    {
+     "gate": "authors1TeV:G7(two stacks):every output block of the run (nominal cells, parents, variations, ref_top, direct mu^2 = 1, controls, anchors) exists on the second stack",
+     "measured": "second stack has nominal cells and parents only; missing: variations, parent_variations, ref_top, direct_mu1_cells, controls, anchors"
+    }
+   ],
+   "gates": 13,
    "passed": 11
   },
   "G8": {
+   "bookkeeping_lines": 2,
    "failed": [
     {
      "gate": "archived:G8(strict):direct mu^2 = 1 recomputation vs exact transport <= 1e-14 relative on every graph, helicity and order eps^-1..eps^1",
@@ -50027,19 +50170,59 @@
      "measured": "max value-rel 5.35e-13 (Box 5.3e-13, ComptonR1 4.4e-14, ComptonR2 1.6e-15, TriangleR1 1.8e-15, TriangleR2 5.5e-16, TriangleS 8.0e-16)"
     }
    ],
-   "gates": 4,
-   "passed": 2
+   "gates": 2,
+   "passed": 0
   },
   "G9": {
-   "failed": [],
-   "gates": 4,
-   "passed": 4
+   "bookkeeping_lines": 0,
+   "failed": [
+    {
+     "gate": "archived:G9(published allowance):nominal + all variations the published allowance needs (L0 and chart) <= 300 s wall [sum of self-reported timings: G9 subset + chart variations of the full run]",
+     "measured": "252.2 + 62.3 = 314.6 s"
+    }
+   ],
+   "gates": 6,
+   "passed": 5
   }
  },
  "unmet_explanations": {
-  "G8(strict)": "direct mu^2 = 1 float64 recomputation differs from the exact transport by more than 1e-14 of the cell value in two places: the boxes, by up to 2.2e-14 (500 GeV) and 5.3e-13 (1 TeV) -- the box tensors themselves agree to 2.7e-15 of their scale and the contraction with the open-top current cancels ~150x -- and, at 1 TeV only, the ComptonR1 graphs, by up to 4.4e-14, for which no cause has been identified (the box explanation does not cover them).  All other classes stay <= 1.8e-15.  The transport is exact (gate G8, 1e-47) and every difference is inside the allowance (max ratio 0.028 at 500 GeV, 0.109 at 1 TeV)"
+  "G1(c)(review wording)": "the review's G1(c) asks 2 |prod - var| <= u for every variation; the release's u is the 1x sum over sources of max(L0, chart) |var - prod| plus rho, so a variation that dominates its cell gives up to 2.  Replaced by the refined-rule (L2) coverage test without the factor 2 (G1(c) gates)",
+  "G5(Route 2)": "the review's Route 2 asks an independent second algorithm at <= 1e-22; only the single multiprecision route is shipped (it reaches the level, see the G5 Route 1 gate)",
+  "G7(two stacks)": "the review asks all outputs on at least two stacks; the second stack replays the nominal cells and parents only (variations, ref_top, direct mu^2 = 1, controls and anchors exist on one stack)",
+  "G8(strict)": "direct mu^2 = 1 float64 recomputation differs from the exact transport by more than 1e-14 of the cell value in the boxes, by up to 2.2e-14 (500 GeV) and 5.3e-13 (1 TeV), and, at 1 TeV, in the ComptonR1 graphs, by up to 4.4e-14; all other classes stay <= 1.8e-15.  No cause is established from the shipped files (no box tensor is shipped).  The transport is exact (G8 bookkeeping line, 1e-47) and every difference is inside the allowance (max ratio 0.028 at 500 GeV, 0.109 at 1 TeV)",
+  "G9(published allowance)": "the timed G9 subset carries nominal + L0 variations; the published allowance is max(L0, chart), and adding the chart variations of the full run gives more than 300 s at 500 GeV (sum of self-reported timings of two runs, not a single timed run)"
  },
  "unmet_review_targets": {
+  "G1": [
+   {
+    "gate": "archived:G1(c)(review wording):2 |prod - var| <= u for every L0/chart variation (the release substitutes the refined-rule L2 test without the factor 2)",
+    "measured": "mt-raw graph x helicity x order x component cells: 284 of 2592 violate it (max 1.989); graph level, all scales and measures, nonzero comparisons: 32 of 672 (max 1.961); 2 is the largest possible ratio by construction"
+   },
+   {
+    "gate": "authors1TeV:G1(c)(review wording):2 |prod - var| <= u for every L0/chart variation (the release substitutes the refined-rule L2 test without the factor 2)",
+    "measured": "mt-raw graph x helicity x order x component cells: 560 of 2592 violate it (max 2.000); graph level, all scales and measures, nonzero comparisons: 77 of 672 (max 2.000); 2 is the largest possible ratio by construction"
+   }
+  ],
+  "G5": [
+   {
+    "gate": "archived:G5(Route 2):an independent second algorithm satisfies the WTI to <= 1e-22",
+    "measured": "no second algorithm is shipped; the single mp route of the line above reaches 5.1e-32"
+   },
+   {
+    "gate": "authors1TeV:G5(Route 2):an independent second algorithm satisfies the WTI to <= 1e-22",
+    "measured": "no second algorithm is shipped; the single mp route of the line above reaches 2.2e-25"
+   }
+  ],
+  "G7": [
+   {
+    "gate": "archived:G7(two stacks):every output block of the run (nominal cells, parents, variations, ref_top, direct mu^2 = 1, controls, anchors) exists on the second stack",
+    "measured": "second stack has nominal cells and parents only; missing: variations, parent_variations, ref_top, direct_mu1_cells, controls, anchors"
+   },
+   {
+    "gate": "authors1TeV:G7(two stacks):every output block of the run (nominal cells, parents, variations, ref_top, direct mu^2 = 1, controls, anchors) exists on the second stack",
+    "measured": "second stack has nominal cells and parents only; missing: variations, parent_variations, ref_top, direct_mu1_cells, controls, anchors"
+   }
+  ],
   "G8": [
    {
     "gate": "archived:G8(strict):direct mu^2 = 1 recomputation vs exact transport <= 1e-14 relative on every graph, helicity and order eps^-1..eps^1",
@@ -50048,6 +50231,12 @@
    {
     "gate": "authors1TeV:G8(strict):direct mu^2 = 1 recomputation vs exact transport <= 1e-14 relative on every graph, helicity and order eps^-1..eps^1",
     "measured": "max value-rel 5.35e-13 (Box 5.3e-13, ComptonR1 4.4e-14, ComptonR2 1.6e-15, TriangleR1 1.8e-15, TriangleR2 5.5e-16, TriangleS 8.0e-16)"
+   }
+  ],
+  "G9": [
+   {
+    "gate": "archived:G9(published allowance):nominal + all variations the published allowance needs (L0 and chart) <= 300 s wall [sum of self-reported timings: G9 subset + chart variations of the full run]",
+    "measured": "252.2 + 62.3 = 314.6 s"
    }
   ]
  }
