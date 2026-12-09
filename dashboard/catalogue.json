@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+  "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -2861,6 +2861,72 @@
       "title": "Light-flavour two-loop notes with the measure of the first-row C_F T_F vacuum-polarization value (889d7b6)",
       "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
       "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442"
+    },
+    {
+      "id": "c32-readme",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · README: observable, graphs, construction, results, zeros, uncertainties, box refinement, old vs new, validation, review, mutations, costs, limitations",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/README.md",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-results",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · results: values per set × event × scale × measure × order with componentwise u, census, zero rules, checks, costs, ε¹ promotion",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/results.json",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-tables",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · printed tables of every spin-summed set and the all32 helicities",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/TABLES.md",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-old-vs-new",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · frozen production (box m4 = 64) versus release values and uncertainties",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/OLD_VS_NEW.md",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-helicities",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · graph × helicity values and u (subfamilies and 32 graphs)",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/graph_helicities.json.gz",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-verify",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · verifier (341 gates, 14 mutations)",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/verify.py",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-model",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · data and error model",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/classc.py",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-census",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · Class-C census from the pinned public selection modules",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/census_classC.py",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-feynman",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · Feynman-rule anchors (κ, tree gg → gg Ward identity, contact sign)",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/feynman_anchor.py",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-mutations",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · negative-control mutations and the gates they fail",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/mutations.json",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "c32-pins",
+      "title": "gg closed-Higgs open-top non-Abelian vertices 32 · byte pins of the bundled fixtures (producer, review, release runs; redactions)",
+      "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/fixtures/pins.json",
+      "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
     }
   ],
   "milestones": [
@@ -3092,7 +3158,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) have released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes have no released value.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) have released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes have no released value.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -3290,6 +3356,23 @@
             "2Re",
             2
           ]
+        },
+        {
+          "label": "500 GeV · 32 class-C closed-Higgs open-top non-Abelian vertices · raw finite 2Re, μ = mₜ, opposite-beam reference (separate subset, not added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
         }
       ],
       "source_ids": [
@@ -3336,7 +3419,9 @@
         "c18-results",
         "hb6-readme",
         "d24-readme",
-        "d24-results"
+        "d24-results",
+        "c32-readme",
+        "c32-results"
       ]
     },
     {
@@ -13880,6 +13965,246 @@
         "qlg14-readme",
         "qlg14-verify"
       ]
+    },
+    {
+      "id": "c32-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "gg closed-Higgs open-top non-Abelian vertices 32 · producer runs, box refinement, release replays and verification",
+      "summary": "Producer (frozen campaign, single-threaded): cold runs 2447 s (500 GeV, μ = mₜ; 2247 s closed-top atoms), 940 s (500 GeV, μ² = 1), 2443 s and 1678 s (1 TeV), 7508 s in all; warm variation runs 2020 s; vertex moments untimed. Release-only atom construction: box atoms at m4 = 96 2982 s and 5.9 GiB peak, against 1018 s and 1.6 GiB for the m4 = 64 reconstruction that reproduces production; V3 third moments 401 s + 501 s. Release warm replays 229–328 s each. Steward: verify.py 10.2 s, --mutations 63.1 s. A new point needs one cold producer run (~2450 s) plus the vertex moments, and near a threshold a box refinement.",
+      "scope": "Single-threaded wall seconds and peak RSS from results.json; separate scopes, not summed and not added to other gg costs. About 500 s of release work was repeated after a session teardown and for about 5 minutes three workers overlapped. The review's costs are not in the public package.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Wall seconds of one single-threaded worker; RSS in MiB (results.json → costs); steward values measured with python3 -B (Python 3.14.10).",
+      "measurements": [
+        {
+          "label": "Producer cold · 500 GeV, μ = mₜ",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "runs",
+            "archived-mt_cold",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Producer cold · 500 GeV, μ = mₜ · closed-top atoms",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "runs",
+            "archived-mt_cold",
+            "atoms_seconds"
+          ]
+        },
+        {
+          "label": "Producer cold · 500 GeV, μ² = 1",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "runs",
+            "archived-mu1_cold",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Producer cold · 1 TeV, μ = mₜ",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "runs",
+            "authors1TeV-mt_cold",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Producer cold · 1 TeV, μ² = 1",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "runs",
+            "authors1TeV-mu1_cold",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Producer cold · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "cold_total_seconds"
+          ]
+        },
+        {
+          "label": "Producer warm variations · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "producer_literal",
+            "warm_variations_total_seconds"
+          ]
+        },
+        {
+          "label": "Box atoms m4 = 96 (released refinement, 128 atoms)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "optional_atom_construction",
+            "box_refinement_atoms",
+            "96",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Box atoms m4 = 96 · peak RSS",
+          "kind": "other",
+          "unit": "MiB",
+          "ref": [
+            "c32-results",
+            "costs",
+            "optional_atom_construction",
+            "box_refinement_atoms",
+            "96",
+            "peak_rss_MiB"
+          ]
+        },
+        {
+          "label": "Box atoms m4 = 64 (reconstruction reproducing production)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "optional_atom_construction",
+            "box_refinement_atoms",
+            "64",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Box atoms m4 = 64 · peak RSS",
+          "kind": "other",
+          "unit": "MiB",
+          "ref": [
+            "c32-results",
+            "costs",
+            "optional_atom_construction",
+            "box_refinement_atoms",
+            "64",
+            "peak_rss_MiB"
+          ]
+        },
+        {
+          "label": "V3 third moments · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "v3_third_moment_evaluation_mpmath",
+            "archived",
+            "seconds"
+          ]
+        },
+        {
+          "label": "V3 third moments · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "v3_third_moment_evaluation_mpmath",
+            "authors1TeV",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Release warm replay · 500 GeV nominal",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "release_runs_warm_replays",
+            "archived-mt nominal (warm, producer atom cache)",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Release warm replay · 1 TeV nominal",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "release_runs_warm_replays",
+            "authors1TeV-mt nominal (warm, producer atom cache)",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Release warm replay · 500 GeV box m4 = 96",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "c32-results",
+            "costs",
+            "release_runs_warm_replays",
+            "archived-mt box m4 = 96 (warm, refined box cache)",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Steward · verify.py, clean archive of 66a4f6b",
+          "kind": "wall",
+          "unit": "s",
+          "value": 10.18
+        },
+        {
+          "label": "Steward · verify.py --mutations, same archive",
+          "kind": "wall",
+          "unit": "s",
+          "value": 63.06
+        },
+        {
+          "label": "Independent review",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not shown: the review's costs are not in the public package."
+        },
+        {
+          "label": "Full two-loop gg amplitude at a new point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: the timings cover these 32 graphs only."
+        }
+      ],
+      "source_ids": [
+        "c32-results",
+        "c32-readme"
+      ]
     }
   ],
   "checks": [
@@ -14902,7 +15227,7 @@
       "kind": "independent",
       "label": "61 of 1,019 single-heavy gg routes · 28 gluon/ghost graphs join the open-line 33",
       "summary": "The selector reads all 5,678 directed two-loop routes and finds 1,019 with one closed top and no light trace. The 28 new graphs have a massive closed bubble or triangle joined to a gluon loop (16) or a ghost loop (12). They are disjoint from the pinned 33, so the union has exactly 61 factorised open-Higgs routes. Four are scaleless zeros; two more vanish only for the opposite-beam reference.",
-      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. Release 01434fb computes 18 more (gluon/ghost triangle vertices, tri18 records), also separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added.",
+      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. Release 01434fb computes 18 more (gluon/ghost triangle vertices, tri18 records), also separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -14988,7 +15313,8 @@
         "sh33-release",
         "chv-readme",
         "chv-results",
-        "d24-readme"
+        "d24-readme",
+        "c32-readme"
       ]
     },
     {
@@ -34291,7 +34617,7 @@
       "kind": "independent",
       "label": "52 of 180 closed-Higgs gg routes · gluon/ghost vacuum-polarization insertions, disjoint from the released 61",
       "summary": "A standard-library re-selection from the pinned native census reads 5,678 directed routes and partitions the 1,019 with one closed top and no light trace into 778 coupled-loop, 61 factorised open-Higgs (released 33 + 28) and 180 factorised closed-Higgs routes. Of the 180, 52 are vacuum-polarization insertions on a tree gluon line (26 gluon + 26 ghost on 26 dressed parents, 20 one-loop parents, six classes, both beam routings 12 + 12); 128 are excluded (92 with an open-top propagator in the second loop, 18 gauge/ghost vertex corrections, 18 four-gluon contact bubbles). The 52 share no native ID with the 61.",
-      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records), and release 01434fb the 18 gauge/ghost triangle vertices (tri18 records), equally separate. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added.",
+      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records), and release 01434fb the 18 gauge/ghost triangle vertices (tri18 records), equally separate. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
       "source_ids": [
@@ -34301,7 +34627,8 @@
         "chv-verify",
         "sh61-release",
         "tri18-results",
-        "d24-readme"
+        "d24-readme",
+        "c32-readme"
       ],
       "measurements": [
         {
@@ -36831,7 +37158,7 @@
       "kind": "internal",
       "label": "8 of the 92 closed-Higgs open-top routes · internal open-top self-energies (Class A), disjoint from B28/C32/D24, 18/18, 52, 61 and 778",
       "summary": "The pinned public census (5,678 directed routes; 1,019 with one closed top and no light trace = 778 coupled + 61 open-Higgs + 180 closed-Higgs) splits the 92 closed-Higgs routes with an open top in the second loop into A = 8 internal open-top self-energies, B = 28 abelian and C = 32 non-abelian top-vertex triangles and D = 8 + 8 + 8 boxes. The released Class A is D5249, D5272, D5296, D5308, D5411, D5425, D5532 and D5543: the Higgs couples to a closed top loop on one beam gluon and the open top line carries a one-loop QCD self-energy on its internal propagator. They form four orientation pairs (D5249/D5308 and D5532/D5543 with the closed top on g2, D5272/D5296 and D5411/D5425 on g1), distinct directed graphs with equal values, each counted once. The 8 share no ID with the 52 VP, the 61 (checked as 33 + 28 from the two pinned public files), the 18 four-gluon contacts, the 18 gauge/ghost triangles, the 778 or the 84 other open-top routes.",
-      "scope": "Census only; it does not make the 8 a gauge-invariant set. At 89e6d07 the 84 other open-top routes, the 18 + 18 and the 778 were not computed; release 01434fb later computes the 18 gauge/ghost triangles as a separate subset (tri18 records). The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added.",
+      "scope": "Census only; it does not make the 8 a gauge-invariant set. At 89e6d07 the 84 other open-top routes, the 18 + 18 and the 778 were not computed; release 01434fb later computes the 18 gauge/ghost triangles as a separate subset (tri18 records). The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV², both exact transports of one μ = mₜ computation.",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (T_F = 1/2), no initial averages, per unit nₕ with nₗ = 0; gluon polarisations with the reference of the public points (the opposite beam, as in the 28/61 releases). Raw measure i/(16π²) per loop; exp = e^{2γ_E ε} · raw. Release input convention: binary64 public momenta with p5 := p1 + p2 − p3 − p4 in Born and loops. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -36840,7 +37167,8 @@
         "ot8-readme",
         "ot8-verify",
         "chv-selection",
-        "d24-readme"
+        "d24-readme",
+        "c32-readme"
       ],
       "measurements": [
         {
@@ -38883,7 +39211,7 @@
       "kind": "internal",
       "label": "18 of 180 closed-Higgs gg routes · gluon/ghost triangle vertices (6 gluon + 12 ghost, classes A/B/C), disjoint from the 52 VP, 18 contacts, 92 open-top, 61 and 778",
       "summary": "A standard-library re-selection from the pinned native census (5,678 directed routes) through the released 52-graph selector splits the 180 closed-Higgs routes into 52 vacuum-polarization + 18 triangle-vertex + 18 four-gluon contact + 92 open-top routes, disjoint by directed ID. The 18 are the routes whose second loop is a one-loop gluon or Faddeev–Popov ghost three-point vertex on a closed top carrying the Higgs: class A (g1, g2, s-channel gluon; MadLoop parent TriangleS) D0766 D0767 + ghosts D0163 D0164 D0168 D0169; class B (g1, R₂ and K lines; TriangleR2) D0831 D0834 + D0182 D0185 D0188 D0191; class C (g2, R₁ and K lines; TriangleR1) D0873 D0876 + D0210 D0213 D0216 D0219. Gluon routes carry −1, ghost routes +1. Each pair differs only in the closed-top direction and is equal per helicity; the two ghost-flow orders are equal on the transverse external states used here but not as tensors. All 18 have six unit propagator powers and rank 6; none is scaleless.",
-      "scope": "Census only; it does not make the 18 a gauge-invariant set. These triangle vertices are a family distinct from the 52 VP insertions (#234), the 18 four-gluon contacts and the 92 routes with an open top in the second loop (of which at 01434fb only the 8 Class-A self-energies were released); at 01434fb the contacts and the other 84 open-top routes had no released value; release 3efff40 publishes the 18 contacts separately (c18 records), never added. The released sets 61, 52, 8 and 18 are never summed. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added.",
+      "scope": "Census only; it does not make the 18 a gauge-invariant set. These triangle vertices are a family distinct from the 52 VP insertions (#234), the 18 four-gluon contacts and the 92 routes with an open top in the second loop (of which at 01434fb only the 8 Class-A self-energies were released); at 01434fb the contacts and the other 84 open-top routes had no released value; release 3efff40 publishes the 18 contacts separately (c18 records), never added. The released sets 61, 52, 8 and 18 are never summed. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -38892,7 +39220,8 @@
         "tri18-readme",
         "tri18-verify",
         "chv-selection",
-        "d24-readme"
+        "d24-readme",
+        "c32-readme"
       ],
       "measurements": [
         {
@@ -42739,7 +43068,7 @@
       "kind": "internal",
       "label": "18 of 180 closed-Higgs gg routes · four-gluon contact bubbles (8 scaleless + 2 nominal reference zeros + 8 active), disjoint from the 52 VP, 18 triangles, 92 open-top, 61 and 778",
       "summary": "A standard-library re-selection from the pinned native census gives the 18 routes whose second loop is a two-propagator gluon loop through a four-gluon vertex next to a tree three-gluon vertex: 3 positions (TS, TR2, TR1) × 3 bubble legs × 2 closed-top orientations. Eight are scaleless (bubble on an on-shell beam leg, I₂(0) = 0 at any reference): D1771 D1772 D1793 D1796 D1844 D1845 D1894 D1897. Two, the TS s-channel pair D1816 D1817, vanish only at the opposite-beam reference because they contract ε₁·p₂ or ε₂·p₁; under every reference change they become nonzero (up to 24× the real-family colour amplitude). Eight carry the value: D1868 D1871 D1910 D1913 (spacelike q-bubbles, real) and D1874 D1877 D1916 D1919 (K-bubbles). The exact zeros are enumerated, not cut: the verifier proves R₁, R₂ < 0, p_H² < 4mₜ² and K > 0 exactly.",
-      "scope": "Census only; it does not make the 18 a gauge-invariant set. The 18 share no ID with the 52 VP, the 18 gauge/ghost triangles, the 92 open-top routes, the released 33/28/61, the 778 or the 130 light siblings. The nominal reference-zero test is blind to any error in the TS heavy current or bubble sheet, because those multiply an exact zero; under changed references the TS pair is checked only by the review and the ε₁ → p₁ bridge relation (c18-reference). Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added.",
+      "scope": "Census only; it does not make the 18 a gauge-invariant set. The 18 share no ID with the 52 VP, the 18 gauge/ghost triangles, the 92 open-top routes, the released 33/28/61, the 778 or the 130 light siblings. The nominal reference-zero test is blind to any error in the TS heavy current or bubble sheet, because those multiply an exact zero; under changed references the TS pair is checked only by the review and the ε₁ → p₁ bridge relation (c18-reference). Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added; its four V4 four-gluon contact triangles are not these 18 contact bubbles and share no ID with them.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta of the gluon-ghost points fixture; the verifier recomputes the invariants exactly), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (exact Gram metric), no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (HELAS, ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw. Each published component carries its own absolute u (2Re and 2Im separately, rounded up to two digits); exact zeros carry u = 0. No counterterms, IR subtraction or one-loop square.",
       "measurements": [
@@ -42967,7 +43296,8 @@
         "c18-results",
         "c18-readme",
         "c18-census",
-        "d24-readme"
+        "d24-readme",
+        "c32-readme"
       ]
     },
     {
@@ -52108,8 +52438,8 @@
       "id": "d24-scope",
       "kind": "internal",
       "label": "24 of the 92 closed-Higgs open-top routes · class-D boxes 1t3g 8 / 2t2g 8 (4 divergent + 4 finite) / 3t1g 8, disjoint from A8, VP52, triangles 18, contacts 18, open-H 61 and 778",
-      "summary": "Class D joins a closed top triangle {H, g_i, q} through a tree gluon q = p_i − p_H to a complete one-loop box on the open top line. 1t3g (one top, three gluons in the box; gg cut, soft-collinear ε⁻²): D1414 D1417 D1422 D1425 D1497 D1500 D1505 D1508. 2t2g_div (q at a ttg vertex, ε⁻² and ε⁻¹): D2884 D2888 D3148 D3152. 2t2g_fin (q at the ggg vertex, IR and UV finite): D3337 D3344 D3352 D3354. 3t1g (three tops, one gluon; tt cut, complex soft-massive ε⁻¹): D4794 D4800 D4813 D4819 D4836 D4838 D4842 D4846. The members are re-derived at run time from the public census by the public Class-A classifier and must equal the producer's census records; the 12 Furry pairs are distinct directed graphs and both are summed. None of the 24 had a released value before ae36ad8; they appeared only in the value-free second_loop_with_open_top inventory. Steward ID recount from the public files at ae36ad8: the 24 share no directed ID with the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices or the 18 contacts; A8 ∪ D24 = 32 of the 92 open-top inventory IDs, and 52 + 18 + 18 + 8 + 24 = 120 of the 180 closed-Higgs routes now have released whole-class numeric tables. The 60 B/C open-top routes and the 778 coupled routes are separate categories without released values.",
-      "scope": "Counts only; a census does not make the 24 a gauge-invariant set. No joint amplitude, no sum with A, B, C, the VP, triangles, contacts or the open-Higgs 61, and no combined graph value is formed. At this revision the class-D 24 are disjoint from every other public class.",
+      "summary": "Class D joins a closed top triangle {H, g_i, q} through a tree gluon q = p_i − p_H to a complete one-loop box on the open top line. 1t3g (one top, three gluons in the box; gg cut, soft-collinear ε⁻²): D1414 D1417 D1422 D1425 D1497 D1500 D1505 D1508. 2t2g_div (q at a ttg vertex, ε⁻² and ε⁻¹): D2884 D2888 D3148 D3152. 2t2g_fin (q at the ggg vertex, IR and UV finite): D3337 D3344 D3352 D3354. 3t1g (three tops, one gluon; tt cut, complex soft-massive ε⁻¹): D4794 D4800 D4813 D4819 D4836 D4838 D4842 D4846. The members are re-derived at run time from the public census by the public Class-A classifier and must equal the producer's census records; the 12 Furry pairs are distinct directed graphs and both are summed. None of the 24 had a released value before ae36ad8; they appeared only in the value-free second_loop_with_open_top inventory. Steward ID recount from the public files at ae36ad8: the 24 share no directed ID with the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices or the 18 contacts; A8 ∪ D24 = 32 of the 92 open-top inventory IDs, and 52 + 18 + 18 + 8 + 24 = 120 of the 180 closed-Higgs routes then had released whole-class numeric tables. At ae36ad8 the 60 B/C open-top routes and the 778 coupled routes were separate categories without released values; release 66a4f6b later computes the 32 class-C routes (c32 records), so 28 class-B routes remain.",
+      "scope": "Counts only; a census does not make the 24 a gauge-invariant set. No joint amplitude, no sum with A, B, C, the VP, triangles, contacts or the open-Higgs 61, and no combined graph value is formed. At ae36ad8 the class-D 24 were disjoint from every other public class; they are also disjoint from the class-C 32 of 66a4f6b.",
       "event": "Archived 500 GeV (mₜ = 173.3 GeV) and the authors' 1 TeV event (mₜ = 175 GeV), each at μ = mₜ (central) and μ² = 1 GeV², raw and exp measures. The three non-central combinations are exact real-linear maps of the raw μ = mₜ central; fresh μ² = 1 GeV² rebuilds test the map.",
       "convention": "Bare HV pair [2Re, 2Im] := [Re, Im] of 2⟨B|M⁽²⁾⟩ in GeV⁻², ⟨B|M⁽²⁾⟩ = Σ_h Σ_xy B*_hx G_xy M⁽²⁾_hy over the 16 four-dimensional helicities (unaveraged) with the exact colour Gram metric G; g_s = y_t = 1; per unit nₕ with nₗ = 0. Feynman gauge; primary external-gluon reference = opposite beam; the top-momentum reference (ref_top) is a separate diagnostic with its own allowances, never combined. Raw measure μ^{2ε} dᴰk/(iπ^{D/2}) per loop with (16π²)⁻² included; exp = e^{2γ_E ε} · raw. Internal Dirac algebra: exact integer-n Clifford algebra interpolated in n = −2ε. Orders ε⁻², ε⁻¹, ε⁰ only. Allowances are componentwise (2Re and 2Im separately): a linear sum of eight measured terms plus 8u|c|; analytic zeros are masks and their binary64 dust is carried in the allowance. No counterterms, IR subtraction or one-loop square.",
       "measurements": [
@@ -52193,7 +52523,8 @@
         "ot8-results",
         "chv-results",
         "tri18-results",
-        "c18-results"
+        "c18-results",
+        "c32-results"
       ]
     },
     {
@@ -57073,6 +57404,2522 @@
         "qlg14-verify",
         "qlg14-manifest",
         "qlg14-readme"
+      ]
+    },
+    {
+      "id": "c32-scope",
+      "kind": "internal",
+      "label": "32 of 92 closed-Higgs open-top routes · non-Abelian vertex on the open top line (V1/V2/V3/V4 = 12/8/8/4), disjoint from every other released class",
+      "summary": "census_classC.py re-selects the class from the pinned public selection modules and reproduces the producer's census exactly. Of the 92 closed-Higgs routes with an open top in the second loop (partition A8 / B28 / C32 / D 8 + 8 + 8), class C has a one-loop non-Abelian vertex on the open top line: 28 with a three-gluon vertex — V1 (both tops external, tree gluon K; subfamilies Box 6, TriangleS 2, TriangleR1 2, TriangleR2 2), V2 (beam gluon on the open line, 8) and V3 (a closed-top gluon on the vertex, 8) — and 4 with a four-gluon contact triangle, V4. The V4 graphs have a three-propagator second loop through a four-gluon vertex; the 18 four-gluon contact bubbles have a two-propagator gluon loop; they share no ID. Every route has AutG = 1, closed-top loop sign −1, no ghost. Steward recount of directed IDs from the public files at 66a4f6b: A8 (89e6d07), D24 (ae36ad8) and C32 are exactly the A, D and C partitions and give 64 of the 92; with the 52 VP, 18 triangle vertices and 18 contacts, 152 of the 180 closed-Higgs routes have released class tables, pairwise disjoint. The 28 remaining are exactly the Abelian open-top vertex class B; the 778 coupled routes have no released value. These are counts only.",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Counts do not make any union a gauge-invariant or physical set; no joint amplitude is formed.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "V1 graphs (three-gluon vertex, both tops external)",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "c32-results",
+            "census",
+            "counts",
+            "V1"
+          ]
+        },
+        {
+          "label": "V2 graphs (three-gluon vertex, beam gluon on the open line)",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "c32-results",
+            "census",
+            "counts",
+            "V2"
+          ]
+        },
+        {
+          "label": "V3 graphs (three-gluon vertex, closed-top gluon)",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "c32-results",
+            "census",
+            "counts",
+            "V3"
+          ]
+        },
+        {
+          "label": "V4 graphs (four-gluon contact triangle; not the 18 contact bubbles)",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "c32-results",
+            "census",
+            "counts",
+            "V4"
+          ]
+        },
+        {
+          "label": "Partition of the 92: class A (open-top self-energies, released 89e6d07)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "c32-results",
+            "census",
+            "partition_of_92",
+            "A_open_top_self_energy_internal"
+          ]
+        },
+        {
+          "label": "Partition of the 92: class B (Abelian open-top vertex, no released value)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "c32-results",
+            "census",
+            "partition_of_92",
+            "B_abelian_top_vertex_triangle"
+          ]
+        },
+        {
+          "label": "Partition of the 92: class C (this release)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "c32-results",
+            "census",
+            "partition_of_92",
+            "C_nonabelian_top_vertex_triangle"
+          ]
+        },
+        {
+          "label": "Open-top routes with released class tables at 66a4f6b (A8 + D24 + C32, steward recount)",
+          "kind": "count",
+          "unit": "of 92",
+          "value": 64
+        },
+        {
+          "label": "Closed-Higgs routes with released class tables at 66a4f6b (+ 52 VP, 18 triangles, 18 contacts; steward recount)",
+          "kind": "count",
+          "unit": "of 180",
+          "value": 152
+        },
+        {
+          "label": "Closed-Higgs routes without a released value (all class B)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 28
+        }
+      ],
+      "source_ids": [
+        "c32-census",
+        "c32-results",
+        "c32-readme",
+        "c32-verify",
+        "d24-census",
+        "ot8-census",
+        "chv-selection",
+        "tri18-results",
+        "c18-results"
+      ]
+    },
+    {
+      "id": "c32-finite-500",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · 500 GeV · signed bare finite 2Re and 2Im with componentwise u, both scales, raw and exp",
+      "summary": "All 32 at 500 GeV, μ = mₜ, raw, ε⁰: 2Re = −4.0352737907 × 10⁻⁶ ± 5.7 × 10⁻¹³ and 2Im = −5.0598565574 × 10⁻⁷ ± 8.4 × 10⁻¹⁴ GeV⁻² (conservative componentwise u). In the exp measure 2Re = −1.0900474654 × 10⁻⁶, 2Im = −5.7992676577 × 10⁻⁷; at μ² = 1 GeV² (raw) 2Re = −1.2210618468 × 10⁻⁴, 2Im = +8.1472767394 × 10⁻⁷. ε⁺¹ (μ = mₜ, raw): 2Re = +6.4888669199 × 10⁻⁶ ± 2.7 × 10⁻¹². By vertex type (raw, μ = mₜ, ε⁰, 2Re): V1 +2.6827260322 × 10⁻⁷, V2 −1.9109092063 × 10⁻⁶, V3 −2.3423320543 × 10⁻⁶, V4 −5.0305133364 × 10⁻⁸. The spin-summed 2Im of V2 and V3 is a structural zero (Z3). The archived values use the refined box rule (m4 = 96) for the six V1_Box graphs; the other 26 graphs are bit-identical to production. At 500 GeV the V1 u is the full 64 → 96 box refinement step (1.4 × 10⁻⁷ of the all32 ε⁰ 2Re). Subfamilies, graphs, helicities and every order are in results.json, TABLES.md and graph_helicities.json.gz.",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Re ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Im ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V1 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V1",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V1 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V1",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V2 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V2 · 2Im ε⁰ (Z3 structural zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V3 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V3",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V3 · 2Im ε⁰ (Z3 structural zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V3",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V4 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V4",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V4 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V4",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-tables",
+        "c32-helicities"
+      ]
+    },
+    {
+      "id": "c32-finite-1tev",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · 1 TeV · signed bare finite 2Re and 2Im with componentwise u, both scales, raw and exp",
+      "summary": "All 32 at 1 TeV, μ = mₜ, raw, ε⁰: 2Re = −3.9862953579 × 10⁻⁸ ± 1.9 × 10⁻¹⁶ and 2Im = +3.6053480807 × 10⁻⁸ ± 4.8 × 10⁻¹⁷ GeV⁻² (conservative componentwise u). In the exp measure 2Re = +3.1145472794 × 10⁻⁸, 2Im = +7.5825790436 × 10⁻⁸; at μ² = 1 GeV² (raw) 2Re = +4.2391844256 × 10⁻⁶, 2Im = −6.7569250744 × 10⁻⁷. ε⁺¹ (μ = mₜ, raw): 2Re = +3.5559200907 × 10⁻⁷ ± 7.6 × 10⁻¹⁶. By vertex type (raw, μ = mₜ, ε⁰, 2Re): V1 +3.1441855507 × 10⁻⁷, V2 +3.9045199614 × 10⁻⁸, V3 −2.1159841248 × 10⁻⁷, V4 −1.8172829579 × 10⁻⁷. The spin-summed 2Im of V2 and V3 is a structural zero (Z3). At 1 TeV the all32 ε⁰ 2Re is a strong cancellation between the vertex types: V4 is small at 500 GeV but not at 1 TeV. Subfamilies, graphs, helicities and every order are in results.json, TABLES.md and graph_helicities.json.gz.",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all32 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all32 · u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all32 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all32 · u of 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mu1",
+            "exp",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Re ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Im ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "1",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V1 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V1",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V1 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V1",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V2 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V2 · 2Im ε⁰ (Z3 structural zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V3 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V3",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V3 · 2Im ε⁰ (Z3 structural zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V3",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V4 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V4",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V4 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V4",
+            "spin_summed",
+            "0",
+            "2Im",
+            0
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-tables",
+        "c32-helicities"
+      ]
+    },
+    {
+      "id": "c32-poles",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · poles and structural zeros (only V2 has ε⁻²)",
+      "summary": "The open vertex series starts at ε⁻² for V2 (IR), ε⁻¹ for V1 and V3 (UV) and ε⁰ for V4, and the closed parents start at ε⁰, so only V2 has a double pole: all32 ε⁻² = V2 ε⁻² = −2.9160456155 × 10⁻⁷ (500 GeV) and +2.4630122602 × 10⁻⁸ (1 TeV) GeV⁻², raw, μ = mₜ, with 2Im exactly 0. ε⁻¹ (500 GeV, raw, μ = mₜ): 2Re = +2.7195543373 × 10⁻⁶, 2Im = −6.4049812342 × 10⁻⁸. Four enumerated rules are proved numerically in their basis before masking: Z1 (ε⁻² of V1, V3, V4), Z2 (ε⁻¹ of V4), Z3 (2Im of the spin-summed V2 and V3: Euclidean parents and vertices, real trace) and Z4 (D1248/D1250 for h1 ≠ h2, opposite-beam reference only). Z3 holds only after the spin sum: 896 helicity cells per event of V2/V3 carry an O(1) relative imaginary part (regression D2835, 1 TeV, raw, ε⁻², Im = +1.02 × 10⁻¹⁰ undoubled). The poles are bare; no counterterm or IR subtraction is applied. All32 × 16 helicities at the poles agree with the blind review to 6.2 × 10⁻¹¹ (500 GeV) and 9.3 × 10⁻¹⁰ (1 TeV).",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Re ε⁻²",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Im ε⁻²",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Re ε⁻¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u of 2Im ε⁻¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · V2 · 2Re ε⁻² (the only double pole)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "-2",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Re ε⁻²",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Im ε⁻²",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-2",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Re ε⁻¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Re",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Im",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u of 2Im ε⁻¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "-1",
+            "2Im",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · V2 · 2Re ε⁻² (the only double pole)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "V2",
+            "spin_summed",
+            "-2",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "V2/V3 helicity cells with a nonzero imaginary part although the spin-summed 2Im is a structural zero (500 GeV)",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "checks",
+            "zeros",
+            "counterexamples",
+            "archived",
+            "V2_V3_helicity_Im_nonzero_cells"
+          ]
+        },
+        {
+          "label": "Masked structural-zero cells, all proved before masking",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "checks",
+            "masking",
+            "masked_cells"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-helicities"
+      ]
+    },
+    {
+      "id": "c32-orders",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · ε⁺¹ reach: parent orders and the scope of each piece of evidence",
+      "summary": "A product order εⁿ needs the closed parent through ε^{n − o_min}: for ε⁺¹, V2 needs the parent through ε³, V1 and V3 through ε², V4 through ε¹. Dropping that parent order changes the ε⁺¹ product by 16 % (V1), 8 % (V2), 82 % (V3) and 32 % (V4) at 500 GeV. ε⁺¹ is released with the same error model as the lower orders (85 supporting gates). Evidence by scope: MadLoop checks only the undressed one-loop closed parents at ε⁰ (product reach V2 ε⁻², V1/V3 ε⁻¹, V4 ε⁰); the public six-box release checks the V1_Box parents through ε², hence the V1_Box product through ε⁺¹; the third, method-independent V3 vertex-moment evaluation reaches the V3 vertices through the orders needed for ε⁺¹ and shares the rest of the assembly; the independent review's own integration reaches all 32 graphs through ε⁺¹, but for V2 the individual-graph ε⁺¹ (which needs the closed parent at ε³) is supported only through the review's refined V2 aggregate. The remaining positive-order content rests on the producer plus that review.",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV · V1 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V1",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "500 GeV · V2 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V2",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "500 GeV · V3 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V3",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "500 GeV · V4 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V4",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "1 TeV · V1 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "authors1TeV",
+            "V1",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "1 TeV · V2 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "authors1TeV",
+            "V2",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "1 TeV · V3 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "authors1TeV",
+            "V3",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "1 TeV · V4 · ε⁺¹ product change if the highest needed parent order is dropped",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "authors1TeV",
+            "V4",
+            "dropping_the_highest_needed_parent_order_changes_product_by_rel",
+            "1"
+          ]
+        },
+        {
+          "label": "V1 · parent order needed for the ε⁺¹ product",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V1",
+            "max_parent_order_used_through_eps1"
+          ]
+        },
+        {
+          "label": "V2 · parent order needed for the ε⁺¹ product",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V2",
+            "max_parent_order_used_through_eps1"
+          ]
+        },
+        {
+          "label": "V3 · parent order needed for the ε⁺¹ product",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V3",
+            "max_parent_order_used_through_eps1"
+          ]
+        },
+        {
+          "label": "V4 · parent order needed for the ε⁺¹ product",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "c32-results",
+            "checks",
+            "orders",
+            "archived",
+            "V4",
+            "max_parent_order_used_through_eps1"
+          ]
+        },
+        {
+          "label": "ε⁺¹ promotion · supporting gates",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "c32-results",
+            "eps1_promotion",
+            "supporting_gates"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results"
+      ]
+    },
+    {
+      "id": "c32-box-anchor",
+      "kind": "external",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · six V1_Box parents vs the public six-box release (759b99e) and the m4 = 96 refinement",
+      "summary": "The six archived V1_Box graphs sit just above the tt̄ threshold of their closed box. The released central re-evaluates only their 128 deformed box atoms with the producer's evaluator at m4 = 96 (m4 = 64 re-evaluated first reproduces production); the other 26 graphs and all 1 TeV values are bit-identical to production, and the frozen m4 = 64 values stay in the evidence (OLD_VS_NEW.md). Like for like against the six-box anchor — spin summed, opposite-beam reference, 2·Born·R, μ = mₜ, one-loop exp measure raw × e^{γ_E ε} — the relative complex difference of the box parents goes from 1.2499 × 10⁻⁷ / 3.5931 × 10⁻⁷ / 1.2476 × 10⁻⁶ (ε⁰/ε¹/ε²) to 1.60 × 10⁻¹⁰ / 4.87 × 10⁻¹⁰ / 1.79 × 10⁻⁹; only the old ε² missed the 10⁻⁶ gate. At 1 TeV production agrees to 3.4 × 10⁻¹² / 1.2 × 10⁻¹² / 3.5 × 10⁻¹², limited by the 12 printed digits of the public file. The review's archived ratios 0.24 and 0.55 at ε¹, ε² compared raw with exp measures and are not precision statements. Effect on the product (500 GeV, raw, μ = mₜ): all32 ε⁰ 2Re −4.0352732481 × 10⁻⁶ → −4.0352737907 × 10⁻⁶ (−5.43 × 10⁻¹³, inside the old u 1.96 × 10⁻¹¹). At two loops the exp measure is raw × e^{2γ_E ε}; the anchor comparison uses the one-loop measure of the parents.",
+      "scope": "The anchor checks the six closed V1_Box parents through ε² (product through ε⁺¹ for V1_Box only), not the open vertices or the other 26 graphs.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · frozen production (m4 = 64) · ε0 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_64",
+            "eps0",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · frozen production (m4 = 64) · ε1 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_64",
+            "eps1",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · frozen production (m4 = 64) · ε2 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_64",
+            "eps2",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · release (m4 = 96) · ε0 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_96",
+            "eps0",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · release (m4 = 96) · ε1 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_96",
+            "eps1",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · six V1_Box parents vs public six-box anchor · release (m4 = 96) · ε2 (relative complex difference, one-loop exp)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "box_m4_96",
+            "eps2",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "1 TeV · six V1_Box parents vs six-box anchor · production · ε0 (12 printed digits limit)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "authors1TeV",
+            "production",
+            "eps0",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "1 TeV · six V1_Box parents vs six-box anchor · production · ε1 (12 printed digits limit)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "authors1TeV",
+            "production",
+            "eps1",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "1 TeV · six V1_Box parents vs six-box anchor · production · ε2 (12 printed digits limit)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "authors1TeV",
+            "production",
+            "eps2",
+            "rel_vs_native"
+          ]
+        },
+        {
+          "label": "500 GeV · review field rel_prod_vs_h6 at ε1 (raw compared with exp: not a precision statement)",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "review_rel_prod_vs_h6_AS_ARCHIVED",
+            "eps1"
+          ]
+        },
+        {
+          "label": "500 GeV · review field rel_prod_vs_h6 at ε2 (raw compared with exp: not a precision statement)",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "box_anchor",
+            "archived",
+            "review_rel_prod_vs_h6_AS_ARCHIVED",
+            "eps2"
+          ]
+        },
+        {
+          "label": "500 GeV · all32 ε⁰ 2Re, raw, μ = mₜ, release (m4 = 96)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · all32 ε⁰ 2Re, raw, μ = mₜ, frozen production (m4 = 64)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.035273248124231e-06
+        },
+        {
+          "label": "Box atoms re-evaluated (six archived V1_Box graphs)",
+          "kind": "count",
+          "unit": "atoms",
+          "ref": [
+            "c32-results",
+            "checks",
+            "replays",
+            "box_levels",
+            "96",
+            "refined_atoms"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-old-vs-new",
+        "hb6-results",
+        "hb6-readme"
+      ]
+    },
+    {
+      "id": "c32-madloop",
+      "kind": "external",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · MadLoop one-loop closed-Higgs classes at ε⁰ (undressed parents only)",
+      "summary": "The undressed one-loop closed parents agree with the pinned MadLoop class oracle at ε⁰: Box (six V1_Box parents) 1.9 × 10⁻¹⁰ after the box refinement, TriangleS 8.6 × 10⁻¹⁴, TriangleR1/R2 5.9 × 10⁻¹¹ / 2.4 × 10⁻¹¹, ComptonR1/R2 4.8 × 10⁻¹¹ / 6.9 × 10⁻¹¹ at 500 GeV and ≤ 6.7 × 10⁻¹¹ at 1 TeV. The V3 parents are the same functions as the V2 parents and the V4 graphs reuse the V2 closed sides.",
+      "scope": "MadLoop checks only the one-loop parents at ε⁰ (product reach V2 ε⁻², V1/V3 ε⁻¹, V4 ε⁰), not the open vertices or any positive order.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class Box at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "Box"
+          ]
+        },
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class TriangleS at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "TriangleS"
+          ]
+        },
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class TriangleR1 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "TriangleR1"
+          ]
+        },
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class TriangleR2 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "TriangleR2"
+          ]
+        },
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class ComptonR1 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "ComptonR1"
+          ]
+        },
+        {
+          "label": "500 GeV · MadLoop closed-Higgs one-loop class ComptonR2 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "archived",
+            "ComptonR2"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class Box at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "Box"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class TriangleS at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "TriangleS"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class TriangleR1 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "TriangleR1"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class TriangleR2 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "TriangleR2"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class ComptonR1 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "ComptonR1"
+          ]
+        },
+        {
+          "label": "1 TeV · MadLoop closed-Higgs one-loop class ComptonR2 at ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "madloop",
+            "authors1TeV",
+            "ComptonR2"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results"
+      ]
+    },
+    {
+      "id": "c32-review",
+      "kind": "independent",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · blind independent review as a calibration of u, and the third V3 moment method",
+      "summary": "Every graph × order (ε⁻² … ε⁺¹) × component at μ = mₜ, raw (240 cells per event) is compared with u_release + u_reviewer, u_reviewer = 2 |N120 − N96| + 10⁻¹⁵ |value|. At 500 GeV 0 of 240 lie outside (largest ratio 0.71). At 1 TeV 12 of 240 exceed the combined allowance, all V3 (D3387/D3422, D3403/D3417, D3441/D3444 at ε⁰ and ε⁺¹, 2Re), by 1.7 × 10⁻¹² … 1.9 × 10⁻¹⁰ of the complex value. A third, method-independent evaluation of all V3 vertex moments (mpmath 2-D tanh-sinh, ≤ 5.6 × 10⁻¹³ from the producer) replayed through the producer moves these graphs by only 5.7 × 10⁻²³ … 5.8 × 10⁻²¹ GeV⁻², far below the gaps; it supports the production vertex but shares the rest of the assembly (parents, projection, Born). By vertex type the refined review agrees to ≤ 1.8 × 10⁻⁹ (V1) and ≤ 10⁻⁹ (V2–V4) at all orders. This comparison calibrates the empirical u; it is not a certification and not 100 % coverage.",
+      "scope": "The review is blind for poles and most finite cells; V2 ε⁰ per graph was refined after unblinding and the blind V2 ε⁺¹ per graph is not compared. The third method covers only the V3 vertex moments.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV · graph × order × component cells compared (μ = mₜ, raw)",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "archived",
+            "cells"
+          ]
+        },
+        {
+          "label": "500 GeV · largest |release − review| / (u_release + u_reviewer)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "archived",
+            "worst",
+            "ratio"
+          ]
+        },
+        {
+          "label": "1 TeV · cells compared",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "authors1TeV",
+            "cells"
+          ]
+        },
+        {
+          "label": "1 TeV · cells over the combined allowance (all V3: D3387/D3422, D3403/D3417, D3441/D3444, ε⁰ and ε⁺¹ 2Re)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 12
+        },
+        {
+          "label": "1 TeV · largest such gap relative to the complex value",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "authors1TeV",
+            "worst",
+            "rel_to_complex_value"
+          ]
+        },
+        {
+          "label": "500 GeV · V1 by vertex type vs refined review, ε⁺¹ 2Re",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer_by_vertex",
+            "archived",
+            "V1|1|2Re"
+          ]
+        },
+        {
+          "label": "1 TeV · V3 by vertex type vs refined review, ε⁰ 2Re",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer_by_vertex",
+            "authors1TeV",
+            "V3|0|2Re"
+          ]
+        },
+        {
+          "label": "500 GeV · all32 × 16 helicities at the poles vs blind review",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "archived",
+            "all32_helicity_poles_max_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · all32 × 16 helicities at the poles vs blind review",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reviewer",
+            "authors1TeV",
+            "all32_helicity_poles_max_rel"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-pins"
+      ]
+    },
+    {
+      "id": "c32-errors",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · componentwise empirical u and the withdrawn 10⁻¹⁵ claim",
+      "summary": "Each cell carries u from signed per-graph × per-helicity variations (vertex quadrature levels, the V3 vertex method, real atoms n = 40 vs 56, deformed atoms (48, 64) vs (36, 48), and for the six archived box graphs m4 = 96 vs 64), each transported through the exact scale and measure series before components are taken, plus a rounding term ρ Σ|C| with ρ = 5 × 10⁻¹⁵ (calibrated: direct μ² = 1 runs agree with the transport to ≤ 2.25 × 10⁻¹⁵ Σ|C|). u_conservative sums |components| over graphs and sources (quoted); u_signed is the shared-input estimate. It is variation based, not a rigorous bound. The earlier summary claimed ≤ 10⁻¹⁵ relative uncertainty: of its 1344 subset cells, 364 exact zeros and 148 noise cells skipped, all 832 nonzero cells exceed that claim (0 meet it; its rounding floor was 10⁻¹⁴ × max|value|), and all 544 nonzero aggregate cells of this release exceed it too (0 meet it). These are counts against an uncertainty claim, not observed coverage failures; the release makes no 10⁻¹⁵ claim and publishes per-cell absolute and relative u. At 500 GeV the all32 ε⁰ u is the full box refinement step (1.4 × 10⁻⁷ relative), conservative by a large factor according to the six-box anchor; at 1 TeV it is 4.8 × 10⁻⁹ relative.",
+      "scope": "Uncertainty model only; the gauge, reference and HV definitions are definitions, not errors.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "Earlier summary: nonzero subset cells",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "old_vs_new",
+            "reconcile_1e15",
+            "nonzero"
+          ]
+        },
+        {
+          "label": "Earlier summary: cells meeting its own ≤ 10⁻¹⁵ relative uncertainty claim",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "old_vs_new",
+            "reconcile_1e15",
+            "le_1e-15_relative"
+          ]
+        },
+        {
+          "label": "Earlier rounding floor: minimum u/|v|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "old_vs_new",
+            "reconcile_1e15",
+            "min_u_over_abs"
+          ]
+        },
+        {
+          "label": "Release: nonzero aggregate cells",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "old_vs_new",
+            "reconcile_1e15",
+            "new_aggregate_cells_nonzero"
+          ]
+        },
+        {
+          "label": "Release: cells with u/|v| ≤ 10⁻¹⁵",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "c32-results",
+            "old_vs_new",
+            "reconcile_1e15",
+            "new_aggregate_cells_le_1e-15_relative"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · u/|2Re| ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            6
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all32 · u/|2Re| ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "values",
+            "authors1TeV",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            6
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all32 · signed (shared-input) u of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "values",
+            "archived",
+            "mt",
+            "raw",
+            "all32",
+            "spin_summed",
+            "0",
+            "2Re",
+            2
+          ]
+        },
+        {
+          "label": "500 GeV · μ² = 1 direct run vs exact transport, per graph × helicity / Σ|cells|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "transport",
+            "archived",
+            "mu1_direct_minus_transport_over_cells"
+          ]
+        },
+        {
+          "label": "Rounding allowance ρ",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "transport",
+            "archived",
+            "RHO"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-model",
+        "c32-old-vs-new"
+      ]
+    },
+    {
+      "id": "c32-signs",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · sign-sensitive V4, D-dimensional numerator, causal sheet and reference (gauge) dependence",
+      "summary": "The V4 relative sign is pinned by the tree gg → gg Ward identity with the engine's ggg/gggg/propagator rules (5 × 10⁻¹⁵), which fails at O(10) with the contact sign flipped (23.1), its colour–Lorentz pairing permuted (14.5) or an AutG = 2 halving (7.7). Flipping V4 shifts the all32 ε⁰ 2Re (raw, μ = mₜ) by +1.006103 × 10⁻⁷ GeV⁻² = −2.49327 % of the signed value at 500 GeV (+2.49327 % of its magnitude) and by +3.634566 × 10⁻⁷ = −911.7653 % at 1 TeV, where the total is a strong cancellation. With the open-vertex N0 and the (2D − 2) Γ(ε) I0 term at D = 4, the 500 GeV all32 ε⁰ 2Re moves by +1.3672 × 10⁻⁶ = −33.88 % of the signed value (+33.88 % of the magnitude; complex-magnitude ratio 0.3363); with N0 alone at D = 4 nothing through ε⁰ changes. The wrong causal sheet (+i0) for the closed parents is rejected by the review comparison, the box anchor and MadLoop. Gauge dependence: replacing the opposite-beam polarisation reference by the top momentum changes the all32 complex ε⁰ (raw, μ = mₜ) by |ΔM|/|M| = 0.0058 at 500 GeV and 0.95 at 1 TeV; the producer and the review agree on the top-reference values to 1.2 × 10⁻⁷ (500 GeV, block relative, unrefined box in that run) and 6.5 × 10⁻⁸ (1 TeV). Z4 exists only at the opposite-beam reference.",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV · V4 contact sign flipped: shift of all32 ε⁰ 2Re (raw, μ = mₜ)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "V4_flip",
+            "archived",
+            "release",
+            "shift"
+          ]
+        },
+        {
+          "label": "500 GeV · V4 flip as % of the signed all32 ε⁰ 2Re",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "V4_flip",
+            "archived",
+            "release",
+            "signed_denominator_pct"
+          ]
+        },
+        {
+          "label": "1 TeV · V4 flip: shift of all32 ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "V4_flip",
+            "authors1TeV",
+            "release",
+            "shift"
+          ]
+        },
+        {
+          "label": "1 TeV · V4 flip as % of the signed all32 ε⁰ 2Re",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "V4_flip",
+            "authors1TeV",
+            "release",
+            "signed_denominator_pct"
+          ]
+        },
+        {
+          "label": "Tree gg → gg Ward identity with the engine's rules (residual)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "feynman",
+            "ward",
+            "engine"
+          ]
+        },
+        {
+          "label": "Ward identity with the four-gluon contact sign flipped",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "feynman",
+            "ward",
+            "contact_sign_flipped"
+          ]
+        },
+        {
+          "label": "500 GeV · D = 4 open vertex (N0 and (2D − 2) term): shift of all32 ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "D_to_4_d4all",
+            "all32|eps^0",
+            "shift_2Re"
+          ]
+        },
+        {
+          "label": "500 GeV · same, % of the signed value",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "D_to_4_d4all",
+            "all32|eps^0",
+            "signed_denominator_pct"
+          ]
+        },
+        {
+          "label": "500 GeV · same, complex-magnitude ratio |Δ|/|value|",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "D_to_4_d4all",
+            "all32|eps^0",
+            "rel_shift_complex"
+          ]
+        },
+        {
+          "label": "500 GeV · N0 at D = 4 only: shift of all32 ε⁺¹ 2Re (nothing through ε⁰ changes)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "signs",
+            "D_to_4_d4",
+            "all32|eps^1",
+            "shift_2Re"
+          ]
+        },
+        {
+          "label": "500 GeV · reference shift |M(top ref) − M(opposite beam)| / |M(opposite beam)|, all32 ε⁰ complex, raw μ = mₜ",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reference",
+            "archived",
+            "all32_eps0_rel_shift_ref_top_vs_beam"
+          ]
+        },
+        {
+          "label": "1 TeV · same reference shift",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reference",
+            "authors1TeV",
+            "all32_eps0_rel_shift_ref_top_vs_beam"
+          ]
+        },
+        {
+          "label": "500 GeV · producer vs review with the top reference (block relative, ε⁻¹, ε⁰)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "c32-results",
+            "checks",
+            "reference",
+            "archived",
+            "ref_top_producer_vs_review_block_rel"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-readme",
+        "c32-results",
+        "c32-feynman",
+        "c32-mutations"
+      ]
+    },
+    {
+      "id": "c32-controls",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top non-Abelian vertices 32 · 341 gates and 14 rejected mutations from a clean archive",
+      "summary": "From a clean git archive of 66a4f6b (the verifier reads byte-pinned public inputs elsewhere in the repository, so the whole tree is archived), the dashboard steward ran python3 -B verify.py: 341 gates, 0 failed, including the byte-for-byte rebuild of results.json, TABLES.md, OLD_VS_NEW.md and graph_helicities.json.gz; and python3 -B verify.py --mutations: 14 of 14 corruptions rejected by gates that pass unmutated — V4 contact sign, AutG 2 on D3387 (values and census), D3387 ↔ D3403 swap, h1 ↔ h2 in the V1 boxes, the two D = 4 numerator variants, the wrong causal sheet, missing parent orders ε³ (V2) and ε² (V1–V3), magnitudes before transport, the spin-summed Im zero applied per helicity, ρ/100 and the wrong μ² = 1 transport. Warm replays of the frozen producer reproduce production bit for bit up to structural-zero noise ≤ 5 × 10⁻³⁵ GeV⁻².",
+      "scope": "Internal consistency and replay of the released package; external anchors are listed separately.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "Gates passed (steward clean-archive rerun)",
+          "kind": "count",
+          "unit": "gates",
+          "value": 341
+        },
+        {
+          "label": "Gates failed",
+          "kind": "count",
+          "unit": "gates",
+          "value": 0
+        },
+        {
+          "label": "Mutations rejected",
+          "kind": "count",
+          "unit": "of 14",
+          "value": 14
+        },
+        {
+          "label": "Warm replay: largest structural-zero noise, 1 TeV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "replays",
+            "noise_differences",
+            "authors1TeV",
+            "max_abs"
+          ]
+        },
+        {
+          "label": "Factorised cells close on the stored series, 500 GeV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "c32-results",
+            "checks",
+            "replays",
+            "archived",
+            "closure_max_abs"
+          ]
+        }
+      ],
+      "source_ids": [
+        "c32-verify",
+        "c32-mutations",
+        "c32-pins",
+        "c32-results",
+        "c32-readme"
       ]
     }
   ],
