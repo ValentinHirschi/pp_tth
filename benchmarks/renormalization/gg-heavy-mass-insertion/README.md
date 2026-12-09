@@ -9,7 +9,7 @@ For one closed top flavour in $gg\to t\bar tH$, the two-loop UV counterterm is c
 | Archived 500 GeV | $m_t$ | 0 | −4 | 11.241842 − 11.671638i | −0.954286 + 7.903396i | **58.095751 + 2.434174i** | 5.446e−5 |
 | Archived 500 GeV | 1 GeV | 0 | −4 | 93.722230 − 11.671638i | −1083.138948 + 248.573705i | **8038.479841 − 2641.682585i** | 5.5833e−5 |
 
-The bare two-loop $2\langle B|M^{(2)}_{n_h}\rangle$ at these events has no archived or native input. The full UV-renormalized coefficient requires adding that missing bare interference. Both have an explicit missing status and a null value in the report. The one-loop square is a separate double-virtual contribution. [Signed coefficients at full precision](golden.json) · [One-loop square](../../../ONE_LOOP_SQUARED.md)
+The full bare two-loop $2\langle B|M^{(2)}_{n_h}\rangle$ and its UV-renormalized sum remain open. A separate benchmark now gives the bare contribution of 33 single-heavy graphs with a closed s-channel vertex and an open one-loop top current at both events. The null fields here refer to the full coefficient. The one-loop square is a separate double-virtual contribution. [Bare 33-graph interference](../../gg-single-heavy-open-current/README.md) · [Signed UV coefficients](golden.json) · [One-loop square](../../../ONE_LOOP_SQUARED.md)
 
 ## Replay
 

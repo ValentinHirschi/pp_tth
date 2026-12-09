@@ -1,0 +1,752 @@
+{
+  "schema": "gg-single-heavy-33-costs-v1",
+  "clean_generation_input_trees": {
+    "original_chart_regeneration": "b8bc418d82799c06d3592d8fc9e297720e07aa40",
+    "new_rational_holdout": "ad00f2a6bfd31a1642bef1ec73460f4cf881f887"
+  },
+  "timing_scope": "One-thread runs on a shared host. Native timers include native selection, physical states, requested independent graphwise audit, canonical 3x11 integration/projection and exportable spin packets. They end before JSON compression, process startup and export. Physical kernel time is part of the totals. Graph times include the first use of each family and are order dependent. Each fresh case starts with an empty kernel cache. Warm runs use an explicitly checked bank.",
+  "release_runs": {
+    "fresh-1000": {
+      "total_wall": 87.92965505085886,
+      "total_cpu": 86.513364497,
+      "prepare_states_and_routes_wall": 0.2928038761019707,
+      "graphwise_wall": 86.58680976461619,
+      "cartesian_top_tensors_wall": 0.7118732109665871,
+      "cartesian_closed_vectors_wall": 0.23116119392216206,
+      "cartesian_contraction_wall": 0.08574995491653681,
+      "spin_packet_wall": 0.02121588960289955,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 80.68941833171993
+    },
+    "fresh-500": {
+      "total_wall": 618.8623198214918,
+      "total_cpu": 551.5073418110001,
+      "prepare_states_and_routes_wall": 0.31261065881699324,
+      "graphwise_wall": 617.5849551456049,
+      "cartesian_top_tensors_wall": 0.6292324885725975,
+      "cartesian_closed_vectors_wall": 0.2523931637406349,
+      "cartesian_contraction_wall": 0.07015826925635338,
+      "spin_packet_wall": 0.01287989504635334,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 612.0752275744453
+    },
+    "fresh-500mu1": {
+      "total_wall": 5.881270191632211,
+      "total_cpu": 5.894313467,
+      "prepare_states_and_routes_wall": 0.27886515762656927,
+      "graphwise_wall": 4.758215010166168,
+      "cartesian_top_tensors_wall": 0.5759727312251925,
+      "cartesian_closed_vectors_wall": 0.19606822542846203,
+      "cartesian_contraction_wall": 0.06263506691902876,
+      "spin_packet_wall": 0.009486749768257141,
+      "new_family_powers": 0,
+      "reused_family_powers": 24,
+      "physical_kernel_wall": 0
+    },
+    "fresh-640": {
+      "total_wall": 291.444014005363,
+      "total_cpu": 284.39196736400004,
+      "prepare_states_and_routes_wall": 0.29218321293592453,
+      "graphwise_wall": 290.2428454924375,
+      "cartesian_top_tensors_wall": 0.6261355550959706,
+      "cartesian_closed_vectors_wall": 0.20777342468500137,
+      "cartesian_contraction_wall": 0.06256380584090948,
+      "spin_packet_wall": 0.012443953193724155,
+      "new_family_powers": 15,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 285.30615463573486
+    },
+    "fresh-680": {
+      "total_wall": 110.70428807009012,
+      "total_cpu": 108.95151545700001,
+      "prepare_states_and_routes_wall": 0.2626078585162759,
+      "graphwise_wall": 109.58518049586564,
+      "cartesian_top_tensors_wall": 0.588252205401659,
+      "cartesian_closed_vectors_wall": 0.19557279255241156,
+      "cartesian_contraction_wall": 0.06278082728385925,
+      "spin_packet_wall": 0.009863821789622307,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 104.96045504324138,
+      "directed_graphs_in_evaluation_order": {
+        "78aec90c97e3858f0b571d040ae8809a": {
+          "wall": 1.1889368137344718,
+          "process_cpu": 1.1700560739999997,
+          "new_family_powers": 4
+        },
+        "b7addbffb2c2e45371f932ea467df156": {
+          "wall": 0.079332928173244,
+          "process_cpu": 0.07817224600000028,
+          "new_family_powers": 1
+        },
+        "0b3d924988d330c5da4cb50c56c60224": {
+          "wall": 0.39569410495460033,
+          "process_cpu": 0.3896960250000001,
+          "new_family_powers": 2
+        },
+        "a116c16f8a88ddf9b6345600ea1ba278": {
+          "wall": 0.0818008380010724,
+          "process_cpu": 0.08063903800000016,
+          "new_family_powers": 1
+        },
+        "509b0ab2ea2d47665923d7f574056521": {
+          "wall": 0.41791044920682907,
+          "process_cpu": 0.410891243,
+          "new_family_powers": 2
+        },
+        "e6140e0cddef865b12d2d1fdef372d5a": {
+          "wall": 41.97190317232162,
+          "process_cpu": 41.334755115,
+          "new_family_powers": 2
+        },
+        "8370e67bc0bd5b9f25259c9e8a92a8be": {
+          "wall": 0.3633033065125346,
+          "process_cpu": 0.35736703099999545,
+          "new_family_powers": 2
+        },
+        "67fbc1421ab668133d208e87c7b48302": {
+          "wall": 28.711722182109952,
+          "process_cpu": 28.255091193,
+          "new_family_powers": 2
+        },
+        "c1902e4ccc0403f39c631f7494637d5e": {
+          "wall": 0.3536162059754133,
+          "process_cpu": 0.34823557899999,
+          "new_family_powers": 2
+        },
+        "ad906c4fc9fbbe10a59ff227de9fd453": {
+          "wall": 32.67765527032316,
+          "process_cpu": 32.114296334,
+          "new_family_powers": 2
+        },
+        "245c58c3ade787be3bccff32ab36f0b1": {
+          "wall": 0.3794381860643625,
+          "process_cpu": 0.3748778269999917,
+          "new_family_powers": 2
+        },
+        "38b652579f967348949be629b7eb3657": {
+          "wall": 0.2450290834531188,
+          "process_cpu": 0.2417960490000013,
+          "new_family_powers": 2
+        },
+        "7f6ad29c99a256ae71425aee36f3b189": {
+          "wall": 0.08380631729960442,
+          "process_cpu": 0.0827111039999977,
+          "new_family_powers": 0
+        },
+        "a59e487dbbec937446ce08a8299f8cff": {
+          "wall": 0.10567882005125284,
+          "process_cpu": 0.10439039199999911,
+          "new_family_powers": 0
+        },
+        "70836c9894ea227cdb4203999e7c1c27": {
+          "wall": 0.07979329954832792,
+          "process_cpu": 0.07884762799999123,
+          "new_family_powers": 0
+        },
+        "cab4462ee1b8d005dfd3c0e11d0e9e60": {
+          "wall": 0.09850491862744093,
+          "process_cpu": 0.09738024600000017,
+          "new_family_powers": 0
+        },
+        "f9111236b7e371f8f2107a15cbad3833": {
+          "wall": 0.2099198130890727,
+          "process_cpu": 0.20752465500000028,
+          "new_family_powers": 0
+        },
+        "f18da1360b611c002ea8eb0c022ebaa3": {
+          "wall": 0.12326069455593824,
+          "process_cpu": 0.12117288899999323,
+          "new_family_powers": 0
+        },
+        "b1a6615bf2a7e4b683a52c5ebd04e959": {
+          "wall": 0.21484542451798916,
+          "process_cpu": 0.2121842850000064,
+          "new_family_powers": 0
+        },
+        "d19cb6287d2d08ee5c66d2f8d9ce7801": {
+          "wall": 0.10379424225538969,
+          "process_cpu": 0.10256052300000817,
+          "new_family_powers": 0
+        },
+        "ae2da0d0e0a2c973bdcf3250ce83441a": {
+          "wall": 0.19050390180200338,
+          "process_cpu": 0.18867751700000213,
+          "new_family_powers": 0
+        },
+        "7d43820d8e9067eda26c9ff527291560": {
+          "wall": 0.09763566590845585,
+          "process_cpu": 0.09668124000000944,
+          "new_family_powers": 0
+        },
+        "7f10d10c7d021498eb884e6d4021601f": {
+          "wall": 0.10328231006860733,
+          "process_cpu": 0.10214092299999322,
+          "new_family_powers": 0
+        },
+        "fe352be8bb48af1859f4169a315e48b3": {
+          "wall": 0.07837815396487713,
+          "process_cpu": 0.07751031799999453,
+          "new_family_powers": 0
+        },
+        "c557d4d2dc5ab0b636e7162ad89d4f41": {
+          "wall": 0.10317431855946779,
+          "process_cpu": 0.10208993899999541,
+          "new_family_powers": 0
+        },
+        "cafd0eaae1a83b5acbc4b56ce234bdd1": {
+          "wall": 0.07928874716162682,
+          "process_cpu": 0.07835864599999809,
+          "new_family_powers": 0
+        },
+        "b75a80c8047f807dea59590d7017cb3c": {
+          "wall": 0.09905119147151709,
+          "process_cpu": 0.09774822500000369,
+          "new_family_powers": 0
+        },
+        "6cb623175233cbcc4be33fe0c8940853": {
+          "wall": 0.23442382831126451,
+          "process_cpu": 0.23107857399999432,
+          "new_family_powers": 0
+        },
+        "36e3cf8832a4d50af27d995467681a89": {
+          "wall": 0.10598715115338564,
+          "process_cpu": 0.10455640899999707,
+          "new_family_powers": 0
+        },
+        "fc5e432ec81379b46164f991adc570c7": {
+          "wall": 0.20963826309889555,
+          "process_cpu": 0.20736690100000033,
+          "new_family_powers": 0
+        },
+        "31e6f3cbfb24a4e6d6bc6ce5ea7e71dd": {
+          "wall": 0.10384678188711405,
+          "process_cpu": 0.10261199999999349,
+          "new_family_powers": 0
+        },
+        "324484c5c598bd3992f2b82c6bd23d70": {
+          "wall": 0.18878860399127007,
+          "process_cpu": 0.1868551400000058,
+          "new_family_powers": 0
+        },
+        "47df661519fd4235887e057dc16745b0": {
+          "wall": 0.09975719451904297,
+          "process_cpu": 0.09860237600000232,
+          "new_family_powers": 0
+        }
+      }
+    },
+    "fresh-680canon": {
+      "total_wall": 248.86537008173764,
+      "total_cpu": 241.610618518,
+      "prepare_states_and_routes_wall": 0.3841664642095566,
+      "graphwise_wall": 6.381049752235413e-05,
+      "cartesian_top_tensors_wall": 248.05901942029595,
+      "cartesian_closed_vectors_wall": 0.3476311797276139,
+      "cartesian_contraction_wall": 0.0646128049120307,
+      "spin_packet_wall": 0.009824732318520546,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 246.93749340437353
+    },
+    "fresh-680lam4": {
+      "total_wall": 55.30109352990985,
+      "total_cpu": 53.416791212,
+      "prepare_states_and_routes_wall": 0.28014582209289074,
+      "graphwise_wall": 2.4230219423770905e-05,
+      "cartesian_top_tensors_wall": 54.52191560249776,
+      "cartesian_closed_vectors_wall": 0.4042144911363721,
+      "cartesian_contraction_wall": 0.08309018425643444,
+      "spin_packet_wall": 0.011670798994600773,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 53.417430153116584
+    },
+    "fresh-680n34": {
+      "total_wall": 55.05057101882994,
+      "total_cpu": 54.210192048,
+      "prepare_states_and_routes_wall": 0.2508834982290864,
+      "graphwise_wall": 2.6300549507141113e-05,
+      "cartesian_top_tensors_wall": 54.3070457726717,
+      "cartesian_closed_vectors_wall": 0.39856625720858574,
+      "cartesian_contraction_wall": 0.08331748470664024,
+      "spin_packet_wall": 0.010689535178244114,
+      "new_family_powers": 24,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 53.32460366003215
+    },
+    "fresh-700": {
+      "total_wall": 77.03031547740102,
+      "total_cpu": 75.587446844,
+      "prepare_states_and_routes_wall": 0.2723276987671852,
+      "graphwise_wall": 75.72127489279956,
+      "cartesian_top_tensors_wall": 0.6606174428015947,
+      "cartesian_closed_vectors_wall": 0.22472654655575752,
+      "cartesian_contraction_wall": 0.1268952712416649,
+      "spin_packet_wall": 0.024412564001977444,
+      "new_family_powers": 15,
+      "reused_family_powers": 0,
+      "physical_kernel_wall": 70.46302896551788
+    },
+    "warm-1000all": {
+      "total_wall": 5.617375308647752,
+      "total_cpu": 5.626168163000001,
+      "prepare_states_and_routes_wall": 0.26486584823578596,
+      "graphwise_wall": 4.513709479011595,
+      "cartesian_top_tensors_wall": 0.5626059649512172,
+      "cartesian_closed_vectors_wall": 0.1994098899886012,
+      "cartesian_contraction_wall": 0.06731384620070457,
+      "spin_packet_wall": 0.00944134034216404,
+      "new_family_powers": 0,
+      "reused_family_powers": 24,
+      "physical_kernel_wall": 0
+    },
+    "warm-500all": {
+      "total_wall": 5.605882209725678,
+      "total_cpu": 5.650433029,
+      "prepare_states_and_routes_wall": 0.25720376521348953,
+      "graphwise_wall": 4.497444270178676,
+      "cartesian_top_tensors_wall": 0.5521053709089756,
+      "cartesian_closed_vectors_wall": 0.2225068984553218,
+      "cartesian_contraction_wall": 0.06657021306455135,
+      "spin_packet_wall": 0.010023522190749645,
+      "new_family_powers": 0,
+      "reused_family_powers": 24,
+      "physical_kernel_wall": 0
+    },
+    "warm-500light": {
+      "total_wall": 6.71714658010751,
+      "total_cpu": 6.5827504370000005,
+      "prepare_states_and_routes_wall": 0.43462494015693665,
+      "graphwise_wall": 5.256539691239595,
+      "cartesian_top_tensors_wall": 0.6252927230671048,
+      "cartesian_closed_vectors_wall": 0.21063099708408117,
+      "cartesian_contraction_wall": 0.0652344273403287,
+      "spin_packet_wall": 0.12479492090642452,
+      "new_family_powers": 4,
+      "reused_family_powers": 20,
+      "physical_kernel_wall": 0.2819999251514673
+    },
+    "warm-640light": {
+      "total_wall": 6.213464985601604,
+      "total_cpu": 6.112835510999999,
+      "prepare_states_and_routes_wall": 0.2823816817253828,
+      "graphwise_wall": 4.872241116128862,
+      "cartesian_top_tensors_wall": 0.6608023243024945,
+      "cartesian_closed_vectors_wall": 0.21210175286978483,
+      "cartesian_contraction_wall": 0.06492557562887669,
+      "spin_packet_wall": 0.12097909487783909,
+      "new_family_powers": 4,
+      "reused_family_powers": 11,
+      "physical_kernel_wall": 0.2731197252869606
+    },
+    "warm-680all": {
+      "total_wall": 6.01859977748245,
+      "total_cpu": 6.02871628,
+      "prepare_states_and_routes_wall": 0.2795914504677057,
+      "graphwise_wall": 4.841037422418594,
+      "cartesian_top_tensors_wall": 0.6048292145133018,
+      "cartesian_closed_vectors_wall": 0.21131245978176594,
+      "cartesian_contraction_wall": 0.07170252501964569,
+      "spin_packet_wall": 0.010097963735461235,
+      "new_family_powers": 0,
+      "reused_family_powers": 24,
+      "physical_kernel_wall": 0,
+      "directed_graphs_in_evaluation_order": {
+        "78aec90c97e3858f0b571d040ae8809a": {
+          "wall": 0.5905071636661887,
+          "process_cpu": 0.5824636480000001,
+          "new_family_powers": 0
+        },
+        "b7addbffb2c2e45371f932ea467df156": {
+          "wall": 0.06336949951946735,
+          "process_cpu": 0.06234552999999998,
+          "new_family_powers": 0
+        },
+        "0b3d924988d330c5da4cb50c56c60224": {
+          "wall": 0.08846504706889391,
+          "process_cpu": 0.0868907929999998,
+          "new_family_powers": 0
+        },
+        "a116c16f8a88ddf9b6345600ea1ba278": {
+          "wall": 0.06138606183230877,
+          "process_cpu": 0.06034442800000006,
+          "new_family_powers": 0
+        },
+        "509b0ab2ea2d47665923d7f574056521": {
+          "wall": 0.08388138841837645,
+          "process_cpu": 0.08251846299999999,
+          "new_family_powers": 0
+        },
+        "e6140e0cddef865b12d2d1fdef372d5a": {
+          "wall": 0.24115065671503544,
+          "process_cpu": 0.23669923599999976,
+          "new_family_powers": 0
+        },
+        "8370e67bc0bd5b9f25259c9e8a92a8be": {
+          "wall": 0.08727100118994713,
+          "process_cpu": 0.08591000199999987,
+          "new_family_powers": 0
+        },
+        "67fbc1421ab668133d208e87c7b48302": {
+          "wall": 0.21081123780459166,
+          "process_cpu": 0.20775002399999964,
+          "new_family_powers": 0
+        },
+        "c1902e4ccc0403f39c631f7494637d5e": {
+          "wall": 0.09074052609503269,
+          "process_cpu": 0.08939848199999956,
+          "new_family_powers": 0
+        },
+        "ad906c4fc9fbbe10a59ff227de9fd453": {
+          "wall": 0.18857021257281303,
+          "process_cpu": 0.18580526499999994,
+          "new_family_powers": 0
+        },
+        "245c58c3ade787be3bccff32ab36f0b1": {
+          "wall": 0.0851654727011919,
+          "process_cpu": 0.08397851199999984,
+          "new_family_powers": 0
+        },
+        "38b652579f967348949be629b7eb3657": {
+          "wall": 0.10856096167117357,
+          "process_cpu": 0.10702963300000068,
+          "new_family_powers": 0
+        },
+        "7f6ad29c99a256ae71425aee36f3b189": {
+          "wall": 0.07949597854167223,
+          "process_cpu": 0.07840034100000004,
+          "new_family_powers": 0
+        },
+        "a59e487dbbec937446ce08a8299f8cff": {
+          "wall": 0.10975139681249857,
+          "process_cpu": 0.1080408239999997,
+          "new_family_powers": 0
+        },
+        "70836c9894ea227cdb4203999e7c1c27": {
+          "wall": 0.08290766272693872,
+          "process_cpu": 0.08159346899999953,
+          "new_family_powers": 0
+        },
+        "cab4462ee1b8d005dfd3c0e11d0e9e60": {
+          "wall": 0.1278936741873622,
+          "process_cpu": 0.12528480299999956,
+          "new_family_powers": 0
+        },
+        "f9111236b7e371f8f2107a15cbad3833": {
+          "wall": 0.22990566864609718,
+          "process_cpu": 0.22634621699999968,
+          "new_family_powers": 0
+        },
+        "f18da1360b611c002ea8eb0c022ebaa3": {
+          "wall": 0.11399352643638849,
+          "process_cpu": 0.11237840400000021,
+          "new_family_powers": 0
+        },
+        "b1a6615bf2a7e4b683a52c5ebd04e959": {
+          "wall": 0.22760554030537605,
+          "process_cpu": 0.22383478900000053,
+          "new_family_powers": 0
+        },
+        "d19cb6287d2d08ee5c66d2f8d9ce7801": {
+          "wall": 0.10219745617359877,
+          "process_cpu": 0.10086418299999966,
+          "new_family_powers": 0
+        },
+        "ae2da0d0e0a2c973bdcf3250ce83441a": {
+          "wall": 0.18654764536768198,
+          "process_cpu": 0.18443748800000037,
+          "new_family_powers": 0
+        },
+        "7d43820d8e9067eda26c9ff527291560": {
+          "wall": 0.09576590824872255,
+          "process_cpu": 0.09458396399999991,
+          "new_family_powers": 0
+        },
+        "7f10d10c7d021498eb884e6d4021601f": {
+          "wall": 0.10403531230986118,
+          "process_cpu": 0.1026733679999996,
+          "new_family_powers": 0
+        },
+        "fe352be8bb48af1859f4169a315e48b3": {
+          "wall": 0.08116953540593386,
+          "process_cpu": 0.08002247199999957,
+          "new_family_powers": 0
+        },
+        "c557d4d2dc5ab0b636e7162ad89d4f41": {
+          "wall": 0.10709356609731913,
+          "process_cpu": 0.10570891400000004,
+          "new_family_powers": 0
+        },
+        "cafd0eaae1a83b5acbc4b56ce234bdd1": {
+          "wall": 0.08489256165921688,
+          "process_cpu": 0.08286684799999922,
+          "new_family_powers": 0
+        },
+        "b75a80c8047f807dea59590d7017cb3c": {
+          "wall": 0.13638217095285654,
+          "process_cpu": 0.12553250699999996,
+          "new_family_powers": 0
+        },
+        "6cb623175233cbcc4be33fe0c8940853": {
+          "wall": 0.2515359213575721,
+          "process_cpu": 0.24242836900000064,
+          "new_family_powers": 0
+        },
+        "36e3cf8832a4d50af27d995467681a89": {
+          "wall": 0.1372707635164261,
+          "process_cpu": 0.1344012320000001,
+          "new_family_powers": 0
+        },
+        "fc5e432ec81379b46164f991adc570c7": {
+          "wall": 0.25427741277962923,
+          "process_cpu": 0.24964650099999997,
+          "new_family_powers": 0
+        },
+        "31e6f3cbfb24a4e6d6bc6ce5ea7e71dd": {
+          "wall": 0.11186783574521542,
+          "process_cpu": 0.1101881210000002,
+          "new_family_powers": 0
+        },
+        "324484c5c598bd3992f2b82c6bd23d70": {
+          "wall": 0.20755366422235966,
+          "process_cpu": 0.20384770500000027,
+          "new_family_powers": 0
+        },
+        "47df661519fd4235887e057dc16745b0": {
+          "wall": 0.10381536278873682,
+          "process_cpu": 0.10195774199999974,
+          "new_family_powers": 0
+        }
+      }
+    },
+    "warm-680canon": {
+      "total_wall": 1.5986437173560262,
+      "total_cpu": 1.702277693,
+      "prepare_states_and_routes_wall": 0.2696058973670006,
+      "graphwise_wall": 2.2360123693943024e-05,
+      "cartesian_top_tensors_wall": 1.0329098487272859,
+      "cartesian_closed_vectors_wall": 0.2218886250630021,
+      "cartesian_contraction_wall": 0.0641188332810998,
+      "spin_packet_wall": 0.010066922754049301,
+      "new_family_powers": 0,
+      "reused_family_powers": 24,
+      "physical_kernel_wall": 0
+    },
+    "warm-700light": {
+      "total_wall": 6.324177627451718,
+      "total_cpu": 6.236667403,
+      "prepare_states_and_routes_wall": 0.2825935026630759,
+      "graphwise_wall": 5.0503893150016665,
+      "cartesian_top_tensors_wall": 0.6008863681927323,
+      "cartesian_closed_vectors_wall": 0.21207457408308983,
+      "cartesian_contraction_wall": 0.06336455885320902,
+      "spin_packet_wall": 0.11484228912740946,
+      "new_family_powers": 4,
+      "reused_family_powers": 11,
+      "physical_kernel_wall": 0.27661342825740576
+    }
+  },
+  "rational_command_elapsed_including_startup_and_export": {
+    "680canon": {
+      "command_elapsed": 251.85674561653286,
+      "command_user": 74.943685,
+      "command_system": 169.592851
+    },
+    "680": {
+      "command_elapsed": 113.1664444161579,
+      "command_user": 81.565964,
+      "command_system": 29.802521000000013
+    },
+    "680n34": {
+      "command_elapsed": 57.60845265071839,
+      "command_user": 48.289912000000015,
+      "command_system": 8.438927000000007
+    },
+    "680lam4": {
+      "command_elapsed": 58.03696504049003,
+      "command_user": 52.86274500000002,
+      "command_system": 3.2189039999999807
+    }
+  },
+  "producer_historical_runs": {
+    "control-mass1.01-archived.json.gz": {
+      "wall": 5.631396920420229,
+      "process_cpu": 5.570868944000001,
+      "fresh_kernel_wall": 0.2739245044067502,
+      "new_family_powers": 4,
+      "reused_family_powers": 20
+    },
+    "control-massless-1TeV.json.gz": {
+      "wall": 150.6532841771841,
+      "process_cpu": 146.13524487700002,
+      "fresh_kernel_wall": 81.00777177326381,
+      "new_family_powers": 20,
+      "reused_family_powers": 0
+    },
+    "control-massless-archived.json.gz": {
+      "wall": 78.68000159133226,
+      "process_cpu": 77.17262043299999,
+      "fresh_kernel_wall": 0,
+      "new_family_powers": 0,
+      "reused_family_powers": 20
+    },
+    "control-massless-le4.json.gz": {
+      "wall": 66.4665342932567,
+      "process_cpu": 65.554771825,
+      "fresh_kernel_wall": 0,
+      "new_family_powers": 0,
+      "reused_family_powers": 11
+    },
+    "control-massless-q5zr.json.gz": {
+      "wall": 64.63949023932219,
+      "process_cpu": 63.8798169,
+      "fresh_kernel_wall": 0,
+      "new_family_powers": 0,
+      "reused_family_powers": 11
+    },
+    "heavy-1TeV-mt-reftop.json.gz": {
+      "wall": 88.4073838852346,
+      "process_cpu": 85.59592449499999,
+      "fresh_kernel_wall": 83.0719204833731,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "heavy-1TeV-mt.json.gz": {
+      "wall": 84.55668804049492,
+      "process_cpu": 83.267765821,
+      "fresh_kernel_wall": 78.98083952721208,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "heavy-archived-mt-fresh.json.gz": {
+      "wall": 77.42877547256649,
+      "process_cpu": 76.30106215,
+      "fresh_kernel_wall": 72.0861466312781,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "heavy-archived-mt-reftop.json.gz": {
+      "wall": 5.4063937440514565,
+      "process_cpu": 5.344097157,
+      "fresh_kernel_wall": 0,
+      "new_family_powers": 0,
+      "reused_family_powers": 24
+    },
+    "heavy-archived-mt-replay.json.gz": {
+      "wall": 5.809052476659417,
+      "process_cpu": 5.747272068999999,
+      "fresh_kernel_wall": 0.3053406672552228,
+      "new_family_powers": 4,
+      "reused_family_powers": 20
+    },
+    "heavy-archived-mt.json.gz": {
+      "wall": 5.931054656393826,
+      "process_cpu": 5.844102311999999,
+      "fresh_kernel_wall": 0.2994317626580596,
+      "new_family_powers": 4,
+      "reused_family_powers": 20
+    },
+    "heavy-archived-mu1.json.gz": {
+      "wall": 5.31391442194581,
+      "process_cpu": 5.255370944,
+      "fresh_kernel_wall": 0,
+      "new_family_powers": 0,
+      "reused_family_powers": 24
+    },
+    "heavy-le4.json.gz": {
+      "wall": 6.054424547590315,
+      "process_cpu": 5.963559515,
+      "fresh_kernel_wall": 0.2906997734680772,
+      "new_family_powers": 4,
+      "reused_family_powers": 11
+    },
+    "heavy-q5zr.json.gz": {
+      "wall": 5.85125511046499,
+      "process_cpu": 5.780369625,
+      "fresh_kernel_wall": 0.2787134489044547,
+      "new_family_powers": 4,
+      "reused_family_powers": 11
+    },
+    "var-1TeV-N34-lam4.json.gz": {
+      "wall": 62.17609601840377,
+      "process_cpu": 51.97801978,
+      "fresh_kernel_wall": 54.63006766606122,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "var-1TeV-N34.json.gz": {
+      "wall": 62.860223724506795,
+      "process_cpu": 44.731721867,
+      "fresh_kernel_wall": 47.73217272479087,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "var-N34-lam4.json.gz": {
+      "wall": 48.808085987344384,
+      "process_cpu": 48.223086577,
+      "fresh_kernel_wall": 43.341381115838885,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "var-N34.json.gz": {
+      "wall": 50.13803790323436,
+      "process_cpu": 49.467150846,
+      "fresh_kernel_wall": 44.590169137343764,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "var-N52-lam6.json.gz": {
+      "wall": 134.91808102093637,
+      "process_cpu": 133.02863814000003,
+      "fresh_kernel_wall": 129.53563228528947,
+      "new_family_powers": 24,
+      "reused_family_powers": 0
+    },
+    "var-le4-N34-lam4.json.gz": {
+      "wall": 37.38020863570273,
+      "process_cpu": 36.378645524,
+      "fresh_kernel_wall": 31.414232220500708,
+      "new_family_powers": 15,
+      "reused_family_powers": 0
+    },
+    "var-le4-N34.json.gz": {
+      "wall": 43.483231467194855,
+      "process_cpu": 41.068044713000006,
+      "fresh_kernel_wall": 37.64490572642535,
+      "new_family_powers": 15,
+      "reused_family_powers": 0
+    },
+    "var-q5zr-N34-lam4.json.gz": {
+      "wall": 39.41008141916245,
+      "process_cpu": 38.699968178999995,
+      "fresh_kernel_wall": 33.43721306882799,
+      "new_family_powers": 15,
+      "reused_family_powers": 0
+    },
+    "var-q5zr-N34.json.gz": {
+      "wall": 37.96576382871717,
+      "process_cpu": 37.386866996,
+      "fresh_kernel_wall": 32.42060024756938,
+      "new_family_powers": 15,
+      "reused_family_powers": 0
+    }
+  },
+  "external_release_controls": {
+    "COLLIER_129_five_events_11words_16helicities": {
+      "wall": 3.0649,
+      "process_cpu": 3.004,
+      "wrapper_compilation_included": false
+    },
+    "independent_Dirac_two_orientations_plus_threshold_bubble_five_events": {
+      "wall": 77.807,
+      "process_cpu": 65.695
+    },
+    "one_dimensional_PV_five_events": {
+      "wall": 0.302,
+      "process_cpu": 0.298
+    }
+  }
+}
