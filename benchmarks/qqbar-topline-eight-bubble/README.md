@@ -106,6 +106,15 @@ Colour factors and group sums follow, with δ added linearly (no cancellation as
 - **SE quadrature term:** δ_quad = |quintic n = 800 − closed form|.
 - **longitudinal:** δ = δ_extraction + |route 1 − route 2|.
 
+The tabulated δ measures variation between integration and extraction methods. Final binary64 colour multiplication and scale or measure conversion can add rounding beyond δ. At the authors’ 1 TeV event, the real longitudinal part of D144 has identical `CF_long` and `full_colour_long` entries. Applying the exact colour factor 4/3 to the stored binary64 input gives the following absolute differences from the published entries, in GeV⁻². For the exp measure the comparison includes the series multiplication by `exp(2γ_E ε)` at high precision.
+
+| μ² = 1 GeV² | Arithmetic difference at ε⁰ | Listed δ at ε⁰ | Arithmetic difference at ε¹ | Listed δ at ε¹ |
+|---|---:|---:|---:|---:|
+| raw | 3.53e−23 | 0 | 1.41e−22 | 0 |
+| exp | 7.44e−23 | 2.12e−23 | 3.27e−22 | 1.21e−23 |
+
+The D144 and D130 longitudinal terms cancel pairwise. Across all three events, four scale and measure choices, and orders ε⁻² through ε¹, the corresponding final-arithmetic difference for the full-colour eight-graph sum reaches 0.0047 of its listed component δ.
+
 **Contour Jacobian.** The Jacobian of the contour deformation is exact: Q is quadratic in each Feynman parameter, so central differences of the complex-step gradient with a finite step are exact. The historical h = 1e-6 finite-difference Jacobian carries a uniform ≈ 1e-11 relative bias, which grid refinement cannot see. It is kept as a stored variant (`t3_fd_jacobian_historical`) and as a self-test mutation.
 
 **Largest δ over 3 events × 4 charts** (from `results.json → caps`, worst chart exp, μ = m_t at 1 TeV), as δ Re / δ Im in GeV⁻²:
