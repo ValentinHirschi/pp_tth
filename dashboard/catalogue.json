@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78",
+  "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -992,6 +992,58 @@
       "id": "lh-pos-board",
       "title": "Project board #210 · signed gluon light–heavy one-loop cross at ε¹",
       "url": "https://lvwerra-physics-board.hf.space/#msg/210"
+    },
+    {
+      "id": "hh-cdr-release",
+      "title": "CDR double-heavy and homogeneous quadratic flavour sum · conventions and checks",
+      "path": "double_heavy_cdr_quadratic/README.md",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-results",
+      "title": "Signed Dₕₕ, 25/5/1 components and conditional radii in CDR",
+      "path": "double_heavy_cdr_quadratic/fixtures/results.json",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-blind",
+      "title": "Independent frozen CDR comparison and correlated gluon-square checks",
+      "path": "double_heavy_cdr_quadratic/fixtures/independent.json",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-error",
+      "title": "CDR error model · quark scalar cells, gluon simple pole and extra-spin shift",
+      "path": "double_heavy_cdr_quadratic/radii.py",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-components",
+      "title": "Direct component checks on CDR spin and colour contractions",
+      "path": "double_heavy_cdr_quadratic/verify_components.py",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-sources",
+      "title": "Eighteen immutable inputs for the CDR fixed-event calculation",
+      "path": "double_heavy_cdr_quadratic/fixtures/sources.json",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-board",
+      "title": "Project board #211 · CDR double-heavy and physical quadratic totals",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/211"
+    },
+    {
+      "id": "hh-cdr-time",
+      "title": "CDR double-heavy and quadratic · clean numerical replay, test and process timings",
+      "path": "double_heavy_cdr_quadratic/fixtures/timings.json",
+      "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d"
+    },
+    {
+      "id": "hh-cdr-joined",
+      "title": "CDR quadratic · exact committed-archive timing and verification",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/efb13861ed8401fb8c55e182376cc08771077079"
     }
   ],
   "milestones": [
@@ -1427,7 +1479,7 @@
       "observable": "double_virtual",
       "status": "complete",
       "summary": "The Born–two-loop interference and the one-loop square have both been included once. The release provides bare, UV-renormalized and minimally IR-subtracted sums in HV and CDR.",
-      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Its separate HV table uses the physical weights 25, 5 and 1.",
+      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Separate HV and CDR tables apply the physical weights 25, 5 and 1 to that entire homogeneous quadratic contribution.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1484,7 +1536,9 @@
         "dv",
         "dv-values",
         "squares",
-        "lh-monomials"
+        "lh-monomials",
+        "hh-cdr-release",
+        "hh-cdr-results"
       ]
     },
     {
@@ -1547,7 +1601,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
-      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference. Both the HV and the CDR nₕ² tables now give bare, five-flavour UV and minimal-hard terms at both events. The bare CDR pole and finite terms use D-dimensional external spins.",
       "measurements": [
         {
           "label": "500 GeV · completed nₕ² UV I + S",
@@ -1580,6 +1634,38 @@
             "0",
             0
           ]
+        },
+        {
+          "label": "500 GeV · completed CDR nₕ² bare sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · completed CDR nₕ² bare sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
         }
       ],
       "source_ids": [
@@ -1589,7 +1675,9 @@
         "sector151",
         "hh-release",
         "hh-results",
-        "lh-monomials"
+        "lh-monomials",
+        "hh-cdr-release",
+        "hh-cdr-results"
       ]
     },
     {
@@ -1903,7 +1991,7 @@
       "observable": "double_virtual",
       "status": "complete",
       "summary": "The Born–two-loop interference and the one-loop square have both been included once. The release provides bare, UV-renormalized and minimally IR-subtracted sums in HV and CDR.",
-      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Its separate HV table uses the physical weights 25, 5 and 1.",
+      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Separate HV and CDR tables apply the physical weights 25, 5 and 1 to that entire homogeneous quadratic contribution.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1960,7 +2048,9 @@
         "dv",
         "dv-values",
         "squares",
-        "lh-monomials"
+        "lh-monomials",
+        "hh-cdr-release",
+        "hh-cdr-results"
       ]
     },
     {
@@ -2020,7 +2110,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
-      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference. Both the HV and the CDR nₕ² tables now give bare, five-flavour UV and minimal-hard terms at both events. The bare CDR pole and finite terms use D-dimensional external spins.",
       "measurements": [
         {
           "label": "500 GeV · completed nₕ² UV I + S",
@@ -2053,6 +2143,38 @@
             "0",
             0
           ]
+        },
+        {
+          "label": "500 GeV · completed CDR nₕ² bare sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · completed CDR nₕ² bare sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
         }
       ],
       "source_ids": [
@@ -2061,11 +2183,171 @@
         "uv",
         "hh-release",
         "hh-results",
-        "lh-monomials"
+        "lh-monomials",
+        "hh-cdr-release",
+        "hh-cdr-results"
       ]
     }
   ],
   "stages": [
+    {
+      "id": "hh-cdr-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "CDR nₕ² and 25/5/1 sums · fixed-event evaluation, independent checks and replay",
+      "summary": "The portable evaluation computes CDR spin sums, quark scalar inputs, gluon extra-spin corrections, sourcewise uncertainties and both flavour tables. It also runs the independent component and published-point checks. The release verification adds integrity checks and the regression suite.",
+      "scope": "The two fixed events use eighteen immutable upstream inputs. The native HV double-heavy generation, previously transported scalar banks and mixed- and light-flavour production have separate costs. A fresh full-amplitude event has no measured timing here.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
+      "convention": "Independent blind preparation and the portable production and QA invocations are separate jobs. Stage clocks within a timed invocation are included in its total.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-blind",
+        "hh-cdr-sources",
+        "hh-cdr-time",
+        "hh-cdr-joined"
+      ],
+      "measurements": [
+        {
+          "label": "Blind preparation from upstream inputs · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-blind",
+            "blind_freeze_wall_seconds"
+          ]
+        },
+        {
+          "label": "Both events and published comparisons · exact archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.578441048040986
+        },
+        {
+          "label": "Both events and published comparisons · exact archive process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 4.488266
+        },
+        {
+          "label": "Full QA with 22 regression tests · exact archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 15.82944914046675
+        },
+        {
+          "label": "Full QA with 22 regression tests · exact archive process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 15.355297000000002
+        },
+        {
+          "label": "Fixed-event and published comparison checks",
+          "kind": "count",
+          "unit": "checks",
+          "value": 80
+        },
+        {
+          "label": "Standalone regression tests",
+          "kind": "count",
+          "unit": "tests",
+          "value": 22
+        },
+        {
+          "label": "Standalone numeric process and golden check · source archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "commands",
+            "cold_process_compute_and_signed_golden",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Standalone numeric process and golden check · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 4.141807000000001
+        },
+        {
+          "label": "Full standalone QA with regressions · source archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "commands",
+            "standalone-make-check-3.14",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Full standalone QA with regressions · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 13.747842999999998
+        },
+        {
+          "label": "D = 4, 6, 8 quark spin sums · numerical stage",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "python_stages_seconds",
+            "clifford_spin_sums_D4_6_8_both_events"
+          ]
+        },
+        {
+          "label": "Quark contours, two scales and CDR assembly · numerical stage",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "python_stages_seconds",
+            "quark_inputs_assembly_routes_scale_and_alternate_both_events"
+          ]
+        },
+        {
+          "label": "Gluon reversal and error propagation · numerical stage",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "python_stages_seconds",
+            "gluon_assembly_both_events"
+          ]
+        },
+        {
+          "label": "Three published comparison points · numerical stage",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "python_stages_seconds",
+            "agarwal_three_points_complete"
+          ]
+        },
+        {
+          "label": "Direct polynomial, D = 4, 5, 6 gluon states and contour checks · numerical stage",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "python_stages_seconds",
+            "direct_flavour_polynomial_with_gg_integer_spin_and_contours"
+          ]
+        },
+        {
+          "label": "Optional reconstruction and verification of 18 upstream inputs",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-cdr-time",
+            "commands",
+            "immutable_git_reextract_and_verify",
+            "wall_seconds"
+          ]
+        }
+      ]
+    },
     {
       "id": "lh-pos-gg-cost",
       "stage": "Amplitude evaluation",
@@ -5552,6 +5834,1686 @@
     }
   ],
   "checks": [
+    {
+      "id": "hh-cdr-gg-archived",
+      "kind": "independent",
+      "label": "gg CDR double-heavy coefficient · 500 GeV",
+      "summary": "The nₕ² monomial includes all 44 directed double-heavy graphs for the two-loop Born interference and the square of the one-loop heavy amplitude. Both summands and their signed sum reach ε⁰. The UV and minimal-hard results coincide for this monomial.",
+      "scope": "The bare interference shifts by the extra-spin Born–heavy term. The one-loop heavy amplitude is finite before squaring. The bare finite coefficient differs from HV. UV and minimal hard agree with the HV finite result at these events within numerical precision. Other zero-light graphs and the remaining single-light interferences are still needed for the full prediction.",
+      "event": "500 GeV, mₜ = 173.3 GeV, μ = 1 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-error",
+        "hh-results",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Bare · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "uv",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "uv",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr",
+            "uv",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare finite sum · CDR minus HV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "cdr_minus_hv_real",
+            "bare",
+            "sum",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-quadratic-gg-archived",
+      "kind": "independent",
+      "label": "gg CDR homogeneous 25/5/1 flavour sum · 500 GeV",
+      "summary": "For five light flavours and one massive top, the complete degree-two part is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. The table gives its Born–two-loop interference, one-loop square and signed sum. All three schemes cover ε⁻⁴ through ε⁰.",
+      "scope": "The five-flavour UV table retains infrared poles from Dₗₗ and Dₗₕ. The minimal-hard subtraction gives a distinct gluon finite coefficient. The hard finite result agrees with the prior HV table within the conditional envelope. The fixed-flavour square already includes the square terms shown. Open degree-zero and degree-one terms still enter the full amplitude.",
+      "event": "500 GeV, mₜ = 173.3 GeV, μ = 1 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-components",
+        "lh-monomials",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "hard"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "archived",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ CDR double-heavy coefficient · 500 GeV",
+      "summary": "The nₕ² monomial includes all 6 directed double-heavy graphs for the two-loop Born interference and the square of the one-loop heavy amplitude. Both summands and their signed sum reach ε⁰. The UV and minimal-hard results coincide for this monomial.",
+      "scope": "The D = 4, 6 and 8 Clifford traces and massive form factors supply the direct construction. A reversed UV map checks the same CDR sum. The bare finite coefficient differs from HV. UV and minimal hard agree with the HV finite result at these events within numerical precision. Other zero-light graphs and the remaining single-light interferences are still needed for the full prediction.",
+      "event": "500 GeV, mₜ = 173.3 GeV, μ = 1 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-error",
+        "hh-results",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Bare · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "uv",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "uv",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr",
+            "uv",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare finite sum · CDR minus HV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "cdr_minus_hv_real",
+            "bare",
+            "sum",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-quadratic-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ CDR homogeneous 25/5/1 flavour sum · 500 GeV",
+      "summary": "For five light flavours and one massive top, the complete degree-two part is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. The table gives its Born–two-loop interference, one-loop square and signed sum. All three schemes cover ε⁻⁴ through ε⁰.",
+      "scope": "The five-flavour UV and minimal-hard quark rows coincide through finite order. The hard finite result agrees with the prior HV table within the conditional envelope. The fixed-flavour square already includes the square terms shown. Open degree-zero and degree-one terms still enter the full amplitude.",
+      "event": "500 GeV, mₜ = 173.3 GeV, μ = 1 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-components",
+        "lh-monomials",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "archived",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-gg-authors",
+      "kind": "independent",
+      "label": "gg CDR double-heavy coefficient · 1 TeV",
+      "summary": "The nₕ² monomial includes all 44 directed double-heavy graphs for the two-loop Born interference and the square of the one-loop heavy amplitude. Both summands and their signed sum reach ε⁰. The UV and minimal-hard results coincide for this monomial.",
+      "scope": "The bare interference shifts by the extra-spin Born–heavy term. The one-loop heavy amplitude is finite before squaring. The bare finite coefficient differs from HV. UV and minimal hard agree with the HV finite result at these events within numerical precision. Other zero-light graphs and the remaining single-light interferences are still needed for the full prediction.",
+      "event": "1 TeV, μ = mₜ = 175 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-error",
+        "hh-results",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Bare · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "uv",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "uv",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr",
+            "uv",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare finite sum · CDR minus HV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "cdr_minus_hv_real",
+            "bare",
+            "sum",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-quadratic-gg-authors",
+      "kind": "independent",
+      "label": "gg CDR homogeneous 25/5/1 flavour sum · 1 TeV",
+      "summary": "For five light flavours and one massive top, the complete degree-two part is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. The table gives its Born–two-loop interference, one-loop square and signed sum. All three schemes cover ε⁻⁴ through ε⁰.",
+      "scope": "The five-flavour UV table retains infrared poles from Dₗₗ and Dₗₕ. The minimal-hard subtraction gives a distinct gluon finite coefficient. The hard finite result agrees with the prior HV table within the conditional envelope. The fixed-flavour square already includes the square terms shown. Open degree-zero and degree-one terms still enter the full amplitude.",
+      "event": "1 TeV, μ = mₜ = 175 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-components",
+        "lh-monomials",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "hard"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Minimal hard · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "gg",
+              "event": "authors",
+              "scheme": "hard"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ CDR double-heavy coefficient · 1 TeV",
+      "summary": "The nₕ² monomial includes all 6 directed double-heavy graphs for the two-loop Born interference and the square of the one-loop heavy amplitude. Both summands and their signed sum reach ε⁰. The UV and minimal-hard results coincide for this monomial.",
+      "scope": "The D = 4, 6 and 8 Clifford traces and massive form factors supply the direct construction. A reversed UV map checks the same CDR sum. The bare finite coefficient differs from HV. UV and minimal hard agree with the HV finite result at these events within numerical precision. Other zero-light graphs and the remaining single-light interferences are still needed for the full prediction.",
+      "event": "1 TeV, μ = mₜ = 175 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-error",
+        "hh-results",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Bare · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Dₕₕ signed sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "uv",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional radius of sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "uv",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · one-loop heavy square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr",
+            "uv",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare finite sum · CDR minus HV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "cdr_minus_hv_real",
+            "bare",
+            "sum",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-quadratic-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ CDR homogeneous 25/5/1 flavour sum · 1 TeV",
+      "summary": "For five light flavours and one massive top, the complete degree-two part is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. The table gives its Born–two-loop interference, one-loop square and signed sum. All three schemes cover ε⁻⁴ through ε⁰.",
+      "scope": "The five-flavour UV and minimal-hard quark rows coincide through finite order. The hard finite result agrees with the prior HV table within the conditional envelope. The fixed-flavour square already includes the square terms shown. Open degree-zero and degree-one terms still enter the full amplitude.",
+      "event": "1 TeV, μ = mₜ = 175 GeV.",
+      "convention": "CDR external states, summed and unaveraged spins and colours. The quark trace has Tr 1 = 4 and the gluon has D − 2 polarizations. Unit gₛ and yₜ/√2, one factor of 1/(16π²) per loop. Only the real part enters the observable.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-components",
+        "lh-monomials",
+        "hh-cdr-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Bare · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "bare"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · signed 25/5/1 sum",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · conditional sum radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_conditional_abs_error",
+            "sum",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · weighted Born–two-loop interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "interference_2M0M2",
+            4
+          ]
+        },
+        {
+          "label": "Five-flavour UV = minimal hard · weighted one-loop square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "quadratic_cdr_nl5_nh1",
+            {
+              "channel": "qqbar",
+              "event": "authors",
+              "scheme": "uv"
+            },
+            "weighted_25_5_1",
+            "square_M1",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-blind-comparison",
+      "kind": "independent",
+      "label": "CDR double-heavy and quadratic sums · blind component comparison",
+      "summary": "A separate calculation froze its results before reading the candidate. It compared both summands and their sum across 60 event, channel, scheme and Laurent-order combinations, including the three unit monomials and their physical weighted total.",
+      "scope": "The quark spin sums use D = 4, 6 and 8 traces. The gluon checks reconstruct the open- and symmetric-H extra-spin currents at D = 4, 5 and 6 with independent integration. The 20-parent commutator shares numerator and reduction inputs. The six positive-order box inputs also share the upstream scalar bank.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
+      "convention": "Maximum observed component differences are in GeV⁻². The blind residuals and modelled conditional errors have separate entries.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-components"
+      ],
+      "measurements": [
+        {
+          "label": "Blind maximum · complex double-heavy components",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "independent_blind_comparison",
+            "max_absolute_GeV_minus2",
+            "complex_D_hh"
+          ]
+        },
+        {
+          "label": "Blind maximum · weighted quadratic components",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "independent_blind_comparison",
+            "max_absolute_GeV_minus2",
+            "weighted_25_5_1"
+          ]
+        },
+        {
+          "label": "Complex double-heavy components compared",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "hh-cdr-results",
+            "independent_blind_comparison",
+            "counts",
+            "complex_D_hh"
+          ]
+        },
+        {
+          "label": "Real per-monomial and weighted components compared",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "hh-cdr-results",
+            "independent_blind_comparison",
+            "counts",
+            "real_components"
+          ]
+        },
+        {
+          "label": "Event × channel × scheme × order",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "hh-cdr-results",
+            "coverage",
+            "direct_contractions",
+            "event_channel_scheme_power_cells"
+          ]
+        },
+        {
+          "label": "Hard · largest |CDR − HV| relative to CDR radius",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "hh-cdr-results",
+            "checks",
+            "hard 25/5/1 finite |CDR - HV| / CDR conditional error, max",
+            "value"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-errors",
+      "kind": "independent",
+      "label": "CDR conditional uncertainties · parent errors and correlated flavour terms",
+      "summary": "The bare gluon simple pole carries the errors of its six heavy parents. The extra-spin shift cΔV₁ combines both native scalar radii, the commutator numerator holdout and one-ulp response, and projection and pre-cancellation roundoff. The quark error model propagates massive scalar cells through the two CDR summands.",
+      "scope": "The weighted envelope adds the three sourcewise monomial bounds with coefficients 25, 5 and 1, the supported extra mixed-term errors and a final rounding allowance. Direct variations of the common heavy input in |5L + H|² fit within the tabulated square envelopes. Common biases outside the measured variations remain unquantified.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
+      "convention": "Finite values use the corrected results/2 conditional errors. Pole and coherent-square responses below have their own scopes.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-cdr-blind",
+        "hh-cdr-error",
+        "hh-cdr-components"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · gg Dₕₕ bare ε⁻¹ conditional radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "-1"
+          ]
+        },
+        {
+          "label": "500 GeV · gg cΔV₁ sourcewise conditional radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "gg",
+            "error_c_dV1"
+          ]
+        },
+        {
+          "label": "500 GeV · quark Dₕₕ five-flavour UV finite radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "archived",
+            "qqbar",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "500 GeV · gg UV square, coherent |5L + H|² response",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-blind",
+            "correlated_gg_square_radius_controls",
+            "archived",
+            "gg_one_loop_square_eps0_correlation_check",
+            "uv_coherent_5L_plus_H",
+            "total"
+          ]
+        },
+        {
+          "label": "500 GeV · gg UV square, reported weighted envelope",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-blind",
+            "correlated_gg_square_radius_controls",
+            "archived",
+            "gg_one_loop_square_eps0_correlation_check",
+            "steward_weighted_uv_S_err"
+          ]
+        },
+        {
+          "label": "1 TeV · gg Dₕₕ bare ε⁻¹ conditional radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "conditional_abs_error",
+            "bare",
+            "sum",
+            "-1"
+          ]
+        },
+        {
+          "label": "1 TeV · gg cΔV₁ sourcewise conditional radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "gg",
+            "error_c_dV1"
+          ]
+        },
+        {
+          "label": "1 TeV · quark Dₕₕ five-flavour UV finite radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-results",
+            "dhh_cdr",
+            "authors",
+            "qqbar",
+            "conditional_abs_error",
+            "uv",
+            "sum",
+            "0"
+          ]
+        },
+        {
+          "label": "1 TeV · gg UV square, coherent |5L + H|² response",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-blind",
+            "correlated_gg_square_radius_controls",
+            "authors",
+            "gg_one_loop_square_eps0_correlation_check",
+            "uv_coherent_5L_plus_H",
+            "total"
+          ]
+        },
+        {
+          "label": "1 TeV · gg UV square, reported weighted envelope",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-cdr-blind",
+            "correlated_gg_square_radius_controls",
+            "authors",
+            "gg_one_loop_square_eps0_correlation_check",
+            "steward_weighted_uv_S_err"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-cdr-external",
+      "kind": "external",
+      "label": "CDR external comparisons · quark interference, UV poles and finite one-loop inputs",
+      "summary": "Agarwal et al. give the CDR quark Born–two-loop interference at three other events. Ten of the twelve bare/UV entries have quoted uncertainties. Chen et al. test six-flavour UV poles at four other points. MadLoop checks finite one-loop projections and squares where those inputs are available.",
+      "scope": "The Agarwal comparison includes bare ε⁻², ε⁻¹, ε⁰ and five-flavour UV ε⁰. Two leading-pole entries have no uncertainty assigned. The Chen check covers 48 zero double-heavy pole cells. The new finite two-summand result and 25/5/1 totals at the two target events are compared with the independent calculation above.",
+      "event": "Three Agarwal points, four Chen points and the documented one-loop fixed-event controls.",
+      "convention": "The Agarwal pull uses only quoted uncertainties. Different scheme and event choices are identified in the sources.",
+      "source_ids": [
+        "hh-cdr-release",
+        "hh-cdr-results",
+        "hh-release",
+        "hh-literature",
+        "agarwal",
+        "chen",
+        "madloop"
+      ],
+      "measurements": [
+        {
+          "label": "Agarwal double-heavy quark interference entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 12
+        },
+        {
+          "label": "Agarwal entries with a stated uncertainty",
+          "kind": "count",
+          "unit": "entries",
+          "value": 10
+        },
+        {
+          "label": "Agarwal · maximum absolute pull",
+          "kind": "accuracy",
+          "unit": "quoted σ",
+          "ref": [
+            "hh-cdr-results",
+            "checks",
+            "Agarwal max |pull| (quoted errors)",
+            "value"
+          ]
+        },
+        {
+          "label": "Chen · double-heavy six-flavour UV pole cells",
+          "kind": "count",
+          "unit": "cells",
+          "value": 48
+        }
+      ]
+    },
     {
       "id": "lh-pos-gg-archived",
       "kind": "independent",

@@ -1,0 +1,128 @@
+{
+  "scope": "fresh git archive of the public package by itself; Python standard library only, warm host page cache; native heavy amplitudes and reused mixed two-loop data are archived inputs",
+  "schema": "pp_tth.double_heavy_cdr_quadratic.replay/1",
+  "files": [
+    "Makefile",
+    "README.md",
+    "clifford.py",
+    "compute.py",
+    "fixtures/control-inputs.json.gz",
+    "fixtures/independent.json",
+    "fixtures/inputs.json",
+    "fixtures/release-sha256.json",
+    "fixtures/results.json",
+    "fixtures/sources.json",
+    "fixtures/timings.json",
+    "form_factors.py",
+    "freeze.py",
+    "gluon_spin.py",
+    "integrity.py",
+    "quark.py",
+    "radii.py",
+    "run.py",
+    "series.py",
+    "test_cdr.py",
+    "test_release.py",
+    "vacuum.py",
+    "verify_components.py"
+  ],
+  "commands": {
+    "immutable_git_reextract_and_verify": {
+      "wall_seconds": 0.4399363799020648,
+      "user_seconds": 0.24300699999999997,
+      "system_seconds": 0.19511499999999998,
+      "exit_code": 0
+    },
+    "cold_process_compute_and_signed_golden": {
+      "wall_seconds": 4.578441048040986,
+      "user_seconds": 4.42708,
+      "system_seconds": 0.06118600000000002,
+      "exit_code": 0
+    },
+    "standalone-make-check-3.11": {
+      "wall_seconds": 13.0249431617558,
+      "user_seconds": 12.439986000000001,
+      "system_seconds": 0.225491,
+      "exit_code": 0
+    },
+    "standalone-make-check-3.12": {
+      "wall_seconds": 14.54568440746516,
+      "user_seconds": 13.844513,
+      "system_seconds": 0.22192599999999996,
+      "exit_code": 0
+    },
+    "standalone-make-check-3.13": {
+      "wall_seconds": 13.668752130120993,
+      "user_seconds": 13.141022999999997,
+      "system_seconds": 0.15761899999999995,
+      "exit_code": 0
+    },
+    "standalone-make-check-3.14": {
+      "wall_seconds": 15.82944914046675,
+      "user_seconds": 15.196677000000001,
+      "system_seconds": 0.1586200000000002,
+      "exit_code": 0
+    }
+  },
+  "source_revision_or_prospective_tree": "5ffacaf1ef0cb6438808927487d3d1574a8f500d",
+  "git_archive_and_unpack_wall_seconds": 0.029744267463684082,
+  "package_git_tree": "b002d56b733ce9ec7c5a3e2ddd58443c635cf9e8",
+  "standalone_files": [
+    "Makefile",
+    "README.md",
+    "clifford.py",
+    "compute.py",
+    "fixtures/control-inputs.json.gz",
+    "fixtures/independent.json",
+    "fixtures/inputs.json",
+    "fixtures/release-sha256.json",
+    "fixtures/results.json",
+    "fixtures/sources.json",
+    "fixtures/timings.json",
+    "form_factors.py",
+    "freeze.py",
+    "gluon_spin.py",
+    "integrity.py",
+    "quark.py",
+    "radii.py",
+    "run.py",
+    "series.py",
+    "test_cdr.py",
+    "test_release.py",
+    "vacuum.py",
+    "verify_components.py"
+  ],
+  "versions": {
+    "3.11": "Python 3.11.15",
+    "3.12": "Python 3.12.13",
+    "3.13": "Python 3.13.13",
+    "3.14": "Python 3.14.10"
+  },
+  "python_stages_seconds": {
+    "load_and_verify_inputs": 0.012725924141705036,
+    "clifford_spin_sums_D4_6_8_both_events": 0.4104765448719263,
+    "quark_inputs_assembly_routes_scale_and_alternate_both_events": 1.9325751271098852,
+    "gluon_assembly_both_events": 0.0033644353970885277,
+    "one_vacuum_polarization_eps^-1..2": 0.004032273776829243,
+    "agarwal_three_points_complete": 1.3032492008060217,
+    "quadratic_assembly_and_hv_holdout": 0.002518470399081707,
+    "direct_flavour_polynomial_with_gg_integer_spin_and_contours": 0.68212697096169,
+    "fixed_event_stages": {
+      "archived": {
+        "quark_clifford": 0.20981327164918184,
+        "quark_new_contours_both_scales_and_CDR": 1.0041235694661736,
+        "gluon_HV_reversal_and_radii": 0.0016257576644420624
+      },
+      "authors": {
+        "quark_clifford": 0.20066327322274446,
+        "quark_new_contours_both_scales_and_CDR": 0.9284515576437116,
+        "gluon_HV_reversal_and_radii": 0.0017386777326464653
+      }
+    },
+    "in_process_cpu": 4.284470732000001,
+    "full_replay_wall": 4.36296250205487,
+    "blind_reference_file_and_check": 0.001890677958726883
+  },
+  "signed_results_sha256": "0df5277d38469ebe4163b0050b11d216a2ad5a36f1a9f368575cd3fd1d7611da",
+  "replay_timestamp_utc": "2026-12-09T05:00:52Z"
+}
