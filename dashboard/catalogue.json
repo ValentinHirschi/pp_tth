@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "abde074ce55d3a097de7322c1142ab6955e15630",
+  "revision": "478d571d85f4f92755585333cef7efd7f07119cd",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -698,6 +698,125 @@
       "title": "Physical sheet, conjugation and root sign sensitivity by flavour and projection",
       "path": "reduction/five_invariant_94_158/data/physical-controls.json",
       "revision": "abde074ce55d3a097de7322c1142ab6955e15630"
+    },
+    {
+      "id": "lt31",
+      "path": "benchmarks/gg-factorized-top-current/README.md",
+      "title": "Single-light 31, 33 and 101 directed graphs · signed results, convention and timings",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "lt31-data",
+      "path": "benchmarks/gg-factorized-top-current/summary.json",
+      "title": "Complex 31/33 and 500 GeV 101 · graph sums, sensitivities and production timings",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "lt31-review",
+      "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+      "title": "Longitudinal MadLoop projectors, COLLIER, overlap and gauge checks",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "lt31-kernels",
+      "path": "benchmarks/gg-factorized-top-current/fixtures/clean-export-integration.json",
+      "title": "Clean regeneration of all 33 graph weights and 11 physical kernels",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "lt31-ml",
+      "path": "benchmarks/gg-factorized-top-current/fixtures/rotated-madloop-current.json.gz",
+      "title": "Independent rotated-beam MadLoop reconstruction of the longitudinal top current",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "lt31-collier",
+      "path": "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+      "title": "Independent finite COLLIER projections for the eleven top-current triplets",
+      "revision": "b07849527893d4fb2439ec57fafc407ced73f4af"
+    },
+    {
+      "id": "hh-release",
+      "path": "double_heavy_double_virtual/README.md",
+      "title": "Complete two-closed-top coefficient · both channels, two events and two schemes",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-results",
+      "path": "double_heavy_double_virtual/fixtures/results.json",
+      "title": "Double-heavy Born interference, one-loop square, signed sum and conditional errors",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-review",
+      "path": "double_heavy_double_virtual/verification.md",
+      "title": "Double-heavy precision model, scoped independent controls and clean/warm timings",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-checks",
+      "path": "double_heavy_double_virtual/fixtures/verification.json",
+      "title": "Complete double-heavy clean release · replay timings and benchmark provenance",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-independent",
+      "path": "double_heavy_double_virtual/fixtures/independent.json",
+      "title": "Independent two-trace currents and fixed-event UV cross-checks",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-box",
+      "path": "double_heavy_double_virtual/fixtures/box_masters.json",
+      "title": "Independent replacement of 14 scalar inputs in six bare box graphs",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-literature",
+      "path": "double_heavy_double_virtual/literature.md",
+      "title": "CDR quark interference and published pole tables at the authors’ phase-space points",
+      "revision": "2182f8bb61ff6820ab17510b7750af131def6161"
+    },
+    {
+      "id": "hh-process",
+      "title": "Double-heavy committed archive · process wall and CPU for the prebuilt supervisor and physics stage",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/9bf106c088ee93436acd2e20b8ae8fc4db37d046"
+    },
+    {
+      "id": "nine-square",
+      "title": "Nine physical box/pentagon masters · frozen results, error denominators, chronology and cost",
+      "path": "one_loop_squared/physical_box_pentagon/README.md",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
+    },
+    {
+      "id": "nine-data",
+      "title": "Reviewed master values, independent spreads, square sensitivities and original timings",
+      "path": "one_loop_squared/physical_box_pentagon/summary.json",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
+    },
+    {
+      "id": "nine-analytic",
+      "title": "Third analytic continuation of four box cases · physical phases and complex coefficients",
+      "path": "one_loop_squared/physical_box_pentagon/independent-boxes.json",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
+    },
+    {
+      "id": "nine-projections",
+      "title": "Native projections for 46 gg and 13 quark box/pentagon directions",
+      "path": "one_loop_squared/physical_box_pentagon/sensitivity-exports.json.gz",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
+    },
+    {
+      "id": "nine-freeze1",
+      "title": "First positive-order freeze · six 500 GeV masters and three 1 TeV comparisons",
+      "path": "one_loop_squared/physical_box_pentagon/freeze-1.json",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
+    },
+    {
+      "id": "nine-freeze2",
+      "title": "Second positive-order freeze · three additional 500 GeV masters",
+      "path": "one_loop_squared/physical_box_pentagon/freeze-2.json",
+      "revision": "478d571d85f4f92755585333cef7efd7f07119cd"
     }
   ],
   "milestones": [
@@ -759,7 +878,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The earlier 70-graph light selection and the separate 31 top-current representatives retain their own published scopes. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -815,6 +934,19 @@
             "raw",
             4
           ]
+        },
+        {
+          "label": "101 distinct graphs · raw ε⁰ at 500 GeV, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "unique101",
+            "raw",
+            4
+          ]
         }
       ],
       "source_ids": [
@@ -835,7 +967,10 @@
         "feed247",
         "feed254",
         "five94",
-        "five94-fold"
+        "five94-fold",
+        "lt31",
+        "lt31-data",
+        "lt31-review"
       ]
     },
     {
@@ -845,7 +980,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The corresponding bare and full UV-renormalized single-heavy results are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate two-closed-top (nₕ²) census identifies 44 directed graphs. A finite double-heavy interference is still open. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -870,6 +1005,38 @@
             "raw",
             4
           ]
+        },
+        {
+          "label": "500 GeV · double-heavy nₕ² UV interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · double-heavy nₕ² UV interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
         }
       ],
       "source_ids": [
@@ -887,7 +1054,9 @@
         "feed247",
         "feed254",
         "five94",
-        "five94-fold"
+        "five94-fold",
+        "hh-release",
+        "hh-results"
       ]
     },
     {
@@ -897,7 +1066,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The quadratic term is the square of the single-light component of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -935,7 +1104,8 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "nine-data"
       ]
     },
     {
@@ -945,7 +1115,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -983,7 +1153,8 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "nine-data"
       ]
     },
     {
@@ -993,7 +1164,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The flavour-independent square includes the gluon/ghost and massive-top pieces of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1031,7 +1202,9 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "hh-results",
+        "nine-data"
       ]
     },
     {
@@ -1122,14 +1295,49 @@
       "flavour": "n_l^0",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The finite one-loop square is available. The full zero-light Born–two-loop interference is still required for the sum.",
-      "scope": "All-colour, helicity-summed finite coefficient with one massive top. The separate complete quadratic coefficient is already accounted for.",
-      "measurements": [],
+      "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone.",
+      "measurements": [
+        {
+          "label": "500 GeV · completed nₕ² UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · completed nₕ² UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        }
+      ],
       "source_ids": [
         "light",
         "squares",
         "six-box",
-        "sector151"
+        "sector151",
+        "hh-release",
+        "hh-results"
       ]
     },
     {
@@ -1236,8 +1444,41 @@
       "observable": "two_loop_born",
       "status": "open",
       "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open.",
-      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate two-closed-top (nₕ²) census identifies six directed graphs. A finite double-heavy interference is still open.",
-      "measurements": [],
+      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs.",
+      "measurements": [
+        {
+          "label": "500 GeV · double-heavy nₕ² UV interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · double-heavy nₕ² UV interference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        }
+      ],
       "source_ids": [
         "uv",
         "qq-finite-reference",
@@ -1246,7 +1487,9 @@
         "qq-gauge-uv",
         "qq-gauge-golden",
         "dh-census",
-        "dh-census-ids"
+        "dh-census-ids",
+        "hh-release",
+        "hh-results"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
@@ -1258,7 +1501,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The quadratic term is the square of the single-light component of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1296,7 +1539,8 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "nine-data"
       ]
     },
     {
@@ -1306,7 +1550,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1344,7 +1588,8 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "nine-data"
       ]
     },
     {
@@ -1354,7 +1599,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The flavour-independent square includes the gluon/ghost and massive-top pieces of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. The released nₕ² decomposition now isolates |M₁,ₕ|² at both events. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1392,7 +1637,9 @@
       "source_ids": [
         "squares",
         "square500",
-        "square1000"
+        "square1000",
+        "hh-results",
+        "nine-data"
       ]
     },
     {
@@ -1482,13 +1729,48 @@
       "flavour": "n_l^0",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The finite one-loop square is available. The full zero-light Born–two-loop interference is still required for the sum.",
-      "scope": "All-colour, helicity-summed finite coefficient with one massive top. The separate complete quadratic coefficient is already accounted for.",
-      "measurements": [],
+      "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone.",
+      "measurements": [
+        {
+          "label": "500 GeV · completed nₕ² UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · completed nₕ² UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        }
+      ],
       "source_ids": [
         "light",
         "squares",
-        "uv"
+        "uv",
+        "hh-release",
+        "hh-results"
       ]
     }
   ],
@@ -2644,7 +2926,7 @@
       "id": "gg-top-current-inventory",
       "stage": "Graph selection",
       "workload": "Single-light gluon-fusion top current · routed graph inventory",
-      "summary": "A light-quark bubble and the two triangle orientations each attach to eleven one-loop open-top currents. Two directed representatives, D0439 and D0447, already occur in the published 70-graph selection. The 31 additional representatives correspond to 155 labelled assignments over five massless flavours.",
+      "summary": "A light-quark bubble and the two triangle orientations each attach to eleven one-loop open-top currents. Two directed representatives, D0439 and D0447, already occur in the published 70-graph selection. The 31 additional representatives correspond to 155 labelled assignments over five massless flavours. The selection excludes the integration work timed in the signed 31/33 release.",
       "event": "Graph selection is independent of event kinematics. The signed finite 31-graph result and its union with the earlier calculation await independent scientific review.",
       "convention": "A separate selection using the two primitive loop-momentum directions and a direct join on stable IDs reproduced every selected and shared ID. The receipt lists the 33 representatives and marks the two shared graphs.",
       "measurements": [
@@ -2671,13 +2953,6 @@
           "kind": "count",
           "unit": "assignments",
           "value": 155
-        },
-        {
-          "label": "Full 31- or 33-graph numerical run",
-          "kind": "wall",
-          "value": null,
-          "unit": "s",
-          "detail": "The released generator defines separate run scopes. No archived elapsed measurement for either full scope accompanies this source release."
         }
       ],
       "source_ids": [
@@ -2686,7 +2961,8 @@
         "gg-top-current-generator",
         "gg-top-current-orbits",
         "short-union",
-        "gg-top-current-ids"
+        "gg-top-current-ids",
+        "lt31-data"
       ]
     },
     {
@@ -2889,7 +3165,7 @@
       "workload": "Two closed top traces in qq̄ and gg · directed graph census",
       "summary": "The quark sample contains 647 labelled fermionic graphs with at least one closed trace and includes all six double-heavy graphs. The unrestricted 5,678-graph gluon sample contains 44. The 50 selected IDs each contain two disjoint massive top cycles. Contracting the cycles leaves a tree whose gluon bridges carry fixed external momenta.",
       "event": "Structural census across event kinematics, using five active light flavours and a massive top.",
-      "convention": "These are unintegrated nₕ² graph counts. The nₕ linear UV additions have their own numerical release. The census publishes no finite double-heavy coefficient or native generation duration.",
+      "convention": "The original census classified unintegrated nₕ² graphs. The separate fixed-event numerical release measures both census timings and the complete nₕ² amplitude. The single-heavy nₕ UV additions have their own records.",
       "measurements": [
         {
           "label": "Quark channel · double-heavy selection",
@@ -2938,7 +3214,8 @@
         "dh-census",
         "dh-census-ids",
         "dh-directed-routes",
-        "dh-check"
+        "dh-check",
+        "hh-checks"
       ]
     },
     {
@@ -3952,9 +4229,2356 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lt31-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Single light · 31- and 33-graph physical integration",
+      "summary": "The 500 GeV calculation has eleven distinct massive kernels. Each rational event has six. Separate runs measured the original 31-graph production, fresh 33-graph preparation and a change of scale using prepared dimensionful kernels.",
+      "event": "Archived 500 GeV point at μ = mₜ and 1 GeV, plus 640 and 700 GeV at μ = mₜ.",
+      "convention": "The displayed kernel-only costs are components of the original run. Each other preparation is a separate job. The historical 70-graph production and a full all-colour amplitude are outside these times.",
+      "source_ids": [
+        "lt31",
+        "lt31-data",
+        "lt31-kernels"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · 31 original end to end · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "original_seconds",
+            "end_to_end_wall"
+          ]
+        },
+        {
+          "label": "500 GeV · 31 original end to end · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "original_seconds",
+            "end_to_end_cpu"
+          ]
+        },
+        {
+          "label": "500 GeV · 31 physical kernels only · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "original_seconds",
+            "kernels_wall"
+          ]
+        },
+        {
+          "label": "500 GeV · 31 physical kernels only · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "original_seconds",
+            "kernels_cpu"
+          ]
+        },
+        {
+          "label": "500 GeV fresh · 33 preparation · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "500 GeV fresh · 33 preparation · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_cpu"
+          ]
+        },
+        {
+          "label": "500 GeV scale change, prepared kernels · 33 preparation · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "500 GeV scale change, prepared kernels · 33 preparation · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_cpu"
+          ]
+        },
+        {
+          "label": "640 GeV fresh · 33 preparation · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "640 GeV fresh · 33 preparation · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_cpu"
+          ]
+        },
+        {
+          "label": "700 GeV fresh · 33 preparation · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "700 GeV fresh · 33 preparation · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "independent_assembly",
+            "fresh_preparation_seconds",
+            "prepare_total_cpu"
+          ]
+        },
+        {
+          "label": "500 GeV · Clean numerical rerun · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "clean_export_regeneration",
+            "timing_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "500 GeV · Clean numerical rerun · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "clean_export_regeneration",
+            "timing_seconds",
+            "prepare_total_cpu"
+          ]
+        },
+        {
+          "label": "500 GeV · Second clean numerical rerun · WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "clean_export_regeneration",
+            "confirmed_with_box_range_parameter",
+            "timing_seconds",
+            "prepare_total_wall"
+          ]
+        },
+        {
+          "label": "500 GeV · Second clean numerical rerun · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "lt31-data",
+            "clean_export_regeneration",
+            "confirmed_with_box_range_parameter",
+            "timing_seconds",
+            "prepare_total_cpu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-native",
+      "stage": "Amplitude evaluation",
+      "workload": "Double-heavy nₕ² · both channels, both fixed events and two gluon vertex grids",
+      "summary": "The cold archive compiled the locked source with four build jobs, generated both graph inventories, integrated the two massive vertex grids on one thread, then checked independent currents and the six-box scalar replacement. The warm run reused built binaries.",
+      "scope": "Ordered parent-master packets and external boundary values were inputs. Generating the scalar bank or continuing to an arbitrary new point has no timing in this job.",
+      "convention": "Cold and warm wall clocks measure separate runs. The clean native command includes both channels, two events, the 360/280-node gluon grids and independent comparison terms. The default portable check consumes archived data. The separately measured prebuilt supervisor uses Linux child CPU accounting. Its native physics stage is contained in that supervisor run.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = 175 GeV.",
+      "source_ids": [
+        "hh-release",
+        "hh-review",
+        "hh-checks",
+        "hh-process"
+      ],
+      "measurements": [
+        {
+          "label": "Cold build and complete replay",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "end_to_end_seconds"
+          ]
+        },
+        {
+          "label": "Locked compilation, four build jobs",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "build"
+          ]
+        },
+        {
+          "label": "qq̄ graph census",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "qqbar_census"
+          ]
+        },
+        {
+          "label": "gg graph census",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "gg_census"
+          ]
+        },
+        {
+          "label": "Cold-run native physics, both events and channels",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "native_double_virtual"
+          ]
+        },
+        {
+          "label": "Independent sewing and literature comparisons",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "independent_sewing"
+          ]
+        },
+        {
+          "label": "Independent spinors and tensors",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "independent_currents"
+          ]
+        },
+        {
+          "label": "Independent six-box scalar replacement",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "final_from_clean_archive",
+            "wall_seconds",
+            "six_box_scalar_replacement"
+          ]
+        },
+        {
+          "label": "Warm native physics, two events, both grids",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "warm_refined_production",
+            "both_events_and_auxiliary",
+            "total"
+          ]
+        },
+        {
+          "label": "Portable default check on archived values",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "hh-checks",
+            "execution",
+            "portable_default_check",
+            "make_check_seconds"
+          ]
+        },
+        {
+          "label": "Cold clean build and complete replay · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The cold-build release receipt records process wall timers only."
+        },
+        {
+          "label": "Fresh prebuilt supervisor · complete wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 134.14145517442375
+        },
+        {
+          "label": "Fresh prebuilt supervisor · aggregate child CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 132.02901500000002
+        },
+        {
+          "label": "Fresh prebuilt native physics · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 126.10067771282047
+        },
+        {
+          "label": "Fresh prebuilt native physics · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 124.213554
+        }
+      ]
+    },
+    {
+      "id": "nine-runtimes",
+      "stage": "Master integrals",
+      "workload": "Nine selected positive-order masters · fresh physical cubature and native sensitivities",
+      "summary": "The numerical campaign ran independent integrations and numerical dimension recurrences at its two events. Ranges are the observed minimum and maximum within each stated method and budget. The 47 native square perturbations are a different workload.",
+      "convention": "Measured per-process user and system CPU or recorded CPU per run. For the eight six-part pentagon recurrences the wall range refers to the slowest part and CPU sums the six parts. It excludes gaps between scheduling the parts. Complete arbitrary-event scheduling and a full new master bank have no elapsed measurement.",
+      "event": "500 GeV production masters and original 1 TeV control cases. Runs include exploratory rules as indicated in the master record.",
+      "source_ids": [
+        "nine-square",
+        "nine-data"
+      ],
+      "measurements": [
+        {
+          "label": "Native projector exports",
+          "kind": "count",
+          "unit": "runs",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "native_perturbation_runs"
+          ]
+        },
+        {
+          "label": "Mean native wall per paired-channel export",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "native_perturbation_mean_wall_s"
+          ]
+        },
+        {
+          "label": "Direct box · minimum WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "4_lines_gm",
+            "wall_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Direct box · maximum WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "4_lines_gm",
+            "wall_s_range",
+            1
+          ]
+        },
+        {
+          "label": "Direct box · minimum CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "4_lines_gm",
+            "cpu_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Direct box · maximum CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "4_lines_gm",
+            "cpu_s_range",
+            1
+          ]
+        },
+        {
+          "label": "Single-process pentagon recurrence · minimum WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_rec",
+            "wall_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Single-process pentagon recurrence · maximum WALL",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_rec",
+            "wall_s_range",
+            1
+          ]
+        },
+        {
+          "label": "Single-process pentagon recurrence · minimum CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_rec",
+            "cpu_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Single-process pentagon recurrence · maximum CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_rec",
+            "cpu_s_range",
+            1
+          ]
+        },
+        {
+          "label": "Six-part pentagon recurrence · minimum slowest part wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_recp",
+            "wall_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Six-part pentagon recurrence · maximum slowest part wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_recp",
+            "wall_s_range",
+            1
+          ]
+        },
+        {
+          "label": "Six-part pentagon recurrence · minimum summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_recp",
+            "cpu_s_range",
+            0
+          ]
+        },
+        {
+          "label": "Six-part pentagon recurrence · maximum summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "nine-data",
+            "original_measured_costs",
+            "original_raw_by_method_including_excluded_diagnostics",
+            "5_lines_recp",
+            "cpu_s_range",
+            1
+          ]
+        }
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "nine-square-gg",
+      "kind": "independent",
+      "label": "gg · finite one-loop square sensitivity to positive-order masters",
+      "summary": "The independent positive-order replacements cover nine of the 46 gluon box and pentagon columns. The denominator in the first percentage is the sum of the magnitudes of their native ε² sensitivities times their modelled scalar errors. The Born-pole term and the full finite uncertainty have different denominators.",
+      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. The next order of the full square still requires open ε³ master inputs.",
+      "event": "Archived 500 GeV event with mₜ = 173.3 GeV and five light flavours. One-loop square at μ = 1 GeV.",
+      "convention": "Bare and UV-renormalized unaveraged HV spin/colour squares in GeV⁻². The model includes scalar and projection errors. Unknown common boundary, chart and correlation effects limit the interpretation.",
+      "source_ids": [
+        "nine-square",
+        "nine-data",
+        "nine-projections",
+        "square500"
+      ],
+      "measurements": [
+        {
+          "label": "All box and pentagon ε² directions · denominator",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "modelled_master_directions_GeV_minus2",
+            "2"
+          ]
+        },
+        {
+          "label": "Independently checked part of that same sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "selected_directions_GeV_minus2",
+            "2"
+          ]
+        },
+        {
+          "label": "Share of the box/pentagon ε² sensitivity sum",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "fraction_of_modelled_box_pentagon_eps2"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Share of Born double-pole × master error",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "flavour_helicity_and_error_checks",
+            "gg",
+            "renormalized",
+            "selected_eps2_over_Born_pole_master_error"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Share of original full UV finite error",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "selected_eps2_divided_by_entire_finite_error"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Bare · original five-flavour finite square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "bare",
+            "finite_square_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · original conditional error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "bare",
+            "released_conditional_error_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · signed shift with all selected ε¹ and ε² replaced",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "bare",
+            "simultaneous_positive_order_substitution_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · quadratic part of the finite change",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "bare",
+            "finite_quadratic_response_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · original five-flavour finite square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "finite_square_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · original conditional error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "released_conditional_error_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · signed shift with all selected ε¹ and ε² replaced",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "simultaneous_positive_order_substitution_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · quadratic part of the finite change",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "gg",
+            "renormalized",
+            "finite_quadratic_response_GeV_minus2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-square-qqbar",
+      "kind": "independent",
+      "label": "qq̄ · finite one-loop square sensitivity to positive-order masters",
+      "summary": "The independent positive-order replacements cover six of the 13 quark box and pentagon columns. The denominator in the first percentage is the sum of the magnitudes of their native ε² sensitivities times their modelled scalar errors. The Born-pole term and the full finite uncertainty have different denominators.",
+      "scope": "Both ε¹ and ε² entries are replaced simultaneously in the native spin/colour amplitudes. The response is linear in these replacements. The coefficient of nₗ² in the finite square is also unaffected. These measured changes preserve the original central square and its quoted conditional uncertainty. The next order of the full square still requires open ε³ master inputs.",
+      "event": "Archived 500 GeV event with mₜ = 173.3 GeV and five light flavours. One-loop square at μ = 1 GeV.",
+      "convention": "Bare and UV-renormalized unaveraged HV spin/colour squares in GeV⁻². The model includes scalar and projection errors. Unknown common boundary, chart and correlation effects limit the interpretation.",
+      "source_ids": [
+        "nine-square",
+        "nine-data",
+        "nine-projections",
+        "square500"
+      ],
+      "measurements": [
+        {
+          "label": "All box and pentagon ε² directions · denominator",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "modelled_master_directions_GeV_minus2",
+            "2"
+          ]
+        },
+        {
+          "label": "Independently checked part of that same sum",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "selected_directions_GeV_minus2",
+            "2"
+          ]
+        },
+        {
+          "label": "Share of the box/pentagon ε² sensitivity sum",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "fraction_of_modelled_box_pentagon_eps2"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Share of Born double-pole × master error",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "flavour_helicity_and_error_checks",
+            "qqbar",
+            "renormalized",
+            "selected_eps2_over_Born_pole_master_error"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Share of original full UV finite error",
+          "kind": "other",
+          "unit": "%",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "selected_eps2_divided_by_entire_finite_error"
+          ],
+          "scale": 100
+        },
+        {
+          "label": "Bare · original five-flavour finite square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "bare",
+            "finite_square_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · original conditional error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "bare",
+            "released_conditional_error_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · signed shift with all selected ε¹ and ε² replaced",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "bare",
+            "simultaneous_positive_order_substitution_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Bare · quadratic part of the finite change",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "bare",
+            "finite_quadratic_response_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · original five-flavour finite square",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "finite_square_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · original conditional error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "released_conditional_error_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · signed shift with all selected ε¹ and ε² replaced",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "simultaneous_positive_order_substitution_GeV_minus2"
+          ]
+        },
+        {
+          "label": "UV · quadratic part of the finite change",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nine-data",
+            "finite_square_sensitivity",
+            "qqbar",
+            "renormalized",
+            "finite_quadratic_response_GeV_minus2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-physical",
+      "kind": "independent",
+      "label": "Four physical boxes and five pentagons · independent ε¹ and ε² controls",
+      "summary": "Direct Feynman-parameter integrals at 500 GeV test nine distinct gg routings, six also present in qq̄. A separate analytic continuation checks three boxes at 500 GeV and one at 1 TeV. All 13 ordered quark box/pentagon routings have matching gluon columns. At 1 TeV the external reference is a fit to eight published finite-regulator samples.",
+      "scope": "Seven of twelve master/event entries vary only the contour deformation. At 1 TeV gg 44 differs from the external value by 3.91 times its two-rule ε² spread. At 500 GeV the frozen gg 72 ε¹ difference exceeds its combined allowance. A separate later refinement improves this point. The original signed substitutions use its frozen value.",
+      "event": "Physical scalar chart at mₜ² = μ² = 1; dimensionful squared amplitudes use a separate μ² = 1 GeV² projection. The original freezes are dated 02:46:53 and 03:14:13 UTC on 9 December 2026.",
+      "convention": "Differences below are absolute complex scalar differences in the dimensionless raw measure dᴰk/(iπᴰᐟ²). OneLOop supplies a lower-order reference; its 500 GeV decimal chart differs from the binary64-defined direct chart.",
+      "source_ids": [
+        "nine-square",
+        "nine-data",
+        "nine-analytic",
+        "nine-freeze1",
+        "nine-freeze2",
+        "buccioni"
+      ],
+      "measurements": [
+        {
+          "label": "gg 41 at 500 GeV · third analytic ε² difference",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "independent_analytic_box_abs_difference_from_transport_or_published_boundary",
+            "gg:41:archived",
+            "2"
+          ]
+        },
+        {
+          "label": "gg 44 at 500 GeV · third analytic ε² difference",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "independent_analytic_box_abs_difference_from_transport_or_published_boundary",
+            "gg:44:archived",
+            "2"
+          ]
+        },
+        {
+          "label": "gg 45 at 500 GeV · third analytic ε² difference",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "independent_analytic_box_abs_difference_from_transport_or_published_boundary",
+            "gg:45:archived",
+            "2"
+          ]
+        },
+        {
+          "label": "gg 44 at 1 TeV · third analytic ε² difference",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "independent_review",
+            "independent_analytic_box_abs_difference_from_transport_or_published_boundary",
+            "gg:44:1tev",
+            "2"
+          ]
+        },
+        {
+          "label": "gg 72 frozen ε¹ · difference over combined allowance",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "nine-data",
+            "masters_500GeV",
+            "72",
+            "orders",
+            "1",
+            "ratio_to_combined"
+          ]
+        },
+        {
+          "label": "gg 72 frozen ε¹ · absolute difference from D061",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "post_freeze_gg72",
+            "orders",
+            "1",
+            "frozen_minus_D061_abs"
+          ]
+        },
+        {
+          "label": "gg 72 higher-budget ε¹ · absolute difference from D061",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "post_freeze_gg72",
+            "orders",
+            "1",
+            "refined_minus_D061_abs"
+          ]
+        },
+        {
+          "label": "OneLOop ε⁰ · maximum lower-order difference",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "nine-data",
+            "maximum_lower_order_OneLOop_abs_difference",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ · complete double-heavy nₕ² at 500 GeV",
+      "summary": "The two-top-trace monomial has six directed quark graphs. Independent spinors, analytic vacuum polarizations and a separate form-factor integral reproduce the bare and UV interference, square and signed total.",
+      "scope": "Bare and five-flavour UV finite terms for the complete nₕ² monomial at this point. The minimal five-flavour infrared subtraction has zero nₕ² term. For physical nₕ = 1 this contributes to the constant in nₗ. The pure gauge and single-heavy pieces also enter that constant.",
+      "convention": "Five-flavour HV with the top decoupled at zero momentum, unit gₛ and yₜ/√2, on-shell top mass and 1/(16π²) per loop. All colours and 16 physical helicities are summed without incoming averages. I = 2 Re Σ M₀* M₂,ₕₕ, S = Σ |M₁,ₕ|². The displayed quark error covers scalar quadrature.",
+      "event": "√s = 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "source_ids": [
+        "hh-release",
+        "hh-results",
+        "hh-review",
+        "hh-independent",
+        "hh-box"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "conditional_finite_errors",
+            "scalar_quadrature",
+            "bare",
+            "sum"
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "qqbar",
+            "conditional_finite_errors",
+            "scalar_quadrature",
+            "uv_renormalized",
+            "sum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ · complete double-heavy nₕ² at 1 TeV",
+      "summary": "The two-top-trace monomial has six directed quark graphs. Independent spinors, analytic vacuum polarizations and a separate form-factor integral reproduce the bare and UV interference, square and signed total.",
+      "scope": "Bare and five-flavour UV finite terms for the complete nₕ² monomial at this point. The minimal five-flavour infrared subtraction has zero nₕ² term. For physical nₕ = 1 this contributes to the constant in nₗ. The pure gauge and single-heavy pieces also enter that constant.",
+      "convention": "Five-flavour HV with the top decoupled at zero momentum, unit gₛ and yₜ/√2, on-shell top mass and 1/(16π²) per loop. All colours and 16 physical helicities are summed without incoming averages. I = 2 Re Σ M₀* M₂,ₕₕ, S = Σ |M₁,ₕ|². The displayed quark error covers scalar quadrature.",
+      "event": "√s = 1 TeV, mₜ = μ = 175 GeV.",
+      "source_ids": [
+        "hh-release",
+        "hh-results",
+        "hh-review",
+        "hh-independent",
+        "hh-box"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "conditional_finite_errors",
+            "scalar_quadrature",
+            "bare",
+            "sum"
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "qqbar",
+            "conditional_finite_errors",
+            "scalar_quadrature",
+            "uv_renormalized",
+            "sum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-gg-archived",
+      "kind": "independent",
+      "label": "gg · complete double-heavy nₕ² at 500 GeV",
+      "summary": "The two-top-trace monomial has 44 directed gluon graphs. Independent currents and external MadLoop projections check the finite UV interference and separate one-loop square. The six bare boxes share their numerator and reduction in the scalar replacement check.",
+      "scope": "Bare and five-flavour UV finite terms for the complete nₕ² monomial at this point. The minimal five-flavour infrared subtraction has zero nₕ² term. For physical nₕ = 1 this contributes to the constant in nₗ. The pure gauge and single-heavy pieces also enter that constant.",
+      "convention": "Five-flavour HV with the top decoupled at zero momentum, unit gₛ and yₜ/√2, on-shell top mass and 1/(16π²) per loop. All colours and 16 physical helicities are summed without incoming averages. I = 2 Re Σ M₀* M₂,ₕₕ, S = Σ |M₁,ₕ|². The displayed gluon envelope combines scalar-bank uncertainties, projection roundoff and a holdout-based numerator model.",
+      "event": "√s = 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "source_ids": [
+        "hh-release",
+        "hh-results",
+        "hh-review",
+        "hh-independent",
+        "hh-box"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "conditional_finite_errors",
+            "combined_model",
+            "bare",
+            "sum"
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "archived",
+            "gg",
+            "conditional_finite_errors",
+            "combined_model",
+            "uv_renormalized",
+            "sum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-gg-authors",
+      "kind": "independent",
+      "label": "gg · complete double-heavy nₕ² at 1 TeV",
+      "summary": "The two-top-trace monomial has 44 directed gluon graphs. Independent currents and external MadLoop projections check the finite UV interference and separate one-loop square. The six bare boxes share their numerator and reduction in the scalar replacement check.",
+      "scope": "Bare and five-flavour UV finite terms for the complete nₕ² monomial at this point. The minimal five-flavour infrared subtraction has zero nₕ² term. For physical nₕ = 1 this contributes to the constant in nₗ. The pure gauge and single-heavy pieces also enter that constant.",
+      "convention": "Five-flavour HV with the top decoupled at zero momentum, unit gₛ and yₜ/√2, on-shell top mass and 1/(16π²) per loop. All colours and 16 physical helicities are summed without incoming averages. I = 2 Re Σ M₀* M₂,ₕₕ, S = Σ |M₁,ₕ|². The displayed gluon envelope combines scalar-bank uncertainties, projection roundoff and a holdout-based numerator model.",
+      "event": "√s = 1 TeV, mₜ = μ = 175 GeV.",
+      "source_ids": [
+        "hh-release",
+        "hh-results",
+        "hh-review",
+        "hh-independent",
+        "hh-box"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "bare",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "conditional_finite_errors",
+            "combined_model",
+            "bare",
+            "sum"
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · Born–two-loop interference I",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "interference_2M0M2",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · one-loop square S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "square_M1",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · physical I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "spin_colour_sum",
+            "uv_renormalized",
+            "sum",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV ε⁰ · conditional I + S uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-results",
+            "events",
+            "authors",
+            "gg",
+            "conditional_finite_errors",
+            "combined_model",
+            "uv_renormalized",
+            "sum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-independent",
+      "kind": "independent",
+      "label": "Double-heavy fixed events · independent currents and six-box scalar replacements",
+      "summary": "Separate spinors reproduce every quark-channel coefficient. Independent Feynman-rule currents cover 38 of the 44 gluon graphs, and finite MadLoop six-box parents complete the UV check. MadLoop also resolves the one-loop gluon square in all 16 helicities.",
+      "scope": "For the six bare gluon boxes a replacement using all 14 scalar columns reaches ε¹. It shares the tensor numerator, reduction and Born projection. An independent ε¹ tensor-box amplitude remains open.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ. Signed UV entries compare independent minus released physical I + S.",
+      "source_ids": [
+        "hh-release",
+        "hh-results",
+        "hh-independent",
+        "hh-box",
+        "hh-review"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · qq̄ max complex discrepancy across bare and UV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-independent",
+            "archived",
+            "qqbar",
+            "maximum_absolute_complex_difference"
+          ]
+        },
+        {
+          "label": "500 GeV · gg signed difference in UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-independent",
+            "archived",
+            "gg",
+            "uv_minus_native",
+            "sum",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · qq̄ max complex discrepancy across bare and UV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-independent",
+            "authors",
+            "qqbar",
+            "maximum_absolute_complex_difference"
+          ]
+        },
+        {
+          "label": "1 TeV · gg signed difference in UV I + S",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "hh-independent",
+            "authors",
+            "gg",
+            "uv_minus_native",
+            "sum",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hh-literature",
+      "kind": "external",
+      "label": "Double-heavy literature · quark CDR interference and published poles",
+      "summary": "Agarwal et al. publish quark-channel Cₕₕ in CDR at three other points. Twelve explicit bare and UV cells are compared after the normalization and ε-dependent Born conversion. Chen et al. test the zero six-flavour CDR pole pattern in four further events.",
+      "scope": "The literature checks use distinct kinematics and conventions. The signed 500 GeV and 1 TeV HV totals and the gg finite part have the independent current, MadLoop and scalar checks listed separately.",
+      "source_ids": [
+        "hh-literature",
+        "hh-review",
+        "hh-results",
+        "hh-checks",
+        "agarwal",
+        "chen"
+      ],
+      "measurements": [
+        {
+          "label": "Agarwal quark Cₕₕ comparison",
+          "kind": "count",
+          "unit": "cells",
+          "value": 12
+        },
+        {
+          "label": "Chen explicitly transcribed zero pole entries",
+          "kind": "count",
+          "unit": "cells",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "id": "lt31-union",
+      "kind": "independent",
+      "label": "Single light · signed 31-, 33- and 101-graph projections at 500 GeV",
+      "summary": "The 31 new directed graphs plus two shared graphs form the 33. Combining the new 31 with the previous 70 gives 101 distinct at each of the two 500 GeV scales. A large cancellation in the 33 at μ = mₜ increases its relative sensitivity.",
+      "scope": "Independent one-loop amplitudes and a separate calculation of the shared pair check the finite 31. The full gg linear-light finite coefficient remains open. The ε¹ results on the complete 31 and 33 lack independent external validation.",
+      "event": "Archive: mₜ = 173.3 GeV, mH = 125 GeV.",
+      "convention": "Unaveraged bare HV 2 Re Σ B* M₂ per light flavour, in GeV⁻², with unit couplings, 16 helicities, explicit SU(3) colours and internal Feynman gauge. The opposite beam is the gluon polarization reference. The exponential measure multiplies the raw Laurent series by exp(2γᴱε).",
+      "source_ids": [
+        "lt31",
+        "lt31-data",
+        "lt31-review",
+        "gg-top-current-ids"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · μ = mₜ · 31 new · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "new31",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 31 new · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "new31",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 33 · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "current33",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 33 · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "current33",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 101 distinct · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "unique101",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 101 distinct · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "unique101",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 31 raw finite grid and contour variation",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "stability_new31",
+            "raw",
+            "subtotal_sum_of_absolute_variations",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = mₜ · 101 raw relative variation with previous 70 fixed",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "stability_new31",
+            "raw",
+            "union_relative_if_old70_fixed",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 31 new · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "new31",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 31 new · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "new31",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 33 · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "current33",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 33 · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "current33",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 101 distinct · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "unique101",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 101 distinct · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "unique101",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 31 raw finite grid and contour variation",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "stability_new31",
+            "raw",
+            "subtotal_sum_of_absolute_variations",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · 101 raw relative variation with previous 70 fixed",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived_mu1",
+            "stability_new31",
+            "raw",
+            "union_relative_if_old70_fixed",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lt31-rational",
+      "kind": "independent",
+      "label": "Single light · signed 31- and 33-graph projections at 640 and 700 GeV",
+      "summary": "A light bubble and the two triangle orientations multiply eleven one-loop top currents. Their 31 new and 33 total graph projections are available at both rational events. The previous 70 have no signed projection here, so a 101-graph sum is unavailable at these events.",
+      "scope": "Independent one-loop amplitudes and a separate calculation of the shared pair check the finite 31. The full gg linear-light finite coefficient remains open. The ε¹ results on the complete 31 and 33 lack independent external validation.",
+      "event": "At 640 GeV mₜ = 172 GeV and mH = 126 GeV. At 700 GeV mₜ = 170 GeV and mH = 125 GeV. Both have μ = mₜ.",
+      "convention": "Unaveraged bare HV 2 Re Σ B* M₂ per light flavour, in GeV⁻², with unit couplings, 16 helicities, explicit SU(3) colours and internal Feynman gauge. The opposite beam is the gluon polarization reference. The exponential measure multiplies the raw Laurent series by exp(2γᴱε).",
+      "source_ids": [
+        "lt31",
+        "lt31-data",
+        "lt31-review",
+        "gg-top-current-ids"
+      ],
+      "measurements": [
+        {
+          "label": "640 GeV · 31 new · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "new31",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 31 new · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "new31",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 33 · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "current33",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 33 · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "current33",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 31 raw finite grid and contour variation",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "stability_new31",
+            "raw",
+            "subtotal_sum_of_absolute_variations",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 31 new · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "new31",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 31 new · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "new31",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 33 · raw ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "current33",
+            "raw",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 33 · exponential ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "current33",
+            "exp",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 31 raw finite grid and contour variation",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "stability_new31",
+            "raw",
+            "subtotal_sum_of_absolute_variations",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lt31-external",
+      "kind": "external",
+      "label": "Single light · longitudinal MadLoop and COLLIER finite checks",
+      "summary": "Rotating the quark beams recovers the longitudinal component required by gluon fusion. MadLoop and COLLIER independently check the signed real and imaginary 31-graph projection through ε⁰ at all three events. COLLIER checks the finite amplitude of each complete triplet and both poles of every individual graph.",
+      "scope": "An independent analytic subtraction removes the two overlapping graphs. The 101 comparison holds the previously published 70 fixed. Its grid and contour variations cover the new 31 and supply no global error bound for the 101.",
+      "event": "500, 640 and 700 GeV at μ = mₜ. The μ = 1 GeV 500 GeV configuration was independently compared as well.",
+      "convention": "Signed differences use external minus central native 2 Re or 2 Im. The quoted native numerical variation varies grid and contour and does not include gauge-reference changes.",
+      "source_ids": [
+        "lt31",
+        "lt31-data",
+        "lt31-review",
+        "lt31-ml",
+        "lt31-collier"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · rotated MadLoop minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · rotated MadLoop minus native finite 2 Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV · COLLIER minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "independent_reviewed_coefficients",
+            "COLLIER",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "640 GeV · rotated MadLoop minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "640 GeV · rotated MadLoop minus native finite 2 Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            1
+          ]
+        },
+        {
+          "label": "640 GeV · COLLIER minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "independent_reviewed_coefficients",
+            "COLLIER",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "700 GeV · rotated MadLoop minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        },
+        {
+          "label": "700 GeV · rotated MadLoop minus native finite 2 Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "independent_reviewed_coefficients",
+            "rotated_MadLoop",
+            "x",
+            "new31_minus_native_2Re_2Im",
+            2,
+            1
+          ]
+        },
+        {
+          "label": "700 GeV · COLLIER minus native finite 2 Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "independent_reviewed_coefficients",
+            "COLLIER",
+            "new31_minus_native_2Re_2Im",
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lt31-gauge",
+      "kind": "internal",
+      "label": "Single light · change of gluon polarization reference",
+      "summary": "The unpaired 31 change when the physical reference momentum is varied. The two shared graphs supply the opposite shift in the matched 33. The published 101 use the opposite-beam reference. An independent UV check identifies internal covariant-gauge dependence for this selected current.",
+      "event": "Opposite beam and top-momentum references, physical external states. Entries below use μ = mₜ.",
+      "convention": "The signed change is top-reference minus opposite-beam reference. Dividing by the magnitude of the real projection or by the full complex projection gives different sensitivities.",
+      "source_ids": [
+        "lt31",
+        "lt31-data",
+        "lt31-review"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · 31 relative signed 2 Re change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_2Re_shift",
+            4
+          ]
+        },
+        {
+          "label": "500 GeV · 31 relative complex change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "archived",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_complex_shift",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 31 relative signed 2 Re change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_2Re_shift",
+            4
+          ]
+        },
+        {
+          "label": "640 GeV · 31 relative complex change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "le4",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_complex_shift",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 31 relative signed 2 Re change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_2Re_shift",
+            4
+          ]
+        },
+        {
+          "label": "700 GeV · 31 relative complex change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "lt31-data",
+            "configurations",
+            "q5zr",
+            "external_reference_and_ward",
+            "comparisons",
+            "new31_relative_complex_shift",
+            4
+          ]
+        }
+      ]
+    },
     {
       "id": "five94-structure",
       "kind": "independent",
@@ -5340,7 +7964,7 @@
       "kind": "external",
       "label": "Open-top current · MadLoop benchmark and analytic overlaps",
       "summary": "MadLoop independently evaluates the real and imaginary one-loop open-top current at seven events, with spin sums and 16 helicity configurations per event. A separate analytic vacuum-polarization × top-self-energy calculation covers the two shared graph IDs in four event/scale settings.",
-      "scope": "These controls cover the open-top factor and the two overlaps. The two-loop light vertex and the full finite 31-graph contribution await independent review.",
+      "scope": "This original control covers the transverse open-top current and two analytical overlaps. The later rotated-beam and COLLIER measurements resolve the longitudinal current and finite summed 31 at the three production events.",
       "event": "Archived 500 GeV, a nearby event, √s = 490, 750 and 1200 GeV, and the two rational events.",
       "convention": "The MadLoop filter selects internal top and gluon propagators. Modes 2 and 3 suppress UV couplings and retain the listed R₂ terms.",
       "measurements": [
@@ -5379,7 +8003,8 @@
       "source_ids": [
         "top-current-controls",
         "top-current-ml",
-        "top-current-analytic"
+        "top-current-analytic",
+        "lt31-review"
       ]
     },
     {
