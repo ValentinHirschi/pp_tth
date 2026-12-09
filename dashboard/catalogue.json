@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+  "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -946,6 +946,52 @@
       "id": "feed245-archive-time",
       "title": "Mask 245 · measured replay from the exact release archive",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/81d8b415418446f531317ae57688ab51d480c97b"
+    },
+    {
+      "id": "lh-pos-release",
+      "title": "Gluon light–heavy cross at ε¹ · schemes and input depth",
+      "path": "mixed_light_heavy_double_virtual/README.md",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-cross",
+      "title": "Signed ε¹ gluon mixed square · both events and sourcewise error radii",
+      "path": "mixed_light_heavy_double_virtual/fixtures/gg-positive-cross.json",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-review",
+      "title": "Blind ε¹ mixed-cross reconstruction · signed results and independent heavy currents",
+      "path": "mixed_light_heavy_double_virtual/fixtures/gg-positive-review.json",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-timings",
+      "title": "Isolated ε¹ gluon cross and six-product source archive · elapsed and CPU times",
+      "path": "mixed_light_heavy_double_virtual/fixtures/replay-times.json",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-inputs",
+      "title": "Mixed ε¹ input manifest · fourteen frozen upstream objects",
+      "path": "mixed_light_heavy_double_virtual/fixtures/manifest.json",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-code",
+      "title": "Standalone HV gg ε¹ cross · ordered-colour sewing and error calculation",
+      "path": "mixed_light_heavy_double_virtual/positive_cross.py",
+      "revision": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78"
+    },
+    {
+      "id": "lh-pos-archive",
+      "title": "Exact ε¹ mixed-cross release archive · measured wall and CPU for both invocations",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/dceb222245cf6d2d7599c1411bed802cc6b70590"
+    },
+    {
+      "id": "lh-pos-board",
+      "title": "Project board #210 · signed gluon light–heavy one-loop cross at ε¹",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/210"
     }
   ],
   "milestones": [
@@ -1278,7 +1324,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. The complete mixed double virtual remains known through ε⁰.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -1319,7 +1365,9 @@
         "square1000",
         "nine-data",
         "lh-release",
-        "lh-hv"
+        "lh-hv",
+        "lh-pos-release",
+        "lh-pos-cross"
       ]
     },
     {
@@ -1446,7 +1494,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. The remaining ordinary single-light Born–two-loop terms keep the full linear coefficient open.",
-      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross.",
+      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. The complete mixed double virtual remains known through ε⁰.",
       "measurements": [
         {
           "label": "500 GeV · completed unit Dₗₕ, HV hard ε⁰",
@@ -1487,7 +1535,9 @@
         "lh-release",
         "lh-hv",
         "lh-cdr",
-        "lh-monomials"
+        "lh-monomials",
+        "lh-pos-release",
+        "lh-pos-cross"
       ]
     },
     {
@@ -2016,6 +2066,94 @@
     }
   ],
   "stages": [
+    {
+      "id": "lh-pos-gg-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "HV gg light–heavy cross at ε¹ · two fixed events and full six-product replay",
+      "summary": "The isolated command loads the fixed inputs, evaluates both ε¹ events and three schemes, builds their error ledgers and runs the native scale and polarization checks. The complete portable command also rebuilds the finite mixed and quadratic tables. Each timing covers both events.",
+      "scope": "The exact release archive and the earlier source-tree replay have separate clocks. Fourteen immutable upstream blobs supply the existing amplitudes and integrals. Generation of those inputs and a generic new-event evaluation have no measured cost in these runs.",
+      "event": "Archived 500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
+      "convention": "Process CPU is measured user plus system time. The complete replay compares six products byte for byte, runs 115 finite physics checks and 23 regression tests. The same six products reproduced on CPython 3.11 through 3.14.",
+      "source_ids": [
+        "lh-pos-release",
+        "lh-pos-timings",
+        "lh-pos-inputs",
+        "lh-pos-archive",
+        "lh-pos-board"
+      ],
+      "measurements": [
+        {
+          "label": "Isolated two-event cross with checks · exact archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.14125738758593798
+        },
+        {
+          "label": "Isolated two-event cross with checks · exact archive process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.13774499999999945
+        },
+        {
+          "label": "Full six-product replay · exact archive wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.703473192639649
+        },
+        {
+          "label": "Full six-product replay · exact archive process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 3.6525360000000004
+        },
+        {
+          "label": "Isolated two-event source-tree replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lh-pos-timings",
+            "positive_order_followup",
+            "standalone_gg_cross_including_checks",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Six-product source-tree replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "lh-pos-timings",
+            "positive_order_followup",
+            "complete_replay",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Frozen upstream input files",
+          "kind": "count",
+          "unit": "files",
+          "value": 14
+        },
+        {
+          "label": "Finite physics checks in full replay",
+          "kind": "count",
+          "unit": "checks",
+          "value": 115
+        },
+        {
+          "label": "Regression tests in full replay",
+          "kind": "count",
+          "unit": "tests",
+          "value": 23
+        },
+        {
+          "label": "Byte-identical products",
+          "kind": "count",
+          "unit": "files",
+          "value": 6
+        }
+      ]
+    },
     {
       "id": "feed245-cost",
       "stage": "IBP reduction",
@@ -5277,8 +5415,8 @@
     {
       "id": "lh-cross-cost",
       "stage": "Amplitude evaluation",
-      "workload": "Mixed light–heavy flavour · cross sewing and complete portable replay",
-      "summary": "Once the one-loop colour vectors are loaded, each central light–heavy cross takes milliseconds over all helicities and all three schemes. The complete portable replay loads the fixed one- and two-loop inputs, propagates errors, rebuilds CDR and the quadratic table, checks 115 physics identities and runs 19 regression tests.",
+      "workload": "Mixed light–heavy flavour through ε⁰ · cross sewing and five-product replay",
+      "summary": "Once the one-loop colour vectors are loaded, each central light–heavy cross takes milliseconds over all helicities and all three schemes. The original five-product finite replay loads the fixed one- and two-loop inputs, propagates errors, rebuilds CDR and the quadratic table, checks 115 physics identities and runs 19 regression tests.",
       "scope": "The two event fixtures and thirteen upstream blobs are inputs. Generating their scalar integrals or measuring a new event from scratch is outside this run. The historical light one-loop exporter and native gluon two-loop projection represent separate upstream jobs.",
       "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = 175 GeV.",
       "convention": "Each measured central-cross time is for one event and channel and assumes vectors are already in memory. The full committed archive and earlier source replay were independently timed. Individual process stages are separate invocations.",
@@ -5414,6 +5552,360 @@
     }
   ],
   "checks": [
+    {
+      "id": "lh-pos-gg-archived",
+      "kind": "independent",
+      "label": "gg mixed one-loop square at ε¹ · 500 GeV",
+      "summary": "X[1] is the ε¹ coefficient of 2⟨L|H⟩ per unit nₗnₕ. Its signed real part enters the physical square. Its imaginary part fixes the orientation with the light amplitude conjugated. The bare and minimal-hard crosses coincide. The five-flavour UV cross adds the ε² Born–heavy projection divided by 24π².",
+      "scope": "The independent review froze its complex results before inspecting the reference table. The conditional radii propagate the supplied one-loop errors. This term already belongs to the fixed-flavour square. The Born–two-loop summand limits the complete gluon nₗnₕ double virtual to ε⁰.",
+      "event": "√s = 500 GeV, mₜ = 173.3 GeV, μ = 1 GeV.",
+      "convention": "Four-dimensional external HV spins, 16 helicities, SU(3) colour summed and unaveraged. Unit strong and top Yukawa couplings, with the loop factors included. The five-light, one-heavy physical flavour weight for this monomial is 5.",
+      "source_ids": [
+        "lh-pos-release",
+        "lh-pos-cross",
+        "lh-pos-review",
+        "lh-pos-code",
+        "lh-pos-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "oriented_cross_eps1",
+            "bare",
+            0
+          ]
+        },
+        {
+          "label": "Minimal hard · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "oriented_cross_eps1",
+            "hard",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "oriented_cross_eps1",
+            "renormalized",
+            0
+          ]
+        },
+        {
+          "label": "Bare and minimal hard · oriented Im X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "oriented_cross_eps1",
+            "bare",
+            1
+          ]
+        },
+        {
+          "label": "Five-flavour UV · oriented Im X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "oriented_cross_eps1",
+            "renormalized",
+            1
+          ]
+        },
+        {
+          "label": "Bare and minimal hard · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "conditional_absolute_sum",
+            "bare_and_hard"
+          ]
+        },
+        {
+          "label": "Five-flavour UV · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "archived"
+            },
+            "conditional_absolute_sum",
+            "renormalized"
+          ]
+        },
+        {
+          "label": "UV · observed difference from blind route A",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "archived_500gev",
+            "signed_eps1_and_absolute_differences_GeV_minus2",
+            "renormalized",
+            "abs_diff_A_vs_candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lh-pos-gg-authors",
+      "kind": "independent",
+      "label": "gg mixed one-loop square at ε¹ · 1 TeV",
+      "summary": "X[1] is the ε¹ coefficient of 2⟨L|H⟩ per unit nₗnₕ. Its signed real part enters the physical square. Its imaginary part fixes the orientation with the light amplitude conjugated. The bare and minimal-hard crosses coincide. The five-flavour UV cross adds the ε² Born–heavy projection divided by 24π².",
+      "scope": "The independent review froze its complex results before inspecting the reference table. The conditional radii propagate the supplied one-loop errors. This term already belongs to the fixed-flavour square. The Born–two-loop summand limits the complete gluon nₗnₕ double virtual to ε⁰.",
+      "event": "√s = 1 TeV, μ = mₜ = 175 GeV.",
+      "convention": "Four-dimensional external HV spins, 16 helicities, SU(3) colour summed and unaveraged. Unit strong and top Yukawa couplings, with the loop factors included. The five-light, one-heavy physical flavour weight for this monomial is 5.",
+      "source_ids": [
+        "lh-pos-release",
+        "lh-pos-cross",
+        "lh-pos-review",
+        "lh-pos-code",
+        "lh-pos-board"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "oriented_cross_eps1",
+            "bare",
+            0
+          ]
+        },
+        {
+          "label": "Minimal hard · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "oriented_cross_eps1",
+            "hard",
+            0
+          ]
+        },
+        {
+          "label": "Five-flavour UV · signed physical Re X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "oriented_cross_eps1",
+            "renormalized",
+            0
+          ]
+        },
+        {
+          "label": "Bare and minimal hard · oriented Im X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "oriented_cross_eps1",
+            "bare",
+            1
+          ]
+        },
+        {
+          "label": "Five-flavour UV · oriented Im X[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "oriented_cross_eps1",
+            "renormalized",
+            1
+          ]
+        },
+        {
+          "label": "Bare and minimal hard · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "conditional_absolute_sum",
+            "bare_and_hard"
+          ]
+        },
+        {
+          "label": "Five-flavour UV · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-cross",
+            "events",
+            {
+              "event": "authors"
+            },
+            "conditional_absolute_sum",
+            "renormalized"
+          ]
+        },
+        {
+          "label": "UV · observed difference from blind route A",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "authors_1tev",
+            "signed_eps1_and_absolute_differences_GeV_minus2",
+            "renormalized",
+            "abs_diff_A_vs_candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lh-pos-gg-depth",
+      "kind": "independent",
+      "label": "gg mixed ε¹ cross · independent heavy-current checks and available Laurent orders",
+      "summary": "Independent Feynman-parameter currents reproduce six signed class sums covering 20 of the 26 heavy graphs through ε². All six remaining boxes have independent integrated checks through ε⁰. At positive orders those boxes share the native reductions and scalar inputs. Blind complex cross values at both events agree within 2.00 × 10⁻¹⁸ GeV⁻².",
+      "scope": "The UV radius includes the reported ε² Born–heavy scalar, projection and one-ulp numerator errors. That ε² projection has no separately measured holdout response. At 1 TeV a lower-order holdout was 332 times its one-ulp response. The conditional radius and the blind central-value residual measure different effects.",
+      "event": "Archived 500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
+      "convention": "The ordered HV vectors reach ε² and supply bare/hard central inputs at that order. The heavy ε² error is available only for its Born projection. UV at ε² requires the ε³ Born–heavy projection. A CDR ε¹ cross requires an evanescent commutator–heavy overlap, plus the ε² CDR−HV Born–heavy shift in UV. The complete gg mixed HV/CDR and quadratic flavour results are available through ε⁰.",
+      "source_ids": [
+        "lh-pos-release",
+        "lh-pos-cross",
+        "lh-pos-review",
+        "gg-nh-reproduction",
+        "lh-pos-board"
+      ],
+      "measurements": [
+        {
+          "label": "Feynman-parameter ε² class sums",
+          "kind": "count",
+          "unit": "classes",
+          "value": 6
+        },
+        {
+          "label": "Heavy graphs in those six signed class sums",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 20
+        },
+        {
+          "label": "Heavy graphs in full one-loop source",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 26
+        },
+        {
+          "label": "Boxes with an independently integrated ε⁰ result",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 6
+        },
+        {
+          "label": "500 GeV · ε² non-box relative difference at μ = mₜ",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "archived_500gev",
+            "nonbox_Born_eps2_relative_difference_at_mu_mt"
+          ]
+        },
+        {
+          "label": "500 GeV · |V₂,box| / |V₂| at μ = mₜ",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "archived_500gev",
+            "box_Born_eps2_magnitude_over_total_at_mu_mt"
+          ]
+        },
+        {
+          "label": "1 TeV · ε² non-box relative difference at μ = mₜ",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "authors_1tev",
+            "nonbox_Born_eps2_relative_difference_at_mu_mt"
+          ]
+        },
+        {
+          "label": "1 TeV · |V₂,box| / |V₂| at μ = mₜ",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "lh-pos-review",
+            "events",
+            "authors_1tev",
+            "box_Born_eps2_magnitude_over_total_at_mu_mt"
+          ]
+        }
+      ]
+    },
     {
       "id": "feed245-0",
       "kind": "independent",
@@ -8162,7 +8654,7 @@
       "kind": "independent",
       "label": "Mixed flavour · colour, helicity phase and integer-dimensional spin checks",
       "summary": "Separate norms with phases +1, −1, +i and −i reconstruct the complex one-loop cross in an orthogonal colour basis. Independent quark currents used Clifford matrices in D = 4, 6, 8. The gluon review used D = 4, 5, 6 with physical MadLoop checks and reproduced the heavy external-spin shift.",
-      "scope": "The gluon review shares the 20-parent commutator input. Thirteen upstream files are pinned by Git blob and SHA-256. A second identity check joins 448 complex heavy-amplitude entries by event, channel, helicity, ordered colour and Laurent order.",
+      "scope": "The gluon review shares the 20-parent commutator input. The original finite release pins thirteen upstream files by Git blob and SHA-256. A second identity check joins 448 complex heavy-amplitude entries by event, channel, helicity, ordered colour and Laurent order.",
       "event": "Archived 500 GeV and published 1 TeV phase-space points.",
       "source_ids": [
         "lh-release",
