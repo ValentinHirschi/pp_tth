@@ -28,6 +28,8 @@ Callers supplying their own `cdr_hard_epsilon_one` can pass the inclusive CDR co
 
 The Rust function `two_loop_ir::full_gluon::gluon_flavour_components` resolves the flavour polynomial into the constant, \(n_l\), \(n_h\), \(n_l^2\), \(n_l n_h\) and \(n_h^2\) coefficients. Here \(n_h\) counts closed top loops. The external top pair is massive in every coefficient. An independently measured closed-top finite interference separates the constant and one-heavy double poles and the mixed single pole. [Flavour decomposition](src/two_loop_ir/full_gluon/flavours.rs)
 
+The two-loop UV counterterm linear in $n_h$ is complete through its finite coefficient in HV at the archived 500 GeV and authors’ 1 TeV gluon-fusion events. It includes the internal-mass derivative of all 26 closed-top one-loop diagrams. The bare two-loop $n_h$ interference remains a missing input to the renormalized result. [Signed coefficients, uncertainties and fixed-event replay](benchmarks/renormalization/gg-heavy-mass-insertion/README.md)
+
 At the first Wang point (2 TeV) the native real CDR simple pole differs from the converted reference by $-352.50363$. Independent evaluations of the linear and quadratic light-flavour terms agree with the published values at 2, 5 and 10 TeV. The origin of the remaining discrepancy is open. [Results by flavour, input data and reproduction](benchmarks/oracle/two_loop_gg/cdr_direct_scales.md#open-discrepancy-at-the-wang-2-tev-point)
 
 ## Two-loop light-flavour calculation
