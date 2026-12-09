@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "4558c5154104fa735e1ae2a95783be0499f73d72",
+  "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -540,6 +540,51 @@
       "id": "six309-independent-clean",
       "title": "Final clean integration, independent coefficient and signed replay wall/CPU times",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/4d2ecd96bd5f01368e3af794841ba938dbbc87e8"
+    },
+    {
+      "id": "qq-top8",
+      "title": "Eight quark top-line graphs · complex coefficients, component uncertainties and run timings",
+      "path": "benchmarks/qqbar-topline-nl.json",
+      "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a"
+    },
+    {
+      "id": "qq-top8-def",
+      "title": "Quark top-line class, normalization, numerical methods and fixed-event results",
+      "path": "benchmarks/qqbar-topline-nl.md",
+      "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a"
+    },
+    {
+      "id": "qq-top8-graphs",
+      "title": "The eight native quark-channel graph records and stable IDs",
+      "path": "benchmarks/qqbar-topline-nl-graphs.jsonl",
+      "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a"
+    },
+    {
+      "id": "qq-top8-review",
+      "title": "Independent quark top-line review, dressed-box corrections and chart regressions",
+      "path": "benchmarks/qqbar_topline_nl/REVIEW.md",
+      "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a"
+    },
+    {
+      "id": "qq-top8-point",
+      "title": "Quark-channel point and contour regression",
+      "path": "benchmarks/qqbar_topline_nl/check_point.py",
+      "revision": "608eb29ba2f87ba184edde23d56e4fc2992a021a"
+    },
+    {
+      "id": "becher-neubert",
+      "title": "Becher and Neubert · infrared singularities of massive QCD amplitudes",
+      "url": "https://arxiv.org/abs/0904.1021"
+    },
+    {
+      "id": "melnikov-van-ritbergen",
+      "title": "Melnikov and van Ritbergen · on-shell mass and wave-function renormalization",
+      "url": "https://arxiv.org/abs/hep-ph/0005131"
+    },
+    {
+      "id": "qq-top8-clean",
+      "title": "Final eight-graph clean archive · timed portable replay and chart/contour checks",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/909fa7c919bca4e8ed38ca10adc77c397429f828"
     }
   ],
   "milestones": [
@@ -1023,15 +1068,44 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles and the mixed light–top finite coefficient are available. The Abelian vacuum-polarization and incoming-quark vertex classes give finite bare projections. The remaining all-colour finite terms are open.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open.",
       "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures.",
-      "measurements": [],
+      "measurements": [
+        {
+          "label": "Top-line class · 500 GeV hard ε⁰ · real, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Top-line class · 750 GeV hard ε⁰ · real, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            0
+          ]
+        }
+      ],
       "source_ids": [
         "light",
         "mixed",
         "linear-poles",
         "qq-finite-reference",
-        "agarwal"
+        "agarwal",
+        "qq-top8",
+        "qq-top8-review"
       ]
     },
     {
@@ -2795,9 +2869,532 @@
           "unit": "s"
         }
       ]
+    },
+    {
+      "id": "qq-top8-integration",
+      "stage": "Amplitude evaluation",
+      "workload": "Eight quark top-line graphs · radial and projective two-loop integration",
+      "summary": "The original run evaluated 192 radial tasks and 736 projective sectors across the two archived events, including numerical variations. The extra radial mass point and the portable checks are separate runs. The corrected archive passed all 118 portable checks.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "event": "Archived 500 and 750 GeV points. The additional radial point changes the mass ratio at the event-0 invariants.",
+      "convention": "The original timer includes both routes and shared-host scheduling. The independent portable replay samples 16 projective sectors as well as radial data. Summed overlapping worker intervals do not measure CPU consumption.",
+      "measurements": [
+        {
+          "label": "Two archived events · complete two-route integration",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "qq-top8",
+            "timing",
+            "total_wall_s_of_raw_run"
+          ]
+        },
+        {
+          "label": "Original worker pool",
+          "kind": "count",
+          "unit": "workers",
+          "ref": [
+            "qq-top8",
+            "timing",
+            "workers_of_raw_run"
+          ]
+        },
+        {
+          "label": "Additional radial mass point · separate run",
+          "kind": "wall",
+          "unit": "s",
+          "value": 7432.9
+        },
+        {
+          "label": "Corrected archive · 118 portable checks · wall",
+          "kind": "wall",
+          "value": 305.875,
+          "unit": "s"
+        },
+        {
+          "label": "Corrected archive · 118 portable checks · CPU",
+          "kind": "cpu",
+          "value": 296.127,
+          "unit": "s"
+        },
+        {
+          "label": "Corrected chart and contour regression · 64 radial tasks",
+          "kind": "wall",
+          "value": 22.867,
+          "unit": "s"
+        },
+        {
+          "label": "Independent portable replay · radial and projective samples",
+          "kind": "wall",
+          "unit": "s",
+          "value": 432.2
+        },
+        {
+          "label": "Original radial-sample replay",
+          "kind": "wall",
+          "unit": "s",
+          "value": 119
+        },
+        {
+          "label": "Complete two-route integration · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The original run reports wall time and overlapping task durations. No process CPU measurement is recorded."
+        }
+      ],
+      "source_ids": [
+        "qq-top8",
+        "qq-top8-def",
+        "qq-top8-review",
+        "qq-top8-clean"
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "qq-top8-500",
+      "kind": "independent",
+      "label": "Quark-channel top-line class · signed finite results at 500 GeV",
+      "summary": "The independent review accepted the eight-graph radial and projective class calculations. Each real and imaginary component carries its own empirical numerical uncertainty from the two routes, their variations, counterterms and normalization.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "event": "Archived event 0, √s = 500 GeV, mₜ = 173.3 GeV, mH = 125 GeV.",
+      "convention": "Complex unaveraged 2⟨B|M₂⟩, summed over spins and colours with unit couplings, including (16π²)⁻². Raw bare measure with μ² = 1 GeV². For this class in the minimal infrared scheme, the hard finite coefficient equals the finite UV-renormalized coefficient. The physical rate uses the real part.",
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "bare_two_loop/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "bare_two_loop/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "bare_two_loop/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "bare_two_loop/eps^0",
+            "im"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "ren_two_loop_mu=mt/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "ren_two_loop_mu=mt/eps^0",
+            "im"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "ren_two_loop_mu=1GeV/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "ren_two_loop_mu=1GeV/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_central",
+            "ren_two_loop_mu=1GeV/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "class_uncertainty",
+            "ren_two_loop_mu=1GeV/eps^0",
+            "im"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq-top8",
+        "qq-top8-def",
+        "qq-top8-graphs",
+        "qq-top8-review"
+      ]
+    },
+    {
+      "id": "qq-top8-750",
+      "kind": "independent",
+      "label": "Quark-channel top-line class · signed finite results at 750 GeV",
+      "summary": "The independent review accepted the eight-graph radial and projective class calculations. Each real and imaginary component carries its own empirical numerical uncertainty from the two routes, their variations, counterterms and normalization.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "event": "Archived event 3, √s = 750 GeV, mₜ = 173.3 GeV, mH = 125 GeV.",
+      "convention": "Complex unaveraged 2⟨B|M₂⟩, summed over spins and colours with unit couplings, including (16π²)⁻². Raw bare measure with μ² = 1 GeV². For this class in the minimal infrared scheme, the hard finite coefficient equals the finite UV-renormalized coefficient. The physical rate uses the real part.",
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "bare_two_loop/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "bare_two_loop/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "bare_two_loop/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Bare ε⁰ · μ = 1 GeV · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "bare_two_loop/eps^0",
+            "im"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "ren_two_loop_mu=mt/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "ren_two_loop_mu=mt/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = mₜ · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "ren_two_loop_mu=mt/eps^0",
+            "im"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "ren_two_loop_mu=1GeV/eps^0",
+            0
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Re uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "ren_two_loop_mu=1GeV/eps^0",
+            "re"
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_central",
+            "ren_two_loop_mu=1GeV/eps^0",
+            1
+          ]
+        },
+        {
+          "label": "Hard ε⁰ · μ = 1 GeV · Im uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "class_uncertainty",
+            "ren_two_loop_mu=1GeV/eps^0",
+            "im"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq-top8",
+        "qq-top8-def",
+        "qq-top8-graphs",
+        "qq-top8-review"
+      ]
+    },
+    {
+      "id": "qq-top8-review",
+      "kind": "independent",
+      "label": "Eight quark top-line graphs · independent checks and chart limits",
+      "summary": "Two integration methods cover all eight graphs. A third implementation tested D144 and D130 with reversed loop routing. All twelve finite-component uncertainty budgets were independently reconstructed within 6 × 10⁻²¹ GeV⁻².",
+      "event": "Archived 500 and 750 GeV events. A reduced-grid point test also changed h = mH²/mₜ² at the 500 GeV invariants.",
+      "convention": "At h = 12/23 the physical deformation passed all sampled contour signs. Its deliberate reversal produced 188,214 wrong signs. Each sign test used 32 radial tasks. The guard rejected h = 2 before integration. The additional production mass point varied integration order only, leaving deformation sensitivity unmeasured there.",
+      "measurements": [
+        {
+          "label": "D132 dressed box · 500 GeV ladder variation",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "dressed_box_finite_relative_deviations",
+            "BOX_A",
+            "R_ladder"
+          ]
+        },
+        {
+          "label": "D132 dressed box · 750 GeV ladder variation",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "dressed_box_finite_relative_deviations",
+            "BOX_A",
+            "R_ladder"
+          ]
+        },
+        {
+          "label": "Physical contour · wrong-sign samples",
+          "kind": "count",
+          "unit": "samples",
+          "value": 0
+        },
+        {
+          "label": "Sign-reversed contour · wrong-sign samples",
+          "kind": "count",
+          "unit": "samples",
+          "value": 188214
+        }
+      ],
+      "source_ids": [
+        "qq-top8",
+        "qq-top8-review",
+        "qq-top8-point",
+        "qq-top8-clean"
+      ]
+    },
+    {
+      "id": "qq-top8-anchors",
+      "kind": "external",
+      "label": "Quark top-line class · infrared poles and on-shell counterterms",
+      "summary": "Becher–Neubert tests the massive top-dipole poles of the UV-renormalized class. Melnikov–van Ritbergen fixes the light-flavour on-shell mass and field counterterms through ε⁰ at μ = mₜ. The finite hard results have a separate two-route numerical check.",
+      "event": "Archived 500 and 750 GeV events. Shown pole differences use the radial central result at μ = mₜ.",
+      "measurements": [
+        {
+          "label": "500 GeV · ε⁻¹ infrared pole",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_0",
+            "becher_neubert",
+            "mu=mt",
+            "rel_dev",
+            "-1"
+          ]
+        },
+        {
+          "label": "750 GeV · ε⁻¹ infrared pole",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq-top8",
+            "events",
+            "archive_index_3",
+            "becher_neubert",
+            "mu=mt",
+            "rel_dev",
+            "-1"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq-top8",
+        "qq-top8-review",
+        "becher-neubert",
+        "melnikov-van-ritbergen"
+      ]
+    },
     {
       "id": "six309-independent-precision",
       "kind": "independent",
