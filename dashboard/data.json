@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T10:35:56Z",
-    "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+    "timestamp": "2026-12-09T10:40:12Z",
+    "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -496,7 +496,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution.",
-      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference.",
+      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference.",
       "measurements": [
         {
           "label": "Top-line class · 500 GeV hard ε⁰ · real, μ = mₜ",
@@ -560,7 +560,8 @@
         "qb11-release",
         "qb11-results",
         "qb23-release",
-        "qb23-results"
+        "qb23-results",
+        "qsb-release"
       ]
     },
     {
@@ -4802,6 +4803,78 @@
         "qb23-verify",
         "qb12-costs",
         "qb11-release"
+      ]
+    },
+    {
+      "id": "qsb-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "q q̄ bridge soft boxes · independent 1 TeV ε¹ of D125 and D126 · 12 single-threaded quadrature jobs",
+      "summary": "The 12 fresh jobs ran concurrently in 217 s elapsed wall and 732 CPU-s in total (frozen production: 245 s and 716 CPU-s). The central N160 λ4 run takes 197–216 s wall. A warm repeat in the same process saves essentially nothing, because the cost is the 3-D quadrature. The verifier runs in under a second with the standard library.",
+      "scope": "Costs of this check only. They are not added to the 11, 12 or 23 costs.",
+      "event": "Authors’ 1 TeV binary64 q q̄ → tt̄H event (mₜ = 175.00000000000017 GeV, μ² = mₜ² = 30625.00000000006 GeV² and μ² = 1 GeV²); a 500 GeV N128 validation against the published radial and projective ε¹.",
+      "convention": "Shared 384-core host, one Python process per job with OPENBLAS/OMP/MKL threads = 1, the 12 jobs concurrent, load average 480–1260; wall times include contention.",
+      "measurements": [
+        {
+          "label": "All 12 fresh jobs · elapsed wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 217,
+          "detail": "Transcribed from milestones/qqbar-two-soft-boxes-release.json (SHA-256 952f38c6…036adf2f), timings.all_12_jobs.fresh_elapsed_wall_s; equals the results.json timings.fresh_span_utc 10:32:34Z–10:36:11Z."
+        },
+        {
+          "label": "All 12 fresh jobs · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 731.7
+        },
+        {
+          "label": "All 12 frozen jobs · elapsed wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 245,
+          "detail": "Transcribed from milestones/qqbar-two-soft-boxes-release.json (SHA-256 952f38c6…036adf2f), timings.all_12_jobs.frozen_elapsed_wall_s; equals the results.json timings.frozen_span_utc 10:22:09Z–10:26:14Z."
+        },
+        {
+          "label": "All 12 frozen jobs · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 716.3
+        },
+        {
+          "label": "Central N160 λ4, both graphs · fresh wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 196.9
+        },
+        {
+          "label": "Central N160 λ4, both graphs · frozen wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 215.8
+        },
+        {
+          "label": "N128 λ4 · fresh cold wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 111.01223158836365
+        },
+        {
+          "label": "N128 λ4 · fresh warm repeat wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 97.1616861820221
+        },
+        {
+          "label": "verify.py",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Under one second, standard library only (qsb-release README); not timed more precisely."
+        }
+      ],
+      "source_ids": [
+        "qsb-release",
+        "qsb-results"
       ]
     }
   ],
@@ -12077,7 +12150,7 @@
       "kind": "independent",
       "label": "q q̄ bridge × top current 11 · independent positive-order one-loop current",
       "summary": "Because Π₋₁ multiplies J⁽¹⁾, every finite coefficient depends on the ε¹ top current. Independent routes (published radial/projective C_F data, exact Passarino–Veltman with Cheng–Wu C₀, analytic ∂/∂ε and a non-Abelian ε circle) anchor the transverse ε¹ of all 11 graphs at 500 GeV and 9 of 11 at 1 TeV within 2 × 10⁻⁶ relative in the published release aca4b4d.",
-      "scope": "In release aca4b4d the 1 TeV soft boxes D125 and D126 have no independent transverse ε¹; their ε¹ is constrained only by the longitudinal C_A Ward identity (6.7 × 10⁻⁶ relative) and native variations. They contribute +3.26 × 10⁻⁹ + 9.83 × 10⁻⁹ i through Π₋₁J⁽¹⁾. The 1 TeV errors are therefore conditional on those internal checks.",
+      "scope": "In release aca4b4d the 1 TeV soft boxes D125 and D126 have no independent transverse ε¹; their ε¹ is constrained only by the longitudinal C_A Ward identity (6.7 × 10⁻⁶ relative) and native variations. They contribute +3.26 × 10⁻⁹ + 9.83 × 10⁻⁹ i through Π₋₁J⁽¹⁾. The 1 TeV errors are therefore conditional on those internal checks. The later check e75807f (q q̄ bridge soft-box records) adds independent 1 TeV ε¹ for D125 and D126; the values, errors and 9-of-11 statement of release aca4b4d are left as published.",
       "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
       "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
       "measurements": [
@@ -12786,6 +12859,277 @@
         "qb23-validator",
         "qb23-verify"
       ]
+    },
+    {
+      "id": "qsb-eps1",
+      "kind": "independent",
+      "label": "q q̄ bridge soft boxes · independent 1 TeV transverse ε¹ for D125 and D126",
+      "summary": "A Feynman-parameter integration with analytic soft subtraction and a causal 3-D remainder, sharing only momenta and Born with the native route, gives ε¹ for D125 and D126. All 11 graphs now have an independent transverse ε¹ at 1 TeV. The native N44 ε¹ differs by 1.17 × 10⁻⁴ (D125) and 2.65 × 10⁻⁵ (D126) relative, which misses the 2 × 10⁻⁶ per-graph rule of the 11 for all five native runs. The independent quadrature estimate is 1.1 × 10⁻⁸ and 6.2 × 10⁻⁹; the native deviation is 0.15 and 0.17 of the native grid + contour variation.",
+      "scope": "A check of the one-loop ε¹ of the two 1 TeV soft boxes D125 and D126 of the 11 light-bubble × top-current graphs. It adds no graph and no one-loop square, changes no published central value or error of the 11 (aca4b4d) or the 23 (806e96a), and is not added to any coverage value. Uncertainties are empirical, not bounds.",
+      "event": "Authors’ 1 TeV binary64 q q̄ → tt̄H event (mₜ = 175.00000000000017 GeV, μ² = mₜ² = 30625.00000000006 GeV² and μ² = 1 GeV²); a 500 GeV N128 validation against the published radial and projective ε¹.",
+      "convention": "One loop: undoubled Σ_{h,c} B*M₁ per top word in GeV⁻², colour κ = C_F − C_A/2 = −1/6, gₛ = |g_Htt| = 1, raw measure, exact D-dimensional loop algebra with a four-dimensional external index (HV). Two loop: 2 Σ B*M₂ = 2 Σ B*Π(s)M₁ per unit nₗ at ε⁰, [2Re, 2Im], raw and exp. Native = the published aca4b4d N44 production; substituted = the same total with the independent D125/D126.",
+      "measurements": [
+        {
+          "label": "Graphs with independent transverse ε¹ at 1 TeV",
+          "kind": "count",
+          "unit": "of 11",
+          "value": 11
+        },
+        {
+          "label": "D125 · native N44 − independent ε¹, relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 0.0001171178499610682
+        },
+        {
+          "label": "D126 · native N44 − independent ε¹, relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.6516713748174884e-05
+        },
+        {
+          "label": "D125 · independent ε¹ quadrature estimate (separate method)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.0753676006788715e-08
+        },
+        {
+          "label": "D126 · independent ε¹ quadrature estimate (separate method)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.2041724819821195e-09
+        },
+        {
+          "label": "D125 · native grid + contour ε¹ variation (native method)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.107692566491635e-10
+        },
+        {
+          "label": "D125 · N44 deviation / native grid + contour",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.154198647717242
+        },
+        {
+          "label": "D126 · N44 deviation / native grid + contour",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.16553387504777767
+        },
+        {
+          "label": "D125 · independent ε⁰ vs COLLIER, relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 7.352811263646311e-15
+        },
+        {
+          "label": "D125 · native N44 ε⁰ vs COLLIER, relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.752579459516374e-06
+        }
+      ],
+      "source_ids": [
+        "qsb-release",
+        "qsb-results",
+        "qsb-integrator"
+      ]
+    },
+    {
+      "id": "qsb-total",
+      "kind": "independent",
+      "label": "q q̄ bridge soft boxes · substitution into the published 11-graph finite total",
+      "summary": "Replacing the native D125 and D126 by the independent values moves every component of the published 11-graph finite total by at most 0.194 of its published modelled error, at both scales and in both measures. At μ = mₜ raw, published minus substituted is +9.03 × 10⁻¹⁴ (2Re) and −7.22 × 10⁻¹³ (2Im) GeV⁻². The published central values and error model of the 11, and hence of the 23, stand.",
+      "scope": "A check of the one-loop ε¹ of the two 1 TeV soft boxes D125 and D126 of the 11 light-bubble × top-current graphs. It adds no graph and no one-loop square, changes no published central value or error of the 11 (aca4b4d) or the 23 (806e96a), and is not added to any coverage value. Uncertainties are empirical, not bounds.",
+      "event": "Authors’ 1 TeV binary64 q q̄ → tt̄H event (mₜ = 175.00000000000017 GeV, μ² = mₜ² = 30625.00000000006 GeV² and μ² = 1 GeV²); a 500 GeV N128 validation against the published radial and projective ε¹.",
+      "convention": "One loop: undoubled Σ_{h,c} B*M₁ per top word in GeV⁻², colour κ = C_F − C_A/2 = −1/6, gₛ = |g_Htt| = 1, raw measure, exact D-dimensional loop algebra with a four-dimensional external index (HV). Two loop: 2 Σ B*M₂ = 2 Σ B*Π(s)M₁ per unit nₗ at ε⁰, [2Re, 2Im], raw and exp. Native = the published aca4b4d N44 production; substituted = the same total with the independent D125/D126.",
+      "measurements": [
+        {
+          "label": "μ = mₜ raw 2Re · published − substituted",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.028605942653588e-14
+        },
+        {
+          "label": "μ = mₜ raw 2Re · published modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.5852158803021237e-12
+        },
+        {
+          "label": "μ = mₜ raw 2Im · published − substituted",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": -7.219823256502462e-13
+        },
+        {
+          "label": "μ = mₜ raw 2Im · published modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.8356121267441645e-12
+        },
+        {
+          "label": "μ = mₜ raw 2Re · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.0349239922725465
+        },
+        {
+          "label": "μ = mₜ raw 2Im · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.1882313179208494
+        },
+        {
+          "label": "μ = mₜ exp 2Im · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.17383117885536242
+        },
+        {
+          "label": "μ² = 1 GeV² raw 2Re · shift / published error (largest)",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.19401728670583318
+        },
+        {
+          "label": "μ² = 1 GeV² raw 2Im · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.04594323403711065
+        },
+        {
+          "label": "μ² = 1 GeV² exp 2Re · shift / published error",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.18940721757620252
+        },
+        {
+          "label": "μ = mₜ raw · independent estimate on D125 + D126",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.459530527079098e-17
+        }
+      ],
+      "source_ids": [
+        "qsb-release",
+        "qsb-results",
+        "qsb-verify",
+        "qsb-eleven-note"
+      ]
+    },
+    {
+      "id": "qsb-eps1-term",
+      "kind": "internal",
+      "label": "q q̄ bridge soft boxes · size of the omitted pole × positive-order term",
+      "summary": "At 1 TeV, μ = mₜ raw, 2Π₋₁J⁽¹⁾(D125 + D126) = +3.2613 × 10⁻⁹ + 9.8317 × 10⁻⁹ i GeV⁻². That is 1.73× |2Re| of the 11-graph finite total (−1.8843 × 10⁻⁹) and 6.2% of its 2Im, not 1,700×. Dropping it would move 2Re to −5.1456 × 10⁻⁹. Present minus dropped equals +2Π₋₁J⁽¹⁾ exactly.",
+      "scope": "A check of the one-loop ε¹ of the two 1 TeV soft boxes D125 and D126 of the 11 light-bubble × top-current graphs. It adds no graph and no one-loop square, changes no published central value or error of the 11 (aca4b4d) or the 23 (806e96a), and is not added to any coverage value. Uncertainties are empirical, not bounds.",
+      "event": "Authors’ 1 TeV binary64 q q̄ → tt̄H event (mₜ = 175.00000000000017 GeV, μ² = mₜ² = 30625.00000000006 GeV² and μ² = 1 GeV²); a 500 GeV N128 validation against the published radial and projective ε¹.",
+      "convention": "One loop: undoubled Σ_{h,c} B*M₁ per top word in GeV⁻², colour κ = C_F − C_A/2 = −1/6, gₛ = |g_Htt| = 1, raw measure, exact D-dimensional loop algebra with a four-dimensional external index (HV). Two loop: 2 Σ B*M₂ = 2 Σ B*Π(s)M₁ per unit nₗ at ε⁰, [2Re, 2Im], raw and exp. Native = the published aca4b4d N44 production; substituted = the same total with the independent D125/D126.",
+      "measurements": [
+        {
+          "label": "μ = mₜ raw · 2Π₋₁J⁽¹⁾ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.261317032873416e-09
+        },
+        {
+          "label": "μ = mₜ raw · 2Π₋₁J⁽¹⁾ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.8317113981065e-09
+        },
+        {
+          "label": "μ = mₜ raw · term / |11 total|, 2Re",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 1.7307647031977111
+        },
+        {
+          "label": "μ = mₜ raw · term / |11 total|, 2Im",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.06215570281123214
+        },
+        {
+          "label": "μ = mₜ raw · 11 total without the term, 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.1456384700092095e-09
+        },
+        {
+          "label": "μ² = 1 GeV² raw · term / |11 total|, 2Im",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 0.21399952066523406
+        }
+      ],
+      "source_ids": [
+        "qsb-release",
+        "qsb-results"
+      ]
+    },
+    {
+      "id": "qsb-controls",
+      "kind": "internal",
+      "label": "q q̄ bridge soft boxes · blinding audit, bit-identical rerun and negative controls",
+      "summary": "The values were frozen at 10:26:18Z before the 10:26:32Z comparison; the audit record keeps the verbatim runs and the blind commit, and the integrator is byte-identical to it. The investigator had seen the summed published term but not the individual native ε¹ of the two boxes. A fresh rerun of all 12 jobs is bit-identical. The wrong Feynman sheet misses COLLIER by 1.79 at ε⁻¹, the causal sheet has no bad node in 8.2 M, and the verifier rejects 7 of 7 mutations.",
+      "scope": "A check of the one-loop ε¹ of the two 1 TeV soft boxes D125 and D126 of the 11 light-bubble × top-current graphs. It adds no graph and no one-loop square, changes no published central value or error of the 11 (aca4b4d) or the 23 (806e96a), and is not added to any coverage value. Uncertainties are empirical, not bounds.",
+      "event": "Authors’ 1 TeV binary64 q q̄ → tt̄H event (mₜ = 175.00000000000017 GeV, μ² = mₜ² = 30625.00000000006 GeV² and μ² = 1 GeV²); a 500 GeV N128 validation against the published radial and projective ε¹.",
+      "convention": "One loop: undoubled Σ_{h,c} B*M₁ per top word in GeV⁻², colour κ = C_F − C_A/2 = −1/6, gₛ = |g_Htt| = 1, raw measure, exact D-dimensional loop algebra with a four-dimensional external index (HV). Two loop: 2 Σ B*M₂ = 2 Σ B*Π(s)M₁ per unit nₗ at ε⁰, [2Re, 2Im], raw and exp. Native = the published aca4b4d N44 production; substituted = the same total with the independent D125/D126.",
+      "measurements": [
+        {
+          "label": "Blind-commit entries rechecked",
+          "kind": "count",
+          "unit": "entries",
+          "value": 18
+        },
+        {
+          "label": "Blind-commit entries in total",
+          "kind": "count",
+          "unit": "entries",
+          "value": 38
+        },
+        {
+          "label": "Fresh rerun vs frozen, max abs difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "D125 · wrong Feynman sheet vs COLLIER at ε⁻¹",
+          "kind": "other",
+          "unit": "relative",
+          "value": 1.7857009722124417
+        },
+        {
+          "label": "D125 · causal-sheet nodes with Im G > 0",
+          "kind": "count",
+          "unit": "nodes",
+          "value": 0
+        },
+        {
+          "label": "Longitudinal projector on the Born light current",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 0.0
+        },
+        {
+          "label": "Verifier mutations rejected",
+          "kind": "count",
+          "unit": "of 7",
+          "value": 7,
+          "detail": "Transcribed from milestones/qqbar-two-soft-boxes-release.json (SHA-256 952f38c6…036adf2f), controls.mutations; also listed in the qsb-release README. Recounted 7 of 7 in a clean git archive of e75807f."
+        }
+      ],
+      "source_ids": [
+        "qsb-release",
+        "qsb-results",
+        "qsb-audit",
+        "qsb-fresh",
+        "qsb-verify"
+      ]
     }
   ],
   "campaigns": [
@@ -13163,43 +13507,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/METHOD.md",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/METHOD.md",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     },
     {
@@ -14634,6 +14978,62 @@
       "title": "q q̄ bridge union 23 · pins, bit-for-bit rebuild, manifest and Git provenance",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/806e96a10cf9ebded3982ad3990f979a4b074c43/benchmarks/qqbar-bridge23/release.py",
       "revision": "806e96a10cf9ebded3982ad3990f979a4b074c43",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-release",
+      "title": "q q̄ bridge soft boxes D125/D126 · independent 1 TeV ε¹ check: method, blinding, comparisons, controls, costs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/README.md",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-results",
+      "title": "q q̄ bridge soft boxes · per-graph ε¹, propagated totals vs published errors, ε¹ term, controls, timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/results.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-audit",
+      "title": "q q̄ bridge soft boxes · audit record: verbatim pre-unblinding runs, blind commit and unblinded comparison",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/data/frozen-runs.json.gz",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-fresh",
+      "title": "q q̄ bridge soft boxes · verbatim fresh rerun of all 12 jobs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/data/fresh-runs.json.gz",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-verify",
+      "title": "q q̄ bridge soft boxes · standard-library verifier and 7 mutations",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/verify.py",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-integrator",
+      "title": "q q̄ bridge soft boxes · independent Feynman-parameter integrator (blind-committed code)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/soft_box_eps1.py",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-provenance",
+      "title": "q q̄ bridge soft boxes · SHA-256 of package files and pinned aca4b4d inputs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-soft-box-check/provenance.json",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qsb-eleven-note",
+      "title": "q q̄ bridge × top current 11 · README with the dated cross-reference to the soft-box check",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/e75807f0d4bee63b72c9d979485fed31a96f1fb8/benchmarks/qqbar-bridge-top-current/README.md",
+      "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
       "date": "2026-12-09"
     }
   ]
