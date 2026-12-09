@@ -1,0 +1,643 @@
+{
+ "workdir_name": "tri18-replay-oldmr6vm",
+ "run": "all",
+ "workers": 2,
+ "python": "interpreter given by --python",
+ "started_utc": "2026-12-09T15:18:35Z",
+ "total_wall_s": 2058.6,
+ "all_math_equal_except_dust": true,
+ "jobs_bitwise_equal": 28,
+ "jobs_equal_except_dust_only": 3,
+ "jobs_first_generation": [],
+ "results": [
+  {
+   "job": "select_tri",
+   "command": "python -B select_tri.py > results/selection_tri.json",
+   "returncode": 0,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": []
+  },
+  {
+   "job": "make_graphs_t",
+   "command": "python -B make_graphs_t.py",
+   "returncode": 0,
+   "wall_s": 0.04,
+   "cpu_s": 0.04,
+   "math_bitwise_equal": true,
+   "generated_sha256": "c30164c0d20a476392e6d0613f3f70a3ce2893642885c18cec5fb57f9bb71333"
+  },
+  {
+   "job": "tri18-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --sew --out OUT",
+   "returncode": 0,
+   "wall_s": 173.8,
+   "cpu_s": 170.5,
+   "output_sha256": "49649f2c963756b343e0daf4c34c11b05ae7b85472ca302629231a7756dc3c0c",
+   "compared_with": "producer-production-tri18-archived-mt.json.gz",
+   "math_bitwise_equal": false,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 36,
+   "first_dust_differences": [
+    "/graphs/D0219/raw/complex/-1[1]",
+    "/graphs/D0219/raw/two_im_20digits/-1",
+    "/graphs/D0219/raw/two_im/-1",
+    "/graphs/D0219/exp/complex/-1[1]"
+   ],
+   "max_abs_numeric_difference": 1.1479437019748901e-41,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 172.91240945272148
+  },
+  {
+   "job": "tri18-archived-mu1",
+   "command": "python -B run_tri.py --point archived --mu2 1 --out OUT",
+   "returncode": 0,
+   "wall_s": 169.9,
+   "cpu_s": 166.9,
+   "output_sha256": "a14ae450bf4adecc65da6a844a1464aeae2dcbe4b7400c37509cbe2d1eb6e9d3",
+   "compared_with": "producer-production-tri18-archived-mu1.json.gz",
+   "math_bitwise_equal": false,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 36,
+   "first_dust_differences": [
+    "/graphs/D0219/raw/complex/-1[1]",
+    "/graphs/D0219/raw/two_im_20digits/-1",
+    "/graphs/D0219/raw/two_im/-1",
+    "/graphs/D0219/exp/complex/-1[1]"
+   ],
+   "max_abs_numeric_difference": 1.1479437019748901e-41,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 169.08778428472579
+  },
+  {
+   "job": "parents-archived",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --vertex tree --out OUT",
+   "returncode": 0,
+   "wall_s": 7.3,
+   "cpu_s": 7.1,
+   "output_sha256": "bf55f97ab164b657248db575e22317284cafa5c69683ef38cb5a7c5bf866abe6",
+   "compared_with": "producer-parents-tree-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 6.366203337907791
+  },
+  {
+   "job": "vertex_checks-archived",
+   "command": "python -B vertex_checks.py --point archived --out OUT",
+   "returncode": 0,
+   "wall_s": 358.6,
+   "cpu_s": 353.2,
+   "output_sha256": "d3f57e251dbcfb4788df9502640e270d5c2228253ba8787efd6f7f8746575934",
+   "compared_with": "producer-checks-vertex_checks-archived.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds"
+   ]
+  },
+  {
+   "job": "atom_check-archived",
+   "command": "python -B atom_check.py --point archived --out OUT",
+   "returncode": 0,
+   "wall_s": 67.8,
+   "cpu_s": 66.4,
+   "output_sha256": "a7d6016ae81a827fcc29056fe48a8684a87e2d2e9e2c25955ed7f52b64f0e809",
+   "compared_with": "producer-checks-atom_check-archived.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "seconds"
+   ]
+  },
+  {
+   "job": "quad_n56_m64_lam4-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --n 56 --m 64 --lam-c 4 --out OUT",
+   "returncode": 0,
+   "wall_s": 180.8,
+   "cpu_s": 177.5,
+   "output_sha256": "27c3d0472f1e00227a63455a8b740b3db7005ca660dc70674db4418d2adb3c4f",
+   "compared_with": "producer-controls-quad_n56_m64_lam4-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 179.7293024538085
+  },
+  {
+   "job": "ref_top-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control ref_top --out OUT",
+   "returncode": 0,
+   "wall_s": 177.4,
+   "cpu_s": 174.5,
+   "output_sha256": "d5d5dc3849b4d17c6545769747f89745773a79c85d2099a05a90d02c908e99f6",
+   "compared_with": "producer-controls-ref_top-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 176.47397190984339
+  },
+  {
+   "job": "plus_i0-flip-archived-mt",
+   "command": "python -B plus_i0.py --route flip --point archived --mu2 mt2 --out OUT",
+   "returncode": 0,
+   "wall_s": 166.9,
+   "cpu_s": 162.5,
+   "output_sha256": "3dc8bb9e6e291a6a9ce9f2aded757577ac20dde03f197a5d897fb6c4634d4967",
+   "compared_with": "release-plus_i0-flip-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 165.93389439582825
+  },
+  {
+   "job": "plus_i0-conj_atoms-archived-mt",
+   "command": "python -B plus_i0.py --route conj_atoms --point archived --mu2 mt2 --out OUT",
+   "returncode": 0,
+   "wall_s": 183.4,
+   "cpu_s": 179.4,
+   "output_sha256": "b89db0bc32305bb5b196357fabdb7220093629b0fd23909b57f8f863d15e92de",
+   "compared_with": "release-plus_i0-conj_atoms-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 182.51498618163168
+  },
+  {
+   "job": "tri18-1TeV-mt",
+   "command": "python -B run_tri.py --point authors1TeV --mu2 mt2 --sew --out OUT",
+   "returncode": 0,
+   "wall_s": 189.5,
+   "cpu_s": 184.7,
+   "output_sha256": "bcb3250ccd968ede0f20d4b4620c77eed01c4c71ad2761cff249cda84b0eeaa0",
+   "compared_with": "producer-production-tri18-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 188.48083456326276
+  },
+  {
+   "job": "tri18-1TeV-mu1",
+   "command": "python -B run_tri.py --point authors1TeV --mu2 1 --out OUT",
+   "returncode": 0,
+   "wall_s": 196.3,
+   "cpu_s": 191.7,
+   "output_sha256": "f763a8f34a41d5f14e0e5c9ebf2c14e8516031436f1e34444c785e4ae1235b6f",
+   "compared_with": "producer-production-tri18-1TeV-mu1.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 195.29203406721354
+  },
+  {
+   "job": "parents-1TeV",
+   "command": "python -B run_tri.py --point authors1TeV --mu2 mt2 --vertex tree --out OUT",
+   "returncode": 0,
+   "wall_s": 11.0,
+   "cpu_s": 9.7,
+   "output_sha256": "f7302f4896dfa2d61b511d9f2089c164d1f2bb90fad09f93265e8b84272d385d",
+   "compared_with": "producer-parents-tree-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 9.106052685528994
+  },
+  {
+   "job": "vertex_checks-1TeV",
+   "command": "python -B vertex_checks.py --point authors1TeV --out OUT",
+   "returncode": 0,
+   "wall_s": 380.5,
+   "cpu_s": 373.4,
+   "output_sha256": "b2c68d90725cf818004a46dee7b99cd14b615aa94fb52c53d96c7038e579f41b",
+   "compared_with": "producer-checks-vertex_checks-1TeV.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds"
+   ]
+  },
+  {
+   "job": "atom_check-1TeV",
+   "command": "python -B atom_check.py --point authors1TeV --out OUT",
+   "returncode": 0,
+   "wall_s": 123.1,
+   "cpu_s": 120.8,
+   "output_sha256": "ecad8f9c121377bb5b95dcc220b9fa07dddaceff20ad9d0f76bae5fe0193a539",
+   "compared_with": "producer-checks-atom_check-1TeV.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "seconds"
+   ]
+  },
+  {
+   "job": "quad_n56_m64_lam4-1TeV-mt",
+   "command": "python -B run_tri.py --point authors1TeV --mu2 mt2 --n 56 --m 64 --lam-c 4 --out OUT",
+   "returncode": 0,
+   "wall_s": 181.0,
+   "cpu_s": 177.6,
+   "output_sha256": "0b644fe54e13974ea48b0549b49eaf0747a07a11cc217a9227b4a770920eb407",
+   "compared_with": "producer-controls-quad_n56_m64_lam4-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 179.90925861615688
+  },
+  {
+   "job": "ref_top-1TeV-mt",
+   "command": "python -B run_tri.py --point authors1TeV --mu2 mt2 --control ref_top --out OUT",
+   "returncode": 0,
+   "wall_s": 164.2,
+   "cpu_s": 162.1,
+   "output_sha256": "d50c7955f204667eab628286ad6692a51b5762cdbe349f62ff285bddf98ad43a",
+   "compared_with": "producer-controls-ref_top-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 163.193265452981
+  },
+  {
+   "job": "plus_i0-flip-1TeV-mt",
+   "command": "python -B plus_i0.py --route flip --point authors1TeV --mu2 mt2 --out OUT",
+   "returncode": 0,
+   "wall_s": 164.1,
+   "cpu_s": 162.0,
+   "output_sha256": "01a65f2be1ba5068869b9520bb44de2c9192a5835623c6925323dc6aaa548bc8",
+   "compared_with": "release-plus_i0-flip-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 163.2671345062554
+  },
+  {
+   "job": "plus_i0-conj_atoms-1TeV-mt",
+   "command": "python -B plus_i0.py --route conj_atoms --point authors1TeV --mu2 mt2 --out OUT",
+   "returncode": 0,
+   "wall_s": 175.7,
+   "cpu_s": 172.1,
+   "output_sha256": "2ef452058d7b0c56a3c8b1f2ea0e803a360ed8769328208ed0330c2bd3861c47",
+   "compared_with": "release-plus_i0-conj_atoms-1TeV-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 174.8251834018156
+  },
+  {
+   "job": "conj_bubble-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control conj_bubble --out OUT",
+   "returncode": 0,
+   "wall_s": 175.3,
+   "cpu_s": 172.3,
+   "output_sha256": "acbda9651a6d6e67273926c8e28048679f3430e6303c322cc709ade352f637eb",
+   "compared_with": "producer-controls-conj_bubble-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 174.44500422105193
+  },
+  {
+   "job": "conj_massive-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control conj_massive --out OUT",
+   "returncode": 0,
+   "wall_s": 187.0,
+   "cpu_s": 184.0,
+   "output_sha256": "c68db1adacd444075a95422c53ac83f9b10c579b54ba506c3fc60d2e917bb1c8",
+   "compared_with": "producer-controls-conj_massive-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 185.9140713447705
+  },
+  {
+   "job": "eps1_to_p1-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control eps1_to_p1 --out OUT",
+   "returncode": 0,
+   "wall_s": 160.7,
+   "cpu_s": 158.3,
+   "output_sha256": "2e03b0a36daae04a138a8c154605fcc6c9ec20a2a9f48ddc814528a5d0ef6166",
+   "compared_with": "producer-controls-eps1_to_p1-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 159.75457981880754
+  },
+  {
+   "job": "ghost_sign-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control ghost_sign --out OUT",
+   "returncode": 0,
+   "wall_s": 181.2,
+   "cpu_s": 178.0,
+   "output_sha256": "1d137990ed1309174fee6d2061067edaa678bec68e8f93c49590a1e0e294c23f",
+   "compared_with": "producer-controls-ghost_sign-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 180.15171372145414
+  },
+  {
+   "job": "mass1.01-archived-mt",
+   "command": "python -B run_tri.py --point archived --mu2 mt2 --control mass1.01 --out OUT",
+   "returncode": 0,
+   "wall_s": 183.2,
+   "cpu_s": 179.8,
+   "output_sha256": "dd2bf19e1565e3a4eae2516fffa2f09256588214a6838d8f407defb1ab58578f",
+   "compared_with": "producer-controls-mass1.01-archived-mt.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "timing"
+   ],
+   "producer_reported_total_s": 182.15465079806745
+  },
+  {
+   "job": "review:audit_02_vertex_qft",
+   "command": "python -B audit_02_vertex_qft.py (REPO adapted)",
+   "returncode": 0,
+   "wall_s": 1.3,
+   "cpu_s": 1.3,
+   "compared_with": "review-audit-02-vertex-qft.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": []
+  },
+  {
+   "job": "review:audit_03_blind_predictions",
+   "command": "python -B audit_03_blind_predictions.py (REPO adapted)",
+   "returncode": 0,
+   "wall_s": 8.7,
+   "cpu_s": 8.5,
+   "compared_with": "review-blind-predictions.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "elapsed_seconds",
+    "written_utc"
+   ]
+  },
+  {
+   "job": "review:audit_04_highprec_anchor_and_residuals",
+   "command": "python -B audit_04_highprec_anchor_and_residuals.py (REPO adapted)",
+   "returncode": 0,
+   "wall_s": 30.7,
+   "cpu_s": 30.1,
+   "compared_with": "review-audit-04-highprec-anchor-and-residuals.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "elapsed_seconds"
+   ]
+  },
+  {
+   "job": "review:audit_04b_exact20dps_ref_and_uncertainty",
+   "command": "python -B audit_04b_exact20dps_ref_and_uncertainty.py (REPO adapted)",
+   "returncode": 0,
+   "wall_s": 36.8,
+   "cpu_s": 36.1,
+   "compared_with": "review-audit-04b-exact20dps-ref-and-uncertainty.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "elapsed_seconds"
+   ]
+  },
+  {
+   "job": "review:audit_05_controls_gauge_st_conditioning",
+   "command": "python -B audit_05_controls_gauge_st_conditioning.py (REPO adapted)",
+   "returncode": 0,
+   "wall_s": 10.6,
+   "cpu_s": 10.3,
+   "compared_with": "review-audit-05-controls-gauge-st-conditioning.json.gz",
+   "math_bitwise_equal": true,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 0,
+   "first_dust_differences": [],
+   "max_abs_numeric_difference": 0.0,
+   "metadata_differences": [
+    "elapsed_seconds"
+   ]
+  },
+  {
+   "job": "make_summary",
+   "command": "python -B make_summary.py",
+   "returncode": 0,
+   "wall_s": 1.0,
+   "cpu_s": 0.9,
+   "math_bitwise_equal": false,
+   "math_equal_except_dust": true,
+   "math_differences": 0,
+   "first_differences": [],
+   "dust_differences": 24,
+   "first_dust_differences": [
+    "/points/archived|mt/subsets/B_g1_vertex/raw/-2/two_im",
+    "/points/archived|mt/subsets/B_g1_vertex/exp/-2/two_im",
+    "/points/archived|mt/subsets/B_g1_vertex|g/raw/-2/two_im",
+    "/points/archived|mt/subsets/B_g1_vertex|g/exp/-2/two_im"
+   ],
+   "max_abs_numeric_difference": 1.1479437019748901e-41,
+   "metadata_differences": [
+    "seconds",
+    "timing"
+   ]
+  }
+ ]
+}
