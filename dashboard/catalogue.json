@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed",
+  "revision": "4558c5154104fa735e1ae2a95783be0499f73d72",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -511,6 +511,35 @@
       "title": "Third-pole derivation and the separate native-weight residual",
       "path": "benchmarks/six-light-boxes/massive-factorised/README.md",
       "revision": "9618513dc35bfb72fb22fc0d5fc2f8c81b9468ed"
+    },
+    {
+      "id": "six309-independent-values",
+      "title": "Independent fixed-chart kernel, pinch and finite-contraction evidence",
+      "path": "benchmarks/six-light-boxes/massive-factorised/independent/audit.json",
+      "revision": "4558c5154104fa735e1ae2a95783be0499f73d72"
+    },
+    {
+      "id": "six309-independent-check",
+      "title": "Portable independent six-box audit and signed contraction replay",
+      "path": "benchmarks/six-light-boxes/massive-factorised/independent/check.py",
+      "revision": "4558c5154104fa735e1ae2a95783be0499f73d72"
+    },
+    {
+      "id": "six309-independent-reference",
+      "title": "Independent massive-kernel integral and Laurent calculation",
+      "path": "benchmarks/six-light-boxes/massive-factorised/independent/reference.py",
+      "revision": "4558c5154104fa735e1ae2a95783be0499f73d72"
+    },
+    {
+      "id": "six309-independent-scope",
+      "title": "Reviewed six-box results, kinematics, independent implementation and limitations",
+      "path": "benchmarks/six-light-boxes/massive-factorised/independent/README.md",
+      "revision": "4558c5154104fa735e1ae2a95783be0499f73d72"
+    },
+    {
+      "id": "six309-independent-clean",
+      "title": "Final clean integration, independent coefficient and signed replay wall/CPU times",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/4d2ecd96bd5f01368e3af794841ba938dbbc87e8"
     }
   ],
   "milestones": [
@@ -571,7 +600,7 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have a reproducible producer subtotal for 2,049 distinct direct integrals at P. The independent audit of the 309-key extension awaits its public numerical record. The full linear finite coefficient is open.",
+      "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
       "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The earlier 70-graph light selection and the separate 31 top-current representatives retain their own published scopes.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
@@ -587,7 +616,7 @@
           ]
         },
         {
-          "label": "Producer direct subtotal · raw ε⁰ at s4",
+          "label": "Verified direct subtotal · raw ε⁰ at s4",
           "kind": "other",
           "unit": "GeV⁻²",
           "ref": [
@@ -601,7 +630,7 @@
           ]
         },
         {
-          "label": "Producer direct subtotal · exponential finite at s4",
+          "label": "Verified direct subtotal · exponential finite at s4",
           "kind": "other",
           "unit": "GeV⁻²",
           "ref": [
@@ -642,7 +671,9 @@
         "gg-top-current-release",
         "gg-top-current-ids",
         "six309-release",
-        "six309-sum"
+        "six309-sum",
+        "six309-independent-scope",
+        "six309-independent-values"
       ]
     },
     {
@@ -2637,13 +2668,24 @@
           "unit": "s",
           "value": 13.12,
           "detail": "12.90 s user and 0.22 s system. No kernel integration runs during this replay."
+        },
+        {
+          "label": "Independent two-rule physical evaluation · all 309 kernels",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-independent-values",
+            "historical_independent_two_rule_seconds"
+          ]
         }
       ],
       "source_ids": [
         "six309-run",
         "six309-clean-time",
         "six309-release",
-        "six309-check"
+        "six309-check",
+        "six309-independent-values",
+        "six309-independent-scope"
       ]
     },
     {
@@ -2703,15 +2745,161 @@
         "dh-directed-routes",
         "dh-check"
       ]
+    },
+    {
+      "id": "six309-independent-clean",
+      "stage": "Amplitude evaluation",
+      "workload": "Independent six-box integration and final clean replays",
+      "summary": "The independent solver rebuilt both quadrature rules for all 309 kernels. Separate standard-library checks consumed stored coefficients to replay the independently calculated integrals and the larger signed sums. A separate extractor rebuilt four helicity-weight witnesses from the native fits.",
+      "event": "Archived 500 GeV event P, μ = mₜ.",
+      "convention": "Each measurement is one separate process. Some numerical jobs overlapped. CPU is the sum of process user and system time, with one BLAS thread where relevant.",
+      "source_ids": [
+        "six309-independent-clean",
+        "six309-independent-scope"
+      ],
+      "measurements": [
+        {
+          "label": "Fresh two-rule integration · 309 kernels · wall",
+          "kind": "wall",
+          "value": 58.64,
+          "unit": "s"
+        },
+        {
+          "label": "Fresh two-rule integration · 309 kernels · CPU",
+          "kind": "cpu",
+          "value": 56.95,
+          "unit": "s"
+        },
+        {
+          "label": "Independent coefficients and signed checks · wall",
+          "kind": "wall",
+          "value": 1.93,
+          "unit": "s"
+        },
+        {
+          "label": "Full 1,986 and 2,049 replay with controls · wall",
+          "kind": "wall",
+          "value": 9.5,
+          "unit": "s"
+        },
+        {
+          "label": "Full 1,986 and 2,049 replay with controls · CPU",
+          "kind": "cpu",
+          "value": 9.18,
+          "unit": "s"
+        },
+        {
+          "label": "Four native helicity-weight witnesses · wall",
+          "kind": "wall",
+          "value": 49.15,
+          "unit": "s"
+        }
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "six309-independent-precision",
+      "kind": "independent",
+      "label": "Independent physical audit · 309 massive-factorised kernels and signed direct sums",
+      "summary": "A separate integration and tensor calculation covered every new kernel, including the 244 triangle kernels, the 29 six-line box kernels and the 36 seven-line box kernels. Independent signed contractions checked the 309 increment and the 1,986- and 2,049-key subtotals at the archived point. The independent-minus-released finite difference is negative in both measure conventions.",
+      "scope": "The fixed-chart kernel calculations use separate contours and regulator expansions. Checking the loop label removes 12 spurious pinch candidates from the historical 108 and leaves 96 genuine identities. The Born numerator weights remain the archived fits. These comparisons measure observed differences, with no general error bound or refit of common numerator bias. The complete physical single-light coefficient still needs omitted direct requests and induced IBP weights. The lower-side logarithm is checked at the cut. For D0934 and D0938, individual helicities resolve conjugation much more strongly than the spin sums.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, bare unaveraged HV per light flavour.",
+      "convention": "For each word the scale is the larger of one and the largest absolute independent Laurent coefficient. Absolute differences for the physical finite increment use GeV⁻². The exponential finite convention includes exp(2γᴱε).",
+      "measurements": [
+        {
+          "label": "Largest discrepancy · 244 triangle kernels",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "six309-independent-values",
+            "per_mask_all_309",
+            "238",
+            "max_scaled_diff_vs_stored"
+          ]
+        },
+        {
+          "label": "Largest discrepancy · 29 six-line box kernels",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "six309-independent-values",
+            "per_mask_all_309",
+            "235",
+            "max_scaled_diff_vs_stored"
+          ]
+        },
+        {
+          "label": "Largest discrepancy · 36 seven-line box kernels",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "six309-independent-values",
+            "per_mask_all_309",
+            "239",
+            "max_scaled_diff_vs_stored"
+          ]
+        },
+        {
+          "label": "309 signed increment · absolute raw finite difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-independent-values",
+            "physical_comparison",
+            "n_l1",
+            "abs_diff_raw_by_order",
+            "0"
+          ]
+        },
+        {
+          "label": "309 signed increment · absolute exponential finite difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-independent-values",
+            "physical_comparison",
+            "n_l1",
+            "abs_diff_fin"
+          ]
+        },
+        {
+          "label": "Genuine propagator cancellation checks",
+          "kind": "count",
+          "unit": "identities",
+          "ref": [
+            "six309-independent-values",
+            "corrected_pinch_checks",
+            "summary",
+            "pinch_count"
+          ]
+        },
+        {
+          "label": "D0938 · largest helicity change under conjugation, exponential finite",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "six309-independent-values",
+            "independent_per_helicity",
+            "D0938",
+            "single_helicity_max_rel_change_fin"
+          ]
+        }
+      ],
+      "source_ids": [
+        "six309-independent-values",
+        "six309-independent-check",
+        "six309-independent-reference",
+        "six309-independent-scope",
+        "six309-sum"
+      ]
+    },
     {
       "id": "six309-third-pole",
       "kind": "independent",
       "label": "Six-box third pole · exact rational kernel residues",
       "summary": "At the stored chart a direct calculation multiplies the massless triangle’s double infrared pole by the other loop’s simple ultraviolet residue. It reproduces the support of all 496 factorised kernels using rational parameter integrals. Contracting these residues with the stored fitted Born weights gives a separate, small signed ε⁻³ residual.",
-      "scope": "The 496 rational residues cover the 187 earlier factorised kernels and the 309 new ones. A further 1,490 pinned direct keys give a negligible projected third pole. The 63 sector-151 additions give zero at both boundaries. The original production integral and the rational diagnostic have different numerical residuals. An exact amplitude-level cancellation remains open. The separate full physical audit awaits its public numerical record.",
+      "scope": "The 496 rational residues cover the 187 earlier factorised kernels and the 309 new ones. A further 1,490 pinned direct keys give a negligible projected third pole. The 63 sector-151 additions give zero at both boundaries. The original production integral and the rational diagnostic have different numerical residuals. An exact amplitude-level cancellation remains open. The independently reviewed finite calculation also retains a nonzero third-pole residual on these fitted inputs.",
       "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV.",
       "convention": "Bare unaveraged HV Born interference per light flavour in GeV⁻². The scalar kernel residues are exact at the fixed chart, while the Born weights come from the archived numerical fits.",
       "measurements": [
@@ -2777,15 +2965,16 @@
         "six309-rational-pole",
         "six309-rational-method",
         "six309-rational-scope",
-        "six309-sum"
+        "six309-sum",
+        "six309-independent-values"
       ]
     },
     {
       "id": "six309-coverage",
       "kind": "internal",
-      "label": "Six-box direct integrals · reconciliation and producer subtotal",
+      "label": "Six-box direct integrals · independently verified subtotals",
       "summary": "The 1,677 original keys, the 63 sector-151 additions and the 309 new massive-factorised keys have empty pairwise intersections. The 1,986 subtotal combines the original keys with the 309 and omits the 63. The cumulative 2,049 includes all three sets. The 309 contribute on four light graphs.",
-      "scope": "The producer result is reproducible by separate graph contractions and by merged weights using the stored projected inputs. The new keys add zero to D0937, D0939 and the separate zero-light D0496 control. The complete six-graph integral and physical single-light interference are open. The separate physical audit of the new increment awaits its public numerical record.",
+      "scope": "The producer result is reproducible by separate graph contractions and by merged weights using the stored projected inputs. The new keys add zero to D0937, D0939 and the separate zero-light D0496 control. The complete six-graph integral and physical single-light interference are open. Independent massive-kernel evaluation and signed assembly verified the 309 increment and the 1,986- and 2,049-key subtotals. The checks use the archived numerical numerator weights.",
       "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -2900,7 +3089,10 @@
         "six309-sum",
         "six309-release",
         "six309-check",
-        "six-box"
+        "six-box",
+        "six309-independent-values",
+        "six309-independent-check",
+        "six309-independent-scope"
       ]
     },
     {
