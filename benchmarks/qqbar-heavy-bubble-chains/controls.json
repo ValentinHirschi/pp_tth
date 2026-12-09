@@ -1,0 +1,265 @@
+{
+ "schema": "qqbar-heavy-bubble-chains/controls/1",
+ "note": "each control is build.compute(name): one deliberate mutation of the release computation",
+ "controls": [
+  {
+   "name": "census_inject_closed_higgs",
+   "mutation": "add D074 (a closed-Higgs route, other-factorised) to the class",
+   "must_fail": [
+    "K_census"
+   ],
+   "observed": {
+    "K_census": "D074: not an s-channel chain (other-factorised) (threshold class of 23 with unique light siblings)"
+   },
+   "all_failing_checks": [
+    "K_census"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "census_inject_coupled",
+   "mutation": "add D185 (a coupled route) to the class",
+   "must_fail": [
+    "K_census"
+   ],
+   "observed": {
+    "K_census": "D185: not an s-channel chain (coupled) (threshold class of 23 with unique light siblings)"
+   },
+   "all_failing_checks": [
+    "K_census"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "census_inject_double_heavy",
+   "mutation": "add D680 (two top loops; not single-heavy) to the class",
+   "must_fail": [
+    "K_census"
+   ],
+   "observed": {
+    "K_census": "D680: not single-heavy n_l^0 (light0_top2_ghost0) (threshold class of 23 with unique light siblings)"
+   },
+   "all_failing_checks": [
+    "K_census"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "swap_light_siblings",
+   "mutation": "exchange the light siblings of the two Abelian incoming-vertex graphs",
+   "must_fail": [
+    "V1b_route_B_vs_A_class_b"
+   ],
+   "observed": {
+    "V1b_route_B_vs_A_class_b": "2.03e-01 (threshold 1e-14)"
+   },
+   "all_failing_checks": [
+    "V1b_route_B_vs_A_class_b",
+    "V1c_route_B_native_light_vs_A_class_b"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "pi_loop_sign",
+   "mutation": "drop the fermion-loop sign of pi_t",
+   "must_fail": [
+    "C1_pi_t_vs_public_P_h_s",
+    "V1a_route_B_vs_A_class_a",
+    "V1b_route_B_vs_A_class_b"
+   ],
+   "observed": {
+    "C1_pi_t_vs_public_P_h_s": "2.00e+00 (threshold 1e-12)",
+    "V1a_route_B_vs_A_class_a": "2.00e+00 (threshold 1e-12)",
+    "V1b_route_B_vs_A_class_b": "2.00e+00 (threshold 1e-14)"
+   },
+   "all_failing_checks": [
+    "C1_pi_t_vs_public_P_h_s",
+    "E2_correction_is_exactly_2",
+    "E3_allowance_vs_review",
+    "P2_pi_poles",
+    "P3_pi_t_absorptive_part",
+    "P5_pi_t_vs_producer",
+    "V1a_route_B_vs_A_class_a",
+    "V1b_route_B_vs_A_class_b",
+    "V1c_route_B_native_light_vs_A_class_b"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "pi_wrong_i0",
+   "mutation": "pi_t on the -i0 sheet (wrong Feynman prescription)",
+   "must_fail": [
+    "P3_pi_t_absorptive_part",
+    "C1_pi_t_vs_public_P_h_s",
+    "C2_two_top_bubbles_vs_public",
+    "V1a_route_B_vs_A_class_a"
+   ],
+   "observed": {
+    "P3_pi_t_absorptive_part": "2.00e+00 (threshold 1e-45)",
+    "C1_pi_t_vs_public_P_h_s": "1.78e+00 (threshold 1e-12)",
+    "C2_two_top_bubbles_vs_public": "1.71e+00 (threshold 1e-10)",
+    "V1a_route_B_vs_A_class_a": "2.39e+00 (threshold 1e-12)"
+   },
+   "all_failing_checks": [
+    "C1_pi_t_vs_public_P_h_s",
+    "C2_two_top_bubbles_vs_public",
+    "E2_correction_is_exactly_2",
+    "E3_allowance_vs_review",
+    "P3_pi_t_absorptive_part",
+    "P4_pi_t_massless_limit",
+    "P5_pi_t_vs_producer",
+    "V1a_route_B_vs_A_class_a",
+    "V1b_route_B_vs_A_class_b",
+    "V1c_route_B_native_light_vs_A_class_b"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "pi_massless",
+   "mutation": "massless bubble (m^2 = 1e-40 s) in place of the top bubble",
+   "must_fail": [
+    "C1_pi_t_vs_public_P_h_s",
+    "V1a_route_B_vs_A_class_a",
+    "V1b_route_B_vs_A_class_b"
+   ],
+   "observed": {
+    "C1_pi_t_vs_public_P_h_s": "3.21e-01 (threshold 1e-12)",
+    "V1a_route_B_vs_A_class_a": "9.79e-01 (threshold 1e-12)",
+    "V1b_route_B_vs_A_class_b": "1.01e+00 (threshold 1e-14)"
+   },
+   "all_failing_checks": [
+    "C1_pi_t_vs_public_P_h_s",
+    "C2_two_top_bubbles_vs_public",
+    "E2_correction_is_exactly_2",
+    "E3_allowance_vs_review",
+    "P3_pi_t_absorptive_part",
+    "P5_pi_t_vs_producer",
+    "V1a_route_B_vs_A_class_a",
+    "V1b_route_B_vs_A_class_b",
+    "V1c_route_B_native_light_vs_A_class_b"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "coarse_quadrature",
+   "mutation": "tanh-sinh step 1/2 in the second pi_t evaluation",
+   "must_fail": [
+    "P1_pi_t_quadrature"
+   ],
+   "observed": {
+    "P1_pi_t_quadrature": "1.80e-03 (threshold 1e-40)"
+   },
+   "all_failing_checks": [
+    "P1_pi_t_quadrature"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "undoubled_error_terms",
+   "mutation": "the producer's defect: class (a) variation terms from un-doubled totals",
+   "must_fail": [
+    "E1_allowance_two_paths",
+    "E2_correction_is_exactly_2",
+    "E3_allowance_vs_review"
+   ],
+   "observed": {
+    "E1_allowance_two_paths": "5.00e-01 (threshold 1e-06)",
+    "E2_correction_is_exactly_2": "[1, 1] (threshold [1.99999999, 2.00000001])",
+    "E3_allowance_vs_review": "5.00e-01 (threshold 1e-08)"
+   },
+   "all_failing_checks": [
+    "E1_allowance_two_paths",
+    "E2_correction_is_exactly_2",
+    "E3_allowance_vs_review"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "transport_wrong_sign",
+   "mutation": "scale transport with (mu^2)^{-2 eps}",
+   "must_fail": [
+    "T1_scale_transport_class_b",
+    "T2_scale_transport_class_a_except_1TeV_soft_boxes"
+   ],
+   "observed": {
+    "T1_scale_transport_class_b": "1.73e+00 (threshold 1e-14)",
+    "T2_scale_transport_class_a_except_1TeV_soft_boxes": "3.26e+00 (threshold 1e-14)"
+   },
+   "all_failing_checks": [
+    "T1_scale_transport_class_b",
+    "T2_scale_transport_class_a_except_1TeV_soft_boxes"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "gluon_without_ghost",
+   "mutation": "the gluon-bubble chains without their ghost partners",
+   "must_fail": [
+    "I1_uv_ir_pole_identities"
+   ],
+   "observed": {
+    "I1_uv_ir_pole_identities": "5.00e-02 (threshold 1e-14)"
+   },
+   "all_failing_checks": [
+    "I1_uv_ir_pole_identities"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "coulomb_with_beta",
+   "mutation": "Coulomb ratio with the top velocity beta instead of v_rel = 2 beta/(1 + beta^2)",
+   "must_fail": [
+    "I2_coulomb_phase_identity"
+   ],
+   "observed": {
+    "I2_coulomb_phase_identity": "4.90e-01 (threshold 5e-12)"
+   },
+   "all_failing_checks": [
+    "I2_coulomb_phase_identity"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "soft_box_pi_swapped",
+   "mutation": "pi_t in place of pi_l in the soft-box propagation",
+   "must_fail": [
+    "S1_soft_box_light_shift_vs_public"
+   ],
+   "observed": {
+    "S1_soft_box_light_shift_vs_public": "2.63e-01 (threshold 1e-06)"
+   },
+   "all_failing_checks": [
+    "S1_soft_box_light_shift_vs_public"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "native_without_fix",
+   "mutation": "the public-logarithm native runs in place of the corrected ones",
+   "must_fail": [
+    "X1_native_with_causal_log_fix"
+   ],
+   "observed": {
+    "X1_native_with_causal_log_fix": "2.15e-08 (threshold 1e-12)"
+   },
+   "all_failing_checks": [
+    "X1_native_with_causal_log_fix"
+   ],
+   "fails_as_stated": true
+  },
+  {
+   "name": "native_fix_in_both",
+   "mutation": "the corrected native runs in place of the public-logarithm ones",
+   "must_fail": [
+    "X2_native_without_fix_shows_the_defect"
+   ],
+   "observed": {
+    "X2_native_without_fix_shows_the_defect": "1.48e-14 (threshold >1e-9 expected)"
+   },
+   "all_failing_checks": [
+    "X2_native_without_fix_shows_the_defect"
+   ],
+   "fails_as_stated": true
+  }
+ ]
+}

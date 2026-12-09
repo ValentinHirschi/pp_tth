@@ -1,0 +1,76 @@
+{
+ "schema": "qqbar-heavy-bubble-chains/costs/1",
+ "environment": "shared multi-user host, load average ~300 during the runs; one thread per process; python -B; no Cargo build, no cluster jobs",
+ "this_package": {
+  "interpreter": "CPython 3.14, standard library only (decimal at 60 digits)",
+  "build_py_check": {
+   "wall_s": 1.4,
+   "max_rss_MB": 28
+  },
+  "verify_py": {
+   "wall_s": 15.7,
+   "of_which_15_negative_controls_wall_s": 13.1,
+   "max_rss_MB": 28
+  },
+  "verify_py_self_test": {
+   "wall_s": 15.3,
+   "note": "the 15 corruptions reuse the one rebuild and control run"
+  },
+  "clean_archive_verify": "recorded in the release record (verify from an empty directory holding a git archive of the commit)"
+ },
+ "native_route_C": {
+  "note": "fixtures/native-crosscheck.json.gz; numpy, sympy and mpmath for the public engine; fresh massive-bubble kernel at N = 80; process max RSS 73-75 MB; process wall including start-up ~5 s (class a) and ~15 s (class b)",
+  "runs": {
+   "a-archived-causal": {
+    "wall_s": 2.44,
+    "cpu_s": 2.4
+   },
+   "a-archived-public": {
+    "wall_s": 2.52,
+    "cpu_s": 2.48
+   },
+   "a-authors-causal": {
+    "wall_s": 2.36,
+    "cpu_s": 2.32
+   },
+   "a-authors-public": {
+    "wall_s": 2.34,
+    "cpu_s": 2.31
+   },
+   "b-archived-causal": {
+    "wall_s": 12.11,
+    "cpu_s": 11.87
+   },
+   "b-archived-public": {
+    "wall_s": 12.16,
+    "cpu_s": 11.98
+   },
+   "b-authors-causal": {
+    "wall_s": 12.59,
+    "cpu_s": 12.05
+   },
+   "b-authors-public": {
+    "wall_s": 12.9,
+    "cpu_s": 12.71
+   }
+  }
+ },
+ "producer": {
+  "note": "from the producer's hand-off (sha256 3c89779c...), single thread, load average ~240-300",
+  "census_classification_s": 0.23,
+  "pi_top_checks_s": 3.97,
+  "analytic_chains_and_calibrations_s": 10.12,
+  "class_a_resewing_11_graphs_both_scales_wall_s": {
+   "archived": 2.27,
+   "authors": 2.35
+  },
+  "class_b_native_12_graphs_both_scales_wall_s": {
+   "archived": 11.9,
+   "authors": 12.4
+  },
+  "assembly_all_events_s": 1.46,
+  "full_rerun_wall_s": 132.9,
+  "peak_rss_MB": 83,
+  "reused_not_rerun": "stored public N44 one-loop kernels (public cold cost 482 s / 476 s per event)"
+ }
+}

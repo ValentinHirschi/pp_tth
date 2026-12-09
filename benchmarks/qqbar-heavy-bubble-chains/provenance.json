@@ -1,0 +1,98 @@
+{
+ "schema": "qqbar-heavy-bubble-chains/provenance/1",
+ "package_sha256": {
+  "README.md": "090a2d87385946f4889ffc54a20d380f45f547818ea65edc84b3cdfb6d093f5c",
+  "build.py": "bb431ff435c06b60584e104cc5c003319e3405a30c33c0901fcb986d5b98adf8",
+  "census.py": "14cc9ffaafc3ec36b33807ea621beaf21b98016264fc0d072e91bdc6e2ff1e09",
+  "decnum.py": "753d9cb0158d76b2be1c605bb7bec3c8cd817a47a2b6694bbca6281518f43c5f",
+  "tables.py": "6be2cd749dacd79cbb7eaec5e10e075e7fe3b21025834fea32b12a93cc0e4d44",
+  "verify.py": "fb45bb9b34aee4faeb9dba05ef5a52006a1f1c91328b1ded8fdc52e551275fbf",
+  "results.json": "9a18be0c9f27af45c79a0f476e9893a31b24ee9d5a00acb3d99c08ed5fc11e72",
+  "controls.json": "4b72539e0cd27ed6c9a4abf58b1391193e7a24049c72142de77c91adf53cd234",
+  "costs.json": "460f317d32cd66344794479b81eb98728c462779f2d02b854483eef680aecaa3",
+  "native/run_native.py": "292e7f94051f456d381b92fa2781455bd609ddf09b1d123b847a693eaec9f2d7",
+  "native/causal_log.py": "f58aca9b71b91f1cc13016fbc5abdd1fbb7f76e512151cf50c450ee6a3bc0b57",
+  "native/heavy_blocks.py": "75a90747761a58a8dedbb0b740e6b453aac581d9fece2db94fa5f0079f01a4b0",
+  "fixtures/routes-single-heavy.json.gz": "ad1d7fd5fe9a4aa52f5b1de63b4d604e1604e2fcfdf9e5608cbe6b48bb65a20e",
+  "fixtures/producer-values.json.gz": "91e92d09c3d40ad3d940e226e533ed9b5462a56352d54403dcb6ec2f9babaa9e",
+  "fixtures/native-crosscheck.json.gz": "a21df0f8943d0aea99222fd91acdd8235b03d3def4d64957173a7f53ad9f3283",
+  "fixtures/review-findings.json": "8c070cec39e6958a333fa57227a110d4b6ddb542f809ced93dd4d6f2866733ad"
+ },
+ "public_inputs_sha256": {
+  "tc_results": {
+   "path": "benchmarks/qqbar-bridge-top-current/results.json",
+   "sha256": "d8f009e4e7cf89048c63e99a5530d4aa69169cb43d4e1e376c83bba258a5fe37"
+  },
+  "tc_production": {
+   "path": "benchmarks/qqbar-bridge-top-current/fixtures/production-and-refinements.json.gz",
+   "sha256": "23c2461dc5588ad6f2a9a17399b32cdb6b076fdde0fa61a9df720a9ea9b2ea02"
+  },
+  "tc_points": {
+   "path": "benchmarks/qqbar-bridge-top-current/fixtures/points.json",
+   "sha256": "172454a1dd4ba0b74c4829109f39414de8acceba52bba44bc54e4040d0dc102d"
+  },
+  "partners_run_archived": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/run-archived-one.json.gz",
+   "sha256": "3c7c5107b25adaf91936689a1262ee22dd34e9436e13f7b266b50c78fd771b1d"
+  },
+  "partners_run_authors": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/run-authors1tev-one.json.gz",
+   "sha256": "b4910364f74cfe328bc55acbad65aa3c1678ed6c89f01689775f78ea7f097efb"
+  },
+  "partners_run_analytic": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/run-analytic.json.gz",
+   "sha256": "4702ccc8913cedcb4d3cc42e8ed012ca89b50c21ec14bffa89ef90af15af045b"
+  },
+  "partners_results": {
+   "path": "benchmarks/qqbar-bridge-partners/results.json",
+   "sha256": "005f5985f2b8073f7ec10b009daa25af897063ebfea3f675c74f2249d78f3f06"
+  },
+  "partners_census_module": {
+   "path": "benchmarks/qqbar-bridge-partners/census_partners.py",
+   "sha256": "bb99503814a76476cf6d0a9c5186c0dee6446e599eb66001ecfaf2482d75a14a"
+  },
+  "light_routes_87": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+   "sha256": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9"
+  },
+  "double_heavy_fixed_events": {
+   "path": "double_heavy_double_virtual/fixtures/fixed_events.json.gz",
+   "sha256": "d8d5d7afaac1f59a2cd171ca4a8f961d929b52b55e8bd91d0ba1bfa64f139f9d"
+  },
+  "double_heavy_census": {
+   "path": "double_heavy_double_virtual/fixtures/census.json",
+   "sha256": "bc1b6c183250bf7a8487dd3c991b2ac8b581bc98c438b5d872a625424f7d281f"
+  },
+  "soft_box_results": {
+   "path": "benchmarks/qqbar-bridge-soft-box-check/results.json",
+   "sha256": "4af708fd516afc91162745014e6ffff890ca911723175722e70dbdc5d6bd5e19"
+  },
+  "public_sectors_py": {
+   "path": "benchmarks/gg-factorized-top-current/sectors.py",
+   "sha256": "e0f6a7f3b9b1154149904a424b7d625aeda260a8eb777ec373de80097c502788"
+  },
+  "native_bridge_py": {
+   "path": "benchmarks/qqbar-bridge-top-current/bridge.py",
+   "sha256": "d85fcfd0ccea4d6635f6538fd268ad9f030d07088c8115c85c169978e09fc79d"
+  },
+  "native_partners_py": {
+   "path": "benchmarks/qqbar-bridge-partners/partners.py",
+   "sha256": "62bbb147c36680e53b7ffdf07e1c8aaaad2201cf688de0b049c4e2e71e894df4"
+  },
+  "native_qq_bridge_py": {
+   "path": "benchmarks/qqbar-bridge-partners/qq_bridge.py",
+   "sha256": "75fda4234d5fc61eb92a02663b311ca381558790ab3f1a69004ef4badd8a4014"
+  }
+ },
+ "fixtures_sha256_uncompressed": {
+  "fixtures/routes-single-heavy.json.gz": "647f5557e82b54f0e7c7e33598cd4120ae81b657ae795dc713339ef666775b5a",
+  "fixtures/producer-values.json.gz": "e21d0d56d572c642eb1ae9b423639ace4080eef3e2e5161eb86227de46e73ac8",
+  "fixtures/native-crosscheck.json.gz": "8108ab979c963446bb86bd84f57b639b3da8127a8e3731c60dfc82f77d892b0a",
+  "fixtures/review-findings.json": "8c070cec39e6958a333fa57227a110d4b6ddb542f809ced93dd4d6f2866733ad"
+ },
+ "sources": {
+  "producer_handoff_sha256": "3c89779cf2975d223a0bc738fafee0e50d4c29f5913554f0e1d8675f593a9db5",
+  "independent_review_sha256": "a7fe684d662e7af7392790ccaaab00e5eb7f7ea297e14f08bc34477d585a4ef4",
+  "note": "the producer's and the reviewer's working directories are private; the fixtures carry the numbers used"
+ }
+}
