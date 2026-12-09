@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c",
+  "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -2927,6 +2927,90 @@
       "title": "gg closed-Higgs open-top non-Abelian vertices 32 · byte pins of the bundled fixtures (producer, review, release runs; redactions)",
       "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/fixtures/pins.json",
       "revision": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+    },
+    {
+      "id": "f4l-readme",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · README: grouped classes, parents and chain, rotation and literal rows, S95 control, overlap, coverage 26/36, anchors, diagnostics kept separate, corrected final check, costs",
+      "path": "reduction/sector247_common_four_line/README.md",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-projections",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · projections: Laurent series (s4, s0) of total/induced/direct, per-row split, radii, spin/orientation diagnostics, anchor, review and final-check records",
+      "path": "reduction/sector247_common_four_line/projections.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-provenance",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · provenance: gates, producer cold-replay and spin-fit costs, public row union at f948f47, pinned inputs",
+      "path": "reduction/sector247_common_four_line/provenance.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-clean",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · clean-archive receipt (pre-amend revision 4de9502): replay, final check and 28 tests",
+      "path": "reduction/sector247_common_four_line/clean-replay.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-verify",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · release replay: certificate, literal rows and roots, S95 control, anchors, contractions, comparisons, diagnostics, final check",
+      "path": "reduction/sector247_common_four_line/release.py",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-tests",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · 28 positive and corruption tests",
+      "path": "reduction/sector247_common_four_line/test_release.py",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-archive",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · clean Git-archive verifier",
+      "path": "reduction/sector247_common_four_line/verify_archive.py",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-replay-check",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · corrected final check on the producer's full cold-replay products (exit 0, mutations)",
+      "path": "reduction/sector247_common_four_line/replay-check.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-replay-check-py",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · corrected final-check stage replacing the strict same_json",
+      "path": "reduction/sector247_common_four_line/replay_check.py",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-spin",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · producer spin/orientation fits, low-worker fit-loop repair and cross-checks (comparison only)",
+      "path": "reduction/sector247_common_four_line/spin.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-review",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · independent review receipt: IBP rows, fresh fields, different elimination, ordering, anchor",
+      "path": "reduction/sector247_common_four_line/review.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-anchor",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · parametric scalar anchor of the four masters at three events",
+      "path": "reduction/sector247_common_four_line/anchor.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-manifest",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · immutable manifest of the private replay/spin products (self pin excluded)",
+      "path": "reduction/sector247_common_four_line/replay-spin-manifest.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
+    },
+    {
+      "id": "f4l-producer",
+      "title": "Native 247 → 212, 228 · T1[18,19], T1[25,26] · producer handoff: plans, exact fits, S95 control, costs",
+      "path": "reduction/sector247_common_four_line/producer.json",
+      "revision": "ae42e20c2460ab405dc92ccd6bc3b0951fa9c580"
     }
   ],
   "milestones": [
@@ -2988,7 +3072,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0937+D0939 per light flavour raw finite +0.007167698852780776 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0937+D0939 per light flavour raw finite +0.007167698852780776 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0937+D0939 per light flavour raw finite −1.210293326443612 × 10⁻⁴ and +4.15747760951144 × 10⁻³ GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -3113,6 +3197,38 @@
             "raw",
             "0"
           ]
+        },
+        {
+          "label": "500 GeV · native 247 → 212, T1[18]+T1[19] (complete grouped class, partial projection) · D0937+D0939 per light flavour · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "500 GeV · native 247 → 228, T1[25]+T1[26] (complete grouped class, partial projection) · D0937+D0939 per light flavour · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
         }
       ],
       "source_ids": [
@@ -3148,7 +3264,9 @@
         "r3-release",
         "t139-release",
         "n165-readme",
-        "n165-projections"
+        "n165-projections",
+        "f4l-readme",
+        "f4l-projections"
       ]
     },
     {
@@ -3158,7 +3276,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). It makes 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents have no public value, so no physical 247 total exists. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) have released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes have no released value.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) have released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes have no released value. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0496 raw finite +2.799963023411247 × 10⁻⁴ and +8.798805317971063 × 10⁻² GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -3373,6 +3491,38 @@
             "2Re",
             0
           ]
+        },
+        {
+          "label": "500 GeV · native 247 → 212, T1[18]+T1[19] (complete grouped class, partial projection) · D0496 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "500 GeV · native 247 → 228, T1[25]+T1[26] (complete grouped class, partial projection) · D0496 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
         }
       ],
       "source_ids": [
@@ -3421,7 +3571,9 @@
         "d24-readme",
         "d24-results",
         "c32-readme",
-        "c32-results"
+        "c32-results",
+        "f4l-readme",
+        "f4l-projections"
       ]
     },
     {
@@ -10731,7 +10883,7 @@
           "kind": "wall",
           "unit": "s",
           "value": null,
-          "detail": "Not computed: at 9740de1 rows 5–10, 17–26 and exterior parents were open; at bd1fb45 rows 5–10, 17–22, 25, 26 and exterior parents still have no public value."
+          "detail": "Not computed: at 9740de1 rows 5–10, 17–26 and exterior parents were open; at bd1fb45 rows 5–10, 17–22, 25, 26 and exterior parents then had no public value; at ae42e20 rows 5–10, 17, 20–22 and exterior parents still have none."
         }
       ],
       "source_ids": [
@@ -14204,6 +14356,343 @@
       "source_ids": [
         "c32-results",
         "c32-readme"
+      ]
+    },
+    {
+      "id": "f4l-cost",
+      "stage": "IBP reduction",
+      "workload": "Native 247 → 212 and 228 · T1[18,19], T1[25,26] · producer cold replays, spin fits, original fits, review and release validation",
+      "summary": "Producer jobs on a shared 384-core node (load 170–3,100) under GNU time and a cgroup monitor with a memory freeze guard: cold replay 212 took 2 h 31 m 55 s elapsed including 3,031 s frozen (22,942 s tree CPU, 11.1 GiB tree peak), 228 1 h 13 m 33 s (130 s frozen, 15,435 s, 11.4 GiB). The spin fits are separate: 212 2 h 15 m 11 s (891 s frozen, 15,357 s, 3.7 GiB), 228 1 h 44 m 55 s (330 s frozen, 12,481 s, 3.5 GiB). The original plan discovery took 1,010 s / 438 s and the exact chain fits 1,514 s / 1,587 s with 20 workers. The review took about 1.5 CPU-h (2.5 GB). Release validation is seconds: final check on the full products 4.8 s, replay 2.5 s, 28 tests 27 s, clean archive 28.6–38 s by run.",
+      "scope": "Separate measurements that must not be added: elapsed includes frozen periods, while tree CPU and peak memory are separate quantities and are not summed across jobs. Spin fits are listed apart from the column-16 replays. Release validation timings are not cold fits. Cover rows 18, 19, 25 and 26 of this one 247 row at the archived event only.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Producer elapsed, frozen, CPU and memory from its GNU time and cgroup monitor; local release stages single-threaded under GNU time. Clean-archive times by actual run: tracked receipt 4de9502 (29.14 s), release steward on ae42e20 (34.55 + 3.24 + 0.17 s), coordinator (30.46 s), dashboard steward (28.59 s).",
+      "measurements": [
+        {
+          "label": "Cold replay 212 (replay.sh, NPROC 4, exit 1 on metadata) · elapsed including frozen periods (2 h 31 m 55 s)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 9115
+        },
+        {
+          "label": "Cold replay 212 (replay.sh, NPROC 4, exit 1 on metadata) · frozen by the memory guard",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay212np4",
+            "frozen_seconds"
+          ]
+        },
+        {
+          "label": "Cold replay 212 (replay.sh, NPROC 4, exit 1 on metadata) · tree CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay212np4",
+            "tree_cpu_seconds"
+          ]
+        },
+        {
+          "label": "Cold replay 212 (replay.sh, NPROC 4, exit 1 on metadata) · tree peak memory",
+          "kind": "other",
+          "unit": "GiB",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay212np4",
+            "tree_peak_GiB"
+          ]
+        },
+        {
+          "label": "Cold replay 228 (replay.sh, NPROC 4) · elapsed including frozen periods (1 h 13 m 33 s)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4413
+        },
+        {
+          "label": "Cold replay 228 (replay.sh, NPROC 4) · frozen by the memory guard",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay228np4",
+            "frozen_seconds"
+          ]
+        },
+        {
+          "label": "Cold replay 228 (replay.sh, NPROC 4) · tree CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay228np4",
+            "tree_cpu_seconds"
+          ]
+        },
+        {
+          "label": "Cold replay 228 (replay.sh, NPROC 4) · tree peak memory",
+          "kind": "other",
+          "unit": "GiB",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "replay228np4",
+            "tree_peak_GiB"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 212 (NPROC 2) · elapsed including frozen periods (2 h 15 m 11 s)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 8111
+        },
+        {
+          "label": "Spin/orientation fit 212 (NPROC 2) · frozen by the memory guard",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin212",
+            "frozen_seconds"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 212 (NPROC 2) · tree CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin212",
+            "tree_cpu_seconds"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 212 (NPROC 2) · tree peak memory",
+          "kind": "other",
+          "unit": "GiB",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin212",
+            "tree_peak_GiB"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 228 (NPROC 2) · elapsed including frozen periods (1 h 44 m 55 s)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6295
+        },
+        {
+          "label": "Spin/orientation fit 228 (NPROC 2) · frozen by the memory guard",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin228",
+            "frozen_seconds"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 228 (NPROC 2) · tree CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin228",
+            "tree_cpu_seconds"
+          ]
+        },
+        {
+          "label": "Spin/orientation fit 228 (NPROC 2) · tree peak memory",
+          "kind": "other",
+          "unit": "GiB",
+          "ref": [
+            "f4l-provenance",
+            "producer_observed_costs",
+            "spin228",
+            "tree_peak_GiB"
+          ]
+        },
+        {
+          "label": "Spin fit 212 · fit loop only · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "212",
+            "fit",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Spin fit 228 · fit loop only · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "228",
+            "fit",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Original plan discovery 212",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-producer",
+            "targets",
+            "212",
+            "target_plan",
+            "discovery_wall_seconds"
+          ]
+        },
+        {
+          "label": "Original plan discovery 228",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-producer",
+            "targets",
+            "228",
+            "target_plan",
+            "discovery_wall_seconds"
+          ]
+        },
+        {
+          "label": "Original exact chain fit 212 (20 workers) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-producer",
+            "targets",
+            "212",
+            "fit",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Original exact chain fit 228 (20 workers) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-producer",
+            "targets",
+            "228",
+            "fit",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Original fit · mean per prime (212)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-producer",
+            "targets",
+            "212",
+            "fit",
+            "per_prime_mean_seconds"
+          ]
+        },
+        {
+          "label": "Independent review · total CPU (≈ 1.5 CPU-h)",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5400
+        },
+        {
+          "label": "Independent review · peak memory (k extraction)",
+          "kind": "other",
+          "unit": "GB",
+          "value": 2.5
+        },
+        {
+          "label": "Release · corrected final check on the full products (one process)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.78
+        },
+        {
+          "label": "Release · replay from exact coefficients incl. spin and final check",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2.54
+        },
+        {
+          "label": "Release · 28 tests",
+          "kind": "wall",
+          "unit": "s",
+          "value": 27.32
+        },
+        {
+          "label": "Release · optional parametric anchor, 3 events × 2 sectors",
+          "kind": "wall",
+          "unit": "s",
+          "value": 130
+        },
+        {
+          "label": "Tracked clean-archive receipt (4de9502) · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "f4l-clean",
+            "stage_seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Release steward re-verification of ae42e20 · clean archive, all stages",
+          "kind": "wall",
+          "unit": "s",
+          "value": 37.96
+        },
+        {
+          "label": "Coordinator public readback of ae42e20 · clean archive, all stages",
+          "kind": "wall",
+          "unit": "s",
+          "value": 30.46
+        },
+        {
+          "label": "Dashboard steward · clean archive of ae42e20, all stages",
+          "kind": "wall",
+          "unit": "s",
+          "value": 28.59
+        },
+        {
+          "label": "New phase-space point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: no second-event Born exists; it needs a new numerator, mask-247 weights, eleven plans and exact fits."
+        },
+        {
+          "label": "Physical 247 total or full amplitude",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not computed: at ae42e20 rows 5–10, 17, 20–22 and all exterior parents have no public value."
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-provenance",
+        "f4l-spin",
+        "f4l-producer",
+        "f4l-clean",
+        "f4l-archive"
       ]
     }
   ],
@@ -25448,7 +25937,7 @@
       "kind": "independent",
       "label": "Seven-line mask 247 → 215 · T1[78] and T1[79]",
       "summary": "All 297 occupied parent words reduce to daughters. Four orderings at one independent field point reproduced the two invariant daughter directions, and two native subloop orderings agree as functions of ε across 42 columns. A separate rational-regulator check reproduced the signed Born sums on both rows.",
-      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. A later release supplies two top directions of the 245 daughter. Its lower sectors and four other non-scaleless daughters remain open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition. A compiled PentagonFunctions++ substitution independently checks the two existing top rows using the archived rational weights. Release 9740de1 supplies combined-class values for rows 39–46 that replace the 215-only, ordering-dependent shares inside this whole-word diagnostic; they are never added to it or to its proper 17-row part. Only the restricted 78/79 sum combines with that release.",
+      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. A later release supplies two top directions of the 245 daughter. Its lower sectors and four other non-scaleless daughters remain open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition. A compiled PentagonFunctions++ substitution independently checks the two existing top rows using the archived rational weights. Release 9740de1 supplies combined-class values for rows 39–46 that replace the 215-only, ordering-dependent shares inside this whole-word diagnostic; they are never added to it or to its proper 17-row part. Only the restricted 78/79 sum combines with that release. Release ae42e20 (2026-12-09) supplies the complete grouped class of rows 18/19: the 215-only, ordering-dependent share of those rows inside this whole-word diagnostic is already contained, cannot be separated numerically and is never added to it, to its proper 17-row part or to any total.",
       "event": "Archived 500 GeV gg event, μ = mₜ = 173.3 GeV, mH = 125 GeV, sixteen helicities.",
       "convention": "Unaveraged bare 2 Re⟨B|M₂⟩ in GeV⁻² with unit couplings. The columns use the raw measure and the finite part after multiplication by exp(2γᴱε). D0937+D0939 is per light flavour, D0496 is one zero-light graph. Displayed projections use s4. The last Born mass normalization is exactly 1733/10 GeV. Bounds shown propagate the primary s4 transport uncertainty. The D0496 alternative fit measures a separate sensitivity.",
       "source_ids": [
@@ -25458,7 +25947,8 @@
         "feed247-review-doc",
         "feed245",
         "pf501-results",
-        "c247-release"
+        "c247-release",
+        "f4l-readme"
       ],
       "measurements": [
         {
@@ -27791,7 +28281,7 @@
       "kind": "internal",
       "label": "Mask 215 · native helicity packets reproduce the signed Born result through 13 exact columns",
       "summary": "The 442 ordinary and 52 six-line rational components from the cold full run enter the normal signed entry, which checks 520 real amplitude components through the finite term and reproduces the published D0937+D0939 and D0496 values and signed JSON exactly. The e9 Rust solver and an independent standard-library e11 differentiation agree on all 13 columns at two unused fields. The manifest authenticates 96 inputs and 21 fixtures and rejects a corrupted fixture before reading outputs.",
-      "scope": "Same fixed chart, physical source coefficients, selected equation plan and ordinary basis for both solver routes. The physical fold checks 12 of 19 master rows directly; rows 18, 19, 21, 45, 46, 78 and 79 rely on the shared transported T1 input. Release 19b1aa0 later checks T1[45,46] directly against that input (T1[45,46] direct records); rows 18, 19, 21, 78 and 79 remain transport-only. A common bias of the binary64 Cartesian fits is unmeasured. Finite samples test the exact reconstruction; no uniform degree theorem. The mask-247 feed is the separate #203 record and three native mask-255 periods remain open.",
+      "scope": "Same fixed chart, physical source coefficients, selected equation plan and ordinary basis for both solver routes. The physical fold checks 12 of 19 master rows directly; rows 18, 19, 21, 45, 46, 78 and 79 rely on the shared transported T1 input. Release 19b1aa0 later checks T1[45,46] directly against that input (T1[45,46] direct records); rows 18, 19, 21, 78 and 79 remain transport-only. A common bias of the binary64 Cartesian fits is unmeasured. Finite samples test the exact reconstruction; no uniform degree theorem. The mask-247 feed is the separate #203 record and three native mask-255 periods remain open. Release ae42e20 (2026-12-09) adds an independent parametric scalar anchor of the T1[18,19] masters (with T1[25,26]) at three events, ≤ 3.6 × 10⁻²² scaled (f4l-anchor); it does not refold mask 215.",
       "event": "Archived 500 GeV gg → tt̄H chart, 16 helicities.",
       "convention": "Raw, bare, unaveraged HV, unit couplings, GeV⁻². Coefficients are exact rational functions of ε for the fitted dyadic inputs.",
       "measurements": [
@@ -27891,7 +28381,8 @@
         "mask215-upstream-downstream",
         "mask215-upstream-fresh",
         "mask215-upstream-manifest",
-        "t145-release"
+        "t145-release",
+        "f4l-readme"
       ]
     },
     {
@@ -29679,7 +30170,7 @@
           "value": 20
         },
         {
-          "label": "Open four- and three-line rows (5–10, 17–26) · at 9740de1 (rows 23, 24 public from bd1fb45)",
+          "label": "Open four- and three-line rows (5–10, 17–26) · at 9740de1 (rows 23, 24 public from bd1fb45; 18, 19, 25, 26 from ae42e20)",
           "kind": "count",
           "unit": "rows",
           "value": 16
@@ -31123,7 +31614,7 @@
       "kind": "independent",
       "label": "T1[45,46] · direct Feynman-parameter evaluation against the frozen native bank at three charts",
       "summary": "T1[45] and T1[46] are evaluated directly from their momentum-space propagators (analytic bubble, two-sector Feynman/Lee–Pomeransky integration, exact truncated ε series), frozen at 10:32:31Z with no T1 differential equation, transport, compiled or witness input, and compared afterwards. At the archived 500 GeV chart all five canonical weights agree with the native bank (e951f88) to 1.32 × 10⁻²¹ (T1[45]) and 8.37 × 10⁻²¹ (T1[46]), 0.122 and 0.116 of the combined modelled error; s4, s0, D0937 s4 and compiled PentagonFunctions++ agree equally. Paper1 and fresh agree to ≤ 8.53 × 10⁻²¹. T1[45] has w0 = w1 = 0 exactly; T1[46] has w0 = −1/6 and Im w1 = −π/2.",
-      "scope": "Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46. Before 19b1aa0 both rows had transported values only. Comparators share the symbolic basis.m/roots.m definitions; the compiled comparator also shares the canonical basis, while the native bank is an independent DE route.",
+      "scope": "Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36 (count at 19b1aa0), and no independent IBP or D0409 anchor for rows 41–46. Before 19b1aa0 both rows had transported values only. Comparators share the symbolic basis.m/roots.m definitions; the compiled comparator also shares the canonical basis, while the native bank is an independent DE route.",
       "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
@@ -31305,7 +31796,7 @@
       "kind": "internal",
       "label": "T1[45,46] · second numerical method, unreduced integrand and routing",
       "summary": "An independent NumPy complex128 Cauchy-circle evaluation (Method B) agrees with the bank to 4.75 × 10⁻¹⁴ (T1[45]) and 7.32 × 10⁻¹¹ (T1[46]) at the archived chart; this is the worst ratio of the release (0.257 of the combined modelled error). An unreduced 3-D Cheng–Wu quadrature (Method C) confirms the analytic reduction to 8.0 × 10⁻⁸ on W_dot3 but stalls near 10⁻³ on W_unit. An exhaustive search finds exactly two unimodular maps of mask 214 into T1; the Z-paired one gives T1[45,46](E) = T1[39,40](E_Z), checked at 0.12 of the error.",
-      "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46. The Z identity validates T1[39,40] at the crossed event E_Z; release e0d4d6f checks them directly at the original charts (T1[39–44] direct records).",
+      "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36 (count at 19b1aa0), and no independent IBP or D0409 anchor for rows 41–46. The Z identity validates T1[39,40] at the crossed event E_Z; release e0d4d6f checks them directly at the original charts (T1[39–44] direct records).",
       "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
@@ -32062,7 +32553,7 @@
       "kind": "independent",
       "label": "T1[39–44] · direct Feynman-parameter evaluation against both T1 transports, the native bank and compiled values",
       "summary": "T1[39,40], T1[41,42] and T1[43,44] are computed from their momentum-space definitions: analytic massless l₂ bubble, rotated and sector-decomposed projective 2-D Lee–Pomeransky integral, and a Cauchy circle in ε. No T1 boundary value, transport, IBP table or repository native↔paper map enters. At archived 500 GeV and paper1 the 60 direct values (six rows × weights 0–4 × two charts) agree with the s4 and the s0 D0937 transports, the e951f88 native bank and compiled PentagonFunctions++ qd: at most 1.38 × 10⁻¹³ at 500 GeV and 8.47 × 10⁻¹² at paper1, both row 44, weight 4, at most 0.176 of the release tolerance. These two charts were exposed earlier: the inherited receipt 633c38cd was frozen before any T1 value was read, but the unpublished draft had already compared them. Only the fresh chart is new and blind.",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. The transports, the bank and the compiled values all start from published DEs and boundaries, so they are not independent of each other beyond the boundary.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. The transports, the bank and the compiled values all start from published DEs and boundaries, so they are not independent of each other beyond the boundary.",
       "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -32201,7 +32692,7 @@
       "kind": "independent",
       "label": "T1[39–44] · blind fresh 500.774 GeV chart, frozen before any fresh reference",
       "summary": "The direct values at the new fresh chart were frozen at 11:26:42Z (fresh_direct.json e2858533…) before bank-fresh or the compiled values were read. All 30 agree with the e951f88 native bank and with compiled qd to at most 1.33 × 10⁻¹³ (row 42), 0.141 of the tolerance. The review froze its own fresh values at 11:48:08Z with separate code and they agree at the same ratio. From native kinematics the native box words reproduce row/insertion in 36 entries at 8.9 × 10⁻⁴ of the tolerance, and 22 fresh controls are detected.",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. Blind at the fresh chart only, for both this package and the review.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Blind at the fresh chart only, for both this package and the review.",
       "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -32323,7 +32814,7 @@
       "kind": "external",
       "label": "T1[39–44] · published 30-digit benchmarks s1–s4, with explicit gaps above threshold",
       "summary": "Against the arXiv:2312.08131v2 30-digit benchmarks 100 entries are evaluated: s1 and s4 for all six rows and s2 and s3 for rows 41–44. The largest absolute difference is 1.28 × 10⁻⁷ (s3, row 41) and 8.85 × 10⁻⁸ (s1, row 43), limited by level-5 quadrature; the worst ratio to tolerance is 0.173 (s1). Rows 39 and 40 at s2 (q²/m_T² = 5.96) and s3 (4.05) lie above threshold and are not evaluated, neither here nor by the review.",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. Four (point, row) pairs are explicit gaps: rows 39/40 at s2 and s3.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Four (point, row) pairs are explicit gaps: rows 39/40 at s2 and s3.",
       "event": "Published benchmark points s1–s4 of arXiv:2312.08131v2, rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -32440,7 +32931,7 @@
       "kind": "independent",
       "label": "T1[39–44] · independent review methods: 1D polylog (rows 41–44) and 2D exact-ε series (rows 39/40)",
       "summary": "The review shares no code with the package. Rows 41–44 come from an exact 1D polylogarithm reduction with no contour angle and no Cauchy circle, accurate to about 37 digits and within 9 × 10⁻³⁷ of compiled values at all three charts. Rows 39/40 come from a separate non-projective 2D exact-ε-series method in clongdouble. The package agrees with the 1D values at 0.104 (500 GeV), 0.176 (paper1) and at most 0.173 (s1–s4) of the tolerance. Only the review’s fresh values were blind; its archived, paper1 and s1–s4 values were computed with references available. Its shipped solver reproduces the blind fixture, rows 41–44 to 4.6 × 10⁻³⁷ and rows 39/40 bit for bit.",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. Methods: the package’s rotated 2-D sector integral, the review’s 1D polylog (41–44) and 2D series (39/40). References, not methods: the D0937 s4/s0 transports, the e951f88 bank and the compiled PentagonFunctions++ fixture.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Methods: the package’s rotated 2-D sector integral, the review’s 1D polylog (41–44) and 2D series (39/40). References, not methods: the D0937 s4/s0 transports, the e951f88 bank and the compiled PentagonFunctions++ fixture.",
       "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -32536,7 +33027,7 @@
       "kind": "internal",
       "label": "T1[39–44] · corrected contour and quadrature error model, 550 acceptance comparisons",
       "summary": "The release acceptance test (revised_check.py) passes all 550 comparisons, including the review’s values, with worst ratio 0.176 (paper1). Its scopes are quadrature level 6 vs 5 at θ = 0.7, Cauchy r = 0.09/40 vs 0.15/48, clongdouble vs complex128, and the contour spread θ ∈ {0.35, 1.15} now at level 6. The inherited level-5 θ = 0.35 variant was quadrature under-convergence near the real pole u* = 1/(1 + v45), not contour dependence: it reached 2.0 × 10⁻⁶ (rows 41/42) and 2.7 × 10⁻⁵ (43/44) at paper1, inflated tolerances by 10³–10⁷ and is kept only as a diagnostic. Against the most accurate reference the true discrepancy is at most 0.92 of the revised budget at all 38 (chart, row) pairs. The inherited checker with the old scopes also still passes (0.173).",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. The ~2 × 10⁻¹² Cauchy scope on dotted rows 40/42/44 is r⁻⁷ roundoff amplification, a conservative budget. Weight 5 has no external reference and is informational against the review only.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. The ~2 × 10⁻¹² Cauchy scope on dotted rows 40/42/44 is r⁻⁷ roundoff amplification, a conservative budget. Weight 5 has no external reference and is informational against the review only.",
       "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -32669,7 +33160,7 @@
       "kind": "internal",
       "label": "T1[39–44] · 105 negative controls, routing uniqueness and native word identity",
       "summary": "All 105 negative controls are detected under the release tolerance: 18 other-lip (θ = −0.7), 18 e^{2εγ_E}, 9 other root sheet, 9 Euclidean-sign dot, 30 row interchanges and 21 kinematic 10⁻⁶ shifts. The weakest discrete control fails by 1.34 × 10¹² and the weakest kinematic one by 8.0 × 10⁵ (paper1, row 43, v34), which the inherited tolerance missed (0.31). Stdlib routing finds the unique bijection 213↔39/40, 87↔41/42, 151↔43/44 at all three charts, and four routing controls per chart break it. Native box words reproduce row/insertion in 144 inherited entries (0.0038). Six replay mutations of the package are rejected.",
-      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package. Controls cannot detect an error common to every route and reference (the T1 definition and the literal insertions), and the bubble 1/z5 ↔ 1/z7 swap is not added as a control.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Controls cannot detect an error common to every route and reference (the T1 definition and the literal insertions), and the bubble 1/z5 ↔ 1/z7 swap is not added as a control.",
       "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
@@ -41436,7 +41927,7 @@
       "kind": "independent",
       "label": "Native 247 → native 165 · T1[23] and T1[24] · complete grouped class, finite projections",
       "summary": "The complete grouped contribution of one fixed signed native-247 row on the two four-line directions T1[23] and T1[24] (native 165 = D1 D3 D6 D8 = T1 sector 149): sources 245, 231, 183 → mids 167, 181, 229 → 165, grouped by label before every reduction. Raw finite at s4: +0.3203731228289699 GeV⁻² for D0496 (nₗ⁰) and +0.007167698852780776 GeV⁻² for D0937+D0939 per light flavour (nₗ¹). The directions are X = Ḋ3 = T1[23]/(ε³√G4) and Y = (1−2ε) a Ḋ8 − ε (b/2) Ḋ3 = T1[24]/ε², with a = Q², b = Q² − mₜ² + P² and principal √G4 = +0.8645381056…. The release replay reproduces 126 producer values, 18 spin values and 16 independent central values; a clean-archive quick check of bd1fb45 by the dashboard steward passed (projections.json byte-identical, 24/24 tests).",
-      "scope": "A partial lower projection of one fixed signed 247 row at one chart: a building block, not a parent, channel or amplitude total and not a second-point result. Of the seven six-line daughters only 245, 231 and 183 contain 165; 173 contains D4 and is unreachable, so the mids are 167 ← {231, 183}, 181 ← {245, 183}, 229 ← {245, 231}. Mid 167 has no master but still feeds the target (715 mask-165 words); zeroing it changes all 16 X/Y comparisons. Mother basis 245 = (UNIT, MU) with the corrected membership; 165 masters [UNIT, I·D2]; mids 181/229 rotated to UNIT/DOT3. The private mask-231 rows-23/24 values are the order-dependent 231-only share; it is contained in this class (192/192 ledger cells) and is never added (adding it would wrongly give +0.4456 / +0.01148). Coverage of the 36 T1 rows below T1 223 (image of native 247): 22/36 public at bd1fb45, adding only rows 23 and 24 to the 20 public at f0d0124; rows 5–10, 17–22, 25, 26 and every exterior parent have no public value, so no physical 247 or channel total exists.",
+      "scope": "A partial lower projection of one fixed signed 247 row at one chart: a building block, not a parent, channel or amplitude total and not a second-point result. Of the seven six-line daughters only 245, 231 and 183 contain 165; 173 contains D4 and is unreachable, so the mids are 167 ← {231, 183}, 181 ← {245, 183}, 229 ← {245, 231}. Mid 167 has no master but still feeds the target (715 mask-165 words); zeroing it changes all 16 X/Y comparisons. Mother basis 245 = (UNIT, MU) with the corrected membership; 165 masters [UNIT, I·D2]; mids 181/229 rotated to UNIT/DOT3. The private mask-231 rows-23/24 values are the order-dependent 231-only share; it is contained in this class (192/192 ledger cells) and is never added (adding it would wrongly give +0.4456 / +0.01148). Coverage of the 36 T1 rows below T1 223 (image of native 247): 22/36 public at bd1fb45, adding only rows 23 and 24 to the 20 public at f0d0124; rows 5–10, 17–22, 25, 26 and every exterior parent then had no public value, so no physical 247 or channel total existed. Release ae42e20 (2026-12-09) adds T1[18,19] and T1[25,26] (f4l-projections): 26/36 for parent 247 alone; rows 5–10, 17, 20–22 and every exterior parent remain without public value.",
       "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
       "measurements": [
@@ -41644,7 +42135,8 @@
         "n165-projections",
         "n165-verify",
         "n165-tables",
-        "c247-release"
+        "c247-release",
+        "f4l-readme"
       ]
     },
     {
@@ -59920,6 +60412,2065 @@
         "c32-pins",
         "c32-results",
         "c32-readme"
+      ]
+    },
+    {
+      "id": "f4l-projections",
+      "kind": "independent",
+      "label": "Native 247 → 212 and 228 · T1[18,19] and T1[25,26] · complete grouped classes, finite projections",
+      "summary": "The complete grouped contribution of one fixed signed native-247 row on two pairs of four-line T1 directions at 500 GeV: native 212 = D3 D5 D7 D8 → T1 sector 86, rows 18/19 (parents 245, 246, 215; mids 244, 213, 214) and native 228 = D3 D6 D7 D8 → T1 sector 150, rows 25/26 (parents 245, 246, 231; mids 244, 229 and the master-free 230). Remainders of all parents are grouped by label before every reduction. The two native masters (UNIT, I·D1) are rotated to X = Ḋ3 and Y = (1−2ε)(Ḋ7 + Ḋ8) − ε Ḋ3; the literal basis.m rows are T1[18] = ε³√G5/z5 · X, T1[25] = ε³√G2/z5 · X and T1[19], T1[26] = ε²√C1((1−2ε)(1/z2+1/z3) − ε/z5) · Y (principal √G5 = +2.4262…, √G2 = +0.99104…, √C1 = +1.3455 i). Raw finite at s4: native 212 +2.799963023411247 × 10⁻⁴ (nₗ⁰) and −1.210293326443612 × 10⁻⁴ (nₗ¹); native 228 +8.798805317971063 × 10⁻² (nₗ⁰) and +4.15747760951144 × 10⁻³ GeV⁻² (nₗ¹). The release replay reproduces 168 producer values exactly, 80 independent-review values to 6.1 × 10⁻¹⁶ and 8 anchor-Born values; a clean-archive check of ae42e20 by the dashboard steward passed (projections.json byte-identical, 28/28 tests).",
+      "scope": "Partial lower projections of one fixed signed 247 row at one chart: building blocks, not parent, channel or amplitude totals, and no second-event Born. Rows 18/19 and 25/26 are distinct T1 directions with disjoint routing (212 and 228 share no target), disjoint from the 16 five-line rows and T1[23,24]; no sum with other 247 rows is shown. Rows 18/19 lie below T1 95: the released 247 → 215 whole-word diagnostic already contains a 215-only, ordering-dependent share of them, which these grouped values supersede; that share cannot be separated numerically and is never added to the old aggregate, its 17-row part or any total. Rows 25/26 contain ρ8 and overlap no earlier release. Coverage of the 36 T1 rows below T1 223 for parent 247 alone: 22/36 public at f948f47, 26/36 at ae42e20; rows 5–10, 17, 20–22 and every exterior parent remain outside this public union, so no physical 247 or channel total exists.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Producer values reproduced",
+          "kind": "count",
+          "unit": "values",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "producer_values_compared"
+          ]
+        },
+        {
+          "label": "Producer · max difference / largest order",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "producer_max_difference_relative_to_largest_order"
+          ]
+        },
+        {
+          "label": "Independent review values reproduced",
+          "kind": "count",
+          "unit": "values",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "review_values_compared"
+          ]
+        },
+        {
+          "label": "Independent review · max difference / largest order",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "review_max_difference_relative_to_largest_order"
+          ]
+        },
+        {
+          "label": "Public lower directions of the 247 row at ae42e20, parent 247 alone (22 at f948f47 + T1[18,19,25,26])",
+          "kind": "count",
+          "unit": "of 36",
+          "value": 26
+        },
+        {
+          "label": "Lower directions without a public value at ae42e20 (5–10, 17, 20–22)",
+          "kind": "count",
+          "unit": "rows",
+          "value": 10
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections",
+        "f4l-verify",
+        "f4l-provenance",
+        "c247-release",
+        "n165-readme"
+      ]
+    },
+    {
+      "id": "f4l-rows",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · individual signed T1 row contributions inside each grouped pair",
+      "summary": "Each grouped pair value is the sum of two signed row contributions, shown separately. Native 212, nₗ⁰: T1[18] −4.122565293735239 × 10⁻³ and T1[19] +4.402561596076364 × 10⁻³ cancel to +2.80 × 10⁻⁴; nₗ¹: +4.882260463865235 × 10⁻⁶ and −1.259115931082265 × 10⁻⁴. Native 228, nₗ⁰: T1[25] +8.918534732665186 × 10⁻² and T1[26] −1.197294146941235 × 10⁻³; nₗ¹: +4.334101926520083 × 10⁻³ and −1.766243170086428 × 10⁻⁴ GeV⁻² (raw finite, s4). The X rows' T1 coefficients start at ε⁻⁴ and the Y rows' at ε⁻³, cancelled by the literal ε³ and ε² factors.",
+      "scope": "The split depends on the chosen T1 row normalization (ε power, root and 1/z factors of basis.m) and is a presentation of the grouped pair value, not separately physical. Same scope as f4l-projections.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 · T1[18] signed contribution · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "per_row_finite_raw_s4",
+            "18"
+          ]
+        },
+        {
+          "label": "Native 212 · T1[19] signed contribution · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "per_row_finite_raw_s4",
+            "19"
+          ]
+        },
+        {
+          "label": "Native 212 · T1[18] signed contribution · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "per_row_finite_raw_s4",
+            "18"
+          ]
+        },
+        {
+          "label": "Native 212 · T1[19] signed contribution · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "per_row_finite_raw_s4",
+            "19"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[25] signed contribution · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "per_row_finite_raw_s4",
+            "25"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[26] signed contribution · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "per_row_finite_raw_s4",
+            "26"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[25] signed contribution · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "per_row_finite_raw_s4",
+            "25"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[26] signed contribution · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "per_row_finite_raw_s4",
+            "26"
+          ]
+        },
+        {
+          "label": "Native 212 · T1[18] · lowest Laurent order of its T1 coefficient",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "lowest_T1_coefficient_order",
+            "18"
+          ]
+        },
+        {
+          "label": "Native 212 · T1[19] · lowest Laurent order of its T1 coefficient",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "lowest_T1_coefficient_order",
+            "19"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[25] · lowest Laurent order of its T1 coefficient",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "lowest_T1_coefficient_order",
+            "25"
+          ]
+        },
+        {
+          "label": "Native 228 · T1[26] · lowest Laurent order of its T1 coefficient",
+          "kind": "count",
+          "unit": "ε power",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "lowest_T1_coefficient_order",
+            "26"
+          ]
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections"
+      ]
+    },
+    {
+      "id": "f4l-orders",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · Laurent poles of the grouped pairs at s4; ε⁻⁴ and ε⁻³ exactly zero",
+      "summary": "Signed raw ε⁻² and ε⁻¹ of the total for both pairs and flavours: native 212 nₗ⁰ +1.169082148 × 10⁻³ / +4.091596228 × 10⁻⁶, nₗ¹ −1.389849664 × 10⁻⁵ / −1.001355644 × 10⁻⁴; native 228 nₗ⁰ −1.226703702 × 10⁻³ / −2.163372535 × 10⁻³, nₗ¹ +9.193442545 × 10⁻⁶ / −4.662064012 × 10⁻⁵ GeV⁻². The two leading orders ε⁻⁴ and ε⁻³ vanish exactly in every case.",
+      "scope": "Bare, unsubtracted coefficients of partial projections: genuine partial poles that cancel only together with the other parents and rows, not an IR or UV pole check of any amplitude. Same scope as f4l-projections.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-1"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-3"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-4"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-1"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-3"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-4"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-1"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-3"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-4"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · total · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · total · raw ε⁻¹, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-1"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · total · raw ε⁻³ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-3"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · total · raw ε⁻⁴ (exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-4"
+          ]
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections"
+      ]
+    },
+    {
+      "id": "f4l-classes",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · induced/direct decomposition of the grouped pairs at s4",
+      "summary": "Induced means the eight-line upper-row tails; direct = total − induced is formed exactly on the coefficients before contraction. Raw finite: native 212 nₗ⁰ induced −2.414184831 × 10⁻³, direct +2.694181134 × 10⁻³; nₗ¹ −1.885583117 × 10⁻⁴ / +6.752897906 × 10⁻⁵; native 228 nₗ⁰ +4.355452036 × 10⁻² / +4.443353282 × 10⁻²; nₗ¹ +3.929621922 × 10⁻³ / +2.278556877 × 10⁻⁴ GeV⁻².",
+      "scope": "Bare coefficients of partial projections; the decomposition is exact, but the induced/direct split of the spin and orientation diagnostics is not measured. Same scope as f4l-projections.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · induced (eight-line upper-row tails) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "induced",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · induced (eight-line upper-row tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "induced",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · direct = total − induced · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "direct",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · direct = total − induced · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "direct",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · induced (eight-line upper-row tails) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "induced",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · induced (eight-line upper-row tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "induced",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · direct = total − induced · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "direct",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · direct = total − induced · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "direct",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · induced (eight-line upper-row tails) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "induced",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · induced (eight-line upper-row tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "induced",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · direct = total − induced · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "direct",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · direct = total − induced · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "direct",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · induced (eight-line upper-row tails) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "induced",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · induced (eight-line upper-row tails) · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "induced",
+            "s4",
+            "finite_with_exp"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · direct = total − induced · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "direct",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · direct = total − induced · exponential finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "direct",
+            "s4",
+            "finite_with_exp"
+          ]
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections"
+      ]
+    },
+    {
+      "id": "f4l-anchor",
+      "kind": "independent",
+      "label": "Native 247 → 212 and 228 · parametric scalar anchor of T1[18,19,25,26] at three events and S95 row-convention control",
+      "summary": "The four masters are recomputed without IBP or transport (method credited to the independent review): a massless bubble inserted into a two-mass triangle, the inner integral as a closed-form ₂F₁ and one Feynman-parameter quadrature, Taylor coefficients by a 32-point Cauchy circle (|ε| = 0.03). Times the principal roots they agree with the transported masters through weight 4 to 2.44 × 10⁻²² (archived: bank, s4, s0) and 3.61 × 10⁻²² (fresh and paper1 charts: bank), scaled as |Δ|/max(|value|, 1); root-sheet flips give 2.0 and √G5 ↔ √G2 1.48. Contracting the grouped exact coefficients with the anchor masters reproduces all eight finite values at 500 GeV to 4.4 × 10⁻²². Separately, the released S95 exact weights of graph D0409 (S86_5, S86_2plus3) taken through the same X/Y rotation and literal factors reproduce the released S95 rows 18 and 19 at every order to 9.9 × 10⁻⁴¹.",
+      "scope": "A scalar-master validation at all three events; the signed chart-specific reduction and the Born observable exist only at the archived 500 GeV event, and no fresh-chart Born is computed (that needs a new numerator, mask-247 weights, rows, plans and fits). The S95 control uses a different graph and fixes only the row conventions (rotation, ε powers, roots) of rows 18/19, not these values; rows 25/26 contain ρ8 and have no published coefficient control beyond the anchor. An earlier private statement that no T1 transport existed at another chart was wrong: the e951f88 bank holds all four rows at the fresh and paper1 charts.",
+      "event": "Masters: archived 500 GeV, fresh 500.774 GeV and paper1 1054.8 GeV charts. Born contraction and S95 control: archived 500 GeV only.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Parametric master anchor vs e951f88 bank · archived 500 GeV · max scaled difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "max_scaled_difference",
+            "archived|bank"
+          ]
+        },
+        {
+          "label": "Parametric master anchor vs s4 transport · archived · max scaled difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "max_scaled_difference",
+            "archived|s4"
+          ]
+        },
+        {
+          "label": "Parametric master anchor vs s0 boundary · archived · max scaled difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "max_scaled_difference",
+            "archived|s0"
+          ]
+        },
+        {
+          "label": "Parametric master anchor vs bank · fresh 500.77 GeV chart · max scaled difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "max_scaled_difference",
+            "fresh|bank"
+          ]
+        },
+        {
+          "label": "Parametric master anchor vs bank · paper1 1054.8 GeV chart · max scaled difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "max_scaled_difference",
+            "paper1|bank"
+          ]
+        },
+        {
+          "label": "Negative control · flipped root sheet",
+          "kind": "other",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "negative_controls",
+            "sheet"
+          ]
+        },
+        {
+          "label": "Negative control · √G5 ↔ √G2 swapped",
+          "kind": "other",
+          "unit": "scaled",
+          "ref": [
+            "f4l-projections",
+            "parametric_anchor",
+            "negative_controls",
+            "swap"
+          ]
+        },
+        {
+          "label": "Anchor-master Born at 500 GeV · finite values reproduced",
+          "kind": "count",
+          "unit": "values",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "anchor_born_values_compared"
+          ]
+        },
+        {
+          "label": "Anchor-master Born · max difference / largest order",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "comparisons",
+            "anchor_born_max_difference_relative_to_largest_order"
+          ]
+        },
+        {
+          "label": "S95 convention control (graph D0409) · rows 18/19 · max relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "S95_convention_control",
+            "max_relative_difference"
+          ]
+        },
+        {
+          "label": "S95 convention control · values compared",
+          "kind": "count",
+          "unit": "values",
+          "ref": [
+            "f4l-projections",
+            "S95_convention_control",
+            "values_compared"
+          ]
+        },
+        {
+          "label": "S95 negative control · flipped root sheet",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "S95_convention_control",
+            "negative_controls",
+            "sheet"
+          ]
+        },
+        {
+          "label": "S95 negative control · X ↔ Y exchanged",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "S95_convention_control",
+            "negative_controls",
+            "swapXY"
+          ]
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections",
+        "f4l-anchor",
+        "f4l-verify",
+        "f4l-review"
+      ]
+    },
+    {
+      "id": "f4l-review",
+      "kind": "independent",
+      "label": "Native 247 → 212 and 228 · independent review: IBP identities, fresh fields, different elimination, ordering",
+      "summary": "An independent review sub-agent with its own family, IBP generator, modular eliminator, chain and anchor matched every pruned row of all 28 plans of both chains and their alternate and k-alt variants to its own identities (191,955/191,955). At five 62-bit primes near 3·2⁶⁰, disjoint from all producer CRT, stability and fresh primes, all fitted functions agree with the producer's exact Q(ε) fit at 10 points for 212 (960 cells) and 8 for 228 (512 cells) in four configurations; twelve negatives are detected (doubled 215/231 source, dropped mid, MU by targets only, native 245 basis, Y without its ε term, Y sign flip). An own seed box and word order give the master pair (UNIT, Ḋ8) with a regular rotation: 1,437/1,437 and 1,739/1,739 target words agree. The grouped class is unchanged under plan changes and the k/k-alt subloop ordering (16/16), while 0/48 single-parent share components agree.",
+      "scope": "Fresh-field checks test the exact reconstruction at their own points, not an a-priori bound. Shares were evaluated only in fresh fields as ordering-dependent ledgers and are never published or added. The review did not run the producer's clean replay or the spin fits (producer-owned).",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Exact Q(ε) coefficients; finite-field ledgers modulo the listed primes. A cell is one function at one prime and one regulator value.",
+      "measurements": [
+        {
+          "label": "Independent IBP · pruned rows matched (28 plans, both chains and variants)",
+          "kind": "count",
+          "unit": "rows",
+          "ref": [
+            "f4l-review",
+            "ibp_rows",
+            "matched_exact"
+          ]
+        },
+        {
+          "label": "Independent IBP · rows",
+          "kind": "count",
+          "unit": "rows",
+          "ref": [
+            "f4l-review",
+            "ibp_rows",
+            "rows"
+          ]
+        },
+        {
+          "label": "Fresh fields · 62-bit primes disjoint from all producer primes",
+          "kind": "count",
+          "unit": "primes",
+          "value": 5
+        },
+        {
+          "label": "Fresh fields · native 212 cells equal to the producer's exact fit (10 points)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 960
+        },
+        {
+          "label": "Fresh fields · native 228 cells equal (8 points)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 512
+        },
+        {
+          "label": "Fresh fields · configurations (default, alternate plans, alternate target, k-alt)",
+          "kind": "count",
+          "unit": "configurations",
+          "value": 4
+        },
+        {
+          "label": "Negative controls detected (both targets)",
+          "kind": "count",
+          "unit": "controls",
+          "value": 12
+        },
+        {
+          "label": "Different elimination (UNIT, Ḋ8) · native 212 target words matched",
+          "kind": "count",
+          "unit": "words",
+          "value": 1437
+        },
+        {
+          "label": "Different elimination · native 228 target words matched",
+          "kind": "count",
+          "unit": "words",
+          "value": 1739
+        },
+        {
+          "label": "Grouped class equal under k vs k-alt ordering · per target",
+          "kind": "count",
+          "unit": "of 16",
+          "value": 16
+        },
+        {
+          "label": "Single-parent share components equal under k vs k-alt · per target",
+          "kind": "count",
+          "unit": "of 48",
+          "value": 0
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-review",
+        "f4l-projections"
+      ]
+    },
+    {
+      "id": "f4l-uncertainty",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · transport-only radii versus signed numerator diagnostics, kept separate",
+      "summary": "Reduction, projection and CRT are exact. The only modelled radii are the masters' T1 transport radii of the raw finite group totals, 7.47 × 10⁻²⁹ (212 nₗ¹) to 7.59 × 10⁻²⁷ GeV⁻² (228 nₗ⁰); s4 − s0 is at most 4.4 × 10⁻³⁰. The signed numerator diagnostics are separate measurements: D0496 P − L68 = +5.63951174294 × 10⁻¹³ (212) and −6.75906119496 × 10⁻¹² (228), D0939 − D0937 (column 19) = −1.94308497213 × 10⁻¹⁵ (212) and −2.56011240458 × 10⁻¹³ GeV⁻² (228), raw finite: 13–15 orders of magnitude above the transport radii and at most 2.0 × 10⁻⁹ of the column-16 values.",
+      "scope": "A transport radius covers masters only; it is neither the uncertainty of these values nor a total error. P − L68 tests one analytically zero quadratic c′ mode of the binary64 D0496 spin fit and the orientation difference one route choice; both are measured diagnostics of single fit choices, not upper bounds, and they do not bound the common degree-0/1 binary64 bias of the upstream numerator fits, which is unmeasured. No measured induced/direct split of these diagnostics exists.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · transport-only radius (masters only), raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "finite_raw_bound"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0496 (nₗ⁰) · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^0",
+            "total",
+            "finite_raw_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · transport-only radius (masters only), raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "finite_raw_bound"
+          ]
+        },
+        {
+          "label": "Native 212 → T1[18]+T1[19] · D0937+D0939 (nₗ¹) · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "212",
+            "born",
+            "n_l^1",
+            "total",
+            "finite_raw_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · transport-only radius (masters only), raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "finite_raw_bound"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0496 (nₗ⁰) · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^0",
+            "total",
+            "finite_raw_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · transport-only radius (masters only), raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "finite_raw_bound"
+          ]
+        },
+        {
+          "label": "Native 228 → T1[25]+T1[26] · D0937+D0939 (nₗ¹) · s4 − s0, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "targets",
+            "228",
+            "born",
+            "n_l^1",
+            "total",
+            "finite_raw_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68 (total kind), raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68 over the transport-only radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "over_column16_transport_radius_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68 relative to the column-16 value",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "relative_to_column16_total_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0939 − D0937 orientation (column 19), raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0939 − D0937 orientation, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "Native 212 · D0939 − D0937 over the transport-only radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "over_column16_transport_radius_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68 (total kind), raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68 over the transport-only radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "over_column16_transport_radius_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68 relative to the column-16 value",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "relative_to_column16_total_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0939 − D0937 orientation (column 19), raw finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0939 − D0937 orientation, exp finite (signed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "Native 228 · D0939 − D0937 over the transport-only radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^1",
+            "orientation_D0939_minus_D0937_col19",
+            "over_column16_transport_radius_raw"
+          ]
+        },
+        {
+          "label": "Common degree-0/1 bias of the upstream binary64 numerator fits",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Unmeasured; P − L68 and the orientation difference test single fit choices and do not bound it."
+        },
+        {
+          "label": "Induced/direct split of the spin and orientation diagnostics",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Not measured; the diagnostics are formed for the total (all weighted words) only."
+        },
+        {
+          "label": "D0496 colour route C − A (column 17 − 16) and column 18 for these rows",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Unmeasured for these rows."
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections"
+      ]
+    },
+    {
+      "id": "f4l-spin",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · alternative D0496 spin fits and column-19 orientation, order by order",
+      "summary": "The producer refitted the grouped chain on column 19 and on the c′ column (total kind). Alternative spin fits of D0496 are compared with the linear fit L68 through D_s = 6, 8: the quadratic fit through D_s = 6, 7, 8 gives P − L68 = c′(ε+1)(ε+2) = (2c′ + 3c′ε) + c′ε², and the linear fits through 6, 7 and 7, 8 give L67 − L68 = c′(1+ε)/2 and L78 − L68 = −c′(1+ε/2), all formed exactly on the Q(ε) coefficients before contraction; values are Laurent orders of the bare Born in GeV⁻² (ε⁻⁴, ε⁻³ zero). Spin fits: 72 (212) + 48 (228) = 120 exact functions, 194 CRT primes (12,028 bits), 4/4 fresh primes. Every native 212 spin function equals the producer's own fresh-prime engine values (144/144 cells); native 228 has only the producer comparison. The replay recomputes the 24 diagnostic values and 32 norms and matches the producer's printed values (max 3.35 × 10⁻¹²) and norms (exactly).",
+      "scope": "Total kind only; measured diagnostics of single fit choices, not bounds (see f4l-uncertainty). The spin fits used the producer's private repaired fit loop at NPROC = 2: the producer's chainL.py fails at NPROC ≤ 2 (empty first prime list); the repaired and original loops agree at 4 workers and the repair reconstructs identical functions at batch sizes 1, 2 and 4. That fitter is not distributed.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
+      "measurements": [
+        {
+          "label": "Native 212 · D0496 · packed column 19 = 2c′ + 3c′ε · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "packed_col19_2cprime_plus_3cprime_eps",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 · c′ε² · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "cprime_eps2",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 · L67 − L68 = c′(1+ε)/2 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "L67_minus_L68",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 · L78 − L68 = −c′(1+ε/2) · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "L78_minus_L68",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 · column 19 − (2+3ε)c′ (binary64 quantization) · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "col19_minus_(2+3eps)cprime_quantization",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68 · raw ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "laurent_raw_s4",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 212 · D0496 P − L68 · raw ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "212",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "laurent_raw_s4",
+            "-1"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 · packed column 19 = 2c′ + 3c′ε · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "packed_col19_2cprime_plus_3cprime_eps",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 · c′ε² · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "cprime_eps2",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 · L67 − L68 = c′(1+ε)/2 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "L67_minus_L68",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 · L78 − L68 = −c′(1+ε/2) · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "L78_minus_L68",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 · column 19 − (2+3ε)c′ (binary64 quantization) · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "col19_minus_(2+3eps)cprime_quantization",
+            "finite_raw"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68 · raw ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "laurent_raw_s4",
+            "-2"
+          ]
+        },
+        {
+          "label": "Native 228 · D0496 P − L68 · raw ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "targets",
+            "228",
+            "n_l^0",
+            "P_minus_L68_full_spin_shift",
+            "laurent_raw_s4",
+            "-1"
+          ]
+        },
+        {
+          "label": "Spin fit · native 212 exact functions",
+          "kind": "count",
+          "unit": "functions",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "212",
+            "fit",
+            "functions"
+          ]
+        },
+        {
+          "label": "Spin fit · native 228 exact functions",
+          "kind": "count",
+          "unit": "functions",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "228",
+            "fit",
+            "functions"
+          ]
+        },
+        {
+          "label": "Spin fits · CRT primes (each target)",
+          "kind": "count",
+          "unit": "primes",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "212",
+            "fit",
+            "crt_primes"
+          ]
+        },
+        {
+          "label": "Spin fits · CRT modulus",
+          "kind": "count",
+          "unit": "bits",
+          "ref": [
+            "f4l-spin",
+            "targets",
+            "212",
+            "fit",
+            "crt_bits"
+          ]
+        },
+        {
+          "label": "Native 212 spin functions vs producer fresh-prime engine (p = 4611686018427370037)",
+          "kind": "count",
+          "unit": "of 144",
+          "value": 144
+        },
+        {
+          "label": "Diagnostic values compared with the producer's",
+          "kind": "count",
+          "unit": "values",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "comparison_with_producer",
+            "values_compared"
+          ]
+        },
+        {
+          "label": "Diagnostic values · max relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "comparison_with_producer",
+            "max_relative_difference"
+          ]
+        },
+        {
+          "label": "Norms compared with the producer's",
+          "kind": "count",
+          "unit": "norms",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "comparison_with_producer",
+            "norms_compared"
+          ]
+        },
+        {
+          "label": "Norms · max relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "f4l-projections",
+            "spin_orientation_total_kind",
+            "comparison_with_producer",
+            "norms_max_relative_difference"
+          ]
+        },
+        {
+          "label": "c′ rows' column 0 equal to main nₗ⁰ column 19 (source cells)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 7732
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections",
+        "f4l-spin"
+      ]
+    },
+    {
+      "id": "f4l-replay",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · producer cold replays, corrected final check and pinned products",
+      "summary": "The producer reran its unchanged replay.sh for both targets from cold work directories (NPROC = 4): plans, the exact three-level chain fit and the contraction. Every exact function is identical (96/96 for 212, 64/64 for 228), both coefficient fixtures are byte-identical, the regenerated plans are equal and every signed physical field agrees (234/234 per target). For 212 the old strict same_json of out/top212.json exited 1 (rc 1) only on metadata: the frozen file predates the pinned contractL.py, which adds rows 25/26 to its convention text and basis_rows; nothing was edited or refitted and the exit stays on record. The corrected final stage compares the exact function set, fresh primes, fit and plan receipts, fixture bytes and all signed fields, requires exactly the metadata keys {convention, basis_rows, columns}, each basis row equal to the canonical paper row, and only the authorized extra rows 25/26 for 212; it exits 0 on the retained full products and detects 16/16 (212) and 17/17 (228) evidence mutations plus two real-product mutations each. CRT stopping depends on batch granularity (198 primes at 20 workers, 194 at 4) while the functions are identical. The 108 frozen inputs are unchanged. The producer milestone pins 60 files and 59 match; the 60th is its own rolling summary (old self pin), so the immutable manifest excludes the self pin and rehashes 76 files. A coordinator readback reproduced replay-check.json and replay-evidence.json.gz byte for byte from the retained full products (5.13 s).",
+      "scope": "Internal: the replays rerun the producer's own pipeline and frozen inputs, so a shared systematic error would repeat. The CRT check is conditional on the recovered height and held-out primes. Self-reported producer milestone time (19:40Z) is kept apart from the observed file time (19:30:52Z).",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Exact Q(ε) functions and the signed column fields of out/topQ.json; a mutation counts when the corrected stage fails on it.",
+      "measurements": [
+        {
+          "label": "Native 212 · exact rational functions identical (cold replay vs original)",
+          "kind": "count",
+          "unit": "of 96",
+          "value": 96
+        },
+        {
+          "label": "Native 228 · exact rational functions identical",
+          "kind": "count",
+          "unit": "of 64",
+          "value": 64
+        },
+        {
+          "label": "Native 212 · signed physical fields equal",
+          "kind": "count",
+          "unit": "fields",
+          "ref": [
+            "f4l-replay-check",
+            "targets",
+            "212",
+            "signed_column_fields_compared"
+          ]
+        },
+        {
+          "label": "Native 212 · signed physical fields differing",
+          "kind": "count",
+          "unit": "fields",
+          "ref": [
+            "f4l-replay-check",
+            "targets",
+            "212",
+            "signed_column_fields_differing"
+          ]
+        },
+        {
+          "label": "Native 228 · signed physical fields equal",
+          "kind": "count",
+          "unit": "fields",
+          "ref": [
+            "f4l-replay-check",
+            "targets",
+            "228",
+            "signed_column_fields_compared"
+          ]
+        },
+        {
+          "label": "Native 228 · signed physical fields differing",
+          "kind": "count",
+          "unit": "fields",
+          "ref": [
+            "f4l-replay-check",
+            "targets",
+            "228",
+            "signed_column_fields_differing"
+          ]
+        },
+        {
+          "label": "Native 212 · evidence mutations detected",
+          "kind": "count",
+          "unit": "of 16",
+          "value": 16
+        },
+        {
+          "label": "Native 228 · evidence mutations detected",
+          "kind": "count",
+          "unit": "of 17",
+          "value": 17
+        },
+        {
+          "label": "Real-product mutations detected (each target)",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 2
+        },
+        {
+          "label": "Native 212 · historical replay.sh exit (strict same_json, preserved)",
+          "kind": "count",
+          "unit": "exit code",
+          "ref": [
+            "f4l-projections",
+            "producer_clean_replay_final_check",
+            "historical_failure_preserved",
+            "212",
+            "replay_sh_exit"
+          ]
+        },
+        {
+          "label": "Corrected final check · exit (both targets)",
+          "kind": "count",
+          "unit": "exit code",
+          "ref": [
+            "f4l-replay-check",
+            "exit"
+          ]
+        },
+        {
+          "label": "CRT primes · original fit (20 workers)",
+          "kind": "count",
+          "unit": "primes",
+          "ref": [
+            "f4l-projections",
+            "producer_clean_replay_final_check",
+            "targets",
+            "212",
+            "crt_primes",
+            "original"
+          ]
+        },
+        {
+          "label": "CRT primes · cold replay (4 workers)",
+          "kind": "count",
+          "unit": "primes",
+          "ref": [
+            "f4l-projections",
+            "producer_clean_replay_final_check",
+            "targets",
+            "212",
+            "crt_primes",
+            "replay"
+          ]
+        },
+        {
+          "label": "Frozen producer inputs unchanged",
+          "kind": "count",
+          "unit": "of 108",
+          "value": 108
+        },
+        {
+          "label": "Private replay/spin products rehashed by the manifest",
+          "kind": "count",
+          "unit": "files",
+          "ref": [
+            "f4l-projections",
+            "private_replay_spin_manifest",
+            "files_pinned"
+          ]
+        },
+        {
+          "label": "Milestone sha256 pins matching (self pin excluded)",
+          "kind": "count",
+          "unit": "of 59",
+          "value": 59
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-projections",
+        "f4l-replay-check",
+        "f4l-replay-check-py",
+        "f4l-manifest",
+        "f4l-provenance"
+      ]
+    },
+    {
+      "id": "f4l-controls",
+      "kind": "internal",
+      "label": "Native 247 → 212 and 228 · release replay, 28 corruption tests and clean-archive checks",
+      "summary": "The release replay checks the SHA-256 of every repository input and fixture, certifies from the masks alone that the six-line daughters containing 212 are exactly {245, 246, 215} and those containing 228 exactly {245, 246, 231}, the mids, the sector map, literal rows and roots, then runs the S95 control and anchor with negative controls, contracts all classes at both boundaries, checks the review receipts, compares producer, review and anchor values, recomputes the diagnostics, reruns the corrected final check and verifies the manifest. The 28 tests reject, among others, a changed coefficient digit, an extra parent, a dropped mid, a wrong T1 sector, swapped rows, Y without its ε term, a wrong radicand or root sheet, a conjugated master, a flipped native phase, an overlapping review prime, a changed spin function, a flipped c′, a wrong orientation column, forged metadata and a self-pinning summary. A clean-archive check of ae42e20 by the dashboard steward passed: projections.json byte-identical, 28/28 tests, 28.59 s.",
+      "scope": "Internal regression and corruption checks on the shipped exact coefficients and evidence; they do not rerun plans, fits or the review. The tracked clean-replay.json records the pre-amend revision 4de9502 (identical except README cost lines and the receipt itself); ae42e20 was re-verified separately by the release steward, the coordinator (30.46 s) and the dashboard steward.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t).",
+      "convention": "Single-threaded Python with mpmath 1.4.1 on the shared release host; times are elapsed per stage, archive extraction excluded.",
+      "measurements": [
+        {
+          "label": "Release tests",
+          "kind": "count",
+          "unit": "tests",
+          "ref": [
+            "f4l-clean",
+            "tests",
+            "count"
+          ]
+        },
+        {
+          "label": "Release tests failed",
+          "kind": "count",
+          "unit": "tests",
+          "ref": [
+            "f4l-clean",
+            "tests",
+            "failed"
+          ]
+        },
+        {
+          "label": "Clean-archive check of ae42e20 by the dashboard steward · total (replay, final check, 28 tests)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 28.59
+        },
+        {
+          "label": "Dashboard steward · 28 tests",
+          "kind": "wall",
+          "unit": "s",
+          "value": 26.19
+        },
+        {
+          "label": "Dashboard steward · release replay",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2.29
+        },
+        {
+          "label": "Dashboard steward · final check",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.1
+        }
+      ],
+      "source_ids": [
+        "f4l-readme",
+        "f4l-verify",
+        "f4l-tests",
+        "f4l-archive",
+        "f4l-clean"
       ]
     }
   ],
