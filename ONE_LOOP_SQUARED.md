@@ -212,6 +212,23 @@ python -B one_loop_squared/eps1_500gev/release_eps1.py --check
 
 The tables, pins and `--check` of `500gev-positive` above are unchanged and still report ε¹ as `incomplete`.
 
+## Follow-on: ε¹ of the authors' 1 TeV event (`eps1_1tev`)
+
+```sh
+python -B one_loop_squared/eps1_1tev/release_eps1_1tev.py --check
+```
+
+[`one_loop_squared/eps1_1tev`](one_loop_squared/eps1_1tev/README.md) gives S[1] at the authors' 1 TeV event with the conventions of `eps1_500gev` and the scale of the released 1 TeV fixture (μ² = 30625 GeV²). It has both channels, bare and top-decoupled renormalized schemes kept separate, the signed n_l split, pairs and per-helicity values. M1 at ε³ comes from native depth-5 IBP weights and 155 direct physical-sheet integrations of all 69 distinct 3–5-line masters, frozen by the producer and shipped as raw records. ± is an **EMPIRICAL** two-representation error, not a rigorous bound. An independent signed review confirmed the values and required four revisions (contraction roundoff from `abs_term_sum`, the exact gg light loop, a master-level per-helicity sheet test and triangle undercoverage at ε¹–ε³). All four are incorporated and regression-tested; see that README.
+
+| Channel | Scheme | S[1] total (n_l = 5) | ± (empirical) |
+|---|---|---:|---:|
+| q q̄ | renormalized | −1.1140384808e−05 | 2.9e−10 |
+| q q̄ | bare | −1.0791837579e−05 | 3.9e−10 |
+| gg | renormalized | −8.4393342575e−06 | 6.1e−09 |
+| gg | bare | +1.1539811931e−06 | 7.0e−09 |
+
+The released 1 TeV fixtures and their replay are unchanged. The released gg renormalized nl2 ε⁰ value stands (the exact light loop agrees within 0.02σ), so no erratum is issued.
+
 # Historical release (500 GeV through ε⁻², 1 TeV complete)
 
 The sections below describe the original release. Its 500 GeV numbers stop at ε⁻² by construction and are superseded by the section above. Its 1 TeV numbers are current.

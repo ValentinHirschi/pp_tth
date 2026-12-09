@@ -1,0 +1,12 @@
+{
+ "schema": "private.one-loop-square-authors-positive.freeze-protocol/1",
+ "recorded_utc": "2026-12-09T11:43:14Z",
+ "commitment": "Primary/secondary representations, job parameters (src/jobs.txt, sha256 9dabb17a0ebf530bc808d75f59d477e6439f4d75b429a4db465a60ade1bc4835), evaluator (src/secdec1l_da81c79.py, sha256 02a26f6083e34830b94d42019d682d72268f6a100202cc244bb7b2dabc82697c) and error model (SAFETY = 5 x |primary - secondary| + 1e-13 max(1,|I|), the 500 GeV calibration) are fixed before any box/pentagon comparison with the authors' AMFlow data. results/masters_eps3.json will be written by src/collect.py without reading AMFlow values, hashed into results/freeze.json, and only then compared (src/heldout.py).",
+ "disclosed_deviation": "During production monitoring the 23 triangle records (direct a/b) and the pre-production smoke record were compared with the released conditioned AMFlow fit (src/vs_amflow.py) before freezing. Observed: eps^2 differences 6e-14..8e-11, eps^3 differences 7e-15..1.6e-9 against AMFlow eps^3 errors 4e-11..3e-9. Nothing (parameters, representations, safety factor) was changed as a result. Triangle held-out statistics are therefore reported as monitored, not blind; box and pentagon statistics are blind.",
+ "smoke_records_excluded": [
+  "9793428ce58bb7c5-direct-smoke"
+ ],
+ "central_variant_precommitted": "independent_positive (as at 500 GeV): AMFlow conditioned eps^-2..eps^0 for every master, exact elementary table eps^1..eps^3 + mpmath eps^4 for tadpoles/bubbles, this campaign's primary eps^1..eps^3 for all 3-5-line masters. Cross variant 'hybrid_published': released AMFlow eps^1, eps^2 + same eps^3. Gate control 'amflow_cubic': released AMFlow eps^3 for 3-5-line masters (refused as central by the original 1 TeV accuracy gate: 2 verified digits).",
+ "baseline_scale": "mu = m_t (mu^2 = 30625 GeV^2 exactly as the release; m_t from the binary64 PhaseSpacePoint 175.00000000000017); mu^2 = 1 GeV^2 only as scale-law control",
+ "amended_utc": "2026-12-09T11:44:00Z (pre-freeze, before any box/pentagon comparison)"
+}
