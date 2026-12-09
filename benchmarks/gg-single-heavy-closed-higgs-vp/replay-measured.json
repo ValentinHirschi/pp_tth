@@ -1,0 +1,192 @@
+{
+ "schema": "gg-single-heavy-closed-higgs-vp-52-replay-measured-v1",
+ "measured_utc": "2026-12-09T13:34Z..13:45Z",
+ "host": "itphlies (shared; 384 logical CPUs, 1-minute load average 265-285 during the runs); one process, OMP/OpenBLAS/MKL threads = 1",
+ "python": "nix python3 3.14.7 env with numpy, mpmath, sympy (/nix/store/7m1r2n97i2bydzz1jjwmwhy93dmzcpid-python3-3.14.7-env)",
+ "command": "python -B replay.py --python PY --run RUN [--graphs G1,G2] [--post-edit-default]",
+ "runs": [
+  {
+   "what": "partial tri8, the reviewer's two graphs, explicit --m 48 --lam-c 4.0",
+   "math_bitwise_equal": true,
+   "max_abs_graph_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "complex_family_quadrature",
+    "quadrature",
+    "timing"
+   ],
+   "run": "methodA-tri8-archived-mt",
+   "argv": [
+    "--point",
+    "archived",
+    "--mu2",
+    "mt2",
+    "--set",
+    "D0712,D0322",
+    "--control",
+    "none",
+    "--routes",
+    "full",
+    "--n",
+    "40",
+    "--m",
+    "48",
+    "--lam-c",
+    "4.0"
+   ],
+   "graphs": 2,
+   "wall_s": 18.7,
+   "cpu_s": 18.4,
+   "producer_total_s_full_file": 54.8
+  },
+  {
+   "what": "same, --post-edit-default (no --lam-c: post-11:30Z default auto)",
+   "math_bitwise_equal": false,
+   "math_differences": [
+    "D0712.raw",
+    "D0712.exp",
+    "D0712.helicity_raw",
+    "D0712.helicity_exp",
+    "D0322.raw",
+    "D0322.exp",
+    "D0322.helicity_raw",
+    "D0322.helicity_exp"
+   ],
+   "max_abs_graph_difference": 2.5897954446233255e-19,
+   "metadata_differences": [
+    "build_seconds",
+    "complex_family_quadrature",
+    "quadrature",
+    "timing"
+   ],
+   "run": "methodA-tri8-archived-mt",
+   "argv": [
+    "--point",
+    "archived",
+    "--mu2",
+    "mt2",
+    "--set",
+    "D0712,D0322",
+    "--control",
+    "none",
+    "--routes",
+    "full",
+    "--n",
+    "40",
+    "--m",
+    "48"
+   ],
+   "graphs": 2,
+   "wall_s": 16.4,
+   "cpu_s": 16.2,
+   "producer_total_s_full_file": 54.8
+  },
+  {
+   "what": "partial real32 (the reviewer's two bridge graphs)",
+   "math_bitwise_equal": true,
+   "max_abs_graph_difference": 0.0,
+   "metadata_differences": [
+    "atom_evaluator_routes",
+    "build_seconds",
+    "complex_family_quadrature",
+    "quadrature",
+    "timing"
+   ],
+   "run": "methodA-real32-archived-mt",
+   "argv": [
+    "--point",
+    "archived",
+    "--mu2",
+    "mt2",
+    "--set",
+    "D0861,D0369",
+    "--control",
+    "none",
+    "--routes",
+    "full",
+    "--n",
+    "40"
+   ],
+   "graphs": 2,
+   "wall_s": 16.7,
+   "cpu_s": 16.4,
+   "producer_total_s_full_file": 196.2
+  },
+  {
+   "what": "partial box12, one graph at 1 TeV, mu = m_t (automatic lambda_c scan)",
+   "math_bitwise_equal": true,
+   "max_abs_graph_difference": 0.0,
+   "metadata_differences": [
+    "atom_evaluator_routes",
+    "build_seconds",
+    "complex_family_quadrature",
+    "timing"
+   ],
+   "run": "methodA-box12-1TeV-mt",
+   "argv": [
+    "--point",
+    "authors1TeV",
+    "--mu2",
+    "mt2",
+    "--set",
+    "D1584",
+    "--control",
+    "none",
+    "--routes",
+    "full",
+    "--n",
+    "40",
+    "--m",
+    "48",
+    "--m4",
+    "64",
+    "--lam-c",
+    "auto"
+   ],
+   "graphs": 1,
+   "wall_s": 102.7,
+   "cpu_s": 101.1,
+   "producer_total_s_full_file": 2583.6
+  },
+  {
+   "what": "full tri8 file at 1 TeV, mu^2 = 1 (8 graphs, all subsets)",
+   "math_bitwise_equal": true,
+   "max_abs_graph_difference": 0.0,
+   "metadata_differences": [
+    "build_seconds",
+    "complex_family_quadrature",
+    "quadrature",
+    "timing"
+   ],
+   "run": "methodA-tri8-1TeV-mu1",
+   "argv": [
+    "--point",
+    "authors1TeV",
+    "--mu2",
+    "1",
+    "--set",
+    "S_line_on_H_triangle,K_line_on_H_triangle",
+    "--control",
+    "none",
+    "--routes",
+    "full",
+    "--n",
+    "40",
+    "--m",
+    "48",
+    "--lam-c",
+    "4.0"
+   ],
+   "graphs": 8,
+   "wall_s": 91.7,
+   "cpu_s": 90.3,
+   "producer_total_s_full_file": 54.0
+  }
+ ],
+ "exact_scale_transport": {
+  "what": "verify-side series.mu_shift of all 52 graphs x 16 helicities x 2 measures, mu = m_t -> mu^2 = 1 GeV^2, stdlib Python, best of 5",
+  "archived_s": 0.0126,
+  "1TeV_s": 0.0137
+ },
+ "not_replayed": "the remaining 25 shipped runs (literal producer cost of all 30 shipped runs: see costs.json); a full replay is python -B replay.py --python PY --run all"
+}

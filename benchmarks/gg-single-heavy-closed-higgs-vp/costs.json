@@ -1,0 +1,147 @@
+{
+ "producer_runs_shipped": {
+  "box12|1TeV|mt": {
+   "symbolic_build_at_event": 46.3,
+   "states_borns": 0.6,
+   "born_projected_forms": 7.2,
+   "atoms_and_assembly_both_measures": 2526.1,
+   "route_B": 2.1,
+   "total": 2583.6
+  },
+  "box12|1TeV|mu1": {
+   "symbolic_build_at_event": 44.9,
+   "states_borns": 0.6,
+   "born_projected_forms": 7.2,
+   "atoms_and_assembly_both_measures": 2399.7,
+   "route_B": 2.1,
+   "total": 2455.5
+  },
+  "box12|archived|mt": {
+   "symbolic_build_at_event": 35.7,
+   "states_borns": 0.5,
+   "born_projected_forms": 5.6,
+   "atoms_and_assembly_both_measures": 1854.1,
+   "route_B": 1.4,
+   "total": 1899.2
+  },
+  "box12|archived|mu1": {
+   "symbolic_build_at_event": 45.3,
+   "states_borns": 0.6,
+   "born_projected_forms": 6.5,
+   "atoms_and_assembly_both_measures": 1910.8,
+   "route_B": 1.7,
+   "total": 1965.8
+  },
+  "real32|1TeV|mt": {
+   "symbolic_build_at_event": 177.2,
+   "states_borns": 0.6,
+   "born_projected_forms": 4.0,
+   "atoms_and_assembly_both_measures": 27.1,
+   "route_B": 0.3,
+   "total": 210.3
+  },
+  "real32|1TeV|mu1": {
+   "symbolic_build_at_event": 145.1,
+   "states_borns": 0.5,
+   "born_projected_forms": 4.4,
+   "atoms_and_assembly_both_measures": 24.1,
+   "route_B": 0.4,
+   "total": 175.6
+  },
+  "real32|archived|mt": {
+   "symbolic_build_at_event": 167.7,
+   "states_borns": 0.5,
+   "born_projected_forms": 3.9,
+   "atoms_and_assembly_both_measures": 23.2,
+   "route_B": 0.3,
+   "total": 196.2
+  },
+  "real32|archived|mu1": {
+   "symbolic_build_at_event": 133.4,
+   "states_borns": 0.4,
+   "born_projected_forms": 6.3,
+   "atoms_and_assembly_both_measures": 19.0,
+   "route_B": 0.3,
+   "total": 160.0
+  },
+  "tri8|1TeV|mt": {
+   "symbolic_build_at_event": 45.9,
+   "states_borns": 0.5,
+   "born_projected_forms": 0.9,
+   "atoms_and_assembly_both_measures": 7.6,
+   "route_B": 0.2,
+   "total": 55.6
+  },
+  "tri8|1TeV|mu1": {
+   "symbolic_build_at_event": 45.5,
+   "states_borns": 0.5,
+   "born_projected_forms": 0.9,
+   "atoms_and_assembly_both_measures": 6.6,
+   "route_B": 0.1,
+   "total": 54.0
+  },
+  "tri8|archived|mt": {
+   "symbolic_build_at_event": 46.1,
+   "states_borns": 0.5,
+   "born_projected_forms": 0.9,
+   "atoms_and_assembly_both_measures": 6.9,
+   "route_B": 0.1,
+   "total": 54.8
+  },
+  "tri8|archived|mu1": {
+   "symbolic_build_at_event": 45.4,
+   "states_borns": 0.5,
+   "born_projected_forms": 1.0,
+   "atoms_and_assembly_both_measures": 7.1,
+   "route_B": 0.2,
+   "total": 54.5
+  }
+ },
+ "per_event_scale": {
+  "archived|mt": {
+   "cold_symbolic_setup_s": 261.3,
+   "event_scale_evaluation_s": 1885.9,
+   "total_s": 2150.3
+  },
+  "archived|mu1": {
+   "cold_symbolic_setup_s": 239.4,
+   "event_scale_evaluation_s": 1939.0,
+   "total_s": 2180.4
+  },
+  "1TeV|mt": {
+   "cold_symbolic_setup_s": 283.3,
+   "event_scale_evaluation_s": 2563.4,
+   "total_s": 2849.5
+  },
+  "1TeV|mu1": {
+   "cold_symbolic_setup_s": 249.7,
+   "event_scale_evaluation_s": 2433.0,
+   "total_s": 2685.1
+  }
+ },
+ "box_family_lambda_selection_note": "the box evaluation is dominated by the automatic lambda_c scan (eight complex128 builds per family); a fixed lambda_c takes about 2 min (producer README)",
+ "literal_producer_cost": {
+  "what": "measured process seconds (one core each, shared host at load 250-470) of the 36 non-superseded producer runs: 4 points x 3 sets, the redundant 24-graph bridge run, 15 controls, 6 variations, 2 light-sibling runs; superseded runs excluded",
+  "runs": 36,
+  "total_s": 19966.5,
+  "total_process_hours": 5.546,
+  "by_category_s": {
+   "controls": 8380.3,
+   "methodA": 10002.8,
+   "sibling": 39.7,
+   "variations": 1543.7
+  },
+  "scope": "the 52 VP insertions only: not the cost of the full two-loop amplitude, nor of the 128 excluded closed-Higgs routes, nor of the 61 released graphs"
+ },
+ "avoidable_parts_of_the_literal_cost": {
+  "mu2_1_recomputed_from_scratch_s": 4865.5,
+  "mu2_1_by_exact_transport": "measured here: 0.013 s per event for all 52 graphs x 16 helicities x 2 measures (replay-measured.json); the reviewer reports below 1 ms for the class-level transport",
+  "box_atoms_recomputed_in_3_box_controls_s": 6462.2,
+  "box_atom_reuse": "not measured: the polarization/Ward controls change only the numerators, so the invariant-only box atoms could be reused; the saving is an estimate, not a timing"
+ },
+ "projected_cost_per_new_event": {
+  "status": "extrapolation, not timed end-to-end",
+  "basis": "producer README: a fixed lambda_c box takes about 2 min instead of the 1899-2584 s automatic lambda_c scan; plus real32 (152-210 s) and tri8 (54-56 s) at one scale and exact transport to the other; the reviewer estimates 6-8 min per event",
+  "partial_timings_measured_here": "replay-measured.json (bitwise replays of single graphs and one full tri8 file on the same shared host)"
+ }
+}
