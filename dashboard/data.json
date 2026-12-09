@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T18:10:44Z",
-    "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+    "timestamp": "2026-12-09T18:44:37Z",
+    "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -574,8 +574,8 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23.",
-      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference. The eight of release 104ebe5 belong to the 56 coupled graphs; the other 48 (D098/D106, used there only as a control against the historic series, 14 current self-energies and 32 top-side loops) have no value in that package, and the eight are never added to the 12, 11 or 23 rows.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23. Release 889d7b6 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of the 14 light-quark two-loop self-energy routes of the s-channel gluon in full colour (12 nonzero, 2 exact zeros), at both events and scales in both measures. Six of them carry the earlier finite bare Abelian vacuum-polarization projection (C_F T_F, now stated to be in the exp measure); the new part is the whole C_A T_F increment, which adds to that projection, or all 14 replace it. It is a separate Feynman-gauge building block, not added to the 12, 11, 23 or the eight incoming graphs.",
+      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference. The eight of release 104ebe5 belong to the 56 coupled graphs; the other 48 (D098/D106, used there only as a control against the historic series, 14 current self-energies and 32 top-side loops) have no value in that package, and the eight are never added to the 12, 11 or 23 rows. The 14 s-channel gluon self-energy routes of release 889d7b6 are a Feynman-gauge building block whose C_A T_F part depends on the gauge parameter; they are disjoint from the 12, 11, 23, the eight incoming non-Abelian graphs and D098/D106, and their C_A T_F increment is counted once, on top of the C_F T_F projection of the historic six, never together with all 14.",
       "measurements": [
         {
           "label": "Top-line class · 500 GeV hard ε⁰ · real, μ = mₜ",
@@ -636,6 +636,18 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -1.8304301160684126e-07
+        },
+        {
+          "label": "500 GeV · 14 s-channel gluon self-energy routes · new C_A T_F increment (adds to the historic C_F T_F six) · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5964967094251824e-06
+        },
+        {
+          "label": "1 TeV · 14 s-channel gluon self-energy routes · new C_A T_F increment (adds to the historic C_F T_F six) · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.6124540678939946e-08
         }
       ],
       "source_ids": [
@@ -654,7 +666,10 @@
         "qb23-results",
         "qsb-release",
         "qin8-readme",
-        "qin8-results"
+        "qin8-results",
+        "qlg14-readme",
+        "qlg14-results",
+        "qlg14-light-doc"
       ]
     },
     {
@@ -6999,6 +7014,149 @@
         "d24-readme",
         "d24-replay",
         "d24-externals"
+      ]
+    },
+    {
+      "id": "qlg14-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "q q̄ s-channel gluon polarization 14 · exact derivation, eight charts, anchors and verification (release package)",
+      "summary": "Public receipts (README timing table, one core, Python 3.14): census 0.1 s, true derivation of the 12 nonzero routes with all routing maps plus the 60 five-flavour copies 5 s, the 8 charts from the exact forms 1.7 s, a new event (one chart, all subsets and fragments) 0.28 s, a scale transformation 0.28 s, comparison with the 64 earlier blocks about 12 s, anchors 0.3 s, self-test 11 s (6144 IBP identities about 8 s) and the full cold replay about 17 s. Dashboard steward rerun from a clean archive: warm + self-test + cold 38.6 s wall, with cold forms 4.9 s and results 11.1 s, self-test 10.6 s (IBP 7.8 s), new event one chart 0.16 s; quick verify 0.13 s.",
+      "scope": "Single-process standard-library timings for these 14 routes on a shared host. The native inventory generation (a pinned input), the producer's and reviewer's runs and a full q q̄ amplitude are not measured here and not added to other costs.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Wall times; public values transcribed from the package README, steward values measured with python3 -B from clean git archives (Python 3.14.10).",
+      "measurements": [
+        {
+          "label": "Public receipt · census",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.1
+        },
+        {
+          "label": "Public receipt · true derivation, 12 routes × all maps + 60 five-flavour copies",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5
+        },
+        {
+          "label": "Public receipt · 8 charts from the exact forms",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1.7
+        },
+        {
+          "label": "Public receipt · new event, one chart",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.28
+        },
+        {
+          "label": "Public receipt · scale transformation, one chart",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.28
+        },
+        {
+          "label": "Public receipt · comparison with the 64 earlier blocks (approx.)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 12
+        },
+        {
+          "label": "Public receipt · anchors",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.3
+        },
+        {
+          "label": "Public receipt · self-test",
+          "kind": "wall",
+          "unit": "s",
+          "value": 11
+        },
+        {
+          "label": "Public receipt · full cold replay (approx.)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 17
+        },
+        {
+          "label": "Steward · verify --warm --self-test --cold, clean archive of 889d7b6",
+          "kind": "wall",
+          "unit": "s",
+          "value": 38.59
+        },
+        {
+          "label": "Steward · same run on the follow-up maintenance commit (identical package except README wording and cold replica handling)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 39.08
+        },
+        {
+          "label": "Steward · cold forms.json (exact derivation)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.89
+        },
+        {
+          "label": "Steward · cold results.json",
+          "kind": "wall",
+          "unit": "s",
+          "value": 11.1
+        },
+        {
+          "label": "Steward · warm results.json",
+          "kind": "wall",
+          "unit": "s",
+          "value": 10.81
+        },
+        {
+          "label": "Steward · self-test",
+          "kind": "wall",
+          "unit": "s",
+          "value": 10.56
+        },
+        {
+          "label": "Steward · 6144 IBP identities",
+          "kind": "wall",
+          "unit": "s",
+          "value": 7.85
+        },
+        {
+          "label": "Steward · new event, one chart",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.156
+        },
+        {
+          "label": "Steward · scale transformation, one chart",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.154
+        },
+        {
+          "label": "Steward · quick verify",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.13
+        },
+        {
+          "label": "Native inventory generation",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: a pinned public input of the package."
+        },
+        {
+          "label": "Full two-loop q q̄ amplitude at a new point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: the timings cover these 14 routes only."
+        }
+      ],
+      "source_ids": [
+        "qlg14-readme",
+        "qlg14-verify"
       ]
     }
   ],
@@ -23301,7 +23459,7 @@
       "kind": "internal",
       "label": "8 of 56 coupled q q̄ nₗ routes · light-quark triangle pair and dressed g g g vertex on the incoming q q̄ g* vertex (40 five-flavour copies)",
       "summary": "The census of the pinned native inventories splits the 56 coupled one-flavour routes into 4 closed-light-triangle and 4 dressed-g g g incoming-vertex graphs (the eight), the Abelian dressed exchange D098/D106 ((C_F − C_A/2) T_F), 14 current self-energies and 32 top-side loops. The eight are the light-quark triangle in both orientations, D096 and D097 (H next to t) and D104 and D105 (H next to t̄), and the dressed three-gluon vertex D032, D034 (H next to t), D037, D039 (H next to t̄). Their 40 flavour-blind copies make the five-flavour value exactly 5 × one flavour. Four calibration graphs (D030/D035 g g g vertex × light bubble, D094/D102 Abelian vertex × light bubble, all members of the released 12 bridge partners) and the control pair D098/D106 are evaluated by the same code but are never added; the verifier rejects any release group that contains them.",
-      "scope": "A directed-topology Feynman-gauge subset: the light loop couples to the incoming vertex and nothing sits on the top side. It is not claimed gauge invariant (no gauge-parameter test), is not a physical channel total and is not the complete C_A T_F nₗ incoming vertex: C_A T_F nₗ colour also enters D098/D106, D094/D102 and D030/D035. There is no 31-graph subtotal and nothing here is added to the 12, 11 or 23 bridge-bubble graphs, the eight C_F T_F top-line graphs, or the other incoming-vertex, current self-energy and top-side pieces, which have no released value in this package. No counterterm and no one-loop square are included.",
+      "scope": "A directed-topology Feynman-gauge subset: the light loop couples to the incoming vertex and nothing sits on the top side. It is not claimed gauge invariant (no gauge-parameter test), is not a physical channel total and is not the complete C_A T_F nₗ incoming vertex: C_A T_F nₗ colour also enters D098/D106, D094/D102 and D030/D035. There is no 31-graph subtotal and nothing here is added to the 12, 11 or 23 bridge-bubble graphs, the eight C_F T_F top-line graphs, or the other incoming-vertex, current self-energy and top-side pieces, which have no released value in this package. No counterterm and no one-loop square are included. Release 889d7b6 (2026-12-09) evaluates the 14 s-channel gluon self-energy routes (also C_A T_F nₗ in part) as a separate class, disjoint from these eight; neither set is added to the other.",
       "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
       "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -23376,7 +23534,8 @@
         "qin8-census",
         "qin8-readme",
         "qin8-results",
-        "qin8-verify"
+        "qin8-verify",
+        "qlg14-census"
       ]
     },
     {
@@ -28199,6 +28358,1042 @@
         "d24-replay",
         "d24-costs"
       ]
+    },
+    {
+      "id": "qlg14-scope",
+      "kind": "internal",
+      "label": "14 q q̄ nₗ routes · light-quark two-loop self-energy of the s-channel gluon (7 with H next to t, 7 next to t̄), full colour",
+      "summary": "The census of the pinned native inventories finds 14 one-particle-irreducible current self-energies among the 56 coupled one-flavour routes (87 nₗ routes in all): 4 quark self-energy insertions (D091, D092, D099, D100), 2 gluon exchanges inside the loop (D093, D101), 4 light triangles with a g g g vertex (D031, D033, D036, D038), 2 gluon loops with a light bubble on one line (D014, D017) and 2 four-gluon tadpoles (D086, D087, exact scaleless zeros). The historic Abelian six, published as C_F T_F, contains all of D091, D092, D099, D100 and the C_F T_F parts of D093 and D101; this release adds only −C_A T_F/2 to those two. Six routes are new and nonzero (D014, D017, D031, D033, D036, D038) and two are exact zeros. Routes are identified by directed native ID plus colour tag, never by D-label; five-flavour names differ. Their 70 five-flavour copies, 60 nonzero, are matched by flavour-blind structure and re-derived with identical forms. The census overlap lists with the 12, 11 and 23 bridge-bubble sets, the 8 incoming non-Abelian graphs, D098/D106, the C_F T_F top-line eight, the 8 nₗnₕ factorised routes and the 27 one-particle-reducible chains are all empty; the only overlap is with the historic six, by construction.",
+      "scope": "14 directed one-particle-irreducible routes of the s-channel gluon self-energy with one closed light-quark loop: 7 with H next to t and 7 with H next to t̄, 6 nonzero on each side; each route sits on one Higgs-emission side and interferes with the full Born sum. 12 are nonzero; the four-gluon tadpoles D086/D087 are exact scaleless zeros. Ledger of 16 colour-tagged entries: 6 public C_F T_F (D091, D092, D099, D100 whole and the C_F T_F parts of D093, D101), 8 new C_A T_F (the −C_A T_F/2 parts of D093, D101 and D014, D017, D031, D033, D036, D038) and 2 zero. Use either the published C_F T_F projection of the historic six plus the whole new C_A T_F increment, or all 14 in full colour instead of that six, never all 14 on top of it. A Feynman-gauge building block: the C_F T_F set is gauge-parameter independent within the derived family, the C_A T_F set is not. It is not a gauge-invariant subset, a full q q̄ amplitude, a channel total or a square, and no per-route external tt̄H reference exists. It is disjoint from the 8 coupled incoming non-Abelian graphs (104ebe5), D098/D106, the 12, 11 and 23 bridge-bubble sets, the C_F T_F top-line eight, the nₗnₕ factorised routes and all one-particle-reducible chains, and is never added to them.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Coupled one-flavour routes in the census",
+          "kind": "count",
+          "unit": "routes",
+          "value": 56
+        },
+        {
+          "label": "Current self-energy routes (this class)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 14
+        },
+        {
+          "label": "Quark self-energy insertions (C_F T_F, wholly in the historic six)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 4
+        },
+        {
+          "label": "Gluon exchanged inside the loop ((C_F − C_A/2) T_F; C_F T_F part historic, −C_A T_F/2 new)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 2
+        },
+        {
+          "label": "Light triangle + g g g (C_A T_F, new)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 4
+        },
+        {
+          "label": "Gluon loop with a light bubble on one line (C_A T_F, new)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 2
+        },
+        {
+          "label": "Four-gluon tadpole with a light bubble (exact scaleless zero)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 2
+        },
+        {
+          "label": "Colour-tagged ledger entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 16
+        },
+        {
+          "label": "Ledger entries already public (C_F T_F)",
+          "kind": "count",
+          "unit": "entries",
+          "value": 6
+        },
+        {
+          "label": "Ledger entries new (C_A T_F)",
+          "kind": "count",
+          "unit": "entries",
+          "value": 8
+        },
+        {
+          "label": "Ledger entries exactly zero",
+          "kind": "count",
+          "unit": "entries",
+          "value": 2
+        },
+        {
+          "label": "Duplicate ledger entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 0
+        },
+        {
+          "label": "Missing routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 0
+        },
+        {
+          "label": "Five-flavour copies (all 14 routes)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 70
+        },
+        {
+          "label": "Five-flavour nonzero copies re-derived with identical forms",
+          "kind": "count",
+          "unit": "routes",
+          "value": 60
+        },
+        {
+          "label": "Largest relative difference, all 14 vs C_F T_F projection + new C_A T_F (25-digit values, all charts)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.7487604880633977e-16
+        }
+      ],
+      "source_ids": [
+        "qlg14-census",
+        "qlg14-forms",
+        "qlg14-readme",
+        "qlg14-results",
+        "qlg14-abelian-six",
+        "qin8-census",
+        "qb12-census"
+      ]
+    },
+    {
+      "id": "qlg14-finite-500",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · 500 GeV · signed bare 2Re and 2Im per unit nₗ by colour channel, both scales, raw and exp",
+      "summary": "At 500 GeV, μ = mₜ, raw measure, ε⁰ per light flavour: the C_F T_F projection of the historic six gives 2Re = +9.707546251 × 10⁻⁷, 2Im = −1.043966326 × 10⁻⁶ GeV⁻²; the new C_A T_F increment 2Re = +2.596496709 × 10⁻⁶, 2Im = +3.965963354 × 10⁻⁶; all 14 in full colour 2Re = +3.567251334 × 10⁻⁶, 2Im = +2.921997028 × 10⁻⁶, equal to the sum of the first two (largest relative difference 1.7 × 10⁻¹⁶ over all charts). In the exp measure all 14 give 2Re = +3.896526267 × 10⁻⁶, 2Im = +6.622705885 × 10⁻⁷; at μ² = 1 GeV² (raw) 2Re = −7.225282298 × 10⁻⁵, 2Im = +4.328453458 × 10⁻⁵. The ε¹ coefficient at μ = mₜ (raw) of all 14 is 2Re = −4.177633345 × 10⁻⁶, 2Im = −3.345135452 × 10⁻⁶. Every nonzero ε⁰ and ε¹ value shown exceeds its radius by more than 10¹². All four charts, every subset and colour fragment and the 25-digit strings are in results.json.",
+      "scope": "14 directed one-particle-irreducible routes of the s-channel gluon self-energy with one closed light-quark loop: 7 with H next to t and 7 with H next to t̄, 6 nonzero on each side; each route sits on one Higgs-emission side and interferes with the full Born sum. 12 are nonzero; the four-gluon tadpoles D086/D087 are exact scaleless zeros. Ledger of 16 colour-tagged entries: 6 public C_F T_F (D091, D092, D099, D100 whole and the C_F T_F parts of D093, D101), 8 new C_A T_F (the −C_A T_F/2 parts of D093, D101 and D014, D017, D031, D033, D036, D038) and 2 zero. Use either the published C_F T_F projection of the historic six plus the whole new C_A T_F increment, or all 14 in full colour instead of that six, never all 14 on top of it. A Feynman-gauge building block: the C_F T_F set is gauge-parameter independent within the derived family, the C_A T_F set is not. It is not a gauge-invariant subset, a full q q̄ amplitude, a channel total or a square, and no per-route external tt̄H reference exists. It is disjoint from the 8 coupled incoming non-Abelian graphs (104ebe5), D098/D106, the 12, 11 and 23 bridge-bubble sets, the C_F T_F top-line eight, the nₗnₕ factorised routes and all one-particle-reducible chains, and is never added to them.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.70754625055256e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0439663263820914e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5964967094251824e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.965963354418567e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.5672513344804384e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.9219970280364757e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.929508303963594e-21
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.789430875127023e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0439663263820914e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.1175831790763533e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.706236914853131e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.896526266589056e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.622705884710398e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.175489442182419e-21
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.3968332205171735e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0439663263820914e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.664965620191739e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.432850090238506e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.225282298140022e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.3284534576002965e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0909289105329727e-19
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.20502168297462e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0439663263820914e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.87126213529495e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.2068774462819624e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.450759966997487e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.1024808136437535e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.889913575077722e-20
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.479367667347359e-08
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.099431197023813e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.2324270212798216e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.444566648823997e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.177633344606348e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.345135451800183e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · radius of 2Re ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.886058851337782e-21
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · 2Re ε⁻² (2Im ε⁻² is an exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.1153575237224397e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9574368619664213e-06
+        }
+      ],
+      "source_ids": [
+        "qlg14-readme",
+        "qlg14-results"
+      ]
+    },
+    {
+      "id": "qlg14-finite-1tev",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · 1 TeV · signed bare 2Re and 2Im per unit nₗ by colour channel, both scales, raw and exp",
+      "summary": "At 1 TeV, μ = mₜ, raw measure, ε⁰ per light flavour: the C_F T_F projection of the historic six gives 2Re = +7.845593068 × 10⁻⁸, 2Im = −5.747989379 × 10⁻⁸ GeV⁻²; the new C_A T_F increment 2Re = −1.612454068 × 10⁻⁸, 2Im = +5.129694561 × 10⁻⁷; all 14 in full colour 2Re = +6.233139000 × 10⁻⁸, 2Im = +4.554895623 × 10⁻⁷, equal to the sum of the first two (largest relative difference 1.7 × 10⁻¹⁶ over all charts). In the exp measure all 14 give 2Re = +1.345901298 × 10⁻⁷, 2Im = +3.310709556 × 10⁻⁷; at μ² = 1 GeV² (raw) 2Re = −5.095749668 × 10⁻⁶, 2Im = +2.682024681 × 10⁻⁶. The ε¹ coefficient at μ = mₜ (raw) of all 14 is 2Re = −6.128535013 × 10⁻⁷, 2Im = −1.026619858 × 10⁻⁶. Every nonzero ε⁰ and ε¹ value shown exceeds its radius by more than 10¹². All four charts, every subset and colour fragment and the 25-digit strings are in results.json.",
+      "scope": "14 directed one-particle-irreducible routes of the s-channel gluon self-energy with one closed light-quark loop: 7 with H next to t and 7 with H next to t̄, 6 nonzero on each side; each route sits on one Higgs-emission side and interferes with the full Born sum. 12 are nonzero; the four-gluon tadpoles D086/D087 are exact scaleless zeros. Ledger of 16 colour-tagged entries: 6 public C_F T_F (D091, D092, D099, D100 whole and the C_F T_F parts of D093, D101), 8 new C_A T_F (the −C_A T_F/2 parts of D093, D101 and D014, D017, D031, D033, D036, D038) and 2 zero. Use either the published C_F T_F projection of the historic six plus the whole new C_A T_F increment, or all 14 in full colour instead of that six, never all 14 on top of it. A Feynman-gauge building block: the C_F T_F set is gauge-parameter independent within the derived family, the C_A T_F set is not. It is not a gauge-invariant subset, a full q q̄ amplitude, a channel total or a square, and no per-route external tt̄H reference exists. It is disjoint from the 8 coupled incoming non-Abelian graphs (104ebe5), D098/D106, the 12, 11 and 23 bridge-bubble sets, the C_F T_F top-line eight, the nₗnₕ factorised routes and all one-particle-reducible chains, and is never added to them.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "1 TeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.845593067929136e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.747989378620236e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.6124540678939946e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.129694560934727e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.233139000035142e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.554895623072703e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.586017480902455e-22
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.789495133896837e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.747989378620236e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.669517848171015e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.885508494299516e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3459012982067853e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.3107095564374926e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.438018912512131e-22
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.6745010143555813e-07
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.747989378620236e-08
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.363199769544606e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.7395045751654077e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.095749668109047e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.6820246813792056e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 7.475900060493382e-21
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · C_F T_F projection of the historic six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5688912209523515e-07
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · C_F T_F projection of the historic six · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.747989378620236e-08
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · new C_A T_F increment (8 fragments) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.871291065625484e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · new C_A T_F increment (8 fragments) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.6150859685018866e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 14, full colour (replaces the six) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.614401943530249e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 14, full colour (replaces the six) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.5576060747156845e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 14 · radius of 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.843260219248469e-21
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.7726680626381136e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · C_F T_F projection of the historic six · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.929531509052236e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.3558669500977383e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · new C_A T_F increment (8 fragments) · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5195730087950642e-06
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.128535012735852e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14, full colour (replaces the six) · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0266198578898407e-06
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14 · radius of 2Re ε¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.502799743800569e-21
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14 · 2Re ε⁻² (2Im ε⁻² is an exact zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.7152892295883547e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 14 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0777480084912943e-07
+        }
+      ],
+      "source_ids": [
+        "qlg14-readme",
+        "qlg14-results"
+      ]
+    },
+    {
+      "id": "qlg14-subsets",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · colour fragments and package subsets (not route subtotals)",
+      "summary": "The new C_A T_F increment is the sum of three package subsets, shown here at μ = mₜ in the raw measure (ε⁰, per light flavour): the −C_A T_F/2 fragments of D093 and D101 (500 GeV: 2Re = −2.888319768 × 10⁻⁶, 2Im = +8.396078044 × 10⁻⁸ GeV⁻²), the four light triangles (−6.670988989 × 10⁻⁷, −1.986941995 × 10⁻⁶) and the two dressed gluon loops (+6.151915377 × 10⁻⁶, +5.868944569 × 10⁻⁶). The historic six in full colour is the C_F T_F projection plus the −C_A T_F/2 fragments. The tadpoles are exact zeros at every order with radius 0. Every subset equals the sum of its member fragments to ≤ 2.7 × 10⁻¹⁶ relative on the 25-digit values. Per-route values (Dxxx:full, Dxxx:CF_TF, Dxxx:CA_TF) are in results.json; individual routes are not transverse and are not shown as physical pieces.",
+      "scope": "14 directed one-particle-irreducible routes of the s-channel gluon self-energy with one closed light-quark loop: 7 with H next to t and 7 with H next to t̄, 6 nonzero on each side; each route sits on one Higgs-emission side and interferes with the full Born sum. 12 are nonzero; the four-gluon tadpoles D086/D087 are exact scaleless zeros. Ledger of 16 colour-tagged entries: 6 public C_F T_F (D091, D092, D099, D100 whole and the C_F T_F parts of D093, D101), 8 new C_A T_F (the −C_A T_F/2 parts of D093, D101 and D014, D017, D031, D033, D036, D038) and 2 zero. Use either the published C_F T_F projection of the historic six plus the whole new C_A T_F increment, or all 14 in full colour instead of that six, never all 14 on top of it. A Feynman-gauge building block: the C_F T_F set is gauge-parameter independent within the derived family, the C_A T_F set is not. It is not a gauge-invariant subset, a full q q̄ amplitude, a channel total or a square, and no per-route external tt̄H reference exists. It is disjoint from the 8 coupled incoming non-Abelian graphs (104ebe5), D098/D106, the 12, 11 and 23 bridge-bubble sets, the C_F T_F top-line eight, the nₗnₕ factorised routes and all one-particle-reducible chains, and is never added to them.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · −C_A T_F/2 of D093, D101 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.8883197682370317e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · −C_A T_F/2 of D093, D101 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.396078044391944e-08
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · light triangles D031/D033/D036/D038 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.670988989177593e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · light triangles D031/D033/D036/D038 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9869419954916886e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · dressed gluon loops D014/D017 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.151915376579973e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · dressed gluon loops D014/D017 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.868944569466336e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · historic six in full colour · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9175651431817758e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · historic six in full colour · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.60005545938172e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · four-gluon tadpoles D086/D087 (scaleless) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · four-gluon tadpoles D086/D087 (scaleless) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · −C_A T_F/2 of D093, D101 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.3540546288487965e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · −C_A T_F/2 of D093, D101 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.132199523794653e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · light triangles D031/D033/D036/D038 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5137367579129833e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · light triangles D031/D033/D036/D038 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.2903978848679875e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · dressed gluon loops D014/D017 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0414355462680985e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · dressed gluon loops D014/D017 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.552291969597367e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · historic six in full colour · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.6949532205588284e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · historic six in full colour · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.7069984616566766e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · four-gluon tadpoles D086/D087 (scaleless) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · four-gluon tadpoles D086/D087 (scaleless) · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        }
+      ],
+      "source_ids": [
+        "qlg14-readme",
+        "qlg14-results"
+      ]
+    },
+    {
+      "id": "qlg14-gauge",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · exact transversality and gauge-parameter dependence over Q(ε)",
+      "summary": "The integrand of iΠ is built from each native graph, contracted with g^{μν} and q^μq^ν over Q(ε) and reduced exactly to the masters P = G(1,1,1,1,0) and U = G(0,1,1,0,1), with α = 1 − ξ kept symbolic. The result is independent of the loop-momentum routing (4–8 maps per route). Each of the 12 nonzero routes has Π_L ≠ 0 at α⁰, as does the −C_A T_F/2 fragment alone; the scaleless D086/D087 have Π_T = Π_L = 0. Σ Π_L vanishes identically for the C_F T_F set and for the C_A T_F set separately, on each Born side and at α⁰, α¹ and α², before contraction with the current. The C_F T_F set is α-independent; the C_A T_F set has nonzero α¹ and α² terms. Both Born sides carry the same Π_T per colour structure. Per side, Euclidean, exp measure at −q² = μ²: C_F T_F −2/ε − 55/3 + 16ζ₃ + O(ε); C_A T_F at α⁰ −5/(3ε²) − 101/(18ε) − 1961/108 − 8ζ₃ + 5/3 ζ₂ + O(ε); the exp-measure totals contain no γ_E. Earlier exact Euclidean strings are reproduced.",
+      "scope": "14 directed one-particle-irreducible routes of the s-channel gluon self-energy with one closed light-quark loop: 7 with H next to t and 7 with H next to t̄, 6 nonzero on each side; each route sits on one Higgs-emission side and interferes with the full Born sum. 12 are nonzero; the four-gluon tadpoles D086/D087 are exact scaleless zeros. Ledger of 16 colour-tagged entries: 6 public C_F T_F (D091, D092, D099, D100 whole and the C_F T_F parts of D093, D101), 8 new C_A T_F (the −C_A T_F/2 parts of D093, D101 and D014, D017, D031, D033, D036, D038) and 2 zero. Use either the published C_F T_F projection of the historic six plus the whole new C_A T_F increment, or all 14 in full colour instead of that six, never all 14 on top of it. A Feynman-gauge building block: the C_F T_F set is gauge-parameter independent within the derived family, the C_A T_F set is not. It is not a gauge-invariant subset, a full q q̄ amplitude, a channel total or a square, and no per-route external tt̄H reference exists. It is disjoint from the 8 coupled incoming non-Abelian graphs (104ebe5), D098/D106, the 12, 11 and 23 bridge-bubble sets, the C_F T_F top-line eight, the nₗnₕ factorised routes and all one-particle-reducible chains, and is never added to them. The released values are at α = 0 only; the α terms are exact checks, not released numbers.",
+      "event": "Exact in D (no event): Euclidean form factors at −q² = μ²; the event enters only through the Born overlaps.",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Five-flavour nonzero routes re-derived (identical forms)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 60
+        },
+        {
+          "label": "Routing maps checked, D014",
+          "kind": "count",
+          "unit": "maps",
+          "value": 8
+        },
+        {
+          "label": "Routing maps checked, D031",
+          "kind": "count",
+          "unit": "maps",
+          "value": 4
+        },
+        {
+          "label": "Routing maps checked, D091",
+          "kind": "count",
+          "unit": "maps",
+          "value": 8
+        }
+      ],
+      "source_ids": [
+        "qlg14-forms",
+        "qlg14-derive",
+        "qlg14-readme",
+        "qlg14-reviewer"
+      ]
+    },
+    {
+      "id": "qlg14-literature",
+      "kind": "external",
+      "label": "q q̄ s-channel gluon polarization 14 · RUVV gluonB and G10, MS-bar finite parts (RUVV, DOT), LV Z3 poles: aggregate all-D scalar anchors",
+      "summary": "The complete aggregate bare C_F T_F nₗ and C_A T_F nₗ coefficient functions match RUVV (arXiv:1703.08532) anc/gluonB.h exactly over Q(ε) at ξ⁰, ξ¹ and ξ², rational and G10 parts, with Π = −gluonB and ξ = 1 − α and no fitted constant. G10 = Γ(1+2ε)Γ(1−2ε)²/[Γ(1+ε)²Γ(1−ε)Γ(1−3ε)] equals anc/Masters.prc through ε¹². With Z_a, Z3 and the gauge-parameter running 1 − α_B = Z3(1 − α), the MS-bar finite parts at Q² = μ² equal RUVV resMSbar.h and, independently, Davydychev–Osland–Tarasov (hep-ph/9801380) eq. Jren: C_F T_F −(55/3 − 16ζ₃), C_A T_F −(451/36 + 8ζ₃ + 10/3 α − 10/9 α²) at every power of α. The Z3 single poles −2 C_F T_F nₗ and −5/2 C_A T_F nₗ are ξ-independent as in Larin–Vermaseren (hep-ph/9302208) γ₃, the double pole is (5/3 − 2/3 α) C_A T_F nₗ and the counterterm is local. Omitting the gauge-parameter running is detected.",
+      "scope": "Aggregate scalar functions in D dimensions: they check the full C_F T_F and C_A T_F sums, not any route, fragment or tt̄H value; there is no external per-route or per-fragment reference and no tt̄H prediction. The renormalisation is a check only; all released numbers are bare.",
+      "event": "Exact in D (no event).",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Powers of the gauge parameter compared with RUVV gluonB (ξ⁰, ξ¹, ξ²)",
+          "kind": "count",
+          "unit": "powers",
+          "value": 3
+        },
+        {
+          "label": "G10 agreement with RUVV Masters.prc, through order",
+          "kind": "count",
+          "unit": "ε power",
+          "value": 12
+        }
+      ],
+      "source_ids": [
+        "qlg14-anchors",
+        "qlg14-forms",
+        "qlg14-literature",
+        "qlg14-readme"
+      ]
+    },
+    {
+      "id": "qlg14-native",
+      "kind": "independent",
+      "label": "q q̄ s-channel gluon polarization 14 · native RustRed Abelian rows and 6144 IBP identities (limited reach)",
+      "summary": "The native signed RustRed reduction of the Abelian current (38 signed integrals in the masters P and S/s = U) gives transverse functions over Q(d) equal to the C_F T_F set here, ratio 1 for both masters; its Ward rows of D091 and D093 equal Π_L here with ratio −1, so vertex/self = −2. The reduction used here satisfies 6144 integration-by-parts identities over Q(ε), all exactly zero (seeds −1..2, all d/dk·v and d/dl·v with v ∈ {k, l, q}); the dashboard steward re-ran them from a clean archive.",
+      "scope": "The native rows cover only the Abelian (C_F T_F) ranks; the C_A T_F routes have no native rows. A finite set of IBP identities is a check, not a proof for every D.",
+      "event": "Exact in D (no event).",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Native RustRed signed integrals checked (first verification row)",
+          "kind": "count",
+          "unit": "integrals",
+          "value": 38
+        },
+        {
+          "label": "Native RustRed unique transverse targets",
+          "kind": "count",
+          "unit": "targets",
+          "value": 22
+        },
+        {
+          "label": "IBP identities over Q(ε), all exactly zero (dashboard steward clean-archive rerun)",
+          "kind": "count",
+          "unit": "identities",
+          "value": 6144
+        }
+      ],
+      "source_ids": [
+        "qlg14-anchors",
+        "qlg14-rustred",
+        "qlg14-verify",
+        "qlg14-readme"
+      ]
+    },
+    {
+      "id": "qlg14-measure",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · the historic C_F T_F six is in the exp measure (e^{+γ_E ε} per loop)",
+      "summary": "The bare series of the historic Abelian six (two-loop-abelian-vector-current.json, unchanged) is reproduced by raw × e^{+2γ_E ε} to 4.4 × 10⁻¹⁵ relative; raw alone misses by 0.65 and raw × e^{−2γ_E ε} by 1.43. exp × e^{−2γ_E ε} equals raw exactly and the exp totals contain no γ_E. The first-row C_F T_F value of TWO_LOOP_LIGHT_FLAVOUR.md (500 GeV, μ² = 1 GeV²) is therefore an exp-measure value: 2Re = +4.205021683 × 10⁻⁶; in the raw measure it is +4.396833221 × 10⁻⁶, with 2Im unchanged. The documentation states this from 889d7b6 on; no number of the historic file changed.",
+      "scope": "Measure identification of an existing public value; no historic value is modified.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) at μ² = 1 GeV²; the anchor rows use μ² = 1 and s/μ² = 4.",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Historic six vs raw × e^{+2γ_E ε} (exp), worst relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 4.4479608302920525e-15
+        },
+        {
+          "label": "Historic six vs raw, worst relative (rejected)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 0.6500491380380987
+        },
+        {
+          "label": "Historic six vs raw × e^{−2γ_E ε}, worst relative (rejected)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.4304074562139097
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · C_F T_F projection of the six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.20502168297462e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · C_F T_F projection of the six · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.3968332205171735e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · C_F T_F projection of the six · 2Im ε⁰ (same in both measures)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0439663263820914e-06
+        }
+      ],
+      "source_ids": [
+        "qlg14-anchors",
+        "qlg14-results",
+        "qlg14-abelian-six",
+        "qlg14-light-doc",
+        "qlg14-readme"
+      ]
+    },
+    {
+      "id": "qlg14-errors",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · per-order radii, exact zeros and the earlier binary64 blocks at ε¹",
+      "summary": "Each order and part (2Re, 2Im) has a radius: 60-digit evaluation of the exact forms, binary64 storage, and an input model in which the chart is defined by the binary64 inputs (Born overlaps exact) and a relative input perturbation u = 1.2 × 10⁻¹⁵ propagates linearly. Exact zeros are proven from the exact coefficients and carry radius 0 (392 of the 768 compared fields). All 768 earlier signed fields (8 subsets × 8 charts × 6 orders × Re/Im) lie within the new radius plus an honest bound of the old number; the worst uses 0.222 of it. Earlier noise on proven zeros is at most 3.9 × 10⁻²³. At ε¹ the earlier scalar error model is too small: 1.2 × 10⁻¹⁵ |c₁| exceeds the old δ in 50 of 56 nonzero blocks (worst 9.013699 at 1 TeV, μ² = 1, raw, C_F T_F projection; 500 GeV worst 8.205683); this is a model of input precision, not 50 observed discrepancies. Observed against a binary64 reference with the shared complex Born, 4 of 56 blocks exceed the old radius, all in the C_F T_F projection at μ² = 1 (worst 1.935229 at 1 TeV raw, 1.450200 at 1 TeV exp; these are 1–2 ulp of c₁ and depend on the reference). Against the new complex radius 0 of 56 exceed it; the worst is 0.143035.",
+      "scope": "An error envelope for the binary64 representation and evaluation; the Feynman-gauge HV definition and the binary64 event inputs are definitions, not errors.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Earlier signed fields compared",
+          "kind": "count",
+          "unit": "fields",
+          "value": 768
+        },
+        {
+          "label": "Fields outside the comparison radius",
+          "kind": "count",
+          "unit": "fields",
+          "value": 0
+        },
+        {
+          "label": "Worst |old − new| / comparison radius",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.22184133394376251
+        },
+        {
+          "label": "Exact-zero fields (radius 0)",
+          "kind": "count",
+          "unit": "fields",
+          "value": 392
+        },
+        {
+          "label": "Earlier noise on proven zeros, max",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.8652323723179104e-23
+        },
+        {
+          "label": "ε¹ model: nonzero blocks",
+          "kind": "count",
+          "unit": "blocks",
+          "value": 56
+        },
+        {
+          "label": "ε¹ model: blocks with 1.2 × 10⁻¹⁵ |c₁| > old δ",
+          "kind": "count",
+          "unit": "blocks",
+          "value": 50
+        },
+        {
+          "label": "ε¹ model: worst ratio (1 TeV, μ² = 1, raw, C_F T_F projection)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 9.013699436740785
+        },
+        {
+          "label": "ε¹ model: worst ratio at 500 GeV (μ² = 1, raw, C_F T_F projection)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 8.205683229834994
+        },
+        {
+          "label": "ε¹ observed: blocks above the old radius",
+          "kind": "count",
+          "unit": "blocks",
+          "value": 4
+        },
+        {
+          "label": "ε¹ observed: worst / old radius (1 TeV, μ² = 1, raw)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.9352287466935565
+        },
+        {
+          "label": "ε¹ observed: 1 TeV, μ² = 1, exp / old radius",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.450200455545891
+        },
+        {
+          "label": "ε¹ observed: blocks above the new complex radius",
+          "kind": "count",
+          "unit": "blocks",
+          "value": 0
+        },
+        {
+          "label": "ε¹ observed: worst / new complex radius",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.1430344459824785
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · radius components of 2Re ε⁰: input model",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.5334638473470944e-21
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 14 · radius components of 2Re ε⁰: storage",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.9604445661649982e-22
+        }
+      ],
+      "source_ids": [
+        "qlg14-results",
+        "qlg14-old-blocks",
+        "qlg14-readme"
+      ]
+    },
+    {
+      "id": "qlg14-controls",
+      "kind": "internal",
+      "label": "q q̄ s-channel gluon polarization 14 · 19 adverse mutations, warm and cold byte-identical replays",
+      "summary": "From a clean archive of 889d7b6 with only public inputs, the dashboard steward ran python3 -B verify.py --warm --self-test --cold into a new empty directory: all checks pass. The warm run regenerates census, results and anchors from the stored exact forms byte-identically; the cold run builds a replica from the pinned public inputs and package sources only, re-derives census, forms, results and anchors byte-identically and passes the replica's own verification. All 19 adverse mutations are detected: dropped ε¹ order, two forms of double counting (all 14 on top of the six; full D093/D101 in the C_A set), a conjugated triangle colour, AutG 2 on D014, a missing fragment, g^{μν}/(D−1) instead of the transverse projector, raw instead of exp, e^{γ_E ε} once, e^{−2γ_E ε}, the −s + i0 sheet, μ² = mₜ, μ² = 1 on the mₜ chart, mₜ = 173.3 at 1 TeV, RUVV ξ read as α, Π = +gluonB, omitted gauge-parameter running and five-flavour D-label confusion. The follow-up maintenance commit (README wording, non-destructive cold replica directory) passes the same run and leaves an existing replica untouched.",
+      "scope": "Internal consistency and replay; no external per-route reference.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017), from the pinned q q̄ bridge-partner fixtures; μ = mₜ (μ² = exact square of the binary64 mₜ) and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M_G⟩ = 2⟨B|B_k⟩ Π_T,G(s), k the Born diagram on the route's side, summed (not averaged) over the 16 four-dimensional helicities and all colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Tr 1 = 4, Feynman gauge (α = 1 − ξ = 0), g_s = |g_Htt| = 1, one massive top, massless light quarks; timelike (−s − i0)^{−2ε} = s^{−2ε} e^{2πiε}. raw = (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{γ_E ε} per loop, e^{2γ_E ε} overall. Signed 2Re and 2Im separately; every order and part has its own radius, exact zeros have radius 0. Physical tables run ε⁻⁴ … ε¹ (ε⁻⁴, ε⁻³ exact zeros); the exact form factors in forms.json run to ε². No counterterm, IR subtraction or one-loop square. Five flavours are 5 × one flavour.",
+      "measurements": [
+        {
+          "label": "Adverse mutations detected (steward clean-archive rerun)",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 19
+        },
+        {
+          "label": "Exact controls passed (stored = recomputed, shared Born inside the radius, IBP identities)",
+          "kind": "count",
+          "unit": "controls",
+          "value": 3
+        },
+        {
+          "label": "Generated files byte-identical in the cold replica (census, forms, results, anchors)",
+          "kind": "count",
+          "unit": "files",
+          "value": 4
+        },
+        {
+          "label": "Package files pinned by the manifest (excluding itself)",
+          "kind": "count",
+          "unit": "files",
+          "value": 19
+        }
+      ],
+      "source_ids": [
+        "qlg14-verify",
+        "qlg14-manifest",
+        "qlg14-readme"
+      ]
     }
   ],
   "campaigns": [
@@ -28576,43 +29771,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/METHOD.md",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/METHOD.md",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     },
     {
@@ -31482,6 +32677,111 @@
       "title": "gg closed-Higgs open-top boxes 24 · synthetic numerator-extraction test (probe radius mₜ vs 1 GeV)",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/ae36ad8202b19c601d31946b49149e01ccf12c89/benchmarks/gg-closed-higgs-open-top-boxes/tests/test_extraction.py",
       "revision": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-readme",
+      "title": "q q̄ s-channel gluon polarization 14 · README: scope and overlap, assembly rule, observable and measures, exact D results, literature reach, error model, old-vs-new, timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/README.md",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-results",
+      "title": "q q̄ s-channel gluon polarization 14 · results: 8 charts × subsets and colour fragments, binary64 + 25-digit values, exact-zero masks and radii, old-vs-new and old error-model diagnostics",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/results.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-census",
+      "title": "q q̄ s-channel gluon polarization 14 · census: 14 directed routes, colour-tag ledger, 70 five-flavour copies, overlap with evaluated sets",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/census.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-forms",
+      "title": "q q̄ s-channel gluon polarization 14 · exact form factors K_T, K_L over Q(ε) per route and gauge power, colour totals through ε², exact checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/forms.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-anchors",
+      "title": "q q̄ s-channel gluon polarization 14 · anchors: historic C_F six measure test, native RustRed rows, Z3 and MS-bar renormalisation checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/anchors.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-literature",
+      "title": "q q̄ s-channel gluon polarization 14 · hand transcriptions of RUVV gluonB/Masters/resMSbar, DOT Jren and LV γ₃ with member hashes",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/fixtures/literature.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-old-blocks",
+      "title": "q q̄ s-channel gluon polarization 14 · earlier binary64 subset blocks (64 blocks, shared Born), comparison only",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/fixtures/producer-blocks.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-reviewer",
+      "title": "q q̄ s-channel gluon polarization 14 · earlier exact Euclidean strings, comparison only",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/fixtures/reviewer-exact.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-derive",
+      "title": "q q̄ s-channel gluon polarization 14 · exact derivation from the native graphs (routing maps, projections, IBP reduction)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/derive.py",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-born",
+      "title": "q q̄ s-channel gluon polarization 14 · exact Born overlaps of the binary64 event inputs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/born.py",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-verify",
+      "title": "q q̄ s-channel gluon polarization 14 · verifier (quick, warm, cold replica, 19-mutation self-test, 6144 IBP identities)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/verify.py",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-manifest",
+      "title": "q q̄ s-channel gluon polarization 14 · manifest of package files and public input pins",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/qqbar-light-gluon-polarization14/manifest.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qlg14-abelian-six",
+      "title": "Historic bare C_F T_F vacuum-polarization six (stripped form factor), exp measure per loop",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/benchmarks/two-loop-abelian-vector-current.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "qlg14-rustred",
+      "title": "Native RustRed Abelian current reduction rows (38 signed integrals, C_F T_F ranks only)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/reduction/fixtures/two-loop-abelian-current.json",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "qlg14-light-doc",
+      "title": "Light-flavour two-loop notes with the measure of the first-row C_F T_F vacuum-polarization value (889d7b6)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/889d7b6e15b3ca51f6b712fdd415a1a32b5d7442/TWO_LOOP_LIGHT_FLAVOUR.md",
+      "revision": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
       "date": "2026-12-09"
     }
   ]
