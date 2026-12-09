@@ -1,0 +1,252 @@
+{
+ "clean_archive": {
+  "candidate_parent": "79aa8be26a9bcc670a046c1128fcdf3c9c0c8165",
+  "candidate_revision": "e5e4588cb49b1961fa74d407fc5b962ff56376c3",
+  "checks_tree_present": false,
+  "host": "release host (shared login node); wall times by perf_counter, archive extraction excluded",
+  "mpmath": "1.4.1",
+  "note": "release-candidate commit built with a temporary index (main not moved); identical to the release commit apart from the README clean-archive paragraph, clean-replay.json and this entry",
+  "projections_byte_identical": true,
+  "python": "3.14.8",
+  "result": "PASS",
+  "scalar_anchor": {
+   "agrees": true,
+   "events": [
+    "archived",
+    "fresh",
+    "paper1"
+   ],
+   "max_scaled_difference_vs_recorded": "0.0",
+   "seconds_per_event": {
+    "archived": 185.65,
+    "fresh": 181.51,
+    "paper1": 173.86
+   },
+   "values_compared": 30
+  },
+  "stage_seconds": {
+   "corruption_tests": 38.86,
+   "release_replay": 4.35,
+   "scalar_anchor": 555.1,
+   "total": 598.34
+  },
+  "tests": {
+   "count": 24,
+   "failed": 0
+  }
+ },
+ "costs": {
+  "independent_review": {
+   "producer_contract_replay_wall_s": 1.0,
+   "scope": "sum of the nine Python stage wall times (perf_counter); up to two stages ran concurrently, so this is neither CPU time nor end-to-end elapsed time; the receipt's total_cpu_seconds_approx = 2272.7 is labelled approximate",
+   "stage_wall_seconds": {
+    "step1_provenance_census": 73.0,
+    "step2_literal_basis": 1.0,
+    "step3a_ibp_14_plans": 104.41,
+    "step3b_indep_chain_and_spin": 1222.37,
+    "step3c_different_elim": 107.87,
+    "step4_scalar_anchor_3_events": 631.62,
+    "step5_contraction_spin_audit": 7.67,
+    "step5b_deep_checks": 1.64,
+    "step5c_231_and_poles": 123.11
+   },
+   "summed_stage_wall_s": 2272.69
+  },
+  "not_measured": "no end-to-end cost of a cold reproduction (new 247 rows, plans and fits) and no cost of a second physical point were measured; none is quoted",
+  "producer_cluster_job": {
+   "allocation_cpus": 8,
+   "cgroup_peak_GiB": 9.58,
+   "elapsed": "01:29:30",
+   "failed_attempt_1": "18 s (launcher bug, 8 CPUs reserved)",
+   "fit_cpu_s": 10166.96,
+   "fit_wall_s": 2432.2,
+   "job": "24737305",
+   "producer_local_s": "seconds (census ~5, contraction <2 each, spin contraction 1)",
+   "reserved_memory": "48G",
+   "spin_fit_cpu_s": 8044.82,
+   "spin_fit_wall_s": 1894.5,
+   "stage_wall_s": {
+    "s00_env": 0.1,
+    "s01_ka183": 10.9,
+    "s10_plan167": 63.2,
+    "s11_plan167k": 63.0,
+    "s20_plan165": 179.9,
+    "s21_plan165alt": 136.0,
+    "s30_probe": 87.7,
+    "s40_fit165": 2432.2,
+    "s50_x_main": 51.2,
+    "s51_x_alt": 50.4,
+    "s52_x_kalt": 21.1,
+    "s53_neg_d183": 54.3,
+    "s54_neg_d231": 57.9,
+    "s55_neg_drop167": 24.0,
+    "s56_poles_main": 167.7,
+    "s57_poles_kalt": 72.3,
+    "s60_spin165": 1894.5
+   },
+   "stages": 17,
+   "totalcpu": "05:21:14"
+  }
+ },
+ "immutable_private_originals": {
+  "binary_products_pinned_not_shipped": 19,
+  "evidence_files_shipped_sanitized": 161,
+  "producer_directory": "checks/native-campaign/gg-common-native165-0fVWgoID",
+  "receipts": {
+   "cluster": {
+    "path": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native165-cluster.json",
+    "sha256": "b063ccdfd6077183a75b0b6d74dfb3e0ddcdbf08794d85c10d95334185c7a360"
+   },
+   "independent_review": {
+    "path": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native165-independent.json",
+    "sha256": "7051b504f4ffd0040a822b4cc6c1051b4ffe9f36f552cdeeccfb95273f149793"
+   },
+   "producer": {
+    "path": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native165.json",
+    "sha256": "46c17ea5b689daba59e2471ab20d492a095409069712cf7fa31755d071a1c21a"
+   }
+  },
+  "review_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native165-independent-review",
+  "verified_by_steward": {
+   "contraction_fields_checked_against_fixtures": 36,
+   "crt_modulus_bits": [
+    10540,
+    10292
+   ],
+   "fetched_cluster_outputs": "23/23",
+   "producer_files": "52/52",
+   "reused_inputs": "45/45",
+   "reviewer_artifacts": "19/19"
+  }
+ },
+ "public_row_union": {
+  "four_line_candidate_is_ancestor_of_parent": false,
+  "packages": {
+   "reduction/sector215_born/README.md": {
+    "blob": "dee80589a90ea926208d4c807b44fbef3db66d86",
+    "how": "literal 'signed feed to T1\\[78,79\\]'",
+    "rows": [
+     78,
+     79
+    ]
+   },
+   "reduction/sector245_feed/README.md": {
+    "blob": "0c1eb43f7cb691f7b3901e6b64a9a8dace3e5010",
+    "how": "literal 'T1\\[85\\] and T1\\[86\\]'",
+    "rows": [
+     85,
+     86
+    ]
+   },
+   "reduction/sector247_common_five_line/projections.json": {
+    "blob": "cd26fcb1a41a5ebb486e0c9ffe3921bc50070a5b",
+    "how": "targets[*].T1_rows",
+    "rows": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     53,
+     54,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   }
+  },
+  "parent": "f0d0124b1ff029d3bcd167eb1b0fec678d5468db",
+  "parent_statement": "reduction/sector247_common_five_line/README.md: '20 of the 36 directions are projected'",
+  "private_union_count": 26,
+  "public_count_after_release": 22,
+  "public_count_at_parent": 20,
+  "public_rows_at_parent": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "readme_mentions_of_rows_18_19_23_24_25_26_at_parent": {
+   "reduction/t1_45_46_direct/README.md": [
+    "18"
+   ]
+  },
+  "reviewed_not_public": [
+   18,
+   19,
+   25,
+   26
+  ],
+  "rule": "count only the two new directions 23/24; if rows 18, 19, 25, 26 are published before this release, recompute from the actual public Git objects (rerun this script with the new parent)"
+ },
+ "repository_inputs": {
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+  "benchmarks/oracle/native_planar/bank-fresh.json.gz": "c0ce217505decae51c6c4746bea776d10f47f0c7112c4f1ddaaae0a5ba1d5761",
+  "benchmarks/oracle/native_planar/bank-paper1.json.gz": "253ac7333295f770a3dcb70698a48da43f5bcc240a9303419b8214021b4fea2b",
+  "benchmarks/oracle/native_planar/events.json": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+  "benchmarks/two-loop-D0409-independent-sources.json": "22fcf4e362213aec52b67969e2fdc2ca45cdafe3d05e99b5a5307084941198ac",
+  "benchmarks/two-loop-D0409-matched-masters.json": "74bd4dfb1e3f8a81e74a8364803b32596f342d81f61603fe27761b2229247b11",
+  "benchmarks/two-loop-D0409-subsector-roots.json": "53841a40585244f8d35ef768686c57728b85f63f686f649517560df1bda405bf",
+  "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+  "reduction/sector247_common_five_line/coefficients.json.gz": "19d7b4901280ccdd72f605e5ff04f05514dbc8374aab7c600b07ca900e594ae1",
+  "reduction/sector247_common_native165/coefficients.json.gz": "6e7204c549c561a9366d9f3b79d5d783d000da44f5b1425043fb9a69ddc41fae",
+  "reduction/sector247_common_native165/evidence.json.gz": "2365accf48052e4dd0842934a8a6488b062f7dcbbeafd8b43d66e60dd63c7a3c",
+  "reduction/sector247_common_native165/ledger.json.gz": "cce98b3c7b7e6bb05c23c64ff44c4a861ff90afdb444f87409995e7bdf5e0007",
+  "reduction/sector247_common_native165/paper-tables.json": "4c7525238a7167eac62dc33812ad056614bdf24aa09ae1f363e4df0b67c1b2a3",
+  "reduction/sector247_common_native165/producer.json": "b6e5c3694a057945afbb3a0f567fcb12ff64613e484b7112ce54514d21deb123"
+ },
+ "schema": "ttH-common247-native165-provenance-v1",
+ "timestamps": {
+  "cluster_job": {
+   "attempts_log_utc": [
+    "2026-12-09T12:30:48Z",
+    "2026-12-09T14:00:17Z"
+   ],
+   "elapsed": "01:29:30",
+   "sacct_converted_utc": [
+    "2026-12-09T12:30:48Z",
+    "2026-12-09T14:00:18Z"
+   ],
+   "sacct_local_cet": [
+    "2026-12-09T13:30:48",
+    "2026-12-09T15:00:18"
+   ]
+  },
+  "convention": "UTC throughout this package; local scheduler accounting is CET (UTC+1)",
+  "manual_skew": "the handoff 'utc' fields (producer 14:55Z, cluster history 14:58Z) were typed by hand and lie 10-13 min after the files' modification times (producer receipt 14:45:22Z, cluster receipt 14:45:47Z, top165.json 14:42:41Z, spin165.json 14:43:01Z); the review receipt states 15:25Z and was written at 15:24:58Z. The modification times are quoted as measured; no freeze order beyond 'cluster outputs, then producer receipts, then review' is inferred."
+ },
+ "upstream_credit_and_shared_inputs": {
+  "literal_tables": "arXiv:2312.08131v2 ancillary basis.m, roots.m and integral_families.tex (eq:T1props)",
+  "native_numerator_precision": "binary64 numerator packets D0937, D0939 (n_l^1) and D0496 (n_l^0); the D0496 spin dependence is a binary64 quadratic fit through D_s = 6, 7, 8 (affine L68 plus c')",
+  "prior_exposure": "no public value of the rows 23/24 projection existed before this release; the private mask231-ShUi8GU2 campaign exposed the order-dependent 231-only share of rows 23/24 (contained here, never to be added); the e951f88 bank published the masters T1[23,24] themselves (not coefficients); the producer handoff and the independent review are the immediate private predecessors",
+  "reduced_master_sources": {
+   "bank": "benchmarks/oracle/native_planar (e951f88), archived/fresh/paper1",
+   "s0": "benchmarks/two-loop-D0409-independent-sources.json",
+   "s4": "benchmarks/two-loop-D0409-matched-masters.json"
+  },
+  "shared_blind_direction": "the upstream signed weights and binary64 numerators are common to every check of this package; no external complete-247 coefficient anchor (D0409/S95 do not reach rho8) and no second Born point exist",
+  "signed_weights": "native-247 signed normal forms nf247 (k and k-alt orderings) and weights247 of the released 247 feed (reduction/sector247_feed); rows245 with the corrected MU membership of reduction/sector245_feed; rows231/rows183 and plans 181/229/231/183 shared with the released five-line package reduction/sector247_common_five_line (9740de1)"
+ }
+}
