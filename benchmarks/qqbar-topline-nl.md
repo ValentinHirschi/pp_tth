@@ -116,7 +116,7 @@ Per graph, bare two-loop ε⁰ (raw). These are g_{μν}-dressed fragments and a
 
 **Gauge invariance.** Only the class sum is gauge invariant. The dressed gluon keeps only its g_{μν} part. The k_μk_ν part cancels in the Abelian sum over the four insertions on each Born line (tested below), and its on-shell δm and Z₂ vanish identically. Per-graph numbers are therefore g_{μν}-dressed fragments, not physical quantities.
 
-**The −C_A/2 remainder.** For D131, D132, D151 and D160 the remainder is reported per graph in the JSON as `minus_CA_over_2_remainder_bare_two_loop`, equal to −(C_A/2)/C_F = −9/8 times the C_F fragment. It is **not** part of this class. It is not gauge invariant on its own: its longitudinal part cancels only together with the three-gluon graphs.
+**The −C_A/2 remainder.** For D131, D132, D151 and D160 the remainder is reported per graph in the JSON as `minus_CA_over_2_remainder_bare_two_loop`, equal to −(C_A/2)/C_F = −9/8 times the C_F fragment. It is **not** part of this class. It is not gauge invariant on its own: a gauge-invariant −C_A/2 sum also needs the three-gluon graphs. The k_μk_ν part of the dressed gluon, however, already cancels pairwise within these four graphs, D151 with D132 and D160 with D131 (Ward identity per Born ordering, dimensional regularisation). The full-colour values with these longitudinal pieces are in [`qqbar-topline-eight-bubble`](qqbar-topline-eight-bubble/README.md). The JSON values above are unchanged.
 
 **Counterterms.** The class includes:
 
