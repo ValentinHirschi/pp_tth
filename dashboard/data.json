@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T10:10:32Z",
-    "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+    "timestamp": "2026-12-09T10:17:18Z",
+    "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -479,8 +479,8 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV.",
-      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The eleven light-bubble × top-current graphs, the 56 coupled graphs and the 8 nₗnₕ graphs are outside it, and their union with the eleven is a separate result not catalogued here. The one-loop square has its own complete ledger and is not part of this Born interference.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors.",
+      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; at 1 TeV two of their soft boxes lack an independent ε¹ anchor. The 23-graph union of the 12 and the 11 is a separate result not catalogued here. The one-loop square has its own complete ledger and is not part of this Born interference.",
       "measurements": [
         {
           "label": "Top-line class · 500 GeV hard ε⁰ · real, μ = mₜ",
@@ -505,6 +505,18 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 2.157697498943149e-07
+        },
+        {
+          "label": "500 GeV · 11 q q̄ bridge × top-current graphs · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.0401887428326584e-06
+        },
+        {
+          "label": "1 TeV · 11 q q̄ bridge × top-current graphs · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8843214371357934e-09
         }
       ],
       "source_ids": [
@@ -516,7 +528,9 @@
         "qq-top8",
         "qq-top8-review",
         "qb12-release",
-        "qb12-results"
+        "qb12-results",
+        "qb11-release",
+        "qb11-results"
       ]
     },
     {
@@ -4502,6 +4516,107 @@
       "source_ids": [
         "qb12-release",
         "qb12-costs"
+      ]
+    },
+    {
+      "id": "qb11-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "q q̄ bridge × top current · 11 graphs · cold kernels, variations and external controls",
+      "summary": "Cold N44 kernels and sewing took 482 s at 500 GeV and 476 s at 1 TeV. Re-sewing both scales from stored kernels takes 10–16 s per event. The new 1 TeV box-range refinement took 248.7 s. Summing the measured cold-kernel, variation, external and ε-circle stages gives about 12,020 s, but that is a sum of separate runs, never one end-to-end run.",
+      "scope": "The nine fresh-kernel jobs ran in parallel and finished 523 s after launch. No single fresh end-to-end replay has been timed. The optional native Rust IBP × AMFlow cross-check was built but not run. These costs cover the 11 factorised graphs only.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
+      "convention": "Single-threaded runs (OPENBLAS_NUM_THREADS=1) on the shared 384-core host at load average 150–460; GNU time wall and user CPU include contention, and system time dominated the cold kernel runs.",
+      "measurements": [
+        {
+          "label": "Cold N44 kernels and sewing, 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 482.119
+        },
+        {
+          "label": "Cold N44 kernels and sewing, 500 GeV · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 92.291
+        },
+        {
+          "label": "Cold N44 kernels and sewing, 500 GeV · system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 330.591
+        },
+        {
+          "label": "Cold N44 kernels and sewing, 1 TeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 476.357
+        },
+        {
+          "label": "Sew both scales from stored kernels, 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 10.120098769664764
+        },
+        {
+          "label": "Variation N34, 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 289.142
+        },
+        {
+          "label": "Variation N52 λ6, 1 TeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 523.242
+        },
+        {
+          "label": "Box range 3.6, 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 484.22
+        },
+        {
+          "label": "Box range 3.6, 1 TeV (review refinement) · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 248.7
+        },
+        {
+          "label": "COLLIER 1.2.9, both events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1.394
+        },
+        {
+          "label": "Corruption and longitudinal controls, 1 TeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 23.101
+        },
+        {
+          "label": "Sum of separately measured sequential stages (not one run)",
+          "kind": "other",
+          "unit": "s",
+          "value": 12020
+        },
+        {
+          "label": "Single end-to-end replay",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Never timed as one run; the figure above is a sum of separate stage timings."
+        },
+        {
+          "label": "Native Rust IBP × AMFlow cross-check",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Built but not run; no claim rests on it."
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-timing"
       ]
     }
   ],
@@ -11632,6 +11747,294 @@
         "qb12-release",
         "qb12-results"
       ]
+    },
+    {
+      "id": "qb11-scope",
+      "kind": "independent",
+      "label": "11 of 87 q q̄ nₗ routes · light-bubble bridge × open top current",
+      "summary": "The selector partitions the 87 one-flavour nₗ routes: 56 coupled, 11 bridge × open top current, 4 bridge × incoming vertex, 4 bridge × gauge loop and 12 with a ghost trace or extra closed top. Each of the 11 maps to a unique one-loop partner with the bubble removed.",
+      "scope": "The 11 directed graphs with the light bubble on the s-channel gluon and a one-loop correction on the open top line (55 five-flavour IDs). Standalone at two events and two scales; disjoint from the 12 bridge partners, the 56 coupled graphs and the eight C_F top-line graphs. Not a complete nₗ coefficient and not separately gauge invariant. The 23-graph union with the 12 is not catalogued here.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
+      "measurements": [
+        {
+          "label": "Bridge × open top current, one flavour",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 11
+        },
+        {
+          "label": "Bridge × open top current, five flavours",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 55
+        },
+        {
+          "label": "Coupled graphs, one flavour",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 56
+        },
+        {
+          "label": "500 GeV, μ = mₜ · five-flavour sum − 5 × one flavour",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 7.576092996970438e-21
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-results"
+      ]
+    },
+    {
+      "id": "qb11-finite",
+      "kind": "independent",
+      "label": "q q̄ bridge × top current 11 · signed bare finite Born interference and 1 TeV cancellation",
+      "summary": "At μ = mₜ the raw finite 2Re per unit nₗ is +2.0401887428 × 10⁻⁶ GeV⁻² at 500 GeV and −1.8843214371 × 10⁻⁹ GeV⁻² at 1 TeV, where the graph magnitudes add to 201.01× the total. Each component carries a conditional modelled error, about 10⁻¹² GeV⁻². The native graphs agree with an independent bubble × summed-current oracle to ≤ 3 × 10⁻¹¹.",
+      "scope": "The 11 directed graphs with the light bubble on the s-channel gluon and a one-loop correction on the open top line (55 five-flavour IDs). Standalone at two events and two scales; disjoint from the 12 bridge partners, the 56 coupled graphs and the eight C_F top-line graphs. Not a complete nₗ coefficient and not separately gauge invariant. The 23-graph union with the 12 is not catalogued here.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.0401887428326584e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1452472669409484e-12
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.218871861881706e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.803304956773678e-12
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8843214371357934e-09
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.5852158803021237e-12
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5817875035482366e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.8356121267441645e-12
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0002665756983774869
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw ε⁰ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0534796158727395e-05
+        },
+        {
+          "label": "1 TeV, μ = mₜ · graph-wise cancellation of 2Re",
+          "kind": "other",
+          "unit": "× total",
+          "value": 201.01456229411127
+        },
+        {
+          "label": "1 TeV, μ = mₜ · Laurent-block cancellation of 2Re",
+          "kind": "other",
+          "unit": "× total",
+          "value": 92.0418380333717
+        },
+        {
+          "label": "500 GeV, μ = mₜ · graph-wise cancellation of 2Re",
+          "kind": "other",
+          "unit": "× total",
+          "value": 6.223498890213316
+        },
+        {
+          "label": "500 GeV, μ = mₜ · native vs bubble × current oracle, max residual",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4130797074915098e-20
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-results"
+      ]
+    },
+    {
+      "id": "qb11-eps1",
+      "kind": "independent",
+      "label": "q q̄ bridge × top current 11 · independent positive-order one-loop current",
+      "summary": "Because Π₋₁ multiplies J⁽¹⁾, every finite coefficient depends on the ε¹ top current. Independent routes (published radial/projective C_F data, exact Passarino–Veltman with Cheng–Wu C₀, analytic ∂/∂ε and a non-Abelian ε circle) anchor the transverse ε¹ of all 11 graphs at 500 GeV and 9 of 11 at 1 TeV within 2 × 10⁻⁶ relative.",
+      "scope": "At 1 TeV the soft boxes D125 and D126 have no independent transverse ε¹; their ε¹ is constrained only by the longitudinal C_A Ward identity (6.7 × 10⁻⁶ relative) and native variations. They contribute +3.26 × 10⁻⁹ + 9.83 × 10⁻⁹ i through Π₋₁J⁽¹⁾. The 1 TeV errors are therefore conditional on those internal checks.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
+      "measurements": [
+        {
+          "label": "500 GeV · graphs with independent transverse ε¹",
+          "kind": "count",
+          "unit": "of 11",
+          "value": 11
+        },
+        {
+          "label": "1 TeV · graphs with independent transverse ε¹",
+          "kind": "count",
+          "unit": "of 11",
+          "value": 9
+        },
+        {
+          "label": "1 TeV · longitudinal C_A Ward combination at ε¹",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.710520709481753e-06
+        },
+        {
+          "label": "500 GeV · propagated sum of passing ε¹ differences, 2Re",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.212631242602272e-13
+        },
+        {
+          "label": "1 TeV · propagated sum of passing ε¹ differences, 2Re",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.832877616705442e-14
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-results",
+        "qb11-eps1"
+      ]
+    },
+    {
+      "id": "qb11-external",
+      "kind": "external",
+      "label": "q q̄ bridge × top current 11 · COLLIER and MadLoop through ε⁰",
+      "summary": "COLLIER 1.2.9 reduces each of the 11 one-loop top-current words separately, and a fresh MadLoop 3.7.0 sum over the same 11 loop diagrams reproduces the 16-helicity sum at both events. The residual at ε⁰ is the native soft-box quadrature error.",
+      "scope": "COLLIER and MadLoop constrain the one-loop current at ε⁻², ε⁻¹ and ε⁰ only. Neither reaches J⁽¹⁾, which enters the finite two-loop term; that is covered by the independent ε¹ record.",
+      "event": "Archived 500 GeV and authors’ 1 TeV events; COLLIER at μ = mₜ, MadLoop at μ = 1 GeV.",
+      "convention": "Doubled one-loop current minus oracle, GeV⁻², summed over helicities and colours, HV, Feynman gauge, unit couplings.",
+      "measurements": [
+        {
+          "label": "COLLIER · 500 GeV · max per-graph ε⁰ difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.28344638116544e-12
+        },
+        {
+          "label": "COLLIER · 1 TeV · max per-graph ε⁰ difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.697881379929463e-11
+        },
+        {
+          "label": "COLLIER · 500 GeV · max per-graph ε⁻¹ difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.6738887283822897e-17
+        },
+        {
+          "label": "MadLoop · 500 GeV · 11-diagram sum ε⁰ difference, 2Re",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.055592213591535e-12
+        },
+        {
+          "label": "MadLoop · 1 TeV · 11-diagram sum ε⁰ difference, 2Im",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.8069502242474612e-11
+        },
+        {
+          "label": "COLLIER/MadLoop positive-order reach",
+          "kind": "count",
+          "unit": "orders",
+          "value": 0
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-results",
+        "qb11-controls"
+      ]
+    },
+    {
+      "id": "qb11-errors",
+      "kind": "internal",
+      "label": "q q̄ bridge × top current 11 · error model with corrected scale transport",
+      "summary": "Signed grid and contour differences of the full 11-graph series set the error at μ = mₜ. At μ² = 1 GeV² the review-corrected model also transports the μ = mₜ variation with the triangle inequality. At 500 GeV the directly evaluated 2Im variation (8.25 × 10⁻¹³) is 10.2× below that bound (8.43 × 10⁻¹²), which now sets the error and is flagged. Box-range and COLLIER terms now enter at both events.",
+      "scope": "Empirical estimates of every measured difference at the two events, not rigorous bounds. The variation comes from the soft boxes D125 and D126; the other nine graphs change by at most 2.9 × 10⁻¹⁷ GeV⁻².",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw ε⁰ 2Re modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.111126886913205e-12
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw ε⁰ 2Im modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.432108018802955e-12
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · signed grid + contour, 2Im",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.254955929703958e-13
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · triangle bound / signed variation, 2Im",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 10.21460089018955
+        },
+        {
+          "label": "1 TeV, μ = mₜ · box-range 3.6 displacement, 2Im",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.926867993917667e-13
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw ε⁰ 2Im modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.858783734285111e-11
+        }
+      ],
+      "source_ids": [
+        "qb11-release",
+        "qb11-results",
+        "qb11-verify"
+      ]
     }
   ],
   "campaigns": [
@@ -12009,43 +12412,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/METHOD.md",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/METHOD.md",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     },
     {
@@ -13340,6 +13743,55 @@
       "title": "q q̄ bridge partners 12 · standard-library verifier with 19 rejected corruptions",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420/benchmarks/qqbar-bridge-partners/verify.py",
       "revision": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-release",
+      "title": "q q̄ light-bubble bridge × open top current · 11 bare nₗ graphs · conventions, coverage, errors and timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/README.md",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-results",
+      "title": "q q̄ bridge × top current 11 · signed series, per-graph values, error model, cancellation and ε¹ ledger",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/results.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-timing",
+      "title": "q q̄ bridge × top current 11 · measured producer stage timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/fixtures/producer-timing.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-eps1",
+      "title": "q q̄ bridge × top current 11 · independent positive-order one-loop current comparisons",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/fixtures/independent-eps1.json.gz",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-controls",
+      "title": "q q̄ bridge × top current 11 · COLLIER, MadLoop, radial/projective and corruption controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/fixtures/external-controls.json.gz",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-verify",
+      "title": "q q̄ bridge × top current 11 · standard-library rebuild and negative controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/release.py",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qb11-provenance",
+      "title": "q q̄ bridge × top current 11 · pinned inputs and file hashes",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/aca4b4de1f528d5dcd025afe086e129dd385aac5/benchmarks/qqbar-bridge-top-current/provenance.json",
+      "revision": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
       "date": "2026-12-09"
     }
   ]
