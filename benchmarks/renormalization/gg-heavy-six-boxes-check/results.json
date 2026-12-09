@@ -896,7 +896,7 @@
   }
  },
  "gates": {
-  "count": 235,
+  "count": 236,
   "failed": [],
   "rows": [
    {
@@ -2317,6 +2317,12 @@
     "limit": 0.001,
     "pass": true,
     "value": 0.000388804522259
+   },
+   {
+    "gate": "optional fd_extra 500 GeV replay reproduces the frozen stencil bitwise",
+    "limit": true,
+    "pass": true,
+    "value": true
    }
   ]
  },
@@ -2942,15 +2948,21 @@
  },
  "run_records": {
   "optional_fdx": {
-   "check": "python -B verify.py --fresh-fdx OUTDIR/fdx_archived_500gev.json  (bitwise on every physics field)",
+   "check": "python -B verify.py --fresh-fdx OUTDIR/fdx_archived_500gev.json  (bitwise on every physics field); the embedded replay below is gated by the default verify",
    "command": "optional.sh fdx500 OUTDIR 2   (equivalently fd_extra.py fixture archived_500gev OUT 2 2.5e-4 5e-4 8 24 1.0)",
-   "note": "Not gated until complete. The frozen stencil itself is gated through its stored f(h), recomputed Richardson and the bitwise identity of its analytic D with the frozen 8x24 configuration.",
-   "progress_at_release": "first stencil (h=2.5e-4, 4 displaced masses + central, 30 graph integrations) finished after ~2-4 h at host load 270-610; its printed value 0.00051766-0.02735495j, 0.07979211-0.0711103j, 0.22469869-0.01377478j (eps0..2) equals the frozen h=2.5e-4 stencil at the displayed digits. The second stencil was still running.",
+   "run": {
+    "ended_utc": "2026-12-09T17:14:30Z",
+    "exit_code": 0,
+    "note_on_wall": "two single-threaded workers on a shared 384-core host at load average 270-610; the workers were paused (SIGSTOP) for about 30 min while the practical replay ran. The archived producer cost of this stencil was 201 s with many more workers.",
+    "output_sha256": "079487f90988aa41e5f480742f3083d51d7f157d037f4d4b7fe77ebcafd2e656",
+    "sources": "the frozen campaign src/ and fixture_events.json, sha256 equal to producer/src/{fd_extra,boxes,fastparam,engine}.py and producer/fixture_events.json in this package",
+    "started_utc": "2026-12-09T12:31:24Z",
+    "wall_s": 16985.9,
+    "workers": 2
+   },
    "schema": "pp_tth.gg_heavy_six_boxes_check.optional_fdx/1",
-   "started_utc": "2026-12-09T12:31:24Z",
-   "status": "running_at_release",
-   "what": "frozen producer fd_extra.py, 500 GeV, 8x24 lam1, h=2.5e-4 and 5e-4 (the step omitted by the producer replay.sh)",
-   "workers": 2
+   "status": "complete",
+   "what": "frozen producer fd_extra.py, 500 GeV, 8x24 lam1, h=2.5e-4 and 5e-4 (the step omitted by the producer replay.sh)"
   },
   "practical": {
    "bitwise": {

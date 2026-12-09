@@ -15,7 +15,7 @@ In the closed-top mass-insertion release for gg → tt̄H, the six boxes with th
 
 ## Result
 
-Columns P, R and N are the producer, the reviewer and the native `box:central`/`box:total` divided by 2⟨B|B⟩. "rel" is |difference|/|N|. Radii r_P and r_R are each method's own quadrature, contour and same-rule finite-difference spread. e_N is the native quoted error. The verifier's 235 gates are in [results.json](results.json) under `gates`.
+Columns P, R and N are the producer, the reviewer and the native `box:central`/`box:total` divided by 2⟨B|B⟩. "rel" is |difference|/|N|. Radii r_P and r_R are each method's own quadrature, contour and same-rule finite-difference spread. e_N is the native quoted error. The verifier's 236 gates are in [results.json](results.json) under `gates`.
 
 | Event | Order | Quantity | Producer (P) | Reviewer (R) | Native (N) | P−N rel | R−N rel | P−R rel | r_P | r_R | e_N |
 |---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ Every stencil is recomputed from the stored displaced-mass values. External mome
 | Reviewer | 500 GeV | 8×32 λ1 | 1.25e−4, 2.5e−4 | 1.7e−12, 1.1e−11, 3.4e−11; five-point error ratio 16.02 (h⁴) |
 | Reviewer | 1 TeV | 6×24 λ1 | 1e−3, 4e−3 | 2.7e−13, 5.9e−13, 1.9e−12 |
 
-The producer's 500 GeV stencil with h = 1e−3 and 4e−3 moves 2M to within 0.5% of √Q². It is excluded by rule, because its step change reaches 2e−3 of max|D|. Near threshold the steps must satisfy h ≤ 5e−4 and show the h⁴ ratio. The producer's own `replay.sh` omitted `fd_extra.py`. This package bundles it, and `optional.sh fdx500` reruns it. At release it was still running: its first stencil matched the frozen h = 2.5e−4 values at the printed digits, and it is not gated until it finishes ([status](runs/optional-fdx-500gev.json)). The practical replay also reruns the same script at a cheap 4×16 rule. There the agreement is quadrature-limited, at ≤ 3.9e−4, because the contour moves with M.
+The producer's 500 GeV stencil with h = 1e−3 and 4e−3 moves 2M to within 0.5% of √Q². It is excluded by rule, because its step change reaches 2e−3 of max|D|. Near threshold the steps must satisfy h ≤ 5e−4 and show the h⁴ ratio. The producer's own `replay.sh` omitted `fd_extra.py`. This package bundles it, and `optional.sh fdx500` reruns it. That rerun finished after the release commit, in 4.7 h with two workers on the loaded host. It reproduces the frozen stencil bit for bit, and the verifier gates the embedded result ([record](runs/optional-fdx-500gev.json)). The practical replay also reruns the same script at a cheap 4×16 rule. There the agreement is quadrature-limited, at ≤ 3.9e−4, because the contour moves with M.
 
 ## Controls
 
@@ -113,8 +113,8 @@ The released X[1] values and radii are unchanged: +5.21819621e−7 + 2.51938466e
 
 ```sh
 p=benchmarks/renormalization/gg-heavy-six-boxes-check
-python -B $p/verify.py               # standard library; rebuilds results.json byte for byte, 235 gates
-python -B $p/verify.py --mutations   # 24 corruptions rejected; an extra 12x32 configuration is ignored
+python -B $p/verify.py               # standard library; rebuilds results.json byte for byte, 236 gates
+python -B $p/verify.py --mutations   # 25 corruptions rejected; an extra 12x32 configuration is ignored
 $p/replay.sh /tmp/six-box-replay 2   # practical numpy replay with 2 workers, 1 BLAS/OpenMP thread each
 $p/optional.sh fdx500 /tmp/six-box-fdx 2 && python -B $p/verify.py --fresh-fdx /tmp/six-box-fdx/fdx_archived_500gev.json
 ```

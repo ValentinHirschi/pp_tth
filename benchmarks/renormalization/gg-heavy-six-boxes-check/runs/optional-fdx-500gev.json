@@ -1,11 +1,128 @@
 {
- "check": "python -B verify.py --fresh-fdx OUTDIR/fdx_archived_500gev.json  (bitwise on every physics field)",
+ "check": "python -B verify.py --fresh-fdx OUTDIR/fdx_archived_500gev.json  (bitwise on every physics field); the embedded replay below is gated by the default verify",
  "command": "optional.sh fdx500 OUTDIR 2   (equivalently fd_extra.py fixture archived_500gev OUT 2 2.5e-4 5e-4 8 24 1.0)",
- "note": "Not gated until complete. The frozen stencil itself is gated through its stored f(h), recomputed Richardson and the bitwise identity of its analytic D with the frozen 8x24 configuration.",
- "progress_at_release": "first stencil (h=2.5e-4, 4 displaced masses + central, 30 graph integrations) finished after ~2-4 h at host load 270-610; its printed value 0.00051766-0.02735495j, 0.07979211-0.0711103j, 0.22469869-0.01377478j (eps0..2) equals the frozen h=2.5e-4 stencil at the displayed digits. The second stencil was still running.",
+ "replay": {
+  "analytic_D": [
+   [
+    0.0005176556326891271,
+    -0.027354954500440322
+   ],
+   [
+    0.07979211540188828,
+    -0.07111031387535907
+   ],
+   [
+    0.2246987229778309,
+    -0.013774801221587384
+   ],
+   [
+    0.29659691188846626,
+    0.17644361885609783
+   ]
+  ],
+  "analytic_minus_richardson_over_max|D|_eps0..2": [
+   1.3606343876310614e-10,
+   9.572377433865547e-10,
+   3.3647299513357803e-09
+  ],
+  "central": [
+   [
+    0.0015480254694185693,
+    -0.0031507892000649795
+   ],
+   [
+    0.008484263710826648,
+    0.0009560918281927623
+   ],
+   [
+    0.004869396570403082,
+    0.007098848533848838
+   ],
+   [
+    0.0016169730392551734,
+    0.008659079652024594
+   ]
+  ],
+  "config": [
+   8,
+   24,
+   1.0
+  ],
+  "event": "archived_500gev",
+  "fd": {
+   "h=0.00025": [
+    [
+     0.0005176556313838999,
+     -0.027354952651625096
+    ],
+    [
+     0.07979210957815945,
+     -0.07111030314761654
+    ],
+    [
+     0.2246986891912819,
+     -0.013774779014494367
+    ],
+    [
+     0.29659682269742876,
+     0.17644362724948853
+    ]
+   ],
+   "h=0.0005": [
+    [
+     0.0005176556320859931,
+     -0.027354924702203385
+    ],
+    [
+     0.07979202173741262,
+     -0.07111014077541848
+    ],
+    [
+     0.22469817879121606,
+     -0.013774441892382023
+    ],
+    [
+     0.2965954733705004,
+     0.17644375847833954
+    ]
+   ]
+  },
+  "richardson": [
+   [
+    0.0005176556313370937,
+    -0.027354954514919875
+   ],
+   [
+    0.07979211543420923,
+    -0.07111031397242976
+   ],
+   [
+    0.22469872321795292,
+    -0.013774801489301856
+   ],
+   [
+    0.29659691265255733,
+    0.17644361850089846
+   ]
+  ],
+  "step_change_over_max|D|_eps0..2": [
+   2.6150140346003584e-07,
+   1.7272516881771877e-06,
+   5.723077305280083e-06
+  ],
+  "time_s": 16985.502234220505
+ },
+ "run": {
+  "ended_utc": "2026-12-09T17:14:30Z",
+  "exit_code": 0,
+  "note_on_wall": "two single-threaded workers on a shared 384-core host at load average 270-610; the workers were paused (SIGSTOP) for about 30 min while the practical replay ran. The archived producer cost of this stencil was 201 s with many more workers.",
+  "output_sha256": "079487f90988aa41e5f480742f3083d51d7f157d037f4d4b7fe77ebcafd2e656",
+  "sources": "the frozen campaign src/ and fixture_events.json, sha256 equal to producer/src/{fd_extra,boxes,fastparam,engine}.py and producer/fixture_events.json in this package",
+  "started_utc": "2026-12-09T12:31:24Z",
+  "wall_s": 16985.9,
+  "workers": 2
+ },
  "schema": "pp_tth.gg_heavy_six_boxes_check.optional_fdx/1",
- "started_utc": "2026-12-09T12:31:24Z",
- "status": "running_at_release",
- "what": "frozen producer fd_extra.py, 500 GeV, 8x24 lam1, h=2.5e-4 and 5e-4 (the step omitted by the producer replay.sh)",
- "workers": 2
+ "status": "complete",
+ "what": "frozen producer fd_extra.py, 500 GeV, 8x24 lam1, h=2.5e-4 and 5e-4 (the step omitted by the producer replay.sh)"
 }

@@ -778,6 +778,7 @@ MUTATIONS = {
     'released native V2 altered in gg-positive-cross.json': mut_json('mixed_light_heavy_double_virtual/fixtures/gg-positive-cross.json', ['events', 0, 'native_Born_heavy_eps2'], scale_c(1 + 1e-9)),
     'release control: one producer contour node with Im Delta > 0': mut_json('runs/release-controls.json', ['events', 'archived_500gev', 'causal_sheet_production_grid', 'nodes_with_ImDelta_over_max|A|_gt_1e-14'], lambda v: 1),
     'practical replay record: one bitwise comparison failed': None,
+    'optional fd_extra replay: analytic D eps1 altered 1e-12': mut_json('runs/optional-fdx-500gev.json', ['replay', 'analytic_D', 1], scale_c(1 + 1e-12)),
     'byte tamper in frozen producer/src/boxes.py': None,
     'byte tamper in pinned reviewer output': None,
     'byte tamper in public inputs.json': None,
