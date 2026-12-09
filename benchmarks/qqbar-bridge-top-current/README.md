@@ -10,7 +10,7 @@ The observable is $2\sum_{h,c}B^*M_2$ for **one** closed massless flavour, summe
 
 ## Results
 
-ε⁻⁴ and ε⁻³ vanish (below 2e−21 GeV⁻²). The ε⁻² coefficient is real. Errors are the modelled absolute errors on each finite component described under [Uncertainty](#uncertainty-empirical-evidence). All orders from ε⁻⁴ to ε⁰ for both measures and both scales are in [`results.json`](results.json) (`events.<event>.<scale>.schemes.<measure>.unit_nl_2B_M2`, pairs `[2Re, 2Im]`).
+ε⁻⁴ and ε⁻³ vanish (below 2e−21 GeV⁻²). The ε⁻² coefficient is not real. Its 2Im is −3.0860716671e−7 GeV⁻² at 500 GeV and −5.2103636666e−9 GeV⁻² at 1 TeV, the same at both scales and in both measures (`results.json`). This is the Coulomb phase of the octet $t\bar t$ pair: the [23-graph union](../qqbar-bridge23) checks that it equals $\pi/v_{t\bar t}$ times the ε⁻³ 2Re of the 12 partner graphs to 1.3e−12 in all 8 blocks. *(Corrected 2026-12-09. This sentence first said the ε⁻² coefficient is real. No number on this page changed.)* Errors are the modelled absolute errors on each finite component described under [Uncertainty](#uncertainty-empirical-evidence). All orders from ε⁻⁴ to ε⁰ for both measures and both scales are in [`results.json`](results.json) (`events.<event>.<scale>.schemes.<measure>.unit_nl_2B_M2`, pairs `[2Re, 2Im]`).
 
 | Event, scale, measure | ε⁻² 2Re | ε⁻¹ 2Re | ε⁻¹ 2Im | ε⁰ 2Re ± error | ε⁰ 2Im ± error |
 |---|---:|---:|---:|---:|---:|
