@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T04:05:25Z",
-    "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+    "timestamp": "2026-12-09T04:27:11Z",
+    "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -46,7 +46,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -79,6 +79,12 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 1.1266288526758812e-05
+        },
+        {
+          "label": "500 GeV · mask 247 → 245, two bare rows · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0016529921231204939
         }
       ],
       "source_ids": [
@@ -102,7 +108,9 @@
         "five94-fold",
         "lt31",
         "lt31-data",
-        "lt31-review"
+        "lt31-review",
+        "feed245",
+        "feed245-rows"
       ]
     },
     {
@@ -112,7 +120,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The corresponding bare and full UV-renormalized single-heavy results are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -139,6 +147,12 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 1.0419977051328924e-08
+        },
+        {
+          "label": "500 GeV · mask 247 → 245, two bare rows · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.03571974672202885
         }
       ],
       "source_ids": [
@@ -158,7 +172,9 @@
         "five94",
         "five94-fold",
         "hh-release",
-        "hh-results"
+        "hh-results",
+        "feed245",
+        "feed245-rows"
       ]
     },
     {
@@ -693,6 +709,146 @@
     }
   ],
   "stages": [
+    {
+      "id": "feed245-cost",
+      "stage": "IBP reduction",
+      "workload": "Mask 247 → 245 · two orderings, rational fits and corrected lower packets",
+      "summary": "The fixed-event producer timed discovery and rational fits for the default and alternate orderings. The 836.8 s historical aggregate spans two segments. Clean replays time the all-spin coefficients, corrected lower certificates and independent holdout solves.",
+      "scope": "The historical run covered the default lower certificate and predates the nine-term correction. The extraction clock belongs to that aggregate. The public clean run timed signed physics, both corrected lower packets and ten regressions together. The independent holdout checks and the separate byte-equality runs have their own clocks. Generic new-event and complete lower-reduction costs remain unmeasured. The exact committed archive repeated the clean checks, reproduced four stored outputs and matched all four export digests.",
+      "event": "Archived 500 GeV gg → tt̄H event, μ = mₜ = 173.3 GeV. The dimensionless chart is fixed from the binary64 event.",
+      "convention": "These are fixed-chart measurements with existing parent inputs and master banks. The masters were already transported for this event.",
+      "source_ids": [
+        "feed245",
+        "feed245-campaign",
+        "feed245-review",
+        "feed245-correction",
+        "feed245-clean",
+        "feed245-archive-time"
+      ],
+      "measurements": [
+        {
+          "label": "Historical producer · sum of two run segments",
+          "kind": "wall",
+          "unit": "s",
+          "value": 836.8
+        },
+        {
+          "label": "Default · original plan discovery and export",
+          "kind": "wall",
+          "unit": "s",
+          "value": 21.17167085316032
+        },
+        {
+          "label": "Default · original rational fit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 88.52527203503996
+        },
+        {
+          "label": "Alternate · original plan discovery and export",
+          "kind": "wall",
+          "unit": "s",
+          "value": 296.69163080397993
+        },
+        {
+          "label": "Alternate · original rational fit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 74.55445368681103
+        },
+        {
+          "label": "Original curvature fit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 36.74221683759242
+        },
+        {
+          "label": "Original native-215 control fit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 28.16235428955406
+        },
+        {
+          "label": "Coefficient extraction · segmented replay",
+          "kind": "wall",
+          "unit": "s",
+          "value": 43.0
+        },
+        {
+          "label": "Rebuild all-spin coefficient pack · byte equality",
+          "kind": "wall",
+          "unit": "s",
+          "value": 25.24
+        },
+        {
+          "label": "Rebuild both corrected lower packets · byte equality",
+          "kind": "wall",
+          "unit": "s",
+          "value": 12.66
+        },
+        {
+          "label": "Independent two-plan exact ℚ solve at ε = 23/79",
+          "kind": "wall",
+          "unit": "s",
+          "value": 15.35
+        },
+        {
+          "label": "Independent uncut modular holdout stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.87
+        },
+        {
+          "label": "Clean release candidate · physical tables, both packets and tests",
+          "kind": "wall",
+          "unit": "s",
+          "value": 105.382
+        },
+        {
+          "label": "Rebuild signed physical table · clean verification stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.117
+        },
+        {
+          "label": "Native field check · clean verification stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 8.886
+        },
+        {
+          "label": "Exact rational point · clean verification stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 19.887
+        },
+        {
+          "label": "Interpolate all helicities with 3 workers · clean verification stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 47.323
+        },
+        {
+          "label": "Corrected proper coefficients of both plans · clean verification stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 12.303
+        },
+        {
+          "label": "Exact committed archive · full verification",
+          "kind": "wall",
+          "unit": "s",
+          "value": 93.149
+        },
+        {
+          "label": "Historical and clean verification · aggregate CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "The producer and the exact archive receipts report elapsed wall time."
+        }
+      ]
+    },
     {
       "id": "graph-inventory",
       "stage": "IBP reduction",
@@ -2735,6 +2891,290 @@
     }
   ],
   "checks": [
+    {
+      "id": "feed245-0",
+      "kind": "independent",
+      "label": "Mask 247 → 245 · nₗ⁰ on T1[85] and T1[86]",
+      "summary": "The 16 physical helicities reproduce both signed contributions for the zero-light graph D0496. Two native IBP orderings give identical rational functions for the two top directions on the fixed chart. T1[85] is the unit direction. T1[86] carries μ₁₁ with D3 squared.",
+      "scope": "The 75 direct native-247 words and 222 words induced from eight lines generate 549 native-245 words. Only the source entering through this parent is included. The transport bound covers the two master inputs on s4. Bias shared by the upstream numerator fits remains unmeasured. The full linear and zero-light coefficients remain open.",
+      "event": "Archived 500 GeV gg → tt̄H event, μ = mₜ = 173.3 GeV. The dimensionless chart is fixed from the binary64 event.",
+      "convention": "Bare, all-colour, spin-summed and unaveraged HV Born interference 2 Re⟨M₀|M₂⟩, with gₛ = |gHtt| = 1. The primary continuation is s4. Raw and exp(2γ_E ε) Laurent conventions are quoted in GeV⁻².",
+      "measurements": [
+        {
+          "label": "T1[85] + T1[86] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.03571974672202885
+        },
+        {
+          "label": "T1[85] + T1[86] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.024154111380578127
+        },
+        {
+          "label": "T1[85] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.03579258909594362
+        },
+        {
+          "label": "T1[85] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.02427370921007723
+        },
+        {
+          "label": "T1[86] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.284237391476535e-05
+        },
+        {
+          "label": "T1[86] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0001195978294991022
+        },
+        {
+          "label": "T1[85,86] · surviving raw ε⁻¹ coefficient",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.010018469737324008
+        },
+        {
+          "label": "s4 · conditional propagated raw transport bound",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1894737232240237e-25
+        },
+        {
+          "label": "Finite raw · observed |s4 − s0|",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.305357367199782e-30
+        }
+      ],
+      "source_ids": [
+        "feed245",
+        "feed245-rows",
+        "feed245-review",
+        "feed245-tables",
+        "feed245-board"
+      ]
+    },
+    {
+      "id": "feed245-1",
+      "kind": "independent",
+      "label": "Mask 247 → 245 · nₗ¹ on T1[85] and T1[86]",
+      "summary": "The 16 physical helicities reproduce both signed contributions for D0937 + D0939 per massless flavour. Two native IBP orderings give identical rational functions for the two top directions on the fixed chart. T1[85] is the unit direction. T1[86] carries μ₁₁ with D3 squared.",
+      "scope": "The 75 direct native-247 words and 222 words induced from eight lines generate 549 native-245 words. Only the source entering through this parent is included. The transport bound covers the two master inputs on s4. Bias shared by the upstream numerator fits remains unmeasured. The full linear and zero-light coefficients remain open.",
+      "event": "Archived 500 GeV gg → tt̄H event, μ = mₜ = 173.3 GeV. The dimensionless chart is fixed from the binary64 event.",
+      "convention": "Bare, all-colour, spin-summed and unaveraged HV Born interference 2 Re⟨M₀|M₂⟩, with gₛ = |gHtt| = 1. The primary continuation is s4. Raw and exp(2γ_E ε) Laurent conventions are quoted in GeV⁻².",
+      "measurements": [
+        {
+          "label": "T1[85] + T1[86] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0016529921231204939
+        },
+        {
+          "label": "T1[85] + T1[86] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0011421546585235972
+        },
+        {
+          "label": "T1[85] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0016567372876345778
+        },
+        {
+          "label": "T1[85] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.001149714010225145
+        },
+        {
+          "label": "T1[86] · finite, raw",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.745164514083741e-06
+        },
+        {
+          "label": "T1[86] · finite, exp(2γ_E ε)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.559351701547675e-06
+        },
+        {
+          "label": "T1[85,86] · surviving raw ε⁻¹ coefficient",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.0004425013869677639
+        },
+        {
+          "label": "s4 · conditional propagated raw transport bound",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.078423606070078e-27
+        },
+        {
+          "label": "Finite raw · observed |s4 − s0|",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4857754135746145e-31
+        }
+      ],
+      "source_ids": [
+        "feed245",
+        "feed245-rows",
+        "feed245-review",
+        "feed245-tables",
+        "feed245-board"
+      ]
+    },
+    {
+      "id": "feed245-poles-fit",
+      "kind": "independent",
+      "label": "Mask 245 · exact higher-pole zeros and fit controls",
+      "summary": "The published T1[85] and T1[86] definitions set weights 0, 1 and 2 to zero. With the reconstructed prefactors, both row contributions therefore vanish at ε⁻⁴, ε⁻³ and ε⁻². The single pole and finite terms survive. The fitted D0496 curvature c′ε² contributes exactly zero through finite order on these two rows.",
+      "scope": "The difference P − L₆₈ between the packed and central spin fits is an observed sensitivity. Two orderings agree over ℚ(ε) on 64 Born and control functions. A separate rational test at ε = 23/79 agrees for every one of the 549 word kernels. The campaign chose reconstruction degrees empirically.",
+      "event": "Archived 500 GeV gg → tt̄H event, μ = mₜ = 173.3 GeV. The dimensionless chart is fixed from the binary64 event.",
+      "convention": "Bare, all-colour, spin-summed and unaveraged HV Born interference 2 Re⟨M₀|M₂⟩, with gₛ = |gHtt| = 1. The primary continuation is s4. Raw and exp(2γ_E ε) Laurent conventions are quoted in GeV⁻².",
+      "source_ids": [
+        "feed245",
+        "feed245-rows",
+        "feed245-tables",
+        "feed245-review",
+        "feed245-verify"
+      ],
+      "measurements": [
+        {
+          "label": "Two-ordering rational Born/control functions",
+          "kind": "count",
+          "unit": "functions",
+          "value": 64
+        },
+        {
+          "label": "Word kernels checked at ε = 23/79",
+          "kind": "count",
+          "unit": "kernels",
+          "value": 549
+        },
+        {
+          "label": "Rational-holdout word-kernel disagreements",
+          "kind": "count",
+          "unit": "mismatches",
+          "value": 0
+        },
+        {
+          "label": "D0496 · c′ε² finite raw shift",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "D0496 · P − L₆₈, observed finite raw shift",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.8594438662125237e-13
+        }
+      ]
+    },
+    {
+      "id": "feed245-lower",
+      "kind": "independent",
+      "label": "Mask 245 · corrected lower coefficients and master overlap",
+      "summary": "Nine missing −βμ terms in sectors 244, 181 and 117 changed 216 cells in each ordering. The independent correction compared every stored entry at three regulator values. A separate uncut IBP calculation regenerated all eight signed components of each plan at ε = 13.",
+      "scope": "The lower handoff covers nine sectors. Its two ordered supports share 4,100 word labels. Both continuation banks contain 10 five-line and 14 deeper masters. Nine are shared with native 215 and six strict subsector directions with 254. Shifted rows 1 and 4 are available if the reduction reaches them. Common lower coefficients and independent direct or other-parent sources of mask 245 still require reduction.",
+      "event": "Archived 500 GeV gg → tt̄H event, μ = mₜ = 173.3 GeV. The dimensionless chart is fixed from the binary64 event.",
+      "convention": "The lower certificates contain modular coefficients at p = 1,210,039,931 and ε = 13, 1,234,567 and 98,765,431. Each regulator has eight signed components. A full finite contraction of the lower tree remains open.",
+      "source_ids": [
+        "feed245",
+        "feed245-rows",
+        "feed245-review",
+        "feed245-correction",
+        "feed245-default",
+        "feed245-alternate",
+        "feed245-board"
+      ],
+      "measurements": [
+        {
+          "label": "Proper spectator terms restored in each plan",
+          "kind": "count",
+          "unit": "words",
+          "value": 9
+        },
+        {
+          "label": "Default ordering · proper words per component",
+          "kind": "count",
+          "unit": "words",
+          "value": 8838
+        },
+        {
+          "label": "Default · modular cells independently compared at 3 ε",
+          "kind": "count",
+          "unit": "cells",
+          "value": 212112
+        },
+        {
+          "label": "Default · corrected entries among those cells",
+          "kind": "count",
+          "unit": "cells",
+          "value": 216
+        },
+        {
+          "label": "Alternate ordering · proper words per component",
+          "kind": "count",
+          "unit": "words",
+          "value": 9294
+        },
+        {
+          "label": "Alternate · modular cells independently compared at 3 ε",
+          "kind": "count",
+          "unit": "cells",
+          "value": 223056
+        },
+        {
+          "label": "Alternate · corrected entries among those cells",
+          "kind": "count",
+          "unit": "cells",
+          "value": 216
+        },
+        {
+          "label": "Fresh uncut IBP at ε = 13 · components in each plan",
+          "kind": "count",
+          "unit": "components",
+          "value": 8
+        },
+        {
+          "label": "Distinct words shared by both orderings",
+          "kind": "count",
+          "unit": "words",
+          "value": 4100
+        },
+        {
+          "label": "Transported canonical lower directions",
+          "kind": "count",
+          "unit": "masters",
+          "value": 24
+        },
+        {
+          "label": "Shared directions with native 215",
+          "kind": "count",
+          "unit": "masters",
+          "value": 9
+        },
+        {
+          "label": "Strict subsector directions shared with native 254",
+          "kind": "count",
+          "unit": "masters",
+          "value": 6
+        }
+      ]
+    },
     {
       "id": "lh-hv-qqbar-archived",
       "kind": "independent",
@@ -4898,14 +5338,15 @@
       "kind": "independent",
       "label": "Seven-line mask 247 → 215 · T1[78] and T1[79]",
       "summary": "All 297 occupied parent words reduce to daughters. Four orderings at one independent field point reproduced the two invariant daughter directions, and two native subloop orderings agree as functions of ε across 42 columns. A separate rational-regulator check reproduced the signed Born sums on both rows.",
-      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. Five other non-scaleless daughters are open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition.",
+      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. A later release supplies two top directions of the 245 daughter. Its lower sectors and four other non-scaleless daughters remain open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition.",
       "event": "Archived 500 GeV gg event, μ = mₜ = 173.3 GeV, mH = 125 GeV, sixteen helicities.",
       "convention": "Unaveraged bare 2 Re⟨B|M₂⟩ in GeV⁻² with unit couplings. The columns use the raw measure and the finite part after multiplication by exp(2γᴱε). D0937+D0939 is per light flavour, D0496 is one zero-light graph. Displayed projections use s4. The last Born mass normalization is exactly 1733/10 GeV. Bounds shown propagate the primary s4 transport uncertainty. The D0496 alternative fit measures a separate sensitivity.",
       "source_ids": [
         "feed247",
         "feed247-rows",
         "feed247-review",
-        "feed247-review-doc"
+        "feed247-review-doc",
+        "feed245"
       ],
       "measurements": [
         {
@@ -7501,6 +7942,86 @@
       "id": "lh-exact-time",
       "title": "Exact mixed-flavour archive · full replay measured wall and CPU",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/a3b1fce76b6ef3249e91eb38b9673b5df3231dd4"
+    },
+    {
+      "id": "feed245",
+      "title": "Native mask 245 · two signed master directions and open lower sectors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/README.md",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-rows",
+      "title": "Mask 245 · all-helicity signed rows, both continuations and fit controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/feed.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-verify",
+      "title": "Mask 245 · executable independent helicity, mass and sheet checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/review245.py",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-tables",
+      "title": "T1[85,86] · canonical master definitions and exact low weights",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/paper-tables.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-review",
+      "title": "Mask 245 · independent field, rational, helicity and overlap checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/review.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-correction",
+      "title": "Mask 245 · nine corrected proper-sector terms and packet digests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/proper-correction.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-default",
+      "title": "Mask 245 · corrected default-order lower coefficients",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/lower-default.json.gz",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-alternate",
+      "title": "Mask 245 · corrected alternate-order lower coefficients",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/lower-alternate.json.gz",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-clean",
+      "title": "Mask 245 · timed clean physical, field, all-helicity and proper-sector replay",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/clean-replay.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-campaign",
+      "title": "Mask 245 · historical producer stages and fixed-event inputs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84a706d11addcb44a51595e1911dcda59b78f84b/reduction/sector245_feed/campaign.json",
+      "revision": "84a706d11addcb44a51595e1911dcda59b78f84b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "feed245-board",
+      "title": "Project board #209 · reviewed mask-245 result",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/209"
+    },
+    {
+      "id": "feed245-archive-time",
+      "title": "Mask 245 · measured replay from the exact release archive",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/81d8b415418446f531317ae57688ab51d480c97b"
     }
   ]
 }
