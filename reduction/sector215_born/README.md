@@ -37,10 +37,12 @@ The 312 reached mask-223 pivots produce 1,434 six-line daughters, including
 the 422 above. The archived T1 reduction has 610 proper outer labels, with
 46 carrying zero weight across the original 42 outer columns at this point.
 The remaining 564 feed the ordinary reduction. Of the 81 upper rows, 62
-carry weight. The other open parent, mask 247, contains **297 active words**
-(75 native and 222 active upper-row tails). Three mask-255 masters
-`(1,1,1,1,1,1,1,1,0,0,j)` with $j=-2,-1,0$ also remain open. Their future
-feed-down lies outside this selection.
+carry weight. Native mask 247 has **297 active words** (75 native and 222
+active upper-row tails). Its separate release reduces the parent and gives its
+signed feed to T1[78,79], including the 115 labels shared with this selection.
+Five of its non-scaleless daughters and the three mask-255 masters
+`(1,1,1,1,1,1,1,1,0,0,j)` with $j=-2,-1,0$ remain open.
+[Native mask-247 feed](../sector247_feed/README.md)
 
 ## D0496 spin-fit variation
 

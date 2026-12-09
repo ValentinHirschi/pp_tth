@@ -306,16 +306,16 @@ def fit_forms(lin, c):
     }
 
 
-def check_full_shift(packed, full):
+def check_full_shift(packed, full, *, mass_label=BINARY):
     """Recover c' recursively from the packed column, up to rounding of 3c'."""
     for boundary in BOUNDARIES:
-        lin = list(map(mp.mpf, packed[BINARY][boundary]["raw"]))
+        lin = list(map(mp.mpf, packed[mass_label][boundary]["raw"]))
         quotient = []
         for value in lin:
             previous = quotient[-1] if quotient else 0
             quotient.append((value - 3 * previous) / 2)
         predicted = [a + b for a, b in zip(lin, [0, 0, *quotient[:-2]], strict=True)]
-        observed = full[BINARY][boundary]
+        observed = full[mass_label][boundary]
         for target, actual in zip(
             [*predicted, exponential(predicted)],
             [*observed["raw"], observed["finite_with_exp"]],

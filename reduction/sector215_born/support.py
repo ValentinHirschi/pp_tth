@@ -14,20 +14,21 @@ FIVE_LINE_MASKS = (87, 151, 213, 94, 158, 220)
 CHAIN_FILES = ("native_routing", "h11_light", "h11_zero", "upper_light", "upper_zero")
 
 
-def residue(x):
+def residue(x, prime=PRIME):
     q = Q(x)
-    return q.numerator * pow(q.denominator, -1, PRIME) % PRIME
+    return q if prime is None else q.numerator * pow(q.denominator, -1, prime) % prime
 
 
 EPS = residue(EPSILON)
 
 
-def affine_residue(coefficients):
+def affine_residue(coefficients, epsilon=EPS, prime=PRIME):
     constant, slope = coefficients
-    return (residue(constant) + EPS * residue(slope)) % PRIME
+    value = residue(constant, prime) + epsilon * residue(slope, prime)
+    return value if prime is None else value % prime
 
 
-def packet_columns(packet, light):
+def packet_columns(packet, light, *, epsilon=EPS, prime=PRIME):
     """Check identical helicity supports and evaluate the mask-247 and 255 weights."""
     native = set()
     parents = {}
@@ -50,18 +51,14 @@ def packet_columns(packet, light):
             continue
         components = []
         for shift, a, b, c, d in cells:
-            inverse_denominator = pow(2, -shift, PRIME)
-            components.extend(
-                (
-                    (a + EPS * c) * inverse_denominator % PRIME,
-                    (b + EPS * d) * inverse_denominator % PRIME,
-                )
-            )
+            inverse = Q(1, 1 << shift) if prime is None else pow(2, -shift, prime)
+            x, y = (a + epsilon * c) * inverse, (b + epsilon * d) * inverse
+            components.extend((x, y) if prime is None else (x % prime, y % prime))
         parents[word] = components
     return native, parents
 
 
-def upper_support(native, weights, upper):
+def upper_support(native, weights, upper, *, epsilon=EPS, prime=PRIME):
     """Bound support by reachability and witness each surviving label at a fresh field."""
     reachable = set(native)
     active_pivots = set()
@@ -84,15 +81,17 @@ def upper_support(native, weights, upper):
             raise ValueError("Reachable upper pivot has no independent modular witness")
         active_pivots.add(seed)
         active_tails.update(tails)
-        pivot_inverse = pow(affine_residue(row[seed]), -1, PRIME)
+        pivot = affine_residue(row[seed], epsilon, prime)
+        pivot_inverse = 1 / pivot if prime is None else pow(pivot, -1, prime)
         for word, entry in row.items():
             if word == seed or mask(word) not in (247, 255):
                 continue
-            factor = affine_residue(entry) * pivot_inverse
-            weights[word] = [
-                (a - factor * b) % PRIME
+            factor = affine_residue(entry, epsilon, prime) * pivot_inverse
+            values = [
+                a - factor * b
                 for a, b in zip(weights.get(word, zero), weight, strict=True)
             ]
+            weights[word] = values if prime is None else [x % prime for x in values]
 
     native247 = {w for w in native if mask(w) == 247}
     open247 = {w for w, v in weights.items() if mask(w) == 247 and any(v)}
