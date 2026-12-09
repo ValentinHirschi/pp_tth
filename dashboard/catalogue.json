@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+  "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -299,6 +299,84 @@
       "id": "mask215-upstream-replays",
       "title": "Mask 215 upstream · cold exact-commit and refreshed release replays",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/388b15a1e12bfa3b78d72e826ef347102f88967c"
+    },
+    {
+      "id": "planar-bank",
+      "title": "Native planar bank · 149 rows × weights 0–4 at three physical events",
+      "path": "benchmarks/oracle/native_planar/README.md",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "planar-bank-results",
+      "title": "Native planar bank · route, crossing, basis-count and post-freeze compiled checks",
+      "path": "benchmarks/oracle/native_planar/results.json",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "planar-bank-producer",
+      "title": "Native planar bank · producer build and per-route process timings",
+      "path": "benchmarks/oracle/native_planar/producer-timings.json",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "planar-bank-replay",
+      "title": "Native planar bank · clean-archive rebuild and 30-route replay",
+      "path": "benchmarks/oracle/native_planar/replay.json",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "planar-bank-manifest",
+      "title": "Native planar bank · frozen-table hashes, freeze times and inputs",
+      "path": "benchmarks/oracle/native_planar/manifest.json",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "planar-bank-driver",
+      "title": "Native planar bank · transport driver",
+      "path": "examples/full_planar_physical_bank.rs",
+      "revision": "e951f884fec8f0e678c731be8bc66b9ca7f2f391"
+    },
+    {
+      "id": "mask220",
+      "title": "Mask 220 · native rank ≤ 5 reduction and signed Born projections at 500 GeV",
+      "path": "reduction/sector220_rank5/README.md",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-reproduce",
+      "title": "Mask 220 · reproduction, independent controls and measured wall times",
+      "path": "reduction/sector220_rank5/REPRODUCE.md",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-born",
+      "title": "Mask 220 · finite Born values, both boundaries, transport bounds and fit controls",
+      "path": "reduction/sector220_rank5/born.json",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-timings",
+      "title": "Mask 220 · clean-archive replay timings",
+      "path": "reduction/sector220_rank5/timings.json",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-production",
+      "title": "Mask 220 · native v7 rank-five solve, selection and verification receipts",
+      "path": "reduction/sector220_rank5/production.json",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-cancellation",
+      "title": "Mask 220 · 36 exact weight-five cancellation witnesses",
+      "path": "reduction/sector220_rank5/cancellation.json",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
+    },
+    {
+      "id": "mask220-independent",
+      "title": "Mask 220 · independent pure-Python 13-master reduction",
+      "path": "reduction/sector220_rank5/independent_ibp.py",
+      "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c"
     },
     {
       "id": "mass-integrand-api",
@@ -1332,7 +1410,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -1416,6 +1494,20 @@
             "raw",
             4
           ]
+        },
+        {
+          "label": "500 GeV · mask 220, 518 new rank ≤ 5 words · D0937+D0939 per light flavour · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "light",
+            "total",
+            "s4",
+            "raw"
+          ]
         }
       ],
       "source_ids": [
@@ -1442,7 +1534,9 @@
         "lt31-data",
         "lt31-review",
         "feed245",
-        "feed245-rows"
+        "feed245-rows",
+        "mask220",
+        "mask220-born"
       ]
     },
     {
@@ -1452,7 +1546,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -1524,6 +1618,20 @@
             "raw",
             4
           ]
+        },
+        {
+          "label": "500 GeV · mask 220, 518 new rank ≤ 5 words · D0496 · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "zero",
+            "total",
+            "s4",
+            "raw"
+          ]
         }
       ],
       "source_ids": [
@@ -1548,7 +1656,9 @@
         "feed245",
         "feed245-rows",
         "sh33-release",
-        "sh33-table"
+        "sh33-table",
+        "mask220",
+        "mask220-born"
       ]
     },
     {
@@ -4611,6 +4721,173 @@
       ]
     },
     {
+      "id": "mask220-rank5-cost",
+      "stage": "IBP reduction",
+      "workload": "Mask 220 · rank ≤ 5 native reduction of 520 words and signed Born replay at 500 GeV",
+      "summary": "The native v7 rank-five solve selected a rank-930,682 system and reconstructed 6,667 distinct rational functions from 64 primes, taking about 76 minutes per slice. A clean archive replays the signed result from the stored table and transports without a compiler: quick 6.9 s, the 64-prime refit 22.4 s, and the full replay with every control 458.5 s.",
+      "scope": "Fixed 500 GeV event, stored scalar table and stored T1 transports. The solver rows used two slices with two workers each and exclude building the native example. A new phase-space point needs new numerators, a new solve and new transports; that cost and the 60 open rank-six words are not measured.",
+      "event": "Archived 500 GeV gg → tt̄H chart, paper T1 sector 118 after the outgoing-top exchange.",
+      "convention": "Wall is elapsed time on a shared 384-core host. Replay CPU is user plus system time of the reaped child processes. The native example build was measured at base 0f51247 with identical inputs.",
+      "measurements": [
+        {
+          "label": "Native v7 rank-five solve · slice 0 end to end",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-production",
+            "rank5_solver",
+            "wall_seconds_two_licensed_slices",
+            0
+          ]
+        },
+        {
+          "label": "Native v7 rank-five solve · slice 1 end to end",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-production",
+            "rank5_solver",
+            "wall_seconds_two_licensed_slices",
+            1
+          ]
+        },
+        {
+          "label": "Slice 0 · system selection",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-production",
+            "rank5_solver",
+            "slice0_timings",
+            "selection_seconds"
+          ]
+        },
+        {
+          "label": "Slice 0 · rational reconstruction",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-production",
+            "rank5_solver",
+            "slice0_timings",
+            "reconstruction_seconds"
+          ]
+        },
+        {
+          "label": "First physical pass · contracting both T1 transports",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-production",
+            "rank5_first_phys_seconds",
+            "contract_both_transports_seconds"
+          ]
+        },
+        {
+          "label": "Clean archive · quick replay",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "replay.py quick",
+            "wall"
+          ]
+        },
+        {
+          "label": "Clean archive · 64-prime refit",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "refit.py (64-prime CRT, bytewise repack)",
+            "wall"
+          ]
+        },
+        {
+          "label": "Clean archive · full replay with all controls",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "replay.py full",
+            "wall"
+          ]
+        },
+        {
+          "label": "Clean archive · full replay · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "replay.py full",
+            "cpu"
+          ]
+        },
+        {
+          "label": "Clean archive · standalone independent IBP",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "independent_ibp.py standalone",
+            "wall"
+          ]
+        },
+        {
+          "label": "Clean archive · regression suite",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "commands",
+            "test_release.py regression suite",
+            "wall"
+          ]
+        },
+        {
+          "label": "Final release commit · quick and regression tests",
+          "kind": "wall",
+          "unit": "s",
+          "value": 13.682
+        },
+        {
+          "label": "Cold build of the native example",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "mask220-timings",
+            "native_example_build",
+            "wall"
+          ]
+        },
+        {
+          "label": "New phase-space point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: needs new native numerators, a new solve and fit, and new master transports."
+        },
+        {
+          "label": "60 open rank-six words",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: the rank-six solve is separate and unfinished."
+        }
+      ],
+      "source_ids": [
+        "mask220",
+        "mask220-reproduce",
+        "mask220-timings",
+        "mask220-production"
+      ]
+    },
+    {
       "id": "d0409-cpu",
       "stage": "IBP reduction",
       "workload": "D0409/D0410 · one-helicity triangle reduction",
@@ -5112,6 +5389,160 @@
         "t1",
         "febres",
         "devoto"
+      ]
+    },
+    {
+      "id": "planar-bank-cost",
+      "stage": "Numerical transport",
+      "workload": "Native planar bank · 149 rows × weights 0–4 (745 coefficients) at three physical events",
+      "summary": "One event needs one T1, one T2 and one ZT2 solve for all 127 planar masters. From the supplied s1 state this took 23.2, 18.4 and 19.7 s of serial wall time at the archived, fresh and paper1 events. Only 3.3, 3.2 and 1.5 s of that is transport; event-dependent symbolic preparation of the T1 auxiliary system dominates. All ten check routes for one event take 38–41 s with ten parallel processes.",
+      "scope": "Planar scalar masters only. Times start from the published boundary tables and exclude producing them. The cold build, the per-event solve and the 30-route validation replay are separate wall scopes. Numerators, reduction and the nonplanar families are not included, so the full-amplitude cost is unmeasured. The compiled #213 evaluator has its own record.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "convention": "Wall clock on a shared 384-core host at load 150–350. One transport worker per process. CPU is user time of the build or of all replay processes.",
+      "measurements": [
+        {
+          "label": "Archived · all 127 masters from the s1 state · serial wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 23.2
+        },
+        {
+          "label": "Fresh · all 127 masters from the s1 state · serial wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 18.4
+        },
+        {
+          "label": "Paper1 · all 127 masters from the s1 state · serial wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 19.7
+        },
+        {
+          "label": "Archived · transport part of that time",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.3
+        },
+        {
+          "label": "Fresh · transport part of that time",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.2
+        },
+        {
+          "label": "Paper1 · transport part of that time",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1.5
+        },
+        {
+          "label": "Archived · ten routes in parallel · longest process",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-producer",
+            "parallel_groups",
+            "archived",
+            "longest_route_process_wall_s"
+          ]
+        },
+        {
+          "label": "Fresh · ten routes in parallel · longest process",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-producer",
+            "parallel_groups",
+            "fresh",
+            "longest_route_process_wall_s"
+          ]
+        },
+        {
+          "label": "Paper1 · ten routes in parallel · longest process",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-producer",
+            "parallel_groups",
+            "paper1",
+            "longest_route_process_wall_s"
+          ]
+        },
+        {
+          "label": "Cold library build at production",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-producer",
+            "cold_library_build_s"
+          ]
+        },
+        {
+          "label": "Clean-archive cold build of the release",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-replay",
+            "build",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Clean-archive cold build · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "planar-bank-replay",
+            "build",
+            "user_s"
+          ]
+        },
+        {
+          "label": "Clean replay · 30 routes, ten processes",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-replay",
+            "native_runs",
+            "group_wall_s"
+          ]
+        },
+        {
+          "label": "Clean replay · 30 routes · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "planar-bank-replay",
+            "native_runs",
+            "sum_user_s"
+          ]
+        },
+        {
+          "label": "validate.py · native checks and basis count, three events",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "planar-bank-results",
+            "validation_wall_s",
+            "native_and_basis"
+          ]
+        },
+        {
+          "label": "Full-amplitude cost per event",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured. Numerators, reduction and nonplanar masters are outside this package."
+        }
+      ],
+      "source_ids": [
+        "planar-bank",
+        "planar-bank-producer",
+        "planar-bank-replay",
+        "planar-bank-results",
+        "planar-bank-driver",
+        "febres"
       ]
     },
     {
@@ -8705,7 +9136,7 @@
       "kind": "independent",
       "label": "Native transport overlap · 63 distinct masters at 500 GeV",
       "summary": "At 500 GeV the two published-boundary native transports cover 55 of 111 T1 rows and all 19 T2 rows. Eleven T2 directions already occur in T1. Their 370 labelled entries reduce to 315 coefficients in 63 distinct masters, including 83 exact zeros and 232 nonzero values.",
-      "scope": "The 56 untested T1 directions include all seven- and eight-line top sectors. Paper1 has 38 directly compared T1 rows. A simultaneous beam/top exchange checks 95 ZT2 coefficients against those same 19 T2 masters; direct native ZT2 transport remains open. The alternate top routing has three tested T1 directions at either native endpoint.",
+      "scope": "The 56 untested T1 directions include all seven- and eight-line top sectors. Paper1 has 38 directly compared T1 rows. A simultaneous beam/top exchange checks 95 ZT2 coefficients against those same 19 T2 masters; direct native ZT2 transport remains open. The alternate top routing has three tested T1 directions at either native endpoint. The later native planar bank (e951f88) adds all T1 rows, direct ZT2 transports and the fresh point; see its separate records.",
       "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
       "convention": "Dimensionless raw canonical coefficients through weight four, with dᴰℓ/(iπᴰᐟ²) per loop and Feynman +i0. The official substitution at μ² = 1 is rescaled to native top-mass units.",
       "source_ids": [
@@ -8861,13 +9292,13 @@
           ]
         },
         {
-          "label": "Direct native ZT2 transports",
+          "label": "Direct native ZT2 transports · at the #213 release",
           "kind": "count",
           "unit": "rows",
           "value": 0
         },
         {
-          "label": "Native transports at the fresh rational point",
+          "label": "Native transports at the fresh rational point · at the #213 release",
           "kind": "count",
           "unit": "rows",
           "value": 0
@@ -9267,6 +9698,420 @@
             "max_scaled_function_difference"
           ]
         }
+      ]
+    },
+    {
+      "id": "planar-bank-routes",
+      "kind": "internal",
+      "label": "Native planar bank · s1, s4 and crossing routes against the s0 primary at three events",
+      "summary": "The primary route transports the 2024 AMFlow s0 boundary via s1 to each event. Transports from the published s1 and s4 tables and the Z-crossed T2 solve agree with it on every one of the 745 coefficients within the combined modelled error. Each event has 530 nonzero entries, 131 exact zeros and 84 zeros within error. A clean replay reproduced 26 of 30 routes bit for bit; four T1 routes changed only in their last printed digits.",
+      "scope": "The s1 and s4 tables are DiffExp transports of the same 2024 s0 boundary, so they test path, contour and solver, not an independent boundary. All routes share the 2024 differential equations. ZT2[19] at s4 is the 2026 import and is used only by that check. The modelled error is the larger of the route estimate and |s0 − s4|; it is not rigorous. The T2/ZT2 s4 floor of about 5 × 10⁻²⁵ is ODE truncation at the 12-digit setting.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "convention": "Raw canonical masters through weight four, dᴰk/(iπᴰᐟ²) per loop, mₜ² = μ² = 1, no exp(εγᴱ). Scaled difference |a − b|/max(1, |b|).",
+      "measurements": [
+        {
+          "label": "500 GeV · labelled coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "coverage",
+            "coefficients"
+          ]
+        },
+        {
+          "label": "500 GeV · nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "coverage",
+            "classes",
+            "nonzero"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · labelled coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "fresh",
+            "coverage",
+            "coefficients"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "fresh",
+            "coverage",
+            "classes",
+            "nonzero"
+          ]
+        },
+        {
+          "label": "Paper1 · labelled coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "paper1",
+            "coverage",
+            "coefficients"
+          ]
+        },
+        {
+          "label": "Paper1 · nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "paper1",
+            "coverage",
+            "classes",
+            "nonzero"
+          ]
+        },
+        {
+          "label": "500 GeV · T1 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "native_route_and_crossing_checks",
+            "T1 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · T2 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "native_route_and_crossing_checks",
+            "T2 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · crossing ZT2(E) vs T2(EZ), both from s0",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "native_route_and_crossing_checks",
+            "crossing ZT2(E) s0 vs T2(EZ) s0",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · T1 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "fresh",
+            "native_route_and_crossing_checks",
+            "T1 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · T2 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "fresh",
+            "native_route_and_crossing_checks",
+            "T2 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · crossing ZT2(E) vs T2(EZ), both from s0",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "fresh",
+            "native_route_and_crossing_checks",
+            "crossing ZT2(E) s0 vs T2(EZ) s0",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Paper1 · T1 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "paper1",
+            "native_route_and_crossing_checks",
+            "T1 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Paper1 · T2 s4 vs s0-via-s1",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "paper1",
+            "native_route_and_crossing_checks",
+            "T2 s4 vs s0-via-s1",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Paper1 · crossing ZT2(E) vs T2(EZ), both from s0",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "paper1",
+            "native_route_and_crossing_checks",
+            "crossing ZT2(E) s0 vs T2(EZ) s0",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · T2 s4 route · largest difference over modelled error",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "planar-bank-results",
+            "native",
+            "archived",
+            "native_route_and_crossing_checks",
+            "T2 s4 vs s0-via-s1",
+            "max_difference_over_error"
+          ]
+        },
+        {
+          "label": "Clean replay · routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "planar-bank-replay",
+            "outcome",
+            "routes"
+          ]
+        },
+        {
+          "label": "Clean replay · bitwise identical routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "planar-bank-replay",
+            "outcome",
+            "bitwise_identical_routes"
+          ]
+        },
+        {
+          "label": "Clean replay · largest last-digit change in a T1 route",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 6.216e-30
+        },
+        {
+          "label": "Clean replay · largest last-digit change over modelled error",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 8.371e-05
+        }
+      ],
+      "source_ids": [
+        "planar-bank",
+        "planar-bank-results",
+        "planar-bank-replay",
+        "planar-bank-manifest",
+        "febres",
+        "devoto"
+      ]
+    },
+    {
+      "id": "planar-bank-basis",
+      "kind": "internal",
+      "label": "Planar masters · 149 labels, 127 basis directions, 125 finite-weight signatures",
+      "summary": "The 149 published substitution rules contain 22 exact signed aliases, one of them ZT2[3] = −T1[2], leaving 124 distinct nonzero rule vectors. T1[98], T1[108] and T1[110] vanish through weight four but have distinct first weight-five derivatives at every event, giving 127 basis directions as in #213. Comparing only weights 0–4 merges those three rows, giving 125 signed signatures, or 126 if signs are ignored.",
+      "scope": "The weight-five derivatives contract the published T1 d log matrix with the native weight-four values. The producer's earlier '125 independent directions' is the finite-weight signature count, not the master count.",
+      "event": "All three bank events; the rule identities are exact.",
+      "convention": "Rule vectors evaluated at generic values of the 206 functions that occur.",
+      "measurements": [
+        {
+          "label": "Labelled master rows",
+          "kind": "count",
+          "unit": "rows",
+          "ref": [
+            "planar-bank-results",
+            "basis_count",
+            "labels"
+          ]
+        },
+        {
+          "label": "Exact signed aliases",
+          "kind": "count",
+          "unit": "rows",
+          "ref": [
+            "planar-bank-results",
+            "basis_count",
+            "exact_signed_rule_aliases"
+          ]
+        },
+        {
+          "label": "True basis directions",
+          "kind": "count",
+          "unit": "masters",
+          "ref": [
+            "planar-bank-results",
+            "basis_count",
+            "true_basis_directions"
+          ]
+        },
+        {
+          "label": "Finite-weight signed signatures",
+          "kind": "count",
+          "unit": "signatures",
+          "ref": [
+            "planar-bank-results",
+            "basis_count",
+            "finite_weight_signed_signatures"
+          ]
+        },
+        {
+          "label": "Finite-weight unsigned signatures",
+          "kind": "count",
+          "unit": "signatures",
+          "ref": [
+            "planar-bank-results",
+            "basis_count",
+            "finite_weight_unsigned_signatures"
+          ]
+        }
+      ],
+      "source_ids": [
+        "planar-bank",
+        "planar-bank-results",
+        "febres"
+      ]
+    },
+    {
+      "id": "planar-bank-compiled",
+      "kind": "independent",
+      "label": "Native planar bank · compiled #213 v5.0.1 with its own boundary, after freezing",
+      "summary": "Each native table was frozen before any compiled value was opened. Against the #213 PentagonFunctions++ v5.0.1 packet, which starts from its own 70-digit AMFlow boundary at a different point, all 745 coefficients agree within the native modelled error at every event, at most 3.8 × 10⁻²⁶ scaled. The 20-digit T2 s4 route agrees with compiled quad-double to 9.3 × 10⁻³⁵.",
+      "scope": "Independent boundary and implementation; both use the published master basis. The largest differences sit on T2[4] = ZT2[4] = T1[1] at weight three and come from the 12-digit T2/ZT2 transport. An independent review added 20 closed-form masters, a Feynman-parameter check of T1[82] and twelve rejected mutations. Two calculations at three points do not make the error model rigorous.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "convention": "Scaled difference |a − b|/max(1, |b|); compiled packet from commit fca6eed, not rebuilt.",
+      "measurements": [
+        {
+          "label": "500 GeV · quad-double · all 745",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "archived",
+            "archived.qd.32",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · quad-double · exceedances",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "archived",
+            "archived.qd.32",
+            "exceedances"
+          ]
+        },
+        {
+          "label": "Fresh · quad-double · all 745",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "fresh",
+            "fresh.qd.32",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "Paper1 · quad-double · all 745",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "paper1",
+            "paper1.qd.32",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · quad-double · new T1 rows",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "archived",
+            "archived.qd.32",
+            "by_row_group",
+            "new T1 rows",
+            "max_scaled"
+          ]
+        },
+        {
+          "label": "500 GeV · 20-digit T2 s4 route vs quad-double",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "ref": [
+            "planar-bank-results",
+            "compiled_213_after_freeze",
+            "archived",
+            "T2_E_s4_d20 route vs archived.qd.32",
+            "max_scaled"
+          ]
+        }
+      ],
+      "source_ids": [
+        "planar-bank",
+        "planar-bank-results",
+        "pf501-release",
+        "pf501-vectors",
+        "devoto"
       ]
     },
     {
@@ -18936,6 +19781,286 @@
         "mask215",
         "mask215-upstream",
         "mask215-upstream-review"
+      ]
+    },
+    {
+      "id": "internal-mask220-rank5",
+      "kind": "internal",
+      "label": "Mask 220 · 518 new rank ≤ 5 words · signed finite Born projections on both boundaries",
+      "summary": "The 518 newly covered words contribute −2.5677224683 × 10⁻³ GeV⁻² per light flavour (D0937+D0939) and +8.169088475 × 10⁻² GeV⁻² for D0496 to the raw finite Born interference. The s4 and s0 boundary routes agree to 5 × 10⁻²⁹ GeV⁻² or better. The two previously paid corners are reported separately and are not added. Transport bounds are near 10⁻²⁴ relative, but numerator-fit noise is about 10⁻¹¹–10⁻⁹ relative (the packed D0496 spin fit moves its total by 2 × 10⁻¹⁰), so the values are quoted to about nine significant digits.",
+      "scope": "Bare contribution of D0937, D0939 and D0496 through the named source chain at one fixed event. Of 580 selected words, 520 have rank ≤ 5: 518 new and two already counted corners. Sixty two-dot rank-six words, other parent feeds and other graphs are open. The transport bounds treat the binary64 numerators as exact; a common upstream fit bias is unmeasured.",
+      "event": "Archived 500 GeV gg → tt̄H chart, mₜ = μ = 173.3 GeV (binary64), 16 helicities.",
+      "convention": "Bare, unaveraged HV Born interference 2 Im S/[(16π²)² mₜ], unit couplings, GeV⁻². Raw measure dᴰk/(iπᴰᐟ²); the exponential column multiplies by exp(2γᴱε).",
+      "measurements": [
+        {
+          "label": "Selected words, all ranks",
+          "kind": "count",
+          "unit": "words",
+          "value": 580
+        },
+        {
+          "label": "Integrated words, rank ≤ 5",
+          "kind": "count",
+          "unit": "words",
+          "value": 520
+        },
+        {
+          "label": "New words in this release",
+          "kind": "count",
+          "unit": "words",
+          "value": 518
+        },
+        {
+          "label": "Previously counted corners",
+          "kind": "count",
+          "unit": "words",
+          "value": 2
+        },
+        {
+          "label": "Open rank-six words",
+          "kind": "count",
+          "unit": "words",
+          "value": 60
+        },
+        {
+          "label": "Light per flavour · raw finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "light",
+            "total",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Light per flavour · exp(2γᴱε) finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "light",
+            "total",
+            "s4",
+            "exp"
+          ]
+        },
+        {
+          "label": "D0496 · raw finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "zero",
+            "total",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "D0496 · exp(2γᴱε) finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "zero",
+            "total",
+            "s4",
+            "exp"
+          ]
+        },
+        {
+          "label": "Light raw · signed s4 − s0",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "light",
+            "total",
+            "raw_signed_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "D0496 raw · signed s4 − s0",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "zero",
+            "total",
+            "raw_signed_s4_minus_s0"
+          ]
+        },
+        {
+          "label": "Light raw · transport-only bound, s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "light",
+            "total",
+            "s4",
+            "raw_L1"
+          ]
+        },
+        {
+          "label": "D0496 raw · transport-only bound, s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "new",
+            "zero",
+            "total",
+            "s4",
+            "raw_L1"
+          ]
+        },
+        {
+          "label": "Light raw · D0939 − D0937 orientation sensitivity",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "fit_controls_new_518",
+            "D0939_minus_D0937",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "D0496 raw · packed spin-fit sensitivity P − L₆₈",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "fit_controls_new_518",
+            "P_minus_L68",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Corners, separate · light raw finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "corners",
+            "light",
+            "total",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Corners, separate · D0496 raw finite · s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "mask220-born",
+            "born",
+            "corners",
+            "zero",
+            "total",
+            "s4",
+            "raw"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mask220",
+        "mask220-born",
+        "mask220-reproduce"
+      ]
+    },
+    {
+      "id": "independent-mask220-rank5",
+      "kind": "independent",
+      "label": "Mask 220 · independent IBP, maximal-cut identities and exact weight-five cancellation",
+      "summary": "In each of the 36 signed columns exactly 100 words multiply T1[47] by a nonzero ε⁻⁵ coefficient, and their real and imaginary residues sum to zero over the rationals. Propagating that pole backward through the 371 pivots divided by D − 4 leaves no 1/ε pole, so the cancellation is structural and holds at every rank, graph, helicity and weight; individual words would need the weight-five T1[47] value. A separate pure-Python Laporta solver reduces 76 words to all 13 masters, 82 table identities cover 230 words through rank four, and 15,120 maximal-cut IBPs at six field points check the rank ≤ 5 rows on the top directions.",
+      "scope": "The independent solver shares only file decoding with the release. Rank-five rows are checked on the maximal cut only. Physical scalar references at both endpoints share the T1 transport values.",
+      "event": "Archived 500 GeV chart; finite-field checks at fresh primes and rational regulators.",
+      "convention": "Exact rational and modular arithmetic.",
+      "measurements": [
+        {
+          "label": "Columns with exact weight-five cancellation",
+          "kind": "count",
+          "unit": "columns",
+          "value": 36
+        },
+        {
+          "label": "Words carrying the ε⁻⁵ T1[47] term per column",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "mask220-cancellation",
+            "D0937_helicity_0",
+            "nonzero_words"
+          ]
+        },
+        {
+          "label": "Pivots divided by D − 4 in the backward proof",
+          "kind": "count",
+          "unit": "pivots",
+          "value": 371
+        },
+        {
+          "label": "Independent reduction to all 13 masters, rank ≤ 2",
+          "kind": "count",
+          "unit": "words",
+          "value": 76
+        },
+        {
+          "label": "Table identities through rank four · words covered",
+          "kind": "count",
+          "unit": "words",
+          "value": 230
+        },
+        {
+          "label": "Maximal-cut momentum identities",
+          "kind": "count",
+          "unit": "identities",
+          "ref": [
+            "mask220-production",
+            "rank5_first_top_identities",
+            "python_identities"
+          ]
+        },
+        {
+          "label": "Physical scalar references · failed entries",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "mask220-production",
+            "rank5_first_blackbox",
+            "failed"
+          ]
+        }
+      ],
+      "source_ids": [
+        "mask220",
+        "mask220-reproduce",
+        "mask220-cancellation",
+        "mask220-independent",
+        "mask220-production"
       ]
     },
     {
