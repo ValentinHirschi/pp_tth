@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#102f35">
+  <meta name="description" content="Two-loop QCD double-virtual results for top-pair plus Higgs production, with calculation timings, stability tests and benchmark comparisons.">
+  <title>Two-loop QCD double virtual · pp_tth</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to results</a>
+  <header class="masthead">
+    <div class="container topbar">
+      <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
+      <nav aria-label="Dashboard sections">
+        <a href="#coverage">Coverage</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#timings">Timings</a>
+        <a href="#validation">Validation</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+    <div class="container hero">
+      <div class="introduction">
+        <p class="process"><span class="math" aria-label="p p to top, antitop, Higgs">pp <span class="arrow">→</span> t<span class="overbar">t</span>H</span><span class="process-name">Top-pair plus Higgs in QCD</span></p>
+        <h1>Two-loop double virtual</h1>
+        <p id="headline" class="headline">Finite coefficients, calculation costs and numerical checks for the QCD double-virtual contribution.</p>
+        <div id="snapshot-meta" class="snapshot-meta" hidden></div>
+      </div>
+      <figure class="definition">
+        <figcaption>Double-virtual contribution</figcaption>
+        <div class="equation" role="math" aria-label="Twice the real part of the Born and two-loop amplitude interference, plus the modulus squared of the one-loop amplitude.">
+          <div class="term" aria-hidden="true">
+            <div class="term-expression"><span class="roman">2 Re</span>⟨<i>M</i><sup>(0)</sup><span class="bar">|</span><i>M</i><sup>(2)</sup>⟩</div>
+            <span class="term-label">Born × two-loop</span>
+          </div>
+          <span class="plus" aria-hidden="true">+</span>
+          <div class="term" aria-hidden="true">
+            <div class="term-expression">|<i>M</i><sup>(1)</sup>|<sup>2</sup></div>
+            <span class="term-label">One-loop square</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <p id="load-state" role="status">Loading the evidence snapshot…</p>
+    <noscript><p>Enable JavaScript to explore the dashboard, or <a href="./data.json">open the evidence snapshot as JSON</a>.</p></noscript>
+    <div id="results" hidden>
+      <section id="coverage" class="section coverage" aria-labelledby="coverage-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="coverage-heading">Finite-coefficient coverage</h2>
+            <p>Laurent order ε⁰ with one massive top. Select a status for its scope and sources.</p>
+          </div>
+          <p class="flavours">Physical multiplicities <span>nₗ = 5</span><span>nₕ = 1</span></p>
+        </div>
+        <div id="matrices" class="matrices"></div>
+        <article id="coefficient-detail" class="coefficient-detail" aria-labelledby="detail-title"></article>
+        <span id="selection-announcement" class="sr-only" role="status"></span>
+      </section>
+      <section id="campaigns" class="section" aria-labelledby="campaigns-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="campaigns-heading">Campaign checkpoints</h2>
+            <p id="campaign-provenance" role="status"></p>
+          </div>
+          <button type="button" id="refresh-campaigns" class="secondary-button">Refresh observations</button>
+        </div>
+        <div id="campaign-records" class="campaign-grid"></div>
+      </section>
+      <section id="timings" class="section" aria-labelledby="timings-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="timings-heading">Calculation timings</h2>
+            <p>Measured costs for IBP reduction, boundary determination, transport and amplitude evaluation.</p>
+          </div>
+          <label class="filter">Stage<select id="stage-filter"></select></label>
+        </div>
+        <div id="timing-records" class="records"></div>
+      </section>
+      <section id="validation" class="section" aria-labelledby="validation-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="validation-heading">Validation &amp; stability</h2>
+            <p>Benchmark comparisons and numerical checks, with the error measure used in each test.</p>
+          </div>
+          <label class="filter">Comparison<select id="check-filter"></select></label>
+        </div>
+        <div id="check-records" class="records"></div>
+      </section>
+      <section id="sources" class="section sources" aria-labelledby="sources-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="sources-heading">Sources &amp; snapshot</h2>
+            <p id="snapshot-scope"></p>
+          </div>
+          <a class="json-link" href="./data.json">Snapshot JSON <span aria-hidden="true">↗</span></a>
+        </div>
+        <details id="source-index" class="source-index">
+          <summary><span id="source-count">Source records</span><span class="disclosure" aria-hidden="true"></span></summary>
+          <div class="source-content">
+            <label class="source-search">Find a source<input id="source-search" type="search" placeholder="Search by title or filename" autocomplete="off"></label>
+            <p id="search-count" class="search-count" role="status"></p>
+            <ul id="source-list"></ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="container footer"><span class="footer-mark">pp_tth</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

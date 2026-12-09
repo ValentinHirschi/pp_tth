@@ -1,0 +1,23 @@
+[Unit]
+Description=Public Cloudflare tunnel to the pp_tth Tailscale HTTPS origin
+After=network-online.target pp-tth-dashboard.service
+Wants=network-online.target pp-tth-dashboard.service
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/pp-tth-dashboard
+EnvironmentFile=%h/.config/pp-tth-dashboard/tunnel.env
+ExecStart=%h/.local/state/pp-tth-dashboard/cloudflared/bin/cloudflared tunnel --no-autoupdate --protocol http2 --url https://${DASHBOARD_TAILNET_NAME}:8463 --origin-server-name ${DASHBOARD_TAILNET_NAME} --http-host-header ${DASHBOARD_TAILNET_NAME}:8463 --metrics 127.0.0.1:18464 --management-diagnostics=false
+ExecStartPost=%h/.nix-profile/bin/python3 -B record_tunnel_url.py --metrics-port 18464 --token-file %h/.local/state/pp-tth-dashboard/entry-token --output %h/.local/state/pp-tth-dashboard/public-url
+ExecStopPost=/run/current-system/sw/bin/truncate --no-create -s 0 %h/.local/state/pp-tth-dashboard/public-url
+Restart=always
+RestartSec=15
+TimeoutStartSec=80
+UMask=0077
+NoNewPrivileges=yes
+# Cloudflared errors can include the incoming request URI and its credential.
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=default.target

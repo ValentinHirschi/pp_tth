@@ -1,0 +1,14 @@
+[Unit]
+Description=Authenticated pp_tth calculation dashboard
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/pp-tth-dashboard
+ExecStart=%h/.nix-profile/bin/python3 -B serve.py --token-file %h/.local/state/pp-tth-dashboard/entry-token
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
