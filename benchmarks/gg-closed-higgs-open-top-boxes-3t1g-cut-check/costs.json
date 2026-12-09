@@ -50,6 +50,7 @@
    }
   }
  },
+ "followup_computation_note": "The follow-up physics was computed once for the release (followup_post_protocol above) and replayed once from a clean archive (followup_replay_clean_archive).",
  "followup_elapsed_s": {
   "first_invocation_until_deadline": 472.629,
   "note": "the first invocation stopped at its --max-minutes deadline after writing per-task checkpoints; the resumed invocation reused them and ran the remaining tasks. 'cpu_children' of an invocation counts only directly waited-for children, so the follow-up's CPU is the per-task sum in followup_post_protocol",
@@ -290,6 +291,16 @@
    }
   }
  },
+ "followup_replay_clean_archive": {
+  "elapsed_s": {
+   "first_invocation_stopped_by_the_session_time_limit": "about 1800 (no invocation record; its per-task checkpoints were kept)",
+   "resumed_invocation": 554.408
+  },
+  "per_task_summed_cpu_s": 4484.7,
+  "per_task_summed_wall_s": 4582.0,
+  "result": "2328 values from 192 tasks compared with fixtures/followup, 2328 bitwise, 0 failed, no expected key missing",
+  "what": "replay.py --set followup from a clean git archive of a78e039 (this commit leaves the C++ source, the follow-up task definitions and the follow-up comparison unchanged; it only adds the separate mp50fix set), fresh g++ 15.2 -O3 build, two single-thread workers"
+ },
  "note": "Timings only; never part of a physics value or of results.json. Host: shared 384-core Linux node under heavy external load (load average ~250), so wall times are indicative. Single-thread workers, at most two at once. 'wall_s_summed' adds the per-task walls of both workers (CPU-occupancy), the elapsed time is about half.",
  "post_comparison_audit_elapsed_s": 9.684,
  "pre_registered_campaign_private_investigation": {
@@ -326,5 +337,11 @@
   "mpmath_dps50_N128_s": "about 90-150 (1 TeV 90-134, 500 GeV 135-151)",
   "note": "float128 C++ Method B, one direct graph, both orders, single thread; from the follow-up per-task records"
  },
- "warm_vs_cold": "frozen campaign only (pre_registered_campaign_private_investigation): cold and warm D4813 N96 float128 runs differ by < 3 %; no compile or cache effect is expected for a statically built binary"
+ "warm_vs_cold": "frozen campaign only (pre_registered_campaign_private_investigation): cold and warm D4813 N96 float128 runs differ by < 3 %; no compile or cache effect is expected for a statically built binary",
+ "mp50fix_corrected_module_N128": {
+  "what": "post-protocol corrected mpmath module (src/box3t1g_mp50_taylorfix.py), 8 cells at N128, two single-threaded workers (replay.py --set mp50fix)",
+  "elapsed_s": 352,
+  "per_task_sum_wall_s": 685.9,
+  "per_task_sum_cpu_s": 672.6
+ }
 }

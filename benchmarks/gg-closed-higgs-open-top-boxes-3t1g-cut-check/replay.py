@@ -6,6 +6,8 @@
                                                                   #   C++ + mpmath N80, vs every frozen number (~25 min)
     python -B replay.py --out-dir OUT --set followup              # the post-protocol follow-up, both events (~1 h)
     python -B replay.py --out-dir OUT --set rootcause             # first-review float64 integrator diagnosis (~2 min)
+    python -B replay.py --out-dir OUT --set mp50fix               # post-protocol corrected mpmath module, N = 128,
+                                                                  #   all 8 cells (~10 min; no C++ build)
     python -B replay.py --out-dir OUT --set quick,original,rootcause
 
 Requirements: g++ with libquadmath (__float128; GCC >= 12 tested with 15.2), python >= 3.10 with mpmath (all
@@ -39,7 +41,8 @@ sys.path.insert(0, str(PKG / "src"))
 
 import inputs as I  # noqa: E402
 
-SETS = ("quick", "original", "followup", "rootcause")
+SETS = ("quick", "original", "followup", "rootcause", "mp50fix")
+NO_BUILD = ("rootcause", "mp50fix")
 CXXFLAGS = ["-O3", "-std=gnu++17", "-Wall", "-Wextra"]
 
 
@@ -182,6 +185,8 @@ def expected_keys(name, only):
         elif name == "original":
             cold, tl = C.original_tasks(ev, pt)
             jobs = C.cpp_jobs(cold) + C.cpp_jobs(tl) + C.mp50_jobs(ev, 80, I.DIRECT)
+        elif name == "mp50fix":
+            jobs = C.mp50fix_jobs(ev, 128, I.DIRECT)
         else:
             tl = C.followup_tasks(ev, pt)
             gids = I.DIRECT
@@ -222,6 +227,8 @@ def run_set(name, out, exe, timing, args, deadline):
     frozen = fixture("fixtures/investigation/results/independent_3t1g_frozen.json.gz")["events"]
     shipped = {ev: fixture(f"fixtures/followup/followup-{ev}.json.gz") for ev in I.EVENTS} \
         if name == "followup" and (PKG / "fixtures/followup/followup-archived.json.gz").exists() else None
+    if name == "mp50fix" and (PKG / "fixtures/followup/mp50-taylorfix-N128.json.gz").exists():
+        shipped = fixture("fixtures/followup/mp50-taylorfix-N128.json.gz")["events"]
     for ev, jobs in expected_keys(name, args.only).items():
         ckdir = out / "checkpoints" / name / ev
         if name == "original":  # cold then warm, sequential on one worker, as in the original campaign
@@ -243,6 +250,11 @@ def run_set(name, out, exe, timing, args, deadline):
                     ref = frozen[ev]["pairs"][gid]["precision_ladder"]["mpmath_dps50_N80"]
                     cmp.add(f"{ev}:{k}", "M_0", r["M_0"], ref["M_0"])
                     cmp.add(f"{ev}:{k}", "M_m1", r["M_m1"], ref["M_m1"])
+        elif shipped and name == "mp50fix":
+            for k, rec in ph.items():
+                gid = k.rsplit("_", 1)[1]
+                for f in ("M_0", "M_m1", "F0", "F1", "J_0", "J_m1"):
+                    cmp.add(f"{ev}:{k}", f, rec[f], shipped[ev][gid][f])
         elif shipped:
             sh = shipped[ev]
             for k, rec in ph.items():
@@ -257,8 +269,8 @@ def run_set(name, out, exe, timing, args, deadline):
     if missing_all:
         return None, {"incomplete": True, "missing": missing_all}, missing_all
     summ = cmp.summary()
-    if name == "followup" and not shipped:
-        summ = {"compared": 0, "computed_only": True, "note": "no shipped follow-up fixture: computed only"}
+    if name in ("followup", "mp50fix") and not shipped:
+        summ = {"compared": 0, "computed_only": True, "note": f"no shipped {name} fixture: computed only"}
     elif summ["compared"] == 0:
         summ["failed"] = 1
         summ["note"] = "empty comparison against an existing reference: rejected"
@@ -308,7 +320,7 @@ def main():
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     timing = {"host": {"python": sys.version.split()[0], "platform": platform.machine()}, "invocation_utc": stamp}
     exe = ver = None
-    if any(s != "rootcause" for s in sets):
+    if any(s not in NO_BUILD for s in sets):
         exe = out / "build/box3t1g_hp"
         if exe.exists():
             ver = (out / "build/compiler.txt").read_text().strip()

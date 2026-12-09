@@ -163,7 +163,7 @@ GATE_LABEL = {
 }
 
 
-def followup_section(ev, frozen_ev, fu):
+def followup_section(ev, frozen_ev, fu, fix=None):
     """Post-protocol follow-up (not pre-registered): convergence, squeezed contours, matched-order controls."""
     cpp, m50 = fu["cpp"], fu["mp50_N128"]
     out = {}
@@ -228,6 +228,15 @@ def followup_section(ev, frozen_ev, fu):
                                                         "F1_rel": f(abs(D(m50[gid]["F1"]) - D(tri["F1_mt"])) / abs(D(tri["F1_mt"]))),
                                                         "hel16_projector_rel_diff": m50[gid]["hel16_projector_rel_diff"],
                                                         "tri_furry_diff_mp50": m50[gid]["tri_furry_diff"]},
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128": None if fix is None else {
+                "note": "post-protocol: src/box3t1g_mp50_taylorfix.py (five Taylor-coefficient lines in mpmath instead of "
+                        "binary64); README sec. 7",
+                "eps0_rel": f(rc(cpx(fix[gid]["M_0"]), anchor)), "eps-1_rel": f(rc(cpx(fix[gid]["M_m1"]), anchor_m1)),
+                "J_0_rel": f(rc(cpx(fix[gid]["J_0"]), cpx(p["anchor_raw_mu_mt"]["J_0"]))),
+                "J_m1_rel": f(rc(cpx(fix[gid]["J_m1"]), cpx(p["anchor_raw_mu_mt"]["J_m1"]))),
+                "F0_rel": f(abs(D(fix[gid]["F0"]) - D(tri["F0_mt"])) / abs(D(tri["F0_mt"]))),
+                "F1_rel": f(abs(D(fix[gid]["F1"]) - D(tri["F1_mt"])) / abs(D(tri["F1_mt"]))),
+                "gate_cpp128_vs_mp50taylorfix_same_N128_lt_1e-25": rc(cpx(fix[gid]["M_0"]), anchor) < D("1e-25")},
             "wrong_sheet_matched_N": ws,
             "direct_mu2_1_vs_transport_matched_N_rel": mu1,
             "reference_shift_N192": {"fixture_chart_rel": f(rc(prim_ref, B[192])), "exact_onshell_chart_rel": f(rc(os_ref, os_B))},
@@ -475,7 +484,8 @@ def build():
                 "closed_top_furry_max_diff_F0_F1_F2": tri["furry_max_diff_mt"],
             }
         out["gates"][ev] = g_ev
-        fs = followup_section(ev, fe, gz(f"fixtures/followup/followup-{ev}.json.gz"))
+        fs = followup_section(ev, fe, gz(f"fixtures/followup/followup-{ev}.json.gz"),
+                              gz("fixtures/followup/mp50-taylorfix-N128.json.gz")["events"][ev])
         fg = followup_gates(fs, fe)
         for gid in fs:
             fs[gid]["post_protocol_rethresholded_gates"] = fg[gid]

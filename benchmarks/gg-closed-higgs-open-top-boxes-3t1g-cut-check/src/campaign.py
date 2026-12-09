@@ -166,7 +166,8 @@ def _job(kind, key, spec, binary, ckdir, deadline):
         rec = json.loads(lines[0])
         tm = {"wall_ms_reported": rec.pop("wall_ms")}
     else:
-        import box3t1g_mp50 as m50
+        import importlib
+        m50 = importlib.import_module(spec.get("module", "box3t1g_mp50"))
         res = m50.run_mp50_verification(I.point(spec["event"]), None, spec["n"], spec["n"], [spec["gid"]])
         rec = res["pairs"][spec["gid"]]
         tm = {"wall_s_reported": rec.pop("wall_s")}
@@ -190,7 +191,8 @@ def run_checkpointed(binary, jobs, ckdir, deadline=None, workers=2):
     ckdir = Path(ckdir)
     (ckdir / "timing").mkdir(parents=True, exist_ok=True)
     for kind, key, spec in jobs:
-        spec["sha"] = _sha(spec["stdin"]) if kind == "cpp" else _sha(f"mp50|{spec['event']}|{spec['n']}|{spec['gid']}")
+        spec["sha"] = _sha(spec["stdin"]) if kind == "cpp" else _sha(f"mp50|{spec['event']}|{spec['n']}|{spec['gid']}"
+                                                                     + (f"|{spec['module']}" if "module" in spec else ""))
         ck = ckdir / f"{key}.json"
         if ck.exists() and json.loads(ck.read_text())["spec_sha256"] != spec["sha"]:
             raise SystemExit(f"checkpoint {ck} belongs to different inputs; use a new --out-dir")
@@ -219,3 +221,9 @@ def cpp_jobs(task_list):
 
 def mp50_jobs(event, n, gids):
     return [("mp50", f"mp50_N{n}_{g}", {"event": event, "n": n, "gid": g}) for g in gids]
+
+
+def mp50fix_jobs(event, n, gids):
+    """Post-protocol: the corrected mpmath module (src/box3t1g_mp50_taylorfix.py; README sec. 7)."""
+    return [("mp50", f"mp50fix_N{n}_{g}", {"event": event, "n": n, "gid": g, "module": "box3t1g_mp50_taylorfix"})
+            for g in gids]
