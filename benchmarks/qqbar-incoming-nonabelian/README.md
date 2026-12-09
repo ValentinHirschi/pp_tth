@@ -16,7 +16,7 @@ The calibration and control graphs are evaluated by the same code but are never 
 - **Not claimed.** The eight are not claimed to be gauge invariant, no gauge-independence test was run, and nothing here is a physical channel total. There is no 31-graph subtotal, no counterterm is included in the released values, and there is no one-loop-squared entry.
 
 **Colour.**
-- Each triangle graph's colour has a symmetric d^{abc} part (+5/24 per orientation) and an antisymmetric f^{abc} part (−3/8 per orientation, relative to the tree T^a).
+- Each triangle graph's colour has a symmetric d^{abc} part (+5/24 per orientation) and an antisymmetric f^{abc} part (−3/8 for D096 and D104, +3/8 for D097 and D105, relative to the tree T^a).
 - The exact factors are −1/6 = 5/24 − 3/8 (D096, D104) and +7/12 = 5/24 + 3/8 (D097, D105).
 - The two orientations have opposite colour-stripped kinematics (Furry: K(D097) = −K(D096), exact). The pair therefore sees C₉₆ − C₉₇ = −3/4 = 2 × (−3/8): the symmetric d^{abc} part cancels and the antisymmetric f^{abc} part survives doubled.
 - The dressed graphs carry ∓3i/4: D032 and D037 are −3i/4, D034 and D039 are +3i/4.
@@ -24,8 +24,8 @@ The calibration and control graphs are evaluated by the same code but are never 
 - C_A T_F n_l colour also enters graphs outside the eight: the named controls D098/D106, D094/D102 and D030/D035.
 
 **Observable.**
-- The observable is 2⟨B|M₂⟩ summed (not averaged) over helicities and colours, per light flavour, in GeV⁻². It is computed in the HV scheme, D = 4 − 2ε, Feynman gauge, with g_s = |y_t| = 1, one massive top (m_t = 173.3 GeV) and massless light quarks.
-- Events: `archived` (500 GeV) and `authors1tev`, from the pinned fixtures.
+- The observable is 2⟨B|M₂⟩ summed (not averaged) over helicities and colours, per light flavour, in GeV⁻². It is computed in the HV scheme, D = 4 − 2ε, Feynman gauge, with g_s = |y_t| = 1, one massive top and massless light quarks.
+- The archived 500 GeV fixture uses m_t = 173.3 GeV. The authors’ 1 TeV fixture uses m_t = 175 GeV.
 - Scales: μ = m_t and μ² = 1 GeV².
 - Measures, per loop:
   - **raw** = (μ²)^ε/(16π²)
