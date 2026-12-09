@@ -1,6 +1,6 @@
 # Native mask 247 at the 500 GeV Born point
 
-All 297 occupied words in native mask 247 reduce to daughters. Its contribution through native mask 215 to the two six-line T1 masters is **+1.220050280882273e−3 GeV⁻²** for D0937+D0939 per light flavour and **+2.375974120295525e−2 GeV⁻²** for D0496, in the raw finite Born interference at boundary s4. Five other non-scaleless daughter reductions remain open. The physical value of the full seven-line parent therefore remains open.
+All 297 occupied words in native mask 247 reduce to daughters. Its contribution through native mask 215 to the two six-line T1 masters is **+1.220050280882273e−3 GeV⁻²** for D0937+D0939 per light flavour and **+2.375974120295525e−2 GeV⁻²** for D0496, in the raw finite Born interference at boundary s4. The native-245 daughter now also has a signed projection on T1[85,86]. Its proper remainder and the other four non-scaleless daughter reductions remain open. The physical value of the full seven-line parent therefore remains open.
 
 | Fixed T1[78]+T1[79] contribution | D0937+D0939 raw | D0937+D0939 exp | D0496 raw | D0496 exp |
 |---|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ The integer word is $(n_1,\ldots,n_8,n_x,n_y,n_z)$ with $x=k\cdot t$, $y=k\cdot\
 |---:|---:|---:|---:|---|---|
 | 247 | 127 | **223** | 297 parent | 0 | Parent eliminated |
 | 215 | 95 | **95** | 550 | 78, 79 | Integrated six-line feed |
-| 245 | 119 | 215 | 549 | 85, 86 | Open |
+| 245 | 119 | 215 | 549 | 85, 86 | [Integrated two-master feed; proper remainder open](../sector245_feed/README.md) |
 | 231 | 111 | 159 | 440 | 0 | Lower-sector feed open |
 | 246 | 123 | 222 | 394 | 0 | Lower-sector feed open |
 | 183 | 126 | 221 | 125 | 0 | Lower-sector feed open |
@@ -33,7 +33,7 @@ The two archived k-subloop plans contain only seeds, generator vectors and pivot
 
 Only the native-215 daughter can reach paper T1 sector 95 under subsector reduction. The coefficient of each six-line master is an exact rational function in ε divided by its physical root, √C2 for row 78 and √D5 for row 79. At this chart, reversing the final integral-order tie break gives identical real and imaginary coefficients on both rows in **all 42 archived columns**. The comparison covers the 16 helicities, Born and control columns, and the upper-induced Born column for each flavour. The bases and outgoing crossing are fixed throughout.
 
-A proper outer coefficient changes in each of the 42 columns. The alternative plan has 185 grouped native-215 labels. For the full Born column, the whole-word finite diagnostics below include the 17 lower T1 directions together with rows 78 and 79. Those lower directions also receive contributions from the five open daughters. A physical parent total requires the daughters reduced with a common choice of identities.
+A proper outer coefficient changes in each of the 42 columns. The alternative plan has 185 grouped native-215 labels. For the full Born column, the whole-word finite diagnostics below include the 17 lower T1 directions together with rows 78 and 79. Those lower directions also receive contributions through the other open daughter remainders. A physical parent total requires the daughters reduced with a common choice of identities.
 
 | Whole-word diagnostic, raw finite s4 | Default k order | Reverse tie break |
 |---|---:|---:|
