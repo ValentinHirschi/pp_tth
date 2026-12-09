@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "6a4f0500172686ab1f10fa9a5049de1e4a2ffff4",
+  "revision": "9502f7ea76c1cfad0441fcc7b43fcf74c65d805b",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -3083,6 +3083,108 @@
       "title": "gg closed-Higgs open-top non-Abelian vertices 32 · README at 6a4f050 (adds one cross-link paragraph to the V2/V3 check; no value, u or coverage change)",
       "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/README.md",
       "revision": "6a4f0500172686ab1f10fa9a5049de1e4a2ffff4"
+    },
+    {
+      "id": "qq8f-readme-5623f7e",
+      "title": "q q̄ top-line eight, full colour · README as released (scope and overlap, longitudinal pieces, conventions, ε⁰ tables, method and δ, anchors, verification, cost)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/README.md",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-readme",
+      "title": "q q̄ top-line eight, full colour · README with the dated D144 rounding qualification (docs-only 9502f7e; numbers unchanged)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/README.md",
+      "revision": "9502f7ea76c1cfad0441fcc7b43fcf74c65d805b"
+    },
+    {
+      "id": "qq8f-results",
+      "title": "q q̄ top-line eight, full colour · results: every graph component and the 12 groups per event × chart × order with δRe/δIm, caps, ε⁻³ residues, longitudinal pair sums, public C_F overlap",
+      "path": "benchmarks/qqbar-topline-eight-bubble/results.json",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-raw",
+      "title": "q q̄ top-line eight, full colour · raw: every Laurent table of every grid, contour and circle; per-event checks (no timings)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/raw.json",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-verify",
+      "title": "q q̄ top-line eight, full colour · stdlib verifier (re-derivation, census, colour, transport inversion, longitudinal identities, caps, manifest, hygiene; 17 self-test mutations; 4-job --replay)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/verify.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-manifest",
+      "title": "q q̄ top-line eight, full colour · manifest of the 14 package files and 5 inputs (README pin updated by 9502f7e)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/manifest.json",
+      "revision": "9502f7ea76c1cfad0441fcc7b43fcf74c65d805b"
+    },
+    {
+      "id": "qq8f-census",
+      "title": "q q̄ top-line eight, full colour · census: 8 directed IDs, colour projections, 40 five-flavour copies, overlap with the published C_F eight",
+      "path": "benchmarks/qqbar-topline-eight-bubble/census.json",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-census-py",
+      "title": "q q̄ top-line eight, full colour · census builder from the frozen native records",
+      "path": "benchmarks/qqbar-topline-eight-bubble/census.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-compute",
+      "title": "q q̄ top-line eight, full colour · job driver (self energies, triangles, longitudinal pieces, box grids, contour and circle variants, checks)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/compute.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-assemble",
+      "title": "q q̄ top-line eight, full colour · assembly: analytic scale/measure transport of coefficients, colour, groups, δ propagation, caps",
+      "path": "benchmarks/qqbar-topline-eight-bubble/assemble.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-integ",
+      "title": "q q̄ top-line eight, full colour · integrators, closed forms (₂F₁ self energy, pinched two-point, eikonal triangle) and the ε circle",
+      "path": "benchmarks/qqbar-topline-eight-bubble/integ.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-longit",
+      "title": "q q̄ top-line eight, full colour · Ward-identity longitudinal route and its integrand check",
+      "path": "benchmarks/qqbar-topline-eight-bubble/longit.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-dirac",
+      "title": "q q̄ top-line eight, full colour · D-dimensional Dirac reduction (HV)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/dirac.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-common",
+      "title": "q q̄ top-line eight, full colour · events, Born, closing matrices, colour and input pins",
+      "path": "benchmarks/qqbar-topline-eight-bubble/common.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-graphs",
+      "title": "q q̄ top-line eight, full colour · directed top-line strings of the eight graphs",
+      "path": "benchmarks/qqbar-topline-eight-bubble/graphs.py",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-run",
+      "title": "q q̄ top-line eight, full colour · full regeneration script (48 single-threaded jobs)",
+      "path": "benchmarks/qqbar-topline-eight-bubble/run.sh",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
+    },
+    {
+      "id": "qq8f-nl-md",
+      "title": "Quark top-line class note at 5623f7e (one −C_A/2 remainder sentence narrowed: the longitudinal part of these four graphs cancels pairwise; JSON and fixtures unchanged)",
+      "path": "benchmarks/qqbar-topline-nl.md",
+      "revision": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d"
     }
   ],
   "milestones": [
@@ -4083,7 +4185,7 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23. Release 889d7b6 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of the 14 light-quark two-loop self-energy routes of the s-channel gluon in full colour (12 nonzero, 2 exact zeros), at both events and scales in both measures. Six of them carry the earlier finite bare Abelian vacuum-polarization projection (C_F T_F, now stated to be in the exp measure); the new part is the whole C_A T_F increment, which adds to that projection, or all 14 replace it. It is a separate Feynman-gauge building block, not added to the 12, 11, 23 or the eight incoming graphs.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23. Release 889d7b6 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of the 14 light-quark two-loop self-energy routes of the s-channel gluon in full colour (12 nonzero, 2 exact zeros), at both events and scales in both measures. Six of them carry the earlier finite bare Abelian vacuum-polarization projection (C_F T_F, now stated to be in the exp measure); the new part is the whole C_A T_F increment, which adds to that projection, or all 14 replace it. It is a separate Feynman-gauge building block, not added to the 12, 11, 23 or the eight incoming graphs. Release 5623f7e (2026-12-09) gives the same eight top-line IDs in full colour with longitudinal pieces, bare, at three events through ε⁺¹; no new ID and no gauge-invariant subset, so the status is unchanged.",
       "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference. The eight of release 104ebe5 belong to the 56 coupled graphs; the other 48 (D098/D106, used there only as a control against the historic series, 14 current self-energies and 32 top-side loops) have no value in that package, and the eight are never added to the 12, 11 or 23 rows. The 14 s-channel gluon self-energy routes of release 889d7b6 are a Feynman-gauge building block whose C_A T_F part depends on the gauge parameter; they are disjoint from the 12, 11, 23, the eight incoming non-Abelian graphs and D098/D106, and their C_A T_F increment is counted once, on top of the C_F T_F projection of the historic six, never together with all 14.",
       "measurements": [
         {
@@ -4282,7 +4384,8 @@
         "qin8-results",
         "qlg14-readme",
         "qlg14-results",
-        "qlg14-light-doc"
+        "qlg14-light-doc",
+        "qq8f-readme"
       ]
     },
     {
@@ -8857,7 +8960,7 @@
       "stage": "Amplitude evaluation",
       "workload": "Eight quark top-line graphs · radial and projective two-loop integration",
       "summary": "The original run evaluated 192 radial tasks and 736 projective sectors across the two archived events, including numerical variations. The extra radial mass point and the portable checks are separate runs. The corrected archive passed all 118 portable checks.",
-      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion. Later (2026-12-09, 5623f7e): the full-colour bare package has its own cost (qq8f-cost).",
       "event": "Archived 500 and 750 GeV points. The additional radial point changes the mass ratio at the event-0 invariants.",
       "convention": "The original timer includes both routes and shared-host scheduling. The independent portable replay samples 16 projective sectors as well as radial data. Summed overlapping worker intervals do not measure CPU consumption.",
       "measurements": [
@@ -8930,6 +9033,103 @@
         "qq-top8-def",
         "qq-top8-review",
         "qq-top8-clean"
+      ]
+    },
+    {
+      "id": "qq8f-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "q q̄ top-line eight in full colour · 48-job regeneration, verifier, self-test and 4-job replay (5623f7e)",
+      "summary": "Complete producer regeneration: 48 single-threaded jobs, about 1530 CPU s, peak 314 MB per job, 14 min wall with two workers on a heavily loaded shared host. About 90 % is in the five box grids and their contour and circle variants (the 80×80×448 grid about 80 s per box and event); the base job (self energies, triangles, longitudinal pieces) about 35 s per event and the checks about 8 s per event. A first run of about 21 jobs with the finite-difference Jacobian was discarded. Fresh steward runs from a clean archive of 9502f7e: verify.py 0.29 s, --self-test 2.12 s (17 mutations); verify.py --replay recomputes only 4 jobs (750 GeV base, two coarse box grids, 1 TeV checks) in 48.1 s — not the 48 production tasks.",
+      "scope": "Producer costs from the README; steward and coordinator timings measured separately. Fresh self-tests, the 4-job replay and the complete producer regeneration are different workloads and are not summed. A new phase-space point needs the full 48-job regeneration for that event (about 16 jobs). Not added to other qq̄ costs.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Single-threaded wall or CPU seconds (OMP/OpenBLAS/MKL 1); steward runs with python3 -B (Python 3.14.10; replay via uv with numpy 2.5.5, mpmath 1.4.1).",
+      "measurements": [
+        {
+          "label": "Complete regeneration · 48 jobs · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1530
+        },
+        {
+          "label": "Complete regeneration · wall, two workers, loaded host",
+          "kind": "wall",
+          "unit": "s",
+          "value": 840
+        },
+        {
+          "label": "Complete regeneration · peak memory per job",
+          "kind": "other",
+          "unit": "MB",
+          "value": 314
+        },
+        {
+          "label": "80×80×448 box grid · per box and event",
+          "kind": "wall",
+          "unit": "s",
+          "value": 80
+        },
+        {
+          "label": "Base job (self energies, triangles, longitudinal) · per event",
+          "kind": "wall",
+          "unit": "s",
+          "value": 35
+        },
+        {
+          "label": "Checks job · per event",
+          "kind": "wall",
+          "unit": "s",
+          "value": 8
+        },
+        {
+          "label": "Steward · verify.py, clean archive of 9502f7e",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.29
+        },
+        {
+          "label": "Steward · verify.py --self-test (17 mutations)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2.12
+        },
+        {
+          "label": "Steward · verify.py --replay (4 of 48 jobs)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 48.06
+        },
+        {
+          "label": "Steward · --replay CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 46.3
+        },
+        {
+          "label": "Coordinator · --replay (4 jobs), public archive of 5623f7e",
+          "kind": "wall",
+          "unit": "s",
+          "value": 75.68
+        },
+        {
+          "label": "Discarded first run (finite-difference Jacobian)",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "Not timed in the package; about 21 jobs were run and discarded."
+        },
+        {
+          "label": "Independent review",
+          "kind": "cpu",
+          "unit": "s",
+          "value": null,
+          "detail": "Not shown: the review and its costs are not in the public package."
+        }
+      ],
+      "source_ids": [
+        "qq8f-readme",
+        "qq8f-run",
+        "qq8f-verify",
+        "qq8f-compute"
       ]
     },
     {
@@ -26448,7 +26648,7 @@
       "kind": "independent",
       "label": "Quark-channel top-line class · signed finite results at 500 GeV",
       "summary": "The independent review accepted the eight-graph radial and projective class calculations. Each real and imaginary component carries its own empirical numerical uncertainty from the two routes, their variations, counterterms and normalization.",
-      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion. Later (2026-12-09, 5623f7e): the non-Abelian term of the four spanning graphs is now resolved per graph (−C_A/2 = −9/8 × C_F, bare, with longitudinal pieces) in qq8f-*; it stays separate from this renormalised C_F class and its counterterms.",
       "event": "Archived event 0, √s = 500 GeV, mₜ = 173.3 GeV, mH = 125 GeV.",
       "convention": "Complex unaveraged 2⟨B|M₂⟩, summed over spins and colours with unit couplings, including (16π²)⁻². Raw bare measure with μ² = 1 GeV². For this class in the minimal infrared scheme, the hard finite coefficient equals the finite UV-renormalized coefficient. The physical rate uses the real part.",
       "measurements": [
@@ -26621,7 +26821,7 @@
       "kind": "independent",
       "label": "Quark-channel top-line class · signed finite results at 750 GeV",
       "summary": "The independent review accepted the eight-graph radial and projective class calculations. Each real and imaginary component carries its own empirical numerical uncertainty from the two routes, their variations, counterterms and normalization.",
-      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion.",
+      "scope": "C_F T_F nₗ on the open top line, per light flavour. A massless-quark bubble dresses a gluon whose two ends lie on that line. Four graphs carry a further non-Abelian term assigned to a different gauge completion. Later (2026-12-09, 5623f7e): the non-Abelian term of the four spanning graphs is now resolved per graph (−C_A/2 = −9/8 × C_F, bare, with longitudinal pieces) in qq8f-*; it stays separate from this renormalised C_F class and its counterterms.",
       "event": "Archived event 3, √s = 750 GeV, mₜ = 173.3 GeV, mH = 125 GeV.",
       "convention": "Complex unaveraged 2⟨B|M₂⟩, summed over spins and colours with unit couplings, including (16π²)⁻². Raw bare measure with μ² = 1 GeV². For this class in the minimal infrared scheme, the hard finite coefficient equals the finite UV-renormalized coefficient. The physical rate uses the real part.",
       "measurements": [
@@ -26793,7 +26993,7 @@
       "id": "qq-top8-review",
       "kind": "independent",
       "label": "Eight quark top-line graphs · independent checks and chart limits",
-      "summary": "Two integration methods cover all eight graphs. A third implementation tested D144 and D130 with reversed loop routing. All twelve finite-component uncertainty budgets were independently reconstructed within 6 × 10⁻²¹ GeV⁻².",
+      "summary": "Two integration methods cover all eight graphs. A third implementation tested D144 and D130 with reversed loop routing. All twelve finite-component uncertainty budgets were independently reconstructed within 6 × 10⁻²¹ GeV⁻². Later (2026-12-09, 5623f7e): the same eight IDs are released in full colour with longitudinal pieces (qq8f-*); their C_F g_{μν} parts agree with all 96 published components within combined δ (≤ 0.79) and exposed a ≈ 10⁻¹¹ relative finite-difference Jacobian bias in that new package, not in these values.",
       "event": "Archived 500 and 750 GeV events. A reduced-grid point test also changed h = mH²/mₜ² at the 500 GeV invariants.",
       "convention": "At h = 12/23 the physical deformation passed all sampled contour signs. Its deliberate reversal produced 188,214 wrong signs. Each sign test used 32 radial tasks. The guard rejected h = 2 before integration. The additional production mass point varied integration order only, leaving deformation sensitivity unmeasured there.",
       "measurements": [
@@ -26840,7 +27040,8 @@
         "qq-top8",
         "qq-top8-review",
         "qq-top8-point",
-        "qq-top8-clean"
+        "qq-top8-clean",
+        "qq8f-readme"
       ]
     },
     {
@@ -26884,6 +27085,1236 @@
         "qq-top8-review",
         "becher-neubert",
         "melnikov-van-ritbergen"
+      ]
+    },
+    {
+      "id": "qq8f-scope",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · the same eight directed IDs as the published C_F class, now in full colour with longitudinal pieces",
+      "summary": "Release 5623f7e (2026-12-09) gives the bare two-loop interference of the eight directed graphs D128, D130, D131, D132, D144, D151, D156 and D160, in which a massless-quark bubble dresses a gluon with both ends on the open top line, each with its g_{μν} and its longitudinal k_μk_ν part. All eight IDs are already in the published C_F eight (overlap 8/8, 0 new IDs; 40 five-flavour copies, one per light flavour). New: the colour fragments that were previously assigned to \"a different gauge completion\" — full colour and the −C_A/2 parts with their longitudinal pieces — plus the authors' 1 TeV event, μ = mₜ, the exp measure and ε⁺¹. On the four spanning graphs (Vg, BOX) the C_F part is 4/3, the −C_A/2 part −3/2 = exactly −9/8 × C_F, full colour −1/6; on the four side graphs (SE, VH) full colour = C_F = 4/3. Twelve groups are exported (mCA2 pairs and their longitudinal parts, mCA2_four with metric/long, CF_eight metric/long, full_colour_eight and two negative controls that must be nonzero). A blind independent review (not in the public package) preceded the release; its objections on caps, the self-energy, the boxes, ε⁻³ aliasing, provenance and wording were resolved before release.",
+      "scope": "Bare, gauge-dependent building blocks per light flavour: not a cross-section, not a gauge-invariant subset and not a full −C_A/2 channel, which also needs the three-gluon graphs. Never count these as eight new IDs or add them on top of the published C_F class; never attach the published OS/MS counterterms. All 18 matrix statuses unchanged.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "Directed IDs",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 8
+        },
+        {
+          "label": "Five-flavour copies",
+          "kind": "count",
+          "unit": "copies",
+          "ref": [
+            "qq8f-census",
+            "five_flavour_copy_count"
+          ]
+        },
+        {
+          "label": "Five-flavour native routes scanned",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "qq8f-census",
+            "five_flavour_total_routes"
+          ]
+        },
+        {
+          "label": "New directed IDs",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 0
+        },
+        {
+          "label": "Groups exported",
+          "kind": "count",
+          "unit": "groups",
+          "value": 12
+        },
+        {
+          "label": "Events × charts",
+          "kind": "count",
+          "unit": "charts",
+          "value": 12
+        },
+        {
+          "label": "Laurent orders (ε⁻³ … ε⁺¹)",
+          "kind": "count",
+          "unit": "orders",
+          "value": 5
+        },
+        {
+          "label": "Published C_F remainder ratio −C_A/2 / C_F (D132, 500 GeV ε⁻²)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived500",
+            "D132 BOX_A",
+            "-2",
+            "public_remainder_over_CF"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq8f-readme",
+        "qq8f-census",
+        "qq8f-results",
+        "qq8f-nl-md",
+        "qq-top8",
+        "qq-top8-graphs"
+      ]
+    },
+    {
+      "id": "qq8f-finite",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · signed bare finite 2Re/2Im with radii: all eight and the −C_A/2 four, three events",
+      "summary": "Signed bare finite values of the full-colour eight-graph sum and of the −C_A/2 part of the four spanning graphs, with their component radii, at exp μ = mₜ, and the full-colour sum at raw μ² = 1. The full-colour sum is much smaller than its pieces because the −C_A/2 and C_F parts of the spanning graphs nearly cancel (full colour = −1/8 C_F there), and the 1 TeV boxes dominate the group radii. Per-graph values of every component, the other charts and the poles are in results.json. Physically these are pieces of the per-flavour nₗ term of the bare q q̄ two-loop Born interference; they become meaningful only together with the three-gluon graphs and the counterterms.",
+      "scope": "Bare per-light-flavour values; no group here is gauge invariant or physical. ε⁺¹ at 1 TeV is internally tested only.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "500 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "500 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "500 GeV · all eight, full colour · raw μ² = 1 · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · all eight, full colour · raw μ² = 1 · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "750 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "750 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "750 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "750 GeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · raw μ² = 1 · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "750 GeV · all eight, full colour · raw μ² = 1 · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived750",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "1 TeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · −C_A/2 four (spanning) · exp μ = mₜ · ε⁰ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_four",
+            "0",
+            3
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · raw μ² = 1 · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · raw μ² = 1 · ε⁰ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "raw_mu2=1",
+            "groups",
+            "full_colour_eight",
+            "0",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁺¹ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "1",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁺¹ · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "1",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁺¹ · δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "1",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · all eight, full colour · exp μ = mₜ · ε⁺¹ · δIm",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu=mt",
+            "groups",
+            "full_colour_eight",
+            "1",
+            3
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq8f-results",
+        "qq8f-readme"
+      ]
+    },
+    {
+      "id": "qq8f-longitudinal",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · nonzero longitudinal pieces and their two separate pairwise cancellations",
+      "summary": "The dressed propagator has a ξ-independent longitudinal k_μk_ν term. By the Ward identity each Born ordering X reduces the k…k strings to one pinched two-point integral Π_X with a closed ₂F₁ form (route 2): BOX_X^L = SE_X^L = +Π_X and Vg_X^L = VH_X^L = −Π_X. The individual pieces are large and nonzero (e.g. ±(7.16 × 10⁻⁷ − 2.69 × 10⁻⁸ i) GeV⁻² for D144/D130 at 500 GeV, exp, μ = mₜ, ε⁰) and are checked by integrating the unpinched numerators directly (route 1: SE closed form, VH and Vg deformed parameters on the ε circle, BOX at fixed ε = −0.12 and −0.06, agreement better than 10⁻³). They cancel in two separate pairs: Vg_X^L + BOX_X^L = 0 within −C_A/2 and SE_X^L + VH_X^L = 0 within C_F, exactly (property of the integrand algebra, which does not validate the individual integrals). Consequences at ε⁻²: in Vg the metric and longitudinal poles cancel exactly; in VH the total ε⁻² is 3/4 of the metric part. Dropping one longitudinal piece (NEG_missing_Vg_A_long) or using the wrong colour (NEG_wrong_colour…) leaves a nonzero group, as required. The −C_A/2 remainder sentence of the published class note was narrowed accordingly (5623f7e); no published number changed.",
+      "scope": "Longitudinal pieces of the eight graphs; route 1 is a separate integration within the same package and HV Dirac engine.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "500 GeV · D144 SE_A C_F longitudinal piece · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "D144 SE_A",
+            "CF_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · D130 VH_A C_F longitudinal piece · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "D130 VH_A",
+            "CF_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · D151 Vg_A −C_A/2 longitudinal piece · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "D151 Vg_A",
+            "mCA2_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · D132 BOX_A −C_A/2 longitudinal piece · exp μ = mₜ · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "D132 BOX_A",
+            "mCA2_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 pair Vg_A + BOX_A longitudinal · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_pair_long_A",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · −C_A/2 pair B longitudinal · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "mCA2_pair_long_B",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · C_F pair SE_A + VH_A longitudinal · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "CF_pair_longitudinal_SE_plus_VH",
+            "archived500",
+            "exp_mu=mt",
+            "CF_pair_long_A",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV · C_F pair SE_B + VH_B longitudinal · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "CF_pair_longitudinal_SE_plus_VH",
+            "authors1tev",
+            "exp_mu=mt",
+            "CF_pair_long_B",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · CF_eight_long · ε⁰ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "CF_eight_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · negative control: Vg_A longitudinal dropped · ε⁰ · Re (must be nonzero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "NEG_missing_Vg_A_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · negative control: wrong colour on Vg/BOX longitudinal · ε⁰ · Re (must be nonzero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "archived500",
+            "exp_mu=mt",
+            "groups",
+            "NEG_wrong_colour_Vg_CF_box_mCA2_long",
+            "0",
+            0
+          ]
+        },
+        {
+          "label": "Largest δ of any longitudinal piece, ε⁺¹ · Re (3 events × 4 charts)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "per-graph any long",
+            "1",
+            "re",
+            "delta"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq8f-results",
+        "qq8f-readme",
+        "qq8f-longit",
+        "qq8f-nl-md"
+      ]
+    },
+    {
+      "id": "qq8f-anchor",
+      "kind": "external",
+      "label": "q q̄ top-line eight, full colour · all 96 published C_F components at 500/750 GeV as an external anchor; reach and limits",
+      "summary": "The published C_F g_{μν} fragments come from two codes, R and P, that differ from this one in kinematics, Clifford algebra, sectors and quadrature. For all eight graphs at 500 and 750 GeV, raw μ² = 1, ε⁻² … ε⁰ (48 graph-orders, 96 real components), |ours − R| ≤ δ_ours + δ_public, largest ratio 0.79 (D130 VH_A ε⁻¹ at 500 GeV). Triangles now agree to ≤ 1.6 × 10⁻¹³ relative, self energies to ≤ 2.8 × 10⁻¹⁴, boxes to ≤ 1.4 × 10⁻⁷ (limited by the R/P spread of the published boxes). This comparison exposed a uniform ≈ 10⁻¹¹ relative bias of the historical finite-difference contour Jacobian, now replaced by the exact one. Nothing is fitted to the public values. External finite reach: 500 and 750 GeV, raw μ² = 1, through ε⁰ for the C_F g_{μν} parts only. The 1 TeV event, ε⁺¹, μ = mₜ and the exp measure (exact transports of tested coefficients), the longitudinal pieces and the −C_A/2 and full-colour combinations have no independent anchor.",
+      "scope": "C_F g_{μν} parts only; both routes of this package share the HV scheme and the D-dimensional Dirac engine.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "Published C_F components compared (500 + 750 GeV, ε⁻² … ε⁰, Re and Im)",
+          "kind": "count",
+          "unit": "components",
+          "value": 96
+        },
+        {
+          "label": "Largest |ours − R| / (δ_ours + δ_public) (D130 VH_A ε⁻¹, 500 GeV)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived500",
+            "D130 VH_A",
+            "-1",
+            "ratio"
+          ]
+        },
+        {
+          "label": "500 GeV · D132 BOX_A ε⁰ · ratio to combined δ",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived500",
+            "D132 BOX_A",
+            "0",
+            "ratio"
+          ]
+        },
+        {
+          "label": "500 GeV · D132 BOX_A ε⁰ · relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived500",
+            "D132 BOX_A",
+            "0",
+            "rel"
+          ]
+        },
+        {
+          "label": "750 GeV · D144 SE_A ε⁰ · relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived750",
+            "D144 SE_A",
+            "0",
+            "rel"
+          ]
+        },
+        {
+          "label": "750 GeV · D151 Vg_A ε⁰ · relative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived750",
+            "D151 Vg_A",
+            "0",
+            "rel"
+          ]
+        },
+        {
+          "label": "750 GeV · D131 BOX_B ε⁰ · ratio to combined δ",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "public_overlap_raw_mu2_1",
+            "archived750",
+            "D131 BOX_B",
+            "0",
+            "ratio"
+          ]
+        },
+        {
+          "label": "1 TeV, ε⁺¹, μ = mₜ, exp, longitudinal, −C_A/2",
+          "kind": "count",
+          "unit": "anchors",
+          "value": null,
+          "detail": "No external anchor: internally tested only (transports, route 1, closed forms, convergence ladders)."
+        }
+      ],
+      "source_ids": [
+        "qq8f-results",
+        "qq8f-readme",
+        "qq-top8"
+      ]
+    },
+    {
+      "id": "qq8f-methods",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · self-energy closed form, exact Jacobian, five box grids, circle aliasing and analytic transport",
+      "summary": "Self energy: central value in closed form (Beta × ₂F₁ per numerator monomial), tested by a quintic-clustered Gauss ladder n = 100 … 800 and a rotated ray; the historical z = a², n = 400 map is a stored variant and a self-test mutation. VH and Vg: deformed Feynman parameters on a 384² grid with ladder 128² … 384². Boxes: soft-subtracted Cheng–Wu on five grids 32×32×160 … 80×80×448, contour (3, 0.3) → (2, 0.6) and circle K = 32 variants; the verifier requires the last ladder step ≤ 0.25 of the first (largest 0.080). Each ladder step ratio r < 0.8 gives δ_quad = d₂·max(1, r/(1 − r)); otherwise the step is flagged and inflated to 4·max(d₁, d₂): 103 of 252 metric ladder components are flagged, nearly all at rounding level or ε⁻⁴/ε⁻³, the largest resulting relative δ at ε⁻² … ε⁺¹ 1.4 × 10⁻⁷ on a cancelling component. Contour Jacobian: exact from first principles (Q is quadratic in each parameter, so central differences of the complex-step gradient are exact); the historical h = 10⁻⁶ finite-difference Jacobian is kept as a variant and mutation. Laurent coefficients from a Cauchy circle K = 24, ρ = 0.07 (nearest singularity ε = 1/4, aliasing ≈ (0.28)²⁴ ≈ 5 × 10⁻¹⁴), extraction variant K = 32, ρ = 0.05; ε⁻³ is analytically zero and its residue ≤ 1.2 × 10⁻¹⁴ of ε⁻² is carried with δ ≥ |value|. Scale and measure are applied analytically to the coefficients (c′ₙ = Σ a_k c_{n−k}, δ′ₙ = Σ |a_k| δ_{n−k}). 102 deformed integrals keep Im F ≤ 0 everywhere; the wrong q² − i0 sheet changes the checked quantity by 83–85 % at 1 TeV (Born orderings A and B).",
+      "scope": "Method variations of one package; δ is a variation-based radius, not a bound. Convergence at 1 TeV and at ε⁺¹ rests on these internal ladders only.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "Metric ladder components flagged as not contracting",
+          "kind": "count",
+          "unit": "of 252",
+          "value": 103
+        },
+        {
+          "label": "Largest last/first box-ladder step (gate 0.25)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.08009186160345093
+        },
+        {
+          "label": "Largest |ε⁻³| / |ε⁻²|, graphs (analytic zero)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "eps_minus3_over_eps_minus2_max",
+            "graphs",
+            "ratio"
+          ]
+        },
+        {
+          "label": "Largest |ε⁻³| / |ε⁻²|, groups",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "qq8f-results",
+            "eps_minus3_over_eps_minus2_max",
+            "groups",
+            "ratio"
+          ]
+        },
+        {
+          "label": "1 TeV · self energy closed form vs quintic n = 1600 (worst relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq8f-raw",
+            "authors1tev",
+            "checks",
+            "one_top_closed_vs_quintic1600_worst_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · integrand Ward identity (worst relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qq8f-raw",
+            "authors1tev",
+            "checks",
+            "WT_integrand_identity_worst_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · wrong sheet q² − i0, ordering A (relative change)",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "qq8f-raw",
+            "authors1tev",
+            "checks",
+            "NEG_wrong_sheet_q2_minus_i0_rel_change",
+            "A"
+          ]
+        },
+        {
+          "label": "Causal deformed integrals with Im F ≤ 0",
+          "kind": "count",
+          "unit": "integrals",
+          "value": 102
+        },
+        {
+          "label": "Cap δRe · mCA2_four · ε⁰ (worst: 1 TeV exp μ = mₜ)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "group mCA2_four",
+            "0",
+            "re",
+            "delta"
+          ]
+        },
+        {
+          "label": "Cap δIm · mCA2_four · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "group mCA2_four",
+            "0",
+            "im",
+            "delta"
+          ]
+        },
+        {
+          "label": "Cap δRe · full_colour_eight · ε⁰",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "group full_colour_eight",
+            "0",
+            "re",
+            "delta"
+          ]
+        },
+        {
+          "label": "Cap δRe · full_colour_eight · ε⁺¹ (convergence limit)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "group full_colour_eight",
+            "1",
+            "re",
+            "delta"
+          ]
+        },
+        {
+          "label": "Cap δIm · full_colour_eight · ε⁺¹",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "caps",
+            "group full_colour_eight",
+            "1",
+            "im",
+            "delta"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qq8f-results",
+        "qq8f-raw",
+        "qq8f-readme",
+        "qq8f-integ",
+        "qq8f-assemble",
+        "qq8f-verify"
+      ]
+    },
+    {
+      "id": "qq8f-errors",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · what δ measures, the D144 rounding qualification, and ratios with their denominators",
+      "summary": "δ is built per order, separately for Re and Im: metric δ = max(δ_quad, δ_contour) + δ_extraction; self-energy δ_quad = |quintic n = 800 − closed form|; longitudinal δ = δ_extraction + |route 1 − route 2|; groups add δ linearly. It measures variation between integration and extraction methods. Later (2026-12-09, docs-only 9502f7e): final binary64 colour multiplication and scale/measure conversion can add rounding beyond δ. At the authors' 1 TeV event the real longitudinal part of D144 (identical CF_long and full_colour_long entries) differs from the exact 4/3 × stored input by 3.53 × 10⁻²³ (ε⁰) and 1.41 × 10⁻²² (ε⁺¹) GeV⁻² at raw μ² = 1, where the listed δ is 0, and by 7.44 × 10⁻²³ and 3.27 × 10⁻²² at exp μ² = 1, i.e. 3.5 × and 27 × the listed δ (2.12 × 10⁻²³, 1.21 × 10⁻²³). The per-cell δ is therefore not a total-roundoff bound. For the full-colour eight-graph sum, over all three events, four charts and ε⁻² … ε⁺¹, the corresponding arithmetic difference reaches 0.0047 of its listed δ, and the D144 + D130 longitudinal cancellation holds; the archived numbers are unchanged. Ratios shown with their denominators: public-anchor |ours − R| / (δ_ours + δ_public) ≤ 0.79; D144 arithmetic / listed component δ 3.5 × and 27 × (exp), undefined (δ = 0) in raw; eight-graph arithmetic / listed group δ ≤ 0.0047; last / first box ladder step ≤ 0.080.",
+      "scope": "Uncertainty model only. The D144 figures are a coordinator exact-rational audit of 7200 graph components (archived binary64 inputs as exact rationals), stated in the corrected README.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "1 TeV · D144 CF_long · raw μ² = 1 · ε⁰ · listed δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "raw_mu2=1",
+            "D144 SE_A",
+            "CF_long",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · D144 CF_long · raw μ² = 1 · ε⁰ · arithmetic difference (exact 4/3)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.53e-23
+        },
+        {
+          "label": "1 TeV · D144 CF_long · raw μ² = 1 · ε⁺¹ · listed δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "raw_mu2=1",
+            "D144 SE_A",
+            "CF_long",
+            "1",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · D144 CF_long · raw μ² = 1 · ε⁺¹ · arithmetic difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.41e-22
+        },
+        {
+          "label": "1 TeV · D144 CF_long · exp μ² = 1 · ε⁰ · listed δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu2=1",
+            "D144 SE_A",
+            "CF_long",
+            "0",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · D144 CF_long · exp μ² = 1 · ε⁰ · arithmetic difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 7.44e-23
+        },
+        {
+          "label": "1 TeV · D144 CF_long · exp μ² = 1 · ε⁺¹ · listed δRe",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qq8f-results",
+            "results",
+            "authors1tev",
+            "exp_mu2=1",
+            "D144 SE_A",
+            "CF_long",
+            "1",
+            2
+          ]
+        },
+        {
+          "label": "1 TeV · D144 CF_long · exp μ² = 1 · ε⁺¹ · arithmetic difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.27e-22
+        },
+        {
+          "label": "Full-colour eight · arithmetic difference / listed group δ (max, 3 events × 4 charts × ε⁻² … ε⁺¹)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.0047
+        },
+        {
+          "label": "Rounding allowance included in δ",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "None: δ is method variation only; final binary64 colour and transport arithmetic is outside δ (README, 9502f7e)."
+        }
+      ],
+      "source_ids": [
+        "qq8f-readme",
+        "qq8f-results",
+        "qq8f-readme-5623f7e",
+        "qq8f-assemble"
+      ]
+    },
+    {
+      "id": "qq8f-controls",
+      "kind": "internal",
+      "label": "q q̄ top-line eight, full colour · verifier, 17 self-test corruptions and the 4-job replay from clean archives",
+      "summary": "From clean git archives of 5623f7e and of the docs-only 9502f7e the dashboard steward ran python3 -B verify.py: VERIFIED (completeness 3 × 4 charts × 8 graphs × 12 groups × ε⁻³ … ε⁺¹, census, exact −9/8 and full-colour factors, re-derivation of every number to 1.05 × 10⁻¹⁴, measure/scale inversion 1.16 × 10⁻¹³, longitudinal identities and route agreement, ε⁻³/ε⁻², self-energy convergence, 102 causal contours, public C_F overlap 0.79, caps, manifest, hygiene), stdout identical to the coordinator's; and --self-test: all 17 corruptions detected — historical z = a², n = 400 self energy; coarse box grid as central; circle aliasing; finite-difference Jacobian; anti-causal sheet for D156; +9/8 colour; exp chart without e^{2γ_E ε}; dropped D151 longitudinal piece; missing graph; missing group; understated group δ; understated cap; missing five-flavour copy; modified, duplicated or incomplete manifest; host path in the README. verify.py --replay recomputes only 4 jobs (750 GeV base, coarse BOX_B and BOX_A grids, 1 TeV checks) and compares them with raw.json: worst difference 2.85 × 10⁻¹² of |ε⁻²| on this host and on the coordinator's (gate 10⁻¹⁰); the release records bit-identity on its reference host. It does not recompute the 48 production tasks. No bytecode written.",
+      "scope": "Internal consistency and partial replay of the released package; the external anchor is in qq8f-anchor.",
+      "event": "Archived 500 GeV and 750 GeV events (archive_index 0 and 3 of point-table-campaign.json, mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, m_H = 125 GeV); charts raw μ² = 1, raw μ = mₜ, exp μ² = 1, exp μ = mₜ; orders ε⁻³ … ε⁺¹.",
+      "convention": "Bare signed Re and Im of 2 Σ_{spins, colours} B* M_G in GeV⁻² (twice the real and imaginary parts of ⟨B|M⟩), unaveraged, per light flavour (multiply by nₗ), g_s = |y_t| = 1, HV, Feynman gauge; values include T_F = 1/2 and the Born colour sum. raw = (μ²)^ε/(16π²) dᴰk/(iπ^{D/2}) per loop, exp = raw × e^{γ_E ε} per loop (e^{2γ_E ε} overall). δRe, δIm = empirical method-variation radii per component (added linearly in groups); they do not include all final binary64 arithmetic (see qq8f-errors). No counterterm: the published on-shell Z_m, Z₂ and MS-bar α_s counterterms belong to the published C_F class only.",
+      "measurements": [
+        {
+          "label": "Self-test corruptions detected (steward)",
+          "kind": "count",
+          "unit": "of 17",
+          "value": 17
+        },
+        {
+          "label": "Re-derivation of every number (worst relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.0548693136395499e-14
+        },
+        {
+          "label": "Measure and scale inversion (worst relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.1630937012470754e-13
+        },
+        {
+          "label": "Replay · jobs recomputed",
+          "kind": "count",
+          "unit": "of 48",
+          "value": 4
+        },
+        {
+          "label": "Replay · worst difference / |ε⁻²| (steward and coordinator hosts)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 2.8534451266334884e-12
+        },
+        {
+          "label": "Replay · gate",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1e-10
+        }
+      ],
+      "source_ids": [
+        "qq8f-verify",
+        "qq8f-readme",
+        "qq8f-raw",
+        "qq8f-manifest"
       ]
     },
     {
