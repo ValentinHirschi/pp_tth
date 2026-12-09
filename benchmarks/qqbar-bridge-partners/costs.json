@@ -1,0 +1,105 @@
+{
+ "schema": "pp-tth/qqbar-bridge-partners/costs/1",
+ "host": "itphlies (shared, 384 cores); single BLAS thread; python -B; no Cargo, no cluster jobs",
+ "interpreter": "/nix/store/7m1r2n97i2bydzz1jjwmwhy93dmzcpid-python3-3.14.7-env/bin/python3 (Python 3.14.7, numpy 2.5.2, mpmath 1.4.1)",
+ "producer_measured_time_v": {
+  "note": "frozen producer run, load average ~290; GNU time -v, seconds",
+  "census_87_and_435_routes": {
+   "wall": 0.15
+  },
+  "native_12_graphs_500GeV_both_scales": {
+   "wall": 39.71,
+   "user": 35.74,
+   "max_rss_kB": 52260
+  },
+  "native_12_graphs_1TeV_both_scales": {
+   "wall": 26.47,
+   "user": 23.65,
+   "max_rss_kB": 55364
+  },
+  "native_60_five_flavour_500GeV_both_scales": {
+   "wall": 185.03,
+   "user": 175.4,
+   "max_rss_kB": 70676
+  },
+  "native_60_five_flavour_1TeV_both_scales": {
+   "wall": 182.81,
+   "user": 171.04,
+   "max_rss_kB": 67664
+  },
+  "native_block_seconds_per_scale_500GeV": {
+   "vertex_abelian": 5.2,
+   "vertex_nonabelian": 4.7,
+   "gluon_bubble": 5.0,
+   "ghost_bubble": 4.0
+  },
+  "analytic_both_events_both_scales_dps40": {
+   "wall": 6.96
+  },
+  "madloop_two_generations_builds_and_8_evaluations": {
+   "wall": 30.35,
+   "user": 19.19
+  },
+  "controls_500GeV": {
+   "wall": 47.71
+  },
+  "controls_1TeV": {
+   "wall": 95.03
+  }
+ },
+ "package_rerun_measured": {
+  "note": "bash run.sh OUT all from this package at load average ~700-830 on 2026-12-09 (GNU time)",
+  "census": {
+   "wall": 0.25,
+   "user": 0.13
+  },
+  "analytic": {
+   "wall": 6.79,
+   "user": 5.85
+  },
+  "native_12_graphs_500GeV_both_scales": {
+   "wall": 27.92,
+   "user": 24.17
+  },
+  "native_12_graphs_1TeV_both_scales": {
+   "wall": 38.75,
+   "user": 34.25
+  },
+  "native_60_five_flavour_500GeV_both_scales": {
+   "wall": 200.44,
+   "user": 180.06
+  },
+  "native_60_five_flavour_1TeV_both_scales": {
+   "wall": 165.2,
+   "user": 155.58
+  },
+  "controls_500GeV": {
+   "wall": 63.64,
+   "user": 58.63
+  },
+  "controls_1TeV": {
+   "wall": 69.79,
+   "user": 62.86
+  },
+  "total_wall": 572.8
+ },
+ "verify_py_self_test": {
+  "wall": 0.22,
+  "user": 0.18
+ },
+ "storage_bytes": "see provenance.json package_sha256 for the file list; fixtures are gzip -9n",
+ "independent_review_replay": {
+  "native_500GeV_cold": {
+   "wall": 39.59,
+   "user": 35.18
+  },
+  "native_1TeV_cold": {
+   "wall": 35.1,
+   "user": 32.23
+  },
+  "analytic": {
+   "wall": 7.93,
+   "user": 6.68
+  }
+ }
+}

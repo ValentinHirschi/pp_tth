@@ -1,0 +1,718 @@
+{
+ "schema": "pp-tth/qqbar-bridge-partners/review-oracle60/1",
+ "source": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/qqbar-bridge-partners-review.json (independent Neon review, 2026-12-09T10:06:24Z)",
+ "source_sha256": "2c5b1a91da62fb73d869943af3b639e8648ecc7ef975fb4e12167ace79d65b56",
+ "note": "12-graph totals from the review's exact 60-digit Taylor + Weyl-trace oracle on the same binary64 events; copied verbatim",
+ "global_accuracy": {
+  "max_rel_native_vs_60dps_oracle_all_events_scales_measures": 2.6892855656993394e-15,
+  "max_rel_graph_vs_60dps_oracle_raw": 7.275089583598298e-15,
+  "max_rel_producer_analytic_vs_60dps_oracle": 4.0610333696359384e-16,
+  "producer_milestone_max_rel_only_covered_mu_mt": true,
+  "analyze_py_combined_delta_complex_modulus_excess_cases": [
+   {
+    "block": "archived|mu=mt|raw",
+    "order": 0,
+    "excess_in_combined_2Re_delta": 2.066357754674984e-21,
+    "excess_in_combined_2Im_delta": 1.295507010925824e-22
+   },
+   {
+    "block": "archived|mu=mt|exp",
+    "order": -1,
+    "excess_in_combined_2Re_delta": 1.3877913674976884e-22,
+    "excess_in_combined_2Im_delta": 2.6162719848851804e-21
+   },
+   {
+    "block": "archived|mu=mt|exp",
+    "order": 0,
+    "excess_in_combined_2Re_delta": 4.777883469553477e-21,
+    "excess_in_combined_2Im_delta": 1.9827535438767412e-21
+   },
+   {
+    "block": "authors1tev|mu=mt|raw",
+    "order": 0,
+    "excess_in_combined_2Re_delta": 0.0,
+    "excess_in_combined_2Im_delta": 9.045018049875621e-22
+   },
+   {
+    "block": "authors1tev|mu=mt|exp",
+    "order": 0,
+    "excess_in_combined_2Re_delta": 2.4290756454859198e-23,
+    "excess_in_combined_2Im_delta": 1.3555971587838265e-21
+   }
+  ]
+ },
+ "input_sensitivities_absolute_GeV-2": {
+  "archived": {
+   "s_in_vs_s_out_abs_diff_mu_mt_raw": {
+    "-3": [
+     0.0,
+     0.0
+    ],
+    "-2": [
+     1.550755745141836e-23,
+     0.0
+    ],
+    "-1": [
+     3.609213371824724e-22,
+     9.743685712899515e-23
+    ],
+    "0": [
+     8.734587743344857e-22,
+     2.26773564283252e-21
+    ]
+   },
+   "onshell_E_reprojection": {
+    "delta_born_abs": 2.4551998118646015e-19,
+    "delta_born_rel": 1.5801906806378082e-16,
+    "abs_diff_mu_mt_raw": {
+     "-3": [
+      4.3758746007476245e-24,
+      1.7330014217977427e-73
+     ],
+     "-2": [
+      1.0184366668912125e-22,
+      2.749443099747781e-23
+     ],
+     "-1": [
+      2.4646989555797794e-22,
+      6.399026301703817e-22
+     ],
+     "0": [
+      1.6585961715262033e-21,
+      1.1868038168611013e-21
+     ]
+    }
+   }
+  },
+  "authors1tev": {
+   "s_in_vs_s_out_abs_diff_mu_mt_raw": {
+    "-3": [
+     0.0,
+     0.0
+    ],
+    "-2": [
+     5.153491196452123e-43,
+     0.0
+    ],
+    "-1": [
+     1.0585455472602205e-41,
+     3.238034016622733e-42
+    ],
+    "0": [
+     5.988808466932724e-41,
+     6.651037829525792e-41
+    ]
+   },
+   "onshell_E_reprojection": {
+    "delta_born_abs": 1.309307093352753e-20,
+    "delta_born_rel": 1.5305048434980968e-16,
+    "abs_diff_mu_mt_raw": {
+     "-3": [
+      2.333563087897863e-25,
+      4.332503554494357e-74
+     ],
+     "-2": [
+      4.793222151316896e-24,
+      1.4662209307256477e-24
+     ],
+     "-1": [
+      2.7118048418411086e-23,
+      3.011670299520205e-23
+     ],
+     "0": [
+      3.302366472936248e-23,
+      1.510930293141329e-22
+     ]
+    }
+   },
+   "authors1tev_mu2_30625_vs_mt2_30625p000000000058_raw": {
+    "delta_mu2_rel": 1.9428571428571437e-15,
+    "abs_diff": {
+     "-3": [
+      0.0,
+      0.0
+     ],
+     "-2": [
+      5.924554545371838e-24,
+      0.0
+     ],
+     "-1": [
+      1.216924720434403e-22,
+      3.722507407106436e-23
+     ],
+     "0": [
+      6.884851661055371e-22,
+      7.646163523377067e-22
+     ]
+    }
+   },
+   "authors1tev_exact_mt175_and_mu2_30625_raw": {
+    "delta_born_rel": 1.1910584525410602e-15,
+    "abs_diff": {
+     "-3": [
+      1.816008653736758e-24,
+      1.0831258886235892e-74
+     ],
+     "-2": [
+      4.3226022636022353e-23,
+      1.141031889086978e-23
+     ],
+     "-1": [
+      8.934365059530804e-23,
+      2.715971103144679e-22
+     ],
+     "0": [
+      9.454795505198328e-22,
+      4.1120893465267763e-22
+     ]
+    }
+   }
+  }
+ },
+ "oracle60": {
+  "archived|mu=mt|raw": {
+   "eps^-3": [
+    -2.769206687753279e-08,
+    -1.7330014217977427e-73
+   ],
+   "eps^-2": [
+    -6.445023878258436e-07,
+    -1.739943877303485e-07
+   ],
+   "eps^-1": [
+    1.5597478113115813e-06,
+    -4.0495279336295e-06
+   ],
+   "eps^0": [
+    1.049617740345582e-05,
+    7.510510164394051e-06
+   ]
+  },
+  "archived|mu=mt|exp": {
+   "eps^-3": [
+    -2.769206687753279e-08,
+    -1.7330014217977427e-73
+   ],
+   "eps^-2": [
+    -6.764709774162692e-07,
+    -1.739943877303485e-07
+   ],
+   "eps^-1": [
+    7.972612919761398e-07,
+    -4.250392506035317e-06
+   ],
+   "eps^0": [
+    1.1860230389624606e-05,
+    2.719666069183101e-06
+   ]
+  },
+  "archived|mu2=1GeV2|raw": {
+   "eps^-3": [
+    -2.769206687753279e-08,
+    -1.7330014217977427e-73
+   ],
+   "eps^-2": [
+    -7.348928858219085e-08,
+    -1.739943877303485e-07
+   ],
+   "eps^-1": [
+    8.962276741167771e-06,
+    -4.617468182547021e-07
+   ],
+   "eps^0": [
+    -0.00011821875002903268,
+    5.402197117243828e-05
+   ]
+  },
+  "archived|mu2=1GeV2|exp": {
+   "eps^-3": [
+    -2.769206687753279e-08,
+    -1.7330014217977427e-73
+   ],
+   "eps^-2": [
+    -1.0545787817261646e-07,
+    -1.739943877303485e-07
+   ],
+   "eps^-1": [
+    8.858985633327148e-06,
+    -6.626113906605186e-07
+   ],
+   "eps^0": [
+    -0.00010792848780871832,
+    5.337297400129179e-05
+   ]
+  },
+  "authors1tev|mu=mt|raw": {
+   "eps^-3": [
+    -1.5247015374118707e-09,
+    -1.0831258886235892e-74
+   ],
+   "eps^-2": [
+    -3.131791559941481e-08,
+    -9.579982297700393e-09
+   ],
+   "eps^-1": [
+    1.771836824536309e-07,
+    -1.9677626714573348e-07
+   ],
+   "eps^0": [
+    2.1576974989431678e-07,
+    9.872103963343045e-07
+   ]
+  },
+  "authors1tev|mu=mt|exp": {
+   "eps^-3": [
+    -1.5247015374118707e-09,
+    -1.0831258886235892e-74
+   ],
+   "eps^-2": [
+    -3.307807882280197e-08,
+    -9.579982297700393e-09
+   ],
+   "eps^-1": [
+    1.4001330571621564e-07,
+    -2.0783569884915757e-07
+   ],
+   "eps^0": [
+    3.99056302834982e-07,
+    7.536620313554471e-07
+   ]
+  },
+  "authors1tev|mu2=1GeV2|raw": {
+   "eps^-3": [
+    -1.5247015374118707e-09,
+    -1.0831258886235892e-74
+   ],
+   "eps^-2": [
+    1.811128599629919e-10,
+    -9.579982297700393e-09
+   ],
+   "eps^-1": [
+    4.988135265767189e-07,
+    1.1379656606607447e-09
+   ],
+   "eps^0": [
+    -7.887308097419026e-06,
+    3.0080703072789517e-06
+   ]
+  },
+  "authors1tev|mu2=1GeV2|exp": {
+   "eps^-3": [
+    -1.5247015374118707e-09,
+    -1.0831258886235892e-74
+   ],
+   "eps^-2": [
+    -1.5790503634241727e-09,
+    -9.579982297700393e-09
+   ],
+   "eps^-1": [
+    4.980066151511677e-07,
+    -9.921466042763348e-09
+   ],
+   "eps^0": [
+    -7.31173241401488e-06,
+    3.0030003332657334e-06
+   ]
+  }
+ },
+ "half_ulp_binary64": {
+  "archived|mu=mt|raw": {
+   "eps^-3": [
+    1.6543612251060553e-24,
+    4.70197740328915e-38
+   ],
+   "eps^-2": [
+    5.293955920339377e-23,
+    1.3234889800848443e-23
+   ],
+   "eps^-1": [
+    1.0587911840678754e-22,
+    4.235164736271502e-22
+   ],
+   "eps^0": [
+    8.470329472543003e-22,
+    4.235164736271502e-22
+   ]
+  },
+  "archived|mu=mt|exp": {
+   "eps^-3": [
+    1.6543612251060553e-24,
+    9.4039548065783e-38
+   ],
+   "eps^-2": [
+    5.293955920339377e-23,
+    1.3234889800848443e-23
+   ],
+   "eps^-1": [
+    5.293955920339377e-23,
+    4.235164736271502e-22
+   ],
+   "eps^0": [
+    8.470329472543003e-22,
+    2.117582368135751e-22
+   ]
+  },
+  "archived|mu2=1GeV2|raw": {
+   "eps^-3": [
+    1.6543612251060553e-24,
+    4.70197740328915e-38
+   ],
+   "eps^-2": [
+    6.617444900424222e-24,
+    1.3234889800848443e-23
+   ],
+   "eps^-1": [
+    8.470329472543003e-22,
+    2.6469779601696886e-23
+   ],
+   "eps^0": [
+    6.776263578034403e-21,
+    3.3881317890172014e-21
+   ]
+  },
+  "archived|mu2=1GeV2|exp": {
+   "eps^-3": [
+    1.6543612251060553e-24,
+    4.70197740328915e-38
+   ],
+   "eps^-2": [
+    6.617444900424222e-24,
+    1.3234889800848443e-23
+   ],
+   "eps^-1": [
+    8.470329472543003e-22,
+    5.293955920339377e-23
+   ],
+   "eps^0": [
+    6.776263578034403e-21,
+    3.3881317890172014e-21
+   ]
+  },
+  "authors1tev|mu=mt|raw": {
+   "eps^-3": [
+    1.0339757656912846e-25,
+    1.4693679385278594e-39
+   ],
+   "eps^-2": [
+    3.308722450212111e-24,
+    8.271806125530277e-25
+   ],
+   "eps^-1": [
+    1.3234889800848443e-23,
+    1.3234889800848443e-23
+   ],
+   "eps^0": [
+    1.3234889800848443e-23,
+    1.0587911840678754e-22
+   ]
+  },
+  "authors1tev|mu=mt|exp": {
+   "eps^-3": [
+    1.0339757656912846e-25,
+    2.938735877055719e-39
+   ],
+   "eps^-2": [
+    3.308722450212111e-24,
+    8.271806125530277e-25
+   ],
+   "eps^-1": [
+    1.3234889800848443e-23,
+    1.3234889800848443e-23
+   ],
+   "eps^0": [
+    2.6469779601696886e-23,
+    5.293955920339377e-23
+   ]
+  },
+  "authors1tev|mu2=1GeV2|raw": {
+   "eps^-3": [
+    1.0339757656912846e-25,
+    5.877471754111438e-39
+   ],
+   "eps^-2": [
+    1.2924697071141057e-26,
+    8.271806125530277e-25
+   ],
+   "eps^-1": [
+    5.293955920339377e-23,
+    1.0339757656912846e-25
+   ],
+   "eps^0": [
+    8.470329472543003e-22,
+    2.117582368135751e-22
+   ]
+  },
+  "authors1tev|mu2=1GeV2|exp": {
+   "eps^-3": [
+    1.0339757656912846e-25,
+    5.877471754111438e-39
+   ],
+   "eps^-2": [
+    1.0339757656912846e-25,
+    8.271806125530277e-25
+   ],
+   "eps^-1": [
+    5.293955920339377e-23,
+    8.271806125530277e-25
+   ],
+   "eps^0": [
+    4.235164736271502e-22,
+    2.117582368135751e-22
+   ]
+  }
+ },
+ "born_float64_err_native": {
+  "archived|mu=mt|raw": {
+   "eps^-3": [
+    2.82309894471964e-23,
+    2.45319287485662e-25
+   ],
+   "eps^-2": [
+    6.555038311317638e-22,
+    1.8309007460055774e-22
+   ],
+   "eps^-1": [
+    1.6259765480086781e-21,
+    4.114519318568271e-21
+   ],
+   "eps^0": [
+    1.0633911936331266e-20,
+    7.749658012350169e-21
+   ]
+  },
+  "archived|mu=mt|exp": {
+   "eps^-3": [
+    2.82309894471964e-23,
+    2.45319287485662e-25
+   ],
+   "eps^-2": [
+    6.880945698209471e-22,
+    1.8337327887183615e-22
+   ],
+   "eps^-1": [
+    8.504305036421228e-22,
+    4.3260477068048845e-21
+   ],
+   "eps^0": [
+    1.2066952384100669e-20,
+    2.8776619571238217e-21
+   ]
+  },
+  "archived|mu2=1GeV2|raw": {
+   "eps^-3": [
+    2.82309894471964e-23,
+    2.45319287485662e-25
+   ],
+   "eps^-2": [
+    7.337809634100982e-23,
+    1.7803156714891341e-22
+   ],
+   "eps^-1": [
+    9.140784493359073e-21,
+    3.9133771621159417e-22
+   ],
+   "eps^0": [
+    1.2099800750970498e-19,
+    5.4026027207636855e-20
+   ]
+  },
+  "archived|mu2=1GeV2|exp": {
+   "eps^-3": [
+    2.82309894471964e-23,
+    2.45319287485662e-25
+   ],
+   "eps^-2": [
+    1.0596883503019308e-22,
+    1.7831477142019182e-22
+   ],
+   "eps^-1": [
+    9.037262635119594e-21,
+    5.97026404963987e-22
+   ],
+   "eps^0": [
+    1.1050173444494482e-19,
+    5.345555940673804e-20
+   ]
+  },
+  "authors1tev|mu=mt|raw": {
+   "eps^-3": [
+    3.861818742017807e-25,
+    7.076517908240251e-28
+   ],
+   "eps^-2": [
+    7.936760301590295e-24,
+    2.411916856678305e-24
+   ],
+   "eps^-1": [
+    4.478638987010663e-23,
+    4.9922434081209404e-23
+   ],
+   "eps^0": [
+    5.51091250014428e-23,
+    2.49944046022826e-22
+   ]
+  },
+  "authors1tev|mu=mt|exp": {
+   "eps^-3": [
+    3.861818742017807e-25,
+    7.076517908240251e-28
+   ],
+   "eps^-2": [
+    8.382580756170897e-24,
+    2.4110999212803863e-24
+   ],
+   "eps^-1": [
+    3.536661057069612e-23,
+    5.270635491753008e-23
+   ],
+   "eps^0": [
+    1.0142420495588301e-22,
+    1.9070501061459954e-22
+   ]
+  },
+  "authors1tev|mu2=1GeV2|raw": {
+   "eps^-3": [
+    3.861818742017807e-25,
+    7.076517908240251e-28
+   ],
+   "eps^-2": [
+    4.142660745311515e-26,
+    2.426536336852984e-24
+   ],
+   "eps^-1": [
+    1.263418073159575e-22,
+    5.67162976622694e-26
+   ],
+   "eps^0": [
+    1.996329565125939e-21,
+    7.655555320531704e-22
+   ]
+  },
+  "authors1tev|mu2=1GeV2|exp": {
+   "eps^-3": [
+    3.861818742017807e-25,
+    7.076517908240251e-28
+   ],
+   "eps^-2": [
+    4.0439384712748684e-25,
+    2.4257194014550653e-24
+   ],
+   "eps^-1": [
+    1.2613229693937138e-22,
+    2.7440817245974894e-24
+   ],
+   "eps^0": [
+    1.850548044656631e-21,
+    7.640042519031486e-22
+   ]
+  }
+ },
+ "inherited_11_graph_limits_authors1tev": {
+  "anchored_eps1_count_out_of_11": 9,
+  "unanchored_eps1_graphs": [
+   "D125",
+   "D126"
+  ],
+  "unanchored_soft_boxes_Pi_m1_M1_p1_2Re_2Im_mu_mt_raw": [
+   3.2610627391077e-09,
+   9.830944150348321e-09
+  ],
+  "max_anchored_indep_eps1_rel": 7.496150948178725e-07,
+  "anchored_dM2_eps0_sum_2Re_2Im": [
+   -5.1742461465838914e-15,
+   -1.0123285755192798e-13
+  ],
+  "boxu3p6_refinement_shift_if_present": {
+   "30625.00000000006": {
+    "orders": [
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "delta_2Re_boxu3p6_minus_prod": [
+     4.628423336334469e-30,
+     6.617444900424222e-24,
+     -5.265520984595381e-14,
+     -8.245348878542041e-14
+    ],
+    "delta_2Im_boxu3p6_minus_prod": [
+     1.038521837019275e-29,
+     8.271806125530277e-25,
+     -4.3856860405960355e-14,
+     -4.926867993917667e-13
+    ]
+   },
+   "1.0": {
+    "orders": [
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "delta_2Re_boxu3p6_minus_prod": [
+     -5.0166487774449505e-31,
+     0.0,
+     -5.2655210031242266e-14,
+     1.005358067236446e-12
+    ],
+    "delta_2Im_boxu3p6_minus_prod": [
+     1.1445259991696484e-30,
+     8.271806125530277e-25,
+     -4.3856860391071104e-14,
+     4.13358390773138e-13
+    ]
+   }
+  }
+ },
+ "event_specific_caveat_for_23": {
+  "archived_500GeV": "All 11 + 12 = 23 graphs have independent eps^+1 validation (12 to ~1e-15; 11 via Neon PV/12-cube + 8-graph radial/proj). Combined eps^0 uncertainty (~1.1e-12 Re, 3.8e-12 Im at mu=mt; ~2.3e-12 Re, 8.3e-13 Im at mu2=1) is completely dominated by the 11-graph soft Abelian boxes D125/D126.",
+  "authors_1TeV": "The 12 partners are independently anchored through eps^+2 to ~2e-15, BUT the 23-graph sum inherits from the 11-graph class (a) NO independent transverse eps^+1 anchor for the two soft Abelian boxes D125/D126 at 1 TeV (only C_A Ward identity to 6.7e-6, COLLIER/MadLoop through eps^0, and producer internal boxu3p6/N52 variations), (b) D042 non-Abelian box independent eps^+1 precision of 7.5e-7 rel (~1.0e-13 abs on 2Im eps^0), and (c) the dominant combined eps^0 uncertainty (~2.6e-12 Re, 3.8e-12 Im at mu=mt; ~5.1e-12 Re, 1.1e-11 Im at mu2=1)."
+ },
+ "review_items": [
+  {
+   "id": "R1",
+   "severity": "minor_quantitative",
+   "item": "Understated producer delta_2Re on archived|mu=mt|exp at eps^0 and eps^-1",
+   "detail": "Against our exact 60-dps Taylor + Weyl-trace oracle, |native - oracle60| at archived|mu=mt|exp is 9.295e-21 GeV^-2 at eps^0 2Re (exceeding producer delta_2Re = 7.793e-21 by 19%) and 1.037e-20 GeV^-2 at eps^-1 2Re (exceeding delta_2Re = 1.027e-20 by 1%). Root cause: both partners.py and analytic.py evaluate Born overlaps in binary64 (native Born rel diff vs 60-dps = 1.15e-15, propagating 1.21e-20 into eps^0 2Re), so |native - analytic| plus a 4e-16 floor slightly underestimates binary64 Born error. Fix: raise relative floor from 4e-16 to >=2e-15 (over physical orders -3..0)."
+  },
+  {
+   "id": "R2",
+   "severity": "minor_documentation",
+   "item": "Precision shorthand '~1e-20' and eps^+1-inflated uncertainty floor",
+   "detail": "Reported delta spans 7.33e-22 (authors1tev|mu=mt|exp) to 4.47e-19 GeV^-2 (archived|mu2=1GeV2|raw, ~45x larger than 1e-20), and analyze.py's floor 4e-16*max|ana| includes the unphysical eps^+1 coefficient (inflating the floor by 1.60x-2.48x at mu=mt and 8.14x-9.74x at mu2=1). Additionally, fixture input effects at mu=mt raw eps^0 (archived on-shell E reprojection 1.66e-21 Re / 1.19e-21 Im, s_in vs s_out 8.73e-22 Re / 2.27e-21 Im; authors1tev mu^2=30625.0 vs mt^2=30625.000000000058 shift 6.88e-22 Re / 7.65e-22 Im and exact mt=175 shift 9.45e-22 Re / 4.11e-22 Im) are comparable to the quoted ~1e-21 floor at authors1tev|mu=mt. State the per-block absolute uncertainties and fixed-binary64-input convention explicitly."
+  },
+  {
+   "id": "R3",
+   "severity": "minor_code_metadata",
+   "item": "milestone.py analytic_vs_native_max_rel_total covers mu=mt only (omits mu2=1GeV2)",
+   "detail": "milestone.py takes max over controls.py (which runs only at mu=mt), reporting 1.91e-15; across all 8 event x scale x measure blocks the true max relative difference (native vs 60-dps oracle) is 2.69e-15 at archived|mu2=1GeV2|raw."
+  },
+  {
+   "id": "R4",
+   "severity": "minor_code_metadata",
+   "item": "analyze.py combined_23_delta uses complex modulus unc[i] instead of component-wise uncertainty",
+   "detail": "analyze.py line 133 adds complex modulus unc[i] to both 2Re and 2Im combined uncertainties instead of uncertainty['2Re'][i] / uncertainty['2Im'][i], producing 5 conservative excess cases of 1.3e-22..4.8e-21 GeV^-2 (negligible on eps^0 where u11 ~ 1e-12)."
+  },
+  {
+   "id": "R5",
+   "severity": "minor_documentation",
+   "item": "Disentangle external validation positive-order reach & fix z3_poles / dec7 wording",
+   "detail": "(a) Clarify that MadLoop 3.7.0 only covers eps^-2..eps^0 of summed vertex and summed self-energy at mu_R=1 GeV (zero positive-order reach), and GHM 2005 covers only the Abelian F_A scalar function through eps^+1 (not colour, F_NA, pi_gl, pi_gh, or pi_q). Positive-order reach for all five factors through eps^+2 is now independently closed by this review's first-principles symbolic + Feynman-parameter quadrature oracle. (b) analytic.py lines 182-183 hardcode z3_poles instead of evaluating pi_gl/pi_gh at eps^-1 (and omit z3_poles from summary.json). (c) README line 21 'field-for-field identical to checks/two-loop-qqbar.json' should clarify 'identical on all 11 common fields (edges, vertices, weights, IDs); qqbar-native-one.json adds the ghosts metadata key absent in checks/two-loop-qqbar.json'."
+  },
+  {
+   "id": "R6",
+   "severity": "inherited_caveat_for_23_at_1TeV",
+   "item": "Inherited 11-graph soft-box eps^+1 anchor caveat on the 11+12=23 sum at authors 1 TeV",
+   "detail": "The 12 partners are independently anchored through eps^+2 to ~2e-15 at both events. However, when publishing the 11+12=23 sum at authors 1 TeV, it inherits from the earlier 11-graph review (qqbar-11-light-bridge-neon-review) that the two soft Abelian boxes D125 and D126 lack an independent transverse eps^+1 anchor at 1 TeV (only C_A Ward identity to 6.7e-6, COLLIER/MadLoop through eps^0, and internal boxu3p6/N52 variations), and D042's independent eps^+1 anchor is 7.5e-7 rel (~1.0e-13 abs on 2Im eps^0). The combined 23-graph sum at both events is also bare and Feynman-gauge only (not separately xi-independent)."
+  }
+ ],
+ "verdict": {
+  "twelve_graph_physics_and_numerics": "PASS",
+  "twelve_graph_release_readiness": "PASS_WITH_MINOR_REPORTING_FIXES",
+  "combined_23_archived_500GeV": "PASS_WITH_MINOR_REPORTING_FIXES",
+  "combined_23_authors_1TeV": "PASS_WITH_INHERITED_11_GRAPH_CAVEAT",
+  "physics_blockers": [],
+  "summary": "All twelve bridge-partner graphs (and their 60 five-flavour copies) are independently verified from first principles to <=2.69e-15 relative (<=7.28e-15 per graph) across archived 500 GeV and authors 1 TeV, both mu=mt and mu^2=1 GeV^2, both raw and exp measures, with bit-identical cold replay and zero physics blockers. Six minor reporting/precision-floor/metadata items and the inherited 11-graph soft-box eps^+1 caveat for the 23-graph sum at 1 TeV are documented explicitly above."
+ }
+}

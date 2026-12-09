@@ -1,0 +1,1780 @@
+{
+ "schema": "qqbar-bridge-partners-census/1",
+ "input_sha256": {
+  "one": "26784d9de8e778976fd0118b10dc317432a3fd6ed23a75306aff8a171f6c4490",
+  "five": "273cae229f344a1735e01aecf0c5acf13cc44d345485af4831192b4db780405c"
+ },
+ "one_flavour_routes": 87,
+ "five_flavour_routes": 435,
+ "one_flavour_classes": {
+  "chain:Vq0|Bgh|Bq|T0": 2,
+  "chain:Vq0|Bg|Bq|T0": 2,
+  "chain:Vq0|Bq|Bgh|T0": 2,
+  "chain:Vq0|Bq|Bg|T0": 2,
+  "chain:Vq0|Bq|Bt|T0": 2,
+  "chain:Vq0|Bq|T1": 11,
+  "chain:Vq0|Bt|Bq|T0": 2,
+  "chain:Vq1-A|Bq|T0": 2,
+  "chain:Vq1-NA|Bq|T0": 2,
+  "coupled": 56,
+  "other-factorised": 4
+ },
+ "five_flavour_classes": {
+  "chain:Vq0|Bgh|Bq|T0": 10,
+  "chain:Vq0|Bg|Bq|T0": 10,
+  "chain:Vq0|Bq|Bgh|T0": 10,
+  "chain:Vq0|Bq|Bg|T0": 10,
+  "chain:Vq0|Bq|Bt|T0": 10,
+  "chain:Vq0|Bq|T1": 55,
+  "chain:Vq0|Bt|Bq|T0": 10,
+  "chain:Vq1-A|Bq|T0": 10,
+  "chain:Vq1-NA|Bq|T0": 10,
+  "coupled": 280,
+  "other-factorised": 20
+ },
+ "five_to_one_unmatched": [],
+ "bridge_bubble_one": [
+  {
+   "name": "D000",
+   "id": "7fabd43c620d3009b026387be27f118c",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bgh",
+    "Bq",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bgh|Bq|T0",
+   "closed": [
+    1,
+    9000005
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D001",
+   "id": "5f2aeb5d0d853f934f53e6ca4eacbec6",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bgh",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bq|Bgh|T0",
+   "closed": [
+    1,
+    9000005
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D002",
+   "id": "f9537b6011856bd92172d60092820248",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bgh",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bgh|Bq|T0",
+   "closed": [
+    1,
+    9000005
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D003",
+   "id": "8cdda415e6b1a41348bfa40d05b29372",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bgh",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bq|Bgh|T0",
+   "closed": [
+    1,
+    9000005
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D012",
+   "id": "3468fcf6cc4a642beaef0b8cdb1afaee",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "spine": [
+    "Vq0",
+    "Bg",
+    "Bq",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bg|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D013",
+   "id": "73d5cb705f80d8abc9111fc4615e0836",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bg",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bq|Bg|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D015",
+   "id": "9e03a633f319ecab068cd130f21197da",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "spine": [
+    "Vq0",
+    "Bg",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bg|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D016",
+   "id": "dd7074ad8650612b108dd1cd20ea21e2",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bg",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bq|Bg|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D030",
+   "id": "6be738a3ccac6fe96021576939fc57fc",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq1-NA",
+    "Bq",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq1-NA|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D035",
+   "id": "87255ca32989f3390dbf135fdeb866f8",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq1-NA",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq1-NA|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D042",
+   "id": "e0e82bb7a54bb704b208d7cdad52b92b",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D045",
+   "id": "2e8974bcfcd4823ab03670ce6480ef39",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D048",
+   "id": "4bcea4e8af6cb872440b6ba5a425f069",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D094",
+   "id": "a34433dc1e937f1ba8d4b3326018683e",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq1-A",
+    "Bq",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq1-A|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D102",
+   "id": "5afcf6afa5ab039b36f526d71ee38a2a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq1-A",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq1-A|Bq|T0",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D125",
+   "id": "b91370a43765c42d2602d982e5751b48",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D126",
+   "id": "7180ebeaeea5a7590ece0c6991011a5c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D127",
+   "id": "15458ecb913b40674af08aca18765146",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D129",
+   "id": "f37f94d36ead9dc1968e2b5d9add8d7c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D140",
+   "id": "5c5cf82fff8e676fde9e154856b113de",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bt",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bq|Bt|T0",
+   "closed": [
+    1,
+    6
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D143",
+   "id": "eed3f16c13ab07755b83445bb8229b1c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D148",
+   "id": "e8d7d7fd54764ffba7b17fe588b2bd8a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D149",
+   "id": "3a3114020883ab2f9ff442804166c096",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bt",
+    "Bq",
+    "T0:H@t"
+   ],
+   "class": "chain:Vq0|Bt|Bq|T0",
+   "closed": [
+    1,
+    6
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D154",
+   "id": "3bcdbdfb9b1d1d7f9355e9015b22bfca",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bt",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bq|Bt|T0",
+   "closed": [
+    1,
+    6
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D155",
+   "id": "cd99b46ae47570ddbda81e059b2c5268",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D158",
+   "id": "983bf3b4472a0fe93adba95cc5fc3b7c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "class": "chain:Vq0|Bq|T1",
+   "closed": [
+    1
+   ],
+   "s_channel_only": true
+  },
+  {
+   "name": "D159",
+   "id": "2571979f0e57c63f1ec563b27e617542",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "spine": [
+    "Vq0",
+    "Bt",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "class": "chain:Vq0|Bt|Bq|T0",
+   "closed": [
+    1,
+    6
+   ],
+   "s_channel_only": true
+  }
+ ],
+ "partners_one": [
+  "7fabd43c620d3009b026387be27f118c",
+  "5f2aeb5d0d853f934f53e6ca4eacbec6",
+  "f9537b6011856bd92172d60092820248",
+  "8cdda415e6b1a41348bfa40d05b29372",
+  "3468fcf6cc4a642beaef0b8cdb1afaee",
+  "73d5cb705f80d8abc9111fc4615e0836",
+  "9e03a633f319ecab068cd130f21197da",
+  "dd7074ad8650612b108dd1cd20ea21e2",
+  "6be738a3ccac6fe96021576939fc57fc",
+  "87255ca32989f3390dbf135fdeb866f8",
+  "a34433dc1e937f1ba8d4b3326018683e",
+  "5afcf6afa5ab039b36f526d71ee38a2a"
+ ],
+ "nl_nh_top_bubble_chains_one": [
+  "5c5cf82fff8e676fde9e154856b113de",
+  "3a3114020883ab2f9ff442804166c096",
+  "3bcdbdfb9b1d1d7f9355e9015b22bfca",
+  "2571979f0e57c63f1ec563b27e617542"
+ ],
+ "partners_five_by_parent": {
+  "7fabd43c620d3009b026387be27f118c": [
+   [
+    1,
+    "7fabd43c620d3009b026387be27f118c",
+    "D000"
+   ],
+   [
+    2,
+    "8b0cb2c0dadcb751927e3d28124f4d38",
+    "D012"
+   ],
+   [
+    3,
+    "faa799d9e9c2ef0997cf264be1fcd4c8",
+    "D004"
+   ],
+   [
+    4,
+    "6a7048b38604f7d17cb424524dd98e84",
+    "D016"
+   ],
+   [
+    5,
+    "735b72b5867f6bc92863635c6956b910",
+    "D008"
+   ]
+  ],
+  "5f2aeb5d0d853f934f53e6ca4eacbec6": [
+   [
+    1,
+    "5f2aeb5d0d853f934f53e6ca4eacbec6",
+    "D001"
+   ],
+   [
+    2,
+    "fb62cf5163fea5bb5d89979acd3a7222",
+    "D013"
+   ],
+   [
+    3,
+    "85fcee24d98e5033c42119c77a84bbc2",
+    "D005"
+   ],
+   [
+    4,
+    "14717dfdea7fb7db3d6b5b350d5ecc2e",
+    "D017"
+   ],
+   [
+    5,
+    "4b1c4f7cdaa462834160bc28dc2e7e4a",
+    "D009"
+   ]
+  ],
+  "f9537b6011856bd92172d60092820248": [
+   [
+    1,
+    "f9537b6011856bd92172d60092820248",
+    "D002"
+   ],
+   [
+    2,
+    "ae9a5eeaac8194413ba6dec13d6741e4",
+    "D014"
+   ],
+   [
+    3,
+    "744f40fd993b2ad976f9c5e862083634",
+    "D006"
+   ],
+   [
+    4,
+    "8dfdf4dd57a9d4c1f6fd7a8002c52d40",
+    "D018"
+   ],
+   [
+    5,
+    "4818b4692232e999060fed1d6539359c",
+    "D010"
+   ]
+  ],
+  "8cdda415e6b1a41348bfa40d05b29372": [
+   [
+    1,
+    "8cdda415e6b1a41348bfa40d05b29372",
+    "D003"
+   ],
+   [
+    2,
+    "8f677d6733b5f03bd02dcf041c8a649e",
+    "D015"
+   ],
+   [
+    3,
+    "f53f395e04323333c20a423e917b46be",
+    "D007"
+   ],
+   [
+    4,
+    "7630b5765e88395ba9381b56767c801a",
+    "D019"
+   ],
+   [
+    5,
+    "caa48095f47e88831aece0ec28e3d8a6",
+    "D011"
+   ]
+  ],
+  "3468fcf6cc4a642beaef0b8cdb1afaee": [
+   [
+    1,
+    "3468fcf6cc4a642beaef0b8cdb1afaee",
+    "D028"
+   ],
+   [
+    2,
+    "a3597fe357f30553d91e4ccb7907788a",
+    "D046"
+   ],
+   [
+    3,
+    "aae3f0f24f0998a3108a03ee96f4d9e2",
+    "D034"
+   ],
+   [
+    4,
+    "3b334c40d454f7fb6f13b89d578f8d36",
+    "D052"
+   ],
+   [
+    5,
+    "935e9158d34adaa3488047fefb26caaa",
+    "D040"
+   ]
+  ],
+  "73d5cb705f80d8abc9111fc4615e0836": [
+   [
+    1,
+    "73d5cb705f80d8abc9111fc4615e0836",
+    "D029"
+   ],
+   [
+    2,
+    "dae15212563d157bea23d7415e88fc92",
+    "D047"
+   ],
+   [
+    3,
+    "34de59fa064e6e9b7a133e28844e281a",
+    "D035"
+   ],
+   [
+    4,
+    "c7e81409a762b86b6b4c760ebe8589ce",
+    "D053"
+   ],
+   [
+    5,
+    "114b43bc8ba671fb8dac1a6cddc39f4a",
+    "D041"
+   ]
+  ],
+  "9e03a633f319ecab068cd130f21197da": [
+   [
+    1,
+    "9e03a633f319ecab068cd130f21197da",
+    "D031"
+   ],
+   [
+    2,
+    "2035e02d8c57acd3dcafb7fdbba3d7e6",
+    "D049"
+   ],
+   [
+    3,
+    "816e564b7e190d23b44e8a357caf1e5e",
+    "D037"
+   ],
+   [
+    4,
+    "f1c6a7132296df7bb6906aa6171ba6e2",
+    "D055"
+   ],
+   [
+    5,
+    "69e8f6b2025a4f2306a5475777577586",
+    "D043"
+   ]
+  ],
+  "dd7074ad8650612b108dd1cd20ea21e2": [
+   [
+    1,
+    "dd7074ad8650612b108dd1cd20ea21e2",
+    "D032"
+   ],
+   [
+    2,
+    "9174ace4a47efcfb7c8bb68f2270c70e",
+    "D050"
+   ],
+   [
+    3,
+    "ec971ccd8d65f31bb13d05fb4f831ff6",
+    "D038"
+   ],
+   [
+    4,
+    "f099f1b131b81beb285fbbe665343f3a",
+    "D056"
+   ],
+   [
+    5,
+    "c7de9e8ed9e8597b67383f302a78f9a6",
+    "D044"
+   ]
+  ],
+  "6be738a3ccac6fe96021576939fc57fc": [
+   [
+    1,
+    "6be738a3ccac6fe96021576939fc57fc",
+    "D070"
+   ],
+   [
+    2,
+    "bcb423a8f58bdb49f46f2deae32fd1fc",
+    "D101"
+   ],
+   [
+    3,
+    "78dc2e9efcf04b21f8e7cbcc1f08aebc",
+    "D089"
+   ],
+   [
+    4,
+    "1ca22caa5dd1409954ab412cd06e9888",
+    "D107"
+   ],
+   [
+    5,
+    "e2e54ca15d89caedf16951190e07a5d0",
+    "D095"
+   ]
+  ],
+  "87255ca32989f3390dbf135fdeb866f8": [
+   [
+    1,
+    "87255ca32989f3390dbf135fdeb866f8",
+    "D075"
+   ],
+   [
+    2,
+    "9171655c913f5919a20ce9e187ebe0f8",
+    "D104"
+   ],
+   [
+    3,
+    "b52b1f1d3fda9d915fe9d93c55c877b8",
+    "D092"
+   ],
+   [
+    4,
+    "7b1862300f8e516902779f35291a1af4",
+    "D110"
+   ],
+   [
+    5,
+    "7da39b11c20934cd138bf07c8f751a5c",
+    "D098"
+   ]
+  ],
+  "a34433dc1e937f1ba8d4b3326018683e": [
+   [
+    1,
+    "a34433dc1e937f1ba8d4b3326018683e",
+    "D218"
+   ],
+   [
+    2,
+    "a6160e6666007f2db1b179b12bd3d530",
+    "D265"
+   ],
+   [
+    3,
+    "20db45c70e87e14d300e06bd5347f048",
+    "D249"
+   ],
+   [
+    4,
+    "9103aa2aea623a6dcc66c5f95c7a2dbc",
+    "D273"
+   ],
+   [
+    5,
+    "dd882f510104a10de02a3154c4b49410",
+    "D257"
+   ]
+  ],
+  "5afcf6afa5ab039b36f526d71ee38a2a": [
+   [
+    1,
+    "5afcf6afa5ab039b36f526d71ee38a2a",
+    "D226"
+   ],
+   [
+    2,
+    "4ef564e7ea93f20d88e28b395d53fe3c",
+    "D269"
+   ],
+   [
+    3,
+    "8af00cae2e4886ad0f38a659d35351b4",
+    "D253"
+   ],
+   [
+    4,
+    "2bc1f89b4ee1a44d3368d3699339f6b8",
+    "D277"
+   ],
+   [
+    5,
+    "e9ba79593f0be86dbdd6bb15c097109c",
+    "D261"
+   ]
+  ]
+ },
+ "all_one": [
+  {
+   "name": "D000",
+   "id": "7fabd43c620d3009b026387be27f118c",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    9000005
+   ],
+   "spine": [
+    "Vq0",
+    "Bgh",
+    "Bq",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bgh|Bq|T0"
+  },
+  {
+   "name": "D001",
+   "id": "5f2aeb5d0d853f934f53e6ca4eacbec6",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    9000005
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bgh",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bgh|T0"
+  },
+  {
+   "name": "D002",
+   "id": "f9537b6011856bd92172d60092820248",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    9000005
+   ],
+   "spine": [
+    "Vq0",
+    "Bgh",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bgh|Bq|T0"
+  },
+  {
+   "name": "D003",
+   "id": "8cdda415e6b1a41348bfa40d05b29372",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    9000005
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bgh",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bgh|T0"
+  },
+  {
+   "name": "D012",
+   "id": "3468fcf6cc4a642beaef0b8cdb1afaee",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bg",
+    "Bq",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bg|Bq|T0"
+  },
+  {
+   "name": "D013",
+   "id": "73d5cb705f80d8abc9111fc4615e0836",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bg",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bg|T0"
+  },
+  {
+   "name": "D014",
+   "id": "42c31d674c5d96cd54294e7b5db0b880",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D015",
+   "id": "9e03a633f319ecab068cd130f21197da",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bg",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bg|Bq|T0"
+  },
+  {
+   "name": "D016",
+   "id": "dd7074ad8650612b108dd1cd20ea21e2",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bg",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bg|T0"
+  },
+  {
+   "name": "D017",
+   "id": "acd7e44e6c1e3c2d59ebbc7112596a8c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D030",
+   "id": "6be738a3ccac6fe96021576939fc57fc",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq1-NA",
+    "Bq",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq1-NA|Bq|T0"
+  },
+  {
+   "name": "D031",
+   "id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D032",
+   "id": "9a6b855d24011a097e77176684e4bc1c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D033",
+   "id": "7b73a880e51a22b531de68fe3c64be4c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D034",
+   "id": "b3433cc47ef3ba8522f2e8b864524230",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D035",
+   "id": "87255ca32989f3390dbf135fdeb866f8",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq1-NA",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq1-NA|Bq|T0"
+  },
+  {
+   "name": "D036",
+   "id": "7fb2a23dc509fd257149a1cb3ed72468",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D037",
+   "id": "14132c80d37955d9958657d66a615018",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D038",
+   "id": "72784d84442fa855bef7dc0c47c80308",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D039",
+   "id": "ef70f346655817a5fa23fa4095d26b3c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D040",
+   "id": "abee8f5975eabd9c2559adc3b37a0e43",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D041",
+   "id": "56a279035d7a6d6e2c4db4e560260ee5",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D042",
+   "id": "e0e82bb7a54bb704b208d7cdad52b92b",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D043",
+   "id": "e92aad2763f290924a031643da01c2d1",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D044",
+   "id": "d9e56c9498318744e164080416c66aab",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D045",
+   "id": "2e8974bcfcd4823ab03670ce6480ef39",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D046",
+   "id": "501b542387e9d0cad60c2c4ffb8dcea1",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D047",
+   "id": "e5633b11ca34b68c1b264982accc7393",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D048",
+   "id": "4bcea4e8af6cb872440b6ba5a425f069",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D086",
+   "id": "1df2413a8f3d1838e101463ea843a32b",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D087",
+   "id": "99cae7bee4e2c49262d897b925581125",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(2)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D091",
+   "id": "410e49c37a2fe94f307f0f631410c756",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D092",
+   "id": "59a4b93ae0d1493537f31ec5148c8ad0",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D093",
+   "id": "e210d68e707279af76684148dbf1f43a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D094",
+   "id": "a34433dc1e937f1ba8d4b3326018683e",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq1-A",
+    "Bq",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq1-A|Bq|T0"
+  },
+  {
+   "name": "D096",
+   "id": "116608dd2fe537eb953fb6fb521a3b42",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D097",
+   "id": "84a4d95ef0b6efd522588d1e59ad14d4",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D098",
+   "id": "7b8171dbccf7da2b6ad8b3c3cfff2c62",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D099",
+   "id": "329007c0634c005f53afa9eec7950d02",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D100",
+   "id": "50a95e3e3fe6ced55a15be2895f9ff5c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D101",
+   "id": "cd515a2b764694bf161e389525c7cc96",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D102",
+   "id": "5afcf6afa5ab039b36f526d71ee38a2a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq1-A",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq1-A|Bq|T0"
+  },
+  {
+   "name": "D104",
+   "id": "3a17e684ba3a9b6b9328df726910c63e",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D105",
+   "id": "985b6b15bf4829f5270421cee2ae8790",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D106",
+   "id": "e51c1b18f3c762ab0e9d3a0ab5b970de",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D107",
+   "id": "e5f45ebef02eda123878b2865f85a8e5",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D108",
+   "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D109",
+   "id": "e5b7ba44f2f025620a19cae1719f3aed",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D110",
+   "id": "78dbb31fe6c47400a8590f0c3b1b6547",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D111",
+   "id": "e4b350e0fcd8d98cd4a6c4ad242b98c3",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D112",
+   "id": "ccafbe7c9e18dedeb86f17acb1ed93d5",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D113",
+   "id": "8610e30e182b55f8ed8f05a5162604ab",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D114",
+   "id": "251e2bf9346589b29b707169096d6701",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D115",
+   "id": "989c7a7e6b33f3c889b86f241d3dee13",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D116",
+   "id": "961b5651e6daebd678e330b99b75dbf5",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D117",
+   "id": "a10c5ff829016442f9502d2d4ab34d51",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D118",
+   "id": "6a6fa2669e2e523414004540b8898b1b",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D119",
+   "id": "24f674765cfae34027514723ac2c0d93",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D120",
+   "id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D121",
+   "id": "d4b1d06260d1755039d2ee72b389b7bb",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D122",
+   "id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D123",
+   "id": "3dec48897c188aba855943396c3f5921",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D124",
+   "id": "d6e6b5b4abb2ea7cb0cb1546a6a4f0c3",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D125",
+   "id": "b91370a43765c42d2602d982e5751b48",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D126",
+   "id": "7180ebeaeea5a7590ece0c6991011a5c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D127",
+   "id": "15458ecb913b40674af08aca18765146",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D128",
+   "id": "e1e3dca2c30420d9f3c884d7a4910d4c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D129",
+   "id": "f37f94d36ead9dc1968e2b5d9add8d7c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D130",
+   "id": "3f8ba536985535b540cbd9b7e5851cf0",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D131",
+   "id": "161c8e6c6008e05bc85b554c3924e05a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D132",
+   "id": "b50f3a92d5ec52c3d8c8490254d4aa32",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D140",
+   "id": "5c5cf82fff8e676fde9e154856b113de",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bt",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bt|T0"
+  },
+  {
+   "name": "D141",
+   "id": "58cd703ee5963c2a78dc91d51f7e2c13",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "class": "other-factorised"
+  },
+  {
+   "name": "D142",
+   "id": "165db975aae4cf30bb8f40d6230f45cd",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "class": "other-factorised"
+  },
+  {
+   "name": "D143",
+   "id": "eed3f16c13ab07755b83445bb8229b1c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D144",
+   "id": "ff3ff5e96c91ce73289846f6cf22159a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D148",
+   "id": "e8d7d7fd54764ffba7b17fe588b2bd8a",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D149",
+   "id": "3a3114020883ab2f9ff442804166c096",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "spine": [
+    "Vq0",
+    "Bt",
+    "Bq",
+    "T0:H@t"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bt|Bq|T0"
+  },
+  {
+   "name": "D150",
+   "id": "98ccdd2bed2d6cea41e5b120cbad816b",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "class": "other-factorised"
+  },
+  {
+   "name": "D151",
+   "id": "77b16d954add33751750ce26f7ac97a8",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D152",
+   "id": "32b602c59352dd5af8a11f52c41c39bb",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "class": "other-factorised"
+  },
+  {
+   "name": "D154",
+   "id": "3bcdbdfb9b1d1d7f9355e9015b22bfca",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "Bt",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|Bt|T0"
+  },
+  {
+   "name": "D155",
+   "id": "cd99b46ae47570ddbda81e059b2c5268",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D156",
+   "id": "0274f0565d6a30a1086e011c1f3dfb0c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  },
+  {
+   "name": "D158",
+   "id": "983bf3b4472a0fe93adba95cc5fc3b7c",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "spine": [
+    "Vq0",
+    "Bq",
+    "T1"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bq|T1"
+  },
+  {
+   "name": "D159",
+   "id": "2571979f0e57c63f1ec563b27e617542",
+   "weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1,
+    6
+   ],
+   "spine": [
+    "Vq0",
+    "Bt",
+    "Bq",
+    "T0:H@tb"
+   ],
+   "s_channel_only": true,
+   "class": "chain:Vq0|Bt|Bq|T0"
+  },
+  {
+   "name": "D160",
+   "id": "230232a849c523e30fe372716f8bf2de",
+   "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "closed": [
+    1
+   ],
+   "class": "coupled"
+  }
+ ]
+}

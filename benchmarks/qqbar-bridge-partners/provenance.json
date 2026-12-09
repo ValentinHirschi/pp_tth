@@ -1,0 +1,137 @@
+{
+ "schema": "pp-tth/qqbar-bridge-partners/provenance/1",
+ "producer": {
+  "campaign": "checks/native-campaign/qqbar-bridge-partners-20261209 (git-ignored; frozen)",
+  "milestone": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/qqbar-bridge-partners.json",
+  "milestone_sha256": "91c5fd6aa12d267ac5a3c867de3480467f870863f3c17fd607507e5aeb4a68dd",
+  "summary_sha256": "deb3433f39145063f45efa5c2e7f8d567584e177825a86e5babf2cb56789c80c",
+  "manifest_sha256": "28fd33c71d3777cdb8dd08758f87b31a8da76285f6ddc67127d436e5685b1613"
+ },
+ "fixtures_vs_producer": {
+  "fixtures/census-partners.json": {
+   "producer_path": "census/census-partners.json",
+   "sha256_uncompressed": "57697981b6de01cfea85bb7e454f009ad171cc010323824cce66e6561401129d"
+  },
+  "fixtures/archived-point.json": {
+   "producer_path": "fixtures/archived-point.json",
+   "sha256_uncompressed": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b"
+  },
+  "fixtures/authors1tev-point.json": {
+   "producer_path": "fixtures/authors1tev-point.json",
+   "sha256_uncompressed": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7"
+  },
+  "fixtures/madloop-partners.json": {
+   "producer_path": "fixtures/madloop-partners.json",
+   "sha256_uncompressed": "d17da40d845aa31aa60060864c25313d8b2e9531f36c3fbf4d33eec94c23d919"
+  },
+  "fixtures/run-analytic.json.gz": {
+   "producer_path": "runs/analytic.json",
+   "sha256_uncompressed": "afb176ef2ef789e2a88663dce3312c9455dbf928ff2ac066376cc57867ff3c6a"
+  },
+  "fixtures/run-archived-one.json.gz": {
+   "producer_path": "runs/archived-one.json",
+   "sha256_uncompressed": "88f014587dd42b7c686aaba23f2f7a575833676c8803c375cc64c834bfde0d4b"
+  },
+  "fixtures/run-authors1tev-one.json.gz": {
+   "producer_path": "runs/authors1tev-one.json",
+   "sha256_uncompressed": "c3f2a296d6b0588529c541bfee1a9c4ff982ec1f70ff23f3ac46462592f9a459"
+  },
+  "fixtures/run-archived-five.json.gz": {
+   "producer_path": "runs/archived-five.json",
+   "sha256_uncompressed": "7ddd15b0ab4c3276d0892256eafbe2a31d65858ee175d42e6d351e0cb2fa1b4e"
+  },
+  "fixtures/run-authors1tev-five.json.gz": {
+   "producer_path": "runs/authors1tev-five.json",
+   "sha256_uncompressed": "d8008839bcf2d3ec55ec50da616fd10a25bf3c82084ab23ba988e2f94e077f9f"
+  },
+  "fixtures/run-controls-archived.json.gz": {
+   "producer_path": "runs/controls-archived.json",
+   "sha256_uncompressed": "6a4aa52abbd5a8596069a43d83b2cae681e6cfc0950f0ea3c279c2e6e0ff8db7"
+  },
+  "fixtures/run-controls-authors1tev.json.gz": {
+   "producer_path": "runs/controls-authors1tev.json",
+   "sha256_uncompressed": "34a3d13c7e59cfb9c6537776c87b9e26a2b4ba78a41d2cbabef064e37a118309"
+  },
+  "fixtures/run-madloop-comparison.json.gz": {
+   "producer_path": "runs/madloop-comparison.json",
+   "sha256_uncompressed": "a8cc8668a446e598206a70762540dcd080db413babf0b1839c92ff5e3909ff53"
+  },
+  "fixtures/qqbar-native-one.json.gz": {
+   "producer_path": "qqbar-single-light-bridge-top-current-20261209/census/qqbar-native-one.json",
+   "sha256_uncompressed": "26784d9de8e778976fd0118b10dc317432a3fd6ed23a75306aff8a171f6c4490"
+  },
+  "fixtures/qqbar-native-five.json.gz": {
+   "producer_path": "qqbar-single-light-bridge-top-current-20261209/census/qqbar-native-five.json",
+   "sha256_uncompressed": "273cae229f344a1735e01aecf0c5acf13cc44d345485af4831192b4db780405c"
+  }
+ },
+ "code_vs_producer": {
+  "analytic.py": {
+   "producer_sha256": "a503b32797b4557d202f335b9aed867768d6ad8cd534363f859cf9818d62554c",
+   "package_sha256": "2acff8dcd2c7d02496c886f255b57b400a4f77b4ddb52dd33be2d9129627ab91"
+  },
+  "partners.py": {
+   "producer_sha256": "68adadf2c3eab2a0c739263ce308931ff9d77bca5f0ba478e3d95503ab665d91",
+   "package_sha256": "62bbb147c36680e53b7ffdf07e1c8aaaad2201cf688de0b049c4e2e71e894df4"
+  },
+  "controls.py": {
+   "producer_sha256": "45237cc2cacc5abd8391efe845dae016257bdf8a9a01655f760fc98d417a630a",
+   "package_sha256": "45237cc2cacc5abd8391efe845dae016257bdf8a9a01655f760fc98d417a630a"
+  },
+  "census_partners.py": {
+   "producer_sha256": "c7201e0db879dcb943ea8c0303a87817b0ef9a2a404823ee8b1bac1e65c5a655",
+   "package_sha256": "bb99503814a76476cf6d0a9c5186c0dee6446e599eb66001ecfaf2482d75a14a"
+  },
+  "compare_madloop.py": {
+   "producer_sha256": "1ffebb5df64ad098c6a2294ca0a755688c021051b76746fac279daaf62ad5c0b",
+   "package_sha256": "1ffebb5df64ad098c6a2294ca0a755688c021051b76746fac279daaf62ad5c0b"
+  },
+  "madloop_partners.py": {
+   "producer_sha256": "be74aee34d856c588d3d6577319df81a8f84cb3bc2cbbc8ab0ae33362011eded",
+   "package_sha256": "4a468b84a655fadb638fbdd58e0600a9d34161a8cd15383c3c08a3e164fc1477"
+  },
+  "qq_bridge.py": {
+   "producer_path": "qqbar-single-light-bridge-top-current-20261209/qq_bridge.py",
+   "producer_sha256": "aeb6764ca071e6748460220128b3770a6cc59f0f9aa08e68e0cbe6aa86074403",
+   "package_sha256": "75fda4234d5fc61eb92a02663b311ca381558790ab3f1a69004ef4badd8a4014"
+  }
+ },
+ "code_changes": "Only import/fixture paths changed (ROOT = package parent; the eleven-graph helper qq_bridge.py is vendored next to partners.py; analytic.py reads the 1 TeV event from fixtures/); census_partners.py and partners.py read/hash .json.gz inventories by their uncompressed bytes.  Re-runs from this package reproduce the producer's census byte for byte and its native and analytic runs bit for bit (timings excepted).",
+ "tracked_dependencies": [
+  "benchmarks/gg-factorized-top-current (engine, routes, kin, oneloop, generate, inventory)",
+  "benchmarks/two-loop-complete-mixed-gg.json (archived event, via kin.load_point)",
+  "benchmarks/oracle (MadLoop driver; only for madloop_partners.py)"
+ ],
+ "package_sha256": {
+  "README.md": "502f757f26836c1cb84184d7646fbc87c55589e6319158c32425afe29cb6d3f4",
+  "analytic.py": "2acff8dcd2c7d02496c886f255b57b400a4f77b4ddb52dd33be2d9129627ab91",
+  "build.py": "48092ad938f87e476039e4b1840d0c90ed67685df45e31876e95f901cd2a65ce",
+  "census_partners.py": "bb99503814a76476cf6d0a9c5186c0dee6446e599eb66001ecfaf2482d75a14a",
+  "compare_madloop.py": "1ffebb5df64ad098c6a2294ca0a755688c021051b76746fac279daaf62ad5c0b",
+  "controls.py": "45237cc2cacc5abd8391efe845dae016257bdf8a9a01655f760fc98d417a630a",
+  "costs.json": "84d532f02e53c93f1d87083060e6bf8a9c26a39bc5d52cdfd5aa330353d1d43b",
+  "fixtures/archived-point.json": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+  "fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+  "fixtures/census-partners.json": "57697981b6de01cfea85bb7e454f009ad171cc010323824cce66e6561401129d",
+  "fixtures/madloop-partners.json": "d17da40d845aa31aa60060864c25313d8b2e9531f36c3fbf4d33eec94c23d919",
+  "fixtures/qqbar-native-five.json.gz": "cc463b2921e846b3d2723a3739f3341add6abe2435a638ee53398230d7076832",
+  "fixtures/qqbar-native-one.json.gz": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+  "fixtures/review-oracle60.json": "f5bb34f1b5a6472ef261c1f3b7b75ad92543fc3fcb0da1d87b2a3f005e3f17e8",
+  "fixtures/run-analytic.json.gz": "4702ccc8913cedcb4d3cc42e8ed012ca89b50c21ec14bffa89ef90af15af045b",
+  "fixtures/run-archived-five.json.gz": "cf75afe1ee99d26101093edb9729fffa584b053aed2dc48923fdc4ece577712a",
+  "fixtures/run-archived-one.json.gz": "3c7c5107b25adaf91936689a1262ee22dd34e9436e13f7b266b50c78fd771b1d",
+  "fixtures/run-authors1tev-five.json.gz": "4a7c3fbd4c8bff88c7486bd2cd034c1a3f0f96eb4b92bf2ddce2e69efc15cf67",
+  "fixtures/run-authors1tev-one.json.gz": "b4910364f74cfe328bc55acbad65aa3c1678ed6c89f01689775f78ea7f097efb",
+  "fixtures/run-controls-archived.json.gz": "48d33eca96da46a59e545e291140920c1025051c0bb0e12ff08de8aef6654f9d",
+  "fixtures/run-controls-authors1tev.json.gz": "21e09aafe0496de486fdb514f49d6bb62fb43e2d18d0e857397fe520be053271",
+  "fixtures/run-madloop-comparison.json.gz": "af40ec9d7e7c099c4e4b105206e2240d1a7ff2f1e7573e64272ddcf8ba51f8f6",
+  "madloop_partners.py": "4a468b84a655fadb638fbdd58e0600a9d34161a8cd15383c3c08a3e164fc1477",
+  "partners.py": "62bbb147c36680e53b7ffdf07e1c8aaaad2201cf688de0b049c4e2e71e894df4",
+  "provenance_build.py": "1071cf61338f96b0a0d4a641d84c4032cc7958a74fa503adf2501110c866928f",
+  "qq_bridge.py": "75fda4234d5fc61eb92a02663b311ca381558790ab3f1a69004ef4badd8a4014",
+  "results.json": "005f5985f2b8073f7ec10b009daa25af897063ebfea3f675c74f2249d78f3f06",
+  "run.sh": "ec8577d90590bd3f7ef6cb0aaeea9af18eb8a1d4941a0d7e2909e403874bab8d",
+  "union23.py": "fe22ad7cf29cf7d84b624a69dd0f14fa2847074d67827a4f01c7372892606e44",
+  "verify.py": "821bd894e9edcbf0698dccbd883f35524f972ded9ab7a5dc8ca0ec021ac0b899"
+ }
+}
