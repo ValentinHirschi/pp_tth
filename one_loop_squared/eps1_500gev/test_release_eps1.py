@@ -144,7 +144,8 @@ class ReviewFindings(unittest.TestCase):
 
     def test_mutated_value_or_error_detected(self):
         for path, fac in ((("S1_total_nl5",), 1 + 1e-13), (("nl1",), 1 + 1e-10),
-                          (("error_linear_estimated",), 1.01), (("flavour_errors_linear_estimated", "nl0"), 1.01),
+                          (("error_linear_estimated",), 1.01),
+                          (("light_precision", "before_11897a9_flavour_errors_master_only", "nl0"), 1.01),
                           (("helicity_wrong_sheet", "wrong_sheet_min_abs_shift_over_helicity_error"), 1.01)):
             d = copy.deepcopy(self.doc)
             o = d["results"]["gg/renormalized"]
@@ -171,8 +172,11 @@ class ReviewFindings(unittest.TestCase):
             # not additive: the total's own error is at most the weighted sum of the flavour bars
             self.assertLessEqual(r["error_linear_estimated"], (fe["nl0"] + 5 * fe["nl1"] + 25 * fe["nl2"]) * (1 + 1e-12))
             self.assertGreater(fe["nl0"], 0)
-            if k.startswith("qqbar"):
-                self.assertEqual(fe["nl2"], 0.0)   # analytic bubble ratio times the Born
+            # both light loops are analytic: zero master sensitivity, explicit (nonzero) evaluation/storage allowance
+            c = r["flavour_error_components"]["nl2"]
+            self.assertEqual(c["master_cells_scalar_only"], 0.0)
+            self.assertGreater(c["light_analytic_evaluation_and_storage"], 0.0)
+            self.assertEqual(fe["nl2"], c["light_analytic_evaluation_and_storage"])
 
     def test_conservative_error_kept_with_diagnostic(self):
         for k, r in self.doc["results"].items():
@@ -204,6 +208,92 @@ class ReviewFindings(unittest.TestCase):
             rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
             self.assertEqual(rc, 2, out)
             self.assertIn("review", out)
+
+
+class LightPrecision(unittest.TestCase):
+    """The light precision update: n_l^2 against the pinned independent 80-digit study (fast, no pipeline)."""
+
+    OLD = {"gg/bare": (-3.5868027120258334e-07, 8.893308926840998e-24),
+           "gg/renormalized": (-7.470947461538794e-07, 2.814570145891772e-23),
+           "qqbar/bare": (-4.712313796308856e-05, 0.0), "qqbar/renormalized": (-3.800022130894729e-05, 0.0)}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = json.loads(R.RELEASE.read_text())
+        cls.dig = json.loads((R.FIX / "light_precision_digest.json").read_text())
+
+    def fails(self, doc):
+        f = []
+        R.check_light_release(doc, self.dig, f)
+        return f
+
+    def test_pinned_and_clean(self):
+        self.assertEqual(self.dig["independent_milestone_sha256"], R.LIGHT_PRECISION_SHA256)
+        self.assertEqual(self.doc["light_precision"]["independent_study"]["milestone_sha256"], R.LIGHT_PRECISION_SHA256)
+        self.assertEqual(self.fails(self.doc), [])
+        self.assertIn("not an invalidation", self.doc["light_precision"]["scope"])
+        for k in ("light_loop", "weight_roundoff", "chart", "per_event"):
+            self.assertIn(k, self.doc["error_scope"])
+
+    def test_before_after_and_80_digit(self):
+        for k, (v_old, e_old) in self.OLD.items():
+            r = self.doc["results"][k]
+            lp = r["light_precision"]
+            self.assertEqual(lp["before_11897a9"]["nl2"], v_old)
+            self.assertEqual(lp["before_11897a9_flavour_errors_master_only"]["nl2"], e_old)
+            self.assertEqual(lp["change"]["total"], 0.0)               # the totals do not move (mode A)
+            a = r["flavour_error_components"]["nl2"]["light_analytic_evaluation_and_storage"]
+            self.assertLessEqual(abs(lp["nl2_after_minus_80_digit"]), a)
+            self.assertLess(lp["nl2_after_minus_80_digit_over_allowance"], 0.5)
+            if k.startswith("gg"):
+                h = lp["historical_subset_route"]
+                self.assertGreater(h["actual_over_master_only"], 3000)  # 9370x / 3653x
+                self.assertGreater(abs(h["actual_error_vs_80_digit"]), a)  # the old value is outside the new allowance
+                self.assertLess(abs(lp["mode_B_fixed_A"]["total_shift_same_summation_order"]), 1e-16)
+
+    def test_old_value_or_shrunk_allowance_detected(self):
+        for k, (v_old, _) in self.OLD.items():
+            if k.startswith("gg"):
+                d = copy.deepcopy(self.doc)
+                d["results"][k]["nl2"] = v_old                       # the 11897a9 cell is 8e-20 / 1e-19 off
+                self.assertTrue(any("80-digit" in x for x in self.fails(d)), k)
+        for mut in (lambda r: r["flavour_error_components"]["nl2"].update(light_analytic_evaluation_and_storage=0.0),
+                    lambda r: r["flavour_error_components"]["nl2"].update(master_cells_scalar_only=1e-24),
+                    lambda r: r["flavour_errors_linear_estimated"].update(nl0=r["flavour_errors_linear_estimated"]["nl0"] * 1.01),
+                    lambda r: r["flavour_error_components"]["nl2"].update(light_analytic_evaluation_and_storage=1e-30)):
+            d = copy.deepcopy(self.doc)
+            mut(d["results"]["gg/renormalized"])
+            self.assertTrue(self.fails(d))
+
+    def test_cli_refuses_old_nl2_in_release_file(self):
+        """Accuracy through the normal CLI: the tracked document with the 11897a9 gg nl2 restored fails."""
+        with FixtureCopy() as fc:
+            d = copy.deepcopy(self.doc)
+            d["results"]["gg/bare"]["nl2"] = self.OLD["gg/bare"][0]
+            p = fc.tmp / "old_nl2.json"
+            p.write_text(json.dumps(d))
+            rc, out = cli("--check", "--fast", "--release", p)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("80-digit", out)
+
+    def test_digest_pin_refused(self):
+        with FixtureCopy() as fc:
+            g = fc.json("light_precision_digest.json")
+            g["independent_milestone_sha256"] = "0" * 64
+            fc.write_json("light_precision_digest.json", g)
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 2, out)
+            self.assertIn("light", out)
+
+    def test_digest_value_corruption_detected(self):
+        """A 3e-20 change of one 80-digit reference value (pin field kept) is caught by the light checks."""
+        with FixtureCopy() as fc:
+            g = fc.json("light_precision_digest.json")
+            g["eps1_order_summary"]["gg/renormalized"]["independent_binary64_hel"] = "-7.4709474615395e-7"
+            fc.write_json("light_precision_digest.json", g)
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("80-digit", out)
 
 
 class RefinementQualification(unittest.TestCase):
@@ -390,7 +480,7 @@ class SourceRefusals(unittest.TestCase):
             self.assertIn("records_check", out)
 
     def test_flavour_light_weights_detected(self):
-        """Scale the closed-light-quark gg weights by 1.01: the flavour split must be refused."""
+        """Scale the closed-light-quark gg weights by 1.01: the historical light route (diagnostic) must be refused."""
         with FixtureCopy() as fc:
             w = fc.gz_json("weights_gg_L5_subset.json.gz")
             for r in w["rows"]:

@@ -1,6 +1,6 @@
 {
- "schema": "one_loop_squared.eps1_500gev.results/2",
- "status": "released after independent physics review: numerical values VERIFIED; modelled errors PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS",
+ "schema": "one_loop_squared.eps1_500gev.results/3",
+ "status": "released after independent physics review: numerical values VERIFIED; modelled errors PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS. Light precision update: the n_l^2 cells use the exact analytic light loop with an explicit numerical allowance (targeted precision improvement after an independent 80-digit study; totals, pairs, helicity values and their errors unchanged)",
  "tags": {
   "quantity": "S[1]: coefficient of eps^1 of the one-loop square sum_{colour, helicity} <M1|M1> (component one_loop_squared). Not the Born x two-loop interference 2Re<M0|M2>, not a complete double virtual.",
   "event": "archived 500 GeV event of the 500gev-positive release, binary64 chart BankPoint::from_point",
@@ -19,11 +19,15 @@
   "new_cells": "3-5-line masters at eps^1, eps^2, eps^3: empirical 5 x |primary - secondary| between two representations computed with the same evaluator (secdec1l.py, P_HI = 3); common-mode errors of the evaluator, of shared pinch integrals and of the shared definitions are not covered by the spread",
   "calibration": "the factor 5 is empirical, chosen after comparing with independent lower-order references (OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator). The 0.973 triangle result is historical: the later independent refinement resolved the shared boxes gg 49..69 and found three genuine eps^3 exceedances, gg 60, 49, 54 at 2.218, 1.777, 1.168 sigma5 (common mode), qualified separately in refinement.component_error_qualification",
   "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: exact-table error",
-  "flavour_errors": "separate linear errors of nl0, nl1, nl2 from the exact derivatives with respect to every cell (same cell errors); they are not additive: use the total's own error for the total",
+  "flavour_errors": "separate linear errors of nl0, nl1, nl2 = master_cells_scalar_only (exact derivatives with respect to every master cell, same cell errors) + light_analytic_evaluation_and_storage (the allowance of the analytic light loop below, propagated linearly); components per piece in flavour_error_components. They are not additive: use the total's own error for the total",
+  "light_loop": "both channels: the exact analytic one-loop light-quark loop per flavour, q qbar the massless bubble ratio times the Born (as released), gg the exact D-dimensional projection C_gg(D) B_0(s; 0, 0) J_h [T^a, T^b] (light precision update; it replaces the 11897a9 contraction of the 30-graph binary64 light-subset weights, kept as a diagnostic). L has no master-cell dependence, so the scalar-only (master_cells) error of nl2 is exactly 0; its numerical error is the explicit light_analytic_evaluation_and_storage allowance: 16 ulp (u = 2^-53) of every entry of L_p, propagated linearly into nl2, nl1 and nl0 (measured against the independent 80-digit study: 0.009-0.31 of the allowance, results/<key>/light_precision)",
+  "weight_roundoff": "binary64 roundoff of the full-weight IBP contraction (total, nl0, nl1) is not in the budget (~1e-12 relative, see not_in_budget); the n_l^2 cells use no IBP weights. The weight roundoff of the historical light-subset route (8.3e-20 / 1.0e-19 on gg nl2, 9370x / 3653x its master-only error) is a diagnostic in results/gg/*/light_precision/historical_subset_route",
+  "chart": "every error is numerical at the fixed binary64 chart BankPoint::from_point; the chart offset to the exact-decimal on-shell event is a shift of the evaluation point, not budgeted (for nl2 it is quoted per key: light_precision/nl2_chart_offset_decimal_onshell_minus_binary64)",
+  "per_event": "all values and errors refer to one fixed phase-space point (the archived 500 GeV event): they are numerical uncertainties of fixed-point values, not phase-space, Monte Carlo or parametric (m_t, mu, PDF) uncertainties",
   "correlated_diagnostic": "independent review: propagating errors per raw integration record (shared pinch integrals enter several masters with opposite signs, e.g. the gg 44 box pinch in gg 44, 71, 75) gives 8.9-9.4x (gg) and ~80x (q qbar) smaller errors; diagnostic only, the published error stays the conservative uncorrelated sum",
   "not_in_budget": [
    "binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a shift of the evaluation point, not a numerical error; not evaluated at eps^3)",
-   "projection and numerator roundoff (~1e-12 relative, as in 500gev-positive)",
+   "projection and numerator roundoff of the full-weight contraction of the total, nl0 and nl1 (~1e-12 relative, as in 500gev-positive); the n_l^2 cells carry the explicit light allowance instead (see light_loop)",
    "correlations between cells (see correlated_diagnostic)",
    "systematics shared by both representations (same evaluator; see calibration)"
   ]
@@ -48,9 +52,23 @@
     "4": 9.4435956307759e-16
    },
    "flavour_errors_linear_estimated": {
-    "nl0": 4.188197618989872e-09,
-    "nl1": 5.5123170085291976e-11,
-    "nl2": 0.0
+    "nl0": 4.188197665543572e-09,
+    "nl1": 5.512318033744492e-11,
+    "nl2": 1.8828259866661422e-19
+   },
+   "flavour_error_components": {
+    "nl0": {
+     "master_cells_scalar_only": 4.188197618989872e-09,
+     "light_analytic_evaluation_and_storage": 4.655369973948648e-17
+    },
+    "nl1": {
+     "master_cells_scalar_only": 5.5123170085291976e-11,
+     "light_analytic_evaluation_and_storage": 1.0252152941230368e-17
+    },
+    "nl2": {
+     "master_cells_scalar_only": 0.0,
+     "light_analytic_evaluation_and_storage": 1.8828259866661422e-19
+    }
    },
    "error_diagnostics_from_review": {
     "correlated_raw_record_L1": 4.947542245695439e-11,
@@ -137,7 +155,57 @@
      "nl0": -0.12159208990770833,
      "nl1": 0.00420889897360232,
      "nl2": -4.712313796308856e-05
-    }
+    },
+    "light_route": "the same exact analytic light loop as the central variant (n_l split at fixed M1); light_precision/hybrid_* gives the change from 11897a9"
+   },
+   "light_precision": {
+    "route": "analytic massless bubble ratio times the Born (unchanged since the release)",
+    "before_11897a9_flavour_errors_master_only": {
+     "total": 3.976198002516893e-09,
+     "nl0": 4.188197618989872e-09,
+     "nl1": 5.5123170085291976e-11,
+     "nl2": 0.0
+    },
+    "nl2_80_digit_binary64_chart": "-0.000047123137963088559145707440096244933223172",
+    "nl2_80_digit_exact_decimal_onshell_chart": "-0.000047123137963088547347355981462722999823608",
+    "nl2_decimal_reference_same_binary64_inputs": "-4.712313796308856518395364385576659065553840157336083396730219e-5",
+    "nl2_after_minus_80_digit": -1.6323808028233918e-21,
+    "nl2_after_minus_80_digit_over_allowance": 0.008669844236183475,
+    "nl2_after_minus_decimal_reference": 4.40586540093613e-21,
+    "nl2_decimal_reference_minus_80_digit": -6.038246203759522e-21,
+    "nl2_chart_offset_decimal_onshell_minus_binary64": 1.1798351458633523e-20,
+    "nl2_light_squared_double_virtual_public": -4.712313796308856e-05,
+    "nl2_after_minus_light_squared_public": 0.0,
+    "nl2_500gev_positive_archived": [
+     -4.712313796308858e-05,
+     3.765652625037768e-19
+    ],
+    "nl2_after_minus_500gev_positive": 2.0328790734103208e-20,
+    "before_11897a9": {
+     "total": -0.10172567349304378,
+     "nl0": -0.1215920899123961,
+     "nl1": 0.004208898973685905,
+     "nl2": -4.712313796308856e-05
+    },
+    "change": {
+     "total": 0.0,
+     "nl0": 0.0,
+     "nl1": 0.0,
+     "nl2": 0.0
+    },
+    "hybrid_before_11897a9": {
+     "total": -0.10172567348877393,
+     "nl0": -0.12159208990770833,
+     "nl1": 0.00420889897360232,
+     "nl2": -4.712313796308856e-05
+    },
+    "hybrid_change": {
+     "total": 0.0,
+     "nl0": 0.0,
+     "nl1": 0.0,
+     "nl2": 0.0
+    },
+    "flavour_closure_after": 1.3877787807814457e-17
    },
    "helicity": [
     {
@@ -791,9 +859,23 @@
     "4": 9.4435956307759e-16
    },
    "flavour_errors_linear_estimated": {
-    "nl0": 2.92789162210759e-09,
-    "nl1": 2.8152354062265083e-11,
-    "nl2": 0.0
+    "nl0": 2.92789165111061e-09,
+    "nl1": 2.8152360564520434e-11,
+    "nl2": 1.4033027659853212e-19
+   },
+   "flavour_error_components": {
+    "nl0": {
+     "master_cells_scalar_only": 2.92789162210759e-09,
+     "light_analytic_evaluation_and_storage": 2.9003019832977724e-17
+    },
+    "nl1": {
+     "master_cells_scalar_only": 2.8152354062265083e-11,
+     "light_analytic_evaluation_and_storage": 6.5022553495882046e-18
+    },
+    "nl2": {
+     "master_cells_scalar_only": 0.0,
+     "light_analytic_evaluation_and_storage": 1.4033027659853212e-19
+    }
    },
    "error_diagnostics_from_review": {
     "correlated_raw_record_L1": 3.540735424087665e-11,
@@ -880,7 +962,57 @@
      "nl0": -0.0581309309860035,
      "nl1": 0.002480131990115924,
      "nl2": -3.800022130894729e-05
-    }
+    },
+    "light_route": "the same exact analytic light loop as the central variant (n_l split at fixed M1); light_precision/hybrid_* gives the change from 11897a9"
+   },
+   "light_precision": {
+    "route": "analytic massless bubble ratio times the Born (unchanged since the release)",
+    "before_11897a9_flavour_errors_master_only": {
+     "total": 2.8507511504464747e-09,
+     "nl0": 2.92789162210759e-09,
+     "nl1": 2.8152354062265083e-11,
+     "nl2": 0.0
+    },
+    "nl2_80_digit_binary64_chart": "-0.000038000221308947295364134547878543021349110",
+    "nl2_80_digit_exact_decimal_onshell_chart": "-0.000038000221308947285835821696402117186585093",
+    "nl2_decimal_reference_same_binary64_inputs": "-3.800022130894730021930055344475684416000570095326214294171300e-5",
+    "nl2_after_minus_80_digit": 3.5814369339408295e-21,
+    "nl2_after_minus_80_digit_over_allowance": 0.025521484178263866,
+    "nl2_after_minus_decimal_reference": 8.436602939507043e-21,
+    "nl2_decimal_reference_minus_80_digit": -4.855166005566214e-21,
+    "nl2_chart_offset_decimal_onshell_minus_binary64": 9.528312851476426e-21,
+    "nl2_light_squared_double_virtual_public": -3.80002213089473e-05,
+    "nl2_after_minus_light_squared_public": 6.776263578034403e-21,
+    "nl2_500gev_positive_archived": [
+     -3.800022130894731e-05,
+     2.8066059704335427e-19
+    ],
+    "nl2_after_minus_500gev_positive": 2.0328790734103208e-20,
+    "before_11897a9": {
+     "total": -0.04668027657083065,
+     "nl0": -0.05813093098894619,
+     "nl1": 0.0024801319901678423,
+     "nl2": -3.800022130894729e-05
+    },
+    "change": {
+     "total": 0.0,
+     "nl0": 0.0,
+     "nl1": 0.0,
+     "nl2": 0.0
+    },
+    "hybrid_before_11897a9": {
+     "total": -0.046680276568147556,
+     "nl0": -0.0581309309860035,
+     "nl1": 0.002480131990115924,
+     "nl2": -3.800022130894729e-05
+    },
+    "hybrid_change": {
+     "total": 0.0,
+     "nl0": 0.0,
+     "nl1": 0.0,
+     "nl2": 0.0
+    },
+    "flavour_closure_after": 6.938893903907228e-18
    },
    "helicity": [
     {
@@ -1519,10 +1651,10 @@
   },
   "gg/bare": {
    "S1_total_nl5": -0.45015043987045744,
-   "nl0": -0.44932751531543585,
-   "nl1": -0.00016279150964829426,
-   "nl2": -3.5868027120258334e-07,
-   "physical_sum_check": -0.4501504398704574,
+   "nl0": -0.4493275153154359,
+   "nl1": -0.0001627915096483084,
+   "nl2": -3.5868027120266625e-07,
+   "physical_sum_check": -0.4501504398704575,
    "error_linear_estimated": 4.5355020876169215e-07,
    "error_by_master_power": {
     "-2": 2.932396351783435e-13,
@@ -1534,9 +1666,23 @@
     "4": 3.0967177281808915e-15
    },
    "flavour_errors_linear_estimated": {
-    "nl0": 4.536318797880876e-07,
-    "nl1": 1.6337892885698836e-11,
-    "nl2": 8.893308926840998e-24
+    "nl0": 4.536318798007847e-07,
+    "nl1": 1.6337895431901314e-11,
+    "nl2": 1.3537117646585962e-21
+   },
+   "flavour_error_components": {
+    "nl0": {
+     "master_cells_scalar_only": 4.536318797880612e-07,
+     "light_analytic_evaluation_and_storage": 1.2723476397730108e-17
+    },
+    "nl1": {
+     "master_cells_scalar_only": 1.6337892880437476e-11,
+     "light_analytic_evaluation_and_storage": 2.5514638383693143e-18
+    },
+    "nl2": {
+     "master_cells_scalar_only": 0.0,
+     "light_analytic_evaluation_and_storage": 1.3537117646585962e-21
+    }
    },
    "error_diagnostics_from_review": {
     "correlated_raw_record_L1": 4.836695644986827e-08,
@@ -1614,16 +1760,284 @@
    "r_Re_V3": -0.015694148910126528,
    "decomposition_identity_residual": 1.1102230246251565e-16,
    "imaginary_part": 8.673617379884035e-19,
-   "flavour_closure": 5.551115123125783e-17,
+   "flavour_closure": -5.551115123125783e-17,
    "hybrid_variant": {
     "total": -0.4501504405086852,
     "error_linear_estimated": 3.013708963487363e-05,
     "pieces": {
      "total": -0.4501504405086852,
+     "nl0": -0.4493275159538326,
+     "nl1": -0.00016279150961451638,
+     "nl2": -3.5868027120266625e-07
+    },
+    "light_route": "the same exact analytic light loop as the central variant (n_l split at fixed M1); light_precision/hybrid_* gives the change from 11897a9"
+   },
+   "light_precision": {
+    "route": "exact D-dimensional projection C_gg(D) B_0(s; 0, 0) J_h [T^a, T^b] (new; 11897a9 contracted the 30-graph binary64 light-subset weights)",
+    "before_11897a9_flavour_errors_master_only": {
+     "total": 4.535502087616918e-07,
+     "nl0": 4.536318797880876e-07,
+     "nl1": 1.6337892885698836e-11,
+     "nl2": 8.893308926840998e-24
+    },
+    "nl2_80_digit_binary64_chart": "-3.5868027120266666804246061443696414838084E-7",
+    "nl2_80_digit_exact_decimal_onshell_chart": "-3.5868027120266657775109455604564459326747E-7",
+    "nl2_decimal_reference_same_binary64_inputs": "-3.586802712026663720012919456223188866686802995694439114662236e-7",
+    "nl2_after_minus_80_digit": 4.1997607048123354e-22,
+    "nl2_after_minus_80_digit_over_allowance": 0.31024039344679166,
+    "nl2_after_minus_decimal_reference": 1.239349018124189e-22,
+    "nl2_decimal_reference_minus_80_digit": 2.9604116866881467e-22,
+    "nl2_chart_offset_decimal_onshell_minus_binary64": 9.029136605839132e-23,
+    "nl2_light_squared_double_virtual_public": -3.5868027120266625e-07,
+    "nl2_after_minus_light_squared_public": 0.0,
+    "nl2_500gev_positive_archived": [
+     -3.586802712026664e-07,
+     2.707424107924067e-21
+    ],
+    "nl2_after_minus_500gev_positive": 1.5881867761018131e-22,
+    "before_11897a9": {
+     "total": -0.45015043987045744,
+     "nl0": -0.44932751531543585,
+     "nl1": -0.00016279150964829426,
+     "nl2": -3.5868027120258334e-07
+    },
+    "change": {
+     "total": 0.0,
+     "nl0": -5.551115123125783e-17,
+     "nl1": -1.4148838350935833e-17,
+     "nl2": -8.290334971251465e-20
+    },
+    "hybrid_before_11897a9": {
+     "total": -0.4501504405086852,
      "nl0": -0.44932751595383263,
      "nl1": -0.00016279150961450223,
      "nl2": -3.5868027120258334e-07
-    }
+    },
+    "hybrid_change": {
+     "total": 0.0,
+     "nl0": 5.551115123125783e-17,
+     "nl1": -1.4148838350935833e-17,
+     "nl2": -8.290334971251465e-20
+    },
+    "flavour_closure_after": 5.551115123125783e-17,
+    "mode_B_fixed_A": {
+     "total": -0.4501504398704576,
+     "total_shift_vs_published": -1.6653345369377348e-16,
+     "total_shift_same_summation_order": -5.551115123125783e-17,
+     "published_total_minus_same_order_recomputation": 1.1102230246251565e-16,
+     "nl0": -0.44932751531543597,
+     "nl1": -0.0001627915096483088,
+     "total_shift_over_published_error": -3.6717754832139164e-10,
+     "note": "the shift computed with one summation order equals the independent study's; against the published total (another summation order) it differs by binary64 ulps of the total",
+     "independent_study_total_shift": -5.551115123125783e-17
+    },
+    "historical_subset_route": {
+     "scope": "diagnostic only: the 11897a9 contraction of the 30-graph binary64 light-subset weights (weights_gg_L5_subset.json.gz) with the bubble master, reproduced bit for bit by assemble_square.py --light-route subset",
+     "nl2": -3.5868027120258334e-07,
+     "actual_error_vs_80_digit": 8.332332578299588e-20,
+     "master_only_error_published_11897a9": 8.893308926840998e-24,
+     "actual_over_master_only": 9369.215268291962,
+     "pre_cancellation_radius_u_abs_term_sum": 8.206369143630552e-17,
+     "actual_over_radius": 0.0010153494721556369,
+     "pre_cancellation_radius_definition": "2 sum_h sum_i |L_(1-i)|^T |G| u T_i, T_i = sum |scale_k| abs_term_sum_(p,1)/5 |I_1^(q)| (the exporter's sum of |terms| before cancellation), u = 2^-53",
+     "independent_study_radii": {
+      "u_abs_term_sum_mod": 4.449239085071561e-17,
+      "u_abs_term_sum_rms": 8.374811906289732e-18,
+      "u_abs_val_post_cancellation_wrong_magnitude": 9.479139171135541e-23,
+      "actual_over_post_cancellation_u_abs_val": 879.0552040830493
+     },
+     "additive_decomposition": {
+      "spurious_p_minus1": -3.4622471719019526e-20,
+      "spurious_p_zero": 1.4118980439545119e-19,
+      "spurious_p_minus1_and_0": 1.0656733267643166e-19,
+      "p1_to_p5_weight_roundoff": -2.3558103845510228e-20,
+      "analytic_route_binary64_residual": 4.1997607048123354e-22,
+      "closure": -1.0587911840678754e-22
+     },
+     "limitations": [
+      "the master-only error propagates only the OneLOop bubble error (2.17e-16 on B_0^(0)); it omits the binary64 cancellation of the projection, which dominates by the factor actual_over_master_only",
+      "a post-cancellation u|w| or 16u|w| estimate undercovers (the cancellation happens before the weights are stored); the pre-cancellation u abs_term_sum covers the total error with a wide margin but is not a bound: for p = 1..5 alone the actual error is 1.74x (bare) the study's u abs_term_sum, because abs_term_sum sums only the final accumulation and misses upstream IBP/numerator cancellation",
+      "both radii are binary64 estimates, not certified bounds"
+     ]
+    },
+    "per_helicity_nl2": [
+     {
+      "helicity": "----",
+      "after": -3.815081696015498e-08,
+      "before_11897a9": -3.815081696014611e-08,
+      "independent_80_digit_binary64": -3.815081696015501e-08,
+      "decimal_reference": -3.815081696015499e-08,
+      "after_minus_80_digit": 2.6469779601696886e-23,
+      "before_minus_80_digit": 8.900463391070578e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "---+",
+      "after": -5.1519250840511594e-08,
+      "before_11897a9": -5.1519250840495004e-08,
+      "independent_80_digit_binary64": -5.151925084051166e-08,
+      "decimal_reference": -5.151925084051161e-08,
+      "after_minus_80_digit": 6.617444900424221e-23,
+      "before_minus_80_digit": 1.6656108814367765e-20,
+      "wrong_sheet_shift": -6.617444900424222e-24,
+      "orientation_shift": -6.617444900424222e-24
+     },
+     {
+      "helicity": "--+-",
+      "after": -5.15192508405116e-08,
+      "before_11897a9": -5.151925084050519e-08,
+      "independent_80_digit_binary64": -5.151925084051166e-08,
+      "decimal_reference": -5.151925084051161e-08,
+      "after_minus_80_digit": 5.955700410381799e-23,
+      "before_minus_80_digit": 6.4718611126148885e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 6.617444900424222e-24
+     },
+     {
+      "helicity": "--++",
+      "after": -3.815081696015498e-08,
+      "before_11897a9": -3.8150816960146074e-08,
+      "independent_80_digit_binary64": -3.815081696015501e-08,
+      "decimal_reference": -3.815081696015498e-08,
+      "after_minus_80_digit": 2.6469779601696886e-23,
+      "before_minus_80_digit": 8.933550615572699e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-+--",
+      "after": 0.0,
+      "before_11897a9": -2.597660182368985e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -2.597660182368985e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-+-+",
+      "after": 0.0,
+      "before_11897a9": -3.2277187887182315e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -3.2277187887182315e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-++-",
+      "after": 0.0,
+      "before_11897a9": -3.5307565470193896e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -3.5307565470193896e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-+++",
+      "after": 0.0,
+      "before_11897a9": -2.457953321911272e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -2.457953321911272e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+---",
+      "after": 0.0,
+      "before_11897a9": -2.3849343436706943e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -2.3849343436706943e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+--+",
+      "after": 0.0,
+      "before_11897a9": -3.505738806862101e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -3.505738806862101e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+-+-",
+      "after": 0.0,
+      "before_11897a9": -3.2928000200447335e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -3.2928000200447335e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+-++",
+      "after": 0.0,
+      "before_11897a9": -2.633411150591439e-33,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -2.633411150591439e-33,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "++--",
+      "after": -3.815081696015498e-08,
+      "before_11897a9": -3.815081696014516e-08,
+      "independent_80_digit_binary64": -3.815081696015501e-08,
+      "decimal_reference": -3.815081696015499e-08,
+      "after_minus_80_digit": 2.6469779601696886e-23,
+      "before_minus_80_digit": 9.846758011831241e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "++-+",
+      "after": -5.1519250840511594e-08,
+      "before_11897a9": -5.1519250840496473e-08,
+      "independent_80_digit_binary64": -5.151925084051166e-08,
+      "decimal_reference": -5.151925084051161e-08,
+      "after_minus_80_digit": 6.617444900424221e-23,
+      "before_minus_80_digit": 1.5187036046473588e-20,
+      "wrong_sheet_shift": -6.617444900424222e-24,
+      "orientation_shift": -6.617444900424222e-24
+     },
+     {
+      "helicity": "+++-",
+      "after": -5.15192508405116e-08,
+      "before_11897a9": -5.1519250840503786e-08,
+      "independent_80_digit_binary64": -5.151925084051166e-08,
+      "decimal_reference": -5.151925084051161e-08,
+      "after_minus_80_digit": 5.955700410381799e-23,
+      "before_minus_80_digit": 7.874759431504823e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 6.617444900424222e-24
+     },
+     {
+      "helicity": "++++",
+      "after": -3.815081696015498e-08,
+      "before_11897a9": -3.815081696014546e-08,
+      "independent_80_digit_binary64": -3.815081696015501e-08,
+      "decimal_reference": -3.815081696015498e-08,
+      "after_minus_80_digit": 2.6469779601696886e-23,
+      "before_minus_80_digit": 9.548972991312151e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     }
+    ]
    },
    "helicity": [
     {
@@ -2262,10 +2676,10 @@
   },
   "gg/renormalized": {
    "S1_total_nl5": -0.2902408293017806,
-   "nl0": -0.2869107484510631,
-   "nl1": -0.0006622806964127304,
-   "nl2": -7.470947461538794e-07,
-   "physical_sum_check": -0.29024082930178063,
+   "nl0": -0.286910748451063,
+   "nl1": -0.0006622806964127414,
+   "nl2": -7.470947461539806e-07,
+   "physical_sum_check": -0.2902408293017806,
    "error_linear_estimated": 3.901093485255322e-07,
    "error_by_master_power": {
     "-2": 2.4408990831782235e-13,
@@ -2277,9 +2691,23 @@
     "4": 3.0967177281808915e-15
    },
    "flavour_errors_linear_estimated": {
-    "nl0": 3.8322109194429573e-07,
-    "nl1": 1.3776514076690476e-09,
-    "nl2": 2.814570145891772e-23
+    "nl0": 3.832210919649418e-07,
+    "nl1": 1.377651411867883e-09,
+    "nl2": 1.2411127637424787e-20
+   },
+   "flavour_error_components": {
+    "nl0": {
+     "master_cells_scalar_only": 3.83221091944274e-07,
+     "light_analytic_evaluation_and_storage": 2.066773810930489e-17
+    },
+    "nl1": {
+     "master_cells_scalar_only": 1.3776514076722798e-09,
+     "light_analytic_evaluation_and_storage": 4.195603260048102e-18
+    },
+    "nl2": {
+     "master_cells_scalar_only": 0.0,
+     "light_analytic_evaluation_and_storage": 1.2411127637424787e-20
+    }
    },
    "error_diagnostics_from_review": {
     "correlated_raw_record_L1": 4.368131138268232e-08,
@@ -2357,16 +2785,284 @@
    "r_Re_V3": -0.009396472638551041,
    "decomposition_identity_residual": 5.551115123125783e-17,
    "imaginary_part": -8.673617379884035e-19,
-   "flavour_closure": -5.551115123125783e-17,
+   "flavour_closure": 0.0,
    "hybrid_variant": {
     "total": -0.29024083009716056,
     "error_linear_estimated": 2.6606328433954437e-05,
     "pieces": {
      "total": -0.29024083009716056,
+     "nl0": -0.2869107492767974,
+     "nl1": -0.0006622806903418405,
+     "nl2": -7.470947461539806e-07
+    },
+    "light_route": "the same exact analytic light loop as the central variant (n_l split at fixed M1); light_precision/hybrid_* gives the change from 11897a9"
+   },
+   "light_precision": {
+    "route": "exact D-dimensional projection C_gg(D) B_0(s; 0, 0) J_h [T^a, T^b] (new; 11897a9 contracted the 30-graph binary64 light-subset weights)",
+    "before_11897a9_flavour_errors_master_only": {
+     "total": 3.9010934852553196e-07,
+     "nl0": 3.8322109194429573e-07,
+     "nl1": 1.3776514076690476e-09,
+     "nl2": 2.814570145891772e-23
+    },
+    "nl2_80_digit_binary64_chart": "-7.4709474615398221978011227974684534002570E-7",
+    "nl2_80_digit_exact_decimal_onshell_chart": "-7.4709474615398209380200398843061564586123E-7",
+    "nl2_decimal_reference_same_binary64_inputs": "-7.470947461539809171643570213578540783171892694625931245075026e-7",
+    "nl2_after_minus_80_digit": 1.5703321259123072e-21,
+    "nl2_after_minus_80_digit_over_allowance": 0.12652614426243536,
+    "nl2_after_minus_decimal_reference": 2.6771637065391826e-22,
+    "nl2_decimal_reference_minus_80_digit": 1.302615755258389e-21,
+    "nl2_chart_offset_decimal_onshell_minus_binary64": 1.2597810829131624e-22,
+    "nl2_light_squared_double_virtual_public": -7.470947461539805e-07,
+    "nl2_after_minus_light_squared_public": -1.0587911840678754e-22,
+    "nl2_500gev_positive_archived": [
+     -7.47094746153981e-07,
+     2.482225735673246e-20
+    ],
+    "nl2_after_minus_500gev_positive": 3.1763735522036263e-22,
+    "before_11897a9": {
+     "total": -0.2902408293017806,
+     "nl0": -0.2869107484510631,
+     "nl1": -0.0006622806964127304,
+     "nl2": -7.470947461538794e-07
+    },
+    "change": {
+     "total": 0.0,
+     "nl0": 1.1102230246251565e-16,
+     "nl1": -1.0950441942103595e-17,
+     "nl2": -1.0122043719688889e-19
+    },
+    "hybrid_before_11897a9": {
+     "total": -0.29024083009716056,
      "nl0": -0.28691074927679744,
      "nl1": -0.0006622806903418296,
      "nl2": -7.470947461538794e-07
-    }
+    },
+    "hybrid_change": {
+     "total": 0.0,
+     "nl0": 5.551115123125783e-17,
+     "nl1": -1.0842021724855044e-17,
+     "nl2": -1.0122043719688889e-19
+    },
+    "flavour_closure_after": 0.0,
+    "mode_B_fixed_A": {
+     "total": -0.29024082930178063,
+     "total_shift_vs_published": -5.551115123125783e-17,
+     "total_shift_same_summation_order": 0.0,
+     "published_total_minus_same_order_recomputation": 5.551115123125783e-17,
+     "nl0": -0.2869107484510631,
+     "nl1": -0.000662280696412742,
+     "total_shift_over_published_error": -1.4229638802830353e-10,
+     "note": "the shift computed with one summation order equals the independent study's; against the published total (another summation order) it differs by binary64 ulps of the total",
+     "independent_study_total_shift": 0.0
+    },
+    "historical_subset_route": {
+     "scope": "diagnostic only: the 11897a9 contraction of the 30-graph binary64 light-subset weights (weights_gg_L5_subset.json.gz) with the bubble master, reproduced bit for bit by assemble_square.py --light-route subset",
+     "nl2": -7.470947461538794e-07,
+     "actual_error_vs_80_digit": 1.027907693228012e-19,
+     "master_only_error_published_11897a9": 2.814570145891772e-23,
+     "actual_over_master_only": 3652.0947780547444,
+     "pre_cancellation_radius_u_abs_term_sum": 2.0941984135808192e-16,
+     "actual_over_radius": 0.0004908358666313845,
+     "pre_cancellation_radius_definition": "2 sum_h sum_i |L_(1-i)|^T |G| u T_i, T_i = sum |scale_k| abs_term_sum_(p,1)/5 |I_1^(q)| (the exporter's sum of |terms| before cancellation), u = 2^-53",
+     "independent_study_radii": {
+      "u_abs_term_sum_mod": 8.305002266726752e-17,
+      "u_abs_term_sum_rms": 1.276601319223865e-17,
+      "u_abs_val_post_cancellation_wrong_magnitude": 4.996049132081245e-22,
+      "actual_over_post_cancellation_u_abs_val": 205.77984974732001
+     },
+     "additive_decomposition": {
+      "spurious_p_minus1": -3.525774642946025e-20,
+      "spurious_p_zero": 1.7660636950252162e-19,
+      "spurious_p_minus1_and_0": 1.41030985717841e-19,
+      "p1_to_p5_weight_roundoff": -3.9810548520952116e-20,
+      "analytic_route_binary64_residual": 1.5703321259123072e-21,
+      "closure": 0.0
+     },
+     "limitations": [
+      "the master-only error propagates only the OneLOop bubble error (2.17e-16 on B_0^(0)); it omits the binary64 cancellation of the projection, which dominates by the factor actual_over_master_only",
+      "a post-cancellation u|w| or 16u|w| estimate undercovers (the cancellation happens before the weights are stored); the pre-cancellation u abs_term_sum covers the total error with a wide margin but is not a bound: for p = 1..5 alone the actual error is 1.74x (bare) the study's u abs_term_sum, because abs_term_sum sums only the final accumulation and misses upstream IBP/numerator cancellation",
+      "both radii are binary64 estimates, not certified bounds"
+     ]
+    },
+    "per_helicity_nl2": [
+     {
+      "helicity": "----",
+      "after": -1.0185880576592938e-07,
+      "before_11897a9": -1.0185880576591793e-07,
+      "independent_80_digit_binary64": -1.0185880576592948e-07,
+      "decimal_reference": -1.018588057659294e-07,
+      "after_minus_80_digit": 1.0587911840678754e-22,
+      "before_minus_80_digit": 1.155405879614069e-20,
+      "wrong_sheet_shift": 2.765780487717615e-08,
+      "orientation_shift": 2.7657804877176162e-08
+     },
+     {
+      "helicity": "---+",
+      "after": -1.194660650518369e-07,
+      "before_11897a9": -1.1946606505181686e-07,
+      "independent_80_digit_binary64": -1.194660650518372e-07,
+      "decimal_reference": -1.1946606505183692e-07,
+      "after_minus_80_digit": 2.9116757561866574e-22,
+      "before_minus_80_digit": 2.0328790734103208e-20,
+      "wrong_sheet_shift": -1.1614783434184055e-08,
+      "orientation_shift": -1.1614783434184081e-08
+     },
+     {
+      "helicity": "--+-",
+      "after": -6.900224008820436e-08,
+      "before_11897a9": -6.900224008819672e-08,
+      "independent_80_digit_binary64": -6.900224008820457e-08,
+      "decimal_reference": -6.900224008820437e-08,
+      "after_minus_80_digit": 2.117582368135751e-22,
+      "before_minus_80_digit": 7.848289651903127e-21,
+      "wrong_sheet_shift": -3.464231923336764e-08,
+      "orientation_shift": -3.46423192333676e-08
+     },
+     {
+      "helicity": "--++",
+      "after": -8.283672458426968e-08,
+      "before_11897a9": -8.283672458425914e-08,
+      "independent_80_digit_binary64": -8.283672458426985e-08,
+      "decimal_reference": -8.28367245842697e-08,
+      "after_minus_80_digit": 1.7205356741102976e-22,
+      "before_minus_80_digit": 1.070702584888639e-20,
+      "wrong_sheet_shift": 1.7832222616875416e-08,
+      "orientation_shift": 1.7832222616875416e-08
+     },
+     {
+      "helicity": "-+--",
+      "after": 0.0,
+      "before_11897a9": -2.5707799074662764e-22,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -2.5707799074662764e-22,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-+-+",
+      "after": 0.0,
+      "before_11897a9": -6.478073474821496e-22,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -6.478073474821496e-22,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-++-",
+      "after": 0.0,
+      "before_11897a9": 1.331899083204095e-21,
+      "independent_80_digit_binary64": 0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": 1.331899083204095e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "-+++",
+      "after": 0.0,
+      "before_11897a9": 7.159581864485419e-23,
+      "independent_80_digit_binary64": 0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": 7.159581864485419e-23,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+---",
+      "after": 0.0,
+      "before_11897a9": 7.554598355059473e-22,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": 7.554598355059473e-22,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+--+",
+      "after": 0.0,
+      "before_11897a9": -3.720322356502383e-23,
+      "independent_80_digit_binary64": 0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -3.720322356502383e-23,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+-+-",
+      "after": 0.0,
+      "before_11897a9": 1.0455662018813255e-21,
+      "independent_80_digit_binary64": -0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": 1.0455662018813255e-21,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "+-++",
+      "after": 0.0,
+      "before_11897a9": -7.924243652527261e-22,
+      "independent_80_digit_binary64": 0.0,
+      "decimal_reference": 0.0,
+      "after_minus_80_digit": 0.0,
+      "before_minus_80_digit": -7.924243652527261e-22,
+      "wrong_sheet_shift": 0.0,
+      "orientation_shift": 0.0
+     },
+     {
+      "helicity": "++--",
+      "after": -6.500450196739426e-08,
+      "before_11897a9": -6.500450196738367e-08,
+      "independent_80_digit_binary64": -6.500450196739431e-08,
+      "decimal_reference": -6.500450196739429e-08,
+      "after_minus_80_digit": 5.293955920339377e-23,
+      "before_minus_80_digit": 1.0640851399882148e-20,
+      "wrong_sheet_shift": -1.7832222616875456e-08,
+      "orientation_shift": -1.7832222616875416e-08
+     },
+     {
+      "helicity": "++-+",
+      "after": -1.0364455932157196e-07,
+      "before_11897a9": -1.0364455932155446e-07,
+      "independent_80_digit_binary64": -1.0364455932157223e-07,
+      "decimal_reference": -1.0364455932157201e-07,
+      "after_minus_80_digit": 2.779326858178173e-22,
+      "before_minus_80_digit": 1.777445700253946e-20,
+      "wrong_sheet_shift": 3.46423192333676e-08,
+      "orientation_shift": 3.46423192333676e-08
+     },
+     {
+      "helicity": "+++-",
+      "after": -1.3108084848602098e-07,
+      "before_11897a9": -1.310808484860089e-07,
+      "independent_80_digit_binary64": -1.310808484860213e-07,
+      "decimal_reference": -1.3108084848602103e-07,
+      "after_minus_80_digit": 3.1763735522036263e-22,
+      "before_minus_80_digit": 1.2387856853594142e-20,
+      "wrong_sheet_shift": 1.1614783434184028e-08,
+      "orientation_shift": 1.1614783434184081e-08
+     },
+     {
+      "helicity": "++++",
+      "after": -7.420100088875321e-08,
+      "before_11897a9": -7.420100088874328e-08,
+      "independent_80_digit_binary64": -7.420100088875328e-08,
+      "decimal_reference": -7.420100088875319e-08,
+      "after_minus_80_digit": 6.617444900424221e-23,
+      "before_minus_80_digit": 1.0005576689441423e-20,
+      "wrong_sheet_shift": -2.765780487717615e-08,
+      "orientation_shift": -2.7657804877176162e-08
+     }
+    ]
    },
    "helicity": [
     {
@@ -3262,18 +3958,18 @@
       "added": 4.09538171066463e-14
      },
      "nl0": {
-      "published": 4.536318797880876e-07,
-      "qualified": 4.5363192074190477e-07,
+      "published": 4.536318797880612e-07,
+      "qualified": 4.5363192074187836e-07,
       "added": 4.095381715958586e-14
      },
      "nl1": {
-      "published": 1.6337892885698836e-11,
-      "qualified": 1.6337892885698836e-11,
+      "published": 1.6337892880437476e-11,
+      "qualified": 1.6337892880437476e-11,
       "added": 0.0
      },
      "nl2": {
-      "published": 8.893308926840998e-24,
-      "qualified": 8.893308926840998e-24,
+      "published": 0.0,
+      "qualified": 0.0,
       "added": 0.0
      }
     },
@@ -3284,18 +3980,18 @@
       "added": 4.09538171066463e-14
      },
      "nl0": {
-      "published": 3.8322109194429573e-07,
-      "qualified": 3.8322113289811284e-07,
-      "added": 4.09538171066463e-14
+      "published": 3.83221091944274e-07,
+      "qualified": 3.832211328980912e-07,
+      "added": 4.095381715958586e-14
      },
      "nl1": {
-      "published": 1.3776514076690476e-09,
-      "qualified": 1.3776514076690476e-09,
+      "published": 1.3776514076722798e-09,
+      "qualified": 1.3776514076722798e-09,
       "added": 0.0
      },
      "nl2": {
-      "published": 2.814570145891772e-23,
-      "qualified": 2.814570145891772e-23,
+      "published": 0.0,
+      "qualified": 0.0,
       "added": 0.0
      }
     }
@@ -3369,6 +4065,234 @@
    "private_evidence": {
     "evidence_dir": "checks/native-campaign/post-maintenance-20261209T0909Z/one-loop-square-500-seven-pentagon-refinement",
     "run_all": "cd checks/native-campaign/post-maintenance-20261209T0909Z/one-loop-square-500-seven-pentagon-refinement && for s in step1_validate_prefreeze_boxes.py step2_compute_prefreeze_seven_pentagons.py step3_compare_and_propagate_S1.py step3b_verify_box_exceedances.py build_refinement_milestone.py; do OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python3 -B \"$s\"; done"
+   }
+  }
+ },
+ "light_precision": {
+  "scope": "targeted precision improvement of the light-only n_l^2 cells (and, at the 1e-16 level, the n_l^0 / n_l^1 residues) of S[1]. It is not an invalidation of the 500 GeV result: the measured error of the 11897a9 gg nl2 cells (2.3e-13 / 1.4e-13 relative) was inside the projection-roundoff exclusion (~1e-12 relative) of error_scope.not_in_budget, but it was 9370x / 3653x the master-only error printed next to those cells. Totals, pairs, helicity values and all total errors are unchanged; 500gev-positive and S[n <= 0] are unchanged (no erratum)",
+  "convention": "mode A: M1 from the full native weights held fixed, L exact, A = M1 - 5 L, so total = nl0 + 5 nl1 + 25 nl2 identically. Mode B (A of the 11897a9 route held fixed) is a control: its total shift is binary64-negligible (results/gg/*/light_precision/mode_B_fixed_A)",
+  "independent_study": {
+   "digest": "fixtures/light_precision_digest.json",
+   "milestone_sha256": "5e170dee4b664be163f0ef22ba07f1c1b61b152ed21761e68f10aa5f258cf525",
+   "pinned_commit": "11897a91275483686ca06cb2ab0cd33f9b2a4494",
+   "working_precision_digits": 80,
+   "verdict": {
+    "500gev_positive_nl2": "VERIFIED-ACCURATE",
+    "eps1_500gev_5flavour_totals_nl0_nl1": "VERIFIED-UNAFFECTED (shifts <= 1.1e-16, <= 8.9e-7 of published error)",
+    "eps1_500gev_gg_nl2_master_only_error": "MISLEADING-WITHOUT-PER-CELL-ROUNDOFF-QUALIFICATION",
+    "eps1_500gev_gg_nl2_value": "ROUNDOFF-DEGRADED-BY-2.3e-13-REL (9370x / 3653x OVER MASTER-ONLY ERROR)",
+    "eps1_500gev_qqbar_nl2_value": "VERIFIED-ACCURATE (analytic ratio used; 1.8e-17 / 1.4e-16 rel)",
+    "overall": "FINDING-SCOPED-QUALIFICATION-WARRANTED",
+    "public_action_recommendation": "NO ERRATUM needed for 500gev-positive or for any 5-flavour total / nl0 / nl1 in eps1_500gev. CLEARER QUALIFICATION IS WARRANTED for the eps1_500gev gg nl2 (and qqbar nl2 = +/-0) cells in results_eps1.json and README.md, where the published master-only errors (8.89e-24 bare, 2.81e-23 ren, 0.0 qqbar) lie 3.7e3-9.4e3x below the actual binary64 cancellation error of weights_gg_L5_subset.json.gz (+8.333e-20 bare, +1.028e-19 ren). Optional targeted patch: replace weights_gg_L5_subset contraction in assemble_square.py/helicity.py with the closed analytic C_gg(D)*B_0 light current (matching how qqbar is already computed) plus an explicit roundoff floor.",
+    "same_input_convention_between_earlier_and_later": "YES at the physical/kinematic convention level (same archived 500 GeV binary64 momenta, s = 250000 GeV^2 exact in both decimal and binary64, m_t = 173.3 GeV, m_H = 125 GeV, mu^2 = 1 GeV^2, HV external helicities, S_eps measure, 1/(16 pi^2), unaveraged colour+spin sum, n_l = 5, TopCoupling::Decoupled UV counterterm +(4/3)T_F/(16 pi^2 eps)*B per light flavour). The sole input-chart subtlety is that eps1_500gev contracts binary64 weights and mt_f64 scale_series with B_0(x_dec) from ordered_scalar_bank/ordered_elementary_positive (x_dec vs x_f64 relative difference -1.605e-16), whereas 500gev-positive evaluates B_0 at x_f64. That mixed-chart difference shifts gg nl2[1] by only -6.57e-24 (bare, 1.83e-17 rel) and -2.20e-23 (ren, 2.95e-17 rel) -- 12,700x / 4,670x smaller than the +8.333e-20 / +1.028e-19 disagreement. Even the full exact-onshell-decimal minus binary64 chart offset is only +9.03e-23 (bare, 2.52e-16 rel) and +1.26e-22 (ren, 1.69e-16 rel).",
+    "which_pipeline_accounts_for_disagreement": "The later eps1_500gev pipeline (weights_gg_L5_subset.json.gz) accounts for 99.68% (bare) and 98.81% (renormalized) of the measured disagreement between results_eps1.json and squared_expected_500gev_positive.json. The earlier 500gev-positive pipeline (LightQuarkCalculator, analytic triangle+bubble cancellation BEFORE projection) is accurate to 7.47e-16 (bare) and 1.63e-15 (ren) relative, at 0.099x and 0.049x of its modelled errors."
+   },
+   "objections": [
+    "O1 (Scope-mismatch presentation on gg nl2): Publishing gg nl2 with master-only errors 8.89e-24 / 2.81e-23 (below binary64 machine epsilon!) next to values off by +8.33e-20 / +1.03e-19 (9370x / 3653x larger) misstates the effective accuracy of those two cells unless qualified right at the nl2 entries, even though a global ~1e-12 roundoff disclaimer exists under error_scope.not_in_budget.",
+    "O2 (Post-projection cancellation in weights_gg_L5_subset): Keeping the analytically vanishing p=-1 and p=0 rows (abs_term_sum = 1.91e4 and 6.16e4) injects +1.07e-19 (bare) / +1.41e-19 (ren) spurious roundoff; even after dropping p=-1,0, physical rows p=1..5 retain -2.36e-20 / -3.97e-20 roundoff (~1.74x u*abs_term_sum on bare) because abs_term_sum misses upstream IBP/numerator cancellation.",
+    "O3 (Zero error label on qqbar nl2): Printing +/- 0 on qqbar nl2 is valid strictly for master-only scope, not total numerical accuracy (actual binary64 roundoff is 8.5e-22 bare / 5.4e-21 ren, plus ~1e-20 chart off-shellness)."
+   ],
+   "evidence_sha256": {
+    "audit_pipelines_and_controls.py": "7b60edef94aec96317b275518a88c1ac268a284ebc71f9b97202cf401d134939",
+    "derive_light_current.py": "1c7d88783739b27285071c8c3c3b0065fe9295b00cc7ff2e5eb7c6227939404a",
+    "emit_milestone.py": "4dd69689e6d7b70107bf274b5b8931383a02d556d2b05e4c4d64ebaac4e0631c",
+    "receipt_independent_derivation.json": "a7d738658fae612414032e32399b9c08ac8b0443ef1fdd45b8b2725e8c57d832",
+    "receipt_pipeline_audit.json": "a69e8be5c76d10ce14baf38e62bb936728a553f681ce82ab5ea24de279dffcc9"
+   },
+   "scope": "independent 80-digit first-principles derivation (exact D-dimensional Feynman-parameter projection, two bubble routes, covariant traces and explicit helicity spinors) at the pinned binary64 and exact-decimal charts; shares only the public inputs pinned at 11897a9"
+  },
+  "review_decisions": [
+   {
+    "objection": "O1 gg nl2 printed with master-only errors 8.9e-24 / 2.8e-23 next to values off by 8.3e-20 / 1.0e-19",
+    "decision": "corrected at the source: assemble_square.light_series evaluates the exact analytic gg loop (the study's option 2); the published nl2 error is the explicit allowance; the old cells and errors are kept as before_11897a9 and historical_subset_route"
+   },
+   {
+    "objection": "O2 post-projection cancellation in weights_gg_L5_subset (spurious p = -1, 0 rows, p = 1..5 roundoff)",
+    "decision": "the subset weights no longer enter any published value; the decomposition is recomputed by light_precision.py and checked against the study (4 ulp); the fixture is kept unchanged"
+   },
+   {
+    "objection": "O3 q qbar nl2 printed as +/- 0",
+    "decision": "master_cells_scalar_only stays exactly 0 (analytic) and the explicit allowance is added (1.9e-19 / 1.4e-19; measured 1.6e-21 / 3.6e-21 against 80 digits)"
+   },
+   {
+    "objection": "option 1 (qualification only)",
+    "decision": "not taken alone: the values themselves are corrected, and the qualification is kept in error_scope and the README"
+   }
+  ],
+  "allowance": "16 ulp (u = 2^-53) of every entry of the light loop L_p (bare; renormalized including the counterterm times the Born), propagated linearly: nl2 2|L|^T|G| dL, nl1 2|A|^T|G| dL + 10|L|^T|G| dL, nl0 10|A|^T|G| dL. It covers binary64 evaluation of the Laurent profile and storage of the binary64 inputs (J_h, B_h); it is an estimate, not a certified bound",
+  "reference": {
+   "module": "light_reference.py",
+   "precision_digits": 60,
+   "scope": "standard-library decimal re-evaluation of the same analytic formula from the same binary64 inputs (own pi, zeta_k, series algebra and Grams): after - reference is the binary64 evaluation error, reference - 80-digit the input storage (J_h, B_h)"
+  },
+  "conditioning_gg_historical_actual_over_master_only": {
+   "bare": 9369.215268291962,
+   "renormalized": 3652.0947780547444
+  },
+  "origin_of_spurious_coefficients": "the exporter projects the 30 closed-light-quark graphs (triangles and the vacuum-polarization bubble) onto the s-channel bubble master after IBP in binary64. Analytically the vertex part V0 cancels the bubble for all D and only C_gg(D) = O(eps) times the commutator current survives, so the weights at p = -1 and 0 vanish; numerically terms of size abs_term_sum ~ 1.9e4 / 6.2e4 cancel to 3.4e-15 / 7.5e-14 (factors 5.6e18 / 8.2e17), and these spurious weights multiply the bubble's 1/eps pole and finite part. The same cancellation leaves Furry-theorem violation |w0 + w1| <= 1.7e-14, colour-singlet leakage |w2| <= 2.6e-15 and nonzero entries for the opposite-gluon-helicity states, all identically zero in the analytic route (subset_row_audit)",
+  "subset_row_audit": {
+   "-1": {
+    "column": 1,
+    "analytic_C_gg_coefficient": 0.0,
+    "max_abs_value": 3.3864989350704093e-15,
+    "max_abs_term_sum": 19068.928864335954,
+    "cancellation_factor": 5.630868111860041e+18,
+    "u_times_max_abs_term_sum": 2.1170763880125014e-12,
+    "max_furry_violation_w0_plus_w1": 5.707166382850057e-16,
+    "max_singlet_component": 7.535310457560737e-17,
+    "max_abs_inactive_helicities": 7.489515797870354e-16,
+    "max_abs_minus_analytic_ratio_times_p1_row": 3.3864989350704093e-15
+   },
+   "0": {
+    "column": 1,
+    "analytic_C_gg_coefficient": 0.0,
+    "max_abs_value": 7.497582241911904e-14,
+    "max_abs_term_sum": 61579.874237242766,
+    "cancellation_factor": 8.213297600526184e+17,
+    "u_times_max_abs_term_sum": 6.836739423170842e-12,
+    "max_furry_violation_w0_plus_w1": 3.8036556719836365e-15,
+    "max_singlet_component": 4.487298192227045e-16,
+    "max_abs_inactive_helicities": 7.497582241911904e-14,
+    "max_abs_minus_analytic_ratio_times_p1_row": 7.497582241911904e-14
+   },
+   "1": {
+    "column": 1,
+    "analytic_C_gg_coefficient": -0.6666666666666666,
+    "max_abs_value": 2.1416682625919,
+    "max_abs_term_sum": 532.5375882954005,
+    "cancellation_factor": 248.65549795789116,
+    "u_times_max_abs_term_sum": 5.912354920039059e-14,
+    "max_furry_violation_w0_plus_w1": 9.880984919163893e-15,
+    "max_singlet_component": 1.2143863140756925e-15,
+    "max_abs_inactive_helicities": 1.2568203398416626e-13,
+    "max_abs_minus_analytic_ratio_times_p1_row": 0.0
+   },
+   "2": {
+    "column": 1,
+    "analytic_C_gg_coefficient": -1.1111111111111112,
+    "max_abs_value": 3.56944710431981,
+    "max_abs_term_sum": 507.58573065469267,
+    "cancellation_factor": 142.20290028682683,
+    "u_times_max_abs_term_sum": 5.6353336514402293e-14,
+    "max_furry_violation_w0_plus_w1": 1.1999143350859622e-14,
+    "max_singlet_component": 1.9945280828515322e-15,
+    "max_abs_inactive_helicities": 1.5878757106856715e-13,
+    "max_abs_minus_analytic_ratio_times_p1_row": 5.098907579958918e-14
+   },
+   "3": {
+    "column": 1,
+    "analytic_C_gg_coefficient": -1.4074074074074074,
+    "max_abs_value": 4.521299665471746,
+    "max_abs_term_sum": 490.95115889425153,
+    "cancellation_factor": 108.586290495971,
+    "u_times_max_abs_term_sum": 5.4506528057080176e-14,
+    "max_furry_violation_w0_plus_w1": 1.4115122471125845e-14,
+    "max_singlet_component": 2.2797111084566377e-15,
+    "max_abs_inactive_helicities": 1.8088621159489743e-13,
+    "max_abs_minus_analytic_ratio_times_p1_row": 8.498179299931531e-14
+   },
+   "4": {
+    "column": 1,
+    "analytic_C_gg_coefficient": -1.6049382716049383,
+    "max_abs_value": 5.155868039573036,
+    "max_abs_term_sum": 479.86144438729076,
+    "cancellation_factor": 93.07093213096057,
+    "u_times_max_abs_term_sum": 5.327532241886543e-14,
+    "max_furry_violation_w0_plus_w1": 1.586958865225586e-14,
+    "max_singlet_component": 2.4701281181811156e-15,
+    "max_abs_inactive_helicities": 1.956186660571121e-13,
+    "max_abs_minus_analytic_ratio_times_p1_row": 1.0764360446579937e-13
+   },
+   "5": {
+    "column": 1,
+    "analytic_C_gg_coefficient": -1.7366255144032923,
+    "max_abs_value": 5.57891362230723,
+    "max_abs_term_sum": 472.46830138264994,
+    "cancellation_factor": 84.68822666360889,
+    "u_times_max_abs_term_sum": 5.2454518660055565e-14,
+    "max_furry_violation_w0_plus_w1": 1.6783105998904895e-14,
+    "max_singlet_component": 2.5971734678338042e-15,
+    "max_abs_inactive_helicities": 2.054403117929638e-13,
+    "max_abs_minus_analytic_ratio_times_p1_row": 1.227514787767888e-13
+   }
+  },
+  "sheet_and_helicity": {
+   "statement": "bare nl2 is sheet blind both spin-summed and per helicity (L = g(eps) J (1,-1,0) factorizes, |g|^2 does not see the sign of i0); renormalized gg nl2 is sheet blind only in the spin sum (Im of the summed Born-light overlap vanishes) but resolves the +-i0 sheet per helicity (shifts up to 3.46e-8, swapping h <-> -h); nl1 = 2Re<A|L> resolves the sheet even in the spin sum (gg 1.42e-5, q qbar 4.61e-4, >= 1e4 x its error). Helicity sensitivity is not spin-sum sensitivity",
+   "controls": {
+    "spin_sum_qqbar/bare": {
+     "wrong_sheet_nl1_spin_sum_shift": 0.00046110357083689775,
+     "wrong_sheet_nl1_shift_over_nl1_master_error": 8364968.308670076,
+     "wrong_sheet_nl2_spin_sum_shift": 6.776263578034403e-21,
+     "uv_counterterm_sign_flip_nl2_rel_shift": 0.0,
+     "T_F_1_instead_of_half_nl2_multiplier": 4.0,
+     "n_l_4_instead_of_5_total_shift": 0.0004241082416677971,
+     "n_l_4_instead_of_5_total_shift_over_total_error": 106661.75109975415
+    },
+    "spin_sum_qqbar/renormalized": {
+     "wrong_sheet_nl1_spin_sum_shift": 0.0004611035708368973,
+     "wrong_sheet_nl1_shift_over_nl1_master_error": 16378863.729017688,
+     "wrong_sheet_nl2_spin_sum_shift": 0.0,
+     "uv_counterterm_sign_flip_nl2_rel_shift": 0.48015071175352586,
+     "T_F_1_instead_of_half_nl2_multiplier": 4.0,
+     "n_l_4_instead_of_5_total_shift": 0.0003420019917805256,
+     "n_l_4_instead_of_5_total_shift_over_total_error": 119969.07963256005
+    },
+    "scale_mu_mt_qqbar/bare": {
+     "nl2_1_at_mu_mt": -6.91609241568317e-08,
+     "rg_prediction": -6.916092415682162e-08,
+     "rel_residual": 1.458191334369311e-13,
+     "independent_study": -6.916092415683172e-08
+    },
+    "sheet_nl2_gg/bare": {
+     "spin_sum_shift": -1.3234889800848443e-23,
+     "max_abs_per_helicity_shift": 6.617444900424222e-24,
+     "max_abs_per_helicity_shift_independent_study": 0.0
+    },
+    "orientation_nl2_gg/bare": {
+     "spin_sum_shift": 0.0,
+     "max_abs_per_helicity_shift": 6.617444900424222e-24
+    },
+    "sheet_nl2_gg/renormalized": {
+     "spin_sum_shift": -1.0587911840678754e-22,
+     "max_abs_per_helicity_shift": 3.464231923336764e-08,
+     "max_abs_per_helicity_shift_independent_study": 3.464231923336767e-08
+    },
+    "orientation_nl2_gg/renormalized": {
+     "spin_sum_shift": 0.0,
+     "max_abs_per_helicity_shift": 3.46423192333676e-08
+    },
+    "spin_sum_gg/bare": {
+     "wrong_sheet_nl1_spin_sum_shift": 1.4200663244469158e-05,
+     "wrong_sheet_nl1_shift_over_nl1_master_error": 869185.7235441068,
+     "wrong_sheet_nl2_spin_sum_shift": 0.0,
+     "uv_counterterm_sign_flip_nl2_rel_shift": 0.0,
+     "T_F_1_instead_of_half_nl2_multiplier": 4.0,
+     "n_l_4_instead_of_5_total_shift": 3.228122440823997e-06,
+     "n_l_4_instead_of_5_total_shift_over_total_error": 7.117453323718218
+    },
+    "spin_sum_gg/renormalized": {
+     "wrong_sheet_nl1_spin_sum_shift": 1.420066324446924e-05,
+     "wrong_sheet_nl1_shift_over_nl1_master_error": 10307.878441080458,
+     "wrong_sheet_nl2_spin_sum_shift": -2.117582368135751e-22,
+     "uv_counterterm_sign_flip_nl2_rel_shift": 1.0397997762689657,
+     "T_F_1_instead_of_half_nl2_multiplier": 4.0,
+     "n_l_4_instead_of_5_total_shift": 6.723852715385826e-06,
+     "n_l_4_instead_of_5_total_shift_over_total_error": 17.235815395861394
+    },
+    "scale_mu_mt_gg/bare": {
+     "nl2_1_at_mu_mt": 6.334427098531857e-08,
+     "rg_prediction": 6.334427098531861e-08,
+     "rel_residual": 6.268075831474599e-16,
+     "independent_study": 6.334427098531858e-08
+    }
+   }
+  },
+  "checks": {
+   "gg_profile_vs_released_light_max_rel": {
+    "0": 0.0,
+    "1": 2.6309487144277444e-16,
+    "2": 3.456720352365131e-16,
+    "-1": 1.553100276560794e-149
    }
   }
  },

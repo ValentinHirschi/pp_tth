@@ -20,6 +20,9 @@ Steps (each a separate `python -B` process, single-threaded BLAS/OpenMP):
   controls     assemble_square.py: hybrid, independent, 16 control variants, mu = m_t
   summarize    S[1] tables, pairs, signed helicity values
   helicity     per-helicity errors and sensitivities (new, values unchanged)
+  light_reference  the analytic light loop re-evaluated in 60-digit decimal arithmetic (stdlib only)
+  light_precision  n_l^2 precision: exact analytic route vs the historical subset route, allowance, controls, and
+                   the independent 80-digit study (fixtures/light_precision_digest.json)
 then the checks below and a comparison with the tracked signed results results_eps1.json.
 """
 import argparse
@@ -43,6 +46,7 @@ RELEASE = HERE / "results_eps1.json"
 MANIFEST = FIX / "manifest.json"
 REVIEW_SHA256 = "0c1c322e5f17c5e13d6ca29aa729eca2afca17620f81d0f43edef46410a98ecb"
 REFINEMENT_SHA256 = "0bb4431262736295a28d3d328de0fc39a9ccae8505cbb2500ec30ba234c8f06a"
+LIGHT_PRECISION_SHA256 = "5e170dee4b664be163f0ef22ba07f1c1b61b152ed21761e68f10aa5f258cf525"   # the 80-digit study
 KEYS = [f"{ch}/{s}" for ch in ("qqbar", "gg") for s in ("bare", "renormalized")]
 PIECES = ("total", "nl0", "nl1", "nl2")
 N_L = 5
@@ -56,10 +60,11 @@ PUBLIC_INPUTS = [  # tracked inputs of the 500gev-positive release read by this 
     "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json",
     "one_loop_squared/fixtures/squared_expected_500gev_positive.json",
     "one_loop_squared/replay_squared.py", "one_loop_squared/physical_box_pentagon/secdec1l.py",
-    "examples/one_loop_squared_eps1_weights.rs", "examples/support/full_comparison.rs"]
+    "examples/one_loop_squared_eps1_weights.rs", "examples/support/full_comparison.rs",
+    "light_squared_double_virtual/fixtures/summary.json"]   # adjacent public n_l^2 reference (gg_light.rs)
 PACKAGE_FILES = ["README.md", "paths.py", "defs.py", "elementary.py", "eval3.py", "collect.py", "square.py",
                  "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "records_check.py", "qualify_components.py",
-                 "release_eps1.py",
+                 "light_reference.py", "light_precision.py", "release_eps1.py",
                  "archive_eps1.py", "digest_review.py", "regen_weights.sh", "launch.sh", "jobs-1.txt", "jobs-2.txt", "jobs-3.txt",
                  "jobs-4.txt", "test_release_eps1.py", "results_eps1.json"]
 FRESH_DEFAULT = [  # (record key, eval3 arguments): the stored primaries are tag a
@@ -172,15 +177,37 @@ ERROR_SCOPE = {
     "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, "
                    "see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: "
                    "exact-table error",
-    "flavour_errors": "separate linear errors of nl0, nl1, nl2 from the exact derivatives with respect to every cell "
-                      "(same cell errors); they are not additive: use the total's own error for the total",
+    "flavour_errors": "separate linear errors of nl0, nl1, nl2 = master_cells_scalar_only (exact derivatives with "
+                      "respect to every master cell, same cell errors) + light_analytic_evaluation_and_storage (the "
+                      "allowance of the analytic light loop below, propagated linearly); components per piece in "
+                      "flavour_error_components. They are not additive: use the total's own error for the total",
+    "light_loop": "both channels: the exact analytic one-loop light-quark loop per flavour, q qbar the massless bubble "
+                  "ratio times the Born (as released), gg the exact D-dimensional projection C_gg(D) B_0(s; 0, 0) J_h "
+                  "[T^a, T^b] (light precision update; it replaces the 11897a9 contraction of the 30-graph binary64 "
+                  "light-subset weights, kept as a diagnostic). L has no master-cell dependence, so the scalar-only "
+                  "(master_cells) error of nl2 is exactly 0; its numerical error is the explicit "
+                  "light_analytic_evaluation_and_storage allowance: 16 ulp (u = 2^-53) of every entry of L_p, "
+                  "propagated linearly into nl2, nl1 and nl0 (measured against the independent 80-digit study: "
+                  "0.009-0.31 of the allowance, results/<key>/light_precision)",
+    "weight_roundoff": "binary64 roundoff of the full-weight IBP contraction (total, nl0, nl1) is not in the budget "
+                       "(~1e-12 relative, see not_in_budget); the n_l^2 cells use no IBP weights. The weight roundoff "
+                       "of the historical light-subset route (8.3e-20 / 1.0e-19 on gg nl2, 9370x / 3653x its "
+                       "master-only error) is a diagnostic in results/gg/*/light_precision/historical_subset_route",
+    "chart": "every error is numerical at the fixed binary64 chart BankPoint::from_point; the chart offset to the "
+             "exact-decimal on-shell event is a shift of the evaluation point, not budgeted (for nl2 it is "
+             "quoted per key: light_precision/nl2_chart_offset_decimal_onshell_minus_binary64)",
+    "per_event": "all values and errors refer to one fixed phase-space point (the archived 500 GeV event): they are "
+                 "numerical uncertainties of fixed-point values, not phase-space, Monte Carlo or parametric "
+                 "(m_t, mu, PDF) uncertainties",
     "correlated_diagnostic": "independent review: propagating errors per raw integration record (shared pinch "
                              "integrals enter several masters with opposite signs, e.g. the gg 44 box pinch in gg 44, "
                              "71, 75) gives 8.9-9.4x (gg) and ~80x (q qbar) smaller errors; diagnostic only, the "
                              "published error stays the conservative uncorrelated sum",
     "not_in_budget": ["binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a shift of the "
                       "evaluation point, not a numerical error; not evaluated at eps^3)",
-                      "projection and numerator roundoff (~1e-12 relative, as in 500gev-positive)",
+                      "projection and numerator roundoff of the full-weight contraction of the total, nl0 and nl1 "
+                      "(~1e-12 relative, as in 500gev-positive); the n_l^2 cells carry the explicit light allowance "
+                      "instead (see light_loop)",
                       "correlations between cells (see correlated_diagnostic)",
                       "systematics shared by both representations (same evaluator; see calibration)"],
 }
@@ -254,6 +281,8 @@ def derive_release(work, fix, elem_check):
     corr = json.loads((R / "control_runs/independent_corrected_elementary.json").read_text())
     review = json.loads((fix / "review_milestone.json").read_text())
     rtab = json.loads((fix / "review_tables.json").read_text())
+    lp = json.loads((R / "light_precision.json").read_text())
+    dig = json.loads((fix / "light_precision_digest.json").read_text())
     res = {}
     for k in KEYS:
         ch, sch = k.split("/")
@@ -262,12 +291,18 @@ def derive_release(work, fix, elem_check):
         d = s["decomposition_independent"]
         hw = hel["channels"][k]
         rr = rtab["raw_record_correlation"][ch][sch]
+        lk = lp["keys"][k]
+        allow = lk["allowance_light_evaluation_and_storage"]
+        fm = hel["flavour_errors"][k]
         res[k] = {
             "S1_total_nl5": ip["total"], "nl0": ip["nl0"], "nl1": ip["nl1"], "nl2": ip["nl2"],
             "physical_sum_check": ip["nl0"] + N_L * ip["nl1"] + N_L ** 2 * ip["nl2"],
             "error_linear_estimated": s["independent_positive_error_linear"],
             "error_by_master_power": s["independent_positive_error_by_master_power"],
-            "flavour_errors_linear_estimated": {p: hel["flavour_errors"][k][p] for p in ("nl0", "nl1", "nl2")},
+            "flavour_errors_linear_estimated": {p: fm[p] + allow[p] for p in ("nl0", "nl1", "nl2")},
+            "flavour_error_components": {p: {"master_cells_scalar_only": fm[p],
+                                             "light_analytic_evaluation_and_storage": allow[p]}
+                                         for p in ("nl0", "nl1", "nl2")},
             "error_diagnostics_from_review": {
                 "correlated_raw_record_L1": rr["correlated_raw_record_L1_error"],
                 "correlated_raw_record_quadrature": rr["correlated_raw_record_quad_error"],
@@ -282,7 +317,10 @@ def derive_release(work, fix, elem_check):
             "flavour_closure": s["flavour_closure"],
             "hybrid_variant": {"total": s["hybrid_release_inputs"]["total"],
                                "error_linear_estimated": s["hybrid_release_inputs_error_linear"],
-                               "pieces": s["hybrid_release_inputs"]},
+                               "pieces": s["hybrid_release_inputs"],
+                               "light_route": "the same exact analytic light loop as the central variant (n_l split "
+                                              "at fixed M1); light_precision/hybrid_* gives the change from 11897a9"},
+            "light_precision": light_key_block(ch, lk, hel["flavour_errors_subset_historical"][k]),
             "helicity": [{x: h[x] for x in ("helicity", "S1", "error_linear", "error_by_master_power",
                                             "largest_cells", "wrong_sheet_eps3_shift",
                                             "wrong_sheet_shift_over_helicity_error")}
@@ -300,9 +338,12 @@ def derive_release(work, fix, elem_check):
     cells3 = [c for c in ind["channels"]["gg"]["results"]["renormalized"]["all_cells"] if c["power"] == 3]
     e77 = sum(c["contribution"] for c in cells3 if c["column"] == 77) / sum(c["contribution"] for c in cells3)
     return {
-        "schema": "one_loop_squared.eps1_500gev.results/2",
+        "schema": "one_loop_squared.eps1_500gev.results/3",
         "status": "released after independent physics review: numerical values VERIFIED; modelled errors "
-                  "PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS",
+                  "PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS. Light precision "
+                  "update: the n_l^2 cells use the exact analytic light loop with an explicit numerical allowance "
+                  "(targeted precision improvement after an independent 80-digit study; totals, pairs, helicity "
+                  "values and their errors unchanged)",
         "tags": TAGS, "error_scope": ERROR_SCOPE,
         "central_variant": "independent_positive: OneLOop eps^-2..0 (as released) + this campaign's direct "
                            "physical-sheet eps^1, eps^2, eps^3 for all 69 distinct 3-5-line masters + exact "
@@ -348,10 +389,94 @@ def derive_release(work, fix, elem_check):
                 "pre_edit_27_boxes_independent_verification"],
         },
         "refinement": refinement_block(work, fix, res),
+        "light_precision": light_block(lp, dig),
         "costs_and_provenance": costs_and_provenance(fix),
         "controls": {"mu_law_bare_S1": ctrl["mu_law_bare_S1"], "hybrid_minus_independent": ctrl["hybrid_minus_independent"],
                      "shift_over_error": {n: {k: v["shift_over_error"] for k, v in row.items()}
                                           for n, row in ctrl["controls"].items() if n.endswith("/independent")}},
+    }
+
+
+def light_key_block(ch, lk, hist_err):
+    keep = ("nl2_80_digit_binary64_chart", "nl2_80_digit_exact_decimal_onshell_chart",
+            "nl2_decimal_reference_same_binary64_inputs", "nl2_after_minus_80_digit",
+            "nl2_after_minus_80_digit_over_allowance", "nl2_after_minus_decimal_reference",
+            "nl2_decimal_reference_minus_80_digit", "nl2_chart_offset_decimal_onshell_minus_binary64",
+            "nl2_light_squared_double_virtual_public", "nl2_after_minus_light_squared_public",
+            "nl2_500gev_positive_archived", "nl2_after_minus_500gev_positive",
+            "before_11897a9", "change", "hybrid_before_11897a9", "hybrid_change", "flavour_closure_after",
+            "mode_B_fixed_A", "historical_subset_route", "per_helicity_nl2")
+    out = {"route": ("analytic massless bubble ratio times the Born (unchanged since the release)" if ch == "qqbar" else
+                     "exact D-dimensional projection C_gg(D) B_0(s; 0, 0) J_h [T^a, T^b] (new; 11897a9 contracted the "
+                     "30-graph binary64 light-subset weights)"),
+           "before_11897a9_flavour_errors_master_only": hist_err}
+    out.update({x: lk[x] for x in keep if x in lk})
+    return out
+
+
+def light_block(lp, dig):
+    """The light precision update (global part of results_eps1.json)."""
+    g = {s: lp["keys"][f"gg/{s}"]["historical_subset_route"] for s in ("bare", "renormalized")}
+    return {
+        "scope": "targeted precision improvement of the light-only n_l^2 cells (and, at the 1e-16 level, the n_l^0 / "
+                 "n_l^1 residues) of S[1]. It is not an invalidation of the 500 GeV result: the measured error of the "
+                 "11897a9 gg nl2 cells (2.3e-13 / 1.4e-13 relative) was inside the projection-roundoff exclusion "
+                 "(~1e-12 relative) of error_scope.not_in_budget, but it was 9370x / 3653x the master-only error "
+                 "printed next to those cells. Totals, pairs, helicity values and all total errors are unchanged; "
+                 "500gev-positive and S[n <= 0] are unchanged (no erratum)",
+        "convention": "mode A: M1 from the full native weights held fixed, L exact, A = M1 - 5 L, so total = nl0 + "
+                      "5 nl1 + 25 nl2 identically. Mode B (A of the 11897a9 route held fixed) is a control: its total "
+                      "shift is binary64-negligible (results/gg/*/light_precision/mode_B_fixed_A)",
+        "independent_study": {
+            "digest": "fixtures/light_precision_digest.json", "milestone_sha256": LIGHT_PRECISION_SHA256,
+            "pinned_commit": dig["pinned_commit"], "working_precision_digits": dig["working_precision_digits"],
+            "verdict": dig["verdict"], "objections": dig["objections"], "evidence_sha256": dig["evidence_sha256"],
+            "scope": "independent 80-digit first-principles derivation (exact D-dimensional Feynman-parameter "
+                     "projection, two bubble routes, covariant traces and explicit helicity spinors) at the pinned "
+                     "binary64 and exact-decimal charts; shares only the public inputs pinned at 11897a9"},
+        "review_decisions": [
+            {"objection": "O1 gg nl2 printed with master-only errors 8.9e-24 / 2.8e-23 next to values off by "
+                          "8.3e-20 / 1.0e-19",
+             "decision": "corrected at the source: assemble_square.light_series evaluates the exact analytic gg loop "
+                         "(the study's option 2); the published nl2 error is the explicit allowance; the old cells "
+                         "and errors are kept as before_11897a9 and historical_subset_route"},
+            {"objection": "O2 post-projection cancellation in weights_gg_L5_subset (spurious p = -1, 0 rows, p = 1..5 "
+                          "roundoff)",
+             "decision": "the subset weights no longer enter any published value; the decomposition is recomputed by "
+                         "light_precision.py and checked against the study (4 ulp); the fixture is kept unchanged"},
+            {"objection": "O3 q qbar nl2 printed as +/- 0",
+             "decision": "master_cells_scalar_only stays exactly 0 (analytic) and the explicit allowance is added "
+                         "(1.9e-19 / 1.4e-19; measured 1.6e-21 / 3.6e-21 against 80 digits)"},
+            {"objection": "option 1 (qualification only)",
+             "decision": "not taken alone: the values themselves are corrected, and the qualification is kept in "
+                         "error_scope and the README"}],
+        "allowance": "16 ulp (u = 2^-53) of every entry of the light loop L_p (bare; renormalized including the "
+                     "counterterm times the Born), propagated linearly: nl2 2|L|^T|G| dL, nl1 2|A|^T|G| dL + "
+                     "10|L|^T|G| dL, nl0 10|A|^T|G| dL. It covers binary64 evaluation of the Laurent profile and "
+                     "storage of the binary64 inputs (J_h, B_h); it is an estimate, not a certified bound",
+        "reference": {"module": "light_reference.py", "precision_digits": 60,
+                      "scope": "standard-library decimal re-evaluation of the same analytic formula from the same "
+                               "binary64 inputs (own pi, zeta_k, series algebra and Grams): after - reference is the "
+                               "binary64 evaluation error, reference - 80-digit the input storage (J_h, B_h)"},
+        "conditioning_gg_historical_actual_over_master_only": {s: g[s]["actual_over_master_only"] for s in g},
+        "origin_of_spurious_coefficients": "the exporter projects the 30 closed-light-quark graphs (triangles and "
+            "the vacuum-polarization bubble) onto the s-channel bubble master after IBP in binary64. Analytically "
+            "the vertex part V0 cancels the bubble for all D and only C_gg(D) = O(eps) times the commutator current "
+            "survives, so the weights at p = -1 and 0 vanish; numerically terms of size abs_term_sum ~ 1.9e4 / 6.2e4 "
+            "cancel to 3.4e-15 / 7.5e-14 (factors 5.6e18 / 8.2e17), and these spurious weights multiply the bubble's "
+            "1/eps pole and finite part. The same cancellation leaves Furry-theorem violation |w0 + w1| <= 1.7e-14, "
+            "colour-singlet leakage |w2| <= 2.6e-15 and nonzero entries for the opposite-gluon-helicity states, all "
+            "identically zero in the analytic route (subset_row_audit)",
+        "subset_row_audit": lp["subset_row_audit"],
+        "sheet_and_helicity": {
+            "statement": "bare nl2 is sheet blind both spin-summed and per helicity (L = g(eps) J (1,-1,0) factorizes, "
+                         "|g|^2 does not see the sign of i0); renormalized gg nl2 is sheet blind only in the spin sum "
+                         "(Im of the summed Born-light overlap vanishes) but resolves the +-i0 sheet per helicity "
+                         "(shifts up to 3.46e-8, swapping h <-> -h); nl1 = 2Re<A|L> resolves the sheet even in the "
+                         "spin sum (gg 1.42e-5, q qbar 4.61e-4, >= 1e4 x its error). Helicity sensitivity is not "
+                         "spin-sum sensitivity",
+            "controls": lp["controls"]},
+        "checks": lp["checks"],
     }
 
 
@@ -488,8 +613,10 @@ def check_against_review(doc, review, fails):
         if not close(r["error_linear_estimated"], v["candidate_linear_error"], 1e-12):
             fails.append(f"review {k}: error differs")
         for p, e in v["flavour_piece_linear_errors"].items():
-            if not close(r["flavour_errors_linear_estimated"][p], e, 1e-8, 1e-30):
-                fails.append(f"review {k}: flavour error {p} {r['flavour_errors_linear_estimated'][p]!r} vs {e!r}")
+            # the review reconstructed the 11897a9 (light-subset route, master cells only) flavour errors
+            mine = r["light_precision"]["before_11897a9_flavour_errors_master_only"][p]
+            if not close(mine, e, 1e-8, 1e-30):
+                fails.append(f"review {k}: historical flavour error {p} {mine!r} vs {e!r}")
         hw = r["helicity_wrong_sheet"]
         for mine, theirs in (("wrong_sheet_min_abs_shift_over_helicity_error", "min_shift_over_sigma_h_all"),
                              ("wrong_sheet_max_abs_shift_over_helicity_error", "max_shift_over_sigma_h_all"),
@@ -499,6 +626,32 @@ def check_against_review(doc, review, fails):
                 fails.append(f"review {k}: {mine} {hw[mine]!r} vs {ws[k][theirs]!r}")
         if abs(r["corrected_elementary_shift"]) > 1e-14:
             fails.append(f"{k}: corrected tadpole/bubble table moves S[1] by {r['corrected_elementary_shift']:.2e}")
+
+
+def check_light_release(doc, dig, fails):
+    """n_l^2 cells of a results document against the pinned independent 80-digit study (fixtures digest, not the
+    document's own copy), and the structure of the flavour errors."""
+    from decimal import Decimal, getcontext
+    getcontext().prec = 90
+    for k in KEYS:
+        r = doc["results"][k]
+        c = r["flavour_error_components"]
+        for p in ("nl0", "nl1", "nl2"):
+            a, m = c[p]["light_analytic_evaluation_and_storage"], c[p]["master_cells_scalar_only"]
+            if not (math.isfinite(a) and a > 0 and math.isfinite(m) and m >= 0):
+                fails.append(f"light {k} {p}: missing, zero or non-finite error component")
+            elif not close(r["flavour_errors_linear_estimated"][p], a + m, 1e-14):
+                fails.append(f"light {k} {p}: flavour error is not the sum of its components")
+        a2 = c["nl2"]["light_analytic_evaluation_and_storage"]
+        if c["nl2"]["master_cells_scalar_only"] != 0.0:
+            fails.append(f"light {k}: the analytic light loop has a master-cell error")
+        if not a2 <= 1e-13 * abs(r["nl2"]):
+            fails.append(f"light {k}: nl2 allowance {a2!r} is not a binary64-level allowance")
+        x80 = Decimal(dig["eps1_order_summary"][k]["independent_binary64_hel"])
+        d = float(Decimal(float(r["nl2"])) - x80)
+        if not abs(d) <= a2:
+            fails.append(f"light {k}: nl2 {r['nl2']!r} differs from the independent 80-digit value by {d:.3e} "
+                         f"(allowance {a2:.3e})")
 
 
 # ------------------------------------------------------------------------------------------ checks
@@ -669,6 +822,9 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     rt = json.loads((fix / "review_tables.json").read_text())
     if rt.get("review_milestone_sha256") != REVIEW_SHA256:
         raise Refused("review_tables.json was not digested from the pinned review")
+    dig = json.loads((fix / "light_precision_digest.json").read_text())
+    if dig.get("independent_milestone_sha256") != LIGHT_PRECISION_SHA256:
+        raise Refused("light_precision_digest.json was not digested from the pinned independent light study")
     tmp = None
     if work is None:
         tmp = tempfile.mkdtemp(prefix="eps1-500gev-")
@@ -713,6 +869,9 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
         shutil.copy(fix / "controls.json", R / "controls.json")
     step(work, [HERE / "summarize.py"], log)
     step(work, [HERE / "helicity.py"], log)
+    step(work, [HERE / "light_reference.py"], log)
+    step(work, [HERE / "light_precision.py"], log)
+    fails.extend(f"light precision: {x}" for x in json.loads((R / "light_precision.json").read_text())["failures"])
     step(work, [HERE / "qualify_components.py", fix / "refinement_boxes.json"], log)
     # observable effect of the corrected tadpole/bubble table (the published S[1] keeps the frozen inputs)
     shutil.copy(R / "elementary_corrected.json", R / "elementary.json")
@@ -739,11 +898,13 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     check_release_doc(doc, fails)
     check_against_review(doc, json.loads((fix / "review_milestone.json").read_text()), fails)
     check_refinement(doc, json.loads((fix / "refinement_milestone.json").read_text()), fails)
+    check_light_release(doc, dig, fails)
     tracked = None
     if release_path is not None and Path(release_path).exists():
         tracked = json.loads(Path(release_path).read_text())
         try:
             check_release_doc(tracked, fails)
+            check_light_release(tracked, dig, fails)
         except (KeyError, TypeError) as e:
             fails.append(f"{release_path}: missing or malformed field {e}")
         compare_docs(doc, tracked, "results_eps1", fails)

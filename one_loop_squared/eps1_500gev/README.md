@@ -10,6 +10,8 @@ An independent physics review checked the result. It found the numerical values 
 
 A later independent [refinement](#independent-refinement-after-the-review) checked the remaining gg masters. After it, all 82 gg columns and all 33 q q̄ columns have independent ε³ checks, and 64 of the 69 distinct 3–5-line masters are in the tight tier. It found three shared gg boxes whose ε³ error the factor-5 model undercovers. Those cells are qualified separately, and the published values and errors are unchanged.
 
+A later [light precision update](#light-loop-precision-n_l²) changed how the light-only n_l² cells are computed. The gg light loop is now the exact analytic projection C_gg(D)·B₀·J, as the q q̄ loop already was. The n_l² errors are an explicit numerical allowance, checked against an independent 80-digit study. gg n_l² moves by −8.29e−20 (bare) and −1.01e−19 (renormalized). This is a **targeted precision improvement, not an invalidation**: totals, pairs, helicity values and all total errors are unchanged.
+
 It is **not** the Born–two-loop interference 2Re⟨M0|M2⟩ and not a complete double virtual. It is not a CDR result and adds no finite-amplitude coverage: M1 through ε² is the released one, and only the ε³ coefficient of M1 (needed for S[1]) is new. Everything in `500gev-positive` is unchanged:
 
 - its S[n ≤ 0] and n_l² values,
@@ -17,11 +19,12 @@ It is **not** the Born–two-loop interference 2Re⟨M0|M2⟩ and not a complete
 - the historical 1 TeV / 500 GeV modes of `replay_squared.py`.
 
 ```sh
-python -B one_loop_squared/eps1_500gev/release_eps1.py            # S[1] table (≈ 10–15 s, NumPy only)
+python -B one_loop_squared/eps1_500gev/release_eps1.py            # S[1] table (≈ 15 s, NumPy only)
 python -B one_loop_squared/eps1_500gev/release_eps1.py --check    # replay + all checks, exit 1 on failure, 2 on refusal
 python -B one_loop_squared/eps1_500gev/release_eps1.py --out F.json   # full report: pairs, helicities, controls, timings
 python -B one_loop_squared/eps1_500gev/release_eps1.py --fresh    # + re-integrate two masters from scratch (≈ 15 min on a loaded host)
 python -B -m unittest discover -s one_loop_squared/eps1_500gev -p 'test_release_eps1.py' -v
+python -B one_loop_squared/eps1_500gev/light_reference.py --print   # n_l² in 60-digit decimal, standard library only
 ```
 
 The signed results are in [`results_eps1.json`](results_eps1.json). `--check` recomputes them from the fixtures and compares.
@@ -42,16 +45,22 @@ Every ± is an **estimated** linear worst-case error, not a rigorous bound (see 
 
 | Channel | Scheme | S[1] total (n_l = 5) | ± total | n_l⁰ | n_l¹ | n_l² |
 |---|---|---:|---:|---:|---:|---:|
-| q q̄ | renormalized | −4.6680276571e−02 | 2.9e−09 | −5.8130930989e−02 ± 2.9e−09 | +2.4801319902e−03 ± 2.8e−11 | −3.8000221309e−05 ± 0 |
-| q q̄ | bare | −1.0172567349e−01 | 4.0e−09 | −1.2159208991e−01 ± 4.2e−09 | +4.2088989737e−03 ± 5.5e−11 | −4.7123137963e−05 ± 0 |
-| gg | renormalized | −2.9024082930e−01 | 3.9e−07 | −2.8691074845e−01 ± 3.8e−07 | −6.6228069641e−04 ± 1.4e−09 | −7.4709474615e−07 ± 3e−23 |
-| gg | bare | −4.5015043987e−01 | 4.5e−07 | −4.4932751532e−01 ± 4.5e−07 | −1.6279150965e−04 ± 1.6e−11 | −3.5868027120e−07 ± 9e−24 |
+| q q̄ | renormalized | −4.6680276571e−02 | 2.9e−09 | −5.8130930989e−02 ± 2.9e−09 | +2.4801319902e−03 ± 2.8e−11 | −3.8000221309e−05 ± 1.4e−19 |
+| q q̄ | bare | −1.0172567349e−01 | 4.0e−09 | −1.2159208991e−01 ± 4.2e−09 | +4.2088989737e−03 ± 5.5e−11 | −4.7123137963e−05 ± 1.9e−19 |
+| gg | renormalized | −2.9024082930e−01 | 3.9e−07 | −2.8691074845e−01 ± 3.8e−07 | −6.6228069641e−04 ± 1.4e−09 | −7.4709474615e−07 ± 1.2e−20 |
+| gg | bare | −4.5015043987e−01 | 4.5e−07 | −4.4932751532e−01 ± 4.5e−07 | −1.6279150965e−04 ± 1.6e−11 | −3.5868027120e−07 ± 1.4e−21 |
 
-**Flavour errors.** Each flavour error comes from the exact derivatives of that piece with respect to every master cell, using the same cell errors. The flavour errors are **not additive**: use the total's own error for the total.
+**Flavour errors.** Each flavour error has two parts, listed in `flavour_error_components`:
 
-- The q q̄ light loop is the analytic bubble ratio times the Born, so it carries no master error.
-- The n_l² values equal the published `500gev-positive` values (`nl2/1`) to 1e−12 of their scale.
-- The flavour error bars agree with the review's independent reconstruction.
+- **Master cells (scalar-only).** The exact derivatives of that piece with respect to every master cell, with the same cell errors.
+- **Light-loop evaluation and storage.** A 16-ulp binary64 allowance on every entry of the analytic light loop, propagated linearly.
+
+The flavour errors are **not additive**: use the total's own error for the total.
+
+- Both light loops are analytic and have **zero master sensitivity**. The q q̄ loop is the bubble ratio times the Born. The gg loop is C_gg(D)·B₀·J (since the light precision update). Their n_l² error is therefore the allowance alone, measured at 0.009–0.31 of it against 80 digits ([below](#light-loop-precision-n_l²)).
+- n_l⁰ and n_l¹ change only in the last digits. The allowance adds ≤ 4.7e−17 to their errors, and dropping the old light-subset derivatives changes the master part by ≤ 2.7e−20.
+- The n_l² values equal the published `500gev-positive` values (`nl2/1`) within its modelled errors. They also equal the public [`light_squared_double_virtual`](../../light_squared_double_virtual/README.md) S[1] to ≤ 1 ulp.
+- The historical (11897a9) flavour error bars still agree with the review's independent reconstruction.
 
 ### Pair decomposition
 
@@ -174,7 +183,7 @@ The new ε³ cells are not the dominant uncertainty. The largest single contribu
 ### Not in the budget
 
 - **Chart offset.** The numbers above are numerical errors at a fixed chart, the binary64 chart `BankPoint::from_point`. The binary64 and exact-decimal charts differ by ≤ 3.55e−16 relative per coordinate. Moving from one to the other is a shift of the evaluation point, not an integration error. It is not evaluated at ε³.
-- **Roundoff.** Projection and numerator roundoff, ≈ 1e−12 relative, as in `500gev-positive`.
+- **Roundoff.** Projection and numerator roundoff of the full-weight contraction (total, n_l⁰, n_l¹), ≈ 1e−12 relative, as in `500gev-positive`. The n_l² cells use no IBP weights. They carry the explicit light allowance instead.
 - **Correlations.** See the diagnostic above.
 
 ### Tadpole/bubble endpoint correction
@@ -213,6 +222,105 @@ The helicities sum to S[1] (checked to 1e−12). The q q̄ helicities with equal
 | q q̄ renormalized (8 nonvanishing) | 3,335 – 83,583 | 142,452 – 3,458,031 |
 
 The campaign summary divided single-helicity shifts by the spin-summed error (56–4,350). That comparison is replaced by this one, which agrees with the review.
+
+## Light-loop precision (n_l²)
+
+This update is grounded in an independent 80-digit study of the n_l² cells (`fixtures/light_precision_digest.json`; study SHA-256 5e170dee…, pinned at 11897a9). The study verified all five of its evidence files and the 14 public inputs it pins. It found that the 11897a9 gg n_l² cells were degraded by binary64 cancellation in the light-subset weights. The error was 2.3e−13 / 1.4e−13 relative, which is 9,370× / 3,653× the master-only error printed next to them. **This was inside the documented ≈ 1e−12 projection-roundoff exclusion.** It is therefore a targeted precision improvement, not an invalidation of the 500 GeV result. `500gev-positive` was verified accurate and needs no erratum.
+
+### What changed, at the source
+
+`assemble_square.light_series` now evaluates the gg light loop analytically:
+
+L_gg(ε) = LOOP·T_F·C_gg(D)·B₀(s; 0, 0)·J_h·(1, −1, 0), with C_gg(D) = 2(D−4)/[(D−2)(D−1)] = C_bub(D)·ε/(2(1−ε)²).
+
+- **Colour basis:** (TᵃTᵇ, TᵇTᵃ, δ). The (1, −1, 0) vector is the commutator [Tᵃ, Tᵇ].
+- **Profile:** the same bubble ratio r(ε) (`replay_squared.massless_bubble_ratio`) as q q̄, times ε/(2(1−ε)²).
+- **Current:** J_h is the released light-quark current of `squared_amplitudes_500gev_positive.json` (`light_error_scale`), at the pinned kinematics, HV helicities, μ² = 1 GeV² and the S_ε normalization. The profile reproduces the released light amplitudes at every order to ≤ 3.5e−16 relative.
+- **Convention (mode A):** M1 from the full native weights is held fixed and A = M1 − 5L. Then total = n_l⁰ + 5·n_l¹ + 25·n_l² holds identically. Only the n_l split moves; every total and its error is unchanged.
+- **Historical route:** `--light-route subset` reproduces the 11897a9 contraction bit for bit (`results/<key>/light_precision/before_11897a9`). The light-subset weight fixtures are unchanged.
+
+### Before, after and 80 digits
+
+S[1] n_l² (GeV⁻²). All differences are taken at unrounded magnitude, using the exact binary value minus the 80-digit decimal.
+
+| | 11897a9 (before) | Now (after) | 80-digit study (binary64 chart) | After − 80 digits | Allowance | Before − 80 digits |
+|---|---:|---:|---:|---:|---:|---:|
+| gg bare | −3.5868027120258334e−07 | −3.5868027120266625e−07 | −3.58680271202666668e−07 | +4.20e−22 | 1.35e−21 | +8.33e−20 |
+| gg renormalized | −7.470947461538794e−07 | −7.470947461539806e−07 | −7.47094746153982220e−07 | +1.57e−21 | 1.24e−20 | +1.03e−19 |
+| q q̄ bare | −4.712313796308856e−05 | unchanged | −4.71231379630885591e−05 | −1.63e−21 | 1.88e−19 | −1.63e−21 |
+| q q̄ renormalized | −3.800022130894729e−05 | unchanged | −3.80002213089472954e−05 | +3.58e−21 | 1.40e−19 | +3.58e−21 |
+
+- **Changes from 11897a9.**
+  - gg bare: n_l² −8.290334971251465e−20; n_l⁰ −5.551115123125783e−17 and n_l¹ −1.4148838350935833e−17 (1 ulp each).
+  - gg renormalized: n_l² −1.0122043719688889e−19; n_l⁰ +1.1102230246251565e−16 and n_l¹ −1.0950441942103595e−17.
+  - Totals: 0.0 everywhere. q q̄: 0.0 everywhere.
+  - The hybrid variant moves the same way (`hybrid_change`).
+- **Errors.** The n_l² error was a master-only 8.9e−24 / 2.8e−23 (gg) and 0 (q q̄). It is now master 0 plus the allowance. The measured after − 80-digit difference is 0.31 / 0.13 (gg) and 0.009 / 0.026 (q q̄) of that allowance.
+- **Where the residual comes from.** The 60-digit decimal reference `light_reference.py` uses the same binary64 inputs. Relative to it:
+  - Binary64 evaluation error (after − reference): +1.24e−22 / +2.68e−22 (gg), +4.41e−21 / +8.44e−21 (q q̄).
+  - Input storage of J_h and B_h (reference − 80 digits): +2.96e−22 / +1.30e−21 (gg), −6.04e−21 / −4.86e−21 (q q̄).
+- **Chart (not budgeted).** The exact-decimal on-shell event minus the binary64 chart shifts n_l² by +9.0e−23 / +1.26e−22 (gg) and +1.18e−20 / +9.5e−21 (q q̄). This is a shift of the evaluation point, as for every other number here.
+- **Adjacent references.**
+  - The public `light_squared_double_virtual` S[1] (`gg_light.rs`) is equal for gg bare and q q̄ bare. It differs by 1 ulp for gg renormalized (−1.06e−22) and q q̄ renormalized (+6.8e−21).
+  - The `500gev-positive` `nl2/1` cells differ by 1.6e−22 / 3.2e−22 (gg) and 2.0e−20 (q q̄), within their modelled errors of 2.7e−21 / 2.5e−20 / 3.8e−19 / 2.8e−19.
+- **Mode B (A of 11897a9 held fixed, total recomputed).** In one summation order the total shifts by −5.55e−17 (gg bare) and 0.0 (gg renormalized), as the study found. Against the published total, which uses another summation order, the shift is −1.67e−16 and −5.55e−17. Both are ≤ 3 ulp of the total and ≤ 3.7e−10 of its error, so they are negligible.
+
+The study quotes q q̄ differences of 8.5e−22 / 5.4e−21 and gg differences of 8.3328e−20 / 1.02820e−19. It subtracts the shortest decimal repr of the binary64 value; this README subtracts the exact binary value. The two differ by < ½ ulp.
+
+### The historical subset route (diagnostic)
+
+11897a9 contracted the 30-graph binary64 light-subset weights (`weights_gg_L5_subset.json.gz`) with the bubble master. In binary64 the projection cancels after the graphs are combined:
+
+- **Spurious rows.** Analytically, the triangle vertex part cancels the vacuum-polarization bubble for every D, and only C_gg(D) = O(ε) times the commutator current survives. The weights at p = −1 and 0 should therefore vanish. Instead, terms of size abs_term_sum ≈ 1.9e4 and 6.2e4 cancel only to 3.4e−15 and 7.5e−14 (factors 5.6e18 and 8.2e17), and these spurious weights multiply the bubble's pole and finite part.
+- **Symmetry leakage.** The same cancellation leaves Furry-theorem violation |w₀ + w₁| ≤ 1.7e−14, colour-singlet leakage |w₂| ≤ 2.6e−15 and nonzero entries in the 8 opposite-gluon-helicity states. All of these are identically zero in the analytic route (`light_precision.subset_row_audit`, checked against the study to 1e−9).
+
+The exact additive decomposition of the old error, recomputed by `light_precision.py` and checked against the study to 4 ulp:
+
+| | Spurious p = −1 | Spurious p = 0 | p = 1…5 weight roundoff | Analytic route's binary64 residual | Total (before − 80 digits) |
+|---|---:|---:|---:|---:|---:|
+| gg bare | −3.46e−20 | +1.41e−19 | −2.36e−20 | +4.2e−22 | +8.33e−20 |
+| gg renormalized | −3.53e−20 | +1.77e−19 | −3.98e−20 | +1.6e−21 | +1.03e−19 |
+
+How well each error scope described this:
+
+| Error scope | gg bare | gg renormalized | Covers the actual error? |
+|---|---:|---:|---|
+| Published master-only (OneLOop error on B₀⁽⁰⁾ only) | 8.89e−24 | 2.81e−23 | No: **9,369× / 3,652×** too small |
+| Post-cancellation u·\|w\| (study) | 9.5e−23 | 5.0e−22 | No: 879× / 206× |
+| Pre-cancellation u·abs_term_sum (this package's definition) | 8.2e−17 | 2.1e−16 | Yes, at 0.0010 / 0.00049 |
+| Pre-cancellation u·abs_term_sum (study: modulus / RMS) | 4.4e−17 / 8.4e−18 | 8.3e−17 / 1.3e−17 | Yes |
+
+The pre-cancellation radius has its own limitation. abs_term_sum sums only the final accumulation and misses upstream IBP and numerator cancellation. For the p = 1…5 rows alone, the actual gg bare error is 1.74× the study's u·abs_term_sum. These radii are binary64 estimates, not bounds.
+
+### Helicity versus spin-sum sensitivity, and controls
+
+`light_precision.py` runs these controls, and `--check` compares each with the study:
+
+| Control | Result | Study |
+|---|---|---|
+| Wrong bubble sheet (+i0), spin-summed n_l² | 0 within the allowance (all four) | 0.0 |
+| Wrong sheet, gg bare n_l² per helicity | ≤ 6.6e−24 (blind: L factorizes) | 0.0 |
+| Wrong sheet, gg renormalized n_l² per helicity | up to **3.464e−8** (h ↔ −h) | 3.464e−8 |
+| Wrong sheet, n_l¹ spin sum (A fixed) | gg 1.420e−5 (8.7e5 / 1.0e4 σ), q q̄ 4.611e−4 (8.4e6 / 1.6e7 σ) | same |
+| Orientation p_y → −p_y (a reflection: h → −h) | spin sum invariant; gg renormalized per helicity up to 3.464e−8 | 3.464e−8 |
+| Light UV counterterm sign flipped | renormalized n_l² moves by 104.0% (gg) and 48.0% (q q̄); bare 0 | 1.0398 / 0.4802 |
+| T_F = 1 instead of ½ | n_l² × 4 | × 4 |
+| n_l = 4 weights instead of 5 (16 vs 25 on n_l²) | total shift 3.2e−6 / 6.7e−6 (gg: 7.1 / 17 σ), 4.2e−4 / 3.4e−4 (q q̄) | same |
+| Scale μ = m_t, bare n_l² | gg 6.334427098531857e−08, q q̄ −6.91609241568317e−08; RG law to 6e−16 / 1.5e−13 | 6.334427098531858e−08, −6.916092415683172e−08 |
+
+**Helicity sensitivity is not spin-sum sensitivity.** Bare n_l² is blind to the sheet both spin-summed and per helicity. Renormalized gg n_l² is blind only in the spin sum (the summed Born–light overlap is real), but it resolves the sheet per helicity. n_l¹ = 2Re⟨A|L⟩ resolves the sheet even in the spin sum. The per-helicity n_l² values (before, after, 80-digit, decimal reference, sheet and orientation shifts) are in `results/gg/*/light_precision/per_helicity_nl2`. Every one agrees with the study within the allowance.
+
+### Review decisions
+
+| Study finding | Decision |
+|---|---|
+| O1: gg n_l² printed with master-only errors 9e−24 / 3e−23, next to values off by 8.3e−20 / 1.0e−19 | **Corrected at the source** (the study's option 2): analytic gg loop, explicit allowance. The old cells and errors are kept as `before_11897a9` and in `historical_subset_route`. |
+| O2: post-projection cancellation in the subset weights | The subset no longer enters any published value. Its decomposition is published and checked. The fixture is unchanged. |
+| O3: q q̄ n_l² printed as ± 0 | Master part stays exactly 0. The 16-ulp allowance (1.9e−19 / 1.4e−19) is added. |
+| Option 1 (qualification only) | Not taken alone. The values are corrected, and the qualification is kept in `error_scope` and here. |
+| No erratum for `500gev-positive`, S[n ≤ 0], totals, n_l⁰, n_l¹ | Agreed: nothing there changes beyond 1 ulp, and `500gev-positive` is untouched. |
+
+The study's internal radius is < 1e−75. It shares only the public inputs pinned at 11897a9 and no code. Its scripts stay private; their SHA-256 values are in the digest. The independent reference shipped here is `light_reference.py`: a standard-library decimal evaluation of the same formula from the same binary64 inputs, with its own π, ζ_k, series algebra and colour Grams.
 
 ## Coverage of the independent checks
 
@@ -308,6 +416,12 @@ The review checked them for internal consistency:
   - requires the qualified errors to add ≤ 1e−12 and the three-cell substitution to shift S[1] by ≤ 1e−12.
 
   The coherent replacement must be consistent with the published value, and the two central values must agree to 8 significant digits.
+- **Light precision.** The light-precision digest is pinned (ad6fd648…; study 5e170dee…), or the run is refused (exit 2). `light_reference.py` and `light_precision.py` then require:
+  - the analytic gg profile to reproduce the released light amplitudes (≤ 3.5e−16);
+  - `--light-route subset` to reproduce the 11897a9 cells bit for bit, totals unchanged, flavour closure;
+  - every n_l² cell (spin-summed and per helicity) within its allowance of the 80-digit study, and the 60-digit decimal reference within the allowance of both;
+  - the subset row audit, additive decomposition, master-only and radius ratios, Mode B shift, sheet, orientation, UV-sign, T_F, n_l = 4 and μ = m_t controls equal to the study's (1e−9, or a few ulp for differences);
+  - in the signed results: positive error components that add up, master n_l² error 0, allowance ≤ 1e−13 of |n_l²| and |n_l² − 80 digits| ≤ allowance.
 - **Signed results.** Equality (1e−12) with the tracked `results_eps1.json`.
 
 The tests corrupt copies of the inputs and require a refusal (exit 2) or a failure (exit 1):
@@ -318,10 +432,13 @@ The tests corrupt copies of the inputs and require a refusal (exit 2) or a failu
 | A missing tadpole/bubble ε⁴ cell | Refused (exit 2) |
 | A pentagon record refiled under another master's key (wrong parent) | Refused (exit 2) |
 | The sign of ε³ in one box integration, with its hash recomputed | Fails (exit 1) |
-| Light-quark weights × 1.01 (flavour) | Fails (exit 1) |
+| Light-subset weights × 1.01 (flavour; now caught by the historical-route and subset-decomposition checks) | Fails (exit 1) |
 | A square at μ² = m_t² (scale) | Fails (exit 1) |
 | Exchanged bare/renormalized results (scheme) | Fails (exit 1) |
 | Sign, flavour, scheme, scale and top-scheme tags, or zero, missing, shrunk or NaN errors in the results document | Fails (exit 1) |
+| The 11897a9 gg n_l² cell restored in the results document, or its light allowance shrunk | Fails (exit 1, "80-digit" / allowance) |
+| A flipped byte in the light-precision digest (pin) | Refused (exit 2) |
+| One 80-digit study value in the digest moved by 3e−20 (manifest check off) | Fails (exit 1, "80-digit") |
 
 ## Costs and replay scopes
 
@@ -329,7 +446,7 @@ The campaign ran on the shared login node itphlies (384 cores, load 342–532, n
 
 | Scope | Measured | How it was measured |
 |---|---|---|
-| **Cached contraction**: masters from the stored integrations, stored weights, 18 assemblies, controls | campaign 7.8 s; review sandbox 11.8 s; this package ≈ 10–15 s | Wall clock of each replay. The review sandbox ran defs, elementary, collect `--safety 5`, controls and summarize from the frozen campaign, with no integration and no native code, and found 0 ULP S[1] difference. This package's replay also runs records_check, helicity and the corrected-table variant. |
+| **Cached contraction**: masters from the stored integrations, stored weights, 18 assemblies, controls | campaign 7.8 s; review sandbox 11.8 s; this package 15.9 s (13.7 s before the light precision update) | Wall clock of each replay. The review sandbox ran defs, elementary, collect `--safety 5`, controls and summarize from the frozen campaign, with no integration and no native code, and found 0 ULP S[1] difference. This package's replay also runs records_check, helicity and the corrected-table variant, and now `light_reference.py` (1.3–1.8 s), `light_precision.py` (≈ 1 s, including two subset-route assemblies) and the second flavour-error route in `helicity.py` (+0.8 s). |
 | **Same-event fresh spot check**: gg 20 triangle and gg 38 box re-integrated from scratch (`--fresh`) | Clean `git archive` of 825db5d: triangle 11.3 s wall / 7.8 CPU-s, box 835 s wall / 751 CPU-s, total 848 s | Per-record wall/CPU on a host at load ≈ 520. Both are bit-identical to the stored records. It was repeated from a clean `git archive` of a78eda7, which uses the start-time driver hash: triangle 6.4 s, box 782 s wall / 757 CPU-s, again bit-identical. This does not change the published values. |
 | Pre-edit records re-integrated (gg 1658263a…, 3a59fc01…, 618b04cc…) | 765–791 s wall / 732–760 CPU-s each, 3 workers | Bit-identical (Laurent coefficients and evaluation counts) to the stored records stamped with the pre-edit driver hash |
 | **Complete fresh integration** at this event | **167 runs, 30,147.1 CPU-s**, 1.43e10 integrand evaluations; of these **155 runs (29,442.6 CPU-s) enter the result** and 12 superseded λ = 2 D6 pentagon runs (tag `a`, 704.5 CPU-s) do not | Sum of per-process CPU time recorded in each integration record |
@@ -385,6 +502,9 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 - The B2 coherent radius of 8.9e−10 applies to the independently substituted inputs. It is not the error of the published values.
 - The D6 parts of the five top gg pentagons are checked only at macro level and do not tighten σ₅.
 - The chart offset, correlations and ≈ 1e−12 projection/numerator roundoff are not in the budget.
+- The n_l² light allowance (16 ulp per entry of L) is a binary64 estimate, not a certified bound. It is 3–110× the measured difference from the 80-digit study.
+- No change to `500gev-positive`, S[n ≤ 0], the totals or their errors. The light update moves only the n_l split, by ≤ 1.1e−16 (n_l⁰), 1.4e−17 (n_l¹) and 1.0e−19 (n_l²).
+- The 80-digit study's code is private. Only its digest and the portable decimal reference `light_reference.py` ship here.
 
 ## Files
 
@@ -393,13 +513,15 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 | `release_eps1.py` | Entry point: materialize, replay, checks, signed results, `--fresh` |
 | `results_eps1.json` | Signed results with tags, error scope, flavour errors, pairs, per-helicity values and sensitivities, review digest, costs and provenance, controls |
 | `defs.py`, `elementary.py`, `eval3.py`, `collect.py`, `square.py`, `assemble_square.py`, `controls.py`, `summarize.py` | Campaign pipeline, with path roots changed and the review corrections |
-| `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors, separate flavour errors (new) |
+| `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors, separate flavour errors (new; master-only of the exact route, and the historical subset route) |
+| `light_reference.py` | Portable 60-digit decimal reference of the n_l² cells (standard library only; `--print`) (new) |
+| `light_precision.py` | Light precision update: before/after, allowance, 80-digit comparison, historical subset diagnostic, controls (new) |
 | `records_check.py` | Record identity check, independent of the driver hash (new) |
 | `qualify_components.py` | Component-error qualification of gg 49–69 at ε³ from the refinement (new) |
 | `paths.py` | Repository root and work directory (`EPS1_WORKDIR`) |
 | `regen_weights.sh` | Native weights build, export and comparison |
 | `launch.sh`, `jobs-1..4.txt` | Integration job lists as run |
-| `archive_eps1.py`, `digest_review.py` | Maintainer: campaign → fixtures; review and refinement → fixtures (`--refinement`) |
+| `archive_eps1.py`, `digest_review.py` | Maintainer: campaign → fixtures; review, refinement and light study → fixtures (`--refinement`, `--light-precision`) |
 | `test_release_eps1.py` | Replay, corruption/refusal and clean `git archive` tests |
 | `fixtures/weights_*_L5.json.gz` | Native depth-5 weights (both channels) |
 | `fixtures/weights_*_L5_subset.json.gz` | Closed-light-quark subset |
@@ -409,6 +531,7 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 | `fixtures/campaign_timing.json` | Job log and build/export log lines |
 | `fixtures/review_milestone.json`, `fixtures/review_tables.json` | Independent review: verbatim milestone (SHA-256 0c1c322e…), independent tadpole/bubble values, correlation tables |
 | `fixtures/refinement_milestone.json`, `fixtures/refinement_boxes.json` | Independent refinement: verbatim milestone (SHA-256 0bb44312…), pre-frozen ε³ values of gg 49–69 and the ultrafine re-verification of gg 49, 54, 60 |
+| `fixtures/light_precision_digest.json` | Independent 80-digit light study: sanitized digest of its milestone (SHA-256 5e170dee…) and evidence |
 | `fixtures/origin.json`, `fixtures/manifest.json` | Frozen pins, private-source hashes, file manifest |
 | `../../examples/one_loop_squared_eps1_weights.rs` | Native weight exporter |
 

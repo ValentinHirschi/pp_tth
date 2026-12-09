@@ -8,6 +8,8 @@ sum (|dRe| + |dIm|) x abs_error over every supplied cell (same cell errors as th
 assemble_square.py). The wrong-sheet control conjugates every eps^3 cell of the 3-5-line masters and compares the
 per-helicity shift with the per-helicity error (the spin-summed square is blind to Im I^(3)).
 Central variant only (independent_positive). New in the public package; it does not change any S[1] value.
+flavour_errors: master-cell errors of the n_l pieces with the published (exact) light loop, and the historical
+light-subset route (flavour_errors_subset_historical, the errors published at 11897a9).
 """
 import json
 import sys
@@ -91,22 +93,24 @@ def cell_derivatives(W, mt, j, q, first_out):
     return d
 
 
-def flavour_errors(ch, m):
+def flavour_errors(ch, m, route="exact"):
     """Separate linear worst-case errors of nl0 = |A|^2, nl1 = 2Re<A|L>, nl2 = |L|^2 (A = M - 5 L) and of the total,
-    from the exact derivatives with respect to every master cell (Re and Im directions), same cell errors."""
+    from the exact derivatives with respect to every master cell (Re and Im directions), same cell errors.
+    Master cells only. route "exact": the published analytic light loop (no master dependence, dL = 0, as for
+    q qbar); route "subset": the historical gg light-subset weights (the 11897a9 published flavour errors)."""
     d, W, born, mins, hels = S.load_weights(ch)
     mt = d["top_mass"]
     Mb = S.bare_amplitude(W, m, mt, 1.0, last=3)
     Mr = S.renormalize(ch, Mb, born, mins, mt, 1.0)
     fx = S.fixture(ch)
     WL = None
-    if ch == "gg":
+    if ch == "gg" and route == "subset":
         _, WL, _, _, _ = S.load_weights(ch, CAMP / f"results/weights-light/weights_{ch}_L5_subset.json")
         Lall = S.bare_amplitude(WL, m, mt, 1.0, last=3)
         Lsub = {p: v / A.N_L for p, v in Lall.items() if p >= -1}
     else:
         Lsub = None
-    Lb, Lr = A.light_series(ch, fx, born, mt, Lsub)
+    Lb, Lr = A.light_series(ch, fx, born, mt, Lsub, route=route)
     pmin = min(p for p, _ in W)
     first_out = S.FIRST + min(pmin, 0)
     bil = lambda X, Y: S.square(ch, X, Y, n=1)  # noqa: E731
@@ -174,9 +178,12 @@ def main():
                 "wrong_sheet_min_abs_shift_over_helicity_eps3_error": float(np.min(np.abs(shift[nz] / err_q[3][nz]))),
                 "wrong_sheet_max_abs_shift_over_helicity_eps3_error": float(np.max(np.abs(shift[nz] / err_q[3][nz])))}
     out["flavour_errors"] = {}
+    out["flavour_errors_subset_historical"] = {}
     for ch in ("qqbar", "gg"):
         for s, e in flavour_errors(ch, masters_independent(ch)).items():
             out["flavour_errors"][f"{ch}/{s}"] = e
+        for s, e in flavour_errors(ch, masters_independent(ch), route="subset").items():
+            out["flavour_errors_subset_historical"][f"{ch}/{s}"] = e
     (CAMP / "results/helicity.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, v in out["channels"].items():
         print(k, f"sum {v['sum_S1']:.12e}", f"|shift|/err_h in [{v['wrong_sheet_min_abs_shift_over_helicity_error']:.3g},"

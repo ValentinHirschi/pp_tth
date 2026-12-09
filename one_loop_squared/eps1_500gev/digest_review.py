@@ -16,9 +16,17 @@ and its evidence directory, and writes
   fixtures/refinement_milestone.json  the refinement milestone, original bytes
   fixtures/refinement_boxes.json      the pre-frozen (blind) independent eps^3 values and error model of the 21 shared
                                       boxes gg 49..69 and the post-unblinding ultrafine re-verification of gg 49, 54, 60
+
+  python -B one_loop_squared/eps1_500gev/digest_review.py --light-precision LIGHT_MILESTONE LIGHT_DIR
+
+--light-precision takes the independent 80-digit light-loop study one-loop-square-500-light-precision-independent.json
+(SHA-256 5e170dee...) and its evidence directory (five files, each checked against the milestone), and writes
+  fixtures/light_precision_digest.json  sanitized digest: 80-digit n_l^2 values, per-helicity values, the subset
+                                        decomposition, budgets, controls, verdicts, objections, evidence hashes
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +34,72 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 REVIEW_SHA256 = "0c1c322e5f17c5e13d6ca29aa729eca2afca17620f81d0f43edef46410a98ecb"
 REFINEMENT_SHA256 = "0bb4431262736295a28d3d328de0fc39a9ccae8505cbb2500ec30ba234c8f06a"
+LIGHT_PRECISION_SHA256 = "5e170dee4b664be163f0ef22ba07f1c1b61b152ed21761e68f10aa5f258cf525"
+
+
+def light_precision(milestone, rdir):
+    """--light-precision: sanitized digest of the independent 80-digit light-loop precision study
+    (one-loop-square-500-light-precision-independent.json, SHA-256 5e170dee...): its numbers, verdicts, objections and
+    evidence hashes; private paths are reduced to file names. The study's scripts stay private."""
+    b = milestone.read_bytes()
+    if hashlib.sha256(b).hexdigest() != LIGHT_PRECISION_SHA256:
+        raise SystemExit("refused: light precision milestone hash differs from the delivered study")
+    m = json.loads(b)
+    ev = {}
+    for name, x in m["files"].items():
+        f = rdir / Path(name).name
+        if hashlib.sha256(f.read_bytes()).hexdigest() != x["sha256"]:
+            raise SystemExit(f"refused: light precision evidence {f.name} differs from the milestone pin")
+        ev[Path(name).name] = x["sha256"]
+    strip = lambda t: re.sub(r"\S*checks/native-campaign/\S*/", "", t)  # noqa: E731
+    a = m["archive_vs_expected_comparison"]
+    g = m["gg_nl2_disagreement_attribution_and_roundoff"]
+    imp = m["impact_on_500gev_gg_and_qqbar_totals_and_scopes"]
+    ph = m["per_helicity_and_sheet_blindness"]
+    dig = {
+        "schema": "one_loop_squared.eps1_500gev.light_precision_digest/1",
+        "independent_milestone_sha256": LIGHT_PRECISION_SHA256,
+        "independent_schema": m["schema"], "written_utc": m["written_utc"], "role": m["role"],
+        "scope": m["scope"], "pinned_commit": m["pinned_commit"],
+        "pinned_public_inputs_sha256": {k: v["sha256"] for k, v in m["pinned_public_inputs_sha256"].items()},
+        "evidence_sha256": ev, "verdict": m["verdict"],
+        "objections": m["objections_and_disclosures"]["material_objections"],
+        "signs_verified": m["objections_and_disclosures"]["signs_verified"],
+        "blind_exposed_shared_inputs": json.loads(strip(json.dumps(m["objections_and_disclosures"]["blind_exposed_shared_inputs"]))),
+        "actionable_options": m["affected_keys_and_actionable_correction"]["actionable_options"],
+        "affected_keys": m["affected_keys_and_actionable_correction"]["affected_keys_requiring_qualification_or_optional_fix"],
+        "no_change_needed": m["affected_keys_and_actionable_correction"]["no_change_needed"],
+        "conventions": m["conventions_verified_from_pinned_public_git"],
+        "central_values_eps1_nl2_80_digits": m["independent_high_precision_derivation"]["central_values_eps1_nl2"],
+        "achieved_internal_radii": m["independent_high_precision_derivation"]["achieved_internal_radii"],
+        "d_dim_projection": m["independent_high_precision_derivation"]["d_dim_feynman_parameter_proof"],
+        "working_precision_digits": m["independent_high_precision_derivation"]["working_precision_digits"],
+        "eps1_order_summary": a["eps1_order_summary"],
+        "all_orders_500gev_positive_check": a["all_orders_500gev_positive_check"],
+        "gg_subset_exact_additive_decomposition": g["exact_additive_decomposition"],
+        "gg_subset_key_findings": g["key_diagnostic_findings"],
+        "gg_master_only_error_breakdown": g["master_only_error_breakdown"],
+        "gg_subset_row_audit": g["native_weights_gg_subset_row_audit"],
+        "roundoff_budgets": g["roundoff_budgets_and_wrong_magnitude_audit"],
+        "impact": imp["channels"], "per_scope_uncertainty": imp["per_scope_uncertainty_summary"],
+        "per_helicity": ph["gg_per_helicity_table"], "sheet_summary": ph["summary"],
+        "negative_controls": m["negative_controls"], "cross_chart_guard": m["cross_chart_guard"],
+        "timings_seconds": m["timings_seconds"],
+        "reproducibility": {"commands": [Path(c.split()[-1]).name for c in m["reproducibility"]["commands"]],
+                            "python_flags": m["reproducibility"]["python_flags"]},
+    }
+    def finite(x):   # strict JSON: the study's x / 0.0 ratios (q qbar master-only error 0.0) become a label
+        if isinstance(x, dict):
+            return {k: finite(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [finite(v) for v in x]
+        if isinstance(x, float) and x != x or x in (float("inf"), float("-inf")):
+            return "non-finite in the study (division by a master-only error of exactly 0.0)"
+        return x
+    dig = finite(dig)
+    (HERE / "fixtures/light_precision_digest.json").write_text(json.dumps(dig, indent=1, sort_keys=True,
+                                                                          allow_nan=False) + "\n")
+    print("wrote fixtures/light_precision_digest.json")
 
 
 def refinement(milestone, rdir):
@@ -63,6 +137,8 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if argv[0] == "--refinement":
         return refinement(Path(argv[1]), Path(argv[2]))
+    if argv[0] == "--light-precision":
+        return light_precision(Path(argv[1]), Path(argv[2]))
     milestone, rdir = Path(argv[0]), Path(argv[1])
     b = milestone.read_bytes()
     if hashlib.sha256(b).hexdigest() != REVIEW_SHA256:
