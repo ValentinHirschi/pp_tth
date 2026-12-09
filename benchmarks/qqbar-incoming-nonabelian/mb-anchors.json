@@ -1,0 +1,349 @@
+{
+ "schema": "qqbar-incoming-nonabelian-mb/1",
+ "method": "Independent finite two-fold Mellin-Barnes anchors for the six-line light-triangle top sector.\n\n  python -B mb.py OUT.json\n\nNo IBP, no Gamma masters, no producer numbers: only numpy.  Euclidean region s = -1, propagators\n1/(-q^2), measure d^Dk/(i pi^{D/2}) per loop.  Momenta (hand routing of the light-triangle graphs):\n  outer loop l:  l^2, g1^2 = (l-p1)^2, g2^2 = (l+p2)^2           (two on-shell legs p1, p2; p_i^2 = 0)\n  inner loop r:  r^2, (r+g1)^2, (r+q)^2,  q = p1 + p2            (off-shell massless triangle)\nNative D096 family (asserted against coeffs.json by anchors.py): l = k2 + p1, r = k1 + k2, so the\nfamily ISP  k1.p1 = r.p1 - l.p1.\n\nInner triangle, unit powers, lambda = 3 - D/2 (Feynman parameters, two MB splittings of F^-lambda):\n  T = 1/G(D-3) (2 pi i)^-2 int dz1 dz2 G(-z1) G(-z2) G(lambda+z1+z2) G(1-lambda-z2) G(1+z1+z2) G(1-lambda-z1)\n      (-g1^2)^z1 (-g2^2)^z2 (-s)^(-lambda-z1-z2)\nOuter triangle with powers nu1 (g1), nu2 (l), nu3 (g2), nu = sum:\n  G(nu-D/2) G(D/2-nu+nu1) G(D/2-nu+nu3) / (G(nu1) G(nu3) G(D-nu)) (-s)^(D/2-nu)\nNumerator: shift r -> r - (x2 g1 + x3 q) gives r.p1 -> -(x2 g1.p1 + x3 q.p1); an inserted Feynman\nparameter x_j multiplies the inner MB integrand by a_j/(D-3) (a_2 = 1+z1+z2, a_3 = 1-lambda-z1).\nWith g1.p1 = (E_l - E_g1)/2, l.p1 = -(E_l - E_g1)/2, q.p1 = s/2 = -1/2 (E_x = -x^2):\n  k1.p1 = -x2 (E_l - E_g1)/2 + x3/2 + (E_l - E_g1)/2,\nand E_l, E_g1 lower the outer powers nu2 -> 0 or nu1 -> -z1.  Each of the five terms is a separate\nMB integral on its own straight contour (all Gamma arguments with positive real part).  A term without\nsuch a contour is reported, not continued (no residues are taken here).\nQuadrature: trapezoid rule on Re z = c, |Im z| <= Y, two step sizes; complex log-Gamma by reflection,\nupward recurrence by 12 and the Stirling series through B_16 (checked against mpmath where available).\nIn binary64 the summed log-Gamma phases limit the anchors to ~1e-13 relative; the step difference is\nat that floor (the trapezoid discretisation error, ~exp(-2 pi d / h) with d >= 0.13, is far below it).",
+ "lgamma_vs_mpmath_max_rel": 2.1022073380365997e-14,
+ "anchors": {
+  "26/5|scalar": {
+   "D": 5.2,
+   "kind": "scalar",
+   "terms": [
+    {
+     "term": "scalar",
+     "coefficient": 1.0,
+     "contour": [
+      -0.1350000000000291,
+      -0.1300000000000292
+     ],
+     "min_gamma_arg_real_part": 0.1300000000000292,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       9.394482983317701,
+       4.919289390685155e-16
+      ],
+      "0.0125": [
+       9.394482983318364,
+       -2.361669492299154e-15
+      ]
+     },
+     "step_difference_rel": 7.052939977331366e-14,
+     "tail_check_Y_half_rel": 3.604597139208597e-15,
+     "shifted_contour": [
+      -0.11650000000001999,
+      -0.15000000000002006
+     ],
+     "shifted_contour_rel": 1.1349419083416922e-14,
+     "status": "evaluated"
+    }
+   ],
+   "complete": true,
+   "value": {
+    "0.02": [
+     9.394482983317701,
+     4.919289390685155e-16
+    ],
+    "0.0125": [
+     9.394482983318364,
+     -2.361669492299154e-15
+    ]
+   },
+   "step_difference_rel": 7.052939977331366e-14
+  },
+  "26/5|k1p1": {
+   "D": 5.2,
+   "kind": "k1p1",
+   "terms": [
+    {
+     "term": "-1/2 x2 E_l",
+     "coefficient": -0.5,
+     "contour": [
+      -0.6000000000000192,
+      0.0999999999999659
+     ],
+     "min_gamma_arg_real_part": -0.10000000000005338,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "status": "no straight contour with all Gamma arguments >= 0.05: residues needed, not evaluated"
+    },
+    {
+     "term": "+1/2 x2 E_g1",
+     "coefficient": 0.5,
+     "contour": [
+      -0.6000000000000192,
+      0.0999999999999659
+     ],
+     "min_gamma_arg_real_part": -0.10000000000005338,
+     "n_num_gammas": 8,
+     "n_den_gammas": 3,
+     "status": "no straight contour with all Gamma arguments >= 0.05: residues needed, not evaluated"
+    },
+    {
+     "term": "+1/2 x3",
+     "coefficient": 0.5,
+     "contour": [
+      -0.1350000000000291,
+      -0.1300000000000292
+     ],
+     "min_gamma_arg_real_part": 0.1300000000000292,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       3.0162726263386497,
+       6.258339586043316e-16
+      ],
+      "0.0125": [
+       3.0162726263388624,
+       -1.4361353666530976e-15
+      ]
+     },
+     "step_difference_rel": 7.052702172216935e-14,
+     "tail_check_Y_half_rel": 1.3084797835124668e-15,
+     "shifted_contour": [
+      -0.11650000000001999,
+      -0.15000000000002006
+     ],
+     "shifted_contour_rel": 1.178111500115133e-14,
+     "status": "evaluated"
+    },
+    {
+     "term": "+1/2 E_l",
+     "coefficient": 0.5,
+     "contour": [
+      -0.6000000000000192,
+      0.0999999999999659
+     ],
+     "min_gamma_arg_real_part": -0.10000000000005338,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "status": "no straight contour with all Gamma arguments >= 0.05: residues needed, not evaluated"
+    },
+    {
+     "term": "-1/2 E_g1",
+     "coefficient": -0.5,
+     "contour": [
+      -0.6000000000000192,
+      0.0999999999999659
+     ],
+     "min_gamma_arg_real_part": -0.10000000000005338,
+     "n_num_gammas": 8,
+     "n_den_gammas": 3,
+     "status": "no straight contour with all Gamma arguments >= 0.05: residues needed, not evaluated"
+    }
+   ],
+   "complete": false
+  },
+  "23/5|scalar": {
+   "D": 4.6,
+   "kind": "scalar",
+   "terms": [
+    {
+     "term": "scalar",
+     "coefficient": 1.0,
+     "contour": [
+      -0.15000000000002878,
+      -0.15000000000002878
+     ],
+     "min_gamma_arg_real_part": 0.14999999999997105,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       59.79399358083874,
+       1.2704840592647927e-14
+      ],
+      "0.0125": [
+       59.793993580842795,
+       -3.787775935698871e-15
+      ]
+     },
+     "step_difference_rel": 6.78535133636402e-14,
+     "tail_check_Y_half_rel": 1.353030912575358e-15,
+     "shifted_contour": [
+      -0.1300000000000198,
+      -0.17000000000001977
+     ],
+     "shifted_contour_rel": 2.4598197181573863e-14,
+     "status": "evaluated"
+    }
+   ],
+   "complete": true,
+   "value": {
+    "0.02": [
+     59.79399358083874,
+     1.2704840592647927e-14
+    ],
+    "0.0125": [
+     59.793993580842795,
+     -3.787775935698871e-15
+    ]
+   },
+   "step_difference_rel": 6.78535133636402e-14
+  },
+  "23/5|k1p1": {
+   "D": 4.6,
+   "kind": "k1p1",
+   "terms": [
+    {
+     "term": "-1/2 x2 E_l",
+     "coefficient": -0.5,
+     "contour": [
+      -0.3000000000000256,
+      -0.2000000000000277
+     ],
+     "min_gamma_arg_real_part": 0.1999999999999469,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       1.9357596178545529,
+       1.313622240721109e-15
+      ],
+      "0.0125": [
+       1.9357596178546925,
+       -5.975740324500387e-16
+      ]
+     },
+     "step_difference_rel": 7.21572715140132e-14,
+     "tail_check_Y_half_rel": 2.444614719386777e-14,
+     "shifted_contour": [
+      -0.28000000000001757,
+      -0.22000000000001904
+     ],
+     "shifted_contour_rel": 1.1477661051540531e-15,
+     "status": "evaluated"
+    },
+    {
+     "term": "+1/2 x2 E_g1",
+     "coefficient": 0.5,
+     "contour": [
+      -0.39500000000002355,
+      -0.15000000000002878
+     ],
+     "min_gamma_arg_real_part": 0.14999999999997105,
+     "n_num_gammas": 8,
+     "n_den_gammas": 3,
+     "values": {
+      "0.02": [
+       5.267857465293853,
+       1.283223153242995e-15
+      ],
+      "0.0125": [
+       5.267857465294232,
+       5.738218992355034e-17
+      ]
+     },
+     "step_difference_rel": 7.199400682774796e-14,
+     "tail_check_Y_half_rel": 1.1985328879882573e-14,
+     "shifted_contour": [
+      -0.37650000000001616,
+      -0.17000000000001977
+     ],
+     "shifted_contour_rel": 5.227808688903833e-15,
+     "status": "evaluated"
+    },
+    {
+     "term": "+1/2 x3",
+     "coefficient": 0.5,
+     "contour": [
+      -0.15000000000002878,
+      -0.15000000000002878
+     ],
+     "min_gamma_arg_real_part": 0.14999999999997105,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       16.036505096869885,
+       6.538206246892116e-15
+      ],
+      "0.0125": [
+       16.036505096870965,
+       -2.9872089646653854e-15
+      ]
+     },
+     "step_difference_rel": 6.735052034777385e-14,
+     "tail_check_Y_half_rel": 2.51320944911879e-15,
+     "shifted_contour": [
+      -0.1300000000000198,
+      -0.17000000000001977
+     ],
+     "shifted_contour_rel": 2.4592510190466343e-14,
+     "status": "evaluated"
+    },
+    {
+     "term": "+1/2 E_l",
+     "coefficient": 0.5,
+     "contour": [
+      -0.3000000000000256,
+      -0.2000000000000277
+     ],
+     "min_gamma_arg_real_part": 0.1999999999999469,
+     "n_num_gammas": 9,
+     "n_den_gammas": 4,
+     "values": {
+      "0.02": [
+       6.898091502409935,
+       1.134980200879289e-15
+      ],
+      "0.0125": [
+       6.898091502410431,
+       -3.911650313746867e-17
+      ]
+     },
+     "step_difference_rel": 7.1846676540772e-14,
+     "tail_check_Y_half_rel": 6.309470431634438e-15,
+     "shifted_contour": [
+      -0.28000000000001757,
+      -0.22000000000001904
+     ],
+     "shifted_contour_rel": 1.0472740952850839e-15,
+     "status": "evaluated"
+    },
+    {
+     "term": "-1/2 E_g1",
+     "coefficient": -0.5,
+     "contour": [
+      -0.39500000000002355,
+      -0.15000000000002878
+     ],
+     "min_gamma_arg_real_part": 0.14999999999997105,
+     "n_num_gammas": 8,
+     "n_den_gammas": 3,
+     "values": {
+      "0.02": [
+       15.04247723175769,
+       9.75550369102211e-15
+      ],
+      "0.0125": [
+       15.042477231758783,
+       -2.796192311935238e-15
+      ]
+     },
+     "step_difference_rel": 7.262976321672777e-14,
+     "tail_check_Y_half_rel": 2.1846876381061205e-15,
+     "shifted_contour": [
+      -0.37650000000001616,
+      -0.17000000000001977
+     ],
+     "shifted_contour_rel": 5.7929399765767206e-15,
+     "status": "evaluated"
+    }
+   ],
+   "complete": true,
+   "value": {
+    "0.02": [
+     5.612108607480716,
+     -1.0563581653644096e-15
+    ],
+    "0.0125": [
+     5.612108607481075,
+     2.1241153325298662e-16
+    ]
+   },
+   "step_difference_rel": 6.409613974350034e-14
+  }
+ },
+ "predictions_sha256": "bce119bb4011cb57c27902f18cc22fb2e392ab9c344157dd7dff0ac6f919843e"
+}

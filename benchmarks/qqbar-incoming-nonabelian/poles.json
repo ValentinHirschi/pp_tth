@@ -1,0 +1,186 @@
+{
+ "schema": "qqbar-incoming-nonabelian-poles/1",
+ "normalisation": "Exact (symbolic) Laurent expansion of the bare class and of its one-loop forest counterterms.\n\n  python -B poles.py coeffs.json route2-polys.json OUT.json\n\nNormalisation (\"K units\"): for a graph G = c_G B_k (B_k the Born diagram on the same top line),\n  c_G = m^2 (-s-i0)^{-2 eps} K_G(eps),   m = (mu^2)^eps / (16 pi^2)   (raw measure, one m per loop),\ni.e. K is the colour-dressed vertex form factor normalised to the tree vertex i gamma^mu T^a, at\ns = -1, mu^2 = 1, per unit n_l, g_s = 1.  The forest counterterms replace a divergent one-loop\nsubgraph by its pole and carry one remaining loop:  CT = m (-s-i0)^{-eps} K_CT(eps).\n  * light triangle (f-part, both orientations): CT_tri = -(4/3) T_F/eps x F_NA (one-loop g g g vertex)\n  * light bubble in the dressed gluon:           route-2 integrand with Pi -> -(4/3) T_F/eps, power 0\nAt a general scale  A(L) = a e^{-2 eps L} + b e^{-eps L},  L = ln((-s-i0)/mu^2),  a = K_class, b = K_CT.",
+ "inputs_sha256": {
+  "coeffs": "2743ecec371a1421dbca9fb223b2e1a8a4758faccab4ad71edc7b1fd575dc9ed",
+  "route2-polys": "9c99735ba2e9f3311f48c1bcb47821ab2a351aa17a36fda642b4a75dcbc25bdb"
+ },
+ "source_sha256": {
+  "poles.py": "4cb0022efc8d4ce515752330701c905ce8fc335d12b1157dc83ad33da3844a1e",
+  "series.py": "fbf14cbfdb528927a8168d62259f5343d69953ad4b9519dceaddfb0386c3720e",
+  "gammaform.py": "36cc31e287770bbfae5afc253e3da394457f3dd961dd84f3df73d52e42fd1054",
+  "compute.py": "fafb1d9be0116636d842073bdce411512900121b13fc4784b73cbd48d2cdebf0",
+  "route2.py": "9089b891bf5538b6d9a76f8a64b666a4c68a857b775e2c0b2ba23e73b62ceea9"
+ },
+ "numeric_identity_checks_max_abs": {
+  "K_D096": 2.411227441648574e-30,
+  "K_D097": 8.439295906847667e-30,
+  "K_D032": 6.975438429225636e-35,
+  "K_D034": 6.975438429225636e-35,
+  "K_CT_triangle": 3.628725396528172e-38,
+  "K_CT_dressed": 7.233817676113379e-37,
+  "masters_gamma_form_vs_eval_master_max_rel": 2.924919225685008e-41
+ },
+ "bare_two_loop_K": {
+  "class (D032+D034+D096+D097)": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "5/4",
+   "-1": "23/24 + 4*z2 - 5/2*gE",
+   "0": "-97/144 + 4*z3 + 101/12*z2 - 23/12*gE - 8*gE*z2 + 5/2*gE^2",
+   "1": "-16921/864 + 13/3*z3 + 1943/72*z2 + 97/72*gE + 16/5*z2^2 - 8*gE*z3 - 101/6*gE*z2 + 23/12*gE^2 + 8*gE^2*z2 - 5/3*gE^3"
+  },
+  "triangle pair D096+D097": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "-5/2",
+   "-1": "-73/6 + 4*z2 + 5*gE",
+   "0": "-1705/36 + 4*z3 + 73/6*z2 + 73/3*gE - 8*gE*z2 - 5*gE^2",
+   "1": "-36421/216 + 133/3*z3 + 361/9*z2 + 1705/18*gE + 16/5*z2^2 - 8*gE*z3 - 73/3*gE*z2 - 73/3*gE^2 + 8*gE^2*z2 + 10/3*gE^3"
+  },
+  "dressed pair D032+D034": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "15/4",
+   "-1": "105/8 - 15/2*gE",
+   "0": "747/16 - 15/4*z2 - 105/4*gE + 15/2*gE^2",
+   "1": "4769/32 - 40*z3 - 105/8*z2 - 747/8*gE + 15/2*gE*z2 + 105/4*gE^2 - 5*gE^3"
+  },
+  "D096": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "-5/9",
+   "-1": "-73/27 + 8/9*z2 + 10/9*gE"
+  },
+  "D097": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "-35/18",
+   "-1": "-511/54 + 28/9*z2 + 35/9*gE"
+  },
+  "D032": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "15/8",
+   "-1": "105/16 - 15/4*gE"
+  },
+  "D034": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "15/8",
+   "-1": "105/16 - 15/4*gE"
+  }
+ },
+ "counterterm_K": {
+  "total": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "-5/2",
+   "-1": "-1 + 5/2*gE"
+  },
+  "light-triangle f-part x one-loop ggg": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "1",
+   "-1": "2 - 1*gE"
+  },
+  "light bubble pole in the dressed gluon (both sides)": {
+   "-4": "0",
+   "-3": "0",
+   "-2": "-7/2",
+   "-1": "-3 + 7/2*gE"
+  }
+ },
+ "locality": {
+  "class + both counterterms": {
+   "eps^-3 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-4 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-2 L  (-2 a_-3 - b_-3)": "0",
+   "eps^-1 L  (-2 a_-2 - b_-2)": "0",
+   "eps^-1 L^2 (2 a_-3 + b_-3/2)": "0",
+   "residual eps^-2 (L = 0)": "-5/4",
+   "residual eps^-1 (L = 0)": "-1/24 + 4*z2"
+  },
+  "triangle pair + its counterterm": {
+   "eps^-3 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-4 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-2 L  (-2 a_-3 - b_-3)": "0",
+   "eps^-1 L  (-2 a_-2 - b_-2)": "4",
+   "eps^-1 L^2 (2 a_-3 + b_-3/2)": "0",
+   "residual eps^-2 (L = 0)": "-3/2",
+   "residual eps^-1 (L = 0)": "-61/6 + 4*z2 + 4*gE"
+  },
+  "dressed pair + its counterterm": {
+   "eps^-3 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-4 of a and b": [
+    "0",
+    "0"
+   ],
+   "eps^-2 L  (-2 a_-3 - b_-3)": "0",
+   "eps^-1 L  (-2 a_-2 - b_-2)": "-4",
+   "eps^-1 L^2 (2 a_-3 + b_-3/2)": "0",
+   "residual eps^-2 (L = 0)": "1/4",
+   "residual eps^-1 (L = 0)": "81/8 - 4*gE"
+  }
+ },
+ "measure_conventions": {
+  "raw (one (mu^2)^eps/(16 pi^2) per loop)": {
+   "eps^-2": "-5/4",
+   "eps^-1": "-1/24 + 4*z2"
+  },
+  "exp per loop: a e^{2 gE eps} + b e^{gE eps}": {
+   "eps^-2": "-5/4",
+   "eps^-1": "-1/24 + 4*z2"
+  },
+  "1/Gamma(1+eps) per loop: a/G^2 + b/G": {
+   "eps^-2": "-5/4",
+   "eps^-1": "-1/24 + 4*z2"
+  },
+  "common e^{2 gE eps} applied after adding the counterterm": {
+   "eps^-2": "-5/4",
+   "eps^-1": "-1/24 + 4*z2 - 5/2*gE"
+  },
+  "simple-pole shift per-loop exp = gE (2 a_-2 + b_-2)": "0",
+  "simple-pole shift common exp = 2 gE (a_-2 + b_-2)": "-5/2*gE",
+  "a_-2, b_-2, a_-3, b_-3": [
+   "5/4",
+   "-5/2",
+   "0",
+   "0"
+  ]
+ },
+ "verdicts": {
+  "a_-4 = a_-3 = b_-4 = b_-3 = 0 and -2 a_-2 - b_-2 = 0 (exact)": true,
+  "residual eps^-2 == -5/4 (exact)": true,
+  "residual eps^-1 == 4 zeta2 - 1/24 = 2 pi^2/3 - 1/24 (exact)": true,
+  "per-loop exp gives identical poles (exact)": true,
+  "per-loop 1/Gamma(1+eps) gives identical poles (exact)": true,
+  "common e^{2 gE eps} shifts the simple pole by -5/2 gE (exact)": true,
+  "zeta2 enters only through the light-triangle pair": true,
+  "bare class (raw) eps^-2 == 5/4 and eps^-1 == 23/24 + 4 zeta2 - 5/2 gE (exact)": true
+ },
+ "per_C_A_T_F_n_l": {
+  "residual eps^-2": "-5/6",
+  "residual eps^-1": "4/9 pi^2 - 1/36  (= (8/3) zeta2 - 1/36)",
+  "note": "C_A T_F = 3/2 is the colour of the surviving f^{abc} part; values above include it"
+ },
+ "numeric": {
+  "residual eps^-1": "6.53806960072623907922299399992",
+  "2 pi^2/3 - 1/24": "6.53806960072623907922299399992"
+ }
+}

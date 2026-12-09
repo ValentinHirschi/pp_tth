@@ -1,0 +1,382 @@
+{
+ "schema": "qqbar-incoming-nonabelian-masters-det/1",
+ "inputs_sha256": {
+  "coeffs": "2743ecec371a1421dbca9fb223b2e1a8a4758faccab4ad71edc7b1fd575dc9ed"
+ },
+ "method": "Deterministic checks of the Gamma-function masters and the variance diagnosis of a Korobov-mapped QMC.\n\n  python -B masters_det.py coeffs.json OUT.json\n\n1. Distinct masters.  Every two-loop master used by the 14 graphs is collected from coeffs.json and\n   grouped at three levels: (family, nu) rows; ordered parametric integrands (Symanzik U, F as\n   polynomials in the Feynman parameters in family order, up to a relabelling of loop momenta); and\n   distinct Feynman functions of D (U, F equal up to a permutation of the parameters).\n2. Deterministic values.  Each distinct function is evaluated loop by loop from one-loop Feynman-parameter\n   integrals by tanh-sinh quadrature (mpmath, no Monte Carlo) and compared with compute.eval_master,\n   Euclidean region s = -1, at D = 3.4, 3.7, 3.85, 23/5, 26/5.\n3. Korobov variance.  For the map u -> phi(u) = u^3 (10 - 15u + 6u^2), phi' = 30 u^2 (1-u)^2, applied to a\n   stick-breaking simplex parametrisation, an integrand behaving as t^alpha at a face t -> 0 (t = 1 - u_k\n   or u_k) becomes, near that face, (1-v)^(3 alpha + 2) (resp. v^(3 alpha + 2)) because\n   1 - phi(1 - w) = 10 w^3 + O(w^4) and phi'(1 - w) = 30 w^2 + O(w^3).  The QMC variance is finite iff\n   2 (3 alpha + 2) > -1, i.e. alpha > -5/6.  For the bubble product the face where the parameters of one\n   bubble vanish together (x3, x4 ~ t) has U ~ t, F ~ t and stick-breaking Jacobian ~ t, so the integrand\n   U^(4 - 3D/2) F^(D - 4) J ~ t^(4 - 3D/2 + D - 4 + 1) = t^(1 - D/2): alpha = 1 - D/2, finite variance iff\n   D < 11/3.  The exponents of every face of every ordered integrand are measured numerically below.",
+ "levels": {
+  "family_rows": 26,
+  "ordered_parametric_integrands": 4,
+  "distinct_functions": 3
+ },
+ "ordered_integrands": [
+  [
+   "D096:0,1,1,1,0,0,0",
+   "D096:1,0,1,0,1,0,0",
+   "D097:0,1,1,1,0,0,0",
+   "D097:1,0,1,0,1,0,0",
+   "D104:0,1,1,1,0,0,0",
+   "D104:1,0,1,0,1,0,0",
+   "D105:0,1,1,1,0,0,0",
+   "D105:1,0,1,0,1,0,0",
+   "D032:0,1,1,1,0,0,0",
+   "D034:0,1,1,1,0,0,0",
+   "D037:0,1,1,1,0,0,0",
+   "D039:0,1,1,1,0,0,0"
+  ],
+  [
+   "D096:1,1,0,1,1,0,0",
+   "D097:1,1,0,1,1,0,0",
+   "D104:1,1,0,1,1,0,0",
+   "D105:1,1,0,1,1,0,0",
+   "D030:1,1,1,1,0,0,0",
+   "D035:1,1,1,1,0,0,0",
+   "D094:0,1,1,1,1,0,0",
+   "D102:0,1,1,1,1,0,0"
+  ],
+  [
+   "D096:0,0,1,1,1,1,0",
+   "D097:0,0,1,1,1,1,0",
+   "D104:0,0,1,1,1,1,0",
+   "D105:0,0,1,1,1,1,0"
+  ],
+  [
+   "D098:0,1,1,1,1,0,0",
+   "D106:0,1,1,1,1,0,0"
+  ]
+ ],
+ "producer_qmc_rows": {
+  "rows": 13,
+  "distinct_ordered_propagator_lists": 13,
+  "distinct_ordered_parametric_integrands": 4,
+  "distinct_functions": 3,
+  "ordered_integrands": [
+   [
+    "D096:0,1,1,1,0,0,0",
+    "D096:1,0,1,0,1,0,0",
+    "D097:0,1,1,1,0,0,0",
+    "D097:1,0,1,0,1,0,0",
+    "D032:0,1,1,1,0,0,0",
+    "D034:0,1,1,1,0,0,0"
+   ],
+   [
+    "D096:1,1,0,1,1,0,0",
+    "D097:1,1,0,1,1,0,0",
+    "D030:1,1,1,1,0,0,0",
+    "D094:0,1,1,1,1,0,0"
+   ],
+   [
+    "D096:0,0,1,1,1,1,0",
+    "D097:0,0,1,1,1,1,0"
+   ],
+   [
+    "D098:0,1,1,1,1,0,0"
+   ]
+  ],
+  "note": "the producer's QMC uses one seeded rank-1 lattice per number of parameters, so rows with the same ordered integrand (U, F as polynomials in the same parameter order) are the same estimate; their outputs differ only by floating-point evaluation of U and F through different momentum routings"
+ },
+ "functions": {
+  "sunset": [
+   "D096:0,1,1,1,0,0,0",
+   "D096:1,0,1,0,1,0,0",
+   "D097:0,1,1,1,0,0,0",
+   "D097:1,0,1,0,1,0,0",
+   "D104:0,1,1,1,0,0,0",
+   "D104:1,0,1,0,1,0,0",
+   "D105:0,1,1,1,0,0,0",
+   "D105:1,0,1,0,1,0,0",
+   "D032:0,1,1,1,0,0,0",
+   "D034:0,1,1,1,0,0,0",
+   "D037:0,1,1,1,0,0,0",
+   "D039:0,1,1,1,0,0,0"
+  ],
+  "bubble product": [
+   "D096:1,1,0,1,1,0,0",
+   "D097:1,1,0,1,1,0,0",
+   "D104:1,1,0,1,1,0,0",
+   "D105:1,1,0,1,1,0,0",
+   "D030:1,1,1,1,0,0,0",
+   "D035:1,1,1,1,0,0,0",
+   "D094:0,1,1,1,1,0,0",
+   "D102:0,1,1,1,1,0,0"
+  ],
+  "glass": [
+   "D096:0,0,1,1,1,1,0",
+   "D097:0,0,1,1,1,1,0",
+   "D104:0,0,1,1,1,1,0",
+   "D105:0,0,1,1,1,1,0",
+   "D098:0,1,1,1,1,0,0",
+   "D106:0,1,1,1,1,0,0"
+  ]
+ },
+ "deterministic": {
+  "sunset": {
+   "example": "D096:0,1,1,1,0,0,0",
+   "rows": [
+    {
+     "D": "3.4",
+     "closed_form_K": "-7.7810289948542699798",
+     "imag_closed_form_K": -1.6393053051356577e-30,
+     "deterministic_quadrature": "-7.7810289948542699798",
+     "rel_diff": 4.569910797661133e-31
+    },
+    {
+     "D": "3.7",
+     "closed_form_K": "-4.2708356125665759984",
+     "imag_closed_form_K": -4.208918555604275e-31,
+     "deterministic_quadrature": "-4.2708356125665759984",
+     "rel_diff": 2.0935493392221124e-31
+    },
+    {
+     "D": "3.85",
+     "closed_form_K": "-5.1489679251006868928",
+     "imag_closed_form_K": -1.9594502850413327e-30,
+     "deterministic_quadrature": "-5.1489679251006868928",
+     "rel_diff": 3.8055204723440106e-31
+    },
+    {
+     "D": "4.6",
+     "closed_form_K": "0.31518202070265470945",
+     "imag_closed_form_K": 1.178242090311706e-31,
+     "deterministic_quadrature": "0.31518202070265470945",
+     "rel_diff": 4.8747215958703795e-31
+    },
+    {
+     "D": "5.2",
+     "closed_form_K": "-0.088179576713784466792",
+     "imag_closed_form_K": -4.284087616552299e-32,
+     "deterministic_quadrature": "-0.088179576713784466792",
+     "rel_diff": 4.858367182298573e-31
+    }
+   ]
+  },
+  "bubble product": {
+   "example": "D096:1,1,0,1,1,0,0",
+   "rows": [
+    {
+     "D": "3.4",
+     "closed_form_K": "32.274931169596788109",
+     "imag_closed_form_K": 5.250203916388013e-30,
+     "deterministic_quadrature": "32.274931169596788109",
+     "rel_diff": 4.235541303598711e-31
+    },
+    {
+     "D": "3.7",
+     "closed_form_K": "71.781258130440146536",
+     "imag_closed_form_K": 1.3177522811612869e-30,
+     "deterministic_quadrature": "71.781258130440146536",
+     "rel_diff": 1.7679234225865899e-31
+    },
+    {
+     "D": "3.85",
+     "closed_form_K": "222.98693573139964378",
+     "imag_closed_form_K": 1.1587640168415694e-29,
+     "deterministic_quadrature": "222.98693573139964378",
+     "rel_diff": 5.196555632467034e-32
+    },
+    {
+     "D": "4.6",
+     "closed_form_K": "5.9426617352632872041",
+     "imag_closed_form_K": 3.1613449081237408e-31,
+     "deterministic_quadrature": "5.9426617352632872041",
+     "rel_diff": 4.017735663601284e-31
+    },
+    {
+     "D": "5.2",
+     "closed_form_K": "1.4826487228887049287",
+     "imag_closed_form_K": 1.3062381465390374e-31,
+     "deterministic_quadrature": "1.4826487228887049287",
+     "rel_diff": 8.810166065459122e-32
+    }
+   ]
+  },
+  "glass": {
+   "example": "D096:0,0,1,1,1,1,0",
+   "rows": [
+    {
+     "D": "3.4",
+     "closed_form_K": "43.755063217209626674",
+     "imag_closed_form_K": -9.471058015828615e-31,
+     "deterministic_quadrature": "43.755063217209626674",
+     "rel_diff": 1.458473480259964e-31
+    },
+    {
+     "D": "3.7",
+     "closed_form_K": "48.045589389637774914",
+     "imag_closed_form_K": -2.015702791821866e-30,
+     "deterministic_quadrature": "48.045589389637774914",
+     "rel_diff": 4.19539611737306e-32
+    },
+    {
+     "D": "3.85",
+     "closed_form_K": "124.28006159973695784",
+     "imag_closed_form_K": 3.7280319989602527e-31,
+     "deterministic_quadrature": "124.28006159973695784",
+     "rel_diff": 3.046921455979271e-31
+    },
+    {
+     "D": "4.6",
+     "closed_form_K": "3.9374325274446364264",
+     "imag_closed_form_K": -5.008967845495897e-33,
+     "deterministic_quadrature": "3.9374325274446364264",
+     "rel_diff": 1.2721406171616811e-33
+    },
+    {
+     "D": "5.2",
+     "closed_form_K": "-1.5275480090225568659",
+     "imag_closed_form_K": -1.1892023205107379e-32,
+     "deterministic_quadrature": "-1.5275480090225568659",
+     "rel_diff": 7.785040558376175e-33
+    }
+   ]
+  }
+ },
+ "korobov": {
+  "D096:0,1,1,1,0,0,0 = D096:1,0,1,0,1,0,0 = D097:0,1,1,1,0,0,0 = D097:1,0,1,0,1,0,0 = D104:0,1,1,1,0,0,0 = D104:1,0,1,0,1,0,0 = D105:0,1,1,1,0,0,0 = D105:1,0,1,0,1,0,0 = D032:0,1,1,1,0,0,0 = D034:0,1,1,1,0,0,0 = D037:0,1,1,1,0,0,0 = D039:0,1,1,1,0,0,0": {
+   "3.4": {
+    "worst_face": {
+     "coordinate": 0,
+     "face": "u->1",
+     "alpha": -0.299999718558801,
+     "korobov_exponent": 1.1000008443235971,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.7": {
+    "worst_face": {
+     "coordinate": 0,
+     "face": "u->1",
+     "alpha": -0.149999720532463,
+     "korobov_exponent": 1.5500008384026112,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.85": {
+    "worst_face": {
+     "coordinate": 0,
+     "face": "u->1",
+     "alpha": -0.0749997145823026,
+     "korobov_exponent": 1.7750008562530921,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   }
+  },
+  "D096:1,1,0,1,1,0,0 = D097:1,1,0,1,1,0,0 = D104:1,1,0,1,1,0,0 = D105:1,1,0,1,1,0,0 = D030:1,1,1,1,0,0,0 = D035:1,1,1,1,0,0,0 = D094:0,1,1,1,1,0,0 = D102:0,1,1,1,1,0,0": {
+   "3.4": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->1",
+     "alpha": -0.6999998031426706,
+     "korobov_exponent": -0.09999940942801189,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.7": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->1",
+     "alpha": -0.8499997886754197,
+     "korobov_exponent": -0.5499993660262592,
+     "variance_finite": false
+    },
+    "variance_finite": false
+   },
+   "3.85": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->1",
+     "alpha": -0.9249998421405293,
+     "korobov_exponent": -0.7749995264215879,
+     "variance_finite": false
+    },
+    "variance_finite": false
+   }
+  },
+  "D096:0,0,1,1,1,1,0 = D097:0,0,1,1,1,1,0 = D104:0,0,1,1,1,1,0 = D105:0,0,1,1,1,1,0": {
+   "3.4": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->0",
+     "alpha": -0.6000000314462595,
+     "korobov_exponent": 0.1999999056612216,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.7": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->0",
+     "alpha": -0.3000001479802327,
+     "korobov_exponent": 1.0999995560593019,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.85": {
+    "worst_face": {
+     "coordinate": 1,
+     "face": "u->0",
+     "alpha": -0.15000018728908424,
+     "korobov_exponent": 1.5499994381327473,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   }
+  },
+  "D098:0,1,1,1,1,0,0 = D106:0,1,1,1,1,0,0": {
+   "3.4": {
+    "worst_face": {
+     "coordinate": 2,
+     "face": "u->0",
+     "alpha": -0.5999998710144739,
+     "korobov_exponent": 0.20000038695657807,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.7": {
+    "worst_face": {
+     "coordinate": 2,
+     "face": "u->0",
+     "alpha": -0.29999993550723675,
+     "korobov_exponent": 1.1000001934782897,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   },
+   "3.85": {
+    "worst_face": {
+     "coordinate": 2,
+     "face": "u->0",
+     "alpha": -0.14999996775361835,
+     "korobov_exponent": 1.550000096739145,
+     "variance_finite": true
+    },
+    "variance_finite": true
+   }
+  }
+ },
+ "deterministic_max_rel": 4.8747215958703795e-31,
+ "korobov_bubble_product_prediction": {
+  "3.4": {
+   "alpha": -0.7,
+   "korobov_exponent": -0.09999999999999964,
+   "variance_finite": true
+  },
+  "3.7": {
+   "alpha": -0.8500000000000001,
+   "korobov_exponent": -0.5500000000000003,
+   "variance_finite": false
+  },
+  "3.85": {
+   "alpha": -0.925,
+   "korobov_exponent": -0.7750000000000004,
+   "variance_finite": false
+  }
+ }
+}

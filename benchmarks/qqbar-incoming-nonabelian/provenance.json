@@ -1,0 +1,219 @@
+{
+ "schema": "pp-tth/qqbar-incoming-nonabelian/provenance/1",
+ "producer": {
+  "milestone": {
+   "path": "post-maintenance-20261209T0909Z/milestones/qqbar-coupled-incoming-nonabelian.json",
+   "sha256": "f70b0cce676c81eef0b657066480574fa03536dc0f4a4f974e446ba34e2a88e2"
+  },
+  "review": {
+   "path": "post-maintenance-20261209T0909Z/milestones/qqbar-coupled-incoming-nonabelian-review.json",
+   "sha256": "bd2de4b9020be015c6e60909f3c81b7cce0a4b560b0fd87d882ee7a045f78458"
+  },
+  "run_directory": "checks/native-campaign/qqbar-coupled-incoming-nonabelian-fkqvgiok",
+  "manifest_sha256": "600d533013c6615676ba07e1435a11a8795984cb679bc3a768444a91854e583c"
+ },
+ "public_inputs": {
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": {
+   "bytes": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+   "decoded": "26784d9de8e778976fd0118b10dc317432a3fd6ed23a75306aff8a171f6c4490"
+  },
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-five.json.gz": {
+   "bytes": "cc463b2921e846b3d2723a3739f3341add6abe2435a638ee53398230d7076832",
+   "decoded": "273cae229f344a1735e01aecf0c5acf13cc44d345485af4831192b4db780405c"
+  },
+  "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": {
+   "bytes": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b"
+  },
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": {
+   "bytes": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7"
+  },
+  "benchmarks/qqbar-bridge-partners/analytic.py": {
+   "bytes": "2acff8dcd2c7d02496c886f255b57b400a4f77b4ddb52dd33be2d9129627ab91"
+  },
+  "benchmarks/qqbar-bridge-partners/census_partners.py": {
+   "bytes": "bb99503814a76476cf6d0a9c5186c0dee6446e599eb66001ecfaf2482d75a14a"
+  },
+  "benchmarks/qqbar-bridge-partners/results.json": {
+   "bytes": "005f5985f2b8073f7ec10b009daa25af897063ebfea3f675c74f2249d78f3f06"
+  },
+  "benchmarks/two-loop-incoming-quark-vertex.json": {
+   "bytes": "c5dcb9e624078f33c9147ec9db9c98aae85385d1b1cc4832a23bf1534f18cb9f"
+  },
+  "benchmarks/two-loop-current-graphs.json": {
+   "bytes": "9fe54ade9ba7e2952ac8f56ed1f6bae0b792303cfa1b35451a5d18a37f4621dd"
+  }
+ },
+ "public_inputs_note": "gz inputs are pinned twice: sha256 of the compressed bytes in git and of the decoded payload (the producer manifest's hashes of the .gz files are of the decoded payloads)",
+ "producer_manifest_immutable_inputs": {
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": "26784d9de8e778976fd0118b10dc317432a3fd6ed23a75306aff8a171f6c4490",
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-five.json.gz": "273cae229f344a1735e01aecf0c5acf13cc44d345485af4831192b4db780405c",
+  "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+  "benchmarks/qqbar-bridge-partners/analytic.py": "2acff8dcd2c7d02496c886f255b57b400a4f77b4ddb52dd33be2d9129627ab91",
+  "benchmarks/qqbar-bridge-partners/census_partners.py": "bb99503814a76476cf6d0a9c5186c0dee6446e599eb66001ecfaf2482d75a14a",
+  "benchmarks/qqbar-bridge-partners/results.json": "005f5985f2b8073f7ec10b009daa25af897063ebfea3f675c74f2249d78f3f06",
+  "benchmarks/two-loop-incoming-quark-vertex.json": "c5dcb9e624078f33c9147ec9db9c98aae85385d1b1cc4832a23bf1534f18cb9f"
+ },
+ "code_vs_producer": {
+  "algebra.py": {
+   "producer_file": "algebra.py",
+   "producer_sha256": "3388d16c66397e039a3e5a3464636da8232b34ec83af08cf431a4d14b957240a",
+   "package_sha256": "3388d16c66397e039a3e5a3464636da8232b34ec83af08cf431a4d14b957240a",
+   "status": "byte-identical"
+  },
+  "ibp.py": {
+   "producer_file": "ibp.py",
+   "producer_sha256": "9f46e718d4db2a29bf39bfd65e62942ee60144832af73e87366aa81d1a924887",
+   "package_sha256": "9f46e718d4db2a29bf39bfd65e62942ee60144832af73e87366aa81d1a924887",
+   "status": "byte-identical"
+  },
+  "compute.py": {
+   "producer_file": "compute.py",
+   "producer_sha256": "b82d3529c8617ca9f78fbdde25d737f70992f3c9dcd863c58166ca2707de80fc",
+   "package_sha256": "fafb1d9be0116636d842073bdce411512900121b13fc4784b73cbd48d2cdebf0",
+   "status": "modified: colour prefactor kept exact (i^(i_pow-1) x real x Gaussian-rational colour) instead of binary64"
+  },
+  "graphs.py": {
+   "producer_file": "graphs.py",
+   "producer_sha256": "7ae7c725a6567405a509e943924e875d87c099acb4350ab2ee1ed223f07e535d",
+   "package_sha256": "e81e9160ca0c6a75b2ad40980e23034bf4a0e889349e2c63aa36e40b1103d8cd",
+   "status": "modified: exact SU(3) colour from colour.py (asserted equal to the binary64 Gell-Mann value to 1e-13)"
+  },
+  "route2.py": {
+   "producer_file": "route2.py",
+   "producer_sha256": "4230c91b7b5f1291816ca3d2efefd32da9b5a1f07e4b2d5c0d43d795ea61552c",
+   "package_sha256": "9089b891bf5538b6d9a76f8a64b666a4c68a857b775e2c0b2ba23e73b62ceea9",
+   "status": "modified: writes timings to a sidecar; physics unchanged (polynomials byte-identical)"
+  },
+  "check_numerators.py": {
+   "producer_file": "check_numerators.py",
+   "producer_sha256": "9d29f103cc7eaad83854fa5c26ec19702814beaec0d144b35dd3ae64194a7949",
+   "package_sha256": "3ecb8054b0154266cd59c9e24eb96fd867ecfc87392905b7d5551e8d8f8cdfab",
+   "status": "modified: reads the exact colour; same hand-derived integrands"
+  },
+  "analyse.py": {
+   "producer_file": "analyse.py",
+   "producer_sha256": "a3a3195ab4582bec11d530e678e2e131e94653c0d3cb8fbb6fcc8bae3e1f14f6",
+   "package_sha256": "d864be8bfe64f1a704c0cbbb631dd768b91de4724e0adcafa65adca03023e1f4",
+   "status": "modified: rewritten: exact factors, both measures/scales/events, independent Born overlaps, calibration split, empirical error model, controls"
+  },
+  "common.py": {
+   "producer_file": "common.py",
+   "producer_sha256": "e7fb5353140f70c68514a5dda454d9c3c826704170d49a723a6f463e0b420d62",
+   "package_sha256": "ad41a8289cc2c56c447fd6d176deff11573a83258a2236bddf3c06fffe2a4e7a",
+   "status": "modified: pins of compressed bytes and decoded payloads; deterministic writer with timing sidecars"
+  },
+  "census.py": {
+   "producer_file": "census_incoming.py",
+   "producer_sha256": "8c603986d35f1ab68879894ec36a7a9cf0bc1c6f901d88c756324434982f7d1b",
+   "package_sha256": "1edf9a98a8e57d744c50fe831695385e704eef0305f1b564022e107cbbc31161",
+   "status": "modified: renamed; explicit release/calibration/control roles"
+  },
+  "derive.py": {
+   "producer_file": "run_graphs.py",
+   "producer_sha256": "1a671cd6d34bdcffa3219926567746f56c1ee90261e4599507e446f217975db9",
+   "package_sha256": "df2e890a6b5a5ee6018f56a13086ce951df95717755b53efa517aa58af6a78c3",
+   "status": "modified: cold driver on <= 2 workers; exact colour; producer-compatible integrand hash recorded"
+  }
+ },
+ "new_code": {
+  "colour.py": "bd2b8616151cbc7d5a688357588d035909945fd8d19a6c2d1839368541a4ccaf",
+  "series.py": "fbf14cbfdb528927a8168d62259f5343d69953ad4b9519dceaddfb0386c3720e",
+  "gammaform.py": "36cc31e287770bbfae5afc253e3da394457f3dd961dd84f3df73d52e42fd1054",
+  "poles.py": "4cb0022efc8d4ce515752330701c905ce8fc335d12b1157dc83ad33da3844a1e",
+  "mb.py": "225340bd10d78100795eda72e9d6b7f3afd2dda1b94f1b5925684555cc9fa2a2",
+  "anchors.py": "52318a0e0c097105811e33f34b6d947cdd8b9f4783f4b20741b68ae934c8ca4a",
+  "masters_det.py": "b0674037ca18106d4fb040bceb384ae195dd17cd5c30b439fcca8f6870792b87",
+  "verify.py": "1c8c649dbaf90339fffbb83dab959c02c39ccd48b4c24c75cf40f9abfef67e30",
+  "provenance_build.py": "183dae6c6292816bd18dab075d49e3cb24050df23ad9efcf42612cabe03a4d61",
+  "run.sh": "375f7bea6d78a8d8929dda7a836680ede0bfa542dbb12dd306dcd4338cd97b42"
+ },
+ "data_vs_producer": {
+  "coeffs.json vs producer coeffs-final.json": {
+   "producer_sha256": "4a112d349a5af250733fd6cdc2538c9e24dbca49359bde5c1ac4a560b07240c3",
+   "exact_master_coefficients": "identical for all 14 graphs",
+   "integrand_sha256 (producer-compatible binary64 colour)": "identical",
+   "colour": "exact Gaussian rationals; producer binary64 differs by at most 2.8e-17",
+   "bytes": "different (exact colour fields; timings moved to coeffs.json.timings.json)"
+  },
+  "coeffs.json vs producer coeffs-replay.json": {
+   "producer_sha256": "0887164425ad4c43d30f53b8adfbd1cce270cbc4cf747f8b634befc31d5e7362",
+   "exact_master_coefficients": "identical for all 14 graphs",
+   "integrand_sha256 (producer-compatible binary64 colour)": "identical",
+   "colour": "exact Gaussian rationals; producer binary64 differs by at most 2.8e-17",
+   "bytes": "different (exact colour fields; timings moved to coeffs.json.timings.json)"
+  },
+  "route2-polys.json vs producer route2-polys.json": {
+   "producer_sha256": "e57a0a8de8ecf8f873493409d54567d0f580f1592c76c0717d49f9d72ba59bb6",
+   "numerator_polys and monomials": "identical (exact rationals)",
+   "bytes": "different only by fit_seconds (moved to the timings sidecar)"
+  },
+  "numerator-check.json vs producer": {
+   "producer_sha256": "3801beafa3829ce59fa72ab85078b0cb505e3408fd733ff876d5f19c522edfe3",
+   "max abs difference of the residuals": 1.9757221593780472e-16,
+   "note": "residuals at binary64 level; D096/D104 change in the last bits because the colour is now exact"
+  },
+  "results.json (producer)": {
+   "producer_sha256": "3d192bebb61e88779791a6a4ffc79afe0998196ba69ac09422e1a5a8c5b5cfd0",
+   "status": "not shipped; superseded by regenerated files with a new schema"
+  },
+  "census.json (producer)": {
+   "producer_sha256": "85a6ac91ade0b2bd73dc69a274efd423b11f931618c9a9e70377a8f671870a12",
+   "status": "not shipped; superseded by regenerated files with a new schema"
+  },
+  "masters-check.json (producer)": {
+   "producer_sha256": "c7763c2801e3ea710a72e9d1f4caa1b82cfc912776e794029b5cd9bbd4fe5ad6",
+   "status": "not shipped; superseded by regenerated files with a new schema"
+  },
+  "reduction-qmc.json (producer)": {
+   "producer_sha256": "4131a26a131703708e878ddfd7fdf69b54e863e042af7fcc1a7d3e5acd7525d6",
+   "status": "not shipped; superseded by regenerated files with a new schema"
+  }
+ },
+ "driver_history": [
+  "producer coeffs-final.json: triangle coefficients generated with an earlier compute.py (sha256 f75a...), the producer shipped compute.py b82d3529...; the producer's cold replay with b82d reproduced them exactly",
+  "this package: compute.py fafb1d9be011 (exact colour prefactor); derive.py regenerated all 14 graphs; exact masters identical to both producer files",
+  "producer results.json carried a stale check_masters.py hash; check_masters.py is not shipped here (replaced by masters_det.py: deterministic values and exact integrand grouping)",
+  "producer verify --cold analysed coeffs-final.json; verify.py --cold here analyses the coefficients it regenerated (warm stage pointed at the cold directory)"
+ ],
+ "package_sha256": {
+  "README.md": "24983087634601aa1b9f9edb70fd820b3013c1b0019cf2e887e0221d19a06313",
+  "algebra.py": "3388d16c66397e039a3e5a3464636da8232b34ec83af08cf431a4d14b957240a",
+  "analyse.py": "d864be8bfe64f1a704c0cbbb631dd768b91de4724e0adcafa65adca03023e1f4",
+  "anchors.json": "106323f6f78af8bfd5835007617c41a025dc99dfa25a61618d5b719f3f91315c",
+  "anchors.json.timings.json": "546d9363b6ae77bc1d7bfa48f7ae00173ec8ebecf9c434b55cf3974dc3988dcc",
+  "anchors.py": "52318a0e0c097105811e33f34b6d947cdd8b9f4783f4b20741b68ae934c8ca4a",
+  "census.json": "6e6ef701bb33e33c3ee2b342bfaf8e7eb416cf6751adbd0ef1b673ed6fd692c1",
+  "census.py": "1edf9a98a8e57d744c50fe831695385e704eef0305f1b564022e107cbbc31161",
+  "check_numerators.py": "3ecb8054b0154266cd59c9e24eb96fd867ecfc87392905b7d5551e8d8f8cdfab",
+  "coeffs.json": "2743ecec371a1421dbca9fb223b2e1a8a4758faccab4ad71edc7b1fd575dc9ed",
+  "coeffs.json.timings.json": "46d7ff6e67b3ae06baa9983b306ec9cd0a8d637b6c5c77118f4d3ff507effa5b",
+  "colour.py": "bd2b8616151cbc7d5a688357588d035909945fd8d19a6c2d1839368541a4ccaf",
+  "common.py": "ad41a8289cc2c56c447fd6d176deff11573a83258a2236bddf3c06fffe2a4e7a",
+  "compute.py": "fafb1d9be0116636d842073bdce411512900121b13fc4784b73cbd48d2cdebf0",
+  "costs.json": "34aa4432bd8077d066340561666f5252bd8fc86c9cc91e94bbb55e80d92fc419",
+  "derive.py": "df2e890a6b5a5ee6018f56a13086ce951df95717755b53efa517aa58af6a78c3",
+  "gammaform.py": "36cc31e287770bbfae5afc253e3da394457f3dd961dd84f3df73d52e42fd1054",
+  "graphs.py": "e81e9160ca0c6a75b2ad40980e23034bf4a0e889349e2c63aa36e40b1103d8cd",
+  "ibp.py": "9f46e718d4db2a29bf39bfd65e62942ee60144832af73e87366aa81d1a924887",
+  "masters-det.json": "f4c4b2f8a8b06c15cf6748eebe7517a68d62a0a82fc0341b751a3271d3630492",
+  "masters-det.json.timings.json": "f91c15d049ce0ce94bd0ffdddabcf1901a0d055a343b1b6c32e1aa46d6414cc3",
+  "masters_det.py": "b0674037ca18106d4fb040bceb384ae195dd17cd5c30b439fcca8f6870792b87",
+  "mb-anchors.json": "4e16b7e6c84dbc88c2c4f6540cc2c398aed71b57fb405fa6bfd75ba94be3ebe6",
+  "mb-anchors.json.timings.json": "bd354e21634642374971af19e2afd9bf7c4f1eba5f43cc209c6f3170e6de4d32",
+  "mb.py": "225340bd10d78100795eda72e9d6b7f3afd2dda1b94f1b5925684555cc9fa2a2",
+  "numerator-check.json": "8634d54d51aa2305df94079e0b14dd7c25f140489ebff4127729e9267f9ba597",
+  "poles.json": "5be4d6840d37ce6a980b33c17fb2cbb87156cb2c20b13aef483d76f705cd6d36",
+  "poles.json.timings.json": "9616fda18737c7726ee2c1961eac4c7b58231a0651baeadca93d7de9e050eab0",
+  "poles.py": "4cb0022efc8d4ce515752330701c905ce8fc335d12b1157dc83ad33da3844a1e",
+  "provenance_build.py": "183dae6c6292816bd18dab075d49e3cb24050df23ad9efcf42612cabe03a4d61",
+  "results.json": "88d33dd667eabe675de80914b4fcdcb235b7ca869521781ee4c089df049b80df",
+  "results.json.timings.json": "f43740dcf31ed06e241df12dd3d7f1f1183b6d8db6e0fa65ceca045fa59e731e",
+  "route2-polys.json": "9c99735ba2e9f3311f48c1bcb47821ab2a351aa17a36fda642b4a75dcbc25bdb",
+  "route2-polys.json.timings.json": "617bd64cfca08c9beab54295e4fbff33ca100824a117c7831f8599008c235419",
+  "route2.py": "9089b891bf5538b6d9a76f8a64b666a4c68a857b775e2c0b2ba23e73b62ceea9",
+  "run.sh": "375f7bea6d78a8d8929dda7a836680ede0bfa542dbb12dd306dcd4338cd97b42",
+  "series.py": "fbf14cbfdb528927a8168d62259f5343d69953ad4b9519dceaddfb0386c3720e",
+  "verify.py": "1c8c649dbaf90339fffbb83dab959c02c39ccd48b4c24c75cf40f9abfef67e30"
+ }
+}
