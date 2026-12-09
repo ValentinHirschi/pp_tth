@@ -491,7 +491,8 @@ def one_loop_factor_jet(lines, x_indices, j, G, abs_sign=-1, cache=None):
     return res
 
 
-def eval_factorised_word(props, fns, word, G, factor_caches, factor_signs=(-1, -1)):
+def word_tensor_terms(props, fns, word, G):
+    """Factor lines and rational angular averages for one native propagator word."""
     mask = sum(1 << i for i in range(8) if word[i] > 0)
     sec_props = [props[i] for i in range(8) if mask >> i & 1]
     # Split by distinct loop types up to sign
@@ -559,22 +560,30 @@ def eval_factorised_word(props, fns, word, G, factor_caches, factor_signs=(-1, -
         for _ in range(-pw):
             poly = p_mul(poly, term)
 
-    tav = average_two_loops(poly, G)
+    return flines, average_two_loops(poly, G)
+
+
+def contract_tensor_terms(flines, tav, G, factor_caches, factor_signs, factor_jet):
     if factor_caches is None:
         factor_caches = ({}, {})
     tot = (0, [])
     for (x0t, x1t, j0, j1, m0, m1), coef in tav.items():
         cf = mp.mpf(coef.numerator) / coef.denominator
-        j_fac0 = one_loop_factor_jet(
+        j_fac0 = factor_jet(
             flines[0], x0t, j0, G, abs_sign=factor_signs[0], cache=factor_caches[0]
         )
-        j_fac1 = one_loop_factor_jet(
+        j_fac1 = factor_jet(
             flines[1], x1t, j1, G, abs_sign=factor_signs[1], cache=factor_caches[1]
         )
         dp = j_mul(j_dpoch_inv(m0), j_dpoch_inv(m1))
         term_j = j_scale(j_mul(dp, j_mul(j_fac0, j_fac1)), cf)
         tot = j_add(tot, term_j)
     return tot
+
+
+def eval_factorised_word(props, fns, word, G, factor_caches, factor_signs=(-1, -1)):
+    lines, terms = word_tensor_terms(props, fns, word, G)
+    return contract_tensor_terms(lines, terms, G, factor_caches, factor_signs, one_loop_factor_jet)
 
 
 def scaled_value(value):

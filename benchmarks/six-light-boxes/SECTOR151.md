@@ -1,5 +1,7 @@
 # Six light boxes with the sector-151 integrals at 500 GeV
 
+Adding 309 disjoint massive factorised keys to the 1,740-key result below gives a raw finite subtotal of **−0.015150983683 GeV⁻²** per light flavour on 2,049 integrals. The cumulative replay checks the sector-151 nonplanar and separate zero-light overlaps on both stored boundaries. [2,049-key signed replay](massive-factorised/README.md)
+
 The 63 additional five-propagator integrals bring the direct, bare Born interference of D0934–D0939 to **−0.01542013011 GeV⁻² per light flavour** at the archived 500 GeV event. The calculation now covers 1,740 distinct scalar requests and 7,950 nonzero graph–integral pairs. It sums 16 helicities and all colours in the ’t Hooft–Veltman scheme, with unit couplings, no initial-state average and μ = mₜ = 173.3 GeV. The table uses the s4 boundary. The last column multiplies the whole Laurent series by exp(2γ_E ε) before taking its finite part. [1,677-request calculation and conventions](README.md)
 
 | Contribution | Raw finite (GeV⁻²) | Finite with exp(2γ_E ε) (GeV⁻²) |
