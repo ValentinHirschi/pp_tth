@@ -1,0 +1,494 @@
+{
+ "costs_kept_separate": {
+  "independent_review_local": {
+   "cluster_jobs": 0,
+   "total_measured_compute_wall_s": 2725.78,
+   "workers": "at most 2 single-threaded"
+  },
+  "producer_cluster": {
+   "allocation": "cost-free (the scheduler reports no charge)",
+   "cgroup_peak_bytes": {
+    "full": 10193969152,
+    "pilot": 2991894528
+   },
+   "cpus_reserved": 8,
+   "fits_wall_s": {
+    "fit101": 1844.2,
+    "fit149": 2311.0,
+    "spin101": 1630.8,
+    "spin149": 1854.2
+   },
+   "full_job_cpu_s": 25953,
+   "full_job_elapsed_s": 9129,
+   "full_job_stage_wall_sum_s": 9115.6,
+   "memory_reserved": "48 GB",
+   "pilot_stage_wall_sum_s": 752.2,
+   "stages": 45
+  },
+  "producer_local": {
+   "census_s": 51.6,
+   "replay_contract_s": 7.7
+  },
+  "release": "measured on the clean archive; see clean-replay.json"
+ },
+ "fixtures": {
+  "coefficients.json.gz": "f8488ae184e6310e8e84b79d6ae3e59d8f13335371b7ae7bbe2ca544155b4951",
+  "ledger.json.gz": "81ba888f4df4af27b3055997cc063183af1419824f94d080095a384ee50999db",
+  "paper-tables.json": "9c7174acb3cd6f689a7be74b31ec3397597d6000eacd9c5303e219994fff2925",
+  "producer.json": "4ef6a03f1b86614dcd7e903d0d2255e1c4d6d3adb1db3a058b8d1bb60a4af8a6",
+  "review.json": "d7055c202e846d2e924f3594558a39eac865d48df0cadb618bd8b40f5246587d"
+ },
+ "private_handoff_defects_not_edited": [
+  "the producer milestone and the cluster handoff (both private, pinned above) each contain a workstation host name although they state that none is recorded; the private files are kept byte-identical and no host name appears in this package",
+  "the cluster handoff prints the scheduler start/end in local CET without a zone suffix and keeps two placeholder history times; neither is copied here (UTC times below)",
+  "the producer milestone quotes the T1[22] eps^-3 bound as a dimensionless raw product (1.16e-24) next to Born bounds and calls the weight-1 zero 'tabulated'; corrected here (Born bound in GeV^-2, analytic zero)",
+  "the producer milestone's coverage sentence ('26 earlier rows, 20/21 open') is stale; recounted here from Git",
+  "the producer milestone prints sqrtG3 as 1.8305622720348248...; the exact principal root of the same radicand is 1.8305622721963441... (the producer's contraction used the correct root: all numbers agree)"
+ ],
+ "private_not_shipped": {
+  "chain_inputs_of_the_shipped_fits_pinned": {
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/plans/plan101.pkl": "c62991f65df1d74ff077aa080cdb3f3c1d157526023b1a33c8ada631b99a1350",
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/plans/plan103.pkl": "8b720547230c4534c65a2ff22595499d9ddc843108b8d7ebc093775319ec81b2",
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/plans/plan149.pkl": "1af3ab105c553e4448d218209dacd43e30569a3f0948b775ad5ba546d84396d0",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan117.pkl": "3c19193f9e47aa160c578f2abafac010967cd0fba59e15c10044e3849b54f6b6",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan119.pkl": "4b93c28bce0635c70497286bf876928fada344a8a5f349e53d05b4ef5e06b1cb",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan151.pkl": "b2776b2838fa63ffe378edcca54e6bb73d1d4227dc51b23707b4b866a8de0d34",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan181.pkl": "508a690c738c0ec9f0f9b83ce4c47a4eea262c258f0ac4f32627aa36f394bb00",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan183.pkl": "7cb393a5cd7ea1aa3405e17077d4424b39ee0f73253f845e4c2c25d613872340",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan213.pkl": "325ba55c06f9636cae2b6edb5889c8c4f3b72defab2445bf98c46faa705412d8",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan215.pkl": "9b1fd17bde533ee685725c94ad3f986ea53af942bf505bc9c962d02488d2f5bf",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan229.pkl": "4b845ee591e86754969dd7f56f3b474d8a42689fa9324f0b3c34e69dd7d775e6",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/plan231.pkl": "aabcdc675184eccf1e1477b5c3bf302f1243aaa9320cc2de6106ee0aadc69478",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/rows119.pkl": "1377a19a9bdc2086e7a3e724fcad00cea608bd485585134ecd295e85754f0054",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/rows183.pkl": "92e479afd8006daa4e0f38ea5bb047f75e3beaaa523f0a9506ce41c5abffa2ee",
+   "checks/native-campaign/mask244-common-L6sjfdrL/lower/rows231.pkl": "575f986b7a66746bf68ccb2f2fc9943640360fe0df5cfef78171941c092b71de",
+   "checks/native-campaign/mask245-xvxxQWfK/plan245.pkl": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+   "checks/native-campaign/mask245-xvxxQWfK/rows215ctl.pkl": "b322a118e82ba4c0ff2d8c9b103f8ddc933c162396da1180afb893e40e161092",
+   "checks/native-campaign/mask245-xvxxQWfK/rows245.pkl": "35c8ac5ce7175f5d5fd999fd64153ddf07d80f5cf15b49fa064def713f4bf9dd"
+  },
+  "originals_pinned": {
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/census/census.json": {
+    "sha256": "85ebfdcef7d707bbd96d635e681ecc4be9627ba2c58a57b242e9e333d086684b",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/checks/anchor-d0409-s95.json": {
+    "sha256": "4ced0a074c6d47a79c0e90a23f6ab60f451a06e75d098caada802da536c18002",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/checks/costs.json": {
+    "sha256": "8984a9c6c9b44d922e7391cf74fe351d8df53f9d47499fef937ad5f8fac01b2e",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-double119.json": {
+    "sha256": "be1acbd26c3d9be22ae8ed8a0b6e4815ad9db19ff9ae9fcf6900602755ca277c",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-double231.json": {
+    "sha256": "8de105731abc59da559d940d78979c181bbcd4bba3cd99bd6abcd8d2cfcd7e28",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-double245.json": {
+    "sha256": "bbff8238ede947783070f55febfee574d15ed4d157c231211457289c90d072c9",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-drop103.json": {
+    "sha256": "0babad7716100c663facb5602db75916a8696c46e2e00de7dc41f9fe17236d0c",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-drop117.json": {
+    "sha256": "5a6d77c14309b02366206c6b99e0db09bd6673eaa70a015476dab800e932ebcf",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-drop229.json": {
+    "sha256": "5391abda663989147daa46cbeb545b9ab8df0bd67e7907a42a7406dd12bad49d",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-trunc103.json": {
+    "sha256": "306ca4229b20a30610140e532ca1374f0e762d7591d2cfc34b78039028886c41",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-trunc117.json": {
+    "sha256": "3bbaa4e1f0e2987d79d94ee99d96a42262b0276cf029652c7938381fca0b6d96",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg101-trunc229.json": {
+    "sha256": "e81e2bcb870b1dcb26f614dd8e95e453b3165123aa7d085eba030f06180f96ed",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-double183.json": {
+    "sha256": "ac817826f54184556d64fbf5f804c49a62ee58f1ce37361395420de8960fa91b",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-double215.json": {
+    "sha256": "2d04227b87bf80f37b46a74f597e1affe1f28f5be88dc64cdb9ba2e19511e07c",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-double245.json": {
+    "sha256": "f9b154e338c1d59ef60bf5202bae00722908bc16314c4d35f6d600d1abacaccb",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-drop151.json": {
+    "sha256": "47d15ce5102f6ad1e3d81afb8f6019151bf8a17d12ef5db4050b489e54c1df15",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-drop181.json": {
+    "sha256": "9349742180522595e92e87cdc62c28db6ba0d7ecf6ff2c668c6d1b2b759d78dd",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-drop213.json": {
+    "sha256": "64f2f132a08420be76610db1df37023f2735feab4098b1574319de5da199a70a",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-trunc151.json": {
+    "sha256": "e7ad28b1a6a59d9dfc0e80db10fd7b479db8307e0049095eabcbb709386f4827",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-trunc181.json": {
+    "sha256": "7181c514827e05e5991b999ca2d12c1bf5b2ee2c6d0e11e8004a42b02f12442b",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/neg149-trunc213.json": {
+    "sha256": "24a19e7749fb13fd76c1df4be88fe107b530bce0d385b41910fa90403117cf67",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/poles-kalt101.json": {
+    "sha256": "cec332fb59773a42792c250b08655da7e31193b07a3903430412ddc6bdaada97",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/poles-kalt149.json": {
+    "sha256": "73cc38efc6fcdc728d79eb44154915295df3dc2559f83ee181a7f52f087f7ba0",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/poles-main101.json": {
+    "sha256": "85573707d77717ba8dac5e4915da9e9d3b1452af4f5cc7ecac6c57c479882274",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/poles-main149.json": {
+    "sha256": "dc67d56f77cdb8c520bd77d9fa90ea97a17eb165d6b6c750f0f1e99dc54083eb",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-alt101.json": {
+    "sha256": "2ab48f177bdf82dfff65d52fbb517a17c4b2e0fcb94f6ae9dbeefaf6489bae59",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-alt149.json": {
+    "sha256": "07cc6da609e28db6c990bb6e746087abfe012c665fd130e2acbf06a68f77f81b",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-ctl215-101.json": {
+    "sha256": "e762b23b7181bf5280aa797220299afff15137d6430175c8f47b3dd967cb3f47",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-ctl231-149.json": {
+    "sha256": "3d48e24c7606d0166a7f0de86844925627efceb8efafdb7444cf95323dfcb8f5",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-kalt101.json": {
+    "sha256": "316a241b21b81c198bcdf02e8ec04cab794bf15817fd3da4b7b59f68c9ca2948",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-kalt149.json": {
+    "sha256": "6f928cd333fb3d3ee0a7111bd4edb41ea6d75b96d4a6b7e7cf485a3fce56aea7",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-main101.json": {
+    "sha256": "49f21dc744c2b6a3e4d3c71713d7d5833ef8a7fdbb4c7f4de1ed2c11b9005fdb",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/checks/x-main149.json": {
+    "sha256": "32dff6d9040d4ac252b9ae1058f4bdb5036e4423d98d9079bd810ca040b1686d",
+    "what": "fresh-field ledger / pole file (shipped as ledger.json.gz)"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/cluster/fetched/outputs.sha256": {
+    "sha256": "16701763f4231f2e7e764baae0e79396f2e2d45df586e993f222e3c7fe7f4b5e",
+    "what": "fetched outputs manifest"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/fit/fit101.pkl": {
+    "sha256": "d0333291dce580317af67a7996afe141fb2e95b5fdfd352e51941ed92a561150",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/fit/fit149.pkl": {
+    "sha256": "644d5adaa8468be27d35afea03e3e4f414d7d78dd6d85676f313f614288e4eb2",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/fit/spin101.pkl": {
+    "sha256": "230377be3fc0616cfd25a4c3f0bac48ed89e20afef8ca72f28a071c82c95a577",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/fit/spin149.pkl": {
+    "sha256": "7378289f307605e9f9585413360585397905800e140ce2dacace32df5f4af130",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/ctl149-uncrossed.json": {
+    "sha256": "21371107d23ff555ea89982754c528a293181eb023088437f0c049a35ddcf108",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/neg101-flipG3.json": {
+    "sha256": "651eae9361e47c5316f817b955ce167a41a3c7aaaf3cc445a26ffb29fc0f24c3",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/spin101.json": {
+    "sha256": "8d11d8246dbf35f4b24ad4bf698546a79669916565d625847350cf97b505b0e2",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/spin149.json": {
+    "sha256": "9964695f00116534eda7ec50c8d557f0576d9c409d76e7c077c12f91784ac267",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top101-bank.json": {
+    "sha256": "7331f6e432b8c7a2f75206cd3ce91605bee6cdf3a412eb69291356b5123c1e03",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top101-coefficients.json.gz": {
+    "sha256": "b9c497a23be5cd32c389c62a8f315e7219bd7a8b1108e8db276512d16b9713c6",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top101.json": {
+    "sha256": "60be39eb990fadafc432387838f1fcfedb396620018de0366c3f862835444964",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top149-bank.json": {
+    "sha256": "91b99a440c3035d9d36e84e4a55a8b02f601c18cb6b1ee16650a891f61429d31",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top149-coefficients.json.gz": {
+    "sha256": "58ff52162ad2b84aacfd8a298fade637b2149c072de627a642971b2b262540fc",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/out/top149.json": {
+    "sha256": "2fa9cc61a6b936247ec0cd801e789a47a0fb50e0ef7a7ed616fc0b788f52019f",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/gg-common-native149-101-8RqVkuB4/provenance.json": {
+    "sha256": "f25512cec9d4e24b0235960c5bf50572a740142cdafcac24672fde0cce003c39",
+    "what": "producer provenance"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/coordinator-native149-101-signed-fetch-readback.json": {
+    "sha256": "775748b946c7d2da632bc0fbb129f71b1d7e1ef6504536af11ab0e691c2054c0",
+    "what": "coordinator readback"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native149-101-independent-20261209T1942Z/REVIEW_REPORT.md": {
+    "sha256": "c03665117fd172f4dade70d3bb7a79a38729b833c6607d4d876449f7a2946d07",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native149-101-independent-20261209T1942Z/analytic_masters_hd.json": {
+    "sha256": "c1e626509670e77520bc6a244a650ece8a8e6e8b249ec9876a296c5866d0bc02",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native149-101-independent-20261209T1942Z/blind_predictions.json": {
+    "sha256": "23cc2772cd8aca08829809f5b2e9af559384b7decd40d27e157e635f87c5c197",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native149-101-independent-20261209T1942Z/provenance_replay_git_audit.json": {
+    "sha256": "0b5a111d11a2d1be51d476dcd8c79aa5d63c09479d281a7c8e92353a4799fad8",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/gg-common-native149-101-independent-20261209T1942Z/unblind_verification.json": {
+    "sha256": "09e96aa0afa47414aede858be1ac006b3001a2f30c692f3081c2fadde27b36cb",
+    "what": "fixture source"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native149-101-cluster.json": {
+    "sha256": "1f7cf9fc8e8be6eb9adce1cff1be792f3bcebec58eb0fbd0d405edbb79b07311",
+    "what": "cluster handoff"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native149-101-independent.json": {
+    "sha256": "7a431d4d8b3d9347b60d7cf2ed1692c64216f9933d785ee216033c39f9c24d74",
+    "what": "independent review milestone"
+   },
+   "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-common-native149-101.json": {
+    "sha256": "c2ba1ca30504ec9872002941cab28a75210688cc811d9735ec5f9e37fe4b4f94",
+    "what": "producer milestone"
+   }
+  },
+  "private_sibling_campaign_dependencies": {
+   "gg-common-lower-YCXvWH4s": "frozen three-level chain driver (chainLp / planL / contractL) that chainN.py and contractN.py extend",
+   "gg-common-lower-replay-spin-1Mp07FBQ": "spin-transposed six-line rows of parents 215, 231, 245 (rows*-spinT.pkl) and chainLp.py",
+   "mask231-ShUi8GU2": "known-answer cross-check only: its own 231 plans and its exact 231-only T1[22] share",
+   "mask244-common-L6sjfdrL": "parent plans/rows 183, 231, 119 and the five-line mid plans 151, 181, 213, 117, 229 (both orderings), sector map sec.py",
+   "mask245-xvxxQWfK": "parent 245 plan/rows, rows215ctl.pkl (parent 215 rows) and the 245 fit/sector code",
+   "mask247-cG2lN7Gs": "native-247 row weights weights247.json and the lap247 normal-form binary",
+   "mask254-m96HSNLx": "family / Laporta / system code of the native family (family254.py, laporta254.py, sys254.py)"
+  },
+  "statement": "the clean replay needs none of these: it reads only the tracked package files and tracked repository inputs; these digests let a holder of the private tree verify that the shipped exact coefficients and ledgers were cut from exactly the reviewed products",
+  "upstream_inputs_without_predecessor_hash_record": {
+   "checks/native-campaign/gg-common-lower-replay-spin-1Mp07FBQ/spin/rows215-spinT.pkl": {
+    "input_of_shipped_fit": true,
+    "public_re_anchor": "pinned in the public reduction/sector247_common_four_line/replay-spin-manifest.json (ae42e20)",
+    "role": "input of the spin fits (parent-215 spin-transposed rows, stage s60_spin149)",
+    "sha256": "119b8c08e4a8f9236e340e5000c7747c026d8c958e925208e3c8133e891b2680"
+   },
+   "checks/native-campaign/mask231-ShUi8GU2/five/plan103.pkl": {
+    "input_of_shipped_fit": false,
+    "public_re_anchor": "none: no public Git object pins this file",
+    "role": "known-answer one-master-rotation cross-check only (stage s02_ka231_101); not an input of any shipped fit (the main 101 chain uses the mask244-common 231 plan/rows and its own plan103)",
+    "sha256": "c6c5fd0def6d2b29954d4d181376575ce2316a40f64553188101914e8b6e4964"
+   },
+   "checks/native-campaign/mask231-ShUi8GU2/five/plan229.pkl": {
+    "input_of_shipped_fit": false,
+    "public_re_anchor": "none: no public Git object pins this file",
+    "role": "known-answer one-master-rotation cross-check only (stage s02_ka231_101); not an input of any shipped fit (the main 101 chain uses the mask244-common 231 plan/rows and its own plan103)",
+    "sha256": "14c4a430ad64326d020bc8206264fe421a77c83ab45d45495bb0ae53db9dd1a1"
+   },
+   "checks/native-campaign/mask231-ShUi8GU2/plan231.pkl": {
+    "input_of_shipped_fit": false,
+    "public_re_anchor": "none: no public Git object pins this file",
+    "role": "known-answer one-master-rotation cross-check only (stage s02_ka231_101); not an input of any shipped fit (the main 101 chain uses the mask244-common 231 plan/rows and its own plan103)",
+    "sha256": "66c59fca555c6b485ee7b4f19b7ad2f8428128c9e25b7e1b4a7afff0a4db344f"
+   },
+   "checks/native-campaign/mask231-ShUi8GU2/rows231.pkl": {
+    "input_of_shipped_fit": false,
+    "public_re_anchor": "byte-identical to mask244-common-L6sjfdrL/lower/rows231.pkl (recorded by 4 predecessors) and pinned in the public reduction/sector247_common_native165/evidence.json.gz",
+    "role": "known-answer one-master-rotation cross-check only (stage s02_ka231_101); not an input of any shipped fit (the main 101 chain uses the mask244-common 231 plan/rows and its own plan103)",
+    "sha256": "575f986b7a66746bf68ccb2f2fc9943640360fe0df5cfef78171941c092b71de"
+   },
+   "checks/native-campaign/mask231-ShUi8GU2/u4/plan101.pkl": {
+    "input_of_shipped_fit": false,
+    "public_re_anchor": "none: no public Git object pins this file",
+    "role": "known-answer one-master-rotation cross-check only (stage s02_ka231_101); not an input of any shipped fit (the main 101 chain uses the mask244-common 231 plan/rows and its own plan103)",
+    "sha256": "1f457454b5dbbd2df2e9c11fcc7adffd06f5fc4cd8674242c073317d4a8e70b1"
+   }
+  },
+  "why": "binary pickles and build products of unpublished campaign lanes (hundreds of MB, plain-data pickles that are unsafe to load from an untrusted source, and lanes that are not themselves reviewed releases); they are needed only to RE-DERIVE the exact coefficients on the cluster, not to replay this package, which ships the exact rational coefficients themselves"
+ },
+ "public_row_union": {
+  "native247_package_directories_at_parent": [
+   "reduction/sector247_common_five_line",
+   "reduction/sector247_common_four_line",
+   "reduction/sector247_common_native165",
+   "reduction/sector247_common_native23_86",
+   "reduction/sector247_feed"
+  ],
+  "open_rows_after_release": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "packages": {
+   "reduction/sector215_born/README.md": {
+    "blob": "dee80589a90ea926208d4c807b44fbef3db66d86",
+    "how": "literal 'signed feed to T1\\[78,79\\]'",
+    "rows": [
+     78,
+     79
+    ]
+   },
+   "reduction/sector245_feed/README.md": {
+    "blob": "0c1eb43f7cb691f7b3901e6b64a9a8dace3e5010",
+    "how": "literal 'T1\\[85\\] and T1\\[86\\]'",
+    "rows": [
+     85,
+     86
+    ]
+   },
+   "reduction/sector247_common_five_line/projections.json": {
+    "blob": "cd26fcb1a41a5ebb486e0c9ffe3921bc50070a5b",
+    "how": "targets[*].T1_rows",
+    "rows": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     53,
+     54,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   "reduction/sector247_common_four_line/projections.json": {
+    "blob": "f9ddb7f0d58b587de755fb9992a0b95690bbdf26",
+    "how": "scope 'onto T1[a,b] and T1[c,d]'",
+    "rows": [
+     18,
+     19,
+     25,
+     26
+    ]
+   },
+   "reduction/sector247_common_native165/projections.json": {
+    "blob": "99f5b8e4f468cc2b78b4588a6077323bd7b8a420",
+    "how": "structure.T1_rows",
+    "rows": [
+     23,
+     24
+    ]
+   },
+   "reduction/sector247_common_native23_86/projections.json": {
+    "blob": "dc3d7ab8e0bacb069c71fdb5594e22486719c967",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     20,
+     21
+    ]
+   }
+  },
+  "parent": "18c52c10828a2a41217593cd54773e20866a5c61",
+  "parent_subject": "3t1g cut check: disclose the strict outcome first, trace the C++/mpmath difference, strengthen the verifier",
+  "public_count_after_release": 30,
+  "public_count_at_parent": 28,
+  "public_rows_at_parent": [
+   18,
+   19,
+   20,
+   21,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "rule": "recounted from the Git objects of the parent commit; only the two new directions 17/22 are added; in-progress private work is never counted; if any other 247 row is published first, rerun with the new parent"
+ },
+ "repository_inputs": {
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+  "benchmarks/two-loop-D0409-independent-sources.json": "22fcf4e362213aec52b67969e2fdc2ca45cdafe3d05e99b5a5307084941198ac",
+  "benchmarks/two-loop-D0409-matched-masters.json": "74bd4dfb1e3f8a81e74a8364803b32596f342d81f61603fe27761b2229247b11",
+  "benchmarks/two-loop-D0409-subsector-roots.json": "53841a40585244f8d35ef768686c57728b85f63f686f649517560df1bda405bf",
+  "benchmarks/two-loop-D0496-D0937-family-scalar-requests.json": "5e156b740b7ec6403d3b14ad75ffcf40b37083c2b36ba2a851f2458b697bd513",
+  "reduction/fixtures/two-loop-gg-d0409-complete-215-ordinary.json.gz": "edf6fdc958ab94a8acd3d8c699c6ff90edb52b40aa4dd567fdebe1d0476dac7a",
+  "reduction/fixtures/two-loop-gg-d0409-complete-215-physical.json": "44a0b92f45883fc306d0fcab6a5d45a68fa3774315091a9d29985f689b34f424",
+  "reduction/fixtures/two-loop-gg-d0409-complete-95-ordinary.json.gz": "6fd3dadd48e648a9ff1476db0deac0a40a117c3bb3e5108937af2896a583d53d",
+  "reduction/sector247_common_five_line/coefficients.json.gz": "19d7b4901280ccdd72f605e5ff04f05514dbc8374aab7c600b07ca900e594ae1"
+ },
+ "schema": "ttH-common247-native149-101-provenance-v1",
+ "timestamps_utc": {
+  "cluster_staged": "2026-12-09T16:08:26Z",
+  "coordinator_readback": "2026-12-09T19:45:52Z",
+  "full_job_scheduler_accounting": "start 2026-12-09T16:22:29Z, end 2026-12-09T18:54:38Z (the scheduler printed 17:22:29 .. 19:54:38 local CET, UTC+1, without a zone suffix)",
+  "full_job_stages": "2026-12-09T16:22:33Z .. 2026-12-09T18:54:37Z (attempts log, UTC)",
+  "outputs_fetched_and_verified": "2026-12-09T19:34:15Z",
+  "pilot_job_stages": "2026-12-09T16:08:58Z .. 2026-12-09T16:21:35Z (attempts log, UTC)",
+  "producer_milestone": "2026-12-09T19:55Z",
+  "review_blind_predictions_frozen": "2026-12-09T21:41:16Z",
+  "review_milestone": "2026-12-09T21:54:00Z"
+ }
+}

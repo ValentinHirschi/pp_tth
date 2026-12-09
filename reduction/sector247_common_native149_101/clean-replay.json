@@ -1,0 +1,224 @@
+{
+ "candidate_revision": "9c78725c2ba3947a19860e454399c1dc122b3e33",
+ "how": "git archive <candidate> extracted into an empty directory per interpreter; verify_archive.py run from the extracted copy; receipts written outside the tree",
+ "relation_to_the_release_commit": "the release commit differs from the candidate only in the recorded Git parent (origin/main advanced by three commits touching no reduction/ file or pinned input: provenance.json parent, projections.json coverage.parent, the README parent line), the README cost line, this file and MANIFEST.sha256; every fixture, release.py and test_release.py are byte-identical, and the release commit is re-verified the same way after it is made",
+ "runs": {
+  "CPython 3.12.14 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 3730,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.12.14",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 23,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 10.88
+    },
+    "stage_seconds": {
+     "compare_external": 0.002,
+     "d0409_anchor": 0.11,
+     "ledger": 2.397,
+     "literal_basis": 0.001,
+     "lowest_orders": 0.03,
+     "masters": 0.001,
+     "mids": 1.795,
+     "negative_controls": 1.298,
+     "physics": 0.693,
+     "poles": 0.043,
+     "privacy": 3.124,
+     "reconstruction": 0.595,
+     "spin": 0.433,
+     "structure": 0.003,
+     "total": 10.528
+    },
+    "wall_seconds": 11.05
+   },
+   "revision": "9c78725c2ba3947a19860e454399c1dc122b3e33",
+   "schema": "ttH-common247-native149-101-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only; the replay and tests write nothing, create no temporary directory and use no network; the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 46,
+     "failed": [],
+     "passed": 48,
+     "skipped": 1,
+     "tests": 49,
+     "wall_seconds": 114.12
+    },
+    "wall_seconds": 114.25
+   },
+   "total_wall_seconds": 126.65
+  },
+  "CPython 3.13.15 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 3730,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.13.15",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 23,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 10.66
+    },
+    "stage_seconds": {
+     "compare_external": 0.002,
+     "d0409_anchor": 0.105,
+     "ledger": 2.691,
+     "literal_basis": 0.001,
+     "lowest_orders": 0.028,
+     "masters": 0.001,
+     "mids": 1.705,
+     "negative_controls": 1.223,
+     "physics": 0.644,
+     "poles": 0.044,
+     "privacy": 2.76,
+     "reconstruction": 0.664,
+     "spin": 0.417,
+     "structure": 0.003,
+     "total": 10.291
+    },
+    "wall_seconds": 10.85
+   },
+   "revision": "9c78725c2ba3947a19860e454399c1dc122b3e33",
+   "schema": "ttH-common247-native149-101-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only; the replay and tests write nothing, create no temporary directory and use no network; the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 46,
+     "failed": [],
+     "passed": 48,
+     "skipped": 1,
+     "tests": 49,
+     "wall_seconds": 126.78
+    },
+    "wall_seconds": 126.9
+   },
+   "total_wall_seconds": 138.94
+  },
+  "CPython 3.14.10 (default python3, stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 3730,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.14.10",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 23,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 10.84
+    },
+    "stage_seconds": {
+     "compare_external": 0.002,
+     "d0409_anchor": 0.105,
+     "ledger": 2.497,
+     "literal_basis": 0.001,
+     "lowest_orders": 0.027,
+     "masters": 0.001,
+     "mids": 1.761,
+     "negative_controls": 1.279,
+     "physics": 0.702,
+     "poles": 0.045,
+     "privacy": 2.985,
+     "reconstruction": 0.605,
+     "spin": 0.426,
+     "structure": 0.004,
+     "total": 10.44
+    },
+    "wall_seconds": 11.0
+   },
+   "revision": "9c78725c2ba3947a19860e454399c1dc122b3e33",
+   "schema": "ttH-common247-native149-101-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only; the replay and tests write nothing, create no temporary directory and use no network; the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 46,
+     "failed": [],
+     "passed": 48,
+     "skipped": 1,
+     "tests": 49,
+     "wall_seconds": 116.6
+    },
+    "wall_seconds": 116.79
+   },
+   "total_wall_seconds": 128.97
+  },
+  "CPython 3.14.8 with mpmath 1.4.1": {
+   "archive_checks": {
+    "files_in_archive": 3730,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": "1.4.1",
+   "python": "3.14.8",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 23,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 13.76
+    },
+    "stage_seconds": {
+     "compare_external": 0.001,
+     "d0409_anchor": 0.095,
+     "ledger": 2.134,
+     "literal_basis": 0.001,
+     "lowest_orders": 0.023,
+     "masters": 0.002,
+     "mids": 1.652,
+     "negative_controls": 1.139,
+     "physics": 0.587,
+     "poles": 0.045,
+     "privacy": 6.83,
+     "reconstruction": 0.536,
+     "spin": 0.381,
+     "structure": 0.002,
+     "total": 13.432
+    },
+    "wall_seconds": 13.92
+   },
+   "revision": "9c78725c2ba3947a19860e454399c1dc122b3e33",
+   "schema": "ttH-common247-native149-101-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only; the replay and tests write nothing, create no temporary directory and use no network; the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 46,
+     "failed": [],
+     "passed": 49,
+     "skipped": 0,
+     "tests": 49,
+     "wall_seconds": 114.73
+    },
+    "wall_seconds": 114.93
+   },
+   "total_wall_seconds": 129.95
+  }
+ },
+ "schema": "ttH-common247-native149-101-clean-replay-set-v1"
+}
