@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T05:31:57Z",
-    "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+    "timestamp": "2026-12-09T09:15:27Z",
+    "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -96,6 +96,7 @@
         "short-union",
         "mask215",
         "mask215-values",
+        "mask215-upstream",
         "gg-top-current-release",
         "gg-top-current-ids",
         "six309-release",
@@ -162,6 +163,7 @@
         "cdr-comparison",
         "mask215",
         "mask215-values",
+        "mask215-upstream",
         "gg-nh-uv",
         "gg-nh-uv-values",
         "gg-nh-reproduction",
@@ -2012,7 +2014,7 @@
       "id": "mask215-reduction",
       "stage": "IBP reduction",
       "workload": "Mask 215 · all-spin light and zero-light Born projections",
-      "summary": "The ten-column fixed-event reduction includes plan discovery. Three extra columns measure D0496 spin-fit variation using that saved plan. A physical replay starts from the archived reduction and transported T1 masters.",
+      "summary": "The ten-column fixed-event reduction includes plan discovery. Three extra columns measure D0496 spin-fit variation using that saved plan. A physical replay starts from the archived reduction and transported T1 masters. Its upstream provenance from the native helicity packets has a separate workload record.",
       "event": "Archived 500 GeV, mₜ = μ = 173.3 GeV, published T1 sector 95 after the top crossing.",
       "convention": "D0937+D0939 per light flavour and D0496 at zero light flavours. All colours and 16 helicities. The ten-column timer includes its plan.",
       "measurements": [
@@ -2044,6 +2046,90 @@
       "source_ids": [
         "mask215",
         "mask215-values"
+      ]
+    },
+    {
+      "id": "mask215-upstream-cost",
+      "stage": "IBP reduction",
+      "workload": "Mask 215 · native helicity packets to 13 exact Q(ε) columns and the signed Born result",
+      "summary": "The released pipeline starts from the converted D0937, D0939 and D0496 helicity packets, applies the mask-223 chain and fixed-chart sector-95 fibre, reconstructs all 13 columns over Q(ε) and passes them to the existing signed entry. It reproduces the published mask-215 result byte for byte. Three separately measured runs differ in scope: a cold full run of the exact tested commit, a warm clean replay with compiled binaries, and a short contraction from the shipped coefficients.",
+      "scope": "Provenance only; no new physical number. Timings start at the three converted numerator packets. Cartesian fitting and conversion (separate workload), new native numerator fits, new master integration and plan rediscovery are excluded. The cold run's build stage includes Cargo compilation. The refreshed 13.82 s archive replay of the pushed release reused the cold run's outputs for manifest verification and did not recompile or refit.",
+      "event": "Archived 500 GeV gg → tt̄H chart, binary64 h = m_H²/m_t², 16 helicities, μ = mₜ = 173.3 GeV.",
+      "convention": "Four local jobs on a shared 384-core host. CPU is user plus system time of reaped child processes, excluding the driver. The cold run used commit e5552d17, whose 39 scoped files are identical in release 23dafc0.",
+      "measurements": [
+        {
+          "label": "Cold exact-commit full run, 20 stages · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4237.95
+        },
+        {
+          "label": "Cold exact-commit full run · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 12144.41
+        },
+        {
+          "label": "Cold exact-commit full run · system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 382.843
+        },
+        {
+          "label": "Cold run · Cargo build stage",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2351.3
+        },
+        {
+          "label": "Cold run · 13 ordinary fits at 384 primes",
+          "kind": "wall",
+          "unit": "s",
+          "value": 981.929
+        },
+        {
+          "label": "Warm clean replay, compiled binaries · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1911.903181951493
+        },
+        {
+          "label": "Warm clean replay · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5814.008792
+        },
+        {
+          "label": "Warm clean replay · 13 ordinary fits",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1064.181426430121
+        },
+        {
+          "label": "Short contraction from shipped 13-column coefficients, with support · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.732907456345856
+        },
+        {
+          "label": "Short contraction, refreshed archive of release 23dafc0 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.822
+        },
+        {
+          "label": "Refreshed release archive replay, no recompilation · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 13.82
+        }
+      ],
+      "source_ids": [
+        "mask215",
+        "mask215-values",
+        "mask215-upstream",
+        "mask215-upstream-validation",
+        "mask215-upstream-replays"
       ]
     },
     {
@@ -9842,6 +9928,133 @@
       ]
     },
     {
+      "id": "internal-mask215-upstream",
+      "kind": "internal",
+      "label": "Mask 215 · native helicity packets reproduce the signed Born result through 13 exact columns",
+      "summary": "The 442 ordinary and 52 six-line rational components from the cold full run enter the normal signed entry, which checks 520 real amplitude components through the finite term and reproduces the published D0937+D0939 and D0496 values and signed JSON exactly. The e9 Rust solver and an independent standard-library e11 differentiation agree on all 13 columns at two unused fields. The manifest authenticates 96 inputs and 21 fixtures and rejects a corrupted fixture before reading outputs.",
+      "scope": "Same fixed chart, physical source coefficients, selected equation plan and ordinary basis for both solver routes. The physical fold checks 12 of 19 master rows directly; rows 18, 19, 21, 45, 46, 78 and 79 rely on the shared transported T1 input. A common bias of the binary64 Cartesian fits is unmeasured. Finite samples test the exact reconstruction; no uniform degree theorem. The mask-247 feed is the separate #203 record and three native mask-255 periods remain open.",
+      "event": "Archived 500 GeV gg → tt̄H chart, 16 helicities.",
+      "convention": "Raw, bare, unaveraged HV, unit couplings, GeV⁻². Coefficients are exact rational functions of ε for the fitted dyadic inputs.",
+      "measurements": [
+        {
+          "label": "Exact Q(ε) columns",
+          "kind": "count",
+          "unit": "columns",
+          "value": 13
+        },
+        {
+          "label": "Ordinary rational components",
+          "kind": "count",
+          "unit": "components",
+          "value": 442
+        },
+        {
+          "label": "Six-line rational components",
+          "kind": "count",
+          "unit": "components",
+          "value": 52
+        },
+        {
+          "label": "Signed entry · real amplitude components checked",
+          "kind": "count",
+          "unit": "components",
+          "value": 520
+        },
+        {
+          "label": "Reproduced D0937+D0939 per light flavour · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0005540530473621346
+        },
+        {
+          "label": "Reproduced D0496 at zero light flavours · raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.05373532368453047
+        },
+        {
+          "label": "Extra-field ordinary comparisons",
+          "kind": "count",
+          "unit": "components",
+          "value": 884
+        },
+        {
+          "label": "e11 original-row reductions",
+          "kind": "count",
+          "unit": "reductions",
+          "value": 26
+        },
+        {
+          "label": "Authenticated pinned inputs",
+          "kind": "count",
+          "unit": "files",
+          "value": 96
+        },
+        {
+          "label": "Authenticated fixtures",
+          "kind": "count",
+          "unit": "files",
+          "value": 21
+        },
+        {
+          "label": "Existing signed regression tests",
+          "kind": "count",
+          "unit": "tests",
+          "value": 7
+        }
+      ],
+      "source_ids": [
+        "mask215",
+        "mask215-values",
+        "mask215-upstream",
+        "mask215-upstream-validation",
+        "mask215-upstream-replays",
+        "mask215-upstream-downstream",
+        "mask215-upstream-fresh",
+        "mask215-upstream-manifest"
+      ]
+    },
+    {
+      "id": "independent-mask215-upstream",
+      "kind": "independent",
+      "label": "Mask 215 upstream · independent review of weights, columns and the 80-digit signed fold",
+      "summary": "A separate reviewer recreated both weight exports, all 45 merged columns and 90 dotted sources, refitted the D0496 curvature column with 384 primes, and checked all 13 supplied fits at two further fields with four shuffled equation orders. The 80-digit signed fold agreed at all 35 printed digits. All six review corrections are in the released tree.",
+      "scope": "Shares the fixed chart, native numerator packets, transported master banks and equation plan. Tests reconstruction and solving, not the upstream Cartesian fits.",
+      "event": "Archived 500 GeV gg → tt̄H chart.",
+      "convention": "Exact modular comparisons; the signed fold uses the published raw GeV⁻² convention.",
+      "measurements": [
+        {
+          "label": "Merged columns matched",
+          "kind": "count",
+          "unit": "columns",
+          "value": 45
+        },
+        {
+          "label": "Dotted sources matched",
+          "kind": "count",
+          "unit": "sources",
+          "value": 90
+        },
+        {
+          "label": "Probe-versus-fit components at two further fields",
+          "kind": "count",
+          "unit": "components",
+          "value": 884
+        },
+        {
+          "label": "e11 replays passed",
+          "kind": "count",
+          "unit": "reductions",
+          "value": 26
+        }
+      ],
+      "source_ids": [
+        "mask215",
+        "mask215-upstream",
+        "mask215-upstream-review"
+      ]
+    },
+    {
       "id": "internal-d0409",
       "kind": "internal",
       "label": "D0409/D0410 · finite cancellation at one helicity",
@@ -10284,6 +10497,53 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/7b8f2ff46442dc510620c4e5a521b306ebeac59a/reduction/sector215_born/born.json",
       "revision": "7b8f2ff46442dc510620c4e5a521b306ebeac59a",
       "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream",
+      "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/METHOD.md",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-validation",
+      "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-downstream",
+      "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-fresh",
+      "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-review",
+      "title": "Mask 215 upstream · independent review receipt",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-manifest",
+      "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "mask215-upstream-replays",
+      "title": "Mask 215 upstream · cold exact-commit and refreshed release replays",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/388b15a1e12bfa3b78d72e826ef347102f88967c"
     },
     {
       "id": "mass-integrand-api",
