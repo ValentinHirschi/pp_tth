@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T16:22:08Z",
-    "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+    "timestamp": "2026-12-09T16:34:14Z",
+    "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -564,8 +564,8 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution.",
-      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23.",
+      "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference. The eight of release 104ebe5 belong to the 56 coupled graphs; the other 48 (D098/D106, used there only as a control against the historic series, 14 current self-energies and 32 top-side loops) have no value in that package, and the eight are never added to the 12, 11 or 23 rows.",
       "measurements": [
         {
           "label": "Top-line class · 500 GeV hard ε⁰ · real, μ = mₜ",
@@ -614,6 +614,18 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 2.138854284571791e-07
+        },
+        {
+          "label": "500 GeV · 8 coupled incoming non-Abelian graphs · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ (separate subset, not added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.6349213694701563e-06
+        },
+        {
+          "label": "1 TeV · 8 coupled incoming non-Abelian graphs · bare raw ε⁰ 2Re per unit nₗ, μ = mₜ (separate subset, not added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8304301160684126e-07
         }
       ],
       "source_ids": [
@@ -630,7 +642,9 @@
         "qb11-results",
         "qb23-release",
         "qb23-results",
-        "qsb-release"
+        "qsb-release",
+        "qin8-readme",
+        "qin8-results"
       ]
     },
     {
@@ -6564,6 +6578,132 @@
         "c18-results",
         "c18-costs",
         "c18-readme"
+      ]
+    },
+    {
+      "id": "qin8-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "q q̄ incoming non-Abelian 8 · exact IBP, anchors, pole proof and warm evaluation (release package)",
+      "summary": "Cold: exact IBP and rational reconstruction of all 14 graphs take 582 s wall on 2 workers, the route-2 fit 60 s, the MB anchors 394 s, their IBP reduction 13 s and the exact pole proof 26 s; the whole cold replay is about 18 min. Warm: the 40-digit Laurent series of all 14 graphs (reusable, independent of the event) take 6.4 s, a new event 48 ms for Born overlaps and 2 scales × 2 measures, a new scale 8.4 ms, and the full warm analysis 18 s.",
+      "scope": "Single-threaded timings on a shared host under load (sidecar files), for these 8 graphs plus the 4 calibration and 2 control graphs. Validation and production steps are listed separately and not added to other q q̄ costs. The producer's private costs are not shown.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Release-host wall times from the package's timing sidecars (Python 3.14, mpmath 40 digits, exact Fractions).",
+      "measurements": [
+        {
+          "label": "Cold · exact IBP + Thiele reconstruction, 14 graphs (2 workers)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 582.3
+        },
+        {
+          "label": "Cold · route-2 sewing fit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 60.5
+        },
+        {
+          "label": "Cold · hand-derived integrand check",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.6
+        },
+        {
+          "label": "Cold · MB anchors (3 complete + 1 incomplete)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 394.5
+        },
+        {
+          "label": "Cold · IBP reduction of the anchors",
+          "kind": "wall",
+          "unit": "s",
+          "value": 13.4
+        },
+        {
+          "label": "Exact pole proof (poles.py)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 26.4
+        },
+        {
+          "label": "Deterministic masters + Korobov exponents",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.8
+        },
+        {
+          "label": "Census from the native inventories",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.2
+        },
+        {
+          "label": "Reusable factor: 40-digit Laurent series of all 14 graphs",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.374546574428678
+        },
+        {
+          "label": "Reusable factor · largest graph (D096)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1.0569410985335708
+        },
+        {
+          "label": "Fresh kinematics · 500 GeV (Born overlaps + 2 scales × 2 measures)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.047717662528157234
+        },
+        {
+          "label": "Fresh kinematics · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.04793127533048391
+        },
+        {
+          "label": "New-scale transform, 8 graphs incl. Born",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.008413157425820827
+        },
+        {
+          "label": "Warm replay: full analysis",
+          "kind": "wall",
+          "unit": "s",
+          "value": 17.960011230781674
+        },
+        {
+          "label": "Verifier quick mode from a clean archive of 104ebe5 by the dashboard steward (Python 3.14.10, standard library)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.147
+        },
+        {
+          "label": "Verifier --self-test (17 corruptions) from the same clean archive",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.761
+        },
+        {
+          "label": "Producer's private exploratory run (QMC rows, first reconstruction)",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not shown: recorded only in the private producer milestone; the public timings are the release package's own steps."
+        },
+        {
+          "label": "Full two-loop q q̄ amplitude at a new point",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: the timings cover these 8 graphs plus the 6 calibration/control graphs only."
+        }
+      ],
+      "source_ids": [
+        "qin8-costs",
+        "qin8-mb-timings",
+        "qin8-readme"
       ]
     }
   ],
@@ -14132,7 +14272,7 @@
       "kind": "independent",
       "label": "12 of 87 q q̄ nₗ routes · light-bubble bridge partners",
       "summary": "The census cuts every route of the one-flavour nₗ inventory at its loop-independent gluons. The 87 routes split exactly into 56 coupled, 11 light-bubble × top-current, 4 incoming-vertex, 8 gluon/ghost bubble-chain and 8 nₗnₕ graphs. The independent review re-derived the partition, colours, signs and symmetry weights.",
-      "scope": "Two independent selections: four incoming-vertex graphs (Abelian D094, D102; three-gluon D030, D035) and eight s-channel chains of the light bubble with a gluon bubble (D012, D013, D015, D016) or a ghost bubble (D000–D003). Only gluon + ghost together are transverse. Sixty labelled five-flavour copies give exactly 5 × the one-flavour totals. The eleven light-bubble × top-current graphs, 56 coupled and 8 nₗnₕ graphs are excluded; their 23-graph union is catalogued separately (release 806e96a, qb23 records).",
+      "scope": "Two independent selections: four incoming-vertex graphs (Abelian D094, D102; three-gluon D030, D035) and eight s-channel chains of the light bubble with a gluon bubble (D012, D013, D015, D016) or a ghost bubble (D000–D003). Only gluon + ghost together are transverse. Sixty labelled five-flavour copies give exactly 5 × the one-flavour totals. The eleven light-bubble × top-current graphs, 56 coupled and 8 nₗnₕ graphs are excluded; their 23-graph union is catalogued separately (release 806e96a, qb23 records). Release 104ebe5 re-evaluates D030/D035 and D094/D102 only as calibration graphs of the eight coupled incoming non-Abelian graphs (qin8 records); no 12-partner value changes and nothing is added.",
       "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors’ 1 TeV binary64 event (mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV), each at μ² = mₜ² and μ² = 1 GeV². Both events are fixed binary64 inputs; alternative readings shift ε⁰ by amounts comparable to δ and are listed separately.",
       "convention": "Bare 2⟨B|M₂⟩ = 2 Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₗ: one massless flavour in the s-channel bubble, 16 HV helicities and SU(3) colours, no initial-state average, gₛ = |g_Htt| = 1. HV, D = 4 − 2ε, Feynman gauge with ghosts, +i0 propagators and the time-like branch. Raw measure (i/16π²)(μ²)^ε d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor, IR subtraction or one-loop square. Physical orders ε⁻⁴ … ε⁰; the ε¹ slot of the two-loop series is stored separately and not used. Release f2ffd52.",
       "measurements": [
@@ -22851,6 +22991,1055 @@
         "c18-kin",
         "c18-verify"
       ]
+    },
+    {
+      "id": "qin8-scope",
+      "kind": "internal",
+      "label": "8 of 56 coupled q q̄ nₗ routes · light-quark triangle pair and dressed g g g vertex on the incoming q q̄ g* vertex (40 five-flavour copies)",
+      "summary": "The census of the pinned native inventories splits the 56 coupled one-flavour routes into 4 closed-light-triangle and 4 dressed-g g g incoming-vertex graphs (the eight), the Abelian dressed exchange D098/D106 ((C_F − C_A/2) T_F), 14 current self-energies and 32 top-side loops. The eight are the light-quark triangle in both orientations, D096 and D097 (H next to t) and D104 and D105 (H next to t̄), and the dressed three-gluon vertex D032, D034 (H next to t), D037, D039 (H next to t̄). Their 40 flavour-blind copies make the five-flavour value exactly 5 × one flavour. Four calibration graphs (D030/D035 g g g vertex × light bubble, D094/D102 Abelian vertex × light bubble, all members of the released 12 bridge partners) and the control pair D098/D106 are evaluated by the same code but are never added; the verifier rejects any release group that contains them.",
+      "scope": "A directed-topology Feynman-gauge subset: the light loop couples to the incoming vertex and nothing sits on the top side. It is not claimed gauge invariant (no gauge-parameter test), is not a physical channel total and is not the complete C_A T_F nₗ incoming vertex: C_A T_F nₗ colour also enters D098/D106, D094/D102 and D030/D035. There is no 31-graph subtotal and nothing here is added to the 12, 11 or 23 bridge-bubble graphs, the eight C_F T_F top-line graphs, or the other incoming-vertex, current self-energy and top-side pieces, which have no released value in this package. No counterterm and no one-loop square are included.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "Coupled one-flavour routes in the census",
+          "kind": "count",
+          "unit": "routes",
+          "value": 56
+        },
+        {
+          "label": "Coupled routes: closed light triangle on the incoming vertex (in the eight)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 4
+        },
+        {
+          "label": "Coupled routes: g g g vertex with one dressed internal gluon (in the eight)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 4
+        },
+        {
+          "label": "Coupled routes: Abelian dressed exchange D098/D106 (control only, not in the eight)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 2
+        },
+        {
+          "label": "Coupled routes: current self-energy (not in the eight, no released value here)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 14
+        },
+        {
+          "label": "Coupled routes: top-side loop (not in the eight, no released value here)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 32
+        },
+        {
+          "label": "Primary graphs released (one flavour)",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 8
+        },
+        {
+          "label": "Five-flavour copies of the eight",
+          "kind": "count",
+          "unit": "IDs",
+          "value": 40
+        },
+        {
+          "label": "Five-flavour routes in the inventory",
+          "kind": "count",
+          "unit": "routes",
+          "value": 435
+        },
+        {
+          "label": "Calibration graphs evaluated, never added (D030/D035, D094/D102 of the released 12)",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 4
+        },
+        {
+          "label": "Control graphs evaluated, never added (D098/D106)",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        }
+      ],
+      "source_ids": [
+        "qin8-census",
+        "qin8-readme",
+        "qin8-results",
+        "qin8-verify"
+      ]
+    },
+    {
+      "id": "qin8-finite",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · signed bare finite 2Re and 2Im per unit nₗ with δ, both events and scales, raw and exp",
+      "summary": "The eight graphs give a bare raw ε⁰ at μ = mₜ of 2Re = −3.634921369 × 10⁻⁶ and 2Im = +6.241177270 × 10⁻⁷ GeV⁻² per light flavour at 500 GeV, and 2Re = −1.830430116 × 10⁻⁷, 2Im = −1.129400628 × 10⁻⁷ at 1 TeV, each with δ = 6.0 × 10⁻²⁰ and 3.5 × 10⁻²¹ on each part. In the exp measure the 500 GeV values are −3.416453230 × 10⁻⁶ and +1.753980947 × 10⁻⁶. At 500 GeV, μ = mₜ (raw) the light-triangle and dressed pairs have opposite 2Re and partly cancel; at 1 TeV they have the same sign. Five flavours are exactly 5 × these values. μ² = 1 GeV² is listed below.",
+      "scope": "A directed-topology Feynman-gauge subset: the light loop couples to the incoming vertex and nothing sits on the top side. It is not claimed gauge invariant (no gauge-parameter test), is not a physical channel total and is not the complete C_A T_F nₗ incoming vertex: C_A T_F nₗ colour also enters D098/D106, D094/D102 and D030/D035. There is no 31-graph subtotal and nothing here is added to the 12, 11 or 23 bridge-bubble graphs, the eight C_F T_F top-line graphs, or the other incoming-vertex, current self-energy and top-side pieces, which have no released value in this package. No counterterm and no one-loop square are included.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.6349213694701563e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.241177269592578e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.040855529520206e-20
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.416453229500864e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.7539809467419752e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.290275619830347e-20
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.7432201470515043e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.955715104702398e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.51815225708354e-19
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.3942695420825975e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.842728782724126e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.94864445760103e-19
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8304301160684126e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.1294006280737879e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.522881310408227e-21
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9807891424067082e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.073075947561823e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.34910254265684e-21
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.0185190443062506e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.2262076223433466e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.86842045219802e-20
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · class of 8, per nₗ · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.7989386492931852e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · class of 8, per nₗ · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.1639983190115863e-06
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · class of 8, per nₗ · δ ε⁰ (each of 2Re, 2Im)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.509549062784653e-20
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · light-triangle pair (4 graphs) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.565197532509627e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · dressed g g g pair (4 graphs) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.200118901979783e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · five flavours (= 5 × one) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.817460684735078e-05
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · light-triangle pair (4 graphs) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.092028024530757e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · dressed g g g pair (4 graphs) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.121227313615337e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · five flavours (= 5 × one) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.152150580342063e-07
+        }
+      ],
+      "source_ids": [
+        "qin8-results",
+        "qin8-readme",
+        "qin8-verify"
+      ]
+    },
+    {
+      "id": "qin8-orders",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · ε⁻⁴ … ε¹: exact zeros, poles and the positive order with δ",
+      "summary": "ε⁻⁴ and ε⁻³ vanish exactly; the listed entries (≲ 10⁻⁴⁵ GeV⁻²) are 40-digit arithmetic residue far below δ. The ε⁻² coefficient is real (2Im ≲ 10⁻²⁵, below δ): +1.557678762 × 10⁻⁷ GeV⁻² at 500 GeV, the same in both measures. Raw ε⁻¹ at 500 GeV, μ = mₜ has 2Re = +9.933142132 × 10⁻⁸ and 2Im = +9.787184310 × 10⁻⁷; raw ε¹ has 2Re = +3.635471560 × 10⁻⁷ and 2Im = −9.959466230 × 10⁻⁶. At that ε¹ the graphs cancel by a factor 63 (Σ|graph| / |class|); values are formed in 40-digit arithmetic from exact coefficients, so δ is not inflated.",
+      "scope": "Bare, unsubtracted coefficients of a gauge-dependent subset: the poles are not a UV or IR pole check of the channel. The ε¹ coefficient is a positive-order input, listed with δ like the finite term; no ε² is released. Same scope as qin8-finite; never combined with other sets.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Re ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.7715032496535913e-46
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Im ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.2108268706161577e-46
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Re ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.0351903160917594e-45
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Im ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0500181099772338e-45
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.557678761861219e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.6695600394839588e-26
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · δ ε⁻² (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.040855529520206e-20
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.933142131684376e-08
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.787184309832102e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.6354715597494233e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.95946622959577e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class · δ ε¹ (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.6323732048372506e-19
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Re ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.7715032496535913e-46
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Im ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.2108268706161577e-46
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Re ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.715239297886648e-45
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Im ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.793501965759511e-46
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.557678761861219e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.6695600394839588e-26
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · δ ε⁻² (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.290275619830347e-20
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.791547377629878e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.787184309832102e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.726587774715143e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.58679042245386e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · class · δ ε¹ (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.5331933622911586e-19
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Re ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5259660047684084e-47
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Im ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.7678538361337263e-47
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Re ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5376875533451514e-46
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Im ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0613812009463482e-46
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.576446147941777e-09
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.4275625663080884e-45
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · δ ε⁻² (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.522881310408227e-21
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.7974969268903454e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.388740042456473e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.58332354091819e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.4096339525194273e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class · δ ε¹ (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1653284306623626e-20
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Re ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5259660047684084e-47
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Im ε⁻⁴",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.7678538361337263e-47
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Re ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.361525256933245e-46
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Im ε⁻³",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.572946154518174e-47
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.576446147941777e-09
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.3168135925988123e-45
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · δ ε⁻² (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.34910254265684e-21
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.07405113735065e-09
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.388740042456473e-08
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.372432191395742e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.354367577610034e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · class · δ ε¹ (each part)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0364661395366811e-20
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.00013118062113382686
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · class · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.2099571658716177e-05
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · Σ|graph 2Re| / |class 2Re| at ε¹ (largest cancellation)",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 63.29490138346734
+        }
+      ],
+      "source_ids": [
+        "qin8-results",
+        "qin8-readme"
+      ]
+    },
+    {
+      "id": "qin8-poles",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · exact colour, Furry cancellation, forest-subtracted poles and measure conventions",
+      "summary": "Colour is exact (sl(3) basis): each triangle orientation has a symmetric d^{abc} part +5/24 and an antisymmetric f^{abc} part ∓3/8 relative to the tree T^a, giving −1/6 (D096, D104) and +7/12 (D097, D105); the dressed graphs carry ∓3i/4. Because the colour-stripped kinematics of the two orientations are opposite (Furry, exact), the symmetric d^{abc} part cancels and the antisymmetric f^{abc} part survives doubled (C₉₆ − C₉₇ = −3/4). In an exact Laurent expansion over Q[γ_E, ζ₂, ζ₃, …] the class plus its two one-loop forest counterterms has no ε⁻⁴, ε⁻³ or kinematic log; each sub-family alone keeps a ±4 ln(−s)/ε remainder. In K units (vertex form factor at s = −1, μ = 1, raw) the forest-subtracted class has ε⁻² = −5/4 and ε⁻¹ = 4ζ₂ − 1/24 = 2π²/3 − 1/24 (per C_A T_F nₗ: −5/6 and 4π²/9 − 1/36); ζ₂ comes only from the light-triangle pair. The bare class alone has ε⁻² = +5/4 and ε⁻¹ = 23/24 + 4ζ₂ − (5/2)γ_E. Raw, per-loop e^{γ_E ε} and per-loop 1/Γ(1+ε) give identical subtracted poles; a common e^{2γ_E ε} applied after the counterterm shifts the simple pole by −(5/2)γ_E.",
+      "scope": "The subtracted, normalised poles are a different object from the published bare 2⟨B|M⁽²⁾⟩ values in qin8-finite and qin8-orders: they are forest-subtracted K-unit numbers for this gauge-dependent subset, not a pure UV counterterm, not an IR-subtracted result and not interpreted physically. The ε⁻³ entry is 40-digit residue of an exact zero.",
+      "event": "Exact, kinematics-independent (K units at s = −1, μ² = 1); the published values use the two events of qin8-finite.",
+      "convention": "K units: c_G = m² (−s − i0)^{−2ε} K_G with m = (μ²)^ε/(16π²) per loop, normalised to the tree vertex i γ^μ T^a, per unit nₗ, g_s = 1.",
+      "measurements": [
+        {
+          "label": "Forest-subtracted class, K units (s = −1, μ = 1, raw) · ε⁻² = −5/4 (exact)",
+          "kind": "other",
+          "unit": "K units",
+          "value": -1.25
+        },
+        {
+          "label": "Forest-subtracted class, K units · ε⁻¹ = 4ζ₂ − 1/24 (exact)",
+          "kind": "other",
+          "unit": "K units",
+          "value": 6.538069600726239
+        },
+        {
+          "label": "Forest-subtracted class, K units · ε⁻³ (exact zero; numerical residue)",
+          "kind": "other",
+          "unit": "K units",
+          "value": 6.90002556551961e-39
+        },
+        {
+          "label": "Bare class alone, K units, raw · ε⁻² = +5/4 (exact; poles.json)",
+          "kind": "other",
+          "unit": "K units",
+          "value": 1.25
+        },
+        {
+          "label": "Class + both counterterms · ε⁻¹ ln(−s/μ²) coefficient (must vanish)",
+          "kind": "accuracy",
+          "unit": "K units",
+          "value": 6.691703553298765e-37
+        },
+        {
+          "label": "Triangle pair + its counterterm alone · ε⁻¹ ln coefficient (magnitude; 4 remains)",
+          "kind": "other",
+          "unit": "K units",
+          "value": 4.0
+        },
+        {
+          "label": "Dressed pair + its counterterm alone · ε⁻¹ ln coefficient (magnitude)",
+          "kind": "other",
+          "unit": "K units",
+          "value": 4.0
+        },
+        {
+          "label": "Furry: K(D096) + K(D097), colour-stripped (max abs)",
+          "kind": "accuracy",
+          "unit": "K units",
+          "value": 1.7861472812655158e-38
+        },
+        {
+          "label": "Furry scale: max |K(D096)|",
+          "kind": "other",
+          "unit": "K units",
+          "value": 48.66693570261936
+        },
+        {
+          "label": "d^{abc}-only colour, both orientations: max |sum| (cancels)",
+          "kind": "accuracy",
+          "unit": "K units",
+          "value": 3.646054251710154e-39
+        },
+        {
+          "label": "d^{abc}-only colour: max |single orientation|",
+          "kind": "other",
+          "unit": "K units",
+          "value": 10.1389449380457
+        },
+        {
+          "label": "Gamma forms vs master evaluator (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.924919225685008e-41
+        }
+      ],
+      "source_ids": [
+        "qin8-poles",
+        "qin8-results",
+        "qin8-readme",
+        "qin8-colour"
+      ]
+    },
+    {
+      "id": "qin8-mb",
+      "kind": "independent",
+      "label": "q q̄ incoming non-Abelian 8 · three finite two-fold Mellin–Barnes anchors of the light-triangle top sector",
+      "summary": "Independent two-fold Mellin–Barnes representations (an off-shell inner triangle inside an outer triangle with two on-shell legs), evaluated on straight contours by the trapezoid rule, agree with the exact IBP reduction of the native D096 family to 1.1 × 10⁻¹³ (D = 26/5 scalar), 6.5 × 10⁻¹⁴ (D = 23/5 scalar) and 5.9 × 10⁻¹⁴ (D = 23/5, k₁·p₁). These sit at the binary64 floor of the summed log-Gamma phases (step differences 7 × 10⁻¹⁴). The predictions were hash-frozen before any reduction was run; mb.py reads no input file.",
+      "scope": "Three finite, non-integer-D points of one six-line top sector (Euclidean s = −1): they test the IBP reduction of that sector, not the ε expansion, the other masters, colour, the Born or the physical-region continuation. The fourth anchor (D = 26/5, k₁·p₁) is not evaluated.",
+      "event": "Euclidean s = −1, D = 26/5 and 23/5 (finite, no ε expansion).",
+      "convention": "Measure dᴰk/(iπ^{D/2}) per loop, propagators 1/(−q²), unit powers.",
+      "measurements": [
+        {
+          "label": "MB vs IBP · D = 26/5, scalar six-line top sector",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.0970721468001465e-13
+        },
+        {
+          "label": "MB vs IBP · D = 23/5, scalar",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.512235577297908e-14
+        },
+        {
+          "label": "MB vs IBP · D = 23/5, k₁·p₁ numerator",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 5.902845776490708e-14
+        },
+        {
+          "label": "MB vs IBP · D = 26/5, k₁·p₁ numerator",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": null,
+          "detail": "Not evaluated: four of the five ISP terms have no straight contour at D = 26/5 (would need residues)."
+        },
+        {
+          "label": "MB step difference h = 0.02 vs 0.0125 · D = 26/5 scalar",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 7.052939977331366e-14
+        }
+      ],
+      "source_ids": [
+        "qin8-anchors",
+        "qin8-mb",
+        "qin8-readme"
+      ]
+    },
+    {
+      "id": "qin8-masters",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · Gamma-function masters, deterministic quadrature and the finite-variance limit of the producer's QMC",
+      "summary": "Every master is a Gamma-function closed form, so no numerical integration enters the values. Loop-by-loop tanh-sinh quadrature of the 3 distinct functions (sunset, bubble product, glass) at D = 3.4, 3.7, 3.85, 23/5 and 26/5 agrees with the closed forms to 4.9 × 10⁻³¹. The producer's 13 QMC rows reduce exactly to 4 ordered integrands and 3 functions (one seeded lattice per parameter count), so repeated rows are the same estimate, not independent evidence. Under the Korobov map u³(10 − 15u + 6u²) a face behaviour t^α becomes (1 − v)^{3α+2}; for the bubble product α = 1 − D/2, so the QMC variance is finite only for D < 11/3. Its D = 3.7 and 3.85 QMC errors are therefore not precision evidence.",
+      "scope": "Checks the closed forms and diagnoses the producer's earlier QMC rows; the QMC rows are not used for any value or δ. Only the bubble product of the four integrands fails the finite-variance condition, at D = 3.7 and 3.85.",
+      "event": "Kinematics-independent master functions in K units at the listed D.",
+      "convention": "Measure dᴰk/(iπ^{D/2}) per loop, Euclidean s = −1.",
+      "measurements": [
+        {
+          "label": "Deterministic quadrature vs Gamma closed forms (3 functions, D = 3.4 … 26/5), max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 4.8747215958703795e-31
+        },
+        {
+          "label": "Producer QMC rows",
+          "kind": "count",
+          "unit": "rows",
+          "value": 13
+        },
+        {
+          "label": "Distinct ordered propagator lists among them",
+          "kind": "count",
+          "unit": "lists",
+          "value": 13
+        },
+        {
+          "label": "Distinct ordered parametric integrands among them",
+          "kind": "count",
+          "unit": "integrands",
+          "value": 4
+        },
+        {
+          "label": "Distinct Feynman functions among them",
+          "kind": "count",
+          "unit": "functions",
+          "value": 3
+        },
+        {
+          "label": "Bubble product · Korobov face exponent 3α + 2 at D = 3.4 (finite variance iff > −1/2)",
+          "kind": "other",
+          "unit": "exponent",
+          "value": -0.09999999999999964
+        },
+        {
+          "label": "Bubble product · Korobov face exponent 3α + 2 at D = 3.7 (finite variance iff > −1/2)",
+          "kind": "other",
+          "unit": "exponent",
+          "value": -0.5500000000000003
+        },
+        {
+          "label": "Bubble product · Korobov face exponent 3α + 2 at D = 3.85 (finite variance iff > −1/2)",
+          "kind": "other",
+          "unit": "exponent",
+          "value": -0.7750000000000004
+        },
+        {
+          "label": "Laurent coefficients · two contour radii, max abs difference (K units)",
+          "kind": "accuracy",
+          "unit": "K units",
+          "value": 3.3824932912194084e-33
+        }
+      ],
+      "source_ids": [
+        "qin8-masters",
+        "qin8-results",
+        "qin8-readme"
+      ]
+    },
+    {
+      "id": "qin8-calibration",
+      "kind": "independent",
+      "label": "q q̄ incoming non-Abelian 8 · four calibration graphs against the released 12 and the D098/D106 control against the historic series",
+      "summary": "The same code evaluates four graphs already released with the 12 bridge partners (separate closed-form and native codes): D030, D035, D094 and D102 agree with the released closed form to ≤ 6.2 × 10⁻¹⁶ (raw, ε⁻⁴ … ε¹) and with the released native values to ≤ 1.49 × 10⁻¹⁴ (ε⁻⁴ … ε⁰), each difference normalised by max(B, |c_n|) of the released component with B = max over ε⁻³ … ε⁰; the summed pairs differ from the released selections by at most 1.0× and 1.14× the released per-order δ, i.e. at the size of that published uncertainty. The Abelian dressed exchange D098 + D106 reproduces the historic incoming-quark-vertex series (archived event, μ² = 1 GeV², a separate Rust generator) at ε⁻³ … ε¹ to 5.6 × 10⁻¹⁶ in the exp measure, while the raw measure differs by up to 21%: the historic series is bare in the e^{2γ_E ε} measure. Before 104ebe5 that file did not state its measure; the release states it in the package README and TWO_LOOP_LIGHT_FLAVOUR.md and leaves the numeric fixtures untouched.",
+      "scope": "Calibration and control graphs are not in the eight and are never added to them. They test shared Feynman rules, colour, Born overlaps, measures and the Gamma-function machinery on simpler topologies, not the six-line triangle sector (see qin8-mb). The historic comparison is one event and one scale.",
+      "event": "Calibration: both events of the released 12; control: archived 500 GeV event, μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "Calibration D030 vs released 12-partner closed form, raw ε⁻⁴ … ε¹ (normalised, see summary)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.6296195518965185e-43
+        },
+        {
+          "label": "Calibration D035 vs released 12-partner closed form, raw ε⁻⁴ … ε¹ (normalised, see summary)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.629619551896519e-43
+        },
+        {
+          "label": "Calibration D094 vs released 12-partner closed form, raw ε⁻⁴ … ε¹ (normalised, see summary)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.191929464015968e-16
+        },
+        {
+          "label": "Calibration D102 vs released 12-partner closed form, raw ε⁻⁴ … ε¹ (normalised, see summary)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.177718586720902e-16
+        },
+        {
+          "label": "Calibration D030 vs released 12-partner native values, ε⁻⁴ … ε⁰ (normalised)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.037216664706435e-15
+        },
+        {
+          "label": "Calibration D035 vs released 12-partner native values, ε⁻⁴ … ε⁰ (normalised)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 5.936996596342695e-15
+        },
+        {
+          "label": "Calibration D094 vs released 12-partner native values, ε⁻⁴ … ε⁰ (normalised)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.4453337389471985e-14
+        },
+        {
+          "label": "Calibration D102 vs released 12-partner native values, ε⁻⁴ … ε⁰ (normalised)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.489023543353813e-14
+        },
+        {
+          "label": "Calibration D030 + D035 vs released 12-partner selection: max |diff| / released per-order δ",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "label": "Calibration D094 + D102 vs released 12-partner selection: max |diff| / released per-order δ",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.1428571428571428
+        },
+        {
+          "label": "Control D098 + D106 vs historic series · exp measure, ε⁻³ … ε¹ (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 5.591092231622965e-16
+        },
+        {
+          "label": "Control D098 + D106 vs historic series · raw measure (max relative; wrong measure)",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.21168295569738882
+        },
+        {
+          "label": "Control D098 + D106 · 500 GeV, μ² = 1 GeV², exp · 2Re ε⁰ (package)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.176448516368301e-06
+        },
+        {
+          "label": "Historic series · same entry",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.176448516368303e-06
+        }
+      ],
+      "source_ids": [
+        "qin8-results",
+        "qin8-readme",
+        "qin8-historic",
+        "qb12-results"
+      ]
+    },
+    {
+      "id": "qin8-errors",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · empirical per-order δ and its normalisation",
+      "summary": "Each part (2Re, 2Im) at each order n gets δ_n = f · max(B, |c_n|), where c_n is the complex coefficient and B = max over ε⁻³ … ε⁰ of |c_m| in the same block (event, scale, measure, graph or group). f = 1.1 × max(e_cf, e_nat, η) = 1.64 × 10⁻¹⁴, set by the calibration graphs against the released native values. The graphs cancel by up to 63× at ε¹, but graph values and sums are formed in 40-digit arithmetic from exact coefficients and the only binary64 inputs, the two Born overlaps, are common factors, so the cancellation does not amplify errors. There is no integration error (closed-form masters; two contour radii agree to 3.4 × 10⁻³³).",
+      "scope": "An empirical envelope from calibration, not a rigorous bound. The Feynman-gauge, HV definition of the observable and the binary64 event representation of the fixtures are definitions, not errors, and are not in δ.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "f = 1.1 × max(e_cf, e_nat, η)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.6379258976891944e-14
+        },
+        {
+          "label": "e_cf · calibration vs released closed form, raw ε⁻⁴ … ε¹",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.191929464015968e-16
+        },
+        {
+          "label": "e_nat · calibration vs released native values, ε⁻⁴ … ε⁰ (binding)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.489023543353813e-14
+        },
+        {
+          "label": "η · Born overlaps in two independent Dirac bases + half an ulp",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 4.600970555597008e-16
+        },
+        {
+          "label": "Largest Σ|graph| / |class| (cancellation, not amplifying)",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 63.29490138346734
+        },
+        {
+          "label": "Born factorisation of the class, 500 GeV, μ = mₜ, raw, ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.1806842990911464e-41
+        },
+        {
+          "label": "Born overlaps, independent Dirac basis · 500 GeV (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.672855573373211e-16
+        },
+        {
+          "label": "Born overlaps, independent Dirac basis · 1 TeV (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 3.490747530971851e-16
+        }
+      ],
+      "source_ids": [
+        "qin8-results",
+        "qin8-readme"
+      ]
+    },
+    {
+      "id": "qin8-controls",
+      "kind": "internal",
+      "label": "q q̄ incoming non-Abelian 8 · second routes of limited scope, negative controls and corruption tests",
+      "summary": "A second, sewing route for the dressed g g g graphs agrees with the native graph route to 5.1 × 10⁻³⁷ (K units). Hand-derived integrands match the symbolic numerators to ≤ 1.0 × 10⁻¹³ (binary64). Six negative controls are each caught by locality or a finite shift: a missing orientation, swapped orientation colours, a flipped counterterm sign, a missing dressed side, the wrong i0 sheet and a d^{abc}-only colour. verify.py rejects 17 targeted corruptions; the steward's clean-archive run passed quick and self-test.",
+      "scope": "Route 2 covers the dressed pair only and shares conventions, Born and masters with the native route; the integrand check is per graph at binary64. The IBP code (algebra.py, ibp.py) and the exact master coefficients are identical to the producer's, so they are not an independent reduction; the independent checks are the MB anchors (one sector), the calibration graphs and the historic control. An independent full pipeline was run in a review whose content is not public and is not shown here.",
+      "event": "Archived 500 GeV event (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event, from the pinned q q̄ bridge-partner fixtures, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ summed (not averaged) over helicities and colours, per unit nₗ (one light flavour), GeV⁻²; HV, D = 4 − 2ε, Feynman gauge, g_s = |y_t| = 1, one massive top, massless light quarks. raw = (μ²)^ε/(16π²) per loop; exp = raw × e^{γ_E ε} per loop, so e^{2γ_E ε} overall. Signed 2Re and 2Im separately with δ per order. Five flavours are exactly 5 × one flavour (40 flavour-blind copies; nₗ enters linearly, so 5×, not 25×). No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "Route 2 (sewing) vs native graph route · dressed sum, Laurent (max abs, K units)",
+          "kind": "accuracy",
+          "unit": "K units",
+          "value": 5.060260839705304e-37
+        },
+        {
+          "label": "Hand-derived integrands vs symbolic numerators · D037 (largest, binary64)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.0140220140587525e-13
+        },
+        {
+          "label": "Hand-derived integrands vs symbolic numerators · D096",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.612726597633859e-15
+        },
+        {
+          "label": "Negative control · missing orientation: ε⁻¹ ln coefficient",
+          "kind": "other",
+          "unit": "K units",
+          "value": 0.1111111111111111
+        },
+        {
+          "label": "Negative control · swapped orientation colours: ε⁻¹ ln coefficient",
+          "kind": "other",
+          "unit": "K units",
+          "value": 6.0
+        },
+        {
+          "label": "Negative control · flipped counterterm sign: ε⁻¹ ln coefficient",
+          "kind": "other",
+          "unit": "K units",
+          "value": 6.0
+        },
+        {
+          "label": "Negative control · missing dressed side: ε⁻¹ ln coefficient",
+          "kind": "other",
+          "unit": "K units",
+          "value": 0.25
+        },
+        {
+          "label": "Negative control · wrong i0 sheet: finite shift |Δ ε⁰|",
+          "kind": "other",
+          "unit": "K units",
+          "value": 33.93990814607168
+        },
+        {
+          "label": "Corruptions rejected by verify.py --self-test",
+          "kind": "count",
+          "unit": "corruptions",
+          "value": 17
+        },
+        {
+          "label": "Independent full reviewer pipeline vs released values",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": null,
+          "detail": "Not shown: the independent review is pinned by hash in provenance.json, but its numbers are not public."
+        }
+      ],
+      "source_ids": [
+        "qin8-results",
+        "qin8-numerators",
+        "qin8-readme",
+        "qin8-provenance",
+        "qin8-verify"
+      ]
     }
   ],
   "campaigns": [
@@ -23228,43 +24417,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/METHOD.md",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/METHOD.md",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
       "date": "2026-12-09"
     },
     {
@@ -25834,6 +27023,104 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/3efff402fe15667d98a97b1b919ae7a7391aae51/benchmarks/gg-closed-higgs-four-gluon-contacts/fixtures/review/review-milestone.json.gz",
       "revision": "3efff402fe15667d98a97b1b919ae7a7391aae51",
       "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-readme",
+      "title": "q q̄ incoming non-Abelian 8 · README: scope, colour, observable, values, uncertainty, five review items, controls, provenance, costs, replay",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/README.md",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-results",
+      "title": "q q̄ incoming non-Abelian 8 · results: per-graph, per-group and per-Born values with δ, both events, scales and measures; calibration, historic control, locality, negative controls, uncertainty",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/results.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-poles",
+      "title": "q q̄ incoming non-Abelian 8 · exact Laurent proof of the bare class, forest counterterms, locality and measure conventions",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/poles.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-anchors",
+      "title": "q q̄ incoming non-Abelian 8 · exact IBP reduction of the frozen Mellin–Barnes anchors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/anchors.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-mb",
+      "title": "q q̄ incoming non-Abelian 8 · frozen two-fold Mellin–Barnes anchors (six-line light-triangle top sector)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/mb-anchors.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-masters",
+      "title": "q q̄ incoming non-Abelian 8 · deterministic masters, grouping of the 13 producer QMC rows and Korobov face exponents",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/masters-det.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-census",
+      "title": "q q̄ incoming non-Abelian 8 · census of the 56 coupled one-flavour routes and graph roles",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/census.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-numerators",
+      "title": "q q̄ incoming non-Abelian 8 · hand-derived integrands vs symbolic numerators",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/numerator-check.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-costs",
+      "title": "q q̄ incoming non-Abelian 8 · release-host step timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/costs.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-mb-timings",
+      "title": "q q̄ incoming non-Abelian 8 · Mellin–Barnes anchor timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/mb-anchors.json.timings.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-provenance",
+      "title": "q q̄ incoming non-Abelian 8 · public input pins, code and data identity with the producer",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/provenance.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-verify",
+      "title": "q q̄ incoming non-Abelian 8 · verifier (quick, 17-corruption self-test, warm, cold)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/verify.py",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-colour",
+      "title": "q q̄ incoming non-Abelian 8 · exact SU(3) colour factors (sl(3) basis)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/qqbar-incoming-nonabelian/colour.py",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "qin8-historic",
+      "title": "Historic incoming-quark vertex series (D098 + D106), bare; measure stated only from 104ebe5 on",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/104ebe553cf1aa4ed1c222be8cab6403bd867b38/benchmarks/two-loop-incoming-quark-vertex.json",
+      "revision": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+      "date": "2026-12-07"
     }
   ]
 }
