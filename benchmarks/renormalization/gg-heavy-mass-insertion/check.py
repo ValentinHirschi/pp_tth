@@ -9,6 +9,8 @@ import math
 import sys
 from pathlib import Path
 
+import independent_currents
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 EVENTS = (("authors_1tev", "authors", "1tev"), ("archived_500gev", "archived", "500gev"))
@@ -66,7 +68,9 @@ def series(values, first=-2):
 def shift(row, ratio):
     """Multiply a Laurent series by ratio**epsilon, through its known depth."""
     log = math.log(ratio)
-    return {q: sum(x * log ** (q - j) / math.factorial(q - j) for j, x in row.items() if j <= q) for q in row}
+    return {
+        q: sum(x * log ** (q - j) / math.factorial(q - j) for j, x in row.items() if j <= q) for q in row
+    }
 
 
 def product(a, b, q):
@@ -213,14 +217,19 @@ def check_events_and_projections(event, n, c, packet, public, full_colours):
         )
     for q, value in series(fr["bare_interference"]).items():
         close(
-            sum(z(h["bare_interference"][q + 2]) for h in fr["helicities"]), value, "full spin sum", bb * 3e-13
+            sum(z(h["bare_interference"][q + 2]) for h in fr["helicities"]),
+            value,
+            "full spin sum",
+            bb * 3e-13,
         )
     for cl, block in c["blocks"].items():
         for native_part, route in (("central", "central"), ("total", "D_route_A"), ("total", "D_route_B")):
             expected = series(block[route], -1)
             scale = max(map(abs, expected.values()))
             for q, v in expected.items():
-                close(z(rows[f"{cl}:{native_part}"]["2<B|.>_hv"][q + 2]), v, cl + " " + route, 4e-11 * scale)
+                close(
+                    z(rows[f"{cl}:{native_part}"]["2<B|.>_hv"][q + 2]), v, cl + " " + route, 4e-11 * scale
+                )
     require(set(c["blocks"]) == {"open_H", "compton_R1", "compton_R2"}, "independent block coverage")
     for r in graph_reports:
         b1 = r["integrand_check"]
@@ -274,10 +283,11 @@ def at_scale(mu2, n, packet, bb, full, lights, heavy, derivative, errors):
     gauge = {p: full[p] - 5 * lights[p] - heavy[p] for p in heavy}
     g, h, d = [shift(r, ratio) for r in (gauge, heavy, derivative)]
 
-    def terms_at(q, last):
+    def terms_at(q, last, sources):
+        gauge_at_scale, heavy_at_scale, derivative_at_scale = sources
         cut = lambda row: {j: v for j, v in row.items() if j <= last}
-        v = add_known(product(zh, cut(g), q), product(zg, cut(h), q))
-        m = product(mass, cut(d), q)
+        v = add_known(product(zh, cut(gauge_at_scale), q), product(zg, cut(heavy_at_scale), q))
+        m = product(mass, cut(derivative_at_scale), q)
         return {
             "one_loop_coupling_and_field": None if v is None else v / (bb * LOOP),
             "one_loop_mass_insertion": None if m is None else m / (bb * LOOP),
@@ -287,15 +297,22 @@ def at_scale(mu2, n, packet, bb, full, lights, heavy, derivative, errors):
             "born_two_loop_constant": z2b.get(q, 0),
         }
 
-    kinds = {p: terms_at(p, 2) for p in POWERS}
+    sources = (g, h, d)
+    kinds = {p: terms_at(p, 2, sources) for p in POWERS}
     total = {p: add_known(*v.values()) for p, v in kinds.items()}
     for p in POWERS:
-        close(add_known(*terms_at(p, 1).values()), total[p], "depth +1", 0)
-        close(add_known(*terms_at(p, 0).values()), None if p == 0 else total[p], "depth 0", 0)
+        close(add_known(*terms_at(p, 1, sources).values()), total[p], "depth +1", 0)
+        close(add_known(*terms_at(p, 0, sources).values()), None if p == 0 else total[p], "depth 0", 0)
+    for i, row in enumerate(sources):
+        perturbed = list(sources)
+        perturbed[i] = {**row, 2: row[2] + complex(1e6, -1e6)}
+        require(all(terms_at(p, 2, perturbed) == kinds[p] for p in POWERS), "epsilon² changed a UV kind")
     factors = {name: shift(zh, ratio) for name in errors if name.startswith("full_")}
     factors["heavy_central"] = shift({k: zg[k] - zh[k] for k in zg}, ratio)
     factors["heavy_derivative"] = shift(mass, ratio)
-    factors["analytic_light"] = shift({k: -5 * v for k, v in zh.items()}, mu2 / packet["light"]["mu_squared"])
+    factors["analytic_light"] = shift(
+        {k: -5 * v for k, v in zh.items()}, mu2 / packet["light"]["mu_squared"]
+    )
     components = {
         name: {
             p: sum(abs(factors[name].get(p - j, 0)) * e for j, e in budget.items()) / (bb * LOOP)
@@ -319,16 +336,55 @@ def subset(selected, original, location):
         require(selected == original, f"{location}: compact and original values differ")
 
 
-def verify_originals(root, manifest, fixture):
+def verify_worst(observed, golden):
+    require(observed.keys() == golden.keys(), "missing or unexpected residual checks")
+    for key, baseline in golden.items():
+        value = observed[key]
+        require(isinstance(value, (float, int)) and 0 <= value <= 4 * baseline, f"residual {key}: {value}")
+
+
+def scale_identity(base, low, heavy, bb, mt):
+    """Evaluate the two-scale d-dimensional RG relation in the published normalization."""
+    log = math.log(1 / (mt * mt))
+    residuals = []
+    for p in POWERS:
+        homogeneous = sum(
+            v * (2 * log) ** (p - j) / math.factorial(p - j) for j, v in base.items() if j <= p
+        )
+        # 2 beta_0^pure (exp(2 L eps) - exp(L eps))/eps times H/(2BB ell).
+        correction = 0j
+        for j, value in heavy.items():
+            if j <= p:
+                k = p - j + 1
+                correction += 22 * ((2 * log) ** k - log**k) / math.factorial(k) * value / (bb * LOOP)
+        residuals.append(abs(low[p] - (homogeneous + correction)))
+    require(max(residuals) < 8e-12, f"two-scale RG residual {max(residuals)}")
+    return residuals
+
+
+def verify_historical_ledger(ledger, golden):
+    verify_worst(ledger["worst"], golden["worst"])
+    for event, _, _ in EVENTS:
+        for row in ledger[event]["uv"]:
+            require(
+                row["nh_counterterm_sum_eps-4..0"] == golden[f"{event}:{row['scale']}"]["nh_sum_scaled"],
+                "historical signed UV rows",
+            )
+
+
+def verify_originals(root, manifest, fixture, golden):
     paths = {expected: root / file for file, expected in manifest["originals_sha256"].items()}
     for expected, file in paths.items():
         require(digest(file) == expected, f"original digest mismatch: {file}")
     campaign = root / "checks/native-campaign/gg-heavy-mass-insertion-20261208"
-    log = dict(line.split(maxsplit=1)[::-1] for line in (campaign / "logs/sha256.txt").read_text().splitlines())
+    log = dict(
+        line.split(maxsplit=1)[::-1] for line in (campaign / "logs/sha256.txt").read_text().splitlines()
+    )
     for name, expected in manifest["original_examples_sha256"].items():
         require(log[name] == expected, f"producer source digest log mismatch: {name}")
     native = read(campaign / "results/native.json")
     ledger = read(campaign / "results/assembly.json")
+    verify_historical_ledger(ledger, golden)
     for event, _, _ in EVENTS:
         native[event]["born_spin_colour_sum"] = native[event]["born_2BB_hv"]
         packet = fixture["packets"][event]
@@ -339,15 +395,90 @@ def verify_originals(root, manifest, fixture):
     subset(fixture["controls"], read(campaign / "controls/controls.json"), "controls")
 
 
-def run(report_path, originals):
+def projection_digest(projections):
+    encoded = json.dumps(projections, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def verify_native(raw, fixture, receipt):
+    for key in ("closed_top", "generated_gg_one_loop", "by_class"):
+        require(raw["graphs"][key] == fixture["native"]["graphs"][key], f"native graph inventory {key}")
+    for event, _, _ in EVENTS:
+        actual, frozen = raw[event], fixture["native"][event]
+        evidence = receipt["native_regeneration"]["events"][event]
+        require(
+            actual["born_spin_colour_sum"] == frozen["born_spin_colour_sum"]
+            and actual["born_2BB_hv"] == 2 * actual["born_spin_colour_sum"],
+            "regenerated Born metadata",
+        )
+        for key in ("helicity_labels", "momenta", "mu_squared", "top_mass", "output_last_power"):
+            require(actual[key] == frozen[key], f"regenerated {key}")
+        projections = actual["projections"]
+        require(
+            len(projections) == evidence["projection_count"]
+            and projection_digest(projections) == evidence["projections_sha256"],
+            f"{event}: deterministic signed projections or propagated errors changed",
+        )
+        for now, original in zip(actual["graph_reports"], frozen["graph_reports"], strict=True):
+            for key in original.keys() - {"integrand_check"}:
+                require(now[key] == original[key], f"{event} {now['graph']}: graph field {key}")
+            fd = now["integrand_check"]
+            require(
+                fd["dimensions"] == [5, 7]
+                and fd["samples"] == 6
+                and fd["steps"] == [0.002, 0.001]
+                and 0 < fd["smallest_step_scale"] <= 1,
+                "regenerated integrand sampling",
+            )
+            if now["graph"] == "D113":
+                close(
+                    fd["smallest_step_scale"],
+                    evidence["box_D113"]["regenerated"]["smallest_step_scale"],
+                    f"{event} D113 threshold step",
+                    1e-13,
+                    1e-12,
+                )
+            for key in ("largest_scaled_error", "largest_scaled_error_central", "largest_step_difference"):
+                require(
+                    0 <= fd[key] <= 4 * evidence["integrand_worst"][key], f"{event} {now['graph']}: {key}"
+                )
+        maximum = actual["checks"]["integrand_route_b1_worst"]
+        for key in ("largest_scaled_error", "largest_scaled_error_central", "largest_step_difference"):
+            require(
+                maximum[key] == max(g["integrand_check"][key] for g in actual["graph_reports"]),
+                f"{event}: incorrect maximum {key}",
+            )
+    print("Verified the regenerated native Born metadata, 52 graph checks, and all 42 projection objects.")
+
+
+def run(report_path, originals, native_path):
     manifest = read(HERE / "manifest.json")
-    for base, files in [(HERE, manifest["release_inputs_sha256"]), (ROOT, manifest["tracked_sources_sha256"])]:
+    for base, files in [
+        (HERE, manifest["release_inputs_sha256"]),
+        (ROOT, manifest["tracked_sources_sha256"]),
+    ]:
         for file, expected in files.items():
             require(digest(base / file) == expected, f"source digest mismatch: {file}")
     fixture, golden = read(HERE / "inputs.json"), read(HERE / "golden.json")
+    receipt = read(HERE / "verification.json")
     if originals:
-        verify_originals(originals, manifest, fixture)
+        verify_originals(originals, manifest, fixture, golden)
+    if native_path:
+        verify_native(read(native_path), fixture, receipt)
     report = None if report_path is None else read(report_path)
+    if report is not None:
+        old_hash = manifest["originals_sha256"][
+            "checks/native-campaign/gg-heavy-mass-insertion-20261208/results/assembly.json"
+        ]
+        if digest(report_path) == old_hash:
+            verify_historical_ledger(report, golden)
+            print(
+                "Verified the immutable historical report's signed UV rows and residuals. "
+                "Recomputing its superseding conditional error budget from the release inputs."
+            )
+            report = None
+        else:
+            verify_worst(report["worst"], golden["worst"])
     residue = read(ROOT / "benchmarks/renormalization/closed-top-gluon-residue-golden.json")["points"]
     gauge_reference = read(ROOT / "benchmarks/renormalization/gg-gauge-one-loop-golden.json")["results"]
     mixed = read(ROOT / "benchmarks/two-loop-complete-mixed-gg.json")["points"]
@@ -382,7 +513,9 @@ def run(report_path, originals):
                 for key in ("central", "D_route_A", "D_route_B"):
                     expected = series(values[key], -1)
                     actual = series(checks[block]["independent_" + key], -1)
-                    check_vectors(actual, expected, block + " " + key, 3e-11 * max(map(abs, expected.values())))
+                    check_vectors(
+                        actual, expected, block + " " + key, 3e-11 * max(map(abs, expected.values()))
+                    )
                 require(
                     checks[block]["max_rel_central"] < 4e-11 and checks[block]["max_rel_D"] < 4e-11,
                     "fresh controls vs native",
@@ -407,7 +540,9 @@ def run(report_path, originals):
         light = analytic_light(current, s_hat, n["mu_squared"])
         if report is not None:
             supplied = report[event]
-            require(supplied["D_M1h_hv"]["helicity_labels"] == n["helicity_labels"], "Rust derivative labels")
+            require(
+                supplied["D_M1h_hv"]["helicity_labels"] == n["helicity_labels"], "Rust derivative labels"
+            )
             for i, (row, ds, gs) in enumerate(
                 zip(
                     public["channels"]["gg"]["helicities"],
@@ -431,6 +566,7 @@ def run(report_path, originals):
         h_ref = next(r["per_light"] for r in mixed if r["point"] == name)
         for p, field in enumerate(("heavy_one_loop_finite", "heavy_one_loop_epsilon_one")):
             close(heavy[p], z(h_ref[field]), "central heavy reference", bb * 1e-13)
+        by_scale = {}
         for tag, mu2 in (("mu=mt", n["mu_squared"]), ("mu2=1GeV2", 1.0)):
             terms, total, components, err, ds, gs = at_scale(
                 mu2, n, packet, bb, series(fr["bare_interference"]), light, heavy, derivative, errors
@@ -450,9 +586,27 @@ def run(report_path, originals):
                 for item in hv["Z2B_nh_complete_scaled"]:
                     close(terms[item["power"]]["born_two_loop_constant"], z(item), "archived heavy residue")
             ref = golden[f"{event}:{tag}"]
+            by_scale[tag] = series(ref["nh_sum_scaled"], -4)
+            audited = receipt["reviewed_ledger"][event]["scales"][tag]
+            close(z(audited["finite_signed_uv"]), total[0], "reviewed finite coefficient")
+            close(audited["modelled_finite_abs_error"], err[0], "reviewed conditional error", 3e-14, 5e-10)
+            close(
+                audited["independent_raw_bound"],
+                err[0],
+                "independently propagated conditional error",
+                1e-13,
+                0,
+            )
+            require(
+                audited["max_independent_central_difference_eps-4..0"] < 2e-12, "independent UV comparison"
+            )
             for i, p in enumerate(POWERS):
                 close(total[p], z(ref["nh_sum_scaled"][i]), "signed UV addition")
-                close(terms[p]["one_loop_mass_insertion"], z(ref["delta1_D_M1h_scaled"][i]), "signed mass term")
+                close(
+                    terms[p]["one_loop_mass_insertion"],
+                    z(ref["delta1_D_M1h_scaled"][i]),
+                    "signed mass term",
+                )
             for p in ds:
                 close(ds[p] / bb, z(ref["D_M1h_over_2BB"][p + 2]), "signed derivative")
                 close(gs[p] / bb, z(ref["gauge_over_2BB"][p + 2]), "signed gauge")
@@ -463,9 +617,12 @@ def run(report_path, originals):
                 if r.get("unknown"):
                     require(r["power"] == 0, "gauge reference depth")
                 else:
-                    close(terms[r["power"]]["one_loop_coupling_and_field"], z(r), "lower UV reference", 3e-10)
+                    close(
+                        terms[r["power"]]["one_loop_coupling_and_field"], z(r), "lower UV reference", 3e-10
+                    )
             if report is not None:
                 row = next(v for v in report[event]["uv"] if v["scale"] == tag)
+                by_scale[tag] = series(row["nh_counterterm_sum_eps-4..0"], -4)
                 require(
                     row["complete_through_epsilon_power"] == 0
                     and row["bare_two_loop_nh"] == {"status": "missing", "value": None}
@@ -475,7 +632,8 @@ def run(report_path, originals):
                     "missing-input status",
                 )
                 require(
-                    {t["kind"] for t in row["kinds"]} == set(terms[0]) and len(row["kinds"]) == 6, "UV kinds"
+                    {t["kind"] for t in row["kinds"]} == set(terms[0]) and len(row["kinds"]) == 6,
+                    "UV kinds",
                 )
                 for t in row["kinds"]:
                     require(
@@ -501,19 +659,36 @@ def run(report_path, originals):
                         )
                 for control in row["negative_controls"].values():
                     require(
-                        control["shift_over_uncertainty"][1] > 1000, "ineffective derivative negative control"
+                        control["shift_over_uncertainty"][1] > 1000,
+                        "ineffective derivative negative control",
                     )
             print(
                 f"{energy:6}  {tag:10}  UV eps^0  {total[0].real:+.9f} {total[0].imag:+.9f}i   modelled |error| {err[0]:.3g}"
             )
+        scale_identity(by_scale["mu=mt"], by_scale["mu2=1GeV2"], heavy, bb, n["top_mass"])
+    controls = independent_currents.verify(fixture)
+    for event, result in controls.items():
+        archived = receipt["independent_currents"][event]
+        for key, row in result["classes"].items():
+            for part in ("central", "derivative"):
+                vector = [z(v) for v in row[part]]
+                expected = [z(v) for v in archived["classes"][key][part]]
+                require(
+                    independent_currents.relative_difference(vector, expected) < 2e-8,
+                    f"{event} {key}: independent current receipt {part}",
+                )
     print(
-        "Verified 26 graphs, 16 helicities, seven classes, two scales per event and all four signed UV series."
+        "Verified all four signed UV series, the scale identity and the epsilon² perturbations. "
+        "Fixed-sign integrated derivative controls cover 20 of 26 graphs at both events."
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="also verify a fresh Rust assembly")
+    parser.add_argument(
+        "--native", type=Path, help="verify a fresh native packet against the exact projection hashes"
+    )
     parser.add_argument(
         "--verify-originals",
         type=Path,
@@ -522,6 +697,6 @@ if __name__ == "__main__":
     )
     options = parser.parse_args()
     try:
-        run(options.report, options.verify_originals)
+        run(options.report, options.verify_originals, options.native)
     except (OSError, KeyError, ValueError, TypeError, StopIteration) as exc:
         parser.exit(1, f"check failed: {exc}\n")

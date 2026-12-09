@@ -1,6 +1,7 @@
 {
   "implementation_sha256": {
-    "benchmarks/renormalization/gg-heavy-mass-insertion/check.py": "a1d986e557d8b4bba9c3f8e51dbc05ea44a5ad6b5c73606b443ef41e58559b58",
+    "benchmarks/renormalization/gg-heavy-mass-insertion/check.py": "f33a8c6a7413ceb17ce11b3d68f3f56566e94202490f3a3e26cdf5778bcbd3ff",
+    "benchmarks/renormalization/gg-heavy-mass-insertion/independent_currents.py": "8efa9cb5e4878604611da2c8d8cd6f9b4a26428c166812cc9757d645446db86e",
     "benchmarks/renormalization/gg-heavy-mass-insertion/prepare_native.py": "f4214b1c1ecd2a0096da75fcdedaed111dd520d615c54a9c2a96f45791fd5b20",
     "examples/gg_heavy_mass_insertion_assembly.rs": "879c44d87270e757c3e082ccfb7d601a1a5e380f38eeaff28cac1aaecfee9eac",
     "examples/gg_heavy_mass_insertion_controls.rs": "2baaa18e5f7dd728575eaf48045208e3e4e7a23d13dc7f280ba9060401017da3",
@@ -15,11 +16,18 @@
   },
   "native_library_prerequisite": "11fcacbb1312caa021d327d7533cc11914f6a79f",
   "native_prepared_solution_sha256": "26e392d5ae1a3eeb42efb35aaab426c64f8725e8325e4d2f299bd7f63c262b78",
+  "native_regeneration_sources_sha256": {
+    "checks/native-campaign/maintenance-20261209/gg-heavy-native-regeneration-20261209/golden.json": "548c2ddb8a9c3d9dd1a31616ccfd81451e2c60a35776535bb4292b46cbaff299",
+    "checks/native-campaign/maintenance-20261209/gg-heavy-native-regeneration-20261209/ledger.json": "ac589e655ffe21cb7c4d002dd062d97de7254211988bb4b192d7b553d10e1358",
+    "checks/native-campaign/maintenance-20261209/gg-heavy-native-regeneration-20261209/native.json": "f9696f65c961cb131f55ed57438931febc8d64a9845634a8857b5dcdb0649f70",
+    "checks/native-campaign/maintenance-20261209/gg-heavy-native-regeneration-20261209/time.json": "ee01ea906c7f834dc16df33df110c41acf7aecd8e99e4407844ad891a79c3f0d"
+  },
   "original_examples_sha256": {
     "examples/gg_heavy_mass_insertion_assembly.rs": "8018b39967503e13840c523b5347a76acd6a69324a1e53f91520a942e738492b",
     "examples/gg_heavy_mass_insertion_controls.rs": "63b371673fa4fc2db7d78b60a91a0f23d9d406861b119ec87b09092e8bc44c2e",
     "examples/native_campaign_gg_heavy_mass_insertion.rs": "37b6e0ffa17526bb0a75c0bcd2b57135128bb2d3a36ffef3291334eab83da49d"
   },
+  "original_source_hash_list_scope": "The producer hash log predates the public native, assembly and controls. It records an immutable historical run. The public driver hashes are listed under implementation_sha256.",
   "originals_sha256": {
     "checks/authors-amf-point/calc.wl": "707cee2bd37a045b1f4bf8166c17b8dabd094d094d6a1b1ff8f582eb75634e98",
     "checks/authors-amf-point/config": "a9d3d7f9a4f0fb16c3de3db853dbf9c797408d6c0229cc47fe102b55024f667c",
@@ -41,13 +49,23 @@
   },
   "release_inputs_sha256": {
     "golden.json": "548c2ddb8a9c3d9dd1a31616ccfd81451e2c60a35776535bb4292b46cbaff299",
-    "inputs.json": "bff2e5e59cde33016a5430cc1a31b20602dffab5e7cb9b9bebbdeb7c0f42f80d"
+    "inputs.json": "bff2e5e59cde33016a5430cc1a31b20602dffab5e7cb9b9bebbdeb7c0f42f80d",
+    "verification.json": "64a0b8dd2a70d683d63868541cdec6eb206b1d597042959c74ec04017d74f0c1"
+  },
+  "review_sources_sha256": {
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_corruptions.json": "77e59f179ea667978a9c331684ece611a298df33c7206e389b4bfeefe5f89c36",
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_corruptions.py": "4a21f6235e74b07173ec6554e4ce54bf268413acbc67bf8dc7cb1694238e955b",
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_independent_physics.json": "d05d048891e4b09d99cdb6ba095ee8e3cab3b6dfc33525943a0fc4cfbdbc1b0a",
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_independent_physics.py": "f2e548978626e726d9b303636730ec188c5e38d67fee7c64925164b2953d78c8",
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_ledger_and_portable.json": "3d6ef7c2f457609efeff03caf9e5a4a482d7faf75273c8ca09e9c06cb97e220b",
+    "checks/native-campaign/maintenance-20261209/gg-nh-mass-ledger-review-20261209/audit_ledger_and_portable.py": "76e524bc107428e376ef4305bef985f63716d660effcf1fdb09279f3f17382c3"
   },
   "schema": "pp-tth.gg-heavy-mass-insertion-manifest.v1",
   "steward_initial_checkout_head": "52c31c736c355d62790198eb638908afe48e24e3",
   "tracked_sources_sha256": {
     "benchmarks/full-gluon-ancillary-complex.json": "4fc77ed5150fed36ea38d5818bd8ad5228e35d7a6345850b03aaa94dfdb6e527",
     "benchmarks/full-virtual-buccioni.json": "ffe0da30244e50651455b71d5744a6da239cb6cffe91c01269e6d949dfa66f46",
+    "benchmarks/oracle/two_loop_gg/closed_higgs_colours.csv": "3bd0fc791f33cee28830013615b2ab3902908720bb2af966077f32f177744afc",
     "benchmarks/renormalization/closed-top-gluon-residue-golden.json": "60cfa4720070b04fc2ba2e4ea8cb895fe1d1b8f824b714856d00f0567fe11163",
     "benchmarks/renormalization/gg-gauge-one-loop-golden.json": "c63ff94dfac5b205862d35db91bb82bd49c5051e59aa3800ddbd31afff632f71",
     "benchmarks/two-loop-complete-mixed-gg.json": "7cdb1c72437e8450e39c38fb271a792c32f1c9ee9c77b22cec5de4bc81425318",
