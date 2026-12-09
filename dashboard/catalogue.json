@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494",
+  "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1973,6 +1973,84 @@
       "title": "One-loop squares · follow-on section for ε¹ of the archived 500 GeV event",
       "path": "ONE_LOOP_SQUARED.md",
       "revision": "11897a91275483686ca06cb2ab0cd33f9b2a4494"
+    },
+    {
+      "id": "v2h-readme",
+      "title": "gg HV V₂ ε² numerator holdout · README: variants, signed shifts, four measures, ratios to the published radii, public anchor, consequences, review resolution, checks and costs",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/README.md",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-product",
+      "title": "gg HV V₂ ε² numerator holdout · product: native gate, six refits and three one-ulp controls at both events and scales, measures, ratios, anchor, common-mode control, 2,328 gates and 23 corruption controls",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/fixtures/v2-holdout.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-evidence",
+      "title": "gg HV V₂ ε² numerator holdout · filtered driver evidence (per-graph, per-helicity projections and fit diagnostics)",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/fixtures/evidence.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-colour",
+      "title": "gg HV V₂ ε² numerator holdout · ordered colour amplitudes of every refit and one-ulp control",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/fixtures/evidence-colour.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-times",
+      "title": "gg HV V₂ ε² numerator holdout · separately measured producer build and runs, independent review, release replay and checks",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/fixtures/replay-times.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-manifest",
+      "title": "gg HV V₂ ε² numerator holdout · manifest: producer receipt digest, source commit, patched files, binary and run-output digests, HV/CDR pins, upstream inputs",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/fixtures/manifest.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-check",
+      "title": "gg HV V₂ ε² numerator holdout · standard-library checker (2,328 gates, 23 corruption rebuilds)",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/holdout_check.py",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-tests",
+      "title": "gg HV V₂ ε² numerator holdout · 19 unit tests (measure separation, F1, F3, F5, anchor, common-mode blindness)",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/test_holdout.py",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-archive",
+      "title": "gg HV V₂ ε² numerator holdout · clean git-archive verification with byte and content mutations",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/verify_archive.py",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-regenerate",
+      "title": "gg HV V₂ ε² numerator holdout · quick, --replay and --rebuild regeneration",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/regenerate.sh",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-driver",
+      "title": "gg HV V₂ ε² numerator holdout · producer driver (Rust example built against da81c79)",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/source/v2_holdout.rs",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-specs",
+      "title": "gg HV V₂ ε² numerator holdout · six refit specifications",
+      "path": "mixed_light_heavy_double_virtual/gg_hv_v2_holdout/source/specs/refits.json",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
+    },
+    {
+      "id": "v2h-root",
+      "title": "Repository README at c0dc098 · dated note that the conditional HV/CDR radius qualifier of 2e1eae1/40f257e is now measured (pinned package READMEs unchanged)",
+      "path": "README.md",
+      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478"
     }
   ],
   "milestones": [
@@ -2393,7 +2471,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; at that release its primary-scale radii were conditional on the then-unmeasured HV ε² numerator holdout. Release c0dc098 measured that holdout (coherent c V₂ shift 5.7 × 10⁻⁶ and 1.6 × 10⁻⁹ of the HV UV radius) and keeps the released radii. The complete mixed double virtual remains known through ε⁰. Release 11897a9 adds S[1], the ε¹ coefficient one order beyond this finite square, at the archived 500 GeV event only (HV, μ² = 1 GeV², bare and UV); it needs M₁ at ε³ and leaves this finite-order cell unchanged.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -2439,7 +2517,9 @@
         "lh-pos-cross",
         "cdrx-release",
         "cdrx-product",
-        "s1e-readme"
+        "s1e-readme",
+        "v2h-readme",
+        "v2h-product"
       ]
     },
     {
@@ -2569,7 +2649,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. The remaining ordinary single-light Born–two-loop terms keep the full linear coefficient open.",
-      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰. The full CDR one-loop square |M₁|² at ε¹ is not part of the CDR cross release.",
+      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; at that release its primary-scale radii were conditional on the then-unmeasured HV ε² numerator holdout. Release c0dc098 measured that holdout (coherent c V₂ shift 5.7 × 10⁻⁶ and 1.6 × 10⁻⁹ of the HV UV radius) and keeps the released radii. The complete mixed double virtual remains known through ε⁰. The full CDR one-loop square |M₁|² at ε¹ is not part of the CDR cross release.",
       "measurements": [
         {
           "label": "500 GeV · completed unit Dₗₕ, HV hard ε⁰",
@@ -2614,7 +2694,9 @@
         "lh-pos-release",
         "lh-pos-cross",
         "cdrx-release",
-        "cdrx-product"
+        "cdrx-product",
+        "v2h-readme",
+        "v2h-product"
       ]
     },
     {
@@ -10593,6 +10675,153 @@
           "detail": "Not measured. The README estimates new lower-order inputs plus about 8 CPU-h of integrations; no figure is claimed here."
         }
       ]
+    },
+    {
+      "id": "v2h-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "gg HV V₂ ε² numerator holdout · producer build and runs, independent review, release replay and checks",
+      "summary": "Each cost is a separate stage and none is summed. The producer's cold build of the patched driver took 1 h 0 min 36 s (4.35 GB peak RSS); its single-threaded runs took 33 s (native), 208 s (six refits) and 138 s (three one-ulp controls and a spin-direction control). The independent review recomputed from the producer outputs in 6.16 s. The release replay regenerated the inputs from public sources and re-ran the pinned producer binary without rebuilding in 28 s, 163 s and 119 s, identical in every non-timing field. The release checker (2,328 gates and 23 corruption rebuilds) took 7.55 s, the 19 unit tests 9.5 s and the clean git-archive verification with 18 archive mutations 41.7 s.",
+      "scope": "Costs of this numerator diagnostic at the two archived events only. They are not the cost of a two-loop coefficient, a new event or a full amplitude. The release replay reuses the pinned producer binary; no second build was made.",
+      "event": "Archived 500 GeV (mₜ = 173.3 GeV) and 1 TeV (mₜ = 175 GeV), each at μ² = 1 GeV² and μ = mₜ.",
+      "convention": "One single-threaded process at a time (RAYON/OMP/OPENBLAS/MKL_NUM_THREADS=1), at most two concurrent producer processes; wall-clock seconds. Timings are excluded from every equality check.",
+      "source_ids": [
+        "v2h-readme",
+        "v2h-times",
+        "v2h-product",
+        "v2h-regenerate",
+        "v2h-archive",
+        "v2h-manifest"
+      ],
+      "measurements": [
+        {
+          "label": "Producer cold build of the patched driver (cargo, -j 2, all dependencies)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3636,
+          "detail": "Transcribed from fixtures/replay-times.json, producer.build.wall = \"1:00:36 (cold, all dependencies)\" (string field). Producer only; not repeated by the release."
+        },
+        {
+          "label": "Producer cold build · peak RSS",
+          "kind": "other",
+          "unit": "kB",
+          "ref": [
+            "v2h-times",
+            "producer",
+            "build",
+            "max_rss_kB"
+          ]
+        },
+        {
+          "label": "Producer run · native fit",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "producer",
+            "runs_wall_seconds",
+            "native"
+          ]
+        },
+        {
+          "label": "Producer run · six refits (with native)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "producer",
+            "runs_wall_seconds",
+            "refits"
+          ]
+        },
+        {
+          "label": "Producer run · controls (three one-ulp seeds, spin-direction, native)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "producer",
+            "runs_wall_seconds",
+            "controls"
+          ]
+        },
+        {
+          "label": "Independent review · recomputation from producer outputs",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "independent_review",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Release replay · native (pinned binary, public inputs)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "release_replay",
+            "runs_wall_seconds",
+            "native"
+          ]
+        },
+        {
+          "label": "Release replay · refits",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "release_replay",
+            "runs_wall_seconds",
+            "refits"
+          ]
+        },
+        {
+          "label": "Release replay · controls",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "release_replay",
+            "runs_wall_seconds",
+            "controls"
+          ]
+        },
+        {
+          "label": "Release checker · 2,328 gates and 23 corruption rebuilds",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "release_checks_wall_seconds",
+            "holdout_check (2328 gates, 23 corruption rebuilds)"
+          ]
+        },
+        {
+          "label": "Release unit tests (19)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "v2h-times",
+            "release_checks_wall_seconds",
+            "unit tests (19)"
+          ]
+        },
+        {
+          "label": "Clean git-archive verification with 18 archive mutations · HEAD",
+          "kind": "wall",
+          "unit": "s",
+          "value": 41.71,
+          "detail": "Transcribed from the release handoff milestones/gg-hv-heavy-v2-numerator-holdout-release.json (SHA-256 84739838…85bb7), timings.release_checks_wall_s.verify_archive_HEAD; the public replay-times.json defers this figure to that receipt because the verification covers the commit containing the file. 41.82 s from origin/main after fetch."
+        },
+        {
+          "label": "Two-loop coefficient, new event or full-amplitude evaluation",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured and not claimed; this release refits one-loop heavy numerators and propagates them to c V₂ at the two archived events."
+        }
+      ]
     }
   ],
   "checks": [
@@ -15265,7 +15494,7 @@
       "kind": "independent",
       "label": "gg mixed ε¹ cross · independent heavy-current checks and available Laurent orders",
       "summary": "Independent Feynman-parameter currents reproduce six signed class sums covering 20 of the 26 heavy graphs through ε². All six remaining boxes have independent integrated checks through ε⁰. At positive orders those boxes share the native reductions and scalar inputs. Blind complex cross values at both events agree within 2.00 × 10⁻¹⁸ GeV⁻².",
-      "scope": "The UV radius includes the reported ε² Born–heavy scalar, projection and one-ulp numerator errors. That ε² projection has no separately measured holdout response. At 1 TeV a lower-order holdout was 332 times its one-ulp response. The conditional radius and the blind central-value residual measure different effects.",
+      "scope": "The UV radius includes the reported ε² Born–heavy scalar, projection and one-ulp numerator errors. At release 2e1eae1 that ε² projection had no separately measured holdout response; release c0dc098 later measured it with six refits and kept the radii (V₂ holdout records). At 1 TeV a lower-order holdout was 332 times its one-ulp response. The conditional radius and the blind central-value residual measure different effects.",
       "event": "Archived 500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
       "convention": "The ordered HV vectors reach ε² and supply bare/hard central inputs at that order. The heavy ε² error is available only for its Born projection. UV at ε² requires the ε³ Born–heavy projection. The CDR ε¹ cross of release 40f257e adds the evanescent commutator–heavy overlap ΔC₁ and, in UV, the ε² CDR−HV Born–heavy shift ΔV₂ (separate CDR records). The complete gg mixed HV/CDR and quadratic flavour results are available through ε⁰.",
       "source_ids": [
@@ -15274,7 +15503,9 @@
         "lh-pos-review",
         "gg-nh-reproduction",
         "lh-pos-board",
-        "cdrx-release"
+        "cdrx-release",
+        "v2h-readme",
+        "v2h-product"
       ],
       "measurements": [
         {
@@ -15352,7 +15583,7 @@
       "kind": "independent",
       "label": "gg mixed one-loop cross at ε¹ in CDR · 500 GeV",
       "summary": "[ε¹] X with X = 2⟨M₁,l|M₁,h⟩ in CDR external states, per unit nₗnₕ, isolated gg one-loop light–heavy cross. Bare = minimal hard adds W₀ΔC₁ to the released HV value; five-flavour UV also adds cΔV₂(μ). Re X enters the physical square; Im is the signed orientation diagnostic with 2⟨H|L⟩ = (2⟨L|H⟩)*. Physical (nₗ, nₕ) = (5, 1) multiplies the cross by 5.",
-      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and are conditional: they omit the never-measured HV ε² heavy-numerator holdout. Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
+      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and were stated at release 40f257e as conditional, omitting the then-unmeasured HV ε² heavy-numerator holdout. Release c0dc098 measured that holdout for the inherited HV c V₂ part and keeps these radii (V₂ holdout records). Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
       "event": "√s = 500 GeV, mₜ = 173.3 GeV; primary μ² = 1 GeV², auxiliary μ = mₜ.",
       "convention": "CDR: unaveraged sum over 2 − 2ε gluon states and colours; light amplitude conjugated coefficientwise at real ε on the +i0 sheet. GeV⁻² with two explicit factors 1/(16π²), g_s = 1, y_t/√2 = 1. Bare = minimal Becher–Neubert hard (Z₁[l] = c/ε on the Born, Z₁[h] = 0); 5F UV: MS-bar α_s⁽⁵⁾ with the top decoupled, on-shell top mass, Yukawa and residues.",
       "source_ids": [
@@ -15360,7 +15591,9 @@
         "cdrx-product",
         "cdrx-code",
         "lh-pos-release",
-        "lh-pos-cross"
+        "lh-pos-cross",
+        "v2h-readme",
+        "v2h-product"
       ],
       "measurements": [
         {
@@ -15633,7 +15866,7 @@
       "kind": "independent",
       "label": "gg mixed one-loop cross at ε¹ in CDR · 1 TeV",
       "summary": "[ε¹] X with X = 2⟨M₁,l|M₁,h⟩ in CDR external states, per unit nₗnₕ, isolated gg one-loop light–heavy cross. Bare = minimal hard adds W₀ΔC₁ to the released HV value; five-flavour UV also adds cΔV₂(μ). Re X enters the physical square; Im is the signed orientation diagnostic with 2⟨H|L⟩ = (2⟨L|H⟩)*. Physical (nₗ, nₕ) = (5, 1) multiplies the cross by 5.",
-      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and are conditional: they omit the never-measured HV ε² heavy-numerator holdout. Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
+      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and were stated at release 40f257e as conditional, omitting the then-unmeasured HV ε² heavy-numerator holdout. Release c0dc098 measured that holdout for the inherited HV c V₂ part and keeps these radii (V₂ holdout records). Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
       "event": "Authors' 1 TeV kinematics, mₜ = 175 GeV; primary μ = mₜ, auxiliary μ² = 1 GeV².",
       "convention": "CDR: unaveraged sum over 2 − 2ε gluon states and colours; light amplitude conjugated coefficientwise at real ε on the +i0 sheet. GeV⁻² with two explicit factors 1/(16π²), g_s = 1, y_t/√2 = 1. Bare = minimal Becher–Neubert hard (Z₁[l] = c/ε on the Born, Z₁[h] = 0); 5F UV: MS-bar α_s⁽⁵⁾ with the top decoupled, on-shell top mass, Yukawa and residues.",
       "source_ids": [
@@ -15641,7 +15874,9 @@
         "cdrx-product",
         "cdrx-code",
         "lh-pos-release",
-        "lh-pos-cross"
+        "lh-pos-cross",
+        "v2h-readme",
+        "v2h-product"
       ],
       "measurements": [
         {
@@ -15912,14 +16147,16 @@
     {
       "id": "cdrx-errors",
       "kind": "internal",
-      "label": "gg CDR ε¹ cross · individual shift errors, inherited HV radii and missing holdout",
+      "label": "gg CDR ε¹ cross · individual shift errors, inherited HV radii and holdout missing at release",
       "summary": "Each radius is a complex-plane disc with sources added in absolute value. The isolated CDR−HV shifts contribute 5.9 × 10⁻¹⁸ (bare) and 3.2 × 10⁻¹⁶ (UV) GeV⁻² at 500 GeV and 8.4 × 10⁻²² and 4.5 × 10⁻¹⁹ at 1 TeV. The released HV radius dominates the conditional primary-scale totals of 1.10 × 10⁻¹⁴ / 1.54 × 10⁻¹⁴ (500 GeV, μ² = 1) and 2.19 × 10⁻¹² / 2.20 × 10⁻¹² (1 TeV, μ = mₜ).",
-      "scope": "The checker recomputes every sum from archived components. The HV ε² heavy-numerator holdout is missing from all radii, so all totals are conditional. At the auxiliary scale only the box and native pre-IBP terms were measured; they are listed individually and no combined auxiliary-scale radius is formed.",
+      "scope": "The checker recomputes every sum from archived components. At release 40f257e the HV ε² heavy-numerator holdout was missing from all radii, so all totals were stated as conditional; release c0dc098 measured it afterwards and keeps the totals. At the auxiliary scale only the box and native pre-IBP terms were measured; they are listed individually and no combined auxiliary-scale radius is formed.",
       "source_ids": [
         "cdrx-release",
         "cdrx-product",
         "cdrx-code",
-        "lh-pos-cross"
+        "lh-pos-cross",
+        "v2h-readme",
+        "v2h-product"
       ],
       "measurements": [
         {
@@ -16067,11 +16304,24 @@
           ]
         },
         {
-          "label": "500 GeV · HV ε² heavy-numerator holdout",
+          "label": "500 GeV · HV ε² heavy-numerator holdout · at release 40f257e",
           "kind": "accuracy",
           "unit": "GeV⁻²",
           "value": null,
-          "detail": "Never measured; excluded from every radius. A separate diagnostic was not available at release. At 1 TeV the lower-order holdout reached 332 one-ulp responses."
+          "detail": "Not measured at release 40f257e and excluded from every radius there. Measured afterwards by release c0dc098 (next row and the V₂ holdout records); the radii are kept."
+        },
+        {
+          "label": "500 GeV · same holdout measured by c0dc098 · coherent |δ(c V₂)| at the primary scale",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "measured",
+            "coherent_complex_max"
+          ]
         },
         {
           "label": "500 GeV · auxiliary μ = mₜ · c × box quadrature term",
@@ -16246,11 +16496,24 @@
           ]
         },
         {
-          "label": "1 TeV · HV ε² heavy-numerator holdout",
+          "label": "1 TeV · HV ε² heavy-numerator holdout · at release 40f257e",
           "kind": "accuracy",
           "unit": "GeV⁻²",
           "value": null,
-          "detail": "Never measured; excluded from every radius. A separate diagnostic was not available at release. At 1 TeV the lower-order holdout reached 332 one-ulp responses."
+          "detail": "Not measured at release 40f257e and excluded from every radius there. Measured afterwards by release c0dc098 (next row and the V₂ holdout records); the radii are kept."
+        },
+        {
+          "label": "1 TeV · same holdout measured by c0dc098 · coherent |δ(c V₂)| at the primary scale",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "measured",
+            "coherent_complex_max"
+          ]
         },
         {
           "label": "1 TeV · auxiliary μ² = 1 GeV² · c × box quadrature term",
@@ -30187,6 +30450,772 @@
             "costs_and_provenance",
             "driver_edit",
             "stamped_post_edit_hash_at_write"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2h-primary",
+      "kind": "internal",
+      "label": "gg HV V₂ ε² heavy-numerator holdout · primary scales · signed refit shifts of c V₂ against the published UV radii",
+      "summary": "Six refits of the fitted HV heavy one-loop numerators of all 26 closed-top graphs, propagated through the native projection, colour contraction and scale transport, shift c V₂ in X_UV[1] = X_bare[1] + c V₂ by at most 8.61 × 10⁻²⁰ GeV⁻² at 500 GeV (μ² = 1 GeV², dims79_shift_a, signed −8.605 × 10⁻²⁰ − 2.99 × 10⁻²¹ i) and 3.51 × 10⁻²¹ at 1 TeV (μ = mₜ, scale05_shift013, +3.483 × 10⁻²¹ − 4.48 × 10⁻²² i). That coherent shift is 5.7 × 10⁻⁶ and 1.6 × 10⁻⁹ of the published HV UV radius; the most conservative all-colour variant-inner envelope is 8.1 × 10⁻⁵ and 1.05 × 10⁻⁸. The measured primary HV and CDR UV radii are kept as released.",
+      "scope": "Constrains only the ε² numerator-refit part (training sites, nodes, chart scale, spin-dimension pair) of the inherited HV c V₂ term. All fits share the native integrand, contraction, Born, colour basis, masters and scalar inputs, so an error common to them is invisible here (see the anchor record). Six refits and three one-ulp seeds are a finite ensemble: measured spreads, not a statistical bound. Not constrained: the lower-order HV holdout model that dominates the radii (70% and 99.4% of the HV UV radius), master errors, and the CDR shift's own radius (3.2 × 10⁻¹⁶ and 4.5 × 10⁻¹⁹). Bare = minimal hard and the pure CDR−HV spin shift have no V₂ sensitivity and stay as released. Not a new two-loop coefficient.",
+      "event": "Archived 500 GeV (mₜ = 173.3 GeV) at μ² = 1 GeV² and 1 TeV (mₜ = 175 GeV) at μ = mₜ, the primary scales of the 2e1eae1/40f257e radii.",
+      "convention": "V₂ = [ε²] 2⟨B|M₁,h⟩, HV, 16 helicities, unaveraged SU(3) colour sum, g_s = 1, y_t/√2 = 1, per unit nₗnₕ, GeV⁻²; c = 1/(24π²). Complex values are [Re (physical), Im (orientation diagnostic)]. δ is a refit minus native, kept signed and complex. Coherent = maxᵥ |δ(v)|. Variant-outer and variant-inner are sums of |δ| over graph (g), graph × helicity (gh) or graph × helicity × colour (ghk) cells, outer per refit and inner with each cell's worst refit; they are cell statistics, not shifts of the published quantity.",
+      "source_ids": [
+        "v2h-product",
+        "v2h-readme",
+        "v2h-check",
+        "v2h-specs",
+        "v2h-root",
+        "cdrx-release",
+        "lh-pos-release"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ² = 1 · coherent |δ(c V₂)| over six refits",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu2_1",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · signed δ(c V₂) of that refit (dims79_shift_a) · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu2_1",
+            "variants",
+            "dims79_shift_a",
+            "delta_cV2",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · signed δ(c V₂) of that refit (dims79_shift_a) · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu2_1",
+            "variants",
+            "dims79_shift_a",
+            "delta_cV2",
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · native c V₂ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu2_1",
+            "summary",
+            "native_cV2",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · published HV X_UV[1] radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "hv_radius_published"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · published CDR X_UV[1] radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "cdr_radius_published"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · coherent / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · coherent / CDR UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "ratio_to_cdr_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · cell statistic · variant-outer gh / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "variant_outer_gh_L1"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · cell statistic · all-colour variant-inner ghk / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "variant_inner_ghk_L1"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · one-ulp training noise · coherent |δ(c V₂)| over three seeds",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "one_ulp_training_noise",
+            "archived_500gev",
+            "mu2_1",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · coherent |δ(c V₂)| over six refits",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu_mt",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · signed δ(c V₂) of that refit (scale05_shift013) · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu_mt",
+            "variants",
+            "scale05_shift013",
+            "delta_cV2",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · signed δ(c V₂) of that refit (scale05_shift013) · Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu_mt",
+            "variants",
+            "scale05_shift013",
+            "delta_cV2",
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · native c V₂ · Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu_mt",
+            "summary",
+            "native_cV2",
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · published HV X_UV[1] radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "hv_radius_published"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · published CDR X_UV[1] radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "cdr_radius_published"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · coherent / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · coherent / CDR UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "ratio_to_cdr_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · cell statistic · variant-outer gh / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "variant_outer_gh_L1"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · cell statistic · all-colour variant-inner ghk / HV UV radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "uv_primary",
+            "ratio_to_hv_radius",
+            "variant_inner_ghk_L1"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · one-ulp training noise · coherent |δ(c V₂)| over three seeds",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "one_ulp_training_noise",
+            "authors_1tev",
+            "mu_mt",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "Lower-order HV holdout model in X_bare[1] (not constrained here) · 500 GeV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "published_radii_GeV_minus2",
+            "archived_500gev",
+            "hv_lower_order_holdout_model_component"
+          ]
+        },
+        {
+          "label": "Lower-order HV holdout model in X_bare[1] (not constrained here) · 1 TeV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "published_radii_GeV_minus2",
+            "authors_1tev",
+            "hv_lower_order_holdout_model_component"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2h-auxiliary",
+      "kind": "internal",
+      "label": "gg HV V₂ ε² heavy-numerator holdout · auxiliary scales and absolute maxima over the four rows",
+      "summary": "At the auxiliary scales, where no X_UV[1] radius was ever published, only the refit shift of c V₂ and its ratio to c times the released native V₂ radius are quoted. Over all four event–scale rows the largest coherent shift is 1.41 × 10⁻¹⁹ GeV⁻² and the largest all-colour variant-inner envelope 1.40 × 10⁻¹⁸ GeV⁻², both at the auxiliary 1 TeV, μ² = 1 GeV² row (scale05_shift013 for the coherent maximum).",
+      "scope": "No total auxiliary-scale X_UV[1] radius exists or is formed, in HV or CDR; X_bare[1] has no radius there. These figures cover only the numerator-refit part of the c V₂ term at those scales and are not a complete auxiliary-scale uncertainty.",
+      "event": "Archived 500 GeV at μ = mₜ and 1 TeV at μ² = 1 GeV² (auxiliary), plus the absolute maxima over all four rows.",
+      "convention": "As in the primary-scale record; c × native V₂ radius is the released value at the same scale. Variant-inner ghk is a cell statistic over graph × helicity × colour cells, not a shift of the published quantity.",
+      "source_ids": [
+        "v2h-product",
+        "v2h-readme"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · coherent |δ(c V₂)|",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu_mt",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · coherent / c × native V₂ radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "archived_500gev",
+            "auxiliary_scale",
+            "ratio_to_c_native_V2_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · cell statistic · variant-inner ghk",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "archived_500gev",
+            "mu_mt",
+            "summary",
+            "variant_inner_ghk_L1"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 · coherent |δ(c V₂)|",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu2_1",
+            "summary",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 · coherent / c × native V₂ radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "consequences",
+            "authors_1tev",
+            "auxiliary_scale",
+            "ratio_to_c_native_V2_radius",
+            "coherent_complex_max"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 · cell statistic · variant-inner ghk",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "refit_propagation",
+            "authors_1tev",
+            "mu2_1",
+            "summary",
+            "variant_inner_ghk_L1"
+          ]
+        },
+        {
+          "label": "Four rows · peak coherent refit shift (1 TeV, μ² = 1, scale05_shift013)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "global_extremes",
+            "peak_coherent_refit",
+            "abs_delta_cV2"
+          ]
+        },
+        {
+          "label": "Four rows · strongest all-colour variant-inner ghk envelope (1 TeV, μ² = 1)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "global_extremes",
+            "strongest_all_colour_envelope",
+            "value"
+          ]
+        },
+        {
+          "label": "Total auxiliary-scale X_UV[1] radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Not formed: no X_UV[1] radius was published at μ = mₜ (500 GeV) or μ² = 1 GeV² (1 TeV), and X_bare[1] has none there (consequences.<event>.auxiliary_scale.published_X_uv_radius = null)."
+        }
+      ]
+    },
+    {
+      "id": "v2h-anchor",
+      "kind": "independent",
+      "label": "gg HV V₂ holdout · public 40f257e quadrature anchor and common-mode blind spot",
+      "summary": "The CDR producer steps 2 and 3 tracked in 40f257e compute the HV class projections by a separate quadrature. Their c V₂ agrees with the native class sums to 3.4 × 10⁻¹⁸ (500 GeV, μ² = 1), 5.6 × 10⁻¹⁷ (500 GeV, μ = mₜ), 1.3 × 10⁻²² (1 TeV, μ = mₜ) and 9.9 × 10⁻²⁰ GeV⁻² (1 TeV, μ² = 1). A +10⁻¹³ GeV⁻² V₂ offset injected into the native fit and every refit leaves every coherent refit statistic bitwise unchanged; the anchor gate catches it in three of the four charts and misses it at 1 TeV, μ² = 1.",
+      "scope": "The anchor limits an error common to every fit only to its own precision, which at 500 GeV is about 40 to 90,000 times coarser than the coherent refit shifts. The private six-box anchor used by the producer and the reviewer is not shipped and not used. The colour-singlet δᵃᵇ1 component is nonzero only on individual box and open-H graphs and cancels in every class sum and in the 26-graph total.",
+      "event": "Both archived events at both scales.",
+      "convention": "Difference = |anchor − native| of c V₂ summed over the seven classes; gate tolerance 5% of c × native V₂ radius.",
+      "source_ids": [
+        "v2h-product",
+        "v2h-readme",
+        "cdrx-step2",
+        "cdrx-step3",
+        "cdrx-release"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ² = 1 · |anchor − native| c V₂",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "archived_500gev",
+            "mu2_1",
+            "total_abs_difference_cV2"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · |anchor − native| c V₂",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "archived_500gev",
+            "mu_mt",
+            "total_abs_difference_cV2"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · |anchor − native| c V₂",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "authors_1tev",
+            "mu_mt",
+            "total_abs_difference_cV2"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 · |anchor − native| c V₂",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "authors_1tev",
+            "mu2_1",
+            "total_abs_difference_cV2"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 · anchor difference / c × native V₂ radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "archived_500gev",
+            "mu2_1",
+            "difference_over_c_native_V2_radius"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · anchor difference / c × native V₂ radius",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "v2h-product",
+            "public_anchor_40f257e",
+            "rows",
+            "archived_500gev",
+            "mu_mt",
+            "difference_over_c_native_V2_radius"
+          ]
+        },
+        {
+          "label": "Injected common V₂ offset",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "common_mode_control",
+            "injected_V2_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Change of the 500 GeV, μ² = 1 coherent refit statistic under that injection",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "common_mode_control",
+            "rows",
+            "archived_500gev",
+            "mu2_1",
+            "coherent_change_abs"
+          ]
+        },
+        {
+          "label": "Change of the 1 TeV, μ² = 1 coherent refit statistic under that injection",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "common_mode_control",
+            "rows",
+            "authors_1tev",
+            "mu2_1",
+            "coherent_change_abs"
+          ]
+        },
+        {
+          "label": "Charts in which the anchor gate detects the injection",
+          "kind": "count",
+          "unit": "of 4",
+          "value": 3,
+          "detail": "Count of public_anchor_40f257e.rows.<event>.<scale>.common_mode_injection_detected = true: archived_500gev mu2_1 and mu_mt, authors_1tev mu_mt; false at authors_1tev mu2_1."
+        },
+        {
+          "label": "1 TeV · colour-singlet share in the 26-graph total (per-graph statistic cancels)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "directions",
+            "authors_1tev",
+            "singlet_colour",
+            "max_abs_26_graph_sum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2h-controls",
+      "kind": "internal",
+      "label": "gg HV V₂ holdout · native gate, scale-log provenance, fit diagnostics, off-training points and refusals",
+      "summary": "Twenty-six closed-top graphs in seven classes, six refits that share either no training site or no spin-dimension pair with the native fit, three one-ulp training-noise controls and 520 off-training numerator points per event. The checker applies 2,328 gates with none failed, and refuses 23 of 23 corruptions; 19 unit tests pass and 18 of 18 clean-archive mutations are refused. The native V, its radius and per-helicity values equal the released inputs bitwise. At 1 TeV the released cross is reproduced bit for bit after the exact scale shift ℓ = ln(30625/30625.00000000006) = −1.89 × 10⁻¹⁵, which corrects the earlier summation-order attribution.",
+      "scope": "The producer's built-in Cartesian check evaluates 2·hi − lo at D = 9, 11 and 10 for the three non-native dimension pairs instead of the intended holdout dimensions 5, 6 and 7; it is reported with the dimension actually evaluated and not used in any conclusion. The scaled D-holdouts and off-training points do evaluate at the intended D. The raw rel_epsilon field divides by f64::MIN_POSITIVE on the 20 closed-H graphs and is kept but unused. The scale-transport law V_k(μ² = 1) = Σⱼ Lʲ/j! V_{k−j}(μ = mₜ), L = −ln mₜ², is gated per variant.",
+      "event": "Both archived events at both scales.",
+      "convention": "Counts transcribed from release fixtures and receipts where the JSON keeps a list or string instead of a number; details name the key.",
+      "source_ids": [
+        "v2h-product",
+        "v2h-check",
+        "v2h-tests",
+        "v2h-archive",
+        "v2h-specs",
+        "v2h-readme",
+        "v2h-evidence",
+        "v2h-colour"
+      ],
+      "measurements": [
+        {
+          "label": "Closed-top graphs",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "v2h-product",
+            "census",
+            "graphs"
+          ]
+        },
+        {
+          "label": "Refits",
+          "kind": "count",
+          "unit": "variants",
+          "value": 6,
+          "detail": "Keys of refit_propagation.<event>.<scale>.variants (shift_a, shift_b_scale075, scale05_shift013, dims78_native_nodes, dims79_shift_a, dims68_shift_c)."
+        },
+        {
+          "label": "One-ulp training-noise controls",
+          "kind": "count",
+          "unit": "seeds",
+          "value": 3,
+          "detail": "sample_ulp_seed1..3 in fit_consistency and one_ulp_training_noise."
+        },
+        {
+          "label": "Off-training numerator points per event (D = 5…9)",
+          "kind": "count",
+          "unit": "points",
+          "ref": [
+            "v2h-product",
+            "numerator_space_holdouts",
+            "archived_500gev",
+            "native_offtraining_points"
+          ]
+        },
+        {
+          "label": "Gates passed",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "v2h-product",
+            "gates",
+            "passed"
+          ]
+        },
+        {
+          "label": "Corruptions refused",
+          "kind": "count",
+          "unit": "of 23",
+          "value": 23,
+          "detail": "Length of corruption_controls, each with refused = true."
+        },
+        {
+          "label": "Unit tests passed",
+          "kind": "count",
+          "unit": "tests",
+          "value": 19,
+          "detail": "test_holdout.py; replay-times.json key \"unit tests (19)\"; re-run OK from a clean archive of c0dc098 by the dashboard steward."
+        },
+        {
+          "label": "Clean-archive mutations refused",
+          "kind": "count",
+          "unit": "of 18",
+          "value": 18,
+          "detail": "verify_archive.py at HEAD and at origin/main after fetch, release handoff milestones/gg-hv-heavy-v2-numerator-holdout-release.json, verification.clean_archive_local_HEAD = \"PASS, 17 files, scan clean, 18/18 archive mutations refused, tree clean after restore\" (same at origin/main)."
+        },
+        {
+          "label": "1 TeV · exact scale shift ℓ (F1)",
+          "kind": "other",
+          "unit": "dimensionless",
+          "ref": [
+            "v2h-product",
+            "native_gate",
+            "authors_1tev",
+            "released_hv_cross",
+            "ell"
+          ]
+        },
+        {
+          "label": "1 TeV · |c V₂ − released| before the ℓ shift (bitwise equal after)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "native_gate",
+            "authors_1tev",
+            "released_hv_cross",
+            "c_times_V2_abs_difference"
+          ]
+        },
+        {
+          "label": "Scale transport · worst residual over variants · 500 GeV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "v2h-product",
+            "scale_transport",
+            "archived_500gev",
+            "max_abs_residual_all_variants_all_graph"
+          ]
+        },
+        {
+          "label": "dims79_shift_a · built-in Cartesian check · D actually evaluated (intended 6)",
+          "kind": "other",
+          "unit": "D",
+          "ref": [
+            "v2h-product",
+            "fit_consistency",
+            "dims79_shift_a",
+            "archived_500gev",
+            "builtin_cartesian_check",
+            "dimension_actually_evaluated"
+          ]
+        },
+        {
+          "label": "dims79_shift_a · 1 TeV · scaled built-in D-holdout error (intended D)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "v2h-product",
+            "fit_consistency",
+            "dims79_shift_a",
+            "authors_1tev",
+            "max_builtin_holdout_scaled_error"
+          ]
+        },
+        {
+          "label": "1 TeV · worst off-training scaled error (Compton R2)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "v2h-product",
+            "numerator_space_holdouts",
+            "authors_1tev",
+            "native_offtraining_worst_scaled_error_by_parent",
+            "Compton(R2)"
           ]
         }
       ]
