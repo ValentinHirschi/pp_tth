@@ -1,0 +1,34 @@
+{
+ "command": "reduction/t1_39_44_direct/clean_archive_check.sh OUTDIR 9189eb4 4",
+ "host": "shared login node (load ~300-460 on 384 cores), OMP/OPENBLAS/MKL_NUM_THREADS=1, Python 3.14.8, numpy 2.5.5, mpmath 1.4.1 via uv --offline, 4 workers",
+ "package_sha256_file": "7401e1b4f9fc6231dbe7bc45434b3d0b4dfeca1520d7d244ebe924762f20922d",
+ "previous_candidate": "492a714 (pre-review, unpushed): same procedure passed in 291 s wall",
+ "rebase": "9189eb4 was rebased unchanged onto origin/main 1d950b8 (dashboard-only commit) as e0d4d6f; git diff 9189eb4 e0d4d6f -- reduction/t1_39_44_direct is empty, so the replay applies to e0d4d6f; the published tarball is re-verified after push (release milestone)",
+ "results": {
+  "compiled_fixture": "byte-identical (2.9 s)",
+  "fresh_receipt": "bit for bit: 42 row jobs, 12 native jobs, max |diff| 0 (43.4 s wall)",
+  "inherited_receipt": "bit for bit: 218 row jobs, 24 native jobs, max |diff| 0 (175.2 s wall)",
+  "mutations": {
+   "bank_byte": "rejected (corrupt gzip aborts the verifier with non-zero exit before its input-hash report)",
+   "compiled_swap": "rejected (cross-check)",
+   "extra_file": "rejected (stray sector118_direct.py outside release_files)",
+   "fresh_coefficient": "rejected (frozen hash, cross-check)",
+   "pin_digit": "rejected (published_pins.json hash)",
+   "rescope_coefficient": "rejected (revised_check receipt differs)",
+   "restored_tree": "passes again"
+  },
+  "rescope_receipt": "bit for bit: 83 jobs, max |diff| 0 (91.9 s wall)",
+  "review_replay": "reviewer solver on the blind fixture: rows 41-44 <= 4.6e-37, rows 39/40 identical (100.3 s wall under load)",
+  "verify_package": "PASS: 27 byte pins; package file set within release_files (36 of 37; this file added afterwards); check.py equals compare.json (220 rows, 144 native, 58/58 controls); routing, cross_check and revised_check (105/105 controls) equal their receipts; results.json byte-identical"
+ },
+ "schema": "ttH-t1-39-44-clean-replay-v2",
+ "source": "git archive 9189eb43b75b53769cdd0e73f3fbd15f920ab515 (science commit), extracted to an empty directory: no .git, no checks/, no git-ignored anc/",
+ "timing_seconds": {
+  "extract_archive": 29.8,
+  "total_sys_cpu": 275.0,
+  "total_user_cpu": 944.1,
+  "total_wall": 449.0,
+  "verify_check_only": 0.47
+ },
+ "utc": "2026-12-09T12:25Z"
+}
