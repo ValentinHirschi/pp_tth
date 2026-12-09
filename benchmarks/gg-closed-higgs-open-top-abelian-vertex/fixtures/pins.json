@@ -14,14 +14,18 @@
   "source": "producer:PYTHON.txt"
  },
  "producer/README.md": {
-  "bytes": 20871,
-  "sha256": "b7d2a8b3b275c0121db0d6f9ea5082fc4c9f68203137dc08a47c087d1c03b8d8",
+  "bytes": 20867,
+  "original_sha256": "b7d2a8b3b275c0121db0d6f9ea5082fc4c9f68203137dc08a47c087d1c03b8d8",
+  "redactions": [
+   "<HOST>"
+  ],
+  "sha256": "c615448f15b44f532242a74ab8182424e3b1283728f21ee5ad34f9cf116814a5",
   "source": "producer:README.md"
  },
  "producer/coordinator-producer-readback.json": {
   "bytes": 1540,
   "sha256": "8ab59b5bd41bb8afd9c122ca255466663816c5b61b063ad73c4a8349b0e157a5",
-  "source": "W:coordinator-gg-closed-higgs-abelian28-producer-readback.json"
+  "source": "coordination:coordinator-gg-closed-higgs-abelian28-producer-readback.json"
  },
  "producer/logs/run-archived.log": {
   "bytes": 9638,
@@ -59,13 +63,30 @@
   "source": "producer:logs/vertex_checks.log"
  },
  "producer/milestone.json": {
-  "bytes": 37226,
-  "sha256": "b49a822feee3c1184ec62adbc08e19311257187456e706553e03fd42d1f85619",
-  "source": "W:milestones/gg-closed-higgs-open-top-abelian28.json"
+  "bytes": 36875,
+  "original_sha256": "b49a822feee3c1184ec62adbc08e19311257187456e706553e03fd42d1f85619",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>",
+   "<DIR:gg-single-heavy-closed-higgs-gauge-bridge>",
+   "<DIR:post-maintenance>",
+   "<DIR:single-heavy-factorised-top-current>",
+   "<HOST>",
+   "<THREAD_ID>"
+  ],
+  "sha256": "379c5897a7217b0de619b922a0fc413ed53ad8be27d17584415fdb46740c8fad",
+  "source": "coordination:milestones/gg-closed-higgs-open-top-abelian28.json"
  },
  "producer/results/census28.json": {
-  "bytes": 13902,
-  "sha256": "23d7a66819f5306dde72a8feefeaaa86a547795930781e28792548e5e0cc9a5a",
+  "bytes": 13867,
+  "original_sha256": "23d7a66819f5306dde72a8feefeaaa86a547795930781e28792548e5e0cc9a5a",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:post-maintenance>"
+  ],
+  "sha256": "6eae77695e81f24b47da8fb1ed5fcec37e77c905924fedb3d29c61b553bd5943",
   "source": "producer:results/census28.json"
  },
  "producer/results/checks/cross_checks.json": {
@@ -79,8 +100,16 @@
   "source": "producer:results/checks/vertex_checks.json"
  },
  "producer/results/input_pins.sha256": {
-  "bytes": 2746,
-  "sha256": "2b634649e3bb6e98e11391a7f0b83c558a18b67ee6bcc730faec077286e93cc4",
+  "bytes": 2550,
+  "original_sha256": "2b634649e3bb6e98e11391a7f0b83c558a18b67ee6bcc730faec077286e93cc4",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:gg-single-heavy-closed-higgs-gauge-bridge>",
+   "<DIR:post-maintenance>",
+   "<DIR:single-heavy-factorised-top-current>"
+  ],
+  "sha256": "5f89cbd2020b8e3e0ed09d096dd2547f3aff802839f92adddc2c2bda14f59391",
   "source": "producer:results/input_pins.sha256"
  },
  "producer/results/production/archived-mt.json": {
@@ -144,13 +173,25 @@
   "source": "producer:results/variations/authors1TeV-ref_top-mt.json"
  },
  "producer/scripts/census28.py": {
-  "bytes": 6823,
-  "sha256": "2329e8e0c98f0e074b75d3988100ddee41bd9d02ce6bcbc52d0ad56d5b1fc859",
+  "bytes": 6788,
+  "original_sha256": "2329e8e0c98f0e074b75d3988100ddee41bd9d02ce6bcbc52d0ad56d5b1fc859",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:post-maintenance>"
+  ],
+  "sha256": "9e070a7c988befcf2e00cc0ba13dda6325cffa428dbcb461b0c49bc0bfcae97a",
   "source": "producer:scripts/census28.py"
  },
  "producer/scripts/cross_checks.py": {
-  "bytes": 8124,
-  "sha256": "feb011c54bee0b5826ddebf2a6059c8c673fec74d6a3251dc37dd1aa2cff969a",
+  "bytes": 8095,
+  "original_sha256": "feb011c54bee0b5826ddebf2a6059c8c673fec74d6a3251dc37dd1aa2cff969a",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:gg-single-heavy-closed-higgs-gauge-bridge>"
+  ],
+  "sha256": "1c20d8ccc6bb35b0fae34ebc599dab448b4ed8eaae27231e059de89f0736ae42",
   "source": "producer:scripts/cross_checks.py"
  },
  "producer/scripts/make_summary.py": {
@@ -159,8 +200,13 @@
   "source": "producer:scripts/make_summary.py"
  },
  "producer/scripts/run_b.py": {
-  "bytes": 39963,
-  "sha256": "3abd67f791a5f5d7dbb9ebbc75d66a342d17c2dc52a1081c9925e878dcab2099",
+  "bytes": 39953,
+  "original_sha256": "3abd67f791a5f5d7dbb9ebbc75d66a342d17c2dc52a1081c9925e878dcab2099",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-single-heavy-closed-higgs-gauge-bridge>"
+  ],
+  "sha256": "97e92fa3b94368225d49b765da39565b0a56a80f4f1b356968404221b02c2490",
   "source": "producer:scripts/run_b.py"
  },
  "producer/scripts/tables.py": {
@@ -174,56 +220,88 @@
   "source": "producer:scripts/vertex.py"
  },
  "producer/scripts/vertex_checks.py": {
-  "bytes": 10291,
-  "sha256": "5c25958efcb170bdc94e65df76e39ff6b901ffba55b7fadd14793067f795a1d5",
+  "bytes": 10262,
+  "original_sha256": "5c25958efcb170bdc94e65df76e39ff6b901ffba55b7fadd14793067f795a1d5",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-92-open-top>",
+   "<DIR:gg-single-heavy-closed-higgs-gauge-bridge>"
+  ],
+  "sha256": "2d458bc13f7872eb6023e1239291e8fcaf8f2edb4ecdb0856176c8199e3b4de4",
   "source": "producer:scripts/vertex_checks.py"
  },
  "review/coordinator-review-readback.json": {
-  "bytes": 8039,
-  "sha256": "dbcfdaaf175f3a88eff6cd0778aa440bbf33292ef31e2b5d617f6ba3fa4dd86f",
-  "source": "W:coordinator-class-b28-review-readback.json"
+  "bytes": 8030,
+  "original_sha256": "dbcfdaaf175f3a88eff6cd0778aa440bbf33292ef31e2b5d617f6ba3fa4dd86f",
+  "redactions": [
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>"
+  ],
+  "sha256": "ed3b43e80caceb736687a97d5e2a65788f60323bf482e36af74959e267fd875d",
+  "source": "coordination:coordinator-class-b28-review-readback.json"
  },
  "review/coordinator-six-box-2d-default-receipt.json": {
   "bytes": 2245,
   "sha256": "866681c8f36de5cac4f015925eb5897795083ec66a495a5389209c9be574a8a1",
-  "source": "W:coordinator-class-b28-six-box-2d-replay.json"
+  "source": "coordination:coordinator-class-b28-six-box-2d-replay.json"
  },
  "review/coordinator-six-box-2d-primary-receipt.json": {
   "bytes": 2828,
   "sha256": "ec5007b949420ef2c9210074a4f2ce449e2c4b86d9caf230146535fce71d3a48",
-  "source": "W:coordinator-class-b28-six-box-2d-production-grid-replay.json"
+  "source": "coordination:coordinator-class-b28-six-box-2d-production-grid-replay.json"
  },
  "review/milestone.json": {
-  "bytes": 406008,
+  "bytes": 405902,
   "original_sha256": "a6df04c6cb0d40c00ec95005ca711aa81d9b2117e59904d7d0ba9e19c3414bfc",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>",
+   "<DIR:post-maintenance>",
+   "<HOST>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "ea1461f0bc9c173c487d2138eca5517733f676325733313579f2b94788415caf",
-  "source": "W:milestones/gg-closed-higgs-open-top-abelian28-independent.json"
+  "sha256": "08707424df50e99e7b6b3232a14145ae4ca65c675273fd01085259d4b644df9e",
+  "source": "coordination:milestones/gg-closed-higgs-open-top-abelian28-independent.json"
  },
  "review/pins/blinded_predictions.sha256": {
-  "bytes": 230,
+  "bytes": 205,
   "original_sha256": "35e7ae6b0d5997ed6c27437b9c1277d5f1e1cdfac5ac4cc088a949e005b3d8b2",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "25777a69f82cca867d11edbd20feb8f0f7447a344d4491a5937ba926315a0949",
+  "sha256": "8e99d8ed7958feac7f05239bf8464f586bbe02bffba916b23442a8447476cb10",
   "source": "review:pins/blinded_predictions.sha256"
  },
  "review/pins/blinded_producer_files.sha256": {
-  "bytes": 5688,
-  "sha256": "2bd32abcd2b7462b4df75934945caca0a9e59efaeae53a060260249ac96a90ed",
+  "bytes": 5061,
+  "original_sha256": "2bd32abcd2b7462b4df75934945caca0a9e59efaeae53a060260249ac96a90ed",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>"
+  ],
+  "sha256": "9f717f4d5e78fc5c89866bbd8ceecd7e28078b5e9b6d52087f97a3bb51b117dc",
   "source": "review:pins/blinded_producer_files.sha256"
  },
  "review/pins/blinded_producer_milestone.sha256": {
-  "bytes": 172,
-  "sha256": "ac04fda391572dd0939d6e0ca62899c7e4abc25fc75aa20decb1a558cafa120a",
+  "bytes": 156,
+  "original_sha256": "ac04fda391572dd0939d6e0ca62899c7e4abc25fc75aa20decb1a558cafa120a",
+  "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:post-maintenance>"
+  ],
+  "sha256": "471e4dd138ef045521b9e0e6d7c89a07bf023c031261233fc22ac811017be74b",
   "source": "review:pins/blinded_producer_milestone.sha256"
  },
  "review/pins/unblinding_log.json": {
-  "bytes": 2530,
-  "sha256": "2f4e4081e07bc97078dc193ded923963f3204c629f6f488569e8bc1aca85c35c",
+  "bytes": 2518,
+  "original_sha256": "2f4e4081e07bc97078dc193ded923963f3204c629f6f488569e8bc1aca85c35c",
+  "redactions": [
+   "<DIR:gg-closed-higgs-open-top-abelian28>"
+  ],
+  "sha256": "5843844bd2f1fd806a3b9acbd5bd196b42fb9b50b3af3dc7738ce76e94d35bf2",
   "source": "review:pins/unblinding_log.json"
  },
  "review/results/blinded_predictions.json": {
@@ -252,12 +330,16 @@
   "source": "review:results/post_unblind_refinements.json"
  },
  "review/scripts/build_final_milestone.py": {
-  "bytes": 83932,
+  "bytes": 83865,
   "original_sha256": "bffc54b73a6f7957f81781079eb9755fc87e623396e73c652f5658747e0cef93",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "32ed32c02168f520eb18ab1e2f0bc5ce92c6f0015292741b05ccf2cc9c003223",
+  "sha256": "33ce767ca98c59469fb9f12e462606c7b339c7c8338cd4c13ee5ac939586ae7a",
   "source": "review:scripts/build_final_milestone.py"
  },
  "review/scripts/indep_box2d.py": {
@@ -270,30 +352,39 @@
   "source": "review:scripts/indep_box2d.py"
  },
  "review/scripts/indep_census_and_colour.py": {
-  "bytes": 22511,
+  "bytes": 22486,
   "original_sha256": "f9b20e426d2422b986bb02cc28800655bab1a3456b6a59a420f40e91515efad7",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "af0abd92140e8a54deb8632af7c134569c2d6d1934e768413bdaf55cc1b01441",
+  "sha256": "cf338bf1db6f5d2424442d04c16198e2a2c7fe55e2b835114f7c5e09f49a7dc7",
   "source": "review:scripts/indep_census_and_colour.py"
  },
  "review/scripts/indep_full28.py": {
-  "bytes": 41355,
+  "bytes": 41330,
   "original_sha256": "227f44de242b08648e64ae1d33b607fdc241a072afea68c25263d98e9f0df1bf",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "1aa0987660a9de5b3ccbc18c2bf0f3d25241f3091c5fbdc1142620b583b88106",
+  "sha256": "64df2c04294de4549f5d93ecdebd1e92d91b066985e9d0c57ecda2a506c3044f",
   "source": "review:scripts/indep_full28.py"
  },
  "review/scripts/indep_parents.py": {
-  "bytes": 41047,
+  "bytes": 41022,
   "original_sha256": "dbb21eea1432f2e475bb1205fb71c03a2c0bea0e85201817b01efde49f572c3c",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "1dd14d0b21b08f7523c05157c526692c3a5730b959117f63c366e3addf36b2af",
+  "sha256": "f681183d23cf2e2607c1857a721efc1d9d16f0c067a70d62171048b868a03f4f",
   "source": "review:scripts/indep_parents.py"
  },
  "review/scripts/indep_vertex.py": {
@@ -302,21 +393,29 @@
   "source": "review:scripts/indep_vertex.py"
  },
  "review/scripts/post_unblind_audit.py": {
-  "bytes": 24482,
+  "bytes": 24422,
   "original_sha256": "f9705c2ffb92033a10645305bc0fb4655f3c139bc112d6bdcf5c365c8c07fb15",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "ad8119325a3e6d3e4d88683d1096a0775acee73620b125a372bbaf9e58c4efa0",
+  "sha256": "eb7ee351406633b8c8af25c3b81176868e387ecc9da1c60e458724ce4d00c831",
   "source": "review:scripts/post_unblind_audit.py"
  },
  "review/scripts/post_unblind_refinements.py": {
-  "bytes": 9696,
+  "bytes": 9652,
   "original_sha256": "e9c1bd5c06fa9e481b163925dea35d72f556820b95fd628f41afb8058dc6ea7f",
   "redactions": [
+   "<CAMPAIGN_ROOT>",
+   "<DIR:gg-closed-higgs-open-top-abelian28-independent>",
+   "<DIR:gg-closed-higgs-open-top-abelian28>",
+   "<DIR:post-maintenance>",
    "<PP_TTH_ROOT>"
   ],
-  "sha256": "974e0bac0afddd098842f7aeb12e11f20625b1282b97b1e34b406fa2e303d32d",
+  "sha256": "79fe4cfd66b99f466375c9d0a95866ad86287c3d10d8ba9810d945f95ea53340",
   "source": "review:scripts/post_unblind_refinements.py"
  }
 }

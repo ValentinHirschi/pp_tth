@@ -58,16 +58,27 @@ PUBLIC = {
     "benchmarks/gg-closed-higgs-four-gluon-contacts/results.json": None,
 }
 PUBLIC_PINS_FILE = HERE / "fixtures" / "public-pins.json"
-PRIVATE_RE = re.compile(rb"/" + rb"shared/vhirschi|/" + rb"home/vhirschi|/" + rb"nix/store/[a-z0-9]{32}|/" + rb"common/build-cache")
+# Forbidden content, by category.  Literal fragments are stored reversed so that this file does not itself contain
+# them; the scan covers every package file (gzip members decompressed), this one included.
+_REV = {"absolute private path": ["ihcsrihv/derahs/", "ihcsrihv/emoh/", "ehcac-dliub/nommoc/"],
+        "account name": ["ihcsrihv"], "build host name": ["seilhpti"], "private campaign root": ["ngiapmac-evitan"]}
+PRIVATE = {k: re.compile(b"|".join(re.escape(x[::-1].encode()) for x in v)) for k, v in _REV.items()}
+PRIVATE["interpreter store path"] = re.compile(rb"/" + rb"nix/store/[a-z0-9]{32}")
+PRIVATE["dated campaign directory name"] = re.compile(rb"[a-z0-9]-20[0-9]{6}(?:T[0-9]{4}Z)?-[A-Za-z0-9]{8}\b|"
+                                                      rb"post-" + rb"maintenance-20[0-9]{6}")
+PRIVATE["orchestrator thread id"] = re.compile(rb"thread [0-9a-f]{8}\b")
 SETS_ORDER = ["all28", "V1", "V2", "V3", "direct16", "not_direct12", "Box", "TriangleS", "TriangleR1", "TriangleR2",
               "ComptonR1", "ComptonR2"]
 HEL_SETS = ["all28", "V1", "V2", "V3"]
 # review targets that this release does not meet (measured values are recomputed and printed by the gate)
 KNOWN_UNMET = {
-    "G8(strict)": "direct mu^2 = 1 float64 recomputation of the boxes differs from the exact transport by up to "
-                  "2.2e-14 (500 GeV) and 5.3e-13 (1 TeV) of the cell value: the box tensors themselves agree to "
-                  "2.7e-15 of their scale; the contraction with the open-top current cancels ~150x.  The transport is "
-                  "exact (gate G8, 1e-47) and the difference is inside the allowance on every cell"}
+    "G8(strict)": "direct mu^2 = 1 float64 recomputation differs from the exact transport by more than 1e-14 of the "
+                  "cell value in two places: the boxes, by up to 2.2e-14 (500 GeV) and 5.3e-13 (1 TeV) -- the box "
+                  "tensors themselves agree to 2.7e-15 of their scale and the contraction with the open-top current "
+                  "cancels ~150x -- and, at 1 TeV only, the ComptonR1 graphs, by up to 4.4e-14, for which no cause "
+                  "has been identified (the box explanation does not cover them).  All other classes stay <= 1.8e-15.  "
+                  "The transport is exact (gate G8, 1e-47) and every difference is inside the allowance (max ratio "
+                  "0.028 at 500 GeV, 0.109 at 1 TeV)"}
 
 
 class Gates:
@@ -732,11 +743,32 @@ def point_analysis(G, I, pt, routes, kinds, mut=None, full=True):
             "helicity x scale x measure x order x component cells and on every set",
       nf == 0 and sw <= 1, f"{nc} cells, max ratio {w:.3e}, sets {sw:.3e}")
     if full:
+        an_ = d["anchors"]["rule_level_spread_mp"]
+        mp_spread = {"onshell": max(v for lv in an_["onshell_F1_F2_rel_to_L1"].values() for v in lv.values()),
+                     "compton": max(w[f"eps{k}"] for lv in an_["compton_wti_rel"].values() for w in lv.values()
+                                    for k in (-1, 0, 1))}
         for s in l2:
+            keys = [k for k in Pt.dl if k.startswith(s + "_")]
+            nz = sum(1 for k in keys for g in M.graphs for h in range(M.nh) for n in CB.ORDERS
+                     for c in (0, 1) if CB.comp(Pt.dl[k][g][h][n] - R.V[g][h][n], c) != 0)
+            ntot = len(keys) * len(M.graphs) * M.nh * len(CB.ORDERS) * 2
+            if nz == 0 and s in mp_spread:
+                # the binary64 shift is identically zero, so a coverage ratio would compare 0 with u (a zero
+                # comparison); test instead the multiprecision rule-level spread that makes it zero
+                cov[f"refined_L2_{s}"] = {"binary64_nonzero_component_cells": 0, "component_cells": ntot,
+                                          "mp_rule_level_spread_max": mp_spread[s]}
+                what = ("on-shell F1/F2 change between rules L0/L2/chart and L1, relative" if s == "onshell" else
+                        "off-shell Compton WTI residual at rules L0 and L2, relative")
+                G(pre + f"G1(c):source '{s}' contributes 0 to the allowance: its rule variations ({', '.join(keys)}) "
+                        f"change 0 of {ntot} binary64 component cells, because the multiprecision {what} is "
+                        f"<= 1e-18, far below binary64 resolution",
+                  mp_spread[s] <= 1e-18, f"max mp spread {mp_spread[s]:.1e}; 0 of {ntot} cells differ")
+                continue
             w, nf, nc, sw = cover(s, l2[s], CB.TAGS)
-            cov[f"refined_L2_{s}"] = {"max_ratio_cell": w, "max_ratio_sets": sw}
+            cov[f"refined_L2_{s}"] = {"max_ratio_cell": w, "max_ratio_sets": sw,
+                                      "binary64_nonzero_component_cells": nz, "component_cells": ntot}
             G(pre + f"G1(c):refined-rule (L2) shift of source '{s}' alone is inside the allowance on every cell and set",
-              nf == 0 and sw <= 1, f"max ratio {w:.3e}, sets {sw:.3e}")
+              nf == 0 and sw <= 1 and nz > 0, f"max ratio {w:.3e}, sets {sw:.3e}; {nz} of {ntot} cells differ")
     dm = R.cells_series("direct_mu1_cells")
     # direct mu^2 = 1 recomputation: express it at mt to compare on the mt grid? No -- compare at mu1 directly:
     worst, nfail, ncell = 0.0, 0, 0
@@ -1109,15 +1141,48 @@ def old_vs_new(G, I, M, Pt, kinds):
                     else:
                         worst_nb = max(worst_nb, r)
                     nfail += r > 1
+                    ra = None if z else (diff / u_new if u_new > 0 else (0.0 if diff == 0 else float("inf")))
                     rows.append({"graph": g, "tag": TAGKEY[tag], "order": n, "component": key,
                                  "old_producer": old, "old_producer_u_abs": u_old, "old_review_recomputed_u": u_ms,
                                  "new": float(new), "new_u": u_new, "new_zero_rule": z, "abs_new_minus_old": diff,
-                                 "ratio_diff_over_u_new_plus_u_review": r,
+                                 "ratio_diff_over_u_new_plus_u_review": r, "ratio_diff_over_u_new_alone": ra,
                                  "ratio_u_new_over_u_old": (u_new / u_old) if u_old > 0 else None})
     G(pre + "old-vs-new:the release agrees with every producer graph x scale x measure x order x component inside "
             "(release u + the review's recomputed producer u) -- an independent second engine (3D boxes, PV Compton)",
       nfail == 0, f"{len(rows)} cells; max ratio non-box {worst_nb:.3f}, box {worst_b:.3f}")
-    return {"rows": rows, "max_ratio_non_box": worst_nb, "max_ratio_box": worst_b, "n_outside": nfail}
+    # the same comparison against the release allowance ALONE (an internal-convergence allowance): reported, not gated
+    nz = [x for x in rows if x["ratio_diff_over_u_new_alone"] is not None]
+    over = [x for x in nz if x["ratio_diff_over_u_new_alone"] > 1]
+    wa = max(nz, key=lambda x: x["ratio_diff_over_u_new_alone"])
+    alone = {"nonzero_cells": len(nz), "cells_above_release_u": len(over),
+             "graphs_above": sorted({x["graph"] for x in over}),
+             "all_above_are_box": all(x["graph"] in M.sets["Box"] for x in over),
+             "max_ratio": wa["ratio_diff_over_u_new_alone"],
+             "max_at": f"{wa['graph']} {wa['tag']} eps^{wa['order']} {wa['component']}",
+             "max_ratio_non_box": max((x["ratio_diff_over_u_new_alone"] for x in nz if x["graph"] not in M.sets["Box"]),
+                                      default=0.0)}
+    sets_alone = []
+    for sname in ("all28", "V1", "V2", "V3", "direct16", "not_direct12"):
+        for tag in CB.TAGS:
+            sc, meas = tag
+            ps = summ["runs"][f"{pt}|{sc}"]["subsets"].get(sname)
+            if ps is None:
+                continue
+            for n in CB.ORDERS:
+                cell = Pt.cell(M.sets[sname], tag, n)
+                for c, key in ((0, "two_re"), (1, "two_im")):
+                    new, u_new, _, z = cell[c]
+                    if z:
+                        continue
+                    old = ps[meas][str(n)][key]
+                    diff = abs(float(new) - old)
+                    sets_alone.append({"set": sname, "tag": TAGKEY[tag], "order": n, "component": key,
+                                       "old_producer": old, "new": float(new), "new_u": u_new, "abs_new_minus_old": diff,
+                                       "rel_new_minus_old": diff / abs(float(new)), "ratio_diff_over_u_new_alone":
+                                       diff / u_new if u_new > 0 else (0.0 if diff == 0 else float("inf"))})
+    alone["sets"] = sets_alone
+    return {"rows": rows, "max_ratio_non_box": worst_nb, "max_ratio_box": worst_b, "n_outside": nfail,
+            "against_release_u_alone": alone}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1192,8 +1257,11 @@ def old_new_md(res):
          "Generated by `verify.py --write`.  Denominators are stated per column: `u_old` is the producer's published "
          "u_abs (one scalar per graph and order, with the mu^2 = 1 quadrature variation dropped -- OBJ-1); `u_rev` is "
          "the review milestone's recomputed producer allowance; `u_new` is this release's allowance.  "
-         "`ratio` = |new - old| / (u_new + u_rev).  The producer central values and variances are preserved "
-         "byte for byte in fixtures/producer/.", ""]
+         "`ratio` = |new - old| / (u_new + u_rev); `ratio_alone` = |new - old| / u_new.  u_new is an internal-"
+         "convergence allowance (quadrature-rule variations plus a float floor), not an independently verified "
+         "uncertainty, so both comparisons are shown.  The producer central values and variances are in "
+         "fixtures/producer/ as scrubbed copies (host, thread id and private directory names replaced by placeholders; "
+         "the SHA-256 of each original is recorded in fixtures/pins.json); no number was changed.", ""]
     rr = res["review_reconciliation"]
     dd = rr["D4810_mu1_raw_eps1"]
     a = rr["all28_archived_mu1_exp_eps1"]
@@ -1211,11 +1279,30 @@ def old_new_md(res):
               ["  milestone formula with 1x quadrature factor (2Re, 2Im)",
                f"{e(a['milestone_with_1x_quadrature_factor_u_re_im'][0])}, {e(a['milestone_with_1x_quadrature_factor_u_re_im'][1])}", "-"],
           ]), "", a["statement"] + ".", ""]
+    L += ["## Against the release allowance alone", "",
+          "Reported, not gated.  Cells with an exact-zero rule are excluded.", ""]
+    rows = []
+    for pt, ev in res["events"].items():
+        a = ev["old_vs_new"]["against_release_u_alone"]
+        st = a["sets"]
+        so = [x for x in st if x["ratio_diff_over_u_new_alone"] > 1]
+        a0 = {x["component"]: x for x in st if x["set"] == "all28" and x["tag"] == "mt_raw" and x["order"] == 0}
+        rows.append([pt, f"{a['cells_above_release_u']} of {a['nonzero_cells']}"
+                     + (" (all in the six Box graphs)" if a["cells_above_release_u"] and a["all_above_are_box"] else ""),
+                     f"{a['max_ratio']:.4g} ({a['max_at']})", f"{a['max_ratio_non_box']:.3g}",
+                     f"{len(so)} of {len(st)}", f"{max(x['ratio_diff_over_u_new_alone'] for x in st):.4g}",
+                     ", ".join(f"{e(a0[c]['abs_new_minus_old'], 3)} = {a0[c]['ratio_diff_over_u_new_alone']:.3g} u = "
+                               f"{e(a0[c]['rel_new_minus_old'], 2)} rel" for c in ("two_re", "two_im"))])
+    L += [md_table(["event", "per-graph cells above u_new", "max ratio_alone (cell)", "max non-box",
+                    "producer set cells (all28, V1, direct16) above u_new", "max set ratio_alone",
+                    "all28 mt_raw eps^0 |new-old| (2Re, 2Im)"], rows), ""]
     for pt, ev in res["events"].items():
         ov = ev["old_vs_new"]
         L += [f"## {pt}: per graph, scale, measure, order, component", "",
               f"max ratio non-box {ov['max_ratio_non_box']:.4f}, box {ov['max_ratio_box']:.4f}; "
-              f"cells outside: {ov['n_outside']} of {len(ov['rows'])}", ""]
+              f"cells outside: {ov['n_outside']} of {len(ov['rows'])}; against u_new alone: "
+              f"{ov['against_release_u_alone']['cells_above_release_u']} cells above, max "
+              f"{ov['against_release_u_alone']['max_ratio']:.4g}", ""]
         rows = []
         for r in ov["rows"]:
             if r["order"] == -2:
@@ -1223,9 +1310,10 @@ def old_new_md(res):
             rows.append([r["graph"], r["tag"], r["order"], r["component"][4:], e(r["old_producer"]),
                          e(r["old_producer_u_abs"], 2), e(r["old_review_recomputed_u"], 2), e(r["new"]),
                          e(r["new_u"], 2), e(r["abs_new_minus_old"], 2), f"{r['ratio_diff_over_u_new_plus_u_review']:.3f}",
+                         "-" if r["ratio_diff_over_u_new_alone"] is None else f"{r['ratio_diff_over_u_new_alone']:.3g}",
                          "-" if r["ratio_u_new_over_u_old"] is None else f"{r['ratio_u_new_over_u_old']:.3g}"])
         L += [md_table(["graph", "tag", "eps^n", "c", "old", "u_old", "u_rev", "new", "u_new", "|new-old|", "ratio",
-                        "u_new/u_old"], rows), ""]
+                        "ratio_alone", "u_new/u_old"], rows), ""]
     return "\n".join(L) + "\n"
 
 
@@ -1236,21 +1324,26 @@ RELEASE_SCRIPTS = ["verify.py", "classb.py"] + [f"calc/{f}" for f in ("__init__.
                                                                       "engine.py", "parents.py", "vertex.py")]
 
 
-def portability_gates(G, I):
-    leaks = []
+def private_scan():
+    """Counts of forbidden content per category over every package file (gzip members decompressed)."""
+    hits = {k: {} for k in PRIVATE}
     for p in sorted(HERE.rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts and "logs_tmp" not in p.parts:
             b = p.read_bytes()
             if p.suffix == ".gz":
                 b = gzip.decompress(b)
-            if PRIVATE_RE.search(b):
-                leaks.append(str(p.relative_to(HERE)))
-    G("G7:no absolute private path (checkout root, home, interpreter store, build cache) in any package file, "
-      "fixtures included", not leaks, f"{leaks[:3]}")
-    pat = re.compile("check" + "s/|native" + "-campaign")
-    chk = [f for f in RELEASE_SCRIPTS if pat.search((HERE / f).read_text())]
-    G("G7:no release script (calc/, classb.py, verify.py) references a private campaign directory; only the "
-      "maintainer tool provenance/build_fixtures.py names the campaign directories it copied from", not chk, f"{chk}")
+            for k, r in PRIVATE.items():
+                n = len(r.findall(b))
+                if n:
+                    hits[k][str(p.relative_to(HERE))] = n
+    return hits
+
+
+def portability_gates(G, I):
+    hits = private_scan()
+    for k, h in hits.items():
+        G(f"G7:no {k} in any package file (fixtures, maintainer tool and this verifier included)", not h,
+          f"{sum(h.values())} in {len(h)} files {sorted(h)[:3]}")
     calc = {f: sha((HERE / "calc" / f).read_bytes()) for f in sorted(x.name for x in (HERE / "calc").glob("*.py"))}
     runs = {pt: I.runs_raw[pt] for pt in CB.POINTS}
     g9 = {pt: json.loads(gzip.decompress((RUNS / f"{pt}.g9.json.gz").read_bytes())) for pt in CB.POINTS}
@@ -1365,9 +1458,15 @@ SCOPE = {
                     "no combined eps^1 across classes", "no renormalised or physical quantity"],
 }
 CONVENTIONS = {
+    "allowance_meaning": "an internal-convergence allowance (quadrature-rule variations of this calculator plus a "
+                         "float floor rho fixed after the controls were measured), not an independently verified "
+                         "uncertainty; the independent producer engine differs from the release by up to 105 x this "
+                         "allowance in the six 500 GeV Box graphs (all28 eps^0: 23-40 x, ~1.3e-9 relative) and stays "
+                         "inside it at 1 TeV (see OLD_VS_NEW.md)",
     "allowance": "per graph g, helicity h, order n, component c at mt raw: u = sum over sources (on-shell vertex, "
                  "Compton vertex, real closed triangles, TriangleS, boxes) of max over levels (L0 alternative rule, "
-                 "chart change) of |c(variation - nominal)| + rho x sum|cells|, rho = %g; transported to mu1 / exp "
+                 "chart change) of |c(variation - nominal)| + rho x sum|cells|, rho = %g (the on-shell and Compton "
+                 "vertex variations change no binary64 cell and contribute 0); transported to mu1 / exp "
                  "by u'_n = sum_j |a|^j/j! u_{n-j} per cell before aggregation; sets add u over graphs, helicities "
                  "(and sources) without cancellation (u_cons, quoted); u_signed (correlated, signed sum of each "
                  "source's transported variation before |.|) is published alongside" % CB.RHO,
