@@ -8,7 +8,7 @@ Top word: tokens along the open top line from the outgoing top (u-bar) to the ou
 Light word: 'B' (bubble on the s-channel gluon after the tree g1 g2 G vertex) or 'T(x y z)'
 (triangle; the gluon legs met along the light-quark flow, starting from g1).
 """
-from routes import KIND, LIGHT
+from inventory import KIND, LIGHT
 
 
 def word(r):

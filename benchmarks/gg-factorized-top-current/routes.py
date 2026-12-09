@@ -23,10 +23,8 @@ import numpy as np
 
 import kin
 from hv import Term
+from inventory import KIND, LIGHT
 
-ROOT = Path(__file__).resolve().parents[2]
-KIND = {"V_141": "ttH", "V_137": "ttg", "V_74": "qqg", "V_36": "ggg", "V_37": "gggg", "V_35": "ghost"}
-LIGHT = {1, 2, 3, 4, 5}
 GHOST = 9000005
 
 

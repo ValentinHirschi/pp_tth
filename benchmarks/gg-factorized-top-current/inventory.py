@@ -10,6 +10,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
 BENCH = HERE.parent
+KIND = {"V_141": "ttH", "V_137": "ttg", "V_74": "qqg", "V_36": "ggg", "V_37": "gggg", "V_35": "ghost"}
+LIGHT = {1, 2, 3, 4, 5}
 SHARED = {"95b3acea69a4d6edaabfbe274766e614", "9d73d589e5637b3bc5c2351dac9f701e"}
 # Generator labels in the published six-box benchmark. Join by the value.
 BOX_IDS = {
