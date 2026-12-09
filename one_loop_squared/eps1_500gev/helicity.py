@@ -77,6 +77,63 @@ def grad_per_hel(ch, M, W, m, mt):
     return out
 
 
+def cell_derivatives(W, mt, j, q, first_out):
+    """dM[n]/dI_j^(q) (linear): {n: (16, NC)} for n = first_out..LAST."""
+    sc = S.scale_series(mt, 1.0, 12)
+    d = {}
+    for (p, jj), w in W.items():
+        if jj != j:
+            continue
+        for k, s in enumerate(sc):
+            n = q + p + k
+            if first_out <= n <= S.LAST:
+                d[n] = d.get(n, 0) + s * w
+    return d
+
+
+def flavour_errors(ch, m):
+    """Separate linear worst-case errors of nl0 = |A|^2, nl1 = 2Re<A|L>, nl2 = |L|^2 (A = M - 5 L) and of the total,
+    from the exact derivatives with respect to every master cell (Re and Im directions), same cell errors."""
+    d, W, born, mins, hels = S.load_weights(ch)
+    mt = d["top_mass"]
+    Mb = S.bare_amplitude(W, m, mt, 1.0, last=3)
+    Mr = S.renormalize(ch, Mb, born, mins, mt, 1.0)
+    fx = S.fixture(ch)
+    WL = None
+    if ch == "gg":
+        _, WL, _, _, _ = S.load_weights(ch, CAMP / f"results/weights-light/weights_{ch}_L5_subset.json")
+        Lall = S.bare_amplitude(WL, m, mt, 1.0, last=3)
+        Lsub = {p: v / A.N_L for p, v in Lall.items() if p >= -1}
+    else:
+        Lsub = None
+    Lb, Lr = A.light_series(ch, fx, born, mt, Lsub)
+    pmin = min(p for p, _ in W)
+    first_out = S.FIRST + min(pmin, 0)
+    bil = lambda X, Y: S.square(ch, X, Y, n=1)  # noqa: E731
+    out = {}
+    for s, M, L in (("bare", Mb, Lb), ("renormalized", Mr, Lr)):
+        M = {p: v for p, v in M.items() if p >= -2}
+        Aa = {p: M[p] - A.N_L * L.get(p, 0) for p in M}
+        err = {"total": 0.0, "nl0": 0.0, "nl1": 0.0, "nl2": 0.0}
+        for j in sorted({j for _, j in W}):
+            for q in sorted(m[j]):
+                e = m[j][q][1]
+                dM = {p: v for p, v in cell_derivatives(W, mt, j, q, first_out).items() if p >= -2}
+                dL = {}
+                if WL is not None:
+                    dL = {p: v / A.N_L for p, v in cell_derivatives(WL, mt, j, q, first_out).items() if p >= -1}
+                for ph in (1.0, 1j):
+                    dm = {p: ph * v for p, v in dM.items()}
+                    dl = {p: ph * v for p, v in dL.items()}
+                    da = {p: dm.get(p, 0) - A.N_L * dl.get(p, 0) for p in set(dm) | set(dl)}
+                    err["total"] += abs(2 * bil(M, dm).real) * e if dm else 0.0
+                    err["nl0"] += abs(2 * bil(Aa, da).real) * e if da else 0.0
+                    err["nl1"] += abs(2 * (bil(da, L) + bil(Aa, dl)).real) * e if (da or dl) else 0.0
+                    err["nl2"] += abs(2 * bil(L, dl).real) * e if dl else 0.0
+        out[s] = err
+    return out
+
+
 def main():
     out = {"schema": "one_loop_squared.eps1_500gev.helicity/1", "variant": "independent_positive", "channels": {}}
     for ch in ("qqbar", "gg"):
@@ -113,7 +170,13 @@ def main():
                 "wrong_sheet_spin_sum_shift": float(shift.sum()),
                 "nonvanishing_helicities": int(nz.sum()),
                 "wrong_sheet_min_abs_shift_over_helicity_error": float(np.min(np.abs(shift[nz] / err[nz]))),
-                "wrong_sheet_max_abs_shift_over_helicity_error": float(np.max(np.abs(shift[nz] / err[nz])))}
+                "wrong_sheet_max_abs_shift_over_helicity_error": float(np.max(np.abs(shift[nz] / err[nz]))),
+                "wrong_sheet_min_abs_shift_over_helicity_eps3_error": float(np.min(np.abs(shift[nz] / err_q[3][nz]))),
+                "wrong_sheet_max_abs_shift_over_helicity_eps3_error": float(np.max(np.abs(shift[nz] / err_q[3][nz])))}
+    out["flavour_errors"] = {}
+    for ch in ("qqbar", "gg"):
+        for s, e in flavour_errors(ch, masters_independent(ch)).items():
+            out["flavour_errors"][f"{ch}/{s}"] = e
     (CAMP / "results/helicity.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, v in out["channels"].items():
         print(k, f"sum {v['sum_S1']:.12e}", f"|shift|/err_h in [{v['wrong_sheet_min_abs_shift_over_helicity_error']:.3g},"

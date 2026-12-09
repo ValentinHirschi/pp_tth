@@ -1,6 +1,6 @@
 {
- "schema": "one_loop_squared.eps1_500gev.results/1",
- "status": "candidate: values replayed from the frozen private campaign; public numerical release is conditional on the independent physics review (see README)",
+ "schema": "one_loop_squared.eps1_500gev.results/2",
+ "status": "released after independent physics review: numerical values VERIFIED; modelled errors PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS",
  "tags": {
   "quantity": "S[1]: coefficient of eps^1 of the one-loop square sum_{colour, helicity} <M1|M1> (component one_loop_squared). Not the Born x two-loop interference 2Re<M0|M2>, not a complete double virtual.",
   "event": "archived 500 GeV event of the 500gev-positive release, binary64 chart BankPoint::from_point",
@@ -15,17 +15,20 @@
   "pairs": "2Re<M_i|M_(1-i)> for i = -2, -1, 0 counts both orderings (i, 1-i) and (1-i, i); the three pairs sum to S[1]; 2Re<M_-2|M_3> = r Re V_3 with M_-2 = r B, V_3 = 2 sum <B|M_3>"
  },
  "error_scope": {
-  "kind": "estimated, not rigorous: linear worst-case sum over every master cell of |dS/dRe| + |dS/dIm| times the cell error; no correlations",
+  "kind": "estimated, not rigorous: linear worst-case sum over every master cell of |dS/dRe| + |dS/dIm| times the cell error, cells treated as uncorrelated (the published, conservative error)",
   "new_cells": "3-5-line masters at eps^1, eps^2, eps^3: empirical 5 x |primary - secondary| between two representations computed with the same evaluator (secdec1l.py, P_HI = 3); common-mode errors of the evaluator, of shared pinch integrals and of the shared definitions are not covered by the spread",
-  "calibration": "the factor 5 was chosen after comparing with independent lower-order references (OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83; a factor 2 fails (2.04). There is no independent reference at eps^3.",
-  "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) (own quadrature, agrees with the exact table to 1e-11 at eps^3); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: exact-table error",
+  "calibration": "the factor 5 is empirical, chosen after comparing with independent lower-order references (OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator)",
+  "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: exact-table error",
+  "flavour_errors": "separate linear errors of nl0, nl1, nl2 from the exact derivatives with respect to every cell (same cell errors); they are not additive: use the total's own error for the total",
+  "correlated_diagnostic": "independent review: propagating errors per raw integration record (shared pinch integrals enter several masters with opposite signs, e.g. the gg 44 box pinch in gg 44, 71, 75) gives 8.9-9.4x (gg) and ~80x (q qbar) smaller errors; diagnostic only, the published error stays the conservative uncorrelated sum",
   "not_in_budget": [
-   "binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a chart shift, not a numerical error; at lower orders it produced <= 4.1e-15 scaled master differences)",
-   "correlations between cells",
-   "systematics shared by both representations (same evaluator)"
+   "binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a shift of the evaluation point, not a numerical error; not evaluated at eps^3)",
+   "projection and numerator roundoff (~1e-12 relative, as in 500gev-positive)",
+   "correlations between cells (see correlated_diagnostic)",
+   "systematics shared by both representations (same evaluator; see calibration)"
   ]
  },
- "central_variant": "independent_positive: OneLOop eps^-2..0 (as released) + this campaign's direct physical-sheet eps^1, eps^2, eps^3 for all 69 distinct 3-5-line masters + exact tadpole/bubble eps^1..eps^4; native depth-5 IBP weights",
+ "central_variant": "independent_positive: OneLOop eps^-2..0 (as released) + this campaign's direct physical-sheet eps^1, eps^2, eps^3 for all 69 distinct 3-5-line masters + exact tadpole/bubble eps^1..eps^3 and this campaign's eps^4 (frozen table); native depth-5 IBP weights",
  "cross_variant": "hybrid: released transported eps^1, eps^2 + the same eps^3 (error dominated by the conditional transport error at eps^2)",
  "results": {
   "qqbar/bare": {
@@ -44,6 +47,74 @@
     "3": 6.71122432879651e-11,
     "4": 9.4435956307759e-16
    },
+   "flavour_errors_linear_estimated": {
+    "nl0": 4.188197618989872e-09,
+    "nl1": 5.5123170085291976e-11,
+    "nl2": 0.0
+   },
+   "error_diagnostics_from_review": {
+    "correlated_raw_record_L1": 4.947542245695439e-11,
+    "correlated_raw_record_quadrature": 3.183928938774501e-11,
+    "uncorrelated_quadrature_L2": 2.042838299076506e-09,
+    "exact_complex_modulus_L1": 3.642347270208086e-09,
+    "gg44_shared_pinch_cancellation_by_order": {
+     "1": {
+      "cancellation_factor": 90.66007617454817,
+      "coherent_net": 3.45213495785504e-11,
+      "incoherent_sum": 3.1297081824395853e-09
+     },
+     "2": {
+      "cancellation_factor": 85.44446275001232,
+      "coherent_net": 4.7088713435733385e-12,
+      "incoherent_sum": 4.0234698211055257e-10
+     },
+     "3": {
+      "cancellation_factor": 81.04567091724164,
+      "coherent_net": 2.9433754358477464e-13,
+      "incoherent_sum": 2.3854783695960915e-11
+     }
+    },
+    "top_raw_records_coherent": [
+     {
+      "contrib": 3.45213495785504e-11,
+      "power": 1,
+      "raw_label": "de320845dab4df33-direct-a",
+      "sigma": 1.5342414798214427e-07
+     },
+     {
+      "contrib": 4.7088713435733385e-12,
+      "power": 2,
+      "raw_label": "de320845dab4df33-direct-a",
+      "sigma": 2.7498122139411186e-07
+     },
+     {
+      "contrib": 2.6964327410159264e-12,
+      "power": 1,
+      "raw_label": "3840e20c5e87ffbe-direct-a",
+      "sigma": 3.1326306807059307e-09
+     },
+     {
+      "contrib": 2.624364337526065e-12,
+      "power": 1,
+      "raw_label": "2b04f27662703521-direct-a",
+      "sigma": 9.828551631476435e-11
+     },
+     {
+      "contrib": 9.811866562997507e-13,
+      "power": 0,
+      "raw_label": "aea146f526618bbf-d6-c",
+      "sigma": 8.22911866425354e-10
+     },
+     {
+      "contrib": 7.524782578849636e-13,
+      "power": 2,
+      "raw_label": "3840e20c5e87ffbe-direct-a",
+      "sigma": 1.1508190668974119e-08
+     }
+    ],
+    "scope": "diagnostic only (independent review, part 3); not the published error"
+   },
+   "corrected_elementary_shift": -1.5265566588595902e-16,
    "pairs": {
     "2Re<M_-2|M_3>": -0.0045490108338580755,
     "2Re<M_-1|M_2>": -0.030364863595437427,
@@ -698,7 +769,9 @@
     "nonvanishing_helicities": 8,
     "wrong_sheet_spin_sum_shift": -1.1926223897340549e-17,
     "wrong_sheet_min_abs_shift_over_helicity_error": 2373.8220869789448,
-    "wrong_sheet_max_abs_shift_over_helicity_error": 57045.299125160265
+    "wrong_sheet_max_abs_shift_over_helicity_error": 57045.299125160265,
+    "wrong_sheet_min_abs_shift_over_helicity_eps3_error": 142452.4161620808,
+    "wrong_sheet_max_abs_shift_over_helicity_eps3_error": 3458030.7692176527
    }
   },
   "qqbar/renormalized": {
@@ -717,6 +790,74 @@
     "3": 6.71122432879651e-11,
     "4": 9.4435956307759e-16
    },
+   "flavour_errors_linear_estimated": {
+    "nl0": 2.92789162210759e-09,
+    "nl1": 2.8152354062265083e-11,
+    "nl2": 0.0
+   },
+   "error_diagnostics_from_review": {
+    "correlated_raw_record_L1": 3.540735424087665e-11,
+    "correlated_raw_record_quadrature": 2.1489262809040366e-11,
+    "uncorrelated_quadrature_L2": 1.3902472152697615e-09,
+    "exact_complex_modulus_L1": 2.525201355703555e-09,
+    "gg44_shared_pinch_cancellation_by_order": {
+     "1": {
+      "cancellation_factor": 91.22038411123195,
+      "coherent_net": 2.421001317597623e-11,
+      "incoherent_sum": 2.2084467012505382e-09
+     },
+     "2": {
+      "cancellation_factor": 86.97834158223895,
+      "coherent_net": 3.4955978553546727e-12,
+      "incoherent_sum": 3.0404130429718066e-10
+     },
+     "3": {
+      "cancellation_factor": 81.04567091724164,
+      "coherent_net": 2.9433754358477464e-13,
+      "incoherent_sum": 2.3854783695960915e-11
+     }
+    },
+    "top_raw_records_coherent": [
+     {
+      "contrib": 2.421001317597623e-11,
+      "power": 1,
+      "raw_label": "de320845dab4df33-direct-a",
+      "sigma": 1.5342414798214427e-07
+     },
+     {
+      "contrib": 3.4955978553546727e-12,
+      "power": 2,
+      "raw_label": "de320845dab4df33-direct-a",
+      "sigma": 2.7498122139411186e-07
+     },
+     {
+      "contrib": 1.8995667018078318e-12,
+      "power": 1,
+      "raw_label": "3840e20c5e87ffbe-direct-a",
+      "sigma": 3.1326306807059307e-09
+     },
+     {
+      "contrib": 1.873168670161019e-12,
+      "power": 1,
+      "raw_label": "2b04f27662703521-direct-a",
+      "sigma": 9.828551631476435e-11
+     },
+     {
+      "contrib": 6.949722034545965e-13,
+      "power": 0,
+      "raw_label": "aea146f526618bbf-d6-c",
+      "sigma": 8.22911866425354e-10
+     },
+     {
+      "contrib": 5.598975387405402e-13,
+      "power": 2,
+      "raw_label": "3840e20c5e87ffbe-direct-a",
+      "sigma": 1.1508190668974119e-08
+     }
+    ],
+    "scope": "diagnostic only (independent review, part 3); not the published error"
+   },
+   "corrected_elementary_shift": -1.6653345369377348e-16,
    "pairs": {
     "2Re<M_-2|M_3>": -0.0031230268664865393,
     "2Re<M_-1|M_2>": -0.01211943133399628,
@@ -1371,7 +1512,9 @@
     "nonvanishing_helicities": 8,
     "wrong_sheet_spin_sum_shift": -6.071532165918825e-18,
     "wrong_sheet_min_abs_shift_over_helicity_error": 3334.729248598224,
-    "wrong_sheet_max_abs_shift_over_helicity_error": 83583.38276022626
+    "wrong_sheet_max_abs_shift_over_helicity_error": 83583.38276022626,
+    "wrong_sheet_min_abs_shift_over_helicity_eps3_error": 142452.41616214634,
+    "wrong_sheet_max_abs_shift_over_helicity_eps3_error": 3458030.769217573
    }
   },
   "gg/bare": {
@@ -1390,6 +1533,74 @@
     "3": 6.711018394192018e-09,
     "4": 3.0967177281808915e-15
    },
+   "flavour_errors_linear_estimated": {
+    "nl0": 4.536318797880876e-07,
+    "nl1": 1.6337892885698836e-11,
+    "nl2": 8.893308926840998e-24
+   },
+   "error_diagnostics_from_review": {
+    "correlated_raw_record_L1": 4.836695644986827e-08,
+    "correlated_raw_record_quadrature": 2.3151680144423467e-08,
+    "uncorrelated_quadrature_L2": 1.9135294205245678e-07,
+    "exact_complex_modulus_L1": 3.6567042305443406e-07,
+    "gg44_shared_pinch_cancellation_by_order": {
+     "1": {
+      "cancellation_factor": 2418.6320696762045,
+      "coherent_net": 1.4021248199245536e-10,
+      "incoherent_sum": 3.3912240551584987e-07
+     },
+     "2": {
+      "cancellation_factor": 29230.827880188812,
+      "coherent_net": 1.6252181610641322e-12,
+      "incoherent_sum": 4.7506472333822626e-08
+     },
+     "3": {
+      "cancellation_factor": 1983.5869640694407,
+      "coherent_net": 1.505472527088271e-12,
+      "incoherent_sum": 2.9862356794969725e-09
+     }
+    },
+    "top_raw_records_coherent": [
+     {
+      "contrib": 2.6849258232282087e-08,
+      "power": 0,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 1.1625360270937333e-05
+     },
+     {
+      "contrib": 1.7488197472018507e-08,
+      "power": 1,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 9.909131894658545e-05
+     },
+     {
+      "contrib": 2.40686638302378e-09,
+      "power": 2,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 0.0004920213662030122
+     },
+     {
+      "contrib": 2.720313790343681e-10,
+      "power": 0,
+      "raw_label": "7150a3b8ee86e664-d6-c",
+      "sigma": 4.99231830012099e-08
+     },
+     {
+      "contrib": 1.9948718345365786e-10,
+      "power": 1,
+      "raw_label": "f4222915b55c6331-direct-a",
+      "sigma": 1.0482936794673957e-09
+     },
+     {
+      "contrib": 1.5842154240683095e-10,
+      "power": 0,
+      "raw_label": "1b62dbcc4d76adfd-d6-c",
+      "sigma": 2.8836290568140726e-08
+     }
+    ],
+    "scope": "diagnostic only (independent review, part 3); not the published error"
+   },
+   "corrected_elementary_shift": 2.7755575615628914e-16,
    "pairs": {
     "2Re<M_-2|M_3>": -0.015694148910126632,
     "2Re<M_-1|M_2>": -0.1276565648809856,
@@ -2044,7 +2255,9 @@
     "nonvanishing_helicities": 16,
     "wrong_sheet_spin_sum_shift": -5.783676489123923e-16,
     "wrong_sheet_min_abs_shift_over_helicity_error": 10.53536195813731,
-    "wrong_sheet_max_abs_shift_over_helicity_error": 5744.535039448961
+    "wrong_sheet_max_abs_shift_over_helicity_error": 5744.535039448961,
+    "wrong_sheet_min_abs_shift_over_helicity_eps3_error": 758.9106220392598,
+    "wrong_sheet_max_abs_shift_over_helicity_eps3_error": 304056.4676625502
    }
   },
   "gg/renormalized": {
@@ -2063,6 +2276,74 @@
     "3": 6.711018394192018e-09,
     "4": 3.0967177281808915e-15
    },
+   "flavour_errors_linear_estimated": {
+    "nl0": 3.8322109194429573e-07,
+    "nl1": 1.3776514076690476e-09,
+    "nl2": 2.814570145891772e-23
+   },
+   "error_diagnostics_from_review": {
+    "correlated_raw_record_L1": 4.368131138268232e-08,
+    "correlated_raw_record_quadrature": 2.0711765905493482e-08,
+    "uncorrelated_quadrature_L2": 1.5757518172858974e-07,
+    "exact_complex_modulus_L1": 3.0620093433476725e-07,
+    "gg44_shared_pinch_cancellation_by_order": {
+     "1": {
+      "cancellation_factor": 2199.5911841953944,
+      "coherent_net": 1.3092756647220682e-10,
+      "incoherent_sum": 2.879871209804226e-07
+     },
+     "2": {
+      "cancellation_factor": 22798.689625719573,
+      "coherent_net": 1.8304971450051954e-12,
+      "incoherent_sum": 4.1732936269739243e-08
+     },
+     "3": {
+      "cancellation_factor": 1983.5869640694407,
+      "coherent_net": 1.505472527088271e-12,
+      "incoherent_sum": 2.9862356794969725e-09
+     }
+    },
+    "top_raw_records_coherent": [
+     {
+      "contrib": 2.4005251793758336e-08,
+      "power": 0,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 1.1625360270937333e-05
+     },
+     {
+      "contrib": 1.5827333352991674e-08,
+      "power": 1,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 9.909131894658545e-05
+     },
+     {
+      "contrib": 2.40686638302378e-09,
+      "power": 2,
+      "raw_label": "51f4e68ea285a065-d6-c",
+      "sigma": 0.0004920213662030122
+     },
+     {
+      "contrib": 2.3817786851826415e-10,
+      "power": 0,
+      "raw_label": "7150a3b8ee86e664-d6-c",
+      "sigma": 4.99231830012099e-08
+     },
+     {
+      "contrib": 1.7468281068231695e-10,
+      "power": 1,
+      "raw_label": "f4222915b55c6331-direct-a",
+      "sigma": 1.0482936794673957e-09
+     },
+     {
+      "contrib": 1.3867261745510074e-10,
+      "power": 0,
+      "raw_label": "1b62dbcc4d76adfd-d6-c",
+      "sigma": 2.8836290568140726e-08
+     }
+    ],
+    "scope": "diagnostic only (independent review, part 3); not the published error"
+   },
+   "corrected_elementary_shift": 2.7755575615628914e-16,
    "pairs": {
     "2Re<M_-2|M_3>": -0.009396472638551106,
     "2Re<M_-1|M_2>": -0.07594210409968684,
@@ -2717,7 +2998,9 @@
     "nonvanishing_helicities": 16,
     "wrong_sheet_spin_sum_shift": -6.546616005374817e-16,
     "wrong_sheet_min_abs_shift_over_helicity_error": 12.268544136742298,
-    "wrong_sheet_max_abs_shift_over_helicity_error": 6692.504059817004
+    "wrong_sheet_max_abs_shift_over_helicity_error": 6692.504059817004,
+    "wrong_sheet_min_abs_shift_over_helicity_eps3_error": 758.9106220392598,
+    "wrong_sheet_max_abs_shift_over_helicity_eps3_error": 304056.4676625507
    }
   }
  },
@@ -2727,6 +3010,206 @@
   "0": 0.692164192531321,
   "1": 0.8252367599058382,
   "2": 0.4862219727442258
+ },
+ "elementary_endpoint": {
+  "corrected_minus_frozen_max_scaled": {
+   "-1": 2.220446049250313e-16,
+   "0": 4.6074255521944e-15,
+   "1": 6.840433860482036e-14,
+   "2": 9.753413487897252e-13,
+   "3": 9.517697800722231e-12,
+   "4": 8.420082788122762e-11,
+   "5": 5.214272837774829e-10
+  },
+  "corrected_vs_review_max_scaled": {
+   "3": 1.2706795080996573e-14,
+   "4": 1.4099832412739488e-14,
+   "5": 1.1940590090281324e-14
+  },
+  "frozen_vs_review_max_scaled": {
+   "3": 9.513319242676257e-12,
+   "4": 8.418986067142043e-11,
+   "5": 5.214221018870125e-10
+  },
+  "published_inputs": "frozen campaign table (legacy endpoint, reproduced byte for byte); the corrected table changes S[1] by corrected_elementary_shift (<= 4.4e-16)"
+ },
+ "gg77_pentagon_d6": {
+  "key": "51f4e68ea285a065",
+  "d6_c_err_sum": 0.28852832299086595,
+  "d6_d_err_sum": 0.02898026412925546,
+  "eps3_sigma5": 7.055387877738402e-05,
+  "share_of_gg_eps3_master_error_renormalized": 0.35912344351638376,
+  "note": "the primary D6 integral (tag c, lambda 2) is not converged internally; its spread to tag d sets the gg 77 error, which the review's coarse D=8 check (< 3e-3) does not tighten"
+ },
+ "review": {
+  "milestone": "fixtures/review_milestone.json",
+  "sha256": "0c1c322e5f17c5e13d6ca29aa729eca2afca17620f81d0f43edef46410a98ecb",
+  "verdicts": {
+   "numerical_values": "VERIFIED",
+   "modelled_errors": "PASS_WITH_QUALIFICATIONS",
+   "reproducibility": "PASS_WITH_PROVENANCE_QUALIFICATIONS"
+  },
+  "coverage_eps3": {
+   "gg": {
+    "columns_checked": "76/82",
+    "by_tier": {
+     "elem_1_2": 13,
+     "tight": 36,
+     "medium": 12,
+     "macro": 15,
+     "unchecked": 6
+    },
+    "value_fraction_checked": 0.9697887052162122,
+    "eps3_error_fraction_checked": 0.9934127251548371,
+    "value_fraction_tight_or_medium": 0.5987956792024874,
+    "error_fraction_tight_or_medium": 0.31411209033956916,
+    "unchecked_residual_eps3_error": 4.420732265348588e-11,
+    "unchecked_columns": [
+     73,
+     78,
+     76,
+     79,
+     81,
+     80
+    ]
+   },
+   "qqbar": {
+    "columns_checked": "33/33",
+    "by_tier": {
+     "elem_1_2": 11,
+     "tight": 18,
+     "medium": 0,
+     "macro": 4,
+     "unchecked": 0
+    },
+    "value_fraction_checked": 1.0000000000000002,
+    "eps3_error_fraction_checked": 1.0000000000000002,
+    "value_fraction_tight_or_medium": 0.7651988698076774,
+    "error_fraction_tight_or_medium": 0.5208464449684411,
+    "unchecked_residual_eps3_error": 0.0,
+    "unchecked_columns": []
+   }
+  },
+  "tiers": "elem_1_2 = exact 1-2-line values; tight = independent precision resolves sigma5 (includes all 23 triangles and the 12 Cheng-Wu boxes gg 36-47); medium/macro = coarser finite-eps quadrature (self-convergence 2e-6..5e-3 on 9 near-threshold boxes and the 6 checked pentagons) that confirms value, sign and sheet and rules out O(1e-3) bias but does not tighten sigma5",
+  "lower_orders": "eps^-2..eps^2 of every 3-5-line master is compared with OneLOop and the released transport (calibration, all 69); eps^4: 13/13 gg and 11/11 q qbar 1-2-line columns exact",
+  "simultaneous_replacement_shift": {
+   "qqbar": {
+    "A_exact_elementary_eps4_only": {
+     "bare_shift": -1.5265566588595902e-16,
+     "bare_over_err": -3.8392370246484036e-08,
+     "ren_shift": -1.5959455978986625e-16,
+     "ren_over_err": -5.598333609893343e-08,
+     "ren_over_eps3_err": -2.378024514917169e-06
+    },
+    "B1_tight_35_masters_eps1_to_3_direct_only": {
+     "bare_shift": 2.0130312694544017e-10,
+     "bare_over_err": 0.05062703789348947,
+     "ren_shift": 1.286534767608316e-10,
+     "ren_over_err": 0.04512967634536682,
+     "ren_over_eps3_err": 1.9169896647442626
+    },
+    "B2_tight_35_masters_eps1_to_3_plus_pentagon_pinch_propagation": {
+     "bare_shift": 4.319183899426093e-12,
+     "bare_over_err": 0.0010862597628921115,
+     "ren_shift": 2.7301286231740107e-12,
+     "ren_over_err": 0.0009576874581797241,
+     "ren_over_eps3_err": 0.0406800382377263
+    },
+    "B3_tight_35_masters_eps3_only_plus_pentagon_pinch_propagation": {
+     "bare_shift": 6.218636716681658e-14,
+     "bare_over_err": 1.5639655552226815e-05,
+     "ren_shift": 6.217942827291267e-14,
+     "ren_over_err": 2.1811594555762718e-05,
+     "ren_over_eps3_err": 0.0009264990294857718
+    }
+   },
+   "gg": {
+    "A_exact_elementary_eps4_only": {
+     "bare_shift": 4.440892098500626e-16,
+     "bare_over_err": 9.791401288570444e-10,
+     "ren_shift": 4.440892098500626e-16,
+     "ren_over_err": 1.1383711042264283e-09,
+     "ren_over_eps3_err": 6.617314746661924e-08
+    },
+    "B1_tight_35_masters_eps1_to_3_direct_only": {
+     "bare_shift": -2.080637911960892e-08,
+     "bare_over_err": -0.04587447810114705,
+     "ren_shift": -1.7354898962373966e-08,
+     "ren_over_err": -0.04448726755195437,
+     "ren_over_eps3_err": -2.5860306056370796
+    },
+    "B2_tight_35_masters_eps1_to_3_plus_pentagon_pinch_propagation": {
+     "bare_shift": -2.5340729514766736e-11,
+     "bare_over_err": -5.5871938817872876e-05,
+     "ren_shift": -2.3322010989090813e-11,
+     "ren_over_err": -5.978326609510722e-05,
+     "ren_over_eps3_err": -0.003475182098930709
+    },
+    "B3_tight_35_masters_eps3_only_plus_pentagon_pinch_propagation": {
+     "bare_shift": 1.2960743589474077e-12,
+     "bare_over_err": 2.8576204660692838e-06,
+     "ren_shift": 1.296129870098639e-12,
+     "ren_over_err": 3.322478364072859e-06,
+     "ren_over_eps3_err": 0.00019313460252476155
+    }
+   }
+  },
+  "sandboxed_replay_wall_s": 11.82801544945687,
+  "sandboxed_replay_scope": "defs, elementary, collect --safety 5, controls, summarize from the frozen campaign (no integration, no native code); 0 ULP S[1] difference",
+  "pre_edit_boxes_independently_verified_eps3": {
+   "total_pre_edit_boxes": 27,
+   "verified_OneLOop_and_transport_eps_m2_to_p2": 27,
+   "max_pre_edit_diff_OneLOop_m2_to_0": 2.4403164403449368e-09,
+   "max_pre_edit_diff_transport_eps1": 8.351334117852777e-09,
+   "max_pre_edit_diff_transport_eps2": 1.619592554582974e-08,
+   "verified_indep_zero_secdec1l_at_eps3_total": 27,
+   "verified_indep_tight": 11,
+   "verified_indep_medium": 9,
+   "verified_indep_macro": 7,
+   "unchecked_at_eps3_count": 0,
+   "unchecked_at_eps3_gg_cols": [],
+   "pre_edit_qqbar_cols": [
+    20,
+    21,
+    22,
+    24,
+    25,
+    27,
+    28,
+    30
+   ],
+   "pre_edit_qqbar_all_verified_indep_at_eps3": true
+  }
+ },
+ "costs_and_provenance": {
+  "integrations": {
+   "production_runs": 167,
+   "cpu_s": 30147.1,
+   "used_by_result": 155,
+   "used_cpu_s": 29442.6,
+   "superseded_d6_a_runs": 12,
+   "superseded_cpu_s": 704.5,
+   "integrand_evaluations": 14307536506,
+   "cpu_scope": "sum of per-process CPU time recorded in each integration record",
+   "end_to_end_wall": {
+    "first_start_utc": "2026-12-09T10:52:02Z",
+    "last_end_utc": "2026-12-09T11:23:03Z",
+    "wall_s": 1861,
+    "max_concurrent_workers": 46,
+    "scope": "reconstructed from the job start/end log (1 s resolution)"
+   }
+  },
+  "driver_edit": {
+   "edited_utc": "2026-12-09T10:54:51.51Z",
+   "pre_edit_sha256": "2975b99d56ad22a0216593e908448abda5af5ee033e1b7ff2cbe662ce4bd42e4",
+   "post_edit_sha256": "d0ffad868cce8d25e1a07c3954fdc62f0cfde502de0256295ee5b7f66287aacc",
+   "pre_edit_source_archived": false,
+   "processes_started_pre_edit": 27,
+   "all_pre_edit_are_direct_tag_a_boxes": true,
+   "stamped_pre_edit_hash": 3,
+   "stamped_post_edit_hash_at_write": 24,
+   "kernel_and_definitions": "single evaluator hash 02a26f60... (public secdec1l.py) and definitions hash 835444e0... across all records"
+  }
  },
  "controls": {
   "mu_law_bare_S1": {

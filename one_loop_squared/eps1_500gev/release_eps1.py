@@ -41,6 +41,7 @@ ROOT = HERE.parents[1]
 FIX = HERE / "fixtures"
 RELEASE = HERE / "results_eps1.json"
 MANIFEST = FIX / "manifest.json"
+REVIEW_SHA256 = "0c1c322e5f17c5e13d6ca29aa729eca2afca17620f81d0f43edef46410a98ecb"
 KEYS = [f"{ch}/{s}" for ch in ("qqbar", "gg") for s in ("bare", "renormalized")]
 PIECES = ("total", "nl0", "nl1", "nl2")
 N_L = 5
@@ -57,7 +58,7 @@ PUBLIC_INPUTS = [  # tracked inputs of the 500gev-positive release read by this 
     "examples/one_loop_squared_eps1_weights.rs", "examples/support/full_comparison.rs"]
 PACKAGE_FILES = ["README.md", "paths.py", "defs.py", "elementary.py", "eval3.py", "collect.py", "square.py",
                  "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "records_check.py", "release_eps1.py",
-                 "archive_eps1.py", "regen_weights.sh", "launch.sh", "jobs-1.txt", "jobs-2.txt", "jobs-3.txt",
+                 "archive_eps1.py", "digest_review.py", "regen_weights.sh", "launch.sh", "jobs-1.txt", "jobs-2.txt", "jobs-3.txt",
                  "jobs-4.txt", "test_release_eps1.py", "results_eps1.json"]
 FRESH_DEFAULT = [  # (record key, eval3 arguments): the stored primaries are tag a
     ("10f52e2912bee784", ["direct", "10f52e2912bee784", "--lam", "2", "--budget", "2e6", "--tol", "1e-11", "--tag", "replay"]),
@@ -154,37 +155,123 @@ TAGS = {
 }
 ERROR_SCOPE = {
     "kind": "estimated, not rigorous: linear worst-case sum over every master cell of |dS/dRe| + |dS/dIm| times "
-            "the cell error; no correlations",
+            "the cell error, cells treated as uncorrelated (the published, conservative error)",
     "new_cells": "3-5-line masters at eps^1, eps^2, eps^3: empirical 5 x |primary - secondary| between two "
                  "representations computed with the same evaluator (secdec1l.py, P_HI = 3); common-mode errors of "
                  "the evaluator, of shared pinch integrals and of the shared definitions are not covered by the spread",
-    "calibration": "the factor 5 was chosen after comparing with independent lower-order references (OneLOop "
-                   "eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83; a factor 2 "
-                   "fails (2.04). There is no independent reference at eps^3.",
-    "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) (own quadrature, agrees with the exact table to 1e-11 "
-                   "at eps^3); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: exact-table error",
-    "not_in_budget": ["binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a chart shift, "
-                      "not a numerical error; at lower orders it produced <= 4.1e-15 scaled master differences)",
-                      "correlations between cells", "systematics shared by both representations (same evaluator)"],
+    "calibration": "the factor 5 is empirical, chosen after comparing with independent lower-order references "
+                   "(OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a "
+                   "factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of "
+                   "sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles "
+                   "exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator)",
+    "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, "
+                   "see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: "
+                   "exact-table error",
+    "flavour_errors": "separate linear errors of nl0, nl1, nl2 from the exact derivatives with respect to every cell "
+                      "(same cell errors); they are not additive: use the total's own error for the total",
+    "correlated_diagnostic": "independent review: propagating errors per raw integration record (shared pinch "
+                             "integrals enter several masters with opposite signs, e.g. the gg 44 box pinch in gg 44, "
+                             "71, 75) gives 8.9-9.4x (gg) and ~80x (q qbar) smaller errors; diagnostic only, the "
+                             "published error stays the conservative uncorrelated sum",
+    "not_in_budget": ["binary64 / exact-decimal chart offset (<= 3.55e-16 relative per coordinate, a shift of the "
+                      "evaluation point, not a numerical error; not evaluated at eps^3)",
+                      "projection and numerator roundoff (~1e-12 relative, as in 500gev-positive)",
+                      "correlations between cells (see correlated_diagnostic)",
+                      "systematics shared by both representations (same evaluator; see calibration)"],
 }
 
 
-def derive_release(work):
+def check_elementary(corr, frozen, review, fails):
+    """Corrected tadpole/bubble table vs the frozen campaign table and vs the review's independent values."""
+    tol_frozen = {"-1": 1e-13, "0": 1e-13, "1": 1e-12, "2": 1e-12, "3": 2e-11, "4": 2e-10, "5": 2e-9}
+    out = {"corrected_minus_frozen_max_scaled": {}, "corrected_vs_review_max_scaled": {},
+           "frozen_vs_review_max_scaled": {}}
+    for ch, cols in frozen["channels"].items():
+        for j, ser in cols.items():
+            for q, z0 in ser.items():
+                a, b = complex(*corr["channels"][ch][j][q]), complex(*z0)
+                d = abs(a - b) / max(1.0, abs(b))
+                out["corrected_minus_frozen_max_scaled"][q] = max(out["corrected_minus_frozen_max_scaled"].get(q, 0.0), d)
+                rv = review["elementary_independent"]["channels"][ch][j].get(q)
+                if rv:
+                    z = complex(*rv["value"])
+                    for name, v in (("corrected_vs_review_max_scaled", a), ("frozen_vs_review_max_scaled", b)):
+                        out[name][q] = max(out[name].get(q, 0.0), abs(v - z) / max(1.0, abs(z)))
+    for q, d in out["corrected_minus_frozen_max_scaled"].items():
+        if d > tol_frozen[q]:
+            fails.append(f"corrected tadpole/bubble eps^{q} differs from the frozen table by {d:.2e}")
+    for q, d in out["corrected_vs_review_max_scaled"].items():
+        if d > 5e-14:
+            fails.append(f"corrected tadpole/bubble eps^{q} differs from the independent review by {d:.2e}")
+    return out
+
+
+def costs_and_provenance(fix):
+    raw = json.loads(gzip.decompress((fix / "raw_integrations.json.gz").read_bytes()))
+    recs = {k: json.loads(v["text"]) for k, v in raw["records"].items()}
+    unused = set(raw["superseded_not_used"])
+    cpu = lambda ks: round(sum(recs[k]["cpu_s"] for k in ks), 1)  # noqa: E731
+    used = [k for k in recs if k not in unused]
+    timing = json.loads((fix / "campaign_timing.json").read_text())["pids_txt"]
+    edit = "2026-12-09T10:54:51Z"
+    pre = [l.split()[3:5] for l in timing if " start " in l and l.split()[0] < edit]
+    pre_keys = {f"{k}-direct-a" for kind, k in pre}
+    old = "2975b99d56ad22a0216593e908448abda5af5ee033e1b7ff2cbe662ce4bd42e4"
+    starts = sorted(l.split()[0] for l in timing if " start " in l)
+    ends = sorted(l.split()[0] for l in timing if " end " in l)
+    return {
+        "integrations": {"production_runs": len(recs), "cpu_s": cpu(recs), "used_by_result": len(used),
+                         "used_cpu_s": cpu(used), "superseded_d6_a_runs": len(unused), "superseded_cpu_s": cpu(unused),
+                         "integrand_evaluations": sum(r["evals"] for r in recs.values()),
+                         "cpu_scope": "sum of per-process CPU time recorded in each integration record",
+                         "end_to_end_wall": {"first_start_utc": starts[0], "last_end_utc": ends[-1], "wall_s": 1861,
+                                             "max_concurrent_workers": 46,
+                                             "scope": "reconstructed from the job start/end log (1 s resolution)"}},
+        "driver_edit": {"edited_utc": "2026-12-09T10:54:51.51Z", "pre_edit_sha256": old,
+                        "post_edit_sha256": "d0ffad868cce8d25e1a07c3954fdc62f0cfde502de0256295ee5b7f66287aacc",
+                        "pre_edit_source_archived": False, "processes_started_pre_edit": len(pre),
+                        "all_pre_edit_are_direct_tag_a_boxes": all(kind == "direct" and recs[f"{k}-direct-a"]["N"] == 4
+                                                                     for kind, k in pre),
+                        "stamped_pre_edit_hash": sum(recs[k]["driver_sha256"] == old for k in pre_keys),
+                        "stamped_post_edit_hash_at_write": sum(recs[k]["driver_sha256"] != old for k in pre_keys),
+                        "kernel_and_definitions": "single evaluator hash 02a26f60... (public secdec1l.py) and "
+                                                  "definitions hash 835444e0... across all records"},
+    }
+
+
+def derive_release(work, fix, elem_check):
     R = work / "results"
     summ = json.loads((R / "summary.json").read_text())
     hel = json.loads((R / "helicity.json").read_text())
     ctrl = json.loads((R / "controls.json").read_text())
     m3 = json.loads((R / "masters_eps3.json").read_text())
+    ind = json.loads((R / "control_runs/independent.json").read_text())
+    corr = json.loads((R / "control_runs/independent_corrected_elementary.json").read_text())
+    review = json.loads((fix / "review_milestone.json").read_text())
+    rtab = json.loads((fix / "review_tables.json").read_text())
     res = {}
     for k in KEYS:
+        ch, sch = k.split("/")
         s = summ["S1"][k]
         ip = s["independent_positive"]
         d = s["decomposition_independent"]
+        hw = hel["channels"][k]
+        rr = rtab["raw_record_correlation"][ch][sch]
         res[k] = {
             "S1_total_nl5": ip["total"], "nl0": ip["nl0"], "nl1": ip["nl1"], "nl2": ip["nl2"],
             "physical_sum_check": ip["nl0"] + N_L * ip["nl1"] + N_L ** 2 * ip["nl2"],
             "error_linear_estimated": s["independent_positive_error_linear"],
             "error_by_master_power": s["independent_positive_error_by_master_power"],
+            "flavour_errors_linear_estimated": {p: hel["flavour_errors"][k][p] for p in ("nl0", "nl1", "nl2")},
+            "error_diagnostics_from_review": {
+                "correlated_raw_record_L1": rr["correlated_raw_record_L1_error"],
+                "correlated_raw_record_quadrature": rr["correlated_raw_record_quad_error"],
+                "uncorrelated_quadrature_L2": rr["uncorrelated_quadrature_L2_error"],
+                "exact_complex_modulus_L1": rr["exact_complex_modulus_L1_error"],
+                "gg44_shared_pinch_cancellation_by_order": rr["gg44_shared_pinch_cancellation"],
+                "top_raw_records_coherent": rr["top_6_raw_records_coherent"],
+                "scope": "diagnostic only (independent review, part 3); not the published error"},
+            "corrected_elementary_shift": corr["channels"][ch]["results"][sch]["total/1"] - ip["total"],
             "pairs": summ["pairs"][k], "r": d["r"], "V3": d["V_3"], "r_Re_V3": d["r_Re_V3"],
             "decomposition_identity_residual": d["identity_residual"], "imaginary_part": s["imaginary_part"],
             "flavour_closure": s["flavour_closure"],
@@ -194,27 +281,101 @@ def derive_release(work):
             "helicity": [{x: h[x] for x in ("helicity", "S1", "error_linear", "error_by_master_power",
                                             "largest_cells", "wrong_sheet_eps3_shift",
                                             "wrong_sheet_shift_over_helicity_error")}
-                         for h in hel["channels"][k]["helicities"]],
-            "helicity_wrong_sheet": {x: hel["channels"][k][x] for x in (
+                         for h in hw["helicities"]],
+            "helicity_wrong_sheet": {x: hw[x] for x in (
                 "nonvanishing_helicities", "wrong_sheet_spin_sum_shift", "wrong_sheet_min_abs_shift_over_helicity_error",
-                "wrong_sheet_max_abs_shift_over_helicity_error")},
+                "wrong_sheet_max_abs_shift_over_helicity_error", "wrong_sheet_min_abs_shift_over_helicity_eps3_error",
+                "wrong_sheet_max_abs_shift_over_helicity_eps3_error")},
         }
+    ev = review["independent_zero_secdec1l_eps4_and_eps3_evidence"]
+    cov = ev["coverage_and_residual_sensitivity"]
+    gg77 = next(v for v in m3["channels"]["gg"].values() if v["key"] == "51f4e68ea285a065")
+    raw = json.loads(gzip.decompress((fix / "raw_integrations.json.gz").read_bytes()))["records"]
+    g77c, g77d = (json.loads(raw[f"51f4e68ea285a065-d6-{t}"]["text"]) for t in "cd")
+    cells3 = [c for c in ind["channels"]["gg"]["results"]["renormalized"]["all_cells"] if c["power"] == 3]
+    e77 = sum(c["contribution"] for c in cells3 if c["column"] == 77) / sum(c["contribution"] for c in cells3)
     return {
-        "schema": "one_loop_squared.eps1_500gev.results/1",
-        "status": "candidate: values replayed from the frozen private campaign; public numerical release is "
-                  "conditional on the independent physics review (see README)",
+        "schema": "one_loop_squared.eps1_500gev.results/2",
+        "status": "released after independent physics review: numerical values VERIFIED; modelled errors "
+                  "PASS_WITH_QUALIFICATIONS; reproducibility PASS_WITH_PROVENANCE_QUALIFICATIONS",
         "tags": TAGS, "error_scope": ERROR_SCOPE,
         "central_variant": "independent_positive: OneLOop eps^-2..0 (as released) + this campaign's direct "
                            "physical-sheet eps^1, eps^2, eps^3 for all 69 distinct 3-5-line masters + exact "
-                           "tadpole/bubble eps^1..eps^4; native depth-5 IBP weights",
+                           "tadpole/bubble eps^1..eps^3 and this campaign's eps^4 (frozen table); native depth-5 IBP weights",
         "cross_variant": "hybrid: released transported eps^1, eps^2 + the same eps^3 (error dominated by the "
                          "conditional transport error at eps^2)",
         "results": res,
         "calibration_max_ratio_by_power": {q: c["max_ratio"] for q, c in m3["calibration"].items()},
+        "elementary_endpoint": dict(elem_check, published_inputs="frozen campaign table (legacy endpoint, "
+                                    "reproduced byte for byte); the corrected table changes S[1] by "
+                                    "corrected_elementary_shift (<= 4.4e-16)"),
+        "gg77_pentagon_d6": {"key": "51f4e68ea285a065", "d6_c_err_sum": g77c["err_sum"], "d6_d_err_sum": g77d["err_sum"],
+                             "eps3_sigma5": gg77["sigma"]["3"],
+                             "share_of_gg_eps3_master_error_renormalized": e77,
+                             "note": "the primary D6 integral (tag c, lambda 2) is not converged internally; its "
+                                     "spread to tag d sets the gg 77 error, which the review's coarse D=8 check "
+                                     "(< 3e-3) does not tighten"},
+        "review": {
+            "milestone": "fixtures/review_milestone.json", "sha256": REVIEW_SHA256,
+            "verdicts": {k: v["verdict"] for k, v in review["verdicts"].items()},
+            "coverage_eps3": {
+                ch: {"columns_checked": f"{sum(v for t, v in c['counts_by_tier'].items() if t != 'unchecked')}/"
+                                        f"{sum(c['counts_by_tier'].values())}",
+                     "by_tier": c["counts_by_tier"],
+                     "value_fraction_checked": c["frac_all_value_checked_any_tier"],
+                     "eps3_error_fraction_checked": c["frac_35_error_checked_any_tier"],
+                     "value_fraction_tight_or_medium": c["frac_35_value_tight_plus_medium"],
+                     "error_fraction_tight_or_medium": c["frac_35_error_tight_plus_medium"],
+                     "unchecked_residual_eps3_error": c["residual_unchecked_35_error"],
+                     "unchecked_columns": [x["col"] for x in c["unchecked_masters_sorted_by_err"]]}
+                for ch, c in cov.items()},
+            "tiers": "elem_1_2 = exact 1-2-line values; tight = independent precision resolves sigma5 (includes all "
+                     "23 triangles and the 12 Cheng-Wu boxes gg 36-47); medium/macro = coarser finite-eps quadrature "
+                     "(self-convergence 2e-6..5e-3 on 9 near-threshold boxes and the 6 checked pentagons) that confirms "
+                     "value, sign and sheet and rules out O(1e-3) bias but does not tighten sigma5",
+            "lower_orders": "eps^-2..eps^2 of every 3-5-line master is compared with OneLOop and the released "
+                            "transport (calibration, all 69); eps^4: 13/13 gg and 11/11 q qbar 1-2-line columns exact",
+            "simultaneous_replacement_shift": ev["simultaneous_S1_shifts_from_tight_independent_replacements"],
+            "sandboxed_replay_wall_s": review["driver_provenance_and_reproducibility"]["sandboxed_replay"]["total_replay_wall_s"],
+            "sandboxed_replay_scope": "defs, elementary, collect --safety 5, controls, summarize from the frozen campaign "
+                                      "(no integration, no native code); 0 ULP S[1] difference",
+            "pre_edit_boxes_independently_verified_eps3": review["driver_provenance_and_reproducibility"][
+                "pre_edit_27_boxes_independent_verification"],
+        },
+        "costs_and_provenance": costs_and_provenance(fix),
         "controls": {"mu_law_bare_S1": ctrl["mu_law_bare_S1"], "hybrid_minus_independent": ctrl["hybrid_minus_independent"],
                      "shift_over_error": {n: {k: v["shift_over_error"] for k, v in row.items()}
                                           for n, row in ctrl["controls"].items() if n.endswith("/independent")}},
     }
+
+
+def check_against_review(doc, review, fails):
+    """The release agrees with the review's independently reconstructed values and error bars."""
+    vv = review["verified_values_and_errors"]
+    ws = review["error_model_correlations_and_wrong_sheet"]["per_helicity_wrong_sheet_vs_per_helicity_sigma"]
+    for k in KEYS:
+        r, v = doc["results"][k], vv[k]
+        for p in PIECES:
+            mine = r["S1_total_nl5"] if p == "total" else r[p]
+            if abs(mine - v["independent_positive"][p]) > 4e-15 * max(1.0, abs(mine)):
+                fails.append(f"review {k} {p}: {mine!r} vs independently reconstructed {v['independent_positive'][p]!r}")
+        for pk, x in v["pairs_S1"].items():
+            if pk.startswith("2Re") and abs(r["pairs"][pk] - x) > 4e-15:
+                fails.append(f"review {k} {pk}")
+        if not close(r["error_linear_estimated"], v["candidate_linear_error"], 1e-12):
+            fails.append(f"review {k}: error differs")
+        for p, e in v["flavour_piece_linear_errors"].items():
+            if not close(r["flavour_errors_linear_estimated"][p], e, 1e-8, 1e-30):
+                fails.append(f"review {k}: flavour error {p} {r['flavour_errors_linear_estimated'][p]!r} vs {e!r}")
+        hw = r["helicity_wrong_sheet"]
+        for mine, theirs in (("wrong_sheet_min_abs_shift_over_helicity_error", "min_shift_over_sigma_h_all"),
+                             ("wrong_sheet_max_abs_shift_over_helicity_error", "max_shift_over_sigma_h_all"),
+                             ("wrong_sheet_min_abs_shift_over_helicity_eps3_error", "min_shift_over_sigma_h_eps3"),
+                             ("wrong_sheet_max_abs_shift_over_helicity_eps3_error", "max_shift_over_sigma_h_eps3")):
+            if not close(hw[mine], ws[k][theirs], 1e-6):
+                fails.append(f"review {k}: {mine} {hw[mine]!r} vs {ws[k][theirs]!r}")
+        if abs(r["corrected_elementary_shift"]) > 1e-14:
+            fails.append(f"{k}: corrected tadpole/bubble table moves S[1] by {r['corrected_elementary_shift']:.2e}")
 
 
 # ------------------------------------------------------------------------------------------ checks
@@ -376,6 +537,11 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     fix = Path(fix)
     if manifest:
         verify_manifest(fix)
+    if sha(fix / "review_milestone.json") != REVIEW_SHA256:   # the review is pinned independently of the manifest
+        raise Refused("review_milestone.json is not the review this release was checked against")
+    rt = json.loads((fix / "review_tables.json").read_text())
+    if rt.get("review_milestone_sha256") != REVIEW_SHA256:
+        raise Refused("review_tables.json was not digested from the pinned review")
     tmp = None
     if work is None:
         tmp = tempfile.mkdtemp(prefix="eps1-500gev-")
@@ -389,10 +555,13 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     if json.loads((R / "definitions.json").read_text()) != json.loads((fix / "definitions.json").read_text()):
         fails.append("definitions.json differs from the frozen definitions")
     step(work, [HERE / "records_check.py"], log)   # every record integrates the integral it is filed under
-    step(work, [HERE / "elementary.py"], log)
+    step(work, [HERE / "elementary.py", "--legacy-endpoint"], log)
     el, el0 = json.loads((R / "elementary.json").read_text()), json.loads((fix / "elementary.json").read_text())
     if compare_docs(el, el0, "elementary", [], rel=1e-13):
-        fails.append("elementary.json differs from the frozen tadpole/bubble table")
+        fails.append("elementary.json (legacy endpoint) differs from the frozen tadpole/bubble table")
+    step(work, [HERE / "elementary.py"], log)     # corrected endpoint -> elementary_corrected.json
+    elem_check = check_elementary(json.loads((R / "elementary_corrected.json").read_text()), el0,
+                                  json.loads((fix / "review_tables.json").read_text()), fails)
     for ch, cols in el0["channels"].items():   # the eps^4 cells are demanded by the weights (refusal if absent)
         for j, s in cols.items():
             if "4" not in s:
@@ -417,6 +586,11 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
         shutil.copy(fix / "controls.json", R / "controls.json")
     step(work, [HERE / "summarize.py"], log)
     step(work, [HERE / "helicity.py"], log)
+    # observable effect of the corrected tadpole/bubble table (the published S[1] keeps the frozen inputs)
+    shutil.copy(R / "elementary_corrected.json", R / "elementary.json")
+    step(work, [HERE / "assemble_square.py", "--light-dir", R / "weights-light", "--independent-positive",
+                "--out", R / "control_runs/independent_corrected_elementary.json"], log)
+    shutil.copy(fix / "elementary.json", R / "elementary.json")
     t_replay = time.time() - t_all
     ind = json.loads((R / "control_runs/independent.json").read_text())
     hyb = json.loads((R / "control_runs/hybrid.json").read_text())
@@ -433,8 +607,9 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     if controls:
         compare_docs(ctrl, json.loads((fix / "controls.json").read_text()), "controls", fails, rel=1e-9)
     check_controls(ctrl, fails)
-    doc = derive_release(work)
+    doc = derive_release(work, fix, elem_check)
     check_release_doc(doc, fails)
+    check_against_review(doc, json.loads((fix / "review_milestone.json").read_text()), fails)
     tracked = None
     if release_path is not None and Path(release_path).exists():
         tracked = json.loads(Path(release_path).read_text())

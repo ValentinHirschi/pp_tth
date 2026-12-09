@@ -89,7 +89,7 @@ def main():
                            if any(r["kind"] == k and r["N"] == n for r in integ)} and
         {f"{k}-N{n}": [round(min(r["wall_s"] for r in integ if r["kind"] == k and r["N"] == n), 1),
                        round(max(r["wall_s"] for r in integ if r["kind"] == k and r["N"] == n), 1)]
-         for k, n in {(r["kind"], r["N"]) for r in integ}},
+         for k, n in sorted({(r["kind"], r["N"]) for r in integ})},   # sorted: deterministic summary.json bytes
         "host_load_range": [min(r["load_start"] for r in integ), max(r["load_end"] for r in integ)],
         "maxrss_kb_max": max(r["maxrss_kb"] for r in integ)}
     out["controls_digest"] = {"mu_law_bare_S1": ctrl["mu_law_bare_S1"], "hybrid_minus_independent": ctrl["hybrid_minus_independent"]}

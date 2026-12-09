@@ -112,7 +112,9 @@ class Replay(unittest.TestCase):
         self.assertIn("mu^2 = 1 GeV^2", t["scale"])
         self.assertIn("Not the Born x two-loop interference", t["quantity"])
         self.assertIn("not rigorous", self.doc["error_scope"]["kind"])
-        self.assertTrue(self.doc["status"].startswith("candidate") or self.doc["status"].startswith("released"))
+        self.assertTrue(self.doc["status"].startswith("released after independent physics review"))
+        self.assertIn("VERIFIED", self.doc["status"])
+        self.assertIn("empirical", self.doc["error_scope"]["calibration"])
 
     def test_historical_modes_untouched(self):
         """The 500gev-positive release still reports eps^1 as incomplete; this package does not change it."""
@@ -120,6 +122,88 @@ class Replay(unittest.TestCase):
         self.assertEqual(exp["archived_positive/gg/renormalized/total/1"], ["incomplete", None])
         man = json.loads((ROOT / "one_loop_squared/fixtures/squared_release_manifest.json").read_text())
         self.assertNotIn("eps1_500gev", json.dumps(man))
+
+
+class ReviewFindings(unittest.TestCase):
+    """The independent review's findings are closed in the release document (fast, no pipeline)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = json.loads(R.RELEASE.read_text())
+        cls.review = json.loads((R.FIX / "review_milestone.json").read_text())
+
+    def review_fails(self, doc):
+        f = []
+        R.check_against_review(doc, self.review, f)
+        return f
+
+    def test_review_pinned(self):
+        self.assertEqual(R.sha(R.FIX / "review_milestone.json"), R.REVIEW_SHA256)
+        self.assertEqual(self.doc["review"]["sha256"], R.REVIEW_SHA256)
+        self.assertEqual(self.review_fails(self.doc), [])
+
+    def test_mutated_value_or_error_detected(self):
+        for path, fac in ((("S1_total_nl5",), 1 + 1e-13), (("nl1",), 1 + 1e-10),
+                          (("error_linear_estimated",), 1.01), (("flavour_errors_linear_estimated", "nl0"), 1.01),
+                          (("helicity_wrong_sheet", "wrong_sheet_min_abs_shift_over_helicity_error"), 1.01)):
+            d = copy.deepcopy(self.doc)
+            o = d["results"]["gg/renormalized"]
+            for p in path[:-1]:
+                o = o[p]
+            o[path[-1]] *= fac
+            self.assertTrue(self.review_fails(d), path)
+
+    def test_corrected_elementary(self):
+        ee = self.doc["elementary_endpoint"]
+        for q in ("3", "4", "5"):
+            self.assertLess(ee["corrected_vs_review_max_scaled"][q], 5e-14)
+        self.assertGreater(ee["frozen_vs_review_max_scaled"]["4"], 1e-11)   # the frozen endpoint error is real ...
+        for k, r in self.doc["results"].items():                             # ... and immaterial for S[1]
+            self.assertLessEqual(abs(r["corrected_elementary_shift"]), 4.4e-16, k)
+        d = copy.deepcopy(self.doc)
+        d["results"]["qqbar/bare"]["corrected_elementary_shift"] = 3e-14
+        self.assertTrue(self.review_fails(d))
+
+    def test_flavour_errors(self):
+        for k, r in self.doc["results"].items():
+            fe = r["flavour_errors_linear_estimated"]
+            self.assertEqual(sorted(fe), ["nl0", "nl1", "nl2"])
+            # not additive: the total's own error is at most the weighted sum of the flavour bars
+            self.assertLessEqual(r["error_linear_estimated"], (fe["nl0"] + 5 * fe["nl1"] + 25 * fe["nl2"]) * (1 + 1e-12))
+            self.assertGreater(fe["nl0"], 0)
+            if k.startswith("qqbar"):
+                self.assertEqual(fe["nl2"], 0.0)   # analytic bubble ratio times the Born
+
+    def test_conservative_error_kept_with_diagnostic(self):
+        for k, r in self.doc["results"].items():
+            dg = r["error_diagnostics_from_review"]
+            self.assertLess(dg["correlated_raw_record_L1"], r["error_linear_estimated"] / 5, k)
+
+    def test_costs_and_provenance(self):
+        c = self.doc["costs_and_provenance"]
+        s = json.dumps(c)
+        for x in ("30147.1", "29442.6", "704.5"):
+            self.assertIn(x, s)
+        self.assertIn("1861", s)
+
+    def test_driver_hash_at_process_start(self):
+        src = (HERE / "eval3.py").read_text()
+        self.assertIn("DRIVER_SHA256_AT_START = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()", src)
+        self.assertIn('"driver_sha256": DRIVER_SHA256_AT_START', src)
+        self.assertIn("driver_sha256_at_write_differs", src)
+
+    def test_summary_timing_keys_sorted(self):
+        src = (HERE / "summarize.py").read_text()
+        self.assertIn('sorted({(r["kind"], r["N"]) for r in integ})', src)
+
+    def test_review_pin_refused(self):
+        with FixtureCopy() as fc:
+            m = fc.json("review_milestone.json")
+            m["verdicts"]["numerical_values"]["summary"] += " "
+            (fc.fix / "review_milestone.json").write_text(json.dumps(m))
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 2, out)
+            self.assertIn("review", out)
 
 
 class ReleaseDocRefusals(unittest.TestCase):

@@ -6,6 +6,8 @@ S[n] = Σ_{i+j=n} ⟨M1_i|M1_j⟩,
 
 summed over colour and the 16 HV helicities, with no average. Both channels (q q̄, gg) and both schemes (bare, renormalized) are given, with the full n_l split.
 
+An independent physics review checked the result. It found the numerical values **VERIFIED**, the modelled errors **PASS WITH QUALIFICATIONS** and the reproducibility **PASS WITH PROVENANCE QUALIFICATIONS**. Its qualifications and how each was resolved are under [Review](#review).
+
 It is **not** the Born–two-loop interference 2Re⟨M0|M2⟩ and not a complete double virtual. It is not a CDR result and adds no finite-amplitude coverage: M1 through ε² is the released one, and only the ε³ coefficient of M1 (needed for S[1]) is new. Everything in `500gev-positive` is unchanged:
 
 - its S[n ≤ 0] and n_l² values,
@@ -13,10 +15,10 @@ It is **not** the Born–two-loop interference 2Re⟨M0|M2⟩ and not a complete
 - the historical 1 TeV / 500 GeV modes of `replay_squared.py`.
 
 ```sh
-python -B one_loop_squared/eps1_500gev/release_eps1.py            # S[1] table (≈ 10 s, NumPy only)
+python -B one_loop_squared/eps1_500gev/release_eps1.py            # S[1] table (≈ 10–15 s, NumPy only)
 python -B one_loop_squared/eps1_500gev/release_eps1.py --check    # replay + all checks, exit 1 on failure, 2 on refusal
 python -B one_loop_squared/eps1_500gev/release_eps1.py --out F.json   # full report: pairs, helicities, controls, timings
-python -B one_loop_squared/eps1_500gev/release_eps1.py --fresh    # + re-integrate two masters from scratch (≈ 5 min)
+python -B one_loop_squared/eps1_500gev/release_eps1.py --fresh    # + re-integrate two masters from scratch (≈ 15 min on a loaded host)
 python -B -m unittest discover -s one_loop_squared/eps1_500gev -p 'test_release_eps1.py' -v
 ```
 
@@ -34,16 +36,20 @@ Conventions:
 - **Flavours:** n_l = 5. The total is **nl0 + 5·nl1 + 25·nl2**, where nl0 = |A|², nl1 = 2Re⟨A|L⟩ and nl2 = |L|² per unit n_l, with A = M1 − 5L.
 - **Averaging:** divide by 36 (q q̄) or 256 (gg) for the initial-state average.
 
-± is an **estimated** linear worst-case error, not a rigorous bound (see [Uncertainty](#uncertainty)).
+Every ± is an **estimated** linear worst-case error, not a rigorous bound (see [Uncertainty](#uncertainty)).
 
-| Channel | Scheme | S[1] total (n_l = 5) | ± (estimated) | n_l⁰ | n_l¹ | n_l² |
+| Channel | Scheme | S[1] total (n_l = 5) | ± total | n_l⁰ | n_l¹ | n_l² |
 |---|---|---:|---:|---:|---:|---:|
-| q q̄ | renormalized | −4.6680276571e−02 | 2.9e−09 | −5.8130930989e−02 | +2.4801319902e−03 | −3.8000221309e−05 |
-| q q̄ | bare | −1.0172567349e−01 | 4.0e−09 | −1.2159208991e−01 | +4.2088989737e−03 | −4.7123137963e−05 |
-| gg | renormalized | −2.9024082930e−01 | 3.9e−07 | −2.8691074845e−01 | −6.6228069641e−04 | −7.4709474615e−07 |
-| gg | bare | −4.5015043987e−01 | 4.5e−07 | −4.4932751532e−01 | −1.6279150965e−04 | −3.5868027120e−07 |
+| q q̄ | renormalized | −4.6680276571e−02 | 2.9e−09 | −5.8130930989e−02 ± 2.9e−09 | +2.4801319902e−03 ± 2.8e−11 | −3.8000221309e−05 ± 0 |
+| q q̄ | bare | −1.0172567349e−01 | 4.0e−09 | −1.2159208991e−01 ± 4.2e−09 | +4.2088989737e−03 ± 5.5e−11 | −4.7123137963e−05 ± 0 |
+| gg | renormalized | −2.9024082930e−01 | 3.9e−07 | −2.8691074845e−01 ± 3.8e−07 | −6.6228069641e−04 ± 1.4e−09 | −7.4709474615e−07 ± 3e−23 |
+| gg | bare | −4.5015043987e−01 | 4.5e−07 | −4.4932751532e−01 ± 4.5e−07 | −1.6279150965e−04 ± 1.6e−11 | −3.5868027120e−07 ± 9e−24 |
 
-The n_l² column equals the value already published in `500gev-positive` (`nl2/1`), to 1e−12 of its scale.
+**Flavour errors.** Each flavour error comes from the exact derivatives of that piece with respect to every master cell, using the same cell errors. The flavour errors are **not additive**: use the total's own error for the total.
+
+- The q q̄ light loop is the analytic bubble ratio times the Born, so it carries no master error.
+- The n_l² values equal the published `500gev-positive` values (`nl2/1`) to 1e−12 of their scale.
+- The flavour error bars agree with the review's independent reconstruction.
 
 ### Pair decomposition
 
@@ -58,12 +64,14 @@ M₋₂ = rB holds to 6e−17, so 2Re⟨M₋₂|M₃⟩ = r Re V₃, with V₃ =
 | gg | renormalized | −9.396473e−03 | −7.594210e−02 | −2.049023e−01 |
 | gg | bare | −1.569415e−02 | −1.276566e−01 | −3.067997e−01 |
 
+The review reconstructed all of these from scratch to ≤ 1.1e−15: the 4 totals, 12 flavour pieces, 12 pairs, V₃ and all 64 signed helicity values.
+
 ### Variants
 
 - **Central: `independent_positive`.** The masters are assembled as follows:
   - ε⁻²…ε⁰ come from OneLOop, as released.
   - For all 69 distinct 3–5-line masters, ε¹, ε² and ε³ come from this campaign's direct physical-sheet Feynman-parameter integrations.
-  - Tadpoles and bubbles use the exact table at ε¹…ε³ and this campaign's own quadrature at ε⁴.
+  - Tadpoles and bubbles use the exact table at ε¹…ε³ and the frozen campaign quadrature at ε⁴.
   - The weights are native IBP weights at depth 5.
 - **Cross-check: `hybrid`.** It takes the released transported ε¹ and ε² with the same ε³ cells. It differs from the central value by:
   - gg: −6.4e−10 (bare) and −8.0e−10 (renormalized);
@@ -73,16 +81,16 @@ M₋₂ = rB holds to 6e−17, so 2Re⟨M₋₂|M₃⟩ = r Re V₃, with V₃ =
 
 ## Uncertainty
 
-**Kind: estimated (empirical), not rigorous.** The error is
+**Kind: estimated (empirical), not rigorous.** The published error is
 
 δS[1] = Σ_cells (|∂S/∂Re I| + |∂S/∂Im I|) · δI.
 
-It is a linear worst-case sum with no correlations. The cell errors δI are:
+It is a linear worst-case sum with the cells treated as uncorrelated. The cell errors δI are:
 
 | Cells | δI | Nature |
 |---|---|---|
 | 3–5-line masters, ε¹ ε² ε³ | 5 × \|primary − secondary\| | Empirical spread of two representations (below) |
-| Tadpole/bubble ε⁴ | 1e−10 · max(1, \|I\|) | Own tanh-sinh quadrature. It agrees with the exact table to 1e−11 at ε³ (an estimate). |
+| Tadpole/bubble ε⁴ | 1e−10 · max(1, \|I\|) | The frozen table's actual error is ≤ 8.42e−11 ([below](#tadpolebubble-endpoint-correction)) |
 | ε⁻²…ε⁰ | OneLOop error column | As released |
 | Tadpole/bubble ε¹…ε³ | Exact-table error | As released |
 
@@ -94,65 +102,137 @@ The two representations of each master are:
 | Boxes | Direct 3D | Dimension recurrence: triangle pinches + D = 6 − 2ε box |
 | Pentagons | Recurrence with direct box pinches + λ = 2 D6 pentagon | Box recurrences + λ = 4 D6 pentagon |
 
-**Calibration.** The factor 5 was chosen after comparing the primary values with independent lower-order references:
+### The factor 5 is empirical, and its margin at ε³ is thin
 
-- OneLOop binary128 at ε⁻²…ε⁰;
-- the released transport at ε¹ and ε².
+The factor was chosen after comparing the primary values with independent lower-order references: OneLOop at ε⁻²…ε⁰ and the released transport at ε¹ and ε². The largest realized/allowed ratios are 0.20, 0.21, 0.69, 0.83 and 0.49 at ε⁻²…ε². A factor of 2 fails, at 2.04.
 
-The largest realized/allowed ratios are 0.20, 0.21, 0.69, 0.83 and 0.49 at ε⁻²…ε². A factor of 2 fails, at 2.04. **No independent reference exists at ε³.** The cubic transport from the published boundary was refused at 2 digits. The ε³ error therefore rests on the agreement of the two representations, with the factor calibrated at lower orders.
+The review evaluated all 23 triangles at ε³ with independent code that shares nothing with `secdec1l` (Cheng–Wu analytic + contour + Gauss–Legendre). In the worst case the ratio |primary − independent| / σ₅ grows with the order:
 
-**Common integrals and evaluator.** Both representations use the same evaluator, the public `physical_box_pentagon/secdec1l.py` with its Laurent window extended to ε³ (`P_HI = 3`). They also share the value-free master definitions and the binary64 chart. They share some sub-integrals too:
+| ε⁰ | ε¹ | ε² | ε³ |
+|---:|---:|---:|---:|
+| 0.487 | 0.754 | 0.850 | **0.973** |
+
+The worst columns are gg 20 / q q̄ 16; gg 17 / q q̄ 14 reach 0.936. 20 of the 23 triangles exceed the raw two-representation spread at ε³. This is a common-mode bias of the shared evaluator (its double-exponential cutoff), which the spread cannot see. **Factor 5 still covers every checked master**, but with less than 3% margin on the worst triangle.
+
+### Common integrals and evaluator
+
+Both representations use the same evaluator, the public `physical_box_pentagon/secdec1l.py` with its Laurent window extended to ε³ (`P_HI = 3`). They also share the value-free master definitions and the binary64 chart. Some sub-integrals are shared too:
 
 - The box secondaries (dimension recurrence) use the triangle **primaries** as their pinches, so a triangle error enters both representations of a box.
 - Each pentagon representation uses its own box values (primary: direct boxes; secondary: box recurrences). Two non-bank box pinches enter only as direct integrals, at λ = 2 (primary) and λ = 4 (secondary).
 
-A common-mode error of the evaluator, its sector decomposition or its contour would not appear in the spread. The lower-order calibration tests the same evaluator against independent codes at ε⁻²…ε², but not at ε³.
+### gg 77, the D6 pentagon spread
 
-**Error budget by master order** (renormalized; bare is similar):
+The λ = 2 D6 integral of gg 77 (tag `c`, record `51f4e68ea285a065-d6-c`) is not converged internally: its `err_sum` is 0.289, against 0.029 for tag `d`. Its spread to tag `d` sets the gg 77 ε³ error, σ₅ = 7.1e−5. That cell carries **36%** of the gg ε³ master error and is the largest correlated raw-record driver. The review's coarse D = 8 check confirms gg 77 to < 3e−3 but does not tighten σ₅.
+
+### Correlations (diagnostic, from the review)
+
+Shared integrals enter several masters with opposite signs. The main case is the gg 44 box pinch, which enters gg 44, 71 and 75. Its contributions cancel coherently:
+
+| Channel | Cancellation factor (by ε order) |
+|---|---|
+| gg | 1,984–29,231 |
+| q q̄ | 81–91 |
+
+Propagating errors per raw integration record instead of per master cell gives the following, compared with the published error:
+
+| | Published (uncorrelated) | Correlated raw-record L1 | Ratio |
+|---|---:|---:|---:|
+| gg renormalized / bare | 3.9e−07 / 4.5e−07 | 4.4e−08 / 4.8e−08 | 8.9× / 9.4× |
+| q q̄ renormalized / bare | 2.9e−09 / 4.0e−09 | 3.5e−11 / 4.9e−11 | 80.5× / 80.4× |
+
+The **published error stays the conservative uncorrelated sum**. The correlated values are a diagnostic, listed per channel in `results_eps1.json → error_diagnostics_from_review`.
+
+### Error budget by master order
+
+Renormalized; bare is similar.
 
 | | ε¹ cells | ε² cells | ε³ cells | ε⁴ cells | ε⁻²…ε⁰ |
 |---|---:|---:|---:|---:|---:|
 | gg | 3.2e−07 | 6.1e−08 | 6.7e−09 | 3.1e−15 | 4.2e−13 |
 | q q̄ | 2.4e−09 | 3.7e−10 | 6.7e−11 | 9.4e−16 | 9.4e−15 |
 
-The new ε³ cells are not the dominant uncertainty. The largest single contributions are the ε¹ cells of gg columns 71 and 44 (1.4e−7 and 1.3e−7) and q q̄ columns 26 and 32 (1.1e−9 each).
+The new ε³ cells are not the dominant uncertainty. The largest single contributions are ε¹ cells:
 
-**Numerical error vs chart shift.** The numbers above are numerical errors at a fixed chart, the binary64 chart `BankPoint::from_point`. The binary64 and exact-decimal charts differ by ≤ 3.55e−16 relative per coordinate. Moving from one chart to the other is a shift of the evaluation point, not an integration error, and it is **not in the budget** (as in `500gev-positive`). At lower orders this shift produced master differences of ≤ 4.1e−15 (scaled). It has not been evaluated at ε³.
+- gg columns 71 and 44: 1.4e−7 and 1.3e−7;
+- q q̄ columns 26 and 32: 1.1e−9 each.
+
+### Not in the budget
+
+- **Chart offset.** The numbers above are numerical errors at a fixed chart, the binary64 chart `BankPoint::from_point`. The binary64 and exact-decimal charts differ by ≤ 3.55e−16 relative per coordinate. Moving from one to the other is a shift of the evaluation point, not an integration error. It is not evaluated at ε³.
+- **Roundoff.** Projection and numerator roundoff, ≈ 1e−12 relative, as in `500gev-positive`.
+- **Correlations.** See the diagnostic above.
+
+### Tadpole/bubble endpoint correction
+
+The campaign's `elementary.py` computed 1 − x = ½(1 − tanh y). In binary64 this underflows to 0 for y > 18.7, which drops the x → 1 endpoint of the log^n integrals. The review found this. The resulting errors are:
+
+| | ε³ | ε⁴ | ε⁵ |
+|---|---:|---:|---:|
+| Frozen table vs independent values | 9.5e−12 | 8.42e−11 | 5.2e−10 |
+| Corrected evaluator vs the review's independent values | 1.3e−14 | 1.4e−14 | 1.2e−14 |
+
+ε⁵ is not used. The frozen ε⁴ error, up to 8.42e−11 (gg 2 / q q̄ 2), is above the table's stated model of 3.8e−11. The review notes that on gg 2, 3, 8 and 12 it also reaches the 1e−10 level. Measured per cell as a complex modulus against the review's independent values, it stays below the cell error 1e−10 · max(1, |I|) used in the budget: at most 0.84 of it, on gg 2 and q q̄ 2. Its effect on S[1] is ≤ 4.4e−16 (below).
+
+The corrected evaluator (the default) computes x and 1 − x separately from exponentials.
+
+**The published S[1] keeps the frozen inputs.** `--legacy-endpoint` reproduces the frozen table byte for byte. The corrected table moves S[1] by −1.5e−16 / −1.7e−16 (q q̄ bare / renormalized) and +2.8e−16 (gg). The review bounds this shift at ≤ 4.4e−16. `--check` requires the shift to stay ≤ 1e−14, and requires agreement with the review's values to 5e−14.
 
 ## Per-helicity sensitivity
 
 `results_eps1.json → results/<channel/scheme>/helicity` gives, for each of the 16 helicities:
 
 - the signed S_h[1];
-- its own linear error, computed with the same cell errors;
+- its own linear error δS_h, computed with the same cell errors;
 - the error by master order;
 - the three master cells with the largest |∂S_h/∂I| · δI.
 
 The helicities sum to S[1] (checked to 1e−12). The q q̄ helicities with equal quark helicities vanish exactly, with zero error.
 
-**Wrong-sheet test against matching errors.** Conjugating every ε³ cell (the wrong +i0 sheet) leaves the spin sum unchanged to ≤ 7e−16. The spin-summed square is blind to Im I⁽³⁾, as it was at ε². At helicity level the shift is measured against **that helicity's own error**, not the spin-summed one:
+**Wrong-sheet test against matching errors.** Conjugating every ε³ cell (the wrong +i0 sheet) leaves the spin sum unchanged to ≤ 7e−16. The spin-summed square is blind to Im I⁽³⁾, as it was at ε². At helicity level the shift is divided by **that helicity's own error**:
 
-| | min \|shift\| / δS_h | max \|shift\| / δS_h |
+| | \|shift\| / δS_h (all cells) | \|shift\| / δS_h^(ε³ cells) |
 |---|---:|---:|
-| gg (16 helicities), bare / renormalized | 10.5 / 12.3 | 5,745 / 6,693 |
-| q q̄ (8 nonvanishing), bare / renormalized | 2,374 / 3,335 | 57,045 / 83,583 |
+| gg bare (16) | 10.5 – 5,745 | 759 – 304,056 |
+| gg renormalized (16) | 12.3 – 6,693 | 759 – 304,056 |
+| q q̄ bare (8 nonvanishing) | 2,374 – 57,045 | 142,452 – 3,458,031 |
+| q q̄ renormalized (8 nonvanishing) | 3,335 – 83,583 | 142,452 – 3,458,031 |
 
-Every nonvanishing helicity resolves the ε³ sheet by more than 10 of its own errors. The campaign's ratio against the spin-summed error (56–4,350) is superseded by this matching comparison.
+The campaign summary divided single-helicity shifts by the spin-summed error (56–4,350). That comparison is replaced by this one, which agrees with the review.
+
+## Coverage of the independent checks
+
+At ε³ the review used independent code that does not use `secdec1l`.
+
+| | Columns checked | Tiers | ε³ value checked | ε³ error checked | Tight + medium (value / error) |
+|---|---|---|---:|---:|---:|
+| **gg** | **76 / 82** | 13 exact (1–2-line), 36 tight, 12 medium, 15 macro, **6 unchecked** | 96.98% | 99.34% | 59.9% / 31.4% |
+| **q q̄** | **33 / 33** | 11 exact, 18 tight, 4 macro | 100% | 100% | 76.5% / 52.1% |
+
+- **Tight (precision level).** The independent precision resolves σ₅. This tier includes all 23 triangles and the 12 Cheng–Wu boxes gg 36–47.
+- **Medium / macro (coarse).** These use finite-ε Cauchy-circle quadrature with self-convergence of 2e−6…5e−3 (9 near-threshold boxes, the 6 checked pentagons gg 70, 71, 72, 74, 75, 77). They confirm the value, sign and sheet and rule out an O(1e−3) bias, but they do not tighten σ₅.
+  In a coarse check the σ₅ ratio is not meaningful. Examples: gg 54 differs by 2.7e−9 (8.0 σ₅) against an independent self-convergence of 4.2e−8; gg 68 differs by 1.0e−5 (4.8e4 σ₅) against 1.7e−5. All coarse box differences are within the independent self-convergence. For the pentagons gg 72, 74 and 77, the difference to the primary is 1.05–1.19× the independent self-convergence, all ≤ 2.5e−3. These checks therefore confirm the value and sheet at that level only.
+- **Unchecked.** Six minor gg pentagons: gg 73, 76, 78, 79, 80, 81. Together their ε³ error sensitivity is **4.42e−11**: 0.66% of the gg ε³ error and 0.011% of the gg S[1] error.
+- **Per order.**
+  - ε⁻²…ε²: every 3–5-line master is compared with OneLOop and the released transport (the calibration above).
+  - ε³: as in the table.
+  - ε⁴: 13/13 gg and 11/11 q q̄ 1–2-line columns are checked exactly.
+- **Simultaneous replacement.** Replacing all 35 tightly verified masters (with pentagon pinch propagation) and the exact ε⁴ cells at once shifts S[1] by −2.3e−11 (gg renormalized, −6e−5 σ) and +2.7e−12 (q q̄ renormalized, +1e−3 σ).
 
 ## Scope of the ε³ tests: independent vs shared
 
 | Test | What is independent | What is shared with the central value | Result |
 |---|---|---|---|
-| Two representations per master (primary vs secondary) | Integration route: deformation λ, direct vs dimension recurrence, D6 integrals | Evaluator code, definitions, chart, triangle and non-bank pinches | Secondary ε³ everywhere moves S[1] by ≤ 1.2e−3 σ |
-| Lower-order calibration (OneLOop ε⁻²…ε⁰, transport ε¹ ε²) | Reference codes and methods | The evaluator being calibrated; **does not reach ε³** | max ratio 0.83 at factor 5 |
-| Tadpole/bubble ε⁴ | Own 1D tanh-sinh quadrature, separate from secdec1l | Definitions | Exact table reproduced to 1e−11 at ε¹…ε³; dropping ε⁴ is refused by the column demand, and if forced shifts S[1] by 26–1,350 σ |
+| **Review, zero-secdec1l (tight)** | Code, method (Cheng–Wu, dimension shift, Gauss–Legendre, Cauchy DFT) | Definitions, chart | ≤ 0.973 σ₅ on every triangle; ≤ 0.22 σ₅ on gg 36–47 |
+| **Review, zero-secdec1l (medium / macro)** | Code, method | Definitions, chart | Value, sign and sheet confirmed; coarser than σ₅ |
+| Two representations per master | Integration route: deformation λ, direct vs dimension recurrence, D6 integrals | Evaluator code, definitions, chart, triangle and non-bank pinches | Secondary ε³ everywhere moves S[1] by ≤ 1.2e−3 σ |
+| Lower-order calibration (OneLOop ε⁻²…ε⁰, transport ε¹ ε²) | Reference codes | The evaluator being calibrated; does not reach ε³ | max ratio 0.83 at factor 5 |
+| Tadpole/bubble ε⁴ | Own 1D quadrature; review: exact closed form + Gauss–Legendre | Definitions | Corrected values agree with the review to 1.4e−14 |
 | Wrong sheet, per helicity | — (internal sensitivity) | Everything | ≥ 10.5 δS_h at every nonvanishing helicity |
-| Wrong parent / index (swap ε³ of gg 70↔71, gg 41↔44, q q̄ 31↔32; +10⁻³ on gg 70, q q̄ 31) | — (internal sensitivity) | Everything | 40–9,640 σ, zero in the other channel |
+| Wrong parent / index (swap ε³ of gg 70↔71, gg 41↔44, q q̄ 31↔32; +10⁻³ on gg 70, q q̄ 31) | — (internal sensitivity) | Everything | 40–9,640 σ; zero in the other channel |
 | μ law (bare S[1] at μ = m_t vs Σ(2L)ᵏ/k! S[1−k]) | Independent of the master values | Weights, projector | 5e−12 relative |
 | Decomposition S[1] = known(M₋₁…M₂) + r Re V₃ | Algebraic | Everything | residual ≤ 1.1e−16 |
-| Same-event fresh integrations (`--fresh`) | New processes from scratch | Same evaluator, settings and definitions | see [Costs](#costs-and-replay-scopes) |
-
-There is **no fully independent ε³ value** (another code or an analytic result) for any 3–5-line master.
+| Same-event fresh integrations (`--fresh`, and 3 pre-edit records) | New processes from scratch | Same evaluator, settings and definitions | Bit-identical to the stored records |
 
 ## Shared inputs
 
@@ -162,19 +242,29 @@ The following inputs are shared with the release and are not re-derived here:
 - the OneLOop ε⁻²…ε⁰ bank;
 - the released tadpole/bubble ε¹…ε³ table;
 - the colour Grams;
-- the UV counterterm formula;
-- the evaluator source.
+- the UV counterterm formula.
+
+The review checked them for internal consistency:
+
+- exact μ scaling with the renormalization-group law;
+- the spurious ε⁻³ term vanishing;
+- the light-subset closed form;
+- the colour Gram Fierz identities;
+- reproduction of the release fixtures.
 
 ## Checks run by `--check`
 
 - **Integrity.** Every fixture and every tracked public input is pinned by SHA-256 in `fixtures/manifest.json`. The decompressed weights and all 167 integration records are pinned to their original private bytes.
-- **Record identity.** `records_check.py` requires each integration record to integrate the integral it is filed under. A mismatch is refused (exit 2). The check uses the record's own content, not the driver hash (see [Provenance note](#provenance-note-driver-edit-during-the-run)):
+- **Record identity.** `records_check.py` requires each integration record to integrate the integral it is filed under. A mismatch is refused (exit 2). The check uses the record's own content, not the driver hash:
   - the stored masses and invariants canonicalize to the master key in the label;
   - D0, N and the recurrence vector (b, B) match the definitions;
   - P_HI = 3, and the evaluator and definitions hashes are the expected ones.
 
   All 167 records pass.
-- **Intermediates.** The definitions, tadpole/bubble table and two-representation master table are recomputed from the raw integration records. They must equal the frozen ones.
+- **Intermediates.**
+  - The definitions and the two-representation master table are recomputed from the raw records and must equal the frozen ones.
+  - The legacy tadpole/bubble table must equal the frozen one.
+  - The corrected table must agree with the review to 5e−14 and with the frozen one within the documented endpoint error.
 - **Hybrid reproduction.** The hybrid variant uses the released masters through ε² and must reproduce:
   - every released M1 cell at ε⁻²…ε² to 1e−12 of the amplitude scale (largest 4.5e−13), and the light loop to 1e−11 (largest 1.2e−13);
   - the spurious ε⁻³ term as 0;
@@ -183,15 +273,17 @@ The following inputs are shared with the release and are not re-derived here:
   - M1 at ε⁻²…ε⁰;
   - the released S[n ≤ 0] within the released error. Its ε¹ and ε² masters differ by design.
 - **Physics checks.**
-  - The flavour closure nl0 + 5nl1 + 25nl2 = total holds.
+  - The flavour closure holds.
   - The decomposition identity holds.
   - Im S[1] = 0.
   - M₋₂ = rB.
   - The pairs sum to S[1], and 2Re⟨M₋₂|M₃⟩ = r Re V₃.
   - The helicities sum to S[1].
   - Every nonvanishing value has a positive finite error.
+  - Every nonvanishing helicity resolves the sheet.
   - The 16 controls and the μ law are within their bounds.
 - **Frozen campaign.** S[1], the pairs and the helicities must equal the frozen campaign values to 1e−13, and the errors to 1e−9.
+- **Review.** The values must agree with the review's independent reconstruction to 4e−15. The errors, flavour error bars and per-helicity wrong-sheet ranges must agree with the review's. The corrected tadpole/bubble shift must stay ≤ 1e−14.
 - **Signed results.** Equality (1e−12) with the tracked `results_eps1.json`.
 
 The tests corrupt copies of the inputs and require a refusal (exit 2) or a failure (exit 1):
@@ -200,8 +292,8 @@ The tests corrupt copies of the inputs and require a refusal (exit 2) or a failu
 |---|---|
 | A flipped byte (hash) | Refused (exit 2) |
 | A missing tadpole/bubble ε⁴ cell | Refused (exit 2) |
-| The sign of ε³ in one box integration, with its hash recomputed | Fails (exit 1) |
 | A pentagon record refiled under another master's key (wrong parent) | Refused (exit 2) |
+| The sign of ε³ in one box integration, with its hash recomputed | Fails (exit 1) |
 | Light-quark weights × 1.01 (flavour) | Fails (exit 1) |
 | A square at μ² = m_t² (scale) | Fails (exit 1) |
 | Exchanged bare/renormalized results (scheme) | Fails (exit 1) |
@@ -213,18 +305,16 @@ The campaign ran on the shared login node itphlies (384 cores, load 342–532, n
 
 | Scope | Measured | How it was measured |
 |---|---|---|
-| **Cached contraction** (this replay: masters from the stored integrations, stored weights, 18 assemblies, controls) | campaign 7.8 s; public replay ≈ 10 s wall | Wall clock of the replay script on this host |
-| **Same-event fresh spot check**: two masters (gg 20 triangle, gg 38 box) re-integrated from scratch (`--fresh`) | campaign: ≈ 5 min (stated, not logged) | Per-record wall/CPU in the report. It does not change the published values. |
-| **Complete fresh integration** of all masters at this event: 167 integrations, 1.43e10 integrand evaluations | **30,147 CPU-s summed** over individual processes | Sum of per-process CPU time recorded in each integration record |
-| Same, end-to-end wall | **1,861 s** (10:52:02 → 11:23:03 UTC), ≤ 46 concurrent workers | **Reconstructed** from the job start/end log `logs/pids.txt` (`fixtures/campaign_timing.json`). The private campaign README states 36; the log shows 46 overlapping workers from three job lists. |
+| **Cached contraction**: masters from the stored integrations, stored weights, 18 assemblies, controls | campaign 7.8 s; review sandbox 11.8 s; this package ≈ 10–15 s | Wall clock of each replay. The review sandbox ran defs, elementary, collect `--safety 5`, controls and summarize from the frozen campaign, with no integration and no native code, and found 0 ULP S[1] difference. This package's replay also runs records_check, helicity and the corrected-table variant. |
+| **Same-event fresh spot check**: gg 20 triangle and gg 38 box re-integrated from scratch (`--fresh`) | Clean `git archive` of 825db5d: triangle 11.3 s wall / 7.8 CPU-s, box 835 s wall / 751 CPU-s, total 848 s | Per-record wall/CPU on a host at load ≈ 520. Both are bit-identical to the stored records. This does not change the published values. |
+| Pre-edit records re-integrated (gg 1658263a…, 3a59fc01…, 618b04cc…) | 765–791 s wall / 732–760 CPU-s each, 3 workers | Bit-identical (Laurent coefficients and evaluation counts) to the stored records stamped with the pre-edit driver hash |
+| **Complete fresh integration** at this event | **167 runs, 30,147.1 CPU-s**, 1.43e10 integrand evaluations; of these **155 runs (29,442.6 CPU-s) enter the result** and 12 superseded λ = 2 D6 pentagon runs (tag `a`, 704.5 CPU-s) do not | Sum of per-process CPU time recorded in each integration record |
+| Same, end-to-end wall | **1,861 s** (10:52:02 → 11:23:03 UTC), ≤ 46 concurrent workers | **Reconstructed** from the job start/end log `logs/pids.txt` (`fixtures/campaign_timing.json`, 1 s resolution). The private campaign README states 36 workers. |
 | Individual integration wall times | triangles 2–26 s; boxes direct 111–1,132 s; non-bank box pinches 481–774 s; D6 boxes 10–48 s; D6 pentagons 39–622 s | Per-record wall times |
-| Superseded integrations | 12 low-budget λ = 2 D6 pentagon runs (tag `a`) | Counted in the 167 and in the CPU sum. They are replaced by tags `c` and `d` and not used by `collect.py`. |
-| **Native weights**: exporter cold build | **1,413 s** wall (`cargo build --release`, campaign crate, -j6) | Build log. A warm rebuild took 16 s. |
-| Full weights export (both channels, depth 5) | **29 s** wall, of which gg reduction 23.7 s and q q̄ 1.4 s | Export log |
-| Light-subset export (30 gg / 10 q q̄ graphs) | **≈ 4 s** | **Reconstructed** from output-file timestamps; no wall time was logged |
+| **Native weights**: exporter cold build | campaign **1,413 s** wall (private crate, -j6); this package's clean `git archive` build of the example 2,088 s wall (-j4, load ≈ 560) | Build logs. A warm rebuild took 16 s. |
+| Full weights export (both channels, depth 5) | campaign **29 s** (gg reduction 23.7 s, q q̄ 1.4 s); this package's clean regeneration 35.6 s | Export logs. The regenerated files equal all four fixtures in every key except `seconds`. |
+| Light-subset export (30 gg / 10 q q̄ graphs) | campaign **≈ 4 s**; regeneration 4.4 s | The campaign figure is **reconstructed** from output-file timestamps (no wall time was logged); the regeneration figure is logged. |
 | **New kinematic point** | **not measured** | Estimate: lower-order inputs (a new OneLOop bank or transport at ε⁻²…ε²) plus ≈ 8 CPU-h of integrations |
-
-The measurements of this public package (clean build, regenerated weights, fresh spot checks, clean-archive replay) are recorded in its release milestone. They are kept separate from the campaign figures above.
 
 ## Regeneration
 
@@ -233,43 +323,57 @@ The measurements of this public package (clean build, regenerated weights, fresh
    - Run `EPS1_WORKDIR=W python -B defs.py`.
    - Run `launch.sh jobs-N.txt P` for N = 1…4; the campaign used P = 24, 10, 12, 2. That is about 8.4 CPU-h; use few workers on a shared host.
    - Run `python -B collect.py --safety 5`.
-3. **Fixtures.** `archive_eps1.py CAMPAIGN_DIR` (maintainer) rebuilds the fixtures from the private campaign directory after checking all 18 frozen pins.
+3. **Fixtures.**
+   - `archive_eps1.py CAMPAIGN_DIR` rebuilds the campaign fixtures after checking all 18 frozen pins.
+   - `digest_review.py REVIEW_MILESTONE REVIEW_DIR` copies the review milestone (verbatim) and its tables after checking all of its evidence pins.
 
-The Python modules are the campaign scripts with only their path roots changed (`paths.py`). The private-source SHA-256 values are in `fixtures/origin.json`.
+The Python modules are the campaign scripts with only their path roots changed (`paths.py`), plus the corrections listed under [Review](#review). The private-source SHA-256 values are in `fixtures/origin.json`.
 
 ### Provenance note: driver edit during the run
 
-The campaign driver `eval3.py` was edited at 10:54:51 UTC, 2 min 49 s after the first job list started. Its frozen version is the one shipped here. Each record stores sha256(eval3.py) as read **when the record was written**, so:
+The campaign driver `eval3.py` was edited in place at 10:54:51.51 UTC, 2 min 49 s after the first job list started. The pre-edit source (2975b99d…) was **not archived**.
 
-- the 3 records written before the edit carry the old hash (2975b99d…);
-- the 24 other records whose processes started before the edit carry the new hash, but ran the pre-edit code;
-- the pre-edit source was not preserved.
+The campaign driver hashed itself when each record was **written**. As a result, of the 167 production processes:
 
-The evaluator, `secdec1l.py`, has a single hash across all records and is unchanged. Each record also stores its integration settings. `records_check.py` verifies from the record contents that every record integrates the integral it is filed under. The `--fresh` spot checks re-integrate with the shipped driver.
+- **27 started before the edit.** All are direct λ = 2 boxes (tag `a`).
+- 3 of them finished before the edit and carry the old hash.
+- 24 finished afterwards and carry the post-edit hash (d0ffad86…), although they ran the pre-edit code.
+
+Evidence that the 27 records are sound:
+
+- The kernel and definitions were preserved: one evaluator hash (02a26f60…, the public `secdec1l.py`, unchanged since 10:48:48 UTC) and one definitions hash across all records.
+- `records_check.py` verifies every record's integral identity, and the review verified it independently for all 170 records (including the 3 smoke records).
+- All 27 agree with OneLOop (≤ 2.4e−9) and the transport (≤ 1.6e−8).
+- **27/27** are checked at ε³ by the review's independent code: 11 tight, 9 medium, 7 macro, including all 8 pre-edit q q̄ boxes.
+- Four of them are reproduced **bit for bit** by the shipped driver: the 3 records with the old hash and the gg 38 box.
+
+The shipped `eval3.py` now records the driver hash at process start. If the file changes while the process runs, it also stores the write-time hash. Historical records are kept unchanged.
 
 ## Not claimed
 
 - No complete two-loop interference and no full double virtual: 2Re⟨M0|M2⟩ is not part of this package.
 - No CDR, FDH or IR-subtracted value; HV only.
 - No new finite-amplitude coverage: M1 through ε² is the released one.
-- No other event, energy or scale besides the μ = m_t control.
+- No other event, energy or scale besides the μ = m_t control. The authors' 1 TeV event is a separate study.
 - No rigorous error bound.
-- No independent ε³ reference.
-- Correlations and the chart offset are not in the budget.
+- The ε³ margin of the empirical factor 5 is < 3% on the worst triangle.
+- Six minor gg pentagons are not independently checked at ε³ (residual 4.42e−11).
+- The 15 medium/macro checks do not tighten σ₅.
+- The chart offset, correlations and ≈ 1e−12 projection/numerator roundoff are not in the budget.
 
 ## Files
 
 | Path | Role |
 |---|---|
 | `release_eps1.py` | Entry point: materialize, replay, checks, signed results, `--fresh` |
-| `results_eps1.json` | Signed results with tags, error scope, pairs, per-helicity values and sensitivities, controls |
-| `defs.py`, `elementary.py`, `eval3.py`, `collect.py`, `square.py`, `assemble_square.py`, `controls.py`, `summarize.py` | Campaign pipeline, path roots changed only |
-| `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors (new) |
+| `results_eps1.json` | Signed results with tags, error scope, flavour errors, pairs, per-helicity values and sensitivities, review digest, costs and provenance, controls |
+| `defs.py`, `elementary.py`, `eval3.py`, `collect.py`, `square.py`, `assemble_square.py`, `controls.py`, `summarize.py` | Campaign pipeline, with path roots changed and the review corrections |
+| `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors, separate flavour errors (new) |
 | `records_check.py` | Record identity check, independent of the driver hash (new) |
 | `paths.py` | Repository root and work directory (`EPS1_WORKDIR`) |
 | `regen_weights.sh` | Native weights build, export and comparison |
 | `launch.sh`, `jobs-1..4.txt` | Integration job lists as run |
-| `archive_eps1.py` | Maintainer: campaign → fixtures |
+| `archive_eps1.py`, `digest_review.py` | Maintainer: campaign → fixtures, review → fixtures |
 | `test_release_eps1.py` | Replay, corruption/refusal and clean `git archive` tests |
 | `fixtures/weights_*_L5.json.gz` | Native depth-5 weights (both channels) |
 | `fixtures/weights_*_L5_subset.json.gz` | Closed-light-quark subset |
@@ -277,9 +381,40 @@ The evaluator, `secdec1l.py`, has a single hash across all records and is unchan
 | `fixtures/raw_integrations.json.gz` | 167 integration records, original bytes and SHA-256 |
 | `fixtures/{definitions,elementary,masters_eps3,controls,campaign_summary}.json` | Frozen intermediates and results |
 | `fixtures/campaign_timing.json` | Job log and build/export log lines |
+| `fixtures/review_milestone.json`, `fixtures/review_tables.json` | Independent review: verbatim milestone (SHA-256 0c1c322e…), independent tadpole/bubble values, correlation tables |
 | `fixtures/origin.json`, `fixtures/manifest.json` | Frozen pins, private-source hashes, file manifest |
 | `../../examples/one_loop_squared_eps1_weights.rs` | Native weight exporter |
 
 ## Review
 
-The independent physics review of this result is `post-maintenance-20261209T0909Z/milestones/one-loop-square-500-positive-review.json` (private).
+The review is an independent physics review, delivered on 2026-12-09 (`fixtures/review_milestone.json`). It reconstructed every value from scratch and evaluated the masters with code that shares nothing with `secdec1l`. It used 155 s wall and 136 CPU-s, single-threaded.
+
+The 500 GeV evidence is the review's: the zero-secdec1l triangles, boxes, pentagons and exact tadpoles/bubbles; the coverage tiers; the correlation analysis; and the driver audit.
+
+Verdicts:
+
+| Area | Verdict |
+|---|---|
+| Numerical values | **VERIFIED**: all four totals, 12 flavour pieces, 12 pairs, V₃ and 64 helicity values to ≤ 1.1e−15; lower orders to ≤ 5.4e−16 |
+| Modelled errors | **PASS WITH QUALIFICATIONS**: conservative for the spin sums (8.9–9.4× gg, ≈ 80× q q̄ against correlated propagation); six qualifications |
+| Reproducibility | **PASS WITH PROVENANCE QUALIFICATIONS**: 0 ULP replay; driver edit mid-run |
+
+How each material objection was resolved:
+
+| Review objection | Resolution |
+|---|---|
+| Mid-run `eval3.py` edit; 24 records stamped with the post-edit hash at write time; pre-edit source not archived | **Documented** above (27 / 3 / 24, kernel and definitions preserved, 27/27 independently checked). **Fixed**: `eval3.py` hashes at process start and records a differing write-time hash. **Added**: `records_check.py` in `--check`, and 4 pre-edit records reproduced bit for bit. |
+| Safety factor 5 has < 3% margin at ε³ (gg 20 / q q̄ 16 at 0.973 σ₅); 20/23 triangles exceed the raw spread | **Kept empirical**, not raised or relabelled. The margin and the common-mode cause are stated in [Uncertainty](#the-factor-5-is-empirical-and-its-margin-at-ε³-is-thin) and in `error_scope.calibration`. |
+| Wrong-sheet shift divided by the spin-summed σ | **Fixed**: the per-helicity shift is divided by that helicity's own error, for all cells and for ε³ cells only, matching the review's ranges (checked). |
+| gg 77 D6 integral unconverged (err_sum 0.289, 36% of gg ε³ error); gg 44 shared-pinch correlations make the errors 8.9× / 80× conservative | **Published**: `gg77_pentagon_d6`, the correlated raw-record diagnostic and the cancellation factors, next to the unchanged conservative errors. |
+| `elementary.py` tanh endpoint underflow (8.42e−11 at ε⁴); separate flavour error bars; nondeterministic `summary.json` key order; 155 used vs 167 run records | **Fixed**: the corrected endpoint is the default, agrees with the review to 1.4e−14, and the frozen inputs are kept, with an S[1] shift ≤ 2.8e−16 (review bound 4.4e−16). **Added**: flavour error bars (equal to the review's). **Fixed**: `summarize.py` sorts the timing keys. **Documented**: costs as 167 runs / 30,147.1 CPU-s vs 155 used / 29,442.6 CPU-s. |
+
+**Reviewed limits.**
+
+- Six minor gg pentagons are unchecked at ε³ (4.42e−11).
+- The medium/macro checks are coarser than σ₅.
+- There is no fresh kinematic point.
+- The chart offset is unbudgeted.
+- The native weights and the OneLOop orders are shared upstream inputs.
+
+The release does not wait for the authors' 1 TeV study or for a further refinement of the six minor pentagons.

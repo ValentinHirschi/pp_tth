@@ -6,7 +6,7 @@ Coefficients from J_n = int_0^1 log^n(F - i0) dx by double-exponential (tanh-sin
 sub-intervals between the real zeros of F. Validated against the released exact elementary table
 (benchmarks/oracle/ordered_elementary_positive.csv, eps^1..3, 1e-43) and OneLOop eps^-1..0.
 
-  python -B src/elementary.py   -> results/elementary.json
+  python -B elementary.py [--legacy-endpoint]   -> results/elementary_corrected.json [results/elementary.json]
 """
 import csv
 import json
@@ -43,21 +43,37 @@ def gamma1p(K):
     return exp_series(lg, K)
 
 
-def ts_nodes(n=60, h=None):
+def ts_nodes(n=60, h=None, legacy=False):
+    """tanh-sinh nodes (x, 1 - x, w) on (0, 1).
+
+    legacy=True is the campaign version (frozen fixtures/elementary.json): 1 - x = 0.5 (1 - tanh y) underflows
+    to 0 in binary64 for y > ~18.7, which drops the nodes of the x -> 1 endpoint (and, through the symmetric
+    use of the offsets in J, truncates the log^n endpoint tails): 1.1e-11 at eps^3, 8.4e-11 at eps^4 and
+    5.2e-10 at eps^5 (independent review). The default computes x and 1 - x separately from exponentials,
+    so both endpoint offsets keep full relative precision.
+    """
     h = h or 3.2 / n
     out = []
     for k in range(-n, n + 1):
         tau = k * h
         y = 0.5 * math.pi * math.sinh(tau)
-        x = 0.5 * (1 + math.tanh(y))                    # in (0,1)
-        one_minus = 0.5 * (1 - math.tanh(y))
-        w = h * 0.5 * math.pi * math.cosh(tau) / (2 * math.cosh(y) ** 2)
-        if 0 < x < 1 and w > 0:
+        if legacy:
+            x = 0.5 * (1 + math.tanh(y))                    # in (0,1)
+            one_minus = 0.5 * (1 - math.tanh(y))
+            w = h * 0.5 * math.pi * math.cosh(tau) / (2 * math.cosh(y) ** 2)
+            if 0 < x < 1 and w > 0:
+                out.append((x, one_minus, w))
+            continue
+        x = 1.0 / (1.0 + math.exp(-2.0 * y))
+        one_minus = 1.0 / (1.0 + math.exp(2.0 * y))
+        w = h * 0.5 * math.pi * math.cosh(tau) * 2.0 * x * one_minus     # = ... / (2 cosh^2 y)
+        if x > 0 and one_minus > 0 and w > 0:
             out.append((x, one_minus, w))
     return out
 
 
-NODES = ts_nodes(120, 4.0 / 120)
+LEGACY = "--legacy-endpoint" in sys.argv
+NODES = ts_nodes(120, 4.0 / 120, legacy=LEGACY)
 
 
 def J(m1, m2, p2, nmax):
@@ -164,6 +180,12 @@ def table():
 
 
 if __name__ == "__main__":
+    # default: corrected endpoint -> results/elementary_corrected.json; --legacy-endpoint reproduces the frozen
+    # campaign table byte for byte -> results/elementary.json (the input of the published S[1])
     o = table()
-    (CAMP / "results/elementary.json").write_text(json.dumps(o, indent=1) + "\n")
+    name = "elementary.json" if LEGACY else "elementary_corrected.json"
+    o["endpoint"] = "legacy 0.5 (1 - tanh y) (campaign, frozen)" if LEGACY else "exp-based x and 1 - x (corrected)"
+    if LEGACY:
+        o.pop("endpoint")
+    (CAMP / "results" / name).write_text(json.dumps(o, indent=1) + "\n")
     print(json.dumps(o["check"], indent=1))

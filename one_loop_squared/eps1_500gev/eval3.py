@@ -34,6 +34,11 @@ sys.path.insert(0, str(paths.SECDEC_DIR))
 import secdec1l as sd  # noqa: E402
 
 sd.P_HI = 3                      # Laurent window eps^-2..eps^3 (the only change)
+# Driver identity captured at process start. The campaign hashed __file__ when the record was written, so 24
+# records produced by the pre-edit driver (edited 2026-12-09T10:54:51Z mid-run) carry the post-edit hash; those
+# historical records are kept unchanged. New records store the start hash; a differing write-time hash is
+# stored next to it as evidence that the file changed while the process ran.
+DRIVER_SHA256_AT_START = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 POWERS = list(range(-2, 4))
 RAW = CAMP / "results/raw"
 DEFS = CAMP / "results/definitions.json"
@@ -85,8 +90,11 @@ def run(kind, key, idx, lam, budget, tol, tag, D0=4):
            "maxrss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
            "load_start": load0, "load_end": os.getloadavg()[0],
            "utc_end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "evaluator_sha256": sha(paths.SECDEC_DIR / "secdec1l.py"), "driver_sha256": sha(__file__),
+           "evaluator_sha256": sha(paths.SECDEC_DIR / "secdec1l.py"), "driver_sha256": DRIVER_SHA256_AT_START,
+           "driver_hash_scope": "at process start",
            "definitions_sha256": sha(DEFS)}
+    if sha(__file__) != DRIVER_SHA256_AT_START:
+        rec["driver_sha256_at_write_differs"] = sha(__file__)
     if kind in ("pinch", "d6"):
         b, B = sd.OneLoop(*geometry(u, json.loads(DEFS.read_text())["point"]), key, 4).recurrence_b()
         rec["b"] = [str(x) for x in b]
