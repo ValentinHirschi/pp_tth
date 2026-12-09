@@ -19,7 +19,10 @@ use super::*;
 
 /// Signed-target weights of the insertion and of its three parts. All share
 /// the graph's family, chart and external state. Each part can be reduced on
-/// its own; `total` is their exact sum.
+/// its own; `total` is their exact sum. Only `central` has the ordinary D7
+/// numerator holdout. The derivative targets carry zero numerator holdout sites.
+/// The separate `report.integrand_check` compares the full signed integrand
+/// with an independent finite difference when requested.
 pub struct MassInsertionTargets {
     pub central: HelicityTargets,
     /// m ∂N/∂M with all denominators at M = m.
@@ -109,7 +112,12 @@ fn targets_from(template: &HelicityTargets, name: String, rows: Rows) -> Helicit
         terms,
         propagator_powers: template.propagator_powers.clone(),
         momenta_top_units: template.momenta_top_units,
-        check: template.check.clone(),
+        check: SamplingCheck {
+            held_out_points: 0,
+            largest_scaled_error: 0.,
+            largest_cartesian_error: 0.,
+            ..template.check.clone()
+        },
     }
 }
 
@@ -326,8 +334,7 @@ impl DiagramProjector {
         for part in [&numerator, &tree, &dotted] {
             accumulate(&mut rows, part, None, Wide::from(1.));
         }
-        let mut total = targets_from(&central, name("D"), rows);
-        total.check = numerator.check.clone();
+        let total = targets_from(&central, name("D"), rows);
         let integrand_check = if check {
             Some(self.integrand_check(&p, &states, &central, &total, &loop_top)?)
         } else {

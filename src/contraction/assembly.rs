@@ -311,17 +311,55 @@ pub struct MasterProjection<'a> {
     largest_cartesian_check: f64,
     condition: super::ChartCondition,
     held_out_sites: usize,
+    checked_graphs: usize,
 }
 
-#[derive(Clone, Debug, serde::Serialize)]
+#[derive(Clone, Debug)]
 pub struct NumeratorAccuracy {
     pub requested_relative_tolerance: f64,
     pub meets_requested_tolerance: bool,
+    /// Maximum among sampled graphs. Use `measured_target_residual` when a
+    /// projection can contain constructed targets without a numerator holdout.
     pub worst_target_residual: f64,
     pub worst_cartesian_residual: f64,
     pub worst_graph: Option<String>,
     pub held_out_sites: usize,
+    pub checked_graphs: usize,
+    pub unchecked_graphs: usize,
     pub condition: super::ChartCondition,
+}
+
+impl NumeratorAccuracy {
+    pub fn measured_target_residual(&self) -> Option<f64> {
+        (self.held_out_sites > 0).then_some(self.worst_target_residual)
+    }
+
+    pub fn measured_cartesian_residual(&self) -> Option<f64> {
+        (self.held_out_sites > 0).then_some(self.worst_cartesian_residual)
+    }
+}
+
+impl serde::Serialize for NumeratorAccuracy {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut out = serializer.serialize_struct("NumeratorAccuracy", 9)?;
+        out.serialize_field(
+            "requested_relative_tolerance",
+            &self.requested_relative_tolerance,
+        )?;
+        out.serialize_field("meets_requested_tolerance", &self.meets_requested_tolerance)?;
+        out.serialize_field("worst_target_residual", &self.measured_target_residual())?;
+        out.serialize_field(
+            "worst_cartesian_residual",
+            &self.measured_cartesian_residual(),
+        )?;
+        out.serialize_field("worst_graph", &self.worst_graph)?;
+        out.serialize_field("held_out_sites", &self.held_out_sites)?;
+        out.serialize_field("checked_graphs", &self.checked_graphs)?;
+        out.serialize_field("unchecked_graphs", &self.unchecked_graphs)?;
+        out.serialize_field("condition", &self.condition)?;
+        out.end()
+    }
 }
 
 #[derive(Clone)]
@@ -410,6 +448,7 @@ impl<'a> MasterProjection<'a> {
             largest_cartesian_check: 0.,
             condition: super::ChartCondition::default(),
             held_out_sites: 0,
+            checked_graphs: 0,
         }
     }
 
@@ -563,16 +602,19 @@ impl<'a> MasterProjection<'a> {
             }
         }
         self.graphs += 1;
-        if self.worst_numerator_graph.is_none()
-            || weights.check.largest_scaled_error > self.largest_numerator_check
-        {
-            self.worst_numerator_graph = Some(weights.graph.clone());
-            self.largest_numerator_check = weights.check.largest_scaled_error;
+        if weights.check.held_out_points > 0 {
+            self.checked_graphs += 1;
+            if self.worst_numerator_graph.is_none()
+                || weights.check.largest_scaled_error > self.largest_numerator_check
+            {
+                self.worst_numerator_graph = Some(weights.graph.clone());
+                self.largest_numerator_check = weights.check.largest_scaled_error;
+            }
+            self.largest_cartesian_check = self
+                .largest_cartesian_check
+                .max(weights.check.largest_cartesian_error);
+            self.held_out_sites += weights.check.held_out_points;
         }
-        self.largest_cartesian_check = self
-            .largest_cartesian_check
-            .max(weights.check.largest_cartesian_error);
-        self.held_out_sites += weights.check.held_out_points;
         self.condition.external_gram = self
             .condition
             .external_gram
@@ -597,12 +639,15 @@ impl<'a> MasterProjection<'a> {
         }
         Ok(NumeratorAccuracy {
             requested_relative_tolerance: relative_tolerance,
-            meets_requested_tolerance: self.held_out_sites > 0
+            meets_requested_tolerance: self.checked_graphs > 0
+                && self.checked_graphs == self.graphs
                 && self.largest_numerator_check <= relative_tolerance,
             worst_target_residual: self.largest_numerator_check,
             worst_cartesian_residual: self.largest_cartesian_check,
             worst_graph: self.worst_numerator_graph.clone(),
             held_out_sites: self.held_out_sites,
+            checked_graphs: self.checked_graphs,
+            unchecked_graphs: self.graphs - self.checked_graphs,
             condition: self.condition,
         })
     }
@@ -626,6 +671,18 @@ impl<'a> MasterProjection<'a> {
             .iter()
             .find_map(|(&(power, column), row)| {
                 (column == master && row.value != ZERO).then_some(power)
+            })
+    }
+
+    /// Lowest Laurent power at which an individual graph/target contribution
+    /// enters the one-binary64-epsilon numerator sensitivity model. A signed
+    /// cancellation in the summed weight does not remove this demand.
+    pub fn first_sensitivity_power_for_master(&self, master: usize) -> Option<i32> {
+        self.coefficients
+            .iter()
+            .find_map(|(&(power, column), row)| {
+                (column == master && row.absolute_terms.iter().flatten().any(|&v| v > 0.))
+                    .then_some(power)
             })
     }
 

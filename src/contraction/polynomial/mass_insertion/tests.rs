@@ -102,6 +102,36 @@ fn signed_mass_targets_reconstruct_the_integrand_derivative_at_fixed_external_st
             .integrand_at(&unit, &k, 5)
             .unwrap()
     );
+    use crate::{
+        contraction::MasterProjection,
+        families::{Inventory, route_diagram},
+        master_bank::SectorCatalog,
+    };
+    let catalog = SectorCatalog::new(&Inventory::from_graphs(&[route_diagram(diagram).unwrap()]));
+    let mut projection = MasterProjection::new(&catalog, &p, 0).unwrap();
+    for target in [
+        &insertion.numerator,
+        &insertion.tree,
+        &insertion.dotted,
+        &insertion.total,
+    ] {
+        assert_eq!(target.check.held_out_points, 0);
+    }
+    projection.add(&insertion.total).unwrap();
+    let derivative = projection.numerator_accuracy(1e-8).unwrap();
+    assert_eq!(
+        (derivative.checked_graphs, derivative.unchecked_graphs),
+        (0, 1)
+    );
+    assert_eq!(derivative.measured_target_residual(), None);
+    assert_eq!(derivative.measured_cartesian_residual(), None);
+    assert!(serde_json::to_value(&derivative).unwrap()["worst_target_residual"].is_null());
+    assert!(!derivative.meets_requested_tolerance);
+    projection.add(&insertion.central).unwrap();
+    let mixed = projection.numerator_accuracy(1e-8).unwrap();
+    assert_eq!((mixed.checked_graphs, mixed.unchecked_graphs), (1, 1));
+    assert!(mixed.measured_target_residual().is_some());
+    assert!(!mixed.meets_requested_tolerance);
     let total = insertion.total.integrand_at(&p, &k, 5).unwrap();
     let mut sum = ZERO;
     for part in [insertion.numerator, insertion.tree, insertion.dotted] {
