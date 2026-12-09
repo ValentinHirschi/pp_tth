@@ -158,7 +158,7 @@ def run(pt, weights, basis):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--point", choices=("archived", "le4", "q5zr"), required=True)
+    parser.add_argument("--point", required=True, help="archived, le4, q5zr, or a physical event JSON file")
     parser.add_argument("--kernels", type=Path, required=True)
     parser.add_argument("--basis", choices=("helicity", "helicity_ref_top", "linear"), default="helicity")
     parser.add_argument("--out", type=Path, required=True)

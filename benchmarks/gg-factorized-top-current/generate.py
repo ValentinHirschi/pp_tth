@@ -33,7 +33,7 @@ def decode_series(values):
 def load_point(name):
     if name == "archived":
         return kin.load_point()
-    point = read(FIXTURES / f"{name}-point.json")
+    point = read(FIXTURES / f"{name}-point.json" if name in ("le4", "q5zr") else Path(name))
     return kin.custom_point(point["momenta_GeV"], point["mt_GeV"], point["mh_GeV"], point["name"])
 
 
@@ -135,7 +135,7 @@ def generate(point, mu2, n, lam, basis, scope, saved):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--point", choices=("archived", "le4", "q5zr"), default="archived")
+    parser.add_argument("--point", default="archived", help="archived, le4, q5zr, or a physical event JSON file")
     parser.add_argument("--mu2", type=float)
     parser.add_argument("--N", type=int, default=44)
     parser.add_argument("--lam", type=float)
@@ -145,6 +145,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     require(args.N > 0 and (args.mu2 is None or args.mu2 > 0), "Positive quadrature order and scale required")
+    require(args.lam is None or (np.isfinite(args.lam) and args.lam > 0), "Positive Feynman contour deformation required")
     require(not args.out.exists(), "Use a fresh output path")
     doc = generate(args.point, args.mu2, args.N, args.lam, args.basis, args.scope,
                    read(args.reuse_kernels) if args.reuse_kernels else None)
