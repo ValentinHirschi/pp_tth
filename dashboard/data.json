@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T05:13:47Z",
-    "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c",
+    "timestamp": "2026-12-09T05:23:41Z",
+    "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -745,6 +745,369 @@
     }
   ],
   "stages": [
+    {
+      "id": "pf501-functions-cost",
+      "stage": "Master integrals",
+      "workload": "Compiled ttH · cold build and 211-function evaluation",
+      "summary": "A 16-job build from an empty directory took 131.79 s through the usable driver. At the 500 GeV event, one full 32-worker vector took 0.06391 s in binary64 and 5.79158 s in double-double after setup.",
+      "scope": "Cold build includes pinned source retrieval, dependencies and the driver. The host compiler and OS cache were available. The per-call clocks start after creating the chart, evaluators and thread pool. Returning to a point can depend on earlier visits in the same process.",
+      "event": "Archived 500 GeV point on the shared EPYC host.",
+      "convention": "Wall time per fixed-event call. The build CPU entries measure user and system consumption across its jobs.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-times",
+        "pf501-supplement",
+        "pf501-official",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "Empty directory through usable driver · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 131.79
+        },
+        {
+          "label": "Build · aggregate user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1257.71
+        },
+        {
+          "label": "Build · aggregate system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 87.76
+        },
+        {
+          "label": "Build parallelism",
+          "kind": "count",
+          "unit": "jobs",
+          "value": 16
+        },
+        {
+          "label": "Binary64 · 1 worker · first full function vector",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.934289969
+        },
+        {
+          "label": "Binary64 · 32 workers · first full function vector",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.063906577
+        },
+        {
+          "label": "Double-double · 32 workers · first full function vector",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.791580808
+        },
+        {
+          "label": "Quad-double · 32 workers · first full function vector",
+          "kind": "wall",
+          "unit": "s",
+          "value": 86.882555177
+        },
+        {
+          "label": "Binary64 · first evaluator setup",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.041433952
+        },
+        {
+          "label": "Binary64 · repeated full vector, same point",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.083271006
+        },
+        {
+          "label": "Double-double · first evaluator setup",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.366987829
+        },
+        {
+          "label": "Double-double · repeated full vector, same point",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.742615171
+        }
+      ]
+    },
+    {
+      "id": "pf501-event-cost",
+      "stage": "Master integrals",
+      "workload": "Compiled ttH · event to 745 master coefficients and two signed Born rows",
+      "summary": "In a fresh 32-worker process at 500 GeV, binary64 took 0.23281 s through the master table and 0.40036 s through both signed rows. Double-double took 6.06546 s and 6.23166 s. A second instrumented run is listed separately.",
+      "scope": "The clock starts in the running Python interpreter and includes checking the event, reading substitution rules, launching the fresh evaluator, parsing its output and applying the common scale at 75 decimal digits. The final subtotal reads and contracts existing weights for T1[78,79]. Original IBP, numerator generation, boundary preparation, native transport and compiler work have their own scopes.",
+      "event": "Archived 500 GeV event with Born weights; paper1 and fresh rational events through master evaluation.",
+      "convention": "Each event total is cumulative. Child user and system CPU cover the compiled evaluator process only. The source also records the later comparison with pre-existing native endpoints.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-times",
+        "pf501-supplement",
+        "pf501-review",
+        "pf501-manifest",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · binary64 · functions within this call",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.070594159
+        },
+        {
+          "label": "500 GeV · binary64 · event through 745 masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.23280638456344604
+        },
+        {
+          "label": "500 GeV · binary64 · event through two signed Born rows",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.40036135353147984
+        },
+        {
+          "label": "500 GeV · binary64 · fixed weights and projection",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.1675549689680338
+        },
+        {
+          "label": "500 GeV · binary64 · evaluator subprocess user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1.1468099999999999
+        },
+        {
+          "label": "500 GeV · binary64 · evaluator subprocess system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.019826999999999997
+        },
+        {
+          "label": "500 GeV · double-double · functions within this call",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.595970628
+        },
+        {
+          "label": "500 GeV · double-double · event through 745 masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.065457914955914
+        },
+        {
+          "label": "500 GeV · double-double · event through two signed Born rows",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.231662958860397
+        },
+        {
+          "label": "500 GeV · double-double · fixed weights and projection",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.16620504390448332
+        },
+        {
+          "label": "500 GeV · double-double · evaluator subprocess user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 117.661805
+        },
+        {
+          "label": "500 GeV · double-double · evaluator subprocess system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.038089
+        },
+        {
+          "label": "Paper1 · binary64 · functions within this call",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.033357301
+        },
+        {
+          "label": "Paper1 · binary64 · event through 745 masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.19206829275935888
+        },
+        {
+          "label": "Fresh rational · binary64 · functions within this call",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.085044801
+        },
+        {
+          "label": "Fresh rational · binary64 · event through 745 masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.31523021683096886
+        },
+        {
+          "label": "Retimed 500 GeV binary64 · event through masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.25405528116971254
+        },
+        {
+          "label": "Retimed 500 GeV binary64 · event through signed rows",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.4544956339523196
+        },
+        {
+          "label": "Retimed 500 GeV double-double · event through masters",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.169217520393431
+        },
+        {
+          "label": "Retimed 500 GeV double-double · event through signed rows",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.334077551960945
+        }
+      ]
+    },
+    {
+      "id": "pf501-published-cost",
+      "stage": "Master integrals",
+      "workload": "Published ttH timing benchmark · 60,000 sampled events",
+      "summary": "Table 2 reports median full-vector times of 0.415 s in binary64 and 35.403 s in QD double-double across 60,000 physical samples, using 32 threads. The physical samples include boosted events and varied masses.",
+      "scope": "The published Intel Core i9 sample and the local EPYC fixed-point runs have different hardware and kinematic coverage. Separate serial instrumented calls saw no whole-function rescue across 752 susceptible binary64 calls at four points or 188 double-double calls at 500 GeV. The source records the straight-path and timeout checks.",
+      "event": "Published LHC sample at 13.6 TeV; local reference points are listed individually.",
+      "convention": "Published timing gauges the function vector including any triggered rescue. Native master transport and fixed-event Born contraction have separate measurements.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-paper",
+        "pf501-times",
+        "pf501-supplement",
+        "pf501-review",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "Published physical phase-space sample",
+          "kind": "count",
+          "unit": "events",
+          "value": 60000
+        },
+        {
+          "label": "Parallelism for published timings",
+          "kind": "count",
+          "unit": "threads",
+          "value": 32
+        },
+        {
+          "label": "Published fraction using rescue",
+          "kind": "other",
+          "unit": "fraction of sampled events",
+          "value": 0.003
+        },
+        {
+          "label": "Binary64 · median",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 415
+        },
+        {
+          "label": "Binary64 · mean",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 483
+        },
+        {
+          "label": "Binary64 · maximum",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 38827
+        },
+        {
+          "label": "Published quadruple (QD double-double) · median",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 35403
+        },
+        {
+          "label": "Published quadruple (QD double-double) · mean",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 42554
+        },
+        {
+          "label": "Published quadruple (QD double-double) · maximum",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 2319508
+        },
+        {
+          "label": "dp · archived instrumented susceptible calls",
+          "kind": "count",
+          "unit": "calls",
+          "value": 188
+        },
+        {
+          "label": "dp · archived full-function rescues",
+          "kind": "count",
+          "unit": "calls",
+          "value": 0
+        },
+        {
+          "label": "dp · fresh instrumented susceptible calls",
+          "kind": "count",
+          "unit": "calls",
+          "value": 188
+        },
+        {
+          "label": "dp · fresh full-function rescues",
+          "kind": "count",
+          "unit": "calls",
+          "value": 0
+        },
+        {
+          "label": "dp · paper1 instrumented susceptible calls",
+          "kind": "count",
+          "unit": "calls",
+          "value": 188
+        },
+        {
+          "label": "dp · paper1 full-function rescues",
+          "kind": "count",
+          "unit": "calls",
+          "value": 0
+        },
+        {
+          "label": "dp · s4 instrumented susceptible calls",
+          "kind": "count",
+          "unit": "calls",
+          "value": 188
+        },
+        {
+          "label": "dp · s4 full-function rescues",
+          "kind": "count",
+          "unit": "calls",
+          "value": 0
+        },
+        {
+          "label": "dd · archived instrumented susceptible calls",
+          "kind": "count",
+          "unit": "calls",
+          "value": 188
+        },
+        {
+          "label": "dd · archived full-function rescues",
+          "kind": "count",
+          "unit": "calls",
+          "value": 0
+        }
+      ]
+    },
     {
       "id": "raw500-cost",
       "stage": "Amplitude evaluation",
@@ -3221,6 +3584,394 @@
     }
   ],
   "checks": [
+    {
+      "id": "pf501-coverage",
+      "kind": "independent",
+      "label": "Compiled ttH functions · 149 labelled master rows, 127 distinct directions",
+      "summary": "The official ttH implementation evaluates 211 complex functions at weights 1–4. Five published substitution tables map them to 111 T1, 19 T2 and 19 crossed ZT2 rows. Eleven T2 labels equal T1 rows and eleven ZT2 labels equal signed T1 rows.",
+      "scope": "The resulting 745 coefficients represent 635 distinct coefficients, including 189 exact zeros and 446 nonzero entries. Three T1 directions vanish through the supplied weight-four truncation. The fresh rational event has a compiled reference and no corresponding native transport.",
+      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "convention": "Dimensionless raw canonical coefficients through weight four, with dᴰℓ/(iπᴰᐟ²) per loop and Feynman +i0. The official substitution at μ² = 1 is rescaled to native top-mass units.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-controls",
+        "pf501-review",
+        "pf501-manifest",
+        "pf501-basis",
+        "pf501-vectors",
+        "pf501-times",
+        "pf501-official",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "Complex ttH basis functions",
+          "kind": "count",
+          "unit": "functions",
+          "value": 211
+        },
+        {
+          "label": "Labelled · master rows",
+          "kind": "count",
+          "unit": "masters",
+          "value": 149
+        },
+        {
+          "label": "Labelled · weight 0–4 coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 745
+        },
+        {
+          "label": "Labelled · identically zero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 215
+        },
+        {
+          "label": "Labelled · nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 530
+        },
+        {
+          "label": "Distinct · master rows",
+          "kind": "count",
+          "unit": "masters",
+          "value": 127
+        },
+        {
+          "label": "Distinct · weight 0–4 coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 635
+        },
+        {
+          "label": "Distinct · identically zero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 189
+        },
+        {
+          "label": "Distinct · nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 446
+        }
+      ]
+    },
+    {
+      "id": "pf501-native",
+      "kind": "independent",
+      "label": "Native transport overlap · 63 distinct masters at 500 GeV",
+      "summary": "At 500 GeV the two published-boundary native transports cover 55 of 111 T1 rows and all 19 T2 rows. Eleven T2 directions already occur in T1. Their 370 labelled entries reduce to 315 coefficients in 63 distinct masters, including 83 exact zeros and 232 nonzero values.",
+      "scope": "The 56 untested T1 directions include all seven- and eight-line top sectors. Paper1 has 38 directly compared T1 rows. A simultaneous beam/top exchange checks 95 ZT2 coefficients against those same 19 T2 masters; direct native ZT2 transport remains open. The alternate top routing has three tested T1 directions at either native endpoint.",
+      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "convention": "Dimensionless raw canonical coefficients through weight four, with dᴰℓ/(iπᴰᐟ²) per loop and Feynman +i0. The official substitution at μ² = 1 is rescaled to native top-mass units.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-controls",
+        "pf501-review",
+        "pf501-manifest",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · labelled master rows",
+          "kind": "count",
+          "unit": "masters",
+          "value": 74
+        },
+        {
+          "label": "500 GeV · labelled weight 0–4 coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 370
+        },
+        {
+          "label": "500 GeV · labelled identically zero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 96
+        },
+        {
+          "label": "500 GeV · labelled nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 274
+        },
+        {
+          "label": "500 GeV · distinct master rows",
+          "kind": "count",
+          "unit": "masters",
+          "value": 63
+        },
+        {
+          "label": "500 GeV · distinct weight 0–4 coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 315
+        },
+        {
+          "label": "500 GeV · distinct identically zero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 83
+        },
+        {
+          "label": "500 GeV · distinct nonzero coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 232
+        },
+        {
+          "label": "Paper1 · directly compared T1 masters",
+          "kind": "count",
+          "unit": "masters",
+          "value": 38
+        },
+        {
+          "label": "Paper1 · all compared T1 coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 190
+        },
+        {
+          "label": "Paired Z crossing · coefficients checked against existing native T2",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 95
+        },
+        {
+          "label": "Direct native ZT2 transports",
+          "kind": "count",
+          "unit": "rows",
+          "value": 0
+        },
+        {
+          "label": "Native transports at the fresh rational point",
+          "kind": "count",
+          "unit": "rows",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pf501-boundaries",
+      "kind": "external",
+      "label": "Published boundaries, analytic controls and native endpoint transports",
+      "summary": "The official library starts from its authors’ physical AMFlow boundary computed to 70 digits. The two native transports use the earlier authors’ s4 and s0 inputs; the native s0 trajectory passes a threshold. The earlier s4 table independently checks 740 compiled scalar coefficients and also supplies starting values to the native s4 route. The five ZT2[19] values are supplied only by the later archive.",
+      "scope": "The published funcs.m vector is stored output from the same library. Independent checks include a massive tadpole, a causal sunset, and a separate 80-digit substitution. Three fresh compiled calls reproduced the frozen 211-value vectors. None of these endpoint evaluation clocks includes production of the imported boundary data.",
+      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "convention": "Scaled differences are |z − r| / max(1, |r|). Pure relative differences divide by |r| and exclude coefficients with a zero reference.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-controls",
+        "pf501-review",
+        "pf501-manifest",
+        "febres",
+        "devoto",
+        "pf501-paper",
+        "pf501-basis",
+        "pf501-official",
+        "pf501-supplement"
+      ],
+      "measurements": [
+        {
+          "label": "Earlier s4 archive · native-table reference coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 740
+        },
+        {
+          "label": "Earlier s4 tables · binary64",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 6.52554051e-13
+        },
+        {
+          "label": "Earlier s4 tables · double-double",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 6.89463933e-28
+        },
+        {
+          "label": "Later archive only · ZT2[19] coefficients",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 5
+        },
+        {
+          "label": "Later s4 ZT2[19] · double-double",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 6.40421122e-30
+        },
+        {
+          "label": "Stored 2026 funcs.m · binary64 function comparison",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 4.47521393e-16
+        },
+        {
+          "label": "500 GeV · quad-double against native s4",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 1.00146241e-25
+        },
+        {
+          "label": "500 GeV · nonzero relative maximum vs native s4",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 5.741189835e-25
+        },
+        {
+          "label": "500 GeV · quad-double against native s0",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 2.65287534e-28
+        },
+        {
+          "label": "500 GeV · nonzero relative maximum vs native s0",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.833802757e-28
+        },
+        {
+          "label": "Analytic massive tadpole T1[1] · 500 GeV, quad-double",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 2.83598954e-64
+        }
+      ]
+    },
+    {
+      "id": "pf501-born",
+      "kind": "independent",
+      "label": "Existing mask-247 signed projection · two-master substitution",
+      "summary": "The compiled T1[78] and T1[79] masters reproduce the earlier raw and exp(2γ_E ε) Born projections. This tests the scalar inputs, roots, scale conversion and projection convention with the same rational IBP weights, graph numerators, colours and 16 helicities.",
+      "scope": "Changing the top labels alone or flipping a root shifts the observable. The paired beam/top exchange leaves these two master directions and their roots invariant. The shifts quoted here use a common double-double baseline. The replacement supplies a check of the existing two-row result at this event.",
+      "event": "Archived 500 GeV event, μ = mₜ = 173.3 GeV.",
+      "convention": "Bare unaveraged Born interference in GeV⁻². T1[78,79] already enter the mask 247 → 215 result.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-controls",
+        "pf501-review",
+        "feed247",
+        "feed247-rows",
+        "pf501-board"
+      ],
+      "measurements": [
+        {
+          "label": "D0937 + D0939 per nₗ · raw finite difference vs native s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.3988647e-32
+        },
+        {
+          "label": "D0937 + D0939 per nₗ · exp finite difference vs native s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.5459956e-32
+        },
+        {
+          "label": "D0496 · raw finite difference vs native s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.9431058e-31
+        },
+        {
+          "label": "D0496 · exp finite difference vs native s4",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.3603315e-31
+        },
+        {
+          "label": "Top-only exchange · D0496 raw finite shift at common precision",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0009998333489
+        },
+        {
+          "label": "Paired beam/top exchange · D0496 raw finite shift at common precision",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.01426082e-31
+        },
+        {
+          "label": "Opposite √C₂ sign · D0496 raw finite shift at common precision",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -0.04822276117
+        }
+      ]
+    },
+    {
+      "id": "pf501-stability",
+      "kind": "internal",
+      "label": "Working precision and persistent evaluator state",
+      "summary": "Binary64, double-double (about 31 decimal digits) and quad-double (about 62 digits) were run separately to measure precision sensitivity at fixed points. Substituting the functions into raw masters can amplify their numerical differences. At 500 GeV, all 320 positive native error estimates on each transport covered its quad-double differences, and the 50 zero-estimate coefficients agreed at the recorded precision. Twenty double-double comparisons lay outside the native s0 estimates. A same-precision fresh executable run tests reproducibility.",
+      "scope": "In the ordered sequence 500 GeV → paper1 → fresh → 500 GeV the printed vectors matched separate-process values. Visiting the fresh point immediately after 500 GeV gave a 5.84 × 10⁻¹⁴ scaled change in binary64. v5.0.1 can reuse stored quadrature measures depending on the numerical break points. These are observed sensitivities.",
+      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "convention": "Scaled differences are |z − r| / max(1, |r|). Pure relative differences divide by |r| and exclude coefficients with a zero reference.",
+      "source_ids": [
+        "pf501-release",
+        "pf501-results",
+        "pf501-controls",
+        "pf501-review",
+        "pf501-times",
+        "pf501-supplement",
+        "pf501-official"
+      ],
+      "measurements": [
+        {
+          "label": "Binary64 vs double-double · 211 functions",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 1.56141761e-13
+        },
+        {
+          "label": "Binary64 vs double-double · 745 scaled masters",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 2.75172307e-11
+        },
+        {
+          "label": "Double-double vs quad-double · 211 functions",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 1.82981503e-28
+        },
+        {
+          "label": "Double-double vs quad-double · 745 scaled masters",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 3.35727671e-27
+        },
+        {
+          "label": "Binary64 · adjacent 500 GeV → fresh point drift",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 5.83704404e-14
+        },
+        {
+          "label": "Double-double · adjacent 500 GeV → fresh point drift",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 1.22739747e-29
+        },
+        {
+          "label": "Fresh reviewer call at 500 GeV · double-double vs frozen same precision",
+          "kind": "accuracy",
+          "unit": "scaled difference",
+          "value": 0.0
+        }
+      ]
+    },
     {
       "id": "raw500-packets",
       "kind": "internal",
@@ -6756,7 +7507,7 @@
       "kind": "independent",
       "label": "Seven-line mask 247 → 215 · T1[78] and T1[79]",
       "summary": "All 297 occupied parent words reduce to daughters. Four orderings at one independent field point reproduced the two invariant daughter directions, and two native subloop orderings agree as functions of ε across 42 columns. A separate rational-regulator check reproduced the signed Born sums on both rows.",
-      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. A later release supplies two top directions of the 245 daughter. Its lower sectors and four other non-scaleless daughters remain open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition.",
+      "scope": "The projection includes 75 native-direct and 222 induced parent words. Of the 550 daughter labels, 115 overlap the earlier 438-word source and 435 are new there. A later release supplies two top directions of the 245 daughter. Its lower sectors and four other non-scaleless daughters remain open. Seventeen lower canonical rows in the default whole-word diagnostic depend on the decomposition. A compiled PentagonFunctions++ substitution independently checks the two existing top rows using the archived rational weights.",
       "event": "Archived 500 GeV gg event, μ = mₜ = 173.3 GeV, mH = 125 GeV, sixteen helicities.",
       "convention": "Unaveraged bare 2 Re⟨B|M₂⟩ in GeV⁻² with unit couplings. The columns use the raw measure and the finite part after multiplication by exp(2γᴱε). D0937+D0939 is per light flavour, D0496 is one zero-light graph. Displayed projections use s4. The last Born mass normalization is exactly 1733/10 GeV. Bounds shown propagate the primary s4 transport uncertainty. The D0496 alternative fit measures a separate sensitivity.",
       "source_ids": [
@@ -6764,7 +7515,8 @@
         "feed247-rows",
         "feed247-review",
         "feed247-review-doc",
-        "feed245"
+        "feed245",
+        "pf501-results"
       ],
       "measurements": [
         {
@@ -9596,6 +10348,84 @@
       "id": "raw500-board",
       "title": "Project board #212 · restored fixed-event Cartesian numerators",
       "url": "https://lvwerra-physics-board.hf.space/#msg/212"
+    },
+    {
+      "id": "pf501-release",
+      "title": "Compiled PentagonFunctions++ v5.0.1 physical ttH benchmark",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/README.md",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-results",
+      "title": "Compiled physical functions, masters and signed two-row comparisons",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/results.json",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-controls",
+      "title": "Native overlap, signed crossing, nonzero relative and Gamma controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/review-controls.json",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-review",
+      "title": "Independent scientific review of the compiled ttH benchmark",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/REVIEW.md",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-manifest",
+      "title": "Exact chart, source, substitution and boundary provenance",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/manifest.json",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-times",
+      "title": "Original build, function-vector, per-event and full projection timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/timings.json",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-supplement",
+      "title": "Fresh calls, point-order effects and corrected timing instrumentation",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/timing-supplement.json",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-vectors",
+      "title": "Twenty-one frozen complex function vectors from the compiled runs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/compiled-values.json.gz",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-basis",
+      "title": "Published master substitutions and numerical boundary tables",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fca6eedc72d74a6084219ba8c628673deecefa5b/benchmarks/oracle/compiled_tth/public-basis.json.gz",
+      "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pf501-official",
+      "title": "Official PentagonFunctions++ v5.0.1 source for ttH_Nf_set",
+      "url": "https://gitlab.com/pentagon-functions/PentagonFunctions-cpp/-/tree/f7c3dca2fd4b1e697a3f73edf863f7cc5f71e8c6"
+    },
+    {
+      "id": "pf501-paper",
+      "title": "Devoto, Kraus and Page · AMFlow boundary and Table 2 timing sample",
+      "url": "https://arxiv.org/html/2611.12661v1#S5"
+    },
+    {
+      "id": "pf501-board",
+      "title": "Project board #213 · compiled physical ttH master benchmark",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/213"
     }
   ]
 }
