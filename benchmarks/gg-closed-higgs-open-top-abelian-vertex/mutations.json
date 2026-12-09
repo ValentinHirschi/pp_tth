@@ -1,0 +1,21 @@
+{
+ "wrong_causal_sheet": {"mutation": {"use_control": "wrong_sheet_plus_i0"}, "what": "+i0 sheet for the on-shell vertex, TriangleS and boxes"},
+ "drop_pauli_F2": {"mutation": {"use_control": "drop_pauli_F2"}, "what": "transverse magnetic form factor dropped"},
+ "vertex_sign_flip": {"mutation": {"use_control": "vertex_sign_flip"}, "what": "one-loop vertex with the wrong overall sign"},
+ "born_projection_only": {"mutation": {"use_control": "offshell_vertex_born_projection_only"}, "what": "non-Born part of the off-shell vertex dropped"},
+ "no_hv_evanescent": {"mutation": {"use_control": "vertex_without_hv_evanescent"}, "what": "HV (D-4) numerator terms of the vertices dropped"},
+ "colour_CF": {"mutation": {"use_control": "colour_CF_instead_of_CF_minus_CA_half"}, "what": "C_F instead of C_F - C_A/2"},
+ "drop_parent_eps2": {"mutation": {"drop_parent_eps2": true}, "what": "parent eps^2 omitted (truncated parent depth)"},
+ "furry_flip": {"mutation": {"furry_flip": true}, "what": "reversed closed-loop boxes with the wrong Furry sign"},
+ "halved_observable": {"mutation": {"halve_observable": true}, "what": "<B|M2> released as 2<B|M2>"},
+ "wrong_scale_log": {"mutation": {"wrong_scale": true}, "what": "scale transport with ln(1/m_t^2) instead of 2 ln(1/m_t^2)"},
+ "discard_box_quadrature": {"mutation": {"drop_source": "box"}, "what": "box quadrature/contour source discarded from u"},
+ "discard_all_quadrature": {"mutation": {"no_variations": true}, "what": "all variation sources discarded (rounding floor only)"},
+ "order_shifted_u": {"mutation": {"order_shift_u": true}, "what": "allowance assigned to the wrong order"},
+ "re_im_swapped_u": {"mutation": {"swap_component_u": true}, "what": "2Re and 2Im allowances interchanged"},
+ "signed_transport_of_u": {"mutation": {"signed_u_transport": true}, "what": "allowance transported with signed coefficients (magnitudes not taken)"},
+ "exp_u_not_transported": {"mutation": {"exp_u_not_transported": true}, "what": "exp-measure allowance not transported"},
+ "cancelling_set_aggregation": {"mutation": {"cancelling_aggregation": true}, "what": "set allowance from a signed (cancelling) sum"},
+ "spin_sum_zero_per_helicity": {"mutation": {"zero_misuse_helicity": true}, "what": "spin-summed Compton 2Im zero applied to single helicities"},
+ "reference_zero_in_other_gauge": {"mutation": {"ref_zero_at_ref_top": true}, "what": "TriangleS reference-selected zeros assumed in the top-momentum reference"}
+}

@@ -1,0 +1,221 @@
+# gg → tt̄H, Class B: the 28 Abelian open-top vertex graphs (bare HV, through ε¹)
+
+Portable release of the 28 directed two-loop graphs of class B. Each one is a closed one-loop top parent, with the Higgs on the
+closed loop, times a one-loop Abelian correction of the open top line. The colour factor relative to the parent is
+−1/6 = C_F − C_A/2. The release covers both public events (`archived`, 500 GeV; `authors1TeV`, 1 TeV), μ = mₜ and
+μ² = 1 GeV², the raw and exp measures, and orders ε⁻²…ε⁺¹, per graph, per helicity and per set. It replaces the producer
+milestone `b49a822f…` (kept byte for byte under `fixtures/producer/`) and answers the review `a6df04c6…`, which is kept under
+`fixtures/review/`.
+
+```
+python -B verify.py               # 106 gates + byte-for-byte rebuild of results.json, TABLES.md, OLD_VS_NEW.md,
+                                  #   graph_helicities.json.gz (standard library only, ~40 s)
+python -B verify.py --mutations   # + 19 mutations of physics and error model, each must be rejected (~3 min)
+# regenerate the run files (numpy + mpmath; one single-threaded worker per event):
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m calc.cli run --point archived --out runs/archived.json.gz
+#   --quick         the G9 production subset (runs/*.g9.json.gz)
+#   --nominal-only  the second-stack replay (runs/*.altstack.json.gz)
+```
+
+Current result: **104 / 106 gates pass, 0 failures, and 2 declared unmet review targets** (G8 strict, one per
+event; see below). **19 / 19 mutations are rejected.** Numbers are in `results.json` and `TABLES.md` (generated). The
+old-vs-new comparison, with every denominator stated, is in `OLD_VS_NEW.md` (generated).
+
+## Scope and what is not claimed
+
+- **Observable.** 2⟨B|M₂⟩ in GeV⁻², colour summed, bare HV, coefficients of εⁿ (n = −2…1). It is given per helicity
+  (`graph_helicities.json.gz`) and summed over the 16 helicities. Spin sums are not helicity amplitudes.
+- **Sets.** all28, the vertex kinds V1 (12, on-shell K vertex) / V2 (8, beam-gluon Compton) / V3 (8, bridge Compton),
+  direct16 / not_direct12, the six parent classes (Box 6, TriangleS 2, TriangleR1 2, TriangleR2 2, ComptonR1 8,
+  ComptonR2 8), and each graph.
+- **Maximum supported depth: ε¹.** The vertices are computed through ε¹ (off-shell) and ε² (on-shell F1/F2). The parents
+  are computed through ε².
+- **Gauge.** Class B alone depends on the gauge reference. The top-momentum reference moves all28 by 2.1–3.6 % at 500 GeV
+  and 5.8–9.1 % at 1 TeV, and the Box class by 2 % and up to 481 % (gate G10). The opposite-beam reference used here
+  makes TriangleS (D2690, D2692) vanish exactly at h₁ ≠ h₂ (helicity indices 4–11, rule Z3). These zeros are
+  **selected by the reference, not structural**: with the top-momentum reference the same helicities are nonzero.
+- **Not claimed.** No subtotal with classes A, C or D or any other closed-Higgs class. No combined ε¹. No renormalised or
+  physical quantity. The gauge-complete amplitude does not follow from adding the 92 or the 180 graphs.
+- **Coverage (directed IDs only).** The released packages now cover the public second-loop-open-top set:
+  A8 + B28 + C32 + D24 = 92. The closed-Higgs set is covered as 52 (VP) + 18 (gauge/ghost triangles)
+  + 18 (four-gluon contacts) + 92 = 180. The sets are pairwise disjoint and equal to `census_classA.select()`. D24 is
+  released through ε⁰ (finite part) only; A8, B28 and C32 through ε¹.
+
+## Conventions
+
+- Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop. The exp measure multiplies the two-loop result by e^{2γ_E ε}.
+- Only μ = mₜ in the raw measure is computed. The other three scale/measure combinations follow from the exact series map
+  M → e^{aε}M, with a = 2 ln(1/mₜ²) for the scale and a = 2γ_E for the measure, evaluated in 50-digit decimal
+  arithmetic. The scale transport is checked against a full direct μ² = 1 recomputation of every component (a control).
+- States, helicity labels and the Born follow the earlier closed-Higgs releases. Gluons use the opposite beam as reference.
+- **Exact zeros**, each with a numerical proof at every scale and measure:
+  - Z1: ε⁻² of every graph. No factorised cell has o + k = −2.
+  - Z2: the spin-summed 2Im of every Compton (V2/V3) graph. All invariants are below threshold.
+  - Z3: the reference-selected TriangleS helicities described above.
+
+  An exact zero carries value 0 and allowance 0.
+
+## Calculator (`calc/`)
+
+The computation factorises: graph(h) = Σ C(o,k) over vertex order o × parent order k. The cells are written per graph and
+helicity to `runs/*.json.gz`.
+
+| component | rule L1 (production) | L0 (alternative) | L2 (refined, coverage test) | chart |
+|---|---|---|---|---|
+| on-shell K vertex F1/F2 (mp, contour) | 56 GL/leg, h 0.35 | 40, h 0.22 | 80, h 0.35 | h 0.28 |
+| off-shell Compton vertex (mp, 2-sector, tanh-sinh, umax 4.4) | n 121 | 91 | 181 | – |
+| closed triangles R1/R2 (below threshold) | 48 GL | 32 | 64 | – |
+| closed TriangleS (above threshold) | 10×32, λ 1.2 | 6×32, λ 0.8 | 14×40, λ 1.2 | λ 1.0 |
+| six closed boxes, 2D massless-edge reduction, 500 GeV | EDGES_500_A, 24, λ 2.5 | EDGES_500_B, 24, λ 2.0 | 500_A, 32, λ 2.5 | λ 2.0 |
+| six closed boxes, 1 TeV | EDGES_1T_A, 24, λ 2.0 | EDGES_1T_B, 24, λ 2.5 | 1T_A, 32, λ 2.0 | λ 2.5 |
+
+- **Boxes.** The clustered 2D route uses the review's `EDGES_*` panel edges. In the nominal run all six directed
+  boxes are integrated, so Furry reversal is checked rather than assumed: the reversal spread is 1.6e-13 at 500 GeV and
+  8.3e-13 at 1 TeV. The variations obtain the three reversed boxes by Furry.
+- **On-shell legs.** The off-shell Compton vertex and the self-energies of its WTI use the mass-shell projections of the
+  external t and t̄, evaluated in mp. The public momenta are binary64, so pₜ² − mₜ² ≈ 2e-16 mₜ². Inside the sector
+  integrand that offset leaves a 1e-13 Ward-identity floor at ε¹. With exact on-shell legs the WTI converges
+  exponentially (≤ 2.2e-25 at L1).
+- **Shared code.** `vertex.py`, `parents.py`, `box2d.py` and `census.py` derive from the review's independent scripts
+  (copies under `fixtures/review/scripts/`). The changes are import paths, the HV-evanescent switch used by a control,
+  truncation of their test drivers, and a stdlib `derive()`.
+
+## Allowance (error model)
+
+At μ = mₜ in the raw measure, the allowance for graph g, helicity h, order n and component c ∈ {2Re, 2Im} is
+
+    u(g,h,n,c) = Σ_sources max_{L0, chart} |c(variation − nominal)| + ρ Σ|cells(g,h,n)|,   ρ = 2⁻⁴⁵ ≈ 2.8e-14
+
+- **Sources:** on-shell vertex, Compton vertex, real triangles, TriangleS, boxes. Each variation changes its component
+  at every order, so the parent errors are order specific. The ε² parent drives ε¹ through the F1 pole.
+- **Transport.** The allowance is carried to μ² = 1 and to the exp measure per cell, *before any aggregation*, by the
+  non-cancelling linear map u′ₙ = Σⱼ |a|ʲ/j! uₙ₋ⱼ.
+- **Aggregation.** Sets add u over graphs, helicities and sources without cancellation (u_cons, the quoted value). The
+  correlated alternative u_signed transports each source's signed variation and sums it before taking |·|; it is
+  published alongside.
+- **No extra multiplier.** The observable 2⟨B|M₂⟩ is already doubled, and no further safety factor is applied.
+- **Coverage is tested independently** on every cell, with the refined rule L2 for each source alone and for all
+  sources combined. 10 368 cells per event are tested. The largest ratio of shift to allowance is 0.70 at 500 GeV
+  (TriangleS) and 0.48 at 1 TeV (real triangles). The direct μ² = 1 recomputation and the second-stack replay are also
+  tested on every cell (largest ratio 0.11).
+- **How ρ was set.** It is the floor for rounding under cancellation inside a contracted cell. It was set after
+  measuring that the largest need of any L2, direct μ² = 1 or second-stack difference is 1.1e-14 Σ|cells|. A first
+  choice of 64 ulp left one 1 TeV real-triangle cell uncovered (ratio 1.33), so this is a post-measurement choice.
+- **Mutations.** Every gate is also exercised by `mutations.json`. Each mutation must make at least one gate fail:
+  - discarded box or all quadrature sources;
+  - u on the wrong order;
+  - Re/Im swapped;
+  - signed instead of |·| transport;
+  - exp u not transported;
+  - cancelling set aggregation;
+  - spin-sum zero applied per helicity;
+  - reference zeros assumed in the other gauge;
+  - wrong scale log;
+  - wrong sheet, dropped F2, vertex sign, Born-projected Compton vertex, no HV evanescent terms, C_F colour;
+  - dropped parent ε², Furry sign, halved observable.
+
+## The review's targets G1–G10, evaluated individually
+
+| target | result | measured |
+|---|---|---|
+| G1 componentwise, zero-preserving, transported u; 100 % coverage | **met** | (a) ε⁻² exact 0; (b) spin-summed V2/V3 2Im exact 0; (c) L2 shifts covered on 100 % of cells; (d) μ² = 1 / exp u equal the exact abs transport to 2e-16 |
+| G2 six-box class vs public 759b99e ≤ 1e-11 at ε⁰, ε¹, ε² | **met** | 500 GeV 1.14e-12 / 9.94e-13 / 2.91e-12; 1 TeV 2.00e-12 / 4.75e-13 / 1.37e-12 (exp, complex). Raw, signed 2Re/2Im ≤ 3.4e-12. Refined rule moves the class by 3.6e-14 / 6.4e-13. The coordinator's primary 2D receipt `ec5007b9` is reproduced to 3.6e-14 at 500 GeV and to 1.1e-12 at 1 TeV, which is within 2× the Furry spread (the receipt takes the reversed boxes from Furry) |
+| G3 MadLoop ε⁻¹ anchor, all 6 classes | **met** | 500 GeV: Box 1.8e-11, others ≤ 9.9e-13. 1 TeV: Box 3.3e-11, ComptonR1 1.6e-12 (limit 1.2e-11), others ≤ 3.7e-13. Where MadLoop deviates by more than the release allowance, the producer engine (or 759b99e for the Box) agrees with the release to ≤ 0.2× that deviation and differs from MadLoop by the same amount, so these deviations are MadLoop's |
+| G4 F2: Schwinger, analytic + dispersion, wrong sheet | **met** | Schwinger ≤ 3e-46; F2(ε⁰) vs analytic / dispersion ≤ 8.9e-33; wrong sheet shifts F2 by 199 % / 179 % (complex conjugate) |
+| G5 Compton WTI ≤ 1e-13 (Route 1) and ≤ 1e-22 (Route 2); non-Born control ≥ 25 % | **met** (with a caveat on Route 2) | WTI ≤ 5.1e-32 (500 GeV), ≤ 2.2e-25 (1 TeV) at L1; L0 1.2e-19, L2 2.7e-37. The 1e-22 level is reached by the single mp route with exact on-shell legs; **no second algorithm is shipped**. Dropping the non-Born part moves the 16 Compton graphs by 56 % / 35 % (500 GeV, ε⁰/ε¹) and 74 % / 262 % (1 TeV). The sign flip violates the WTI by 2 |
+| G6 exact rational Fierz colour | **met** | All 28 routes give −1/6 exactly, with zero remainder, using Fractions only and no float call (gate scans the source) |
+| G7 single revision, no private paths, ≥ 2 stacks ≤ 1e-14 | **met** | All run files (production, variations, ref_top, direct μ² = 1, controls, G9 subset, second stack) record the sha256 of exactly this `calc/`. Python 3.12.13 / NumPy 2.4.4 / mpmath 1.3.0 reproduces every nominal cell of Python 3.14.7 / NumPy 2.5.1 / mpmath 1.4.1 **bit for bit** (difference 0). The verifier rebuilds every generated file identically on both stacks; float and complex sums are exactly rounded (`math.fsum`). No absolute private path appears in any package file |
+| G8 transport exactness: direct vs transported ≤ 1e-14 on every cell | **transport met; strict direct comparison NOT met** | Transport is exact decimal algebra: composition and round trip agree to ≤ 8.5e-48. The **direct float64 μ² = 1 recomputation** differs from the transport by up to **2.2e-14 (500 GeV) and 5.3e-13 (1 TeV)** of the cell value, in Box cells only (non-box ≤ 4.5e-14). Cause: the box tensors themselves agree direct vs transported to 2.7e-15 of their scale, but their contraction with the open-top current cancels about 150×. The direct values are inside the allowance on every cell (ratio ≤ 0.11). This is a limit of the float64 control, not of the release values |
+| G9 ≤ 300 s / point, 1 single-threaded worker, ≤ 2 GB; boxes ≤ 1e-11 at 500 GeV | **met** | Production subset: all 28 graphs, nominal with six directed boxes, L0 variations, ref_top, controls and anchors; both scales and measures by transport. **252.2 s wall / 240.6 s CPU / 124 MiB** at 500 GeV and **207.8 s / 191.1 s / 121 MiB** at 1 TeV. Measured end to end on the shared host, two workers concurrently, load average 670–1120 on 384 cores. Every directed box (spin-summed parent, ε⁰..ε²) moves ≤ 1.4e-13 (500 GeV) and 1.1e-12 (1 TeV) under the refined rule |
+| G10 class isolation, gauge, depth documentation | **met** | This README and `results.json` → `scope` |
+
+The full runs, including L2 and chart variations, the direct μ² = 1 recomputation and all controls, took 747.9 s wall /
+700.8 s CPU (500 GeV) and 534.6 s / 504.2 s (1 TeV), at ≤ 277 MiB.
+
+## The review's objections
+
+- **OBJ-1 (mu1 quadrature dropped).**
+  - Re-derived from the fixtures. For D4810, archived, μ² = 1, raw, ε¹, the observed change of 2⟨B|M₂⟩ under the
+    producer's m4 = 64 variation is 1.9139595456e-12, against the producer's u of 5.4446483531e-15. The ratio is
+    **351.5304243**.
+  - The review's **703.0608486 is 2× that ratio**: an extra safety factor applied to the already doubled observable,
+    not a second doubling.
+  - The cause is confirmed in `make_summary.py`: the variation path is hardcoded to `-mt-` and guarded by `sc == "mt"`.
+  - Resolved: no variation is matched by scale any more. Allowances are transported per cell, and the direct μ² = 1
+    run is kept only as a control.
+- **OBJ-2 (error methodology).**
+  - Both review allowances are reproduced from source for all28, archived, μ² = 1, exp, ε¹:
+    - audit (`post_unblind_audit.py`): (1.0732011e-11, 2.6718898e-11), 641.0799754 × the producer u;
+    - milestone (`build_final_milestone.py`): (2.1471085e-11, 5.3423074e-11), 1281.806718 ×.
+  - Their ratio is 2.0007 / 1.9994. The quadrature term carries 99.75 % / 99.84 % of the audit allowance. The
+    milestone formula with a 1× factor reproduces the audit to 0.3 % / 0.1 %.
+  - Both are *model allowances*, not a measured discrepancy of central values.
+  - Resolved by the error model above. The release allowance at that cell is (8.6e-16, 6.3e-16). It is smaller because
+    the 2D box route is about 10³ more precise than the producer's 3D boxes, and the refined-rule test confirms it.
+- **OBJ-3 (759b99e omitted).** Resolved by G2.
+- **OBJ-4 (private paths, unpinned variations, float colour).** Resolved by G6 and G7. Only the maintainer tool
+  `provenance/build_fixtures.py` names the campaign directories it copied from. Fixture copies replace absolute roots by
+  `<PP_TTH_ROOT>` / `<PYTHON_ENV>` and record the original sha256.
+- **OBJ-5 (cost).** Resolved by G9: 252 s and 208 s per event, against the producer's 15 244 s for both.
+
+## Old vs new
+
+`OLD_VS_NEW.md` lists, for every graph × scale × measure × order × component at both events:
+- the producer's central value and published u;
+- the review's recomputed producer allowance;
+- the new value and allowance;
+- |new − old| / (u_new + u_review), and u_new / u_old.
+
+The producer values agree with the release in every cell. The maximum ratio is 0.10 for non-box graphs (500 GeV) and
+0.007 for box graphs. Producer values in cells that are exact zeros of the release are float noise (≤ 1.5e-39); they are
+compared against the zero-proof tolerance. The producer's central values, variations, logs and scripts are preserved
+byte for byte under `fixtures/producer/`.
+
+## Reach of the external anchors
+
+- **MadLoop** (`closed_higgs_classes.csv`) checks each parent class at ε⁰, per helicity and summed. It therefore
+  anchors only the two-loop ε⁻¹ of each class sum, through the vertex pole.
+- **759b99e** checks only the six-box class sum (not single topologies, not helicities) at ε⁰…ε².
+- **Topology (single-graph) values** have no external anchor. They rest on the factorisation, convergence under all
+  rule levels, Furry reversal, the agreement with the producer's independent engine (old vs new), the vertex
+  identities and the controls.
+- MadLoop's own precision limits the comparison at 1e-13…3e-11. This is demonstrated by the producer-vs-MadLoop
+  comparison in gate G3.
+
+## Independence taxonomy
+
+| check | independent of the release code? |
+|---|---|
+| producer central values (3D boxes, PV Compton, float lstsq colour) | yes, independent engine |
+| public 759b99e six boxes, MadLoop classes | yes, external |
+| analytic F1 pole / F2 / dispersion / Schwinger, WTI with independently computed self-energies | analytic or identity |
+| coordinator 2D receipts | same 2D lineage as the release |
+| the review's blind predictions | same lineage (the release code derives from them) |
+| L0 / L2 / chart, direct μ² = 1, second stack | internal convergence and portability |
+
+## Blind vs post-unblinding
+
+Every choice in this release was made after the producer and review values were public:
+- the L1 TriangleS rule 10×32, λ 1.2: the review's post-unblinding refinement; its blind rule is L0 here;
+- the Compton rule n = 121 with exact on-shell legs;
+- ρ = 2⁻⁴⁵;
+- the gate thresholds for G10 and the controls, after seeing the 500 GeV Box gauge shift (2 %) and the evanescent
+  terms entering only at ε¹.
+
+## Limitations
+
+- G8 strict is not met by the float64 direct μ² = 1 control (above).
+- Route 2 of G5 is not a separate algorithm.
+- The on-shell vertex spread between rule levels is ≤ 3e-28 (mp), below double precision. Its variation therefore
+  contributes 0, and that source is covered by ρ.
+- The machine was heavily shared during the timing runs, so wall times include contention.
+
+## Files
+
+- `calc/`: the calculator.
+- `classb.py`: data model, transport, allowance.
+- `verify.py`: gates, tables, mutations.
+- `runs/`: run files, `pins.json` and the logs, which include the load average.
+- `fixtures/`: pinned evidence, `pins.json` and `public-pins.json`.
+- `mutations.json`
+- `provenance/build_fixtures.py`: maintainer tool.
