@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c",
+  "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1349,6 +1349,36 @@
       "id": "sh33-board",
       "title": "Project board #214 · 33 single-heavy gg graphs with an open-line Higgs",
       "url": "https://lvwerra-physics-board.hf.space/#msg/214"
+    },
+    {
+      "id": "sh61-release",
+      "title": "Single-heavy gg · 28 gluon/ghost graphs and the 61-route union · conventions and evidence",
+      "path": "benchmarks/gg-single-heavy-gluon-ghost/README.md",
+      "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9"
+    },
+    {
+      "id": "sh61-results",
+      "title": "Single-heavy gg · 28 and 61 signed series, error sources, reference shifts and controls",
+      "path": "benchmarks/gg-single-heavy-gluon-ghost/results.json",
+      "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9"
+    },
+    {
+      "id": "sh61-costs",
+      "title": "Single-heavy gg 28 · symbolic build, per-event and UV-identity process timings",
+      "path": "benchmarks/gg-single-heavy-gluon-ghost/costs.json",
+      "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9"
+    },
+    {
+      "id": "sh61-provenance",
+      "title": "Single-heavy gg 28 · pinned inputs including the 33 release",
+      "path": "benchmarks/gg-single-heavy-gluon-ghost/provenance.json",
+      "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9"
+    },
+    {
+      "id": "sh61-verify",
+      "title": "Single-heavy gg 28 and 61 · standard-library verifier with 14 rejected mutations",
+      "path": "benchmarks/gg-single-heavy-gluon-ghost/verify.py",
+      "revision": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9"
     }
   ],
   "milestones": [
@@ -1546,7 +1576,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -1632,6 +1662,19 @@
             "s4",
             "raw"
           ]
+        },
+        {
+          "label": "500 GeV · 61 single-heavy open-Higgs routes · raw finite 2Re, beam reference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "raw_2Re",
+            "central",
+            4
+          ]
         }
       ],
       "source_ids": [
@@ -1658,7 +1701,9 @@
         "sh33-release",
         "sh33-table",
         "mask220",
-        "mask220-born"
+        "mask220-born",
+        "sh61-release",
+        "sh61-results"
       ]
     },
     {
@@ -3105,6 +3150,227 @@
           "unit": "s",
           "value": 3.068
         }
+      ]
+    },
+    {
+      "id": "sh61-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Single-heavy gg · 28 gluon/ghost graphs · one symbolic build and per-event evaluation",
+      "summary": "An event-independent symbolic build of all 28 graphs, exact in D, s and mₜ², took 242.4 s once. Each event then took 5.1–5.7 s per process for both normalisations, 16 helicities and the shared-contraction check, including interpreter start; a fresh event costs the same. Evidence runs with the direct simplex and contour variations took 13.0–14.9 s.",
+      "scope": "Each listed evaluation is a complete 28-graph event run; the 640 GeV coordinate control re-evaluates on the exact rational chart and took 8.15 s. One-scale factorised one-loop × one-loop skeletons only. These costs say nothing about the 778 coupled or 180 closed-Higgs routes. The pinned 33 have their own cost records.",
+      "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
+      "convention": "One process per run, one BLAS/OpenMP thread, shared host. GNU time process wall and CPU include interpreter start, imports and JSON output.",
+      "measurements": [
+        {
+          "label": "Cold symbolic build, all 28 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "symbolic_build",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "Cold symbolic build · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "symbolic_build",
+            "user_cpu_s"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500mu1",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500mu1",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "640 GeV · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "640",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "640 GeV · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "640",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "700 GeV · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "700",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "700 GeV · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "700",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "Fresh 750 GeV · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "750",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "Fresh 750 GeV · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "750",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "1 TeV · full event evaluation, top-reference run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "1000",
+            "top",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "1 TeV · full event evaluation, coordinate-control run · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "1000",
+            "chart",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "500 GeV · evidence run with simplex and contour variations · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500",
+            "evid",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "500 GeV · light-sibling reconstruction · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "events",
+            "500",
+            "light_sibling",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "Exact UV residues, one ghost sign · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "sh61-costs",
+            "uv_identities",
+            "ghost_sign_minus1",
+            "process_wall_s"
+          ]
+        },
+        {
+          "label": "Remaining 958 single-heavy routes",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured: the 778 coupled and 180 closed-Higgs routes need other methods."
+        }
+      ],
+      "source_ids": [
+        "sh61-release",
+        "sh61-costs"
       ]
     },
     {
@@ -7984,7 +8250,7 @@
       "kind": "independent",
       "label": "33 of 1,019 single-heavy gg routes · open-line Higgs current",
       "summary": "A closed massive bubble and both orientations of a three-gluon triangle each multiply the same eleven open-top currents. Stable IDs select 33 distinct diagrams from the 1,019 routes with one closed top and no light trace.",
-      "scope": "The other 986 routes include coupled loops and closed-line Higgs diagrams. This fixed-event partial result belongs to the bare two-loop Born interference. The single-heavy UV addition and the full one-loop square have their own records. The complete bare and UV-renormalized coefficients require the other graph classes. A hard remainder additionally requires IR subtraction.",
+      "scope": "The other 986 routes include coupled loops and closed-line Higgs diagrams. This fixed-event partial result belongs to the bare two-loop Born interference. The single-heavy UV addition and the full one-loop square have their own records. The complete bare and UV-renormalized coefficients require the other graph classes. A hard remainder additionally requires IR subtraction. Release 10d0ffc adds the 28 gluon/ghost graphs, giving 61 factorised open-Higgs routes; see its separate records.",
       "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge and +i0. Bare 2 Re Σ B* M₂ in GeV⁻² per unit nₕ with nₗ⁰, summed over all 16 physical helicities and SU(3) colours without initial averages. gₛ = |gHtt| = 1. The exponential form multiplies the raw series by exp(2γE ε).",
       "source_ids": [
@@ -8991,6 +9257,440 @@
             5
           ]
         }
+      ]
+    },
+    {
+      "id": "sh61-scope",
+      "kind": "independent",
+      "label": "61 of 1,019 single-heavy gg routes · 28 gluon/ghost graphs join the open-line 33",
+      "summary": "The selector reads all 5,678 directed two-loop routes and finds 1,019 with one closed top and no light trace. The 28 new graphs have a massive closed bubble or triangle joined to a gluon loop (16) or a ghost loop (12). They are disjoint from the pinned 33, so the union has exactly 61 factorised open-Higgs routes. Four are scaleless zeros; two more vanish only for the opposite-beam reference.",
+      "scope": "958 single-heavy routes remain: 778 coupled-loop and 180 factorised with the Higgs on the closed top. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling.",
+      "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
+      "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "One closed top and no light trace",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "one_closed_top_routes"
+          ]
+        },
+        {
+          "label": "New gluon-loop graphs",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "counts",
+            "pure_gluon"
+          ]
+        },
+        {
+          "label": "New ghost-loop graphs",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "counts",
+            "ghost"
+          ]
+        },
+        {
+          "label": "Factorised open-Higgs union",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "union61"
+          ]
+        },
+        {
+          "label": "Remaining single-heavy routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "remaining_one_closed_top_routes"
+          ]
+        },
+        {
+          "label": "Remaining · coupled loops",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "counts",
+            "nonfactorised"
+          ]
+        },
+        {
+          "label": "Remaining · Higgs on the closed top",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "sh61-results",
+            "inventory",
+            "counts",
+            "closed_H"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sh61-release",
+        "sh61-results",
+        "sh61-provenance",
+        "sh33-release"
+      ]
+    },
+    {
+      "id": "sh61-finite",
+      "kind": "independent",
+      "label": "Bare single-heavy 28 and 61 · signed finite Born interference and corrected 61 errors",
+      "summary": "With the opposite-beam reference at μ = mₜ, the 28 gluon/ghost graphs give raw finite 2Re +2.186901952 × 10⁻⁶ GeV⁻² at 500 GeV and +6.461475482 × 10⁻⁷ at 1 TeV. The 61-route union gives +1.886954844 × 10⁻⁶ and +6.265595540 × 10⁻⁷. At 500 GeV and μ² = 1 GeV² the corrected 61 finite raw 2Re error has a 2.358 × 10⁻¹³ signed grid term and a 3.80 × 10⁻¹³ total modelled error; the earlier 1.6 × 10⁻¹³ is retracted.",
+      "scope": "Neither set is a physical amplitude: both depend on the polarisation reference, and 958 routes are open. The 61 errors come from the 33 and exceed the 28 errors by six or more orders. The 61 series stop at ε¹, whose 33 part rests on native J⁽¹⁾ with empirical errors. Errors are measured responses, not rigorous bounds.",
+      "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
+      "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square. The exponential form multiplies the raw series by exp(2γE ε).",
+      "measurements": [
+        {
+          "label": "28 · 500 GeV, μ = mₜ · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "events",
+            "500",
+            "groups",
+            "union28",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "28 · 1 TeV, μ = mₜ · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "events",
+            "1000",
+            "groups",
+            "union28",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "28 · 500 GeV, μ² = 1 GeV² · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "events",
+            "500mu1",
+            "groups",
+            "union28",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ = mₜ · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ = mₜ · raw finite 2Re modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "raw_2Re",
+            "modelled_absolute_error",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ = mₜ · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "exp_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ = mₜ · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "raw_2Im",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 1 TeV, μ = mₜ · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "1000",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 1 TeV, μ = mₜ · raw finite 2Re modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "1000",
+            "raw_2Re",
+            "modelled_absolute_error",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ² = 1 GeV² · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500mu1",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ² = 1 GeV² · signed grid term",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500mu1",
+            "raw_2Re",
+            "components",
+            "open33_native_grid_signed_transport",
+            4
+          ]
+        },
+        {
+          "label": "61 · 500 GeV, μ² = 1 GeV² · total modelled error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500mu1",
+            "raw_2Re",
+            "modelled_absolute_error",
+            4
+          ]
+        },
+        {
+          "label": "61 · 640 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "640",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        },
+        {
+          "label": "61 · 700 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "700",
+            "raw_2Re",
+            "central",
+            4
+          ]
+        }
+      ],
+      "source_ids": [
+        "sh61-release",
+        "sh61-results",
+        "sh61-verify",
+        "sh33-release",
+        "sh33-table"
+      ]
+    },
+    {
+      "id": "sh61-reference",
+      "kind": "internal",
+      "label": "Single-heavy 28 and 61 · gluon polarisation reference dependence and sign flip at 1 TeV",
+      "summary": "Moving both gluon references from the opposite beam to the top momentum leaves the 33 unchanged within 10⁻¹⁵ GeV⁻² but shifts the 28, and so the 61. The 61 finite raw 2Re moves by −2.8 % at 500 GeV, −42 % at 640 GeV, −48 % at 700 GeV and −125 % at 1 TeV, where it changes sign from +6.266 × 10⁻⁷ to −1.583 × 10⁻⁷ GeV⁻².",
+      "scope": "The one-loop building blocks are BRST complete, but the coupled graphs that would restore reference independence are missing. Only Feynman gauge is implemented, so no ξ variation was run. The two reference-dependent zeros D1815 and D1826 become nonzero with the top reference.",
+      "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
+      "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · Δ raw finite 2Re, top minus beam",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "500",
+            "polarisation_reference",
+            "raw_2Re",
+            "union61_top_minus_beam",
+            4
+          ]
+        },
+        {
+          "label": "1 TeV · Δ raw finite 2Re, top minus beam",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "1000",
+            "polarisation_reference",
+            "raw_2Re",
+            "union61_top_minus_beam",
+            4
+          ]
+        },
+        {
+          "label": "1 TeV · 61 raw finite 2Re with top reference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "union61",
+            "1000",
+            "polarisation_reference",
+            "raw_2Re",
+            "union61_top_reference",
+            4
+          ]
+        },
+        {
+          "label": "1 TeV · shift relative to the beam-reference 61",
+          "kind": "other",
+          "unit": "%",
+          "value": -125.27
+        }
+      ],
+      "source_ids": [
+        "sh61-release",
+        "sh61-results"
+      ]
+    },
+    {
+      "id": "sh61-independent",
+      "kind": "independent",
+      "label": "Single-heavy 28 · light siblings × massive form factors, direct simplex and quadrature controls",
+      "summary": "The 28 massless sibling diagrams, rebuilt from separate light kernels with the 33 release's threshold-split heavy bubble and vertex ratios, reproduce all 2,520 complex coefficients per event through ε⁰ to 3.0 × 10⁻¹⁶ relative. Direct Feynman-simplex integration lies within its grid spread. The massless limit reproduces the light kernels bit for bit, and exact UV residues confirm the transverse self-energy and the ghost sign.",
+      "scope": "The sibling check ends at ε⁰; the positive orders of the 28 rest on the review's independent 50-digit Passarino–Veltman reconstruction through ε². A q = p₁ + p₂ contraction tests only subloop transversality and is blind to ghost sign, mass, branch, orientation and reference. The verifier rejects 14 deliberate errors, including the retracted 1.6 × 10⁻¹³ error.",
+      "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
+      "convention": "Relative differences per coefficient; absolute differences in GeV⁻².",
+      "measurements": [
+        {
+          "label": "Light-sibling check · coefficients per event",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "sh61-results",
+            "events",
+            "500",
+            "independent",
+            "light_sibling_PV",
+            "coefficients_per_event"
+          ]
+        },
+        {
+          "label": "500 GeV · light-sibling largest relative difference",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "sh61-results",
+            "events",
+            "500",
+            "independent",
+            "light_sibling_PV",
+            "largest_relative_difference"
+          ]
+        },
+        {
+          "label": "500 GeV · direct simplex largest absolute difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "sh61-results",
+            "events",
+            "500",
+            "independent",
+            "direct_simplex_largest_absolute_difference"
+          ]
+        },
+        {
+          "label": "1 TeV · largest relative atom change under contour and step variation",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "sh61-results",
+            "events",
+            "1000",
+            "independent",
+            "atom_quadrature_largest_relative_atom_change"
+          ]
+        },
+        {
+          "label": "Deliberate errors rejected by the verifier",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 14
+        }
+      ],
+      "source_ids": [
+        "sh61-release",
+        "sh61-results",
+        "sh61-verify",
+        "sh33-pv"
       ]
     },
     {
