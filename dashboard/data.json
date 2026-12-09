@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T03:44:43Z",
-    "revision": "478d571d85f4f92755585333cef7efd7f07119cd",
+    "timestamp": "2026-12-09T04:05:25Z",
+    "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -205,7 +205,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -232,7 +232,9 @@
         "squares",
         "square500",
         "square1000",
-        "nine-data"
+        "nine-data",
+        "lh-release",
+        "lh-hv"
       ]
     },
     {
@@ -280,7 +282,7 @@
       "observable": "double_virtual",
       "status": "complete",
       "summary": "The Born–two-loop interference and the one-loop square have both been included once. The release provides bare, UV-renormalized and minimally IR-subtracted sums in HV and CDR.",
-      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers.",
+      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Its separate HV table uses the physical weights 25, 5 and 1.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -306,7 +308,8 @@
       "source_ids": [
         "dv",
         "dv-values",
-        "squares"
+        "squares",
+        "lh-monomials"
       ]
     },
     {
@@ -315,14 +318,31 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The finite one-loop square is available. The full linear-light Born–two-loop interference is still required for the sum.",
-      "scope": "All-colour, helicity-summed finite coefficient with one massive top. The separate complete quadratic coefficient is already accounted for.",
-      "measurements": [],
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. The remaining ordinary single-light Born–two-loop terms keep the full linear coefficient open.",
+      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross.",
+      "measurements": [
+        {
+          "label": "500 GeV · completed unit Dₗₕ, HV hard ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.598252927233103e-06
+        },
+        {
+          "label": "1 TeV · completed unit Dₗₕ, HV hard ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.1718913596222059e-08
+        }
+      ],
       "source_ids": [
         "light",
         "squares",
         "six-box",
-        "sector151"
+        "sector151",
+        "lh-release",
+        "lh-hv",
+        "lh-cdr",
+        "lh-monomials"
       ]
     },
     {
@@ -332,7 +352,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
-      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference.",
       "measurements": [
         {
           "label": "500 GeV · completed nₕ² UV I + S",
@@ -353,7 +373,8 @@
         "six-box",
         "sector151",
         "hh-release",
-        "hh-results"
+        "hh-results",
+        "lh-monomials"
       ]
     },
     {
@@ -500,7 +521,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -527,7 +548,9 @@
         "squares",
         "square500",
         "square1000",
-        "nine-data"
+        "nine-data",
+        "lh-release",
+        "lh-hv"
       ]
     },
     {
@@ -575,7 +598,7 @@
       "observable": "double_virtual",
       "status": "complete",
       "summary": "The Born–two-loop interference and the one-loop square have both been included once. The release provides bare, UV-renormalized and minimally IR-subtracted sums in HV and CDR.",
-      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers.",
+      "scope": "Per nₗ². Multiply this coefficient by 25 for its physical five-light-flavour contribution. The finite all-flavour double virtual also needs the lower flavour powers. The degree-two polynomial in both closed-flavour counts also contains nₗnₕ and nₕ². Its separate HV table uses the physical weights 25, 5 and 1.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -601,7 +624,8 @@
       "source_ids": [
         "dv",
         "dv-values",
-        "squares"
+        "squares",
+        "lh-monomials"
       ]
     },
     {
@@ -610,13 +634,30 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The finite one-loop square is available. The full linear-light Born–two-loop interference is still required for the sum.",
-      "scope": "All-colour, helicity-summed finite coefficient with one massive top. The separate complete quadratic coefficient is already accounted for.",
-      "measurements": [],
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. The remaining ordinary single-light Born–two-loop terms keep the full linear coefficient open.",
+      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross.",
+      "measurements": [
+        {
+          "label": "500 GeV · completed unit Dₗₕ, HV hard ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.629736146903666e-06
+        },
+        {
+          "label": "1 TeV · completed unit Dₗₕ, HV hard ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.088359359411458e-08
+        }
+      ],
       "source_ids": [
         "light",
         "squares",
-        "uv"
+        "uv",
+        "lh-release",
+        "lh-hv",
+        "lh-cdr",
+        "lh-monomials"
       ]
     },
     {
@@ -626,7 +667,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
-      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference.",
       "measurements": [
         {
           "label": "500 GeV · completed nₕ² UV I + S",
@@ -646,7 +687,8 @@
         "squares",
         "uv",
         "hh-release",
-        "hh-results"
+        "hh-results",
+        "lh-monomials"
       ]
     }
   ],
@@ -2601,9 +2643,1212 @@
           "value": 1880.03
         }
       ]
+    },
+    {
+      "id": "lh-cross-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Mixed light–heavy flavour · cross sewing and complete portable replay",
+      "summary": "Once the one-loop colour vectors are loaded, each central light–heavy cross takes milliseconds over all helicities and all three schemes. The complete portable replay loads the fixed one- and two-loop inputs, propagates errors, rebuilds CDR and the quadratic table, checks 115 physics identities and runs 19 regression tests.",
+      "scope": "The two event fixtures and thirteen upstream blobs are inputs. Generating their scalar integrals or measuring a new event from scratch is outside this run. The historical light one-loop exporter and native gluon two-loop projection represent separate upstream jobs.",
+      "event": "500 GeV at μ = 1 GeV and 1 TeV at μ = 175 GeV.",
+      "convention": "Each measured central-cross time is for one event and channel and assumes vectors are already in memory. The full committed archive and earlier source replay were independently timed. Individual process stages are separate invocations.",
+      "source_ids": [
+        "lh-release",
+        "lh-cost",
+        "lh-exact-time",
+        "lh-manifest"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · qq̄ central cross · all three schemes",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 0.7894039154052734
+        },
+        {
+          "label": "500 GeV · gg central cross · all three schemes",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 1.493566669523716
+        },
+        {
+          "label": "1 TeV · qq̄ central cross · all three schemes",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 1.1415742337703705
+        },
+        {
+          "label": "1 TeV · gg central cross · all three schemes",
+          "kind": "wall",
+          "unit": "ms",
+          "value": 1.436847262084484
+        },
+        {
+          "label": "Exact committed archive · full wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.656345646828413
+        },
+        {
+          "label": "Exact committed archive · full CPU, user + system",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 3.590794
+        },
+        {
+          "label": "Earlier complete source replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.063041910529137
+        },
+        {
+          "label": "HV assembly and error ledger · separate process wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.24605220183730125
+        },
+        {
+          "label": "Physics checks and CDR · separate process wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.23080335184931755
+        },
+        {
+          "label": "Quadratic flavour table · separate process wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.08970843255519867
+        },
+        {
+          "label": "Independent orthogonal-colour replay · separate process wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.3353955624625087
+        },
+        {
+          "label": "Regression suite · separate process wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2.684091261588037
+        }
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "lh-hv-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ · complete nₗnₕ coefficient in HV at 500 GeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In qq̄ the UV and minimal hard values coincide.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "HV external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-hv",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.8711571576603397e-05
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.285479711770919e-06
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.7997051288374314e-05
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.417055864134647e-19
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.039620046915255e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.590116099988411e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.629736146903666e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.9043469007896286e-19
+        }
+      ]
+    },
+    {
+      "id": "lh-cdr-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ · complete nₗnₕ coefficient in CDR at 500 GeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In qq̄ the UV and minimal hard values coincide.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "CDR external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-cdr",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.0776112522030087e-05
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0317750184484265e-05
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.109386270651435e-05
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.706228599878929e-19
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.0396200469152523e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5901160999884096e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.629736146903662e-06
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.9043469007896289e-19
+        }
+      ]
+    },
+    {
+      "id": "lh-quadratic-qqbar-archived",
+      "kind": "independent",
+      "label": "qq̄ · complete HV homogeneous quadratic at 500 GeV",
+      "summary": "For five light flavours and one top, the degree-two closed-flavour contribution is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. Each double-virtual monomial includes its Born–two-loop and one-loop-square contributions.",
+      "scope": "The full one-loop square at fixed flavour already includes these square components. Adding it to the table would double count them. Terms of degree zero and one in closed-flavour counts are still required for the full prediction.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "HV external spin sums. Entries labelled D are normalized per unit monomial. The weighted total uses (nₗ,nₕ) = (5,1). Its conditional errors sum the weighted monomial radii in absolute value and include arithmetic rounding.",
+      "source_ids": [
+        "lh-release",
+        "lh-monomials",
+        "lh-audit",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.8302100936655378e-05
+        },
+        {
+          "label": "Bare · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.7997051288374314e-05
+        },
+        {
+          "label": "Bare · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.023386804160393e-05
+        },
+        {
+          "label": "Bare · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.00060777164789986
+        },
+        {
+          "label": "Bare · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.648042727599468e-18
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.349611970872635e-06
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.629736146903666e-06
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.943570475655365e-07
+        },
+        {
+          "label": "5F UV = minimal hard · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.00021128597558486308
+        },
+        {
+          "label": "5F UV = minimal hard · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.1519379961210503e-18
+        }
+      ]
+    },
+    {
+      "id": "lh-hv-gg-archived",
+      "kind": "independent",
+      "label": "gg · complete nₗnₕ coefficient in HV at 500 GeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In gg the UV amplitude retains a simple infrared pole. Its finite coefficient and the minimally subtracted hard finite coefficient are tabulated separately.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "HV external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-hv",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.266649879716153e-06
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.563033835537519e-08
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.241019541360778e-06
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.9210089317064515e-16
+        },
+        {
+          "label": "5F UV ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.2841084670880743e-07
+        },
+        {
+          "label": "5F UV ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.877924450652706e-06
+        },
+        {
+          "label": "5F UV ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.1063352973615133e-06
+        },
+        {
+          "label": "5F UV ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.717972170740021e-15
+        },
+        {
+          "label": "Minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.6238832655884782e-06
+        },
+        {
+          "label": "Minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.563033835537519e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.598252927233103e-06
+        },
+        {
+          "label": "Minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.878855436960964e-16
+        }
+      ]
+    },
+    {
+      "id": "lh-cdr-gg-archived",
+      "kind": "independent",
+      "label": "gg · complete nₗnₕ coefficient in CDR at 500 GeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In gg the UV amplitude retains a simple infrared pole. Its finite coefficient and the minimally subtracted hard finite coefficient are tabulated separately.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "CDR external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-cdr",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.7545455997211064e-06
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.563033835537519e-08
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.7289152613657312e-06
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.921236072109219e-16
+        },
+        {
+          "label": "5F UV ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.278307996555775e-07
+        },
+        {
+          "label": "5F UV ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.3773444035995057e-06
+        },
+        {
+          "label": "5F UV ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.1051752032550834e-06
+        },
+        {
+          "label": "5F UV ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.726970448021523e-15
+        },
+        {
+          "label": "Minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.6238832655885532e-06
+        },
+        {
+          "label": "Minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.563033835537519e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.598252927233178e-06
+        },
+        {
+          "label": "Minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.878855701787975e-16
+        }
+      ]
+    },
+    {
+      "id": "lh-quadratic-gg-archived",
+      "kind": "independent",
+      "label": "gg · complete HV homogeneous quadratic at 500 GeV",
+      "summary": "For five light flavours and one top, the degree-two closed-flavour contribution is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. Each double-virtual monomial includes its Born–two-loop and one-loop-square contributions.",
+      "scope": "The full one-loop square at fixed flavour already includes these square components. Adding it to the table would double count them. Terms of degree zero and one in closed-flavour counts are still required for the full prediction.",
+      "event": "Archived 500 GeV event, mₜ = 173.3 GeV and μ = 1 GeV.",
+      "convention": "HV external spin sums. Entries labelled D are normalized per unit monomial. The weighted total uses (nₗ,nₕ) = (5,1). Its conditional errors sum the weighted monomial radii in absolute value and include arithmetic rounding.",
+      "source_ids": [
+        "lh-release",
+        "lh-monomials",
+        "lh-audit",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9403191771539264e-07
+        },
+        {
+          "label": "Bare · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.241019541360778e-06
+        },
+        {
+          "label": "Bare · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.874138126373861e-06
+        },
+        {
+          "label": "Bare · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5228437890292933e-05
+        },
+        {
+          "label": "Bare · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.392284539593265e-14
+        },
+        {
+          "label": "5F UV · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.475859021613735e-08
+        },
+        {
+          "label": "5F UV · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.1063352973615133e-06
+        },
+        {
+          "label": "5F UV · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.925264695773174e-07
+        },
+        {
+          "label": "5F UV · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.970185261826816e-06
+        },
+        {
+          "label": "5F UV · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.941557249138353e-14
+        },
+        {
+          "label": "Minimal hard · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.77684150715493e-08
+        },
+        {
+          "label": "Minimal hard · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.598252927233103e-06
+        },
+        {
+          "label": "Minimal hard · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.925264695773174e-07
+        },
+        {
+          "label": "Minimal hard · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.739580728954101e-06
+        },
+        {
+          "label": "Minimal hard · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.265137662097715e-15
+        }
+      ]
+    },
+    {
+      "id": "lh-hv-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ · complete nₗnₕ coefficient in HV at 1 TeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In qq̄ the UV and minimal hard values coincide.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "HV external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-hv",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.602011911589264e-08
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.575110245018931e-09
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.344500887087371e-08
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.3204312007520945e-20
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.431250893138659e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3428915337272009e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.088359359411458e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.813406473857444e-20
+        }
+      ]
+    },
+    {
+      "id": "lh-cdr-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ · complete nₗnₕ coefficient in CDR at 1 TeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In qq̄ the UV and minimal hard values coincide.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "CDR external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-cdr",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.739526885078788e-08
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.88753537757127e-09
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.050773347321661e-08
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.682410898612733e-20
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.431250893138659e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3428915337271994e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.0883593594114596e-08
+        },
+        {
+          "label": "5F UV = minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.813406473885309e-20
+        }
+      ]
+    },
+    {
+      "id": "lh-quadratic-qqbar-authors",
+      "kind": "independent",
+      "label": "qq̄ · complete HV homogeneous quadratic at 1 TeV",
+      "summary": "For five light flavours and one top, the degree-two closed-flavour contribution is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. Each double-virtual monomial includes its Born–two-loop and one-loop-square contributions.",
+      "scope": "The full one-loop square at fixed flavour already includes these square components. Adding it to the table would double count them. Terms of degree zero and one in closed-flavour counts are still required for the full prediction.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "HV external spin sums. Entries labelled D are normalized per unit monomial. The weighted total uses (nₗ,nₕ) = (5,1). Its conditional errors sum the weighted monomial radii in absolute value and include arithmetic rounding.",
+      "source_ids": [
+        "lh-release",
+        "lh-monomials",
+        "lh-audit",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.1683366119381195e-08
+        },
+        {
+          "label": "Bare · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.344500887087371e-08
+        },
+        {
+          "label": "Bare · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.620208055293697e-09
+        },
+        {
+          "label": "Bare · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.169294053941921e-07
+        },
+        {
+          "label": "Bare · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.52742756009569e-19
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.094358533294872e-11
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.088359359411458e-08
+        },
+        {
+          "label": "5F UV = minimal hard · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.1668975167514305e-09
+        },
+        {
+          "label": "5F UV = minimal hard · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.897748082049776e-08
+        },
+        {
+          "label": "5F UV = minimal hard · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.988397169960461e-19
+        }
+      ]
+    },
+    {
+      "id": "lh-hv-gg-authors",
+      "kind": "independent",
+      "label": "gg · complete nₗnₕ coefficient in HV at 1 TeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In gg the UV amplitude retains a simple infrared pole. Its finite coefficient and the minimally subtracted hard finite coefficient are tabulated separately.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "HV external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-hv",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.989362349704312e-08
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.4185406470441382e-08
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.3593364939383835e-13
+        },
+        {
+          "label": "5F UV ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.201615621206637e-09
+        },
+        {
+          "label": "5F UV ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.7933732028218956e-08
+        },
+        {
+          "label": "5F UV ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.273211640701232e-08
+        },
+        {
+          "label": "5F UV ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.1326055663932035e-12
+        },
+        {
+          "label": "Minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.74271306228238e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
+        },
+        {
+          "label": "Minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.1718913596222059e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.3593248177572135e-13
+        }
+      ]
+    },
+    {
+      "id": "lh-cdr-gg-authors",
+      "kind": "independent",
+      "label": "gg · complete nₗnₕ coefficient in CDR at 1 TeV",
+      "summary": "Dₗₕ includes the signed Born–two-loop interference 2 Re⟨B|M₂,ₗₕ⟩ and the light–heavy cross of the one-loop square, 2 Re⟨L|H⟩. Each is per unit nₗnₕ. The five-light, one-top multiplier is 5.",
+      "scope": "All Laurent coefficients from ε⁻⁴ through ε⁰ are available for this component. The minimal hard sum is finite in both channels. In gg the UV amplitude retains a simple infrared pole. Its finite coefficient and the minimally subtracted hard finite coefficient are tabulated separately.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "CDR external spins. Unaveraged spin and SU(3) colour sum, unit gₛ and Higgs–top vertex yₜ/√2, with one factor 1/(16π²) per loop. The physical square uses the real part of the oriented light–heavy product. Its stored imaginary part tests phase and conjugation. The sum uncertainty combines absolute component responses and arithmetic sensitivity. Common integration and numerator biases remain unbounded.",
+      "source_ids": [
+        "lh-release",
+        "lh-cdr",
+        "lh-checks",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.139181372568626e-08
+        },
+        {
+          "label": "Bare ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
+        },
+        {
+          "label": "Bare ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.568359669908453e-08
+        },
+        {
+          "label": "Bare ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.359336660155261e-13
+        },
+        {
+          "label": "5F UV ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.933173321410545e-08
+        },
+        {
+          "label": "5F UV ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.246708086353104e-08
+        },
+        {
+          "label": "5F UV ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.417988140776365e-07
+        },
+        {
+          "label": "5F UV ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.1326264058757356e-12
+        },
+        {
+          "label": "Minimal hard ε⁰ · Born × two-loop",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.742713062282385e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · light–heavy one-loop cross",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
+        },
+        {
+          "label": "Minimal hard ε⁰ · signed Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.1718913596222108e-08
+        },
+        {
+          "label": "Minimal hard ε⁰ · conditional sum uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.3593248178267403e-13
+        }
+      ]
+    },
+    {
+      "id": "lh-quadratic-gg-authors",
+      "kind": "independent",
+      "label": "gg · complete HV homogeneous quadratic at 1 TeV",
+      "summary": "For five light flavours and one top, the degree-two closed-flavour contribution is 25 Dₗₗ + 5 Dₗₕ + Dₕₕ. Each double-virtual monomial includes its Born–two-loop and one-loop-square contributions.",
+      "scope": "The full one-loop square at fixed flavour already includes these square components. Adding it to the table would double count them. Terms of degree zero and one in closed-flavour counts are still required for the full prediction.",
+      "event": "Published 1 TeV event, mₜ = μ = 175 GeV.",
+      "convention": "HV external spin sums. Entries labelled D are normalized per unit monomial. The weighted total uses (nₗ,nₕ) = (5,1). Its conditional errors sum the weighted monomial radii in absolute value and include arithmetic rounding.",
+      "source_ids": [
+        "lh-release",
+        "lh-monomials",
+        "lh-audit",
+        "lh-review"
+      ],
+      "measurements": [
+        {
+          "label": "Bare · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.825123717303815e-10
+        },
+        {
+          "label": "Bare · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.4185406470441382e-08
+        },
+        {
+          "label": "Bare · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.7474954756736743e-07
+        },
+        {
+          "label": "Bare · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.736137706263148e-07
+        },
+        {
+          "label": "Bare · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.8233886442094884e-11
+        },
+        {
+          "label": "5F UV · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.6054459895368268e-09
+        },
+        {
+          "label": "5F UV · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.273211640701232e-08
+        },
+        {
+          "label": "5F UV · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.6252403256575046e-07
+        },
+        {
+          "label": "5F UV · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.587273007922682e-07
+        },
+        {
+          "label": "5F UV · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.5020574281446966e-11
+        },
+        {
+          "label": "Minimal hard · unit Dₗₗ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.12349024433253e-09
+        },
+        {
+          "label": "Minimal hard · unit Dₗₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.1718913596222059e-08
+        },
+        {
+          "label": "Minimal hard · unit Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.6252403256575046e-07
+        },
+        {
+          "label": "Minimal hard · 25 Dₗₗ + 5 Dₗₕ + Dₕₕ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.930313444385475e-07
+        },
+        {
+          "label": "Minimal hard · weighted conditional uncertainty",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.653720885839595e-11
+        }
+      ]
+    },
+    {
+      "id": "lh-orthogonal",
+      "kind": "independent",
+      "label": "Mixed flavour · colour, helicity phase and integer-dimensional spin checks",
+      "summary": "Separate norms with phases +1, −1, +i and −i reconstruct the complex one-loop cross in an orthogonal colour basis. Independent quark currents used Clifford matrices in D = 4, 6, 8. The gluon review used D = 4, 5, 6 with physical MadLoop checks and reproduced the heavy external-spin shift.",
+      "scope": "The gluon review shares the 20-parent commutator input. Thirteen upstream files are pinned by Git blob and SHA-256. A second identity check joins 448 complex heavy-amplitude entries by event, channel, helicity, ordered colour and Laurent order.",
+      "event": "Archived 500 GeV and published 1 TeV phase-space points.",
+      "source_ids": [
+        "lh-release",
+        "lh-audit",
+        "lh-review",
+        "lh-manifest",
+        "lh-cost"
+      ],
+      "measurements": [
+        {
+          "label": "Oriented helicity coefficients",
+          "kind": "count",
+          "unit": "entries",
+          "value": 960
+        },
+        {
+          "label": "Unit quadratic-monomial entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 180
+        },
+        {
+          "label": "Physical weighted entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 60
+        },
+        {
+          "label": "Alternative-flavour entries",
+          "kind": "count",
+          "unit": "entries",
+          "value": 120
+        },
+        {
+          "label": "Heavy input identity",
+          "kind": "count",
+          "unit": "complex cells",
+          "value": 448
+        },
+        {
+          "label": "Physics checks passed",
+          "kind": "count",
+          "unit": "checks",
+          "value": 115
+        },
+        {
+          "label": "Regression tests passed",
+          "kind": "count",
+          "unit": "tests",
+          "value": 19
+        },
+        {
+          "label": "500 GeV · qq̄ maximum independent bare CDR sum difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.5031091852076724e-17
+        },
+        {
+          "label": "500 GeV · gg independent heavy external-spin shift difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.020251145523136e-16
+        },
+        {
+          "label": "1 TeV · qq̄ maximum independent bare CDR sum difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.516419456015932e-22
+        },
+        {
+          "label": "1 TeV · gg independent heavy external-spin shift difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.178822944338344e-15
+        }
+      ]
+    },
+    {
+      "id": "lh-external",
+      "kind": "external",
+      "label": "Mixed flavour · published two-loop benchmarks and independent one-loop anchors",
+      "summary": "Agarwal et al. give twelve nonzero quark bare and UV interference comparisons at three other points. Chen et al. supply a gluon UV simple pole at their first point. Those published references cover the Born–two-loop summand. The new one-loop cross and signed sum have separate checks.",
+      "scope": "At the target events, MadLoop tests the quark UV/hard finite cross at 500 GeV and the gluon bare/hard finite cross at both events. The phase-sensitive residuals use the scale c²Σ|B|². No published full mixed-sum benchmark at either target event was identified.",
+      "source_ids": [
+        "lh-release",
+        "lh-review",
+        "lh-checks",
+        "agarwal",
+        "chen",
+        "madloop"
+      ],
+      "measurements": [
+        {
+          "label": "Largest quark Cₗₕ deviation from paper",
+          "kind": "accuracy",
+          "unit": "quoted σ",
+          "value": 1.1188630495695406
+        },
+        {
+          "label": "gg simple-pole difference",
+          "kind": "accuracy",
+          "unit": "rounding intervals",
+          "value": 0.502093805129047
+        },
+        {
+          "label": "500 GeV qq̄ UV finite cross · complex MadLoop discrepancy",
+          "kind": "accuracy",
+          "unit": "in c²Σ|B|²",
+          "value": 7.1761243269979296e-12
+        },
+        {
+          "label": "500 GeV gg bare/hard finite cross · complex MadLoop discrepancy",
+          "kind": "accuracy",
+          "unit": "in c²Σ|B|²",
+          "value": 4.47490167624848e-11
+        },
+        {
+          "label": "1 TeV gg bare/hard finite cross · complex MadLoop discrepancy",
+          "kind": "accuracy",
+          "unit": "in c²Σ|B|²",
+          "value": 4.135244198775384e-12
+        }
+      ]
+    },
     {
       "id": "nine-square-gg",
       "kind": "independent",
@@ -6188,6 +7433,74 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/478d571d85f4f92755585333cef7efd7f07119cd/one_loop_squared/physical_box_pentagon/freeze-2.json",
       "revision": "478d571d85f4f92755585333cef7efd7f07119cd",
       "date": "2026-12-09"
+    },
+    {
+      "id": "lh-release",
+      "title": "Complete mixed light–heavy double virtual · external states, schemes, event scales and flavour weights",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/README.md",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-hv",
+      "title": "HV signed mixed Born interference and one-loop cross with absolute errors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/results.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-cdr",
+      "title": "CDR signed mixed contributions and external-spin corrections",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/cdr.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-monomials",
+      "title": "HV quadratic flavour polynomial · all three unit monomials, 25/5/1 weighted sums and errors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/monomials.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-audit",
+      "title": "Independent orthogonal-colour, helicity-phase and flavour interpolation checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/audit.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-review",
+      "title": "Independent integer-dimensional spin, Clifford-current and external amplitude comparisons",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/independent-review.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-checks",
+      "title": "Mixed coefficient normalization, scale checks and alternative spin sums",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/checks.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-manifest",
+      "title": "Thirteen immutable upstream blobs and 448 heavy-amplitude identity components",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/manifest.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-cost",
+      "title": "Portable assembly and full replay · individual timings and four Python versions",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/1c8c95ecb264b107d24f117284900c5c64a1d01d/mixed_light_heavy_double_virtual/fixtures/replay-times.json",
+      "revision": "1c8c95ecb264b107d24f117284900c5c64a1d01d",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lh-exact-time",
+      "title": "Exact mixed-flavour archive · full replay measured wall and CPU",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/a3b1fce76b6ef3249e91eb38b9673b5df3231dd4"
     }
   ]
 }
