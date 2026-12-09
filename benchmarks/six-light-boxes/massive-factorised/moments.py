@@ -105,13 +105,22 @@ def on_contour(matrix, x, jac, tau):
     return z, det * orientation, delta
 
 
+def physical_log(delta):
+    """Return log(Delta - i0), including negative reals reached with either IEEE zero sign."""
+    lower = np.array(delta, dtype=complex, copy=True)
+    # Assign the imaginary component directly. Reconstructing a complex array with real + 1j*y
+    # can turn -0.0 into +0.0 before the logarithm sees the side of its cut.
+    lower.imag = np.where(lower.imag < 0.0, lower.imag, -0.0)
+    return np.log(lower)
+
+
 def integrate(lines, gram, dot, keys, m, relative_tau, max_log=6):
     matrix = cayley(lines, gram, dot)
     tau = relative_tau / float(np.max(np.abs(matrix)))
     moments = {key: np.zeros(max_log + 1, dtype=complex) for key in sorted(keys)}
     for x, weights, jac in simplex_chunks(matrix, m):
         z, measure, delta = on_contour(matrix, x, jac, tau)
-        log_delta = np.log(delta.real + 1j * np.minimum(delta.imag, -0.0))
+        log_delta = physical_log(delta)
         powers = [np.ones_like(log_delta)]
         for _ in range(max_log):
             powers.append(powers[-1] * log_delta)
