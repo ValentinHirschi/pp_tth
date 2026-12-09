@@ -19,7 +19,7 @@ mod wide;
 pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
 pub use polynomial::{
     ChartCondition, DiagramProjector, DimensionalCoefficient, EvanescentGraphCheck, EvanescentProjector, HelicityTargets,
-    SamplingCheck,
+    IntegrandCheck, MassInsertionReport, MassInsertionTargets, SamplingCheck,
 };
 pub use table::{MissingTableRows, PointReductionTable};
 
@@ -266,6 +266,23 @@ impl GraphContraction {
         p: &'a PhaseSpacePoint,
         states: [[[C64; 4]; 2]; 4],
     ) -> Result<PreparedGraph<'a>, String> {
+        self.prepare_with_numerator_mass(p, states, p.top_mass())
+    }
+
+    /// As `prepare_with_states`, but the top mass inside the graph numerator
+    /// (fermion propagator numerators) takes the supplied value. All loop and
+    /// tree denominators, external momenta, external states and couplings keep
+    /// the point's on-shell values. This isolates the numerator part of an
+    /// internal top-mass insertion.
+    fn prepare_with_numerator_mass<'a>(
+        &'a self,
+        p: &'a PhaseSpacePoint,
+        states: [[[C64; 4]; 2]; 4],
+        numerator_mass: f64,
+    ) -> Result<PreparedGraph<'a>, String> {
+        if !numerator_mass.is_finite() {
+            return Err("the numerator top mass must be finite".into());
+        }
         let (edges, factor) = self.edges(p, &vec![0.; self.net.clifford.dim])?;
         let mut fixed = vec![];
         for colours in pivots(self.channel) {
@@ -274,7 +291,7 @@ impl GraphContraction {
                 edges: &edges,
                 states: &states,
                 colours,
-                top_mass: p.top_mass(),
+                top_mass: numerator_mass,
             };
             fixed.push((colours, self.net.prepare(self.root, &input, &self.degrees)?));
         }
@@ -285,6 +302,7 @@ impl GraphContraction {
             edge_shifts: edges,
             factor,
             fixed,
+            numerator_mass,
         })
     }
 
@@ -456,6 +474,7 @@ pub struct PreparedGraph<'a> {
     fixed: Vec<([usize; 4], network::StaticCache)>,
     edge_shifts: Vec<Vec<f64>>,
     factor: f64,
+    numerator_mass: f64,
 }
 
 impl PreparedGraph<'_> {
@@ -509,7 +528,7 @@ impl PreparedGraph<'_> {
             edges,
             states: &self.states,
             colours: [0; 4],
-            top_mass: self.p.top_mass(),
+            top_mass: self.numerator_mass,
         }
     }
 }

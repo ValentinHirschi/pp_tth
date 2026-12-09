@@ -16,6 +16,8 @@ use symbolica::domains::float::RealLike;
 
 mod evanescent;
 pub use evanescent::{EvanescentGraphCheck, EvanescentProjector};
+mod mass_insertion;
+pub use mass_insertion::{IntegrandCheck, MassInsertionReport, MassInsertionTargets};
 
 /// The raw one-loop HV numerator is affine in the spin dimension.
 #[derive(Clone)]
