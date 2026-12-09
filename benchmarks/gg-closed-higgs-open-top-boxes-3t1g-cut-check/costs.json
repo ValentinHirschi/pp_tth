@@ -1,0 +1,330 @@
+{
+ "build_measured": {
+  "gxx_O3_build_cpu_s": [
+   36.527,
+   49.021
+  ],
+  "gxx_O3_build_wall_s": [
+   37.544,
+   50.248
+  ],
+  "note": "two fresh out-of-tree builds of box3t1g_hp (GCC 15.2, -O3, libquadmath) on the loaded host"
+ },
+ "cpu_time_of_the_private_campaign": "not recorded by the original scripts",
+ "earlier_interrupted_attempt": "an earlier follow-up attempt (before per-task checkpoints existed) was torn down with the session; its four 1 TeV mpmath N128 results survive only in a private log and were recomputed here, not reused",
+ "first_review_reported": {
+  "blind_freeze_s": 26.2,
+  "full_audit_s": 12.8,
+  "source": "release package costs/README of ae36ad8"
+ },
+ "first_review_single_evaluations_measured_here": {
+  "note": "float64 Python (numpy) integrate_3t1g of the first review, one D4813 evaluation, one thread; what the scaled table used (N88 eta 0.6 and N112 eta 1.0)",
+  "rows": {
+   "archived D4813": {
+    "integrate_3t1g_N112_eta1.0": {
+     "cpu_s": 0.408,
+     "wall_s": 0.418
+    },
+    "integrate_3t1g_N88_eta0.6": {
+     "cpu_s": 0.302,
+     "wall_s": 0.308
+    },
+    "setup_numerator_extraction": {
+     "cpu_s": 0.018,
+     "wall_s": 0.018
+    }
+   },
+   "authors1TeV D4813": {
+    "integrate_3t1g_N112_eta1.0": {
+     "cpu_s": 0.392,
+     "wall_s": 0.4
+    },
+    "integrate_3t1g_N88_eta0.6": {
+     "cpu_s": 0.273,
+     "wall_s": 0.281
+    },
+    "setup_numerator_extraction": {
+     "cpu_s": 0.02,
+     "wall_s": 0.038
+    }
+   }
+  }
+ },
+ "followup_elapsed_s": {
+  "first_invocation_until_deadline": 472.629,
+  "note": "the first invocation stopped at its --max-minutes deadline after writing per-task checkpoints; the resumed invocation reused them and ran the remaining tasks. 'cpu_children' of an invocation counts only directly waited-for children, so the follow-up's CPU is the per-task sum in followup_post_protocol",
+  "resumed_invocation": 2299.43
+ },
+ "followup_invocations": [
+  {
+   "build": {
+    "compiler": "g++ (GCC) 15.2.0",
+    "wall_s": 50.248
+   },
+   "cpu_children_s": 49.021,
+   "wall_s": 472.629
+  },
+  {
+   "build": null,
+   "cpu_children_s": 0.0,
+   "wall_s": 2299.43
+  }
+ ],
+ "followup_post_protocol": {
+  "archived": {
+   "per_stage": {
+    "A_N192": {
+     "cpu_s": 91.566,
+     "tasks": 4,
+     "wall_s": 96.046
+    },
+    "A_N256": {
+     "cpu_s": 153.578,
+     "tasks": 4,
+     "wall_s": 156.919
+    },
+    "B_N160": {
+     "cpu_s": 70.973,
+     "tasks": 4,
+     "wall_s": 73.508
+    },
+    "B_N192": {
+     "cpu_s": 94.544,
+     "tasks": 4,
+     "wall_s": 97.122
+    },
+    "B_N256": {
+     "cpu_s": 142.941,
+     "tasks": 4,
+     "wall_s": 145.51
+    },
+    "B_eu0.4": {
+     "cpu_s": 301.582,
+     "tasks": 12,
+     "wall_s": 308.303
+    },
+    "B_eu1.2": {
+     "cpu_s": 93.437,
+     "tasks": 4,
+     "wall_s": 97.984
+    },
+    "B_ew0.4": {
+     "cpu_s": 307.477,
+     "tasks": 12,
+     "wall_s": 315.747
+    },
+    "B_ew1.3": {
+     "cpu_s": 97.953,
+     "tasks": 4,
+     "wall_s": 101.428
+    },
+    "B_shift": {
+     "cpu_s": 92.763,
+     "tasks": 4,
+     "wall_s": 96.102
+    },
+    "C_N128": {
+     "cpu_s": 0.812,
+     "tasks": 4,
+     "wall_s": 0.828
+    },
+    "ctrl_direct_mu1_N192": {
+     "cpu_s": 86.896,
+     "tasks": 4,
+     "wall_s": 88.817
+    },
+    "ctrl_direct_mu1_N256": {
+     "cpu_s": 150.11,
+     "tasks": 4,
+     "wall_s": 152.862
+    },
+    "ctrl_ref_shift_N192": {
+     "cpu_s": 88.118,
+     "tasks": 4,
+     "wall_s": 90.592
+    },
+    "ctrl_wrong_sheet_N192": {
+     "cpu_s": 86.244,
+     "tasks": 4,
+     "wall_s": 88.541
+    },
+    "ctrl_wrong_sheet_N256": {
+     "cpu_s": 163.15,
+     "tasks": 4,
+     "wall_s": 166.097
+    },
+    "mp50_N128": {
+     "cpu_s": 543.502,
+     "tasks": 4,
+     "wall_s": 574.579
+    },
+    "onshell_B_N192": {
+     "cpu_s": 89.963,
+     "tasks": 4,
+     "wall_s": 92.221
+    },
+    "onshell_C_N128": {
+     "cpu_s": 0.867,
+     "tasks": 4,
+     "wall_s": 0.894
+    },
+    "onshell_ref_shift_N192": {
+     "cpu_s": 97.865,
+     "tasks": 4,
+     "wall_s": 101.083
+    }
+   },
+   "total": {
+    "cpu_s_summed": 2754.3,
+    "tasks": 96,
+    "wall_s_summed": 2845.2
+   }
+  },
+  "authors1TeV": {
+   "per_stage": {
+    "A_N192": {
+     "cpu_s": 90.606,
+     "tasks": 4,
+     "wall_s": 94.333
+    },
+    "A_N256": {
+     "cpu_s": 147.273,
+     "tasks": 4,
+     "wall_s": 152.624
+    },
+    "B_N160": {
+     "cpu_s": 56.997,
+     "tasks": 4,
+     "wall_s": 60.534
+    },
+    "B_N192": {
+     "cpu_s": 80.482,
+     "tasks": 4,
+     "wall_s": 84.796
+    },
+    "B_N256": {
+     "cpu_s": 146.199,
+     "tasks": 4,
+     "wall_s": 150.526
+    },
+    "B_eu0.4": {
+     "cpu_s": 284.483,
+     "tasks": 12,
+     "wall_s": 298.77
+    },
+    "B_eu1.2": {
+     "cpu_s": 77.42,
+     "tasks": 4,
+     "wall_s": 83.342
+    },
+    "B_ew0.4": {
+     "cpu_s": 273.565,
+     "tasks": 12,
+     "wall_s": 288.179
+    },
+    "B_ew1.3": {
+     "cpu_s": 78.581,
+     "tasks": 4,
+     "wall_s": 82.809
+    },
+    "B_shift": {
+     "cpu_s": 79.108,
+     "tasks": 4,
+     "wall_s": 83.145
+    },
+    "C_N128": {
+     "cpu_s": 0.908,
+     "tasks": 4,
+     "wall_s": 0.976
+    },
+    "ctrl_direct_mu1_N192": {
+     "cpu_s": 83.463,
+     "tasks": 4,
+     "wall_s": 88.172
+    },
+    "ctrl_direct_mu1_N256": {
+     "cpu_s": 137.638,
+     "tasks": 4,
+     "wall_s": 140.31
+    },
+    "ctrl_ref_shift_N192": {
+     "cpu_s": 99.494,
+     "tasks": 4,
+     "wall_s": 108.455
+    },
+    "ctrl_wrong_sheet_N192": {
+     "cpu_s": 76.732,
+     "tasks": 4,
+     "wall_s": 79.208
+    },
+    "ctrl_wrong_sheet_N256": {
+     "cpu_s": 142.036,
+     "tasks": 4,
+     "wall_s": 144.914
+    },
+    "mp50_N128": {
+     "cpu_s": 436.789,
+     "tasks": 4,
+     "wall_s": 457.605
+    },
+    "onshell_B_N192": {
+     "cpu_s": 80.337,
+     "tasks": 4,
+     "wall_s": 86.0
+    },
+    "onshell_C_N128": {
+     "cpu_s": 0.848,
+     "tasks": 4,
+     "wall_s": 1.034
+    },
+    "onshell_ref_shift_N192": {
+     "cpu_s": 86.371,
+     "tasks": 4,
+     "wall_s": 92.811
+    }
+   },
+   "total": {
+    "cpu_s_summed": 2459.3,
+    "tasks": 96,
+    "wall_s_summed": 2578.5
+   }
+  }
+ },
+ "note": "Timings only; never part of a physics value or of results.json. Host: shared 384-core Linux node under heavy external load (load average ~250), so wall times are indicative. Single-thread workers, at most two at once. 'wall_s_summed' adds the per-task walls of both workers (CPU-occupancy), the elapsed time is about half.",
+ "post_comparison_audit_elapsed_s": 9.684,
+ "pre_registered_campaign_private_investigation": {
+  "archived": {
+   "cold_vs_warm_D4813_B_N96_float128_ms": {
+    "cold_ms": 4882.35,
+    "warm_ms": 4898.7
+   },
+   "cpp_two_worker_elapsed_s": 193.464,
+   "event_elapsed_s": 288.899,
+   "mpmath_N80_two_worker_elapsed_s": 85.625
+  },
+  "authors1TeV": {
+   "cold_vs_warm_D4813_B_N96_float128_ms": {
+    "cold_ms": 4920.51,
+    "warm_ms": 5064.32
+   },
+   "cpp_two_worker_elapsed_s": 197.633,
+   "event_elapsed_s": 281.065,
+   "mpmath_N80_two_worker_elapsed_s": 73.412
+  }
+ },
+ "pre_registered_campaign_total_elapsed_s": 570.26,
+ "quick_set_measured": {
+  "elapsed_s": 14.909,
+  "invocation_including_build_s": 52.455,
+  "tasks": 8
+ },
+ "this_package_cpp_cost_scale": {
+  "B_N128_s": "about 9-12",
+  "B_N192_s": "about 19-28",
+  "B_N256_s": "about 33-44",
+  "C_N128_s": "about 0.2",
+  "mpmath_dps50_N128_s": "about 90-150 (1 TeV 90-134, 500 GeV 135-151)",
+  "note": "float128 C++ Method B, one direct graph, both orders, single thread; from the follow-up per-task records"
+ },
+ "warm_vs_cold": "frozen campaign only (pre_registered_campaign_private_investigation): cold and warm D4813 N96 float128 runs differ by < 3 %; no compile or cache effect is expected for a statically built binary"
+}

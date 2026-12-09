@@ -1,0 +1,45 @@
+pub_res top keys: ['schema', 'conventions', 'events', 'checks', 'legacy_diagnostics', 'review_comparison']
+pub_res events keys: ['archived', 'authors1TeV']
+
+=== POST-COMPARISON SUMMARY: authors1TeV (raw mu=mt, eps^0) ===
+  D4813/D4836:
+    vs RELEASE (prim): d=(-7.001e-25, +5.493e-23) rel=8.878e-15 (2Re:2.10e-16, 2Im:1.05e-14) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+8.194e-24, +6.770e-23) rel=1.102e-14
+    vs OLD_REV (N112): d=(+1.055e-14, +2.716e-16) rel=1.706e-06 pull_cpx=4.56x verdict=DISAGREES_BEYOND_BUDGET
+  D4819/D4842:
+    vs RELEASE (prim): d=(+1.901e-23, -2.983e-23) rel=2.778e-15 (2Re:2.32e-15, 2Im:3.06e-15) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+2.046e-23, -2.721e-23) rel=2.674e-15
+    vs OLD_REV (N112): d=(-1.787e-13, +8.629e-16) rel=1.403e-05 pull_cpx=0.69x verdict=TENSION_OR_INTERMEDIATE
+  D4794/D4838:
+    vs RELEASE (prim): d=(-3.135e-17, +2.859e-17) rel=6.237e-10 (2Re:4.99e-10, 2Im:1.09e-09) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(-3.135e-17, +2.859e-17) rel=6.237e-10
+    vs OLD_REV (N112): d=(+1.280e-14, +7.141e-15) rel=2.155e-07 pull_cpx=0.25x verdict=TENSION_OR_INTERMEDIATE
+  D4800/D4846:
+    vs RELEASE (prim): d=(+4.614e-17, +2.678e-16) rel=6.326e-09 (2Re:1.98e-09, 2Im:7.41e-09) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+4.614e-17, +2.678e-16) rel=6.326e-09
+    vs OLD_REV (N112): d=(-5.401e-14, +1.620e-15) rel=1.258e-06 pull_cpx=0.71x verdict=TENSION_OR_INTERMEDIATE
+
+=== POST-COMPARISON SUMMARY: archived (raw mu=mt, eps^0) ===
+  D4813/D4836:
+    vs RELEASE (prim): d=(-2.601e-19, -7.393e-20) rel=6.013e-13 (2Re:6.10e-13, 2Im:5.17e-13) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(-2.602e-19, -7.390e-20) rel=6.016e-13
+    vs OLD_REV (N112): d=(+7.790e-13, +2.404e-14) rel=1.733e-06 pull_cpx=0.67x verdict=TENSION_OR_INTERMEDIATE
+  D4819/D4842:
+    vs RELEASE (prim): d=(+2.853e-19, -5.683e-19) rel=1.067e-12 (2Re:5.28e-13, 2Im:2.26e-12) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+2.851e-19, -5.683e-19) rel=1.067e-12
+    vs OLD_REV (N112): d=(+9.836e-13, +3.036e-14) rel=1.651e-06 pull_cpx=0.67x verdict=TENSION_OR_INTERMEDIATE
+  D4794/D4838:
+    vs RELEASE (prim): d=(+3.096e-19, -4.894e-19) rel=6.698e-13 (2Re:4.01e-13, 2Im:1.25e-12) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+3.094e-19, -4.894e-19) rel=6.696e-13
+    vs OLD_REV (N112): d=(+1.223e-12, +8.087e-14) rel=1.417e-06 pull_cpx=0.67x verdict=TENSION_OR_INTERMEDIATE
+  D4800/D4846:
+    vs RELEASE (prim): d=(+5.201e-20, +3.436e-19) rel=4.526e-13 (2Re:7.29e-14, 2Im:1.21e-12) verdict=CONFIRMED_WITHIN_BUDGET
+    vs RELEASE (p5_c): d=(+5.171e-20, +3.436e-19) rel=4.526e-13
+    vs OLD_REV (N112): d=(+1.122e-12, +8.824e-14) rel=1.465e-06 pull_cpx=0.67x verdict=TENSION_OR_INTERMEDIATE
+<FIRST_REVIEW>/blind/03_independent_boxes24.py:135: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  Build W[rho, lam, l, k] such that einsum('rlji,rlij->', W, M_box) = sum_{spin, col} M0^\dagger M_box!
+<FIRST_REVIEW>/blind/03_independent_boxes24.py:135: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  Build W[rho, lam, l, k] such that einsum('rlji,rlij->', W, M_box) = sum_{spin, col} M0^\dagger M_box!
+
+=== POST-COMPARISON AUDIT SAVED at 2026-12-09T18:55:35Z (9.684s) ===
+SHA-256: cbd17af7e3625acc48b93df32a09eda69bb43792301f0521fc302ca4b8305add

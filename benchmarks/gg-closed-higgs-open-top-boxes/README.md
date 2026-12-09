@@ -216,6 +216,7 @@ The table gives relative residual moduli. In the scaled 3t1g comparison, the lar
   of up to 3.6e12 in their own way), the 3t1g allowance is ≤ 5.7e−11 of the modulus at 500 GeV. At 1 TeV it is
   ≤ 1.5e−7, the worst being D4846 from rerouting; for D4813 and D4819 at ε⁰ it is ≤ 3e−13.
 - The two methods differ by up to 6.5 times the quoted scaled quadrature error and 7.4 times the quoted blind error (D4819 at 1 TeV). The comparisons establish the independent precision reached in the 3t1g tables. Attributing the residual to either method requires a more precise independent calculation.
+- *Added 2026-12-09:* an independent physical-cut finite reference for the eight 3t1g graphs, and the root cause of the first review's 3t1g residuals, are in [`../gg-closed-higgs-open-top-boxes-3t1g-cut-check`](../gg-closed-higgs-open-top-boxes-3t1g-cut-check/README.md) (its `MANIFEST.sha256` has sha256 `aaecb9153ee19f4ff5a4b53a551adc1579a786c4b49865ddf7f8d1814cd8a19e`). The values, allowances and exception above are unchanged.
 - **Blind table at ε⁻² and ε⁻¹.** The blind `dual_contour_abs_err` is essentially zero or tiny there, so it
   "under-covers" 1t3g/2t2g poles at relative residuals of 1e−10 to 4e−8. The same cells against the post-freeze scaled
   table agree to ≤ 6e−9.

@@ -1,0 +1,146 @@
+{
+  "schema": "pp_tth/class-d-3t1g-cut-refinement-protocol/1",
+  "frozen_utc": "2026-12-09T18:30:00Z",
+  "study_type": "unblinded_independent_scientific_followup",
+  "blinding_disclaimer": "This is an UNBLINDED scientific follow-up to public commit ae36ad8202b19c601d31946b49149e01ccf12c89 and the disclosed 3t1g discrepancy in coordinator-class-d-24-scaled-contour-spotcheck.json. It must never be described as blind. Neither the release central values nor the first independent review values are used as a fit, quadrature target, or acceptance criterion. Per-graph 3t1g release/review values for D4794/D4838, D4800/D4846, and archived 500 GeV were not inspected prior to freezing this protocol and computing the new independent predictions.",
+  "scope": {
+    "family": "D_box_3t1g only (three massive top propagators, one massless gluon propagator on open top line; closed top H g_a g* triangle)",
+    "excluded": [
+      "1t3g",
+      "2t2g_div",
+      "2t2g_fin",
+      "eps^1 extension",
+      "non-Class-D classes"
+    ],
+    "directed_ids_confirmed_from_fixture": {
+      "fixture_path": "checks/two-loop-gg-full-labelled.json",
+      "fixture_sha256": "274c541839a8824c9be1b670aff9268f0c1aa06d94e80eb7991f85e0deee4994",
+      "pairs": [
+        {
+          "ids": ["D4813", "D4836"],
+          "placement": "g1H",
+          "open_top_order": "t(p3) -> q -> g2 -> tbar(p4)",
+          "ord": 1,
+          "priority": 1
+        },
+        {
+          "ids": ["D4819", "D4842"],
+          "placement": "g1H",
+          "open_top_order": "t(p3) -> g2 -> q -> tbar(p4)",
+          "ord": 2,
+          "priority": 1
+        },
+        {
+          "ids": ["D4794", "D4838"],
+          "placement": "g2H",
+          "open_top_order": "t(p3) -> q -> g1 -> tbar(p4)",
+          "ord": 1,
+          "priority": 2
+        },
+        {
+          "ids": ["D4800", "D4846"],
+          "placement": "g2H",
+          "open_top_order": "t(p3) -> g1 -> q -> tbar(p4)",
+          "ord": 2,
+          "priority": 2
+        }
+      ],
+      "furry_copy_rule": "Partners in each pair are copied ONLY after explicitly verifying both closed-top fermion loop trace orientations (clockwise and counter-clockwise) yield identically equal form factors F0, F1, F2, F3 and verifying exact directed graph reversal from checks/two-loop-gg-full-labelled.json."
+    },
+    "events": [
+      {
+        "name": "authors1TeV",
+        "priority": 1,
+        "fixture_path": "checks/native-campaign/single-heavy-factorised-top-current-20261209/results/point-authors-1TeV.json",
+        "fixture_sha256": "06dd1bc112469adf78f1d8fbb0826606a2b94d29213524f826a35579d99346aa"
+      },
+      {
+        "name": "archived",
+        "priority": 2,
+        "fixture_path": "benchmarks/two-loop-complete-mixed-gg.json",
+        "fixture_sha256": "7cdb1c72437e8450e39c38fb271a792c32f1c9ee9c77b22cec5de4bc81425318"
+      }
+    ],
+    "gauge": "opposite-beam primary (r1=p2, r2=p1); closed-top gluon reference invariance checked by shifting r_a -> p3",
+    "scales_and_measures": [
+      "raw_mu_mt (primary)",
+      "exp_mu_mt",
+      "raw_mu2_1",
+      "exp_mu2_1"
+    ],
+    "orders": ["eps^-2 (exact zero)", "eps^-1 (analytic soft-massive pole)", "eps^0 (finite, primary focus)"]
+  },
+  "immutable_input_pins": {
+    "public_commit": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+    "public_file_count": 114,
+    "release_milestone_sha256": "073ee913fd82508d5f557d82d0da59360ecd959414d658af3eba6f71df197431",
+    "independent_milestone_sha256": "e80221ecf777e3fa7891a7699f43c5f920a8bebe9b4fa6b90f08c79c710725b3",
+    "producer_milestone_sha256": "1376bac921713f8eec5d275d7f199db27dacee1f42421044f0c8f6457b3bea05",
+    "coordinator_spotcheck_sha256": "64869a0f5b25eb37f4b7f38923d484b69bba9ffb2bf393200b416d41a99e60b0"
+  },
+  "primary_chart_and_chart_sensitivity_isolation": {
+    "primary_chart": "Exact binary64 rational interpretation Fraction(x) of every JSON float64 number in the event fixture (momenta_GeV, mt_GeV, mh_GeV), cast cleanly to each working precision (double, long double, __float128, mpmath dps=50). Uses fixture p5 for q = p_a - p5 and fixture mt_GeV (175.00000000000017 at 1 TeV, 173.3 at 500 GeV).",
+    "separate_chart_perturbation_checks": [
+      "chart_mt175_exact: mt_GeV = 175.0 exact vs fixture 175.00000000000017 (1 TeV)",
+      "chart_p5_conserved: p5 := p1 + p2 - p3 - p4 and mh := sqrt(p5^2) vs fixture p5 and mh_GeV (isolates 1.137e-13 GeV E_H defect and matches run_point.py invariants)",
+      "chart_decimal_parse: decimal string parsing of JSON values vs binary64 Fraction(x)"
+    ]
+  },
+  "methods_independent_of_PV_OneLOop_COLLIER": {
+    "numerator_and_born": "Exact algebraic 4-tensor expansion of Born projector W^{rho,lam} and 3-propagator Dirac trace K1 gamma^rho K2 gamma^lam K3 in full working precision (zero finite-difference polynomial extraction). Independently cross-checked against explicit 16-helicity spinor/polarization sum and against scaled finite-difference extraction.",
+    "closed_top_triangle": "Direct Feynman-parameter 2D Gauss-Legendre integration of both clockwise and counter-clockwise closed-top traces in __float128 and mpmath dps=50, verified by exact off-shell Ward identities p_a.Gamma = 0 and q.Gamma = 0.",
+    "method_B_primary": "Analytic-lambda + Complex-wb polygonal contour deformation in lower half-plane Im(wb) < 0 avoiding the wb_crit + i0 pinch completely, with exact analytic (w*I0(wb)-I0(0))/wb quotient at wb->0, exponential mapping wb = wb1 * exp(-s) for ln(wb), unsplit _phi_k/_psi_k with 32-term Taylor stabilization near Q=A, and ZERO int_um_inv_quad_01 / ZERO split_invQ.",
+    "method_A_alternative_real_wb": "Analytic-lambda + Pinch-desingularized real-wb integrator with exact closed-form wb_crit = sqrt(s_tt)*(sqrt(s_tt)-2*mt)/(s_tt - q^2), quadratic maps wb = wb_crit +/- Delta*t^2 algebraically cancelling 1/sqrt(|disc|), exact algebraic p_k(wb) = O(w^k), and direct unsplit GL on [w_mid, 1] avoiding c2->0.",
+    "method_C_physical_discontinuity": "Cutkosky 2-body on-shell t-tbar CM-frame angular integral for the absorptive part (2Im) with analytic soft-gluon subtraction at the collinear/soft limit l -> 0, ZERO Feynman parameters and ZERO contour deformation."
+  },
+  "convergence_and_stopping_rules": {
+    "precision_ladder": ["float64 (53-bit)", "float80 (64-bit long double)", "float128 (113-bit __float128)", "mpmath (dps=50, 166-bit)"],
+    "quadrature_ladder_fixed_contour": {
+      "N_sequence_float128": [48, 64, 96, 128],
+      "stopping_rule": "Converged when max(|Delta_2Re|, |Delta_2Im|) / |Z| between N=96 and N=128 at fixed contour is < 1e-24 (if not met, extend to N=160 and report achieved level)."
+    },
+    "contour_deformation_ladder_fixed_N_and_precision": {
+      "eta_w_scale_values": [0.4, 0.8, 1.3],
+      "eta_u_values": [0.4, 0.8, 1.2],
+      "split_shifts": ["nominal (wb1=0.5*wb_crit, t_split=min(0.35, 3*wb_crit))", "shifted (wb1=0.35*wb_crit, t_split=min(0.45, 4.5*wb_crit))"],
+      "acceptance_threshold": "Max contour spread / |Z| < 1e-22 in float128."
+    },
+    "cross_method_thresholds": {
+      "method_B_vs_method_A_float128_rel": 1e-20,
+      "cpp_float128_vs_mpmath_dps50_rel": 1e-25,
+      "method_B_2Im_vs_cutkosky_2Im_rel": 1e-10
+    },
+    "mandatory_controls": {
+      "analytic_eps_m1_rel": 1e-25,
+      "wrong_sheet_2Im_sign_flip_and_2Re_invariance_rel": 1e-22,
+      "direct_mu2_1_vs_scale_transport_rel": 1e-22,
+      "closed_top_ref_vector_invariance_rel": 1e-25,
+      "closed_top_furry_partner_equality_rel": 1e-30,
+      "evanescent_HV_eps0_contrib_abs": 1e-25,
+      "finite_term_sensitivity_controls": [
+        "mass_perturbation_1pct (mt -> 1.01*mt): must produce O(1e-2) finite shift",
+        "wrong_gamma_c2_sign (flip zeta_2/2 sign): must produce O(1e-1..1) finite shift on eps^0 via eps^-1 pole",
+        "wrong_sheet_i0_flip: must flip 2Im sign (200% relative shift) while preserving 2Re"
+      ]
+    }
+  },
+  "internal_uncertainty_definition": {
+    "rule": "Conservative linear sum of all independent error estimators on fixed primary chart (never two nearby nodes alone): sigma_math_comp = sigma_quad_comp(N=96 vs 128) + sigma_contour_comp(max over eta_w, eta_u, split_shifts) + |MethodB - MethodA|_comp + |float128 - mpmath50|_comp + sigma_F_comp.",
+    "target_solved_threshold_rel": 1e-10,
+    "prompt_target_rel": 1e-8
+  },
+  "post_comparison_acceptance_criteria": {
+    "relative_denominators": {
+      "complex_rel": "|Z_ext - Z_new| / |Z_new|",
+      "2Re_rel": "|2Re_ext - 2Re_new| / |2Re_new|",
+      "2Im_rel": "|2Im_ext - 2Im_new| / |2Im_new|"
+    },
+    "sign_convention": "Delta = Z_ext - Z_new (explicitly labelled per comparison, plus release minus reviewer where historical context requires it).",
+    "verdict_rules": {
+      "CONFIRMED_WITHIN_BUDGET": "Cell is SOLVED_HIGH_PRECISION AND |Delta_comp| <= 3 * sqrt(sigma_new_comp^2 + sigma_ext_comp^2) (or <= max(3*sigma_comb, chart_sensitivity_bound) when chart difference is nonzero) AND |Delta|/|Z_new| < 1e-8.",
+      "DISAGREES_BEYOND_BUDGET": "Cell is SOLVED_HIGH_PRECISION AND |Delta_comp| > 5 * (sigma_new_comp + sigma_ext_comp + chart_sensitivity_bound).",
+      "CHART_LIMITED_AGREEMENT": "Cell is SOLVED_HIGH_PRECISION AND discrepancy exceeds nominal float64 numerical allowance solely due to quantified fixture chart differences (e.g., mt=175.0 vs fixture or p5 conservation).",
+      "UNRESOLVED": "Cell failed internal convergence, contour invariance, cross-method agreement, or mandatory control."
+    }
+  }
+}
