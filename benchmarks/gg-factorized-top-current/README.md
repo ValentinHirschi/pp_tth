@@ -28,3 +28,15 @@ python -B benchmarks/gg-factorized-top-current/physical_current.py --point archi
 ```
 
 The finite 31-graph result is provisional pending independent scientific review. The original integrations, alternate contraction and control receipts are being prepared for public replay.
+
+## Independent box-moment check
+
+At the archived 500 GeV event, three native light structures share an infrared-finite box with two massive and two massless propagators. The standalone checker reconstructs its dimensionful Feynman quadratic from each route and the physical four-momenta. It compares direct integration of $Q^{-2-\epsilon}$ with an integration-by-parts reduction to $Q^{-1-\epsilon}$ and its four triangle faces. Both routes use the Feynman $Q-i0$ boundary. The fixture contains every complex coefficient through Taylor order four for all 20 simplex monomials of degree three. The maximum individual relative difference is 8.34e−13 at order zero and 8.12e−12 over the five orders. Its denominator is the absolute value of the corresponding reduced moment. This check concerns a single scalar integral family.
+
+```sh
+p=benchmarks/gg-factorized-top-current
+python -B -I "$p/box_moments.py" --controls
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -I "$p/box_moments.py" --regenerate /tmp/fresh-native-box-moments.json.gz
+```
+
+The first command uses the Python standard library. The second derives both quadratures from the archived native propagators and requires NumPy, SymPy and mpmath. The four corruption checks change a physical threshold, remove a moment, exchange moments while preserving their sum and reverse one calculation’s complex boundary. [Scalar moment data](fixtures/box-moments.json.gz)

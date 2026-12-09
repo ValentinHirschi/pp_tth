@@ -1,4 +1,5 @@
 """Contract unintegrated graph weights with the dimensionful one-loop kernel sets using Python's standard library."""
+import json
 import math
 from collections import defaultdict
 
@@ -74,6 +75,21 @@ def sum_rows(rows):
     return [csum(row[i] for row in rows) for i in range(len(rows[0]))]
 
 
+def check_physical_family(name, kernel, top_mass):
+    matrix = kernel["A_GeV2"]
+    n = len(matrix)
+    require(n in (2, 3, 4) and all(len(row) == n for row in matrix), "Wrong physical kernel topology")
+    require(all(abs(matrix[i][j] - matrix[j][i]) < 1e-7 for i in range(n) for j in range(n)),
+            "Nonsymmetric physical quadratic")
+    masses = [matrix[i][i] for i in range(n)]
+    require(all(min(abs(m), abs(m - top_mass**2)) < 1e-7 for m in masses) and
+            any(abs(m - top_mass**2) < 1e-7 for m in masses), "Kernel mass differs from the event")
+    invariants = [masses[i] + masses[j] - 2*matrix[i][j] for i in range(n) for j in range(n)]
+    scale = max(1., *masses, *map(abs, invariants))
+    signature = [[round(v/scale, 6) for v in values] for values in (masses, invariants)]
+    require(signature == json.loads(name), "Physical quadratic disagrees with its routed propagator family")
+
+
 def replay(doc, selected, expected_words):
     require(doc["schema"] == "gg-top-current-weights-v1" and doc["orders"] == list(ORDERS), "Unknown weighted kernel schema")
     inventory = by_id(selected)
@@ -81,13 +97,13 @@ def replay(doc, selected, expected_words):
     require(inventory.keys() == rows.keys(), "Incorrect graph ID membership in the weight file")
     families = defaultdict(list)
     separate = {}
+    for name, kernel in doc["families"].items():
+        check_physical_family(name, kernel, doc["event"]["mt_GeV"])
     for gid, g in rows.items():
         require(g["word"] == expected_words[gid], "Graph weight attached to the wrong directed word")
         top_n = inventory[gid]["top_lines"]
         kernel = doc["families"][g["family"]]
-        require(len(kernel["A_GeV2"]) == top_n and all(len(x)==top_n for x in kernel["A_GeV2"]), "Wrong physical kernel topology")
-        require(all(abs(kernel["A_GeV2"][i][j] - kernel["A_GeV2"][j][i]) < 1e-7
-                    for i in range(top_n) for j in range(top_n)), "Nonsymmetric physical quadratic")
+        require(len(kernel["A_GeV2"]) == top_n, "Wrong physical kernel topology")
         separate[gid] = contract_terms([g], kernel, doc["prefactors"])
         families[g["family"]].append(gid)
     require(families.keys() == doc["families"].keys(), "Unused or missing physical kernel")
