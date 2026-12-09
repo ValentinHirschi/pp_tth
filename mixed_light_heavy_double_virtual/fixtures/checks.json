@@ -1,0 +1,2065 @@
+{
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "colour metric qqbar: explicit Gell-Mann sum vs mixed.GRAM",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 4.440892098500626e-16
+  },
+  {
+   "check": "colour metric gg: explicit Gell-Mann sum vs mixed.GRAM",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 2.6645352591003757e-15
+  },
+  {
+   "check": "archived qq: exporter M1_l = exact P_l(s) M0, all helicities, eps^-2..eps^2 (rel. c|M0|)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 5.611267622592582e-14
+  },
+  {
+   "check": "archived qq: native M1_h = sum_j w_j J_j and M1_h,uv = M1_h + z_h M0 (abs, GeV^-1)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-18,
+   "value": 2.168404344971009e-19
+  },
+  {
+   "check": "archived qq: sum_j O_j w_j vs released 2<M0|M1_h> spin sums (abs)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-17,
+   "value": 2.2351400383409363e-19
+  },
+  {
+   "check": "archived qq bare: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 6.839587877708301e-14
+  },
+  {
+   "check": "archived qq renormalized: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 2.399509587690318e-15
+  },
+  {
+   "check": "archived qq hard: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 2.399509587690318e-15
+  },
+  {
+   "check": "archived qq: released 2<M0|M2_lh> bare HV = exact-P_l x released heavy weights (rel c^2 SumB, complex)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.2235026746111423e-13
+  },
+  {
+   "check": "archived qq: released 2<M0|M2_lh> UV HV = same map with (P_l+c/eps), (P_h+z_h) (rel c^2 SumB, complex)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.2937718219867833e-13
+  },
+  {
+   "check": "archived qq scale: reconstructed bare finite follows exp(2 eps ell) (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 7.018913579468111e-14
+  },
+  {
+   "check": "archived qq scale: reconstructed UV/hard finite slope = -3c times the renormalized Born-heavy finite (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 7.92154870296678e-13
+  },
+  {
+   "check": "archived qq CDR: direct Born and triangle spin traces vs two constants recovered from bare mixed two-loop data",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 2.9891887230705774e-14
+  },
+  {
+   "check": "archived qq CDR: direct traces reproduce released bare+UV CDR-HV at eps^-1 and eps^0 (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.5298561993428483e-13
+  },
+  {
+   "check": "archived qq CDR: recovered e0, e1 real (|Im|/|e|)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 8.116168088639319e-16
+  },
+  {
+   "check": "archived qq CDR: direct Born trace vs e0 from released n_l^2 CDR (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.1040399788566056e-15
+  },
+  {
+   "check": "archived qq CDR: e0 from n_l^2 CDR reproduces eps^0 (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 8.517363938905153e-14
+  },
+  {
+   "check": "archived qq CDR renormalized total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 1.1926999153800767e-13
+  },
+  {
+   "check": "archived qq: hard finite total CDR = HV (finite hard amplitudes; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 1.529378343263928e-13
+  },
+  {
+   "check": "archived qq: hard finite cross term CDR = HV (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 5.3528242014237476e-14
+  },
+  {
+   "check": "archived gg: exporter M1_l = w_c(eps) C_h [T^a,T^b] with native light_squared weight (all orders)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.8651568974487907e-14
+  },
+  {
+   "check": "archived gg: native light weight has no Born component at eps^0 (bare)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-30,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg bare: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 8.453534505275151e-17
+  },
+  {
+   "check": "archived gg hard: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 8.453534505275151e-17
+  },
+  {
+   "check": "archived gg renormalized: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 8.657116887001321e-15
+  },
+  {
+   "check": "archived gg: sum_h 2<M0|M1_h> from released vectors vs released spin sum, eps^0 and eps^1 (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 8.061838190012287e-16
+  },
+  {
+   "check": "archived gg: exact (mu^2)^eps rescaling of 2<M0|M1_h> vs released mu^2 = 1 GeV^2 replay (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 4.917637705707196e-14
+  },
+  {
+   "check": "archived gg: released M1_h (mixed module) vs double-heavy module vectors, eps^0..eps^1 (abs / c sqrt(SumB))",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.015190341100437e-12
+  },
+  {
+   "check": "archived gg CDR: three spin classes reproduce the complete Born-heavy extra overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg CDR: Born-heavy eps^1 CDR minus HV equals the three-class overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg CDR: commutator at both scales (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 9.524337284214269e-18
+  },
+  {
+   "check": "archived gg CDR: uv Born interference finite shift equals c times the Born-heavy extra overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 1.3552585317080825e-20
+  },
+  {
+   "check": "archived gg CDR: hard Born interference has a common finite limit (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg CDR: open-H extra from its historical bare CDR-HV two-loop projection (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 2.964690942367153e-20
+  },
+  {
+   "check": "archived gg CDR: symmetric extra from its historical UV CDR-HV two-loop projection (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 1.4907779908561099e-19
+  },
+  {
+   "check": "archived gg CDR: bare transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 1.3089100462479412e-19
+  },
+  {
+   "check": "archived gg CDR: renormalized transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 6.014050540184803e-20
+  },
+  {
+   "check": "archived gg CDR: hard transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 9.141760816237544e-20
+  },
+  {
+   "check": "archived qqbar: hard total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 1.169666071112931e-13
+  },
+  {
+   "check": "archived qq: renormalized total poles vanish",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 1.169666071112931e-13
+  },
+  {
+   "check": "archived qq: hard = renormalized (Z1[n_l]=Z1[n_h]=Z2[lh]=0)",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "archived qq: bare eps^-2 total = 6 c^2 SumB",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 1.0514476109939505e-14
+  },
+  {
+   "check": "archived gg: hard total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg: D_ren - D_hard = (2c/eps) 2Re<M0|M1_h> (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 9.435497073407913e-13
+  },
+  {
+   "check": "archived gg: hard cross = bare cross (L_hard = L_bare, M1_h finite)",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "archived gg: bare cross poles vanish",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "authors qq: exporter M1_l = exact P_l(s) M0, all helicities, eps^-2..eps^2 (rel. c|M0|)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 5.716739178835222e-15
+  },
+  {
+   "check": "authors qq: native M1_h = sum_j w_j J_j and M1_h,uv = M1_h + z_h M0 (abs, GeV^-1)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-18,
+   "value": 1.6940658945086007e-21
+  },
+  {
+   "check": "authors qq: sum_j O_j w_j vs released 2<M0|M1_h> spin sums (abs)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-17,
+   "value": 9.470116246213047e-22
+  },
+  {
+   "check": "authors qq bare: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 3.311148412863991e-15
+  },
+  {
+   "check": "authors qq renormalized: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.227581936110895e-14
+  },
+  {
+   "check": "authors qq hard: scalar route Re[conj(P_l) x 2<M0|H>] vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.227581936110895e-14
+  },
+  {
+   "check": "authors qq: released 2<M0|M2_lh> bare HV = exact-P_l x released heavy weights (rel c^2 SumB, complex)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 5.389140625520744e-13
+  },
+  {
+   "check": "authors qq: released 2<M0|M2_lh> UV HV = same map with (P_l+c/eps), (P_h+z_h) (rel c^2 SumB, complex)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 4.727996109309319e-13
+  },
+  {
+   "check": "authors qq scale: reconstructed bare finite follows exp(2 eps ell) (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 5.900858806284982e-13
+  },
+  {
+   "check": "authors qq scale: reconstructed UV/hard finite slope = -3c times the renormalized Born-heavy finite (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 4.809405729283803e-13
+  },
+  {
+   "check": "authors qq CDR: direct Born and triangle spin traces vs two constants recovered from bare mixed two-loop data",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 5.702551476384686e-15
+  },
+  {
+   "check": "authors qq CDR: direct traces reproduce released bare+UV CDR-HV at eps^-1 and eps^0 (complex; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.3918166876253166e-13
+  },
+  {
+   "check": "authors qq CDR: recovered e0, e1 real (|Im|/|e|)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.0993834308530667e-15
+  },
+  {
+   "check": "authors qq CDR: direct Born trace vs e0 from released n_l^2 CDR (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 8.545516567863414e-16
+  },
+  {
+   "check": "authors qq CDR: e0 from n_l^2 CDR reproduces eps^0 (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 4.852443665737163e-15
+  },
+  {
+   "check": "authors qq CDR renormalized total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 3.2335260407174195e-15
+  },
+  {
+   "check": "authors qq: hard finite total CDR = HV (finite hard amplitudes; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 1.0850393893576562e-14
+  },
+  {
+   "check": "authors qq: hard finite cross term CDR = HV (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 9.765354504218906e-15
+  },
+  {
+   "check": "authors gg: exporter M1_l = w_c(eps) C_h [T^a,T^b] with native light_squared weight (all orders)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.0545933952731127e-15
+  },
+  {
+   "check": "authors gg: native light weight has no Born component at eps^0 (bare)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-30,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg bare: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.5345767902378557e-15
+  },
+  {
+   "check": "authors gg hard: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.5345767902378557e-15
+  },
+  {
+   "check": "authors gg renormalized: native-weight x explicit-SU(3) route vs colour-vector route (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.6119984342036446e-15
+  },
+  {
+   "check": "authors gg: sum_h 2<M0|M1_h> from released vectors vs released spin sum, eps^0 and eps^1 (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-11,
+   "value": 6.867491519287161e-16
+  },
+  {
+   "check": "authors gg: released M1_h (mixed module) vs double-heavy module vectors, eps^0..eps^1 (abs / c sqrt(SumB))",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 5.4938889546059264e-14
+  },
+  {
+   "check": "authors gg CDR: three spin classes reproduce the complete Born-heavy extra overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg CDR: Born-heavy eps^1 CDR minus HV equals the three-class overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg CDR: commutator at both scales (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 2.669550461714547e-17
+  },
+  {
+   "check": "authors gg CDR: uv Born interference finite shift equals c times the Born-heavy extra overlap (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 8.470329472543003e-22
+  },
+  {
+   "check": "authors gg CDR: hard Born interference has a common finite limit (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg CDR: open-H extra from its historical bare CDR-HV two-loop projection (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 1.4126036291892144e-21
+  },
+  {
+   "check": "authors gg CDR: symmetric extra from its historical UV CDR-HV two-loop projection (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 2.5046065531779554e-24
+  },
+  {
+   "check": "authors gg CDR: bare transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 8.370479270402673e-23
+  },
+  {
+   "check": "authors gg CDR: renormalized transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg CDR: hard transported CDR two-loop finite vs native HV plus CDR correction (absolute, native GeV^-2)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-14,
+   "value": 5.1365185338530317e-23
+  },
+  {
+   "check": "authors qqbar: hard total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 3.661759980768058e-15
+  },
+  {
+   "check": "authors qq: renormalized total poles vanish",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 3.661759980768058e-15
+  },
+  {
+   "check": "authors qq: hard = renormalized (Z1[n_l]=Z1[n_h]=Z2[lh]=0)",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "authors qq: bare eps^-2 total = 6 c^2 SumB",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 3.2551181680729685e-15
+  },
+  {
+   "check": "authors gg: hard total poles vanish (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg: D_ren - D_hard = (2c/eps) 2Re<M0|M1_h> (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.7667752873356153e-14
+  },
+  {
+   "check": "authors gg: hard cross = bare cross (L_hard = L_bare, M1_h finite)",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "authors gg: bare cross poles vanish",
+   "note": "",
+   "pass": true,
+   "tolerance": 0.0,
+   "value": 0.0
+  },
+  {
+   "check": "archived qq: exact decoupling counterterm z_h vs native (abs/c)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 7.889372676022453e-14
+  },
+  {
+   "check": "archived qq: 2<M0|M1_h> recovered from released two-loop UV map vs double-heavy vectors, eps^-1..eps^1 (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.6241245618624417e-16
+  },
+  {
+   "check": "archived qq bare: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 6.839587877708301e-14
+  },
+  {
+   "check": "archived qq renormalized: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.2376143197322283e-14
+  },
+  {
+   "check": "archived qq hard: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.2376143197322283e-14
+  },
+  {
+   "check": "authors qq: exact decoupling counterterm z_h vs native (abs/c)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 1.1102230246251748e-16
+  },
+  {
+   "check": "authors qq: 2<M0|M1_h> recovered from released two-loop UV map vs double-heavy vectors, eps^-1..eps^1 (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.979049063058613e-14
+  },
+  {
+   "check": "authors qq bare: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.8310120068522148e-13
+  },
+  {
+   "check": "authors qq renormalized: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.473699442623579e-13
+  },
+  {
+   "check": "authors qq hard: released-only route (exact P_l x two-loop-derived 2<M0|M1_h>) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 2.473699442623579e-13
+  },
+  {
+   "check": "archived qq renormalized/hard eps^0: exact P_l x MadLoop heavy (qq_heavy.csv) vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 7.1761243269979296e-12
+  },
+  {
+   "check": "archived gg CDR: open-H extra from external finite MadLoop heavy/light ratio times light extra (relative)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 2.464052588448758e-13
+  },
+  {
+   "check": "archived gg: all 16 helicity labels match the phase-free heavy interference in MadLoop",
+   "note": "matched 16",
+   "pass": true,
+   "tolerance": null,
+   "value": null
+  },
+  {
+   "check": "archived gg bare/hard eps^0: released L/M0_K ratio x MadLoop [T^a,T^b] projection vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-07,
+   "value": 4.47490167624848e-11
+  },
+  {
+   "check": "authors gg CDR: open-H extra from external finite MadLoop heavy/light ratio times light extra (relative)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 2.2876657519025486e-12
+  },
+  {
+   "check": "authors gg: all 16 helicity labels match the phase-free heavy interference in MadLoop",
+   "note": "matched 16",
+   "pass": true,
+   "tolerance": null,
+   "value": null
+  },
+  {
+   "check": "authors gg bare/hard eps^0: released L/M0_K ratio x MadLoop [T^a,T^b] projection vs primary (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-07,
+   "value": 4.135244198775384e-12
+  },
+  {
+   "check": "finite-regulator: 2Re sum conj(L(eps)) G H(eps) at 9 real eps, Vandermonde refit vs convolution (bare, both events/channels)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-07,
+   "value": 1.7222321306870297e-12
+  },
+  {
+   "check": "flavour polynomial: n_l n_h coefficient from 12 (n_l,n_h) points vs cross term (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 4.245554280900664e-11
+  },
+  {
+   "check": "flavour polynomial: n_l^2 coefficient vs released light_squared |M1_l|^2",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-09,
+   "value": 1.1494723976272105e-10
+  },
+  {
+   "check": "flavour polynomial: n_h^2 coefficient vs double-heavy |M1_h|^2",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 1.5476471279677744e-09
+  },
+  {
+   "check": "polarization identity: |L+H|^2 - released |L|^2 - double-heavy |H|^2 = 2Re<L|H>",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 4.166916228340228e-12
+  },
+  {
+   "check": "scale: gg hard total(m_t) - hard total(1 GeV) = -c 2Re<M0|M1_h>_0 ln(m_t^2/1 GeV^2) (two-loop from native, cross rescaled; rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 1.5365144316788114e-12
+  },
+  {
+   "check": "scale: gg hard cross term is mu independent (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-12,
+   "value": 6.762827604220121e-17
+  },
+  {
+   "check": "scale: gg renormalized total slope = +c 2Re<M0|M1_h>_0 per ln mu^2 (rel c^2 SumB)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-08,
+   "value": 5.843083050046184e-13
+  },
+  {
+   "check": "scale: gg renormalized single pole total = 2c 2Re<M0|M1_h>_0 at both scales (rel)",
+   "note": "",
+   "pass": true,
+   "tolerance": 1e-10,
+   "value": 1.796207011680864e-13
+  }
+ ],
+ "extra_scale": {
+  "event": "archived 500 GeV kinematics at mu = m_t = 173.3 GeV (gg only; two-loop native at this scale, cross from exact bare rescaling)",
+  "gg": {
+   "bare": {
+    "cross": [
+     0.0,
+     -2.5630338355375188e-08
+    ],
+    "total": [
+     -1.6644476179826943e-07,
+     -1.910875565896429e-07
+    ],
+    "two_loop": [
+     -1.6644476179826943e-07,
+     -1.654572182342677e-07
+    ]
+   },
+   "hard": {
+    "cross": [
+     0.0,
+     -2.5630338355375188e-08
+    ],
+    "total": [
+     0.0,
+     -2.310646172678602e-07
+    ],
+    "two_loop": [
+     0.0,
+     -2.05434278912485e-07
+    ]
+   },
+   "powers": [
+    -1,
+    0
+   ],
+   "renormalized": {
+    "cross": [
+     1.7743054879009385e-07,
+     -4.860690615166802e-08
+    ],
+    "total": [
+     3.548610975801877e-07,
+     -2.7701775286044616e-07
+    ],
+    "two_loop": [
+     1.7743054879009383e-07,
+     -2.2841084670877813e-07
+    ]
+   }
+  }
+ },
+ "gg_cdr": {
+  "archived": {
+   "event_mu_squared_GeV2": 1.0,
+   "full_extra": [
+    -0.00011829785677429372,
+    -6.786994465844153e-08
+   ],
+   "heavy_extra_born_times_one_loop": {
+    "commutator_closed_H": [
+     -1.6419470159305873e-06,
+     2.261856609817922e-06
+    ],
+    "open_H": [
+     -1.014001475674004e-06,
+     -2.3297265544763627e-06
+    ],
+    "symmetric_closed_H": [
+     -0.00011564190828268912,
+     -9.571612358636004e-22
+    ]
+   },
+   "native_cdr_mu_squared_GeV2": 30032.890000000003,
+   "schemes": {
+    "bare": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.2542710939363667e-29,
+       "0": 6.877466459631739e-16
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.0243286332687298e-20,
+       "0": 6.921236072109219e-16
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.0216816537387447e-20,
+       "0": 4.376537679578659e-18
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -2.563033835537519e-08,
+       3.872343327932308e-09
+      ]
+     },
+     "total": {
+      "-1": [
+       -1.6644476179826943e-07,
+       1.1295802551747859e-10
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       3.7289152613657312e-06,
+       3.366296234476326e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -1.6644476179826943e-07,
+       1.1295802551747859e-10
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       3.7545455997211064e-06,
+       2.979061901683095e-08
+      ]
+     }
+    },
+    "hard": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.2542710939363667e-29,
+       "0": 6.877466459631739e-16
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.2542710939363667e-29,
+       "0": 6.878855701787975e-16
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 0.0,
+       "0": 1.387124557711952e-19
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -2.563033835537519e-08,
+       3.872343327932308e-09
+      ]
+     },
+     "total": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.598252927233178e-06,
+       -4.095319084843297e-09
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.6238832655885532e-06,
+       -7.967662412775605e-09
+      ]
+     }
+    },
+    "renormalized": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.2088657959858176e-15,
+       "0": 8.72280324755143e-15
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.2088760657419205e-15,
+       "0": 8.726970448021523e-15
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 1.0216816537387447e-20,
+       "0": 4.166776950389275e-18
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       1.7743054879009383e-07,
+       -1.129580255174819e-10
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -2.3773444035995057e-06,
+       6.269296057436615e-10
+      ]
+     },
+     "total": {
+      "-1": [
+       3.5486109758018766e-07,
+       -2.259160510349636e-10
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -3.1051752032550834e-06,
+       -1.0586146529220585e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       1.7743054879009383e-07,
+       -1.1295802551748169e-10
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -7.278307996555775e-07,
+       -1.1213076134964247e-08
+      ]
+     }
+    }
+   },
+   "uv_cross_finite_shift": [
+    -4.994199529467994e-07,
+    -2.86527630272219e-10
+   ]
+  },
+  "authors": {
+   "event_mu_squared_GeV2": 30625.0,
+   "full_extra": [
+    -1.528604696836874e-05,
+    -2.8544935938160564e-06
+   ],
+   "heavy_extra_born_times_one_loop": {
+    "commutator_closed_H": [
+     -5.098783065055029e-06,
+     -2.2119724123401727e-06
+    ],
+    "open_H": [
+     5.219190767068183e-07,
+     -6.42521181475884e-07
+    ],
+    "symmetric_closed_H": [
+     -1.0709182980020532e-05,
+     4.867760999136839e-22
+    ]
+   },
+   "native_cdr_mu_squared_GeV2": 30625.00000000006,
+   "schemes": {
+    "bare": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 3.5007530577847204e-30,
+       "0": 4.359324503030734e-13
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 9.966964987244548e-21,
+       "0": 4.359336660155261e-13
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 9.963554430706776e-21,
+       "0": 1.2156976556804363e-18
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -5.70821702660174e-09,
+       -6.699193780697224e-09
+      ]
+     },
+     "total": {
+      "-1": [
+       -2.4460248553724895e-08,
+       -6.295624006283257e-09
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       8.568359669908453e-08,
+       -3.707077795658368e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.4460248553724895e-08,
+       -6.295624006283257e-09
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       9.139181372568626e-08,
+       -3.037158417588646e-08
+      ]
+     }
+    },
+    "hard": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 3.5007530577847204e-30,
+       "0": 4.359324503030734e-13
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 3.5007530577847204e-30,
+       "0": 4.3593248178267403e-13
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 0.0,
+       "0": 3.147277954594099e-20
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -5.70821702660174e-09,
+       -6.699193780697224e-09
+      ]
+     },
+     "total": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.1718913596222108e-08,
+       -5.6647888144359146e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       0.0,
+       0.0
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.742713062282385e-08,
+       -4.9948694363661924e-08
+      ]
+     }
+    },
+    "renormalized": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 9.001702351917213e-13,
+       "0": 2.132625190165434e-12
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 9.001702451619905e-13,
+       "0": 2.1326264058757356e-12
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 9.963448076825056e-21,
+       "0": 1.2156807074642461e-18
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       2.5793621341564574e-08,
+       6.295624006283257e-09
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -8.246708086353104e-08,
+       -2.208738981369903e-08
+      ]
+     },
+     "total": {
+      "-1": [
+       5.158724268312914e-08,
+       1.2591248012566514e-08
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -1.417988140776365e-07,
+       -8.742428021036274e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       2.5793621341564568e-08,
+       6.295624006283257e-09
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -5.933173321410545e-08,
+       -6.533689039666371e-08
+      ]
+     }
+    }
+   },
+   "uv_cross_finite_shift": [
+    -6.453334883531208e-08,
+    -1.2050861234371391e-08
+   ]
+  }
+ },
+ "qq_cdr": {
+  "archived": {
+   "bare_two_loop_fit_crosscheck": [
+    -0.0031425011941567096,
+    -0.0003137422779504599
+   ],
+   "e0": -0.003142501194156694,
+   "e0_from_light_squared": -0.0031425011941566975,
+   "e1": -0.0003137422779504505,
+   "e2": 0.0,
+   "hard_finite_cdr_minus_hv": 4.235164736271502e-21,
+   "schemes": {
+    "bare": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 5.538413375506577e-30,
+       "-2": 1.5741118696116364e-21,
+       "-1": 3.4038772335551747e-20,
+       "0": 4.1143448595566937e-19
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 5.538413375506577e-30,
+       "-2": 1.6138165390141817e-21,
+       "-1": 4.353383235057094e-20,
+       "0": 6.706228599878929e-19
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 1.3234889800848443e-23,
+       "-1": 9.070717166999177e-21,
+       "0": 2.523988884639032e-19
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -1.0766732946618346e-06,
+       -1.7852528831386497e-07
+      ],
+      "-2": [
+       5.538413375506571e-08,
+       -8.327868648142584e-40
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.0317750184484265e-05,
+       3.634032130805613e-06
+      ]
+     },
+     "total": {
+      "-1": [
+       -3.230019883985504e-06,
+       1.604016859798008e-07
+      ],
+      "-2": [
+       1.6615240126519714e-07,
+       -2.4983605944427756e-39
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       3.109386270651435e-05,
+       -2.7417401572427493e-06
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.153346589323669e-06,
+       3.3892697429366575e-07
+      ],
+      "-2": [
+       1.1076826751013143e-07,
+       -1.665573729628517e-39
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       2.0776112522030087e-05,
+       -6.3757722880483625e-06
+      ]
+     }
+    },
+    "hard": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 1.3217998028179675e-44,
+       "-2": 1.4650148940963368e-29,
+       "-1": 2.975965744559338e-28,
+       "0": 9.513991542188626e-20
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 1.3217998028179675e-44,
+       "-2": 1.4650148940963368e-29,
+       "-1": 2.9759657522275433e-28,
+       "0": 1.9043469007896289e-19
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 3.877349896605723e-37,
+       "0": 9.444114991431846e-20
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -1.1257679117148944e-21,
+       -3.2861211845519244e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -1.5901160999884096e-06,
+       -4.1123652277636023e-07
+      ]
+     },
+     "total": {
+      "-1": [
+       -3.30283258215328e-21,
+       3.2861211845519235e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -4.629736146903662e-06,
+       4.923317922061321e-07
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.1770646704383855e-21,
+       6.572242369103848e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -3.0396200469152523e-06,
+       9.035683149824923e-07
+      ]
+     }
+    },
+    "renormalized": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 1.3217998028179675e-44,
+       "-2": 1.4650148940963368e-29,
+       "-1": 2.975965744559338e-28,
+       "0": 9.513991542188626e-20
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 1.3217998028179675e-44,
+       "-2": 1.4650148940963368e-29,
+       "-1": 2.9759657522275433e-28,
+       "0": 1.9043469007896289e-19
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 0.0,
+       "-1": 3.877349896605723e-37,
+       "0": 9.444114991431846e-20
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -1.1257679117148944e-21,
+       -3.2861211845519244e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -1.5901160999884096e-06,
+       -4.1123652277636023e-07
+      ]
+     },
+     "total": {
+      "-1": [
+       -3.30283258215328e-21,
+       3.2861211845519235e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -4.629736146903662e-06,
+       4.923317922061321e-07
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.1770646704383855e-21,
+       6.572242369103848e-22
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -3.0396200469152523e-06,
+       9.035683149824923e-07
+      ]
+     }
+    }
+   }
+  },
+  "authors": {
+   "bare_two_loop_fit_crosscheck": [
+    -0.00022202915257164116,
+    -2.792472715823094e-05
+   ],
+   "e0": -0.0002220291525716411,
+   "e0_from_light_squared": -0.0002220291525716413,
+   "e1": -2.792472715823078e-05,
+   "e2": 0.0,
+   "hard_finite_cdr_minus_hv": -1.6543612251060553e-23,
+   "schemes": {
+    "bare": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 3.0494030748237453e-31,
+       "-2": 8.666924983623773e-23,
+       "-1": 8.061167539569145e-21,
+       "0": 6.623146264440226e-20
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 3.0494030748237453e-31,
+       "-2": 8.915079196635448e-23,
+       "-1": 8.072687488100807e-21,
+       "0": 6.682410898612733e-20
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 8.271809050106983e-25,
+       "-1": 6.840708368444608e-24,
+       "0": 5.778492850903708e-22
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -6.900996851337066e-09,
+       -3.79752931150235e-09
+      ],
+      "-2": [
+       3.0494030748237414e-09,
+       7.296698808984915e-42
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       6.88753537757127e-09,
+       8.623811792226502e-09
+      ]
+     },
+     "total": {
+      "-1": [
+       -2.0702990554011223e-08,
+       2.6927341256294326e-08
+      ],
+      "-2": [
+       9.148209224471226e-09,
+       2.193546409540386e-41
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -4.050773347321661e-08,
+       -6.65668750729303e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -1.3801993702674156e-08,
+       3.0724870567796675e-08
+      ],
+      "-2": [
+       6.098806149647484e-09,
+       1.4638765286418944e-41
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -4.739526885078788e-08,
+       -7.51906868651568e-08
+      ]
+     }
+    },
+    "hard": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 1.8093309144350428e-46,
+       "-2": 7.148574590778077e-31,
+       "-1": 2.4472660240449076e-30,
+       "0": 2.812251895886531e-20
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 1.8093309144350428e-46,
+       "-2": 7.1485745907780775e-31,
+       "-1": 3.125116568600186e-30,
+       "0": 2.813406473885309e-20
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 9.963174847743185e-47,
+       "-1": 6.778505435162783e-31,
+       "0": 6.866539824567283e-24
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -2.2825580896623305e-24,
+       -3.9416139800816576e-24
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.3428915337271994e-08,
+       -1.8700237698593995e-08
+      ]
+     },
+     "total": {
+      "-1": [
+       -4.9301621255431675e-24,
+       3.941613980081656e-24
+      ],
+      "-2": [
+       1.2010347061529956e-76,
+       -2.051768658211776e-59
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -2.0883593594114596e-08,
+       -2.90970066370371e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.647604035880837e-24,
+       7.883227960163314e-24
+      ],
+      "-2": [
+       1.2010347061529956e-76,
+       -2.051768658211776e-59
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -3.431250893138659e-08,
+       -1.0396768938443104e-08
+      ]
+     }
+    },
+    "renormalized": {
+     "conditional_abs_error": {
+      "cross": {
+       "-4": 0.0,
+       "-3": 1.8093309144350428e-46,
+       "-2": 7.148574590778077e-31,
+       "-1": 2.4472660240449076e-30,
+       "0": 2.812251895886531e-20
+      },
+      "sum": {
+       "-4": 0.0,
+       "-3": 1.8093309144350428e-46,
+       "-2": 7.1485745907780775e-31,
+       "-1": 3.125116568600186e-30,
+       "0": 2.813406473885309e-20
+      },
+      "two_loop": {
+       "-4": 0.0,
+       "-3": 0.0,
+       "-2": 9.963174847743185e-47,
+       "-1": 6.778505435162783e-31,
+       "0": 6.866539824567283e-24
+      }
+     },
+     "one_loop_cross_2L_H": {
+      "-1": [
+       -2.2825580896623305e-24,
+       -3.9416139800816576e-24
+      ],
+      "-2": [
+       0.0,
+       0.0
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       1.3428915337271994e-08,
+       -1.8700237698593995e-08
+      ]
+     },
+     "total": {
+      "-1": [
+       -4.9301621255431675e-24,
+       3.941613980081656e-24
+      ],
+      "-2": [
+       1.2010347061529956e-76,
+       -2.051768658211776e-59
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -2.0883593594114596e-08,
+       -2.90970066370371e-08
+      ]
+     },
+     "two_loop_2B_M2lh": {
+      "-1": [
+       -2.647604035880837e-24,
+       7.883227960163314e-24
+      ],
+      "-2": [
+       1.2010347061529956e-76,
+       -2.051768658211776e-59
+      ],
+      "-3": [
+       0.0,
+       0.0
+      ],
+      "-4": [
+       0.0,
+       0.0
+      ],
+      "0": [
+       -3.431250893138659e-08,
+       -1.0396768938443104e-08
+      ]
+     }
+    }
+   }
+  }
+ },
+ "reconstructed_qq_scale": {
+  "archived": {
+   "bare_finite": [
+    1.8146314288285927e-07,
+    7.273187341904784e-07
+   ],
+   "mu_squared_GeV2": 30032.890000000003,
+   "scope": "reconstructed from fixed primary inputs, no independent two-loop value at the alternate scale",
+   "uv_hard_finite": [
+    -1.0085993067911266e-07,
+    3.5219037936035e-07
+   ]
+  },
+  "authors": {
+   "bare_finite": [
+    -5.689734539587246e-08,
+    5.195214615457551e-09
+   ],
+   "mu_squared_GeV2": 61250.0,
+   "scope": "reconstructed from fixed primary inputs, no independent two-loop value at the alternate scale",
+   "uv_hard_finite": [
+    -1.5468942312773833e-08,
+    -1.707273368472638e-08
+   ]
+  }
+ }
+}

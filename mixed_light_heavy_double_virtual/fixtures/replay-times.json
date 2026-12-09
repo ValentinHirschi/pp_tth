@@ -1,0 +1,105 @@
+{
+ "archive_base": "296436bfd17f61ea561526d8428f54c4eafdec29",
+ "checks": 115,
+ "cold_environment": false,
+ "cross_version_products": {
+  "Python 3.11.15": {
+   "products": {
+    "audit.json": true,
+    "cdr.json": true,
+    "checks.json": true,
+    "monomials.json": true,
+    "results.json": true
+   },
+   "wall_s": 3.4267017347738147
+  },
+  "Python 3.12.12": {
+   "products": {
+    "audit.json": true,
+    "cdr.json": true,
+    "checks.json": true,
+    "monomials.json": true,
+    "results.json": true
+   },
+   "wall_s": 4.870084499940276
+  },
+  "Python 3.13.12": {
+   "products": {
+    "audit.json": true,
+    "cdr.json": true,
+    "checks.json": true,
+    "monomials.json": true,
+    "results.json": true
+   },
+   "wall_s": 3.872526381164789
+  },
+  "Python 3.14.6": {
+   "products": {
+    "audit.json": true,
+    "cdr.json": true,
+    "checks.json": true,
+    "monomials.json": true,
+    "results.json": true
+   },
+   "wall_s": 4.153378253802657
+  }
+ },
+ "date_utc": "2026-12-09",
+ "description": "In a clean Git archive, the complete replay took 4.063 s wall (3.621 s user, 0.310 s system). Separate invocations measured 0.246 s for mixed assembly with the error ledger, 0.231 s for the physics/CDR checks, 0.090 s for the three monomials, 0.335 s for the independent orthogonal-colour replay and 2.684 s for the regression suite. With the one-loop vectors already in memory, the three-scheme central cross took 0.79\u20131.49 ms per event and channel. All five deterministic products reproduced byte for byte on CPython 3.11, 3.12, 3.13 and 3.14.",
+ "in_process_seconds": {
+  "archived/gg/cross_all_schemes_s": 0.001493566669523716,
+  "archived/qqbar/cross_all_schemes_s": 0.0007894039154052734,
+  "authors/gg/cross_all_schemes_s": 0.001436847262084484,
+  "authors/qqbar/cross_all_schemes_s": 0.0011415742337703705,
+  "load_and_parse_inputs_s": 0.03393665608018637,
+  "total_s": 0.14343685936182737
+ },
+ "individual_process_invocations": {
+  "audit": {
+   "exit": 0,
+   "sys_s": 0.03803500000000004,
+   "user_s": 0.28683699999999934,
+   "wall_s": 0.3353955624625087
+  },
+  "checks": {
+   "exit": 0,
+   "sys_s": 0.032200999999999924,
+   "user_s": 0.19245300000000043,
+   "wall_s": 0.23080335184931755
+  },
+  "manifest": {
+   "exit": 0,
+   "sys_s": 0.025539999999999896,
+   "user_s": 0.07773900000000022,
+   "wall_s": 0.10666428972035646
+  },
+  "mixed": {
+   "exit": 0,
+   "sys_s": 0.031354000000000104,
+   "user_s": 0.20904399999999956,
+   "wall_s": 0.24605220183730125
+  },
+  "monomials": {
+   "exit": 0,
+   "sys_s": 0.01838899999999999,
+   "user_s": 0.06376399999999993,
+   "wall_s": 0.08970843255519867
+  },
+  "unittest": {
+   "exit": 0,
+   "sys_s": 0.06354100000000007,
+   "user_s": 2.5405990000000003,
+   "wall_s": 2.684091261588037
+  }
+ },
+ "normal_entry": {
+  "exit": 0,
+  "sys_s": 0.309627,
+  "user_s": 3.6209400000000005,
+  "wall_s": 4.063041910529137
+ },
+ "regression_tests": 19,
+ "schema": "pp_tth.mixed-double-virtual.portable-timings/1",
+ "scope": "single local Python process at a time, clean Git archive of the intended package, frozen scalar/amplitude inputs, no compilation or integral generation",
+ "upstream_inputs_at": "2182f8bb61ff6820ab17510b7750af131def6161"
+}

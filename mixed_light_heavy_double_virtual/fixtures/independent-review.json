@@ -1,0 +1,319 @@
+{
+ "basis_residuals": {
+  "G_gg_max_err": 8.881784197001252e-16,
+  "G_qq_max_err": 5.551115123125783e-17,
+  "comm_dot_sing": "0",
+  "comm_dot_sym": "0",
+  "comm_norm2": "12",
+  "sym_norm2": "28/3",
+  "trace_norm_max_err": 1.1102230246251565e-16
+ },
+ "documentation_timing_control": "complete 4.063 s timing paragraph in README matches replay-times.json; measured independent and exact-commit replay times are separate",
+ "events": {
+  "archived": {
+   "gg": {
+    "cdr_independent_vs_steward_complex_rel": {
+     "bare": {
+      "cross_complex_rel": 5.257253171063974e-145,
+      "total_complex_rel": 2.679357208211774e-12,
+      "two_loop_complex_rel": 2.679357208211774e-12
+     },
+     "hard": {
+      "cross_complex_rel": 0.0,
+      "total_complex_rel": 1.8685203527804452e-12,
+      "two_loop_complex_rel": 1.8685203527804452e-12
+     },
+     "renormalized": {
+      "cross_complex_rel": 1.731325775251499e-14,
+      "total_complex_rel": 1.21558471861739e-12,
+      "two_loop_complex_rel": 1.2249483802381313e-12
+     }
+    },
+    "cdr_ir_identity_0_rel": 1.731283866680351e-14,
+    "cdr_ir_identity_m1_rel": 1.0820524166752194e-15,
+    "delta_H_fp_vs_steward_full_extra_rel": 8.020251145523136e-16,
+    "ev_open_H_clifford_feyn_vs_bench_rel": 8.375777477793854e-16,
+    "ev_sym_closed_H_clifford_feyn_vs_bench_rel": 7.032011273401536e-16
+   },
+   "highest_input_order": {
+    "gg": {
+     "cdr_bare_hard_cross_max_complete": 0,
+     "cdr_ren_cross_max_complete": 0,
+     "cdr_two_loop_max_complete": 0,
+     "heavy_powers": [
+      0,
+      1
+     ],
+     "hv_cross_max_complete_bare_hard": 1,
+     "hv_cross_max_complete_ren": 0,
+     "light_bare_nonzero_min_max": [
+      0,
+      2
+     ],
+     "light_ren_nonzero_min_max": [
+      -1,
+      2
+     ],
+     "two_loop_max_power": 0,
+     "why_eps1_blocked": "Two-loop gg stops at eps^0; gg ren cross eps^1 needs H[eps^2]; gg CDR cross eps^1 needs evanescent <J_c|H>[eps^0] and Delta_H[eps^2]."
+    },
+    "qqbar": {
+     "cdr_cross_max_complete_bare": 1,
+     "heavy_bare_powers": [
+      -1,
+      0,
+      1,
+      2
+     ],
+     "heavy_uv_powers": [
+      -1,
+      0,
+      1,
+      2
+     ],
+     "hv_cross_max_complete_bare": 1,
+     "hv_cross_max_complete_ren_hard": 2,
+     "light_powers": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "note": "qqbar HV & CDR are mathematically complete through eps^+1 (not just eps^0), but capped at eps^0 in results.json/cdr.json to match gg.",
+     "two_loop_powers": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ]
+    }
+   },
+   "qqbar": {
+    "cdr_cross_bare_cliff_vs_steward_complex_rel": 1.810371864197768e-10,
+    "cdr_cross_bare_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 5.013293873656833e-18,
+    "cdr_cross_ren_cliff_vs_steward_complex_rel": 1.4094534611807246e-10,
+    "cdr_cross_ren_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 3.903067950778672e-18,
+    "cdr_total_bare_cliff_vs_steward_complex_rel": 5.427941481779312e-10,
+    "cdr_total_bare_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 1.5031091852076724e-17,
+    "cdr_total_ren_cliff_vs_steward_complex_rel": 3.9871574972254463e-10,
+    "cdr_total_ren_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 1.1041263206442338e-17,
+    "e0_relative": 4.1401499207122726e-16,
+    "e1_relative": 1.7278547532199872e-16,
+    "e2": 0.0
+   },
+   "quadratic": {
+    "gg": {
+     "bare": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 1.5228437890292933e-05
+     },
+     "hard": {
+      "hard_pole_max_abs": 3.27064129360152e-20,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 5.739580728954101e-06
+     },
+     "renormalized": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": -7.970185261826816e-06
+     }
+    },
+    "qqbar": {
+     "bare": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 0.00060777164789986
+     },
+     "hard": {
+      "hard_pole_max_abs": 1.5193233854684658e-20,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 0.00021128597558486308
+     },
+     "renormalized": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 0.00021128597558486308
+     }
+    }
+   }
+  },
+  "authors": {
+   "gg": {
+    "cdr_independent_vs_steward_complex_rel": {
+     "bare": {
+      "cross_complex_rel": 3.008651296584156e-144,
+      "total_complex_rel": 2.4553228643805692e-14,
+      "two_loop_complex_rel": 2.4553228643805692e-14
+     },
+     "hard": {
+      "cross_complex_rel": 0.0,
+      "total_complex_rel": 1.7695308522343932e-14,
+      "two_loop_complex_rel": 1.7695308522343932e-14
+     },
+     "renormalized": {
+      "cross_complex_rel": 5.0153621059849726e-14,
+      "total_complex_rel": 9.118840192699949e-14,
+      "two_loop_complex_rel": 5.0153621059849726e-14
+     }
+    },
+    "cdr_ir_identity_0_rel": 9.118840192699949e-14,
+    "cdr_ir_identity_m1_rel": 6.8391301445249625e-15,
+    "delta_H_fp_vs_steward_full_extra_rel": 2.178822944338344e-15,
+    "ev_open_H_clifford_feyn_vs_bench_rel": 1.8088651106332453e-16,
+    "ev_sym_closed_H_clifford_feyn_vs_bench_rel": 3.005943021664476e-15
+   },
+   "highest_input_order": {
+    "gg": {
+     "cdr_bare_hard_cross_max_complete": 0,
+     "cdr_ren_cross_max_complete": 0,
+     "cdr_two_loop_max_complete": 0,
+     "heavy_powers": [
+      0,
+      1
+     ],
+     "hv_cross_max_complete_bare_hard": 1,
+     "hv_cross_max_complete_ren": 0,
+     "light_bare_nonzero_min_max": [
+      0,
+      2
+     ],
+     "light_ren_nonzero_min_max": [
+      -1,
+      2
+     ],
+     "two_loop_max_power": 0,
+     "why_eps1_blocked": "Two-loop gg stops at eps^0; gg ren cross eps^1 needs H[eps^2]; gg CDR cross eps^1 needs evanescent <J_c|H>[eps^0] and Delta_H[eps^2]."
+    },
+    "qqbar": {
+     "cdr_cross_max_complete_bare": 1,
+     "heavy_bare_powers": [
+      -1,
+      0,
+      1,
+      2
+     ],
+     "heavy_uv_powers": [
+      -1,
+      0,
+      1,
+      2
+     ],
+     "hv_cross_max_complete_bare": 1,
+     "hv_cross_max_complete_ren_hard": 2,
+     "light_powers": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "note": "qqbar HV & CDR are mathematically complete through eps^+1 (not just eps^0), but capped at eps^0 in results.json/cdr.json to match gg.",
+     "two_loop_powers": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1
+     ]
+    }
+   },
+   "qqbar": {
+    "cdr_cross_bare_cliff_vs_steward_complex_rel": 3.9316922930128187e-13,
+    "cdr_cross_bare_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 5.994657283787047e-22,
+    "cdr_cross_ren_cliff_vs_steward_complex_rel": 3.933832714637182e-13,
+    "cdr_cross_ren_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 5.997920787928423e-22,
+    "cdr_total_bare_cliff_vs_steward_complex_rel": 4.2738983965854297e-13,
+    "cdr_total_bare_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 6.516419456015932e-22,
+    "cdr_total_ren_cliff_vs_steward_complex_rel": 1.494836206517822e-13,
+    "cdr_total_ren_cliff_vs_steward_complex_rel_absolute_GeV_minus2": 2.279179062256651e-22,
+    "e0_relative": 4.883152324493377e-16,
+    "e1_relative": 2.4266176495253977e-16,
+    "e2": 0.0
+   },
+   "quadratic": {
+    "gg": {
+     "bare": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 5.736137706263148e-07
+     },
+     "hard": {
+      "hard_pole_max_abs": 1.1351351071491704e-21,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 4.930313444385475e-07
+     },
+     "renormalized": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": 3.587273007922682e-07
+     }
+    },
+    "qqbar": {
+     "bare": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": -8.169294053941921e-07
+     },
+     "hard": {
+      "hard_pole_max_abs": 2.831379035214939e-23,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": -9.897748082049776e-08
+     },
+     "renormalized": {
+      "hard_pole_max_abs": null,
+      "max_abs_diff_vs_monomials_json": 0.0,
+      "quad_eps0": -9.897748082049776e-08
+     }
+    }
+   }
+  }
+ },
+ "external_benchmark_scope": {
+  "agarwal_C_lh_count": 12,
+  "agarwal_C_lh_max_sigma": 1.1188630495695406,
+  "chen1_gg_pole": {
+   "diff_in_rounding_units": 0.502093805129047,
+   "predicted": 154.9953269312803,
+   "published": 154.995326944
+  },
+  "madloop_gg": {
+   "archived": {
+    "bare_hard_eps0_complex_rel_c2SumB": 4.47490167624848e-11,
+    "bare_hard_eps0_real_rel_c2SumB": 2.8627793159700234e-11,
+    "per_16_helicities_complex_rel_c2SumB": 2.9081611690239748e-11
+   },
+   "authors": {
+    "bare_hard_eps0_complex_rel_c2SumB": 4.135244198775384e-12,
+    "bare_hard_eps0_real_rel_c2SumB": 1.9861973794724576e-12,
+    "per_16_helicities_complex_rel_c2SumB": 3.597455379872414e-12
+   }
+  },
+  "madloop_qq_500gev": {
+   "per_16_helicities_ren_eps0_complex_rel_c2SumB": 2.5071692297431345e-12,
+   "ren_eps0_complex_rel_c2SumB": 7.1761243269979296e-12,
+   "ren_eps0_real_rel_c2SumB": 7.103962404460945e-12
+  }
+ },
+ "independent_run_utc": "2026-12-09T03:56:52Z",
+ "methods": {
+  "gg": "D=4,5,6 Clifford spin sums, open-H massive current and symmetric Hgg counterchecks against D=4 MadLoop; additional 20-parent closed-H commutator uses the same archived measured input as the central assembly",
+  "qqbar": "independent Weyl helicity currents, massive form-factor parameter integrals, exact light polarization, D=4,6,8 explicit Clifford matrices; pre-double-heavy bare/UV inversion separately checks the Born projection",
+  "weights": "independently expand the complete square at variable n_l,n_h and check each signed two-loop term, the homogeneous sum and double-counting against the existing full square"
+ },
+ "raw_external_spin_reference": "benchmarks/renormalization/closed-higgs-commutator-cdr.json",
+ "review_artifact_sha256": {
+  "independent_detailed_output": "3d1c9ca840d7dc336b2082b6f63d5b0ce35c6ca25210d00fd0c2175f408fd684",
+  "independent_source": "a76dc339c63fdd77994dae2cf2e23a06963f129e0b56c55ae70c7a49836fb49f",
+  "written_review": "5697a8f9bcaa55cc4a12153d340f4f05a0d86fe7cb0d66a59d3d7746d3af0338"
+ },
+ "reviewer_run_wall_seconds": 0.9502325057983398,
+ "scale": "unless labeled relative to a component, the independent amplitude residual is max |complex difference| /(c^2 SumB) over the reported powers",
+ "schema": "pp_tth.mixed_light_heavy_double_virtual.independent_review/1",
+ "scope": "both fixed events; physical mixed coefficient, HV and CDR through eps^0 and homogeneous degree-two HV polynomial",
+ "verdict": "scientifically verified and ready for release through the stated orders"
+}
