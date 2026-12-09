@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T01:17:14Z",
-    "revision": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+    "timestamp": "2026-12-09T01:34:16Z",
+    "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -112,7 +112,8 @@
         "mask215",
         "mask215-values",
         "gg-nh-uv",
-        "gg-nh-uv-values"
+        "gg-nh-uv-values",
+        "gg-nh-reproduction"
       ]
     },
     {
@@ -1188,6 +1189,39 @@
       "source_ids": [
         "gg-nh-uv"
       ]
+    },
+    {
+      "id": "gg-single-heavy-reproduction",
+      "stage": "Amplitude evaluation",
+      "workload": "Clean regeneration of 26 single-heavy gg graph projections",
+      "summary": "A clean build of the released native producer repeated the heavy-loop projection at both events. All 21 projection objects per event and the reassembled signed UV values match the archived results.",
+      "event": "Published 1 TeV and archived 500 GeV, one combined run.",
+      "convention": "Wall time, CPU and peak resident memory cover this separate two-event native regeneration. The archived producer timing remains a separate workload.",
+      "measurements": [
+        {
+          "label": "Native regeneration wall time",
+          "kind": "wall",
+          "unit": "s",
+          "value": 114.78839384019375
+        },
+        {
+          "label": "Native regeneration CPU time",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 110.56747899999999,
+          "detail": "Sum of recorded user and system CPU time."
+        },
+        {
+          "label": "Maximum resident memory",
+          "kind": "other",
+          "unit": "KiB",
+          "value": 67584
+        }
+      ],
+      "source_ids": [
+        "gg-nh-sign-fixed-values",
+        "gg-nh-reproduction"
+      ]
     }
   ],
   "checks": [
@@ -1261,8 +1295,8 @@
         {
           "label": "500 GeV, μ = mₜ · conditional absolute error",
           "kind": "accuracy",
-          "value": 5.4458266508624556e-05,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 5.4458266510866726e-05
         },
         {
           "label": "500 GeV, μ = 1 GeV · finite real",
@@ -1279,8 +1313,8 @@
         {
           "label": "500 GeV, μ = 1 GeV · conditional absolute error",
           "kind": "accuracy",
-          "value": 5.583322236886916e-05,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 5.583322237111132e-05
         },
         {
           "label": "1 TeV, μ = mₜ · finite real",
@@ -1297,8 +1331,8 @@
         {
           "label": "1 TeV, μ = mₜ · conditional absolute error",
           "kind": "accuracy",
-          "value": 7.483971524720861e-05,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 7.483971524675454e-05
         },
         {
           "label": "1 TeV, μ = 1 GeV · finite real",
@@ -1315,40 +1349,41 @@
         {
           "label": "1 TeV, μ = 1 GeV · conditional absolute error",
           "kind": "accuracy",
-          "value": 0.0005522194833251458,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 0.000552219483321189
         }
       ],
       "source_ids": [
         "gg-nh-uv",
         "gg-nh-uv-values",
         "gg-nh-replay",
-        "gg-nh-independent"
+        "gg-nh-independent",
+        "gg-nh-sign-fixed-values"
       ]
     },
     {
       "id": "gg-single-heavy-independent",
       "kind": "internal",
       "label": "Independent assembly, scale evolution and heavy-graph checks",
-      "summary": "An independent UV assembly reproduced the signed Laurent series at both scales and events. The renormalization-group identity closes after propagation of the heavy simple-pole residual. Separately integrated Feynman-parameter currents match the central values and mass derivatives of 20 of 26 graphs through ε². For each class the reviewer selected its phase from the native ε⁰ ratio. Every selected sign was +1.",
-      "scope": "A sign check fixed before comparison is pending for the 20-graph review. The other six boxes have an external MadLoop finite central-value anchor. Their independent integrated derivatives remain open. The native producer checked all 26 integrands. Its post-integration control routes cover 14 graphs with shared tensor and quadrature inputs.",
+      "summary": "An independent UV assembly reproduced the signed Laurent series at both scales and events. The renormalization-group identity closes after propagation of the heavy simple-pole residual. At both events, separately integrated Feynman-parameter currents now predict signed central values and mass derivatives for six classes spanning 20 of 26 graphs through ε². The calculation fixes the phases before reading the native predictions.",
+      "scope": "At each event, flipping each class central value and derivative separately failed all 12 signed comparisons. The six remaining box graphs have an external MadLoop finite central-value anchor. Independent integrated mass-derivative checks for these six remain open. The native producer checked all 26 integrands.",
       "event": "Published 1 TeV and archived 500 GeV. The scale check relates μ = mₜ and μ = 1 GeV.",
       "convention": "Absolute differences for the UV sums use the same unaveraged HV Born normalization as the signed counterterms. The box anchor reports relative error on the six-box contribution.",
       "measurements": [
         {
           "label": "Largest difference across the four signed UV series",
           "kind": "accuracy",
-          "value": 1.2862197421537486e-12,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 1.2862197421537486e-12
         },
         {
           "label": "Largest scale-evolution residual",
           "kind": "accuracy",
-          "value": 3.637978807091713e-12,
-          "unit": "Born-scaled"
+          "unit": "Born-scaled",
+          "value": 3.637978807091713e-12
         },
         {
-          "label": "Graphs in phase-matched integrated derivative checks",
+          "label": "Graphs with independent fixed-sign integrated derivative checks",
           "kind": "count",
           "value": 20,
           "unit": "of 26 graphs"
@@ -1356,14 +1391,37 @@
         {
           "label": "Six-box finite central comparison",
           "kind": "accuracy",
-          "value": 3.41490926910364e-11,
-          "unit": "relative"
+          "unit": "relative",
+          "value": 3.41490926910364e-11
+        },
+        {
+          "label": "Deliberate class sign flips detected per event",
+          "kind": "count",
+          "unit": "of 12 per event",
+          "value": 12
+        },
+        {
+          "label": "500 GeV · largest six-class derivative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "detail": "Largest relative difference over independently integrated classes at this event.",
+          "value": 1.0538253269859058e-08
+        },
+        {
+          "label": "1 TeV · largest six-class derivative difference",
+          "kind": "accuracy",
+          "unit": "relative",
+          "detail": "Largest relative difference over independently integrated classes at this event.",
+          "value": 8.95234030256823e-12
         }
       ],
       "source_ids": [
         "gg-nh-independent",
         "gg-nh-uv",
-        "gg-nh-replay"
+        "gg-nh-replay",
+        "gg-nh-sign-fixed-values",
+        "gg-nh-sign-fixed-method",
+        "gg-nh-reproduction"
       ]
     },
     {
@@ -2196,6 +2254,27 @@
       "id": "gg-nh-independent",
       "title": "Numerical receipt for the independent gluon UV review and graph checks",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/c8a58a275ad7e07e88360565acec150c55bd304f"
+    },
+    {
+      "id": "gg-nh-sign-fixed-values",
+      "title": "Fixed-sign gluon current checks, scale closure and clean-run receipt",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7/benchmarks/renormalization/gg-heavy-mass-insertion/verification.json",
+      "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-nh-sign-fixed-method",
+      "title": "Independent current and mass-derivative calculation with fixed class signs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7/benchmarks/renormalization/gg-heavy-mass-insertion/independent_currents.py",
+      "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "gg-nh-reproduction",
+      "title": "Gluon single-heavy sign tests and native regeneration",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7/benchmarks/renormalization/gg-heavy-mass-insertion/README.md",
+      "revision": "4f3bd362f2a93eff6cbd0ee2fcb43c2ee40c48a7",
+      "date": "2026-12-09"
     }
   ]
 }
