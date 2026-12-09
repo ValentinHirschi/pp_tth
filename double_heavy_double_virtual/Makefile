@@ -1,10 +1,20 @@
 PYTHON ?= python
-.PHONY: check census regenerate-census
+.PHONY: check census independent regenerate regenerate-census
 
 check: census
+	$(PYTHON) -B check.py
+	$(PYTHON) -B independent.py
+	$(PYTHON) -B box_masters.py
+
+independent:
+	$(PYTHON) -B independent.py
 
 census:
 	$(PYTHON) -B census.py
+
+regenerate:
+	@test -n "$(OUT)" || { echo 'Set OUT to a fresh output directory outside target/.' >&2; exit 2; }
+	$(PYTHON) -B regenerate.py "$(OUT)"
 
 regenerate-census:
 	@test -n "$(OUT)" || { echo 'Set OUT to a fresh output directory outside target/.' >&2; exit 2; }
