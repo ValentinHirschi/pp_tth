@@ -1,0 +1,2400 @@
+{
+ "native": {
+  "archived": {
+   "coverage": {
+    "labels": {
+     "T1": 111,
+     "T2": 19,
+     "ZT2": 19
+    },
+    "coefficients": 745,
+    "classes": {
+     "nonzero": 530,
+     "exact_zero": 131,
+     "zero_within_error": 84
+    },
+    "min_retained_relative_digits_nonzero": 20,
+    "largest_zero_within_error": "1.21e-29",
+    "smallest_nonzero": "0.0774"
+   },
+   "routes_sheets_and_precision": {
+    "T1_E_s0via1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       38,
+       21
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       52,
+       19
+      ]
+     ],
+     "verified_digits": 19,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 95
+     }
+    },
+    "T1_E_s1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       52,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T1_E_s4": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       47,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T1_E_s4_w4_r2": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       47,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_E2_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       45,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_EZ_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       28,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_EZ_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       48,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       29,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_E_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       48,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_E_s4_d20": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       48,
+       22
+      ]
+     ],
+     "verified_digits": 22,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E2_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       28,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "ZT2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       29,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "ZT2_E_s1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       29,
+       19
+      ]
+     ],
+     "verified_digits": 19,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E_s4import": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       48,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28,
+      "later_release_import": {
+       "file": "2611.12661v1/ancillary/numeric/ZT2.m",
+       "later_release_verified_digits": 28,
+       "max_overlap_difference_over_combined_error": 0.0,
+       "overlap_rows_checked": "1-18 x 5 weights",
+       "rows": [
+        19
+       ],
+       "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   },
+   "native_route_and_crossing_checks": {
+    "T1 s4 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "4.83e-28",
+     "at": "T1[1] w3",
+     "max_difference_over_error": "0.00256",
+     "ratio_at": "T1[1] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 275,
+       "max_scaled": "4.83e-28",
+       "at": "T1[1] w3",
+       "max_difference_over_error": "0.00256",
+       "ratio_at": "T1[1] w1",
+       "exceedances": 0
+      },
+      "new T1 rows": {
+       "entries": 280,
+       "max_scaled": "8.52e-29",
+       "at": "T1[110] w4",
+       "max_difference_over_error": "0.0022",
+       "ratio_at": "T1[11] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "T1 s1 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "4.15e-29",
+     "at": "T1[65] w4",
+     "max_difference_over_error": "0.000104",
+     "ratio_at": "T1[17] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 275,
+       "max_scaled": "2.64e-29",
+       "at": "T1[86] w4",
+       "max_difference_over_error": "0.000104",
+       "ratio_at": "T1[17] w1",
+       "exceedances": 0
+      },
+      "new T1 rows": {
+       "entries": 280,
+       "max_scaled": "4.15e-29",
+       "at": "T1[65] w4",
+       "max_difference_over_error": "8.88e-5",
+       "ratio_at": "T1[29] w2",
+       "exceedances": 0
+      }
+     }
+    },
+    "T2 s4 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.33e-25",
+     "at": "T2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "T2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 95,
+       "max_scaled": "5.33e-25",
+       "at": "T2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "T2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s4 (2026 row-19 import) vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.33e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.33e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s1 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.47e-27",
+     "at": "ZT2[14] w4",
+     "max_difference_over_error": "0.0017",
+     "ratio_at": "ZT2[11] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.47e-27",
+       "at": "ZT2[14] w4",
+       "max_difference_over_error": "0.0017",
+       "ratio_at": "ZT2[11] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "2.5e-27",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.00104",
+     "ratio_at": "ZT2[3] w2",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "2.5e-27",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.00104",
+       "ratio_at": "ZT2[3] w2",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "1.13e-25",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.002",
+     "ratio_at": "ZT2[5] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "1.13e-25",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.002",
+       "ratio_at": "ZT2[5] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "5.33e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.33e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "5.33e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.33e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    }
+   },
+   "ZT2_19": {
+    "lineage": "native direct ZT2 transport of the 2024 AMFlow s0 boundary via s1 (no later import); checked by native transport of the 2024 DiffExp s1 table (row 19 present), by the s4 route whose row-19 boundary is the 2026 (arXiv:2611.12661) later-release import, and by crossed T2 at EZ",
+    "primary_boundary": {
+     "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+     "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+     "boundary_verified_digits": 96
+    },
+    "weights": [
+     {
+      "weight": 0,
+      "re": "0.0",
+      "im": "0.0",
+      "abs_error": "0.0",
+      "class": "exact_zero",
+      "s4_route_difference_over_combined_error": 0.0,
+      "s1_route_difference_over_combined_error": 0.0,
+      "crossed_T2_EZ_difference_over_combined_error": 0.0
+     },
+     {
+      "weight": 1,
+      "re": "-8.9921315463331860695789967000628e-36",
+      "im": "-1.3322413897766410891981694844887e-33",
+      "abs_error": "2.79e-25",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 1.3693420116334087e-09,
+      "s1_route_difference_over_combined_error": 1.7164002230527331e-09,
+      "crossed_T2_EZ_difference_over_combined_error": 1.0252546368889143e-09
+     },
+     {
+      "weight": 2,
+      "re": "2.4599487166972378221182218349601e-31",
+      "im": "1.3809614893903564890311578923161e-32",
+      "abs_error": "5.32e-24",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 8.587345883762673e-09,
+      "s1_route_difference_over_combined_error": 1.7785591229624984e-08,
+      "crossed_T2_EZ_difference_over_combined_error": 2.5099287555432383e-08
+     },
+     {
+      "weight": 3,
+      "re": "-0.0093533690200118044394131229259827",
+      "im": "-0.076818226096870507445445564790545",
+      "abs_error": "5.42e-23",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 9.269057366563669e-05,
+      "s1_route_difference_over_combined_error": 1.0636908655346416e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 6.222873921266046e-06
+     },
+     {
+      "weight": 4,
+      "re": "0.30678725880778858674811255235152",
+      "im": "-0.016009480063174236243539672213425",
+      "abs_error": "4.45e-22",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 1.8964427551057018e-05,
+      "s1_route_difference_over_combined_error": 2.1261854007999193e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 3.108072122865814e-06
+     }
+    ]
+   },
+   "earlier_native_overlap": {
+    "rows": 74,
+    "families": [
+     "T1",
+     "T2"
+    ],
+    "earlier s4 transport vs new primary": {
+     "entries": 370,
+     "max_scaled": "9.83e-26",
+     "at": "T2[19] w4",
+     "max_difference_over_error": "0.0225",
+     "ratio_at": "T2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 370,
+       "max_scaled": "9.83e-26",
+       "at": "T2[19] w4",
+       "max_difference_over_error": "0.0225",
+       "ratio_at": "T2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "earlier s0 transport vs new primary": {
+     "entries": 370,
+     "max_scaled": "3.81e-26",
+     "at": "T2[4] w3",
+     "max_difference_over_error": "0.0229",
+     "ratio_at": "T2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 370,
+       "max_scaled": "3.81e-26",
+       "at": "T2[4] w3",
+       "max_difference_over_error": "0.0229",
+       "ratio_at": "T2[4] w1",
+       "exceedances": 0
+      }
+     }
+    }
+   },
+   "finite_weight_signatures": {
+    "signed": {
+     "classes": 125,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[3] = -T1[2]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    },
+    "unsigned": {
+     "classes": 126,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    }
+   },
+   "weight_five_rows": {
+    "first_nonzero_derivatives": {
+     "v12": {
+      "98": {
+       "d_weight5": [
+        "-0.477905723181426",
+        "0.66841421294493"
+       ],
+       "abs_centered_step_difference": "8.16e-29",
+       "abs_alt_s4_difference": "7.748e-27",
+       "max_abs_d_weights_1_to_4": "1.071e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "7.683e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "-0.476460085360966",
+        "0.724114471344955"
+       ],
+       "abs_centered_step_difference": "5.597e-29",
+       "abs_alt_s4_difference": "6.619e-27",
+       "max_abs_d_weights_1_to_4": "8.257e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "5.812e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "-0.00413293865137951",
+        "2.16575289395235"
+       ],
+       "abs_centered_step_difference": "1.176e-28",
+       "abs_alt_s4_difference": "1.742e-26",
+       "max_abs_d_weights_1_to_4": "2.791e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "1.902e-20",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     },
+     "v23": {
+      "98": {
+       "d_weight5": [
+        "-0.330373494665996",
+        "0.453829172712523"
+       ],
+       "abs_centered_step_difference": "1.728e-28",
+       "abs_alt_s4_difference": "8.338e-27",
+       "max_abs_d_weights_1_to_4": "6.349e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "6.411e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "-0.327229119227794",
+        "0.515805784396172"
+       ],
+       "abs_centered_step_difference": "8.763e-29",
+       "abs_alt_s4_difference": "5.531e-27",
+       "max_abs_d_weights_1_to_4": "5.068e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "9.9e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "0.00470168571893222",
+        "1.5032917544793"
+       ],
+       "abs_centered_step_difference": "1.874e-28",
+       "abs_alt_s4_difference": "1.128e-26",
+       "max_abs_d_weights_1_to_4": "2.068e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "1.655e-20",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     }
+    },
+    "min_pairwise_v12_derivative_separation": "0.0557",
+    "distinct_rows": 3
+   }
+  },
+  "fresh": {
+   "coverage": {
+    "labels": {
+     "T1": 111,
+     "T2": 19,
+     "ZT2": 19
+    },
+    "coefficients": 745,
+    "classes": {
+     "nonzero": 530,
+     "exact_zero": 131,
+     "zero_within_error": 84
+    },
+    "min_retained_relative_digits_nonzero": 20,
+    "largest_zero_within_error": "1.31e-29",
+    "smallest_nonzero": "0.0882"
+   },
+   "routes_sheets_and_precision": {
+    "T1_E_s0via1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       38,
+       21
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       48,
+       19
+      ]
+     ],
+     "verified_digits": 19,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 95
+     }
+    },
+    "T1_E_s1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       48,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T1_E_s4": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       46,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_EZ_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       27,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_EZ_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       47,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       27,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_E_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       47,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       27,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "ZT2_E_s1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       27,
+       19
+      ]
+     ],
+     "verified_digits": 19,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E_s4import": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       47,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28,
+      "later_release_import": {
+       "file": "2611.12661v1/ancillary/numeric/ZT2.m",
+       "later_release_verified_digits": 28,
+       "max_overlap_difference_over_combined_error": 0.0,
+       "overlap_rows_checked": "1-18 x 5 weights",
+       "rows": [
+        19
+       ],
+       "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   },
+   "native_route_and_crossing_checks": {
+    "T1 s4 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "4.62e-28",
+     "at": "T1[1] w3",
+     "max_difference_over_error": "0.00259",
+     "ratio_at": "T1[1] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "new T1 rows": {
+       "entries": 555,
+       "max_scaled": "4.62e-28",
+       "at": "T1[1] w3",
+       "max_difference_over_error": "0.00259",
+       "ratio_at": "T1[1] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "T1 s1 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "3.67e-29",
+     "at": "T1[65] w4",
+     "max_difference_over_error": "0.000108",
+     "ratio_at": "T1[17] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "new T1 rows": {
+       "entries": 555,
+       "max_scaled": "3.67e-29",
+       "at": "T1[65] w4",
+       "max_difference_over_error": "0.000108",
+       "ratio_at": "T1[17] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "T2 s4 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.34e-25",
+     "at": "T2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "T2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "T2 rows": {
+       "entries": 95,
+       "max_scaled": "5.34e-25",
+       "at": "T2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "T2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s4 (2026 row-19 import) vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.34e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.34e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s1 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.47e-27",
+     "at": "ZT2[14] w4",
+     "max_difference_over_error": "0.0017",
+     "ratio_at": "ZT2[11] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.47e-27",
+       "at": "ZT2[14] w4",
+       "max_difference_over_error": "0.0017",
+       "ratio_at": "ZT2[11] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "2.13e-27",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.00103",
+     "ratio_at": "ZT2[3] w2",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "2.13e-27",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.00103",
+       "ratio_at": "ZT2[3] w2",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "1.16e-26",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.00206",
+     "ratio_at": "ZT2[5] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "1.16e-26",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.00206",
+       "ratio_at": "ZT2[5] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "5.35e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.35e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "5.35e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.0231",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.35e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.0231",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    }
+   },
+   "ZT2_19": {
+    "lineage": "native direct ZT2 transport of the 2024 AMFlow s0 boundary via s1 (no later import); checked by native transport of the 2024 DiffExp s1 table (row 19 present), by the s4 route whose row-19 boundary is the 2026 (arXiv:2611.12661) later-release import, and by crossed T2 at EZ",
+    "primary_boundary": {
+     "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+     "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+     "boundary_verified_digits": 96
+    },
+    "weights": [
+     {
+      "weight": 0,
+      "re": "0.0",
+      "im": "0.0",
+      "abs_error": "0.0",
+      "class": "exact_zero",
+      "s4_route_difference_over_combined_error": 0.0,
+      "s1_route_difference_over_combined_error": 0.0,
+      "crossed_T2_EZ_difference_over_combined_error": 0.0
+     },
+     {
+      "weight": 1,
+      "re": "-8.9921315463331860695789967000628e-36",
+      "im": "3.609819381526175234805035570344e-33",
+      "abs_error": "2.73e-25",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 3.757263594496303e-09,
+      "s1_route_difference_over_combined_error": 1.753223564222482e-09,
+      "crossed_T2_EZ_difference_over_combined_error": 6.466144614560268e-09
+     },
+     {
+      "weight": 2,
+      "re": "3.3981964807661976166122268104446e-31",
+      "im": "1.5088964279921730255941179194834e-31",
+      "abs_error": "5.15e-24",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 1.3335211165787887e-08,
+      "s1_route_difference_over_combined_error": 3.1959515956963256e-08,
+      "crossed_T2_EZ_difference_over_combined_error": 3.874721069522156e-08
+     },
+     {
+      "weight": 3,
+      "re": "-0.01063545790806254420511638677313",
+      "im": "-0.087515700466593700628107994768041",
+      "abs_error": "5.16e-23",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 1.312365152734231e-05,
+      "s1_route_difference_over_combined_error": 1.1590738354412132e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 1.5311980695354812e-06
+     },
+     {
+      "weight": 4,
+      "re": "0.34963518015334157674934866477026",
+      "im": "-0.017662681880294729589728161799557",
+      "abs_error": "4.18e-22",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 1.687929638554541e-06,
+      "s1_route_difference_over_combined_error": 2.4114885531828003e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 2.8315727814084435e-06
+     }
+    ]
+   },
+   "earlier_native_overlap": {
+    "rows": 0,
+    "note": "no earlier native transport exists at this event"
+   },
+   "finite_weight_signatures": {
+    "signed": {
+     "classes": 125,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[3] = -T1[2]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    },
+    "unsigned": {
+     "classes": 126,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    }
+   },
+   "weight_five_rows": {
+    "first_nonzero_derivatives": {
+     "v12": {
+      "98": {
+       "d_weight5": [
+        "-0.3598127609255",
+        "0.5078750451659"
+       ],
+       "abs_centered_step_difference": "8.701e-30",
+       "abs_alt_s4_difference": "1.726e-27",
+       "max_abs_d_weights_1_to_4": "1.648e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "5.415e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "-0.358645226246193",
+        "0.547319143624105"
+       ],
+       "abs_centered_step_difference": "1.996e-29",
+       "abs_alt_s4_difference": "8.295e-27",
+       "max_abs_d_weights_1_to_4": "4.789e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "4.615e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "0.00376631212807137",
+        "1.63921280524986"
+       ],
+       "abs_centered_step_difference": "3.022e-29",
+       "abs_alt_s4_difference": "4.4e-27",
+       "max_abs_d_weights_1_to_4": "1.37e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "1.457e-20",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     },
+     "v23": {
+      "98": {
+       "d_weight5": [
+        "-0.208638103987625",
+        "0.287272648277291"
+       ],
+       "abs_centered_step_difference": "6.217e-29",
+       "abs_alt_s4_difference": "1.836e-27",
+       "max_abs_d_weights_1_to_4": "1.213e-28",
+       "sum_abs_coefficient_times_native_input_estimate": "4.351e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "-0.20551878156683",
+        "0.33525396836821"
+       ],
+       "abs_centered_step_difference": "2.521e-29",
+       "abs_alt_s4_difference": "2.83e-27",
+       "max_abs_d_weights_1_to_4": "5.847e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "8.085e-21",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "0.0132341953820404",
+        "0.960506102535155"
+       ],
+       "abs_centered_step_difference": "6.036e-29",
+       "abs_alt_s4_difference": "2.843e-27",
+       "max_abs_d_weights_1_to_4": "5.809e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "1.237e-20",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     }
+    },
+    "min_pairwise_v12_derivative_separation": "0.0395",
+    "distinct_rows": 3
+   }
+  },
+  "paper1": {
+   "coverage": {
+    "labels": {
+     "T1": 111,
+     "T2": 19,
+     "ZT2": 19
+    },
+    "coefficients": 745,
+    "classes": {
+     "nonzero": 530,
+     "exact_zero": 131,
+     "zero_within_error": 84
+    },
+    "min_retained_relative_digits_nonzero": 21,
+    "largest_zero_within_error": "1.14e-29",
+    "smallest_nonzero": "0.125"
+   },
+   "routes_sheets_and_precision": {
+    "T1_E_s0via1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       38,
+       21
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       16,
+       19
+      ]
+     ],
+     "verified_digits": 19,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 95
+     }
+    },
+    "T1_E_s1": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       16,
+       21
+      ]
+     ],
+     "verified_digits": 21,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T1_E_s4": {
+     "principal_destination_roots": 13,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       43,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T1/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_EZ_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       23,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_EZ_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       43,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "T2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       14,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "T2_E_s4": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       42,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/T2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E_s0via1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s0\u2192s1",
+       "1/8",
+       35,
+       20
+      ],
+      [
+       "s1\u2192event",
+       "0",
+       14,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+      "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+      "boundary_verified_digits": 96
+     }
+    },
+    "ZT2_E_s1": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s1\u2192event",
+       "0",
+       14,
+       20
+      ]
+     ],
+     "verified_digits": 20,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s1.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28
+     }
+    },
+    "ZT2_E_s4import": {
+     "principal_destination_roots": 8,
+     "legs": [
+      [
+       "s4\u2192event",
+       "0",
+       42,
+       18
+      ]
+     ],
+     "verified_digits": 18,
+     "working_decimal_precision": 105,
+     "boundary": {
+      "boundary_file": "2312.08131v2/anc/ZT2/benchmarks/s4.m",
+      "boundary_kind": "published DiffExp benchmark table (2024 ancillary)",
+      "boundary_verified_digits": 28,
+      "later_release_import": {
+       "file": "2611.12661v1/ancillary/numeric/ZT2.m",
+       "later_release_verified_digits": 28,
+       "max_overlap_difference_over_combined_error": 0.0,
+       "overlap_rows_checked": "1-18 x 5 weights",
+       "rows": [
+        19
+       ],
+       "weights": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   },
+   "native_route_and_crossing_checks": {
+    "T1 s4 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "2.71e-28",
+     "at": "T1[1] w3",
+     "max_difference_over_error": "0.00189",
+     "ratio_at": "T1[1] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 190,
+       "max_scaled": "2.71e-28",
+       "at": "T1[1] w3",
+       "max_difference_over_error": "0.00189",
+       "ratio_at": "T1[1] w1",
+       "exceedances": 0
+      },
+      "new T1 rows": {
+       "entries": 365,
+       "max_scaled": "2.46e-28",
+       "at": "T1[90] w4",
+       "max_difference_over_error": "0.00165",
+       "ratio_at": "T1[11] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "T1 s1 vs s0-via-s1": {
+     "entries": 555,
+     "max_scaled": "2.08e-29",
+     "at": "T1[90] w4",
+     "max_difference_over_error": "0.000247",
+     "ratio_at": "T1[71] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 190,
+       "max_scaled": "9.93e-30",
+       "at": "T1[79] w4",
+       "max_difference_over_error": "0.000219",
+       "ratio_at": "T1[21] w2",
+       "exceedances": 0
+      },
+      "new T1 rows": {
+       "entries": 365,
+       "max_scaled": "2.08e-29",
+       "at": "T1[90] w4",
+       "max_difference_over_error": "0.000247",
+       "ratio_at": "T1[71] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "T2 s4 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.08e-25",
+     "at": "T2[4] w3",
+     "max_difference_over_error": "0.023",
+     "ratio_at": "T2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "T2 rows": {
+       "entries": 95,
+       "max_scaled": "5.08e-25",
+       "at": "T2[4] w3",
+       "max_difference_over_error": "0.023",
+       "ratio_at": "T2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s4 (2026 row-19 import) vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "5.08e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.023",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.08e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.023",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "ZT2 s1 vs s0-via-s1": {
+     "entries": 95,
+     "max_scaled": "1.96e-27",
+     "at": "ZT2[17] w4",
+     "max_difference_over_error": "0.00171",
+     "ratio_at": "ZT2[11] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "1.96e-27",
+       "at": "ZT2[17] w4",
+       "max_difference_over_error": "0.00171",
+       "ratio_at": "ZT2[11] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "9.27e-27",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.0146",
+     "ratio_at": "ZT2[5] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "9.27e-27",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.0146",
+       "ratio_at": "ZT2[5] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "4.68e-27",
+     "at": "ZT2[19] w4",
+     "max_difference_over_error": "0.00153",
+     "ratio_at": "ZT2[13] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "4.68e-27",
+       "at": "ZT2[19] w4",
+       "max_difference_over_error": "0.00153",
+       "ratio_at": "ZT2[13] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s0 vs T2(EZ) s4": {
+     "entries": 95,
+     "max_scaled": "5.05e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.023",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.05e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.023",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "crossing ZT2(E) s4 vs T2(EZ) s0": {
+     "entries": 95,
+     "max_scaled": "5.08e-25",
+     "at": "ZT2[4] w3",
+     "max_difference_over_error": "0.023",
+     "ratio_at": "ZT2[4] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "direct ZT2 rows": {
+       "entries": 95,
+       "max_scaled": "5.08e-25",
+       "at": "ZT2[4] w3",
+       "max_difference_over_error": "0.023",
+       "ratio_at": "ZT2[4] w1",
+       "exceedances": 0
+      }
+     }
+    }
+   },
+   "ZT2_19": {
+    "lineage": "native direct ZT2 transport of the 2024 AMFlow s0 boundary via s1 (no later import); checked by native transport of the 2024 DiffExp s1 table (row 19 present), by the s4 route whose row-19 boundary is the 2026 (arXiv:2611.12661) later-release import, and by crossed T2 at EZ",
+    "primary_boundary": {
+     "boundary_file": "2312.08131v2/anc/ZT2/boundaries.m",
+     "boundary_kind": "original AMFlow boundary (2024 ancillary)",
+     "boundary_verified_digits": 96
+    },
+    "weights": [
+     {
+      "weight": 0,
+      "re": "0.0",
+      "im": "0.0",
+      "abs_error": "0.0",
+      "class": "exact_zero",
+      "s4_route_difference_over_combined_error": 0.0,
+      "s1_route_difference_over_combined_error": 0.0,
+      "crossed_T2_EZ_difference_over_combined_error": 0.0
+     },
+     {
+      "weight": 1,
+      "re": "-8.9921315463331860695789967000628e-36",
+      "im": "-4.6978496970524907684527597208708e-33",
+      "abs_error": "1.49e-25",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 6.412331958585772e-09,
+      "s1_route_difference_over_combined_error": 3.39250953464712e-09,
+      "crossed_T2_EZ_difference_over_combined_error": 4.916085032133154e-08
+     },
+     {
+      "weight": 2,
+      "re": "-4.9557156449426766941732874472971e-31",
+      "im": "9.2578423891290024415585894543709e-31",
+      "abs_error": "3.29e-24",
+      "class": "zero_within_error",
+      "s4_route_difference_over_combined_error": 3.807858505515788e-08,
+      "s1_route_difference_over_combined_error": 1.453091288271498e-07,
+      "crossed_T2_EZ_difference_over_combined_error": 2.4521704677199287e-07
+     },
+     {
+      "weight": 3,
+      "re": "-0.039765272198232815340039158323464",
+      "im": "-0.3281480445897177677675167134071",
+      "abs_error": "3.13e-23",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 3.005411815160655e-05,
+      "s1_route_difference_over_combined_error": 1.8117960241108446e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 6.0521988926668994e-05
+     },
+     {
+      "weight": 4,
+      "re": "1.283130947372558496954713012734",
+      "im": "0.66935562713944607202264738710502",
+      "abs_error": "2.26e-22",
+      "class": "nonzero",
+      "s4_route_difference_over_combined_error": 9.684236267407224e-06,
+      "s1_route_difference_over_combined_error": 5.925348314346379e-06,
+      "crossed_T2_EZ_difference_over_combined_error": 2.9516298787192355e-05
+     }
+    ]
+   },
+   "earlier_native_overlap": {
+    "rows": 38,
+    "families": [
+     "T1"
+    ],
+    "earlier s4 transport vs new primary": {
+     "entries": 190,
+     "max_scaled": "7.58e-27",
+     "at": "T1[1] w3",
+     "max_difference_over_error": "0.0195",
+     "ratio_at": "T1[1] w1",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 190,
+       "max_scaled": "7.58e-27",
+       "at": "T1[1] w3",
+       "max_difference_over_error": "0.0195",
+       "ratio_at": "T1[1] w1",
+       "exceedances": 0
+      }
+     }
+    },
+    "earlier s0 transport vs new primary": {
+     "entries": 190,
+     "max_scaled": "4.91e-29",
+     "at": "T1[13] w3",
+     "max_difference_over_error": "0.000763",
+     "ratio_at": "T1[13] w2",
+     "exceedances": 0,
+     "by_row_group": {
+      "earlier native rows": {
+       "entries": 190,
+       "max_scaled": "4.91e-29",
+       "at": "T1[13] w3",
+       "max_difference_over_error": "0.000763",
+       "ratio_at": "T1[13] w2",
+       "exceedances": 0
+      }
+     }
+    }
+   },
+   "finite_weight_signatures": {
+    "signed": {
+     "classes": 125,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[3] = -T1[2]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    },
+    "unsigned": {
+     "classes": 126,
+     "relations": [
+      "T2[4] = +T1[1]",
+      "ZT2[4] = +T1[1]",
+      "ZT2[2] = +T1[3]",
+      "T2[1] = +T1[4]",
+      "ZT2[1] = +T1[4]",
+      "T2[2] = +T1[9]",
+      "T2[3] = +T1[10]",
+      "ZT2[10] = +T1[12]",
+      "ZT2[11] = +T1[13]",
+      "ZT2[8] = +T1[14]",
+      "ZT2[9] = +T1[15]",
+      "ZT2[6] = +T1[16]",
+      "T2[6] = +T1[22]",
+      "T2[8] = +T1[23]",
+      "T2[9] = +T1[24]",
+      "T2[10] = +T1[25]",
+      "T2[11] = +T1[26]",
+      "ZT2[16] = +T1[37]",
+      "ZT2[17] = +T1[38]",
+      "T2[16] = +T1[53]",
+      "T2[17] = +T1[54]",
+      "T1[108] = +T1[98]",
+      "T1[110] = +T1[98]"
+     ]
+    }
+   },
+   "weight_five_rows": {
+    "first_nonzero_derivatives": {
+     "v12": {
+      "98": {
+       "d_weight5": [
+        "0.443806281450067",
+        "-0.98597518889602"
+       ],
+       "abs_centered_step_difference": "1.72e-30",
+       "abs_alt_s4_difference": "1.084e-27",
+       "max_abs_d_weights_1_to_4": "1.808e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "9.804e-22",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "0.444783405173525",
+        "-0.416738273556096"
+       ],
+       "abs_centered_step_difference": "2.353e-30",
+       "abs_alt_s4_difference": "1.465e-28",
+       "max_abs_d_weights_1_to_4": "2.648e-30",
+       "sum_abs_coefficient_times_native_input_estimate": "3.711e-22",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "0.00701097274480761",
+        "-2.38882176387822"
+       ],
+       "abs_centered_step_difference": "1.534e-30",
+       "abs_alt_s4_difference": "1.596e-27",
+       "max_abs_d_weights_1_to_4": "9.601e-30",
+       "sum_abs_coefficient_times_native_input_estimate": "8.671e-22",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     },
+     "v23": {
+      "98": {
+       "d_weight5": [
+        "0.257633504338102",
+        "-0.649031642593196"
+       ],
+       "abs_centered_step_difference": "5.152e-31",
+       "abs_alt_s4_difference": "5.64e-28",
+       "max_abs_d_weights_1_to_4": "1.27e-29",
+       "sum_abs_coefficient_times_native_input_estimate": "5.857e-22",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 116
+      },
+      "108": {
+       "d_weight5": [
+        "0.273414460976802",
+        "-0.251007975222793"
+       ],
+       "abs_centered_step_difference": "8.2e-31",
+       "abs_alt_s4_difference": "2.459e-29",
+       "max_abs_d_weights_1_to_4": "3.147e-30",
+       "sum_abs_coefficient_times_native_input_estimate": "2.419e-22",
+       "auxiliary_nonzero_columns": 50,
+       "canonical_nonzero_one_form_column_pairs": 174
+      },
+      "110": {
+       "d_weight5": [
+        "-0.0347041047733305",
+        "-1.5010281738567"
+       ],
+       "abs_centered_step_difference": "4.232e-31",
+       "abs_alt_s4_difference": "1.225e-27",
+       "max_abs_d_weights_1_to_4": "7.648e-30",
+       "sum_abs_coefficient_times_native_input_estimate": "6.617e-22",
+       "auxiliary_nonzero_columns": 52,
+       "canonical_nonzero_one_form_column_pairs": 95
+      }
+     }
+    },
+    "min_pairwise_v12_derivative_separation": "0.569",
+    "distinct_rows": 3
+   }
+  }
+ },
+ "basis_count": {
+  "labels": 149,
+  "exact_signed_rule_aliases": 22,
+  "true_basis_directions": 127,
+  "finite_weight_signed_signatures": 125,
+  "finite_weight_unsigned_signatures": 126,
+  "explanation": "124 distinct nonzero rule vectors plus 3 rows (T1[98,108,110]) whose rules vanish through weight 4 but whose first weight-5 derivatives differ at every event: 124 + 3 true masters. A weight-0..4 comparison merges the 3 rows into one zero signature, giving 125; ignoring signs splits T1[2] = -ZT2[3], giving 126.",
+  "exact_rules": {
+   "functions_in_rules": 206,
+   "labels": 149,
+   "identically_zero_through_weight_4": [
+    "T1[98]",
+    "T1[108]",
+    "T1[110]"
+   ],
+   "nonzero_classes": 124,
+   "signed_aliases": [
+    "T2[4] = +T1[1]",
+    "ZT2[4] = +T1[1]",
+    "ZT2[3] = -T1[2]",
+    "ZT2[2] = +T1[3]",
+    "T2[1] = +T1[4]",
+    "ZT2[1] = +T1[4]",
+    "T2[2] = +T1[9]",
+    "T2[3] = +T1[10]",
+    "ZT2[10] = +T1[12]",
+    "ZT2[11] = +T1[13]",
+    "ZT2[8] = +T1[14]",
+    "ZT2[9] = +T1[15]",
+    "ZT2[6] = +T1[16]",
+    "T2[6] = +T1[22]",
+    "T2[8] = +T1[23]",
+    "T2[9] = +T1[24]",
+    "T2[10] = +T1[25]",
+    "T2[11] = +T1[26]",
+    "ZT2[16] = +T1[37]",
+    "ZT2[17] = +T1[38]",
+    "T2[16] = +T1[53]",
+    "T2[17] = +T1[54]"
+   ],
+   "cross_family_signed_aliases": 22,
+   "same_family_aliases": 0,
+   "negative_aliases": [
+    "ZT2[3] = -T1[2]"
+   ]
+  }
+ },
+ "compiled_213_after_freeze": {
+  "archived": {
+   "archived.qd.32": {
+    "entries": 745,
+    "max_scaled": "3.79e-26",
+    "at": "ZT2[4] w3",
+    "max_difference_over_error": "0.0229",
+    "ratio_at": "ZT2[4] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "ZT2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "ZT2[4] w1",
+      "exceedances": 0
+     },
+     "earlier native rows": {
+      "entries": 370,
+      "max_scaled": "3.79e-26",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "T2[4] w1",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 280,
+      "max_scaled": "4.02e-29",
+      "at": "T1[65] w4",
+      "max_difference_over_error": "0.000185",
+      "ratio_at": "T1[30] w1",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "qd"
+   },
+   "archived.dd.32": {
+    "entries": 745,
+    "max_scaled": "3.79e-26",
+    "at": "ZT2[4] w3",
+    "max_difference_over_error": "0.392",
+    "ratio_at": "T1[6] w4",
+    "exceedances": 0,
+    "by_row_group": {
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "ZT2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "ZT2[4] w1",
+      "exceedances": 0
+     },
+     "earlier native rows": {
+      "entries": 370,
+      "max_scaled": "3.79e-26",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.392",
+      "ratio_at": "T1[6] w4",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 280,
+      "max_scaled": "8.89e-28",
+      "at": "T1[91] w4",
+      "max_difference_over_error": "0.00554",
+      "ratio_at": "T1[74] w4",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "dd"
+   },
+   "T2_E_s4 route vs archived.qd.32": {
+    "entries": 95,
+    "max_scaled": "4.95e-25",
+    "at": "T2[4] w3",
+    "max_difference_over_error": "0.0231",
+    "ratio_at": "T2[7] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "earlier native rows": {
+      "entries": 95,
+      "max_scaled": "4.95e-25",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0231",
+      "ratio_at": "T2[7] w1",
+      "exceedances": 0
+     }
+    }
+   },
+   "T2_E_s4_d20 route vs archived.qd.32": {
+    "entries": 95,
+    "max_scaled": "9.31e-35",
+    "at": "T2[4] w3",
+    "max_difference_over_error": "1.12e-8",
+    "ratio_at": "T2[7] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "earlier native rows": {
+      "entries": 95,
+      "max_scaled": "9.31e-35",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "1.12e-8",
+      "ratio_at": "T2[7] w1",
+      "exceedances": 0
+     }
+    }
+   }
+  },
+  "fresh": {
+   "fresh.qd.32": {
+    "entries": 745,
+    "max_scaled": "3.79e-26",
+    "at": "ZT2[4] w3",
+    "max_difference_over_error": "0.0229",
+    "ratio_at": "ZT2[4] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "T2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "T2[4] w1",
+      "exceedances": 0
+     },
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "ZT2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "ZT2[4] w1",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 555,
+      "max_scaled": "3.84e-29",
+      "at": "T1[65] w4",
+      "max_difference_over_error": "0.000953",
+      "ratio_at": "T1[1] w3",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "qd"
+   },
+   "fresh.dd.32": {
+    "entries": 745,
+    "max_scaled": "3.79e-26",
+    "at": "ZT2[4] w3",
+    "max_difference_over_error": "0.245",
+    "ratio_at": "T1[8] w4",
+    "exceedances": 0,
+    "by_row_group": {
+     "T2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "T2[4] w1",
+      "exceedances": 0
+     },
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "ZT2[4] w3",
+      "max_difference_over_error": "0.0229",
+      "ratio_at": "ZT2[4] w1",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 555,
+      "max_scaled": "2.06e-27",
+      "at": "T1[39] w4",
+      "max_difference_over_error": "0.245",
+      "ratio_at": "T1[8] w4",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "dd"
+   }
+  },
+  "paper1": {
+   "paper1.qd.32": {
+    "entries": 745,
+    "max_scaled": "2.07e-26",
+    "at": "T2[11] w4",
+    "max_difference_over_error": "0.0208",
+    "ratio_at": "T2[7] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "T2 rows": {
+      "entries": 95,
+      "max_scaled": "2.07e-26",
+      "at": "T2[11] w4",
+      "max_difference_over_error": "0.0208",
+      "ratio_at": "T2[7] w1",
+      "exceedances": 0
+     },
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "9.36e-27",
+      "at": "ZT2[19] w4",
+      "max_difference_over_error": "0.0187",
+      "ratio_at": "ZT2[5] w1",
+      "exceedances": 0
+     },
+     "earlier native rows": {
+      "entries": 190,
+      "max_scaled": "9.64e-30",
+      "at": "T1[79] w4",
+      "max_difference_over_error": "0.000341",
+      "ratio_at": "T1[21] w2",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 365,
+      "max_scaled": "1.84e-29",
+      "at": "T1[90] w4",
+      "max_difference_over_error": "0.000368",
+      "ratio_at": "T1[29] w1",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "qd"
+   },
+   "paper1.dd.32": {
+    "entries": 745,
+    "max_scaled": "2.07e-26",
+    "at": "T2[11] w4",
+    "max_difference_over_error": "0.531",
+    "ratio_at": "T1[8] w4",
+    "exceedances": 0,
+    "by_row_group": {
+     "T2 rows": {
+      "entries": 95,
+      "max_scaled": "2.07e-26",
+      "at": "T2[11] w4",
+      "max_difference_over_error": "0.0207",
+      "ratio_at": "T2[7] w1",
+      "exceedances": 0
+     },
+     "direct ZT2 rows": {
+      "entries": 95,
+      "max_scaled": "9.34e-27",
+      "at": "ZT2[19] w4",
+      "max_difference_over_error": "0.0187",
+      "ratio_at": "ZT2[5] w1",
+      "exceedances": 0
+     },
+     "earlier native rows": {
+      "entries": 190,
+      "max_scaled": "8.54e-28",
+      "at": "T1[81] w4",
+      "max_difference_over_error": "0.531",
+      "ratio_at": "T1[8] w4",
+      "exceedances": 0
+     },
+     "new T1 rows": {
+      "entries": 365,
+      "max_scaled": "1.26e-27",
+      "at": "T1[89] w4",
+      "max_difference_over_error": "0.179",
+      "ratio_at": "T1[10] w4",
+      "exceedances": 0
+     }
+    },
+    "working_precision": "dd"
+   }
+  }
+ },
+ "archived_controls": {
+  "scale_lambda_2_T2_from_s4": {
+   "entries": 95,
+   "max_scaled": "1.51e-25",
+   "at": "T2[19] w4",
+   "max_difference_over_error": "0.00145",
+   "ratio_at": "T2[12] w1",
+   "exceedances": 0
+  },
+  "scale_lambda_2_ZT2_from_s0": {
+   "entries": 95,
+   "max_scaled": "5.54e-27",
+   "at": "ZT2[10] w4",
+   "max_difference_over_error": "0.00958",
+   "ratio_at": "ZT2[4] w1",
+   "exceedances": 0
+  },
+  "T2_s4_20_digit_request": {
+   "same_route_shift_vs_12_digits": {
+    "entries": 95,
+    "max_scaled": "4.95e-25",
+    "at": "T2[4] w3",
+    "max_difference_over_error": "0.0231",
+    "ratio_at": "T2[7] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "earlier native rows": {
+      "entries": 95,
+      "max_scaled": "4.95e-25",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0231",
+      "ratio_at": "T2[7] w1",
+      "exceedances": 0
+     }
+    }
+   },
+   "vs_s0_via_s1": {
+    "entries": 95,
+    "max_scaled": "3.79e-26",
+    "at": "T2[4] w3",
+    "max_difference_over_error": "0.0228",
+    "ratio_at": "T2[4] w1",
+    "exceedances": 0,
+    "by_row_group": {
+     "earlier native rows": {
+      "entries": 95,
+      "max_scaled": "3.79e-26",
+      "at": "T2[4] w3",
+      "max_difference_over_error": "0.0228",
+      "ratio_at": "T2[4] w1",
+      "exceedances": 0
+     }
+    }
+   },
+   "verified_digits": [
+    18,
+    22
+   ]
+  },
+  "T1_four_workers_two_repeats_bitwise": true
+ },
+ "validation_wall_s": {
+  "native_and_basis": 3.5745331598445773,
+  "compiled_comparison": 0.8597496328875422
+ }
+}

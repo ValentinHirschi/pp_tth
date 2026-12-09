@@ -1,0 +1,71 @@
+{
+  "host": "itphlies (shared, load ~300 on 384 cores during runs)",
+  "cold_library_build_s": 373.6,
+  "cold_build_user_cpu_s": 4855.3,
+  "example_build_s": 12.0,
+  "validation_analyze_s": 0.821704,
+  "freeze_s": 0.278572,
+  "cold_build_system_cpu_s": 223.368,
+  "driver_build_user_cpu_s": 6.659,
+  "driver_build_system_cpu_s": 6.334,
+  "parallel_groups": {
+    "archived": {
+      "route_process_wall_s": {
+        "ZT2_E_s1": 1.19055,
+        "T2_EZ_s0via1": 5.01618,
+        "T2_E_s0via1": 5.10057,
+        "ZT2_E_s0via1": 5.11135,
+        "T2_E_s4": 7.00578,
+        "ZT2_E_s4import": 7.22731,
+        "T2_EZ_s4": 7.34032,
+        "T1_E_s1": 20.9467,
+        "T1_E_s4": 21.4055,
+        "T1_E_s0via1": 40.487
+      },
+      "longest_route_process_wall_s": 40.487,
+      "sum_concurrent_process_wall_s": 120.83126
+    },
+    "fresh": {
+      "route_process_wall_s": {
+        "ZT2_E_s1": 0.860182,
+        "T2_EZ_s0via1": 4.33259,
+        "ZT2_E_s0via1": 4.39192,
+        "T2_E_s0via1": 4.44268,
+        "T2_E_s4": 6.05296,
+        "ZT2_E_s4import": 6.11404,
+        "T2_EZ_s4": 6.17422,
+        "T1_E_s4": 16.1844,
+        "T1_E_s1": 16.8043,
+        "T1_E_s0via1": 38.687
+      },
+      "longest_route_process_wall_s": 38.687,
+      "sum_concurrent_process_wall_s": 104.044292
+    },
+    "paper1": {
+      "route_process_wall_s": {
+        "ZT2_E_s1": 0.902411,
+        "T2_E_s0via1": 4.99939,
+        "T2_EZ_s0via1": 5.00583,
+        "ZT2_E_s0via1": 5.0821,
+        "ZT2_E_s4import": 6.32417,
+        "T2_E_s4": 6.42149,
+        "T2_EZ_s4": 6.73627,
+        "T1_E_s1": 17.8482,
+        "T1_E_s4": 20.1391,
+        "T1_E_s0via1": 37.8232
+      },
+      "longest_route_process_wall_s": 37.8232,
+      "sum_concurrent_process_wall_s": 111.282161
+    },
+    "archive_controls": {
+      "route_process_wall_s": {
+        "ZT2_E2_s0via1": 4.94631,
+        "T2_E2_s4": 6.78372,
+        "T2_E_s4_d20": 16.8043,
+        "T1_E_s4_w4_r2": 24.0085
+      },
+      "longest_route_process_wall_s": 24.0085,
+      "sum_concurrent_process_wall_s": 52.54283
+    }
+  }
+}
