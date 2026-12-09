@@ -115,9 +115,12 @@ def cold(outdir):
     outdir = Path(outdir).resolve()
     if K.HERE in outdir.parents or outdir == K.HERE:
         raise SystemExit("cold replay directory must be outside the package")
+    outdir.mkdir(parents=True, exist_ok=True)
     rep = outdir / "repo"
-    if rep.exists():
-        shutil.rmtree(rep)
+    try:
+        rep.mkdir()
+    except FileExistsError:
+        rep = Path(tempfile.mkdtemp(prefix="repo-", dir=outdir))
     for rel in K.PINS:
         dst = rep / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

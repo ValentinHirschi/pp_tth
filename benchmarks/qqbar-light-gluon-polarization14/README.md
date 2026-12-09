@@ -1,6 +1,6 @@
 # Light-quark two-loop polarization of the s-channel gluon in q q̄ → t t̄ H
 
-This directory benchmarks the bare two-loop **one-particle-irreducible self-energy of the exchanged s-channel gluon** with one closed massless light-quark loop, at order n_l, in full colour. There are **14 directed native routes**, each attached to both Born diagrams. The package derives every number from the native graphs of this repository, exactly in D dimensions, with standard-library Python only. `run.sh` regenerates every file and `verify.py` checks it.
+This directory benchmarks the bare two-loop **one-particle-irreducible self-energy of the exchanged s-channel gluon** with one closed massless light-quark loop, at order n_l, in full colour. There are **14 directed native routes**. Seven have the Higgs next to the top and seven have it next to the antitop. Each route interferes with the sum of the two Born diagrams. The package derives every number from the native graphs of this repository, exactly in D dimensions, with standard-library Python only. `run.sh` regenerates every file and `verify.py` checks it.
 
 This is a **Feynman-gauge building block**. It is not a physical cross-section, not a full q q̄ amplitude and not a gauge-invariant subset. Its C_A T_F part depends on the gauge parameter, as shown exactly below. Part of it overlaps the published Abelian six. Combine it with other results only through the colour ledger.
 
@@ -68,7 +68,8 @@ The tables in `results.json` list, per chart, every subset and every fragment (`
 | independence of the loop-momentum routing (4–8 maps per route) | holds |
 | 60 five-flavour copies | identical |
 | Σ Π_L, C_F T_F set and C_A T_F set separately, each Born side, α⁰, α¹, α² | 0 identically |
-| individual routes, and the −C_A T_F/2 fragment alone | Π_L ≠ 0 (not transverse) |
+| each of the 12 nonzero routes, and the −C_A T_F/2 fragment alone | Π_L ≠ 0 |
+| scaleless tadpoles D086 and D087 | Π_T = Π_L = 0 |
 | C_F T_F set | α-independent |
 | C_A T_F set | α¹ and α² terms nonzero |
 
@@ -128,6 +129,8 @@ python3 -B verify.py --warm               # regenerate data from stored exact fo
 python3 -B verify.py --cold OUTDIR        # empty replica with only pinned inputs + sources, full derivation, byte-compare
 python3 -B verify.py ... --report PATH    # timed report, outside this directory
 ```
+
+The cold replay writes a new replica under `OUTDIR/repo`. If that path already exists, it creates a fresh `repo-*` directory under `OUTDIR`. The report gives the replica path.
 
 **Self-test mutations.** Each adverse mutation must be detected against the stored radii or exact identities:
 - dropped ε¹ order;
