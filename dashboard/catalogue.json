@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "14b537711dc3522aaf6de99ea9da8e46ae28dbe3",
+  "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1661,6 +1661,84 @@
       "title": "q q̄ bridge union 23 · README with the dated D125/D126 note (documentation only, 2026-12-09)",
       "path": "benchmarks/qqbar-bridge23/README.md",
       "revision": "14b537711dc3522aaf6de99ea9da8e46ae28dbe3"
+    },
+    {
+      "id": "r3-release",
+      "title": "Masks 94 and 158 rank 3 · README: maps, coordinates, poles, roots, validation, 500 GeV controls, costs",
+      "path": "reduction/five_invariant_94_158/rank3/README.md",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-inventory",
+      "title": "Masks 94 and 158 rank 3 · object inventory: words, entries, monomials, integer sizes, primes",
+      "path": "reduction/five_invariant_94_158/rank3/data/inventory.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-costs",
+      "title": "Masks 94 and 158 rank 3 · machine-readable costs with scopes (producer, release, not measured)",
+      "path": "reduction/five_invariant_94_158/rank3/data/costs3.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-validate",
+      "title": "Masks 94 and 158 rank 3 · held-out validation: fresh primes, exact charts, mutations, singular surfaces",
+      "path": "reduction/five_invariant_94_158/rank3/data/evidence/validate3.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-physical",
+      "title": "Masks 94 and 158 rank 3 · 500 GeV fold, sheet controls and weight-five cancellation",
+      "path": "reduction/five_invariant_94_158/rank3/data/evidence/physical3.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-reference",
+      "title": "Masks 94 and 158 rank 3 · stored 500 GeV reference values",
+      "path": "reduction/five_invariant_94_158/rank3/data/physical3-reference.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-crt",
+      "title": "Masks 94 and 158 rank 3 · hardened CRT audit over all stored primes",
+      "path": "reduction/five_invariant_94_158/rank3/data/crt-audit.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-receipt",
+      "title": "Masks 94 and 158 rank 3 · clean-archive replay receipt (release candidate)",
+      "path": "reduction/five_invariant_94_158/rank3/data/evidence/replay-receipt.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-review",
+      "title": "Masks 94 and 158 rank 3 · independent review summary and release conditions",
+      "path": "reduction/five_invariant_94_158/rank3/data/review3.json",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-manifest",
+      "title": "Masks 94 and 158 rank 3 · SHA-256 manifest of the 409 released files",
+      "path": "reduction/five_invariant_94_158/rank3/data/release-manifest.sha256",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-point",
+      "title": "Masks 94 and 158 rank 3 · standard-library point evaluator",
+      "path": "reduction/five_invariant_94_158/rank3/point3.py",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-replay",
+      "title": "Masks 94 and 158 rank 3 · replay driver",
+      "path": "reduction/five_invariant_94_158/rank3/replay3.py",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
+    },
+    {
+      "id": "r3-parent",
+      "title": "Masks 94 and 158 · rank ≤ 2 README with the cross-link to the rank-3 maps",
+      "path": "reduction/five_invariant_94_158/README.md",
+      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2"
     }
   ],
   "milestones": [
@@ -1722,7 +1800,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -1864,7 +1942,8 @@
         "mask220-born",
         "c247-release",
         "c247-projections",
-        "t145-release"
+        "t145-release",
+        "r3-release"
       ]
     },
     {
@@ -1874,7 +1953,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -2017,7 +2096,8 @@
         "sh61-results",
         "c247-release",
         "c247-projections",
-        "t145-release"
+        "t145-release",
+        "r3-release"
       ]
     },
     {
@@ -9398,6 +9478,321 @@
         "t145-results",
         "t145-clean",
         "t145-verify"
+      ]
+    },
+    {
+      "id": "r3-build",
+      "stage": "IBP reduction",
+      "workload": "Masks 94 and 158 rank 3 · sparse reconstruction, CRT, validation and clean replay",
+      "summary": "On the matched single word B (mask 158, one prime, 8 workers) the sparse lower set in adapted coordinates needs 124,362 probes instead of 1,747,200 and 86.6 s wall instead of 840.7 s, with identical 310,294 coefficients; this is a representative speedup, and the block-wide dense runs (39.6 GB / 91 GB arrays) were not run. Per prime the three groups take 2,159–3,452 CPU-s (158) and 4,593–7,565 CPU-s (94) at about 4.7 ms per probe. The hardened CRT audit takes 196 s for both masks. The clean-archive replay took 2,029 s.",
+      "scope": "Producer reconstruction and this release's checks. The 2,029 s clean-archive replay ran on the release candidate 09325a7, whose rank-3 code and every replay dependency are byte-identical to fd9f0cb (which adds only the replay evidence, costs and README figures); the 409-file manifest and public-clone checks apply to fd9f0cb itself.",
+      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and paper1 (h = 1562500/3003289).",
+      "convention": "Shared 384-core login node at load averages of roughly 150–700; wall seconds unless marked CPU. Dense and sparse matched runs use one prime and 8 workers.",
+      "measurements": [
+        {
+          "label": "Word B (158) · dense original variables · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "matched_single_word_dense_vs_sparse_158_prime_2147482951_8_workers",
+            "B",
+            "dense_original_variables",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Word B (158) · sparse adapted lower set · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "matched_single_word_dense_vs_sparse_158_prime_2147482951_8_workers",
+            "B",
+            "sparse_adapted_lower_set",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Word B (158) · dense · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "matched_single_word_dense_vs_sparse_158_prime_2147482951_8_workers",
+            "B",
+            "dense_original_variables",
+            "cpu_seconds"
+          ]
+        },
+        {
+          "label": "Word B (158) · sparse · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "matched_single_word_dense_vs_sparse_158_prime_2147482951_8_workers",
+            "B",
+            "sparse_adapted_lower_set",
+            "cpu_seconds"
+          ]
+        },
+        {
+          "label": "Mask 158 · sparse probe union per prime",
+          "kind": "count",
+          "unit": "points",
+          "ref": [
+            "r3-costs",
+            "block_reconstruction_producer",
+            "158",
+            "union_probe_points_per_prime"
+          ]
+        },
+        {
+          "label": "Mask 94 · sparse probe union per prime",
+          "kind": "count",
+          "unit": "points",
+          "ref": [
+            "r3-costs",
+            "block_reconstruction_producer",
+            "94",
+            "union_probe_points_per_prime"
+          ]
+        },
+        {
+          "label": "Mask 94 · lift of all words",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "block_reconstruction_producer",
+            "94",
+            "lift_all_words_seconds"
+          ]
+        },
+        {
+          "label": "Producer validation, all 171 words · mask 158",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "validation",
+            "producer_all_words_cpu_seconds",
+            "158"
+          ]
+        },
+        {
+          "label": "Producer validation, all 171 words · mask 94",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "validation",
+            "producer_all_words_cpu_seconds",
+            "94"
+          ]
+        },
+        {
+          "label": "Hardened CRT audit, both masks, 12 processes",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "validation",
+            "crt_audit_both_masks_12_processes_seconds"
+          ]
+        },
+        {
+          "label": "Clean-archive replay (candidate 09325a7) · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-receipt",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Clean-archive replay · fixed-chart predecessor",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-receipt",
+            "stage_seconds",
+            "fixed_chart_full_replay"
+          ]
+        },
+        {
+          "label": "Clean-archive replay · held-out validation",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-receipt",
+            "stage_seconds",
+            "validate3"
+          ]
+        },
+        {
+          "label": "Clean-archive replay · 500 GeV fold",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-receipt",
+            "stage_seconds",
+            "physical3"
+          ]
+        }
+      ],
+      "source_ids": [
+        "r3-release",
+        "r3-costs",
+        "r3-receipt",
+        "r3-crt",
+        "r3-replay"
+      ]
+    },
+    {
+      "id": "r3-point",
+      "stage": "Amplitude evaluation",
+      "workload": "Masks 94 and 158 rank 3 · map use at a new point and 500 GeV specialisation",
+      "summary": "Single-threaded, at load 450–650, evaluating all 171 words exactly at a new rational point takes 104–127 s (158) and 267–326 s (94) after a 43 s / 285 s block load; one mod-p point takes 16–17 s and 43–48 s. A quieter-node independent review measured 48 s and 179 s. Specialising the whole block to the 500 GeV chart takes 168 s and 561 s, and the fold with pre-transported banks well under a second. These times depend on host load. T1 master transport and graph/helicity numerator weights at a new event are not measured here.",
+      "scope": "Cost of evaluating the map b(ε, h, x) only. A signed physical value at a new event also needs new numerator weights and canonical masters transported there; neither is measured by this release.",
+      "event": "Cold point h = −19/37, x = (43/11, −29/7, 17/13, −31/19, 53/23), ε = −23/97; warm point h = 701/1511, ε = 41/113; archived 500 GeV chart.",
+      "convention": "Python standard-library evaluator, one thread, shared login node.",
+      "measurements": [
+        {
+          "label": "Mask 158 · block load",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "158",
+            "load_seconds"
+          ]
+        },
+        {
+          "label": "Mask 158 · exact b at a cold point, all entries",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "158",
+            "cold_first_point",
+            "exact_Q_all_entries_seconds"
+          ]
+        },
+        {
+          "label": "Mask 158 · one mod-p point",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "158",
+            "cold_first_point",
+            "mod_p_all_entries_seconds"
+          ]
+        },
+        {
+          "label": "Mask 94 · block load",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "94",
+            "load_seconds"
+          ]
+        },
+        {
+          "label": "Mask 94 · exact b at a cold point, all entries",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "94",
+            "cold_first_point",
+            "exact_Q_all_entries_seconds"
+          ]
+        },
+        {
+          "label": "Mask 94 · restriction to ℚ(ε) at a warm point",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "94",
+            "warm_second_point",
+            "restrict_to_Q(eps)_all_entries_seconds"
+          ]
+        },
+        {
+          "label": "Mask 94 · one mod-p point",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fresh_point_map_use_single_thread",
+            "94",
+            "cold_first_point",
+            "mod_p_all_entries_seconds"
+          ]
+        },
+        {
+          "label": "Mask 158 · 500 GeV specialisation, 171 words",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fixed_chart_500GeV_controls",
+            "158",
+            "map_specialisation_500GeV_171_words"
+          ]
+        },
+        {
+          "label": "Mask 94 · 500 GeV specialisation, 171 words",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fixed_chart_500GeV_controls",
+            "94",
+            "map_specialisation_500GeV_171_words"
+          ]
+        },
+        {
+          "label": "Mask 94 · fold with pre-transported banks",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "r3-costs",
+            "fixed_chart_500GeV_controls",
+            "94",
+            "fold_block_both_boundaries_and_controls"
+          ]
+        },
+        {
+          "label": "T1 master transport to a new event",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured in this release (costs3.json master_transport_new_event); the rank ≤ 2 release measured 84.9 s at 500 GeV and 28.5 s at paper1 for the shared bank."
+        },
+        {
+          "label": "New graph/helicity numerator weights at a new event",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured (costs3.json numerator_weights_new_event); the 500 GeV fold uses the archived weights."
+        }
+      ],
+      "source_ids": [
+        "r3-release",
+        "r3-costs",
+        "r3-point"
       ]
     }
   ],
@@ -18884,12 +19279,13 @@
       "kind": "independent",
       "label": "Masks 94 and 158 · exact rank-two maps over five invariants",
       "summary": "The released masks contain 2,031 nonzero word/master coefficients and 3,961,635 integer monomials. Each includes the 38 rank-one words and both earlier T1 corners. Direct scalar reductions independently tested three further rational charts. Direct momentum-space integration-by-parts relations detected every tested coefficient alteration.",
-      "scope": "The five invariants and the separate mass ratio vary. Exact point identities and finite-field holdouts test the reconstructed rational functions. The remaining 456 words per mask have measured degree and pole structure; the general numerator objects are still open.",
+      "scope": "The five invariants and the separate mass ratio vary. Exact point identities and finite-field holdouts test the reconstructed rational functions. At release abde074 the remaining 456 words per mask had measured degree and pole structure only. Release fd9f0cb adds the 171 rank-3 words per mask (rank-3 records), so 295 of 580 words per mask now have general maps; the 285 rank 4–6 words per mask remain open.",
       "event": "Three further rational charts use h = −19/37, 0 and 1009/2017. The earlier 500 GeV map agrees identically in ε for every retained coefficient.",
       "source_ids": [
         "five94",
         "five94-inventory",
-        "five94-independ"
+        "five94-independ",
+        "r3-release"
       ],
       "measurements": [
         {
@@ -25351,6 +25747,400 @@
         "t145-release",
         "t145-results",
         "c247-projections"
+      ]
+    },
+    {
+      "id": "r3-structure",
+      "kind": "independent",
+      "label": "Masks 94 and 158 · exact rank-3 maps over five invariants (342 words)",
+      "summary": "All 171 numerator-rank-3 words of each mask are exact rational functions of ε, h and five independent invariants: 1,363 + 1,537 word/row coefficients and 34,250,260 integer monomials (largest integers 39 and 53 bits). Held out of the producer, every word agrees with the scalar oracle at two points modulo each of two fresh primes, under the recorded and an alternate elimination order (2,736 and 3,078 checks per prime), and exactly over ℚ at four charts including paper1, h = −23/41 and h = 0. Four mutations per mask are caught. The hardened CRT lift checks every shipped coefficient against every stored prime. An independent review (conditionally approved, conditions addressed) found zero mismatches, including 44 direct two-loop momentum-space IBP identities.",
+      "scope": "The 171 numerator-rank-3 words of each native mask (158 → T1 sector 124, 94 → T1 sector 122), extending the 124 rank ≤ 2 words per mask to 295 of 580. Not the native mask 214 = T1 sector 94 masters. Probabilistic in the finite-field sense, with no a-priori degree or height bound. Rank 4–6 words (285 per mask) are outside this release. No amplitude increment and no coverage change. Oracle pivot-plan breakdowns (e.g. 94 at t₁₃ = 1, t₂₃ = 1; ε = ±1/2, 2/3, 3/2) are not map poles.",
+      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and paper1 (h = 1562500/3003289).",
+      "convention": "I_w = Σ_r b_{w,r} T1[r]/root_r with b exact over ℚ in ε, h and five independent invariants; numerators are stored in unimodular adapted coordinates (a₁, a₂, a₃) = (2p₁·p, 2p₂·p, 2p_t·p_t̄) with p the spectator top. The only roots are √G₄ on row 16 (158) and √G₃ on row 14 (94); each radicand equals the declared λ, and physical endpoints use the principal-sheet root with T1 on its physical sheet, as for rank ≤ 2.",
+      "measurements": [
+        {
+          "label": "Mask 158 · words",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "158",
+            "count"
+          ]
+        },
+        {
+          "label": "Mask 158 · word/row coefficients",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "158",
+            "entries"
+          ]
+        },
+        {
+          "label": "Mask 158 · integer monomials",
+          "kind": "count",
+          "unit": "monomials",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "158",
+            "terms"
+          ]
+        },
+        {
+          "label": "Mask 94 · words",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "94",
+            "count"
+          ]
+        },
+        {
+          "label": "Mask 94 · word/row coefficients",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "94",
+            "entries"
+          ]
+        },
+        {
+          "label": "Mask 94 · integer monomials",
+          "kind": "count",
+          "unit": "monomials",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "94",
+            "terms"
+          ]
+        },
+        {
+          "label": "Mask 94 · largest integer",
+          "kind": "other",
+          "unit": "bits",
+          "ref": [
+            "r3-inventory",
+            "masks",
+            "94",
+            "max_integer_bits"
+          ]
+        },
+        {
+          "label": "Mask 158 · fresh prime, recorded plan · word/row checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-validate",
+            "masks",
+            "158",
+            "fresh_field",
+            "recorded_plan",
+            "word_row_checks"
+          ]
+        },
+        {
+          "label": "Mask 158 · fresh prime, alternate plan · word/row checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-validate",
+            "masks",
+            "158",
+            "fresh_field",
+            "alternate_plan",
+            "word_row_checks"
+          ]
+        },
+        {
+          "label": "Mask 94 · fresh prime, recorded plan · word/row checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-validate",
+            "masks",
+            "94",
+            "fresh_field",
+            "recorded_plan",
+            "word_row_checks"
+          ]
+        },
+        {
+          "label": "Mask 94 · fresh prime, alternate plan · word/row checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-validate",
+            "masks",
+            "94",
+            "fresh_field",
+            "alternate_plan",
+            "word_row_checks"
+          ]
+        },
+        {
+          "label": "Mask 158 · CRT coefficient–prime checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-crt",
+            "summary",
+            "158",
+            "coefficient_prime_checks"
+          ]
+        },
+        {
+          "label": "Mask 94 · CRT coefficient–prime checks",
+          "kind": "count",
+          "unit": "checks",
+          "ref": [
+            "r3-crt",
+            "summary",
+            "94",
+            "coefficient_prime_checks"
+          ]
+        },
+        {
+          "label": "Mask 158 · tightest Wang ratio",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "r3-crt",
+            "summary",
+            "158",
+            "tightest_wang_ratio",
+            "ratio"
+          ]
+        },
+        {
+          "label": "Mask 94 · tightest Wang ratio",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "r3-crt",
+            "summary",
+            "94",
+            "tightest_wang_ratio",
+            "ratio"
+          ]
+        }
+      ],
+      "source_ids": [
+        "r3-release",
+        "r3-inventory",
+        "r3-validate",
+        "r3-crt",
+        "r3-review",
+        "r3-point",
+        "r3-manifest"
+      ]
+    },
+    {
+      "id": "r3-projections",
+      "kind": "internal",
+      "label": "Masks 94 and 158 · rank-3 block at 500 GeV · overlap with the fixed-chart result",
+      "summary": "Restricted to the archived 500 GeV chart, each 171-word block equals the archived fixed-chart map identically in ε and gives identical Born kernels; folded with both transported boundaries (s4, s0) the finite gaps are at most 1.9 × 10⁻²³ (158) and 3.5 × 10⁻²³ (94), inside the propagated bounds. These values are overlaps with the existing fixed-chart contribution of each mask: the new amplitude increment is zero. For 24 dotted words per mask the isolated finite part needs the missing weight-five T1 coefficient; their exact ε⁻⁵ kernel terms cancel in the whole block, and dropping any one word breaks the cancellation. Master conjugation barely moves 2 Re (≤ 4.1 × 10⁻¹¹ relative), while flipping the labelled root moves it by 890 % / 2,724 % (158) and 7.0 % / 15.7 % (94).",
+      "scope": "Overlap only, never added to a coverage cell. The 24 single-word limitations per mask concern individual words, not the block. Signed graph weights exist only at 500 GeV.",
+      "event": "Archived 500 GeV gg → tt̄H event with its binary64-derived h and inherited binary64 mₜ = 3048725841497293/2⁴⁴ GeV (relative shift 1/15243629207486464 versus 1733/10).",
+      "convention": "Bare, unaveraged 2 Re[−iS/((16π²)²mₜ)] in GeV⁻². D0937+D0939 per light flavour (nₗ¹), D0496 (nₗ⁰). Exponential = Laurent series × exp(2γ_E ε) before ε⁰. Boundary s4 shown; s0 agrees within bounds.",
+      "measurements": [
+        {
+          "label": "Mask 158 · nₗ¹ · raw ε⁰ (s4)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "block",
+            "n_l^1_D0937+D0939",
+            "finite_Born_GeV^-2",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Mask 158 · nₗ⁰ · raw ε⁰ (s4)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "block",
+            "n_l^0_D0496",
+            "finite_Born_GeV^-2",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Mask 94 · nₗ¹ · raw ε⁰ (s4)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "block",
+            "n_l^1_D0937+D0939",
+            "finite_Born_GeV^-2",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Mask 94 · nₗ⁰ · raw ε⁰ (s4)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "block",
+            "n_l^0_D0496",
+            "finite_Born_GeV^-2",
+            "s4",
+            "raw"
+          ]
+        },
+        {
+          "label": "Mask 94 · nₗ⁰ · exponential ε⁰ (s4)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "block",
+            "n_l^0_D0496",
+            "finite_Born_GeV^-2",
+            "s4",
+            "exp_2gammaE_eps"
+          ]
+        },
+        {
+          "label": "Mask 158 · nₗ⁰ · max s4 − s0 gap, all orders",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "block",
+            "n_l^0_D0496",
+            "s4_s0_max_abs_gap_all_orders"
+          ]
+        },
+        {
+          "label": "Mask 94 · nₗ⁰ · max s4 − s0 gap, all orders",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "block",
+            "n_l^0_D0496",
+            "s4_s0_max_abs_gap_all_orders"
+          ]
+        },
+        {
+          "label": "Mask 158 · words needing weight five individually",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "weight5_cancellation",
+            "words_with_eps^-5_kernel_terms"
+          ]
+        },
+        {
+          "label": "Mask 94 · words needing weight five individually",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "weight5_cancellation",
+            "words_with_eps^-5_kernel_terms"
+          ]
+        },
+        {
+          "label": "Mask 94 · block ε⁻⁵ coefficients left after summing",
+          "kind": "count",
+          "unit": "coefficients",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "weight5_cancellation",
+            "exact_sum_over_block_nonzero_coefficients"
+          ]
+        },
+        {
+          "label": "Mask 158 · nₗ⁰ · real raw Born change, conjugated masters",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "block",
+            "n_l^0_D0496",
+            "controls",
+            "conjugated_masters",
+            "real_raw_Born_relative_change"
+          ]
+        },
+        {
+          "label": "Mask 158 · nₗ⁰ · real raw Born change, flipped root",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "158",
+            "block",
+            "n_l^0_D0496",
+            "controls",
+            "flipped_root_sign",
+            "real_raw_Born_relative_change"
+          ]
+        },
+        {
+          "label": "Mask 94 · nₗ⁰ · real raw Born change, flipped root",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "r3-physical",
+            "masks",
+            "94",
+            "block",
+            "n_l^0_D0496",
+            "controls",
+            "flipped_root_sign",
+            "real_raw_Born_relative_change"
+          ]
+        }
+      ],
+      "source_ids": [
+        "r3-release",
+        "r3-physical",
+        "r3-reference",
+        "five94"
       ]
     }
   ],
