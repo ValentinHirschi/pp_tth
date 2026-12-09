@@ -1,0 +1,3134 @@
+{
+ "schema": "pp_tth.review.heavy_six_boxes/1",
+ "written_utc": "2026-12-09T12:23:08Z",
+ "subject": {
+  "graphs": [
+   "D104",
+   "D105",
+   "D112",
+   "D113",
+   "D120",
+   "D121"
+  ],
+  "producer_campaign": "checks/native-campaign/maintenance-20261209/gg-heavy-six-boxes-independent-20261209T0500",
+  "producer_checkpoint": "checks/native-campaign/maintenance-20261209/checkpoints/gg-heavy-six-boxes-independent.md",
+  "producer_checkpoint_sha256": "805e3dcc72e1635ebee91cccd92295d79bc3790f81eebd34b1f267dab3ab744a",
+  "producer_FREEZE_sha256": "d134bf537328e71dedbd967589b9962b467f2a2dcc9acaaa150fc165811c818f",
+  "distinct_from": [
+   "factorised open-H 28/61 release",
+   "six light-quark two-loop boxes"
+  ]
+ },
+ "verdict": {
+  "status": "CONFIRMED_WITH_QUALIFICATIONS",
+  "one_line": "The producer's independent class-level six-box (D104,D105,D112,D113,D120,D121) central currents through eps^2 and internal-mass derivative D=m dR/dM through eps^2 are reproduced at both events by a reviewer re-derivation that shares no code, algebra route, spinors, D-dimensional treatment or integration map with the producer. They agree with native box:central/box:total, with no phase or sign freedom, to <=3.1e-12/2.8e-10 relative at 500 GeV and <=8.2e-13/1.0e-13 at 1 TeV. The frozen producer lineage verifies and its code replays bit for bit. The finite gg n_h UV addition and the eps^1 mixed gg cross need no change.",
+  "agreement_summary": {
+   "archived_500gev": {
+    "central_rel_vs_native_eps0..2": [
+     2.5e-13,
+     7.9e-13,
+     3.1e-12
+    ],
+    "D_rel_vs_native_eps0..2": [
+     7.1e-11,
+     1.5e-10,
+     2.8e-10
+    ],
+    "central_rel_vs_producer_eps0..2": [
+     4.9e-13,
+     1.6e-12,
+     6e-12
+    ],
+    "D_rel_vs_producer_eps0..2": [
+     1.2e-10,
+     2.4e-10,
+     4.5e-10
+    ]
+   },
+   "authors_1tev": {
+    "central_rel_vs_native_eps0..2": [
+     8.2e-13,
+     6.2e-14,
+     6e-14
+    ],
+    "D_rel_vs_native_eps0..2": [
+     1e-13,
+     5.1e-14,
+     5.8e-14
+    ],
+    "central_rel_vs_producer_eps0..2": [
+     1.4e-15,
+     4.8e-16,
+     1.4e-15
+    ],
+    "D_rel_vs_producer_eps0..2": [
+     5.4e-15,
+     2e-14,
+     6.3e-14
+    ]
+   }
+  },
+  "headline_numbers": "All differences lie inside native quoted errors and the reviewer's quadrature/contour radii (results.events.*.orders). Analytic D versus true displaced-mass reintegration (same rule, Richardson): 1.7e-12/1.0e-11/3.4e-11 of max|D| at 500 GeV (8x32, h=1.25e-4,2.5e-4, clean h^4 ratio 16.02) and 2.6e-13/5.9e-13/1.9e-12 at 1 TeV."
+ },
+ "lineage": {
+  "freeze_self_attested_only": "FREEZE.json (06:01:46Z) lists 34 files (sources, fixture, all out/*.json). All 34 hashes verify. FREEZE.json, out_compare.json, out_addendum.json, src/addendum.py, replay.sh and logs/compare.log match the checkpoint and logs/post_freeze_hashes.txt. checks/ is gitignored, so there is no external (git/board) timestamp. Ordering rests on file mtimes: prod outputs 06:00:27, FREEZE 06:01:46, out_compare 06:01:55, addendum 06:02:29, checkpoint 06:03:48. These are consistent with freeze-before-compare but not proof.",
+  "not_in_freeze": "logs/* (including stage1 backups and the post_freeze list), src/addendum.py, out_compare.json and out_addendum.json. The last three are post-freeze by design.",
+  "code_edit_during_production": "src/prod.py mtime 05:53:28 is after the stage-1 configurations were computed (stage-1 backups 05:53). The frozen prod.py therefore resumed rather than generated those configs. The read-only partial replay of the frozen code (8x24 lam=1 at both events) reproduces the archived configuration bit for bit (producer_partial_replays), so this is benign.",
+  "fixture": "extract_events.py regenerates fixture_events.json byte-identically from benchmarks/renormalization/gg-heavy-mass-insertion/inputs.json (sha256 bff2e5e5...f80d, last commit 0b0837e7). sanity.py reproduces Born and Ward checks.",
+  "replay_script_gaps": "replay.sh does not run fd_extra.py, so out/fdx_archived_500gev.json, the small-step 500 GeV derivative that out_addendum uses, is not regenerated. It also does not run the scan or control scripts. compare.py prefers a '12x32_lam1.0' config if one is present, so a fuller replay would silently change the reference rule.",
+  "freeze_entries_verified": 34,
+  "freeze_mismatches": [],
+  "post_freeze_files_sha256": {
+   "out_compare.json": "073e01419125fc3a08d01e205e3473caa08e345533798ea98db93840b15e304f",
+   "out_addendum.json": "1943a9a17426bfb98e03ca5caa85752b3a3479e1c9a12e0705ac379a2d2f5dfd",
+   "src/addendum.py": "b9b6fdf68a258cc12f027f0f3a9026326e2f8a5e6b875e39af420330f39b3f7f",
+   "replay.sh": "f49fbbb9f46a75d68239cb0b74caceb07d36a621c67fe1689d8ac64f4ebb5b69",
+   "logs/compare.log": "17e968917a83543b977b56b164d60cec26271f7c8ae9ad9d94bbf474442cc9cb"
+  },
+  "inputs_json_sha256": "bff2e5e59cde33016a5430cc1a31b20602dffab5e7cb9b9bebbdeb7c0f42f80d",
+  "producer_partial_replays": {
+   "producer_replay_1tev_8x24_l1.0.json": {
+    "event": "authors_1tev",
+    "config": [
+     8,
+     24,
+     1.0
+    ],
+    "elapsed_s": 405.5846109390259,
+    "frozen_time_s": 120.3179829120636,
+    "replay_central": [
+     [
+      -0.0005447203397610488,
+      0.0014856282804358084
+     ],
+     [
+      0.004522537434152674,
+      0.010610743980090983
+     ],
+     [
+      -0.014872849200214854,
+      -0.0025123056786472216
+     ],
+     [
+      0.011440479262399982,
+      -0.000565193449726332
+     ]
+    ],
+    "replay_D": [
+     [
+      0.00481533079852033,
+      -0.009010595131486467
+     ],
+     [
+      0.015196844403695627,
+      0.004610164350881407
+     ],
+     [
+      -0.011323132496441957,
+      -0.0007185368018918512
+     ],
+     [
+      0.009973527409552808,
+      -0.0027365829902022297
+     ]
+    ],
+    "max_abs_diff_central_vs_frozen": 0.0,
+    "max_abs_diff_D_vs_frozen": 0.0,
+    "bitwise_equal_central": true,
+    "bitwise_equal_D": true
+   },
+   "producer_replay_500_8x24_l1.0.json": {
+    "event": "archived_500gev",
+    "config": [
+     8,
+     24,
+     1.0
+    ],
+    "elapsed_s": 60.01764369010925,
+    "frozen_time_s": 120.9100182056427,
+    "replay_central": [
+     [
+      0.0015480254694185693,
+      -0.0031507892000649795
+     ],
+     [
+      0.008484263710826648,
+      0.0009560918281927623
+     ],
+     [
+      0.004869396570403082,
+      0.007098848533848838
+     ],
+     [
+      0.0016169730392551734,
+      0.008659079652024594
+     ]
+    ],
+    "replay_D": [
+     [
+      0.0005176556326891271,
+      -0.027354954500440322
+     ],
+     [
+      0.07979211540188828,
+      -0.07111031387535907
+     ],
+     [
+      0.2246987229778309,
+      -0.013774801221587384
+     ],
+     [
+      0.29659691188846626,
+      0.17644361885609783
+     ]
+    ],
+    "max_abs_diff_central_vs_frozen": 0.0,
+    "max_abs_diff_D_vs_frozen": 0.0,
+    "bitwise_equal_central": true,
+    "bitwise_equal_D": true
+   }
+  }
+ },
+ "independent_method": {
+  "summary": "Reviewer code in heavy-six-boxes-review/src (rev.py, run.py) imports nothing from the producer. The Born, colour, Feynman rules, loop routing and overall factors were all re-derived.",
+  "numerator": "No external spinors. The top/antitop spin sums are Dirac traces with (pslash_t+m) and (pslash_tbar-m). The open-line current is replaced by the Born-weighted spin-summed vector w_rho=Tr[Bbar (pt+m) gamma_rho (ptb-m)]. Gamma matrices use the Weyl (chiral) representation. Gluon states are a rotated real linear basis of the lab-transverse plane. Helicity vectors are used only for the per-gluon-helicity comparison, whose basis sum matches the linear-basis sum to 5e-16.",
+  "d_dimensional_algebra": "Explicit 6D Clifford algebra (8x8). The (D-4) coefficient of every l^mu l^nu contraction is [f(6)-f(4)]/2, which is exact because the extra-dimensional contraction is linear in the number of extra dimensions. The producer instead uses gamma5 conjugation. HV scheme with Tr 1 = 4.",
+  "integration": "Primary sector decomposition of the projective Feynman-parameter integral onto [0,1]^3 with x_l=1. Contour z_j=t_j - i lam t_j(1-t_j) dF/dt_j, for which Im F = -lam sum h g^2 <= 0 exactly. log F and log U are kept separate on the F - i0 sheet. Composite cosine-graded Gauss-Legendre. The producer instead uses a simplex map with a projective variance contour.",
+  "mass_variation": "Analytic d/dM of the integrand, split into numerator mass and denominator pieces. It is checked against true reintegration at M=m(1+kh) with the external momenta, spin sums (physical m), Born, unit Yukawa and mu held fixed.",
+  "measure": "i*l*e^{eps gE} mu^{2eps} int d^Dk/(i pi^{D/2}), l=1/(16 pi^2), with the prefactor e^{eps gE}Gamma(1+eps)=1+z2/2 eps^2 - z3/3 eps^3. Under this convention eps^0 and eps^1 of the finite box are scheme-blind, but eps^2 is not: switching to 1/Gamma(1-eps) would shift eps^2 by z2*eps^0. The eps^2 agreement with native therefore also confirms that the conventions match."
+ },
+ "self_tests": {
+  "clifford_6d_max_err": 0.0,
+  "colour_commutator_err": 1.1102230246251565e-16,
+  "archived_500gev": {
+   "born_sum_mine": 0.002745073616646907,
+   "born_sum_native": 0.0027450736166469035,
+   "rel": 1.3322676295501878e-15,
+   "ward_colour_summed_|M(e1->p1hat)|^2_over_|M|^2": 2.5457726983477098e-15,
+   "ward_sym_sq_ratio": 1.8818041707187063e-17,
+   "ward_fT_sq_ratio": 7.623624447534531e-16,
+   "helicity_vs_linear_basis_norm_rel": -6.661338147750939e-16,
+   "Q2_over_m2": 4.0845428059736255,
+   "s_over_4m2": 2.081051806869069,
+   "simplex_x0^4_Delta=1_vs_1/210": 9.458137333972187e-17
+  },
+  "authors_1tev": {
+   "born_sum_mine": 0.00016286684918670032,
+   "born_sum_native": 0.00016286684918670024,
+   "rel": 4.440892098500626e-16,
+   "ward_colour_summed_|M(e1->p1hat)|^2_over_|M|^2": 2.2778679983759543e-15,
+   "ward_sym_sq_ratio": 3.4584198000240006e-16,
+   "ward_fT_sq_ratio": 8.791647455706746e-17,
+   "helicity_vs_linear_basis_norm_rel": -1.1102230246251565e-16,
+   "Q2_over_m2": 7.082450643674626,
+   "s_over_4m2": 8.163265306122435,
+   "simplex_x0^4_Delta=1_vs_1/210": 9.458137333972187e-17
+  }
+ },
+ "results": {
+  "predictions_manifest_sha256": "32d19790a87fb7c4be51544a47ba4b10cb15db8da8559037b3a49e8585b90039",
+  "events": {
+   "archived_500gev": {
+    "born_norm_mine_over_native": 1.0000000000000013,
+    "config_best": [
+     8,
+     32,
+     1.0
+    ],
+    "configs_alt": [
+     [
+      8,
+      32,
+      1.5
+     ]
+    ],
+    "max_sheet_signed_ImF": -3.9946263429874382,
+    "orders": {
+     "eps0": {
+      "reviewer_central": [
+       [
+        0.0015480254687805506,
+        -0.003150789199913242
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        0.0005176552606722355,
+        -0.027354953521650214
+       ]
+      ],
+      "reviewer_radius_central_abs": 2.2297719973264662e-14,
+      "reviewer_radius_D_abs": 3.7822822437189426e-11,
+      "reviewer_D_FD_richardson": [
+       [
+        0.0005176552606622174,
+        -0.027354953521827513
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 1.775819551458503e-13,
+      "central_rel_vs_producer": 4.920221445945321e-13,
+      "D_rel_vs_producer": 1.2174006327537202e-10,
+      "central_rel_vs_native": 2.456948900878638e-13,
+      "D_rel_vs_native": 7.073002014607802e-11,
+      "native_err_rel_central": 1.9496701136778897e-10,
+      "native_err_rel_D": 8.172083431416403e-10,
+      "reviewer_radius_rel_central": 6.35165878493808e-12,
+      "reviewer_radius_rel_D": 1.3824206270932706e-09,
+      "FD_richardson_rel_vs_native": 6.42480039138031e-11
+     },
+     "eps1": {
+      "reviewer_central": [
+       [
+        0.0084842637058921,
+        0.000956091827944335
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        0.07979211050799737,
+        -0.07111030756478323
+       ]
+      ],
+      "reviewer_radius_central_abs": 1.70768084032734e-13,
+      "reviewer_radius_D_abs": 2.902106963477356e-10,
+      "reviewer_D_FD_richardson": [
+       [
+        0.0797921105084509,
+        -0.07111030756580987
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 1.1223556786374092e-12,
+      "central_rel_vs_producer": 1.5673726163205692e-12,
+      "D_rel_vs_producer": 2.4185718797997715e-10,
+      "central_rel_vs_native": 7.87167986171391e-13,
+      "D_rel_vs_native": 1.4501133899269517e-10,
+      "native_err_rel_central": 1.3403235140461244e-10,
+      "native_err_rel_D": 4.0865841055602276e-10,
+      "reviewer_radius_rel_central": 2.000102938654254e-11,
+      "reviewer_radius_rel_D": 2.715280148908903e-09,
+      "FD_richardson_rel_vs_native": 1.348304706745108e-10
+     },
+     "eps2": {
+      "reviewer_central": [
+       [
+        0.004869396552799135,
+        0.007098848527714664
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        0.2246986980230037,
+        -0.013774783638159222
+       ]
+      ],
+      "reviewer_radius_central_abs": 6.541076874129823e-13,
+      "reviewer_radius_D_abs": 1.1135706981288005e-09,
+      "reviewer_D_FD_richardson": [
+       [
+        0.22469869802574172,
+        -0.013774783640598805
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 3.667183366175051e-12,
+      "central_rel_vs_producer": 6.004694365838394e-12,
+      "D_rel_vs_producer": 4.464324606761103e-10,
+      "central_rel_vs_native": 3.0865545044857437e-12,
+      "D_rel_vs_native": 2.7629613111846275e-10,
+      "native_err_rel_central": 1.2479409526693064e-08,
+      "native_err_rel_D": 1.231530643477562e-09,
+      "reviewer_radius_rel_central": 7.598475281333128e-11,
+      "reviewer_radius_rel_D": 4.946553458502743e-09,
+      "FD_richardson_rel_vs_native": 2.6127344291222773e-10
+     }
+    },
+    "pieces": {
+     "central_4dim": [
+      [
+       0.0015480254687805506,
+       -0.003150789199913242
+      ],
+      [
+       0.007231774569604452,
+       0.0001884352677705973
+      ],
+      [
+       0.0052240097039473465,
+       0.0060573547698575
+      ]
+     ],
+     "central_rational_eps_dim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0012524891362876494,
+       0.0007676565601737375
+      ],
+      [
+       -0.00035461315114821074,
+       0.0010414937578571654
+      ]
+     ],
+     "dM_numerator": [
+      [
+       0.0009767625512233414,
+       -0.00583315941849633
+      ],
+      [
+       0.010440558582652767,
+       -0.0013365455343041979
+      ],
+      [
+       0.0066687062068843264,
+       0.007153065010828228
+      ]
+     ],
+     "dM_denominator": [
+      [
+       -0.0004591072905511062,
+       -0.021521794103153878
+      ],
+      [
+       0.0693515519253446,
+       -0.06977376203047904
+      ],
+      [
+       0.21802999181611935,
+       -0.020927848648987446
+      ]
+     ]
+    },
+    "pieces_note": "central = central_4dim + central_rational_eps_dim (rational from the (D-4) part of the l^mu l^nu contraction); D = dM_numerator + dM_denominator (times m)",
+    "per_graph": {
+     "cabH": {
+      "central_eps0..2": [
+       [
+        0.0010737827405310114,
+        -0.0010246430550908225
+       ],
+       [
+        0.0036033925283616057,
+        0.0006776138000033735
+       ],
+       [
+        0.002739268359689323,
+        0.0034463225396450968
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.001235004606193458,
+        -0.014840306487614826
+       ],
+       [
+        0.043751692646421064,
+        -0.03873961042304892
+       ],
+       [
+        0.1251004070452319,
+        -0.008880136263652649
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 8.105686731672275e-11,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.6556513706123578e-08
+     },
+     "caHb": {
+      "central_eps0..2": [
+       [
+        -0.0011103894345004255,
+        -0.00021598316554929912
+       ],
+       [
+        -0.0012893502975254581,
+        -0.0009665055862484545
+       ],
+       [
+        -0.001681467298587177,
+        -0.0020621971542951227
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        -0.002296139730281016,
+        0.010138426139607231
+       ],
+       [
+        -0.030020880604048644,
+        0.025020962624808164
+       ],
+       [
+        -0.0845101896264871,
+        0.005807380265956412
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 9.825678284575459e-10,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 2.2342826872401197e-07
+     },
+     "cbaH": {
+      "central_eps0..2": [
+       [
+        0.0006714945260057511,
+        -0.0004932099385648
+       ],
+       [
+        0.0019989735611725527,
+        0.0005585648551945424
+       ],
+       [
+        0.0013952519785758821,
+        0.002036460660748286
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.0009459516776309101,
+        -0.008426675299282736
+       ],
+       [
+        0.02474126706337629,
+        -0.02112647336854559
+       ],
+       [
+        0.06886139254215741,
+        -0.0040074707065141605
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 3.300701212098179e-10,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 8.473728676791902e-08
+     },
+     "cbHa": {
+      "central_eps0..2": [
+       [
+        -0.0007376581665441011,
+        -0.00014403240366474743
+       ],
+       [
+        -0.0008506963211129663,
+        -0.0006444892731387543
+       ],
+       [
+        -0.0011157394652099042,
+        -0.0013749934656268504
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        -0.0015657340914188307,
+        0.006754838139427671
+       ],
+       [
+        -0.02010178690796903,
+        0.01665194466976374
+       ],
+       [
+        -0.056462987974518465,
+        0.0037861881256100248
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 5.359461847869767e-10,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.227556702401714e-07
+     },
+     "cHab": {
+      "central_eps0..2": [
+       [
+        0.000961000353760729,
+        -0.0006477254904067627
+       ],
+       [
+        0.002753482193197075,
+        0.0008464865836926716
+       ],
+       [
+        0.0018679768795011546,
+        0.0028511789636627588
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.0013707535073078025,
+        -0.011653289426587199
+       ],
+       [
+        0.03404395857007564,
+        -0.02886574804515497
+       ],
+       [
+        0.09407528588555131,
+        -0.005214034672081334
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 5.788490489127681e-10,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.4747307681555524e-07
+     },
+     "cHba": {
+      "central_eps0..2": [
+       [
+        0.0006897954495275855,
+        -0.0006251951466368102
+       ],
+       [
+        0.0022684620417992925,
+        0.0004844214484409563
+       ],
+       [
+        0.0016641060988298567,
+        0.0022020769835804964
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.0008278192912399118,
+        -0.009327946587200353
+       ],
+       [
+        0.02737785974014203,
+        -0.02405138302260566
+       ],
+       [
+        0.07763479015106863,
+        -0.0052667103874775145
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 5.143921104302996e-11,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.0759016784323875e-08
+     }
+    },
+    "furry_uniform_colour_pair_sums": {
+     "cabH+cHba:central": 5.417139926242128e-16,
+     "cabH-cHba:central:negative_control": 1.9999999999999998,
+     "cabH+cHba:dM": 3.823820502963401e-15,
+     "cabH-cHba:dM:negative_control": 2.0000000000000004,
+     "caHb+cbHa:central": 3.528774687172966e-16,
+     "caHb-cbHa:central:negative_control": 2.0000000000000004,
+     "caHb+cbHa:dM": 2.2379528031589263e-15,
+     "caHb-cbHa:dM:negative_control": 1.9999999999999987,
+     "cHab+cbaH:central": 2.579897881227342e-16,
+     "cHab-cbaH:central:negative_control": 2.0,
+     "cHab+cbaH:dM": 1.1830319276360766e-15,
+     "cHab-cbaH:dM:negative_control": 2.000000000000001
+    },
+    "furry_config": [
+     4,
+     16,
+     1.0
+    ],
+    "per_gluon_helicity_central": {
+     "-1-1": {
+      "reviewer": [
+       [
+        0.0007592333298245838,
+        -0.0015862149356057889
+       ],
+       [
+        0.004248196788994245,
+        0.0004401686892558092
+       ],
+       [
+        0.00247116224455941,
+        0.0035271176523188766
+       ]
+      ],
+      "producer": [
+       [
+        0.000759233254142514,
+        -0.0015862149357085823
+       ],
+       [
+        0.0042481962609803945,
+        0.00044016852234966694
+       ],
+       [
+        0.002471160584023303,
+        0.0035271164890799756
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 5.775296529351807e-07
+     },
+     "-1+1": {
+      "reviewer": [
+       [
+        1.4378209265822809e-07,
+        2.549791218908075e-06
+       ],
+       [
+        -4.452081757111624e-06,
+        2.8795741582010966e-06
+       ],
+       [
+        -7.530279819332368e-06,
+        -2.2902781118586837e-06
+       ]
+      ],
+      "producer": [
+       [
+        1.4378180004814135e-07,
+        2.549791195151466e-06
+       ],
+       [
+        -4.45208379197887e-06,
+        2.8795733787983143e-06
+       ],
+       [
+        -7.530286255882205e-06,
+        -2.2902830141411923e-06
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 2.304728841219191e-09
+     },
+     "+1-1": {
+      "reviewer": [
+       [
+        -1.013179541482293e-06,
+        2.6377359562148725e-06
+       ],
+       [
+        -5.625455325857626e-06,
+        1.2357760247977165e-06
+       ],
+       [
+        -6.6848651621336124e-06,
+        -4.827078933824347e-06
+       ]
+      ],
+      "producer": [
+       [
+        -1.013179803195285e-06,
+        2.63773583530312e-06
+       ],
+       [
+        -5.625456939425581e-06,
+        1.2357746144180482e-06
+       ],
+       [
+        -6.684869439754906e-06,
+        -4.827085657363806e-06
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 2.2700077231326755e-09
+     },
+     "+1+1": {
+      "reviewer": [
+       [
+        0.0007896616883393312,
+        -0.001569761789869291
+       ],
+       [
+        0.004246145511016727,
+        0.0005118081332872745
+       ],
+       [
+        0.0024124527662947254,
+        0.003578850598065573
+       ]
+      ],
+      "producer": [
+       [
+        0.000789661612671651,
+        -0.0015697617914225926
+       ],
+       [
+        0.004246144986287566,
+        0.0005118079562891501
+       ],
+       [
+        0.002412451128318351,
+        0.003578849403193649
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 5.775423410139989e-07
+     }
+    },
+    "helicity_basis_sum_vs_linear_basis_rel": 4.941479047560746e-16,
+    "mutations": {
+     "drop_eps_dim_rational_(D-4)_part": {
+      "central_shift_rel_eps0..2": [
+       0.0,
+       0.17203708334062648,
+       0.1277173141212579
+      ],
+      "D_shift_rel_eps0..2": [
+       0.0,
+       0.01883847770146312,
+       0.00888370872013793
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "drop_numerator_mass_derivative": {
+      "central_shift_rel_eps0..2": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "D_shift_rel_eps0..2": [
+       0.21548284141440627,
+       0.09758005924274638,
+       0.04279578895694964
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "wrong_sheet_+i0": {
+      "central_shift_rel_eps0..2": [
+       1.7949685283636054,
+       0.22441978225953052,
+       1.6497523407319312
+      ],
+      "D_shift_rel_eps0..2": [
+       1.999401550360257,
+       1.3235750833032671,
+       0.12150366236327904
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "polarisation_gauge_shift_e->e+c*p_(Born_invariant)": {
+      "central_shift_rel_eps0..2": [
+       0.424908443994379,
+       0.44355435885585287,
+       0.4831243773732358
+      ],
+      "D_shift_rel_eps0..2": [
+       0.5122056365686021,
+       0.518554996337951,
+       0.522172367629985
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "scale_mu2_1_direct_vs_transport_rel": [
+     1.8786953292167838e-15,
+     1.9467999872167263e-14,
+     6.830444978046712e-14
+    ],
+    "uv_addition_propagation": {
+     "mu=m_t": {
+      "finite_shift_reviewer_minus_native": [
+       [
+        1.5566262813579888e-09,
+        -1.1256951402782636e-08
+       ]
+      ],
+      "pole_shift": [
+       [
+        -1.2868847487969718e-10,
+        -1.2155616695353893e-09
+       ]
+      ],
+      "reviewer_radius_abs": 2.1516756217389397e-07,
+      "native_box_contribution_finite": [
+       [
+        -50.83703265610017,
+        67.95567131126981
+       ]
+      ],
+      "box_sign_flip_would_shift_finite_by": 169.73364018535318
+     },
+     "mu=1GeV": {
+      "finite_shift_reviewer_minus_native": [
+       [
+        4.210195088734123e-09,
+        1.3808047873466121e-08
+       ]
+      ],
+      "pole_shift": [
+       [
+        -1.2868847487969718e-10,
+        -1.2155616695353893e-09
+       ]
+      ],
+      "reviewer_radius_abs": 7.07801528811239e-07,
+      "native_box_contribution_finite": [
+       [
+        -44.094686424832595,
+        -288.33659862383905
+       ]
+      ],
+      "box_sign_flip_would_shift_finite_by": 583.3775294845326
+     }
+    }
+   },
+   "authors_1tev": {
+    "born_norm_mine_over_native": 1.0000000000000004,
+    "config_best": [
+     6,
+     32,
+     1.0
+    ],
+    "configs_alt": [
+     [
+      8,
+      32,
+      1.5
+     ]
+    ],
+    "max_sheet_signed_ImF": -11.920563491201987,
+    "orders": {
+     "eps0": {
+      "reviewer_central": [
+       [
+        -0.000544720339761046,
+        0.0014856282804358088
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        0.0048153307985204195,
+        -0.009010595131486651
+       ]
+      ],
+      "reviewer_radius_central_abs": 8.773332895305147e-18,
+      "reviewer_radius_D_abs": 9.617942744753133e-17,
+      "reviewer_D_FD_richardson": [
+       [
+        0.004815330798274341,
+        -0.009010595131215613
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 4.229870912118701e-15,
+      "central_rel_vs_producer": 1.3496628976274795e-15,
+      "D_rel_vs_producer": 5.414841605606397e-15,
+      "central_rel_vs_native": 8.18806831354935e-13,
+      "D_rel_vs_native": 1.008984730392308e-13,
+      "native_err_rel_central": 1.2399525765249708e-06,
+      "native_err_rel_D": 5.867769380347458e-07,
+      "reviewer_radius_rel_central": 5.544517796932964e-15,
+      "reviewer_radius_rel_D": 9.414065427800016e-15,
+      "FD_richardson_rel_vs_native": 3.592407383188517e-11
+     },
+     "eps1": {
+      "reviewer_central": [
+       [
+        0.004522537434152674,
+        0.01061074398009099
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        0.015196844403696508,
+        0.004610164350880608
+       ]
+      ],
+      "reviewer_radius_central_abs": 1.0444418402013024e-17,
+      "reviewer_radius_D_abs": 3.4633700978796293e-16,
+      "reviewer_D_FD_richardson": [
+       [
+        0.01519684440248816,
+        0.004610164351782493
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 9.324556016230173e-15,
+      "central_rel_vs_producer": 4.755948309466977e-16,
+      "D_rel_vs_producer": 1.997677137524039e-14,
+      "central_rel_vs_native": 6.162876845425272e-14,
+      "D_rel_vs_native": 5.08057720567023e-14,
+      "native_err_rel_central": 3.2077381874706084e-07,
+      "native_err_rel_D": 8.759406129546379e-07,
+      "reviewer_radius_rel_central": 9.055055807029382e-16,
+      "reviewer_radius_rel_D": 2.180862809002238e-14,
+      "FD_richardson_rel_vs_native": 9.496910270624645e-11
+     },
+     "eps2": {
+      "reviewer_central": [
+       [
+        -0.014872849200214852,
+        -0.0025123056786472272
+       ]
+      ],
+      "reviewer_D_analytic": [
+       [
+        -0.011323132496438503,
+        -0.0007185368018931608
+       ]
+      ],
+      "reviewer_radius_central_abs": 1.3555562582222104e-17,
+      "reviewer_radius_D_abs": 7.052691130439971e-16,
+      "reviewer_D_FD_richardson": [
+       [
+        -0.011323132499320387,
+        -0.0007185368005549817
+       ]
+      ],
+      "reviewer_D_analytic_minus_FD_same_rule_abs": 2.992242379795239e-14,
+      "central_rel_vs_producer": 1.4274973454640337e-15,
+      "D_rel_vs_producer": 6.297156700560279e-14,
+      "central_rel_vs_native": 6.009638888802842e-14,
+      "D_rel_vs_native": 5.781369738096338e-14,
+      "native_err_rel_central": 2.8971507911536596e-07,
+      "native_err_rel_D": 1.7424490146365662e-06,
+      "reviewer_radius_rel_central": 8.986987329033182e-16,
+      "reviewer_radius_rel_D": 6.216065943036484e-14,
+      "FD_richardson_rel_vs_native": 2.800946333558198e-10
+     }
+    },
+    "pieces": {
+     "central_4dim": [
+      [
+       -0.000544720339761046,
+       0.0014856282804358088
+      ],
+      [
+       0.0003953762673589874,
+       0.005747064075220574
+      ],
+      [
+       -0.007353294489973652,
+       -0.00114627195415399
+      ]
+     ],
+     "central_rational_eps_dim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.004127161166793686,
+       0.004863679904870417
+      ],
+      [
+       -0.007519554710241202,
+       -0.0013660337244932371
+      ]
+     ],
+     "dM_numerator": [
+      [
+       -0.001175406975571207,
+       -0.002881972815691802
+      ],
+      [
+       0.006105969385530248,
+       0.010922056284427852
+      ],
+      [
+       -0.016134144547006755,
+       -0.0035994573700205055
+      ]
+     ],
+     "dM_denominator": [
+      [
+       0.005990737774091627,
+       -0.006128622315794847
+      ],
+      [
+       0.009090875018166264,
+       -0.006311891933547244
+      ],
+      [
+       0.004811012050568249,
+       0.0028809205681273454
+      ]
+     ]
+    },
+    "pieces_note": "central = central_4dim + central_rational_eps_dim (rational from the (D-4) part of the l^mu l^nu contraction); D = dM_numerator + dM_denominator (times m)",
+    "per_graph": {
+     "cabH": {
+      "central_eps0..2": [
+       [
+        3.233999584246159e-05,
+        0.0015062019909480263
+       ],
+       [
+        -0.0010467311357779258,
+        0.0019490222628263563
+       ],
+       [
+        -0.002036412067336107,
+        -0.0006458678450367077
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.002820553249014329,
+        -0.0015558736406618022
+       ],
+       [
+        0.0030854630585768626,
+        0.0013812431549841922
+       ],
+       [
+        -0.0008849740686002064,
+        -3.780087114435126e-05
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 1.636336262248247e-14,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.5609925484529807e-13
+     },
+     "caHb": {
+      "central_eps0..2": [
+       [
+        -0.0016245096541486219,
+        -0.0018602987538805281
+       ],
+       [
+        0.00284375883798899,
+        -0.001715343863845831
+       ],
+       [
+        7.141368414436555e-05,
+        2.050059768480514e-05
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        -0.004184805704970754,
+        0.0009071078543301464
+       ],
+       [
+        -0.0026858223119178063,
+        -0.0037576793763652405
+       ],
+       [
+        0.0001560928100964373,
+        -0.0040930232096025925
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 4.194780471980509e-15,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 9.679812861583176e-16
+     },
+     "cbaH": {
+      "central_eps0..2": [
+       [
+        0.0009851319693301183,
+        0.002211084442267477
+       ],
+       [
+        -0.0013681454179559698,
+        0.004761963371274481
+       ],
+       [
+        -0.005043428125876433,
+        -0.0008163776720368117
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.0059674969111720285,
+        -0.0030911472035451463
+       ],
+       [
+        0.007820987401921725,
+        0.00624723477017644
+       ],
+       [
+        -0.004308539963343827,
+        0.004956350704584464
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 6.29002146724098e-14,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 5.004371289651294e-13
+     },
+     "cbHa": {
+      "central_eps0..2": [
+       [
+        -0.0007222924363498214,
+        -0.001471922606832232
+       ],
+       [
+        0.003965805972890198,
+        -0.0010545533195263654
+       ],
+       [
+        -0.00019988389361052942,
+        0.0005147433057144666
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        -0.005576246420346341,
+        -0.0006886034243511297
+       ],
+       [
+        -0.0030070638846812535,
+        -0.005715449846704287
+       ],
+       [
+        -0.0003725149614720102,
+        -0.004931937309582457
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 3.3595157239933103e-15,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 1.6133680704627592e-15
+     },
+     "cHab": {
+      "central_eps0..2": [
+       [
+        0.0020521925452083025,
+        0.00031962726416136597
+       ],
+       [
+        -4.993163718986437e-05,
+        0.0045288963518181884
+       ],
+       [
+        -0.003992957429568782,
+        -0.0005561044143921962
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.003389503260974816,
+        -0.00299811493596777
+       ],
+       [
+        0.005756273428813768,
+        0.005387246062003941
+       ],
+       [
+        -0.004253292579939102,
+        0.004740554426013492
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 8.004679601588396e-15,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 5.854566561861989e-14
+     },
+     "cHba": {
+      "central_eps0..2": [
+       [
+        -0.001267582759643485,
+        0.0007809359437716999
+       ],
+       [
+        0.0001777808141972462,
+        0.002140759177544161
+       ],
+       [
+        -0.0036715813679673677,
+        -0.0010291996505807836
+       ]
+      ],
+      "D_eps0..2": [
+       [
+        0.0023988295026763414,
+        -0.0015839637812909476
+       ],
+       [
+        0.004227006710983216,
+        0.0010675695867855622
+       ],
+       [
+        -0.001659903733179796,
+        -0.001352680542161716
+       ]
+      ],
+      "max_abs_diff_central_vs_producer_over_|class_eps0|": 5.03181489759336e-15,
+      "max_abs_diff_D_vs_producer_over_|classD_eps0|": 3.516297906941134e-14
+     }
+    },
+    "furry_uniform_colour_pair_sums": {
+     "cabH+cHba:central": 1.4420435137722972e-15,
+     "cabH-cHba:central:negative_control": 2.0,
+     "cabH+cHba:dM": 1.8597216276893293e-15,
+     "cabH-cHba:dM:negative_control": 2.0000000000000013,
+     "caHb+cbHa:central": 5.899327889864151e-16,
+     "caHb-cbHa:central:negative_control": 1.9999999999999996,
+     "caHb+cbHa:dM": 1.3884848338245173e-15,
+     "caHb-cbHa:dM:negative_control": 2.0,
+     "cHab+cbaH:central": 1.1134402375322766e-15,
+     "cHab-cbaH:central:negative_control": 1.9999999999999993,
+     "cHab+cbaH:dM": 1.2877406428812129e-15,
+     "cHab-cbaH:dM:negative_control": 2.0000000000000004
+    },
+    "furry_config": [
+     4,
+     16,
+     1.0
+    ],
+    "per_gluon_helicity_central": {
+     "-1-1": {
+      "reviewer": [
+       [
+        0.000465617970195003,
+        0.0011704050933182227
+       ],
+       [
+        0.0018686208398905873,
+        0.006330177661442355
+       ],
+       [
+        -0.008172257242444345,
+        -0.0012653816955045473
+       ]
+      ],
+      "producer": [
+       [
+        0.00046561797019539883,
+        0.0011704050933213632
+       ],
+       [
+        0.0018686208398895044,
+        0.0063301776614549665
+       ],
+       [
+        -0.008172257242451702,
+        -0.0012653816954802325
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 1.6054278290796155e-11
+     },
+     "-1+1": {
+      "reviewer": [
+       [
+        -0.0007052146451486579,
+        -0.00036328183586234355
+       ],
+       [
+        0.00026541277075318976,
+        -0.0010055395045247568
+       ],
+       [
+        0.0007630467877154531,
+        -0.00010044080898815542
+       ]
+      ],
+      "producer": [
+       [
+        -0.0007052146451486886,
+        -0.000363281835862366
+       ],
+       [
+        0.0002654127707530661,
+        -0.0010055395045249112
+       ],
+       [
+        0.0007630467877152274,
+        -0.00010044080898863663
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 3.358798301389299e-13
+     },
+     "+1-1": {
+      "reviewer": [
+       [
+        -0.0006955561218674573,
+        -0.0003797907007155591
+       ],
+       [
+        0.00028813343934704154,
+        -0.000999229010279537
+       ],
+       [
+        0.0007653859386115925,
+        -8.395949312423613e-05
+       ]
+      ],
+      "producer": [
+       [
+        -0.0006955561218674876,
+        -0.0003797907007155829
+       ],
+       [
+        0.0002881334393469225,
+        -0.000999229010279692
+       ],
+       [
+        0.000765385938611378,
+        -8.395949312471818e-05
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 3.334302407967334e-13
+     },
+     "+1+1": {
+      "reviewer": [
+       [
+        0.00039043245705931684,
+        0.0010582957236892566
+       ],
+       [
+        0.0021003703841641986,
+        0.006285334833428011
+       ],
+       [
+        -0.008229024684082552,
+        -0.0010625236810779697
+       ]
+      ],
+      "producer": [
+       [
+        0.000390432457059728,
+        0.001058295723692373
+       ],
+       [
+        0.002100370384163198,
+        0.006285334833440544
+       ],
+       [
+        -0.0082290246840897,
+        -0.0010625236810537682
+       ]
+      ],
+      "max_abs_diff_over_|class_eps0|": 1.5947747311531646e-11
+     }
+    },
+    "helicity_basis_sum_vs_linear_basis_rel": 5.481500189316758e-16,
+    "mutations": {
+     "drop_eps_dim_rational_(D-4)_part": {
+      "central_shift_rel_eps0..2": [
+       0.0,
+       0.5530209663034097,
+       0.5066890248096112
+      ],
+      "D_shift_rel_eps0..2": [
+       0.0,
+       0.22237546489307566,
+       0.5314637987576235
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "drop_numerator_mass_derivative": {
+      "central_shift_rel_eps0..2": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "D_shift_rel_eps0..2": [
+       0.3046305918571384,
+       0.7879372172016812,
+       1.4571775977820351
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "wrong_sheet_+i0": {
+      "central_shift_rel_eps0..2": [
+       1.8777677901036782,
+       1.839849245554844,
+       0.3331044670037736
+      ],
+      "D_shift_rel_eps0..2": [
+       1.7639457497700635,
+       0.5803811625204971,
+       0.12704255021596647
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     },
+     "polarisation_gauge_shift_e->e+c*p_(Born_invariant)": {
+      "central_shift_rel_eps0..2": [
+       3.4447420527264168,
+       2.351172011966788,
+       2.24472878400939
+      ],
+      "D_shift_rel_eps0..2": [
+       2.017465972249737,
+       3.1173756051393355,
+       3.4075567580695503
+      ],
+      "detected_vs_native_at_eps0..2": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "scale_mu2_1_direct_vs_transport_rel": [
+     3.008581547899505e-15,
+     1.861285154436766e-14,
+     1.4464475641746578e-13
+    ],
+    "uv_addition_propagation": {
+     "mu=m_t": {
+      "finite_shift_reviewer_minus_native": [
+       [
+        7.213662516270528e-13,
+        -6.011994178117109e-13
+       ]
+      ],
+      "pole_shift": [
+       [
+        1.9833006310556443e-13,
+        -6.20192352031765e-13
+       ]
+      ],
+      "reviewer_radius_abs": 2.997683078381197e-13,
+      "native_box_contribution_finite": [
+       [
+        -13.6546595711003,
+        4.6767475704119175
+       ]
+      ],
+      "box_sign_flip_would_shift_finite_by": 28.866707179032026
+     },
+     "mu=1GeV": {
+      "finite_shift_reviewer_minus_native": [
+       [
+        -3.3759630609128862e-12,
+        1.2211443625821469e-11
+       ]
+      ],
+      "pole_shift": [
+       [
+        1.9833006310556443e-13,
+        -6.20192352031765e-13
+       ]
+      ],
+      "reviewer_radius_abs": 1.554856452695514e-12,
+      "native_box_contribution_finite": [
+       [
+        49.18273465322128,
+        -112.90651766382248
+       ]
+      ],
+      "box_sign_flip_would_shift_finite_by": 246.30731307811575
+     }
+    }
+   }
+  },
+  "mixed_cross": {
+   "archived_500gev": {
+    "light_mu2": 1.0,
+    "V2box_reviewer": [
+     [
+      -1.8033237012838207e-06,
+      -0.0009345239596156924
+     ]
+    ],
+    "V2box_native": [
+     [
+      -1.803323701293583e-06,
+      -0.0009345239596157138
+     ]
+    ],
+    "V2box_rel": 2.5129352161821952e-14,
+    "c_zh_times_dV2_GeV^-2": [
+     [
+      4.1213516429734486e-20,
+      9.017071476039e-20
+     ]
+    ],
+    "X_bare1_box_share_reviewer": [
+     [
+      2.7144109500737795e-06,
+      -4.9061323730943094e-06
+     ]
+    ],
+    "X_bare1_box_share_producer": [
+     [
+      2.7144107916771928e-06,
+      -4.906132387116041e-06
+     ]
+    ],
+    "X_bare1_rel": 2.8360393534677385e-08,
+    "X_bare1_dependence_on_eps3_term_abs": 0.0,
+    "<B|J_c>_reviewer": [
+     0.0006163865424960691,
+     -1.1752582143153417e-20
+    ],
+    "<J_c|J_c>_reviewer": 0.004593344022524058,
+    "W_reviewer": {
+     "-2": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "-1": [
+      [
+       2.0945673067803794e-147,
+       -2.4118874242860429e-150
+      ]
+     ],
+     "0": [
+      [
+       -0.002110857992548696,
+       2.06677453151257e-19
+      ]
+     ],
+     "1": [
+      [
+       0.018496497710879457,
+       -0.006631455962162284
+      ]
+     ],
+     "2": [
+      [
+       -0.07463168542069372,
+       0.05810846132563932
+      ]
+     ]
+    }
+   },
+   "authors_1tev": {
+    "light_mu2": 30625.0,
+    "V2box_reviewer": [
+     [
+      -4.844588175335861e-06,
+      -8.18342620150264e-07
+     ]
+    ],
+    "V2box_native": [
+     [
+      -4.844588175335565e-06,
+      -8.183426201502248e-07
+     ]
+    ],
+    "V2box_rel": 6.069603702582066e-14,
+    "c_zh_times_dV2_GeV^-2": [
+     [
+      -1.2480004541313495e-21,
+      -1.658338712330697e-22
+     ]
+    ],
+    "X_bare1_box_share_reviewer": [
+     [
+      -7.737633188451922e-09,
+      -1.5252578155946917e-08
+     ]
+    ],
+    "X_bare1_box_share_producer": [
+     [
+      -7.737633188496017e-09,
+      -1.5252578156001008e-08
+     ]
+    ],
+    "X_bare1_rel": 4.080402811868884e-12,
+    "X_bare1_dependence_on_eps3_term_abs": 0.0,
+    "<B|J_c>_reviewer": [
+     7.48123956132117e-05,
+     8.814436607365063e-21
+    ],
+    "<J_c|J_c>_reviewer": 0.000292270840774017,
+    "W_reviewer": {
+     "-2": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "-1": [
+      [
+       2.0945673067803813e-147,
+       -2.4118874242863047e-150
+      ]
+     ],
+     "0": [
+      [
+       -0.0021108579925486985,
+       2.542307877304235e-19
+      ]
+     ],
+     "1": [
+      [
+       -0.0003814912626451401,
+       -0.0066314559621622905
+      ]
+     ],
+     "2": [
+      [
+       0.00637208015526207,
+       -0.0011984901481346634
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "mass_derivative_reintegration": {
+  "fd_archived_500gev_fd.json": {
+   "event": "archived_500gev",
+   "tag": "fd",
+   "h": [
+    0.00025,
+    0.0005
+   ],
+   "fd": {
+    "0.00025": [
+     [
+      0.0005177686441792024,
+      -0.027355101580102865
+     ],
+     [
+      0.07979323250165264,
+      -0.07111109567110277
+     ],
+     [
+      0.22470350799597685,
+      -0.01377630877483794
+     ],
+     [
+      0.29660922989868116,
+      0.17644362623964818
+     ]
+    ],
+    "0.0005": [
+     [
+      0.0005177689453828897,
+      -0.02735507469728094
+     ],
+     [
+      0.0797931492943768,
+      -0.07111094017459488
+     ],
+     [
+      0.22470302213622456,
+      -0.013775990658729687
+     ],
+     [
+      0.29660795366480436,
+      0.17644373163905816
+     ]
+    ]
+   },
+   "richardson": [
+    [
+     0.0005177686240989566,
+     -0.027355103372290992
+    ],
+    [
+     0.07979323804880437,
+     -0.07111110603753663
+    ],
+    [
+     0.224703540386627,
+     -0.01377632998257849
+    ],
+    [
+     0.29660931498093956,
+     0.17644361921302085
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005177678651583091,
+     -0.027355101884348258
+    ],
+    [
+     0.07979322951940357,
+     -0.07111109723961141
+    ],
+    [
+     0.22470350097409456,
+     -0.013776308319444161
+    ],
+    [
+     0.29660920715992545,
+     0.1764436415400537
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    1.562769898994603e-08,
+    1.1464744832722088e-07,
+    4.2077981593454247e-07
+   ],
+   "step_change_over_max|D|_eps0..2": [
+    2.5153464646709684e-07,
+    1.6500387758647203e-06,
+    5.433460885001749e-06
+   ]
+  },
+  "fd_archived_500gev_fd832_h1.25e-4.json": {
+   "event": "archived_500gev",
+   "tag": "fd832",
+   "config": [
+    8,
+    32,
+    1.0
+   ],
+   "h": 0.000125,
+   "five_point": [
+    [
+     0.0005176552606665542,
+     -0.02735495340579295
+    ],
+    [
+     0.07979211014395628,
+     -0.07111030689158862
+    ],
+    [
+     0.22469869590779956,
+     -0.013774782239520805
+    ],
+    [
+     0.29659683215291566,
+     0.17644364361753956
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005176552606722355,
+     -0.027354953521650214
+    ],
+    [
+     0.07979211050799737,
+     -0.07111030756478323
+    ],
+    [
+     0.2246986980230037,
+     -0.013774783638159222
+    ],
+    [
+     0.29659683774547196,
+     0.1764436430677985
+    ]
+   ],
+   "analytic_minus_five_point_over_max|D|_eps0..2": [
+    1.0839880660192727e-09,
+    7.160528975216958e-09,
+    2.372553992796534e-08
+   ],
+   "central3(h)_minus_five_point_over_max|D|_eps0..2": [
+    4.4187008441877896e-06,
+    2.6502870536452862e-05,
+    8.00080741865961e-05
+   ]
+  },
+  "fd_archived_500gev_fd832_h2.5e-4.json": {
+   "event": "archived_500gev",
+   "tag": "fd832",
+   "config": [
+    8,
+    32,
+    1.0
+   ],
+   "h": 0.00025,
+   "five_point": [
+    [
+     0.0005176552607316063,
+     -0.027354951665274484
+    ],
+    [
+     0.07979210467653694,
+     -0.07111029677827006
+    ],
+    [
+     0.2246986641386674,
+     -0.013774761223350808
+    ],
+    [
+     0.29659674814907994,
+     0.17644365189715033
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005176552606722355,
+     -0.027354953521650214
+    ],
+    [
+     0.07979211050799737,
+     -0.07111030756478323
+    ],
+    [
+     0.2246986980230037,
+     -0.013774783638159222
+    ],
+    [
+     0.29659683774547196,
+     0.1764436430677985
+    ]
+   ],
+   "analytic_minus_five_point_over_max|D|_eps0..2": [
+    1.7368691902791722e-08,
+    1.1472547741947041e-07,
+    3.801180132686798e-07
+   ],
+   "central3(h)_minus_five_point_over_max|D|_eps0..2": [
+    1.7691088096809718e-05,
+    0.00010611888046349996,
+    0.00032038679130740516
+   ]
+  },
+  "fd_archived_500gev_fd832_rich.json": {
+   "event": "archived_500gev",
+   "config": [
+    8,
+    32,
+    1.0
+   ],
+   "h": [
+    0.000125,
+    0.00025
+   ],
+   "richardson": [
+    [
+     0.0005176552606622174,
+     -0.027354953521827513
+    ],
+    [
+     0.0797921105084509,
+     -0.07111030756580987
+    ],
+    [
+     0.22469869802574172,
+     -0.013774783640598805
+    ],
+    [
+     0.29659683775317136,
+     0.1764436430655655
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005176552606722355,
+     -0.027354953521650214
+    ],
+    [
+     0.07979211050799737,
+     -0.07111030756478323
+    ],
+    [
+     0.2246986980230037,
+     -0.013774783638159222
+    ],
+    [
+     0.29659683774547196,
+     0.1764436430677985
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    1.661498916753214e-12,
+    1.0501026090946549e-11,
+    3.4311037883499915e-11
+   ],
+   "five_point_h1.25e-4_minus_analytic_over_max|D|": [
+    1.0839880660192727e-09,
+    7.160528975216958e-09,
+    2.372553992796534e-08
+   ],
+   "five_point_h2.5e-4_minus_analytic_over_max|D|": [
+    1.7368691902791722e-08,
+    1.1472547741947041e-07,
+    3.801180132686798e-07
+   ],
+   "truncation_ratio_h2.5e-4_over_h1.25e-4_eps0..2": [
+    16.022954908142793,
+    16.021927683910295,
+    16.021469455396204
+   ],
+   "fd": {
+    "0.000125": [
+     [
+      0.0005176552606665542,
+      -0.02735495340579295
+     ],
+     [
+      0.07979211014395628,
+      -0.07111030689158862
+     ],
+     [
+      0.22469869590779956,
+      -0.013774782239520805
+     ],
+     [
+      0.29659683215291566,
+      0.17644364361753956
+     ]
+    ],
+    "0.00025": [
+     [
+      0.0005176552607316063,
+      -0.027354951665274484
+     ],
+     [
+      0.07979210467653694,
+      -0.07111029677827006
+     ],
+     [
+      0.2246986641386674,
+      -0.013774761223350808
+     ],
+     [
+      0.29659674814907994,
+      0.17644365189715033
+     ]
+    ]
+   }
+  },
+  "fd_archived_500gev_fd_h2.5e-4_5e-4.json": {
+   "event": "archived_500gev",
+   "tag": "fd",
+   "h": [
+    0.00025,
+    0.0005
+   ],
+   "fd": {
+    "0.00025": [
+     [
+      0.0005177686441792024,
+      -0.027355101580102865
+     ],
+     [
+      0.07979323250165264,
+      -0.07111109567110277
+     ],
+     [
+      0.22470350799597685,
+      -0.01377630877483794
+     ],
+     [
+      0.29660922989868116,
+      0.17644362623964818
+     ]
+    ],
+    "0.0005": [
+     [
+      0.0005177689453828897,
+      -0.02735507469728094
+     ],
+     [
+      0.0797931492943768,
+      -0.07111094017459488
+     ],
+     [
+      0.22470302213622456,
+      -0.013775990658729687
+     ],
+     [
+      0.29660795366480436,
+      0.17644373163905816
+     ]
+    ]
+   },
+   "richardson": [
+    [
+     0.0005177686240989566,
+     -0.027355103372290992
+    ],
+    [
+     0.07979323804880437,
+     -0.07111110603753663
+    ],
+    [
+     0.224703540386627,
+     -0.01377632998257849
+    ],
+    [
+     0.29660931498093956,
+     0.17644361921302085
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005177678651583091,
+     -0.027355101884348258
+    ],
+    [
+     0.07979322951940357,
+     -0.07111109723961141
+    ],
+    [
+     0.22470350097409456,
+     -0.013776308319444161
+    ],
+    [
+     0.29660920715992545,
+     0.1764436415400537
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    1.562769898994603e-08,
+    1.1464744832722088e-07,
+    4.2077981593454247e-07
+   ],
+   "step_change_over_max|D|_eps0..2": [
+    2.5153464646709684e-07,
+    1.6500387758647203e-06,
+    5.433460885001749e-06
+   ]
+  },
+  "fd_archived_500gev_fd_h5e-4_1e-3.json": {
+   "event": "archived_500gev",
+   "tag": "fd",
+   "h": [
+    0.0005,
+    0.001
+   ],
+   "fd": {
+    "0.0005": [
+     [
+      0.0005177689453828897,
+      -0.02735507469728094
+     ],
+     [
+      0.0797931492943768,
+      -0.07111094017459488
+     ],
+     [
+      0.22470302213622456,
+      -0.013775990658729687
+     ],
+     [
+      0.29660795366480436,
+      0.17644373163905816
+     ]
+    ],
+    "0.001": [
+     [
+      0.0005177700280493622,
+      -0.027354635560044385
+     ],
+     [
+      0.07979176225155953,
+      -0.07110840561968451
+     ],
+     [
+      0.224694983986573,
+      -0.013770839343697525
+     ],
+     [
+      0.29658687399284855,
+      0.17644526518319315
+     ]
+    ]
+   },
+   "richardson": [
+    [
+     0.0005177688732051249,
+     -0.027355103973096713
+    ],
+    [
+     0.07979324176389795,
+     -0.07111110914492223
+    ],
+    [
+     0.22470355801286798,
+     -0.013776334079731832
+    ],
+    [
+     0.2966093589762681,
+     0.17644362940278246
+    ]
+   ],
+   "analytic": [
+    [
+     0.0005177678651583091,
+     -0.027355101884348258
+    ],
+    [
+     0.07979322951940357,
+     -0.07111109723961141
+    ],
+    [
+     0.22470350097409456,
+     -0.013776308319444161
+    ],
+    [
+     0.29660920715992545,
+     0.1764436415400537
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    2.169939484221265e-08,
+    1.597854258861022e-07,
+    5.855625145392525e-07
+   ],
+   "step_change_over_max|D|_eps0..2": [
+    4.108632379251377e-06,
+    2.703231154603803e-05,
+    8.932417729507821e-05
+   ]
+  },
+  "fd_authors_1tev_fd.json": {
+   "event": "authors_1tev",
+   "tag": "fd",
+   "h": [
+    0.001,
+    0.004
+   ],
+   "fd": {
+    "0.001": [
+     [
+      0.004815330798276819,
+      -0.009010595131177173
+     ],
+     [
+      0.01519684440235484,
+      0.004610164351854841
+     ],
+     [
+      -0.011323132499590586,
+      -0.0007185368006775779
+     ],
+     [
+      0.009973527405069484,
+      -0.00273658298947809
+     ]
+    ],
+    "0.004": [
+     [
+      0.0048153307989087235,
+      -0.009010595121375
+     ],
+     [
+      0.015196844368357675,
+      0.004610164370303517
+     ],
+     [
+      -0.011323132568491417,
+      -0.000718536831939617
+     ],
+     [
+      0.00997352738534315,
+      -0.002736583073114548
+     ]
+    ]
+   },
+   "richardson": [
+    [
+     0.004815330798274341,
+     -0.009010595131215613
+    ],
+    [
+     0.01519684440248816,
+     0.004610164351782493
+    ],
+    [
+     -0.011323132499320387,
+     -0.0007185368005549817
+    ],
+    [
+     0.009973527405146843,
+     -0.0027365829891501043
+    ]
+   ],
+   "analytic": [
+    [
+     0.004815330798278534,
+     -0.009010595131216171
+    ],
+    [
+     0.015196844402491333,
+     0.004610164351773725
+    ],
+    [
+     -0.011323132499290494,
+     -0.0007185368005536495
+    ],
+    [
+     0.009973527405190525,
+     -0.0027365829891070324
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    2.663523648623927e-13,
+    5.871615464904903e-13,
+    1.8841965881666365e-12
+   ],
+   "step_change_over_max|D|_eps0..2": [
+    6.185180272545653e-10,
+    2.435670765116037e-09,
+    4.76434848084226e-09
+   ]
+  },
+  "fd_authors_1tev_fd_h1e-3_4e-3.json": {
+   "event": "authors_1tev",
+   "tag": "fd",
+   "h": [
+    0.001,
+    0.004
+   ],
+   "fd": {
+    "0.001": [
+     [
+      0.004815330798276819,
+      -0.009010595131177173
+     ],
+     [
+      0.01519684440235484,
+      0.004610164351854841
+     ],
+     [
+      -0.011323132499590586,
+      -0.0007185368006775779
+     ],
+     [
+      0.009973527405069484,
+      -0.00273658298947809
+     ]
+    ],
+    "0.004": [
+     [
+      0.0048153307989087235,
+      -0.009010595121375
+     ],
+     [
+      0.015196844368357675,
+      0.004610164370303517
+     ],
+     [
+      -0.011323132568491417,
+      -0.000718536831939617
+     ],
+     [
+      0.00997352738534315,
+      -0.002736583073114548
+     ]
+    ]
+   },
+   "richardson": [
+    [
+     0.004815330798274341,
+     -0.009010595131215613
+    ],
+    [
+     0.01519684440248816,
+     0.004610164351782493
+    ],
+    [
+     -0.011323132499320387,
+     -0.0007185368005549817
+    ],
+    [
+     0.009973527405146843,
+     -0.0027365829891501043
+    ]
+   ],
+   "analytic": [
+    [
+     0.004815330798278534,
+     -0.009010595131216171
+    ],
+    [
+     0.015196844402491333,
+     0.004610164351773725
+    ],
+    [
+     -0.011323132499290494,
+     -0.0007185368005536495
+    ],
+    [
+     0.009973527405190525,
+     -0.0027365829891070324
+    ]
+   ],
+   "analytic_minus_richardson_over_max|D|_eps0..2": [
+    2.663523648623927e-13,
+    5.871615464904903e-13,
+    1.8841965881666365e-12
+   ],
+   "step_change_over_max|D|_eps0..2": [
+    6.185180272545653e-10,
+    2.435670765116037e-09,
+    4.76434848084226e-09
+   ]
+  }
+ },
+ "what_is_shared_and_what_is_independent": {
+  "shared_by_producer_reviewer_and_native": [
+   "event momenta and masses (inputs.json via the fixture)",
+   "Peskin-Schroeder Feynman-rule signs, unit couplings, HV with Tr1=4, the e^{eps gE}Gamma(1+eps) measure",
+   "lab-transverse (e^0=0) gluon polarisation gauge: the box class alone is NOT gauge invariant (a Born-invariant shift e->e+c p changes the class by 42-52% at 500 GeV and 2-3.4x at 1 TeV), so class-level agreement presupposes this shared convention",
+   "the standard one-loop Feynman-parameter master formula"
+  ],
+  "native_only_inputs": "native box:central and box:total come from reduction to released masters: the 1 TeV authors' finite-regulator fit and the 500 GeV AMFlow/OneLOop hybrid. All positive-order native classes and the released V2 share these inputs.",
+  "producer_vs_reviewer": "Independent code, algebra route (helicity amplitudes vs spin traces), D-dim treatment (gamma5 conjugation vs 6D Clifford), integration map and contour (simplex projective vs sector decomposition SecDec-style), and mass-variation stencils. Both use direct Feynman-parameter integration without reduction or masters.",
+  "madloop_constrains": "Only the eps^0 central box class, via MadLoop closed-H finite minus the independent_currents.py non-box classes (1.6e-11/3.5e-11). It does not constrain D, eps^1 or eps^2.",
+  "newly_independent_positive_order_checks": "The central box at eps^1 and eps^2, and D at eps^0, eps^1 and eps^2, at both events. Before this campaign they rested only on native reduction plus shared masters. There are now two mutually independent direct integrations agreeing with native. The V2 box share (eps^2 central at the light-packet scale) is independently confirmed to 2.5e-14 (500 GeV, mu^2=1) and 6.1e-14 (1 TeV)."
+ },
+ "claims_scope": {
+  "class_sums": "Confirmed against native at both events through eps^2 for central and D.",
+  "per_graph": "Reviewer and producer per-graph projections agree: max diff over |class eps0| <= 1e-9 central and 2.2e-7 D at 500 GeV (producer per-graph is its 8x24 lam=1.5 rule), and <= 6.3e-14 / 5.0e-13 at 1 TeV. Neither is checked against native, which exports class sums only. The mapping of the six cyclic orders to D104..D121 is still not established, so no per-diagram native claim is supported.",
+  "per_helicity": "The reviewer helicity-basis run reproduces the producer's per-gluon-helicity Born-projected central values, summed over top/antitop helicities, to 5.8e-7 (500 GeV, 6x24, rule-limited) and 1.6e-11 (1 TeV) of the class eps^0. Native exports no per-helicity box class, and top-helicity-resolved values were not checked.",
+  "furry_colour": "Assigning one common colour structure to every graph makes the C-conjugate pairs cancel to <= 3.8e-15 (central and dM, both events), against 2.0 for the difference control. Only f^{abc} survives in the class. Under the physical colour the reversed graphs differ by their d^{abc} parts, as expected."
+ },
+ "threshold_and_convergence": {
+  "kinematics": "Q^2/m^2 = 4.0845 at 500 GeV (the g* -> t tbar pair is 1.05% above threshold in M) and 7.08 at 1 TeV. s/4m^2 is 2.08 and 8.16.",
+  "convergence": "500 GeV: 6x24 -> 8x32 changes central by ~4e-8 rel and D by ~7e-6 rel. 8x32 lam=1 vs 8x32 lam=1.5 differs by 6e-12 (central) and 1.4e-9 (D) rel, and the radius is taken from that difference. 1 TeV: 6x32 vs 8x32 lam=1.5 differs by 1e-15. Small deformations (lam<=0.15) fail by O(1), and lam in [0.75,2.5] is stable. Im F stays <= 0 over all quadrature points of every production run (max signed Im F -4.0 / -11.9).",
+  "physical_cut": "The wrong +i0 sheet returns exactly the complex conjugate of the -i0 result at every order, for central and D at both events. The spin- and polarisation-summed real-basis numerator is real, so Im R is purely absorptive. This independently confirms the sheet and reproduces the producer's 180-200% negative-control magnitudes.",
+  "near_threshold_FD": "At 500 GeV the five-point stencil error scales as h^4 (ratio 16.02 between h=2.5e-4 and 1.25e-4). The producer's h=4e-3 stencil (2M within 0.5% of sqrt(Q^2)) is threshold-contaminated, and the producer correctly excluded it."
+ },
+ "propagation": {
+  "uv_addition": "Finite gg n_h UV addition in README two-loop normalisation, via l*delta^1*D_h with delta^1/l = -C_F A(3-2eps)/(eps(1-2eps)) (re-derived; it reproduces the README row 27.960382-8.220925i from the all-class D). Shift from reviewer-minus-native box D: 500 GeV 1.6e-9-1.1e-8i (mu=m_t) and 4.2e-9+1.4e-8i (mu=1 GeV), with reviewer radius 2.2e-7 / 7.1e-7. 1 TeV: 7e-13 / 1.3e-11. Release modelled errors are 5.4e-5 to 5.5e-4, so no change is warranted. The box's own finite contribution is |-50.8+68.0i| at 500 GeV mu=m_t, so a sign error would have moved the finite term by 170 and is excluded. The simple-pole shift is <= 1.2e-9. At mu=1 GeV the formula uses both (mu^2/m^2)^eps factors (2 log), matching producer compare.py/addendum.py.",
+  "mixed_eps1_cross": "Release 2e1eae1 positive cross: the UV piece c*V2 with c=(4/3)T_F l=1/(24 pi^2) (checked against mixed.C_LIGHT). Reviewer V2_box agrees with native to 2.5e-14 (500 GeV, mu^2=1 GeV^2) and 6.1e-14 (1 TeV, mu=m_t). c|dV2_box| <= 1e-19 GeV^-2, against a release holdout-dominated radius of 1.05e-14. The X_bare[1] box share 2<L|H_box>[1] via L=W J_c reproduces the producer to 2.8e-8 (500 GeV, J_c run at 6x24) and 4.1e-12 (1 TeV). W_-2=0 and W_-1~1e-147, so the eps^3 box coefficient does not enter (verified as an exact 0 difference). The share remains conditional on L proportional to J_c (producer's indirect <L_a|L_b>=conj(W_a)W_b<J|J> checks at 2e-15) and on the packet W.",
+  "ratio_1.415": "Native |V2,box|/|V2| is 1.4153 at 500 GeV with mu=m_t and 0.4023 at the release scale mu^2=1 GeV^2. At 1 TeV it is 0.6938. The release README sentence says 'at mu=m_t' and is correct as written. The producer's reading is confirmed."
+ },
+ "blinding_and_holdouts": {
+  "reviewer": "NOT blind. During development the reviewer saw the producer's values and some native box:total values, and pinned outputs only post hoc (out/PREDICTIONS_SHA256.json) before rcompare.py. The re-derivation has no tunable parameters, and every agreement listed is signed and complex with no phase or sign freedom.",
+  "producer": "Self-reported partial blinding (README all-class totals seen, no box target). It cannot be externally verified; see lineage.",
+  "mutations_detected": "Each mutation is applied to the reviewer code at 4x16, and each is detected against native at every affected order: dropping the (D-4) rational part (eps^1 central shift 17%/55% of the same order; eps^0 exactly unchanged, as required), dropping the numerator mass derivative (D shift 22%/30% at eps^0; central unchanged), the wrong +i0 sheet (complex conjugate), and a Born-invariant polarisation gauge shift (class changes by 42-344%).",
+  "self_tests": "6D Clifford exact. [T^a,T^b]=i f T^c to 1e-16. Born sum|B|^2 equals native to 1.3e-15 / 4.4e-16. Colour-summed Ward |M(e1->p1)|^2/|M|^2 <= 2.5e-15. Simplex monomial integral exact to 1e-16. Scale check, direct mu^2=1 vs (mu^2)^eps transport: <= 1.4e-13."
+ },
+ "producer_findings": [
+  {
+   "severity": "info",
+   "item": "Physics claims confirmed: class central through eps^2, class D through eps^2, sign and phase, rational terms, numerator-mass split, physical sheet, Furry/f^{abc}, and UV and mixed-cross propagation."
+  },
+  {
+   "severity": "minor",
+   "item": "The checkpoint's claim that the comparison is 'more independent' than earlier work holds, but the shared lab-transverse polarisation gauge is a hidden convention dependency of every class-level comparison. It should be stated."
+  },
+  {
+   "severity": "minor",
+   "item": "Lineage: the freeze is self-attested and gitignored, prod.py was edited after stage 1, and replay.sh omits fd_extra.py. Bitwise partial replay mitigates the first two."
+  },
+  {
+   "severity": "minor",
+   "item": "Per-graph (D104..D121) claims are not supported against native. Only producer-vs-reviewer per-cyclic-order agreement exists, and no graph-ID mapping has been made."
+  },
+  {
+   "severity": "info",
+   "item": "Producer and checkpoint numbers match out_compare.json. The checkpoint's 500 GeV D eps0 native err/|R| (8.0e-10) is 8.2e-10 in the file, which is immaterial."
+  }
+ ],
+ "recommendations": [
+  "Release: close the README gap 'An independent integrated box mass derivative remains open' for the six-box class at both events through eps^2. Cite the producer campaign (FREEZE d134bf53...) and this review, and state that the check is class-level and conditional on HV, Tr1=4, the e^{eps gE}Gamma(1+eps) measure and the lab-transverse polarisation gauge.",
+  "Release: update the mixed-cross README sentence 'For the six boxes, the independent integrated check reaches eps^0' to eps^2 for V2_box. The 332x-holdout worry for a numerator-dominated V2 error is now empirically bounded for the box share (c|dV2_box| <= 1e-19 vs radius 2.2e-12), but leave the quoted radius unchanged.",
+  "Do not change any finite UV-addition or eps^1 mixed-cross value or uncertainty, because every shift is 3-4 orders below the modelled errors.",
+  "Do not publish per-diagram (D104..D121) or per-top-helicity box values as native-checked. If they are wanted, first establish the cyclic-order-to-graph-ID map and export native per-graph projections.",
+  "Lineage hygiene for future freezes: commit or board-post the FREEZE hash at freeze time, add fd_extra.py and the control scripts to replay.sh, hash the logs, and pin the reference rule in compare.py instead of preferring '12x32' when present.",
+  "Retain the producer's exclusion of the 500 GeV h=4e-3 stencil. For near-threshold derivative checks use h <= 2.5e-4 with an observed h^4 ratio."
+ ],
+ "timings": {
+  "reviewer_runs": {
+   "archived_500gev_a624_l1.0.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 2.06,
+    "integration_s": 205.0,
+    "total_s": 207.1
+   },
+   "archived_500gev_a624_l1.5.json": {
+    "config": [
+     6,
+     24,
+     1.5
+    ],
+    "numerators_s": 1.39,
+    "integration_s": 205.2,
+    "total_s": 206.6
+   },
+   "archived_500gev_alt832_l1.5.json": {
+    "config": [
+     8,
+     32,
+     1.5
+    ],
+    "numerators_s": 1.64,
+    "integration_s": 519.1,
+    "total_s": 520.8
+   },
+   "archived_500gev_best.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.01,
+    "integration_s": 202.0,
+    "total_s": 203.1
+   },
+   "archived_500gev_c416_base.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.18,
+    "integration_s": 7.5,
+    "total_s": 8.7
+   },
+   "archived_500gev_c416_dropE2.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.19,
+    "integration_s": 14.4,
+    "total_s": 15.7
+   },
+   "archived_500gev_c416_dropdnum.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.39,
+    "integration_s": 5.7,
+    "total_s": 7.1
+   },
+   "archived_500gev_c416_furry.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.87,
+    "integration_s": 14.0,
+    "total_s": 16.0
+   },
+   "archived_500gev_c416_gaugeshift.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.14,
+    "integration_s": 0.9,
+    "total_s": 2.0
+   },
+   "archived_500gev_c416_hel.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.47,
+    "integration_s": 12.6,
+    "total_s": 14.2
+   },
+   "archived_500gev_c416_mu1.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 2.3,
+    "integration_s": 9.3,
+    "total_s": 11.6
+   },
+   "archived_500gev_c416_wrongsheet.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.14,
+    "integration_s": 10.3,
+    "total_s": 11.5
+   },
+   "archived_500gev_fd832_M+0.000125.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.43,
+    "integration_s": 87.7,
+    "total_s": 89.2
+   },
+   "archived_500gev_fd832_M+0.00025.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.37,
+    "integration_s": 417.3,
+    "total_s": 418.7
+   },
+   "archived_500gev_fd832_M+0.0005.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.59,
+    "integration_s": 79.5,
+    "total_s": 81.2
+   },
+   "archived_500gev_fd832_M+0.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.01,
+    "integration_s": 202.0,
+    "total_s": 203.1
+   },
+   "archived_500gev_fd832_M-0.000125.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.55,
+    "integration_s": 53.7,
+    "total_s": 55.3
+   },
+   "archived_500gev_fd832_M-0.00025.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.08,
+    "integration_s": 489.7,
+    "total_s": 490.8
+   },
+   "archived_500gev_fd832_M-0.0005.json": {
+    "config": [
+     8,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.83,
+    "integration_s": 1131.1,
+    "total_s": 1133.0
+   },
+   "archived_500gev_fd_M+0.00025.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.73,
+    "integration_s": 198.6,
+    "total_s": 200.4
+   },
+   "archived_500gev_fd_M+0.0005.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.65,
+    "integration_s": 187.8,
+    "total_s": 189.5
+   },
+   "archived_500gev_fd_M+0.001.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.37,
+    "integration_s": 11.3,
+    "total_s": 12.7
+   },
+   "archived_500gev_fd_M+0.002.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.04,
+    "integration_s": 23.6,
+    "total_s": 24.7
+   },
+   "archived_500gev_fd_M+0.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.88,
+    "integration_s": 171.4,
+    "total_s": 173.3
+   },
+   "archived_500gev_fd_M-0.00025.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.51,
+    "integration_s": 237.9,
+    "total_s": 239.4
+   },
+   "archived_500gev_fd_M-0.0005.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.92,
+    "integration_s": 251.6,
+    "total_s": 253.5
+   },
+   "archived_500gev_fd_M-0.001.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.16,
+    "integration_s": 54.5,
+    "total_s": 55.7
+   },
+   "archived_500gev_fd_M-0.002.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.32,
+    "integration_s": 52.1,
+    "total_s": 53.5
+   },
+   "archived_500gev_hel624.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.05,
+    "integration_s": 14.0,
+    "total_s": 15.1
+   },
+   "archived_500gev_jc624.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.08,
+    "integration_s": 193.5,
+    "total_s": 194.6
+   },
+   "authors_1tev_a624_l1.0.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.45,
+    "integration_s": 298.3,
+    "total_s": 299.8
+   },
+   "authors_1tev_a624_l1.5.json": {
+    "config": [
+     6,
+     24,
+     1.5
+    ],
+    "numerators_s": 2.06,
+    "integration_s": 275.8,
+    "total_s": 277.9
+   },
+   "authors_1tev_alt832_l1.5.json": {
+    "config": [
+     8,
+     32,
+     1.5
+    ],
+    "numerators_s": 1.32,
+    "integration_s": 624.4,
+    "total_s": 625.8
+   },
+   "authors_1tev_best.json": {
+    "config": [
+     6,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.44,
+    "integration_s": 92.8,
+    "total_s": 94.3
+   },
+   "authors_1tev_c416_base.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 2.2,
+    "integration_s": 6.4,
+    "total_s": 8.7
+   },
+   "authors_1tev_c416_dropE2.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.15,
+    "integration_s": 11.9,
+    "total_s": 13.1
+   },
+   "authors_1tev_c416_dropdnum.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 2.4,
+    "integration_s": 6.1,
+    "total_s": 8.6
+   },
+   "authors_1tev_c416_furry.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.38,
+    "integration_s": 4.8,
+    "total_s": 6.2
+   },
+   "authors_1tev_c416_gaugeshift.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.23,
+    "integration_s": 0.8,
+    "total_s": 2.1
+   },
+   "authors_1tev_c416_hel.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.64,
+    "integration_s": 10.5,
+    "total_s": 12.2
+   },
+   "authors_1tev_c416_mu1.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 2.51,
+    "integration_s": 14.0,
+    "total_s": 16.6
+   },
+   "authors_1tev_c416_wrongsheet.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.75,
+    "integration_s": 8.3,
+    "total_s": 10.1
+   },
+   "authors_1tev_fd_M+0.001.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.62,
+    "integration_s": 50.6,
+    "total_s": 52.2
+   },
+   "authors_1tev_fd_M+0.002.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.17,
+    "integration_s": 55.9,
+    "total_s": 57.1
+   },
+   "authors_1tev_fd_M+0.004.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.01,
+    "integration_s": 31.9,
+    "total_s": 32.9
+   },
+   "authors_1tev_fd_M+0.008.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.02,
+    "integration_s": 26.2,
+    "total_s": 27.3
+   },
+   "authors_1tev_fd_M+0.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.49,
+    "integration_s": 244.6,
+    "total_s": 246.1
+   },
+   "authors_1tev_fd_M-0.001.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.91,
+    "integration_s": 99.9,
+    "total_s": 101.9
+   },
+   "authors_1tev_fd_M-0.002.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.29,
+    "integration_s": 284.2,
+    "total_s": 285.6
+   },
+   "authors_1tev_fd_M-0.004.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.04,
+    "integration_s": 24.7,
+    "total_s": 25.8
+   },
+   "authors_1tev_fd_M-0.008.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.2,
+    "integration_s": 10.8,
+    "total_s": 12.0
+   },
+   "authors_1tev_hel624.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.06,
+    "integration_s": 14.0,
+    "total_s": 15.1
+   },
+   "authors_1tev_jc624.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 1.11,
+    "integration_s": 245.9,
+    "total_s": 247.1
+   },
+   "scan_1tev_4x32_l1.0.json": {
+    "config": [
+     4,
+     32,
+     1.0
+    ],
+    "numerators_s": 1.32,
+    "integration_s": 262.4,
+    "total_s": 263.7
+   },
+   "scan_500_4x16_l0.5.json": {
+    "config": [
+     4,
+     16,
+     0.5
+    ],
+    "numerators_s": 1.4,
+    "integration_s": 5.4,
+    "total_s": 6.8
+   },
+   "scan_500_4x16_l1.0.json": {
+    "config": [
+     4,
+     16,
+     1.0
+    ],
+    "numerators_s": 1.55,
+    "integration_s": 4.5,
+    "total_s": 6.1
+   },
+   "scan_500_4x16_l2.0.json": {
+    "config": [
+     4,
+     16,
+     2.0
+    ],
+    "numerators_s": 2.49,
+    "integration_s": 6.5,
+    "total_s": 9.1
+   },
+   "scan_500_6x24_l1.0.json": {
+    "config": [
+     6,
+     24,
+     1.0
+    ],
+    "numerators_s": 2.26,
+    "integration_s": 221.9,
+    "total_s": 224.1
+   },
+   "t_1tev_2x12.json": {
+    "config": [
+     2,
+     12,
+     0.5
+    ],
+    "numerators_s": 2.08,
+    "integration_s": 0.8,
+    "total_s": 2.9
+   },
+   "t_1tev_4x16_l0.5.json": {
+    "config": [
+     4,
+     16,
+     0.5
+    ],
+    "numerators_s": 1.18,
+    "integration_s": 7.8,
+    "total_s": 9.0
+   },
+   "t_1tev_8x16_l0.5.json": {
+    "config": [
+     8,
+     16,
+     0.5
+    ],
+    "numerators_s": 1.2,
+    "integration_s": 288.8,
+    "total_s": 290.0
+   }
+  },
+  "producer_stage_s": {
+   "archived_500gev": {
+    "numerators": 3.6497926712036133,
+    "elapsed": 411.7984356880188,
+    "fd": 205.43789267539978,
+    "controls": 156.79047083854675
+   },
+   "authors_1tev": {
+    "numerators": 3.807779550552368,
+    "elapsed": 412.19444942474365,
+    "fd": 200.69481348991394,
+    "controls": 167.3587784767151
+   }
+  },
+  "producer_config_s": {
+   "archived_500gev": {
+    "8x24_lam1.0": 120.9,
+    "8x32_lam1.0": 941.6,
+    "8x24_lam1.5": 45.9
+   },
+   "authors_1tev": {
+    "8x24_lam1.0": 120.3,
+    "8x32_lam1.0": 944.8,
+    "8x24_lam1.5": 40.3
+   }
+  },
+  "host_note": "Shared host at load 240-1120 on 384 cores. Identical configurations took 15-625 s depending on load (e.g. the 6x24 helicity run took 15 s at load ~240, and the 6x24 J_c run took 195-247 s at load ~500). Reviewer end to end ran 09:40-12:24 UTC, including ~40 min lost to killed high-resolution (12x32) runs and timeouts."
+ },
+ "reviewer_files_sha256": {
+  "out/PREDICTIONS_SHA256.json": "32d19790a87fb7c4be51544a47ba4b10cb15db8da8559037b3a49e8585b90039",
+  "out/archived_500gev_a624_l1.0.json": "972727e4f422b2e64c2824f455dd876163ec821a17dce0f77ee7188d84eaff4d",
+  "out/archived_500gev_a624_l1.5.json": "996844e996369464b074fd0486059d986df29f414d438727f918fbe8a99bbe5d",
+  "out/archived_500gev_alt832_l1.5.json": "1cb581f4711d33ecfe297d0ad3d7f7a9995855bf3cb36d9132def4ab149776a2",
+  "out/archived_500gev_best.json": "147c1b0bf28ae0dc3640a56a00678f0b443158950a9647e949d1b71ef996f397",
+  "out/archived_500gev_c416_base.json": "5b96d0946183b941c64caf59a994901d5a4373569ce632d7b690c14817f20e27",
+  "out/archived_500gev_c416_dropE2.json": "e8e0979c5271b51f88632848abe0cfafe5c91e3b83a6d4136d0e6eb9f9d125ce",
+  "out/archived_500gev_c416_dropdnum.json": "875c9add3211f184b0d2b8fbb1088da04b9e9cde610247a1b955762144e3d754",
+  "out/archived_500gev_c416_furry.json": "3d588d60774740110e4f7675f07ac326e99b7db86263f1f5aa9ee7780f503179",
+  "out/archived_500gev_c416_gaugeshift.json": "a68ef2851e9ec931a7990c08b4bf65cbe1f4af97b2d52a718c3c3a71de72f815",
+  "out/archived_500gev_c416_hel.json": "6e1ca44a4ad7bb29aa10f492677c48ca851e7c3116b8a9918af035febf791322",
+  "out/archived_500gev_c416_mu1.json": "36bd1546a9c42576574e5b10c6e1df7020a0c7021cb6231b14eb37b2e91fc208",
+  "out/archived_500gev_c416_wrongsheet.json": "c42fb0cb52480e0ebee2b458df6674ce135c22a8d50fe257e97733a57a6bdab0",
+  "out/archived_500gev_fd832_M+0.000125.json": "413a14abd1575da6cf9847db6a0ede31a3dd41841ba2cbe8194a6f93014beab0",
+  "out/archived_500gev_fd832_M+0.00025.json": "e1c6c47de53364e84bb4408fbc6f08fcccb413445d91b0aa34daa5fd5b947ae8",
+  "out/archived_500gev_fd832_M+0.0005.json": "883bbe37263ace916f97ab3f85d05881fdf5111eb135d625086b8bd874be10dd",
+  "out/archived_500gev_fd832_M+0.json": "147c1b0bf28ae0dc3640a56a00678f0b443158950a9647e949d1b71ef996f397",
+  "out/archived_500gev_fd832_M-0.000125.json": "9af77ef8787b4df56e9c6ceda87becad5af4ccf1a27bbc008abedf551b1fec90",
+  "out/archived_500gev_fd832_M-0.00025.json": "b4ebbcbaa7afd5602a53714c35943ae010749c3ca57df141fceaa6dbb41de769",
+  "out/archived_500gev_fd832_M-0.0005.json": "ca9098e927a8d13f125bc1b7d1a03776e38b220076fed356ecb13356a4db082f",
+  "out/archived_500gev_fd_M+0.00025.json": "4d06afa8645cf1281df7e3e21e36a5aba7b085db1aa19990b96e04a9f7b74fad",
+  "out/archived_500gev_fd_M+0.0005.json": "7c41f39a247f979d65daa32e3d44763dd4a56308d4c112f31b008baa0cc3700a",
+  "out/archived_500gev_fd_M+0.001.json": "1425cbe36baa8500e9d214c1f57a523e973f085cdedcfdc3df08cfd3927df92e",
+  "out/archived_500gev_fd_M+0.002.json": "e32b12550d53919e6bea8138bea63f1211977f867da59993a4070e260ff9ff2d",
+  "out/archived_500gev_fd_M+0.json": "b8d2c23e58c8b2979d87219a857834458b12046202d1507b5f9a759c3163669e",
+  "out/archived_500gev_fd_M-0.00025.json": "00a7a39ff36d56147f9491771afdac435b0f051e99de98686b8d15d37ac40c4f",
+  "out/archived_500gev_fd_M-0.0005.json": "7672ef02733099196c3feed8f251ea71ceb5282afe7cf10821f58567b6d27019",
+  "out/archived_500gev_fd_M-0.001.json": "22310a59efb8dd245aa1a3e857e858766ffd067f94cf204c21d9847b62b3bc87",
+  "out/archived_500gev_fd_M-0.002.json": "7176f9763ba5f439a8afb7506238f34d081df9ebaa40eba3ca68aa5534e45f0c",
+  "out/archived_500gev_hel624.json": "9c989b87a1eda428432548ffa6be6cb34a83ffac7453ab0326a6792fea1621bb",
+  "out/archived_500gev_jc624.json": "91aa93b8e720075b15979ef087f4cf8c0d01ed4e1ad2d3cb56eff5b6758e089e",
+  "out/authors_1tev_a624_l1.0.json": "c6bd7022dab118ce3df39408580b62b2c9207d306b6780b5cef81c5146b9cca1",
+  "out/authors_1tev_a624_l1.5.json": "53b6bcfa33f094a77f4519db569f9e8873371f45ca35f78d069d054d674ebe7e",
+  "out/authors_1tev_alt832_l1.5.json": "1916402da089208ca07809b12037e25e8c96977550dbc291c5cd8e44e8f135d3",
+  "out/authors_1tev_best.json": "743e3d3588f08c090f48e4100b6266822248c4cad093b6f1c5cfe1aa6fda8ff0",
+  "out/authors_1tev_c416_base.json": "efcf2eb419041661ef81beeb11ea35db4aae985382da21cc8de3178d844879d8",
+  "out/authors_1tev_c416_dropE2.json": "6df193609334ed3e3aebeacebf49ccb17e9c20dfce25cc30d21725b1930fc5c1",
+  "out/authors_1tev_c416_dropdnum.json": "c574a1b2064cbfea1eea18e20cdcb1907eb4d6a3ecf1a44088a9735d875b34e3",
+  "out/authors_1tev_c416_furry.json": "73e0b5cccf7f4e2d41ddca12138f04e0368d78a51071d924bc605ed0c2c336a2",
+  "out/authors_1tev_c416_gaugeshift.json": "8d60cb566b41b33fdbb1578e749bdff2400d9f34994b721cd86cb96a351bad0e",
+  "out/authors_1tev_c416_hel.json": "ff7662d7aa80f4c9d2c0b11a1fcfd79d4eea9a7c8424413904f529987011908f",
+  "out/authors_1tev_c416_mu1.json": "8719f3762db5809169e74e280a09e150d6b6bc91fdd197de94aadda86cb2a185",
+  "out/authors_1tev_c416_wrongsheet.json": "fd501d205ff323b70a436600a8887c692bd59eae3e57c325ca40cfb7f56d0ac6",
+  "out/authors_1tev_fd_M+0.001.json": "3f1caffce63ee8e6bbd2f88e747c5b48326e67f3f725d3d62e2e3a64252c2f61",
+  "out/authors_1tev_fd_M+0.002.json": "89cd86ee1c3c01f4bfc22769de9e2f334676abccce5e34d906be2a4426733996",
+  "out/authors_1tev_fd_M+0.004.json": "218d2c556609805772e1f71ae8ad27de58e8d733fb07b444f2b1a4fa47790384",
+  "out/authors_1tev_fd_M+0.008.json": "47e2d281822c200e7a4b659cc13cdc00dc44ece6b4743b4463e502ae815667e9",
+  "out/authors_1tev_fd_M+0.json": "9ff3094454baa6c0d13e00e49f400afc5bbdb01e77a486223c23cb01c8214404",
+  "out/authors_1tev_fd_M-0.001.json": "2d3104bd00d4f61efde740e25b255708caa81e5aa33ffbd6346be658d8717561",
+  "out/authors_1tev_fd_M-0.002.json": "947b75dfc9eb61ba6042bea0fbf26e89cf93971eb37713f7810fa4f30bd3e469",
+  "out/authors_1tev_fd_M-0.004.json": "1ff4a3f686816c2f21a7d921989eddf2106e2c0f4d959a780a71bd503d33f450",
+  "out/authors_1tev_fd_M-0.008.json": "7120d115edd2874c9c0bfcddfc120b161c1259272f2c72cc7be0c4d16e5d950a",
+  "out/authors_1tev_hel624.json": "2092ae40cd5cc39509f3467a071ac164d7eaa3609bb1790bd9ba8731028f8bf3",
+  "out/authors_1tev_jc624.json": "0b4ccf3a36556ba92ef07ddf3be5e037df05379a07b909f9fa41441e7008bfbf",
+  "out/compare.json": "500d3df7d3709ad146192b52235c4ec2d368492cc4e84bd9aace54e97cb939c6",
+  "out/fd_archived_500gev_fd.json": "b969557077adc9e2f5a18b0e7c7d4309b97d480adcc3e9a65f629a38e9bcc96a",
+  "out/fd_archived_500gev_fd832_h1.25e-4.json": "cc565b8e1c04025a09fdcffc0283057f6bcf2f38efe31de6e980f82fd8e7450b",
+  "out/fd_archived_500gev_fd832_h2.5e-4.json": "69c4a9828a836eb59130f00dd77337f8874481c8445f0ea4a74b67a545fca252",
+  "out/fd_archived_500gev_fd832_rich.json": "ea1d16d2e557b227ef76e9ebea6b14d8e1c280b1c7d8bedbb371d38d9d68e482",
+  "out/fd_archived_500gev_fd_h2.5e-4_5e-4.json": "b969557077adc9e2f5a18b0e7c7d4309b97d480adcc3e9a65f629a38e9bcc96a",
+  "out/fd_archived_500gev_fd_h5e-4_1e-3.json": "b3081d5b92e2358c436f2a138252c98034d9759a9b92a39c036b30cd03b44e37",
+  "out/fd_authors_1tev_fd.json": "baf692de309cb6375d000d2ee66484d0ce848d1281bcc738e964cd60ff8bdded",
+  "out/fd_authors_1tev_fd_h1e-3_4e-3.json": "baf692de309cb6375d000d2ee66484d0ce848d1281bcc738e964cd60ff8bdded",
+  "out/scan_1tev_4x32_l1.0.json": "8ae0ef78860f7ce5cbb5afe1757df401eeaa87c603c2d06660ef0dae82c10179",
+  "out/scan_500_4x16_l0.5.json": "9315c373110a016bf0538ede6e3690d545ffa1bc02c4aa2fed6348ea0c5b57e4",
+  "out/scan_500_4x16_l1.0.json": "ead51d4e0df166eadd7e993c5d4609cfd6e049d220ef96ea1ed7bbdf0b7a1d61",
+  "out/scan_500_4x16_l2.0.json": "7e4be2259416b1be6aaa25d3d2570882c135fd616bc5157ce814d7e475ef555f",
+  "out/scan_500_6x24_l1.0.json": "3fa26a79103c263452b5a896f3b472385c308eb4d16039223fb4c9ccc5b62746",
+  "out/selftest.json": "5f82f050435829b2a92457be6d0e435298b324825734bea308c501233d689e7b",
+  "out/t_1tev_2x12.json": "a67215f429314240d93e81d73d2d8c08997bdfd1f9edc807c048fe3c67066d68",
+  "out/t_1tev_4x16_l0.5.json": "fff5976ca2c4dcc7235ff0064d378cd46087ea5123de1f682c5976eda94cf1c0",
+  "out/t_1tev_8x16_l0.5.json": "7e9bec933f36e775b6efd0926913c938b7d0a79247221b6df009839d8314c995",
+  "replay/fixture_events.json": "b28e252bfde3b4596b537a830b31ed830b46d24bd5caba02caeed41e02309136",
+  "replay/producer_replay_1tev_8x24_l1.0.json": "baab751ab45b5e8016e450916ebd774718f98cf646426fa9081adacc5d7e8957",
+  "replay/producer_replay_500_8x24_l1.0.json": "31520bced291a1d1d44a1dafaf0549df9e6864429714b765c85136760bc02417",
+  "src/batch.sh": "c13258261339bb0d630f1b0a79fd117c7a53e6142bba9f1b886fa13a2c289d09",
+  "src/fd.py": "56abfab1eb6ebba796bcd5a87a34448d730d88bb38b505cd964d0794ac8e2480",
+  "src/fd3.py": "1d1d66895b8b9a4310281fdd867f058169f70143c0f02a121e426589072efa69",
+  "src/producer_partial_replay.py": "42851c445a8c1a4bea3e50e8d81b934984aed18e402aaf3c615397288e433777",
+  "src/rcompare.py": "9af7add910427da15ccaa7a6a68327946613b9440ef01e01f9fa3e4f51e747c9",
+  "src/rev.py": "ceb1e2397913c3ddca9ebfdb16980a7fba9cccd8d25a980984be412a42dcc24d",
+  "src/run.py": "6634fce593585e03d89341613a663a6f75f548f17ac18d63e8fd65d6f2de76ae",
+  "src/selftest.py": "caa2badb1b38f7c39ec3bc421749e6cfe27d044685b655c90d95417f280b0c84",
+  "src/verdict.py": "d1b1dbd9fcb1d7a80143af5ab047e774249a3dab91a37ad5119b4854e4cd13b8",
+  "src/verdict_text.json": "771a8ddb6932cc961d7c5964b9352dd0d116a06a2deee39b5abbed6a579cbfb8"
+ },
+ "replay": {
+  "from_pp_tth_root": [
+   "RV=checks/native-campaign/post-maintenance-20261209T0909Z/heavy-six-boxes-review; PD=checks/native-campaign/maintenance-20261209/gg-heavy-six-boxes-independent-20261209T0500",
+   "python -B $RV/src/selftest.py $PD/fixture_events.json",
+   "EV=archived_500gev H1=5e-4 H2=1e-3 BASE='8 32 1.0' $RV/src/batch.sh ; EV=authors_1tev H1=1e-3 H2=4e-3 BASE='6 32 1.0' $RV/src/batch.sh",
+   "python -B $RV/src/run.py $PD/fixture_events.json EVENT $RV/out/EVENT_alt832_l1.5.json 64 8 32 1.5 (both events); EVENT_hel624 with --pol helicity --perpol; EVENT_c416_gaugeshift with --pol gaugeshift",
+   "500 GeV stencil: run.py ... 8 32 1.0 --M {+-1.25e-4,+-2.5e-4,+-5e-4} with tag fd832, then src/fd3.py (Richardson as in out/fd_archived_500gev_fd832_rich.json)",
+   "python -B $RV/src/producer_partial_replay.py $PD EVENT 8 24 1.0 48 OUT",
+   "python -B $RV/src/rcompare.py $RV $PD ; python -B $RV/src/verdict.py $RV $PD OUT.json"
+  ],
+  "writes_only": "heavy-six-boxes-review/ and the milestone JSON. No producer, release, dashboard or board file was modified. No Cargo/Rust build ran, and CARGO_BUILD_BUILD_DIR was untouched."
+ }
+}

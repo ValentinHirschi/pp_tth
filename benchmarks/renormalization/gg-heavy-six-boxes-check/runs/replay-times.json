@@ -1,0 +1,39 @@
+{
+ "archived_campaign_costs": {
+  "producer": "numerators 3.6-3.8 s/event; one 8x24 set 40-121 s; one 8x32 set 942-945 s; stage-2 production 412 s/event; J_c 469-474 s; fd_extra small-step stencil 201 s; 04:47-06:02 UTC end to end (up to 96 workers)",
+  "reviewer": "best 203 s (500 GeV) / 94 s (1 TeV); 8x32 lam1.5 alternates 521 / 626 s; six 8x32 displaced runs 2268 s total; 4x16 controls 2-16 s each (96 workers); producer partial replays 60 / 406 s (48 workers)"
+ },
+ "clean_archive_replay": "measured after the public commit; see the release handoff (not stored here, to keep this record immutable in the release commit)",
+ "measured_utc": "2026-12-09 ~16:50-17:05",
+ "numpy": "2.5.4",
+ "python": "3.14.10",
+ "schema": "pp_tth.gg_heavy_six_boxes_check.replay_times/1",
+ "steps_wall_s": {
+  "compare": 0.15,
+  "fixture": 0.05,
+  "producer_fd_extra_500_cheap": 73.51,
+  "producer_sanity": 0.2,
+  "producer_scan_archived_500gev": 68.17,
+  "producer_scan_authors_1tev": 52.03,
+  "release_controls": 399.76,
+  "reviewer_archived_500gev_c416_base": 9.8,
+  "reviewer_archived_500gev_c416_dropE2": 9.42,
+  "reviewer_archived_500gev_c416_dropdnum": 9.64,
+  "reviewer_archived_500gev_c416_furry": 9.01,
+  "reviewer_archived_500gev_c416_gaugeshift": 9.0,
+  "reviewer_archived_500gev_c416_hel": 9.94,
+  "reviewer_archived_500gev_c416_mu1": 9.84,
+  "reviewer_archived_500gev_c416_wrongsheet": 9.33,
+  "reviewer_authors_1tev_c416_base": 9.19,
+  "reviewer_authors_1tev_c416_dropE2": 9.05,
+  "reviewer_authors_1tev_c416_dropdnum": 9.89,
+  "reviewer_authors_1tev_c416_furry": 10.46,
+  "reviewer_authors_1tev_c416_gaugeshift": 10.68,
+  "reviewer_authors_1tev_c416_hel": 12.12,
+  "reviewer_authors_1tev_c416_mu1": 10.54,
+  "reviewer_authors_1tev_c416_wrongsheet": 9.63,
+  "reviewer_selftest": 0.59
+ },
+ "total_wall_s": 752.0,
+ "where": "release worktree (pre-commit), replay.sh with NPROC=2 worker processes, one BLAS/OpenMP thread each, shared 384-core host at load average 430-610; the optional fd_extra run was paused (SIGSTOP) during this replay"
+}

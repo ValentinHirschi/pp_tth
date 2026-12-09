@@ -1,0 +1,11 @@
+{
+ "check": "python -B verify.py --fresh-fdx OUTDIR/fdx_archived_500gev.json  (bitwise on every physics field)",
+ "command": "optional.sh fdx500 OUTDIR 2   (equivalently fd_extra.py fixture archived_500gev OUT 2 2.5e-4 5e-4 8 24 1.0)",
+ "note": "Not gated until complete. The frozen stencil itself is gated through its stored f(h), recomputed Richardson and the bitwise identity of its analytic D with the frozen 8x24 configuration.",
+ "progress_at_release": "first stencil (h=2.5e-4, 4 displaced masses + central, 30 graph integrations) finished after ~2-4 h at host load 270-610; its printed value 0.00051766-0.02735495j, 0.07979211-0.0711103j, 0.22469869-0.01377478j (eps0..2) equals the frozen h=2.5e-4 stencil at the displayed digits. The second stencil was still running.",
+ "schema": "pp_tth.gg_heavy_six_boxes_check.optional_fdx/1",
+ "started_utc": "2026-12-09T12:31:24Z",
+ "status": "running_at_release",
+ "what": "frozen producer fd_extra.py, 500 GeV, 8x24 lam1, h=2.5e-4 and 5e-4 (the step omitted by the producer replay.sh)",
+ "workers": 2
+}

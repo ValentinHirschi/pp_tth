@@ -1,0 +1,84 @@
+{
+ "verdict": {
+  "status": "CONFIRMED_WITH_QUALIFICATIONS",
+  "one_line": "The producer's independent class-level six-box (D104,D105,D112,D113,D120,D121) central currents through eps^2 and internal-mass derivative D=m dR/dM through eps^2 are reproduced at both events by a reviewer re-derivation that shares no code, algebra route, spinors, D-dimensional treatment or integration map with the producer. They agree with native box:central/box:total, with no phase or sign freedom, to <=3.1e-12/2.8e-10 relative at 500 GeV and <=8.2e-13/1.0e-13 at 1 TeV. The frozen producer lineage verifies and its code replays bit for bit. The finite gg n_h UV addition and the eps^1 mixed gg cross need no change.",
+  "agreement_summary": {
+   "archived_500gev": {"central_rel_vs_native_eps0..2": [2.5e-13, 7.9e-13, 3.1e-12], "D_rel_vs_native_eps0..2": [7.1e-11, 1.5e-10, 2.8e-10], "central_rel_vs_producer_eps0..2": [4.9e-13, 1.6e-12, 6.0e-12], "D_rel_vs_producer_eps0..2": [1.2e-10, 2.4e-10, 4.5e-10]},
+   "authors_1tev": {"central_rel_vs_native_eps0..2": [8.2e-13, 6.2e-14, 6.0e-14], "D_rel_vs_native_eps0..2": [1.0e-13, 5.1e-14, 5.8e-14], "central_rel_vs_producer_eps0..2": [1.4e-15, 4.8e-16, 1.4e-15], "D_rel_vs_producer_eps0..2": [5.4e-15, 2.0e-14, 6.3e-14]}
+  },
+  "headline_numbers": "All differences lie inside native quoted errors and the reviewer's quadrature/contour radii (results.events.*.orders). Analytic D versus true displaced-mass reintegration (same rule, Richardson): 1.7e-12/1.0e-11/3.4e-11 of max|D| at 500 GeV (8x32, h=1.25e-4,2.5e-4, clean h^4 ratio 16.02) and 2.6e-13/5.9e-13/1.9e-12 at 1 TeV."
+ },
+ "lineage": {
+  "freeze_self_attested_only": "FREEZE.json (06:01:46Z) lists 34 files (sources, fixture, all out/*.json). All 34 hashes verify. FREEZE.json, out_compare.json, out_addendum.json, src/addendum.py, replay.sh and logs/compare.log match the checkpoint and logs/post_freeze_hashes.txt. checks/ is gitignored, so there is no external (git/board) timestamp. Ordering rests on file mtimes: prod outputs 06:00:27, FREEZE 06:01:46, out_compare 06:01:55, addendum 06:02:29, checkpoint 06:03:48. These are consistent with freeze-before-compare but not proof.",
+  "not_in_freeze": "logs/* (including stage1 backups and the post_freeze list), src/addendum.py, out_compare.json and out_addendum.json. The last three are post-freeze by design.",
+  "code_edit_during_production": "src/prod.py mtime 05:53:28 is after the stage-1 configurations were computed (stage-1 backups 05:53). The frozen prod.py therefore resumed rather than generated those configs. The read-only partial replay of the frozen code (8x24 lam=1 at both events) reproduces the archived configuration bit for bit (producer_partial_replays), so this is benign.",
+  "fixture": "extract_events.py regenerates fixture_events.json byte-identically from benchmarks/renormalization/gg-heavy-mass-insertion/inputs.json (sha256 bff2e5e5...f80d, last commit 0b0837e7). sanity.py reproduces Born and Ward checks.",
+  "replay_script_gaps": "replay.sh does not run fd_extra.py, so out/fdx_archived_500gev.json, the small-step 500 GeV derivative that out_addendum uses, is not regenerated. It also does not run the scan or control scripts. compare.py prefers a '12x32_lam1.0' config if one is present, so a fuller replay would silently change the reference rule."
+ },
+ "independent_method": {
+  "summary": "Reviewer code in heavy-six-boxes-review/src (rev.py, run.py) imports nothing from the producer. The Born, colour, Feynman rules, loop routing and overall factors were all re-derived.",
+  "numerator": "No external spinors. The top/antitop spin sums are Dirac traces with (pslash_t+m) and (pslash_tbar-m). The open-line current is replaced by the Born-weighted spin-summed vector w_rho=Tr[Bbar (pt+m) gamma_rho (ptb-m)]. Gamma matrices use the Weyl (chiral) representation. Gluon states are a rotated real linear basis of the lab-transverse plane. Helicity vectors are used only for the per-gluon-helicity comparison, whose basis sum matches the linear-basis sum to 5e-16.",
+  "d_dimensional_algebra": "Explicit 6D Clifford algebra (8x8). The (D-4) coefficient of every l^mu l^nu contraction is [f(6)-f(4)]/2, which is exact because the extra-dimensional contraction is linear in the number of extra dimensions. The producer instead uses gamma5 conjugation. HV scheme with Tr 1 = 4.",
+  "integration": "Primary sector decomposition of the projective Feynman-parameter integral onto [0,1]^3 with x_l=1. Contour z_j=t_j - i lam t_j(1-t_j) dF/dt_j, for which Im F = -lam sum h g^2 <= 0 exactly. log F and log U are kept separate on the F - i0 sheet. Composite cosine-graded Gauss-Legendre. The producer instead uses a simplex map with a projective variance contour.",
+  "mass_variation": "Analytic d/dM of the integrand, split into numerator mass and denominator pieces. It is checked against true reintegration at M=m(1+kh) with the external momenta, spin sums (physical m), Born, unit Yukawa and mu held fixed.",
+  "measure": "i*l*e^{eps gE} mu^{2eps} int d^Dk/(i pi^{D/2}), l=1/(16 pi^2), with the prefactor e^{eps gE}Gamma(1+eps)=1+z2/2 eps^2 - z3/3 eps^3. Under this convention eps^0 and eps^1 of the finite box are scheme-blind, but eps^2 is not: switching to 1/Gamma(1-eps) would shift eps^2 by z2*eps^0. The eps^2 agreement with native therefore also confirms that the conventions match."
+ },
+ "sharing": {
+  "shared_by_producer_reviewer_and_native": ["event momenta and masses (inputs.json via the fixture)", "Peskin-Schroeder Feynman-rule signs, unit couplings, HV with Tr1=4, the e^{eps gE}Gamma(1+eps) measure", "lab-transverse (e^0=0) gluon polarisation gauge: the box class alone is NOT gauge invariant (a Born-invariant shift e->e+c p changes the class by 42-52% at 500 GeV and 2-3.4x at 1 TeV), so class-level agreement presupposes this shared convention", "the standard one-loop Feynman-parameter master formula"],
+  "native_only_inputs": "native box:central and box:total come from reduction to released masters: the 1 TeV authors' finite-regulator fit and the 500 GeV AMFlow/OneLOop hybrid. All positive-order native classes and the released V2 share these inputs.",
+  "producer_vs_reviewer": "Independent code, algebra route (helicity amplitudes vs spin traces), D-dim treatment (gamma5 conjugation vs 6D Clifford), integration map and contour (simplex projective vs sector decomposition SecDec-style), and mass-variation stencils. Both use direct Feynman-parameter integration without reduction or masters.",
+  "madloop_constrains": "Only the eps^0 central box class, via MadLoop closed-H finite minus the independent_currents.py non-box classes (1.6e-11/3.5e-11). It does not constrain D, eps^1 or eps^2.",
+  "newly_independent_positive_order_checks": "The central box at eps^1 and eps^2, and D at eps^0, eps^1 and eps^2, at both events. Before this campaign they rested only on native reduction plus shared masters. There are now two mutually independent direct integrations agreeing with native. The V2 box share (eps^2 central at the light-packet scale) is independently confirmed to 2.5e-14 (500 GeV, mu^2=1) and 6.1e-14 (1 TeV)."
+ },
+ "claims_scope": {
+  "class_sums": "Confirmed against native at both events through eps^2 for central and D.",
+  "per_graph": "Reviewer and producer per-graph projections agree: max diff over |class eps0| <= 1e-9 central and 2.2e-7 D at 500 GeV (producer per-graph is its 8x24 lam=1.5 rule), and <= 6.3e-14 / 5.0e-13 at 1 TeV. Neither is checked against native, which exports class sums only. The mapping of the six cyclic orders to D104..D121 is still not established, so no per-diagram native claim is supported.",
+  "per_helicity": "The reviewer helicity-basis run reproduces the producer's per-gluon-helicity Born-projected central values, summed over top/antitop helicities, to 5.8e-7 (500 GeV, 6x24, rule-limited) and 1.6e-11 (1 TeV) of the class eps^0. Native exports no per-helicity box class, and top-helicity-resolved values were not checked.",
+  "furry_colour": "Assigning one common colour structure to every graph makes the C-conjugate pairs cancel to <= 3.8e-15 (central and dM, both events), against 2.0 for the difference control. Only f^{abc} survives in the class. Under the physical colour the reversed graphs differ by their d^{abc} parts, as expected."
+ },
+ "threshold": {
+  "kinematics": "Q^2/m^2 = 4.0845 at 500 GeV (the g* -> t tbar pair is 1.05% above threshold in M) and 7.08 at 1 TeV. s/4m^2 is 2.08 and 8.16.",
+  "convergence": "500 GeV: 6x24 -> 8x32 changes central by ~4e-8 rel and D by ~7e-6 rel. 8x32 lam=1 vs 8x32 lam=1.5 differs by 6e-12 (central) and 1.4e-9 (D) rel, and the radius is taken from that difference. 1 TeV: 6x32 vs 8x32 lam=1.5 differs by 1e-15. Small deformations (lam<=0.15) fail by O(1), and lam in [0.75,2.5] is stable. Im F stays <= 0 over all quadrature points of every production run (max signed Im F -4.0 / -11.9).",
+  "physical_cut": "The wrong +i0 sheet returns exactly the complex conjugate of the -i0 result at every order, for central and D at both events. The spin- and polarisation-summed real-basis numerator is real, so Im R is purely absorptive. This independently confirms the sheet and reproduces the producer's 180-200% negative-control magnitudes.",
+  "near_threshold_FD": "At 500 GeV the five-point stencil error scales as h^4 (ratio 16.02 between h=2.5e-4 and 1.25e-4). The producer's h=4e-3 stencil (2M within 0.5% of sqrt(Q^2)) is threshold-contaminated, and the producer correctly excluded it."
+ },
+ "propagation": {
+  "uv_addition": "Finite gg n_h UV addition in README two-loop normalisation, via l*delta^1*D_h with delta^1/l = -C_F A(3-2eps)/(eps(1-2eps)) (re-derived; it reproduces the README row 27.960382-8.220925i from the all-class D). Shift from reviewer-minus-native box D: 500 GeV 1.6e-9-1.1e-8i (mu=m_t) and 4.2e-9+1.4e-8i (mu=1 GeV), with reviewer radius 2.2e-7 / 7.1e-7. 1 TeV: 7e-13 / 1.3e-11. Release modelled errors are 5.4e-5 to 5.5e-4, so no change is warranted. The box's own finite contribution is |-50.8+68.0i| at 500 GeV mu=m_t, so a sign error would have moved the finite term by 170 and is excluded. The simple-pole shift is <= 1.2e-9. At mu=1 GeV the formula uses both (mu^2/m^2)^eps factors (2 log), matching producer compare.py/addendum.py.",
+  "mixed_eps1_cross": "Release 2e1eae1 positive cross: the UV piece c*V2 with c=(4/3)T_F l=1/(24 pi^2) (checked against mixed.C_LIGHT). Reviewer V2_box agrees with native to 2.5e-14 (500 GeV, mu^2=1 GeV^2) and 6.1e-14 (1 TeV, mu=m_t). c|dV2_box| <= 1e-19 GeV^-2, against a release holdout-dominated radius of 1.05e-14. The X_bare[1] box share 2<L|H_box>[1] via L=W J_c reproduces the producer to 2.8e-8 (500 GeV, J_c run at 6x24) and 4.1e-12 (1 TeV). W_-2=0 and W_-1~1e-147, so the eps^3 box coefficient does not enter (verified as an exact 0 difference). The share remains conditional on L proportional to J_c (producer's indirect <L_a|L_b>=conj(W_a)W_b<J|J> checks at 2e-15) and on the packet W.",
+  "ratio_1.415": "Native |V2,box|/|V2| is 1.4153 at 500 GeV with mu=m_t and 0.4023 at the release scale mu^2=1 GeV^2. At 1 TeV it is 0.6938. The release README sentence says 'at mu=m_t' and is correct as written. The producer's reading is confirmed."
+ },
+ "blinding": {
+  "reviewer": "NOT blind. During development the reviewer saw the producer's values and some native box:total values, and pinned outputs only post hoc (out/PREDICTIONS_SHA256.json) before rcompare.py. The re-derivation has no tunable parameters, and every agreement listed is signed and complex with no phase or sign freedom.",
+  "producer": "Self-reported partial blinding (README all-class totals seen, no box target). It cannot be externally verified; see lineage.",
+  "mutations_detected": "Each mutation is applied to the reviewer code at 4x16, and each is detected against native at every affected order: dropping the (D-4) rational part (eps^1 central shift 17%/55% of the same order; eps^0 exactly unchanged, as required), dropping the numerator mass derivative (D shift 22%/30% at eps^0; central unchanged), the wrong +i0 sheet (complex conjugate), and a Born-invariant polarisation gauge shift (class changes by 42-344%).",
+  "self_tests": "6D Clifford exact. [T^a,T^b]=i f T^c to 1e-16. Born sum|B|^2 equals native to 1.3e-15 / 4.4e-16. Colour-summed Ward |M(e1->p1)|^2/|M|^2 <= 2.5e-15. Simplex monomial integral exact to 1e-16. Scale check, direct mu^2=1 vs (mu^2)^eps transport: <= 1.4e-13."
+ },
+ "findings": [
+  {"severity": "info", "item": "Physics claims confirmed: class central through eps^2, class D through eps^2, sign and phase, rational terms, numerator-mass split, physical sheet, Furry/f^{abc}, and UV and mixed-cross propagation."},
+  {"severity": "minor", "item": "The checkpoint's claim that the comparison is 'more independent' than earlier work holds, but the shared lab-transverse polarisation gauge is a hidden convention dependency of every class-level comparison. It should be stated."},
+  {"severity": "minor", "item": "Lineage: the freeze is self-attested and gitignored, prod.py was edited after stage 1, and replay.sh omits fd_extra.py. Bitwise partial replay mitigates the first two."},
+  {"severity": "minor", "item": "Per-graph (D104..D121) claims are not supported against native. Only producer-vs-reviewer per-cyclic-order agreement exists, and no graph-ID mapping has been made."},
+  {"severity": "info", "item": "Producer and checkpoint numbers match out_compare.json. The checkpoint's 500 GeV D eps0 native err/|R| (8.0e-10) is 8.2e-10 in the file, which is immaterial."}
+ ],
+ "recommendations": [
+  "Release: close the README gap 'An independent integrated box mass derivative remains open' for the six-box class at both events through eps^2. Cite the producer campaign (FREEZE d134bf53...) and this review, and state that the check is class-level and conditional on HV, Tr1=4, the e^{eps gE}Gamma(1+eps) measure and the lab-transverse polarisation gauge.",
+  "Release: update the mixed-cross README sentence 'For the six boxes, the independent integrated check reaches eps^0' to eps^2 for V2_box. The 332x-holdout worry for a numerator-dominated V2 error is now empirically bounded for the box share (c|dV2_box| <= 1e-19 vs radius 2.2e-12), but leave the quoted radius unchanged.",
+  "Do not change any finite UV-addition or eps^1 mixed-cross value or uncertainty, because every shift is 3-4 orders below the modelled errors.",
+  "Do not publish per-diagram (D104..D121) or per-top-helicity box values as native-checked. If they are wanted, first establish the cyclic-order-to-graph-ID map and export native per-graph projections.",
+  "Lineage hygiene for future freezes: commit or board-post the FREEZE hash at freeze time, add fd_extra.py and the control scripts to replay.sh, hash the logs, and pin the reference rule in compare.py instead of preferring '12x32' when present.",
+  "Retain the producer's exclusion of the 500 GeV h=4e-3 stencil. For near-threshold derivative checks use h <= 2.5e-4 with an observed h^4 ratio."
+ ],
+ "host_note": "Shared host at load 240-1120 on 384 cores. Identical configurations took 15-625 s depending on load (e.g. the 6x24 helicity run took 15 s at load ~240, and the 6x24 J_c run took 195-247 s at load ~500). Reviewer end to end ran 09:40-12:24 UTC, including ~40 min lost to killed high-resolution (12x32) runs and timeouts.",
+ "replay": {
+  "from_pp_tth_root": [
+   "RV=checks/native-campaign/post-maintenance-20261209T0909Z/heavy-six-boxes-review; PD=checks/native-campaign/maintenance-20261209/gg-heavy-six-boxes-independent-20261209T0500",
+   "python -B $RV/src/selftest.py $PD/fixture_events.json",
+   "EV=archived_500gev H1=5e-4 H2=1e-3 BASE='8 32 1.0' $RV/src/batch.sh ; EV=authors_1tev H1=1e-3 H2=4e-3 BASE='6 32 1.0' $RV/src/batch.sh",
+   "python -B $RV/src/run.py $PD/fixture_events.json EVENT $RV/out/EVENT_alt832_l1.5.json 64 8 32 1.5 (both events); EVENT_hel624 with --pol helicity --perpol; EVENT_c416_gaugeshift with --pol gaugeshift",
+   "500 GeV stencil: run.py ... 8 32 1.0 --M {+-1.25e-4,+-2.5e-4,+-5e-4} with tag fd832, then src/fd3.py (Richardson as in out/fd_archived_500gev_fd832_rich.json)",
+   "python -B $RV/src/producer_partial_replay.py $PD EVENT 8 24 1.0 48 OUT",
+   "python -B $RV/src/rcompare.py $RV $PD ; python -B $RV/src/verdict.py $RV $PD OUT.json"
+  ],
+  "writes_only": "heavy-six-boxes-review/ and the milestone JSON. No producer, release, dashboard or board file was modified. No Cargo/Rust build ran, and CARGO_BUILD_BUILD_DIR was untouched."
+ }
+}
