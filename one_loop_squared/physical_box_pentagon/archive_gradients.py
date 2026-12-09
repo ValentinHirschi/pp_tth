@@ -83,8 +83,14 @@ def pack(exports, output):
             if col is not None:
                 new[str(col)] = {s: [h[3:] for h in values[s]] for s in SCHEMES}
     data = json.dumps(results, sort_keys=True, separators=(",", ":")).encode()
-    with output.open("xb") as out:
-        out.write(gzip.compress(data, compresslevel=9, mtime=0))
+    # Suppress the filename and use the same OS header on Python 3.11 and later.
+    with (
+        output.open("xb") as stream,
+        gzip.GzipFile(
+            filename="", mode="wb", fileobj=stream, compresslevel=9, mtime=0
+        ) as packed,
+    ):
+        packed.write(data)
 
 
 if __name__ == "__main__":

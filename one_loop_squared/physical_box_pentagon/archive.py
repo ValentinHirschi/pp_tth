@@ -79,8 +79,14 @@ def write_records(records, output):
         sort_keys=True,
         separators=(",", ":"),
     ).encode()
-    with output.open("xb") as f:
-        f.write(gzip.compress(body, compresslevel=9, mtime=0))
+    # Suppress the filename and use the same OS header on Python 3.11 and later.
+    with (
+        output.open("xb") as stream,
+        gzip.GzipFile(
+            filename="", mode="wb", fileobj=stream, compresslevel=9, mtime=0
+        ) as packed,
+    ):
+        packed.write(body)
 
 
 if __name__ == "__main__":
