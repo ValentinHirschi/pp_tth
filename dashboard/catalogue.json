@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "e3f74af362fe965de6afb9c007164a7d59159ec6",
+  "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -2315,6 +2315,84 @@
       "title": "One-loop square S[1] at 500 GeV · light precision · ONE_LOOP_SQUARED.md overview",
       "path": "ONE_LOOP_SQUARED.md",
       "revision": "e3f74af362fe965de6afb9c007164a7d59159ec6"
+    },
+    {
+      "id": "tri18-readme",
+      "title": "gg closed-Higgs triangle vertices 18 · README: scope (REL-5) and non-claims, graphs and classes, generated value, radius, before/after, cancellation, +i0, replay and cost tables, analytic zeros, independent evidence, controls, review disposition",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/README.md",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-results",
+      "title": "gg closed-Higgs triangle vertices 18 · results: census and overlaps, every class / loop bucket at both events, scales and measures (ε⁻⁴…ε¹, 2Re/2Im, componentwise radii), per-graph series, checks, controls, costs",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/results.json",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-verify",
+      "title": "gg closed-Higgs triangle vertices 18 · standard-library verifier (pins, selection, sums, laws, zeros, MadLoop parents, controls, blind prediction, error model vs independent reference, 24 corruptions)",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/verify.py",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-selection",
+      "title": "gg closed-Higgs triangle vertices 18 · re-selection from the pinned native census through the released 52-graph selector",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/selection.py",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-plus-i0",
+      "title": "gg closed-Higgs triangle vertices 18 · holomorphic +i0 closed-top control (whole contour reversed; exact conjugate atoms)",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/plus_i0.py",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-replay",
+      "title": "gg closed-Higgs triangle vertices 18 · portable producer and review replay with hash-checked imports",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/replay.py",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-replay-measured",
+      "title": "gg closed-Higgs triangle vertices 18 · measured clean replay: 31 jobs, per-job wall/CPU and comparison",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/replay-measured.json",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-provenance",
+      "title": "gg closed-Higgs triangle vertices 18 · provenance and file pins",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/provenance.json",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-pins",
+      "title": "gg closed-Higgs triangle vertices 18 · producer, release-run and review pins (original and redacted hashes, superseded control marked)",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/fixtures/pins.json",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-review",
+      "title": "gg closed-Higgs triangle vertices 18 · independent review milestone (objections OBJ-1…7, release conditions REL-1…5; machine paths redacted)",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/fixtures/review-milestone.json.gz",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-blind",
+      "title": "gg closed-Higgs triangle vertices 18 · reviewer's blind predictions frozen before exposure",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/fixtures/review-blind-predictions.json.gz",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "tri18-reference",
+      "title": "gg closed-Higgs triangle vertices 18 · reviewer's post-exposure high-precision S-contour reference (massive closed top through ε³), used as the error reference",
+      "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/fixtures/review-audit-04b-exact20dps-ref-and-uncertainty.json.gz",
+      "revision": "01434fb448105d51b1a13680b3772a56f9d43da9"
+    },
+    {
+      "id": "ot8-readme-106aa13",
+      "title": "gg open-top self-energies 8 · README after the docs-only correction 106aa13: MadLoop checks only the ε⁰ coefficient of each undressed one-loop parent",
+      "path": "benchmarks/gg-closed-higgs-open-top-self-energy/README.md",
+      "revision": "106aa13b10fcd80545d3e3ec841ac4fb10c5f9b3"
     }
   ],
   "milestones": [
@@ -2530,7 +2608,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) still have no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) have no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -2670,6 +2748,21 @@
             "0",
             "two_re"
           ]
+        },
+        {
+          "label": "500 GeV · 18 closed-Higgs gluon/ghost triangle vertices · raw finite 2Re, μ = mₜ, opposite-beam reference (separate from the 52, 8 and 61)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_re"
+          ]
         }
       ],
       "source_ids": [
@@ -2707,7 +2800,9 @@
         "chv-readme",
         "chv-results",
         "ot8-readme",
-        "ot8-results"
+        "ot8-results",
+        "tri18-readme",
+        "tri18-results"
       ]
     },
     {
@@ -11825,6 +11920,235 @@
           "detail": "Not run for this update (opt-in test skipped); the original integration costs are in s1e-cost."
         }
       ]
+    },
+    {
+      "id": "tri18-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "gg closed-Higgs triangle vertices 18 · producer runs, independent review, clean public replay and verifier",
+      "summary": "Producer (own timers): 170–206 s per event and scale for all 18 graphs, of which 127–157 s rebuild the symbolic forms at the event and 32–37 s evaluate atoms and assemble both measures; all 21 producer runs, including checks, controls, parents and the superseded runs, sum to 3,342 s. The holomorphic +i0 control takes 184 s (500 GeV) and 178 s (1 TeV) per release run. Independent review audits 01–06: 256 CPU s in total. The release's clean replay from public files reran all 31 jobs (23 runs, 3 static steps, 5 review audits) with two single-threaded workers in 2,058.6 s wall and 3,972 s CPU: 28 bitwise equal, 3 equal except analytic-zero dust ≤ 1.1 × 10⁻⁴¹. The standard-library verifier took 8.9 s from a clean archive of 01434fb with its sibling packages (dashboard steward).",
+      "scope": "Costs of the 18 triangle-vertex graphs only; separate measurements on different code paths, not added. The replay, the verifier run and the spot checks are validation, not production. The μ² = 1 GeV² values are the producer's own runs; exact transport from μ = mₜ is a millisecond verifier check, not the production route. No upstream campaign (52 VP, census, engine builds) was rerun.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Single-threaded Python (numpy, mpmath, sympy for production and replay; standard library for the verifier) on the shared host itphlies, no cluster.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-replay-measured",
+        "tri18-readme",
+        "tri18-replay",
+        "tri18-verify"
+      ],
+      "measurements": [
+        {
+          "label": "Production 500 GeV, μ = mₜ · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "archived|mt",
+            "total"
+          ]
+        },
+        {
+          "label": "Production 500 GeV, μ = mₜ · symbolic build at the event",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "archived|mt",
+            "symbolic_build_at_event"
+          ]
+        },
+        {
+          "label": "Production 500 GeV, μ = mₜ · atoms and assembly, both measures",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "archived|mt",
+            "atoms_and_assembly_both_measures"
+          ]
+        },
+        {
+          "label": "Production 500 GeV, μ² = 1 GeV² · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "archived|mu1",
+            "total"
+          ]
+        },
+        {
+          "label": "Production 1 TeV, μ = mₜ · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "1TeV|mt",
+            "total"
+          ]
+        },
+        {
+          "label": "Production 1 TeV, μ² = 1 GeV² · total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "production_breakdown_s",
+            "1TeV|mu1",
+            "total"
+          ]
+        },
+        {
+          "label": "Producer · all 21 runs (sum of own timers)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "producer_literal_process_seconds_all_runs"
+          ]
+        },
+        {
+          "label": "+i0 control run · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "seconds_flip_run"
+          ]
+        },
+        {
+          "label": "Review · audit 04b high-precision reference",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "review_cpu_seconds",
+            "audit_04b_32dps_exact_ref_and_uncertainty"
+          ]
+        },
+        {
+          "label": "Review · audit 03 blind predictions",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "review_cpu_seconds",
+            "audit_03_blind_predictions"
+          ]
+        },
+        {
+          "label": "Clean replay · jobs",
+          "kind": "count",
+          "unit": "jobs",
+          "value": 31,
+          "detail": "Length of replay-measured.json results (23 producer/release runs, 3 static steps, 5 review audits)."
+        },
+        {
+          "label": "Clean replay · total wall (2 workers)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-replay-measured",
+            "total_wall_s"
+          ]
+        },
+        {
+          "label": "Clean replay · summed CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "costs",
+            "replay",
+            "sum_cpu_s"
+          ]
+        },
+        {
+          "label": "Clean replay · jobs bitwise equal",
+          "kind": "count",
+          "unit": "jobs",
+          "ref": [
+            "tri18-replay-measured",
+            "jobs_bitwise_equal"
+          ]
+        },
+        {
+          "label": "Clean replay · jobs equal except dust",
+          "kind": "count",
+          "unit": "jobs",
+          "ref": [
+            "tri18-replay-measured",
+            "jobs_equal_except_dust_only"
+          ]
+        },
+        {
+          "label": "Clean replay · largest dust difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-replay-measured",
+            "results",
+            {
+              "job": "tri18-archived-mt"
+            },
+            "max_abs_numeric_difference"
+          ]
+        },
+        {
+          "label": "Clean replay · tri18 500 GeV, μ = mₜ job",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "tri18-replay-measured",
+            "results",
+            {
+              "job": "tri18-archived-mt"
+            },
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Verifier · clean archive of 01434fb (dashboard steward)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 8.9,
+          "detail": "Dashboard steward's own run of python3 -B -I verify.py from git archive 01434fb (benchmarks and dashboard, so the pinned sibling 52-graph package is present), OMP/OpenBLAS threads 1: all checks passed, 512 components vs the independent reference, 0 exceedances, worst 0.339, 24/24 corruptions rejected, 0 bytecode files (verifier 'seconds')."
+        },
+        {
+          "label": "New event, end to end",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not timed as one job. A production run at one event and scale took 170–206 s (producer timers); the clean replay jobs took 170–196 s each."
+        }
+      ]
     }
   ],
   "checks": [
@@ -12847,7 +13171,7 @@
       "kind": "independent",
       "label": "61 of 1,019 single-heavy gg routes · 28 gluon/ghost graphs join the open-line 33",
       "summary": "The selector reads all 5,678 directed two-loop routes and finds 1,019 with one closed top and no light trace. The 28 new graphs have a massive closed bubble or triangle joined to a gluon loop (16) or a ghost loop (12). They are disjoint from the pinned 33, so the union has exactly 61 factorised open-Higgs routes. Four are scaleless zeros; two more vanish only for the opposite-beam reference.",
-      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling.",
+      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. Release 01434fb computes 18 more (gluon/ghost triangle vertices, tri18 records), also separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -32231,7 +32555,7 @@
       "kind": "independent",
       "label": "52 of 180 closed-Higgs gg routes · gluon/ghost vacuum-polarization insertions, disjoint from the released 61",
       "summary": "A standard-library re-selection from the pinned native census reads 5,678 directed routes and partitions the 1,019 with one closed top and no light trace into 778 coupled-loop, 61 factorised open-Higgs (released 33 + 28) and 180 factorised closed-Higgs routes. Of the 180, 52 are vacuum-polarization insertions on a tree gluon line (26 gluon + 26 ghost on 26 dressed parents, 20 one-loop parents, six classes, both beam routings 12 + 12); 128 are excluded (92 with an open-top propagator in the second loop, 18 gauge/ghost vertex corrections, 18 four-gluon contact bubbles). The 52 share no native ID with the 61.",
-      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records). There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable.",
+      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records), and release 01434fb the 18 gauge/ghost triangle vertices (tri18 records), equally separate. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
       "source_ids": [
@@ -32239,7 +32563,8 @@
         "chv-selection",
         "chv-readme",
         "chv-verify",
-        "sh61-release"
+        "sh61-release",
+        "tri18-results"
       ],
       "measurements": [
         {
@@ -34769,7 +35094,7 @@
       "kind": "internal",
       "label": "8 of the 92 closed-Higgs open-top routes · internal open-top self-energies (Class A), disjoint from B28/C32/D24, 18/18, 52, 61 and 778",
       "summary": "The pinned public census (5,678 directed routes; 1,019 with one closed top and no light trace = 778 coupled + 61 open-Higgs + 180 closed-Higgs) splits the 92 closed-Higgs routes with an open top in the second loop into A = 8 internal open-top self-energies, B = 28 abelian and C = 32 non-abelian top-vertex triangles and D = 8 + 8 + 8 boxes. The released Class A is D5249, D5272, D5296, D5308, D5411, D5425, D5532 and D5543: the Higgs couples to a closed top loop on one beam gluon and the open top line carries a one-loop QCD self-energy on its internal propagator. They form four orientation pairs (D5249/D5308 and D5532/D5543 with the closed top on g2, D5272/D5296 and D5411/D5425 on g1), distinct directed graphs with equal values, each counted once. The 8 share no ID with the 52 VP, the 61 (checked as 33 + 28 from the two pinned public files), the 18 four-gluon contacts, the 18 gauge/ghost triangles, the 778 or the 84 other open-top routes.",
-      "scope": "Census only; it does not make the 8 a gauge-invariant set. The 84 other open-top routes, the 18 + 18 and the 778 are not computed. The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed.",
+      "scope": "Census only; it does not make the 8 a gauge-invariant set. At 89e6d07 the 84 other open-top routes, the 18 + 18 and the 778 were not computed; release 01434fb later computes the 18 gauge/ghost triangles as a separate subset (tri18 records). The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV², both exact transports of one μ = mₜ computation.",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (T_F = 1/2), no initial averages, per unit nₕ with nₗ = 0; gluon polarisations with the reference of the public points (the opposite beam, as in the 28/61 releases). Raw measure i/(16π²) per loop; exp = e^{2γ_E ε} · raw. Release input convention: binary64 public momenta with p5 := p1 + p2 − p3 − p4 in Born and loops. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -35826,14 +36151,15 @@
       "kind": "external",
       "label": "gg open-top self-energies 8 · signed UV, mass and self-energy anchors, MadLoop Born and parents (ε⁰), UV-pole operator, Ward pairs",
       "summary": "The self-energy reproduces the MS-bar Z₂Z_m pole cancellation (bare p̸ coefficient +1, mass −4 against counterterms −1, +4; residual 7 × 10⁻⁵⁹), the on-shell mass shift of Tarrach and Gray–Broadhurst–Grafe–Schilcher 3/ε + 4 + (8 + π²/4)ε to 2 × 10⁻⁴¹, and the optical theorem at the timelike point s = 4m² with matching sign (2Im forward = phase space = −1.0755 × 10⁴, 3 × 10⁻⁵⁸). The ε⁻¹ of every graph and helicity equals (C_F/16π²)(−1 + 3m∂/∂m)M1|ε⁰ (≤ 2.2 × 10⁻²⁹), which pins the sign and 1/(16π²) to the MadLoop-anchored one-loop parent. MadLoop agrees with the Born to ≤ 1.2 × 10⁻¹⁴ and with the parents at ε⁰ to ≤ 3.5 × 10⁻¹⁵ per helicity over the Born. A Ward test with the closed-beam gluon polarisation replaced by its momentum leaves ≤ 1.5 × 10⁻²⁴ per orientation pair. The verifier rejects all 22 targeted corruptions (self-energy sign, 1/16π², mass term, D → 4, binary64 colour, dropped or swapped graphs, …).",
-      "scope": "Benchmark reach: MadLoop checks the Born and the one-loop parents at ε⁰ only (verify.py compares the ε⁰ parent; the README list of ε⁰…ε² refers to the depth the two-loop ε¹ needs). This fixes the two-loop ε⁻¹ externally; the parent ε¹, ε² behind the two-loop ε⁰, ε¹ are confirmed by the independent blind predictions (ot8-review), not by MadLoop. The Ward pair test is the package's own; no external input checks individual graphs at ε⁰ or ε¹.",
+      "scope": "Benchmark reach: MadLoop checks the Born and only the finite (ε⁰) coefficient of each undressed one-loop parent; the docs-only commit 106aa13 corrects the package README to say so (largest per-helicity differences over the Born 2.443 × 10⁻¹⁵ at 500 GeV and 3.460 × 10⁻¹⁵ at 1 TeV); the parent ε¹, ε² remain confirmed by the independent Compton calculation, not by MadLoop. No value, check or status changed. This fixes the two-loop ε⁻¹ externally; the parent ε¹, ε² behind the two-loop ε⁰, ε¹ are confirmed by the independent blind predictions (ot8-review), not by MadLoop. The Ward pair test is the package's own; no external input checks individual graphs at ε⁰ or ε¹.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV², both exact transports of one μ = mₜ computation.",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (T_F = 1/2), no initial averages, per unit nₕ with nₗ = 0; gluon polarisations with the reference of the public points (the opposite beam, as in the 28/61 releases). Raw measure i/(16π²) per loop; exp = e^{2γ_E ε} · raw. Release input convention: binary64 public momenta with p5 := p1 + p2 − p3 − p4 in Born and loops. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
         "ot8-results",
         "ot8-readme",
         "ot8-verify",
-        "ot8-numerics"
+        "ot8-numerics",
+        "ot8-readme-106aa13"
       ],
       "measurements": [
         {
@@ -36810,6 +37136,2215 @@
             "controls",
             "spin_sum_gg/bare",
             "wrong_sheet_nl2_spin_sum_shift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-scope",
+      "kind": "internal",
+      "label": "18 of 180 closed-Higgs gg routes · gluon/ghost triangle vertices (6 gluon + 12 ghost, classes A/B/C), disjoint from the 52 VP, 18 contacts, 92 open-top, 61 and 778",
+      "summary": "A standard-library re-selection from the pinned native census (5,678 directed routes) through the released 52-graph selector splits the 180 closed-Higgs routes into 52 vacuum-polarization + 18 triangle-vertex + 18 four-gluon contact + 92 open-top routes, disjoint by directed ID. The 18 are the routes whose second loop is a one-loop gluon or Faddeev–Popov ghost three-point vertex on a closed top carrying the Higgs: class A (g1, g2, s-channel gluon; MadLoop parent TriangleS) D0766 D0767 + ghosts D0163 D0164 D0168 D0169; class B (g1, R₂ and K lines; TriangleR2) D0831 D0834 + D0182 D0185 D0188 D0191; class C (g2, R₁ and K lines; TriangleR1) D0873 D0876 + D0210 D0213 D0216 D0219. Gluon routes carry −1, ghost routes +1. Each pair differs only in the closed-top direction and is equal per helicity; the two ghost-flow orders are equal on the transverse external states used here but not as tensors. All 18 have six unit propagator powers and rank 6; none is scaleless.",
+      "scope": "Census only; it does not make the 18 a gauge-invariant set. These triangle vertices are a family distinct from the 52 VP insertions (#234), the 18 four-gluon contacts and the 92 routes with an open top in the second loop (of which only the 8 Class-A self-energies are released); the contacts and the other 84 open-top routes have no released value here. The released sets 61, 52, 8 and 18 are never summed.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-selection",
+        "tri18-readme",
+        "tri18-verify",
+        "chv-selection"
+      ],
+      "measurements": [
+        {
+          "label": "All directed routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "all_routes"
+          ]
+        },
+        {
+          "label": "Closed-Higgs routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "closed_H_180"
+          ]
+        },
+        {
+          "label": "of which gluon/ghost triangle vertices (this release)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "triangle_vertex_18"
+          ]
+        },
+        {
+          "label": "of which vacuum-polarization insertions (released 52, separate)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "vp_insertion_52"
+          ]
+        },
+        {
+          "label": "of which four-gluon contacts (not released)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "four_gluon_contact_18"
+          ]
+        },
+        {
+          "label": "of which open top in the second loop (8 Class A released separately)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "ledger",
+            "second_loop_with_open_top_92"
+          ]
+        },
+        {
+          "label": "Gluon-loop routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 6,
+          "detail": "results.json inventory.classes[*].gluon: 2 per class (D0766/D0767, D0831/D0834, D0873/D0876); weight −1."
+        },
+        {
+          "label": "Ghost-loop routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 12,
+          "detail": "results.json inventory.classes[*].ghost: 4 per class, two ghost-flow orders × two closed-top orientations; weight +1."
+        },
+        {
+          "label": "Selection equals the producer's",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "selection",
+            "count"
+          ]
+        },
+        {
+          "label": "Shared IDs with the 52 VP",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "overlaps_by_directed_id",
+            "vp_52"
+          ]
+        },
+        {
+          "label": "Shared IDs with the 18 four-gluon contacts",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "overlaps_by_directed_id",
+            "contact_18"
+          ]
+        },
+        {
+          "label": "Shared IDs with the 92 open-top routes (incl. Class A)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "overlaps_by_directed_id",
+            "open_top_92"
+          ]
+        },
+        {
+          "label": "Shared IDs with the released 61",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "overlaps_by_directed_id",
+            "released_61"
+          ]
+        },
+        {
+          "label": "Shared IDs with the 778 coupled routes",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "tri18-results",
+            "inventory",
+            "overlaps_by_directed_id",
+            "nonfactorised_778"
+          ]
+        },
+        {
+          "label": "Closed-top orientation partners · max relative difference per helicity",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "symmetries",
+            "closed_top_partners_max_rel_per_helicity"
+          ]
+        },
+        {
+          "label": "Ghost-flow orientations · max relative difference per helicity (transverse states only)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "symmetries",
+            "ghost_flow_orientations_max_rel_per_helicity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-finite",
+      "kind": "internal",
+      "label": "gg closed-Higgs triangle vertices 18 · signed finite 2Re and 2Im with radii, both events and scales, raw and exp, classes and gluon/ghost split",
+      "summary": "All 18 graphs give the bare finite raw 2Re at μ = mₜ of −7.184384791 × 10⁻⁷ ± 7.8 × 10⁻²⁰ GeV⁻² at the archived 500 GeV event and −3.754851286 × 10⁻⁷ ± 1.7 × 10⁻²⁰ GeV⁻² at the authors' 1 TeV event, with 2Im ε⁰ = +3.181491071 × 10⁻⁶ ± 1.2 × 10⁻¹⁹ and −5.788389497 × 10⁻⁸ ± 1.2 × 10⁻²⁰. The finite part is complex because the closed top of class A is cut (s and K above 4mₜ²). Class A dominates at 500 GeV (−1.173393170 × 10⁻⁶) against B +3.668626492 × 10⁻⁷ and C +8.809204138 × 10⁻⁸; at 1 TeV A −3.549047022 × 10⁻⁷, B +9.118991554 × 10⁻⁸, C −1.117703420 × 10⁻⁷. Every value is shown with its own radius; μ² = 1 GeV² and exp follow below. Radii are 7 × 10⁻¹² relative at most.",
+      "scope": "A nominal opposite-beam, gauge-dependent, bare HV nₕ¹nₗ⁰ subset of the gg two-loop Born interference: no physical subtotal, no gauge-invariant combination, and nothing to add to the 52 VP, the 8 Class-A self-energies, the 61 open-Higgs routes or any other set. The gluon/ghost and class splits are themselves reference dependent (tri18-controls). The gg nₗ⁰ two-loop Born cell stays partial; no coverage status changes.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-readme",
+        "tri18-verify"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 18 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 18 · 2Re ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 18 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · all 18 · 2Im ε⁰ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "exp",
+            "0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class A (s vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "A_s_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class B (g1 vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "B_g1_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · class C (g2 vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "C_g2_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · 6 gluon loops · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "loop|g",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · 12 ghost loops · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "loop|gh",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class A (s vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "A_s_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class B (g1 vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "B_g1_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · class C (g2 vertex) · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "C_g2_vertex",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 6 gluon loops · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "loop|g",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 12 ghost loops · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "loop|gh",
+            "raw",
+            "0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁰ · quadrature part of u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "components_two_re",
+            "quadrature"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁰ · kinematic floor part of u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "components_two_re",
+            "kinematic"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁰ · storage part of u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "0",
+            "components_two_re",
+            "storage"
+          ]
+        },
+        {
+          "label": "Spin-colour-summed Born · 500 GeV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "born_sum_GeV_minus2"
+          ]
+        },
+        {
+          "label": "Spin-colour-summed Born · 1 TeV",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "born_sum_GeV_minus2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-orders",
+      "kind": "internal",
+      "label": "gg closed-Higgs triangle vertices 18 · pole (ε⁻², ε⁻¹) and positive-order (ε¹) coefficients, analytic zeros and the 1 TeV pole cancellation",
+      "summary": "Raw μ = mₜ, all 18: at 500 GeV 2Re ε⁻² = +1.579006423 × 10⁻⁷, ε⁻¹ = +1.327538945 × 10⁻⁶, ε¹ = −4.700355752 × 10⁻⁶; at 1 TeV +1.944816386 × 10⁻⁸, −6.451249171 × 10⁻⁹ and +4.626941162 × 10⁻⁷ GeV⁻², each with its own radius (both parts, both scales, below). Only the two class-A gluon graphs have an ε⁻² (two on-shell gluons on a massless triangle); ε⁻⁴ and ε⁻³ vanish for all graphs, ε⁻² for the other 16 per helicity, and Im ε⁻¹ of the eight B/C ghost graphs after the helicity sum (single helicities up to 4.8 %). These are exact zeros with stored dust ≤ 2.3 × 10⁻³² of the graph scale against ≥ 2.1 × 10⁻⁴ for any untagged component; the independent reference vanishes there to 1.9 × 10⁻³⁵. The 1 TeV 2Re ε⁻¹ is a genuine 13.6-fold cancellation between classes (14.1-fold between helicities), with radius set by the pre-cancellation size.",
+      "scope": "Bare, unsubtracted coefficients of a gauge-dependent subset: the poles are not an IR or UV pole check of any physical amplitude and are not compared with a Catani-type prediction. ε¹ of the class-A gluon graphs needs the massive closed-top parent through ε³ (tri18-reference); MadLoop anchors only the parent ε⁰. Values carry the same scope as tri18-finite and are never combined with other sets.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-readme",
+        "tri18-verify"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁻² radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε⁻¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all 18 · 2Re ε¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻² radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · all 18 · 2Re ε¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁻² radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε⁻¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all 18 · 2Re ε¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁻²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻² radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-2",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε⁻¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "-1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Im ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · all 18 · 2Re ε¹ radius u",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mu1",
+            "buckets",
+            "all_selected",
+            "raw",
+            "1",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · all 18 · 2Re ε¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "all_selected",
+            "exp",
+            "1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV · raw · class B · 2Re ε⁻² (analytic zero)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "archived|mt",
+            "buckets",
+            "B_g1_vertex",
+            "raw",
+            "-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Re ε⁻¹ · class A",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "A_s_vertex",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Re ε⁻¹ · class B",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "B_g1_vertex",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Re ε⁻¹ · class C",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "points",
+            "1TeV|mt",
+            "buckets",
+            "C_g2_vertex",
+            "raw",
+            "-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV ε⁻¹ 2Re · class cancellation Σ|class| / |total|",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "conditioning",
+            "1TeV|mt",
+            "-1|two_re",
+            "class_cancellation"
+          ]
+        },
+        {
+          "label": "1 TeV ε⁻¹ 2Re · helicity cancellation",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "conditioning",
+            "1TeV|mt",
+            "-1|two_re",
+            "helicity_cancellation"
+          ]
+        },
+        {
+          "label": "Largest stored dust on an analytic-zero tag (relative to graph scale)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "analytic_zeros",
+            "max_stored_dust_rel_to_graph_scale"
+          ]
+        },
+        {
+          "label": "Smallest untagged component (relative to graph scale)",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "analytic_zeros",
+            "smallest_untagged_component_rel"
+          ]
+        },
+        {
+          "label": "Independent reference on the analytic-zero tags (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "reference_on_analytic_zeros_max_rel"
+          ]
+        },
+        {
+          "label": "B/C ghost Im ε⁻¹ · largest single helicity (zero only after the sum)",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "analytic_zeros",
+            "B_C_ghost_Im_eps-1_largest_single_helicity_rel"
+          ]
+        },
+        {
+          "label": "μ law · max relative per graph and helicity, 500 GeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "mu_law",
+            "archived",
+            "max_rel_per_graph_helicity"
+          ]
+        },
+        {
+          "label": "exp law · max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "assembly",
+            "exp_law"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-errors",
+      "kind": "independent",
+      "label": "gg closed-Higgs triangle vertices 18 · componentwise radii tested against the independent high-precision reference (0/512 exceeded), before/after the review",
+      "summary": "Every non-zero component carries u = 2 × Σ_graphs |2(prod − var)| (production vs a 56/64-point, fixed-λ variation, factor 2 on ⟨B|M2⟩ restored and a safety factor 2) + 10⁻¹⁴ L (kinematic floor on the pre-cancellation size L) + 2⁻⁵² L (storage), propagated linearly through the μ and exp transports and through every subtotal. Against the reviewer's independent 32-digit reference the true error exceeds no radius: 0 of 512 non-zero components in 320 complex entries (4 points × raw/exp × 10 buckets × ε⁻²…ε¹), worst ratio 0.339. Before review the producer's single quoted error per μ = mₜ raw entry was exceeded in 32 of 32 entries and in 14 of 32 even when doubled (11 were literal zeros; at 500 GeV ε⁻¹ u(all) was below u(A)); the verifier recomputes both counts. Dropping the floor, or taking it relative to the cancelled component, fails the test.",
+      "scope": "The radii are conservative bounds tested against one independent evaluation, not a statistical confidence level. Blind status differs: the reviewer's predictions were frozen before seeing producer numbers (tri18-reference), whereas the 32-digit reference used here is post-exposure, and the factor 2 and the floor were chosen with knowledge of the review (the 0.98× true/|prod − var| ratio and the measured fixture shifts of 2.7–3.8 × 10⁻¹⁵). The 0/512 is therefore a consistency test of the adopted model, not a blind prediction.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-readme",
+        "tri18-verify",
+        "tri18-reference"
+      ],
+      "measurements": [
+        {
+          "label": "Non-zero components tested",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "nonzero_components_tested"
+          ]
+        },
+        {
+          "label": "Complex entries tested",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "complex_entries_all_buckets"
+          ]
+        },
+        {
+          "label": "Exceedances (true error > radius)",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "exceedances"
+          ]
+        },
+        {
+          "label": "Worst true error / radius",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "worst_ratio_true_error_over_radius"
+          ]
+        },
+        {
+          "label": "Worst true error / radius · classes and total only",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_vs_independent",
+            "worst_core_ratio"
+          ]
+        },
+        {
+          "label": "Before · μ = mₜ raw entries",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "candidate_radii_OBJ1",
+            "mt_raw_entries"
+          ]
+        },
+        {
+          "label": "Before · quoted error exceeded",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "candidate_radii_OBJ1",
+            "exceed_quoted"
+          ]
+        },
+        {
+          "label": "Before · exceeded even when doubled",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "candidate_radii_OBJ1",
+            "exceed_twice_quoted"
+          ]
+        },
+        {
+          "label": "Before · literal zero quoted",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "candidate_radii_OBJ1",
+            "quoted_literal_zero"
+          ]
+        },
+        {
+          "label": "Subtotal radius ≥ each class radius · entries checked",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "uncertainty_structure",
+            "all_selected_ge_each_class_checked"
+          ]
+        },
+        {
+          "label": "Error model · safety factor",
+          "kind": "other",
+          "unit": "1",
+          "ref": [
+            "tri18-results",
+            "error_model",
+            "margin"
+          ]
+        },
+        {
+          "label": "Error model · kinematic floor relative to L",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "error_model",
+            "kinematic_floor_rel"
+          ]
+        },
+        {
+          "label": "Production vs variation · max |2Δ| / L, 500 GeV (gate 10⁻¹²)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "quadrature_convergence",
+            "max_abs_2delta_over_L",
+            "archived"
+          ]
+        },
+        {
+          "label": "Production vs variation · max |2Δ| / L, 1 TeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "quadrature_convergence",
+            "max_abs_2delta_over_L",
+            "1TeV"
+          ]
+        },
+        {
+          "label": "Assembly · helicity closure",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "assembly",
+            "helicity_closure"
+          ]
+        },
+        {
+          "label": "Assembly · subset sums",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "assembly",
+            "subset_sums"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-reference",
+      "kind": "independent",
+      "label": "gg closed-Higgs triangle vertices 18 · blind predictions, ε³-deep closed-top Higgs-triangle reference, +i0 branch, exact-D vertex and MadLoop parents (ε⁰ only)",
+      "summary": "Before seeing any producer number the reviewer froze predictions for all four points, both measures, all classes and helicities (SHA-256 08485e78…30d2). They agree with production to ≤ 4.5 × 10⁻¹² relative except archived class A (≤ 2.7 × 10⁻⁸), where the blind contour had a kink near K/4mₜ² = 1.021 (own error 3 × 10⁻⁹…10⁻⁷); that record is historical, not the error reference. The reviewer's post-exposure 32-digit smooth-contour evaluation of the closed-top Higgs triangle carries the massive parent through ε³: the class-A gluon vertex starts at ε⁻², so its ε⁰ needs the parent through ε² and its ε¹ through ε³ (dropping ε² shifts class A ε⁰ by 14 % / 19 %, dropping ε³ the all-18 ε¹ by 9 % / 8 % at 500 GeV / 1 TeV); production agrees to about 10⁻¹⁴. Branch: the corrected +i0 control reverses the whole contour deformation (λ → −λ in Z, Jacobian, xⁿ and Δ(Z)); every class-A atom equals the exact conjugate of its −i0 atom (difference 0), flip and conjugate-atom routes agree, B/C are unchanged, and the class values match the reviewer's independent +i0 values to 9.6 × 10⁻¹⁵ / 6.6 × 10⁻¹⁵. The exact-D gluon and ghost form factors equal a Passarino–Veltman reduction in 144 comparisons (D = 5…8, zero residual). MadLoop checks the one-loop parents TriangleS/R2/R1 at ε⁰ only: class sums ≤ 2.1 × 10⁻¹² relative, per helicity ≤ 3.9 × 10⁻¹⁵ of the Born, parent poles exactly 0.",
+      "scope": "MadLoop says nothing about the positive ε orders of the parents or about the two-loop vertex; those rest on the reviewer's ε³ reference, which shares the public events and graph definitions with the producer and is post-exposure. The README's ≤ 2.3 × 10⁻¹⁵ per-helicity MadLoop figure is the 500 GeV maximum; results.json records up to 3.85 × 10⁻¹⁵ at 1 TeV (class B), shown here. The producer's two-scale engine is not defined at coincident virtualities A = B, which no graph reaches at either event (the reviewer showed the limit is smooth).",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-readme",
+        "tri18-blind",
+        "tri18-reference",
+        "tri18-review",
+        "tri18-plus-i0",
+        "tri18-verify"
+      ],
+      "measurements": [
+        {
+          "label": "Blind vs production · worst relative, all but archived class A",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "blind_prediction",
+            "all_other_worst"
+          ]
+        },
+        {
+          "label": "Blind vs production · archived class A (kinked blind contour)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "blind_prediction",
+            "archived_class_A_worst"
+          ]
+        },
+        {
+          "label": "Class A ε⁰ shift if the closed top's ε² is dropped · 500 GeV",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.14,
+          "detail": "Transcribed from README 'Independent evidence and its scope' (reviewer's ε³-deep reference): 14 % at the archived event, 19 % at 1 TeV."
+        },
+        {
+          "label": "Class A ε⁰ shift if the closed top's ε² is dropped · 1 TeV",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.19,
+          "detail": "Transcribed from README 'Independent evidence and its scope'."
+        },
+        {
+          "label": "All-18 ε¹ shift if the closed top's ε³ is dropped · 500 GeV",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.09,
+          "detail": "Transcribed from README 'Independent evidence and its scope': 9 % at the archived event, 8 % at 1 TeV."
+        },
+        {
+          "label": "All-18 ε¹ shift if the closed top's ε³ is dropped · 1 TeV",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.08,
+          "detail": "Transcribed from README 'Independent evidence and its scope'."
+        },
+        {
+          "label": "+i0 · atom identity with exact conjugate, 500 GeV (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "atom_identity_max_rel"
+          ]
+        },
+        {
+          "label": "+i0 · flip vs conjugate atoms per graph and helicity, 500 GeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "flip_vs_conj_atoms_max_rel_per_graph_helicity"
+          ]
+        },
+        {
+          "label": "+i0 · vs reviewer's independent +i0, 500 GeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "vs_independent_review_max_rel"
+          ]
+        },
+        {
+          "label": "+i0 · vs reviewer's independent +i0, 1 TeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "1TeV",
+            "vs_independent_review_max_rel"
+          ]
+        },
+        {
+          "label": "+i0 corrected control · 500 GeV all 18 raw 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.59306e-07,
+          "detail": "README generated plus_i0 table (production −i0: −7.18438 × 10⁻⁷); a control, not a result."
+        },
+        {
+          "label": "Exact-D vertex vs PV · comparisons (zero residual)",
+          "kind": "count",
+          "unit": "comparisons",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "vertex_and_atoms_producer",
+            "1TeV",
+            "V1_exact_comparisons"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleS · 500 GeV class relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "archived",
+            "A_s_vertex",
+            "class_rel"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleR2 · 500 GeV class relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "archived",
+            "B_g1_vertex",
+            "class_rel"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleR1 · 500 GeV class relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "archived",
+            "C_g2_vertex",
+            "class_rel"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleR2 · 1 TeV per helicity / Born (largest)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "1TeV",
+            "B_g1_vertex",
+            "per_helicity_max_over_born"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleR2 · 500 GeV per helicity / Born",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "archived",
+            "B_g1_vertex",
+            "per_helicity_max_over_born"
+          ]
+        },
+        {
+          "label": "MadLoop parent TriangleS · parent pole (max abs)",
+          "kind": "accuracy",
+          "unit": "1",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "parents_vs_madloop",
+            "archived",
+            "A_s_vertex",
+            "parent_pole_max_abs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tri18-controls",
+      "kind": "internal",
+      "label": "gg closed-Higgs triangle vertices 18 · polarisation reference, ghost sign, sheet controls and the superseded non-holomorphic control",
+      "summary": "With the top momentum instead of the opposite beam as polarisation reference the Born is unchanged but raw 2Re ε⁰ moves by 2.4 % (A), 0.05 % (B), 0.5 % (C) and 4.0 % (all 18) at 500 GeV and by 115 %, 67 %, 195 % and 151 % at 1 TeV, where classes change sign: gauge dependence of a partial set, not an error. Flipping the ghost sign changes the all-18 ε⁰ by 4.2 %. Conjugating the massless vertex loop turns B and C into the exact conjugate of production (2.9 × 10⁻³³), since their closed top is below threshold. Replacing the g1 polarisation by p1 removes class C to 9.8 × 10⁻³⁴. History: the producer's original conj_massive control conjugated only Δ(Z) on the −i0 contour, a non-holomorphic integrand and not the +i0 branch; it differs from the corrected +i0 values by 35.1 % on class A and 21.5 % on all 18 ε⁰ at 500 GeV (atoms 3.9–9.5 %, one 150 %). It ships unchanged, marked superseded, and production never used it.",
+      "scope": "Controls at the archived event, μ = mₜ, unless stated; none is part of the results. The producer's Slavnov–Taylor contractions are shipped as evidence only: the review showed them blind to transverse changes and to class A in this gauge. Only the nominal reference is published.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
+      "source_ids": [
+        "tri18-results",
+        "tri18-readme",
+        "tri18-plus-i0",
+        "tri18-pins",
+        "tri18-verify"
+      ],
+      "measurements": [
+        {
+          "label": "Reference → top · 500 GeV all 18 · relative change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "reference_vector_raw_2Re_eps0",
+            "archived",
+            "all_selected",
+            "rel"
+          ]
+        },
+        {
+          "label": "Reference → top · 500 GeV all 18 · raw 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "reference_vector_raw_2Re_eps0",
+            "archived",
+            "all_selected",
+            "top_momentum"
+          ]
+        },
+        {
+          "label": "Reference → top · 1 TeV all 18 · relative change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "reference_vector_raw_2Re_eps0",
+            "1TeV",
+            "all_selected",
+            "rel"
+          ]
+        },
+        {
+          "label": "Reference → top · 1 TeV class C · relative change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "reference_vector_raw_2Re_eps0",
+            "1TeV",
+            "C_g2_vertex",
+            "rel"
+          ]
+        },
+        {
+          "label": "Ghost sign +1 · all 18 ε⁰ relative change",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "ghost_sign_plus1_rel_eps0_all"
+          ]
+        },
+        {
+          "label": "Massless-loop conjugation · B/C equal conjugate (max relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "conj_massless_loop_i0",
+            "B_C_equal_conjugate_of_production_max_rel"
+          ]
+        },
+        {
+          "label": "g1 polarisation → p1 · class C (max abs)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "controls",
+            "eps1_to_p1",
+            "class_C_max_abs"
+          ]
+        },
+        {
+          "label": "Superseded conj_massive · class A ε⁰ relative error",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "superseded_control_eps0_rel_error",
+            "A_s_vertex"
+          ]
+        },
+        {
+          "label": "Superseded conj_massive · all 18 ε⁰ relative error",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "superseded_control_eps0_rel_error",
+            "all_selected"
+          ]
+        },
+        {
+          "label": "Superseded conj_massive · B relative error",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "superseded_control_eps0_rel_error",
+            "B_g1_vertex"
+          ]
+        },
+        {
+          "label": "+i0 · B/C change, 500 GeV",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "tri18-results",
+            "checks",
+            "plus_i0_closed_top",
+            "archived",
+            "B_C_change"
           ]
         }
       ]
