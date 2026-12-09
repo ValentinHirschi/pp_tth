@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "5ffacaf1ef0cb6438808927487d3d1574a8f500d",
+  "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1044,6 +1044,46 @@
       "id": "hh-cdr-joined",
       "title": "CDR quadratic · exact committed-archive timing and verification",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/efb13861ed8401fb8c55e182376cc08771077079"
+    },
+    {
+      "id": "raw500",
+      "title": "Original 500 GeV Cartesian numerators · sources and conversion",
+      "path": "benchmarks/oracle/raw_cartesian_500/README.md",
+      "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c"
+    },
+    {
+      "id": "raw500-inputs",
+      "title": "Five fitted Cartesian sources and fourteen sealed archive members",
+      "path": "benchmarks/oracle/raw_cartesian_500/sources.json",
+      "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c"
+    },
+    {
+      "id": "raw500-result",
+      "title": "All-helicity numerator packets · hashes, coefficients and signed controls",
+      "path": "benchmarks/oracle/raw_cartesian_500/verification.json",
+      "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c"
+    },
+    {
+      "id": "raw500-review",
+      "title": "Independent spin-dimension degree, charge, H11 and graph-routing checks",
+      "path": "benchmarks/oracle/raw_cartesian_500/independent-review.json",
+      "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c"
+    },
+    {
+      "id": "raw500-build",
+      "title": "Rebuilt converter and fixed-event replay · measured wall and CPU",
+      "path": "benchmarks/oracle/raw_cartesian_500/build-verification.json",
+      "revision": "c54b948fe26e9bce1d9d6de1fa33a70472d24d7c"
+    },
+    {
+      "id": "raw500-exact",
+      "title": "Exact committed Cartesian archive · timings of both native executables",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/20a3dab9d84c55531c2cd4eca4e8a257e9da242a"
+    },
+    {
+      "id": "raw500-board",
+      "title": "Project board #212 · restored fixed-event Cartesian numerators",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/212"
     }
   ],
   "milestones": [
@@ -2190,6 +2230,138 @@
     }
   ],
   "stages": [
+    {
+      "id": "raw500-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "500 GeV Cartesian fits to signed numerator packets · build and converter replay",
+      "summary": "A cold locked build of the native converter and a separate single-threaded complete numerical replay were timed. The exact committed source archive was also replayed independently with the historical executable and its source-built replacement.",
+      "scope": "These jobs start from the five archived fits and stop at the three signed all-helicity packets. The two converter runs are alternative replays of one event. Downstream rational IBP reconstruction, projection onto transported masters and full-amplitude evaluation have separate costs.",
+      "event": "Archived 500 GeV gg → tt̄H event, with 16 physical helicities.",
+      "convention": "The measured compiler and its two jobs produced the native executable. Numerical replay clocks cover validated source extraction, conversions and signed controls. User plus system seconds give aggregate process CPU.",
+      "source_ids": [
+        "raw500",
+        "raw500-build",
+        "raw500-exact",
+        "raw500-result",
+        "raw500-board"
+      ],
+      "measurements": [
+        {
+          "label": "Cold offline locked two-job converter build · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "build_wall_user_system_seconds",
+            "real"
+          ]
+        },
+        {
+          "label": "Cold offline locked two-job converter build · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "build_wall_user_system_seconds",
+            "user"
+          ]
+        },
+        {
+          "label": "Cold offline locked two-job converter build · system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "build_wall_user_system_seconds",
+            "sys"
+          ]
+        },
+        {
+          "label": "Single-thread source-built packet replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "complete_rebuilt_script_wall_user_system_seconds",
+            "real"
+          ]
+        },
+        {
+          "label": "Single-thread source-built packet replay · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "complete_rebuilt_script_wall_user_system_seconds",
+            "user"
+          ]
+        },
+        {
+          "label": "Single-thread source-built packet replay · system CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "complete_rebuilt_script_wall_user_system_seconds",
+            "sys"
+          ]
+        },
+        {
+          "label": "Historical converter · exact committed packet replay wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 183.57
+        },
+        {
+          "label": "Historical converter · exact committed replay process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 181.20000000000002
+        },
+        {
+          "label": "Rebuilt converter · exact committed packet replay wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 181.47
+        },
+        {
+          "label": "Rebuilt converter · exact committed replay process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 179.07
+        },
+        {
+          "label": "Pair sum · 32 conversions",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "fresh_export_with_rebuilt_binary_stage_seconds",
+            "pair_sum_32_conversions_seconds"
+          ]
+        },
+        {
+          "label": "Orientation difference · 32 conversions",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "fresh_export_with_rebuilt_binary_stage_seconds",
+            "signed_difference_from_32_conversions_seconds"
+          ]
+        },
+        {
+          "label": "D0496 · two fits and five Cartesian controls",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "raw500-build",
+            "fresh_export_with_rebuilt_binary_stage_seconds",
+            "D0496_two_fits_32_spins_and_five_Cartesian_controls_seconds"
+          ]
+        }
+      ]
+    },
     {
       "id": "hh-cdr-cost",
       "stage": "Amplitude evaluation",
@@ -5834,6 +6006,153 @@
     }
   ],
   "checks": [
+    {
+      "id": "raw500-packets",
+      "kind": "internal",
+      "label": "500 GeV Cartesian sources · three all-helicity packets reproduced byte for byte",
+      "summary": "Five original fixed-event fits reproduce the signed D0937 + D0939 and D0939 − D0937 light-box packets and the D0496 zero-light packet. Each has four real/imaginary ε⁰ and ε¹ coefficient fields over all 16 helicities. D0496 also includes three colour/spin controls.",
+      "scope": "The comparison checks both the exact logical bytes and compressed packet bytes. The restored Cartesian fits and executable supply the numerator inputs for existing reductions at this event. These packets alone supply no new integrated master or Born contribution.",
+      "event": "Archived 500 GeV gg → tt̄H event, with 16 physical helicities.",
+      "convention": "Binary64 dyadics with native oriented graph and colour conventions. The independently known external reference applies to the tree Born projector. The all-helicity loop numerators are checked by source replay and native contractions.",
+      "source_ids": [
+        "raw500",
+        "raw500-inputs",
+        "raw500-result",
+        "raw500-build",
+        "raw500-board"
+      ],
+      "measurements": [
+        {
+          "label": "Light-box pair sum · signed real components",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "raw500-result",
+            "scientific",
+            "signed_scalar_components",
+            "pair_sum"
+          ]
+        },
+        {
+          "label": "D0939 − D0937 · signed real components",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "raw500-result",
+            "scientific",
+            "signed_scalar_components",
+            "orientation_difference"
+          ]
+        },
+        {
+          "label": "D0496 · signed real components including controls",
+          "kind": "count",
+          "unit": "components",
+          "ref": [
+            "raw500-result",
+            "scientific",
+            "signed_scalar_components",
+            "D0496"
+          ]
+        },
+        {
+          "label": "Cartesian fitted inputs",
+          "kind": "count",
+          "unit": "files",
+          "value": 5
+        },
+        {
+          "label": "Sealed Cartesian files, graph reports and DOT files",
+          "kind": "count",
+          "unit": "members",
+          "value": 14
+        },
+        {
+          "label": "Compressed lossless source archive",
+          "kind": "count",
+          "unit": "bytes",
+          "ref": [
+            "raw500-inputs",
+            "packed_archive",
+            "bytes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw500-degree",
+      "kind": "independent",
+      "label": "Spin-dimension degree · D0937/D0939 orientations and D0496 affine slope",
+      "summary": "An exact eight-gamma light-box contraction and an enumeration of all 81 D0496 cubic-gluon routings bound the three graph numerators to degree one in Dₛ at fixed Cartesian loop momenta. Additional native graph contractions tested two new loop configurations per graph at Dₛ = 6, 7, 8 and 9.",
+      "scope": "The D0496 physical ε¹ coefficient b − 3c is retained in the signed packet passed to Laurent transport. The separate D0937 H11 comparison tests the old, unconstrained ε² coefficient before integration. Native checks use the same contraction stack. A fixed-event comparison to MadLoop applies only to the tree Born amplitude.",
+      "event": "Archived 500 GeV gg → tt̄H event, with 16 physical helicities.",
+      "convention": "One complex value per graph, loop configuration and spin dimension gives 24 additional native tests. The H11 variation is a pre-integration fit comparison.",
+      "source_ids": [
+        "raw500",
+        "raw500-result",
+        "raw500-review",
+        "raw500-board"
+      ],
+      "measurements": [
+        {
+          "label": "Exact light-box spin-dimension degree",
+          "kind": "count",
+          "unit": "degree",
+          "ref": [
+            "raw500-review",
+            "exact_8gamma_trace_degree_proof",
+            "exact_degree_in_Ds"
+          ]
+        },
+        {
+          "label": "D0496 cubic tensor routings enumerated",
+          "kind": "count",
+          "unit": "routings",
+          "ref": [
+            "raw500-review",
+            "exact_D0496_cubic_routing_proof",
+            "total_routings"
+          ]
+        },
+        {
+          "label": "D0496 maximum spin-dimension degree",
+          "kind": "count",
+          "unit": "degree",
+          "ref": [
+            "raw500-review",
+            "exact_D0496_cubic_routing_proof",
+            "maximum_degree"
+          ]
+        },
+        {
+          "label": "Extra fixed-loop native complex contractions",
+          "kind": "count",
+          "unit": "values",
+          "value": 24
+        },
+        {
+          "label": "Unconstrained vs certified H11 signed words",
+          "kind": "count",
+          "unit": "words",
+          "ref": [
+            "raw500-review",
+            "independent_unbounded_H11_rows",
+            "signed_words"
+          ]
+        },
+        {
+          "label": "H11 · maximum pre-affine ε² displacement",
+          "kind": "accuracy",
+          "unit": "raw coefficient",
+          "ref": [
+            "raw500-review",
+            "independent_unbounded_H11_rows",
+            "max_abs_shift_before_affine_by_eps",
+            2
+          ]
+        }
+      ]
+    },
     {
       "id": "hh-cdr-gg-archived",
       "kind": "independent",
