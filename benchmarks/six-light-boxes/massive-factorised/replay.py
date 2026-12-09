@@ -258,7 +258,7 @@ def add_sector151(old_fx, census, old_rows, new_rows, old, combined, zero_light,
         "additional_sector151_keys": len(sector_keys),
         "shared_keys_between_three_disjoint_sets": 0,
         "remaining_direct": len(left),
-        "remaining_by_chart": dict(Counter(k[0] for k in left)),
+        "remaining_by_chart": dict(sorted(Counter(k[0] for k in left).items())),
         "per_boundary": projected,
         "s4_minus_s0_six_light_2049": box.physical(
             box.combine(light_series["s4"], light_series["s0"], -1), mt
@@ -353,7 +353,7 @@ def run(controls=False):
             "earlier": box.physical(old[box.CONTROL], mt),
         },
         "small_weight_keys": len(tiny_keys),
-        "census_keys_outside_this_direct_subtotal": dict(remainder),
+        "census_keys_outside_this_direct_subtotal": dict(sorted(remainder.items())),
         "outside_this_subtotal_total": len(remaining),
         "of_these_in_separate_sector151_release": cumulative["additional_sector151_keys"],
         "cumulative_with_sector151": cumulative,
