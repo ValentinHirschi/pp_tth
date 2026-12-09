@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T05:23:41Z",
-    "revision": "fca6eedc72d74a6084219ba8c628673deecefa5b",
+    "timestamp": "2026-12-09T05:31:57Z",
+    "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -119,8 +119,8 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The corresponding bare and full UV-renormalized single-heavy results are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open.",
+      "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -174,7 +174,9 @@
         "hh-release",
         "hh-results",
         "feed245",
-        "feed245-rows"
+        "feed245-rows",
+        "sh33-release",
+        "sh33-table"
       ]
     },
     {
@@ -374,7 +376,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The full finite one-loop square is available. The separate nₕ² Born interference plus heavy one-loop square is complete at both events in bare and five-flavour UV schemes. The remaining zero-light Born–two-loop pieces keep the full constant open.",
-      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference. Both the HV and the CDR nₕ² tables now give bare, five-flavour UV and minimal-hard terms at both events. The bare CDR pole and finite terms use D-dimensional external spins.",
+      "scope": "All-colour finite nₗ⁰ with one massive top includes pure gauge, single-heavy and double-heavy structures. The signed nₕ² totals below are for this monomial alone. The complete two-flavour homogeneous degree-two sum includes this monomial with weight 1. The zero-light terms with zero or one closed top loop still need their own interference. Both the HV and the CDR nₕ² tables now give bare, five-flavour UV and minimal-hard terms at both events. The bare CDR pole and finite terms use D-dimensional external spins. The 33-graph bare single-heavy contribution is now known at five events. The rest of the one-heavy interference and the complete constant remain open.",
       "measurements": [
         {
           "label": "500 GeV · completed nₕ² UV I + S",
@@ -410,7 +412,8 @@
         "hh-results",
         "lh-monomials",
         "hh-cdr-release",
-        "hh-cdr-results"
+        "hh-cdr-results",
+        "sh33-release"
       ]
     },
     {
@@ -745,6 +748,346 @@
     }
   ],
   "stages": [
+    {
+      "id": "sh33-680-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Single-heavy gg · new 680 GeV event from fresh and cached kernels",
+      "summary": "At the fresh rational event, independent one-thread timings were 248.865 s wall and 241.611 s CPU for canonical-only assembly, and 110.704 s wall and 108.952 s CPU for graphwise plus canonical. Each started with an empty bank and integrated all 24 family-power kernels.",
+      "scope": "The all-kernel-reuse passes below are separate executions of the same event. Graphwise acquisition charges the first diagram to request each kernel. The shorter fresh full pass is an observed time in a separate shared-host run. Physical-kernel and contraction timings overlap the reported totals.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "Native timers start with states and routes and end with exportable spin packets. Process startup, compression and final file export lie outside these clocks.",
+      "source_ids": [
+        "sh33-release",
+        "sh33-680",
+        "sh33-cost",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "680 GeV · fresh canonical 3×11 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 248.86537008173764
+        },
+        {
+          "label": "680 GeV · fresh canonical 3×11 · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 241.610618518
+        },
+        {
+          "label": "680 GeV · fresh graphwise and canonical · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 110.70428807009012
+        },
+        {
+          "label": "680 GeV · fresh graphwise and canonical · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 108.95151545700001
+        },
+        {
+          "label": "680 GeV · cached canonical · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 1.5986437173560262
+        },
+        {
+          "label": "680 GeV · cached canonical · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1.702277693
+        },
+        {
+          "label": "680 GeV · cached graphwise and canonical · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.01859977748245
+        },
+        {
+          "label": "680 GeV · cached graphwise and canonical · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6.02871628
+        },
+        {
+          "label": "680 GeV · N34 refinement · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 55.05057101882994
+        },
+        {
+          "label": "680 GeV · N34 refinement · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 54.210192048
+        },
+        {
+          "label": "680 GeV · N34, λ4 refinement · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 55.30109352990985
+        },
+        {
+          "label": "680 GeV · N34, λ4 refinement · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 53.416791212
+        },
+        {
+          "label": "Fresh canonical physical kernels · included wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 246.93749340437353
+        },
+        {
+          "label": "Fresh canonical integrated family-power kernels",
+          "kind": "count",
+          "unit": "kernels",
+          "value": 24
+        },
+        {
+          "label": "Fresh graphwise and canonical physical kernels · included wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 104.96045504324138
+        },
+        {
+          "label": "Fresh graphwise and canonical integrated family-power kernels",
+          "kind": "count",
+          "unit": "kernels",
+          "value": 24
+        },
+        {
+          "label": "Cached full pass · reused family-power kernels",
+          "kind": "count",
+          "unit": "kernels",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "id": "sh33-native-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Single-heavy gg · four other event rebuilds and reused kernel banks",
+      "summary": "Fresh graphwise-plus-canonical release runs took 618.86, 291.44, 77.03 and 87.93 s wall at 500, 640, 700 and 1,000 GeV respectively. The original producer and the subsequent runs have separate timing entries.",
+      "scope": "The 500 GeV μ = 1 GeV pass reused all 24 kernels. The light-bank passes acquired four additional massive kernels each. The original per-ID timings allocate a kernel to its first requesting graph. All totals describe this 33-graph subset at one fixed event.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "One thread on a shared host; wall and process CPU are measured separately. The two 500 GeV scales share a physical event.",
+      "source_ids": [
+        "sh33-release",
+        "sh33-cost",
+        "sh33-provenance"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · empty bank · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 618.8623198214918
+        },
+        {
+          "label": "500 GeV · empty bank · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 551.5073418110001
+        },
+        {
+          "label": "640 GeV · empty bank · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 291.444014005363
+        },
+        {
+          "label": "640 GeV · empty bank · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 284.39196736400004
+        },
+        {
+          "label": "700 GeV · empty bank · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 77.03031547740102
+        },
+        {
+          "label": "700 GeV · empty bank · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 75.587446844
+        },
+        {
+          "label": "1 TeV · empty bank · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 87.92965505085886
+        },
+        {
+          "label": "1 TeV · empty bank · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 86.513364497
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · all 24 reused · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.881270191632211
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · all 24 reused · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5.894313467
+        },
+        {
+          "label": "500 GeV · reuse 20 light kernels, integrate four massive · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.71714658010751
+        },
+        {
+          "label": "500 GeV · reuse 20 light kernels, integrate four massive · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6.5827504370000005
+        },
+        {
+          "label": "640 GeV · reuse 11 light kernels, integrate four massive · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.213464985601604
+        },
+        {
+          "label": "640 GeV · reuse 11 light kernels, integrate four massive · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6.112835510999999
+        },
+        {
+          "label": "700 GeV · reuse 11 light kernels, integrate four massive · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 6.324177627451718
+        },
+        {
+          "label": "700 GeV · reuse 11 light kernels, integrate four massive · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6.236667403
+        },
+        {
+          "label": "500 GeV · all kernels reused · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.605882209725678
+        },
+        {
+          "label": "500 GeV · all kernels reused · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5.650433029
+        },
+        {
+          "label": "1 TeV · all kernels reused · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.617375308647752
+        },
+        {
+          "label": "1 TeV · all kernels reused · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5.626168163000001
+        },
+        {
+          "label": "Historic 500 GeV fresh producer · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 77.42877547256649
+        },
+        {
+          "label": "Historic 500 GeV fresh producer · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 76.30106215
+        },
+        {
+          "label": "Historic 1 TeV fresh producer · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 84.55668804049492
+        },
+        {
+          "label": "Historic 1 TeV fresh producer · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 83.267765821
+        }
+      ]
+    },
+    {
+      "id": "sh33-extern-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "Single-heavy gg · independent current reductions and frozen-data replay",
+      "summary": "The timed independent checks evaluate five events with COLLIER, direct D-dimensional Dirac integration and an independent Passarino–Veltman reduction. The exact-commit standard-library replay checked all six configurations in 3.068 s wall.",
+      "scope": "The COLLIER measurement excludes building its wrapper. The portable replay reads the archived scalar, graph and spin packets, checks stable IDs and reconstructs the signed coefficients and their modelled errors. Each timing refers to the named task.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "The timing fixture supplies process CPU for the three independent integrations. The separately archived public release announcement identifies the exact-commit replay clock.",
+      "source_ids": [
+        "sh33-release",
+        "sh33-cost",
+        "sh33-collier",
+        "sh33-pv",
+        "sh33-dirac",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "COLLIER open currents · five events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.0649
+        },
+        {
+          "label": "COLLIER open currents · five events · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 3.004
+        },
+        {
+          "label": "Independent Dirac triangles and threshold bubble · five events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 77.807
+        },
+        {
+          "label": "Independent Dirac triangles and threshold bubble · five events · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 65.695
+        },
+        {
+          "label": "Independent one-dimensional PV · five events · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.302
+        },
+        {
+          "label": "Independent one-dimensional PV · five events · process CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.298
+        },
+        {
+          "label": "Exact-commit default portable check · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.068
+        }
+      ]
+    },
     {
       "id": "pf501-functions-cost",
       "stage": "Master integrals",
@@ -3584,6 +3927,538 @@
     }
   ],
   "checks": [
+    {
+      "id": "sh33-scope",
+      "kind": "independent",
+      "label": "33 of 1,019 single-heavy gg routes · open-line Higgs current",
+      "summary": "A closed massive bubble and both orientations of a three-gluon triangle each multiply the same eleven open-top currents. Stable IDs select 33 distinct diagrams from the 1,019 routes with one closed top and no light trace.",
+      "scope": "The other 986 routes include coupled loops and closed-line Higgs diagrams. This fixed-event partial result belongs to the bare two-loop Born interference. The single-heavy UV addition and the full one-loop square have their own records. The complete bare and UV-renormalized coefficients require the other graph classes. A hard remainder additionally requires IR subtraction.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "HV, D = 4 − 2ε, Feynman gauge and +i0. Bare 2 Re Σ B* M₂ in GeV⁻² per unit nₕ with nₗ⁰, summed over all 16 physical helicities and SU(3) colours without initial averages. gₛ = |gHtt| = 1. The exponential form multiplies the raw series by exp(2γE ε).",
+      "source_ids": [
+        "sh33-release",
+        "sh33-ids",
+        "sh33-provenance",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "Massive bubble × open-top word",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 11
+        },
+        {
+          "label": "Two directed massive triangles × open-top word",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 22
+        },
+        {
+          "label": "Selected directed graphs",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 33
+        },
+        {
+          "label": "One closed top and no light trace",
+          "kind": "count",
+          "unit": "routes",
+          "value": 1019
+        },
+        {
+          "label": "Complete labelled gg inventory",
+          "kind": "count",
+          "unit": "routes",
+          "value": 5678
+        },
+        {
+          "label": "Other scale-present amputated routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 958
+        }
+      ]
+    },
+    {
+      "id": "sh33-finite",
+      "kind": "independent",
+      "label": "Bare gg single-heavy Born interference · six signed finite configurations",
+      "summary": "At μ = mₜ, the raw 2Re finite term for the 33 diagrams is −2.999471076 × 10⁻⁷ GeV⁻² at 500 GeV, −9.397972370 × 10⁻⁸ at the new unequal-energy 680 GeV chart and −1.958799416 × 10⁻⁸ at the authors’ 1 TeV event.",
+      "scope": "The ε⁻⁴ and ε⁻³ poles vanish structurally; each bubble-plus-triangles triplet cancels its double pole. The published table gives both signed complex components through ε¹ and their separate modelled errors at the two 500 GeV scales and four other fixed events.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "HV, D = 4 − 2ε, Feynman gauge and +i0. Bare 2 Re Σ B* M₂ in GeV⁻² per unit nₕ with nₗ⁰, summed over all 16 physical helicities and SU(3) colours without initial averages. gₛ = |gHtt| = 1. The exponential form multiplies the raw series by exp(2γE ε).",
+      "source_ids": [
+        "sh33-release",
+        "sh33-table",
+        "sh33-ids",
+        "sh33-680",
+        "sh33-errors",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · μ = mₜ · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.999471076153e-07
+        },
+        {
+          "label": "500 GeV · μ = mₜ · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.832058919113e-14
+        },
+        {
+          "label": "500 GeV · μ = mₜ · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.700631132746e-07
+        },
+        {
+          "label": "500 GeV · μ = mₜ · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.556230988119e-14
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.337258086732e-07
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.800582552224e-13
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.038418143327e-07
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.598343433309e-13
+        },
+        {
+          "label": "640 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.072279405188e-07
+        },
+        {
+          "label": "640 GeV · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.351522965901e-13
+        },
+        {
+          "label": "640 GeV · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.370223439581e-07
+        },
+        {
+          "label": "640 GeV · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.402150643096e-13
+        },
+        {
+          "label": "680 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.397972369793e-08
+        },
+        {
+          "label": "680 GeV · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.888688825848e-13
+        },
+        {
+          "label": "680 GeV · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.322850763281e-07
+        },
+        {
+          "label": "680 GeV · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.919608863813e-13
+        },
+        {
+          "label": "700 GeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.641550497136e-08
+        },
+        {
+          "label": "700 GeV · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.992468873316e-13
+        },
+        {
+          "label": "700 GeV · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.420758964043e-08
+        },
+        {
+          "label": "700 GeV · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.985101815207e-13
+        },
+        {
+          "label": "1 TeV · raw finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.958799416001e-08
+        },
+        {
+          "label": "1 TeV · raw finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.609462914897e-13
+        },
+        {
+          "label": "1 TeV · exp finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.694987974607e-08
+        },
+        {
+          "label": "1 TeV · exp finite model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.619282760946e-13
+        }
+      ]
+    },
+    {
+      "id": "sh33-cuts",
+      "kind": "external",
+      "label": "Independent finite real and absorptive branches · COLLIER and massive-loop checks",
+      "summary": "COLLIER 1.2.9 independently reduces all eleven open currents at all five events. A direct D-dimensional triangle integration and threshold-split Passarino–Veltman massive form factors test the closed side through ε². Their product checks each summed triplet’s complex finite value and each directed diagram’s leading poles in 16 helicities.",
+      "scope": "Rotated-beam MadLoop anchors the open currents at 500, 640 and 700 GeV. The new 680 GeV and 1 TeV comparisons have separate external open tensors. The massive bubble’s imaginary part agrees with the physical two-top cut. Reversing the threshold sheet is a rejection test. The two physical polarization references also agree triplet by triplet and on the full sum. A time-like replacement supplies a nonzero Ward control. Native graphwise and Cartesian contractions share scalar kernels.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "2Im Σ B* M₂ in GeV⁻² tests the physical absorptive branch. Independent numerical checks here are specific to the selected bare diagrams and to the stated Laurent orders.",
+      "source_ids": [
+        "sh33-release",
+        "sh33-table",
+        "sh33-review",
+        "sh33-collier",
+        "sh33-pv",
+        "sh33-dirac",
+        "sh33-ward",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · μ = mₜ · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.300555462755e-08
+        },
+        {
+          "label": "500 GeV · μ = mₜ · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.79896113084e-14
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.147346753293e-06
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.589606958647e-13
+        },
+        {
+          "label": "640 GeV · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.617991629901e-08
+        },
+        {
+          "label": "640 GeV · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.464025911511e-13
+        },
+        {
+          "label": "680 GeV · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.608285240729e-08
+        },
+        {
+          "label": "680 GeV · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.324766160318e-13
+        },
+        {
+          "label": "700 GeV · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.425187519645e-08
+        },
+        {
+          "label": "700 GeV · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.187678129315e-13
+        },
+        {
+          "label": "1 TeV · raw finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.737298131221e-08
+        },
+        {
+          "label": "1 TeV · raw finite 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.041044215555e-13
+        },
+        {
+          "label": "Fresh 680 GeV · external finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.397976438388e-08
+        },
+        {
+          "label": "Fresh 680 GeV · external finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.608284032463e-08
+        },
+        {
+          "label": "Authors’ 1 TeV · external finite 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.958794385415e-08
+        },
+        {
+          "label": "Authors’ 1 TeV · external finite 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.737297176938e-08
+        },
+        {
+          "label": "Independent triplet complex ε⁻¹/ε⁰ coefficients per event",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 352
+        },
+        {
+          "label": "Independent directed complex ε⁻²/ε⁻¹ coefficients per event",
+          "kind": "count",
+          "unit": "coefficients",
+          "value": 1056
+        }
+      ]
+    },
+    {
+      "id": "sh33-depth",
+      "kind": "independent",
+      "label": "Single-heavy ε¹ remainder · current depth and componentwise uncertainties",
+      "summary": "The summed massive-vertex pole Wₕ⁽⁻¹⁾ cancels. Each triplet and its total require J⁽⁰⁾ at finite order, then J⁽¹⁾ and Wₕ⁽²⁾J⁽⁻¹⁾ at ε¹. An individual directed ε¹ value also depends on J⁽²⁾. Independent open-current reductions reach J⁽⁰⁾. The ε¹ group values therefore retain native J⁽¹⁾ uncertainty.",
+      "scope": "Grid variations are transported as signed series before taking component magnitudes. The model adds the absolute bubble and remaining closed-vertex shifts to the largest applicable grid triangle bound, independent open residual or N52 refinement. At 500 GeV with μ = 1 GeV the finite 2Im grid shift alone was 2.62 × 10⁻¹⁴ GeV⁻² against a 1.50 × 10⁻¹³ observed discrepancy. The componentwise estimates cover measured comparisons and have empirical scope.",
+      "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
+      "convention": "Raw ε¹ numbers and their modelled absolute errors are displayed for both doubled components. The linked signed table also gives the exponential convention at every order.",
+      "source_ids": [
+        "sh33-release",
+        "sh33-table",
+        "sh33-project",
+        "sh33-errors",
+        "sh33-review",
+        "sh33-board"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · μ = mₜ · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.758538039095e-09
+        },
+        {
+          "label": "500 GeV · μ = mₜ · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.614920098575e-13
+        },
+        {
+          "label": "500 GeV · μ = mₜ · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.892029041369e-07
+        },
+        {
+          "label": "500 GeV · μ = mₜ · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.181804728099e-13
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.167846409124e-05
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.039209813383e-12
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.271136025342e-05
+        },
+        {
+          "label": "500 GeV · μ = 1 GeV · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.682819655109e-12
+        },
+        {
+          "label": "640 GeV · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -4.2279132458e-08
+        },
+        {
+          "label": "640 GeV · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.35414315092e-12
+        },
+        {
+          "label": "640 GeV · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.365538713793e-07
+        },
+        {
+          "label": "640 GeV · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.448556602277e-12
+        },
+        {
+          "label": "680 GeV · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.130753109777e-08
+        },
+        {
+          "label": "680 GeV · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.759524392125e-12
+        },
+        {
+          "label": "680 GeV · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 8.868435345051e-09
+        },
+        {
+          "label": "680 GeV · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.347178086691e-13
+        },
+        {
+          "label": "700 GeV · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.123593456687e-08
+        },
+        {
+          "label": "700 GeV · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.609186143222e-12
+        },
+        {
+          "label": "700 GeV · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.513653322931e-08
+        },
+        {
+          "label": "700 GeV · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.786410782814e-13
+        },
+        {
+          "label": "1 TeV · raw ε¹ 2Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.328085789255e-08
+        },
+        {
+          "label": "1 TeV · ε¹ 2Re model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.556385251819e-12
+        },
+        {
+          "label": "1 TeV · raw ε¹ 2Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.76733980133e-08
+        },
+        {
+          "label": "1 TeV · ε¹ 2Im model error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.347509109256e-12
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · raw finite 2Re signed-grid displacement",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.357650885501e-13
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · raw finite 2Re grid-only triangle bound",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.357650898691e-13
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · raw ε¹ 2Re signed-grid displacement",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.238126652461e-12
+        },
+        {
+          "label": "500 GeV at μ = 1 GeV · raw ε¹ 2Re grid-only triangle bound",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.360363866687e-12
+        }
+      ]
+    },
     {
       "id": "pf501-coverage",
       "kind": "independent",
@@ -8482,7 +9357,7 @@
       "kind": "internal",
       "label": "Single-heavy gg UV counterterm at 500 GeV and 1 TeV",
       "summary": "All four signed counterterms were reconstructed from the one-loop projections and the six UV terms. One-loop coefficients through ε¹ determine the finite term. The conditional absolute estimates propagate the reported scalar and projection errors with the shared heavy amplitude combined before taking absolute values.",
-      "scope": "Unit single-heavy coefficient within nₗ⁰ at nₕ = 1. The bare two-loop interference and the full UV-renormalized single-heavy coefficient are unavailable. Shared scalar systematics, the decimal-to-binary event offset and final rounding have no separate fitted error.",
+      "scope": "Unit single-heavy coefficient within nₗ⁰ at nₕ = 1. The full bare two-loop interference and full UV-renormalized coefficient are open. A later release gives the separate 33-graph bare open-line Higgs current. Shared scalar systematics, the decimal-to-binary event offset and final rounding have no separate fitted error.",
       "event": "Archived 500 GeV and published 1 TeV, each at μ = mₜ and μ = 1 GeV.",
       "convention": "Signed, unaveraged HV 2⟨B|ΔUV⁽²⁾⟩ divided by 2⟨B|B⟩ (16π²)⁻². The physical interference uses the real part. The single-heavy UV addition is reported for five-flavour decoupling with an on-shell top mass and Yukawa coupling.",
       "measurements": [
@@ -8564,7 +9439,8 @@
         "gg-nh-uv-values",
         "gg-nh-replay",
         "gg-nh-independent",
-        "gg-nh-sign-fixed-values"
+        "gg-nh-sign-fixed-values",
+        "sh33-release"
       ]
     },
     {
@@ -10426,6 +11302,102 @@
       "id": "pf501-board",
       "title": "Project board #213 · compiled physical ttH master benchmark",
       "url": "https://lvwerra-physics-board.hf.space/#msg/213"
+    },
+    {
+      "id": "sh33-release",
+      "title": "Bare single-heavy gg open-line Higgs current · conventions and evidence",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/README.md",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-table",
+      "title": "Signed 33-graph results and revised componentwise errors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/results.json",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-ids",
+      "title": "Stable directed IDs and one-heavy route partitions",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-review",
+      "title": "Independent threshold, colour and complex open-current controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/independent-review.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-collier",
+      "title": "Five-event COLLIER open currents · 11 words, 16 helicities",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/collier-spin.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-pv",
+      "title": "Threshold-split massive triangle and bubble form factors",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/closed-pv.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-dirac",
+      "title": "Direct D-dimensional massive-loop analytic control",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/closed-analytic.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-ward",
+      "title": "External Ward contraction fixtures, both physical references",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/external-ward.json.gz",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-errors",
+      "title": "Signed grid, closed-form-factor and open-current uncertainty model",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/refinement.py",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-project",
+      "title": "Spin, colour and positive-order Laurent projection tests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/projection.py",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-provenance",
+      "title": "Digests for native, independent and released input sets",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/provenance.json",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-680",
+      "title": "Fresh unequal-energy 680 GeV rational event",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/fixtures/holdout-680.json",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-cost",
+      "title": "Cold or bank-reused stage costs, CPU and per-graph acquisition order",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/78aaf462d03522b9fc814dddfe3f432e07a5c1db/benchmarks/gg-single-heavy-open-current/costs.json",
+      "revision": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sh33-board",
+      "title": "Project board #214 · 33 single-heavy gg graphs with an open-line Higgs",
+      "url": "https://lvwerra-physics-board.hf.space/#msg/214"
     }
   ]
 }
