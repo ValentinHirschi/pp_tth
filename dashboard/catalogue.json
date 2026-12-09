@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "51ca57943b8acbed3e1fb09ac887a8867de7df06",
+  "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -3371,6 +3371,72 @@
       "title": "MadLoop q q̄ timing medians (MG5_aMC 3.7.0, one thread)",
       "path": "benchmarks/oracle/madloop_timing.json",
       "revision": "33d2f948d4d8230fc053869a81802ef370b11bf8"
+    },
+    {
+      "id": "b28-readme",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · README at 930caa5: headline, what the ± is, independently supported precision, anchor reach, review targets not met or replaced, post-hoc choices, gate tally, scope, conventions, allowance, limitations",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/README.md",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-results",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · results: per set × graph × scale × measure × order values with allowances, census, coverage of the 92 / 180, anchors, controls, old vs new, costs, targets",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-tables",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · printed tables of every spin-summed set",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/TABLES.md",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-old-vs-new",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · independent producer engine versus release, per cell, against the release allowance alone and the gated allowance",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/OLD_VS_NEW.md",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-helicities",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · graph × helicity values and allowances",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/graph_helicities.json.gz",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-verify",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · verifier (93 test gates, 15 bookkeeping lines, 9 UNMET lines, byte-for-byte rebuilds, 19 mutations)",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/verify.py",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-mutations",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · the 19 negative-control mutations",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/mutations.json",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-census",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · Class-B census from the pinned public native census and exact rational Fierz colour algebra",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/calc/census.py",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-run-pins",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · sha256 pins of the shipped run files and calculator sources",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/runs/pins.json",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-fixture-pins",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · sha256 pins of the scrubbed producer and review fixtures and their originals",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/pins.json",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "b28-public-pins",
+      "title": "gg closed-Higgs open-top Abelian vertices 28 · sha256 pins of the 15 public sibling files the verifier reads",
+      "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/public-pins.json",
+      "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
     }
   ],
   "milestones": [
@@ -3668,7 +3734,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights. Check 6a4f050 (2026-12-09) independently re-derives the 8 V2 and 8 V3 of these 32 graphs at both events and leaves every value, u and coverage statement unchanged.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) have released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes have no released value. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0496 raw finite +2.799963023411247 × 10⁻⁴ and +8.798805317971063 × 10⁻² GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0496 raw finite −1.031757227185662 × 10⁻² and −4.539904910076492 × 10⁻² GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) had released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes had no released value. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0496 raw finite +2.799963023411247 × 10⁻⁴ and +8.798805317971063 × 10⁻² GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0496 raw finite −1.031757227185662 × 10⁻² and −4.539904910076492 × 10⁻² GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added. Release b5dddce (2026-12-09; disclosure corrections 548d4b9 and 930caa5, no value changed) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 28 class-B closed-Higgs open-top Abelian vertex graphs (V1/V2/V3 = 12/8/8) at both events and scales, with an internal-convergence allowance that is not an independent uncertainty (independently supported to about 1.3 × 10⁻⁹ relative at 500 GeV and 9 × 10⁻¹⁴ at 1 TeV); Class B alone depends on the gluon polarisation reference, and it is never added to any other set. After it, all 92 open-top routes (A8 + B28 + C32 + D24) and all 180 closed-Higgs routes (52 + 18 + 18 + 92) have released class tables, and 241 of the 1,019 single-heavy routes (33 + 28 + 180); the 778 coupled routes have no released value. These are membership counts by directed ID, not a physical total (b28 records).",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -3945,6 +4011,21 @@
             "raw",
             "0"
           ]
+        },
+        {
+          "label": "500 GeV · 28 class-B closed-Higgs open-top Abelian vertices · raw finite 2Re, μ = mₜ, opposite-beam reference (separate subset, not added)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "two_re"
+          ]
         }
       ],
       "source_ids": [
@@ -3998,7 +4079,9 @@
         "f4l-projections",
         "c32x-readme",
         "n2386-readme",
-        "n2386-projections"
+        "n2386-projections",
+        "b28-readme",
+        "b28-results"
       ]
     },
     {
@@ -15674,14 +15757,168 @@
         "madloop-timing",
         "amf8192-manifest"
       ]
+    },
+    {
+      "id": "b28-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "gg closed-Higgs open-top Abelian vertices 28 · production subset, published-allowance estimate, full runs and steward verification",
+      "summary": "Timed G9 production subset on one single-threaded worker (all 28 graphs, nominal with six directed boxes, L0 variations, ref_top, controls and anchors; both scales and measures by transport): 252.2 s wall / 240.6 s CPU / 124 MiB at 500 GeV and 207.8 s / 191.1 s / 121 MiB at 1 TeV. The published allowance also needs the chart variations; adding the full run's chart timings (62.3 s and 27.3 s) gives 314.6 s and 235.1 s, sums of self-reported timings, not a single timed run. Full runs 747.9 s and 534.6 s wall. Steward: verify.py 63.2 s from a clean archive.",
+      "scope": "Self-reported single-threaded wall and CPU seconds and peak RSS from results.json (costs), measured on a shared host with two workers running concurrently (load average 670–1120 on 384 cores). Separate scopes, not summed and not added to other gg costs. The producer and review costs are not shown.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Wall and CPU seconds of one single-threaded worker (MKL/OMP/OpenBLAS threads = 1); RSS in MiB (results.json → costs); steward value from verify.py's own timing line (Python 3.14.10).",
+      "source_ids": [
+        "b28-results",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "G9 production subset · 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "g9_subset",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "G9 production subset · 500 GeV · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "g9_subset",
+            "cpu_s"
+          ]
+        },
+        {
+          "label": "G9 production subset · 500 GeV · peak RSS",
+          "kind": "other",
+          "unit": "MiB",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "g9_subset",
+            "max_rss_MiB"
+          ]
+        },
+        {
+          "label": "G9 production subset · 1 TeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "authors1TeV",
+            "g9_subset",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "G9 production subset · 1 TeV · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "authors1TeV",
+            "g9_subset",
+            "cpu_s"
+          ]
+        },
+        {
+          "label": "Chart variations of the full run · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "published_allowance_estimate_wall_s",
+            "chart_variations_full_run"
+          ]
+        },
+        {
+          "label": "Chart variations of the full run · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "authors1TeV",
+            "published_allowance_estimate_wall_s",
+            "chart_variations_full_run"
+          ]
+        },
+        {
+          "label": "Published-allowance estimate (subset + chart) · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "published_allowance_estimate_wall_s",
+            "sum"
+          ]
+        },
+        {
+          "label": "Published-allowance estimate (subset + chart) · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "authors1TeV",
+            "published_allowance_estimate_wall_s",
+            "sum"
+          ]
+        },
+        {
+          "label": "Full run · 500 GeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "archived",
+            "full_run",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Full run · 1 TeV · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "b28-results",
+            "costs",
+            "authors1TeV",
+            "full_run",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Steward · verify.py on a clean archive",
+          "kind": "wall",
+          "unit": "s",
+          "value": 63.2,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library). Timing printed by verify.py."
+        }
+      ]
     }
   ],
   "checks": [
     {
       "id": "sh33-scope",
       "kind": "independent",
-      "label": "33 of 1,019 single-heavy gg routes · open-line Higgs current",
-      "summary": "A closed massive bubble and both orientations of a three-gluon triangle each multiply the same eleven open-top currents. Stable IDs select 33 distinct diagrams from the 1,019 routes with one closed top and no light trace.",
+      "label": "33 of 1,019 single-heavy gg routes · open-line Higgs current (this release's scope; dated correction: 241 of 1,019 released by 2026-12-09)",
+      "summary": "A closed massive bubble and both orientations of a three-gluon triangle each multiply the same eleven open-top currents. Stable IDs select 33 distinct diagrams from the 1,019 routes with one closed top and no light trace. Correction (2026-12-09, after release b5dddce): '33 of 1,019' is the scope of this release, not the current released coverage. 241 of the 1,019 single-heavy routes now have released class tables (open-Higgs 33 + 28, closed-Higgs 180; steward directed-ID recount at 930caa5, pairwise disjoint), and the 778 coupled routes have none. A membership count, not a physical total.",
       "scope": "The other 986 routes include coupled loops and closed-line Higgs diagrams. This fixed-event partial result belongs to the bare two-loop Born interference. The single-heavy UV addition and the full one-loop square have their own records. The complete bare and UV-renormalized coefficients require the other graph classes. A hard remainder additionally requires IR subtraction. Release 10d0ffc adds the 28 gluon/ghost graphs, giving 61 factorised open-Higgs routes; see its separate records.",
       "event": "Five physical gg → tt̄H events. The archived 500 GeV point has mₜ = 173.3 GeV and two scales. The 640, 680 and 700 GeV rational charts use mₜ = 172, 171 and 170 GeV. The authors’ 1 TeV event uses mₜ ≈ 175 GeV. Four other events use μ = mₜ.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge and +i0. Bare 2 Re Σ B* M₂ in GeV⁻² per unit nₕ with nₗ⁰, summed over all 16 physical helicities and SU(3) colours without initial averages. gₛ = |gHtt| = 1. The exponential form multiplies the raw series by exp(2γE ε).",
@@ -15689,7 +15926,8 @@
         "sh33-release",
         "sh33-ids",
         "sh33-provenance",
-        "sh33-board"
+        "sh33-board",
+        "b28-results"
       ],
       "measurements": [
         {
@@ -16696,7 +16934,7 @@
       "kind": "independent",
       "label": "61 of 1,019 single-heavy gg routes · 28 gluon/ghost graphs join the open-line 33",
       "summary": "The selector reads all 5,678 directed two-loop routes and finds 1,019 with one closed top and no light trace. The 28 new graphs have a massive closed bubble or triangle joined to a gluon loop (16) or a ghost loop (12). They are disjoint from the pinned 33, so the union has exactly 61 factorised open-Higgs routes. Four are scaleless zeros; two more vanish only for the opposite-beam reference.",
-      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. Release 01434fb computes 18 more (gluon/ghost triangle vertices, tri18 records), also separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
+      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). Release 89e6d07 likewise computes 8 more of the 180 (internal open-top self-energies, ot8 records), equally separate. Release 01434fb computes 18 more (gluon/ghost triangle vertices, tri18 records), also separate. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added. Correction (2026-12-09, after b5dddce): 241 of the 1,019 single-heavy routes now have released class tables (open-Higgs 33 + 28, closed-Higgs 180; steward directed-ID recount at 930caa5, pairwise disjoint); the 778 coupled routes have none. A membership count, not a physical total.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -16743,7 +16981,7 @@
           ]
         },
         {
-          "label": "Remaining single-heavy routes",
+          "label": "Remaining single-heavy routes (at release 10d0ffcf)",
           "kind": "count",
           "unit": "routes",
           "ref": [
@@ -16753,7 +16991,7 @@
           ]
         },
         {
-          "label": "Remaining · coupled loops",
+          "label": "Remaining · coupled loops (at release 10d0ffcf)",
           "kind": "count",
           "unit": "routes",
           "ref": [
@@ -16764,7 +17002,7 @@
           ]
         },
         {
-          "label": "Remaining · Higgs on the closed top",
+          "label": "Remaining · Higgs on the closed top (at release 10d0ffcf)",
           "kind": "count",
           "unit": "routes",
           "ref": [
@@ -16783,7 +17021,9 @@
         "chv-readme",
         "chv-results",
         "d24-readme",
-        "c32-readme"
+        "c32-readme",
+        "b28-readme",
+        "b28-results"
       ]
     },
     {
@@ -37319,7 +37559,7 @@
       "kind": "independent",
       "label": "52 of 180 closed-Higgs gg routes · gluon/ghost vacuum-polarization insertions, disjoint from the released 61",
       "summary": "A standard-library re-selection from the pinned native census reads 5,678 directed routes and partitions the 1,019 with one closed top and no light trace into 778 coupled-loop, 61 factorised open-Higgs (released 33 + 28) and 180 factorised closed-Higgs routes. Of the 180, 52 are vacuum-polarization insertions on a tree gluon line (26 gluon + 26 ghost on 26 dressed parents, 20 one-loop parents, six classes, both beam routings 12 + 12); 128 are excluded (92 with an open-top propagator in the second loop, 18 gauge/ghost vertex corrections, 18 four-gluon contact bubbles). The 52 share no native ID with the 61.",
-      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records), and release 01434fb the 18 gauge/ghost triangle vertices (tri18 records), equally separate. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
+      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. At 2268296 the 128 other closed-Higgs and 778 coupled routes were not computed; release 89e6d07 later computes the 8 Class-A self-energies of the 92 as a separate subset (ot8 records), and release 01434fb the 18 gauge/ghost triangle vertices (tri18 records), equally separate. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
       "source_ids": [
@@ -37330,7 +37570,8 @@
         "sh61-release",
         "tri18-results",
         "d24-readme",
-        "c32-readme"
+        "c32-readme",
+        "b28-readme"
       ],
       "measurements": [
         {
@@ -39860,7 +40101,7 @@
       "kind": "internal",
       "label": "8 of the 92 closed-Higgs open-top routes · internal open-top self-energies (Class A), disjoint from B28/C32/D24, 18/18, 52, 61 and 778",
       "summary": "The pinned public census (5,678 directed routes; 1,019 with one closed top and no light trace = 778 coupled + 61 open-Higgs + 180 closed-Higgs) splits the 92 closed-Higgs routes with an open top in the second loop into A = 8 internal open-top self-energies, B = 28 abelian and C = 32 non-abelian top-vertex triangles and D = 8 + 8 + 8 boxes. The released Class A is D5249, D5272, D5296, D5308, D5411, D5425, D5532 and D5543: the Higgs couples to a closed top loop on one beam gluon and the open top line carries a one-loop QCD self-energy on its internal propagator. They form four orientation pairs (D5249/D5308 and D5532/D5543 with the closed top on g2, D5272/D5296 and D5411/D5425 on g1), distinct directed graphs with equal values, each counted once. The 8 share no ID with the 52 VP, the 61 (checked as 33 + 28 from the two pinned public files), the 18 four-gluon contacts, the 18 gauge/ghost triangles, the 778 or the 84 other open-top routes.",
-      "scope": "Census only; it does not make the 8 a gauge-invariant set. At 89e6d07 the 84 other open-top routes, the 18 + 18 and the 778 were not computed; release 01434fb later computes the 18 gauge/ghost triangles as a separate subset (tri18 records). The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
+      "scope": "Census only; it does not make the 8 a gauge-invariant set. At 89e6d07 the 84 other open-top routes, the 18 + 18 and the 778 were not computed; release 01434fb later computes the 18 gauge/ghost triangles as a separate subset (tri18 records). The 52 and 61 counts are unchanged and the three released sets (61, 52, 8) are never summed. Release 3efff40 computes the 18 four-gluon contact bubbles as a further separate subset (c18 records), never added. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV², both exact transports of one μ = mₜ computation.",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (T_F = 1/2), no initial averages, per unit nₕ with nₗ = 0; gluon polarisations with the reference of the public points (the opposite beam, as in the 28/61 releases). Raw measure i/(16π²) per loop; exp = e^{2γ_E ε} · raw. Release input convention: binary64 public momenta with p5 := p1 + p2 − p3 − p4 in Born and loops. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -39870,7 +40111,8 @@
         "ot8-verify",
         "chv-selection",
         "d24-readme",
-        "c32-readme"
+        "c32-readme",
+        "b28-readme"
       ],
       "measurements": [
         {
@@ -41913,7 +42155,7 @@
       "kind": "internal",
       "label": "18 of 180 closed-Higgs gg routes · gluon/ghost triangle vertices (6 gluon + 12 ghost, classes A/B/C), disjoint from the 52 VP, 18 contacts, 92 open-top, 61 and 778",
       "summary": "A standard-library re-selection from the pinned native census (5,678 directed routes) through the released 52-graph selector splits the 180 closed-Higgs routes into 52 vacuum-polarization + 18 triangle-vertex + 18 four-gluon contact + 92 open-top routes, disjoint by directed ID. The 18 are the routes whose second loop is a one-loop gluon or Faddeev–Popov ghost three-point vertex on a closed top carrying the Higgs: class A (g1, g2, s-channel gluon; MadLoop parent TriangleS) D0766 D0767 + ghosts D0163 D0164 D0168 D0169; class B (g1, R₂ and K lines; TriangleR2) D0831 D0834 + D0182 D0185 D0188 D0191; class C (g2, R₁ and K lines; TriangleR1) D0873 D0876 + D0210 D0213 D0216 D0219. Gluon routes carry −1, ghost routes +1. Each pair differs only in the closed-top direction and is equal per helicity; the two ghost-flow orders are equal on the transverse external states used here but not as tensors. All 18 have six unit propagator powers and rank 6; none is scaleless.",
-      "scope": "Census only; it does not make the 18 a gauge-invariant set. These triangle vertices are a family distinct from the 52 VP insertions (#234), the 18 four-gluon contacts and the 92 routes with an open top in the second loop (of which at 01434fb only the 8 Class-A self-energies were released); at 01434fb the contacts and the other 84 open-top routes had no released value; release 3efff40 publishes the 18 contacts separately (c18 records), never added. The released sets 61, 52, 8 and 18 are never summed. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added.",
+      "scope": "Census only; it does not make the 18 a gauge-invariant set. These triangle vertices are a family distinct from the 52 VP insertions (#234), the 18 four-gluon contacts and the 92 routes with an open top in the second loop (of which at 01434fb only the 8 Class-A self-energies were released); at 01434fb the contacts and the other 84 open-top routes had no released value; release 3efff40 publishes the 18 contacts separately (c18 records), never added. The released sets 61, 52, 8 and 18 are never summed. Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses; the same rational invariants as the 52-graph release), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge (ξ = 1) with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw for the two-loop series. Each non-zero component has its own absolute radius u = u_quad + u_kin + u_sto, 2Re and 2Im separately; analytic zeros are exact 0. No counterterms, IR subtraction or one-loop square.",
       "source_ids": [
@@ -41923,7 +42165,8 @@
         "tri18-verify",
         "chv-selection",
         "d24-readme",
-        "c32-readme"
+        "c32-readme",
+        "b28-readme"
       ],
       "measurements": [
         {
@@ -45772,7 +46015,7 @@
       "kind": "internal",
       "label": "18 of 180 closed-Higgs gg routes · four-gluon contact bubbles (8 scaleless + 2 nominal reference zeros + 8 active), disjoint from the 52 VP, 18 triangles, 92 open-top, 61 and 778",
       "summary": "A standard-library re-selection from the pinned native census gives the 18 routes whose second loop is a two-propagator gluon loop through a four-gluon vertex next to a tree three-gluon vertex: 3 positions (TS, TR2, TR1) × 3 bubble legs × 2 closed-top orientations. Eight are scaleless (bubble on an on-shell beam leg, I₂(0) = 0 at any reference): D1771 D1772 D1793 D1796 D1844 D1845 D1894 D1897. Two, the TS s-channel pair D1816 D1817, vanish only at the opposite-beam reference because they contract ε₁·p₂ or ε₂·p₁; under every reference change they become nonzero (up to 24× the real-family colour amplitude). Eight carry the value: D1868 D1871 D1910 D1913 (spacelike q-bubbles, real) and D1874 D1877 D1916 D1919 (K-bubbles). The exact zeros are enumerated, not cut: the verifier proves R₁, R₂ < 0, p_H² < 4mₜ² and K > 0 exactly.",
-      "scope": "Census only; it does not make the 18 a gauge-invariant set. The 18 share no ID with the 52 VP, the 18 gauge/ghost triangles, the 92 open-top routes, the released 33/28/61, the 778 or the 130 light siblings. The nominal reference-zero test is blind to any error in the TS heavy current or bubble sheet, because those multiply an exact zero; under changed references the TS pair is checked only by the review and the ε₁ → p₁ bridge relation (c18-reference). Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added; its four V4 four-gluon contact triangles are not these 18 contact bubbles and share no ID with them.",
+      "scope": "Census only; it does not make the 18 a gauge-invariant set. The 18 share no ID with the 52 VP, the 18 gauge/ghost triangles, the 92 open-top routes, the released 33/28/61, the 778 or the 130 light siblings. The nominal reference-zero test is blind to any error in the TS heavy current or bubble sheet, because those multiply an exact zero; under changed references the TS pair is checked only by the review and the ε₁ → p₁ bridge relation (c18-reference). Release ae36ad8 computes the 24 class-D open-top boxes as a further separate subset (d24 records), never added. Release 66a4f6b computes the 32 class-C open-top non-Abelian vertices as a further separate subset (c32 records), never added; its four V4 four-gluon contact triangles are not these 18 contact bubbles and share no ID with them. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added.",
       "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta of the gluon-ghost points fixture; the verifier recomputes the invariants exactly), each at μ = mₜ and μ² = 1 GeV² (separate producer runs; the exact μ law is a verifier check).",
       "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed (exact Gram metric), no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarisation reference (HELAS, ε⁰ = 0). Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = e^{2γ_E ε} · raw. Each published component carries its own absolute u (2Re and 2Im separately, rounded up to two digits); exact zeros carry u = 0. No counterterms, IR subtraction or one-loop square.",
       "measurements": [
@@ -46001,7 +46244,8 @@
         "c18-readme",
         "c18-census",
         "d24-readme",
-        "c32-readme"
+        "c32-readme",
+        "b28-readme"
       ]
     },
     {
@@ -55142,8 +55386,8 @@
       "id": "d24-scope",
       "kind": "internal",
       "label": "24 of the 92 closed-Higgs open-top routes · class-D boxes 1t3g 8 / 2t2g 8 (4 divergent + 4 finite) / 3t1g 8, disjoint from A8, VP52, triangles 18, contacts 18, open-H 61 and 778",
-      "summary": "Class D joins a closed top triangle {H, g_i, q} through a tree gluon q = p_i − p_H to a complete one-loop box on the open top line. 1t3g (one top, three gluons in the box; gg cut, soft-collinear ε⁻²): D1414 D1417 D1422 D1425 D1497 D1500 D1505 D1508. 2t2g_div (q at a ttg vertex, ε⁻² and ε⁻¹): D2884 D2888 D3148 D3152. 2t2g_fin (q at the ggg vertex, IR and UV finite): D3337 D3344 D3352 D3354. 3t1g (three tops, one gluon; tt cut, complex soft-massive ε⁻¹): D4794 D4800 D4813 D4819 D4836 D4838 D4842 D4846. The members are re-derived at run time from the public census by the public Class-A classifier and must equal the producer's census records; the 12 Furry pairs are distinct directed graphs and both are summed. None of the 24 had a released value before ae36ad8; they appeared only in the value-free second_loop_with_open_top inventory. Steward ID recount from the public files at ae36ad8: the 24 share no directed ID with the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices or the 18 contacts; A8 ∪ D24 = 32 of the 92 open-top inventory IDs, and 52 + 18 + 18 + 8 + 24 = 120 of the 180 closed-Higgs routes then had released whole-class numeric tables. At ae36ad8 the 60 B/C open-top routes and the 778 coupled routes were separate categories without released values; release 66a4f6b later computes the 32 class-C routes (c32 records), so 28 class-B routes remain.",
-      "scope": "Counts only; a census does not make the 24 a gauge-invariant set. No joint amplitude, no sum with A, B, C, the VP, triangles, contacts or the open-Higgs 61, and no combined graph value is formed. At ae36ad8 the class-D 24 were disjoint from every other public class; they are also disjoint from the class-C 32 of 66a4f6b.",
+      "summary": "Class D joins a closed top triangle {H, g_i, q} through a tree gluon q = p_i − p_H to a complete one-loop box on the open top line. 1t3g (one top, three gluons in the box; gg cut, soft-collinear ε⁻²): D1414 D1417 D1422 D1425 D1497 D1500 D1505 D1508. 2t2g_div (q at a ttg vertex, ε⁻² and ε⁻¹): D2884 D2888 D3148 D3152. 2t2g_fin (q at the ggg vertex, IR and UV finite): D3337 D3344 D3352 D3354. 3t1g (three tops, one gluon; tt cut, complex soft-massive ε⁻¹): D4794 D4800 D4813 D4819 D4836 D4838 D4842 D4846. The members are re-derived at run time from the public census by the public Class-A classifier and must equal the producer's census records; the 12 Furry pairs are distinct directed graphs and both are summed. None of the 24 had a released value before ae36ad8; they appeared only in the value-free second_loop_with_open_top inventory. Steward ID recount from the public files at ae36ad8: the 24 share no directed ID with the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices or the 18 contacts; A8 ∪ D24 = 32 of the 92 open-top inventory IDs, and 52 + 18 + 18 + 8 + 24 = 120 of the 180 closed-Higgs routes then had released whole-class numeric tables. At ae36ad8 the 60 B/C open-top routes and the 778 coupled routes were separate categories without released values; release 66a4f6b later computes the 32 class-C routes (c32 records), so 28 class-B routes remain. Later (2026-12-09, b5dddce): those 28 class-B routes are released too (b28 records), so all 92 open-top and all 180 closed-Higgs routes have released class tables.",
+      "scope": "Counts only; a census does not make the 24 a gauge-invariant set. No joint amplitude, no sum with A, B, C, the VP, triangles, contacts or the open-Higgs 61, and no combined graph value is formed. At ae36ad8 the class-D 24 were disjoint from every other public class; they are also disjoint from the class-C 32 of 66a4f6b. They are also disjoint from the class-B 28 of b5dddce (2026-12-09).",
       "event": "Archived 500 GeV (mₜ = 173.3 GeV) and the authors' 1 TeV event (mₜ = 175 GeV), each at μ = mₜ (central) and μ² = 1 GeV², raw and exp measures. The three non-central combinations are exact real-linear maps of the raw μ = mₜ central; fresh μ² = 1 GeV² rebuilds test the map.",
       "convention": "Bare HV pair [2Re, 2Im] := [Re, Im] of 2⟨B|M⁽²⁾⟩ in GeV⁻², ⟨B|M⁽²⁾⟩ = Σ_h Σ_xy B*_hx G_xy M⁽²⁾_hy over the 16 four-dimensional helicities (unaveraged) with the exact colour Gram metric G; g_s = y_t = 1; per unit nₕ with nₗ = 0. Feynman gauge; primary external-gluon reference = opposite beam; the top-momentum reference (ref_top) is a separate diagnostic with its own allowances, never combined. Raw measure μ^{2ε} dᴰk/(iπ^{D/2}) per loop with (16π²)⁻² included; exp = e^{2γ_E ε} · raw. Internal Dirac algebra: exact integer-n Clifford algebra interpolated in n = −2ε. Orders ε⁻², ε⁻¹, ε⁰ only. Allowances are componentwise (2Re and 2Im separately): a linear sum of eight measured terms plus 8u|c|; analytic zeros are masks and their binary64 dust is carried in the allowance. No counterterms, IR subtraction or one-loop square.",
       "measurements": [
@@ -55228,7 +55472,8 @@
         "chv-results",
         "tri18-results",
         "c18-results",
-        "c32-results"
+        "c32-results",
+        "b28-results"
       ]
     },
     {
@@ -60114,8 +60359,8 @@
       "id": "c32-scope",
       "kind": "internal",
       "label": "32 of 92 closed-Higgs open-top routes · non-Abelian vertex on the open top line (V1/V2/V3/V4 = 12/8/8/4), disjoint from every other released class",
-      "summary": "census_classC.py re-selects the class from the pinned public selection modules and reproduces the producer's census exactly. Of the 92 closed-Higgs routes with an open top in the second loop (partition A8 / B28 / C32 / D 8 + 8 + 8), class C has a one-loop non-Abelian vertex on the open top line: 28 with a three-gluon vertex — V1 (both tops external, tree gluon K; subfamilies Box 6, TriangleS 2, TriangleR1 2, TriangleR2 2), V2 (beam gluon on the open line, 8) and V3 (a closed-top gluon on the vertex, 8) — and 4 with a four-gluon contact triangle, V4. The V4 graphs have a three-propagator second loop through a four-gluon vertex; the 18 four-gluon contact bubbles have a two-propagator gluon loop; they share no ID. Every route has AutG = 1, closed-top loop sign −1, no ghost. Steward recount of directed IDs from the public files at 66a4f6b: A8 (89e6d07), D24 (ae36ad8) and C32 are exactly the A, D and C partitions and give 64 of the 92; with the 52 VP, 18 triangle vertices and 18 contacts, 152 of the 180 closed-Higgs routes have released class tables, pairwise disjoint. The 28 remaining are exactly the Abelian open-top vertex class B; the 778 coupled routes have no released value. These are counts only.",
-      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Counts do not make any union a gauge-invariant or physical set; no joint amplitude is formed.",
+      "summary": "census_classC.py re-selects the class from the pinned public selection modules and reproduces the producer's census exactly. Of the 92 closed-Higgs routes with an open top in the second loop (partition A8 / B28 / C32 / D 8 + 8 + 8), class C has a one-loop non-Abelian vertex on the open top line: 28 with a three-gluon vertex — V1 (both tops external, tree gluon K; subfamilies Box 6, TriangleS 2, TriangleR1 2, TriangleR2 2), V2 (beam gluon on the open line, 8) and V3 (a closed-top gluon on the vertex, 8) — and 4 with a four-gluon contact triangle, V4. The V4 graphs have a three-propagator second loop through a four-gluon vertex; the 18 four-gluon contact bubbles have a two-propagator gluon loop; they share no ID. Every route has AutG = 1, closed-top loop sign −1, no ghost. Steward recount of directed IDs from the public files at 66a4f6b: A8 (89e6d07), D24 (ae36ad8) and C32 are exactly the A, D and C partitions and give 64 of the 92; with the 52 VP, 18 triangle vertices and 18 contacts, 152 of the 180 closed-Higgs routes have released class tables, pairwise disjoint. The 28 remaining are exactly the Abelian open-top vertex class B; the 778 coupled routes have no released value. These are counts only. Later (2026-12-09, b5dddce): the 28 class-B routes are released (b28 records); all 92 open-top and all 180 closed-Higgs routes now have released class tables (steward recount at 930caa5).",
+      "scope": "The 32 directed class-C routes of the 92 closed-Higgs routes with an open top in the second loop: a closed top loop with the Higgs times a one-loop non-Abelian vertex on the open top line, 28 with a three-gluon vertex (V1 12, V2 8, V3 8) and 4 with a four-gluon contact triangle (V4), distinct from the 18 four-gluon contact bubbles. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, B28, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Counts do not make any union a gauge-invariant or physical set; no joint amplitude is formed. Release b5dddce (2026-12-09; corrections 548d4b9, 930caa5) computes the 28 class-B open-top Abelian vertices as a further separate subset (b28 records), never added.",
       "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ and μ² = 1 GeV² (exact transport).",
       "convention": "Bare 2⟨B|M⁽²⁾⟩ (twice the real and imaginary parts, 2Re and 2Im) in GeV⁻², summed over SU(3) colour and over the 16 four-dimensional helicities (no initial-state averages), or per helicity; strict HV (four-dimensional external states, D = 4 − 2ε inside the loops), Feynman gauge, opposite-beam gluon polarisation reference, g_s = g_Htt = 1, per unit nₕ, nₗ = 0. raw = (i/16π²) μ^{2ε} dᴰl/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε} at two loops. Orders ε⁻² … ε⁺¹ (ε⁻⁴, ε⁻³ vanish). u = conservative componentwise empirical uncertainty (variation based, not a bound); structural zeros carry value 0 and u = 0. Percent shifts use the signed nominal value as denominator unless stated. No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -60175,7 +60420,7 @@
           ]
         },
         {
-          "label": "Partition of the 92: class B (Abelian open-top vertex, no released value)",
+          "label": "Partition of the 92: class B (Abelian open-top vertex, no released value) · at 66a4f6b; released by b5dddce on 2026-12-09 (b28 records)",
           "kind": "count",
           "unit": "routes",
           "ref": [
@@ -60209,7 +60454,7 @@
           "value": 152
         },
         {
-          "label": "Closed-Higgs routes without a released value (all class B)",
+          "label": "Closed-Higgs routes without a released value (all class B) · at 66a4f6b; none after b5dddce (2026-12-09)",
           "kind": "count",
           "unit": "routes",
           "value": 28
@@ -60224,7 +60469,9 @@
         "ot8-census",
         "chv-selection",
         "tri18-results",
-        "c18-results"
+        "c18-results",
+        "b28-readme",
+        "b28-results"
       ]
     },
     {
@@ -67907,6 +68154,1122 @@
         "amf8192-readme",
         "amf8192-summary",
         "amf8192-readme-release"
+      ]
+    },
+    {
+      "id": "b28-scope",
+      "kind": "independent",
+      "label": "28 of 92 closed-Higgs open-top routes · Abelian vertex on the open top line (V1/V2/V3 = 12/8/8), disjoint from every other released class",
+      "summary": "Class B is a closed one-loop top parent with the Higgs on the closed loop times a one-loop Abelian (photon-like gluon) correction of the open top line; colour −1/6 = C_F − C_A/2 relative to the parent, exact in rational Fierz algebra. V1: 12 on-shell K vertices (parents Box 6, TriangleS 2, TriangleR1 2, TriangleR2 2); V2: 8 beam-gluon Compton vertices; V3: 8 bridge Compton vertices (ComptonR1 8, ComptonR2 8 in all); 16 direct / 12 not direct; 14 closed-loop orientation pairs. The verifier re-derives the 28 from the pinned public native census and finds them equal to the public partition's B set and to the producer's and the review's census. With Class B, all 92 open-top routes (A8 + B28 + C32 + D24) and all 180 closed-Higgs routes (52 + 18 + 18 + 92) have released class tables, and 241 of the 1,019 single-heavy routes (open-Higgs 33 + 28, closed-Higgs 180); the 778 coupled routes have none (steward recount of directed IDs at 930caa5 with its own code: the released ID sets of A8, B28, C32, D24, VP52, tri18, contacts18 and the open-Higgs 33 + 28 read from the released packages, pairwise disjoint, each equal to the public selection (census_classA.select) and, for the 92 + 18 + 18, to the VP release's own exclusion inventory). These are membership counts, not a physical total.",
+      "scope": "Counts only; a census does not make the 28, the 92 or the 180 a gauge-invariant set, and the gauge-complete amplitude does not follow from adding them. No joint amplitude and no sum with A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes or the 778 is formed; D24 is released through ε⁰ only. The gg nₗ⁰ two-loop Born cell stays partial. Science commit b5dddce (calculator 35441fe); the first two public commits are superseded for linking by 930caa5, where every source here is pinned.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-census",
+        "b28-readme",
+        "b28-verify",
+        "b28-public-pins"
+      ],
+      "measurements": [
+        {
+          "label": "Class-B routes (census ledger)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "census",
+            "ledger",
+            "B_abelian_vertex_28"
+          ]
+        },
+        {
+          "label": "Open-top 92 · class A (released 89e6d07)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "second_loop_open_top_92",
+            "A8"
+          ]
+        },
+        {
+          "label": "Open-top 92 · class B (this release)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "second_loop_open_top_92",
+            "B28"
+          ]
+        },
+        {
+          "label": "Open-top 92 · class C (released 66a4f6b)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "second_loop_open_top_92",
+            "C32"
+          ]
+        },
+        {
+          "label": "Open-top 92 · class D (released ae36ad8, through ε⁰)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "second_loop_open_top_92",
+            "D24"
+          ]
+        },
+        {
+          "label": "Closed-Higgs 180 · VP insertions",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "closed_H_180",
+            "vp52"
+          ]
+        },
+        {
+          "label": "Closed-Higgs 180 · gauge/ghost triangle vertices",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "closed_H_180",
+            "tri18"
+          ]
+        },
+        {
+          "label": "Closed-Higgs 180 · four-gluon contacts",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "coverage_92_180",
+            "closed_H_180",
+            "contacts18"
+          ]
+        },
+        {
+          "label": "Open-top routes with released class tables (steward recount)",
+          "kind": "count",
+          "unit": "of 92",
+          "value": 92,
+          "detail": "Steward directed-ID recount at 930caa5 (own code); pairwise disjoint; equals the public selection."
+        },
+        {
+          "label": "Closed-Higgs routes with released class tables (steward recount)",
+          "kind": "count",
+          "unit": "of 180",
+          "value": 180,
+          "detail": "Steward directed-ID recount at 930caa5 (own code); pairwise disjoint; equals the public selection."
+        },
+        {
+          "label": "Single-heavy routes with released class tables: 33 + 28 + 180 (steward recount; membership count, not a total)",
+          "kind": "count",
+          "unit": "of 1,019",
+          "value": 241,
+          "detail": "Steward directed-ID recount at 930caa5 (own code): open-Higgs 33 + 28 and closed-Higgs 180, pairwise disjoint, inside the 1,019 one-closed-top routes and disjoint from the 778."
+        },
+        {
+          "label": "Coupled single-heavy routes (no released value)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "b28-results",
+            "census",
+            "ledger",
+            "nonfactorised_778"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-finite-500",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · 500 GeV · signed bare 2Re and 2Im at ε⁻¹ and ε⁰, μ = mₜ, raw, with the internal-convergence allowance",
+      "summary": "All 28 at 500 GeV (mₜ = 173.3 GeV), μ = mₜ, raw: ε⁰ 2Re = −3.84196493925 × 10⁻⁷, 2Im = +4.82912613580 × 10⁻⁷; ε⁻¹ 2Re = −4.51178148336 × 10⁻⁸, 2Im = +2.46168262129 × 10⁻⁷ GeV⁻²; ε⁻² = 0. Independently supported to about 1.3 × 10⁻⁹ relative (independent producer engine, limited by its boxes, so about nine significant digits). The release's own allowance on ε⁰ (2.1 × 10⁻¹⁷ and 1.3 × 10⁻¹⁷) is an internal quadrature-convergence spread plus a float floor fixed after measurement, not an independent uncertainty: the independent engine differs by 23× and 40× that allowance (b28-producer). The top-momentum gluon reference moves all28 by 2.1 %–3.6 % (b28-reference). ε¹, μ² = 1 GeV², the exp measure, the parent classes, the vertex kinds, every graph and every helicity are in results.json, TABLES.md and graph_helicities.json.gz.",
+      "scope": "A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · all28 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all28 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all28 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all28 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · all28 · 2Re ε⁻² (pole counting)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "500 GeV · release allowance on 2Re ε⁰ (internal convergence, not an independent uncertainty)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "500 GeV · release allowance on 2Im ε⁰ (internal convergence, not an independent uncertainty)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "500 GeV · independent producer engine vs release · all28 2Re ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_re"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "500 GeV · independent producer engine vs release · all28 2Im ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_im"
+            },
+            "rel_new_minus_old"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-finite-1tev",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · 1 TeV · signed bare 2Re and 2Im at ε⁻¹ and ε⁰, μ = mₜ, raw, with the internal-convergence allowance",
+      "summary": "All 28 at 1 TeV (mₜ = 175 GeV), μ = mₜ, raw: ε⁰ 2Re = −1.13126530095 × 10⁻⁷, 2Im = −1.25908867709 × 10⁻⁷; ε⁻¹ 2Re = −4.39101650539 × 10⁻⁸, 2Im = +5.52281775613 × 10⁻⁸ GeV⁻²; ε⁻² = 0. The independent producer engine agrees to 9 × 10⁻¹⁴ relative, inside the release allowance (1.3 × 10⁻¹⁷ and 2.7 × 10⁻¹⁷ on ε⁰), which remains an internal-convergence allowance, not an independent uncertainty (b28-producer). The top-momentum gluon reference moves all28 by 5.8 %–9.1 % (b28-reference). ε¹, μ² = 1 GeV², the exp measure, the parent classes, the vertex kinds, every graph and every helicity are in results.json, TABLES.md and graph_helicities.json.gz.",
+      "scope": "A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV, μ = mₜ · raw · all28 · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all28 · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all28 · 2Re ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-1",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all28 · 2Im ε⁻¹",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-1",
+            "two_im"
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · all28 · 2Re ε⁻² (pole counting)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps-2",
+            "two_re"
+          ]
+        },
+        {
+          "label": "1 TeV · release allowance on 2Re ε⁰ (internal convergence, not an independent uncertainty)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "u_two_re"
+          ]
+        },
+        {
+          "label": "1 TeV · release allowance on 2Im ε⁰ (internal convergence, not an independent uncertainty)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "sets",
+            "all28",
+            "mt_raw",
+            "eps0",
+            "u_two_im"
+          ]
+        },
+        {
+          "label": "1 TeV · independent producer engine vs release · all28 2Re ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_re"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "1 TeV · independent producer engine vs release · all28 2Im ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_im"
+            },
+            "rel_new_minus_old"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-producer",
+      "kind": "independent",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · what precision is independently supported: producer engine and MadLoop ε⁻¹",
+      "summary": "The producer engine is an independent implementation shipped as fixtures; its scripts import six modules that are not shipped, so it cannot be re-run from the public tree. It agrees with all28 ε⁰ (μ = mₜ, raw) to 1.3 × 10⁻⁹ (2Re) and 1.1 × 10⁻⁹ (2Im) relative at 500 GeV, 23.4× and 40.4× the release allowance, limited by its 3D boxes; and to 3.1 × 10⁻¹⁴ and 8.7 × 10⁻¹⁴ at 1 TeV, inside the allowance. At 500 GeV 131 of 480 nonzero per-graph cells exceed the release allowance alone, all in the six Box graphs (largest ratio 105); the largest non-box ratio is 0.12. At 1 TeV none exceeds it. The ε⁻¹ coefficients follow from the analytic vertex pole times the one-loop parent class sums, which MadLoop anchors: worst class (Box) 1.8 × 10⁻¹¹ at 500 GeV and 3.3 × 10⁻¹¹ at 1 TeV.",
+      "scope": "Supports about nine significant digits of the 500 GeV values and the 1 TeV values to ~10⁻¹³. Single topologies and helicities have no external anchor; MadLoop fixes only ε⁻¹. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-old-vs-new",
+        "b28-readme",
+        "b28-fixture-pins"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · producer vs release · all28 2Re ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_re"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "500 GeV · producer vs release · all28 2Im ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_im"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "500 GeV · producer − release over the release allowance · all28 2Re ε⁰",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_re"
+            },
+            "ratio_diff_over_u_new_alone"
+          ]
+        },
+        {
+          "label": "500 GeV · producer − release over the release allowance · all28 2Im ε⁰",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_im"
+            },
+            "ratio_diff_over_u_new_alone"
+          ]
+        },
+        {
+          "label": "500 GeV · nonzero per-graph cells above the release allowance alone (all Box)",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "cells_above_release_u"
+          ]
+        },
+        {
+          "label": "500 GeV · nonzero per-graph cells compared",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "nonzero_cells"
+          ]
+        },
+        {
+          "label": "500 GeV · largest per-graph ratio to the release allowance (Box)",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "old_vs_new",
+            "against_release_u_alone",
+            "max_ratio"
+          ]
+        },
+        {
+          "label": "1 TeV · producer vs release · all28 2Re ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_re"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "1 TeV · producer vs release · all28 2Im ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "old_vs_new",
+            "against_release_u_alone",
+            "sets",
+            {
+              "set": "all28",
+              "tag": "mt_raw",
+              "order": 0,
+              "component": "two_im"
+            },
+            "rel_new_minus_old"
+          ]
+        },
+        {
+          "label": "1 TeV · nonzero per-graph cells above the release allowance alone",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "old_vs_new",
+            "against_release_u_alone",
+            "cells_above_release_u"
+          ]
+        },
+        {
+          "label": "500 GeV · two-loop ε⁻¹ vs MadLoop parent × pole · Box class (worst)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G3_madloop",
+            "Box",
+            "two_loop_eps_m1_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · two-loop ε⁻¹ vs MadLoop parent × pole · Box class (worst)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G3_madloop",
+            "Box",
+            "two_loop_eps_m1_rel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-anchors",
+      "kind": "external",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · external anchors: the 759b99e six-box sum fixes only the vector-current part; the Pauli part has no anchor",
+      "summary": "The public 759b99e six heavy-top box class sum agrees with the release's six-box parent sum to 1.1 × 10⁻¹², 9.9 × 10⁻¹³ and 2.9 × 10⁻¹² (ε⁰, ε¹, ε², 500 GeV) and 2.0 × 10⁻¹², 4.8 × 10⁻¹³ and 1.4 × 10⁻¹² (1 TeV). It fixes only the vector-current (F1) contraction of the box class. The Pauli (F2) part has no external anchor: dropping it moves the Box set by 17.5 % and all28 by 38.5 % at ε⁰ at 500 GeV (4.0 % and 19.5 % at 1 TeV). MadLoop fixes only ε⁻¹ (b28-producer). Single topologies and helicities have no external anchor.",
+      "scope": "Anchor reach only; the 759b99e reference has 12 significant digits. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-readme",
+        "b28-public-pins"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · six-box parent sum vs public 759b99e · ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G2_six_box_vs_759b99e",
+            "L1",
+            "eps0",
+            "rel_exp_complex"
+          ]
+        },
+        {
+          "label": "500 GeV · six-box parent sum vs public 759b99e · ε¹ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G2_six_box_vs_759b99e",
+            "L1",
+            "eps1",
+            "rel_exp_complex"
+          ]
+        },
+        {
+          "label": "500 GeV · six-box parent sum vs public 759b99e · ε² (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G2_six_box_vs_759b99e",
+            "L1",
+            "eps2",
+            "rel_exp_complex"
+          ]
+        },
+        {
+          "label": "1 TeV · six-box parent sum vs public 759b99e · ε⁰ (relative)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G2_six_box_vs_759b99e",
+            "L1",
+            "eps0",
+            "rel_exp_complex"
+          ]
+        },
+        {
+          "label": "500 GeV · Pauli (F2) share without an external anchor · Box set ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "controls_relative_shift",
+            "drop_pauli_F2",
+            "Box",
+            "eps0"
+          ]
+        },
+        {
+          "label": "500 GeV · Pauli (F2) share without an external anchor · all28 ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "controls_relative_shift",
+            "drop_pauli_F2",
+            "all28",
+            "eps0"
+          ]
+        },
+        {
+          "label": "1 TeV · Pauli (F2) share without an external anchor · Box set ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "controls_relative_shift",
+            "drop_pauli_F2",
+            "Box",
+            "eps0"
+          ]
+        },
+        {
+          "label": "1 TeV · Pauli (F2) share without an external anchor · all28 ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "controls_relative_shift",
+            "drop_pauli_F2",
+            "all28",
+            "eps0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-allowance",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · what the ± is: internal convergence plus a float floor fixed after measurement",
+      "summary": "u = Σ over sources of max over the L0 alternative rule and the chart change of |variation − nominal|, plus ρ Σ|cells| with ρ = 2⁻⁴⁵ ≈ 2.8 × 10⁻¹⁴, carried to μ² = 1 and the exp measure per cell without cancellation and added over graphs, helicities and sources. ρ was fixed after the controls were measured; a first choice of 2⁻⁴⁷ left 8 cells uncovered at 1 TeV. Of the 2,592 μ = mₜ raw cells per event that are not exact zeros, ρ supplies the coverage in 1,783 (500 GeV) and 866 (1 TeV) and is ≥ 90 % of u in 2,304 and 1,637. 'L0 and chart inside u' holds by construction; the informative test is the refined rule L2 (largest ratio 0.70 and 0.48). The on-shell and Compton vertex sources change no binary64 cell. The allowance is therefore not an independent uncertainty (b28-producer).",
+      "scope": "Post-hoc choices, all listed in the README: ρ; three gate thresholds corrected after seeing the data (G10 Box ≥ 100 % → ≥ 1 %; the HV-evanescent control moved from ε⁰ to ε¹; the Z3 reference-selection threshold > 10⁻³ → ≥ 10⁻⁶); and further thresholds set with the data in view (the control thresholds, the G2 receipt tolerance, the alternative box rule, the MadLoop-limited factors of G3 and the G3 non-box ε⁻¹ limit). A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · μ = mₜ raw cells that are not exact zeros",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "coverage",
+            "allowance_composition_mt_raw",
+            "cells"
+          ]
+        },
+        {
+          "label": "500 GeV · cells covered only because of ρ",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "coverage",
+            "allowance_composition_mt_raw",
+            "cells_where_rho_supplies_the_L2_coverage"
+          ]
+        },
+        {
+          "label": "500 GeV · cells where ρ is ≥ 90 % of u",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "coverage",
+            "allowance_composition_mt_raw",
+            "cells_where_rho_is_at_least_90pct_of_u"
+          ]
+        },
+        {
+          "label": "1 TeV · cells covered only because of ρ",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "coverage",
+            "allowance_composition_mt_raw",
+            "cells_where_rho_supplies_the_L2_coverage"
+          ]
+        },
+        {
+          "label": "1 TeV · cells where ρ is ≥ 90 % of u",
+          "kind": "count",
+          "unit": "cells",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "coverage",
+            "allowance_composition_mt_raw",
+            "cells_where_rho_is_at_least_90pct_of_u"
+          ]
+        },
+        {
+          "label": "500 GeV · refined-rule L2 shift over u, largest cell",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "coverage",
+            "refined_L2_all_sources",
+            "max_ratio_cell"
+          ]
+        },
+        {
+          "label": "1 TeV · refined-rule L2 shift over u, largest cell",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "coverage",
+            "refined_L2_all_sources",
+            "max_ratio_cell"
+          ]
+        },
+        {
+          "label": "500 GeV · direct μ² = 1 recomputation over u, largest cell",
+          "kind": "accuracy",
+          "unit": "× allowance",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "coverage",
+            "direct_mu1_vs_transport",
+            "max_ratio_to_u"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-reference",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · polarisation-reference dependence (G10): Class B alone moves by a few percent",
+      "summary": "Changing the gluon reference from the opposite beam to the top momentum moves all28 by 2.8 %, 3.6 % and 2.1 % (ε⁻¹, ε⁰, ε¹) at 500 GeV and by 7.8 %, 9.1 % and 5.8 % at 1 TeV; the Box class moves by 2.1 % (500 GeV, ε⁰) and up to 481 % (1 TeV, ε⁻¹). Class B is a reference-dependent building block: no subtotal with other classes is formed. The opposite-beam reference also makes TriangleS (D2690, D2692) vanish exactly at h₁ ≠ h₂ (Z3); these zeros are selected by the reference, not structural.",
+      "scope": "A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-results",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · top-momentum vs opposite-beam reference · all28 ε⁻¹",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G10_reference_dependence",
+            "all28",
+            "eps-1"
+          ]
+        },
+        {
+          "label": "500 GeV · top-momentum vs opposite-beam reference · all28 ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G10_reference_dependence",
+            "all28",
+            "eps0"
+          ]
+        },
+        {
+          "label": "500 GeV · top-momentum vs opposite-beam reference · all28 ε¹",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G10_reference_dependence",
+            "all28",
+            "eps1"
+          ]
+        },
+        {
+          "label": "1 TeV · top-momentum vs opposite-beam reference · all28 ε⁻¹",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G10_reference_dependence",
+            "all28",
+            "eps-1"
+          ]
+        },
+        {
+          "label": "1 TeV · top-momentum vs opposite-beam reference · all28 ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G10_reference_dependence",
+            "all28",
+            "eps0"
+          ]
+        },
+        {
+          "label": "1 TeV · top-momentum vs opposite-beam reference · all28 ε¹",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G10_reference_dependence",
+            "all28",
+            "eps1"
+          ]
+        },
+        {
+          "label": "500 GeV · top-momentum vs opposite-beam reference · Box ε⁰",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "archived",
+            "G10_reference_dependence",
+            "Box",
+            "eps0"
+          ]
+        },
+        {
+          "label": "1 TeV · top-momentum vs opposite-beam reference · Box ε⁻¹",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "b28-results",
+            "events",
+            "authors1TeV",
+            "G10_reference_dependence",
+            "Box",
+            "eps-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28-targets",
+      "kind": "internal",
+      "label": "gg closed-Higgs open-top Abelian vertices 28 · verifier tally and the five review targets not met or replaced",
+      "summary": "Steward clean-archive run of 930caa5: 93 gates that test a non-trivial quantity pass (12 of them compare scalars the calculator stored in the run file, 4 are byte-for-byte rebuilds), 15 bookkeeping lines hold, 9 UNMET lines show 5 unmet review targets, 0 failures; --mutations rejects 19 of 19 mutations, which reach only 19 of the 93 test gates (and 8 of the 15 bookkeeping lines). Not met or replaced: G1(c) as worded, 2|prod − var| ≤ u (violated in 284 and 560 of 2,592 μ = mₜ raw cells; replaced by a refined-rule test without the factor 2); G5 Route 2 (no second algorithm); G7 all outputs on two stacks (the second stack replays nominal cells and parents only, bit for bit); G8 strict, direct μ² = 1 vs transport ≤ 10⁻¹⁴ (Box up to 2.2 × 10⁻¹⁴ and 5.3 × 10⁻¹³, ComptonR1 4.4 × 10⁻¹⁴ at 1 TeV; no cause established; every difference is inside the allowance); G9 for the published allowance at 500 GeV (314.6 s, above 300 s; b28-cost).",
+      "scope": "The verifier needs a checkout of the whole repository (it reads 15 pinned public sibling files). Gates never reached by a mutation are tested only against the shipped data. A bare, gauge- and polarisation-reference-dependent building block: not renormalised, not gauge invariant, no physical or larger subtotal, never added to A8, C32, D24, the 52 VP, the 18 triangle vertices, the 18 contacts, the 61 open-Higgs routes, the 92, the 180 or the 778. Two events only. Science commit b5dddce; the disclosure corrections 548d4b9 and 930caa5 change no released value or allowance.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV exactly, m_H = 125 GeV, μ² = mₜ² = 30032.89 GeV²) and the authors' 1 TeV event (mₜ = 175 GeV, stored as the binary64 175.00000000000017, μ² = 30625 GeV²), from the pinned gluon-ghost points; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact series transport.",
+      "convention": "Bare 2⟨B|M⁽²⁾⟩ (2Re and 2Im) in GeV⁻², summed over SU(3) colour and the 16 four-dimensional helicities, or per helicity; strict HV ('t Hooft–Veltman), opposite-beam gluon polarisation reference (Class B alone depends on it); states, helicity labels and the Born as in the earlier closed-Higgs releases. raw = (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻² … ε⁺¹; ε⁻² = 0 by pole counting (no cell has o + k = −2). Colour −1/6 = C_F − C_A/2 relative to the one-loop parent, exact. ± is the release's internal-convergence allowance (quadrature-rule variations plus a float floor ρ = 2⁻⁴⁵ fixed after measurement), not an independent uncertainty. No counterterm, IR subtraction or one-loop square.",
+      "source_ids": [
+        "b28-verify",
+        "b28-results",
+        "b28-mutations",
+        "b28-readme"
+      ],
+      "measurements": [
+        {
+          "label": "Gates testing a non-trivial quantity · pass",
+          "kind": "count",
+          "unit": "gates",
+          "value": 93,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library)."
+        },
+        {
+          "label": "Bookkeeping lines · hold",
+          "kind": "count",
+          "unit": "lines",
+          "value": 15,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library)."
+        },
+        {
+          "label": "UNMET lines",
+          "kind": "count",
+          "unit": "lines",
+          "value": 9,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library)."
+        },
+        {
+          "label": "Unmet or replaced review targets",
+          "kind": "count",
+          "unit": "targets",
+          "value": 5,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library). G1(c) as worded, G5 Route 2, G7 two stacks, G8 strict, G9 published allowance at 500 GeV."
+        },
+        {
+          "label": "Failures",
+          "kind": "count",
+          "unit": "gates",
+          "value": 0,
+          "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library)."
+        },
+        {
+          "label": "Mutations rejected (of 19)",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 19,
+          "detail": "Steward run of verify.py --mutations on the same clean archive."
+        },
+        {
+          "label": "Test gates reached by at least one mutation (of 93)",
+          "kind": "count",
+          "unit": "gates",
+          "value": 19,
+          "detail": "Printed by verify.py --mutations in the steward run."
+        },
+        {
+          "label": "G8 gates passed (strict target, both events)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "b28-results",
+            "targets",
+            "G8",
+            "passed"
+          ]
+        }
       ]
     }
   ],
