@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T13:38:05Z",
-    "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+    "timestamp": "2026-12-09T13:45:03Z",
+    "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -140,7 +140,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes remain uncomputed. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -191,6 +191,12 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -0.1004101447629329
+        },
+        {
+          "label": "500 GeV · 52 closed-Higgs VP routes · raw finite 2Re, beam reference (separate from the 61)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8973144458890632e-06
         }
       ],
       "source_ids": [
@@ -224,7 +230,9 @@
         "c247-projections",
         "t145-release",
         "r3-release",
-        "t139-release"
+        "t139-release",
+        "chv-readme",
+        "chv-results"
       ]
     },
     {
@@ -1198,7 +1206,7 @@
       "stage": "Amplitude evaluation",
       "workload": "Single-heavy gg · 28 gluon/ghost graphs · one symbolic build and per-event evaluation",
       "summary": "An event-independent symbolic build of all 28 graphs, exact in D, s and mₜ², took 242.4 s once. Each event then took 5.1–5.7 s per process for both normalisations, 16 helicities and the shared-contraction check, including interpreter start; a fresh event costs the same. Evidence runs with the direct simplex and contour variations took 13.0–14.9 s.",
-      "scope": "Each listed evaluation is a complete 28-graph event run; the 640 GeV coordinate control re-evaluates on the exact rational chart and took 8.15 s. One-scale factorised one-loop × one-loop skeletons only. These costs say nothing about the 778 coupled or 180 closed-Higgs routes. The pinned 33 have their own cost records.",
+      "scope": "Each listed evaluation is a complete 28-graph event run; the 640 GeV coordinate control re-evaluates on the exact rational chart and took 8.15 s. One-scale factorised one-loop × one-loop skeletons only. These costs say nothing about the 778 coupled or 180 closed-Higgs routes; the 52 closed-Higgs VP routes of 2268296 have their own cost record. The pinned 33 have their own cost records.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "One process per run, one BLAS/OpenMP thread, shared host. GNU time process wall and CPU include interpreter start, imports and JSON output.",
       "measurements": [
@@ -1305,16 +1313,17 @@
           "value": 319.37
         },
         {
-          "label": "Remaining 958 single-heavy routes",
+          "label": "Remaining 958 single-heavy routes (at release 10d0ffcf)",
           "kind": "wall",
           "unit": "s",
           "value": null,
-          "detail": "Not measured: the 778 coupled and 180 closed-Higgs routes need other methods."
+          "detail": "Not measured at that release: the 778 coupled and 180 closed-Higgs routes need other methods. Release 2268296 later measured 52 of the 180 (closed-Higgs VP cost record)."
         }
       ],
       "source_ids": [
         "sh61-release",
-        "sh61-costs"
+        "sh61-costs",
+        "chv-readme"
       ]
     },
     {
@@ -5635,6 +5644,147 @@
           "detail": "Not measured and not claimed; this release refits one-loop heavy numerators and propagates them to c V₂ at the two archived events."
         }
       ]
+    },
+    {
+      "id": "chv-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "gg closed-Higgs VP 52 · literal producer runs, exact scale transport and measured reproduction checks",
+      "summary": "The literal producer cost is 19,966.5 single-core process seconds (5.55 h) over the 36 non-superseded runs: production and the redundant bridge run 10,002.8 s, controls 8,380.3 s, variations 1,543.7 s and light siblings 39.7 s. Of it, 4,865.5 s recomputed μ² = 1 GeV² from scratch; the exact transport of all 52 graphs × 16 helicities × 2 measures takes 0.013–0.014 s per event. Four measured replays reproduce the production mathematics bitwise (tri8 pair 18.7 s, real32 pair 16.7 s, one box graph 102.7 s, one full tri8 file 91.7 s); a fifth, with the post-edit default contour, differs by 2.6 × 10⁻¹⁹ and is a negative control. The verifier runs in about 4 s.",
+      "scope": "Costs of the 52 VP insertions only: not the full two-loop amplitude, the 128 excluded closed-Higgs routes or the released 61. A full replay of the 30 shipped runs was not timed anew (producer timings total 5.24 process-h). The 6–8 min per new event is an extrapolation, not a timing, and the box-atom reuse saving was not measured.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Single-core process seconds on the shared host itphlies (load 250–470 for the producer, 265–285 for the replays), one process, OMP/OpenBLAS/MKL threads = 1.",
+      "source_ids": [
+        "chv-readme",
+        "chv-costs",
+        "chv-replays",
+        "chv-replay",
+        "chv-verify"
+      ],
+      "measurements": [
+        {
+          "label": "Literal producer cost · 36 non-superseded runs",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 19966.5
+        },
+        {
+          "label": "Producer runs counted",
+          "kind": "count",
+          "unit": "runs",
+          "value": 36
+        },
+        {
+          "label": "of which production and redundant bridge run",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 10002.8
+        },
+        {
+          "label": "of which controls (reference, Ward, ε-depth)",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 8380.3
+        },
+        {
+          "label": "of which variations",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1543.7
+        },
+        {
+          "label": "of which light-sibling checks",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 39.7
+        },
+        {
+          "label": "Avoidable · μ² = 1 GeV² recomputed from scratch",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 4865.5
+        },
+        {
+          "label": "Avoidable · box atoms recomputed in three box controls",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6462.2
+        },
+        {
+          "label": "Exact scale move μ = mₜ → μ² = 1 · all 52 graphs × 16 helicities × 2 measures · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.0126
+        },
+        {
+          "label": "Exact scale move · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.0137
+        },
+        {
+          "label": "Reproduction 1 · tri8 D0712 + D0322, 500 GeV, μ = mₜ, explicit flags · bitwise",
+          "kind": "wall",
+          "unit": "s",
+          "value": 18.7
+        },
+        {
+          "label": "Reproduction 2 · real32 D0861 + D0369, 500 GeV, μ = mₜ · bitwise",
+          "kind": "wall",
+          "unit": "s",
+          "value": 16.7
+        },
+        {
+          "label": "Reproduction 3 · box D1584, 1 TeV, μ = mₜ, automatic λ_c scan · bitwise",
+          "kind": "wall",
+          "unit": "s",
+          "value": 102.7
+        },
+        {
+          "label": "Reproduction 4 · full tri8 file, 1 TeV, μ² = 1 · bitwise",
+          "kind": "wall",
+          "unit": "s",
+          "value": 91.7
+        },
+        {
+          "label": "Negative control · tri8 pair with the post-edit default contour (not bitwise)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 16.4
+        },
+        {
+          "label": "Negative control · largest graph difference",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.5897954446233255e-19
+        },
+        {
+          "label": "Producer box12 file · 1 TeV, μ = mₜ (automatic λ_c scan dominates)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2583.6
+        },
+        {
+          "label": "Verifier from a clean archive of the release HEAD (all checks, 24 corruptions)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.05,
+          "detail": "Transcribed from the release handoff milestones/gg-closed-higgs-52-release.json (SHA-256 96c4fd3d…eacc5), verification.clean_archive_of_HEAD_before_push = \"exit 0, 4.05 s wall, 3.95 s CPU, 111 MB max RSS, 0 bytecode\"; 3.6 s from origin/main; the dashboard steward's own run from a clean archive of 2268296 took 3.49 s."
+        },
+        {
+          "label": "Full replay of all 30 shipped runs",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not timed anew; replay-measured.json not_replayed. The producer's own timings for the 30 runs total 5.24 process-h."
+        },
+        {
+          "label": "New event, end to end",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not timed. costs.json projected_cost_per_new_event: 6–8 min is an extrapolation from a fixed-λ_c box (~2 min) plus real32 and tri8 at one scale and exact transport."
+        }
+      ]
     }
   ],
   "checks": [
@@ -6175,7 +6325,7 @@
       "kind": "independent",
       "label": "61 of 1,019 single-heavy gg routes · 28 gluon/ghost graphs join the open-line 33",
       "summary": "The selector reads all 5,678 directed two-loop routes and finds 1,019 with one closed top and no light trace. The 28 new graphs have a massive closed bubble or triangle joined to a gluon loop (16) or a ghost loop (12). They are disjoint from the pinned 33, so the union has exactly 61 factorised open-Higgs routes. Four are scaleless zeros; two more vanish only for the opposite-beam reference.",
-      "scope": "958 single-heavy routes remain: 778 coupled-loop and 180 factorised with the Higgs on the closed top. The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling.",
+      "scope": "At release 10d0ffcf 958 single-heavy routes remained: 778 coupled-loop and 180 factorised with the Higgs on the closed top. Release 2268296 later computes 52 of the 180 as a separate, disjoint subset (closed-Higgs VP records). The 28 are also disjoint from the 44 double-heavy, 28 light-sibling and 70 light short-union IDs. Each heavy graph matches exactly one massless sibling.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square.",
       "measurements": [
@@ -6226,7 +6376,9 @@
         "sh61-release",
         "sh61-results",
         "sh61-provenance",
-        "sh33-release"
+        "sh33-release",
+        "chv-readme",
+        "chv-results"
       ]
     },
     {
@@ -6234,7 +6386,7 @@
       "kind": "independent",
       "label": "Bare single-heavy 28 and 61 · signed finite Born interference and corrected 61 errors",
       "summary": "With the opposite-beam reference at μ = mₜ, the 28 gluon/ghost graphs give raw finite 2Re +2.186901952 × 10⁻⁶ GeV⁻² at 500 GeV and +6.461475482 × 10⁻⁷ at 1 TeV. The 61-route union gives +1.886954844 × 10⁻⁶ and +6.265595540 × 10⁻⁷. At 500 GeV and μ² = 1 GeV² the corrected 61 finite raw 2Re error has a 2.358 × 10⁻¹³ signed grid term and a 3.80 × 10⁻¹³ total modelled error; the earlier 1.6 × 10⁻¹³ is retracted.",
-      "scope": "Neither set is a physical amplitude: both depend on the polarisation reference, and 958 routes are open. The 61 errors come from the 33 and exceed the 28 errors by six or more orders. The 61 series stop at ε¹, whose 33 part rests on native J⁽¹⁾ with empirical errors. Errors are measured responses, not rigorous bounds.",
+      "scope": "Neither set is a physical amplitude: both depend on the polarisation reference, and 958 routes were open at that release (52 closed-Higgs routes were added separately by 2268296, never to these sums). The 61 errors come from the 33 and exceed the 28 errors by six or more orders. The 61 series stop at ε¹, whose 33 part rests on native J⁽¹⁾ with empirical errors. Errors are measured responses, not rigorous bounds.",
       "event": "Six physical gg → tt̄H events. The archived 500 GeV and new 750 GeV points use (mₜ, m_H) = (1733/10, 125) GeV; 500 GeV also at μ² = 1 GeV². The rational 640 and 700 GeV charts use mₜ = 172 and 170 GeV, and the authors’ 1 TeV event mₜ ≈ 175 GeV. The 61 union covers the five events shared with the 33 release.",
       "convention": "HV, D = 4 − 2ε, Feynman gauge with ghosts and +i0. Bare 2 Re Σ B* M₂ (and 2 Im) in GeV⁻² per unit nₕ with nₗ⁰, 16 helicities and SU(3) colours, no initial averages, gₛ = |gHtt| = 1. Opposite-beam gluon polarisation reference unless stated. No counterterm, IR subtraction or one-loop square. The exponential form multiplies the raw series by exp(2γE ε).",
       "measurements": [
@@ -6328,7 +6480,8 @@
         "sh61-results",
         "sh61-verify",
         "sh33-release",
-        "sh33-table"
+        "sh33-table",
+        "chv-readme"
       ]
     },
     {
@@ -16614,6 +16767,619 @@
           "value": 1.502738565071966e-12
         }
       ]
+    },
+    {
+      "id": "chv-scope",
+      "kind": "independent",
+      "label": "52 of 180 closed-Higgs gg routes · gluon/ghost vacuum-polarization insertions, disjoint from the released 61",
+      "summary": "A standard-library re-selection from the pinned native census reads 5,678 directed routes and partitions the 1,019 with one closed top and no light trace into 778 coupled-loop, 61 factorised open-Higgs (released 33 + 28) and 180 factorised closed-Higgs routes. Of the 180, 52 are vacuum-polarization insertions on a tree gluon line (26 gluon + 26 ghost on 26 dressed parents, 20 one-loop parents, six classes, both beam routings 12 + 12); 128 are excluded (92 with an open-top propagator in the second loop, 18 gauge/ghost vertex corrections, 18 four-gluon contact bubbles). The 52 share no native ID with the 61.",
+      "scope": "The 130 light-quark bubble siblings (five flavours per dressed parent) are in the nₕnₗ sector, not this result: 12 d-quark siblings are evaluated as checks (8 also against the pinned Compton benchmark) and 118 are census-only. The 128 other closed-Higgs and 778 coupled routes are not computed. There is no physical 113 = 52 + 61: two disjoint gauge-dependent subsets are not an observable.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
+      "source_ids": [
+        "chv-results",
+        "chv-selection",
+        "chv-readme",
+        "chv-verify",
+        "sh61-release"
+      ],
+      "measurements": [
+        {
+          "label": "All directed routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 5678
+        },
+        {
+          "label": "One closed top, no light trace",
+          "kind": "count",
+          "unit": "routes",
+          "value": 1019
+        },
+        {
+          "label": "of which coupled loops (not computed)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 778
+        },
+        {
+          "label": "of which factorised open-Higgs (released 33 + 28)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 61
+        },
+        {
+          "label": "of which factorised closed-Higgs",
+          "kind": "count",
+          "unit": "routes",
+          "value": 180
+        },
+        {
+          "label": "Closed-Higgs · vacuum-polarization insertions (this release)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 52
+        },
+        {
+          "label": "Closed-Higgs excluded · open-top propagator in the second loop",
+          "kind": "count",
+          "unit": "routes",
+          "value": 92
+        },
+        {
+          "label": "Closed-Higgs excluded · gauge/ghost vertex correction",
+          "kind": "count",
+          "unit": "routes",
+          "value": 18
+        },
+        {
+          "label": "Closed-Higgs excluded · four-gluon contact bubble",
+          "kind": "count",
+          "unit": "routes",
+          "value": 18
+        },
+        {
+          "label": "Gluon-loop routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 26
+        },
+        {
+          "label": "Ghost-loop routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 26
+        },
+        {
+          "label": "Dressed parents",
+          "kind": "count",
+          "unit": "parents",
+          "value": 26,
+          "detail": "Length of results.json inventory.dressed_parents."
+        },
+        {
+          "label": "One-loop parents",
+          "kind": "count",
+          "unit": "parents",
+          "value": 20,
+          "detail": "Length of results.json inventory.one_loop_parents."
+        },
+        {
+          "label": "Classes",
+          "kind": "count",
+          "unit": "classes",
+          "value": 6,
+          "detail": "Keys of results.json points.<point>.classes (bridge R1/R2, K line in Compton s ordering, S and K line on the H-only triangle, K line on the box)."
+        },
+        {
+          "label": "Shared native IDs with the released 61",
+          "kind": "count",
+          "unit": "routes",
+          "value": 0
+        },
+        {
+          "label": "Shared native IDs with the 778 coupled routes",
+          "kind": "count",
+          "unit": "routes",
+          "value": 0
+        },
+        {
+          "label": "Light-quark siblings (nₕnₗ sector, own scope)",
+          "kind": "count",
+          "unit": "routes",
+          "value": 130,
+          "detail": "Five per dressed parent (results.json inventory.dressed_parents[*].light_siblings); 12 evaluated as checks, 118 census-only (README Graphs)."
+        }
+      ]
+    },
+    {
+      "id": "chv-finite",
+      "kind": "internal",
+      "label": "gg closed-Higgs VP 52 · signed bare finite 2Re and 2Im at both events and scales, raw and exp, with componentwise errors",
+      "summary": "With the nominal opposite-beam reference, the 52 graphs give bare raw finite 2Re −1.897314446 × 10⁻⁶ ± 1.3 × 10⁻¹¹ GeV⁻² (2Im −1.003 × 10⁻⁶ ± 8.3 × 10⁻¹²) at 500 GeV and −8.890793507 × 10⁻⁷ ± 6.2 × 10⁻¹⁷ (2Im +4.803 × 10⁻⁷ ± 5.5 × 10⁻¹⁷) at 1 TeV, both at μ = mₜ. All four event–scale points are given raw and exp, 2Re and 2Im, each with its own error. The box class dominates every subtotal error.",
+      "scope": "A gauge-fixed partial Born-interference contribution to the gg nₗ⁰ two-loop coefficient (per unit nₕ): bare, without counterterms or IR subtraction, and dependent on the polarization reference by construction. Not to be added to the released 61 or anything else; no physical 113. Errors are added linearly over classes; exp and the μ² = 1 box radii are linear propagations of the raw radii through e^{2γ_E ε} and e^{2Lε}, bounds rather than correlated estimates. Orders ε⁻²…ε¹ are published; ε⁻² vanishes identically.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
+      "source_ids": [
+        "chv-results",
+        "chv-readme",
+        "chv-verify"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8973144458890632e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.3282302265100303e-11
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0029608319779902e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.250145001346414e-12
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.3582325745405954e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.5580955090500646e-11
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.349765558589284e-07
+        },
+        {
+          "label": "500 GeV, μ = mₜ · exp · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.573317016271088e-12
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.9788189031640713e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.434012966310229e-11
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.361951808047674e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · raw · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4022542412864996e-11
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.8226697843205707e-05
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.663878248850263e-11
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.89396753192861e-06
+        },
+        {
+          "label": "500 GeV, μ² = 1 GeV² · exp · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4345714427789668e-11
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.89079350730016e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.223473694914669e-17
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 4.802904483739916e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.477928479666394e-17
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -3.4227209136555085e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 7.861076345950342e-17
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.509848495732625e-07
+        },
+        {
+          "label": "1 TeV, μ = mₜ · exp · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.959094710986337e-17
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0674477202283185e-05
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.5527905424790164e-16
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.848223125944851e-07
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · raw · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.4037753470322456e-16
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · 2Re ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.012766994291872e-05
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · 2Re ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.7165508075825834e-16
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · 2Im ε⁰",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.14127911395214e-07
+        },
+        {
+          "label": "1 TeV, μ² = 1 GeV² · exp · 2Im ε⁰ error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.45189197016424e-16
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw 2Re ε⁰ · 26 gluon loops",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8430269151627822e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw 2Re ε⁰ · 26 ghost loops",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.4287530726281014e-08
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw 2Re ε¹ (highest published order)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.025364336612089e-06
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw 2Re ε⁻¹ (single UV pole of Π × parent)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3526063856057846e-06
+        }
+      ]
+    },
+    {
+      "id": "chv-reference",
+      "kind": "internal",
+      "label": "gg closed-Higgs VP 52 · polarization-reference and gauge dependence, Ward test on the parents",
+      "summary": "Moving both gluon reference vectors from the opposite beam to the top momentum changes the 52-graph raw finite 2Re by 3.1% at 500 GeV and 72% at 1 TeV (μ = mₜ), with single classes moving by up to 690% at 1 TeV. Divided by Π_YM, the complete 20-parent one-loop set moves only by 4.2 × 10⁻¹⁰ (500 GeV, box-quadrature limited) and 8.7 × 10⁻¹³ (1 TeV) relative. A Ward contraction ε₁ → p₁ on the complete parent set leaves 1.5 × 10⁻⁸ of the largest Ward-contracted class.",
+      "scope": "The dressing weights each parent class with a different Π_YM(q²), so the subset's reference dependence does not cancel; restoring invariance needs at least the excluded gauge/ghost vertex corrections and contact bubbles. Published values use the nominal opposite-beam reference; the top-momentum values are diagnostics, not alternatives. This is gauge dependence of the chosen subset, not a numerical error.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
+      "source_ids": [
+        "chv-results",
+        "chv-readme"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · all 52 · raw 2Re ε⁰, top-momentum reference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.833169006126898e-06
+        },
+        {
+          "label": "500 GeV · all 52 · relative change opposite beam → top",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.030852887172043104
+        },
+        {
+          "label": "1 TeV, μ = mₜ · all 52 · raw 2Re ε⁰, top-momentum reference",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -8.124534902219951e-07
+        },
+        {
+          "label": "1 TeV · all 52 · relative change opposite beam → top",
+          "kind": "other",
+          "unit": "relative",
+          "value": 0.7224109143068206
+        },
+        {
+          "label": "500 GeV · complete 20-parent set · relative change",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 4.1998137529977765e-10
+        },
+        {
+          "label": "1 TeV · complete 20-parent set · relative change",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.662970073939442e-13
+        },
+        {
+          "label": "Ward ε₁ → p₁ · total / largest Ward-contracted class (500 GeV, μ = mₜ)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.5493468482750122e-08
+        },
+        {
+          "label": "Ward ε₁ → p₁ · total / largest physical class",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 3.465184003600065e-07
+        },
+        {
+          "label": "H-only triangle classes · non-zero helicities (J_z = 0)",
+          "kind": "count",
+          "unit": "of 16",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "chv-errors",
+      "kind": "internal",
+      "label": "gg closed-Higgs VP 52 · error model before and after review: 44/96 old H-triangle undercoverage, 0/240 new",
+      "summary": "Against the reviewer's componentwise independent values, the pre-review rule undercovered 44 of the 96 H-triangle entries (34 at 500 GeV, 10 at 1 TeV; worst 1.154× at 1 TeV, μ² = 1, S line, exp ε¹ 2Im), 100 of 240 five-class entries, and gave 155 exp radii below the propagated raw radii. The released rule u = M · max(|prod − variation|, |prod − independent|) + 10⁻¹⁴ |prod| (M = 2 real-Δ and H-triangle, M = 1 box) has 0 of 240 exceedances, worst difference 0.494 u, and is never smaller than the old rule on 512 entries. The headline 52-graph errors barely move because the box dominates.",
+      "scope": "The 0/240 is not an independent blind test: the release rule includes |prod − independent| itself, so it covers the reviewer's values by construction. The two references (m = 64 variation and reviewer) agree with each other to 0.37 of the floor, a check that does not use the rule. The box has no componentwise independent values; its errors rest on one deformation family with an m₄ variation, and the reviewer compared class sums only (massive-parent box review 1.4–3.6 × 10⁻⁷ relative at 500 GeV, not in Git). Reach by depth: MadLoop checks the one-loop parents at ε⁰ only, fixing the dressed ε⁻¹; the dressed ε⁰ and ε¹ of the non-Compton classes rest on native O(ε), O(ε²) parents, checked externally only by the reviewer's class-level recomputation. exp and μ² = 1 box radii are linear propagations, conservative bounds.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Exceedance: |production − reviewer independent value| > u for one class, point, measure, order and part (2Re, 2Im).",
+      "source_ids": [
+        "chv-results",
+        "chv-review-values",
+        "chv-readme",
+        "chv-verify",
+        "chv-provenance"
+      ],
+      "measurements": [
+        {
+          "label": "Old rule · H-triangle entries compared",
+          "kind": "count",
+          "unit": "entries",
+          "value": 96
+        },
+        {
+          "label": "Old rule · H-triangle undercoverage",
+          "kind": "count",
+          "unit": "entries",
+          "value": 44
+        },
+        {
+          "label": "of which 500 GeV",
+          "kind": "count",
+          "unit": "entries",
+          "value": 34
+        },
+        {
+          "label": "of which 1 TeV",
+          "kind": "count",
+          "unit": "entries",
+          "value": 10
+        },
+        {
+          "label": "Old rule · worst |difference| / u",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 1.1538461538461537
+        },
+        {
+          "label": "Old rule · five-class undercoverage (incl. zero 2Im radii)",
+          "kind": "count",
+          "unit": "of 240",
+          "value": 100
+        },
+        {
+          "label": "Old rule · exp radii below propagated raw radii",
+          "kind": "count",
+          "unit": "entries",
+          "value": 155
+        },
+        {
+          "label": "Release rule · entries compared (five non-box classes)",
+          "kind": "count",
+          "unit": "entries",
+          "value": 240
+        },
+        {
+          "label": "Release rule · exceedances (reviewer values are inside the rule)",
+          "kind": "count",
+          "unit": "entries",
+          "value": 0
+        },
+        {
+          "label": "Release rule · worst |difference| / u",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.4943974231848631
+        },
+        {
+          "label": "Release rule · exp radii below propagated raw radii",
+          "kind": "count",
+          "unit": "entries",
+          "value": 0
+        },
+        {
+          "label": "Release / old radius · minimum over 512 entries",
+          "kind": "other",
+          "unit": "ratio",
+          "value": 1.0
+        },
+        {
+          "label": "Two references agree (variation vs reviewer) · max / floor",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.37312351771689073
+        },
+        {
+          "label": "Box class · componentwise independent comparison",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": null,
+          "detail": "None exists: no componentwise independent box values (README Errors and checks table); the reviewer compared box class sums only."
+        }
+      ]
+    },
+    {
+      "id": "chv-checks",
+      "kind": "external",
+      "label": "gg closed-Higgs VP 52 · MadLoop parents, exact-D self-energy, gluon/ghost ratio, light-sibling and Compton anchors",
+      "summary": "Compiled MadLoop one-loop classes agree with the extracted parents at ε⁰ to ≤ 1.0 × 10⁻¹² (archived) and ≤ 1.6 × 10⁻¹² (1 TeV) relative for the five non-box classes, and 1.25 × 10⁻⁷ / 3.2 × 10⁻¹¹ for the box. G_g = (6D − 5) G_gh holds per dressed parent, helicity and order to 2.2 × 10⁻¹²; the light-sibling identity to 1.0 × 10⁻¹⁵; the pinned nₗnₕ Compton benchmark to 5.2 × 10⁻¹⁶; μ transport to 3.3 × 10⁻¹⁵. The verifier rejects 24 deliberate corruptions. An independent first-principles review confirmed all central values (class level).",
+      "scope": "MadLoop reaches the one-loop parents at ε⁰ only, which pins the dressed ε⁻¹; the dressed ε⁰ and ε¹ need the parents at O(ε), O(ε²). The light-sibling and Compton checks are archived-point only and share the builder, atoms, Born and colour basis with production (the Compton benchmark is itself a native computation). No external input checks individual box graphs.",
+      "event": "Archived 500 GeV (mₜ = 173.3, m_H = 125 GeV) and the authors' 1 TeV event (binary64 momenta and masses), each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare HV 2⟨B|M⁽²⁾⟩ in GeV⁻², Feynman gauge with FP ghosts, g_s = g_Htt = 1, 16 four-dimensional helicities and SU(3) colour summed, no initial averages, per unit nₕ with nₗ = 0. Nominal opposite-beam gluon polarization reference. Raw measure (i/16π²) μ^{2ε} dᴰk/(iπ^{D/2}) per loop; exp multiplies the two-loop series by e^{2γ_E ε}. No counterterms, IR subtraction or one-loop square. Each entry has its own absolute error, 2Re and 2Im separately.",
+      "source_ids": [
+        "chv-results",
+        "chv-readme",
+        "chv-verify",
+        "chv-tensor",
+        "chv-provenance"
+      ],
+      "measurements": [
+        {
+          "label": "MadLoop · 500 GeV, μ = mₜ · Box parent · relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.250066278237514e-07
+        },
+        {
+          "label": "MadLoop · 1 TeV, μ = mₜ · Box parent · relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 3.162789943545888e-11
+        },
+        {
+          "label": "MadLoop · 500 GeV, μ = mₜ · TriangleR2 parent (K line) · relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 9.91745442161708e-13
+        },
+        {
+          "label": "MadLoop · 1 TeV, μ = mₜ · ComptonR1 parent · relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.5481857457853099e-12
+        },
+        {
+          "label": "G_g = (6D − 5) G_gh · max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.222681541116843e-12
+        },
+        {
+          "label": "Single V36 flip · minimum relative violation",
+          "kind": "other",
+          "unit": "relative",
+          "value": 1.9999999999999982
+        },
+        {
+          "label": "Light-sibling identity (12 bridge parents, d quark, 500 GeV, μ² = 1)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.0082371461731264e-15
+        },
+        {
+          "label": "Pinned nₗnₕ Compton benchmark (8 bridge t/u graphs, ε⁻⁴…ε¹)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 5.175937341058546e-16
+        },
+        {
+          "label": "Same parent from two dressed lines",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.4350549355462958e-12
+        },
+        {
+          "label": "μ transport per graph and helicity",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 3.2667882424056387e-15
+        },
+        {
+          "label": "Deliberate corruptions rejected",
+          "kind": "count",
+          "unit": "of 24",
+          "value": 24,
+          "detail": "verify.py deliberate_corruptions_rejected (24 entries), reproduced by the dashboard steward from a clean archive of 2268296 (verified true)."
+        }
+      ]
     }
   ],
   "campaigns": [
@@ -16991,43 +17757,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/METHOD.md",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/METHOD.md",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     },
     {
@@ -19057,6 +19823,83 @@
       "title": "Repository README at c0dc098 · dated note that the conditional HV/CDR radius qualifier of 2e1eae1/40f257e is now measured (pinned package READMEs unchanged)",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/c0dc098a49383309cb98bbd3e86eaad9de73f478/README.md",
       "revision": "c0dc098a49383309cb98bbd3e86eaad9de73f478",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-readme",
+      "title": "gg closed-Higgs VP 52 · README: graphs, results, polarization reference, checks and reach, errors, independent review, provenance, cost",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/README.md",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-results",
+      "title": "gg closed-Higgs VP 52 · results: classes, subtotals and all 52 graphs at four event–scale points (raw/exp, 2Re/2Im, ε⁻²…ε¹, componentwise errors), inventory and checks",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/results.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-costs",
+      "title": "gg closed-Higgs VP 52 · literal producer cost, avoidable parts and projected new-event cost",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/costs.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-replays",
+      "title": "gg closed-Higgs VP 52 · measured bitwise replays and exact scale transport",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/replay-measured.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-provenance",
+      "title": "gg closed-Higgs VP 52 · provenance: producer pins, external references, independent review, input and release digests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/provenance.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-verify",
+      "title": "gg closed-Higgs VP 52 · standard-library verifier and 24 deliberate corruptions",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/verify.py",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-selection",
+      "title": "gg closed-Higgs VP 52 · census re-selection from the pinned native census",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/selection.py",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-tensor",
+      "title": "gg closed-Higgs VP 52 · exact-D gluon/ghost/quark self-energy and V36 leg exchange",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/tensor.py",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-replay",
+      "title": "gg closed-Higgs VP 52 · producer replay with explicit quadrature flags",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/replay.py",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-review-values",
+      "title": "gg closed-Higgs VP 52 · reviewer's componentwise independent values for the five non-box classes",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/fixtures/review-independent.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "chv-pins",
+      "title": "gg closed-Higgs VP 52 · producer file pins",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2268296def76fccfe1ed712eee8ca14a95d32fe6/benchmarks/gg-single-heavy-closed-higgs-vp/fixtures/producer-pins.json",
+      "revision": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
       "date": "2026-12-09"
     }
   ]
