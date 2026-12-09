@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592",
+  "revision": "18c52c10828a2a41217593cd54773e20866a5c61",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -3437,6 +3437,84 @@
       "title": "gg closed-Higgs open-top Abelian vertices 28 · sha256 pins of the 15 public sibling files the verifier reads",
       "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/public-pins.json",
       "revision": "930caa5935f1bef698b91c29174d0ca9cbd03592"
+    },
+    {
+      "id": "d3c-readme",
+      "title": "gg class-D 3t1g cut check 8 · README at 18c52c1: strict pre-registered outcome first (FAILED / UNRESOLVED), values and units, uncertainty model and agreement with the release, disposition of the original gates, post-protocol follow-up, the C++ vs mpmath binary64 defect, root cause of the first review's residuals, methods and independence, controls, discrepancies, replays and costs",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/README.md",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-results",
+      "title": "gg class-D 3t1g cut check 8 · results: gates per cell, release comparison per graph × scale/measure × order × 2Re/2Im, documented exception, root cause, follow-up (incl. the post-protocol corrected-mpmath comparison), values, uncertainty",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/results.json",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-verify",
+      "title": "gg class-D 3t1g cut check 8 · stdlib verifier (942 checks: 918 named plus 24 negative controls; --quick 918, --mpmath 945)",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/verify.py",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-replay",
+      "title": "gg class-D 3t1g cut check 8 · replay driver (sets quick, followup, mp50fix; fresh GCC build, per-task checkpoints)",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/replay.py",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-costs",
+      "title": "gg class-D 3t1g cut check 8 · timings only: builds, quick set, pre-registered campaign, 192-task follow-up and its clean-archive replay, corrected-mpmath run",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/costs.json",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-cpp",
+      "title": "gg class-D 3t1g cut check 8 · float128 C++ physical-cut box integrator (methods A, B, C), the anchor",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/src/box3t1g_hp.cpp",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-mp50",
+      "title": "gg class-D 3t1g cut check 8 · frozen 50-digit mpmath cross-check module (kept unchanged, with its binary64 Taylor coefficients)",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/src/box3t1g_mp50.py",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-mp50fix",
+      "title": "gg class-D 3t1g cut check 8 · post-protocol corrected copy of the mpmath module (Taylor coefficients in mpmath precision), labelled post-protocol",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/src/box3t1g_mp50_taylorfix.py",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-mp50fix-fixture",
+      "title": "gg class-D 3t1g cut check 8 · corrected-mpmath N = 128 results for the 8 cells",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/fixtures/followup/mp50-taylorfix-N128.json.gz",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-rootcause",
+      "title": "gg class-D 3t1g cut check 8 · root-cause fixture: first-review quadrature error by node count and the last-node share",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/fixtures/rootcause/rootcause.json",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-protocol",
+      "title": "gg class-D 3t1g cut check 8 · the frozen pre-comparison protocol (12 gates, classifier) of the private campaign",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/fixtures/investigation/protocol/pre_comparison_protocol.json",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-manifest",
+      "title": "gg class-D 3t1g cut check 8 · sha256 of every package file",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/MANIFEST.sha256",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "d3c-d24-readme",
+      "title": "gg closed-Higgs open-top boxes 24 (class D) · README at 18c52c1: one added cross-link line to the 3t1g cut check; values, allowances and the D4813 exception unchanged",
+      "path": "benchmarks/gg-closed-higgs-open-top-boxes/README.md",
+      "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
     }
   ],
   "milestones": [
@@ -57860,7 +57938,7 @@
       "id": "d24-review",
       "kind": "independent",
       "label": "gg closed-Higgs open-top boxes 24 · independent review: blind table vs post-unblinding scaled table, the pinned D4813 1 TeV exception, family maxima",
-      "summary": "The reviewer produced two tables, used here through their raw per-cell rows. The blind freeze covers all 24 IDs and both gauges with the original 1 GeV probe and dual-contour errors. The post-unblinding scaled table uses 12 Furry representatives in the primary gauge only, with ind_quad_err. In the scaled table every cell agrees within reviewer error plus allowance except one, pinned by the 89 checks: D4813 ε⁰ at 1 TeV, signed residual (−1.055056010 × 10⁻¹⁴, −2.716233301 × 10⁻¹⁶) GeV⁻², |δ| = 1.05540559774 × 10⁻¹⁴ GeV⁻² = 1.705639 × 10⁻⁶ relative, against reviewer error 1.63532137011 × 10⁻¹⁵: 6.453804× reviewer error plus allowance, or 6.453812× the reviewer error alone. D4819 at 1 TeV has |δ| = 1.78661331209 × 10⁻¹³ (1.40293994 × 10⁻⁵ relative; signed +1.78659248 × 10⁻¹³ / −8.62855698 × 10⁻¹⁶), 0.9774 of the combined error. At 500 GeV the four 3t1g representatives are 0.949–0.952 of their reviewer errors; D4813 has the worst relative residual 1.733 × 10⁻⁶ with signed residuals −7.79000445 × 10⁻¹³ / −2.40358541 × 10⁻¹⁴. The README §6 cell for 500 GeV quotes D4813 next to the family-wide absolute maxima (1.2 × 10⁻¹² Re from D4794, 8.8 × 10⁻¹⁴ Im from D4800); at 1 TeV the family absolute Im maximum is D4794 (7.11205 × 10⁻¹⁵). These maxima belong to the family, not to D4813 or D4819. The 3t1g finite parts are therefore confirmed independently only to the reviewer's quadrature precision (≈ 2 × 10⁻⁶ relative, 1.4 × 10⁻⁵ on D4819 at 1 TeV); other families agree to ≤ 1.7 × 10⁻⁷ at ε⁰ in the scaled table.",
+      "summary": "The reviewer produced two tables, used here through their raw per-cell rows. The blind freeze covers all 24 IDs and both gauges with the original 1 GeV probe and dual-contour errors. The post-unblinding scaled table uses 12 Furry representatives in the primary gauge only, with ind_quad_err. In the scaled table every cell agrees within reviewer error plus allowance except one, pinned by the 89 checks: D4813 ε⁰ at 1 TeV, signed residual (−1.055056010 × 10⁻¹⁴, −2.716233301 × 10⁻¹⁶) GeV⁻², |δ| = 1.05540559774 × 10⁻¹⁴ GeV⁻² = 1.705639 × 10⁻⁶ relative, against reviewer error 1.63532137011 × 10⁻¹⁵: 6.453804× reviewer error plus allowance, or 6.453812× the reviewer error alone. D4819 at 1 TeV has |δ| = 1.78661331209 × 10⁻¹³ (1.40293994 × 10⁻⁵ relative; signed +1.78659248 × 10⁻¹³ / −8.62855698 × 10⁻¹⁶), 0.9774 of the combined error. At 500 GeV the four 3t1g representatives are 0.949–0.952 of their reviewer errors; D4813 has the worst relative residual 1.733 × 10⁻⁶ with signed residuals −7.79000445 × 10⁻¹³ / −2.40358541 × 10⁻¹⁴. The README §6 cell for 500 GeV quotes D4813 next to the family-wide absolute maxima (1.2 × 10⁻¹² Re from D4794, 8.8 × 10⁻¹⁴ Im from D4800); at 1 TeV the family absolute Im maximum is D4794 (7.11205 × 10⁻¹⁵). These maxima belong to the family, not to D4813 or D4819. The 3t1g finite parts are therefore confirmed independently only to the reviewer's quadrature precision (≈ 2 × 10⁻⁶ relative, 1.4 × 10⁻⁵ on D4819 at 1 TeV); other families agree to ≤ 1.7 × 10⁻⁷ at ε⁰ in the scaled table. Later (2026-12-09, a78e039; corrections 18c52c1): a separate 3t1g physical-cut check (d3c records) failed its strict pre-registered protocol in all 8 computed cells; read post hoc, its independent float128 reference puts all 128 ε⁰ and 128 ε⁻¹ 3t1g release fields inside the release allowance alone and traces the D4813 1 TeV exception to the first review's quadrature error in 2Re. The values, allowances and exception text above are unchanged.",
       "scope": "The scaled table was computed after unblinding and is no holdout; the blind table's near-zero pole errors make 1t3g/2t2g poles look unresolved at 10⁻¹⁰–4 × 10⁻⁸. Agreement among our internal variants (allowance ≤ 3 × 10⁻¹³ relative for D4813/D4819 ε⁰) is not evidence determining the source of the D4813 residual. No blanket sub-3 × 10⁻⁷ agreement and no certification at the internal allowances is claimed. The explicit HV evanescent (−2ε numerator) check covers only D4813, D3148 and D1497 at 500 GeV, μ = mₜ (≤ 6.3 × 10⁻²⁴); other graphs and 1 TeV rely on the UV-finiteness argument and the n = 8 check.",
       "event": "Archived 500 GeV (mₜ = 173.3 GeV) and the authors' 1 TeV event (mₜ = 175 GeV), each at μ = mₜ (central) and μ² = 1 GeV², raw and exp measures. The three non-central combinations are exact real-linear maps of the raw μ = mₜ central; fresh μ² = 1 GeV² rebuilds test the map.",
       "convention": "Bare HV pair [2Re, 2Im] := [Re, Im] of 2⟨B|M⁽²⁾⟩ in GeV⁻², ⟨B|M⁽²⁾⟩ = Σ_h Σ_xy B*_hx G_xy M⁽²⁾_hy over the 16 four-dimensional helicities (unaveraged) with the exact colour Gram metric G; g_s = y_t = 1; per unit nₕ with nₗ = 0. Feynman gauge; primary external-gluon reference = opposite beam; the top-momentum reference (ref_top) is a separate diagnostic with its own allowances, never combined. Raw measure μ^{2ε} dᴰk/(iπ^{D/2}) per loop with (16π²)⁻² included; exp = e^{2γ_E ε} · raw. Internal Dirac algebra: exact integer-n Clifford algebra interpolated in n = −2ε. Orders ε⁻², ε⁻¹, ε⁰ only. Allowances are componentwise (2Re and 2Im separately): a linear sum of eight measured terms plus 8u|c|; analytic zeros are masks and their binary64 dust is carried in the allowance. No counterterms, IR subtraction or one-loop square.",
@@ -58307,7 +58385,9 @@
         "d24-results",
         "d24-comparisons",
         "d24-readme",
-        "d24-review"
+        "d24-review",
+        "d3c-readme",
+        "d3c-results"
       ]
     },
     {
@@ -69268,6 +69348,918 @@
             "targets",
             "G8",
             "passed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3c-strict",
+      "kind": "internal",
+      "label": "gg class-D 3t1g cut check 8 · pre-registered outcome: the strict protocol FAILED in all 8 computed cells; original classifier UNRESOLVED for all 16 event-graph combinations",
+      "summary": "The private campaign froze 12 numerical gates and a classifier before comparing with the release. By that protocol it FAILED in all 8 computed cells (4 direct graphs D4813 D4819 D4794 D4800 × 2 events): 3 of the 12 gates fail in each cell at 1 TeV (contour invariance < 10⁻²², C++ vs the frozen mpmath module < 10⁻²⁵, reference shift < 10⁻²⁵) and 6 of 12 at 500 GeV (those three plus N = 96 → 128 convergence < 10⁻²⁴, the conjugate sheet and direct μ² = 1 transport < 10⁻²²). The original classifier says UNRESOLVED for all 16 event-graph combinations (the 8 cells counted twice through the partner copies); the frozen protocol reserves 'confirmed' for solved cells. Everything in the other d3c rows is a post-hoc reading. A re-thresholded post-protocol gate set still fails one gate (C++ vs the shipped mpmath at N = 128, explained in d3c-mpmath), and the 500 GeV N = 128 anchor misses 10⁻²⁴ by 2–5×.",
+      "scope": "The failed gates and the frozen module are kept as the record. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-results",
+        "d3c-readme",
+        "d3c-protocol"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV · D4813 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "authors1TeV",
+            "D4813",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "1 TeV · D4819 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "authors1TeV",
+            "D4819",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "1 TeV · D4794 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "authors1TeV",
+            "D4794",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "1 TeV · D4800 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "authors1TeV",
+            "D4800",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "archived",
+            "D4813",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "archived",
+            "D4819",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "archived",
+            "D4794",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · frozen gates failed (of 12)",
+          "kind": "count",
+          "unit": "gates",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "archived",
+            "D4800",
+            "n_failed"
+          ]
+        },
+        {
+          "label": "Computed cells failing the strict protocol (of 8)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 8,
+          "detail": "Steward count from results.json at 18c52c1."
+        },
+        {
+          "label": "Event-graph combinations classified UNRESOLVED (of 16)",
+          "kind": "count",
+          "unit": "combinations",
+          "value": 16,
+          "detail": "Steward count from results.json at 18c52c1. Direct and partner classifier fields."
+        },
+        {
+          "label": "1 TeV · D4813 · C++ float128 vs frozen mpmath (N = 80) · measured (gate threshold 10⁻²⁵)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "gates",
+            "authors1TeV",
+            "D4813",
+            "gates",
+            "cpp128_vs_mp50_lt_1e-25",
+            "measured"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3c-release",
+      "kind": "independent",
+      "label": "gg class-D 3t1g cut check 8 · post-hoc: all 128 ε⁰ and all 128 ε⁻¹ release fields of the eight 3t1g graphs inside the release allowance alone, against an independent float128 physical-cut reference",
+      "summary": "Post-hoc reading: the frozen protocol failed (d3c-strict), so this row is not a pre-registered confirmation. An independent float128 physical-cut reference (no Passarino–Veltman reduction, OneLOop or COLLIER; no code shared with the release; the same analytic formulation as the first review) recomputes the eight 3t1g graphs. All 128 ε⁰ and all 128 ε⁻¹ release fields (8 graphs × 4 scale/measure tags × 2Re/2Im × 2 events) lie inside the release allowance alone; the worst ratio is 0.365 at 1 TeV (D4794 ε⁰ 2Re, μ = mₜ raw) and 0.193 at 500 GeV (D4838 ε⁰ 2Im). These fields rest on 8 independent calculations (4 graphs × 2 events, 32 real numbers: 2Re and 2Im at ε⁻¹ and ε⁰); the partners are copies. Relative differences at raw μ = mₜ, ε⁰: 1 TeV D4813 8.9 × 10⁻¹⁵, D4819 2.8 × 10⁻¹⁵, D4794 6.2 × 10⁻¹⁰, D4800 6.3 × 10⁻⁹ (D4813 and D4819 are the size of the 2.5 × 10⁻¹⁵–4.8 × 10⁻¹⁵ input-reading ambiguity); 500 GeV 4.5 × 10⁻¹³–1.07 × 10⁻¹². At 1 TeV the reference's frozen allowance is at most 1.1 % of the release allowance. At 500 GeV its frozen allowance (1.05 × 10⁻¹¹–1.45 × 10⁻¹¹ relative) is larger than the differences found and than the release allowance in 28 of 64 ε⁰ fields, so the 500 GeV statement rests on convergence runs (N = 128 vs 256: 2 × 10⁻²⁴–5 × 10⁻²⁴), part of them post-protocol (the 192-task follow-up, computed once and replayed once from a clean archive, 2,328 of 2,328 values bitwise).",
+      "scope": "Independent of the release in code, reduction and scalar libraries; the shared inputs are the two event files, the labelled census, the Class-A classifier and the conventions. Not independent of the first review's formulation (Born projector, colour overlaps 1/18 and 5/9, bridge tensor, Feynman parametrisation, φ/ψ kernels); methods A, B, C and the mpmath module share the numerator, kernel and form-factor formulas. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-results",
+        "d3c-readme"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV · worst |release − new| / release allowance over the 64 ε⁰ fields (D4794 raw μ = mₜ 2Re)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "d3c-results",
+            "release_comparison_summary",
+            "authors1TeV",
+            "worst_ratio_release_only",
+            0
+          ]
+        },
+        {
+          "label": "500 GeV · worst |release − new| / release allowance over the 64 ε⁰ fields (D4838 raw μ = mₜ 2Im)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "d3c-results",
+            "release_comparison_summary",
+            "archived",
+            "worst_ratio_release_only",
+            0
+          ]
+        },
+        {
+          "label": "ε⁰ release fields inside the release allowance alone (of 128)",
+          "kind": "count",
+          "unit": "fields",
+          "value": 128,
+          "detail": "Steward count from results.json at 18c52c1."
+        },
+        {
+          "label": "ε⁻¹ release fields inside the release allowance alone (of 128)",
+          "kind": "count",
+          "unit": "fields",
+          "value": 128,
+          "detail": "Steward count from results.json at 18c52c1."
+        },
+        {
+          "label": "1 TeV · D4813 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "authors1TeV",
+            "D4813",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "1 TeV · D4819 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "authors1TeV",
+            "D4819",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "1 TeV · D4794 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "authors1TeV",
+            "D4794",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "1 TeV · D4800 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "authors1TeV",
+            "D4800",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "archived",
+            "D4813",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "archived",
+            "D4819",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "archived",
+            "D4794",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · raw μ = mₜ · ε⁰ · |release − new| / |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "release_comparison",
+            "archived",
+            "D4800",
+            "raw_mu_mt",
+            "eps0",
+            "complex_rel_to_new"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · reference N = 128 vs N = 256 (convergence, partly post-protocol)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4813",
+            "anchor_N128_vs_N256_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · reference N = 128 vs N = 256 (convergence, partly post-protocol)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4819",
+            "anchor_N128_vs_N256_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · reference N = 128 vs N = 256 (convergence, partly post-protocol)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4794",
+            "anchor_N128_vs_N256_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · reference N = 128 vs N = 256 (convergence, partly post-protocol)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4800",
+            "anchor_N128_vs_N256_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · reference frozen (fixed-chart) allowance, raw μ = mₜ ε⁰, relative to |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "uncertainty",
+            "archived",
+            "D4813",
+            "fixed_chart_rel_raw_mu_mt_eps0"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · reference frozen (fixed-chart) allowance, raw μ = mₜ ε⁰, relative to |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "uncertainty",
+            "archived",
+            "D4819",
+            "fixed_chart_rel_raw_mu_mt_eps0"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · reference frozen (fixed-chart) allowance, raw μ = mₜ ε⁰, relative to |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "uncertainty",
+            "archived",
+            "D4794",
+            "fixed_chart_rel_raw_mu_mt_eps0"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · reference frozen (fixed-chart) allowance, raw μ = mₜ ε⁰, relative to |new|",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "uncertainty",
+            "archived",
+            "D4800",
+            "fixed_chart_rel_raw_mu_mt_eps0"
+          ]
+        },
+        {
+          "label": "1 TeV · largest reference allowance / release allowance over the 64 ε⁰ fields",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "value": 0.01149,
+          "detail": "Steward count from results.json at 18c52c1."
+        },
+        {
+          "label": "500 GeV · ε⁰ fields where the reference's frozen allowance exceeds the release allowance (of 64)",
+          "kind": "count",
+          "unit": "fields",
+          "value": 28,
+          "detail": "Steward count from results.json at 18c52c1."
+        }
+      ]
+    },
+    {
+      "id": "d3c-d4813",
+      "kind": "independent",
+      "label": "gg class-D 3t1g cut check 8 · post-hoc: the documented D4813 1 TeV exception is the first review's quadrature error in 2Re (one corrupted Gauss–Legendre node)",
+      "summary": "Post-hoc reading: the frozen protocol failed (d3c-strict), so this row is not a pre-registered confirmation. The release documents one exception: D4813 ε⁰ at 1 TeV, release minus first review = 1.0554 × 10⁻¹⁴ GeV⁻² = 6.45 × (review error + release allowance), against a review error of 1.64 × 10⁻¹⁵ GeV⁻². The new reference reproduces that difference (new − review over release − review, ratio of moduli 1.0000000001), so it is the first review's quadrature error in 2Re. At the review's N = 112, 86.0 % of that error comes from a single corrupted Gauss–Legendre node and the remaining 14.0 % falls about as N⁻³ (fitted slope −3.33). At N = 112 the last-node shares are 86.0 % (D4813), 102.7 % (D4819), −112.2 % (D4794), 111.6 % (D4800); the 95.9–101.1 % range holds only at N = 144 and 176, which the review never ran.",
+      "scope": "Established for 2Re only. The released exception text and the 89 checks of the 24-box verifier are unchanged (d24-review). The first review's integrator is used here only to diagnose; its numbers enter no value. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-results",
+        "d3c-readme",
+        "d3c-rootcause"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV · D4813 ε⁰ · |release − first review|",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "d3c-results",
+            "release_documented_exception",
+            "release_comparisons_row_D4813_eps0",
+            "residual_modulus"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 ε⁰ · first-review quoted error",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "d3c-results",
+            "release_documented_exception",
+            "release_comparisons_row_D4813_eps0",
+            "reviewer_error"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 ε⁰ · |release − first review| / (review error + release allowance)",
+          "kind": "accuracy",
+          "unit": "ratio",
+          "ref": [
+            "d3c-results",
+            "release_documented_exception",
+            "release_comparisons_row_D4813_eps0",
+            "over_combined"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 ε⁰ · (new − review) explains (release − review): ratio of moduli",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "d3c-results",
+            "historical_first_review",
+            "authors1TeV",
+            "D4813",
+            "historical",
+            "fraction_of_release_minus_review_explained_by_new_minus_review"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 · share of the first review's N = 112 2Re error from the last Gauss–Legendre node",
+          "kind": "other",
+          "unit": "fraction",
+          "ref": [
+            "d3c-results",
+            "root_cause",
+            "authors1TeV",
+            "D4813",
+            "last_node_share_of_2Re_error_by_N",
+            "N112"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 · 2Re error left after the last node, N = 112",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "d3c-results",
+            "root_cause",
+            "authors1TeV",
+            "D4813",
+            "residual_2Re_after_last_node_by_N",
+            "N112"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 · power-law slope of that remainder in N",
+          "kind": "other",
+          "unit": "exponent",
+          "ref": [
+            "d3c-results",
+            "root_cause",
+            "authors1TeV",
+            "D4813",
+            "residual_slope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3c-mpmath",
+      "kind": "internal",
+      "label": "gg class-D 3t1g cut check 8 · the earlier 'open' C++ vs mpmath difference is explained: binary64 Taylor coefficients in the frozen mpmath cross-check",
+      "summary": "The float128 C++ anchor and the frozen 50-digit mpmath module differed by 9.3 × 10⁻²¹ to 4.56 × 10⁻²⁰ relative in the finite part (N = 128, all 8 cells); the package text at a78e039 listed it as open. Commit 18c52c1 traces it to binary64 Taylor coefficients in five lines of the mpmath module (eval_phi_psi). A corrected copy, shipped as a labelled post-protocol addition, matches the C++ box J₀ to ≤ 9.0 × 10⁻³³ and the C++ finite part to ≤ 2.1 × 10⁻³⁰ relative (1.3 × 10⁻³² at best) in all 8 cells. So the C++ anchor was right and the defect was in the cross-check; even before the correction it lay a factor 6.4 × 10³ to 2.4 × 10⁴ below each cell's fixed-chart allowance at 1 TeV (README §7). The frozen module, its frozen and follow-up results, and the gates it failed are kept unchanged.",
+      "scope": "Both codes come from this package and share the algorithm (the mpmath module is a line-by-line transliteration of method B), so this is an internal consistency statement, not independent support. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-results",
+        "d3c-readme",
+        "d3c-mp50",
+        "d3c-mp50fix",
+        "d3c-mp50fix-fixture"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV · D4813 · C++ float128 vs frozen mpmath, N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4813",
+            "mpmath_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · C++ float128 vs frozen mpmath, N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4813",
+            "mpmath_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4813",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4813 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4813",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4819 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4819",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4819 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4819",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4794 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4794",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4794 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4794",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4800 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4800",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "1 TeV · D4800 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "authors1TeV",
+            "D4800",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4813",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4813 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4813",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4819",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4819 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4819",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4794",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4794 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4794",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · ε⁰",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4800",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "eps0_rel"
+          ]
+        },
+        {
+          "label": "500 GeV · D4800 · C++ float128 vs corrected mpmath (post-protocol), N = 128 · box J₀",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "d3c-results",
+            "followup",
+            "archived",
+            "D4800",
+            "mpmath_taylorfix_dps50_N128_vs_cpp_float128_N128",
+            "J_0_rel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3c-scope",
+      "kind": "internal",
+      "label": "gg class-D 3t1g cut check 8 · scope: a check of the eight existing 3t1g graphs; no new value, no other box, no ε¹, no sum",
+      "summary": "Package gg-closed-higgs-open-top-boxes-3t1g-cut-check (science commit a78e039, 2026-12-09; corrections 18c52c1) checks the eight 3t1g graphs of the released class-D 24 (ae36ad8): D4794 D4800 D4813 D4819 computed directly and D4836 D4838 D4842 D4846 as partner copies. It changes no released class-D value, allowance or exception text; the 24-box package gains one cross-link line in its README (and its MANIFEST line). The comparison covers ε⁻¹ and ε⁰ at both events, μ = mₜ and μ² = 1 GeV², raw and exp; ε⁻² is an exact zero for 3t1g.",
+      "scope": "Not covered: the other 16 class-D boxes (1t3g, 2t2g), ε¹, any sum over graphs, any combination with other classes, and any physical total. All 18 matrix statuses are unchanged. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-readme",
+        "d3c-results",
+        "d3c-d24-readme",
+        "d24-readme"
+      ],
+      "measurements": [
+        {
+          "label": "Directed 3t1g graphs checked (4 computed + 4 partner copies)",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 8,
+          "detail": "Steward count from results.json at 18c52c1."
+        },
+        {
+          "label": "Independent calculations (4 graphs × 2 events)",
+          "kind": "count",
+          "unit": "calculations",
+          "value": 8,
+          "detail": "Steward count from results.json at 18c52c1. README §9."
+        },
+        {
+          "label": "Class-D boxes not covered",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 16,
+          "detail": "Steward count from results.json at 18c52c1."
+        }
+      ]
+    },
+    {
+      "id": "d3c-controls",
+      "kind": "internal",
+      "label": "gg class-D 3t1g cut check 8 · 942 checks (918 named + 24 negative controls), 24-box verifier 89/89 and quick replay 10/10 bitwise from a clean archive of 18c52c1",
+      "summary": "From a clean git archive of 18c52c1 the dashboard steward ran python3 -B verify.py: 942/942 checks (918 named plus 24 negative controls), 2.3 s; the 24-box verifier of the released class D still passes 89/89 in the same archive (5.4 s); replay.py --set quick (fresh GCC 15.2 build and 8 tasks) reproduced 10 of 10 stored values bitwise in 55 s; no bytecode written. The 192-task follow-up was not rerun by the steward; the package records one clean-archive replay of it (2,328 of 2,328 values bitwise, 4,582 s summed per-task wall). Package costs: pre-registered campaign 570 s elapsed; follow-up 2,845 s (500 GeV) and 2,578 s (1 TeV) summed per-task wall; corrected-mpmath run 352 s elapsed on two workers.",
+      "scope": "Validation of the shipped evidence; the steward ran no new science computation. Package timings are from a shared, heavily loaded host (load average 250–460), indicative only, separate scopes, never summed with other gg costs. Science commit a78e039; corrections commit 18c52c1 (2026-12-09) adds only a labelled post-protocol corrected mpmath module and its results (every earlier results.json field unchanged). Scope: the eight 3t1g graphs D4794 D4800 D4813 D4819 and their partner copies D4836 D4838 D4842 D4846 only; nothing about the other 16 class-D boxes, ε¹, any sum over graphs or a physical total. No released class-D value, allowance, exception text or matrix status changes.",
+      "event": "Archived 500 GeV event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (mₜ read as the binary64 175.00000000000017 GeV), the same public event files as release ae36ad8; μ = mₜ computed, μ² = 1 GeV² and the exp measure by exact transport (also computed directly as a check).",
+      "convention": "The release's observable: [2Re, 2Im] of 2⟨B|M⁽²⁾⟩ for one directed class-D 3t1g graph, bare HV, n_h¹ n_l⁰, Feynman gauge with the opposite-beam gluon reference, 16 helicities and the colour metric summed, g_s = y_t = 1, GeV⁻²; raw and exp = e^{2γ_E ε} raw. ε⁻² is an exact zero for 3t1g; ε¹ is not computed. Relative differences are complex moduli |release − new| / |new|; 'ratio' is |release − new| componentwise over the release allowance alone.",
+      "source_ids": [
+        "d3c-verify",
+        "d3c-replay",
+        "d3c-costs",
+        "d3c-manifest",
+        "d3c-readme",
+        "d3c-results"
+      ],
+      "measurements": [
+        {
+          "label": "Steward · verify.py checks passed (of 942)",
+          "kind": "count",
+          "unit": "checks",
+          "value": 942,
+          "detail": "Steward run, clean archive of 18c52c1, python3 -B."
+        },
+        {
+          "label": "Steward · 24-box verify.py checks passed (of 89)",
+          "kind": "count",
+          "unit": "checks",
+          "value": 89,
+          "detail": "Steward run, same clean archive."
+        },
+        {
+          "label": "Steward · quick replay values bitwise (of 10)",
+          "kind": "count",
+          "unit": "values",
+          "value": 10,
+          "detail": "Steward run of replay.py --set quick, same clean archive."
+        },
+        {
+          "label": "Steward · verify.py wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 2.314,
+          "detail": "Steward run, external wall clock."
+        },
+        {
+          "label": "Steward · quick replay wall incl. build",
+          "kind": "wall",
+          "unit": "s",
+          "value": 54.985,
+          "detail": "Steward run, invocation wall printed by replay.py."
+        },
+        {
+          "label": "Package · pre-registered campaign elapsed",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "d3c-costs",
+            "pre_registered_campaign_total_elapsed_s"
+          ]
+        },
+        {
+          "label": "Package · follow-up 500 GeV, summed per-task wall (96 tasks)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "d3c-costs",
+            "followup_post_protocol",
+            "archived",
+            "total",
+            "wall_s_summed"
+          ]
+        },
+        {
+          "label": "Package · follow-up 1 TeV, summed per-task wall (96 tasks)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "d3c-costs",
+            "followup_post_protocol",
+            "authors1TeV",
+            "total",
+            "wall_s_summed"
+          ]
+        },
+        {
+          "label": "Package · follow-up clean-archive replay, summed per-task wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "d3c-costs",
+            "followup_replay_clean_archive",
+            "per_task_summed_wall_s"
+          ]
+        },
+        {
+          "label": "Package · corrected-mpmath run elapsed (two workers)",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "d3c-costs",
+            "mp50fix_corrected_module_N128",
+            "elapsed_s"
           ]
         }
       ]
