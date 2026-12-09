@@ -169,7 +169,7 @@ most 1.1e−15 (500 GeV) and 6.4e−15 (1 TeV) absolute per graph and order.
 - **Direct Feynman-parameter integration** of the 8 2t2g graphs, which have no physical cut (`check_direct.py`, nq 40).
   - Deformed contour: ≤ 3.8e−7 relative (500 GeV) and ≤ 9.2e−7 (1 TeV).
   - Physical contour: ≤ 3.1e−4 and ≤ 2.1e−4. This is the quadrature limit near the integrable singularities.
-  - The anticausal, sign-flip and dropped-π² controls fail at O(1).
+  - Reversing the sheet reproduces the nominal residual on these eight uncut boxes. Flipping the sign gives a relative difference of 2.00, and dropping the π² normalization gives 8.87.
 - **COLLIER 1.2.9.** COLI and DD tensor reduction, with their own scalars, replace PV + OneLOop entirely.
   - Worst relative modulus difference on non-zero cells: 4.2e−12 at 500 GeV and 2.8e−8 at 1 TeV (D2884, Gram
     condition ≈ 1e12). COLI vs DD: 6e−11.
@@ -193,13 +193,13 @@ and by-order worst values and counts. The finite-order (ε⁰) worsts are:
 
 | table | event | 1t3g | 2t2g_div | 2t2g_fin | 3t1g |
 |---|---|---|---|---|---|
-| scaled | 500 GeV | 4.4e−9 | 2.5e−10 | 1.3e−8 | **1.73e−6** (D4813; abs 1.2e−12 Re, 8.8e−14 Im) |
-| scaled | 1 TeV | 3.3e−8 | 2.8e−8 | 1.7e−7 | **1.40294e−5** (D4819; abs 1.78661e−13 Re, 7.1e−15 Im) |
+| scaled | 500 GeV | 4.4e−9 | 2.5e−10 | 1.3e−8 | **1.73e−6** (D4813) |
+| scaled | 1 TeV | 3.3e−8 | 2.8e−8 | 1.7e−7 | **1.40294e−5** (D4819) |
 | blind, opposite beam | 500 GeV | 1.2e−8 | 7.9e−9 | 2.3e−8 | **2.74456e−6** (D4813) |
 | blind, opposite beam | 1 TeV | 9.7e−8 | 7.2e−8 | 1.9e−7 | 2.4e−6 (D4813) |
 | blind, top reference | 500 / 1000 GeV | 4.5e−8 / 3.4e−7 | 1.2e−8 / 1.3e−7 | 1.6e−8 / 2.6e−7 | 4.7e−6 / 2.5e−6 |
 
-These are relative residual moduli; component residuals are in `comparisons.json`. Against the producer's original
+The table gives relative residual moduli. In the scaled 3t1g comparison, the largest absolute 2Re and 2Im residuals at 500 GeV are 1.22e−12 (D4794) and 8.82e−14 (D4800) GeV⁻². At 1 TeV they are 1.79e−13 (D4819) and 7.11e−15 (D4794) GeV⁻². The individual residuals are in `comparisons.json`. Against the producer's original
 (1 GeV) values, the blind 500 GeV 3t1g worst is the coordinator's **2.74570e−6** (D4813)
 (`summary_vs_original_probe`).
 
@@ -215,9 +215,7 @@ These are relative residual moduli; component residuals are in `comparisons.json
   quadrature, and two independent tensor/scalar libraries (COLI and DD, which handle the 3t1g 4-point Gram condition
   of up to 3.6e12 in their own way), the 3t1g allowance is ≤ 5.7e−11 of the modulus at 500 GeV. At 1 TeV it is
   ≤ 1.5e−7, the worst being D4846 from rerouting; for D4813 and D4819 at ε⁰ it is ≤ 3e−13.
-- **The disagreement is not a contradiction at the claimed level.** It sits in the reviewer's dual-contour quadrature,
-  whose quoted error under-covers by up to 6.5× (scaled) and 7.4× (blind, D4819 at 1 TeV). The "≤ 2.6e−7" of the
-  review's verdict paragraph is not borne out by its own raw 3t1g tables.
+- The two methods differ by up to 6.5 times the quoted scaled quadrature error and 7.4 times the quoted blind error (D4819 at 1 TeV). The comparisons establish the independent precision reached in the 3t1g tables. Attributing the residual to either method requires a more precise independent calculation.
 - **Blind table at ε⁻² and ε⁻¹.** The blind `dual_contour_abs_err` is essentially zero or tiny there, so it
   "under-covers" 1t3g/2t2g poles at relative residuals of 1e−10 to 4e−8. The same cells against the post-freeze scaled
   table agree to ≤ 6e−9.
@@ -326,7 +324,7 @@ Both libraries are GPL-licensed upstream; cite them when using results that depe
 
 - `results.json`: values, allowances, components, zero masks, checks, legacy diagnostics, review summaries.
 - `comparisons.json`: per-cell legacy and review rows.
-- `costs.json`: setup, integration, replay, audit and verification costs, measured separately.
+- `costs.json` records 3,097.3 s summed wall time and 2,989.9 s CPU time for the 50 fresh jobs. It gives setup, integration, replay, audit and verification timings separately.
 - `fixtures/runs`: the 48 calibrated runs plus the 2 alternate-stack centrals, with argv sanitised (`<OUT>`, `<EXT>`).
 - `fixtures/legacy`: the producer's original files, read-only copies.
 - `fixtures/review`: the reviewer's original files.
