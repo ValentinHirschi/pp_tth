@@ -168,6 +168,8 @@ The release checks are in [two-loop-gg-sector126-allspin-checks.json](fixtures/t
 * The seven-line parents of 222 are exactly {223, 254}.
 * No label has mask 254, and no mask-254 word is a pivot of the earlier chain. 390 ($n_l^1$) and 394 ($n_l^0$) mask-254 words stay open, so their later feed-down cannot double count.
 
+The subsequent parent reduction gives the mask-254 contribution to T1[80] and T1[81] at this event. Its 693 grouped daughter words include 150 labels in each earlier flavour inventory. The two source paths carry distinct weights. Within the new feed, the 150 shared-label words and 543 additional labels cancel a T1[80] weight-five obstruction. [Native mask 254 feeding mask 222](sector254_feed/README.md)
+
 **Weight 5: direct trivial, induced non-trivial**
 
 * **No weight-5 coefficient anywhere.** No coefficient $C^{(a\le-5)}$ is nonzero in any column, for the total, the direct class or the induced class.

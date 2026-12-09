@@ -1,0 +1,49 @@
+{
+  "schema": "gg-mask254-fixed500-replay-costs-v1",
+  "interpreter": "CPython 3.14.10 x86_64",
+  "source_checkout_base": "5df60794e2322a1da03261be0e0d5f9e7a87b48c",
+  "clean_science_tree": "541cf1259188e733f0a2f9096f94ce7d81f96367",
+  "portable_default": {
+    "command": "python -B reduction/sector254_feed/verify.py --workdir FRESH_DIR --json RESULT.json",
+    "wall_seconds": 184.93365144263953,
+    "process_cpu_seconds": 181.314521433,
+    "total_command_wall_seconds": 185.11121945921332,
+    "total_command_user_seconds": 180.237306,
+    "total_command_system_seconds": 1.250756,
+    "max_rss_KiB": 284088,
+    "scope": "Default full clean-archive verifier, using one new ordinary-to-canonical field sample and the other 34 certified samples. It checks the supplied exact rational witness in a separate prime field. The in-verifier timers end before final JSON export. The command timer includes process startup and final JSON export. Both timers exclude archive extraction."
+  },
+  "release_preparation": {
+    "independent_ordering_search_and_two_fields": {
+      "wall_seconds": 68.8,
+      "max_rss_KiB": 510524,
+      "scope": "Discovered both ordinary equation orderings and compared the two orders on independent prime-and-regulator pairs."
+    },
+    "exact_rational_point_both_orders": {
+      "epsilon": "-11/47",
+      "wall_seconds": 157.13861614093184,
+      "process_cpu_seconds": 150.373045723,
+      "max_rss_KiB": 276100,
+      "scope": "Two exact parent eliminations and the X/Y canonical map using the prepared physical source columns."
+    },
+    "all_35_regulator_points": {
+      "wall_seconds": 667.6840244270861,
+      "process_cpu_seconds": 558.8067575499999,
+      "max_rss_KiB": 276076,
+      "scope": "35 fresh Born-projected regulator points followed by reconstruction and validation. Native source preparation preceded this timer."
+    },
+    "D0496_quadratic_fit_response": {
+      "wall_seconds": 848.1614303067327,
+      "process_cpu_seconds": 829.9312110369999,
+      "max_rss_KiB": 456484,
+      "scope": "Sixteen fresh rational evaluations for the D0496 quadratic response, 12 fit points and four holdouts, followed by projection through the archived complete lower-row daughter map. The historic full all-spin normal-form pickle was not deserialized."
+    }
+  },
+  "historical_physics_stages": {
+    "sum_wall_seconds": 4822.167598946951,
+    "contraction_wall_seconds": 1820.6,
+    "canonical_denominator_scan_wall_seconds": 426.94,
+    "complete_aggregate_cpu_seconds": null,
+    "scope": "Sum of archived physics stage times including the canonical-denominator scan. Additional validations and the separately attempted approximate two-hour stop-and-resume replay are outside the sum."
+  }
+}
