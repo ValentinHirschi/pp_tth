@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+  "revision": "a77c3f9fb7eb513829925573890a5e72955477ac",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -410,6 +410,65 @@
       "id": "gg-top-current-ids",
       "title": "The 33 selected stable IDs and their exact overlap with the earlier inventory",
       "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/8318590039f6e17f711974846f0f015bf2c2278a"
+    },
+    {
+      "id": "six309-release",
+      "title": "Six light boxes at 500 GeV, coverage, costs and checks",
+      "path": "benchmarks/six-light-boxes/massive-factorised/README.md",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "six309-sum",
+      "title": "Exact six-box direct subtotals, disjoint key counts and boundary tests",
+      "path": "benchmarks/six-light-boxes/massive-factorised/summary.json",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "six309-run",
+      "title": "Original and recovered producer runs and portable kernel timings",
+      "path": "benchmarks/six-light-boxes/massive-factorised/reproduction.json",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "six309-production",
+      "title": "Native six-box kernels and alternate-grid sensitivity at P",
+      "path": "benchmarks/six-light-boxes/massive-factorised/production-report.json.gz",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "six309-check",
+      "title": "Portable signed six-box direct-weight replay",
+      "path": "benchmarks/six-light-boxes/massive-factorised/replay.py",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "six309-olo",
+      "title": "Independent OneLOop scalar control and graph-level checks",
+      "path": "benchmarks/six-light-boxes/massive-factorised/physics-checks.json.gz",
+      "revision": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609"
+    },
+    {
+      "id": "top-current-controls",
+      "title": "Open-top current and analytic overlap controls",
+      "path": "benchmarks/gg-factorized-top-current/README.md",
+      "revision": "a77c3f9fb7eb513829925573890a5e72955477ac"
+    },
+    {
+      "id": "top-current-ml",
+      "title": "Independent MadLoop open-top-current measurements at seven events",
+      "path": "benchmarks/gg-factorized-top-current/fixtures/madloop.json.gz",
+      "revision": "a77c3f9fb7eb513829925573890a5e72955477ac"
+    },
+    {
+      "id": "top-current-analytic",
+      "title": "Closed-form check on the two shared self-energy graphs",
+      "path": "benchmarks/gg-factorized-top-current/fixtures/shared-analytic.json.gz",
+      "revision": "a77c3f9fb7eb513829925573890a5e72955477ac"
+    },
+    {
+      "id": "six309-clean-time",
+      "title": "Clean-archive signed-replay timing and end-to-end cached producer duration",
+      "url": "https://api.github.com/repos/ValentinHirschi/pp_tth/git/blobs/65a046d17cea76859841a670c6462b5a60504a2a"
     }
   ],
   "milestones": [
@@ -470,22 +529,47 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles and the complete 50-graph mixed light–top finite coefficient are available. A gauge-fixed 70-graph union and a 1,740-request subtotal for six light boxes cover selected additional contributions. The full linear finite coefficient is open. Mask 215 contributes a separately scoped all-helicity D0937/D0939 projection.",
-      "scope": "The six-box subtotal shares direct D0937/D0939 terms with sector 151. The graph sets, selected scalar requests and induced weights must be matched before combining results. A released top-current graph inventory identifies 31 representatives outside the previous 70. Their signed finite contribution and the numerical sum with earlier results await independent review.",
+      "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have a reproducible producer subtotal for 2,049 distinct direct integrals at P. Independent physical review of the 309-key extension is pending. The full linear finite coefficient is open.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The earlier 70-graph light selection and the separate 31 top-current representatives retain their own published scopes.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
-      "convention": "Six-box numbers use bare raw measure, HV, μ = mₜ, unit couplings and no initial average.",
+      "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
         {
-          "label": "Six boxes, direct requests",
+          "label": "Six boxes · distinct direct integrals",
           "kind": "count",
           "unit": "integrals",
-          "value": 1740
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "unique_keys"
+          ]
         },
         {
-          "label": "Selected six-box finite subtotal",
+          "label": "Producer direct subtotal · raw ε⁰ at s4",
           "kind": "other",
           "unit": "GeV⁻²",
-          "value": -0.01542013011246
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "per_boundary",
+            "s4",
+            "six_light_2049",
+            "raw_GeV_minus2",
+            "0"
+          ]
+        },
+        {
+          "label": "Producer direct subtotal · exponential finite at s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "per_boundary",
+            "s4",
+            "six_light_2049",
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2"
+          ]
         },
         {
           "label": "Mask 215, direct plus mask-223 feed",
@@ -514,7 +598,9 @@
         "mask215",
         "mask215-values",
         "gg-top-current-release",
-        "gg-top-current-ids"
+        "gg-top-current-ids",
+        "six309-release",
+        "six309-sum"
       ]
     },
     {
@@ -2330,9 +2416,470 @@
         "short-union",
         "gg-top-current-ids"
       ]
+    },
+    {
+      "id": "six309-native",
+      "stage": "Amplitude evaluation",
+      "workload": "Six light boxes · cold map and recovered fixed-chart calculation",
+      "summary": "Cold setup mapped and projected previously fitted numerators. The two full producer executions reused the same projected-weight cache. The recovered run built both sets of 309 massive kernels and performed exact contractions.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
+      "convention": "The total outer wall time includes writing the output. The internal total runs from cache load to before output writing. The component timings overlap these totals. Costs of fresh numerator fits, remaining IBPs, a second physical event and the full interference are unmeasured.",
+      "measurements": [
+        {
+          "label": "Cold mapping of existing native numerators",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "stage1",
+            "internal_generation_seconds"
+          ]
+        },
+        {
+          "label": "Cold map including cache serialization",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "stage1",
+            "fresh_cache_generation_including_serialization_seconds"
+          ]
+        },
+        {
+          "label": "Recovered producer · cache load",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "stage1_cache_load"
+          ]
+        },
+        {
+          "label": "Recovered producer · canonicalise weights",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "canonicalise"
+          ]
+        },
+        {
+          "label": "309 physical kernels · production rule",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "kernels_production"
+          ]
+        },
+        {
+          "label": "309 physical kernels · alternative rule",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "kernels_alternative_rule"
+          ]
+        },
+        {
+          "label": "Recovered producer · graph-separate contraction",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "contract_exact_graph_separate"
+          ]
+        },
+        {
+          "label": "Recovered producer · merged contraction",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "contract_exact_merged"
+          ]
+        },
+        {
+          "label": "Recovered producer · internal total",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "deterministic_producer",
+            "recovered",
+            "timings_seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Recovered producer · outer wall time",
+          "kind": "wall",
+          "unit": "s",
+          "value": 311
+        },
+        {
+          "label": "Remaining induced-weight IBP calculation",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "This fixed-chart release measured only the direct weights."
+        }
+      ],
+      "source_ids": [
+        "six309-run",
+        "six309-release",
+        "six309-clean-time"
+      ]
+    },
+    {
+      "id": "six309-portable",
+      "stage": "Amplitude evaluation",
+      "workload": "Six light boxes · portable kernel rebuild and signed arithmetic replay",
+      "summary": "The portable regenerator rebuilds all 309 kernels using the point-specific moments. The clean standard-library replay instead loads stored weights and kernels, checks exact graph and merged contractions at both 2,049-key boundaries, and challenges five corrupted inputs.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
+      "convention": "Rebuilds use production or alternate quadrature. The release also reports a separate 10.4 s working-tree arithmetic replay.",
+      "measurements": [
+        {
+          "label": "Portable physical rebuild including five OneLOop calls · production",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "portable_kernel_regeneration",
+            "production",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Portable physical rebuild · alternate rule",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "six309-run",
+            "portable_kernel_regeneration",
+            "alternative",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "Clean signed replay · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 13.5
+        },
+        {
+          "label": "Clean signed replay · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 13.12,
+          "detail": "12.90 s user and 0.22 s system. No kernel integration runs during this replay."
+        }
+      ],
+      "source_ids": [
+        "six309-run",
+        "six309-clean-time",
+        "six309-release",
+        "six309-check"
+      ]
     }
   ],
   "checks": [
+    {
+      "id": "six309-coverage",
+      "kind": "internal",
+      "label": "Six-box direct integrals · reconciliation and producer subtotal",
+      "summary": "The 1,677 original keys, the 63 sector-151 additions and the 309 new massive-factorised keys have empty pairwise intersections. The 1,986 subtotal combines the original keys with the 309 and omits the 63. The cumulative 2,049 includes all three sets. The 309 contribute on four light graphs.",
+      "scope": "The producer result is reproducible by separate graph contractions and by merged weights using the stored projected inputs. The new keys add zero to D0937, D0939 and the separate zero-light D0496 control. The complete six-graph integral and physical single-light interference are open. Independent physical review of the new increment is pending.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
+      "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
+      "measurements": [
+        {
+          "label": "Original direct selection",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "direct_unique_keys",
+            "earlier"
+          ]
+        },
+        {
+          "label": "Previously added sector-151 requests",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "additional_sector151_keys"
+          ]
+        },
+        {
+          "label": "New massive-factorised integrals",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "direct_unique_keys",
+            "additional"
+          ]
+        },
+        {
+          "label": "Original plus new, excluding the 63",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "direct_unique_keys",
+            "combined"
+          ]
+        },
+        {
+          "label": "Cumulative direct selection, all three sets",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "unique_keys"
+          ]
+        },
+        {
+          "label": "Non-scaleless direct requests still omitted",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "remaining_direct"
+          ]
+        },
+        {
+          "label": "Certified scaleless requests",
+          "kind": "count",
+          "unit": "keys",
+          "ref": [
+            "six309-sum",
+            "certified_scaleless"
+          ]
+        },
+        {
+          "label": "Producer · 309 increment raw finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-sum",
+            "unaveraged_GeV_minus2_per_light_flavour",
+            "additional",
+            "raw_GeV_minus2",
+            "0"
+          ]
+        },
+        {
+          "label": "Producer · 309 increment exponential finite",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-sum",
+            "unaveraged_GeV_minus2_per_light_flavour",
+            "additional",
+            "finite_with_exp_2gammaE_epsilon_GeV_minus2"
+          ]
+        },
+        {
+          "label": "2,049 · numerical ε⁻³ residual at s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "per_boundary",
+            "s4",
+            "six_light_2049",
+            "raw_GeV_minus2",
+            "-3"
+          ]
+        }
+      ],
+      "source_ids": [
+        "six309-sum",
+        "six309-release",
+        "six309-check",
+        "six-box"
+      ]
+    },
+    {
+      "id": "six309-grid",
+      "kind": "internal",
+      "label": "Six-box kernels · tensor replay and quadrature sensitivity",
+      "summary": "A separate tensor and Laurent expansion reproduces all five complex coefficients of all 309 kernels with the production moments. It shares the original binary64 quadrature. Changing the massive integration grid and contour deformation measures the sensitivity of the new finite contribution.",
+      "scope": "The alternate-grid shifts are observations. A rigorous integration error and a common numerator-fit bias are unmeasured. The s₄ − s₀ boundary shift on the complete direct set tests only the 63 previously transported sector-151 inputs. The nearly cancelling ε⁻³ term has no analytic proof.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
+      "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
+      "measurements": [
+        {
+          "label": "Largest five-order tensor-replay difference",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "six309-run",
+            "portable_kernel_regeneration",
+            "production",
+            "worst",
+            "scaled_difference"
+          ]
+        },
+        {
+          "label": "Largest alternate-grid kernel shift",
+          "kind": "accuracy",
+          "unit": "scaled",
+          "ref": [
+            "six309-production",
+            "checks",
+            "alternative_rule",
+            "max_scaled_kernel_difference"
+          ]
+        },
+        {
+          "label": "309 · absolute alternate-grid shift, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-production",
+            "checks",
+            "alternative_rule",
+            "n_l1_raw_by_order_abs_difference",
+            "0"
+          ]
+        },
+        {
+          "label": "309 · absolute alternate-grid shift, exponential finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-production",
+            "checks",
+            "alternative_rule",
+            "n_l1_fin_abs_difference"
+          ]
+        },
+        {
+          "label": "2,049 · sector boundary difference, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "six309-sum",
+            "cumulative_with_sector151",
+            "s4_minus_s0_six_light_2049",
+            "raw_GeV_minus2",
+            "0"
+          ]
+        }
+      ],
+      "source_ids": [
+        "six309-run",
+        "six309-production",
+        "six309-sum",
+        "six309-release"
+      ]
+    },
+    {
+      "id": "six309-oneloop",
+      "kind": "external",
+      "label": "OneLOop · finite scalar components of the five massive geometries",
+      "summary": "Quad-precision OneLOop 3.6 independently checks the complex scalar ε⁰ values of four massive triangles and one massive box at P. The released comparison resolves mass reassignment, mass shifts and conjugation.",
+      "scope": "This anchor covers five scalar coefficients. The higher Laurent orders, tensor numerators, projected graph weights and full two-loop signs are beyond this independent comparison.",
+      "event": "Archived 500 GeV event P, μ = mₜ = 173.3 GeV, mₕ = 125 GeV.",
+      "convention": "Relative difference between the two complex scalar finite values.",
+      "measurements": [
+        {
+          "label": "Distinct massive scalar geometries",
+          "kind": "count",
+          "unit": "geometries",
+          "value": 5
+        },
+        {
+          "label": "Largest complex scalar finite discrepancy",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "six309-sum",
+            "archived_physics_checks",
+            "oneloop_max_relative"
+          ]
+        }
+      ],
+      "source_ids": [
+        "six309-sum",
+        "six309-olo",
+        "six309-run",
+        "six309-release"
+      ]
+    },
+    {
+      "id": "gg-top-current-madloop",
+      "kind": "external",
+      "label": "Open-top current · MadLoop benchmark and analytic overlaps",
+      "summary": "MadLoop independently evaluates the real and imaginary one-loop open-top current at seven events, with spin sums and 16 helicity configurations per event. A separate analytic vacuum-polarization × top-self-energy calculation covers the two shared graph IDs in four event/scale settings.",
+      "scope": "These controls cover the open-top factor and the two overlaps. The two-loop light vertex and the full finite 31-graph contribution await independent review.",
+      "event": "Archived 500 GeV, a nearby event, √s = 490, 750 and 1200 GeV, and the two rational events.",
+      "convention": "The MadLoop filter selects internal top and gluon propagators. Modes 2 and 3 suppress UV couplings and retain the listed R₂ terms.",
+      "measurements": [
+        {
+          "label": "MadLoop fixed events",
+          "kind": "count",
+          "unit": "events",
+          "value": 7
+        },
+        {
+          "label": "Open-top loop diagrams in the MadLoop control",
+          "kind": "count",
+          "unit": "diagrams",
+          "ref": [
+            "top-current-ml",
+            "generated",
+            "loops"
+          ]
+        },
+        {
+          "label": "Shared graph IDs with an analytic check",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        },
+        {
+          "label": "MadLoop generation, build and evaluation · all seven events",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "top-current-ml",
+            "generation_build_evaluation_wall_seconds"
+          ]
+        }
+      ],
+      "source_ids": [
+        "top-current-controls",
+        "top-current-ml",
+        "top-current-analytic"
+      ]
+    },
     {
       "id": "qq-gauge-heavy-uv",
       "kind": "internal",
@@ -3395,7 +3942,7 @@
       "id": "internal-six-box",
       "kind": "internal",
       "label": "Six gg light boxes · shared-integral and boundary checks",
-      "summary": "Two projection orders reproduce all 504 real planar weights from the same fitted numerators. The new 63 sector-151 scalar requests extend the direct six-box sample to 1,740. The nonplanar direct terms already appear in the sector-151 record.",
+      "summary": "Two projection orders reproduce all 504 real planar weights from the same fitted numerators. The 63 sector-151 scalar requests extended the original 1,677-key direct sample to 1,740. This record covers that subtotal. The nonplanar direct terms already appear in the sector-151 record.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Raw, bare, unaveraged HV interference per nₗ at μ = mₜ. The uncertainty covers the increment's transported scalar values.",
       "measurements": [
