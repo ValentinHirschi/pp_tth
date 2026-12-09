@@ -1,0 +1,53 @@
+{
+ "schema": "pp_tth.mixed_light_heavy_double_virtual.gg_hv_v2_holdout.replay_times/1",
+ "note": "Wall-clock measurements, reported separately: producer build, producer raw runs, independent review, this release's replay and its checks. One single-threaded process at a time (RAYON/OMP/OPENBLAS/MKL_NUM_THREADS=1). Timings are excluded from every equality check.",
+ "producer": {
+  "build": {
+   "command": "cargo build --release --offline --example v2_holdout -j 2",
+   "wall": "1:00:36 (cold, all dependencies)",
+   "max_rss_kB": 4354228
+  },
+  "runs_wall_seconds": {
+   "native": 32.96,
+   "refits": 208.23,
+   "controls": 138.29
+  },
+  "runs_max_rss_kB": {
+   "native": 43008,
+   "refits": 73784,
+   "controls": 46176
+  },
+  "driver_internal_seconds": {
+   "native": 32.903667023,
+   "refits": 208.12728254,
+   "controls": 138.223064962
+  },
+  "at_most_concurrent_processes": 2
+ },
+ "release_replay": {
+  "description": "Inputs regenerated with prepare_native.py from the authors' immutable revision and the tracked 500 GeV transport archive (bitwise equal to the producer inputs); the pinned producer binary (sha256 9ad6d6b9...) re-run without rebuilding; outputs filtered with extract_evidence.py --compare.",
+  "runs_wall_seconds": {
+   "native": 27.99,
+   "refits": 163.25,
+   "controls": 118.92
+  },
+  "runs_max_rss_kB": {
+   "native": 33792,
+   "refits": 67664,
+   "controls": 46176
+  },
+  "result": "IDENTICAL to fixtures/evidence.json in every non-timing field (native, refits, controls)",
+  "rebuild_performed": false
+ },
+ "independent_review": {
+  "wall_seconds": 6.16,
+  "verdict": "PASS_WITH_MINOR_QUALIFICATIONS",
+  "receipt_sha256": "b1e2716fccd1e8d89226659c93dbfcc57e313dccb61e29aee644a2c8eea7fc65",
+  "description": "reviewer's recomputation from the producer outputs (receipt not in Git)"
+ },
+ "release_checks_wall_seconds": {
+  "holdout_check (2328 gates, 23 corruption rebuilds)": 7.55,
+  "unit tests (19)": 9.5,
+  "clean archive verification": "recorded in the release receipt (it verifies the commit that contains this file)"
+ }
+}

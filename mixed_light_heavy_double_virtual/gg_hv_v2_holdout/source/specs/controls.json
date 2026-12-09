@@ -1,0 +1,8 @@
+{"comment": "Numerical-corruption and direction controls. ulp seeds perturb every native training sample by an independent +-1 ulp; eps0 removes the fitted spin-dimension coefficient (direction identification, not a physical variant).",
+ "variants": [
+ {"name": "native", "per_graph": true},
+ {"name": "sample_ulp_seed1", "sample_ulp_seed": 1},
+ {"name": "sample_ulp_seed2", "sample_ulp_seed": 2},
+ {"name": "sample_ulp_seed3", "sample_ulp_seed": 3},
+ {"name": "eps_direction_zeroed", "eps_scale": 0.0}
+]}

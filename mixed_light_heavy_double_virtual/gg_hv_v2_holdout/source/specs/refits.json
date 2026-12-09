@@ -1,0 +1,10 @@
+{"comment": "Each refit uses training samples disjoint from the native integer-node / D=5,6 set unless stated. The first entry re-runs native in-process to supply the coefficient reference.",
+ "variants": [
+ {"name": "native", "per_graph": true},
+ {"name": "shift_a", "node_shift": 0.37, "mu2_shift": 0.29, "numerator_holdouts": 2, "holdout_dims": [7, 8]},
+ {"name": "shift_b_scale075", "node_shift": -0.41, "mu2_shift": 0.53, "node_scale": 0.75},
+ {"name": "scale05_shift013", "node_shift": 0.13, "mu2_shift": 0.11, "node_scale": 0.5},
+ {"name": "dims78_native_nodes", "dims": [7, 8, 5], "numerator_holdouts": 2, "holdout_dims": [5, 6]},
+ {"name": "dims79_shift_a", "dims": [7, 9, 6], "node_shift": 0.37, "mu2_shift": 0.29},
+ {"name": "dims68_shift_c", "dims": [6, 8, 7], "node_shift": -0.23, "mu2_shift": 0.71, "node_scale": 1.25}
+]}
