@@ -2,6 +2,8 @@
 
 This note covers native masks 94 and 158 at the archived 500 GeV event, in both all-spin flavour projections: D0937+D0939 ($n_l^1$, per light flavour) and D0496 ($n_l^0$). The two masks are mirror images under slot 6 ↔ 7, and their T1 corners are rows 49/50 and 51/52. Per mask, the words are the 540 open daughters of the six-line chains 95/159/221 plus 38 direct-only native words. The release reproduces the local campaign `checks/native-campaign/sector94-158-yS42G3Bk` from tracked sources alone. The weights, inner tables, all four Laporta plans, both lossless rational maps and `physical.json.gz` are regenerated **byte for byte**. The two-loop IBP receipts are equal once their timings are removed.
 
+A later five-invariant release reconstructs the 124 numerator-rank ≤ 2 words per mask with symbolic $h=m_H^2/m_t^2$. It reproduces their archived functions identically in ε, and gives raw integrals at paper1. The nested 38-word rank-one block and the rank-two block both include the old corners. Their 500 GeV values are partial checks of the all-word result below. [Five-invariant coefficients, exact point example and two-boundary checks](five_invariant_94_158/README.md)
+
 Sources (all under `reduction/cluster/`):
 
 | File | Role |
@@ -95,7 +97,7 @@ In the Born columns, the same native parts move the interference by only 1e−8 
 
 ## Limitations
 
-* **Fixed kinematics.** The inner triangle is symbolic, but the outer reduction and the map are exact only at the 500 GeV rational chart. Paper1 and the random chart enter only the modular pairing/corner checks and plan discovery. No paper1 physical scalar and no exact five-invariant probe were produced in this release.
+* **Fixed kinematics in this release.** The inner triangle is symbolic, but the outer reduction and the map are exact only at the 500 GeV rational chart. Paper1 and the random chart enter only the modular pairing/corner checks and plan discovery. No paper1 physical scalar and no exact five-invariant probe were produced in this release.
 * The weight-3 native values are binary64 quadrature (≈1e−7). Their quoted allowance is 10× the difference between two quadrature levels.
 * No fit-error bound is given on the binary64-fitted native numerators, as in the earlier releases. Rows 1, 4–8, 14–16 and 21 use the literal pinned basis (`sector126_rows`). Rows 1, 4, 14 and 16 are now also integrated natively at the weights listed above.
 

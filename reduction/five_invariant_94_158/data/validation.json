@@ -1,0 +1,1627 @@
+{
+  "scope": "Clean Git archive. Native masks 94 and 158. Regenerated the fixed-chart predecessor and all twelve rank-one prime grids. A fresh lift used all ten original archived rank-two residues. Rank-two dense grids were not rerun.",
+  "python": "3.14.8 (main, Oct 14 2026, 01:04:34) [Clang 23.1.3 ]",
+  "seconds": 1066.5054693818092,
+  "workers": 8,
+  "package_python_sources_digest_name_NUL_rawsha256": "482a352172a2cb9e2efef1b07728b9f687f274753b8a15fa5cdaceeb29c91892",
+  "point_entrypoint": "reduction/five_invariant_94_158/point.py",
+  "clean_entrypoint": "reduction/five_invariant_94_158/replay.py OUTPUT --discover --rebuild-rank 1 --workers 8",
+  "fixed_chart_prerequisite": {
+    "manifest": "reduction/fixtures/two-loop-gg-sector94-158-manifest.json",
+    "verified_regenerated_sha256_count": 10
+  },
+  "masks": {
+    "94": {
+      "physical_T1_sector": 122,
+      "whole_words_probed": 580,
+      "whole_entries_probed": 5184,
+      "higher_rank_words_awaiting_reconstruction": 456,
+      "whole_observed_pure_constants": 0,
+      "whole_words_with_h_and_spectator_dependence": 416,
+      "spectator_and_no_h_entries": [
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          5
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          15
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            1,
+            -1,
+            0,
+            0,
+            0
+          ],
+          5
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          5
+        ]
+      ],
+      "independent_checks": {
+        "Q": [
+          {
+            "chart": "negative_h",
+            "h": "-19/37",
+            "x": [
+              "43/11",
+              "-29/7",
+              "17/13",
+              "-31/19",
+              "53/23"
+            ],
+            "eps": "-23/97",
+            "exact_entries": 1084
+          },
+          {
+            "chart": "massless_h",
+            "h": "0",
+            "x": [
+              "-71/17",
+              "13/5",
+              "-11/3",
+              "29/11",
+              "-37/13"
+            ],
+            "eps": "17/83",
+            "exact_entries": 1084
+          },
+          {
+            "chart": "rational_h",
+            "h": "1009/2017",
+            "x": [
+              "113/29",
+              "-83/19",
+              "-41/17",
+              "-59/23",
+              "-67/31"
+            ],
+            "eps": "41/131",
+            "exact_entries": 1084
+          }
+        ],
+        "plans": {
+          "third_ordering": {
+            "prime": 2305843009213693921,
+            "words": 16,
+            "compared": 128,
+            "kept_pivots": {
+              "X": 876,
+              "Y": 945
+            }
+          },
+          "scalar_alternate": {
+            "prime": 2147483269,
+            "points": 5,
+            "compared": 5420
+          }
+        },
+        "direct_IBP": {
+          "prime": 2305843009213693951,
+          "chart": [
+            "17/29",
+            "31/7",
+            "-13/5",
+            "-11/3",
+            "-19/11",
+            "-23/13"
+          ],
+          "epsilon": "13/59",
+          "candidate_equations": 1164,
+          "in_block_relations": 24,
+          "mutations_caught": 24,
+          "min_max_words": [
+            3,
+            5
+          ]
+        },
+        "literal_T1": {
+          "rows_kinematic_and_epsilon_symbols": {
+            "1": [
+              "eps"
+            ],
+            "4": [
+              "eps",
+              "s"
+            ],
+            "5": [
+              "eps",
+              "t24"
+            ],
+            "6": [
+              "eps",
+              "t24"
+            ],
+            "14": [
+              "eps"
+            ],
+            "15": [
+              "eps",
+              "s",
+              "t14",
+              "t24"
+            ],
+            "21": [
+              "eps",
+              "s",
+              "t14"
+            ],
+            "49": [
+              "eps",
+              "s",
+              "t24"
+            ],
+            "50": [
+              "eps",
+              "s",
+              "t24"
+            ]
+          },
+          "root": "sqrtG3",
+          "radicand": "-4*s + t14**2 + 2*t14*t24 - 4*t14 + t24**2 - 4*t24 + 4"
+        },
+        "literal_corner_rows": [
+          49,
+          50
+        ],
+        "denominators": {
+          "prime": 2147483353,
+          "witnesses_by_factor": {
+            "1-t24": {
+              "entries": 622,
+              "attempts": 1
+            },
+            "G3=(1-t14)(1-t24)-s": {
+              "entries": 525,
+              "attempts": 1
+            },
+            "U4=(1-t24)(2-t14-t24)-s(2-t24)": {
+              "entries": 867,
+              "attempts": 1
+            },
+            "eps:-1+1e": {
+              "entries": 117,
+              "attempts": 1
+            },
+            "eps:-1+2e": {
+              "entries": 429,
+              "attempts": 1
+            },
+            "eps:-1+3e": {
+              "entries": 538,
+              "attempts": 1
+            },
+            "eps:-2+3e": {
+              "entries": 177,
+              "attempts": 1
+            },
+            "eps:0+1e": {
+              "entries": 1084,
+              "attempts": 1
+            },
+            "eps:1+1e": {
+              "entries": 672,
+              "attempts": 1
+            },
+            "eps:1+2e": {
+              "entries": 54,
+              "attempts": 1
+            },
+            "eps:1+4e": {
+              "entries": 45,
+              "attempts": 1
+            },
+            "lam=(t14+t24-2)^2-4s": {
+              "entries": 152,
+              "attempts": 1
+            },
+            "s": {
+              "entries": 603,
+              "attempts": 1
+            },
+            "s+t14+t24-1": {
+              "entries": 311,
+              "attempts": 1
+            },
+            "s+t14+t24-2": {
+              "entries": 36,
+              "attempts": 1
+            },
+            "s+t14-1": {
+              "entries": 179,
+              "attempts": 1
+            },
+            "s+t24-1": {
+              "entries": 674,
+              "attempts": 1
+            },
+            "t24": {
+              "entries": 66,
+              "attempts": 1
+            }
+          },
+          "primitive_pairwise_coprime_kinematic_factors": 10
+        },
+        "seven_variable_line": {
+          "prime": 2147483353,
+          "seed": 91003,
+          "points": 200,
+          "fit": 192,
+          "holdouts": 8,
+          "cleared": 5184,
+          "lcm_degree": 72,
+          "max_entry_numerator_degree": 48,
+          "exceeds_fixed_h_degree": []
+        }
+      },
+      "ranks": {
+        "1": {
+          "word_counts_and_terms": {
+            "words": 38,
+            "entries": 312,
+            "terms": 65551,
+            "dotted_words": 31,
+            "words_with_other_top_numerator": 14,
+            "words_with_dots_and_other_top_numerator": 12
+          },
+          "sparse_object_logical_sha256": "1c21131e2fe9331576390c39410df7371d5b998a08f4ddc690e441b3de71016b",
+          "primitive_entry_rows_sha256": "5e436106b55da9c0c76a696f54846984ca2b1ae4de55068e517d2a6c9bd75f06",
+          "exact_rational_points": {
+            "random_Q": {
+              "h": "247/181",
+              "x": [
+                "-187/31",
+                "397/72",
+                "182/31",
+                "797/41",
+                "733/23"
+              ],
+              "eps": "6/11",
+              "entries": 312
+            },
+            "paper1_Q": [
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "7/39",
+                "entries": 312
+              },
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "-11/53",
+                "entries": 312
+              }
+            ],
+            "archived_500_Q": {
+              "h": "2343056035488559/4503599627370496",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 312
+            },
+            "exact_mass_at_500_coordinates_Q": {
+              "h": "1562500/3003289",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 312
+            }
+          },
+          "changed_when_replacing_h_at_eps_5_over_37": 120,
+          "all_epsilon_500_chart_identities": 312,
+          "alternate_plan": {
+            "prime": 2147483423,
+            "points": 24,
+            "compared": 7488,
+            "non_generic": 0
+          },
+          "mutations": {
+            "numerator_integer_plus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "kinematic_exponent_plus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "epsilon_exponent_minus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            }
+          },
+          "500_GeV": {
+            "stored_T1_bank_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+            "roots": {
+              "sqrtG3": {
+                "radicand": "4247844214627188904664678163153/1267650600228229401496703205376",
+                "value": [
+                  "1.8305622721963441022681873989677261821",
+                  "0.0"
+                ],
+                "stored_physical_sheet": "principal",
+                "agreement": "0.0"
+              }
+            },
+            "weight5_kernel_entries": 0,
+            "born": {
+              "n_l^1_D0937+D0939": {
+                "column": "D0937_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "-0.0012183758799929150859487993609820326",
+                    "exp_2gammaE_eps": "-0.0015258182545630322140106279015962812"
+                  },
+                  "s0": {
+                    "raw": "-0.0012183758799929150859487993610039233",
+                    "exp_2gammaE_eps": "-0.0015258182545630322140106279015986147"
+                  }
+                },
+                "s4_s0_finite_gap": "2.7879735e-25",
+                "combined_L1_finite": "1.0194813e-20",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "0.485374435",
+                    "raw_Born_relative": "1.57070534e-11",
+                    "exp_Born_relative": "1.13825138e-11"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "0.948767038",
+                    "raw_Born_relative": "0.437018481",
+                    "exp_Born_relative": "0.593776179"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              },
+              "n_l^0_D0496": {
+                "column": "D0496_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.26766536946754133372493050118908196",
+                    "exp_2gammaE_eps": "0.23245436737443665629254084658735667"
+                  },
+                  "s0": {
+                    "raw": "0.26766536946754133372493050121148321",
+                    "exp_2gammaE_eps": "0.23245436737443665629254084661248401"
+                  }
+                },
+                "s4_s0_finite_gap": "4.8803789e-23",
+                "combined_L1_finite": "2.6869378e-19",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "0.232627191",
+                    "raw_Born_relative": "5.3206562e-12",
+                    "exp_Born_relative": "4.84294113e-12"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "0.304960988",
+                    "raw_Born_relative": "0.302250441",
+                    "exp_Born_relative": "0.263119024"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              }
+            }
+          },
+          "paper1": {
+            "chart": [
+              "1562500/3003289",
+              "778/21",
+              "-376063/14448",
+              "-159/25",
+              "-103/16",
+              "-134237/8925"
+            ],
+            "T1_bank_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+            "root": "sqrtG3",
+            "radicand": "50902588/127449",
+            "principal_root": [
+              "19.984887855846722216685854469729733283",
+              "0.0"
+            ],
+            "corners": 2,
+            "max_scaled_corner_gap": "1.4309174e-38",
+            "raw_words_checked_at_both_boundaries": 38,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0
+            ]
+          },
+          "observed_regenerated_gzip_sha256": "55f5df4979f30449172a44079f5ff410f3092945e001a9c079ac60565df0fc50"
+        },
+        "2": {
+          "word_counts_and_terms": {
+            "words": 124,
+            "entries": 1084,
+            "terms": 2947092,
+            "dotted_words": 96,
+            "words_with_other_top_numerator": 69,
+            "words_with_dots_and_other_top_numerator": 56
+          },
+          "sparse_object_logical_sha256": "1fdc8d5462e1bf15bee99f533e4cdc8a55be4d50fef9214b96d4a5cce012d8d2",
+          "primitive_entry_rows_sha256": "5855210f6d9fded1b98f199dbb5bb8add092745aade7dcb0420bba5f363f45c4",
+          "exact_rational_points": {
+            "random_Q": {
+              "h": "247/181",
+              "x": [
+                "-187/31",
+                "397/72",
+                "182/31",
+                "797/41",
+                "733/23"
+              ],
+              "eps": "6/11",
+              "entries": 1084
+            },
+            "paper1_Q": [
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "7/39",
+                "entries": 1084
+              },
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "-11/53",
+                "entries": 1084
+              }
+            ],
+            "archived_500_Q": {
+              "h": "2343056035488559/4503599627370496",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 1084
+            },
+            "exact_mass_at_500_coordinates_Q": {
+              "h": "1562500/3003289",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 1084
+            }
+          },
+          "changed_when_replacing_h_at_eps_5_over_37": 615,
+          "all_epsilon_500_chart_identities": 1084,
+          "alternate_plan": {
+            "prime": 2147483423,
+            "points": 12,
+            "compared": 13008,
+            "non_generic": 0
+          },
+          "mutations": {
+            "numerator_integer_plus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "kinematic_exponent_plus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "epsilon_exponent_minus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "row": 1,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            }
+          },
+          "500_GeV": {
+            "stored_T1_bank_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+            "roots": {
+              "sqrtG3": {
+                "radicand": "4247844214627188904664678163153/1267650600228229401496703205376",
+                "value": [
+                  "1.8305622721963441022681873989677261821",
+                  "0.0"
+                ],
+                "stored_physical_sheet": "principal",
+                "agreement": "0.0"
+              }
+            },
+            "weight5_kernel_entries": 0,
+            "born": {
+              "n_l^1_D0937+D0939": {
+                "column": "D0937_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "-0.009791525594217153526463121572294718",
+                    "exp_2gammaE_eps": "-0.0082788127991010859512041270440236067"
+                  },
+                  "s0": {
+                    "raw": "-0.0097915255942171535264631215726910182",
+                    "exp_2gammaE_eps": "-0.0082788127991010859512041270444512636"
+                  }
+                },
+                "s4_s0_finite_gap": "8.6285068e-25",
+                "combined_L1_finite": "7.3097677e-21",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "0.103584353",
+                    "raw_Born_relative": "4.73505935e-12",
+                    "exp_Born_relative": "5.83328965e-13"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "0.107529485",
+                    "raw_Born_relative": "0.101023527",
+                    "exp_Born_relative": "0.165221556"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              },
+              "n_l^0_D0496": {
+                "column": "D0496_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.18839042769297123379528598242978221",
+                    "exp_2gammaE_eps": "0.18550776432166369213450308794648401"
+                  },
+                  "s0": {
+                    "raw": "0.18839042769297123379528598245120056",
+                    "exp_2gammaE_eps": "0.18550776432166369213450308797000532"
+                  }
+                },
+                "s4_s0_finite_gap": "4.6394062e-23",
+                "combined_L1_finite": "2.281543e-19",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "0.207750323",
+                    "raw_Born_relative": "6.95618186e-14",
+                    "exp_Born_relative": "3.28811626e-12"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "0.186806738",
+                    "raw_Born_relative": "0.187822748",
+                    "exp_Born_relative": "0.0414710701"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              }
+            }
+          },
+          "paper1": {
+            "chart": [
+              "1562500/3003289",
+              "778/21",
+              "-376063/14448",
+              "-159/25",
+              "-103/16",
+              "-134237/8925"
+            ],
+            "T1_bank_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+            "root": "sqrtG3",
+            "radicand": "50902588/127449",
+            "principal_root": [
+              "19.984887855846722216685854469729733283",
+              "0.0"
+            ],
+            "corners": 2,
+            "max_scaled_corner_gap": "1.4309174e-38",
+            "raw_words_checked_at_both_boundaries": 124,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0
+            ]
+          },
+          "observed_regenerated_gzip_sha256": "9f01e37fb0ed84598b7c226e2c7122cc1f80781b308f80f5fa31f5c3c74287d2"
+        }
+      },
+      "rank2_relift_from_original_five_prime_grids": {
+        "coefficients_in": 2947092,
+        "nonzero_lifted": 2947092,
+        "holdout_mismatches": 0,
+        "support_mismatch_across_primes": 0,
+        "wang_failures": 0,
+        "logical_sha256": "1fdc8d5462e1bf15bee99f533e4cdc8a55be4d50fef9214b96d4a5cce012d8d2"
+      }
+    },
+    "158": {
+      "physical_T1_sector": 124,
+      "whole_words_probed": 580,
+      "whole_entries_probed": 4582,
+      "higher_rank_words_awaiting_reconstruction": 456,
+      "whole_observed_pure_constants": 0,
+      "whole_words_with_h_and_spectator_dependence": 416,
+      "spectator_and_no_h_entries": [
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            -1,
+            1,
+            -1,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            -1,
+            1,
+            -1,
+            0,
+            0
+          ],
+          52
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0
+          ],
+          3
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            -1,
+            -1,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            -1,
+            -1,
+            0
+          ],
+          8
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            -1,
+            -1,
+            0
+          ],
+          51
+        ]
+      ],
+      "independent_checks": {
+        "Q": [
+          {
+            "chart": "negative_h",
+            "h": "-19/37",
+            "x": [
+              "43/11",
+              "-29/7",
+              "17/13",
+              "-31/19",
+              "53/23"
+            ],
+            "eps": "-23/97",
+            "exact_entries": 947
+          },
+          {
+            "chart": "massless_h",
+            "h": "0",
+            "x": [
+              "-71/17",
+              "13/5",
+              "-11/3",
+              "29/11",
+              "-37/13"
+            ],
+            "eps": "17/83",
+            "exact_entries": 947
+          },
+          {
+            "chart": "rational_h",
+            "h": "1009/2017",
+            "x": [
+              "113/29",
+              "-83/19",
+              "-41/17",
+              "-59/23",
+              "-67/31"
+            ],
+            "eps": "41/131",
+            "exact_entries": 947
+          }
+        ],
+        "plans": {
+          "third_ordering": {
+            "prime": 2305843009213693921,
+            "words": 16,
+            "compared": 111,
+            "kept_pivots": {
+              "X": 649,
+              "Y": 799
+            }
+          },
+          "scalar_alternate": {
+            "prime": 2147483269,
+            "points": 5,
+            "compared": 4735
+          }
+        },
+        "direct_IBP": {
+          "prime": 2305843009213693951,
+          "chart": [
+            "17/29",
+            "31/7",
+            "-13/5",
+            "-11/3",
+            "-19/11",
+            "-23/13"
+          ],
+          "epsilon": "13/59",
+          "candidate_equations": 1187,
+          "in_block_relations": 29,
+          "mutations_caught": 29,
+          "min_max_words": [
+            3,
+            13
+          ]
+        },
+        "literal_T1": {
+          "rows_kinematic_and_epsilon_symbols": {
+            "2": [
+              "eps",
+              "s",
+              "t13",
+              "t23"
+            ],
+            "3": [
+              "eps",
+              "s",
+              "t13",
+              "t23"
+            ],
+            "4": [
+              "eps",
+              "s"
+            ],
+            "7": [
+              "eps",
+              "t13"
+            ],
+            "8": [
+              "eps",
+              "t13"
+            ],
+            "16": [
+              "eps"
+            ],
+            "51": [
+              "eps",
+              "t23"
+            ],
+            "52": [
+              "eps",
+              "s",
+              "t13"
+            ]
+          },
+          "root": "sqrtG4",
+          "radicand": "-4*s + t13**2 + 2*t13*t23 - 4*t13 + t23**2 - 4*t23 + 4"
+        },
+        "literal_corner_rows": [
+          51,
+          52
+        ],
+        "denominators": {
+          "prime": 2147483353,
+          "witnesses_by_factor": {
+            "1-t13": {
+              "entries": 324,
+              "attempts": 1
+            },
+            "1-t23": {
+              "entries": 573,
+              "attempts": 1
+            },
+            "1-t23-s": {
+              "entries": 444,
+              "attempts": 1
+            },
+            "G3=(1-t13)(1-t23)-s": {
+              "entries": 490,
+              "attempts": 1
+            },
+            "eps:-1+1e": {
+              "entries": 128,
+              "attempts": 1
+            },
+            "eps:-1+2e": {
+              "entries": 430,
+              "attempts": 1
+            },
+            "eps:-1+3e": {
+              "entries": 436,
+              "attempts": 1
+            },
+            "eps:-2+3e": {
+              "entries": 139,
+              "attempts": 1
+            },
+            "eps:0+1e": {
+              "entries": 947,
+              "attempts": 1
+            },
+            "eps:1+1e": {
+              "entries": 578,
+              "attempts": 1
+            },
+            "eps:1+3e": {
+              "entries": 40,
+              "attempts": 1
+            },
+            "lam=(t13+t23-2)^2-4s": {
+              "entries": 152,
+              "attempts": 1
+            },
+            "s": {
+              "entries": 553,
+              "attempts": 1
+            },
+            "s+t13+t23-1": {
+              "entries": 60,
+              "attempts": 1
+            },
+            "s+t13+t23-2": {
+              "entries": 76,
+              "attempts": 1
+            },
+            "t13": {
+              "entries": 66,
+              "attempts": 1
+            }
+          },
+          "primitive_pairwise_coprime_kinematic_factors": 9
+        },
+        "seven_variable_line": {
+          "prime": 2147483353,
+          "seed": 91067,
+          "points": 200,
+          "fit": 192,
+          "holdouts": 8,
+          "cleared": 4582,
+          "lcm_degree": 60,
+          "max_entry_numerator_degree": 41,
+          "exceeds_fixed_h_degree": [
+            {
+              "word": [
+                0,
+                1,
+                1,
+                2,
+                2,
+                0,
+                -1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 3,
+              "fixed_h_degree": 2,
+              "seven_variable_degree": 3
+            }
+          ]
+        }
+      },
+      "ranks": {
+        "1": {
+          "word_counts_and_terms": {
+            "words": 38,
+            "entries": 265,
+            "terms": 21939,
+            "dotted_words": 31,
+            "words_with_other_top_numerator": 14,
+            "words_with_dots_and_other_top_numerator": 12
+          },
+          "sparse_object_logical_sha256": "6c6fd8524036f431a4c9c7fc6c96a3839fa3dc6a3f2ea2755e60ee9b963d0e74",
+          "primitive_entry_rows_sha256": "0dedf196c9d0c6717ef3eede69dbf81b9727bcf5b52bba58b395165f409bcc76",
+          "exact_rational_points": {
+            "random_Q": {
+              "h": "233/652",
+              "x": [
+                "35/82",
+                "107/50",
+                "-649/67",
+                "743/74",
+                "689/19"
+              ],
+              "eps": "7/677",
+              "entries": 265
+            },
+            "paper1_Q": [
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "7/39",
+                "entries": 265
+              },
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "-11/53",
+                "entries": 265
+              }
+            ],
+            "archived_500_Q": {
+              "h": "2343056035488559/4503599627370496",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 265
+            },
+            "exact_mass_at_500_coordinates_Q": {
+              "h": "1562500/3003289",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 265
+            }
+          },
+          "changed_when_replacing_h_at_eps_5_over_37": 110,
+          "all_epsilon_500_chart_identities": 265,
+          "alternate_plan": {
+            "prime": 2147483423,
+            "points": 24,
+            "compared": 6360,
+            "non_generic": 0
+          },
+          "mutations": {
+            "numerator_integer_plus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "kinematic_exponent_plus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "epsilon_exponent_minus_one": {
+              "word": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            }
+          },
+          "500_GeV": {
+            "stored_T1_bank_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+            "roots": {
+              "sqrtG4": {
+                "radicand": "947475190067433565334246765169/1267650600228229401496703205376",
+                "value": [
+                  "0.86453810564430637808696933402409027328",
+                  "0.0"
+                ],
+                "stored_physical_sheet": "principal",
+                "agreement": "0.0"
+              }
+            },
+            "weight5_kernel_entries": 0,
+            "born": {
+              "n_l^1_D0937+D0939": {
+                "column": "D0937_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.00086439882467087901069535389903527878",
+                    "exp_2gammaE_eps": "0.00049053653040339502762351377532981809"
+                  },
+                  "s0": {
+                    "raw": "0.0008643988246708790106953538988032626",
+                    "exp_2gammaE_eps": "0.00049053653040339502762351377501360176"
+                  }
+                },
+                "s4_s0_finite_gap": "5.8389846e-25",
+                "combined_L1_finite": "1.7114474e-20",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "0.841468096",
+                    "raw_Born_relative": "2.41622433e-10",
+                    "exp_Born_relative": "3.12048995e-10"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "1.42814283",
+                    "raw_Born_relative": "0.791509745",
+                    "exp_Born_relative": "0.870818222"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              },
+              "n_l^0_D0496": {
+                "column": "D0496_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.050353357516704664076496340485427012",
+                    "exp_2gammaE_eps": "0.10793965343831564984783482922286647"
+                  },
+                  "s0": {
+                    "raw": "0.050353357516704664076496340461520094",
+                    "exp_2gammaE_eps": "0.10793965343831564984783482919010856"
+                  }
+                },
+                "s4_s0_finite_gap": "6.3565118e-23",
+                "combined_L1_finite": "8.4594043e-19",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "1.88795744",
+                    "raw_Born_relative": "4.45849218e-11",
+                    "exp_Born_relative": "1.66112408e-11"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "0.984400806",
+                    "raw_Born_relative": "2.94658441",
+                    "exp_Born_relative": "0.823080885"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              }
+            }
+          },
+          "paper1": {
+            "chart": [
+              "1562500/3003289",
+              "778/21",
+              "-376063/14448",
+              "-159/25",
+              "-103/16",
+              "-134237/8925"
+            ],
+            "T1_bank_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+            "root": "sqrtG4",
+            "radicand": "847805281/815409",
+            "principal_root": [
+              "32.244846097694351274368833575175003798",
+              "0.0"
+            ],
+            "corners": 2,
+            "max_scaled_corner_gap": "3.0082217e-38",
+            "raw_words_checked_at_both_boundaries": 38,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0
+            ]
+          },
+          "observed_regenerated_gzip_sha256": "d04507f78ade304ee011bba43c587d3f77ab44ca73945e080c9af35aa6a44ee4"
+        },
+        "2": {
+          "word_counts_and_terms": {
+            "words": 124,
+            "entries": 947,
+            "terms": 1014543,
+            "dotted_words": 96,
+            "words_with_other_top_numerator": 69,
+            "words_with_dots_and_other_top_numerator": 56
+          },
+          "sparse_object_logical_sha256": "931eb05b64fa0bf8f52fe66720c981d6187e83e5b2fbc93e0b8903fee75a701a",
+          "primitive_entry_rows_sha256": "4293257ccee7b63019e6a8758ecdc734f24133fdcb5298729401728b6d9a1a58",
+          "exact_rational_points": {
+            "random_Q": {
+              "h": "233/652",
+              "x": [
+                "35/82",
+                "107/50",
+                "-649/67",
+                "743/74",
+                "689/19"
+              ],
+              "eps": "7/677",
+              "entries": 947
+            },
+            "paper1_Q": [
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "7/39",
+                "entries": 947
+              },
+              {
+                "h": "1562500/3003289",
+                "x": [
+                  "778/21",
+                  "-376063/14448",
+                  "-159/25",
+                  "-103/16",
+                  "-134237/8925"
+                ],
+                "eps": "-11/53",
+                "entries": 947
+              }
+            ],
+            "archived_500_Q": {
+              "h": "2343056035488559/4503599627370496",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 947
+            },
+            "exact_mass_at_500_coordinates_Q": {
+              "h": "1562500/3003289",
+              "x": [
+                "2343056035488559/281474976710656",
+                "-3963452720962105/2251799813685248",
+                "-2978458279212177/2251799813685248",
+                "-4671626480743829/2251799813685248",
+                "-6149756259985921/2251799813685248"
+              ],
+              "eps": "5/37",
+              "entries": 947
+            }
+          },
+          "changed_when_replacing_h_at_eps_5_over_37": 545,
+          "all_epsilon_500_chart_identities": 947,
+          "alternate_plan": {
+            "prime": 2147483423,
+            "points": 12,
+            "compared": 11364,
+            "non_generic": 0
+          },
+          "mutations": {
+            "numerator_integer_plus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "kinematic_exponent_plus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            },
+            "epsilon_exponent_minus_one": {
+              "word": [
+                -2,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "row": 2,
+              "rejected_Q": true,
+              "rejected_alternate": true
+            }
+          },
+          "500_GeV": {
+            "stored_T1_bank_sha256": "54cf9b888f2d9091421b1e398b5b40379e756a00bd64592d3066cc2363be3528",
+            "roots": {
+              "sqrtG4": {
+                "radicand": "947475190067433565334246765169/1267650600228229401496703205376",
+                "value": [
+                  "0.86453810564430637808696933402409027328",
+                  "0.0"
+                ],
+                "stored_physical_sheet": "principal",
+                "agreement": "0.0"
+              }
+            },
+            "weight5_kernel_entries": 0,
+            "born": {
+              "n_l^1_D0937+D0939": {
+                "column": "D0937_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.0010134858536775807113532004460451005",
+                    "exp_2gammaE_eps": "-0.0000066377839958969932737113648277129763"
+                  },
+                  "s0": {
+                    "raw": "0.0010134858536775807113532004466336282",
+                    "exp_2gammaE_eps": "-0.0000066377839958969932737113640234318676"
+                  }
+                },
+                "s4_s0_finite_gap": "1.7525654e-24",
+                "combined_L1_finite": "3.5064538e-20",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "1.15790562",
+                    "raw_Born_relative": "2.11788406e-10",
+                    "exp_Born_relative": "2.67240819e-8"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "5.31435476",
+                    "raw_Born_relative": "6.24472962",
+                    "exp_Born_relative": "279.22026"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              },
+              "n_l^0_D0496": {
+                "column": "D0496_Born",
+                "finite_Born_GeV^-2": {
+                  "s4": {
+                    "raw": "0.066565267047569997271242788625758191",
+                    "exp_2gammaE_eps": "0.063337720848033170505631464704734855"
+                  },
+                  "s0": {
+                    "raw": "0.066565267047569997271242788604340187",
+                    "exp_2gammaE_eps": "0.063337720848033170505631464675023824"
+                  }
+                },
+                "s4_s0_finite_gap": "4.6280061e-23",
+                "combined_L1_finite": "5.9373596e-19",
+                "control_relative_changes": {
+                  "conjugate": {
+                    "complex_finite_relative": "1.37337554",
+                    "raw_Born_relative": "2.68166538e-11",
+                    "exp_Born_relative": "2.25209469e-11"
+                  },
+                  "flipped_root": {
+                    "complex_finite_relative": "1.44431971",
+                    "raw_Born_relative": "1.29677698",
+                    "exp_Born_relative": "1.09308769"
+                  }
+                },
+                "top_mass_GeV_binary64_exact": "3048725841497293/17592186044416",
+                "relative_measure_change_with_mt_1733_over_10": "1/15243629207486464"
+              }
+            }
+          },
+          "paper1": {
+            "chart": [
+              "1562500/3003289",
+              "778/21",
+              "-376063/14448",
+              "-159/25",
+              "-103/16",
+              "-134237/8925"
+            ],
+            "T1_bank_sha256": "1ba836a19a6325c1ef936fd1d5b841db53ef0a4840a2f4d53202a79035aea666",
+            "root": "sqrtG4",
+            "radicand": "847805281/815409",
+            "principal_root": [
+              "32.244846097694351274368833575175003798",
+              "0.0"
+            ],
+            "corners": 2,
+            "max_scaled_corner_gap": "3.0082217e-38",
+            "raw_words_checked_at_both_boundaries": 124,
+            "orders": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0
+            ]
+          },
+          "observed_regenerated_gzip_sha256": "d5bdbb286b42e719bbf7394172cc5f3fbb7df77fb300eb92c46157a892558c78"
+        }
+      },
+      "rank2_relift_from_original_five_prime_grids": {
+        "coefficients_in": 1014543,
+        "nonzero_lifted": 1014543,
+        "holdout_mismatches": 0,
+        "support_mismatch_across_primes": 0,
+        "wang_failures": 0,
+        "logical_sha256": "931eb05b64fa0bf8f52fe66720c981d6187e83e5b2fbc93e0b8903fee75a701a"
+      }
+    }
+  }
+}
