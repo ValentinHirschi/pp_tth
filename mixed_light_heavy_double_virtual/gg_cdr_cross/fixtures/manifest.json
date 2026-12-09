@@ -1,0 +1,74 @@
+{
+ "fixtures_sha256": {
+  "gg-cdr-positive-cross.json": "8ea07bb2a5dc6d55efcda247996182ba68d5ffc6e991214bf186175243e7452c",
+  "light-tensor.json": "f2dd58241c076507d0a50915a2775f8b31ded1fa38ee57d4fd7be80ac46a8456",
+  "producer/event_1tev_chart.json": "77e8325b60ebec5ad71ab69a0c8506b0d1ecc354358a09be846ab1d4e663a48a",
+  "producer/event_500gev_chart.json": "924138f83428dc6a659123ecfb4f6d3dea0fd9774c94f44d657fd01fb09e4c87",
+  "producer/native_preibp_archived_500gev.jsonl": "25911f94fb9322b8d18372ff8631ea1280294bfc990a6f5aba6568ed17e2a9df",
+  "producer/native_preibp_authors_1tev.jsonl": "4c8f833ce5e80e9fdae3610699e29db12ddd3bd712b522eb388475363e9d248e",
+  "producer/native_preibp_timings.json": "57ff5a368b0536cf4ab1c473e291a5dc5bb71e04c74af24afa57aebc115e57b8",
+  "producer/pinned_inputs.json": "051217d27b0ada441c47adcdda09a2d2abfc33c6736ae42a1ffadb8832d0e3b2",
+  "producer/step2_nonbox_20graphs.json": "409e05bab8da0a17edfcda2f50df552988d6619bbb4d4cda68fa6bf34229e884",
+  "producer/step3_box_6graphs.json": "fa3dd4b19a0e055aa160df5e4c01af1adfb9e9b45b9b824fa2246d3d45b1dde9",
+  "producer/step4_native_preibp_crosscheck.json": "c98430312b4788ac5ad940f934aa30dabba9dc95523c8d60723028467129f10e",
+  "producer/step5_full_cdr_eps1_report.json": "a094467d81ca058aabba3410113f84bbf860a9da25535ebb85fe9224b326b748",
+  "replay-times.json": "50414905ee8be2d98ea18d26f13b8ec82b2921fa2c41415ed10925036b9cfa69"
+ },
+ "provenance": {
+  "hv_release": "2e1eae1a09ddd9ff419bdefd5d22c4bcfe069a78",
+  "producer_handoff": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/gg-cdr-positive-evanescent-cross.json (not in Git)",
+  "producer_handoff_sha256": "eb3ea539018b179581a3ca82ddc7f4499e48e7a492a0678e856c170577a1ea2c",
+  "producer_public_pin": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+  "producer_route_sha256": {
+   "step2_clifford_20graphs.py": "f1fb09c0f510c3ab81152a52fbe52e9adca696e768ed247ceb478f4dd225e0da",
+   "step3_box_6graphs.py": "304a9fa8459d492504f8f6f8b5c902daf3ab7c347ab3b302a01ab861eef27dc6",
+   "step4_native_preibp_crosscheck.py": "fecaad1eb371facfe1007b36fbb5c27b76ebcf907c38ac868924507d04261313",
+   "step5_assemble_and_verify.py": "8482a8452cb5583287712c7a22539725b5090629c11ebda6bae9e7e4d5a83f16"
+  },
+  "route_edits": "routes/*.py equal the producer scripts except the repository/work-directory roots in step 2 and the native-export directory in step 4"
+ },
+ "schema": "pp_tth.mixed_light_heavy_double_virtual.gg_cdr_cross.manifest/1",
+ "sources_sha256": {
+  "README.md": "8378565ccee55e3dccff0165db154a59c7078420b5b95ddae2841fe75cb4c2a2",
+  "cdr_cross.py": "f00e61eccadb490757218c8777a6d63e1eeb82443cf4ab8a1110246d39abd577",
+  "light_tensor.py": "2cc8b9e6cfb108abd7397c2c469ccf1869d884713d6b52426073d51000b4c109",
+  "manifest.py": "1baf8a7d0db1cc1285ebd117d67d689eff1b3d02b6d137ad064a742364eb89a7",
+  "regenerate.sh": "d926b3b69970f6dd0b34873a07407322813c3200f22b8b47d0ce2a1e5f64820f",
+  "replay_routes.py": "624b183da281cf038b6225ffaa9b8dfbf626e777a875f9b07bfcc5d043667d94",
+  "routes/step2_clifford_20graphs.py": "9c13f908c0b3a26655166f7de23dcf85f49830caab48a53dd070c21a2a420acd",
+  "routes/step3_box_6graphs.py": "304a9fa8459d492504f8f6f8b5c902daf3ab7c347ab3b302a01ab861eef27dc6",
+  "routes/step4_native_preibp_crosscheck.py": "504f8d7958d2f291dce017e50b4988bf446d5c93990ca6251f1937d1e1697689",
+  "routes/step5_assemble_and_verify.py": "8482a8452cb5583287712c7a22539725b5090629c11ebda6bae9e7e4d5a83f16",
+  "test_cdr_cross.py": "746e0f8e2a6d2fe8b4b0c0b803f099b32cf23a944b022d041fcf57e75538c9d2"
+ },
+ "upstream": {
+  "benchmarks/oracle/two_loop_gg/closed_higgs_boxes.csv": {
+   "git_blob_sha1": "0cda79af4b5f81d2763d5455f96d46c139db921c",
+   "sha256": "2d71fc72c97451fb053b6e3a85a30add0c24b549c27f203ea1c5fef649499e24"
+  },
+  "benchmarks/renormalization/gg-heavy-mass-insertion/inputs.json": {
+   "git_blob_sha1": "a1bb37d4286f757fe727bc8d583bfa69df0285d4",
+   "sha256": "bff2e5e59cde33016a5430cc1a31b20602dffab5e7cb9b9bebbdeb7c0f42f80d"
+  },
+  "mixed_light_heavy_double_virtual/fixtures/cdr.json": {
+   "git_blob_sha1": "cd42cd0969f17aac430edd230eb615ee4c5936cd",
+   "sha256": "71ade0392630d66f7052a81a544c285eb6ddb3706274039ecc44d9110c4ddf11"
+  },
+  "mixed_light_heavy_double_virtual/fixtures/gg-positive-cross.json": {
+   "git_blob_sha1": "7cd312d9132cb4be3e07440d35d2defff3d5a2cf",
+   "sha256": "ef35739bb96a996d8b7070c8cbe52b3067925a59bbe9d1d49da3f20a569fae6a"
+  },
+  "mixed_light_heavy_double_virtual/fixtures/results.json": {
+   "git_blob_sha1": "eaf977debb81a539c4e35470ba32809f3301c68d",
+   "sha256": "fc72dda0a849c94b0f3b4b2a000522c192c4e714133cd7f8c2503898334edac6"
+  },
+  "one_loop_squared/fixtures/squared_amplitudes_1tev.json": {
+   "git_blob_sha1": "35e3c0d0e269dc2a3a1e0059674dd4c064cf31e3",
+   "sha256": "c7c0c696638d85c5226296a9c67e2ca5f5ec9ce9bd08f18f5cc9d6e922ca2a7d"
+  },
+  "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json": {
+   "git_blob_sha1": "84d573d2f650ccab2136f37e94f920e58a47a776",
+   "sha256": "d99fea86b18f50725318bb3825fe20070fbe80fa3081572fb26f9e4f9245cc40"
+  }
+ }
+}

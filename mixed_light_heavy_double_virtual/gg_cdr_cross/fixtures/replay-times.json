@@ -1,0 +1,105 @@
+{
+ "note": "Stages are measured separately and never summed across categories. One BLAS/OpenMP thread per process; python3 -B.",
+ "producer_native_preibp_export_cold": {
+  "per_event": {
+   "archived_500gev": {
+    "lines": 27,
+    "max_rss_kib": 12340,
+    "sys_seconds": 0.188329,
+    "user_seconds": 9.688853,
+    "wall_seconds": 12.940035885199904
+   },
+   "authors_1tev": {
+    "lines": 27,
+    "max_rss_kib": 21540,
+    "sys_seconds": 0.160093,
+    "user_seconds": 8.880146000000002,
+    "wall_seconds": 11.108230102807283
+   }
+  },
+  "what": "native pre-IBP polynomial export through the Symbolica-enabled build with a pre-built binary (measured by the producer; not replayed here)"
+ },
+ "producer_python_replay": {
+  "largest_child_peak_rss_kib": 30808,
+  "per_step_wall_seconds": {
+   "step2": 1.5549,
+   "step3": 23.8918,
+   "step4": 30.4739,
+   "step5": 20.7914
+  },
+  "wall_seconds_total": 76.7135,
+  "what": "producer's own four-step Python replay in its work directory (handoff measured_costs_and_replay)"
+ },
+ "release_clean_git_archive": {
+  "assembler_cdr_cross_py": {
+   "max_rss_kib": 18528,
+   "user_seconds": [
+    0.09,
+    0.1,
+    0.09
+   ],
+   "wall_seconds": [
+    0.14,
+    0.12,
+    0.12
+   ]
+  },
+  "light_tensor_py_D6_D7": {
+   "max_rss_kib": 9292,
+   "user_seconds": 6.68,
+   "wall_seconds": 6.87
+  },
+  "parent_regenerate_sh_unchanged_products": {
+   "max_rss_kib": 33868,
+   "sys_seconds": 0.44,
+   "user_seconds": 3.88,
+   "wall_seconds": 4.51
+  },
+  "python": "CPython 3.14.10, NumPy 2.5.4 (routes only)",
+  "regenerate_sh_quick": {
+   "includes": "assembler, tensor check, 12 tests, 10 CLI corruption refusals, manifest",
+   "max_rss_kib": 18528,
+   "sys_seconds": 0.57,
+   "user_seconds": 9.98,
+   "wall_seconds": 10.82
+  },
+  "regenerate_sh_with_routes": {
+   "max_rss_kib": 33884,
+   "sys_seconds": 1.19,
+   "user_seconds": 79.96,
+   "wall_seconds": 84.49
+  },
+  "source_commit_measured": "aa8b3d1 (local pre-release commit; identical sources apart from this timings file and the manifest)"
+ },
+ "release_route_replay_clean_git_archive": {
+  "step2_clifford_20graphs.py": {
+   "max_rss_kib_any_child_so_far": 30804,
+   "non_timing_fields_identical": true,
+   "sys_seconds": 0.064,
+   "user_seconds": 0.855,
+   "wall_seconds": 0.955
+  },
+  "step3_box_6graphs.py": {
+   "max_rss_kib_any_child_so_far": 33884,
+   "non_timing_fields_identical": true,
+   "sys_seconds": 0.1,
+   "user_seconds": 20.457,
+   "wall_seconds": 21.438
+  },
+  "step4_native_preibp_crosscheck.py": {
+   "max_rss_kib_any_child_so_far": 33884,
+   "non_timing_fields_identical": true,
+   "sys_seconds": 0.196,
+   "user_seconds": 34.684,
+   "wall_seconds": 36.085
+  },
+  "step5_assemble_and_verify.py": {
+   "max_rss_kib_any_child_so_far": 33884,
+   "non_timing_fields_identical": true,
+   "sys_seconds": 0.166,
+   "user_seconds": 15.888,
+   "wall_seconds": 16.946
+  }
+ },
+ "schema": "pp_tth.mixed_light_heavy_double_virtual.gg_cdr_cross.timings/1"
+}
