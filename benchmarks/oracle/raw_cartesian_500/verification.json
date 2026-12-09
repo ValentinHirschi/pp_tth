@@ -1,0 +1,1327 @@
+{
+  "schema": "ttH-raw-Cartesian-to-dyadic-500-v1",
+  "scientific": {
+    "source_archive": {
+      "members": 14,
+      "source_bytes": 137123104,
+      "raw_fit_bytes": 136995555,
+      "archive_bytes": 16071456,
+      "archive_sha256": "59cd5173c399177b4a9945f842d0f0ad30839cdbe7be982d73009cd6839a151d"
+    },
+    "published_boundary": {
+      "protected_raw_identities": {
+        "D0937-all.jsonl": "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6",
+        "D0939-all.jsonl": "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c",
+        "D0937-H11-source.jsonl": "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe",
+        "D0496-all.jsonl": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb",
+        "D0496-independent-fit.jsonl": "e0b95b013c11b7c532e2f5b48a8f9f82eef24f60c96869a6bc903f09d2023f4e"
+      },
+      "independently_pinned_native_reports_and_DOTs": {
+        "D0496-all-graph.jsonl": "6d9ae8cbf13ebc1950a01e7fd766d774a85214feb20fa5adaab6228dbf2fa442",
+        "D0496-independent-graph.jsonl": "0106f9a2d2ce1c217b5072d5439e7ed9d0b958858139ec4e62210ccd15b53cdd",
+        "D0937-all-graph.jsonl": "b1aed37942c77634fd22fa5498e979cd3eef4dc2b2c10973c9b49837eb9945bc",
+        "D0937.dot": "cf36a37a6790c49d217ea26140960a1ab1b96fb0aeb2b0e77a1efdd86ee40f59",
+        "D0496.dot": "7dcbcfd6976ee1782de5188d7ef2ea60c2821cfb806c74bb202cbd0a04fc4d09"
+      },
+      "packet_bytes": {
+        "sum": {
+          "gzip_bytes": 10551044,
+          "gzip_sha256": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+          "logical_bytes": 23283749,
+          "logical_sha256": "90a441b649b3b002da3c81842dd961e2f63878058ab74237ca4057568236b33b"
+        },
+        "difference": {
+          "gzip_bytes": 9928851,
+          "gzip_sha256": "80bd246ff75b14c8a2eaba07d7076d5cf67491599955d2f96c020c1bae950bdf",
+          "logical_bytes": 21730094,
+          "logical_sha256": "9325811e44aa4a8ae107e4968e1301cdaecc15ac6ac85679264a681e5e4c81bb"
+        },
+        "D0496": {
+          "gzip_bytes": 12600185,
+          "gzip_sha256": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+          "logical_bytes": 27413209,
+          "logical_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652"
+        }
+      },
+      "H11_signed_row_sha256": {
+        "D0937": "39aec8512f3e8e457df05262cc736db6f8e8045c4d1f5b8b07f0dc20a97480ca",
+        "D0939": "59656a070d78c9c17c30325f886426167219ac4029357e7c1c92a118cda138bc",
+        "D0496": "90f5384813b4eded3abc599d8d588e1eee96cf4d72a4f8a15a38d64b9359fcfc"
+      },
+      "pair_signed_row_sha256": {
+        "D0937-h0": "d0ef05f81daa52a2926077f10a913beb36ab030a91be6844665eec9abeea9fe9",
+        "D0939-h0": "0c36c54762e3d26654786885d8e8d4800d66f691f6c0f5c77a6347b00bdff758",
+        "D0937-h1": "b1e1b07c32d29e5249f9cd23bfa0c51aca91c5ce851ea5ddce53f94195fff948",
+        "D0939-h1": "1ee736eea43dc1ee6eeca799a560818612adb1593310290b01490c5b06a9dee1",
+        "D0937-h2": "681461b48179600bcfbca7d25b4f5d843aa508a4ae1ff5f75f0838193cfdbfd1",
+        "D0939-h2": "ca285489481c721bf3171582641955d6ec9cda643486f732c79d59ee817f621c",
+        "D0937-h3": "21a96bc35637fbc6d1239a3b335f9dd0f12c6bc864712d275b2606983c27c315",
+        "D0939-h3": "f34cf5f4848704b6352f2bc7539caba66c1e7acede65993f15dd591b3a550803",
+        "D0937-h4": "e75cab7c53fd056d915f15808205ffa6d01eba42ed3d1c64709a47847bb88510",
+        "D0939-h4": "33db061ab880d805729a1b322fceea2c39d0708c7fddcc02fd6bf77f91a0491b",
+        "D0937-h5": "06f19fd37f7c079d3df99bfd27e950f33947b597c047ad9a47d768dbdac2090d",
+        "D0939-h5": "44712ed993bca228746b5c6c424049dbea48f6b128f4bafb14e8265a09322d53",
+        "D0937-h6": "7b7f87438d3945fade595ea5fa822594c9b2e3a0eb0fafd79b4cf885b8aed5ca",
+        "D0939-h6": "eaf94c4ff32ed9d8d4bfabac1196d2a5dc5cb1016310d46fe736d3786aae68b8",
+        "D0937-h7": "cf95bda09148b31671cf557482b5b9f025ae3328892db822d08615ec633f61fa",
+        "D0939-h7": "c380fe909d7a0e9b5ffde3a4bdaac74fb72e23593086f3b008539d4eb24af070",
+        "D0937-h8": "65bcd1b763ef44e2b1539881ac03b1926fd1499440ec49d5cfe4351e1562a3ee",
+        "D0939-h8": "9de58241ab8919a4fc938776b8a308a4ed145a3d4b80ce6e28389e3f0f6c6c00",
+        "D0937-h9": "f28ccd2a635cb0408974bdcd9c4a3f3dcc957cd1d4e60c7be56dc48b16f34a1e",
+        "D0939-h9": "5ff6c0b0006bc15c75f7bed9fe6c38354e014301628810fbe6f4593f782dcac8",
+        "D0937-h10": "f4bba164ae2a482400790e52199fb7fc3283835b2625cc506e87b0c943a4e4a4",
+        "D0939-h10": "de5ed3365c51191c0349edddce789b5f6685479e072470d3288f53ec0759b777",
+        "D0937-h11": "39aec8512f3e8e457df05262cc736db6f8e8045c4d1f5b8b07f0dc20a97480ca",
+        "D0939-h11": "59656a070d78c9c17c30325f886426167219ac4029357e7c1c92a118cda138bc",
+        "D0937-h12": "8066ace85018cdc8282a699020139d9427a6b1236d94790b9956c2c82ebb1fc7",
+        "D0939-h12": "5eeab3437a7f3ede8058880db40b6611a255edfdd62917cfecd25698658ed0da",
+        "D0937-h13": "83c81fee8b717515d3611aaff2f625db2f992d16ab66d00f1b0b292b3ef055f9",
+        "D0939-h13": "bb67e9be7bfd2ff1ca28211a4319c6efba765acd45de0f474c91ab0fa3f2b247",
+        "D0937-h14": "f62592ba60f1cc765881c72d92e3f3e6377fbe085601bb133eb000bd63918bfe",
+        "D0939-h14": "05146f5fe4f7e45ec20d99d2741eb3c98c408c1b2d7ad9fe4490f1552c676123",
+        "D0937-h15": "ead1313c0aee6aed66c228287c1c692c39eb67ea66860cba6ebcf7e7588d9bf6",
+        "D0939-h15": "098abada05e6d05ed11cdfb2677fe85a8b21ab21a87f102a4b2859ec76db3e81"
+      },
+      "native_graph_ids": {
+        "D0937": "9c3ea7907140e0a1bf78134d2919657a",
+        "D0939": "93d3e33e72a58a17083dcf44f8afdd64",
+        "D0496": "0506b4a19e9837e954e4db7920bb4796"
+      }
+    },
+    "source_reports": {
+      "native_reports": {
+        "D0937": {
+          "reports": [
+            "D0937-H11-source-certified-graph.jsonl",
+            "D0937-H11-source-graph.jsonl",
+            "D0937-all-graph.jsonl"
+          ],
+          "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+          "edges": 13,
+          "source_model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+          "reports_omitting_point": []
+        },
+        "D0939": {
+          "reports": [
+            "D0939-all-graph.jsonl"
+          ],
+          "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+          "edges": 13,
+          "source_model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+          "reports_omitting_point": []
+        },
+        "D0496": {
+          "reports": [
+            "D0496-all-graph.jsonl",
+            "D0496-independent-graph.jsonl"
+          ],
+          "native_id": "0506b4a19e9837e954e4db7920bb4796",
+          "edges": 13,
+          "source_model_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384",
+          "reports_omitting_point": [
+            "D0496-all-graph.jsonl"
+          ]
+        }
+      },
+      "D0937_post_contraction_fingerprint": "394e1ce98aa0f3a4fc699552b4efd7e657b5f5d98bbafc5fcbfa78fd815ea12d",
+      "D0937_DOT_attested_source_fingerprint": "e8413cab47e6b784557c6c14527117aa0106a4862a903ac520a86f8bd41ff384"
+    },
+    "generated_packets": {
+      "sum": {
+        "gzip_bytes": 10551044,
+        "gzip_sha256": "e16f265ed9d70b66a4444b996e04e3d82003fe23d3eb536d3572869758d706c3",
+        "logical_bytes": 23283749,
+        "logical_sha256": "90a441b649b3b002da3c81842dd961e2f63878058ab74237ca4057568236b33b",
+        "all_logical_bytes_identical": true,
+        "all_gzip_bytes_identical": true
+      },
+      "difference": {
+        "gzip_bytes": 9928851,
+        "gzip_sha256": "80bd246ff75b14c8a2eaba07d7076d5cf67491599955d2f96c020c1bae950bdf",
+        "logical_bytes": 21730094,
+        "logical_sha256": "9325811e44aa4a8ae107e4968e1301cdaecc15ac6ac85679264a681e5e4c81bb",
+        "all_logical_bytes_identical": true,
+        "all_gzip_bytes_identical": true
+      },
+      "D0496": {
+        "gzip_bytes": 12600185,
+        "gzip_sha256": "47b0c4d25fe5ef6bcd509e696ef397f6a19033be623902eb2dfc84106b1608bc",
+        "logical_bytes": 27413209,
+        "logical_sha256": "ea966f1eacc130806f9e4d9df0dcb5bdcbce93d8ad68013b9a8bbf209369a652",
+        "all_logical_bytes_identical": true,
+        "all_gzip_bytes_identical": true
+      }
+    },
+    "signed_scalar_components": {
+      "pair_sum": 631680,
+      "orientation_difference": 631680,
+      "D0496": 784168
+    },
+    "light_box_colour_and_charge_reversal": {
+      "monomials_per_graph": 3616,
+      "quadratic_input_maximum_before_conversion": [
+        0.0,
+        0.0
+      ],
+      "ordered_colour_multipliers_from_singlet": [
+        -6,
+        -6,
+        1
+      ],
+      "colour_comparisons_complex": 694272,
+      "colour_comparisons_at_affine_orders": 462848,
+      "colour_comparisons_zero_by_degree_certificate": 231424,
+      "max_colour_absolute_error_by_epsilon": [
+        8.19445622257269e-12,
+        7.053334137419974e-12,
+        0.0
+      ],
+      "max_colour_scaled_per_helicity_by_epsilon": [
+        1.9068538907876478e-13,
+        2.0287965798009694e-13,
+        0.0
+      ],
+      "max_reversal_scaled_per_component_by_epsilon": [
+        1.6707890923885115e-13,
+        1.6841498991472076e-13,
+        0.0
+      ],
+      "closed_loop_orders": [
+        "adbc",
+        "acbd"
+      ],
+      "explicit_colour_trace_checks": {
+        "2": [
+          0.0,
+          0.0
+        ],
+        "3": [
+          2.7755575615628914e-17,
+          2.7755575615628914e-17
+        ],
+        "4": [
+          3.469446951953614e-17,
+          3.469446951953614e-17
+        ],
+        "5": [
+          3.122502256758253e-17,
+          3.122502256758253e-17
+        ]
+      },
+      "exact_spin_trace_comparisons": 40
+    },
+    "distinct_fit_Cartesian_affine_comparison": {
+      "D0937": {
+        "monomials": 3616,
+        "shape_monomial_epsilon_spin_colour": [
+          3616,
+          3,
+          16,
+          3
+        ],
+        "complex_components_per_fit": 520704,
+        "differing_raw_complex_components": 520581,
+        "raw_max_abs_complex_difference_by_epsilon": [
+          2.0523962657386237e-11,
+          3.0785943986079354e-11,
+          1.0261981328693119e-11
+        ],
+        "raw_max_abs_quadratic_by_input": [
+          1.0261981328693119e-11,
+          0.0
+        ],
+        "differing_affine_complex_components": 0,
+        "differing_affine_binary64_bit_patterns": 0,
+        "affine_max_abs_complex_difference_by_epsilon": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "D0496": {
+        "monomials": 4062,
+        "shape_monomial_epsilon_spin_colour": [
+          4062,
+          3,
+          16,
+          3
+        ],
+        "complex_components_per_fit": 584928,
+        "differing_raw_complex_components": 584868,
+        "raw_max_abs_complex_difference_by_epsilon": [
+          3.843000050105903e-10,
+          5.764500075158855e-10,
+          1.9215000250529516e-10
+        ],
+        "raw_max_abs_quadratic_by_input": [
+          1.9215000250529516e-10,
+          0.0
+        ],
+        "differing_affine_complex_components": 0,
+        "differing_affine_binary64_bit_patterns": 0,
+        "affine_max_abs_complex_difference_by_epsilon": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "D0937_H11_source": {
+      "canonical_signed_rows_by_spin": {
+        "h0": "d0ef05f81daa52a2926077f10a913beb36ab030a91be6844665eec9abeea9fe9",
+        "h1": "b1e1b07c32d29e5249f9cd23bfa0c51aca91c5ce851ea5ddce53f94195fff948",
+        "h2": "681461b48179600bcfbca7d25b4f5d843aa508a4ae1ff5f75f0838193cfdbfd1",
+        "h3": "21a96bc35637fbc6d1239a3b335f9dd0f12c6bc864712d275b2606983c27c315",
+        "h4": "e75cab7c53fd056d915f15808205ffa6d01eba42ed3d1c64709a47847bb88510",
+        "h5": "06f19fd37f7c079d3df99bfd27e950f33947b597c047ad9a47d768dbdac2090d",
+        "h6": "7b7f87438d3945fade595ea5fa822594c9b2e3a0eb0fafd79b4cf885b8aed5ca",
+        "h7": "cf95bda09148b31671cf557482b5b9f025ae3328892db822d08615ec633f61fa",
+        "h8": "65bcd1b763ef44e2b1539881ac03b1926fd1499440ec49d5cfe4351e1562a3ee",
+        "h9": "f28ccd2a635cb0408974bdcd9c4a3f3dcc957cd1d4e60c7be56dc48b16f34a1e",
+        "h10": "f4bba164ae2a482400790e52199fb7fc3283835b2625cc506e87b0c943a4e4a4",
+        "h11": "39aec8512f3e8e457df05262cc736db6f8e8045c4d1f5b8b07f0dc20a97480ca",
+        "h12": "8066ace85018cdc8282a699020139d9427a6b1236d94790b9956c2c82ebb1fc7",
+        "h13": "83c81fee8b717515d3611aaff2f625db2f992d16ab66d00f1b0b292b3ef055f9",
+        "h14": "f62592ba60f1cc765881c72d92e3f3e6377fbe085601bb133eb000bd63918bfe",
+        "h15": "ead1313c0aee6aed66c228287c1c692c39eb67ea66860cba6ebcf7e7588d9bf6"
+      },
+      "old_model_report_H11": {
+        "fixed_loop_chart_witnesses": [
+          {
+            "scalar_coordinates": [
+              -1.4138,
+              8.872322980505704,
+              3.302547215935595,
+              -6.925872360069244,
+              -4.625941719561454,
+              -0.5289999999999999,
+              -1.2498182553302484,
+              2.3589568148098623,
+              0.8767488629121641,
+              0.9643095673993523,
+              5.402726810506747
+            ],
+            "cartesian_and_mu": [
+              0.34,
+              -0.73,
+              0.31,
+              0.52,
+              0.81,
+              -0.17,
+              0.21,
+              -0.61,
+              0.6300000000000257,
+              0.2200000000000103,
+              0.7400000000000039
+            ],
+            "unconstrained_complex_epsilon2": [
+              1.7939036176155446e-14,
+              1.1964522492152436e-13
+            ],
+            "largest_certified_affine_magnitude": 21.321554302101422,
+            "epsilon2_over_largest_certified_affine_magnitude": 5.674192211877885e-15,
+            "unconstrained_minus_certified_complex_by_order": [
+              [
+                3.6415315207705135e-14,
+                2.3803181647963356e-13
+              ],
+              [
+                5.3818061118704463e-14,
+                3.589351038613131e-13
+              ],
+              [
+                1.7939036176155446e-14,
+                1.1964522492152436e-13
+              ]
+            ],
+            "twice_Born_colour_times_quadratic_real_imag_at_fixed_loop_momenta": [
+              5.431761150556918e-15,
+              -1.1251734465211038e-14
+            ]
+          },
+          {
+            "scalar_coordinates": [
+              -0.7444,
+              2.6750178449027042,
+              -1.5091443016639432,
+              -7.6983255626081935,
+              -4.6117076745527985,
+              -1.0918,
+              -2.6329967638426037,
+              -1.2370620343032275,
+              0.7626602146572846,
+              1.0208172199591363,
+              3.5562178664790496
+            ],
+            "cartesian_and_mu": [
+              -0.85,
+              0.26,
+              -0.62,
+              0.43,
+              0.77,
+              0.51,
+              -0.39,
+              -0.45,
+              0.8300000000000209,
+              -0.1599999999999782,
+              1.0700000000000212
+            ],
+            "unconstrained_complex_epsilon2": [
+              -1.9523667677020916e-13,
+              4.907953498929408e-14
+            ],
+            "largest_certified_affine_magnitude": 15.737973598288793,
+            "epsilon2_over_largest_certified_affine_magnitude": 1.279142470497805e-14,
+            "unconstrained_minus_certified_complex_by_order": [
+              [
+                -3.907985046680551e-13,
+                9.769962616701378e-14
+              ],
+              [
+                -5.856981566410013e-13,
+                1.4722945085310357e-13
+              ],
+              [
+                -1.9523667677020916e-13,
+                4.907953498929408e-14
+              ]
+            ],
+            "twice_Born_colour_times_quadratic_real_imag_at_fixed_loop_momenta": [
+              1.9513113080837633e-14,
+              7.173671516754689e-15
+            ]
+          },
+          {
+            "scalar_coordinates": [
+              0.23,
+              -0.66,
+              0.43,
+              -0.51,
+              0.71,
+              0.33,
+              -0.22,
+              0.81,
+              0.31,
+              -0.47,
+              0.91
+            ],
+            "cartesian_and_mu": [
+              -1.5968221125216386,
+              6.402543280020023,
+              -16.307770052207307,
+              -0.6575361125216386,
+              0.08665000000000002,
+              -2.509867887133425,
+              2.175651754042182,
+              0.21835800000000002,
+              -305.04843740841716,
+              52.18477992751061,
+              -11.403069359393847
+            ],
+            "unconstrained_complex_epsilon2": [
+              -4.2449293801492223e-08,
+              -3.1654790259970016e-08
+            ],
+            "largest_certified_affine_magnitude": 5422.017534486395,
+            "epsilon2_over_largest_certified_affine_magnitude": 9.76620039135328e-12,
+            "unconstrained_minus_certified_complex_by_order": [
+              [
+                -8.489860192639753e-08,
+                -6.330992619041353e-08
+              ],
+              [
+                -1.273479028895963e-07,
+                -9.496420716459397e-08
+              ],
+              [
+                -4.2449293801492223e-08,
+                -3.1654790259970016e-08
+              ]
+            ],
+            "twice_Born_colour_times_quadratic_real_imag_at_fixed_loop_momenta": [
+              1.7796477154002706e-09,
+              5.170878191334582e-09
+            ]
+          },
+          {
+            "scalar_coordinates": [
+              -0.38,
+              0.54,
+              0.62,
+              0.21,
+              -0.73,
+              0.14,
+              0.84,
+              -0.57,
+              -1.05,
+              0.72,
+              -0.14
+            ],
+            "cartesian_and_mu": [
+              -1.2831491125216385,
+              7.629461232479179,
+              -9.859482590668572,
+              -1.6990691125216386,
+              0.031193999999999996,
+              3.085831245504692,
+              -8.566006576462827,
+              -0.27034800000000003,
+              -156.27843985775107,
+              -108.43898905958113,
+              -83.11093811920179
+            ],
+            "unconstrained_complex_epsilon2": [
+              -6.027547978804419e-08,
+              7.113125353939248e-08
+            ],
+            "largest_certified_affine_magnitude": 1883.514923442129,
+            "epsilon2_over_largest_certified_affine_magnitude": 4.950060373700195e-11,
+            "unconstrained_minus_certified_complex_by_order": [
+              [
+                -1.2055102160957176e-07,
+                1.422624791302951e-07
+              ],
+              [
+                -1.8082641872751992e-07,
+                2.1339360500860494e-07
+              ],
+              [
+                -6.027547978804419e-08,
+                7.113125353939248e-08
+              ]
+            ],
+            "twice_Born_colour_times_quadratic_real_imag_at_fixed_loop_momenta": [
+              9.28175907967265e-09,
+              -2.5612568813453204e-09
+            ]
+          }
+        ],
+        "H11_colour_Born_projector_before_loop_measure": [
+          -0.04265880148120997,
+          -0.029095505989182657
+        ],
+        "signed_words": 9870,
+        "real_components_per_order": 19740,
+        "differing_components_before_affine": [
+          19740,
+          19740,
+          19740
+        ],
+        "largest_absolute_difference_before_affine": [
+          2.113653199592762e-07,
+          3.170479799389143e-07,
+          1.056826599796381e-07
+        ],
+        "largest_absolute_bounded_component": [
+          6959.481657334809,
+          3541.9701514536105,
+          0.0
+        ],
+        "differing_components_if_affine_applied_after_conversion": [
+          19599,
+          19705
+        ],
+        "largest_absolute_difference_if_affine_applied_after_conversion": [
+          3.6828186874986e-27,
+          9.6420568218936e-26
+        ],
+        "relative_to_largest_component_at_that_order": [
+          5.291800264488326e-31,
+          2.722229835261751e-29
+        ]
+      }
+    },
+    "D0496_colour": {
+      "reference_colour_index": 2,
+      "multipliers": [
+        "0",
+        "0",
+        "1"
+      ],
+      "unnormalized_coefficients_up_to_sign": [
+        [
+          -6.640309050659807e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7500000000000006,
+          0.0
+        ]
+      ],
+      "basis_fit_residual": 5.551115123125783e-16,
+      "tensor_max_abs": 0.7500000000000006,
+      "D0937_control_multipliers": [
+        "-6",
+        "-6",
+        "1"
+      ],
+      "beam_exchange_asymmetry_of_graph_colour_tensor": 1.4802973661668743e-16,
+      "Gram_matrix_numeric_check": 8.881784197001252e-16,
+      "Cartesian_checks": {
+        "primary": {
+          "Cartesian_rows": 4062,
+          "comparison": "after the affine spin bound (a,b,c)->(a-2c,b-3c,0)",
+          "raw_quadratic_order_maximum_before_bound": 1.9215000250529516e-10,
+          "complex_components_compared": 584928,
+          "max_abs_deviation_by_epsilon_order": [
+            1.6640450186648369e-12,
+            6.500470511411211e-13,
+            0.0
+          ],
+          "max_abs_component_by_epsilon_order": [
+            2458.6338171027073,
+            701.9526956199246,
+            0.0
+          ],
+          "max_deviation_over_helicity_scale_by_epsilon_order": [
+            6.768169408105598e-16,
+            1.620509794961616e-15,
+            0.0
+          ]
+        },
+        "compare_0": {
+          "Cartesian_rows": 4062,
+          "comparison": "after the affine spin bound (a,b,c)->(a-2c,b-3c,0)",
+          "raw_quadratic_order_maximum_before_bound": 0.0,
+          "complex_components_compared": 584928,
+          "max_abs_deviation_by_epsilon_order": [
+            1.6640450186648369e-12,
+            6.500470511411211e-13,
+            0.0
+          ],
+          "max_abs_component_by_epsilon_order": [
+            2458.6338171027073,
+            701.9526956199246,
+            0.0
+          ],
+          "max_deviation_over_helicity_scale_by_epsilon_order": [
+            6.768169408105598e-16,
+            1.620509794961616e-15,
+            0.0
+          ]
+        }
+      }
+    },
+    "D0496_quadratic_order_Cartesian_control": {
+      "words": 10318,
+      "c_at_epsilon0_equals_half_of_2c_column_exactly": true,
+      "c_at_epsilon2_minus_bound_equals_minus_2c_column_at_epsilon0_exactly": true,
+      "c_at_epsilon2_epsilon1_part_plus_3c_column_max_abs": 1.7343274426551435e-21,
+      "relative_to_largest_3c_coefficient": 4.942752648609465e-17,
+      "meaning": "The native converter (spin_degree.rs) maps raw (0,0,c) to (-2c,-3c): P-L = 2c+3c eps+c eps^2. Each epsilon order is converted by the same eps-independent linear map, so c eps^2 converts to eps^2 times the converted c, which is half of the packed epsilon^0 shift column."
+    },
+    "independent_light_box_trace_degree": {
+      "D0937": {
+        "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+        "loop_edges": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "external_gluon_edges": [
+          0,
+          1
+        ],
+        "internal_top_gluon_edges": [
+          7,
+          8
+        ],
+        "normalized_eight_gamma_trace_pairings": 105,
+        "pairings_with_both_indices_fixed_by_vectors": 90,
+        "pairings_leaving_one_gamma_sandwich": 15,
+        "upper_degree_in_Ds": 1
+      },
+      "D0939": {
+        "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+        "loop_edges": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "external_gluon_edges": [
+          0,
+          1
+        ],
+        "internal_top_gluon_edges": [
+          7,
+          8
+        ],
+        "normalized_eight_gamma_trace_pairings": 105,
+        "pairings_with_both_indices_fixed_by_vectors": 90,
+        "pairings_leaving_one_gamma_sandwich": 15,
+        "upper_degree_in_Ds": 1
+      }
+    },
+    "independent_direct_DOT_spin_dimensions": {
+      "D0937": {
+        "training_dimensions": [
+          6,
+          7,
+          8
+        ],
+        "held_out_dimension": 9,
+        "controls": [
+          {
+            "cartesian_and_mu": [
+              0.34,
+              -0.73,
+              0.31,
+              0.52,
+              0.81,
+              -0.17,
+              0.21,
+              -0.61,
+              0.6300000000000257,
+              0.2200000000000103,
+              0.7400000000000039
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                7.949738465609159,
+                19.160478887215778
+              ],
+              [
+                8.055576134690906,
+                18.80679844875893
+              ],
+              [
+                8.161413803772621,
+                18.453118010302095
+              ],
+              [
+                8.267251472854344,
+                18.099437571845243
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.7495085916501026e-14,
+              1.6758116906701664e-14
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              8.152635888745626e-16,
+              8.018940682043927e-16
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              2.0114647826608496e-15,
+              1.5464108663414564e-15,
+              1.5915102823593288e-15,
+              2.2165444958935068e-15
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -0.85,
+              0.26,
+              -0.62,
+              0.43,
+              0.77,
+              0.51,
+              -0.39,
+              -0.45,
+              0.8300000000000209,
+              -0.1599999999999782,
+              1.0700000000000212
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -14.133161978453314,
+                -5.706477511877037
+              ],
+              [
+                -13.884566517533056,
+                -5.659863383904986
+              ],
+              [
+                -13.63597105661282,
+                -5.6132492559329545
+              ],
+              [
+                -13.387375595692568,
+                -5.566635127960908
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.507288760336424e-14,
+              8.379058453350832e-15
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              9.424183004445844e-16,
+              5.406334281470092e-16
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              1.546724917039594e-15,
+              9.933961126765873e-16,
+              2.1589633387809662e-15,
+              3.770523785945984e-15
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.5968221125216386,
+              6.402543280020023,
+              -16.307770052207307,
+              -0.6575361125216386,
+              0.08665000000000002,
+              -2.509867887133425,
+              2.175651754042182,
+              0.21835800000000002,
+              -305.04843740841716,
+              52.18477992751061,
+              -11.403069359393847
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -1580.1847789066378,
+                6775.848966029676
+              ],
+              [
+                -1451.7765032356256,
+                7613.10195623734
+              ],
+              [
+                -1323.3682275652536,
+                8450.354946444102
+              ],
+              [
+                -1194.9599518950272,
+                9287.607936651853
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              5.531642181085251e-10,
+              7.118549435769097e-10
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              7.13641605561105e-14,
+              7.601093264518089e-14
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              1.2137203693730476e-12,
+              6.172530962897591e-13,
+              9.45305479668357e-13,
+              1.5486114236299924e-12
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.2831491125216385,
+              7.629461232479179,
+              -9.859482590668572,
+              -1.6990691125216386,
+              0.031193999999999996,
+              3.085831245504692,
+              -8.566006576462827,
+              -0.27034800000000003,
+              -156.27843985775107,
+              -108.43898905958113,
+              -83.11093811920179
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -2055.173616518303,
+                335.7294722410552
+              ],
+              [
+                -2567.2773543696603,
+                -284.55826472076296
+              ],
+              [
+                -3079.3810922210323,
+                -904.8460016825484
+              ],
+              [
+                -3591.4848300723243,
+                -1525.1337386444138
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.791496797849705e-11,
+              9.668061295755842e-11
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              6.9330384832099324e-15,
+              2.4771503227779212e-14
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              1.0976035287277036e-11,
+              1.1811536497035426e-11,
+              1.2015880560318901e-11,
+              1.2031431490055861e-11
+            ]
+          }
+        ],
+        "maximum_D7_D9_affine_scaled_residual": [
+          7.13641605561105e-14,
+          7.601093264518089e-14
+        ],
+        "maximum_scalar_vs_DOT_scaled_residual_by_Ds": [
+          1.0976035287277036e-11,
+          1.1811536497035426e-11,
+          1.2015880560318901e-11,
+          1.2031431490055861e-11
+        ]
+      },
+      "D0939": {
+        "training_dimensions": [
+          6,
+          7,
+          8
+        ],
+        "held_out_dimension": 9,
+        "controls": [
+          {
+            "cartesian_and_mu": [
+              0.34,
+              -0.73,
+              0.31,
+              0.52,
+              0.81,
+              -0.17,
+              0.21,
+              -0.61,
+              0.6300000000000257,
+              0.2200000000000103,
+              0.7400000000000039
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -1.9667084635147385,
+                0.7386899633269939
+              ],
+              [
+                -2.1243288414967543,
+                0.6193527185620313
+              ],
+              [
+                -2.2819492194787707,
+                0.5000154737970729
+              ],
+              [
+                -2.4395695974607894,
+                0.38067822903210863
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              2.0471501066083613e-15,
+              4.331648634203634e-15
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              6.371907307019046e-16,
+              1.248640429646303e-15
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              1.1050774936976129e-14,
+              1.0395712983777136e-14,
+              9.228901358589382e-15,
+              1.0467284456366653e-14
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -0.85,
+              0.26,
+              -0.62,
+              0.43,
+              0.77,
+              0.51,
+              -0.39,
+              -0.45,
+              0.8300000000000209,
+              -0.1599999999999782,
+              1.0700000000000212
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                0.4359376077734649,
+                0.4744515222256163
+              ],
+              [
+                0.7571711469615149,
+                0.6582588710371504
+              ],
+              [
+                1.078404686149561,
+                0.8420662198486839
+              ],
+              [
+                1.399638225337609,
+                1.0258735686602172
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.916542091876757e-15,
+              4.965068306494546e-16
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              9.566920280134039e-16,
+              1.815156039455089e-16
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              6.063920444851431e-15,
+              1.030388848104784e-14,
+              1.734662020881203e-14,
+              2.2071133081998e-14
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.5968221125216386,
+              6.402543280020023,
+              -16.307770052207307,
+              -0.6575361125216386,
+              -0.08665000000000002,
+              2.509867887133425,
+              -2.175651754042182,
+              -0.21835800000000002,
+              -305.04843740841716,
+              -52.18477992751061,
+              -11.403069359393847
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -1580.1847789071617,
+                6775.8489660297055
+              ],
+              [
+                -1451.7765032358584,
+                7613.10195623702
+              ],
+              [
+                -1323.3682275654864,
+                8450.354946444742
+              ],
+              [
+                -1194.9599518946488,
+                9287.607936651824
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              5.082765476712078e-10,
+              4.3655745685100555e-10
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              6.557316610055671e-14,
+              4.6615029856666826e-14
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              3.4234529721447834e-12,
+              1.4333389621227045e-12,
+              1.1597101941862497e-12,
+              2.2484099392486756e-12
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.2831491125216385,
+              7.629461232479179,
+              -9.859482590668572,
+              -1.6990691125216386,
+              -0.031193999999999996,
+              -3.085831245504692,
+              8.566006576462827,
+              0.27034800000000003,
+              -156.27843985775107,
+              108.43898905958113,
+              -83.11093811920179
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -2055.173616518223,
+                335.7294722411316
+              ],
+              [
+                -2567.2773543696167,
+                -284.55826472084664
+              ],
+              [
+                -3079.381092221054,
+                -904.8460016825629
+              ],
+              [
+                -3591.4848300723243,
+                -1525.1337386443774
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.3277376704277892e-10,
+              1.4915713109076023e-10
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              5.1383046711176715e-14,
+              3.821703484526995e-14
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              2.0206337841075973e-11,
+              5.727464871455134e-12,
+              5.265920238555543e-12,
+              1.1414861446534512e-11
+            ]
+          }
+        ],
+        "maximum_D7_D9_affine_scaled_residual": [
+          6.557316610055671e-14,
+          4.6615029856666826e-14
+        ],
+        "maximum_scalar_vs_DOT_scaled_residual_by_Ds": [
+          2.0206337841075973e-11,
+          5.727464871455134e-12,
+          5.265920238555543e-12,
+          1.1414861446534512e-11
+        ]
+      },
+      "D0496": {
+        "training_dimensions": [
+          6,
+          7,
+          8
+        ],
+        "held_out_dimension": 9,
+        "controls": [
+          {
+            "cartesian_and_mu": [
+              0.34,
+              -0.73,
+              0.31,
+              0.52,
+              0.81,
+              -0.17,
+              0.21,
+              -0.61,
+              0.6300000000000257,
+              0.2200000000000103,
+              0.7400000000000039
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -182.32047405174336,
+                -199.3190741812408
+              ],
+              [
+                -193.93724476292692,
+                -197.9540306310737
+              ],
+              [
+                -205.55401547411049,
+                -196.5889870809069
+              ],
+              [
+                -217.17078618529405,
+                -195.2239435307403
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.7053025658242404e-13,
+              3.989177016483779e-13
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              6.131457272657556e-16,
+              1.3614020627210148e-15
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              7.220957457048453e-15,
+              8.673598361557513e-15,
+              1.1575198572032637e-14,
+              1.5385393544743456e-14
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -0.85,
+              0.26,
+              -0.62,
+              0.43,
+              0.77,
+              0.51,
+              -0.39,
+              -0.45,
+              0.8300000000000209,
+              -0.1599999999999782,
+              1.0700000000000212
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                221.26642970289657,
+                169.20249087844502
+              ],
+              [
+                235.47059622809385,
+                142.72938841429954
+              ],
+              [
+                249.67476275329093,
+                116.25628595015384
+              ],
+              [
+                263.8789292784883,
+                89.78318348600816
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              1.4210854715202004e-13,
+              1.5106345774618504e-13
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              5.142323862628416e-16,
+              5.400237573894038e-16
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              2.0666923760046114e-14,
+              1.2128037556202406e-14,
+              2.9716523663584836e-15,
+              5.3495818442201945e-15
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.5968221125216386,
+              6.402543280020023,
+              -16.307770052207307,
+              -0.6575361125216386,
+              0.08665000000000002,
+              -2.509867887133425,
+              2.175651754042182,
+              0.21835800000000002,
+              -305.04843740841716,
+              52.18477992751061,
+              -11.403069359393847
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -2961312.4261843264,
+                -2181366.6567343026
+              ],
+              [
+                -3889809.4571436048,
+                -2664659.7325584292
+              ],
+              [
+                -4818306.488102496,
+                -3147952.8083824366
+              ],
+              [
+                -5746803.519061387,
+                -3631245.884207487
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              2.0267770452403194e-07,
+              1.0023731028343522e-06
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              4.2985907639473767e-14,
+              1.4745292105515245e-13
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              1.2190430016645547e-12,
+              5.046165502034127e-13,
+              1.2552274575546592e-12,
+              1.730861868503109e-12
+            ]
+          },
+          {
+            "cartesian_and_mu": [
+              -1.2831491125216385,
+              7.629461232479179,
+              -9.859482590668572,
+              -1.6990691125216386,
+              0.031193999999999996,
+              3.085831245504692,
+              -8.566006576462827,
+              -0.27034800000000003,
+              -156.27843985775107,
+              -108.43898905958113,
+              -83.11093811920179
+            ],
+            "direct_H11_colour2_by_Ds_6_7_8_9": [
+              [
+                -134651.8255280964,
+                -703774.4576334469
+              ],
+              [
+                -310267.6984578371,
+                -762876.588487938
+              ],
+              [
+                -485883.571387589,
+                -821978.7193425074
+              ],
+              [
+                -661499.4443174461,
+                -881080.8501970768
+              ]
+            ],
+            "D7_D9_affine_prediction_abs_residual": [
+              3.9512670478963156e-08,
+              1.1752759538706357e-07
+            ],
+            "D7_D9_affine_residual_over_one_plus_direct": [
+              4.797798449137506e-14,
+              1.0667206137342248e-13
+            ],
+            "native_scalar_vs_DOT_residual_over_one_plus_direct": [
+              4.131067820737468e-12,
+              3.127589123339307e-12,
+              2.5973259089900746e-12,
+              2.418684903833161e-12
+            ]
+          }
+        ],
+        "maximum_D7_D9_affine_scaled_residual": [
+          4.797798449137506e-14,
+          1.4745292105515245e-13
+        ],
+        "maximum_scalar_vs_DOT_scaled_residual_by_Ds": [
+          4.131067820737468e-12,
+          3.127589123339307e-12,
+          2.5973259089900746e-12,
+          2.418684903833161e-12
+        ]
+      }
+    },
+    "D0496_scalar_rows_identical_across_fits_for_all_16": true,
+    "D0496_H11_identical": true,
+    "D0496_nonzero_words_per_column": [
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318,
+      10318
+    ]
+  },
+  "timing_seconds": {
+    "unpack_validate_raw_seconds": 1.3250597836449742,
+    "pair_sum_32_conversions_seconds": 39.211004824377596,
+    "signed_difference_from_32_conversions_seconds": 28.153235288336873,
+    "D0937_separate_source_16_spins_and_unconstrained_H11_seconds": 14.054350870661438,
+    "D0496_two_fits_32_spins_and_five_Cartesian_controls_seconds": 77.12583359517157,
+    "Cartesian_affine_comparison_seconds": 3.2331642508506775,
+    "independent_DOT_spin_6_7_8_9_all_three_graphs_seconds": 5.848172266967595,
+    "wall_total_including_receipt_construction": 171.73537514917552
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "contract_graph_sha256": "faff08f9bc69edd84c3b076f7f29f3ceead2f275e72bbfaef12768bdb9796738",
+    "native_interpolation_included": false,
+    "integral_reduction_included": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "ttH-source-identity-500-GeV-Cartesian-converter-v1",
+  "source_tree_revision": "128124e9d0455ec1aced34861e747534a299240b",
+  "archived_contract_graph_sha256": "faff08f9bc69edd84c3b076f7f29f3ceead2f275e72bbfaef12768bdb9796738",
+  "source_sha256": {
+    "Cargo.toml": "39c0893b8741d9149e1a7cfd1989d9e62af56d71ee57c41527e515b14c13f876",
+    "Cargo.lock": "2d1426cdc56ee93efca39901bfc68b0397a93a725a946e736ca72bfe1eebd697",
+    "examples/contract_graph.rs": "c6884e030d9aef08f82af8e18bef1a04f4d994926b3e01992df8582a52856c5e",
+    "examples/contract_graph/scalar_requests.rs": "13183c701956c15b950c910518b7069d0c228000d3527dabef888473901ce80a",
+    "examples/contract_graph/scalar_requests/uncut.rs": "201f015cac5bb7c17493217a692e15256ad8056138821714b6ba0aee9b8fc7b4",
+    "src/contraction/two_loop/spin_degree.rs": "05fa076bfe9f7674d4209c855138aa2ac7c90846c2b0d0bfc0a90604fa4af959",
+    "src/contraction/two_loop.rs": "ac17fa6d36f934bacdc82385aa78401dca7e1310caed6e967a0eef129651cf93",
+    "benchmarks/with-symbolica": "451e0e80a111ccf463fe5ddc3c50b764e163239b570501ad19d8bb8b8f427a6c",
+    "benchmarks/oracle/reproduce_light_box_pair.py": "d81944c4e2a881c91bd327dc90a79027a250f7027c862d3bc12efaf8a481fb1f",
+    "benchmarks/oracle/reproduce_light_box_helicities.py": "2c5e07e6b3e8d06defd81bb96294697a4ab5a111821b66a0006cc402c7a1abd7",
+    "benchmarks/oracle/reproduce_d0496_helicities.py": "0fe54cee10c9e67b8a003c29adf2180fb0150155bd220d7a530a20b6247138f2",
+    "reduction/cluster/pack_light_box_orientation_fits.py": "cbe5da375e3dbabdc504093d0370a94a4b4075c7a904796fe45010661762215c",
+    "reduction/cluster/verify_light_box_reversal.py": "80254e9b1667b01c61e5f42482f38298a05fc6f633268663b69b96a3afb5bf6b",
+    "reduction/cluster/shared_triangle_chain.py": "1d4b97cbf4f66053c052c722044ca35d8627dc6e82181ded812747d8619e25e6",
+    "reduction/cluster/project_light_box_pair.py": "b29abbc0230965321c82d270ef706cd70412bbe926cc848f30f4953f2f304c2b",
+    "reduction/cluster/project_light_box_helicities.py": "b538139292184241395bd110612d63df3236cce062a7288a0ce62000dd35887b",
+    "reduction/cluster/project_d0496_helicities.py": "46d89b8a8c15fbbf0f470397629ac726e39e7a82df89b217ff943c962488de6c",
+    "reduction/cluster/d0496_colour.py": "d669c989da57cd1e227233745b0375fa15fbc5c8235c551b681f24dd34614198",
+    "reduction/cluster/light_box_born.py": "8d19ef86ffe5a4f64238ddc4e6e3a9c297317494dd07e10a7683b6d9f2dec250",
+    "benchmarks/one-loop-probes.json": "b3fd0c2b39260de424a81d7dc0844f5e2b3a65ab2ea4b122cbd7eb5f634e02c1",
+    "reduction/fixtures/two-loop-gg-light-box-born.json": "c28853eaeef6390d4cc7d43f3e20c6bbc994775cc57e8f5fa216a86535c8e5f1"
+  },
+  "archived_entry_point_provenance": {
+    "source_era": "62fdc4a0161e0d67f4a573c43a2e36d2060f05f7",
+    "entrypoint_source_sha256": "1428e857c2c69602943fcb04ef27f0a9358cec68f65933a7a570fdbb08972148",
+    "later_diagnostic_commit": "733ca349596f84343a4ad17c456d779d4b85191f",
+    "evidence": "The historical executable rejects gg-born-colours. The current source adds that eight-line dispatch. The exact historical binary SHA is independently recorded in the D0496 fixture.",
+    "unchanged_source_paths": [
+      "Cargo.toml",
+      "Cargo.lock",
+      "examples/contract_graph/scalar_requests.rs",
+      "examples/contract_graph/scalar_requests/uncut.rs",
+      "src/contraction/two_loop/spin_degree.rs",
+      "src/contraction/two_loop.rs"
+    ]
+  },
+  "D0937_unbounded_H11_signed_rows": {
+    "name": "unbounded-h11-rows.json.xz",
+    "logical_bytes": 3692244,
+    "logical_sha256": "c8f78d8ebf383c190269a7054e5e363eb4412ae78f7a50aa24b186c1a9514ec2",
+    "xz_bytes": 853496,
+    "xz_sha256": "8f75d8dcef80b20d1348089016953fba1044d509d8d8a8dfe96e0cb6d3294900"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "ttH-500-GeV-cartesian-source-bytes-v1",
+  "packed_archive": {
+    "bytes": 16071456,
+    "sha256": "59cd5173c399177b4a9945f842d0f0ad30839cdbe7be982d73009cd6839a151d"
+  },
+  "native_ids": {
+    "D0937": "9c3ea7907140e0a1bf78134d2919657a",
+    "D0939": "93d3e33e72a58a17083dcf44f8afdd64",
+    "D0496": "0506b4a19e9837e954e4db7920bb4796"
+  },
+  "members": {
+    "D0937-all.jsonl": {
+      "source_path": "checks/numerator/nonplanar-clean-native-replay/D0937/weights/9c3ea7907140e0a1bf78134d2919657a.jsonl",
+      "kind": "raw",
+      "role": "pair and signed orientation difference",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 23277465,
+      "raw_sha256": "d50f335c0670ea5de9bf5d5b8d10b2243ce7c22db4419904a8873341320512c6"
+    },
+    "D0937-H11-source.jsonl": {
+      "source_path": "checks/numerator/gg-d0937/weights/9c3ea7907140e0a1bf78134d2919657a.jsonl",
+      "kind": "raw",
+      "role": "independent H11 anchor from a full-spin fit",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 29888361,
+      "raw_sha256": "da8507687ce2b439c7a219aa64ab82b0c047159896af6926b735f528f7456cbe"
+    },
+    "D0939-all.jsonl": {
+      "source_path": "checks/native-campaign/same-flavour-937-939-25gshho5/weights/93d3e33e72a58a17083dcf44f8afdd64.jsonl",
+      "kind": "raw",
+      "role": "pair, signed difference and H11 anchor",
+      "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+      "raw_bytes": 23286786,
+      "raw_sha256": "27ed9a71b6510b33a753f45e9a67302d9bc5c091766509641a51640e2ebab82c"
+    },
+    "D0496-all.jsonl": {
+      "source_path": "checks/numerator/gg-no-trace-five/weights/0506b4a19e9837e954e4db7920bb4796.jsonl",
+      "kind": "raw",
+      "role": "19-column packet and H11 anchor",
+      "native_id": "0506b4a19e9837e954e4db7920bb4796",
+      "raw_bytes": 33973770,
+      "raw_sha256": "c1dbe9540ee747efdab20558625589f969c9ae45e0eff44f54dd5b7f662b75cb"
+    },
+    "D0496-independent-fit.jsonl": {
+      "source_path": "checks/numerator/nonplanar-clean-native-replay/D0496/weights/0506b4a19e9837e954e4db7920bb4796.jsonl",
+      "kind": "raw",
+      "role": "separate native fit with the same interpolation method and enforced affine spin degree",
+      "native_id": "0506b4a19e9837e954e4db7920bb4796",
+      "raw_bytes": 26569173,
+      "raw_sha256": "e0b95b013c11b7c532e2f5b48a8f9f82eef24f60c96869a6bc903f09d2023f4e"
+    },
+    "D0937-all-graph.jsonl": {
+      "source_path": "checks/numerator/nonplanar-clean-native-replay/D0937/graph.jsonl",
+      "kind": "report",
+      "role": "production and D0496 colour reference",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 4376,
+      "raw_sha256": "b1aed37942c77634fd22fa5498e979cd3eef4dc2b2c10973c9b49837eb9945bc"
+    },
+    "D0937-H11-source-graph.jsonl": {
+      "source_path": "checks/numerator/two-loop-D0937-graph.jsonl",
+      "kind": "report",
+      "role": "original report with post-contraction model fingerprint",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 4239,
+      "raw_sha256": "573b801c563bbd5b5365b8204a98616254e271a5f40a23f8ce558b32cbb5cb2a"
+    },
+    "D0937-H11-source-certified-graph.jsonl": {
+      "source_path": "checks/numerator/two-loop-D0937-certified-source.jsonl",
+      "kind": "report",
+      "role": "original report rebound to its independently hashed native DOT and certified graph",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 4924,
+      "raw_sha256": "04a9bc7104fa407677e75827f08adcc0819af918e8391bee1227031adff52efa"
+    },
+    "D0939-all-graph.jsonl": {
+      "source_path": "checks/native-campaign/same-flavour-937-939-25gshho5/d0939-graph.jsonl",
+      "kind": "report",
+      "role": "production",
+      "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+      "raw_bytes": 4372,
+      "raw_sha256": "2d7674fcfbe13c3a4ca0813691db01d7ff7f5b49bb66a1fa0ffec05c0aa9a165"
+    },
+    "D0496-all-graph.jsonl": {
+      "source_path": "checks/numerator/two-loop-D0496-graph.jsonl",
+      "kind": "report",
+      "role": "production",
+      "native_id": "0506b4a19e9837e954e4db7920bb4796",
+      "raw_bytes": 3892,
+      "raw_sha256": "6d9ae8cbf13ebc1950a01e7fd766d774a85214feb20fa5adaab6228dbf2fa442"
+    },
+    "D0496-independent-graph.jsonl": {
+      "source_path": "checks/numerator/nonplanar-clean-native-replay/D0496/graph.jsonl",
+      "kind": "report",
+      "role": "independent repeat",
+      "native_id": "0506b4a19e9837e954e4db7920bb4796",
+      "raw_bytes": 4321,
+      "raw_sha256": "0106f9a2d2ce1c217b5072d5439e7ed9d0b958858139ec4e62210ccd15b53cdd"
+    },
+    "D0937.dot": {
+      "source_path": "checks/numerator/gg-d0937/dots/9c3ea7907140e0a1bf78134d2919657a.dot",
+      "kind": "DOT",
+      "role": "native source graph for both D0937 fits",
+      "native_id": "9c3ea7907140e0a1bf78134d2919657a",
+      "raw_bytes": 28500,
+      "raw_sha256": "cf36a37a6790c49d217ea26140960a1ab1b96fb0aeb2b0e77a1efdd86ee40f59"
+    },
+    "D0939.dot": {
+      "source_path": "checks/native-campaign/same-flavour-937-939-25gshho5/dots/93d3e33e72a58a17083dcf44f8afdd64.dot",
+      "kind": "DOT",
+      "role": "native source graph",
+      "native_id": "93d3e33e72a58a17083dcf44f8afdd64",
+      "raw_bytes": 28494,
+      "raw_sha256": "fdc4b94249f78eaae0879882f067cfdaf35a132e42ece095fdd80044e18c4255"
+    },
+    "D0496.dot": {
+      "source_path": "checks/numerator/gg-no-trace-five/dots/0506b4a19e9837e954e4db7920bb4796.dot",
+      "kind": "DOT",
+      "role": "native source graph for both D0496 fits",
+      "native_id": "0506b4a19e9837e954e4db7920bb4796",
+      "raw_bytes": 44431,
+      "raw_sha256": "7dcbcfd6976ee1782de5188d7ef2ea60c2821cfb806c74bb202cbd0a04fc4d09"
+    }
+  }
+}
