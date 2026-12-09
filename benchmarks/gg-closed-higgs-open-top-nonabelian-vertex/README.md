@@ -13,6 +13,8 @@ This is a **gauge- and polarization-reference-dependent bare building block**. I
 
 [Results](results.json) · [Tables](TABLES.md) · [Old vs new](OLD_VS_NEW.md) · [Graph × helicity](graph_helicities.json.gz) · [Verifier](verify.py) · [Data model and error model](classc.py) · [Census](census_classC.py) · [Feynman-rule anchors](feynman_anchor.py) · [Mutations](mutations.json) · [Fixture builder](provenance/build_fixtures.py) · [Release-run scripts](provenance/release_runs/)
 
+An independent 50-digit check of the 16 V2 and V3 routes at both events is published separately in [`../gg-closed-higgs-open-top-nonabelian-vertex-v2v3-check`](../gg-closed-higgs-open-top-nonabelian-vertex-v2v3-check/README.md). It is a check only: it changes no value, uncertainty or coverage statement here.
+
 ## Observable and conventions
 
 - **Observable.** The bare two-loop Born interference $2\langle B|M^{(2)}\rangle$ in GeV⁻², summed over SU(3) colour, either summed over the 16 four-dimensional external helicities or per helicity; no initial-state averages. `2Re`/`2Im` are twice the real/imaginary part of the complex signed value. Orders ε⁻²…ε⁺¹ (ε⁻⁴, ε⁻³ vanish identically).

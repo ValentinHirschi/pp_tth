@@ -1,0 +1,3084 @@
+{
+ "check_floor": {
+  "RHO_COLOUR_LEAK": "1E-15",
+  "definition": "u_release + RHO_COLOUR_LEAK * leak(h, c) * |cell|",
+  "leak": "max(|<B|G|other channel>|, |<B|G|delta delta>|) / |<B|G|this channel>| with the producer-chart Born (JSON p5)",
+  "name": "u_check (per-helicity, release-added)",
+  "status": "named check-side allowance; the released per-helicity u is unchanged"
+ },
+ "gates": {
+  "count": 207,
+  "passed": 207,
+  "rows": [
+   [
+    "provenance:review milestone (bundled, decompressed) sha256 = coordinator pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/out/frozen_blind_predictions.json sha256 = review pin = MANIFEST",
+    true,
+    "01059598e0f7a2c3"
+   ],
+   [
+    "provenance:reviewer/out/frozen_intermediates.json sha256 = review pin = MANIFEST",
+    true,
+    "398432724767d0f1"
+   ],
+   [
+    "provenance:reviewer/out/unblind_compare_core.json sha256 = review pin = MANIFEST",
+    true,
+    "93ffb13cb6989200"
+   ],
+   [
+    "provenance:reviewer/out/v3_isolation_audit.json sha256 = review pin = MANIFEST",
+    true,
+    "95f1fb2d15523a2c"
+   ],
+   [
+    "provenance:frozen_blind_predictions.sha256 bytes = review pin; names the pinned digest",
+    true,
+    ""
+   ],
+   [
+    "provenance:frozen_intermediates.sha256 bytes = review pin; names the pinned digest",
+    true,
+    ""
+   ],
+   [
+    "provenance:frozen digests in the milestone blinding section",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_freeze_blind.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_kin.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_parents.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_unblind_audit.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_v2_vertex.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_v3_isolation.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/indep_v3_vertex.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/make_milestone.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:reviewer/src/replay_verify.py = pinned original up to the recorded literals",
+    true,
+    ""
+   ],
+   [
+    "provenance:all nine pinned reviewer scripts bundled",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input results.json (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input graph_helicities.json.gz (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input census_classC.py (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input indep_blind_predictions.json.gz (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input indep_post_unblind_audit.json.gz (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input v3-moments-third-archived.json.gz (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input v3-moments-third-authors1TeV.json.gz (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input results.json (gg-closed-higgs-open-top-self-energy) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input points.json (gg-single-heavy-gluon-ghost) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:public input native-five.json.gz (gg-factorized-top-current) sha256 pinned",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for census_classC.py = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for v3-moments-third-archived.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for v3-moments-third-authors1TeV.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for indep_blind_predictions.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for indep_post_unblind_audit.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for graph_helicities.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for results.json = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for native-five.json.gz = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:review pin for points.json = this release's pin",
+    true,
+    ""
+   ],
+   [
+    "provenance:coordinator readback sha256 and its review/commit references",
+    true,
+    ""
+   ],
+   [
+    "provenance:coordinator cold-replay receipt sha256, milestone and driver digests",
+    true,
+    ""
+   ],
+   [
+    "provenance:review targets commit 66a4f6b",
+    true,
+    ""
+   ],
+   [
+    "provenance:no private checkout path or account name in any package file (incl. gz)",
+    true,
+    ""
+   ],
+   [
+    "chronology:frozen stamps = milestone stamps",
+    true,
+    ""
+   ],
+   [
+    "chronology:release < freeze < unblind < milestone < coordinator replay < readback",
+    true,
+    "release commit 66a4f6b 2026-12-09T18:55:45Z < freeze start 2026-12-09T19:25:22Z < freeze end 2026-12-09T19:27:03Z < unblind comparison 2026-12-09T19:38:03Z < review milestone 2026-12-09T19:40:53Z < coordinator cold replay 2026-12-09T19:44:15Z < coordinator readback 2026-12-09T19:47:05Z"
+   ],
+   [
+    "chronology:no Class C target read before the freeze (declared, frozen and in milestone)",
+    true,
+    ""
+   ],
+   [
+    "chronology:frozen file carries only reviewer-side quantities (no release value field)",
+    true,
+    ""
+   ],
+   [
+    "chronology:out-of-tree cold replay of the bundled sources reproduces all four frozen review artifacts",
+    true,
+    ""
+   ],
+   [
+    "chronology:frozen intermediates reproduced byte for byte (sha256 398432...)",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of reviewer/out/frozen_blind_predictions.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of reviewer/out/frozen_intermediates.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of reviewer/out/unblind_compare_core.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of reviewer/out/v3_isolation_audit.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of check/out/chart_audit.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "chronology:replay record digest of check/out/class_a_anchor.json.gz = bundled bytes",
+    true,
+    ""
+   ],
+   [
+    "parents:archived R1 Compton c_qp through eps^3 (four nonzero orders)",
+    true,
+    ""
+   ],
+   [
+    "parents:archived R1 GL n96 vs n120 <= 1e-38 relative",
+    true,
+    "5.9242e-51"
+   ],
+   [
+    "parents:archived R1 independent Cauchy-circle Laurent extraction (radius 1e-3, 16 points) <= 1e-28 relative",
+    true,
+    "3.0674e-40"
+   ],
+   [
+    "parents:archived R1 independent 2D full-tensor quadrature (n48) <= 1e-19 relative",
+    true,
+    "6.3092e-44"
+   ],
+   [
+    "parents:archived R1 Ward identities of the full tensor <= 1e-48",
+    true,
+    "2.2050e-50"
+   ],
+   [
+    "parents:archived R1 release-added chart audit recomputation = frozen intermediates",
+    true,
+    ""
+   ],
+   [
+    "parents:archived R2 Compton c_qp through eps^3 (four nonzero orders)",
+    true,
+    ""
+   ],
+   [
+    "parents:archived R2 GL n96 vs n120 <= 1e-38 relative",
+    true,
+    "1.3275e-50"
+   ],
+   [
+    "parents:archived R2 independent Cauchy-circle Laurent extraction (radius 1e-3, 16 points) <= 1e-28 relative",
+    true,
+    "4.2055e-39"
+   ],
+   [
+    "parents:archived R2 independent 2D full-tensor quadrature (n48) <= 1e-19 relative",
+    true,
+    "6.4479e-50"
+   ],
+   [
+    "parents:archived R2 Ward identities of the full tensor <= 1e-48",
+    true,
+    "1.6705e-51"
+   ],
+   [
+    "parents:archived R2 release-added chart audit recomputation = frozen intermediates",
+    true,
+    ""
+   ],
+   [
+    "parents:authors1TeV R1 Compton c_qp through eps^3 (four nonzero orders)",
+    true,
+    ""
+   ],
+   [
+    "parents:authors1TeV R1 GL n96 vs n120 <= 1e-38 relative",
+    true,
+    "1.7705e-39"
+   ],
+   [
+    "parents:authors1TeV R1 independent Cauchy-circle Laurent extraction (radius 1e-3, 16 points) <= 1e-28 relative",
+    true,
+    "5.5100e-30"
+   ],
+   [
+    "parents:authors1TeV R1 independent 2D full-tensor quadrature (n48) <= 1e-19 relative",
+    true,
+    "1.6855e-20"
+   ],
+   [
+    "parents:authors1TeV R1 Ward identities of the full tensor <= 1e-48",
+    true,
+    "3.4746e-50"
+   ],
+   [
+    "parents:authors1TeV R1 release-added chart audit recomputation = frozen intermediates",
+    true,
+    ""
+   ],
+   [
+    "parents:authors1TeV R2 Compton c_qp through eps^3 (four nonzero orders)",
+    true,
+    ""
+   ],
+   [
+    "parents:authors1TeV R2 GL n96 vs n120 <= 1e-38 relative",
+    true,
+    "8.3034e-51"
+   ],
+   [
+    "parents:authors1TeV R2 independent Cauchy-circle Laurent extraction (radius 1e-3, 16 points) <= 1e-28 relative",
+    true,
+    "1.6674e-40"
+   ],
+   [
+    "parents:authors1TeV R2 independent 2D full-tensor quadrature (n48) <= 1e-19 relative",
+    true,
+    "1.7384e-30"
+   ],
+   [
+    "parents:authors1TeV R2 Ward identities of the full tensor <= 1e-48",
+    true,
+    "1.6037e-50"
+   ],
+   [
+    "parents:authors1TeV R2 release-added chart audit recomputation = frozen intermediates",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2835 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2845 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2870 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2878 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3099 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3109 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3134 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3142 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:archived exact 2F1 vs Cauchy-circle 2F1 <= 1e-39 relative (every V2 graph, order)",
+    true,
+    "5.7339e-41"
+   ],
+   [
+    "v2:archived exact 2F1 vs explicit endpoint subtraction (tanh-sinh) <= 1e-45 relative",
+    true,
+    "1.1656e-47"
+   ],
+   [
+    "v2:archived dropping the eps^3 parent moves the V2 eps^+1 subtotal by > 5 % (eps^3 required)",
+    true,
+    "0.0812965"
+   ],
+   [
+    "v2:archived endpoint cutoff scan delta = 1e-3..1e-12 converges monotonically to the exact value (< 1e-13)",
+    true,
+    ""
+   ],
+   [
+    "v2:archived endpoint quadrature: only tanh-sinh accepted (<= 1e-30); GL n = 8, 16, 32, 64 refused",
+    true,
+    "{'gl16': '4.58e-03', 'gl32': '1.47e-03', 'gl64': '4.46e-04', 'gl8': '1.31e-02', 'tanh_sinh': '1.96e-51'}"
+   ],
+   [
+    "v2:archived D2835 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2845 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2870 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D2878 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3099 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3109 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3134 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:archived D3142 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2835 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2845 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2870 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2878 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3099 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3109 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3134 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3142 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV exact 2F1 vs Cauchy-circle 2F1 <= 1e-39 relative (every V2 graph, order)",
+    true,
+    "3.1930e-41"
+   ],
+   [
+    "v2:authors1TeV exact 2F1 vs explicit endpoint subtraction (tanh-sinh) <= 1e-45 relative",
+    true,
+    "2.3186e-47"
+   ],
+   [
+    "v2:authors1TeV dropping the eps^3 parent moves the V2 eps^+1 subtotal by > 5 % (eps^3 required)",
+    true,
+    "0.0776962"
+   ],
+   [
+    "v2:authors1TeV endpoint cutoff scan delta = 1e-3..1e-12 converges monotonically to the exact value (< 1e-13)",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV endpoint quadrature: only tanh-sinh accepted (<= 1e-30); GL n = 8, 16, 32, 64 refused",
+    true,
+    "{'gl16': '2.97e-03', 'gl32': '8.18e-04', 'gl64': '2.44e-04', 'gl8': '1.12e-02', 'tanh_sinh': '7.99e-52'}"
+   ],
+   [
+    "v2:authors1TeV D2835 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2845 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2870 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D2878 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3099 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3109 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3134 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "v2:authors1TeV D3142 exact reference of the chart audit = frozen eps^-2..+1",
+    true,
+    ""
+   ],
+   [
+    "spin:V2 frozen subtotal = sum of the eight frozen graphs (all events, scales, measures, orders)",
+    true,
+    ""
+   ],
+   [
+    "spin:V2 every released structural zero is exact and the frozen value vanishes (<= 1e-45 GeV^-2)",
+    true,
+    ""
+   ],
+   [
+    "spin:V2 nonzero spin-summed 2Re fields: individual + subtotal = 256 + 32 = 288",
+    true,
+    "256 + 32"
+   ],
+   [
+    "spin:V2 allowed structural-zero fields (2Im Z3, V3 eps^-2 Z1) = 288, all exact zero vs residual <= 1e-45",
+    true,
+    "288"
+   ],
+   [
+    "spin:V2 every nonzero individual field within the released u_cons (all events, scales, measures)",
+    true,
+    "3.2291e-01 at authors1TeV mu1_exp D2835 eps_m1 2Re"
+   ],
+   [
+    "spin:V2 every nonzero individual field within the released u_signed (all events, scales, measures)",
+    true,
+    "3.2291e-01 at authors1TeV mu1_exp D2835 eps_m1 2Re"
+   ],
+   [
+    "spin:V2 every nonzero subtotal field within the released u_cons (all events, scales, measures)",
+    true,
+    "2.7509e-01 at authors1TeV mu1_exp V2 eps_m1 2Re"
+   ],
+   [
+    "spin:V2 every nonzero subtotal field within the released u_signed (all events, scales, measures)",
+    true,
+    "2.7509e-01 at authors1TeV mu1_exp V2 eps_m1 2Re"
+   ],
+   [
+    "spin:V3 frozen subtotal = sum of the eight frozen graphs (all events, scales, measures, orders)",
+    true,
+    ""
+   ],
+   [
+    "spin:V3 every released structural zero is exact and the frozen value vanishes (<= 1e-45 GeV^-2)",
+    true,
+    ""
+   ],
+   [
+    "spin:V3 nonzero spin-summed 2Re fields: individual + subtotal = 192 + 24 = 216",
+    true,
+    "192 + 24"
+   ],
+   [
+    "spin:V3 allowed structural-zero fields (2Im Z3, V3 eps^-2 Z1) = 360, all exact zero vs residual <= 1e-45",
+    true,
+    "360"
+   ],
+   [
+    "spin:V3 every nonzero individual field within the released u_cons (all events, scales, measures)",
+    true,
+    "3.4120e-01 at authors1TeV mt_raw D3464 eps_m1 2Re"
+   ],
+   [
+    "spin:V3 every nonzero individual field within the released u_signed (all events, scales, measures)",
+    true,
+    "3.4120e-01 at authors1TeV mt_raw D3464 eps_m1 2Re"
+   ],
+   [
+    "spin:V3 every nonzero subtotal field within the released u_cons (all events, scales, measures)",
+    true,
+    "2.9105e-01 at authors1TeV mt_raw V3 eps_m1 2Re"
+   ],
+   [
+    "spin:V3 every nonzero subtotal field within the released u_signed (all events, scales, measures)",
+    true,
+    "2.9105e-01 at authors1TeV mt_raw V3 eps_m1 2Re"
+   ],
+   [
+    "spin:spin-summed 2Im cancels between complex helicities to <= 1e-40 of sum_h |2Im_h| (every graph, order, event)",
+    true,
+    "0"
+   ],
+   [
+    "transport:decimal exp(alpha eps) transport of mu = m_t raw reproduces the frozen mu^2 = 1 and exp series (<= 1e-30)",
+    true,
+    "5.8275e-32"
+   ],
+   [
+    "transport:archived reviewer's direct mu^2 = 1 rebuild vs exact transport <= 1e-50 GeV^-2",
+    true,
+    "1.3703e-53"
+   ],
+   [
+    "transport:authors1TeV reviewer's direct mu^2 = 1 rebuild vs exact transport <= 1e-50 GeV^-2",
+    true,
+    "1.6315e-55"
+   ],
+   [
+    "helicity:archived release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+    true,
+    "0"
+   ],
+   [
+    "helicity:archived 0 of 2048 cells over the released per-helicity u (closure chart, mu = m_t raw)",
+    true,
+    "2.29314973e-01"
+   ],
+   [
+    "helicity:archived frozen chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:archived p5json chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:archived mhpin chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:archived p5json_mhpin chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:archived mixed chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:archived producer chart (JSON p5 in the Born, closure in loops): 0 of 2048 over the released u at all four scale/measure",
+    true,
+    "{'mt_raw': '2.83299104e-01', 'mt_exp': '2.45710583e-01', 'mu1_raw': '2.45710583e-01', 'mu1_exp': '2.59704142e-01'}"
+   ],
+   [
+    "helicity:archived release/ours - 1 is one complex factor per (helicity, colour channel): spread over its 28 graph x order cells <= 6e-16",
+    true,
+    "4.1439e-16"
+   ],
+   [
+    "helicity:archived |shared factor| / leak(h,c) <= RHO_COLOUR_LEAK = 1e-15 (binary64 colour-coordinate leakage)",
+    true,
+    "5.6054e-16"
+   ],
+   [
+    "helicity:archived per graph x helicity the released u_signed = u_conservative (single graph: no cross-graph cancellation)",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+    true,
+    "0"
+   ],
+   [
+    "helicity:1 TeV 36 of 2048 cells over the released per-helicity u (28 V2, 8 V3), all 2Re of +-++ / -+--",
+    true,
+    ""
+   ],
+   [
+    "helicity:1 TeV closure max ratio = 1.08130355 (D2870/D2878 +-++ eps^+1 2Re)",
+    true,
+    "1.08130355e+00"
+   ],
+   [
+    "helicity:authors1TeV frozen chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV p5json chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV mhpin chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV p5json_mhpin chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV mixed chart: 0 cells over the separately named check floor at all four scale/measure",
+    true,
+    ""
+   ],
+   [
+    "helicity:authors1TeV producer chart (JSON p5 in the Born, closure in loops): 0 of 2048 over the released u at all four scale/measure",
+    true,
+    "{'mt_raw': '9.93182753e-01', 'mt_exp': '9.92665376e-01', 'mu1_raw': '9.92665376e-01', 'mu1_exp': '9.92665376e-01'}"
+   ],
+   [
+    "helicity:authors1TeV release/ours - 1 is one complex factor per (helicity, colour channel): spread over its 28 graph x order cells <= 6e-16",
+    true,
+    "4.7170e-16"
+   ],
+   [
+    "helicity:authors1TeV |shared factor| / leak(h,c) <= RHO_COLOUR_LEAK = 1e-15 (binary64 colour-coordinate leakage)",
+    true,
+    "7.5725e-16"
+   ],
+   [
+    "helicity:authors1TeV per graph x helicity the released u_signed = u_conservative (single graph: no cross-graph cancellation)",
+    true,
+    ""
+   ],
+   [
+    "v3:1 TeV D3387 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.6272e-01"
+   ],
+   [
+    "v3:1 TeV D3387 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "2.6061e-02"
+   ],
+   [
+    "v3:1 TeV D3403 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.9606e-01"
+   ],
+   [
+    "v3:1 TeV D3403 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "3.1590e-02"
+   ],
+   [
+    "v3:1 TeV D3417 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.9606e-01"
+   ],
+   [
+    "v3:1 TeV D3417 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "3.1590e-02"
+   ],
+   [
+    "v3:1 TeV D3422 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.6272e-01"
+   ],
+   [
+    "v3:1 TeV D3422 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "2.6061e-02"
+   ],
+   [
+    "v3:1 TeV D3441 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "5.3002e-02"
+   ],
+   [
+    "v3:1 TeV D3441 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "4.4209e-03"
+   ],
+   [
+    "v3:1 TeV D3444 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "5.3002e-02"
+   ],
+   [
+    "v3:1 TeV D3444 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "4.4209e-03"
+   ],
+   [
+    "v3:1 TeV D3464 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.7126e-02"
+   ],
+   [
+    "v3:1 TeV D3464 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.6699e-02"
+   ],
+   [
+    "v3:1 TeV D3468 eps^0 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.7126e-02"
+   ],
+   [
+    "v3:1 TeV D3468 eps^1 2Re: new 50-digit full observable within 0.25 u_release",
+    true,
+    "1.6699e-02"
+   ],
+   [
+    "v3:exactly the 12 original-review discrepancies (3 Furry pairs x eps^0, eps^+1 x 2 orientations) exceed u_release + u_reviewer at 1 TeV",
+    true,
+    "12"
+   ],
+   [
+    "v3:denominator check D3441_eps0_2Re_orig_minus_release_over_u_release",
+    true,
+    "2.048100e+04 vs claim 20481.0"
+   ],
+   [
+    "v3:denominator check D3441_eps0_2Re_orig_minus_release_over_u_release_plus_u_reviewer_published_u",
+    true,
+    "1.850843e+04 vs claim 18508.4"
+   ],
+   [
+    "v3:denominator check D3441_eps0_2Re_orig_minus_release_over_u_release_plus_u_reviewer_internal_u (unrounded u_release 1.974495e-22 + u_reviewer 2.10383e-23; published u = its 4-digit rounding)",
+    true,
+    "1.850422e+04 vs claim 18504.2"
+   ],
+   [
+    "v3:one-at-a-time: original pipeline (R0), parent swap (R1) and Born/state swap (R2) all keep >= 20 u_release on the 6 pair-orders",
+    true,
+    ""
+   ],
+   [
+    "v3:one-at-a-time: replacing scalar C0_V3 alone (R3) or the full V3 vertex (R5) collapses all 6 to <= 0.41 u_release",
+    true,
+    ""
+   ],
+   [
+    "v3:original C0_V3 at n = 48 still leaves D3441/D3444 eps^0 > 1 u_release; n = 64 and n = 96 converge to the R3 values",
+    true,
+    ""
+   ],
+   [
+    "v3:control pair D3464/D3468 and every 500 GeV V3 graph agree in the original pipeline (R0 <= 1)",
+    true,
+    ""
+   ],
+   [
+    "v3:scalar moment (0,0), orders 0 and 1, all 8 V3 configurations: new 50-digit Cheng-Wu vs producer <= 5e-22; vs the release's third route (25 digits) <= 2e-13",
+    true,
+    "4.1122e-22 / 2.7807e-14"
+   ],
+   [
+    "v3:third route shares the producer's run_c.py, atoms cache and vertex_c.py; the new observable shares none (declared and listed)",
+    true,
+    ""
+   ],
+   [
+    "v3:review's second V3 method (2D sector GL) converges n32 -> n48 toward Cheng-Wu; agreement only <= 2e-11 relative",
+    true,
+    "n32 2.9252e-10, n48 1.1848e-11"
+   ],
+   [
+    "v3:analytic V3 UV pole (3 C_A/(32 pi^2) x tree) reproduced <= 1e-49 relative",
+    true,
+    "6.2430e-51"
+   ],
+   [
+    "blind:archived original blind per-graph V2 eps^+1 differs from the new values by 2e-15..1e-13 GeV^-2, i.e. > 1 u_release (never released per graph)",
+    true,
+    "4.2150e-14..7.6683e-14"
+   ],
+   [
+    "blind:archived original resolved (post-unblind) V2 aggregate = new V2 subtotal to <= 1e-20 GeV^-2 at every order",
+    true,
+    "{'eps^-2': '6.76e-22', 'eps^-1': '3.54e-21', 'eps^0': '3.41e-21', 'eps^1': '7.22e-21'}"
+   ],
+   [
+    "blind:archived sign-opposed pair (D2835 +d, D2845 -d, d = 1e-6 |D2835 eps^+1|): subtotal unchanged, per-graph shift >> u_release",
+    true,
+    ""
+   ],
+   [
+    "blind:authors1TeV original blind per-graph V2 eps^+1 differs from the new values by 2e-15..1e-13 GeV^-2, i.e. > 1 u_release (never released per graph)",
+    true,
+    "2.3112e-15..1.6802e-14"
+   ],
+   [
+    "blind:authors1TeV original resolved (post-unblind) V2 aggregate = new V2 subtotal to <= 1e-20 GeV^-2 at every order",
+    true,
+    "{'eps^-2': '1.17e-22', 'eps^-1': '4.94e-22', 'eps^0': '7.44e-22', 'eps^1': '8.77e-22'}"
+   ],
+   [
+    "blind:authors1TeV sign-opposed pair (D2835 +d, D2845 -d, d = 1e-6 |D2835 eps^+1|): subtotal unchanged, per-graph shift >> u_release",
+    true,
+    ""
+   ],
+   [
+    "classA:anchor used the public Class A census (8 graphs, closed beam, open-beam side)",
+    true,
+    ""
+   ],
+   [
+    "classA:archived anchor at 50 digits = anchor at 65 digits (32-digit strings)",
+    true,
+    ""
+   ],
+   [
+    "classA:archived 8 graphs x 16 helicities x 3 orders complex = public 20-digit values (<= 1e-19 of |cell|)",
+    true,
+    "3.6751e-20"
+   ],
+   [
+    "classA:archived 8 graphs spin-summed 2Re, mu = m_t raw = public 25-digit values (<= 1e-24 relative)",
+    true,
+    "3.1341e-25"
+   ],
+   [
+    "classA:archived same at mu^2 = 1 and exp after decimal transport (<= 1e-24 relative)",
+    true,
+    "3.4884e-25"
+   ],
+   [
+    "classA:archived spin-summed 2Im of each graph cancels (<= 1e-40 GeV^-2)",
+    true,
+    "0"
+   ],
+   [
+    "classA:authors1TeV anchor at 50 digits = anchor at 65 digits (32-digit strings)",
+    true,
+    ""
+   ],
+   [
+    "classA:authors1TeV 8 graphs x 16 helicities x 3 orders complex = public 20-digit values (<= 1e-19 of |cell|)",
+    true,
+    "3.6422e-20"
+   ],
+   [
+    "classA:authors1TeV 8 graphs spin-summed 2Re, mu = m_t raw = public 25-digit values (<= 1e-24 relative)",
+    true,
+    "1.8467e-25"
+   ],
+   [
+    "classA:authors1TeV same at mu^2 = 1 and exp after decimal transport (<= 1e-24 relative)",
+    true,
+    "2.8886e-25"
+   ],
+   [
+    "classA:authors1TeV spin-summed 2Im of each graph cancels (<= 1e-40 GeV^-2)",
+    true,
+    "0"
+   ]
+  ]
+ },
+ "mutations": [
+  {
+   "example": "spin:V2 frozen subtotal = sum of the eight frozen graphs (all events, scales, measures, orders)",
+   "gates_failing": 7,
+   "mutation": "V2 omission: D2870 removed from the frozen evidence",
+   "refused": true
+  },
+  {
+   "example": "spin:V3 frozen subtotal = sum of the eight frozen graphs (all events, scales, measures, orders)",
+   "gates_failing": 7,
+   "mutation": "V3 omission: D3441 removed from the frozen evidence",
+   "refused": true
+  },
+  {
+   "example": "v2:archived D2835 eps^+1 = p0*v(+1) + p1*v(0) + p2*v(-1) + p3*v(-2), all four 2Re nonzero",
+   "gates_failing": 12,
+   "mutation": "cancelling pair: D2835 +d / D2845 -d at eps^+1 (subtotal unchanged)",
+   "refused": true
+  },
+  {
+   "example": "v2:archived endpoint quadrature: only tanh-sinh accepted (<= 1e-30); GL n = 8, 16, 32, 64 refused",
+   "gates_failing": 2,
+   "mutation": "insufficient endpoint n: GL n = 64 put in place of tanh-sinh for the V2 endpoint integrals",
+   "refused": true
+  },
+  {
+   "example": "transport:decimal exp(alpha eps) transport of mu = m_t raw reproduces the frozen mu^2 = 1 and exp series (<= 1e-30)",
+   "gates_failing": 15,
+   "mutation": "wrong scale: mu^2 = 1 transport with ln(1/m_t) instead of ln(1/m_t^2)",
+   "refused": true
+  },
+  {
+   "example": "transport:decimal exp(alpha eps) transport of mu = m_t raw reproduces the frozen mu^2 = 1 and exp series (<= 1e-30)",
+   "gates_failing": 15,
+   "mutation": "wrong measure: exp with exp(gamma_E eps) instead of exp(2 gamma_E eps)",
+   "refused": true
+  },
+  {
+   "example": "helicity:archived release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+   "gates_failing": 7,
+   "mutation": "phase: every per-helicity value complex-conjugated (spin sums unchanged)",
+   "refused": true
+  },
+  {
+   "example": "helicity:archived release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+   "gates_failing": 8,
+   "mutation": "mask misuse: spin-summed 2Im zero applied per helicity",
+   "refused": true
+  },
+  {
+   "example": "spin:V3 frozen subtotal = sum of the eight frozen graphs (all events, scales, measures, orders)",
+   "gates_failing": 3,
+   "mutation": "unmask: V3 eps^-2 structural zero replaced by 1e-30 in D3387",
+   "refused": true
+  },
+  {
+   "example": "helicity:archived release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+   "gates_failing": 4,
+   "mutation": "p5/mh: per-helicity values taken from the p5_json + mh_pin chart and presented as closure",
+   "refused": true
+  },
+  {
+   "example": "helicity:archived release-added closure-chart recomputation = frozen blind per-helicity values (32 digits, 1024 complex cells)",
+   "gates_failing": 3,
+   "mutation": "hidden common shift (ours): all per-helicity values x (1 + 1e-20)",
+   "refused": true
+  },
+  {
+   "example": "helicity:1 TeV 36 of 2048 cells over the released per-helicity u (28 V2, 8 V3), all 2Re of +-++ / -+--",
+   "gates_failing": 9,
+   "mutation": "hidden common shift (release): +-++ ab-channel cells x (1 + 2e-14) at 1 TeV",
+   "refused": true
+  },
+  {
+   "example": "classA:archived 8 graphs spin-summed 2Re, mu = m_t raw = public 25-digit values (<= 1e-24 relative)",
+   "gates_failing": 4,
+   "mutation": "Class A anchor: common shift x (1 + 1e-22)",
+   "refused": true
+  },
+  {
+   "example": "classA:archived 8 graphs x 16 helicities x 3 orders complex = public 20-digit values (<= 1e-19 of |cell|)",
+   "gates_failing": 6,
+   "mutation": "Class A anchor: self-energy sign flipped",
+   "refused": true
+  },
+  {
+   "example": "v3:denominator check D3441_eps0_2Re_orig_minus_release_over_u_release",
+   "gates_failing": 2,
+   "mutation": "wrong denominator: 20,481 and 18,504 labels swapped",
+   "refused": true
+  },
+  {
+   "example": "provenance:reviewer/out/frozen_blind_predictions.json sha256 = review pin = MANIFEST",
+   "gates_failing": 5,
+   "mutation": "tampered frozen byte (one digit)",
+   "refused": true
+  },
+  {
+   "example": "v3:original C0_V3 at n = 48 still leaves D3441/D3444 eps^0 > 1 u_release; n = 64 and n = 96 converge to the R3 values",
+   "gates_failing": 1,
+   "mutation": "isolation: n = 48 claimed converged for D3441/D3444 eps^0",
+   "refused": true
+  },
+  {
+   "example": "helicity:archived |shared factor| / leak(h,c) <= RHO_COLOUR_LEAK = 1e-15 (binary64 colour-coordinate leakage)",
+   "gates_failing": 2,
+   "mutation": "check floor RHO_COLOUR_LEAK / 10",
+   "refused": true
+  }
+ ],
+ "results": {
+  "chronology": {
+   "caveat": "Blindness is declared by the reviewer and supported by (i) the file timestamps, (ii) the absence of any release field in the frozen file and (iii) the exact out-of-tree reproduction of the frozen values from the bundled sources, which read only points.json and the census. The digests were not deposited with a third party before unblinding; the coordinator first recorded them at 19:44-19:47Z.",
+   "order": [
+    [
+     "release commit 66a4f6b",
+     "2026-12-09T18:55:45Z"
+    ],
+    [
+     "freeze start",
+     "2026-12-09T19:25:22Z"
+    ],
+    [
+     "freeze end",
+     "2026-12-09T19:27:03Z"
+    ],
+    [
+     "unblind comparison",
+     "2026-12-09T19:38:03Z"
+    ],
+    [
+     "review milestone",
+     "2026-12-09T19:40:53Z"
+    ],
+    [
+     "coordinator cold replay",
+     "2026-12-09T19:44:15Z"
+    ],
+    [
+     "coordinator readback",
+     "2026-12-09T19:47:05Z"
+    ]
+   ]
+  },
+  "class_a_anchor": {
+   "archived": {
+    "all_scale_measure_max_rel": "3.4884e-25",
+    "per_helicity_max_rel_vs_20_digit": "3.6751e-20",
+    "spin_summed_mt_raw_max_rel_vs_25_digit": "3.1341e-25"
+   },
+   "authors1TeV": {
+    "all_scale_measure_max_rel": "2.8886e-25",
+    "per_helicity_max_rel_vs_20_digit": "3.6422e-20",
+    "spin_summed_mt_raw_max_rel_vs_25_digit": "1.8467e-25"
+   }
+  },
+  "compton_parents": {
+   "archived:R1": {
+    "c_qp_eps0_to_eps3": [
+     "0.0000093239518629456317100940542254458",
+     "-0.0000068995937022188425403849534840876",
+     "0.00001032620195093730006637466592321",
+     "-0.000010120442501570099424014320524541"
+    ],
+    "rel_2d_tensor": "6.3092e-44",
+    "rel_cauchy": "3.0674e-40",
+    "rel_n96_vs_n120": "5.9242e-51",
+    "ward": "2.2050e-50"
+   },
+   "archived:R2": {
+    "c_qp_eps0_to_eps3": [
+     "0.000010513656683882453880217136890666",
+     "-0.0000066113587508611355318242968784352",
+     "0.000010752507638406763587266850795251",
+     "-0.000010103003409097896230688296706787"
+    ],
+    "rel_2d_tensor": "6.4479e-50",
+    "rel_cauchy": "4.2055e-39",
+    "rel_n96_vs_n120": "1.3275e-50",
+    "ward": "1.6705e-51"
+   },
+   "authors1TeV:R1": {
+    "c_qp_eps0_to_eps3": [
+     "0.000005281877514863433222291705123574",
+     "-0.0000062320933027103787729027059159982",
+     "0.0000086221724385322420303989868989636",
+     "-0.0000094450001349158137770741282750145"
+    ],
+    "rel_2d_tensor": "1.6855e-20",
+    "rel_cauchy": "5.5100e-30",
+    "rel_n96_vs_n120": "1.7705e-39",
+    "ward": "3.4746e-50"
+   },
+   "authors1TeV:R2": {
+    "c_qp_eps0_to_eps3": [
+     "0.0000073820408913129155522810928559822",
+     "-0.0000068172633379600976255257237724928",
+     "0.0000095176827675543242714618704394082",
+     "-0.0000098231852370670782127347006478985"
+    ],
+    "rel_2d_tensor": "1.7384e-30",
+    "rel_cauchy": "1.6674e-40",
+    "rel_n96_vs_n120": "8.3034e-51",
+    "ward": "1.6037e-50"
+   }
+  },
+  "original_blind": {
+   "archived": {
+    "per_graph_eps1_new_minus_orig_blind": {
+     "D2835": "-7.6683e-14",
+     "D2845": "-7.6683e-14",
+     "D2870": "-6.0031e-14",
+     "D2878": "-6.0031e-14",
+     "D3099": "-4.2150e-14",
+     "D3109": "-4.2150e-14",
+     "D3134": "-6.8213e-14",
+     "D3142": "-6.8213e-14"
+    },
+    "per_graph_over_u_release": {
+     "D2835": "1.448e+07",
+     "D2845": "1.448e+07",
+     "D2870": "1.120e+07",
+     "D2878": "1.120e+07",
+     "D3099": "1.539e+07",
+     "D3109": "1.539e+07",
+     "D3134": "1.896e+07",
+     "D3142": "1.896e+07"
+    },
+    "resolved_aggregate_abs_diff": {
+     "eps^-1": "3.5394e-21",
+     "eps^-2": "6.7571e-22",
+     "eps^0": "3.4136e-21",
+     "eps^1": "7.2181e-21"
+    },
+    "sign_opposed_pair_control": {
+     "delta": "5.1046e-13",
+     "per_graph_shift_over_u_release": "9.642e+07",
+     "subtotal_shift_over_u_release": "0"
+    }
+   },
+   "authors1TeV": {
+    "per_graph_eps1_new_minus_orig_blind": {
+     "D2835": "1.6802e-14",
+     "D2845": "1.6802e-14",
+     "D2870": "7.0758e-15",
+     "D2878": "7.0758e-15",
+     "D3099": "-6.3235e-15",
+     "D3109": "-6.3235e-15",
+     "D3134": "2.3112e-15",
+     "D3142": "2.3112e-15"
+    },
+    "per_graph_over_u_release": {
+     "D2835": "5.205e+06",
+     "D2845": "5.205e+06",
+     "D2870": "3.612e+06",
+     "D2878": "3.612e+06",
+     "D3099": "8.237e+06",
+     "D3109": "8.237e+06",
+     "D3134": "3.160e+06",
+     "D3142": "3.160e+06"
+    },
+    "resolved_aggregate_abs_diff": {
+     "eps^-1": "4.9402e-22",
+     "eps^-2": "1.1741e-22",
+     "eps^0": "7.4447e-22",
+     "eps^1": "8.7731e-22"
+    },
+    "sign_opposed_pair_control": {
+     "delta": "1.8334e-13",
+     "per_graph_shift_over_u_release": "5.680e+07",
+     "subtotal_shift_over_u_release": "0"
+    }
+   }
+  },
+  "per_helicity": {
+   "archived": {
+    "frozen": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.525956e-01",
+      "max_ratio_release_u": "1.93955432e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3441 +++- eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.605475e-01",
+      "max_ratio_release_u": "2.29314973e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3099 ++-- eps^-1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.537442e-01",
+      "max_ratio_release_u": "2.07924075e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3099 +++- eps^0 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.525956e-01",
+      "max_ratio_release_u": "1.94864811e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3134 +--+ eps^1 2Re"
+     }
+    },
+    "mhpin": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.586989e-01",
+      "max_ratio_release_u": "2.00908711e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3403 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.586989e-01",
+      "max_ratio_release_u": "2.22175420e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3099 ++-- eps^-1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.586989e-01",
+      "max_ratio_release_u": "2.03040583e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3134 +--+ eps^1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.586989e-01",
+      "max_ratio_release_u": "2.01243153e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3134 +--+ eps^1 2Re"
+     }
+    },
+    "mixed": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.696287e-01",
+      "max_ratio_release_u": "2.45710583e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3441 +++- eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.983428e-01",
+      "max_ratio_release_u": "2.83299104e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3099 ++-- eps^-1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.792478e-01",
+      "max_ratio_release_u": "2.59704142e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3099 +++- eps^0 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "1.724835e-01",
+      "max_ratio_release_u": "2.45710583e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3441 +++- eps^-1 2Re"
+     }
+    },
+    "p5json": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.360037e-01",
+      "max_ratio_release_u": "3.29499659e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3441 +-+- eps^-1 2Im"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.693591e-01",
+      "max_ratio_release_u": "3.49148663e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +--+ eps^0 2Im"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.477433e-01",
+      "max_ratio_release_u": "3.45685861e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D2870 +--+ eps^-1 2Im"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.451803e-01",
+      "max_ratio_release_u": "3.37388049e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^0 2Im"
+     }
+    },
+    "p5json_mhpin": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.340897e-01",
+      "max_ratio_release_u": "3.27570537e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3441 +-+- eps^-1 2Im"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.704051e-01",
+      "max_ratio_release_u": "3.50504466e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +--+ eps^0 2Im"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.457936e-01",
+      "max_ratio_release_u": "3.42965459e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D2870 +--+ eps^-1 2Im"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "2.433825e-01",
+      "max_ratio_release_u": "3.34914083e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^0 2Im"
+     }
+    },
+    "shared_factor_producer_chart": {
+     "by_helicity_channel": {
+      "++++ ab": {
+       "abs_delta": "5.856e-16",
+       "cells": 28,
+       "delta_im": "2.962e-16",
+       "delta_re": "5.052e-16",
+       "leak": "1.577e+00",
+       "spread": "3.28e-16"
+      },
+      "++++ ba": {
+       "abs_delta": "1.955e-16",
+       "cells": 28,
+       "delta_im": "-3.532e-17",
+       "delta_re": "1.923e-16",
+       "leak": "1.754e+00",
+       "spread": "2.03e-16"
+      },
+      "+++- ab": {
+       "abs_delta": "1.195e-15",
+       "cells": 28,
+       "delta_im": "-2.221e-16",
+       "delta_re": "1.174e-15",
+       "leak": "2.244e+00",
+       "spread": "2.61e-16"
+      },
+      "+++- ba": {
+       "abs_delta": "1.912e-16",
+       "cells": 28,
+       "delta_im": "2.414e-17",
+       "delta_re": "1.897e-16",
+       "leak": "1.377e+00",
+       "spread": "1.97e-16"
+      },
+      "++-+ ab": {
+       "abs_delta": "6.920e-16",
+       "cells": 28,
+       "delta_im": "-1.388e-16",
+       "delta_re": "6.779e-16",
+       "leak": "1.604e+00",
+       "spread": "2.92e-16"
+      },
+      "++-+ ba": {
+       "abs_delta": "2.256e-16",
+       "cells": 28,
+       "delta_im": "3.029e-17",
+       "delta_re": "2.236e-16",
+       "leak": "1.816e+00",
+       "spread": "2.44e-16"
+      },
+      "++-- ab": {
+       "abs_delta": "1.134e-15",
+       "cells": 28,
+       "delta_im": "3.517e-16",
+       "delta_re": "1.078e-15",
+       "leak": "2.142e+00",
+       "spread": "2.87e-16"
+      },
+      "++-- ba": {
+       "abs_delta": "1.586e-16",
+       "cells": 28,
+       "delta_im": "-1.872e-17",
+       "delta_re": "1.574e-16",
+       "leak": "1.397e+00",
+       "spread": "2.24e-16"
+      },
+      "+-++ ab": {
+       "abs_delta": "9.136e-16",
+       "cells": 28,
+       "delta_im": "-1.799e-16",
+       "delta_re": "8.957e-16",
+       "leak": "1.909e+00",
+       "spread": "3.30e-16"
+      },
+      "+-++ ba": {
+       "abs_delta": "1.816e-16",
+       "cells": 28,
+       "delta_im": "-2.046e-18",
+       "delta_re": "1.816e-16",
+       "leak": "1.536e+00",
+       "spread": "2.93e-16"
+      },
+      "+-+- ab": {
+       "abs_delta": "1.012e-15",
+       "cells": 28,
+       "delta_im": "-7.202e-16",
+       "delta_re": "7.108e-16",
+       "leak": "2.000e+00",
+       "spread": "4.14e-16"
+      },
+      "+-+- ba": {
+       "abs_delta": "1.088e-16",
+       "cells": 28,
+       "delta_im": "8.508e-18",
+       "delta_re": "1.084e-16",
+       "leak": "1.318e+00",
+       "spread": "2.21e-16"
+      },
+      "+--+ ab": {
+       "abs_delta": "9.468e-16",
+       "cells": 28,
+       "delta_im": "-4.661e-16",
+       "delta_re": "8.242e-16",
+       "leak": "1.977e+00",
+       "spread": "3.06e-16"
+      },
+      "+--+ ba": {
+       "abs_delta": "1.385e-16",
+       "cells": 28,
+       "delta_im": "1.951e-17",
+       "delta_re": "1.371e-16",
+       "leak": "1.429e+00",
+       "spread": "2.12e-16"
+      },
+      "+--- ab": {
+       "abs_delta": "1.104e-15",
+       "cells": 28,
+       "delta_im": "-8.863e-16",
+       "delta_re": "6.586e-16",
+       "leak": "1.970e+00",
+       "spread": "2.99e-16"
+      },
+      "+--- ba": {
+       "abs_delta": "1.291e-16",
+       "cells": 28,
+       "delta_im": "2.306e-17",
+       "delta_re": "1.270e-16",
+       "leak": "1.247e+00",
+       "spread": "2.63e-16"
+      },
+      "-+++ ab": {
+       "abs_delta": "1.104e-15",
+       "cells": 28,
+       "delta_im": "8.863e-16",
+       "delta_re": "6.586e-16",
+       "leak": "1.970e+00",
+       "spread": "2.99e-16"
+      },
+      "-+++ ba": {
+       "abs_delta": "1.291e-16",
+       "cells": 28,
+       "delta_im": "-2.306e-17",
+       "delta_re": "1.270e-16",
+       "leak": "1.247e+00",
+       "spread": "2.63e-16"
+      },
+      "-++- ab": {
+       "abs_delta": "9.468e-16",
+       "cells": 28,
+       "delta_im": "4.661e-16",
+       "delta_re": "8.242e-16",
+       "leak": "1.977e+00",
+       "spread": "3.06e-16"
+      },
+      "-++- ba": {
+       "abs_delta": "1.385e-16",
+       "cells": 28,
+       "delta_im": "-1.951e-17",
+       "delta_re": "1.371e-16",
+       "leak": "1.429e+00",
+       "spread": "2.12e-16"
+      },
+      "-+-+ ab": {
+       "abs_delta": "1.012e-15",
+       "cells": 28,
+       "delta_im": "7.202e-16",
+       "delta_re": "7.108e-16",
+       "leak": "2.000e+00",
+       "spread": "4.14e-16"
+      },
+      "-+-+ ba": {
+       "abs_delta": "1.088e-16",
+       "cells": 28,
+       "delta_im": "-8.508e-18",
+       "delta_re": "1.084e-16",
+       "leak": "1.318e+00",
+       "spread": "2.21e-16"
+      },
+      "-+-- ab": {
+       "abs_delta": "9.136e-16",
+       "cells": 28,
+       "delta_im": "1.799e-16",
+       "delta_re": "8.957e-16",
+       "leak": "1.909e+00",
+       "spread": "3.30e-16"
+      },
+      "-+-- ba": {
+       "abs_delta": "1.816e-16",
+       "cells": 28,
+       "delta_im": "2.046e-18",
+       "delta_re": "1.816e-16",
+       "leak": "1.536e+00",
+       "spread": "2.93e-16"
+      },
+      "--++ ab": {
+       "abs_delta": "1.134e-15",
+       "cells": 28,
+       "delta_im": "-3.517e-16",
+       "delta_re": "1.078e-15",
+       "leak": "2.142e+00",
+       "spread": "2.87e-16"
+      },
+      "--++ ba": {
+       "abs_delta": "1.586e-16",
+       "cells": 28,
+       "delta_im": "1.872e-17",
+       "delta_re": "1.574e-16",
+       "leak": "1.397e+00",
+       "spread": "2.24e-16"
+      },
+      "--+- ab": {
+       "abs_delta": "6.920e-16",
+       "cells": 28,
+       "delta_im": "1.388e-16",
+       "delta_re": "6.779e-16",
+       "leak": "1.604e+00",
+       "spread": "2.92e-16"
+      },
+      "--+- ba": {
+       "abs_delta": "2.256e-16",
+       "cells": 28,
+       "delta_im": "-3.029e-17",
+       "delta_re": "2.236e-16",
+       "leak": "1.816e+00",
+       "spread": "2.44e-16"
+      },
+      "---+ ab": {
+       "abs_delta": "1.195e-15",
+       "cells": 28,
+       "delta_im": "2.221e-16",
+       "delta_re": "1.174e-15",
+       "leak": "2.244e+00",
+       "spread": "2.61e-16"
+      },
+      "---+ ba": {
+       "abs_delta": "1.912e-16",
+       "cells": 28,
+       "delta_im": "-2.414e-17",
+       "delta_re": "1.897e-16",
+       "leak": "1.377e+00",
+       "spread": "1.97e-16"
+      },
+      "---- ab": {
+       "abs_delta": "5.856e-16",
+       "cells": 28,
+       "delta_im": "-2.962e-16",
+       "delta_re": "5.052e-16",
+       "leak": "1.577e+00",
+       "spread": "3.28e-16"
+      },
+      "---- ba": {
+       "abs_delta": "1.955e-16",
+       "cells": 28,
+       "delta_im": "3.532e-17",
+       "delta_re": "1.923e-16",
+       "leak": "1.754e+00",
+       "spread": "2.03e-16"
+      }
+     },
+     "max_abs_delta": "1.1952e-15",
+     "max_abs_delta_over_leak": "5.6054e-16",
+     "max_spread": "4.1439e-16"
+    }
+   },
+   "authors1TeV": {
+    "frozen": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.523410e-01",
+      "max_ratio_release_u": "1.08094892e+00",
+      "over_V2": 8,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 16,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.529858e-01",
+      "max_ratio_release_u": "1.08130355e+00",
+      "over_V2": 28,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 36,
+      "worst": "D2870 +-++ eps^1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.523410e-01",
+      "max_ratio_release_u": "1.08094892e+00",
+      "over_V2": 32,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 40,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.523410e-01",
+      "max_ratio_release_u": "1.08094892e+00",
+      "over_V2": 32,
+      "over_V3": 12,
+      "over_check_floor": 0,
+      "over_release_u": 44,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     }
+    },
+    "mhpin": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.370613e-01",
+      "max_ratio_release_u": "1.04443530e+00",
+      "over_V2": 4,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 12,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.432534e-01",
+      "max_ratio_release_u": "1.05807189e+00",
+      "over_V2": 24,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 32,
+      "worst": "D2870 +-++ eps^1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.370613e-01",
+      "max_ratio_release_u": "1.04443530e+00",
+      "over_V2": 24,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 32,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.370613e-01",
+      "max_ratio_release_u": "1.04443530e+00",
+      "over_V2": 16,
+      "over_V3": 8,
+      "over_check_floor": 0,
+      "over_release_u": 24,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     }
+    },
+    "mixed": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.153973e-01",
+      "max_ratio_release_u": "9.92665376e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.160697e-01",
+      "max_ratio_release_u": "9.93182753e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D2870 +-++ eps^1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.153973e-01",
+      "max_ratio_release_u": "9.92665376e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.153973e-01",
+      "max_ratio_release_u": "9.92665376e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     }
+    },
+    "p5json": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.210245e-01",
+      "max_ratio_release_u": "1.00611258e+00",
+      "over_V2": 0,
+      "over_V3": 4,
+      "over_check_floor": 0,
+      "over_release_u": 4,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.210245e-01",
+      "max_ratio_release_u": "1.00611258e+00",
+      "over_V2": 4,
+      "over_V3": 4,
+      "over_check_floor": 0,
+      "over_release_u": 8,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.210245e-01",
+      "max_ratio_release_u": "1.00611258e+00",
+      "over_V2": 0,
+      "over_V3": 4,
+      "over_check_floor": 0,
+      "over_release_u": 4,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [
+       "+-++",
+       "-+--"
+      ],
+      "max_ratio_check_floor": "4.210245e-01",
+      "max_ratio_release_u": "1.00611258e+00",
+      "over_V2": 0,
+      "over_V3": 4,
+      "over_check_floor": 0,
+      "over_release_u": 4,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     }
+    },
+    "p5json_mhpin": {
+     "mt_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.095421e-01",
+      "max_ratio_release_u": "9.78673202e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mt_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.128374e-01",
+      "max_ratio_release_u": "9.85466950e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D2870 +-++ eps^1 2Re"
+     },
+     "mu1_exp": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.095421e-01",
+      "max_ratio_release_u": "9.78673202e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     },
+     "mu1_raw": {
+      "cells": 2048,
+      "helicities_over": [],
+      "max_ratio_check_floor": "4.095421e-01",
+      "max_ratio_release_u": "9.78673202e-01",
+      "over_V2": 0,
+      "over_V3": 0,
+      "over_check_floor": 0,
+      "over_release_u": 0,
+      "worst": "D3387 +-++ eps^-1 2Re"
+     }
+    },
+    "shared_factor_producer_chart": {
+     "by_helicity_channel": {
+      "++++ ab": {
+       "abs_delta": "5.475e-16",
+       "cells": 28,
+       "delta_im": "-4.796e-18",
+       "delta_re": "-5.475e-16",
+       "leak": "7.230e-01",
+       "spread": "3.56e-16"
+      },
+      "++++ ba": {
+       "abs_delta": "1.118e-16",
+       "cells": 28,
+       "delta_im": "3.495e-18",
+       "delta_re": "1.117e-16",
+       "leak": "1.383e+00",
+       "spread": "3.73e-16"
+      },
+      "+++- ab": {
+       "abs_delta": "1.363e-15",
+       "cells": 28,
+       "delta_im": "1.346e-16",
+       "delta_re": "1.356e-15",
+       "leak": "2.484e+00",
+       "spread": "3.65e-16"
+      },
+      "+++- ba": {
+       "abs_delta": "2.125e-16",
+       "cells": 28,
+       "delta_im": "-1.697e-18",
+       "delta_re": "2.125e-16",
+       "leak": "1.307e+00",
+       "spread": "4.72e-16"
+      },
+      "++-+ ab": {
+       "abs_delta": "5.515e-16",
+       "cells": 28,
+       "delta_im": "8.351e-17",
+       "delta_re": "5.451e-16",
+       "leak": "1.565e+00",
+       "spread": "3.61e-16"
+      },
+      "++-+ ba": {
+       "abs_delta": "1.947e-16",
+       "cells": 28,
+       "delta_im": "-1.056e-17",
+       "delta_re": "1.944e-16",
+       "leak": "1.884e+00",
+       "spread": "3.39e-16"
+      },
+      "++-- ab": {
+       "abs_delta": "3.360e-15",
+       "cells": 28,
+       "delta_im": "6.195e-17",
+       "delta_re": "3.360e-15",
+       "leak": "4.976e+00",
+       "spread": "1.97e-16"
+      },
+      "++-- ba": {
+       "abs_delta": "1.279e-16",
+       "cells": 28,
+       "delta_im": "-3.398e-19",
+       "delta_re": "1.279e-16",
+       "leak": "1.035e+00",
+       "spread": "2.23e-16"
+      },
+      "+-++ ab": {
+       "abs_delta": "4.776e-15",
+       "cells": 28,
+       "delta_im": "-1.798e-15",
+       "delta_re": "-4.424e-15",
+       "leak": "6.946e+00",
+       "spread": "2.40e-16"
+      },
+      "+-++ ba": {
+       "abs_delta": "1.911e-16",
+       "cells": 28,
+       "delta_im": "-3.281e-19",
+       "delta_re": "1.911e-16",
+       "leak": "7.442e-01",
+       "spread": "4.20e-16"
+      },
+      "+-+- ab": {
+       "abs_delta": "3.062e-15",
+       "cells": 28,
+       "delta_im": "-1.747e-16",
+       "delta_re": "-3.057e-15",
+       "leak": "4.564e+00",
+       "spread": "2.39e-16"
+      },
+      "+-+- ba": {
+       "abs_delta": "1.240e-16",
+       "cells": 28,
+       "delta_im": "1.981e-18",
+       "delta_re": "1.239e-16",
+       "leak": "6.697e-01",
+       "spread": "1.55e-16"
+      },
+      "+--+ ab": {
+       "abs_delta": "1.725e-15",
+       "cells": 28,
+       "delta_im": "2.583e-17",
+       "delta_re": "-1.725e-15",
+       "leak": "2.549e+00",
+       "spread": "1.68e-16"
+      },
+      "+--+ ba": {
+       "abs_delta": "7.147e-17",
+       "cells": 28,
+       "delta_im": "-2.816e-19",
+       "delta_re": "7.147e-17",
+       "leak": "5.210e-01",
+       "spread": "3.88e-16"
+      },
+      "+--- ab": {
+       "abs_delta": "3.099e-16",
+       "cells": 28,
+       "delta_im": "9.126e-17",
+       "delta_re": "-2.961e-16",
+       "leak": "4.929e-01",
+       "spread": "2.08e-16"
+      },
+      "+--- ba": {
+       "abs_delta": "4.772e-17",
+       "cells": 28,
+       "delta_im": "-1.015e-17",
+       "delta_re": "4.663e-17",
+       "leak": "2.029e+00",
+       "spread": "2.34e-16"
+      },
+      "-+++ ab": {
+       "abs_delta": "3.099e-16",
+       "cells": 28,
+       "delta_im": "-9.126e-17",
+       "delta_re": "-2.961e-16",
+       "leak": "4.929e-01",
+       "spread": "2.08e-16"
+      },
+      "-+++ ba": {
+       "abs_delta": "4.772e-17",
+       "cells": 28,
+       "delta_im": "1.015e-17",
+       "delta_re": "4.663e-17",
+       "leak": "2.029e+00",
+       "spread": "2.34e-16"
+      },
+      "-++- ab": {
+       "abs_delta": "1.725e-15",
+       "cells": 28,
+       "delta_im": "-2.583e-17",
+       "delta_re": "-1.725e-15",
+       "leak": "2.549e+00",
+       "spread": "1.68e-16"
+      },
+      "-++- ba": {
+       "abs_delta": "7.147e-17",
+       "cells": 28,
+       "delta_im": "2.816e-19",
+       "delta_re": "7.147e-17",
+       "leak": "5.210e-01",
+       "spread": "3.88e-16"
+      },
+      "-+-+ ab": {
+       "abs_delta": "3.062e-15",
+       "cells": 28,
+       "delta_im": "1.747e-16",
+       "delta_re": "-3.057e-15",
+       "leak": "4.564e+00",
+       "spread": "2.39e-16"
+      },
+      "-+-+ ba": {
+       "abs_delta": "1.240e-16",
+       "cells": 28,
+       "delta_im": "-1.981e-18",
+       "delta_re": "1.239e-16",
+       "leak": "6.697e-01",
+       "spread": "1.55e-16"
+      },
+      "-+-- ab": {
+       "abs_delta": "4.776e-15",
+       "cells": 28,
+       "delta_im": "1.798e-15",
+       "delta_re": "-4.424e-15",
+       "leak": "6.946e+00",
+       "spread": "2.40e-16"
+      },
+      "-+-- ba": {
+       "abs_delta": "1.911e-16",
+       "cells": 28,
+       "delta_im": "3.281e-19",
+       "delta_re": "1.911e-16",
+       "leak": "7.442e-01",
+       "spread": "4.20e-16"
+      },
+      "--++ ab": {
+       "abs_delta": "3.360e-15",
+       "cells": 28,
+       "delta_im": "-6.195e-17",
+       "delta_re": "3.360e-15",
+       "leak": "4.976e+00",
+       "spread": "1.97e-16"
+      },
+      "--++ ba": {
+       "abs_delta": "1.279e-16",
+       "cells": 28,
+       "delta_im": "3.398e-19",
+       "delta_re": "1.279e-16",
+       "leak": "1.035e+00",
+       "spread": "2.23e-16"
+      },
+      "--+- ab": {
+       "abs_delta": "5.515e-16",
+       "cells": 28,
+       "delta_im": "-8.351e-17",
+       "delta_re": "5.451e-16",
+       "leak": "1.565e+00",
+       "spread": "3.61e-16"
+      },
+      "--+- ba": {
+       "abs_delta": "1.947e-16",
+       "cells": 28,
+       "delta_im": "1.056e-17",
+       "delta_re": "1.944e-16",
+       "leak": "1.884e+00",
+       "spread": "3.39e-16"
+      },
+      "---+ ab": {
+       "abs_delta": "1.363e-15",
+       "cells": 28,
+       "delta_im": "-1.346e-16",
+       "delta_re": "1.356e-15",
+       "leak": "2.484e+00",
+       "spread": "3.65e-16"
+      },
+      "---+ ba": {
+       "abs_delta": "2.125e-16",
+       "cells": 28,
+       "delta_im": "1.697e-18",
+       "delta_re": "2.125e-16",
+       "leak": "1.307e+00",
+       "spread": "4.72e-16"
+      },
+      "---- ab": {
+       "abs_delta": "5.475e-16",
+       "cells": 28,
+       "delta_im": "4.796e-18",
+       "delta_re": "-5.475e-16",
+       "leak": "7.230e-01",
+       "spread": "3.56e-16"
+      },
+      "---- ba": {
+       "abs_delta": "1.118e-16",
+       "cells": 28,
+       "delta_im": "-3.495e-18",
+       "delta_re": "1.117e-16",
+       "leak": "1.383e+00",
+       "spread": "3.73e-16"
+      }
+     },
+     "max_abs_delta": "4.7758e-15",
+     "max_abs_delta_over_leak": "7.5725e-16",
+     "max_spread": "4.7170e-16"
+    }
+   }
+  },
+  "spin_summed": {
+   "V2": {
+    "max_ratio_individual_u_conservative": "3.22906e-01",
+    "max_ratio_individual_u_signed": "3.22906e-01",
+    "max_ratio_subtotal_u_conservative": "2.75085e-01",
+    "max_ratio_subtotal_u_signed": "2.75085e-01",
+    "nonzero_individual": 256,
+    "nonzero_subtotal": 32,
+    "worst_individual_u_conservative": "authors1TeV mu1_exp D2835 eps_m1 2Re",
+    "worst_individual_u_signed": "authors1TeV mu1_exp D2835 eps_m1 2Re",
+    "worst_subtotal_u_conservative": "authors1TeV mu1_exp V2 eps_m1 2Re",
+    "worst_subtotal_u_signed": "authors1TeV mu1_exp V2 eps_m1 2Re",
+    "zero_fields": 288
+   },
+   "V3": {
+    "max_ratio_individual_u_conservative": "3.41200e-01",
+    "max_ratio_individual_u_signed": "3.41200e-01",
+    "max_ratio_subtotal_u_conservative": "2.91052e-01",
+    "max_ratio_subtotal_u_signed": "2.91052e-01",
+    "nonzero_individual": 192,
+    "nonzero_subtotal": 24,
+    "worst_individual_u_conservative": "authors1TeV mt_raw D3464 eps_m1 2Re",
+    "worst_individual_u_signed": "authors1TeV mt_raw D3464 eps_m1 2Re",
+    "worst_subtotal_u_conservative": "authors1TeV mt_raw V3 eps_m1 2Re",
+    "worst_subtotal_u_signed": "authors1TeV mt_raw V3 eps_m1 2Re",
+    "zero_fields": 360
+   },
+   "max_spin_sum_2Im_over_sum_abs_helicity_2Im": "0"
+  },
+  "transport_max_rel": "5.8275e-32",
+  "v2_methods": {
+   "archived": {
+    "drop_eps3_parent_rel_shift_V2_eps1": "0.0812965",
+    "endpoint_gl_n_scan_max_rel": {
+     "gl16": "4.575e-03",
+     "gl32": "1.465e-03",
+     "gl64": "4.456e-04",
+     "gl8": "1.314e-02",
+     "tanh_sinh": "1.959e-51"
+    },
+    "four_products_V2_all8_eps1_2Re": {
+     "p0_x_v_p1": "0.0000014418271171052689726538913288748",
+     "p1_x_v_0": "0.00000046105652147461037786325798298351",
+     "p2_x_v_m1": "0.0000014343789957107341857417305833685",
+     "p3_x_v_m2": "0.00000029531582085536168186700874055316"
+    },
+    "four_products_closure_max_rel": "1.7302e-32",
+    "max_rel_exact_vs_cauchy": "5.7339e-41",
+    "max_rel_exact_vs_endpoint_subtraction": "1.1656e-47"
+   },
+   "authors1TeV": {
+    "drop_eps3_parent_rel_shift_V2_eps1": "0.0776962",
+    "endpoint_gl_n_scan_max_rel": {
+     "gl16": "2.968e-03",
+     "gl32": "8.179e-04",
+     "gl64": "2.438e-04",
+     "gl8": "1.120e-02",
+     "tanh_sinh": "7.988e-52"
+    },
+    "four_products_V2_all8_eps1_2Re": {
+     "p0_x_v_p1": "-0.00000032107364200173554423133429092183",
+     "p1_x_v_0": "0.000000085442002756939024765582399844937",
+     "p2_x_v_m1": "-0.00000013282498351226530572005914732862",
+     "p3_x_v_m2": "-0.000000031039308982198852128052129198142"
+    },
+    "four_products_closure_max_rel": "1.6363e-32",
+    "max_rel_exact_vs_cauchy": "3.1930e-41",
+    "max_rel_exact_vs_endpoint_subtraction": "2.3186e-47"
+   }
+  },
+  "v3": {
+   "denominators": {
+    "D3441_eps0_over_u_release": "2.048100e+04",
+    "D3441_eps0_over_u_release_plus_u_reviewer_published": "1.850843e+04",
+    "D3444_eps0_over_internal_u_release_plus_u_reviewer": "1.850422e+04"
+   },
+   "isolation_sigma_vs_release_u": {
+    "R0_orig_reviewer_baseline": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-2.1507e-23",
+       "diff_vs_ours": "-1.2142e-18",
+       "diff_vs_release": "-1.2141e-18",
+       "sigma_vs_release_u": "2258.7463",
+       "val_2Re": "-1.24217030422611769e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "2.9779e-23",
+       "diff_vs_ours": "-6.4493e-19",
+       "diff_vs_release": "-6.4511e-19",
+       "sigma_vs_release_u": "96.7903",
+       "val_2Re": "-6.41628199986243977e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-2.9779e-23",
+       "diff_vs_ours": "1.3769e-19",
+       "diff_vs_release": "1.3774e-19",
+       "sigma_vs_release_u": "539.0951",
+       "val_2Re": "1.88630679378452981e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "5.9557e-23",
+       "diff_vs_ours": "8.3558e-20",
+       "diff_vs_release": "8.3426e-20",
+       "sigma_vs_release_u": "20.1805",
+       "val_2Re": "-4.83235342224427635e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "0.0000e+00",
+       "diff_vs_ours": "-4.0430e-18",
+       "diff_vs_release": "-4.0429e-18",
+       "sigma_vs_release_u": "20480.9920",
+       "val_2Re": "-2.10383020799175386e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "1.3235e-23",
+       "diff_vs_ours": "-6.1459e-19",
+       "diff_vs_release": "-6.1461e-19",
+       "sigma_vs_release_u": "142.1389",
+       "val_2Re": "5.49427644143429896e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.9705e-23",
+       "diff_vs_ours": "-3.0440e-22",
+       "diff_vs_release": "-2.7793e-22",
+       "sigma_vs_release_u": "0.1565",
+       "val_2Re": "-9.12022690600555836e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "1.4558e-22",
+       "diff_vs_ours": "8.2056e-22",
+       "diff_vs_release": "2.5146e-22",
+       "sigma_vs_release_u": "0.0074",
+       "val_2Re": "-5.45379048115591057e-08"
+      }
+     }
+    },
+    "R1_swap_closed_parent_only": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.0753e-22",
+       "diff_vs_ours": "-1.2140e-18",
+       "diff_vs_release": "-1.2139e-18",
+       "sigma_vs_release_u": "2258.5062",
+       "val_2Re": "-1.24217030422610479e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.2718e-23",
+       "diff_vs_ours": "-6.4505e-19",
+       "diff_vs_release": "-6.4522e-19",
+       "sigma_vs_release_u": "96.8072",
+       "val_2Re": "-6.41628199986255227e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-5.2940e-23",
+       "diff_vs_ours": "1.3767e-19",
+       "diff_vs_release": "1.3772e-19",
+       "sigma_vs_release_u": "539.0045",
+       "val_2Re": "1.88630679378452750e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "1.1250e-22",
+       "diff_vs_ours": "8.3611e-20",
+       "diff_vs_release": "8.3479e-20",
+       "sigma_vs_release_u": "20.1933",
+       "val_2Re": "-4.83235342224427106e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-5.6248e-23",
+       "diff_vs_ours": "-4.0430e-18",
+       "diff_vs_release": "-4.0430e-18",
+       "sigma_vs_release_u": "20481.2769",
+       "val_2Re": "-2.10383020799175948e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "1.3235e-22",
+       "diff_vs_ours": "-6.1447e-19",
+       "diff_vs_release": "-6.1449e-19",
+       "sigma_vs_release_u": "142.1113",
+       "val_2Re": "5.49427644143431087e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.7646e-22",
+       "diff_vs_ours": "2.1176e-22",
+       "diff_vs_release": "2.3823e-22",
+       "sigma_vs_release_u": "0.1341",
+       "val_2Re": "-9.12022690600550675e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-9.2644e-23",
+       "diff_vs_ours": "5.8234e-22",
+       "diff_vs_release": "1.3235e-23",
+       "sigma_vs_release_u": "0.0004",
+       "val_2Re": "-5.45379048115593440e-08"
+      }
+     }
+    },
+    "R2_swap_born_states_only": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-5.6248e-23",
+       "diff_vs_ours": "-1.2142e-18",
+       "diff_vs_release": "-1.2141e-18",
+       "sigma_vs_release_u": "2258.8110",
+       "val_2Re": "-1.24217030422612117e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "5.2940e-23",
+       "diff_vs_ours": "-6.4491e-19",
+       "diff_vs_release": "-6.4508e-19",
+       "sigma_vs_release_u": "96.7868",
+       "val_2Re": "-6.41628199986241661e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "3.9705e-23",
+       "diff_vs_ours": "1.3776e-19",
+       "diff_vs_release": "1.3781e-19",
+       "sigma_vs_release_u": "539.3671",
+       "val_2Re": "1.88630679378453676e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-1.2573e-22",
+       "diff_vs_ours": "8.3373e-20",
+       "diff_vs_release": "8.3241e-20",
+       "sigma_vs_release_u": "20.1357",
+       "val_2Re": "-4.83235342224429488e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-2.9779e-23",
+       "diff_vs_ours": "-4.0430e-18",
+       "diff_vs_release": "-4.0430e-18",
+       "sigma_vs_release_u": "20481.1428",
+       "val_2Re": "-2.10383020799175683e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "7.9409e-23",
+       "diff_vs_ours": "-6.1452e-19",
+       "diff_vs_release": "-6.1454e-19",
+       "sigma_vs_release_u": "142.1236",
+       "val_2Re": "5.49427644143430558e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.9705e-23",
+       "diff_vs_ours": "-3.0440e-22",
+       "diff_vs_release": "-2.7793e-22",
+       "sigma_vs_release_u": "0.1565",
+       "val_2Re": "-9.12022690600555836e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-1.9852e-22",
+       "diff_vs_ours": "4.7646e-22",
+       "diff_vs_release": "-9.2644e-23",
+       "sigma_vs_release_u": "0.0027",
+       "val_2Re": "-5.45379048115594498e-08"
+      }
+     }
+    },
+    "R3_swap_C0_V3_only": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.2141e-18",
+       "diff_vs_ours": "-8.9336e-23",
+       "diff_vs_release": "-1.6544e-24",
+       "sigma_vs_release_u": "0.0031",
+       "val_2Re": "-1.24217030410471024e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.4504e-19",
+       "diff_vs_ours": "7.5273e-23",
+       "diff_vs_release": "-9.8434e-23",
+       "sigma_vs_release_u": "0.0148",
+       "val_2Re": "-6.41628199921743080e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-1.3776e-19",
+       "diff_vs_ours": "-3.6396e-23",
+       "diff_vs_release": "1.3235e-23",
+       "sigma_vs_release_u": "0.0518",
+       "val_2Re": "1.88630679377075725e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.3380e-20",
+       "diff_vs_ours": "1.1911e-22",
+       "diff_vs_release": "-1.3235e-23",
+       "sigma_vs_release_u": "0.0032",
+       "val_2Re": "-4.83235342225262029e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.0430e-18",
+       "diff_vs_ours": "6.9483e-23",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.4023",
+       "val_2Re": "-2.10383020758745113e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.1443e-19",
+       "diff_vs_ours": "-1.7205e-22",
+       "diff_vs_release": "-1.9191e-22",
+       "sigma_vs_release_u": "0.0444",
+       "val_2Re": "5.49427644149574061e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.5734e-22",
+       "diff_vs_ours": "-6.2204e-22",
+       "diff_vs_release": "-5.9557e-22",
+       "sigma_vs_release_u": "0.3353",
+       "val_2Re": "-9.12022690600559013e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-1.3235e-23",
+       "diff_vs_ours": "6.6174e-22",
+       "diff_vs_release": "9.2644e-23",
+       "sigma_vs_release_u": "0.0027",
+       "val_2Re": "-5.45379048115592646e-08"
+      }
+     }
+    },
+    "R4a_orig_C0_V3_n48": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.2140e-18",
+       "diff_vs_ours": "-1.3400e-22",
+       "diff_vs_release": "-4.6322e-23",
+       "sigma_vs_release_u": "0.0862",
+       "val_2Re": "-1.24217030410471471e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.4499e-19",
+       "diff_vs_ours": "2.2334e-23",
+       "diff_vs_release": "-1.5137e-22",
+       "sigma_vs_release_u": "0.0227",
+       "val_2Re": "-6.41628199921748374e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-1.3776e-19",
+       "diff_vs_ours": "-4.3013e-23",
+       "diff_vs_release": "6.6174e-24",
+       "sigma_vs_release_u": "0.0259",
+       "val_2Re": "1.88630679377075659e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.3380e-20",
+       "diff_vs_ours": "1.1911e-22",
+       "diff_vs_release": "-1.3235e-23",
+       "sigma_vs_release_u": "0.0032",
+       "val_2Re": "-4.83235342225262029e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.0427e-18",
+       "diff_vs_ours": "-2.7462e-22",
+       "diff_vs_release": "-2.6470e-22",
+       "sigma_vs_release_u": "1.3409",
+       "val_2Re": "-2.10383020758748554e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.1423e-19",
+       "diff_vs_ours": "-3.7058e-22",
+       "diff_vs_release": "-3.9043e-22",
+       "sigma_vs_release_u": "0.0903",
+       "val_2Re": "5.49427644149572076e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.5734e-22",
+       "diff_vs_ours": "-6.2204e-22",
+       "diff_vs_release": "-5.9557e-22",
+       "sigma_vs_release_u": "0.3353",
+       "val_2Re": "-9.12022690600559013e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-2.6470e-23",
+       "diff_vs_ours": "6.4851e-22",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.0023",
+       "val_2Re": "-5.45379048115592778e-08"
+      }
+     }
+    },
+    "R4b_orig_C0_V3_n64": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.2141e-18",
+       "diff_vs_ours": "-9.0990e-23",
+       "diff_vs_release": "-3.3087e-24",
+       "sigma_vs_release_u": "0.0062",
+       "val_2Re": "-1.24217030410471041e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.4503e-19",
+       "diff_vs_ours": "6.8656e-23",
+       "diff_vs_release": "-1.0505e-22",
+       "sigma_vs_release_u": "0.0158",
+       "val_2Re": "-6.41628199921743742e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-1.3776e-19",
+       "diff_vs_ours": "-3.6396e-23",
+       "diff_vs_release": "1.3235e-23",
+       "sigma_vs_release_u": "0.0518",
+       "val_2Re": "1.88630679377075725e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.3380e-20",
+       "diff_vs_ours": "1.1911e-22",
+       "diff_vs_release": "-1.3235e-23",
+       "sigma_vs_release_u": "0.0032",
+       "val_2Re": "-4.83235342225262029e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.0430e-18",
+       "diff_vs_ours": "6.9483e-23",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.4023",
+       "val_2Re": "-2.10383020758745113e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.1443e-19",
+       "diff_vs_ours": "-1.7205e-22",
+       "diff_vs_release": "-1.9191e-22",
+       "sigma_vs_release_u": "0.0444",
+       "val_2Re": "5.49427644149574061e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.5734e-22",
+       "diff_vs_ours": "-6.2204e-22",
+       "diff_vs_release": "-5.9557e-22",
+       "sigma_vs_release_u": "0.3353",
+       "val_2Re": "-9.12022690600559013e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-2.6470e-23",
+       "diff_vs_ours": "6.4851e-22",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.0023",
+       "val_2Re": "-5.45379048115592778e-08"
+      }
+     }
+    },
+    "R4c_orig_C0_V3_n96": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.2141e-18",
+       "diff_vs_ours": "-9.0990e-23",
+       "diff_vs_release": "-3.3087e-24",
+       "sigma_vs_release_u": "0.0062",
+       "val_2Re": "-1.24217030410471041e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.4503e-19",
+       "diff_vs_ours": "6.8656e-23",
+       "diff_vs_release": "-1.0505e-22",
+       "sigma_vs_release_u": "0.0158",
+       "val_2Re": "-6.41628199921743742e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-1.3776e-19",
+       "diff_vs_ours": "-3.6396e-23",
+       "diff_vs_release": "1.3235e-23",
+       "sigma_vs_release_u": "0.0518",
+       "val_2Re": "1.88630679377075725e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.3380e-20",
+       "diff_vs_ours": "1.1911e-22",
+       "diff_vs_release": "-1.3235e-23",
+       "sigma_vs_release_u": "0.0032",
+       "val_2Re": "-4.83235342225262029e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.0430e-18",
+       "diff_vs_ours": "6.9483e-23",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.4023",
+       "val_2Re": "-2.10383020758745113e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.1443e-19",
+       "diff_vs_ours": "-1.7205e-22",
+       "diff_vs_release": "-1.9191e-22",
+       "sigma_vs_release_u": "0.0444",
+       "val_2Re": "5.49427644149574061e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-3.5734e-22",
+       "diff_vs_ours": "-6.2204e-22",
+       "diff_vs_release": "-5.9557e-22",
+       "sigma_vs_release_u": "0.3353",
+       "val_2Re": "-9.12022690600559013e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-2.6470e-23",
+       "diff_vs_ours": "6.4851e-22",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.0023",
+       "val_2Re": "-5.45379048115592778e-08"
+      }
+     }
+    },
+    "R5_swap_full_V3_vertex_only": {
+     "D3387/D3422": {
+      "eps_0": {
+       "diff_vs_orig_blind": "1.2140e-18",
+       "diff_vs_ours": "-9.2644e-23",
+       "diff_vs_release": "-4.9631e-24",
+       "sigma_vs_release_u": "0.0092",
+       "val_2Re": "-1.24217030410471057e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.4503e-19",
+       "diff_vs_ours": "6.5347e-23",
+       "diff_vs_release": "-1.0836e-22",
+       "sigma_vs_release_u": "0.0163",
+       "val_2Re": "-6.41628199921744073e-09"
+      }
+     },
+     "D3403/D3417": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-1.3776e-19",
+       "diff_vs_ours": "-3.6396e-23",
+       "diff_vs_release": "1.3235e-23",
+       "sigma_vs_release_u": "0.0518",
+       "val_2Re": "1.88630679377075725e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-8.3373e-20",
+       "diff_vs_ours": "1.2573e-22",
+       "diff_vs_release": "-6.6174e-24",
+       "sigma_vs_release_u": "0.0016",
+       "val_2Re": "-4.83235342225261962e-08"
+      }
+     },
+     "D3441/D3444": {
+      "eps_0": {
+       "diff_vs_orig_blind": "4.0430e-18",
+       "diff_vs_ours": "6.9483e-23",
+       "diff_vs_release": "7.9409e-23",
+       "sigma_vs_release_u": "0.4023",
+       "val_2Re": "-2.10383020758745113e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "6.1443e-19",
+       "diff_vs_ours": "-1.7205e-22",
+       "diff_vs_release": "-1.9191e-22",
+       "sigma_vs_release_u": "0.0444",
+       "val_2Re": "5.49427644149574061e-08"
+      }
+     },
+     "D3464/D3468": {
+      "eps_0": {
+       "diff_vs_orig_blind": "-2.9117e-22",
+       "diff_vs_ours": "-5.5587e-22",
+       "diff_vs_release": "-5.2940e-22",
+       "sigma_vs_release_u": "0.2981",
+       "val_2Re": "-9.12022690600558351e-08"
+      },
+      "eps_p1": {
+       "diff_vs_orig_blind": "-1.0588e-22",
+       "diff_vs_ours": "5.6910e-22",
+       "diff_vs_release": "0.0000e+00",
+       "sigma_vs_release_u": "0.0000",
+       "val_2Re": "-5.45379048115593572e-08"
+      }
+     }
+    }
+   },
+   "moments_max_rel_vs_producer": "4.1122e-22",
+   "moments_max_rel_vs_third_route": "2.7807e-14",
+   "one_TeV_table": {
+    "D3387 eps^0": {
+     "orig_blind_minus_release": "-1.2141e-18",
+     "ours_minus_orig_blind": "1.2141e-18",
+     "ours_minus_release_over_u_release": "1.6272e-01",
+     "ratio_u_release": "2.258707e+03",
+     "ratio_u_release_plus_u_reviewer": "2.207687e+03"
+    },
+    "D3387 eps^1": {
+     "orig_blind_minus_release": "-6.4514e-19",
+     "ours_minus_orig_blind": "6.4496e-19",
+     "ours_minus_release_over_u_release": "2.6061e-02",
+     "ratio_u_release": "9.679484e+01",
+     "ratio_u_release_plus_u_reviewer": "9.670175e+01"
+    },
+    "D3403 eps^0": {
+     "orig_blind_minus_release": "1.3777e-19",
+     "ours_minus_orig_blind": "-1.3772e-19",
+     "ours_minus_release_over_u_release": "1.9606e-01",
+     "ratio_u_release": "5.392094e+02",
+     "ratio_u_release_plus_u_reviewer": "5.021376e+02"
+    },
+    "D3403 eps^1": {
+     "orig_blind_minus_release": "8.3370e-20",
+     "ours_minus_orig_blind": "-8.3501e-20",
+     "ours_minus_release_over_u_release": "3.1590e-02",
+     "ratio_u_release": "2.016691e+01",
+     "ratio_u_release_plus_u_reviewer": "1.993390e+01"
+    },
+    "D3417 eps^0": {
+     "orig_blind_minus_release": "1.3777e-19",
+     "ours_minus_orig_blind": "-1.3772e-19",
+     "ours_minus_release_over_u_release": "1.9606e-01",
+     "ratio_u_release": "5.392094e+02",
+     "ratio_u_release_plus_u_reviewer": "5.021376e+02"
+    },
+    "D3417 eps^1": {
+     "orig_blind_minus_release": "8.3370e-20",
+     "ours_minus_orig_blind": "-8.3501e-20",
+     "ours_minus_release_over_u_release": "3.1590e-02",
+     "ratio_u_release": "2.016691e+01",
+     "ratio_u_release_plus_u_reviewer": "1.993390e+01"
+    },
+    "D3422 eps^0": {
+     "orig_blind_minus_release": "-1.2141e-18",
+     "ours_minus_orig_blind": "1.2141e-18",
+     "ours_minus_release_over_u_release": "1.6272e-01",
+     "ratio_u_release": "2.258707e+03",
+     "ratio_u_release_plus_u_reviewer": "2.207687e+03"
+    },
+    "D3422 eps^1": {
+     "orig_blind_minus_release": "-6.4514e-19",
+     "ours_minus_orig_blind": "6.4496e-19",
+     "ours_minus_release_over_u_release": "2.6061e-02",
+     "ratio_u_release": "9.679484e+01",
+     "ratio_u_release_plus_u_reviewer": "9.670175e+01"
+    },
+    "D3441 eps^0": {
+     "orig_blind_minus_release": "-4.0429e-18",
+     "ours_minus_orig_blind": "4.0430e-18",
+     "ours_minus_release_over_u_release": "5.3002e-02",
+     "ratio_u_release": "2.048100e+04",
+     "ratio_u_release_plus_u_reviewer": "1.850843e+04"
+    },
+    "D3441 eps^1": {
+     "orig_blind_minus_release": "-6.1462e-19",
+     "ours_minus_orig_blind": "6.1460e-19",
+     "ours_minus_release_over_u_release": "4.4209e-03",
+     "ratio_u_release": "1.421425e+02",
+     "ratio_u_release_plus_u_reviewer": "1.403590e+02"
+    },
+    "D3444 eps^0": {
+     "orig_blind_minus_release": "-4.0429e-18",
+     "ours_minus_orig_blind": "4.0430e-18",
+     "ours_minus_release_over_u_release": "5.3002e-02",
+     "ratio_u_release": "2.048100e+04",
+     "ratio_u_release_plus_u_reviewer": "1.850843e+04"
+    },
+    "D3444 eps^1": {
+     "orig_blind_minus_release": "-6.1462e-19",
+     "ours_minus_orig_blind": "6.1460e-19",
+     "ours_minus_release_over_u_release": "4.4209e-03",
+     "ratio_u_release": "1.421425e+02",
+     "ratio_u_release_plus_u_reviewer": "1.403590e+02"
+    },
+    "D3464 eps^0": {
+     "orig_blind_minus_release": "-2.3000e-22",
+     "ours_minus_orig_blind": "2.6042e-22",
+     "ours_minus_release_over_u_release": "1.7126e-02",
+     "ratio_u_release": "1.295045e-01",
+     "ratio_u_release_plus_u_reviewer": "1.231789e-01"
+    },
+    "D3464 eps^1": {
+     "orig_blind_minus_release": "1.1000e-22",
+     "ours_minus_orig_blind": "-6.7678e-22",
+     "ours_minus_release_over_u_release": "1.6699e-02",
+     "ratio_u_release": "3.241014e-03",
+     "ratio_u_release_plus_u_reviewer": "3.235814e-03"
+    },
+    "D3468 eps^0": {
+     "orig_blind_minus_release": "-2.3000e-22",
+     "ours_minus_orig_blind": "2.6042e-22",
+     "ours_minus_release_over_u_release": "1.7126e-02",
+     "ratio_u_release": "1.295045e-01",
+     "ratio_u_release_plus_u_reviewer": "1.231789e-01"
+    },
+    "D3468 eps^1": {
+     "orig_blind_minus_release": "1.1000e-22",
+     "ours_minus_orig_blind": "-6.7678e-22",
+     "ours_minus_release_over_u_release": "1.6699e-02",
+     "ratio_u_release": "3.241014e-03",
+     "ratio_u_release_plus_u_reviewer": "3.235814e-03"
+    }
+   },
+   "second_method_2d_sector_max_rel": {
+    "n32": "2.9252e-10",
+    "n48": "1.1848e-11"
+   }
+  }
+ },
+ "review_milestone_sha256": "bcb4c648691019fa8f038eef4b4ffc31f89225271f64ee5cc4fadd20b4770163",
+ "schema": "pp-tth/gg-closed-higgs-open-top-nonabelian-vertex-v2v3-check/1",
+ "scope": "Independent numerical check of the 16 bare Class C V2 and V3 routes (Feynman gauge, HV, opposite-beam reference) at the archived 500 GeV and authors' 1 TeV events. A check, not a result: no released Class C value, uncertainty or coverage statement is changed, and nothing about full Class C, gauge invariance or channel coverage is inferred.",
+ "target_commit": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
+}
