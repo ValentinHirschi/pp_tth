@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+  "revision": "c1d1e35adc62c61c5e62311953fa5592538d7b90",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1817,6 +1817,84 @@
       "title": "Producer native pre-IBP polynomial export · per-event cold timings",
       "path": "mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/producer/native_preibp_timings.json",
       "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718"
+    },
+    {
+      "id": "t139-release",
+      "title": "T1[39–44] direct control · README: native 213/87/151 routing, charts, converged error model, controls, review resolutions, not-claimed list",
+      "path": "reduction/t1_39_44_direct/README.md",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-results",
+      "title": "T1[39–44] direct control · per-chart comparisons, benchmark coverage and gaps, acceptance, calibration, controls, timings",
+      "path": "reduction/t1_39_44_direct/results.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-provenance",
+      "title": "T1[39–44] direct control · inherited draft lineage, release file set, public input pins, review milestone",
+      "path": "reduction/t1_39_44_direct/provenance.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-revised",
+      "title": "T1[39–44] direct control · release acceptance receipt: 550 comparisons, 38 calibrations, 105 controls",
+      "path": "reduction/t1_39_44_direct/receipts/revised_check.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-routing",
+      "title": "T1[39–44] direct control · routing, root and sheet derivation at three charts",
+      "path": "reduction/t1_39_44_direct/receipts/routing.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-rescope",
+      "title": "T1[39–44] direct control · level-6 contour variants θ = 0.35/1.15 (rescope receipt)",
+      "path": "reduction/t1_39_44_direct/receipts/rescope.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-fresh",
+      "title": "T1[39–44] direct control · blind fresh 500.774 GeV direct receipt (frozen 11:26:42Z)",
+      "path": "reduction/t1_39_44_direct/receipts/fresh_direct.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-engine",
+      "title": "T1[39–44] direct control · direct Feynman-parameter engine (inherited, byte-identical)",
+      "path": "reduction/t1_39_44_direct/box_direct.py",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-review",
+      "title": "T1[39–44] direct control · independent review: 1D polylog and 2D methods, findings PKG-1, PKG-2, DOC-1, ERR-1",
+      "path": "reduction/t1_39_44_direct/review/REVIEW.md",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-blind",
+      "title": "T1[39–44] direct control · review blind fresh fixture (frozen 11:48:08Z)",
+      "path": "reduction/t1_39_44_direct/review/blind_fresh_freeze.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-ref1d",
+      "title": "T1[39–44] direct control · review 1D polylog reference, rows 41–44 at all charts",
+      "path": "reduction/t1_39_44_direct/review/independent_reference_41_44_all_charts.json",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-verify",
+      "title": "T1[39–44] direct control · stdlib package verifier (six gates)",
+      "path": "reduction/t1_39_44_direct/verify_package.py",
+      "revision": "e0d4d6f6b2c9e99bf608f1435fb52fa11e3c62cd"
+    },
+    {
+      "id": "t139-clean",
+      "title": "T1[39–44] direct control · clean git-archive replay record of candidate 9189eb4",
+      "path": "reduction/t1_39_44_direct/clean-replay.json",
+      "revision": "c1d1e35adc62c61c5e62311953fa5592538d7b90"
     }
   ],
   "milestones": [
@@ -1878,7 +1956,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -2021,7 +2099,8 @@
         "c247-release",
         "c247-projections",
         "t145-release",
-        "r3-release"
+        "r3-release",
+        "t139-release"
       ]
     },
     {
@@ -2031,7 +2110,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -2175,7 +2254,8 @@
         "c247-release",
         "c247-projections",
         "t145-release",
-        "r3-release"
+        "r3-release",
+        "t139-release"
       ]
     },
     {
@@ -10024,6 +10104,189 @@
         "r3-release",
         "r3-costs",
         "r3-point"
+      ]
+    },
+    {
+      "id": "t139-cost",
+      "stage": "Master integrals",
+      "workload": "T1[39–44] direct control · six rows at three physical charts, blind fresh freeze, level-6 contour rescope and replays",
+      "summary": "Setup is at most 0.003 s per row and chart and the lip check 3.9 s. The main six-row evaluation costs 6.1 s CPU at 500 GeV, 5.7 s at paper1 and 4.4 s at fresh. The inherited draft campaign (receipt 633c38cd, six charts) took 106.4 s wall on 8 workers, the blind fresh campaign 47.4 s and the level-6 θ = 0.35/1.15 contour rescope 104.7 s wall (287 s CPU) on 4. The inherited θ and circle-radius variants cost 32 s and 26 s CPU. The clean git-archive replay of candidate 9189eb4 took 449 s wall before the push; the post-push replay of the GitHub tarball of c1d1e35 took 336 s. The stdlib verifier takes about 0.5 s.",
+      "scope": "Costs of this scalar check only; separate from every IBP, numerator, Born, transport or compiled cost. 9189eb4 was rebased unchanged onto 1d950b8 as e0d4d6f (package tree diff empty); the remote-tarball replay ran on the public c1d1e35.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Shared 384-core login node, load 300–460, one BLAS thread per worker, Python 3.14.8, numpy 2.5.5, mpmath 1.4.1. CPU from the receipts’ per-job timers; wall times include contention.",
+      "measurements": [
+        {
+          "label": "Box polynomials and sector decomposition · per row and chart, max · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "setup_box_and_sectors_per_row_point_max"
+          ]
+        },
+        {
+          "label": "Lip check · per row and chart, mean · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "lip_check_per_row_point_mean"
+          ]
+        },
+        {
+          "label": "Main six rows · archived 500 GeV · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "main_six_rows_per_point",
+            "500_GeV"
+          ]
+        },
+        {
+          "label": "Main six rows · paper1 · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "main_six_rows_per_point",
+            "fixed_mass_paper1"
+          ]
+        },
+        {
+          "label": "Main six rows · fresh 500.774 GeV · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "main_six_rows_per_point",
+            "fresh_500_774_GeV"
+          ]
+        },
+        {
+          "label": "Inherited draft campaign · 8 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "inherited_campaign_wall",
+            "original_8_workers"
+          ]
+        },
+        {
+          "label": "Blind fresh campaign · 4 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "fresh_campaign",
+            "wall_4_workers"
+          ]
+        },
+        {
+          "label": "Level-6 contour rescope θ = 0.35/1.15 · 4 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "rescope_level6_contour",
+            "wall_4_workers"
+          ]
+        },
+        {
+          "label": "Level-6 contour rescope · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "rescope_level6_contour",
+            "children_user_cpu"
+          ]
+        },
+        {
+          "label": "Inherited θ = 0.35 variant (level 5, diagnostic) · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "inherited_campaign_by_tag",
+            "theta_0.35"
+          ]
+        },
+        {
+          "label": "Inherited Cauchy circle r = 0.09, 40 points · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-results",
+            "timing_cpu_seconds",
+            "inherited_campaign_by_tag",
+            "circle_r0.09_n40"
+          ]
+        },
+        {
+          "label": "Clean git-archive replay of 9189eb4 · 4 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-clean",
+            "timing_seconds",
+            "total_wall"
+          ]
+        },
+        {
+          "label": "Clean git-archive replay of 9189eb4 · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t139-clean",
+            "timing_seconds",
+            "total_user_cpu"
+          ]
+        },
+        {
+          "label": "Post-push replay of the GitHub tarball of c1d1e35 · 4 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 336.3,
+          "detail": "Transcribed from milestones/t1-39-44-direct-release.json (SHA-256 9fc0b2d4…a2a1b2a), measured_costs_seconds.clean_replay_remote_tarball_wall; same clean_archive_check.sh with verify_package PASS, 6/6 mutations rejected and receipts regenerated bit for bit (1007 s user CPU)."
+        },
+        {
+          "label": "Check-only verification from the clean archive · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-clean",
+            "timing_seconds",
+            "verify_check_only"
+          ]
+        },
+        {
+          "label": "Review blind fresh fixture, rows 39–44 · 4 workers · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-blind",
+            "wall_seconds"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-clean",
+        "t139-blind",
+        "t139-verify"
       ]
     }
   ],
@@ -25470,7 +25733,7 @@
       "kind": "independent",
       "label": "Native 247 five-line pairs · independent IBP, fresh-field and anchor checks",
       "summary": "The independent audit found every pruned row of all 32 producer plans (125,235 rows) among its own relations with identical normalisation, and reproduced the combined coefficients at 53 distinct fresh-field points. Ten rows are anchored to D0409 to 1.89 × 10⁻¹⁶; four negative controls are detected. The release reproduces 576 producer values and 48 independent finite values.",
-      "scope": "Rows 41–46 have literal-definition checks only in this audit, with no D0409 anchor. Earlier scalar checks of masters 39–44 (sector-215 release, native sectors 87 and 151) test master inputs, not these pair projections; at release 9740de1 masters 45/46 had no direct scalar control and relied on the T1 transport alone. Release 19b1aa0 later adds a direct Feynman-parameter control of T1[45,46] (T1[45,46] direct records); it tests master inputs, not these pair projections, and rows 41–46 still have no D0409 anchor.",
+      "scope": "Rows 41–46 have literal-definition checks only in this audit, with no D0409 anchor. Earlier scalar checks of masters 39–44 (sector-215 release, native sectors 87 and 151) test master inputs, not these pair projections; at release 9740de1 masters 45/46 had no direct scalar control and relied on the T1 transport alone. Release 19b1aa0 later adds a direct Feynman-parameter control of T1[45,46] (T1[45,46] direct records); it tests master inputs, not these pair projections, and rows 41–46 still have no D0409 anchor. Release e0d4d6f adds direct Feynman-parameter controls of T1[39–44] (T1[39–44] direct records); they also test master inputs only.",
       "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; fixed chart.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Boundary s4 (primary transport), s0 independent. Combined class only; single-daughter shares are ordering-dependent and never shown as numbers.",
       "measurements": [
@@ -25568,7 +25831,8 @@
         "c247-projections",
         "c247-provenance",
         "c247-tests",
-        "t145-release"
+        "t145-release",
+        "t139-release"
       ]
     },
     {
@@ -27079,7 +27343,7 @@
       "kind": "internal",
       "label": "T1[45,46] · second numerical method, unreduced integrand and routing",
       "summary": "An independent NumPy complex128 Cauchy-circle evaluation (Method B) agrees with the bank to 4.75 × 10⁻¹⁴ (T1[45]) and 7.32 × 10⁻¹¹ (T1[46]) at the archived chart; this is the worst ratio of the release (0.257 of the combined modelled error). An unreduced 3-D Cheng–Wu quadrature (Method C) confirms the analytic reduction to 8.0 × 10⁻⁸ on W_dot3 but stalls near 10⁻³ on W_unit. An exhaustive search finds exactly two unimodular maps of mask 214 into T1; the Z-paired one gives T1[45,46](E) = T1[39,40](E_Z), checked at 0.12 of the error.",
-      "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46.",
+      "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46. The Z identity validates T1[39,40] at the crossed event E_Z; release e0d4d6f checks them directly at the original charts (T1[39–44] direct records).",
       "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
@@ -27195,7 +27459,8 @@
         "t145-release",
         "t145-results",
         "t145-map",
-        "t145-eval"
+        "t145-eval",
+        "t139-release"
       ]
     },
     {
@@ -27828,6 +28093,703 @@
         "r3-physical",
         "r3-reference",
         "five94"
+      ]
+    },
+    {
+      "id": "t139-direct",
+      "kind": "independent",
+      "label": "T1[39–44] · direct Feynman-parameter evaluation against both T1 transports, the native bank and compiled values",
+      "summary": "T1[39,40], T1[41,42] and T1[43,44] are computed from their momentum-space definitions: analytic massless l₂ bubble, rotated and sector-decomposed projective 2-D Lee–Pomeransky integral, and a Cauchy circle in ε. No T1 boundary value, transport, IBP table or repository native↔paper map enters. At archived 500 GeV and paper1 the 60 direct values (six rows × weights 0–4 × two charts) agree with the s4 and the s0 D0937 transports, the e951f88 native bank and compiled PentagonFunctions++ qd: at most 1.38 × 10⁻¹³ at 500 GeV and 8.47 × 10⁻¹² at paper1, both row 44, weight 4, at most 0.176 of the release tolerance. These two charts were exposed earlier: the inherited receipt 633c38cd was frozen before any T1 value was read, but the unpublished draft had already compared them. Only the fresh chart is new and blind.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. The transports, the bank and the compiled values all start from published DEs and boundaries, so they are not independent of each other beyond the boundary.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Archived 500 GeV · row 44 · max |direct − s4 transport|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "500_GeV",
+            "s4_transport",
+            "44",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · row 44 · max |direct − s0 transport|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "500_GeV",
+            "s0_transport",
+            "44",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · row 40 · max |direct − e951f88 bank|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "500_GeV",
+            "native_planar_e951f88",
+            "40",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · row 39 · max |direct − compiled qd|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "500_GeV",
+            "compiled_qd",
+            "39",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Paper1 · row 44 · max |direct − s4 transport|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "fixed_mass_paper1",
+            "s4_transport",
+            "44",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Paper1 · row 43 · max |direct − compiled qd|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "fixed_mass_paper1",
+            "compiled_qd",
+            "43",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · worst ratio to tolerance vs s4",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "500_GeV vs s4_transport"
+          ]
+        },
+        {
+          "label": "Paper1 · worst ratio to tolerance vs s0",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "fixed_mass_paper1 vs s0_transport"
+          ]
+        },
+        {
+          "label": "Direct values compared with the s4 boundary transport",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "physics_charts_inherited",
+            "s4_transport_entries"
+          ]
+        },
+        {
+          "label": "Direct values compared with the s0 boundary transport",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "physics_charts_inherited",
+            "s0_transport_entries"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-engine",
+        "t139-revised"
+      ]
+    },
+    {
+      "id": "t139-fresh",
+      "kind": "independent",
+      "label": "T1[39–44] · blind fresh 500.774 GeV chart, frozen before any fresh reference",
+      "summary": "The direct values at the new fresh chart were frozen at 11:26:42Z (fresh_direct.json e2858533…) before bank-fresh or the compiled values were read. All 30 agree with the e951f88 native bank and with compiled qd to at most 1.33 × 10⁻¹³ (row 42), 0.141 of the tolerance. The review froze its own fresh values at 11:48:08Z with separate code and they agree at the same ratio. From native kinematics the native box words reproduce row/insertion in 36 entries at 8.9 × 10⁻⁴ of the tolerance, and 22 fresh controls are detected.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. Blind at the fresh chart only, for both this package and the review.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Fresh · row 42 · max |direct − compiled qd|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "fresh_500.774_GeV",
+            "compiled_qd",
+            "42",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Fresh · row 42 · max |direct − e951f88 bank|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "fresh_500.774_GeV",
+            "native_planar_e951f88",
+            "42",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Fresh · row 39 · max |direct − compiled qd|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "fresh_500.774_GeV",
+            "compiled_qd",
+            "39",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Fresh · worst ratio vs compiled qd",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "fresh_500.774_GeV vs compiled_qd"
+          ]
+        },
+        {
+          "label": "Fresh · worst ratio vs the review’s blind freeze",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "fresh_500.774_GeV vs review_blind_fresh"
+          ]
+        },
+        {
+          "label": "Fresh entries vs compiled qd",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "fresh_new",
+            "entries_vs_compiled"
+          ]
+        },
+        {
+          "label": "Fresh native word identity · entries",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "native_words",
+            "fresh_entries"
+          ]
+        },
+        {
+          "label": "Fresh native word identity · worst ratio",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "native_words",
+            "fresh_worst_ratio"
+          ]
+        },
+        {
+          "label": "Fresh controls · weakest detection factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "controls",
+            "fresh",
+            "weakest"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-fresh",
+        "t139-blind"
+      ]
+    },
+    {
+      "id": "t139-benchmarks",
+      "kind": "external",
+      "label": "T1[39–44] · published 30-digit benchmarks s1–s4, with explicit gaps above threshold",
+      "summary": "Against the arXiv:2312.08131v2 30-digit benchmarks 100 entries are evaluated: s1 and s4 for all six rows and s2 and s3 for rows 41–44. The largest absolute difference is 1.28 × 10⁻⁷ (s3, row 41) and 8.85 × 10⁻⁸ (s1, row 43), limited by level-5 quadrature; the worst ratio to tolerance is 0.173 (s1). Rows 39 and 40 at s2 (q²/m_T² = 5.96) and s3 (4.05) lie above threshold and are not evaluated, neither here nor by the review.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. Four (point, row) pairs are explicit gaps: rows 39/40 at s2 and s3.",
+      "event": "Published benchmark points s1–s4 of arXiv:2312.08131v2, rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Benchmark entries evaluated",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "published_benchmarks",
+            "entries"
+          ]
+        },
+        {
+          "label": "Benchmark (point, row) pairs not evaluated · rows 39/40 at s2, s3",
+          "kind": "count",
+          "unit": "pairs",
+          "value": 4,
+          "detail": "Count of coverage.published_benchmarks.skipped in t139-results; each reason: every choice leaves a threshold in R or d."
+        },
+        {
+          "label": "s3 · row 41 · max |direct − published|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "s3",
+            "published_benchmark",
+            "41",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "s1 · row 43 · max |direct − published|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "s1",
+            "published_benchmark",
+            "43",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "s4 · row 44 · max |direct − published|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "comparisons",
+            "s4",
+            "published_benchmark",
+            "44",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "s1 · worst ratio to tolerance",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "s1 vs published_benchmark"
+          ]
+        },
+        {
+          "label": "s2 · worst ratio to tolerance (rows 41–44)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "s2 vs published_benchmark"
+          ]
+        },
+        {
+          "label": "s3 · worst ratio to tolerance (rows 41–44)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "s3 vs published_benchmark"
+          ]
+        },
+        {
+          "label": "s4 · worst ratio to tolerance",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "s4 vs published_benchmark"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-provenance"
+      ]
+    },
+    {
+      "id": "t139-review",
+      "kind": "independent",
+      "label": "T1[39–44] · independent review methods: 1D polylog (rows 41–44) and 2D exact-ε series (rows 39/40)",
+      "summary": "The review shares no code with the package. Rows 41–44 come from an exact 1D polylogarithm reduction with no contour angle and no Cauchy circle, accurate to about 37 digits and within 9 × 10⁻³⁷ of compiled values at all three charts. Rows 39/40 come from a separate non-projective 2D exact-ε-series method in clongdouble. The package agrees with the 1D values at 0.104 (500 GeV), 0.176 (paper1) and at most 0.173 (s1–s4) of the tolerance. Only the review’s fresh values were blind; its archived, paper1 and s1–s4 values were computed with references available. Its shipped solver reproduces the blind fixture, rows 41–44 to 4.6 × 10⁻³⁷ and rows 39/40 bit for bit.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. Methods: the package’s rotated 2-D sector integral, the review’s 1D polylog (41–44) and 2D series (39/40). References, not methods: the D0937 s4/s0 transports, the e951f88 bank and the compiled PentagonFunctions++ fixture.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Archived 500 GeV · worst ratio vs review 1D polylog",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "500_GeV vs review_1d_polylog"
+          ]
+        },
+        {
+          "label": "Paper1 · worst ratio vs review 1D polylog",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "fixed_mass_paper1 vs review_1d_polylog"
+          ]
+        },
+        {
+          "label": "s3 · worst ratio vs review 1D polylog",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "s3 vs review_1d_polylog"
+          ]
+        },
+        {
+          "label": "Review 1D polylog · fresh row 41 · per row · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-blind",
+            "rows",
+            "41",
+            "seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Review 2D series · fresh row 39 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-blind",
+            "rows",
+            "39",
+            "seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Review 2D series · fresh row 40 · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-blind",
+            "rows",
+            "40",
+            "seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Review 1D reference, rows 41–44 at all charts · 4 workers · total wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t139-ref1d",
+            "total_wall_seconds"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-review",
+        "t139-blind",
+        "t139-ref1d",
+        "t139-results"
+      ]
+    },
+    {
+      "id": "t139-errors",
+      "kind": "internal",
+      "label": "T1[39–44] · corrected contour and quadrature error model, 550 acceptance comparisons",
+      "summary": "The release acceptance test (revised_check.py) passes all 550 comparisons, including the review’s values, with worst ratio 0.176 (paper1). Its scopes are quadrature level 6 vs 5 at θ = 0.7, Cauchy r = 0.09/40 vs 0.15/48, clongdouble vs complex128, and the contour spread θ ∈ {0.35, 1.15} now at level 6. The inherited level-5 θ = 0.35 variant was quadrature under-convergence near the real pole u* = 1/(1 + v45), not contour dependence: it reached 2.0 × 10⁻⁶ (rows 41/42) and 2.7 × 10⁻⁵ (43/44) at paper1, inflated tolerances by 10³–10⁷ and is kept only as a diagnostic. Against the most accurate reference the true discrepancy is at most 0.92 of the revised budget at all 38 (chart, row) pairs. The inherited checker with the old scopes also still passes (0.173).",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. The ~2 × 10⁻¹² Cauchy scope on dotted rows 40/42/44 is r⁻⁷ roundoff amplification, a conservative budget. Weight 5 has no external reference and is informational against the review only.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Acceptance comparisons passed",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "entries"
+          ]
+        },
+        {
+          "label": "Worst ratio to tolerance · paper1 vs s4",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "worst_ratio",
+            "fixed_mass_paper1 vs s4_transport"
+          ]
+        },
+        {
+          "label": "Paper1 · row 44 · inherited level-5 θ spread (diagnostic)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "fixed_mass_paper1",
+              "row": 44
+            },
+            "diagnostic_level5_theta_spread"
+          ]
+        },
+        {
+          "label": "Paper1 · row 44 · converged level-6 contour scope",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "fixed_mass_paper1",
+              "row": 44
+            },
+            "max_contour"
+          ]
+        },
+        {
+          "label": "Paper1 · row 44 · revised budget",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "fixed_mass_paper1",
+              "row": 44
+            },
+            "revised_budget"
+          ]
+        },
+        {
+          "label": "Paper1 · row 44 · true discrepancy vs compiled qd",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "fixed_mass_paper1",
+              "row": 44
+            },
+            "true_discrepancy"
+          ]
+        },
+        {
+          "label": "Largest true / revised budget · s4 row 44 vs review 1D",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "s4",
+              "row": 44
+            },
+            "true_over_revised"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · row 40 · Cauchy scope (r = 0.09 roundoff)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-revised",
+            "calibration",
+            {
+              "point": "500_GeV",
+              "row": 40
+            },
+            "max_cauchy"
+          ]
+        },
+        {
+          "label": "Weight 5 · max |direct − review| (informational)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "weight5_informational",
+            "max_abs_diff"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-revised",
+        "t139-rescope"
+      ]
+    },
+    {
+      "id": "t139-controls",
+      "kind": "internal",
+      "label": "T1[39–44] · 105 negative controls, routing uniqueness and native word identity",
+      "summary": "All 105 negative controls are detected under the release tolerance: 18 other-lip (θ = −0.7), 18 e^{2εγ_E}, 9 other root sheet, 9 Euclidean-sign dot, 30 row interchanges and 21 kinematic 10⁻⁶ shifts. The weakest discrete control fails by 1.34 × 10¹² and the weakest kinematic one by 8.0 × 10⁵ (paper1, row 43, v34), which the inherited tolerance missed (0.31). Stdlib routing finds the unique bijection 213↔39/40, 87↔41/42, 151↔43/44 at all three charts, and four routing controls per chart break it. Native box words reproduce row/insertion in 144 inherited entries (0.0038). Six replay mutations of the package are rejected.",
+      "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged. Not the T1[45,46] (native 214) package or the sector-118 prototype. Controls cannot detect an error common to every route and reference (the T1 definition and the literal insertions), and the bubble 1/z5 ↔ 1/z7 swap is not added as a control.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
+      "measurements": [
+        {
+          "label": "Negative controls detected",
+          "kind": "count",
+          "unit": "of 105",
+          "value": 105,
+          "detail": "release_acceptance.controls_detected = 105/105 in t139-results; 105 control rows in t139-revised, each detected."
+        },
+        {
+          "label": "Weakest discrete control · factor over tolerance",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-revised",
+            "weakest_discrete_control"
+          ]
+        },
+        {
+          "label": "Paper1 · row 43 · v34 × (1 + 10⁻⁶) · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "kinematic_controls",
+            "v34_times_1+1e-6 fixed_mass_paper1 row 43"
+          ]
+        },
+        {
+          "label": "Paper1 · row 41 · v15 × (1 + 10⁻⁶) · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "release_acceptance",
+            "kinematic_controls",
+            "v15_times_1+1e-6 fixed_mass_paper1 row 41"
+          ]
+        },
+        {
+          "label": "Inherited checker · weakest kinematic control (old scopes)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "controls",
+            "inherited",
+            "kinematic_1e_6",
+            "min"
+          ]
+        },
+        {
+          "label": "Inherited native word identity · entries",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "native_words",
+            "inherited_entries"
+          ]
+        },
+        {
+          "label": "Inherited native word identity · worst ratio",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t139-results",
+            "coverage",
+            "native_words",
+            "inherited_worst_ratio"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t139-release",
+        "t139-results",
+        "t139-revised",
+        "t139-routing",
+        "t139-clean"
       ]
     }
   ],
