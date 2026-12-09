@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+  "revision": "14b537711dc3522aaf6de99ea9da8e46ae28dbe3",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -1589,6 +1589,78 @@
       "title": "q q̄ bridge × top current 11 · README with the dated cross-reference to the soft-box check",
       "path": "benchmarks/qqbar-bridge-top-current/README.md",
       "revision": "e75807f0d4bee63b72c9d979485fed31a96f1fb8"
+    },
+    {
+      "id": "t145-release",
+      "title": "T1[45,46] direct control · README: routing, three methods, 12 controls, two-row Born effects, chronology, limitations",
+      "path": "reduction/t1_45_46_direct/README.md",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-results",
+      "title": "T1[45,46] direct control · per-chart comparisons, analytic weights, controls, Born effects, timings",
+      "path": "reduction/t1_45_46_direct/results.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-provenance",
+      "title": "T1[45,46] direct control · 21 public input pins, credited prior evidence, not-claimed list",
+      "path": "reduction/t1_45_46_direct/provenance.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-map",
+      "title": "T1[45,46] direct control · derived native mask 214 → T1 sector 94 map (frozen bytes)",
+      "path": "reduction/t1_45_46_direct/receipts/derived_map.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-freeze",
+      "title": "T1[45,46] direct control · frozen Method A/B/C values (written before any T1 comparison)",
+      "path": "reduction/t1_45_46_direct/receipts/frozen_reference.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-comparison",
+      "title": "T1[45,46] direct control · post-freeze comparison receipt",
+      "path": "reduction/t1_45_46_direct/receipts/post_freeze_comparison.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-eval",
+      "title": "T1[45,46] direct control · Feynman/Lee–Pomeransky evaluator (Methods A, B, C)",
+      "path": "reduction/t1_45_46_direct/direct_eval.py",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-verify",
+      "title": "T1[45,46] direct control · release verifier (pins, map bytes, freeze chain, comparison, results)",
+      "path": "reduction/t1_45_46_direct/release.py",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-tests",
+      "title": "T1[45,46] direct control · 20 positive and corruption tests",
+      "path": "reduction/t1_45_46_direct/test_release.py",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "t145-clean",
+      "title": "T1[45,46] direct control · clean git-archive replay receipt with re-freeze",
+      "path": "reduction/t1_45_46_direct/clean-replay.json",
+      "revision": "19b1aa09e6e84246f3e7c81eec0959e6519604b4"
+    },
+    {
+      "id": "qb11-readme-1209",
+      "title": "q q̄ bridge × top current 11 · README with the corrected ε⁻² sentence (documentation only, 2026-12-09)",
+      "path": "benchmarks/qqbar-bridge-top-current/README.md",
+      "revision": "14b537711dc3522aaf6de99ea9da8e46ae28dbe3"
+    },
+    {
+      "id": "qb23-readme-1209",
+      "title": "q q̄ bridge union 23 · README with the dated D125/D126 note (documentation only, 2026-12-09)",
+      "path": "benchmarks/qqbar-bridge23/README.md",
+      "revision": "14b537711dc3522aaf6de99ea9da8e46ae28dbe3"
     }
   ],
   "milestones": [
@@ -1650,7 +1722,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -1791,7 +1863,8 @@
         "mask220",
         "mask220-born",
         "c247-release",
-        "c247-projections"
+        "c247-projections",
+        "t145-release"
       ]
     },
     {
@@ -1801,7 +1874,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic.",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. 958 single-heavy routes remain, and the 28 and 61 sums depend on the gluon polarisation reference. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions are projected; rows 5–10, 17–26 and all exterior parents remain open, so no physical 247 total exists. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stays unchanged.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -1943,7 +2016,8 @@
         "sh61-release",
         "sh61-results",
         "c247-release",
-        "c247-projections"
+        "c247-projections",
+        "t145-release"
       ]
     },
     {
@@ -9203,6 +9277,127 @@
       "source_ids": [
         "qsb-release",
         "qsb-results"
+      ]
+    },
+    {
+      "id": "t145-cost",
+      "stage": "Master integrals",
+      "workload": "T1[45,46] direct control · Methods A, B and C at three charts, post-freeze comparison and replays",
+      "summary": "The original freeze (10:32:31Z) took 260.4 s wall on 8 workers, Method A 143.5 s of it in parallel; the original comparison (10:38:05Z) took 55.4 s. The release re-froze bit-identically in 162.3 s and its comparison receipt (10:51:47Z) took 68.9 s. A clean git-archive replay with re-freeze and tests took 271.9 s (re-freeze 211.4 s, tests 5.1 s). The cached check without re-freeze (release.py) takes about 69 s; the remote-tarball verify_archive took 57.6 s.",
+      "scope": "Costs of this check only; separate from every Born, transport or compiled cost.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "convention": "Shared 384-core host, load about 430–590, Python 3.14.8 with mpmath 1.4.1 and numpy 2.5.5; 8 worker processes. Wall times include contention. ‘Original’ = the independent review run, ‘release’ = the re-freeze from the public package, ‘clean archive’ = git archive of the package commit, ‘cached check’ = verification against the frozen receipts without re-evaluation. The clean-archive receipt was run on the package commit before its own receipt and README timing row were added; every other package file is byte-identical.",
+      "measurements": [
+        {
+          "label": "Original freeze · A, B, C at three charts · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-results",
+            "timings_s",
+            "freeze_total_wall"
+          ]
+        },
+        {
+          "label": "Original freeze · Method A in parallel · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-results",
+            "timings_s",
+            "freeze_method_A_parallel_wall"
+          ]
+        },
+        {
+          "label": "Original post-freeze comparison · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 55.4,
+          "detail": "Transcribed from the README chronology table (t145-release, 10:38:05Z row) and milestones/t1-45-46-direct-release.json (SHA-256 a7172e44…10b543a6), timings_s.original_comparison."
+        },
+        {
+          "label": "Release re-freeze from the public package · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 162.3,
+          "detail": "Transcribed from the README chronology table (t145-release) and milestones/t1-45-46-direct-release.json (SHA-256 a7172e44…10b543a6), timings_s.release_refreeze_8_workers; bit-identical A, B and C."
+        },
+        {
+          "label": "Release comparison receipt · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-results",
+            "timings_s",
+            "comparison_of_this_receipt",
+            "total_post_freeze_wall_s"
+          ]
+        },
+        {
+          "label": "Clean archive replay incl. re-freeze and tests · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-clean",
+            "stage_seconds",
+            "total"
+          ]
+        },
+        {
+          "label": "Clean archive · re-freeze stage · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-clean",
+            "release",
+            "stages",
+            "refreeze",
+            "seconds"
+          ]
+        },
+        {
+          "label": "Clean archive · 20 tests · wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "t145-clean",
+            "stage_seconds",
+            "tests"
+          ]
+        },
+        {
+          "label": "Cached check · release.py without re-freeze · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 69.1,
+          "detail": "Transcribed from milestones/t1-45-46-direct-release.json (SHA-256 a7172e44…10b543a6), timings_s.release_py_no_refreeze; the README quotes about 70 s."
+        },
+        {
+          "label": "Cached check · remote-tarball verify_archive · wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 57.6,
+          "detail": "Transcribed from milestones/t1-45-46-direct-release.json (SHA-256 a7172e44…10b543a6), timings_s.remote_tarball_verify_archive (GitHub API tarball of 14b5377, no re-freeze)."
+        },
+        {
+          "label": "Archived chart · Method A fine h48 · CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "ref": [
+            "t145-results",
+            "timings_s",
+            "freeze_per_chart",
+            "archived",
+            "A_cpu_s_by_variant",
+            "fine_h48"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t145-release",
+        "t145-results",
+        "t145-clean",
+        "t145-verify"
       ]
     }
   ],
@@ -21288,7 +21483,7 @@
       "kind": "internal",
       "label": "Mask 215 · native helicity packets reproduce the signed Born result through 13 exact columns",
       "summary": "The 442 ordinary and 52 six-line rational components from the cold full run enter the normal signed entry, which checks 520 real amplitude components through the finite term and reproduces the published D0937+D0939 and D0496 values and signed JSON exactly. The e9 Rust solver and an independent standard-library e11 differentiation agree on all 13 columns at two unused fields. The manifest authenticates 96 inputs and 21 fixtures and rejects a corrupted fixture before reading outputs.",
-      "scope": "Same fixed chart, physical source coefficients, selected equation plan and ordinary basis for both solver routes. The physical fold checks 12 of 19 master rows directly; rows 18, 19, 21, 45, 46, 78 and 79 rely on the shared transported T1 input. A common bias of the binary64 Cartesian fits is unmeasured. Finite samples test the exact reconstruction; no uniform degree theorem. The mask-247 feed is the separate #203 record and three native mask-255 periods remain open.",
+      "scope": "Same fixed chart, physical source coefficients, selected equation plan and ordinary basis for both solver routes. The physical fold checks 12 of 19 master rows directly; rows 18, 19, 21, 45, 46, 78 and 79 rely on the shared transported T1 input. Release 19b1aa0 later checks T1[45,46] directly against that input (T1[45,46] direct records); rows 18, 19, 21, 78 and 79 remain transport-only. A common bias of the binary64 Cartesian fits is unmeasured. Finite samples test the exact reconstruction; no uniform degree theorem. The mask-247 feed is the separate #203 record and three native mask-255 periods remain open.",
       "event": "Archived 500 GeV gg → tt̄H chart, 16 helicities.",
       "convention": "Raw, bare, unaveraged HV, unit couplings, GeV⁻². Coefficients are exact rational functions of ε for the fitted dyadic inputs.",
       "measurements": [
@@ -21387,7 +21582,8 @@
         "mask215-upstream-replays",
         "mask215-upstream-downstream",
         "mask215-upstream-fresh",
-        "mask215-upstream-manifest"
+        "mask215-upstream-manifest",
+        "t145-release"
       ]
     },
     {
@@ -22566,7 +22762,7 @@
       "kind": "independent",
       "label": "q q̄ bridge × top current 11 · signed bare finite Born interference and 1 TeV cancellation",
       "summary": "At μ = mₜ the raw finite 2Re per unit nₗ is +2.0401887428 × 10⁻⁶ GeV⁻² at 500 GeV and −1.8843214371 × 10⁻⁹ GeV⁻² at 1 TeV, where the graph magnitudes add to 201.01× the total. Each component carries a conditional modelled error, about 10⁻¹² GeV⁻². The native graphs agree with an independent bubble × summed-current oracle to ≤ 3 × 10⁻¹¹.",
-      "scope": "The 11 directed graphs with the light bubble on the s-channel gluon and a one-loop correction on the open top line (55 five-flavour IDs). Standalone at two events and two scales; disjoint from the 12 bridge partners, the 56 coupled graphs and the eight C_F top-line graphs. Not a complete nₗ coefficient and not separately gauge invariant. The 23-graph union with the 12 is catalogued separately (release 806e96a, qb23 records).",
+      "scope": "The 11 directed graphs with the light bubble on the s-channel gluon and a one-loop correction on the open top line (55 five-flavour IDs). Standalone at two events and two scales; disjoint from the 12 bridge partners, the 56 coupled graphs and the eight C_F top-line graphs. Not a complete nₗ coefficient and not separately gauge invariant. The 23-graph union with the 12 is catalogued separately (release 806e96a, qb23 records). The live README was corrected on 2026-12-09 (documentation only, 14b5377): the ε⁻² coefficient is not real; its 2Im is the octet tt̄ Coulomb phase already in results.json. No value changed.",
       "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born Σ|B|² = 1.5537364205 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ ≈ 175 GeV, m_H ≈ 125 GeV), each at μ² = mₜ² (30032.89 and 30625.00000000006 GeV²) and μ² = 1 GeV².",
       "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0, time-like bubble branch. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰. No counterterm, IR subtraction or one-loop square. Release aca4b4d.",
       "measurements": [
@@ -22787,7 +22983,8 @@
       ],
       "source_ids": [
         "qb11-release",
-        "qb11-results"
+        "qb11-results",
+        "qb11-readme-1209"
       ]
     },
     {
@@ -23190,7 +23387,7 @@
       "kind": "independent",
       "label": "Native 247 five-line pairs · independent IBP, fresh-field and anchor checks",
       "summary": "The independent audit found every pruned row of all 32 producer plans (125,235 rows) among its own relations with identical normalisation, and reproduced the combined coefficients at 53 distinct fresh-field points. Ten rows are anchored to D0409 to 1.89 × 10⁻¹⁶; four negative controls are detected. The release reproduces 576 producer values and 48 independent finite values.",
-      "scope": "Rows 41–46 have literal-definition checks only in this audit, with no D0409 anchor. Earlier scalar checks of masters 39–44 (sector-215 release, native sectors 87 and 151) test master inputs, not these pair projections; masters 45/46 rely on the T1 transport alone.",
+      "scope": "Rows 41–46 have literal-definition checks only in this audit, with no D0409 anchor. Earlier scalar checks of masters 39–44 (sector-215 release, native sectors 87 and 151) test master inputs, not these pair projections; at release 9740de1 masters 45/46 had no direct scalar control and relied on the T1 transport alone. Release 19b1aa0 later adds a direct Feynman-parameter control of T1[45,46] (T1[45,46] direct records); it tests master inputs, not these pair projections, and rows 41–46 still have no D0409 anchor.",
       "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; fixed chart.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Boundary s4 (primary transport), s0 independent. Combined class only; single-daughter shares are ordering-dependent and never shown as numbers.",
       "measurements": [
@@ -23287,7 +23484,8 @@
         "c247-release",
         "c247-projections",
         "c247-provenance",
-        "c247-tests"
+        "c247-tests",
+        "t145-release"
       ]
     },
     {
@@ -23387,7 +23585,7 @@
       "kind": "independent",
       "label": "q q̄ bridge union 23 · 11 + 12 on disjoint graph IDs",
       "summary": "The union reads the 11 (aca4b4d) and 12 (f2ffd52) from SHA-256-pinned byte copies of their public results. It finds 23 unique one-flavour and 115 unique five-flavour IDs, no overlap between the sets and no repeated JSON key; the 11 per-graph series add to their published totals in all 8 event × scale × measure blocks.",
-      "scope": "The 23 directed bridge-bubble graphs (115 five-flavour IDs) of the 87 one-flavour nₗ routes: the 11 light-bubble × open-top-current graphs plus the 12 incoming-vertex and gluon/ghost partners, on disjoint IDs. A bare Feynman-gauge subset, not separately gauge-parameter independent: the 56 coupled graphs, external-leg and counterterm pieces, the nₗnₕ graphs and nₗ² are outside it. As of the science pin 806e96a the 23 inherit the 11’s 1 TeV qualification: 9 of 11 graphs have an independent transverse ε¹, D125/D126 rest on the C_A Ward identity and native variations. The later direct D125/D126 check was released separately in e75807f; it has its own record and changes no central value or error here. Errors are the 11’s empirical model, not bounds.",
+      "scope": "The 23 directed bridge-bubble graphs (115 five-flavour IDs) of the 87 one-flavour nₗ routes: the 11 light-bubble × open-top-current graphs plus the 12 incoming-vertex and gluon/ghost partners, on disjoint IDs. A bare Feynman-gauge subset, not separately gauge-parameter independent: the 56 coupled graphs, external-leg and counterterm pieces, the nₗnₕ graphs and nₗ² are outside it. As of the science pin 806e96a the 23 inherit the 11’s 1 TeV qualification: 9 of 11 graphs have an independent transverse ε¹, D125/D126 rest on the C_A Ward identity and native variations. The later direct D125/D126 check was released separately in e75807f; it has its own record and changes no central value or error here. Errors are the 11’s empirical model, not bounds. Its README was dated on 2026-12-09 (documentation only, 14b5377) to point to e75807f; values and errors are unchanged.",
       "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV, Born 1.5537364205145282 × 10⁻³ GeV⁻²) and the authors’ 1 TeV binary64 event (mₜ = 175.00000000000017 GeV, Born 8.55473995338834 × 10⁻⁵ GeV⁻²), each at μ² = mₜ² (30032.890000000003 and 30625.00000000006 GeV²) and μ² = 1 GeV². Both sources use bit-identical momenta, masses and Born.",
       "convention": "Bare 2 Σ B* M₂ (2Re, 2Im) in GeV⁻² per unit nₗ (one closed massless flavour; nₗ = 5 also stored), 16 HV helicities and SU(3) colours, no initial average, gₛ = |g_Htt| = 1. HV, Feynman gauge, +i0. Raw measure (i/16π²)μ^{2ε} d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. Orders ε⁻⁴ … ε⁰ (the 12’s stored ε¹ is not used). No counterterm, IR subtraction or one-loop square. Central values are the correctly rounded binary64 sums of the public 11 (aca4b4d) and 12 (f2ffd52).",
       "measurements": [
@@ -23473,7 +23671,8 @@
         "qb23-release",
         "qb23-results",
         "qb23-pins",
-        "qb23-validator"
+        "qb23-validator",
+        "qb23-readme-1209"
       ]
     },
     {
@@ -24608,6 +24807,550 @@
         "qsb-audit",
         "qsb-fresh",
         "qsb-verify"
+      ]
+    },
+    {
+      "id": "t145-direct",
+      "kind": "independent",
+      "label": "T1[45,46] · direct Feynman-parameter evaluation against the frozen native bank at three charts",
+      "summary": "T1[45] and T1[46] are evaluated directly from their momentum-space propagators (analytic bubble, two-sector Feynman/Lee–Pomeransky integration, exact truncated ε series), frozen at 10:32:31Z with no T1 differential equation, transport, compiled or witness input, and compared afterwards. At the archived 500 GeV chart all five canonical weights agree with the native bank (e951f88) to 1.32 × 10⁻²¹ (T1[45]) and 8.37 × 10⁻²¹ (T1[46]), 0.122 and 0.116 of the combined modelled error; s4, s0, D0937 s4 and compiled PentagonFunctions++ agree equally. Paper1 and fresh agree to ≤ 8.53 × 10⁻²¹. T1[45] has w0 = w1 = 0 exactly; T1[46] has w0 = −1/6 and Im w1 = −π/2.",
+      "scope": "Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46. Before 19b1aa0 both rows had transported values only. Comparators share the symbolic basis.m/roots.m definitions; the compiled comparator also shares the canonical basis, while the native bank is an independent DE route.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
+      "measurements": [
+        {
+          "label": "Archived 500 GeV · T1[45] · max |direct − native bank|, w0–w4",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[45]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived 500 GeV · T1[46] · max |direct − native bank|, w0–w4",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived · T1[45] · ratio to combined modelled error (bank)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[45]",
+            "max_diff_over_combined_uncertainty"
+          ]
+        },
+        {
+          "label": "Archived · T1[46] · ratio to combined modelled error (bank)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[46]",
+            "max_diff_over_combined_uncertainty"
+          ]
+        },
+        {
+          "label": "Archived · T1[46] · max |direct − compiled qd|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_compiled_qd",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived · T1[46] · max |direct − s0 (D0409)|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_A_vs_archived_s0_D0409",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · T1[45] · max |direct − native bank|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "fresh",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[45]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Fresh 500.774 GeV · T1[46] · max |direct − native bank|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "fresh",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Paper1 ≈ 1054.8 GeV · T1[45] · max |direct − native bank|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "paper1",
+            "comparisons_post_freeze",
+            "Method_A_vs_native_planar_bank",
+            "T1[45]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Paper1 ≈ 1054.8 GeV · T1[46] · max |direct − paper1 s4 (D0937)|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "paper1",
+            "comparisons_post_freeze",
+            "Method_A_vs_paper1_s4_D0937",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived · T1[46] · |w0 + 1/6|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "exact_analytic_checks",
+            "T1_46_w0_minus_neg_1_over_6_abs"
+          ]
+        },
+        {
+          "label": "Archived · √G2",
+          "kind": "other",
+          "unit": "mₜ² = 1",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "sqrtG2"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t145-release",
+        "t145-results",
+        "t145-freeze",
+        "t145-comparison",
+        "t145-eval",
+        "t145-map"
+      ]
+    },
+    {
+      "id": "t145-methods",
+      "kind": "internal",
+      "label": "T1[45,46] · second numerical method, unreduced integrand and routing",
+      "summary": "An independent NumPy complex128 Cauchy-circle evaluation (Method B) agrees with the bank to 4.75 × 10⁻¹⁴ (T1[45]) and 7.32 × 10⁻¹¹ (T1[46]) at the archived chart; this is the worst ratio of the release (0.257 of the combined modelled error). An unreduced 3-D Cheng–Wu quadrature (Method C) confirms the analytic reduction to 8.0 × 10⁻⁸ on W_dot3 but stalls near 10⁻³ on W_unit. An exhaustive search finds exactly two unimodular maps of mask 214 into T1; the Z-paired one gives T1[45,46](E) = T1[39,40](E_Z), checked at 0.12 of the error.",
+      "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36, and no independent IBP or D0409 anchor for rows 41–46.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
+      "measurements": [
+        {
+          "label": "Archived · T1[45] · Method B − bank, max",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_B_cauchy_vs_native_planar_bank",
+            "T1[45]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived · T1[46] · Method B − bank, max",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "comparisons_post_freeze",
+            "Method_B_cauchy_vs_native_planar_bank",
+            "T1[46]",
+            "max_abs_diff"
+          ]
+        },
+        {
+          "label": "Archived · worst ratio to combined modelled error, all comparators",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "worst_ratio_to_combined_uncertainty"
+          ]
+        },
+        {
+          "label": "Fresh · worst ratio, all comparators",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "charts",
+            "fresh",
+            "worst_ratio_to_combined_uncertainty"
+          ]
+        },
+        {
+          "label": "Paper1 · worst ratio, all comparators",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "charts",
+            "paper1",
+            "worst_ratio_to_combined_uncertainty"
+          ]
+        },
+        {
+          "label": "Archived · Method C 3-D vs 2-D · W_dot3 at ε = −9/20",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "method_C_unreduced_3D_rel_diff",
+            "level_4",
+            "W_dot3_eps_m9_20"
+          ]
+        },
+        {
+          "label": "Archived · Method C 3-D vs 2-D · W_unit at ε = 1/6",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "t145-results",
+            "charts",
+            "archived",
+            "method_C_unreduced_3D_rel_diff",
+            "level_4",
+            "W_unit_eps_1_6"
+          ]
+        },
+        {
+          "label": "Z identity · frozen T1[45] vs compiled archived_Z T1[39], ratio",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "Z_crossing",
+            "frozen_T1_45_vs_compiled_archived_Z_T1_39"
+          ]
+        },
+        {
+          "label": "Anti-causal evaluation vs complex conjugate · T1[46]",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "anti_causal_vs_conjugation_max_abs",
+            "T1[46]"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t145-release",
+        "t145-results",
+        "t145-map",
+        "t145-eval"
+      ]
+    },
+    {
+      "id": "t145-controls",
+      "kind": "internal",
+      "label": "T1[45,46] · 12 negative controls at the archived chart",
+      "summary": "Twelve deliberate corruptions are recomputed and all rejected, by factors 9.5 × 10⁸ to 1.7 × 10³⁰ over the frozen modelled error: √G2 root sign, Euclidean dot, rows 45 ↔ 46, anti-causal −i0 sheet, three wrong crossings, an extra e^{2γ_E ε}, dropped (1 − 2ε), v15 for v34 in the row-46 factor, v23 × (1 + 10⁻⁶) and exact decimal h in place of binary64 h. The decimal-versus-dyadic chart mix-up alone shifts the T1 values by about 10⁻¹⁴.",
+      "scope": "Controls at the archived 500 GeV chart only. Detection factors are over modelled, not rigorous, errors.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
+      "measurements": [
+        {
+          "label": "Negative controls detected",
+          "kind": "count",
+          "unit": "of 12",
+          "value": 12,
+          "detail": "Count of the twelve entries of negative_controls_archived_500_GeV in results.json, each with detected = true; also the claims stage of clean-replay.json."
+        },
+        {
+          "label": "Weakest control · decimal vs binary64 h · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "kinematic_decimal_h_vs_binary64_h",
+            "detection_factor_over_frozen_unc"
+          ]
+        },
+        {
+          "label": "Rows 45 ↔ 46 interchanged · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "row_interchange_45_46",
+            "detection_factor_over_frozen_unc"
+          ]
+        },
+        {
+          "label": "√G2 root sign flipped · T1[45] max |Δ|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "root_flip_sqrtG2",
+            "T1_45_max_abs_diff"
+          ]
+        },
+        {
+          "label": "Anti-causal −i0 sheet · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "sheet_anti_causal_minus_i0",
+            "detection_factor_over_frozen_unc"
+          ]
+        },
+        {
+          "label": "Extra e^{2γ_E ε} in the measure · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "measure_extra_exp_2gammaE_eps",
+            "detection_factor_over_frozen_unc"
+          ]
+        },
+        {
+          "label": "Z-paired crossing · factor",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "crossing_Z_paired_t_tb_and_p1_p2",
+            "detection_factor_over_frozen_unc"
+          ]
+        },
+        {
+          "label": "Decimal vs binary64 h · T1[45] max |Δ|",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "ref": [
+            "t145-results",
+            "negative_controls_archived_500_GeV",
+            "kinematic_decimal_h_vs_binary64_h",
+            "T1_45_max_abs_diff"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t145-release",
+        "t145-results",
+        "t145-tests"
+      ]
+    },
+    {
+      "id": "t145-born",
+      "kind": "internal",
+      "label": "T1[45,46] · propagated two-row shifts in the fixed 500 GeV Born projections",
+      "summary": "Holding the published coefficients of #197 (sector 215) and of the 247 → 214 pair of 9740de1 fixed and replacing only the transported T1[45,46] by the direct values moves the finite raw projections by at most 1.76 × 10⁻²⁴ GeV⁻² (sector 215, nₗ⁰) and 1.31 × 10⁻²⁴ GeV⁻² (247 → 214, nₗ⁰), inside propagated modelled errors of 2.1 × 10⁻²² and 1.5 × 10⁻²² GeV⁻². The same coefficients turn the root, dot, row, crossing, measure and normalisation corruptions into shifts of 10⁻⁵ to 5 × 10⁻² GeV⁻²; the anti-causal sheet moves them by only ≤ 5 × 10⁻¹³ GeV⁻², so it is controlled at the T1 level.",
+      "scope": "Sensitivity of two existing feeds to these two masters only. Not a new Born increment, not a physical total and not added to any coverage cell. The coefficients are not re-derived; their upstream numerator-fit uncertainty (O(10⁻¹²) GeV⁻² for D0496) exceeds every shift here.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻², gₛ = |g_Htt| = 1, raw measure; exp = finite part after e^{2γ_E ε}. nₗ¹ per light flavour, nₗ⁰ = D0496. s4 is the transported reference.",
+      "measurements": [
+        {
+          "label": "Sector 215 (#197) · nₗ⁰ · direct − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "direct_A_minus_s4_raw_finite"
+          ]
+        },
+        {
+          "label": "Sector 215 (#197) · nₗ⁰ · propagated modelled error, raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "propagated_modelled_unc_raw_finite"
+          ]
+        },
+        {
+          "label": "Sector 215 (#197) · nₗ¹ · direct − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^1",
+            "direct_A_minus_s4_raw_finite"
+          ]
+        },
+        {
+          "label": "247 → 214 · nₗ⁰ · direct − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "mask247_to_214_common_feed",
+            "n_l^0",
+            "direct_A_minus_s4_raw_finite"
+          ]
+        },
+        {
+          "label": "247 → 214 · nₗ⁰ · propagated modelled error, raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "mask247_to_214_common_feed",
+            "n_l^0",
+            "propagated_modelled_unc_raw_finite"
+          ]
+        },
+        {
+          "label": "247 → 214 · nₗ¹ · direct − s4, raw finite",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "mask247_to_214_common_feed",
+            "n_l^1",
+            "direct_A_minus_s4_raw_finite"
+          ]
+        },
+        {
+          "label": "Sector 215 (#197) · nₗ⁰ · two-row finite raw (s4, fixed)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "two_row_s4_raw_finite"
+          ]
+        },
+        {
+          "label": "Sector 215 · nₗ⁰ · shift if √G2 sign flipped",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "mutation_raw_finite_shift",
+            "root_flip_sqrtG2"
+          ]
+        },
+        {
+          "label": "Sector 215 · nₗ⁰ · shift if anti-causal sheet",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "mutation_raw_finite_shift",
+            "sheet_anti_causal_minus_i0"
+          ]
+        },
+        {
+          "label": "Contraction vs born.json per-row values, max",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "t145-results",
+            "two_row_fixed_coefficient_born_effects_500_GeV",
+            "sector215_born_197",
+            "n_l^0",
+            "verified_against_born_json_per_row_max_abs"
+          ]
+        }
+      ],
+      "source_ids": [
+        "t145-release",
+        "t145-results",
+        "c247-projections"
       ]
     }
   ],
