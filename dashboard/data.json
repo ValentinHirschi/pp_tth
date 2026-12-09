@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-09",
-    "timestamp": "2026-12-09T11:08:08Z",
-    "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+    "timestamp": "2026-12-09T12:05:23Z",
+    "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -269,7 +269,7 @@
       "observable": "one_loop_square",
       "status": "complete",
       "summary": "The linear term is the interference of the light-loop and flavour-independent components of M₁. Bare and UV-renormalized HV squares are available through ε⁰ at both events.",
-      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. The complete mixed double virtual remains known through ε⁰.",
+      "scope": "All 16 helicities and colours. The 500 GeV finite term uses M₁ through ε² from a hybrid scalar bank, with transported positive orders. Reported errors are conditional on those scalar inputs. At 500 GeV the selected physical master replacements and simultaneous signed shift are tabulated in the independent square check. The separately tabulated mixed cross 2 Re⟨L|H⟩ is already included when this square is evaluated with physical flavour multiplicities. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰.",
       "event": "500 GeV (mₜ = 173.3 GeV, μ = 1 GeV) and 1 TeV (mₜ = μ = 175 GeV).",
       "convention": "HV, unit couplings, spin and colour summed without initial-state averaging. Native GeV⁻² includes (16π²)⁻².",
       "measurements": [
@@ -300,7 +300,9 @@
         "lh-release",
         "lh-hv",
         "lh-pos-release",
-        "lh-pos-cross"
+        "lh-pos-cross",
+        "cdrx-release",
+        "cdrx-product"
       ]
     },
     {
@@ -387,7 +389,7 @@
       "observable": "double_virtual",
       "status": "open",
       "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. The remaining ordinary single-light Born–two-loop terms keep the full linear coefficient open.",
-      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. The complete mixed double virtual remains known through ε⁰.",
+      "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; its primary-scale radii are conditional on the unmeasured HV ε² numerator holdout. The complete mixed double virtual remains known through ε⁰. The full CDR one-loop square |M₁|² at ε¹ is not part of the CDR cross release.",
       "measurements": [
         {
           "label": "500 GeV · completed unit Dₗₕ, HV hard ε⁰",
@@ -412,7 +414,9 @@
         "lh-cdr",
         "lh-monomials",
         "lh-pos-release",
-        "lh-pos-cross"
+        "lh-pos-cross",
+        "cdrx-release",
+        "cdrx-product"
       ]
     },
     {
@@ -1955,6 +1959,97 @@
           "kind": "count",
           "unit": "files",
           "value": 6
+        }
+      ]
+    },
+    {
+      "id": "cdrx-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "CDR gg light–heavy cross at ε¹ · archived assembler, regeneration, producer replay and pre-IBP export",
+      "summary": "Timings are separate stages and are never summed. In a clean git archive the standard-library assembler takes 0.12–0.14 s, the quick regeneration (assembler, tensor check, 12 tests, 10 CLI refusals, manifest) 10.8 s and the all-route clean archive 84.5 s. The producer's own four-step Python replay took 76.7 s, and its native pre-IBP polynomial export 12.9 s and 11.1 s per event. The only quoted producer memory figure is a largest child peak RSS of 30,808 KiB (30.1 MiB) in step 5.",
+      "scope": "These are costs of the isolated CDR−HV shift and its checks from archived inputs. No full-amplitude or new-event cost is claimed. The pre-IBP export used a pre-built Symbolica-enabled binary and was not replayed in the release.",
+      "event": "Archived 500 GeV and 1 TeV, both scales.",
+      "convention": "One BLAS/OpenMP thread per process, python3 -B, CPython 3.14.10 (NumPy 2.5.4 for routes only). Clean-archive times were measured at the pre-release commit with identical sources.",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-timings",
+        "cdrx-preibp-times",
+        "cdrx-regenerate",
+        "cdrx-manifest"
+      ],
+      "measurements": [
+        {
+          "label": "Archived assembler cdr_cross.py · clean archive · run 1",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.14
+        },
+        {
+          "label": "Archived assembler cdr_cross.py · clean archive · run 2",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.12
+        },
+        {
+          "label": "Archived assembler cdr_cross.py · clean archive · run 3",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.12
+        },
+        {
+          "label": "Quick regenerate.sh · clean archive",
+          "kind": "wall",
+          "unit": "s",
+          "value": 10.82
+        },
+        {
+          "label": "Quick regenerate.sh · clean archive · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 9.98
+        },
+        {
+          "label": "All-route regenerate.sh --routes · clean archive",
+          "kind": "wall",
+          "unit": "s",
+          "value": 84.49
+        },
+        {
+          "label": "All-route regenerate.sh --routes · clean archive · user CPU",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 79.96
+        },
+        {
+          "label": "Producer four-step Python replay (producer work directory)",
+          "kind": "wall",
+          "unit": "s",
+          "value": 76.7135
+        },
+        {
+          "label": "Producer native pre-IBP export · 500 GeV",
+          "kind": "wall",
+          "unit": "s",
+          "value": 12.940035885199904
+        },
+        {
+          "label": "Producer native pre-IBP export · 1 TeV",
+          "kind": "wall",
+          "unit": "s",
+          "value": 11.108230102807283
+        },
+        {
+          "label": "Producer Python replay · largest child peak RSS (step 5 only)",
+          "kind": "other",
+          "unit": "KiB",
+          "value": 30808
+        },
+        {
+          "label": "Full-amplitude or new-event evaluation",
+          "kind": "wall",
+          "unit": "s",
+          "value": null,
+          "detail": "Not measured; these runs assemble archived shift components only."
         }
       ]
     },
@@ -7597,13 +7692,14 @@
       "summary": "Independent Feynman-parameter currents reproduce six signed class sums covering 20 of the 26 heavy graphs through ε². All six remaining boxes have independent integrated checks through ε⁰. At positive orders those boxes share the native reductions and scalar inputs. Blind complex cross values at both events agree within 2.00 × 10⁻¹⁸ GeV⁻².",
       "scope": "The UV radius includes the reported ε² Born–heavy scalar, projection and one-ulp numerator errors. That ε² projection has no separately measured holdout response. At 1 TeV a lower-order holdout was 332 times its one-ulp response. The conditional radius and the blind central-value residual measure different effects.",
       "event": "Archived 500 GeV at μ = 1 GeV and 1 TeV at μ = mₜ = 175 GeV.",
-      "convention": "The ordered HV vectors reach ε² and supply bare/hard central inputs at that order. The heavy ε² error is available only for its Born projection. UV at ε² requires the ε³ Born–heavy projection. A CDR ε¹ cross requires an evanescent commutator–heavy overlap, plus the ε² CDR−HV Born–heavy shift in UV. The complete gg mixed HV/CDR and quadratic flavour results are available through ε⁰.",
+      "convention": "The ordered HV vectors reach ε² and supply bare/hard central inputs at that order. The heavy ε² error is available only for its Born projection. UV at ε² requires the ε³ Born–heavy projection. The CDR ε¹ cross of release 40f257e adds the evanescent commutator–heavy overlap ΔC₁ and, in UV, the ε² CDR−HV Born–heavy shift ΔV₂ (separate CDR records). The complete gg mixed HV/CDR and quadratic flavour results are available through ε⁰.",
       "source_ids": [
         "lh-pos-release",
         "lh-pos-cross",
         "lh-pos-review",
         "gg-nh-reproduction",
-        "lh-pos-board"
+        "lh-pos-board",
+        "cdrx-release"
       ],
       "measurements": [
         {
@@ -7653,6 +7749,760 @@
           "kind": "other",
           "unit": "ratio",
           "value": 0.6938286445083675
+        }
+      ]
+    },
+    {
+      "id": "cdrx-gg-archived",
+      "kind": "independent",
+      "label": "gg mixed one-loop cross at ε¹ in CDR · 500 GeV",
+      "summary": "[ε¹] X with X = 2⟨M₁,l|M₁,h⟩ in CDR external states, per unit nₗnₕ, isolated gg one-loop light–heavy cross. Bare = minimal hard adds W₀ΔC₁ to the released HV value; five-flavour UV also adds cΔV₂(μ). Re X enters the physical square; Im is the signed orientation diagnostic with 2⟨H|L⟩ = (2⟨L|H⟩)*. Physical (nₗ, nₕ) = (5, 1) multiplies the cross by 5.",
+      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and are conditional: they omit the never-measured HV ε² heavy-numerator holdout. Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
+      "event": "√s = 500 GeV, mₜ = 173.3 GeV; primary μ² = 1 GeV², auxiliary μ = mₜ.",
+      "convention": "CDR: unaveraged sum over 2 − 2ε gluon states and colours; light amplitude conjugated coefficientwise at real ε on the +i0 sheet. GeV⁻² with two explicit factors 1/(16π²), g_s = 1, y_t/√2 = 1. Bare = minimal Becher–Neubert hard (Z₁[l] = c/ε on the Born, Z₁[h] = 0); 5F UV: MS-bar α_s⁽⁵⁾ with the top decoupled, on-shell top mass, Yukawa and residues.",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-product",
+        "cdrx-code",
+        "lh-pos-release",
+        "lh-pos-cross"
+      ],
+      "measurements": [
+        {
+          "label": "μ² = 1 GeV² (primary) · bare = minimal hard · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.440268463744078e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · bare = minimal hard · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.055622316652698e-08
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · bare = minimal hard · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.055622316652698e-08
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · bare = minimal hard · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.720134231872039e-06
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · 5F UV · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5871870595588416e-05
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · 5F UV · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.020519026686635e-08
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · 5F UV · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.020519026686635e-08
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · 5F UV · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.935935297794208e-05
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · bare = minimal hard · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0961747769330354e-14
+        },
+        {
+          "label": "μ² = 1 GeV² (primary) · 5F UV · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.540340770666079e-14
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · bare = minimal hard · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5526788805928562e-08
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · bare = minimal hard · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0040431738054435e-07
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · bare = minimal hard · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.0040431738054435e-07
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · bare = minimal hard · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 7.76339440296428e-08
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · 5F UV · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.27260923202611e-07
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · 5F UV · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 9.058935680122716e-08
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · 5F UV · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -9.058935680122716e-08
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · 5F UV · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.6363046160130548e-06
+        },
+        {
+          "label": "μ = mₜ (auxiliary) · combined radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Not quoted: no HV radius exists at the auxiliary scale; only individual shift terms were measured there (see the error ledger)."
+        }
+      ]
+    },
+    {
+      "id": "cdrx-gg-authors",
+      "kind": "independent",
+      "label": "gg mixed one-loop cross at ε¹ in CDR · 1 TeV",
+      "summary": "[ε¹] X with X = 2⟨M₁,l|M₁,h⟩ in CDR external states, per unit nₗnₕ, isolated gg one-loop light–heavy cross. Bare = minimal hard adds W₀ΔC₁ to the released HV value; five-flavour UV also adds cΔV₂(μ). Re X enters the physical square; Im is the signed orientation diagnostic with 2⟨H|L⟩ = (2⟨L|H⟩)*. Physical (nₗ, nₕ) = (5, 1) multiplies the cross by 5.",
+      "scope": "Primary-scale radii add the isolated CDR−HV shift errors to the released HV radius and are conditional: they omit the never-measured HV ε² heavy-numerator holdout. Auxiliary-scale values use the exact scale law at fixed momenta and carry no combined radius. The full gluon two-loop mixed Dₗₕ remains known through ε⁰, and the full CDR one-loop square |M₁|² is not part of this result.",
+      "event": "Authors' 1 TeV kinematics, mₜ = 175 GeV; primary μ = mₜ, auxiliary μ² = 1 GeV².",
+      "convention": "CDR: unaveraged sum over 2 − 2ε gluon states and colours; light amplitude conjugated coefficientwise at real ε on the +i0 sheet. GeV⁻² with two explicit factors 1/(16π²), g_s = 1, y_t/√2 = 1. Bare = minimal Becher–Neubert hard (Z₁[l] = c/ε on the Born, Z₁[h] = 0); 5F UV: MS-bar α_s⁽⁵⁾ with the top decoupled, on-shell top mass, Yukawa and residues.",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-product",
+        "cdrx-code",
+        "lh-pos-release",
+        "lh-pos-cross"
+      ],
+      "measurements": [
+        {
+          "label": "μ = mₜ (primary) · bare = minimal hard · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5443184177486103e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · bare = minimal hard · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.8978604010585262e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · bare = minimal hard · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8978604010585262e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · bare = minimal hard · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -7.721592088743051e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · 5F UV · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.232987878572552e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · 5F UV · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.4493071172015543e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · 5F UV · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -2.4493071172015543e-08
+        },
+        {
+          "label": "μ = mₜ (primary) · 5F UV · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 3.116493939286276e-07
+        },
+        {
+          "label": "μ = mₜ (primary) · bare = minimal hard · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.1933775886439204e-12
+        },
+        {
+          "label": "μ = mₜ (primary) · 5F UV · conditional complex radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.199445720888586e-12
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · bare = minimal hard · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0248369276293015e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · bare = minimal hard · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.5737821231114797e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · bare = minimal hard · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.5737821231114797e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · bare = minimal hard · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 5.124184638146508e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · 5F UV · physical Re X_CDR[1]",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 2.34923339122765e-06
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · 5F UV · signed Im 2⟨L|H⟩",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 6.577178765254986e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · 5F UV · signed Im 2⟨H|L⟩ (opposite orientation)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -6.577178765254986e-07
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · 5F UV · physical Re × 5 (nₗ = 5, nₕ = 1)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.174616695613825e-05
+        },
+        {
+          "label": "μ² = 1 GeV² (auxiliary) · combined radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Not quoted: no HV radius exists at the auxiliary scale; only individual shift terms were measured there (see the error ledger)."
+        }
+      ]
+    },
+    {
+      "id": "cdrx-errors",
+      "kind": "internal",
+      "label": "gg CDR ε¹ cross · individual shift errors, inherited HV radii and missing holdout",
+      "summary": "Each radius is a complex-plane disc with sources added in absolute value. The isolated CDR−HV shifts contribute 5.9 × 10⁻¹⁸ (bare) and 3.2 × 10⁻¹⁶ (UV) GeV⁻² at 500 GeV and 8.4 × 10⁻²² and 4.5 × 10⁻¹⁹ at 1 TeV. The released HV radius dominates the conditional primary-scale totals of 1.10 × 10⁻¹⁴ / 1.54 × 10⁻¹⁴ (500 GeV, μ² = 1) and 2.19 × 10⁻¹² / 2.20 × 10⁻¹² (1 TeV, μ = mₜ).",
+      "scope": "The checker recomputes every sum from archived components. The HV ε² heavy-numerator holdout is missing from all radii, so all totals are conditional. At the auxiliary scale only the box and native pre-IBP terms were measured; they are listed individually and no combined auxiliary-scale radius is formed.",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-product",
+        "cdrx-code",
+        "lh-pos-cross"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · bare = minimal hard shift · radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.8776439663326025e-18
+        },
+        {
+          "label": "500 GeV · bare shift · box quadrature (N = 200 vs 160, contour)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.86425788534583e-18
+        },
+        {
+          "label": "500 GeV · bare shift · Clifford vs Weyl ΔC₁ spread",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.621622934068994e-21
+        },
+        {
+          "label": "500 GeV · bare shift · triangle-S quadrature",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 6.756386543690522e-21
+        },
+        {
+          "label": "500 GeV · cΔV₂ shift · radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.163821474920898e-16
+        },
+        {
+          "label": "500 GeV · cΔV₂ shift · native pre-IBP (N = 128) vs route 1 (N = 200) spread",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.123973185721426e-16
+        },
+        {
+          "label": "500 GeV · cΔV₂ shift · box quadrature",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.955792431627193e-18
+        },
+        {
+          "label": "500 GeV · 5F UV shift · total radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.2226063849147063e-16
+        },
+        {
+          "label": "500 GeV · released HV radius · bare = minimal hard",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0955870019433216e-14
+        },
+        {
+          "label": "500 GeV · of which lower-order numerator holdout model",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.0490562579415957e-14
+        },
+        {
+          "label": "500 GeV · released HV radius · 5F UV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.5081143680031068e-14
+        },
+        {
+          "label": "500 GeV · HV ε² heavy-numerator holdout",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Never measured; excluded from every radius. A separate diagnostic was not available at release. At 1 TeV the lower-order holdout reached 332 one-ulp responses."
+        },
+        {
+          "label": "500 GeV · auxiliary μ = mₜ · c × box quadrature term",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.3877362716449033e-17
+        },
+        {
+          "label": "500 GeV · auxiliary μ = mₜ · c × native pre-IBP spread term",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 9.969917963223113e-16
+        },
+        {
+          "label": "1 TeV · bare = minimal hard shift · radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.377173477550564e-22
+        },
+        {
+          "label": "1 TeV · bare shift · box quadrature (N = 200 vs 160, contour)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 1.872014342780539e-22
+        },
+        {
+          "label": "1 TeV · bare shift · Clifford vs Weyl ΔC₁ spread",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 3.755676236965768e-22
+        },
+        {
+          "label": "1 TeV · bare shift · triangle-S quadrature",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.743207671573981e-22
+        },
+        {
+          "label": "1 TeV · cΔV₂ shift · radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.474628824144894e-19
+        },
+        {
+          "label": "1 TeV · cΔV₂ shift · native pre-IBP (N = 128) vs route 1 (N = 200) spread",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.457326415554347e-19
+        },
+        {
+          "label": "1 TeV · cΔV₂ shift · box quadrature",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 8.552760511612197e-22
+        },
+        {
+          "label": "1 TeV · 5F UV shift · total radius",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 4.483072687055473e-19
+        },
+        {
+          "label": "1 TeV · released HV radius · bare = minimal hard",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.193377587801524e-12
+        },
+        {
+          "label": "1 TeV · of which lower-order numerator holdout model",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.18677899143081e-12
+        },
+        {
+          "label": "1 TeV · released HV radius · 5F UV",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 2.199445272567675e-12
+        },
+        {
+          "label": "1 TeV · HV ε² heavy-numerator holdout",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": null,
+          "detail": "Never measured; excluded from every radius. A separate diagnostic was not available at release. At 1 TeV the lower-order holdout reached 332 one-ulp responses."
+        },
+        {
+          "label": "1 TeV · auxiliary μ² = 1 GeV² · c × box quadrature term",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 5.564224562400797e-22
+        },
+        {
+          "label": "1 TeV · auxiliary μ² = 1 GeV² · c × native pre-IBP spread term",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "value": 7.517460423634293e-19
+        }
+      ]
+    },
+    {
+      "id": "cdrx-routes",
+      "kind": "independent",
+      "label": "gg CDR ε¹ cross · independent spin reconstructions, anchors and 26-graph census",
+      "summary": "Three spin reconstructions supply the CDR−HV shifts: route 1 with explicit D = 4…9 Clifford matrices (20 non-box graphs; six boxes in analytic-ξ form), a four-dimensional Weyl-spinor route to ΔC₁ with the analytic extra-axis contraction, and native pre-IBP numerator polynomials for all 26 graphs integrated for ΔV₁ and ΔV₂. A separate D = 6/7 tensor check confirms the light-factor structure. The census is 26 graphs in seven classes, matching the upstream reports and the native export at both events.",
+      "scope": "Shared numerical components: the shifts share event kinematics with the HV chain but no native masters, reductions or spinors. Route 1 and the Weyl route share the Python loop-factor integrators and the n = −2ε convention; route 1 and the native pre-IBP route share the Python quadrature helpers. G4 tests only the 26-graph sum; class-level cancellations are tested only by G5. The two-scale law holds by construction and checks bookkeeping only.",
+      "event": "Archived 500 GeV (μ² = 1 and μ = mₜ) and 1 TeV (μ = mₜ and μ² = 1).",
+      "convention": "Gate values are the release checker's metrics (relative for G1 and G2); tolerances are 10⁻⁸ (G1–G3), 10⁻¹¹ (G4, G6), 2 × 10⁻⁸ (G5), 10⁻¹⁰ (G9) and 10⁻⁹ (G10).",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-product",
+        "cdrx-tensor",
+        "cdrx-light",
+        "cdrx-step2",
+        "cdrx-step3",
+        "cdrx-step4",
+        "cdrx-step5",
+        "cdrx-code",
+        "lh-pos-cross",
+        "lh-cdr"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV · G1 · route-1 4D heavy overlaps × W₀ vs released X_HV[0]",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.2257228927385795e-10
+        },
+        {
+          "label": "500 GeV · G2 · conjugated light ε¹ factor vs released X_HV[1]",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 1.188427580836087e-10
+        },
+        {
+          "label": "500 GeV · G3 · route-1 vs released Born–heavy projection through ε²",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 8.624627995517461e-12
+        },
+        {
+          "label": "500 GeV · G4 · ΔV₁ 26-graph sum vs earlier cdr.json",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 7.658934440727033e-14
+        },
+        {
+          "label": "500 GeV · G5 · native pre-IBP per class ΔV₁, ΔV₂",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 5.2092378882491875e-09
+        },
+        {
+          "label": "500 GeV · G6 · Weyl route ΔC₁ per class",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 2.2082238276602247e-14
+        },
+        {
+          "label": "500 GeV · G9 · standard-library rebuild vs route 1 (non-box)",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 1.6256079739225828e-14
+        },
+        {
+          "label": "500 GeV · G10 · published total vs anchored shift",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 1.9682484706232434e-11
+        },
+        {
+          "label": "1 TeV · G1 · route-1 4D heavy overlaps × W₀ vs released X_HV[0]",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.092312085444094e-14
+        },
+        {
+          "label": "1 TeV · G2 · conjugated light ε¹ factor vs released X_HV[1]",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.250292850905869e-14
+        },
+        {
+          "label": "1 TeV · G3 · route-1 vs released Born–heavy projection through ε²",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 5.030221330557996e-14
+        },
+        {
+          "label": "1 TeV · G4 · ΔV₁ 26-graph sum vs earlier cdr.json",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 1.5810009063315762e-12
+        },
+        {
+          "label": "1 TeV · G5 · native pre-IBP per class ΔV₁, ΔV₂",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 7.456699230547457e-11
+        },
+        {
+          "label": "1 TeV · G6 · Weyl route ΔC₁ per class",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 2.0879260657089282e-14
+        },
+        {
+          "label": "1 TeV · G9 · standard-library rebuild vs route 1 (non-box)",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 3.524307026094017e-14
+        },
+        {
+          "label": "1 TeV · G10 · published total vs anchored shift",
+          "kind": "accuracy",
+          "unit": "gate value",
+          "value": 6.661185871764629e-12
+        },
+        {
+          "label": "Heavy graphs in census and native export (each event)",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 26
+        },
+        {
+          "label": "Census class · open-H",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 6
+        },
+        {
+          "label": "Census class · Compton R1",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 4
+        },
+        {
+          "label": "Census class · Compton R2",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 4
+        },
+        {
+          "label": "Census class · triangle R1",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        },
+        {
+          "label": "Census class · triangle R2",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        },
+        {
+          "label": "Census class · triangle S",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 2
+        },
+        {
+          "label": "Census class · box",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 6
+        },
+        {
+          "label": "Census classes",
+          "kind": "count",
+          "unit": "classes",
+          "value": 7
+        },
+        {
+          "label": "‖[Tᵃ,Tᵇ]‖² (exact SU(3) metric; [Tᵃ,Tᵇ]·{Tᵃ,Tᵇ} = 0)",
+          "kind": "other",
+          "unit": "dimensionless",
+          "value": 12.0
+        },
+        {
+          "label": "500 GeV · largest relative structural zero",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 6.877107542777421e-16
+        },
+        {
+          "label": "1 TeV · largest relative structural zero",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 2.8007357260953904e-16
+        },
+        {
+          "label": "Light tensor 6D · orthogonal, one-extra and unequal-extra pairs (max)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 0.0
+        },
+        {
+          "label": "Light tensor 6D · reversed flow + original (max)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 0.0
+        },
+        {
+          "label": "Light tensor 7D · orthogonal, one-extra and unequal-extra pairs (max)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 0.0
+        },
+        {
+          "label": "Light tensor 7D · reversed flow + original (max)",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 0.0
+        },
+        {
+          "label": "Light tensor · non-axial negative control with extra axis (nonzero)",
+          "kind": "other",
+          "unit": "absolute",
+          "value": 4845300.0
+        }
+      ]
+    },
+    {
+      "id": "cdrx-controls",
+      "kind": "internal",
+      "label": "gg CDR ε¹ cross · 19 rejected corruptions and orientation/sheet blind spots",
+      "summary": "Nineteen corruptions of signs, multiplicities, orientation and sheet, missing classes or terms, ε depth and scale labels are each refused by at least one anchor, with the worst failing gate at least 5 × 10⁷ times its tolerance. Two corruptions leave the physical real part exactly unchanged: a heavy −i0 sheet confined to the shifts and the opposite orientation published as 2⟨L|H⟩. Only the signed imaginary part and G10 detect them.",
+      "scope": "W₀ and c are real, so physical Re X cannot see a wrong heavy sheet confined to the shifts or a conjugated orientation; these are observed blind spots of the physical observable, closed here only through the oriented Im. An unconjugated light factor leaves the published shift unchanged and is refused only by the HV orientation anchor G2. The controls share the producer inputs with the released values.",
+      "event": "Both events; changes are maxima over events and schemes at the primary scale.",
+      "source_ids": [
+        "cdrx-release",
+        "cdrx-product",
+        "cdrx-code"
+      ],
+      "measurements": [
+        {
+          "label": "Numerical corruptions applied",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 19
+        },
+        {
+          "label": "Corruptions refused by at least one anchor",
+          "kind": "count",
+          "unit": "mutations",
+          "value": 19
+        },
+        {
+          "label": "Weakest refusal · worst failing gate (missing factor 2)",
+          "kind": "accuracy",
+          "unit": "× tolerance",
+          "value": 50000000.00000401
+        },
+        {
+          "label": "Wrong sheet in shifts only · change of physical Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "Wrong sheet in shifts only · change of oriented Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3715733377591518e-08
+        },
+        {
+          "label": "2⟨H|L⟩ published as 2⟨L|H⟩ · change of physical Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "2⟨H|L⟩ published as 2⟨L|H⟩ · change of oriented Im",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.004103805337327e-07
+        },
+        {
+          "label": "2⟨H|L⟩ published as 2⟨L|H⟩ · worst failing gate (G10 only)",
+          "kind": "accuracy",
+          "unit": "× tolerance",
+          "value": 731468587.5982065
+        },
+        {
+          "label": "Unconjugated light factor · change of published physical Re",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 0.0
+        },
+        {
+          "label": "Unconjugated light factor · worst failing gate (G2 only)",
+          "kind": "accuracy",
+          "unit": "× tolerance",
+          "value": 235286926.5878729
+        },
+        {
+          "label": "HV published as CDR · worst failing gate (G10 only)",
+          "kind": "accuracy",
+          "unit": "× tolerance",
+          "value": 731502000.085984
         }
       ]
     },
@@ -14303,43 +15153,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/METHOD.md",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/METHOD.md",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     },
     {
@@ -16005,6 +16855,97 @@
       "title": "Masks 94 and 158 · rank ≤ 2 README with the cross-link to the rank-3 maps",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/fd9f0cba6d966dd125653d116416bb7d98ef3ae2/reduction/five_invariant_94_158/README.md",
       "revision": "fd9f0cba6d966dd125653d116416bb7d98ef3ae2",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-release",
+      "title": "CDR gluon light–heavy cross at ε¹ · result tables, schemes, scale law, uncertainty, independent evidence, controls and timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/README.md",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-product",
+      "title": "CDR ε¹ 2⟨L|H⟩ product · both events, both scales, both orientations, shifts, radii, gates, census and 19 corruption controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/gg-cdr-positive-cross.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-tensor",
+      "title": "Light-factor D = 6 and D = 7 tensor report · zero pairs, equal-axis vectors, reversed flow and non-axial control",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/light-tensor.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-timings",
+      "title": "CDR ε¹ cross · separately measured assembler, quick, all-route, producer replay and pre-IBP export costs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/replay-times.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-manifest",
+      "title": "CDR ε¹ cross manifest · producer digest, public pin, HV release, upstream inputs, sources and fixtures",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/manifest.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-code",
+      "title": "Standard-library CDR ε¹ assembler, gates, rebuild and corruption refusals",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/cdr_cross.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-regenerate",
+      "title": "CDR ε¹ cross quick and --routes regeneration",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/regenerate.sh",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-light",
+      "title": "Independent D = 6/7 Clifford light-factor tensor check",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/light_tensor.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-step2",
+      "title": "Route 1 · integer-D Clifford evaluation of the 20 non-box graphs",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/routes/step2_clifford_20graphs.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-step3",
+      "title": "Route 1 · analytic-ξ evaluation of the six boxes",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/routes/step3_box_6graphs.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-step4",
+      "title": "Native pre-IBP numerator route to ΔV₁ and ΔV₂",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/routes/step4_native_preibp_crosscheck.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-step5",
+      "title": "Weyl route to ΔC₁, assembly and verification",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/routes/step5_assemble_and_verify.py",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "cdrx-preibp-times",
+      "title": "Producer native pre-IBP polynomial export · per-event cold timings",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/40f257e1b16fa9adc83b5e2a04abdbae18350718/mixed_light_heavy_double_virtual/gg_cdr_cross/fixtures/producer/native_preibp_timings.json",
+      "revision": "40f257e1b16fa9adc83b5e2a04abdbae18350718",
       "date": "2026-12-09"
     }
   ]
