@@ -1,12 +1,16 @@
 # q q̄ → t t̄ H at one loop: native AMF masters through ε¹ and the full signed interference
 
-This package releases the first complete evaluation of the quark-channel one-loop amplitude that uses no external scalar library.
+In this repository, this is the first complete evaluation of the quark-channel one-loop amplitude that uses no external scalar library. No priority claim beyond this repository is made.
 
-- **Masters.** All 33 ordered scalar masters come from the native RustFlow auxiliary-mass-flow (AMF) boundary solver, run with 8192 Taylor steps, through ε¹. They are given at the archived 500 GeV event.
+- **Masters.** All 33 ordered scalar masters come from the native RustFlow auxiliary-mass-flow (AMF) boundary solver, run with 8192 Taylor steps, through ε¹. They are given at one point: the exact **binary64 anchor** of the archived 500 GeV event, which lies within 1.34e-15 of the decimal event in units m_t = 1 ([Scalar bank](#scalar-bank)).
 - **Transport.** One chart of native numerical transport carries them to a neighbouring event, `nearby2`.
 - **Observable.** The signed interference 2⟨B|M₁⟩ is given for all 16 helicities at ε⁻², ε⁻¹ and ε⁰, bare and UV-renormalised, at both events.
 
-The value of this release is methodological: native boundaries, ~80-digit masters and ε¹ masters. **It is not faster than existing one-loop codes.**
+The value of this release is methodological: native boundaries and ε¹ masters, held at 415 bits. **It is not faster than existing one-loop codes.** The precision of the masters, stated as shown:
+- The solver's internal AMF comparison errors are ≤ 3.3e-75 at every order.
+- External confirmation at the anchor reaches ≤ 6.3e-33, against binary128 OneLOop at ε⁻²…ε⁰.
+- The figure ≤ 5.8e-50 applies only to the 11 elementary (tadpole and bubble) masters, against a 75-digit quadrature at ε⁻¹, ε⁰ and ε¹.
+- The bank and the producer record **12 verified digits** at the anchor (`master_verified_digits`).
 - The warm native evaluation at `nearby2` takes 1.288 s. That is 58.8 times the 16-helicity MadLoop time measured at the same event (21.90 ms).
 - The cold AMF boundaries cost 68,234.5 s of solver time.
 
@@ -21,19 +25,20 @@ An independent review set five release gates, and a coordinator audit of that re
 | Gate | Requirement | Outcome |
 |---|---|---|
 | GATE-1 | Portable text export of all 33 masters, ε⁻²…ε¹, at **both** events, with exact coordinates, key hash, comparison errors and verified digits | **Met at the archived anchor** ([results/scalar_bank.csv](results/scalar_bank.csv), [results/scalar_bank.json](results/scalar_bank.json)). **Unmet at nearby2**: the transported masters were never written to disk and cannot be regenerated without new solver code. See [nearby2](#nearby2-what-it-is-and-what-is-shipped). |
-| GATE-2 | Isolated replay without the shared cache; re-assemble the 16-helicity amplitude from the text table in under 5 s | **Met for the interference, with one limitation.** A cache-hit replay of the frozen solver from a private copy of the bank reproduces every non-timing output field bit for bit at both events (3.78 s for the whole process). The public adapter re-assembles the archived amplitude from the text table alone in 1.55 s for the whole process, and all 102 complex cells are bit-identical to the producer. The adapter prints interferences, not colour amplitudes, so re-assembly of the singlet colour amplitude from text is **not** demonstrated. |
+| GATE-2 | Isolated replay without the shared cache; re-assemble the 16-helicity amplitude from the text table in under 5 s | **Met for the interference, with one limitation.** A cache-hit replay of the frozen solver from a private copy of the bank reproduces every non-timing output field bit for bit at both events (3.78 s for the whole process). The public adapter re-assembles the archived amplitude from the text table alone in 1.55 s for the whole process, and all 102 complex cells are bit-identical to the producer; 54 of them are non-trivial, and the other 48 are selection zeros. The adapter prints interferences, not colour amplitudes, so re-assembly of the singlet colour amplitude from text is **not** demonstrated. |
 | GATE-3 | All four cost tiers and an explicit no-speed-up statement | **Met** ([Costs](#costs)). |
-| GATE-4 | Exact nearby2 geometry; binary64 quantisation; blind directions | **Met.** The quantisation explanation is now demonstrated for **all 21** slots above the public bound, not 6 of 21, by evaluating binary128 OneLOop at the bank's own binary64 anchor ([Scalar bank](#scalar-bank)). |
+| GATE-4 | Exact nearby2 geometry; binary64 quantisation; blind directions | **Met.** The quantisation explanation now covers **all 21** slots above the public bound, not only the 6 of 21 with closed forms. It rests on binary128 OneLOop evaluated at the bank's own binary64 anchor ([Scalar bank](#scalar-bank)). At the anchor, all 99 slots agree to ≤ 6.3e-33. Of these, 55 are non-trivial; the other 44 have reference values of exactly 0 (33) or exactly 1 (11). What this shows for the worst slot is stated under [Why 21 of 99 slots exceed the public bound](#why-21-of-99-slots-exceed-the-public-bound). |
 | GATE-5 | Report the solver's master error next to the binary64 numerator sensitivity | **Met** ([Error statement](#error-statement)). |
 
 ## What is new, and what is not counted again
 
 **New here:**
-- The 33 q q̄ masters at the archived event come from **native** AMF boundaries for every master. This includes both pentagons, in four AMF groups of sizes 2, 5, 8 and 18. Each master is given through ε¹ at 415 bits.
+- The 33 q q̄ masters at the binary64 anchor of the archived event come from **native** AMF boundaries for every master. This includes both pentagons, in four AMF groups of sizes 2, 5, 8 and 18. Each master is given through ε¹ at 415 bits.
 - The full 39-diagram, 16-helicity, two-colour HV amplitude is assembled from those masters. One native transport chart carries it to `nearby2`.
 
 **Shared with earlier public packages and not new:**
 - The numerator programs, the IBP reduction weights, the Born amplitudes, the UV counterterms and the IR pole operator are those of [../oneloop-full-amplitude.md](../oneloop-full-amplitude.md). That package assembled the same weights with external OneLOop masters plus Feynman-parameter ε¹ elementary integrals at six events.
+- **UV renormalisation is checked only through MadLoop's renormalised columns.** The UV counterterm factors used here were not compared independently of those columns.
 - Both events and their MadLoop references are already public ([../one-loop-probes.json](../one-loop-probes.json), [../oracle/full_laurent.csv](../oracle/full_laurent.csv)).
 - The agreement with MadLoop at the 10⁻¹³–10⁻¹² level is therefore **not** a new amplitude validation. It shows that the native masters reproduce the externally validated ones.
 - The earlier transport and calculator benchmarks ([../full-virtual-transport.json](../full-virtual-transport.json), [../full-virtual-transport-mixed.json](../full-virtual-transport-mixed.json), [../public-full-calculator.json](../public-full-calculator.json)) transported an **imported** boundary: the authors' ancillary AMFlow source at 1 TeV.
@@ -54,18 +59,24 @@ An independent review set five release gates, and a coordinator audit of that re
   - The solver builds its chart from binary64 invariants, so the anchor is the exact rational value of those binary64 numbers. [results/anchor.json](results/anchor.json) lists s12, t13, t14, t23, t24 and h = m_H²/m_t² as exact fractions and binary64 hex, in units m_t = 1.
   - The anchor differs from the chart of the 18-digit decimal momenta by at most 1.34e-15 (in s12). h differs from (125/173.3)² by −8.4e-17.
 - **Precision.**
-  - The stored AMF comparison errors are at most 1.5e-87, 6.4e-77, 4.6e-76 and 3.2e-75 at ε⁻², ε⁻¹, ε⁰ and ε¹.
-  - At the anchor, every one of the 99 slots ε⁻²…ε⁰ agrees with binary128 OneLOop to **≤ 6.2e-33**. That figure is OneLOop's own precision limit.
+  - The stored AMF comparison errors are at most 1.6e-87, 6.5e-77, 4.6e-76 and 3.3e-75 at ε⁻², ε⁻¹, ε⁰ and ε¹. These are the solver's internal comparisons, not external checks. The bank records 12 verified digits.
+  - At the anchor, all 99 slots ε⁻²…ε⁰ agree with binary128 OneLOop to **≤ 6.3e-33**. That figure is OneLOop's own precision limit. **55 of the 99 slots are non-trivial**: 33 reference values are exactly 0 and 11 are exactly 1. `verify.py` counts these from the fixture.
   - The 11 elementary masters agree with the 75-digit Feynman-parameter quadrature of [../oracle/elementary_bank.py](../oracle/elementary_bank.py) to **≤ 5.8e-50** at ε⁻¹, ε⁰ and ε¹.
-  - These two reference evaluations were run at the anchor for this release with the unmodified public drivers (`tools/oneloop_at_anchor.py`, `tools/elementary_at_anchor.py`). Both also reproduce the public tables at the archived decimal event, to ≤ 5e-31 (OneLOop) and ≤ 5e-46 (ε¹ quadrature). Their outputs are the fixtures in `fixtures/oneloop-anchor/`.
+  - These two reference evaluations were run at the anchor for this release with the unmodified public drivers (`tools/oneloop_at_anchor.py`, `tools/elementary_at_anchor.py`). Both also reproduce the public tables at the archived decimal event, to ≤ 5.1e-31 (OneLOop) and ≤ 4.9e-46 (ε¹ quadrature). Their outputs are the fixtures in `fixtures/oneloop-anchor/`.
 
 ### Why 21 of 99 slots exceed the public bound
 
-Against the public OneLOop table at the decimal event, 21 of the 99 slots ε⁻²…ε⁰ differ by more than the public error column [../oracle/ordered_scalar_errors.csv](../oracle/ordered_scalar_errors.csv). That column is an empirical bound: the largest spread among binary64, binary128 and COLLIER evaluations. The largest exceedance is column 29 at ε⁰: 3.58e-14 against a bound of 1.33e-14.
+Against the public OneLOop table at the decimal event, 21 of the 99 slots ε⁻²…ε⁰ differ by more than the public error column [../oracle/ordered_scalar_errors.csv](../oracle/ordered_scalar_errors.csv). That column is an empirical bound: the largest spread among binary64 OneLOop, binary128 OneLOop and COLLIER evaluations. The largest absolute exceedance is column 29 at ε⁰: 3.58e-14 against a bound of 1.33e-14. The largest ratio is 4.23 × the bound, at column 25, ε⁰.
 
-All 21 are the coordinate shift between the binary64 anchor and the decimal event, and none is an error of the masters.
-- For every one of the 21 slots, OneLOop moves between the two points by exactly the observed difference, to better than 1e-3 relative.
-- At the anchor itself, native and OneLOop agree to ≤ 6.2e-33.
+All 21 are explained by the coordinate shift between the binary64 anchor and the decimal event, and none is an error of the masters. Two facts carry this:
+- At the anchor itself, native and binary128 OneLOop agree to ≤ 6.3e-33 in each of the 21 slots. `verify.py` checks this.
+- So the difference to the public table equals OneLOop's own shift between the decimal event and the anchor. This follows from the first fact and is **not an independent test**: the largest relative mismatch, ≤ 9.2e-18 in an independent audit, is implied by the closure.
+
+**What is shown for the worst slot, column 29 at ε⁰, and its limits:**
+- The slot equals OneLOop's shift between the decimal event and the anchor.
+- An independent audit (not `verify.py`) confirmed the OneLOop row was evaluated at the anchor. The ε⁻¹ coefficient of the same row matches a closed form at the anchor to 3.5e-33.
+- No closed form for the ε⁰ value of column 29 is available. An independent closed-form recomputation exists for only **6 of the 21** slots. For the other 15, including this one, the explanation rests on the shipped OneLOop fixture.
+- `verify.py` cannot regenerate the OneLOop fixture: that needs MG5_aMC and GNU Fortran ([Replays](#replays-need-the-solver-or-the-adapter-and-a-symbolica-licence-not-part-of-verifypy)). The fixture is pinned by its SHA-256 in `manifest.json`.
 
 [TABLES.md](TABLES.md) lists the slots, and [results/scalar_comparison.csv](results/scalar_comparison.csv) lists all 99 slots plus the 11 elementary ε¹ cells. That file gives, for each slot:
 - the native value;
@@ -75,14 +86,14 @@ All 21 are the coordinate shift between the binary64 anchor and the decimal even
 - the coordinate shift;
 - the routing spread of OneLOop and its binary64-minus-binary128 difference.
 
-The public ε¹ elementary table, also at the decimal event, differs from the native ε¹ by up to 4.05e-15 (column 10). The same shift accounts for this: at the anchor the difference is ≤ 5.8e-50.
+The public ε¹ elementary table, also at the decimal event, differs from the native ε¹ by up to 4.06e-15 (column 10). The same shift accounts for this: at the anchor the difference is ≤ 5.8e-50.
 
 ## nearby2: what it is and what is shipped
 
 - **Geometry.** `nearby2` is a neighbouring point, not an independent kinematic test.
   - It has the same √s = 500 GeV, the same beams and the same Higgs 3-momentum as the archived event. The Higgs energies differ by 2.6e-14 GeV, only because the archived momenta are 18-digit decimals.
   - The t t̄ pair is rigidly rotated in its rest frame by **1.7604e-3 rad (0.1009°)**.
-  - The invariants t13, t14, t23 and t24 move by at most 5.2e-4 in units of m_t² (relative ≤ 3.7e-4), and s12 is unchanged.
+  - The invariants t13, t14, t23 and t24 move by at most 5.2e-4 in units of m_t² (relative ≤ 3.8e-4), and s12 is unchanged.
   - Both events lie just above the t t̄ threshold: s_tt is 2.1 % above 4m_t², and m_tt is 1.05 % above 2m_t (|p_t| = 25.19 GeV in the t t̄ frame).
   - The solver used **one** transport chart, and the stored direction is exact (`results/anchor.json`).
 - **Masters are not shipped.** The transported 33-master vector at `nearby2` exists only in the solver's memory. The bank holds one boundary (the anchor) and no endpoints, and the frozen solver prints amplitudes only. It could not be regenerated without disturbing anything:
@@ -126,7 +137,19 @@ The largest absolute difference and the worst Born-scaled difference sit in **di
 | archived | 2.945e-16 (sum/bare/ε⁰; 1.9e-13 of summed Born) | 7.42e-13 (−+++/bare/ε⁰, 2.06e-17) | 1.01e-17 (sum/ren/ε⁰) | 7.5e-14 (+−−−/bare/ε⁰) |
 | nearby2 | 2.708e-16 (sum/ren/ε⁰; 1.7e-13 of summed Born) | 1.56e-12 (+−−−/bare/ε⁰, 4.34e-17) | 1.07e-17 (sum/ren/ε⁰) | 5.6e-14 (+−−−/ren/ε⁰) |
 
-The Born squares per helicity agree with MadLoop to ≤ 2.0e-18 GeV⁻². In HV with minimal IR subtraction, the hard ε⁰ interference equals the renormalised one identically.
+The Born squares per helicity agree with MadLoop to ≤ 2.0e-18 GeV⁻². In HV with minimal IR subtraction, the hard ε⁰ interference equals the renormalised one identically. `verify.py` checks this in all 17 rows per event.
+
+**Comparison gates in `verify.py`.** Each gate is 1.5 × the observed worst Born-scaled difference, rounded up:
+
+| Event | vs MadLoop: observed, gate | vs external master: observed, gate |
+|---|---|---|
+| archived | 7.42e-13, ≤ 1.2e-12 | 7.5e-14, ≤ 1.2e-13 |
+| nearby2 | 1.56e-12, ≤ 2.4e-12 | 5.6e-14, ≤ 8.5e-14 |
+
+A gate cannot catch a change to a single cell smaller than its margin. Each cell is also protected by:
+- the SHA-256 of the producer fixture in `manifest.json`;
+- byte-for-byte regeneration of every observable table;
+- the recorded runs, which `verify.py` checks but does not repeat: the cache-hit replay reproduces the producer cells bit for bit at both events, and the text-table re-assembly does so at the archived event.
 
 ## Error statement
 
@@ -145,7 +168,7 @@ The Born squares per helicity agree with MadLoop to ≤ 2.0e-18 GeV⁻². In HV 
 The comparisons above do not test two things.
 
 1. **The finite colour-singlet amplitude.** The tree q q̄ amplitude is pure colour octet, so 2⟨B|M₁⟩ depends on the octet amplitude only.
-   - At both events, each helicity's interference equals one common constant × conj(octet double pole) × octet amplitude, to ≤ 1.3e-18 GeV⁻².
+   - At both events, each helicity's interference equals one common constant × conj(octet double pole) × octet amplitude, to ≤ 1.4e-18 GeV⁻².
    - The renormalised finite singlet amplitude is up to 1.844e-4 GeV⁻¹ (archived) and 1.847e-4 GeV⁻¹ (nearby2). That is 0.89 % of the octet.
    - Only its poles are constrained, internally, by the IR cancellation. Its finite part has no external anchor.
 2. **24 of the 33 ε¹ slots.** Only columns 0–7 and 10 carry ε¹ weight in ε⁻²…ε⁰. The public adapter's demand list in `fixtures/adapter-replay/none.jsonl` shows this. The ε¹ values of the other 24 masters, including all boxes and both pentagons, do not enter any published observable.
@@ -172,10 +195,12 @@ The cache-hit replay recorded for this release:
 
 MadLoop timings are the medians from [../oracle/madloop_timing.json](../oracle/madloop_timing.json): MG5_aMC 3.7.0, one thread, same CPU, `qqbar_full_ren`.
 
-| MadLoop medians from | 16 helicities | one summed call | native warm nearby2 / 16 helicities | / summed call | transport alone / 16 helicities |
-|---|---:|---:|---:|---:|---:|
-| nearby2 | 21.90 ms | 2.925 ms | **58.8 ×** slower | 440 × slower | 1.07 × |
-| archived | 21.95 ms | 2.936 ms | 58.7 × slower | 439 × slower | 1.07 × |
+Each row compares the native warm time with MadLoop at the **same** event:
+
+| Event | MadLoop 16 helicities | MadLoop one summed call | native warm | native / 16 helicities | native / summed call | transport alone / 16 helicities |
+|---|---:|---:|---:|---:|---:|---:|
+| nearby2 | 21.90 ms | 2.925 ms | 1.288 s | **58.8 ×** slower | 440 × slower | 1.07 × |
+| archived | 21.95 ms | 2.936 ms | 1.408 s | **64.2 ×** slower | ≈ 480 × slower | 0.054 × (no chart) |
 
 The cold AMF cost is 3.1 × 10⁶ times one 16-helicity MadLoop evaluation. **The native route is slower than MadLoop at every tier.**
 
@@ -198,8 +223,9 @@ The cold AMF cost is 3.1 × 10⁶ times one 16-helicity MadLoop evaluation. **Th
   - `FULL_ONELOOP` is the release build of the public [../../examples/full_oneloop.rs](../../examples/full_oneloop.rs) (SHA-256 `e829dcb7…`).
   - The first command writes the text bank in the three public adapter schemas.
   - The second runs `full_oneloop qqbar archived --oracle-dir DIR/tables-none`.
-  - Result: exit 0, 1.55 s for the whole process, and all 102 per-helicity cells bit-identical to the producer. The adapter's own MadLoop summary is also identical: 2.945e-16 absolute, 7.42e-13 over Born.
+  - Result: exit 0, 1.55 s for the whole process, and all 102 per-helicity cells bit-identical to the producer (54 non-trivial and 48 selection zeros). The adapter's own MadLoop summary is also identical: 2.945e-16 absolute, 7.42e-13 over Born.
   - Output: `fixtures/adapter-replay/`.
+  - **Adapter labels.** The adapter output names its masters "OneLOop ordered unit corners, independently checked scalar epsilon coefficients", with `master_verified_digits` 45. Both are fixed strings in `full_oneloop.rs` and are printed for any `--oracle-dir` input. Here the input was the native text bank, not OneLOop. The fixture is kept byte-identical to the recorded run.
 - **Scalar references at the anchor.** These need no solver and no licence:
 
   ```sh
@@ -213,16 +239,20 @@ The cold AMF cost is 3.1 × 10⁶ times one 16-helicity MadLoop evaluation. **Th
 
 ## Negative controls
 
-These run inside `verify.py` and propagate through the same build path as the published tables:
+These run inside `verify.py`. Each mutation enters `export.py` and is regenerated through the same scalar-table path as the published tables.
+
+**They stop at the scalar tables.** `verify.py` does not re-assemble the amplitude from the bank, because the observable tables come from the producer fixture. So no mutation of the masters reaches the observable tables in `verify.py`.
 
 | Mutation | Where it enters | Check that must fail |
 |---|---|---|
-| drop the MS-bar finite conversion | MadLoop ε⁰ before comparison | native vs MadLoop ≤ 1e-11 of Born (both events; the actual shift is π²/12 · V₋₂ ≈ 2.8 % of Born) |
+
+| drop the MS-bar finite conversion | MadLoop ε⁰ before comparison | native vs MadLoop ≤ 1.2e-12 (archived) and ≤ 2.4e-12 (nearby2) of Born; the actual shift is π²/12 · V₋₂ ≈ 2.8 % of Born |
 | conjugate the i0 prescription | every decoded scalar coefficient | native = binary128 OneLOop at the anchor |
 | swap scalar columns 4 and 5 | decoded scalar coefficients | native = binary128 OneLOop at the anchor |
 | truncate ε¹ | decoded scalar coefficients | complete 33 × 4 bank |
+| give column 0 the public key hash of column 1 (3 of 110 flags become False; the former check passed this) | public OneLOop table before comparison | all 110 comparison rows carry the public key SHA-256 of their column |
 
-Recorded amplitude-level controls, from the same adapter run on mutated text tables. `verify.py` checks the recorded outputs:
+The link from the masters to the amplitude rests on **recorded runs**: the public adapter run on mutated text tables (`fixtures/adapter-replay/`). `verify.py` checks the recorded outputs but **does not repeat** these runs, because they need the Rust adapter and a Symbolica licence:
 
 | Mutation | Adapter outcome |
 |---|---|
@@ -239,10 +269,10 @@ python3 -B benchmarks/qqbar-native-amf-8192/verify.py
 `verify.py` runs these checks:
 - it checks `manifest.json`, which pins every package file, eight public inputs and six tool inputs;
 - it regenerates all 11 published tables and compares them byte for byte;
-- it runs 45 named checks and 4 negative controls;
+- it runs 46 named checks and 5 negative controls;
 - it scans every package file in process for private paths, tokens and e-mail addresses.
 
-Pass `--private-words FILE` to add host, account or provider names at run time. They are never stored in this public package. The expected result is `54 checks, 54 passed, 0 failed` in under a second.
+Pass `--private-words FILE` to add host, account or provider names at run time. They are never stored in this public package. The expected result is `56 checks, 56 passed, 0 failed; 5 negative controls` in under a second.
 
 ## What is not established
 

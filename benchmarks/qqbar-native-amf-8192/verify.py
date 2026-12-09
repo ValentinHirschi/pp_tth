@@ -63,8 +63,9 @@ def run_checks(d):
       sb['range'] == (-2, 1) and sb['bits'] == [415] and sb['accuracy']['verified_digits'] == 12)
     c('bank: complete 33 x 4 cells', len(sb['coeff']) == 132 and not st['missing'], f"{len(sb['coeff'])} cells")
     c('keys: bank ordered keys equal public master-bank-keys.json["qqbar"]', sb['domain_keys'] == sb['keys'])
-    c('keys: 33 per-key SHA-256 equal the public OneLOop table',
-      all(r[-1] for r in csv_rows(d['files']['results/scalar_comparison.csv'])))
+    flags = [r[-1] for r in csv_rows(d['files']['results/scalar_comparison.csv'])]
+    c('keys: all 110 comparison rows (99 slots + 11 elementary eps^1) carry the public key SHA-256 of their column',
+      len(flags) == 110 and all(f == 'True' for f in flags), f"{sum(f == 'True' for f in flags)} of {len(flags)}")
     a = d['anchor']
     c('anchor: all five invariants and h are exactly binary64',
       all(r['exactly_binary64'] for r in a['coordinates']) and float.fromhex(a['h_hex']) == float(export.Fraction(a['h_exact'])))
@@ -74,8 +75,11 @@ def run_checks(d):
     c('anchor: |binary64 anchor - decimal event| <= 2e-15 per invariant', shift <= 2e-15, shift)
     # --- scalar closures
     clos = max(st['closure'])
-    c('scalars: native = binary128 OneLOop at the binary64 anchor, all 99 slots eps^-2..eps^0, <= 1e-30',
-      len(st['closure']) == 99 and clos[0] <= 1e-30, clos)
+    olo = export.load_anchor_references()[0]
+    ref = [olo['binary64_anchor', col, k] for col in range(33) for k in (-2, -1, 0)]
+    zeros, ones = sum(x == (0, 0) for x in ref), sum(x == (1, 0) for x in ref)
+    c('scalars: native = binary128 OneLOop at the binary64 anchor, 99 slots eps^-2..eps^0 (55 non-trivial; 33 exact-0 and 11 exact-1 references), <= 1e-30',
+      len(st['closure']) == 99 and clos[0] <= 1e-30 and (zeros, ones) == (33, 11), (clos, zeros, ones))
     ecl = max(st['elementary_closure'])
     c('scalars: native = 75-digit quadrature at the anchor, 11 elementary masters eps^-1..eps^1, <= 1e-40',
       len(st['elementary_closure']) == 33 and ecl[0] <= 1e-40, ecl)
@@ -83,8 +87,9 @@ def run_checks(d):
     rep = max(float(r[10]) for r in rows)
     c('scalars: our OneLOop/quadrature replay reproduces the public tables at the decimal events (<= 1e-28)', rep <= 1e-28, rep)
     ex = st['exceed']
-    c('scalars: every slot beyond the public bound is the coordinate shift (closure <= 1e-30, shift = difference to 1e-3)',
-      all(x[4] <= 1e-30 and abs(x[5] - x[2]) <= 1e-3 * x[2] for x in ex), f'{len(ex)} slots')
+    c('scalars: each slot beyond the public bound closes at the anchor (<= 1e-30), so its difference is the shift of the '
+      'shipped OneLOop fixture between decimal event and anchor (fixture needs MG5_aMC and GNU Fortran; not regenerated here)',
+      all(x[4] <= 1e-30 for x in ex), f'{len(ex)} slots')
     c('scalars: 21 of 99 slots exceed the public bound at the decimal event', len(ex) == 21, len(ex))
     worst_dec = max(float(r[7]) for r in rows)
     c('scalars: |native - public decimal tables| <= 4e-14 everywhere', worst_dec <= 4e-14, worst_dec)
@@ -92,20 +97,25 @@ def run_checks(d):
     for e in export.EVENTS:
         header, orow, born_rows, ost, pt = d['obs'][e]
         ev = s['events'][e]
-        c(f'{e}: 102 complex cells, 54 non-trivial, 48 exact selection zeros in all three sources',
-          ost['complex_cells'] == 102 and ost['nontrivial_complex_cells'] == 54 and ost['selection_zero_cells'] == 96
-          and ost['selection_zero_max_abs'] == 0.0, (ost['complex_cells'], ost['nontrivial_complex_cells']))
+        zero_complex = sum(1 for r in orow if r[0] != 'sum' and r[3] == 0)
+        zero_components = [x for r in orow if r[0] != 'sum' and r[3] == 0 for x in r[4:10]]
+        c(f'{e}: 102 complex cells, 54 non-trivial; the 48 selection-zero complex cells are exactly 0 in native, MadLoop and external master',
+          ost['complex_cells'] == 102 and ost['nontrivial_complex_cells'] == 54 and zero_complex == 48
+          and len(zero_components) == 288 and all(x == 0 for x in zero_components), (ost['complex_cells'], zero_complex))
         bd = max(float(r[3]) for r in born_rows)
         c(f'{e}: Born per helicity equals MadLoop to 3e-18 GeV^-2', bd <= 3e-18, bd)
         w = ev['vs_madloop_worst_over_born']['value']
-        c(f'{e}: native vs MadLoop (MS-bar finite conversion applied) <= 1e-11 of the Born of each row', w <= 1e-11, w)
+        c(f'{e}: native vs MadLoop (MS-bar finite conversion applied) <= {GATE_MADLOOP[e]:.1e} of the Born of each row '
+          '(1.5 x observed worst, rounded up)', w <= GATE_MADLOOP[e], w)
         w2 = ev['vs_external_master_worst_over_born']['value']
-        c(f'{e}: native vs public external-master assembly <= 1e-12 of the Born of each row', w2 <= 1e-12, w2)
+        c(f'{e}: native vs public external-master assembly <= {GATE_EXT[e]:.1e} of the Born of each row '
+          '(1.5 x observed worst, rounded up)', w2 <= GATE_EXT[e], w2)
         conv = ev['msbar_conversion_vs_public_reference_column_max_abs']
         c(f'{e}: our MS-bar conversion of MadLoop reproduces the public reference column exactly', conv == 0.0, conv)
         res = pt['result']
-        c(f'{e}: hard eps^0 interference equals renormalized eps^0 (minimal IR subtraction)',
-          res['hard_interference'][2] == res['renormalized_interference'][2])
+        hrows = res['helicities'] + [res]
+        c(f'{e}: hard eps^0 interference equals renormalized eps^0 in all 17 rows (16 helicities and sum; minimal IR subtraction)',
+          len(hrows) == 17 and all(h['hard_interference'][2] == h['renormalized_interference'][2] for h in hrows))
         mc = pt['madloop_comparison']
         c(f'{e}: producer self-reported MadLoop comparison equals ours',
           mc['maximum_absolute'] == ev['vs_madloop_max_abs']['value_GeV-2'] and mc['maximum_over_born'] == w)
@@ -125,7 +135,7 @@ def run_checks(d):
     c('cache-hit replay: boundary cache hit, identical non-timing output at both events',
       rp['boundary_cache_hit'] is True and strip(rp['points']) == strip(d['producer']['points']))
     ad = d['adapter']
-    c('text-table re-assembly: exit 0, all 102 cells bit-identical to the producer',
+    c('recorded text-table re-assembly: exit 0, all 102 cells (54 non-trivial) bit-identical to the producer',
       ad and ad['none']['exit'] == 0 and ad['none']['per_helicity_cells_bit_identical_to_producer'] == 102 == ad['none']['per_helicity_cells'])
     c('recorded control: conjugated i0 table fails the adapter MadLoop gate (> 0.1 of Born)',
       ad and ad['conjugate_i0']['exit'] == 1 and ad['conjugate_i0']['madloop_maximum_over_born'] > 0.1)
@@ -146,8 +156,18 @@ def run_checks(d):
       (co['tier_a_default_step_campaign']['solver_wall_seconds'], co['tier_b_8192_step_campaign']['solver_wall_seconds'],
        co['tiers_a_plus_b_total_cold']['solver_wall_seconds'], co['tiers_a_plus_b_total_cold']['slices'])
       == ('13813.4', '54421.1', '68234.5', 75))
-    c('costs: no tier is faster than MadLoop', all(v['sixteen_helicities'] > 1 and v['one_summed_call'] > 1
-                                                   for v in co['slowdown_native_warm_nearby2_over_madloop'].values()))
+    ml16 = min(co['madloop_median_seconds'][e]['sixteen_fixed_calls'] for e in export.EVENTS)
+    tiers = [float(co['tier_a_default_step_campaign']['solver_wall_seconds']),
+             float(co['tier_b_8192_step_campaign']['solver_wall_seconds']),
+             float(co['tiers_a_plus_b_total_cold']['solver_wall_seconds']),
+             float(co['tier_c_final_incremental_epoch']['slice_wall_seconds']),
+             *(v['sum'] for v in co['tier_d_warm_per_event']['in_event_seconds'].values())]
+    c('costs: every tier (a, b, a+b, c, and d at both events) is slower than one 16-helicity MadLoop evaluation',
+      len(tiers) == 6 and all(t > ml16 for t in tiers), min(tiers) / ml16)
+    same = {e: co['tier_d_warm_per_event']['in_event_seconds'][e]['sum'] / co['madloop_median_seconds'][e]['sixteen_fixed_calls']
+            for e in export.EVENTS}
+    c('costs: warm native / 16-helicity MadLoop at the same event is 64.2 x (archived) and 58.8 x (nearby2)',
+      round(same['archived'], 1) == 64.2 and round(same['nearby2'], 1) == 58.8, same)
     return c
 
 
@@ -164,12 +184,17 @@ def csv_rows(text):
     return list(csv.reader(io.StringIO(text)))[1:]
 
 
+# Per-event comparison gates: 1.5 x the observed worst Born-scaled difference, rounded up to two digits.
+GATE_MADLOOP = {'archived': 1.2e-12, 'nearby2': 2.4e-12}
+GATE_EXT = {'archived': 1.2e-13, 'nearby2': 8.5e-14}
+
 NEGATIVE = {
-    'drop_msbar_conversion': ['archived: native vs MadLoop (MS-bar finite conversion applied) <= 1e-11 of the Born of each row',
-                              'nearby2: native vs MadLoop (MS-bar finite conversion applied) <= 1e-11 of the Born of each row'],
-    'conjugate_i0': ['scalars: native = binary128 OneLOop at the binary64 anchor, all 99 slots eps^-2..eps^0, <= 1e-30'],
-    'swap_columns_4_5': ['scalars: native = binary128 OneLOop at the binary64 anchor, all 99 slots eps^-2..eps^0, <= 1e-30'],
+    'drop_msbar_conversion': ['archived: native vs MadLoop (MS-bar finite conversion applied) <= 1.2e-12 of the Born of each row (1.5 x observed worst, rounded up)',
+                              'nearby2: native vs MadLoop (MS-bar finite conversion applied) <= 2.4e-12 of the Born of each row (1.5 x observed worst, rounded up)'],
+    'conjugate_i0': ['scalars: native = binary128 OneLOop at the binary64 anchor, 99 slots eps^-2..eps^0 (55 non-trivial; 33 exact-0 and 11 exact-1 references), <= 1e-30'],
+    'swap_columns_4_5': ['scalars: native = binary128 OneLOop at the binary64 anchor, 99 slots eps^-2..eps^0 (55 non-trivial; 33 exact-0 and 11 exact-1 references), <= 1e-30'],
     'truncate_eps1': ['bank: complete 33 x 4 cells'],
+    'corrupt_key_hash': ['keys: all 110 comparison rows (99 slots + 11 elementary eps^1) carry the public key SHA-256 of their column'],
 }
 
 

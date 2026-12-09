@@ -33,7 +33,7 @@ EVENTS = ('archived', 'nearby2')
 ORDERS = (-2, -1, 0)
 OLO = {-2: 'm2', -1: 'm1', 0: '0'}
 MT, MH = Fraction('173.3'), Fraction(125)
-MUTATIONS = ('none', 'drop_msbar_conversion', 'conjugate_i0', 'swap_columns_4_5', 'truncate_eps1')
+MUTATIONS = ('none', 'drop_msbar_conversion', 'conjugate_i0', 'swap_columns_4_5', 'truncate_eps1', 'corrupt_key_hash')
 getcontext().prec = 120
 PI = Decimal('3.14159265358979323846264338327950288419716939937510582097494459230781640628620899863')
 PI2_12 = float(PI * PI / 12)
@@ -232,8 +232,10 @@ def fdiff(a, b):
     return float(abs(complex(float(a[0] - b[0]), float(a[1] - b[1]))))
 
 
-def scalar_comparison(sb):
+def scalar_comparison(sb, mutation='none'):
     pub, bound, pelem = load_public_scalars()
+    if mutation == 'corrupt_key_hash':  # negative control: one public key hash no longer matches its column
+        pub = {a: (v[0], v[1], key_hash(sb['keys'][1])) if a[1] == 0 else v for a, v in pub.items()}
     olo, rout, b64, elem = load_anchor_references()
     rows, stats = [], {'exceed': [], 'closure': [], 'elementary_closure': [], 'missing': []}
     for c, key in enumerate(sb['keys']):
@@ -533,7 +535,7 @@ def build(mutation='none'):
     geo = geometry()
     anchor = anchor_info(sb)
     bank_rows, masters = scalar_tables(sb)
-    cmp_header, cmp_rows, cmp_stats = scalar_comparison(sb)
+    cmp_header, cmp_rows, cmp_stats = scalar_comparison(sb, mutation)
     obs = {e: observables(e, producer, mutation) for e in EVENTS}
     adapter, adapter_meta = adapter_summary(producer)
     cost = costs(producer, replay, replay_meta, adapter_meta)
@@ -647,7 +649,7 @@ def tables_md(data, summ):
             v = sb['coeff'].get((c, k))
             cells.append('—' if v is None else f'{dec(v[0], 12)} {"+" if v[1] >= 0 else "−"} {dec(abs(v[1]), 12)} i')
         L.append(f'| {c} | {len(key["masses"])} | ' + ' | '.join(cells) + ' |')
-    L += ['', '## Scalar slots beyond the public COLLIER-based bound (decimal event) and their closure at the anchor', '',
+    L += ['', '## Scalar slots beyond the public error column (largest spread of binary64/binary128 OneLOop and COLLIER; decimal event) and their closure at the anchor', '',
           '| col | order | native − public | public bound | native − OneLOop(binary128) at anchor | coordinate shift of OneLOop |',
           '|---:|---:|---:|---:|---:|---:|']
     for c, k, d, b, a, s in data['cmp_stats']['exceed']:
