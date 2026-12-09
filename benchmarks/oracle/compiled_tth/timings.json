@@ -1,0 +1,1149 @@
+{
+  "authors_Table_2": {
+    "double": {
+      "max": 38827,
+      "mean": 483,
+      "median": 415
+    },
+    "hadron_energy_TeV": 13.6,
+    "hardware": "Intel Core i9-14900K",
+    "metric": "full function set wall time per event, milliseconds, including rescue when triggered",
+    "physical_points": 60000,
+    "quadruple_QD_dd_real": {
+      "max": 2319508,
+      "mean": 42554,
+      "median": 35403
+    },
+    "source": "https://arxiv.org/html/2611.12661v1#S5.T2",
+    "source_reports_rescue_fraction": 0.003,
+    "threads": 32
+  },
+  "build": {
+    "Meson_configuration": {
+      "cpu_sys": 0.83,
+      "cpu_user": 1.97,
+      "rss_kib": 76956.0,
+      "wall": 2.84
+    },
+    "QD_build": {
+      "cpu_sys": 3.24,
+      "cpu_user": 18.42,
+      "rss_kib": 181496.0,
+      "wall": 8.98
+    },
+    "QD_configure": {
+      "cpu_sys": 4.34,
+      "cpu_user": 2.89,
+      "rss_kib": 52488.0,
+      "wall": 11.76
+    },
+    "compile_jobs": 16,
+    "first_source_fetch_wall_seconds": 6.334482179023325,
+    "from_new_directory_through_usable_driver": {
+      "cpu_sys": 87.76,
+      "cpu_user": 1257.71,
+      "rss_kib": 752276.0,
+      "wall": 131.79
+    },
+    "new_directory_scope": "Network fetch of both pinned Git trees and QD tar, QD configure/make/install, Meson, 205 Ninja actions including Li2++, driver compile/link and Nix shell entry. Installed or cached host tools and OS page cache were available. Developer environment provisioning and compiler construction were not timed.",
+    "nix_tool_shell_wall_seconds": 4.14,
+    "official_library_build": {
+      "cpu_sys": 70.39,
+      "cpu_user": 1214.55,
+      "rss_kib": 762052.0,
+      "wall": 91.23
+    },
+    "standalone_driver_compile_and_link": {
+      "cpu_sys": 0.31,
+      "cpu_user": 3.59,
+      "rss_kib": 267456.0,
+      "wall": 3.96
+    }
+  },
+  "diagnostics": {
+    "direct_unit_top_input": {
+      "command_exit": 124,
+      "completed_vectors": 0,
+      "point": "archived_unit_top",
+      "precision": "dp",
+      "qualification": "A stress run supplying mt^2=1 directly to the library produced no complete vector within the time cap. The physical and half-scale input runs completed. This is a latency observation, not a statement that the scale is mathematically unsupported.",
+      "status": "timeout",
+      "timeout_seconds": 180,
+      "workers": 8
+    },
+    "rejected_domain": {
+      "q2_over_mt2": "9/2",
+      "returncode": 1,
+      "stderr": "Outside the published domain 0 < q^2 < 4 mt^2"
+    }
+  },
+  "end_to_end": {
+    "archived-dd": {
+      "canonical_coefficients": 745,
+      "child_seconds": {
+        "all_python_event_checks": 4.498288035392761e-07,
+        "chart": 7.358e-05,
+        "child_system": 0.038089,
+        "child_user": 117.661805,
+        "fresh_process_including_output": 5.965047491714358,
+        "full_0": 5.595970628,
+        "overall": 5.943993821,
+        "setup": 0.345545453,
+        "thread_pool": 0.001861068
+      },
+      "function_count": 211,
+      "native_compared_per_boundary": 370,
+      "native_max_scaled_difference": {
+        "s0": "3.26684351e-27",
+        "s4": "1.00090696e-25"
+      },
+      "point": "archived",
+      "precision": "dd",
+      "signed_raw_finite_GeV_minus2": {
+        "n_l0": "0.023759741202955253806184796902322",
+        "n_l1": "0.0012200502808822726311297347290259"
+      },
+      "signed_root_count": 14,
+      "wall_seconds": {
+        "all_native_input_loading_and_fixed_point_comparison": 0.05194892920553684,
+        "event_registry_exact_conversion_and_physical_validation": 0.013582516461610794,
+        "event_through_last_check": 6.283611888065934,
+        "event_to_all_masters": 6.065457914955914,
+        "event_to_signed_subtotal": 6.231662958860397,
+        "fixed_Born_weights_read_and_projection": 0.16620504390448332,
+        "function_to_master_substitution_and_scale": 0.08545651193708181,
+        "library_full_vector_inside_compiled_process": 5.595970628,
+        "published_formula_packet_load": 0.0011093048378825188,
+        "single_compiled_process_with_io_and_result_parsing": 5.965309581719339
+      },
+      "workers": 32
+    },
+    "archived-dp": {
+      "canonical_coefficients": 745,
+      "child_seconds": {
+        "all_python_event_checks": 6.994232535362244e-07,
+        "chart": 5.103e-05,
+        "child_system": 0.019826999999999997,
+        "child_user": 1.1468099999999999,
+        "fresh_process_including_output": 0.13545522280037403,
+        "full_0": 0.070594159,
+        "overall": 0.114875766,
+        "setup": 0.041941507,
+        "thread_pool": 0.002035058
+      },
+      "function_count": 211,
+      "native_compared_per_boundary": 370,
+      "native_max_scaled_difference": {
+        "s0": "2.75172307e-11",
+        "s4": "2.75172307e-11"
+      },
+      "point": "archived",
+      "precision": "dp",
+      "signed_raw_finite_GeV_minus2": {
+        "n_l0": "0.023759741202955531452322990456163",
+        "n_l1": "0.0012200502808822912436566308914511"
+      },
+      "signed_root_count": 14,
+      "wall_seconds": {
+        "all_native_input_loading_and_fixed_point_comparison": 0.054328350350260735,
+        "event_registry_exact_conversion_and_physical_validation": 0.013427745550870895,
+        "event_through_last_check": 0.45468970388174057,
+        "event_to_all_masters": 0.23280638456344604,
+        "event_to_signed_subtotal": 0.40036135353147984,
+        "fixed_Born_weights_read_and_projection": 0.1675549689680338,
+        "function_to_master_substitution_and_scale": 0.08243999909609556,
+        "library_full_vector_inside_compiled_process": 0.070594159,
+        "published_formula_packet_load": 0.0012184064835309982,
+        "single_compiled_process_with_io_and_result_parsing": 0.1357202334329486
+      },
+      "workers": 32
+    },
+    "fresh-dp": {
+      "canonical_coefficients": 745,
+      "child_seconds": {
+        "all_python_event_checks": 4.498288035392761e-07,
+        "chart": 3.75e-05,
+        "child_system": 0.017661,
+        "child_user": 1.101018,
+        "fresh_process_including_output": 0.13972710259258747,
+        "full_0": 0.076659375,
+        "overall": 0.120194619,
+        "setup": 0.041265944,
+        "thread_pool": 0.001968549
+      },
+      "function_count": 211,
+      "native_compared_per_boundary": 0,
+      "native_max_scaled_difference": {},
+      "point": "fresh",
+      "precision": "dp",
+      "signed_raw_finite_GeV_minus2": {},
+      "signed_root_count": 14,
+      "wall_seconds": {
+        "all_native_input_loading_and_fixed_point_comparison": 0.05992196314036846,
+        "event_registry_exact_conversion_and_physical_validation": 0.012391393072903156,
+        "event_through_last_check": 0.3000345602631569,
+        "event_to_all_masters": 0.24011160619556904,
+        "event_to_signed_subtotal": null,
+        "fixed_Born_weights_read_and_projection": null,
+        "function_to_master_substitution_and_scale": 0.08661804627627134,
+        "library_full_vector_inside_compiled_process": 0.076659375,
+        "published_formula_packet_load": 0.0010945741087198257,
+        "single_compiled_process_with_io_and_result_parsing": 0.1400075927376747
+      },
+      "workers": 32
+    },
+    "fresh-dp-final": {
+      "canonical_coefficients": 745,
+      "child_seconds": {
+        "all_python_event_checks": 0.015450854785740376,
+        "chart": 8.975e-05,
+        "child_system": 0.042612,
+        "child_user": 1.217577,
+        "fresh_process_including_output": 0.16612113546580076,
+        "full_0": 0.085044801,
+        "overall": 0.140521566,
+        "setup": 0.050768855,
+        "thread_pool": 0.004320248
+      },
+      "function_count": 211,
+      "native_compared_per_boundary": 0,
+      "native_max_scaled_difference": {},
+      "point": "fresh",
+      "precision": "dp",
+      "signed_raw_finite_GeV_minus2": {},
+      "signed_root_count": 14,
+      "wall_seconds": {
+        "all_native_input_loading_and_fixed_point_comparison": 9.30391252040863e-07,
+        "event_registry_exact_conversion_and_physical_validation": 0.015450244769454002,
+        "event_through_last_check": 0.3152317674830556,
+        "event_to_all_masters": 0.31523021683096886,
+        "event_to_signed_subtotal": null,
+        "fixed_Born_weights_read_and_projection": null,
+        "function_to_master_substitution_and_scale": 0.1314744772389531,
+        "library_full_vector_inside_compiled_process": 0.085044801,
+        "published_formula_packet_load": 0.0014590863138437271,
+        "single_compiled_process_with_io_and_result_parsing": 0.166846408508718
+      },
+      "workers": 32
+    },
+    "paper1-dp": {
+      "canonical_coefficients": 745,
+      "child_seconds": {
+        "all_python_event_checks": 5.802139639854431e-07,
+        "chart": 3.9391e-05,
+        "child_system": 0.016078,
+        "child_user": 0.6101759999999999,
+        "fresh_process_including_output": 0.09525624290108681,
+        "full_0": 0.033357301,
+        "overall": 0.076827115,
+        "setup": 0.041276504,
+        "thread_pool": 0.001916937
+      },
+      "function_count": 211,
+      "native_compared_per_boundary": 190,
+      "native_max_scaled_difference": {
+        "s0": "3.77698035e-12",
+        "s4": "3.77698035e-12"
+      },
+      "point": "paper1",
+      "precision": "dp",
+      "signed_raw_finite_GeV_minus2": {},
+      "signed_root_count": 14,
+      "wall_seconds": {
+        "all_native_input_loading_and_fixed_point_comparison": 0.050198483280837536,
+        "event_registry_exact_conversion_and_physical_validation": 0.01288602501153946,
+        "event_through_last_check": 0.24226741585880518,
+        "event_to_all_masters": 0.19206829275935888,
+        "event_to_signed_subtotal": null,
+        "fixed_Born_weights_read_and_projection": null,
+        "function_to_master_substitution_and_scale": 0.08246164955198765,
+        "library_full_vector_inside_compiled_process": 0.033357301,
+        "published_formula_packet_load": 0.0011878246441483498,
+        "single_compiled_process_with_io_and_result_parsing": 0.09553279355168343
+      },
+      "workers": 32
+    }
+  },
+  "host": {
+    "GCC": "15.3.0",
+    "GNU_ld": "2.46",
+    "Meson": "1.10.2",
+    "Ninja": "1.13.2",
+    "QD": "2.3.24",
+    "available_logical_cpus": 384,
+    "cpu": "AMD EPYC 9754 128-Core Processor",
+    "hostname": "itphlies",
+    "kernel": "6.18.45",
+    "mpmath_replay": "1.4.1",
+    "os": "Linux x86_64",
+    "python_replay": "3.14.8",
+    "worker_pinning": false
+  },
+  "persistent_32_workers": {
+    "dd": {
+      "child_sys_seconds": 0.288014,
+      "child_user_seconds": 427.13751,
+      "driver_timers_seconds": {
+        "overall": 20.644718923,
+        "setup": 0.355427287,
+        "thread_pool": 0.003932107
+      },
+      "library_stderr": "",
+      "points": [
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "archived",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 9.114e-05,
+            "full": 5.87004742
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "paper1",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 7.0891e-05,
+            "full": 2.916600977
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "fresh",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 6.9791e-05,
+            "full": 5.721269651
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "archived",
+          "previous_visits": 1,
+          "timings_seconds": {
+            "chart": 0.00010808,
+            "full": 5.774506568
+          }
+        }
+      ],
+      "precision": "dd",
+      "process_seconds": 20.66870512533933,
+      "workers": 32
+    },
+    "dp": {
+      "child_sys_seconds": 0.22173099999999998,
+      "child_user_seconds": 3.98089,
+      "driver_timers_seconds": {
+        "overall": 0.34437624,
+        "setup": 0.081839787,
+        "thread_pool": 0.002090639
+      },
+      "library_stderr": "",
+      "points": [
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "archived",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 0.00010579,
+            "full": 0.074047694
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "paper1",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 6.2261e-05,
+            "full": 0.035840582
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "fresh",
+          "previous_visits": 0,
+          "timings_seconds": {
+            "chart": 0.00012888,
+            "full": 0.082605221
+          }
+        },
+        {
+          "functions_vs_separate_process": {
+            "compared": 211,
+            "max_absolute": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "max_scaled": {
+              "at": "1,1",
+              "reference_abs": "10.3100484",
+              "value": "0.0"
+            },
+            "reference": "separate new-process evaluation at the same point and precision"
+          },
+          "point": "archived",
+          "previous_visits": 1,
+          "timings_seconds": {
+            "chart": 5.653e-05,
+            "full": 0.066273231
+          }
+        }
+      ],
+      "precision": "dp",
+      "process_seconds": 0.43257667403668165,
+      "workers": 32
+    }
+  },
+  "phase_definitions": {
+    "end_to_end": "Starts inside already-imported Python before building and checking the exact event registry. Includes loading basis rules, a new evaluator subprocess and its I/O, and mapping all masters. At the 500 GeV event the signed total additionally reads the fixed Born bank, calculates the Laurent weights and contracts. The optional native comparison is timed after the mapped or signed result. The Python interpreter, dependency loading, initial compilation, original native transports and the original Born-weight production are outside this event clock.",
+    "original_run_fresh_process": "The first call is a new evaluator process. full_0 begins after parsing the chart, obtaining all evaluators and creating the worker pool. Repeats full_1/full_2 are the same event and process. Per-weight profiles follow full-vector calls. The process timer encloses startup, setup, all requested calls, output capture and shutdown, before Python parses stdout. CPU fields are child user and system for that entire process. Linux ru_maxrss is a children high-water statistic.",
+    "persistent_process": "One evaluator and one pool of 32 workers process the archived event, paper1, a new rational event and a revisit of the archived point. Point times are inside the executable. Saved separate-process vectors test every complex function. Events and workers on this shared host were not bound to exclusive cores."
+  },
+  "run_matrix": {
+    "archived.dd.32": {
+      "process_peak_rss_kib_linux": 21688,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "103"
+          ],
+          "max_scaled": "5.778751814949432233020767880864070e-30"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.000000000000000000000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.000000000000000000000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "1"
+          ],
+          "max_scaled": "0.000000000000000000000000000000000e+00"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "103"
+          ],
+          "max_scaled": "5.778751814949432233020767880864070e-30"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.014881212264299393,
+        "chart": 9.908e-05,
+        "child_system": 0.08997899999999999,
+        "child_user": 361.62076,
+        "fresh_process_including_output": 18.449937635101378,
+        "full_0": 5.791580808,
+        "full_1": 5.742615171,
+        "overall": 18.426599967,
+        "setup": 0.366987829,
+        "thread_pool": 0.00231031,
+        "weight_1": 0.000117351,
+        "weight_2": 0.001021164,
+        "weight_3": 1.892332637,
+        "weight_4": 4.628199962
+      },
+      "weights_profiled": true
+    },
+    "archived.dp.1": {
+      "process_peak_rss_kib_linux": 18556,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "62"
+          ],
+          "max_scaled": "3.74828130240864099e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01650829892605543,
+        "chart": 5.832e-05,
+        "child_system": 0.023718,
+        "child_user": 3.135743,
+        "fresh_process_including_output": 3.207922736182809,
+        "full_0": 0.934289969,
+        "full_1": 1.117330492,
+        "overall": 3.18497426,
+        "setup": 0.042742538,
+        "thread_pool": 0.000267332,
+        "weight_1": 0.000117351,
+        "weight_2": 0.00014936,
+        "weight_3": 0.216633131,
+        "weight_4": 0.873031695
+      },
+      "weights_profiled": true
+    },
+    "archived.dp.32": {
+      "process_peak_rss_kib_linux": 18612,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "62"
+          ],
+          "max_scaled": "3.74828130240864099e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.013759978115558624,
+        "chart": 5.262e-05,
+        "child_system": 0.025807999999999998,
+        "child_user": 3.821754,
+        "fresh_process_including_output": 0.29796069115400314,
+        "full_0": 0.063906577,
+        "full_1": 0.083271006,
+        "overall": 0.279459213,
+        "setup": 0.041433952,
+        "thread_pool": 0.001925268,
+        "weight_1": 0.000115991,
+        "weight_2": 0.00010944,
+        "weight_3": 0.02140571,
+        "weight_4": 0.066852758
+      },
+      "weights_profiled": true
+    },
+    "archived.dp.8": {
+      "process_peak_rss_kib_linux": 18532,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        },
+        "all_2": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "62"
+          ],
+          "max_scaled": "3.74828130240864099e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "96"
+          ],
+          "max_scaled": "8.34807942422340512e-14"
+        }
+      },
+      "repeats": 3,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01648646965622902,
+        "chart": 5.848e-05,
+        "child_system": 0.027384,
+        "child_user": 4.993019,
+        "fresh_process_including_output": 0.798388603143394,
+        "full_0": 0.154957065,
+        "full_1": 0.185555322,
+        "full_2": 0.18260025,
+        "overall": 0.77837096,
+        "setup": 0.045182969,
+        "thread_pool": 0.000787194,
+        "weight_1": 0.000207821,
+        "weight_2": 0.000221121,
+        "weight_3": 0.046713995,
+        "weight_4": 0.161674123
+      },
+      "weights_profiled": true
+    },
+    "archived.qd.32": {
+      "process_peak_rss_kib_linux": 21676,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.019000530242919922,
+        "chart": 0.0010566,
+        "child_system": 0.5102289999999999,
+        "child_user": 1805.92946,
+        "fresh_process_including_output": 87.23666120879352,
+        "full_0": 86.882555177,
+        "overall": 87.211644914,
+        "setup": 0.322494639,
+        "thread_pool": 0.00238751
+      },
+      "weights_profiled": false
+    },
+    "archived_Z.dd.32": {
+      "process_peak_rss_kib_linux": 21608,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.016757239587605,
+        "chart": 9.0681e-05,
+        "child_system": 0.08621899999999999,
+        "child_user": 114.560998,
+        "fresh_process_including_output": 5.522618652321398,
+        "full_0": 5.150155995,
+        "overall": 5.499587416,
+        "setup": 0.346080427,
+        "thread_pool": 0.00241532
+      },
+      "weights_profiled": false
+    },
+    "archived_Z.dp.8": {
+      "process_peak_rss_kib_linux": 21648,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.016811569221317768,
+        "chart": 4.134e-05,
+        "child_system": 0.015768,
+        "child_user": 0.9100039999999999,
+        "fresh_process_including_output": 0.1850687125697732,
+        "full_0": 0.124202859,
+        "overall": 0.166268035,
+        "setup": 0.041167002,
+        "thread_pool": 0.000609672
+      },
+      "weights_profiled": false
+    },
+    "archived_half_scale.dd.32": {
+      "process_peak_rss_kib_linux": 21712,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01429302990436554,
+        "chart": 0.000105331,
+        "child_system": 0.07567399999999999,
+        "child_user": 123.101148,
+        "fresh_process_including_output": 6.2208488481119275,
+        "full_0": 5.839299407,
+        "overall": 6.195970834,
+        "setup": 0.353068152,
+        "thread_pool": 0.002613611
+      },
+      "weights_profiled": false
+    },
+    "archived_half_scale.dp.8": {
+      "process_peak_rss_kib_linux": 18536,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01443818025290966,
+        "chart": 0.000111581,
+        "child_system": 0.024582999999999997,
+        "child_user": 1.119065,
+        "fresh_process_including_output": 0.22687688376754522,
+        "full_0": 0.152454795,
+        "overall": 0.203110475,
+        "setup": 0.049336925,
+        "thread_pool": 0.000835863
+      },
+      "weights_profiled": false
+    },
+    "archived_uncrossed.dd.32": {
+      "process_peak_rss_kib_linux": 21624,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.016572678461670876,
+        "chart": 7.641e-05,
+        "child_system": 0.068285,
+        "child_user": 121.681761,
+        "fresh_process_including_output": 6.665033334866166,
+        "full_0": 6.295064129,
+        "overall": 6.643526165,
+        "setup": 0.345727856,
+        "thread_pool": 0.002012578
+      },
+      "weights_profiled": false
+    },
+    "archived_uncrossed.dp.8": {
+      "process_peak_rss_kib_linux": 18564,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.013208115473389626,
+        "chart": 4.349e-05,
+        "child_system": 0.014780999999999999,
+        "child_user": 1.162383,
+        "fresh_process_including_output": 0.2335945013910532,
+        "full_0": 0.17036786,
+        "overall": 0.214995595,
+        "setup": 0.043345611,
+        "thread_pool": 0.000713954
+      },
+      "weights_profiled": false
+    },
+    "fresh.dd.32": {
+      "process_peak_rss_kib_linux": 21648,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.0139625184237957,
+        "chart": 9.015e-05,
+        "child_system": 0.049319999999999996,
+        "child_user": 122.402601,
+        "fresh_process_including_output": 6.280821450985968,
+        "full_0": 5.905263375,
+        "overall": 6.25907125,
+        "setup": 0.351033673,
+        "thread_pool": 0.001958418
+      },
+      "weights_profiled": false
+    },
+    "fresh.dp.8": {
+      "process_peak_rss_kib_linux": 18540,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "83"
+          ],
+          "max_scaled": "5.83704861811299824e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "62"
+          ],
+          "max_scaled": "2.84355838317333844e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "83"
+          ],
+          "max_scaled": "5.83704861811299824e-14"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.016835330054163933,
+        "chart": 3.681e-05,
+        "child_system": 0.018667,
+        "child_user": 3.218644,
+        "fresh_process_including_output": 0.5121597126126289,
+        "full_0": 0.123413204,
+        "full_1": 0.167816198,
+        "overall": 0.491985588,
+        "setup": 0.041889785,
+        "thread_pool": 0.000585292,
+        "weight_1": 0.000194761,
+        "weight_2": 0.000115471,
+        "weight_3": 0.039377914,
+        "weight_4": 0.118187162
+      },
+      "weights_profiled": true
+    },
+    "fresh.qd.32": {
+      "process_peak_rss_kib_linux": 21712,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.017461802810430527,
+        "chart": 0.000903374,
+        "child_system": 0.282024,
+        "child_user": 1774.626862,
+        "fresh_process_including_output": 99.07224860787392,
+        "full_0": 98.69472545,
+        "overall": 99.031948967,
+        "setup": 0.329104373,
+        "thread_pool": 0.004296768
+      },
+      "weights_profiled": false
+    },
+    "paper1.dd.32": {
+      "process_peak_rss_kib_linux": 21704,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.014575071632862091,
+        "chart": 0.00010844,
+        "child_system": 0.049033,
+        "child_user": 67.621469,
+        "fresh_process_including_output": 3.2823940850794315,
+        "full_0": 2.900931674,
+        "overall": 3.259488949,
+        "setup": 0.355591653,
+        "thread_pool": 0.0022446
+      },
+      "weights_profiled": false
+    },
+    "paper1.dp.8": {
+      "process_peak_rss_kib_linux": 18480,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "3",
+            "65"
+          ],
+          "max_scaled": "5.20646068415550578e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "65"
+          ],
+          "max_scaled": "5.20646068415550578e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "8"
+          ],
+          "max_scaled": "2.60657977537385497e-16"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.013261874206364155,
+        "chart": 4.473e-05,
+        "child_system": 0.014803,
+        "child_user": 1.748028,
+        "fresh_process_including_output": 0.3131452137604356,
+        "full_0": 0.078783488,
+        "full_1": 0.092135864,
+        "overall": 0.294975068,
+        "setup": 0.043393101,
+        "thread_pool": 0.000732293,
+        "weight_1": 9.966e-05,
+        "weight_2": 7.7941e-05,
+        "weight_3": 0.020824147,
+        "weight_4": 0.058532504
+      },
+      "weights_profiled": true
+    },
+    "paper1.qd.32": {
+      "process_peak_rss_kib_linux": 24740,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01658549066632986,
+        "chart": 0.000600163,
+        "child_system": 0.33285899999999996,
+        "child_user": 880.870493,
+        "fresh_process_including_output": 41.04898338764906,
+        "full_0": 40.708584809,
+        "overall": 41.022076885,
+        "setup": 0.308063224,
+        "thread_pool": 0.001993629
+      },
+      "weights_profiled": false
+    },
+    "paper1_uncrossed.dd.32": {
+      "process_peak_rss_kib_linux": 21656,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.018220427446067333,
+        "chart": 9.0681e-05,
+        "child_system": 0.080082,
+        "child_user": 50.683422,
+        "fresh_process_including_output": 2.867533965036273,
+        "full_0": 2.491852444,
+        "overall": 2.843168574,
+        "setup": 0.348369317,
+        "thread_pool": 0.00230024
+      },
+      "weights_profiled": false
+    },
+    "paper1_uncrossed.dp.8": {
+      "process_peak_rss_kib_linux": 21668,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.017466792836785316,
+        "chart": 5.3041e-05,
+        "child_system": 0.012895,
+        "child_user": 0.48908599999999997,
+        "fresh_process_including_output": 0.1242636488750577,
+        "full_0": 0.063807236,
+        "overall": 0.106121334,
+        "setup": 0.041434863,
+        "thread_pool": 0.000582683
+      },
+      "weights_profiled": false
+    },
+    "s4.dd.32": {
+      "process_peak_rss_kib_linux": 18584,
+      "repeated_evaluation": {},
+      "repeats": 1,
+      "timings_seconds": {
+        "all_python_event_checks": 0.013215254992246628,
+        "chart": 7.234e-05,
+        "child_system": 0.307181,
+        "child_user": 152.989835,
+        "fresh_process_including_output": 9.495187903754413,
+        "full_0": 9.104691518,
+        "overall": 9.470539921,
+        "setup": 0.362284169,
+        "thread_pool": 0.00242443
+      },
+      "weights_profiled": false
+    },
+    "s4.dp.8": {
+      "process_peak_rss_kib_linux": 18496,
+      "repeated_evaluation": {
+        "all_1": {
+          "function": [
+            "4",
+            "62"
+          ],
+          "max_scaled": "2.00971834711523221e-14"
+        },
+        "weight_1": {
+          "function": [
+            "1",
+            "1"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_2": {
+          "function": [
+            "2",
+            "2"
+          ],
+          "max_scaled": "0.00000000000000000e+00"
+        },
+        "weight_3": {
+          "function": [
+            "3",
+            "62"
+          ],
+          "max_scaled": "1.96205025865254988e-14"
+        },
+        "weight_4": {
+          "function": [
+            "4",
+            "62"
+          ],
+          "max_scaled": "2.00971834711523221e-14"
+        }
+      },
+      "repeats": 2,
+      "timings_seconds": {
+        "all_python_event_checks": 0.01342681609094143,
+        "chart": 4.9231e-05,
+        "child_system": 0.012844,
+        "child_user": 3.763073,
+        "fresh_process_including_output": 0.6350132515653968,
+        "full_0": 0.182324948,
+        "full_1": 0.196914239,
+        "overall": 0.615906972,
+        "setup": 0.041669173,
+        "thread_pool": 0.000738763,
+        "weight_1": 0.000149501,
+        "weight_2": 0.00010118,
+        "weight_3": 0.032827457,
+        "weight_4": 0.160521818
+      },
+      "weights_profiled": true
+    }
+  }
+}
