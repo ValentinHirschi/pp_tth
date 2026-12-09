@@ -17,7 +17,7 @@
  "error_scope": {
   "kind": "estimated, not rigorous: linear worst-case sum over every master cell of |dS/dRe| + |dS/dIm| times the cell error, cells treated as uncorrelated (the published, conservative error)",
   "new_cells": "3-5-line masters at eps^1, eps^2, eps^3: empirical 5 x |primary - secondary| between two representations computed with the same evaluator (secdec1l.py, P_HI = 3); common-mode errors of the evaluator, of shared pinch integrals and of the shared definitions are not covered by the spread",
-  "calibration": "the factor 5 is empirical, chosen after comparing with independent lower-order references (OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator)",
+  "calibration": "the factor 5 is empirical, chosen after comparing with independent lower-order references (OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator). The 0.973 triangle result is historical: the later independent refinement resolved the shared boxes gg 49..69 and found three genuine eps^3 exceedances, gg 60, 49, 54 at 2.218, 1.777, 1.168 sigma5 (common mode), qualified separately in refinement.component_error_qualification",
   "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: exact-table error",
   "flavour_errors": "separate linear errors of nl0, nl1, nl2 from the exact derivatives with respect to every cell (same cell errors); they are not additive: use the total's own error for the total",
   "correlated_diagnostic": "independent review: propagating errors per raw integration record (shared pinch integrals enter several masters with opposite signs, e.g. the gg 44 box pinch in gg 44, 71, 75) gives 8.9-9.4x (gg) and ~80x (q qbar) smaller errors; diagnostic only, the published error stays the conservative uncorrelated sum",
@@ -3179,6 +3179,197 @@
     30
    ],
    "pre_edit_qqbar_all_verified_indep_at_eps3": true
+  }
+ },
+ "refinement": {
+  "milestone": "fixtures/refinement_milestone.json",
+  "sha256": "0bb4431262736295a28d3d328de0fc39a9ccae8505cbb2500ec30ba234c8f06a",
+  "completed_utc": "2026-12-09T12:32:12Z",
+  "scope": "independent follow-up after the review (zero secdec1l, high-dimension shift, exact recurrences, Gauss-Legendre); non-blocking supplement. No production integration was rerun and no new review was commissioned. The published values and errors are unchanged: the native campaign result with its original (conservative, uncorrelated) error remains the public standard",
+  "coverage_eps3": {
+   "gg": {
+    "columns_checked": "82/82",
+    "by_tier": {
+     "elem_1_2": 13,
+     "tight": 64,
+     "medium": 0,
+     "macro": 5,
+     "unchecked": 0
+    },
+    "value_fraction_tight_or_medium": 0.6906756737054754,
+    "error_fraction_tight_or_medium": 0.6808703552393633
+   },
+   "qqbar": {
+    "columns_checked": "33/33 (from the review)"
+   },
+   "three_to_five_line_masters_tight": "64/69; the D6 parts of the five top pentagons gg 70, 71, 72, 74, 75 stay macro (checked at macro level by the review)"
+  },
+  "component_error_qualification": {
+   "statement": "the archived five-spread scalar model undercovers three shared gg boxes at eps^3 (common-mode evaluator bias, confirmed by an ultrafine post-unblinding re-verification). For these cells the qualified error is the independent residual plus its radius; re-propagating S[1] with them adds `added` to the published errors, and substituting the three ultrafine values shifts S[1] by S1_shift. Both are far below the published error, which is kept",
+   "radius_definition": "|ultrafine - prefrozen| + triangle-pinch self difference + |C - B| of the D6 part",
+   "sigma5_exceedances": [
+    "49",
+    "54",
+    "60"
+   ],
+   "boxes": {
+    "49": {
+     "key": "79e4cfbe45cb8ca1",
+     "sigma5": 2.0860565578376808e-10,
+     "residual_prefrozen": 3.709510784425748e-10,
+     "residual_over_sigma5": 1.7782407531034883,
+     "sigma_independent_prefrozen": 5.90454504299192e-09,
+     "residual_over_sigma5_plus_sigma_independent": 0.06068083329221166,
+     "residual_ultrafine": 3.707162085019511e-10,
+     "radius_ultrafine": 7.203357245234565e-13,
+     "qualified_error": 3.7143654422647454e-10,
+     "qualified_over_sigma5": 1.7805679468800701,
+     "residual_ultrafine_over_sigma5": 1.7771148491113782
+    },
+    "54": {
+     "key": "c480610b121986ae",
+     "sigma5": 3.381056327637541e-10,
+     "residual_prefrozen": 3.9475840124298497e-10,
+     "residual_over_sigma5": 1.1675593749093678,
+     "sigma_independent_prefrozen": 3.7190972777446445e-09,
+     "residual_over_sigma5_plus_sigma_independent": 0.09729816574382737,
+     "residual_ultrafine": 3.949730272442339e-10,
+     "radius_ultrafine": 5.646254126097878e-13,
+     "qualified_error": 3.9553765265684373e-10,
+     "qualified_over_sigma5": 1.1698641321755776,
+     "residual_ultrafine_over_sigma5": 1.1681941646923553
+    },
+    "60": {
+     "key": "48859a9a1d867020",
+     "sigma5": 9.124560498140785e-11,
+     "residual_prefrozen": 2.0219476653246482e-10,
+     "residual_over_sigma5": 2.2159397877154072,
+     "sigma_independent_prefrozen": 3.892562127989401e-09,
+     "residual_over_sigma5_plus_sigma_independent": 0.050754147811667594,
+     "residual_ultrafine": 2.0240748160064375e-10,
+     "radius_ultrafine": 9.709255760684193e-13,
+     "qualified_error": 2.0337840717671216e-10,
+     "qualified_over_sigma5": 2.228911816828355,
+     "residual_ultrafine_over_sigma5": 2.21827102403328
+    }
+   },
+   "max_residual_over_sigma5_other_18_boxes": 0.5346449722808848,
+   "errors": {
+    "gg/bare": {
+     "total": {
+      "published": 4.535502087616918e-07,
+      "qualified": 4.535502497155089e-07,
+      "added": 4.09538171066463e-14
+     },
+     "nl0": {
+      "published": 4.536318797880876e-07,
+      "qualified": 4.5363192074190477e-07,
+      "added": 4.095381715958586e-14
+     },
+     "nl1": {
+      "published": 1.6337892885698836e-11,
+      "qualified": 1.6337892885698836e-11,
+      "added": 0.0
+     },
+     "nl2": {
+      "published": 8.893308926840998e-24,
+      "qualified": 8.893308926840998e-24,
+      "added": 0.0
+     }
+    },
+    "gg/renormalized": {
+     "total": {
+      "published": 3.9010934852553196e-07,
+      "qualified": 3.9010938947934907e-07,
+      "added": 4.09538171066463e-14
+     },
+     "nl0": {
+      "published": 3.8322109194429573e-07,
+      "qualified": 3.8322113289811284e-07,
+      "added": 4.09538171066463e-14
+     },
+     "nl1": {
+      "published": 1.3776514076690476e-09,
+      "qualified": 1.3776514076690476e-09,
+      "added": 0.0
+     },
+     "nl2": {
+      "published": 2.814570145891772e-23,
+      "qualified": 2.814570145891772e-23,
+      "added": 0.0
+     }
+    }
+   },
+   "S1_shift": {
+    "gg/bare": 8.681944052568724e-14,
+    "gg/renormalized": 8.670841822322473e-14
+   },
+   "check": "qualify_components.py (run by --check): recomputes every residual from fixtures/masters_eps3.json and fixtures/refinement_boxes.json, requires the exceedance set to equal the ultrafine set, and re-propagates the errors"
+  },
+  "coherent_replacement_gg": {
+   "scenario": "S4: exact eps^4 + 23 triangles + all 34 boxes propagated into all 12 pentagons + the D6 parts of the 7 target pentagons replaced by the independent values (eps^1..eps^3)",
+   "results": {
+    "gg/renormalized": {
+     "published": -0.2902408293017806,
+     "substituted": -0.29024083059914685,
+     "shift": -1.2973667695703739e-09,
+     "shift_over_published_error": -0.003325649012190906,
+     "shift_nl0": -1.327150722651993e-09,
+     "shift_nl1": 5.956810023542702e-12,
+     "shift_nl2": 0.0
+    },
+    "gg/bare": {
+     "published": -0.45015043987045744,
+     "substituted": -0.4501504410155926,
+     "shift": -1.145135763991334e-09,
+     "shift_over_published_error": -0.0025248268920829006,
+     "shift_nl0": -1.1453036852238085e-09,
+     "shift_nl1": 3.3591835910118384e-14,
+     "shift_nl2": 0.0
+    }
+   },
+   "dominant": "gg 77 D6 (about 97 % of the shift); the six minor pentagons together shift gg/renormalized by -6.4e-12 and gg/bare by -9.5e-13",
+   "digits": "the native and the substituted central gg values agree through eight significant digits (-0.29024083, -0.45015044). This is an observed agreement of two central values, not an eight-digit guarantee: the published conservative error supports 6-7 digits"
+  },
+  "conditional_coherent_radius_gg": {
+   "renormalized": 8.865309063259248e-10,
+   "bare": 9.959600786287623e-10,
+   "scope": "B2: correlated raw-record L1 radius after substituting the independent D6 parts of the 7 pentagons and the 21 boxes. It applies to those independently substituted gg inputs, not to the published native values, and it does not replace the published error"
+  },
+  "disclosures": {
+   "shared_inputs": "native IBP weights and numerators, OneLOop eps^-2..eps^0 (pp_tth 806e96a), the archived binary64 chart and the master definitions; triangle pinches from the review's part 4B",
+   "precision_variation": {
+    "pentagon_eps3_sigma_independent_range": [
+     1.3753857426260972e-08,
+     3.471595652006909e-08
+    ],
+    "box_eps3_sigma_independent_prefrozen_range": [
+     1.306862426580916e-09,
+     6.446585562228045e-08
+    ],
+    "ultrafine_radius_three_boxes_max": 9.709255760684193e-13
+   },
+   "pre_exposure": "Before starting new numerical integration, the review sub-agent read the completed review milestone one-loop-square-500-positive-review.json (containing candidate S[1] values/errors, Part 4D macro results on gg 77, and residual sensitivity tables for gg 73, 76, 78, 79, 80, 81) and ran one read-only geometry/pinch inspection script that printed raw d6-c/d6-d values and candidate primary eps^3 / sigma5 for gg 77, 73, 76, 78, 79, 80, 81.",
+   "blind_protocol": "Both production scripts (step1_validate_prefreeze_boxes.py and step2_compute_prefreeze_seven_pentagons.py) never open masters_eps3.json or results/raw/*. They calibrate their independently diagnosed error models solely against lower orders (OneLOop eps^-2..0 and transport eps^1..2) and internal multi-configuration convergence / UV-pole cancellation, and write pre-frozen JSON outputs whose SHA256 hashes are verified before step3_compare_and_propagate_S1.py performs any unblinded comparison.",
+   "ultrafine_after_unblinding": "the ultrafine re-verification of gg 49, 54, 60 was run after the comparison"
+  },
+  "limitations": [
+   "No new kinematic point was evaluated (archived 500 GeV binary64 chart only); binary64 vs exact-decimal chart offset remains outside the master uncertainty budget.",
+   "Native IBP master weights, numerators, and OneLOop eps^-2..0 values remain shared upstream inputs from pp_tth 806e96a.",
+   "The 5 top pentagons gg 70, 71, 72, 74, 75 (already checked at macro level in frozen Part 4D, with tight box pinches verified in Part 4C and refined boxes in Step 1) and the 2 non-bank boxes f4222915b55c6331, 79753d... were not re-integrated in this strictly targeted 7-pentagon follow-up; they now form the leading coherent residual drivers (~1.7e-10 max individual, 8.87e-10 L1 total in gg/ren).",
+   "Three boxes among gg 49..69 (gg 49, 54, 60) genuinely exceed candidate safety=5 at eps^3 by 1.17x-2.22x due to common-mode secdec1l bias; while negligible (~1e-12) in S[1], this should be documented alongside Qualification #1 in any methodological error-model discussion.",
+   "Targets were disclosed as seen prior to pre-freezing from the completed review milestone and one geometry/pinch inspection; pre-frozen numerical scripts ran strictly blind to masters_eps3.json and raw/*."
+  ],
+  "timing": {
+   "wall_s": 61.248,
+   "cpu_s": 59.724
+  },
+  "reproducible": {
+   "public": "python -B one_loop_squared/eps1_500gev/release_eps1.py --check (component qualification from the tracked fixtures)",
+   "private_evidence": {
+    "evidence_dir": "checks/native-campaign/post-maintenance-20261209T0909Z/one-loop-square-500-seven-pentagon-refinement",
+    "run_all": "cd checks/native-campaign/post-maintenance-20261209T0909Z/one-loop-square-500-seven-pentagon-refinement && for s in step1_validate_prefreeze_boxes.py step2_compute_prefreeze_seven_pentagons.py step3_compare_and_propagate_S1.py step3b_verify_box_exceedances.py build_refinement_milestone.py; do OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python3 -B \"$s\"; done"
+   }
   }
  },
  "costs_and_provenance": {

@@ -206,6 +206,64 @@ class ReviewFindings(unittest.TestCase):
             self.assertIn("review", out)
 
 
+class RefinementQualification(unittest.TestCase):
+    """The post-review refinement: separate component qualification of gg 49, 54, 60; values and errors unchanged."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = json.loads(R.RELEASE.read_text())
+        cls.rm = json.loads((R.FIX / "refinement_milestone.json").read_text())
+
+    def fails(self, doc):
+        f = []
+        R.check_refinement(doc, self.rm, f)
+        return f
+
+    def test_pinned_and_consistent(self):
+        self.assertEqual(R.sha(R.FIX / "refinement_milestone.json"), R.REFINEMENT_SHA256)
+        self.assertEqual(self.fails(self.doc), [])
+        q = self.doc["refinement"]["component_error_qualification"]
+        self.assertEqual(q["sigma5_exceedances"], ["49", "54", "60"])
+        for c, r in (("60", 2.218), ("49", 1.777), ("54", 1.168)):
+            self.assertAlmostEqual(q["boxes"][c]["residual_ultrafine_over_sigma5"], r, places=3)
+            self.assertLess(q["boxes"][c]["radius_ultrafine"], 1e-12)
+        self.assertIn("not to the published native values", self.doc["refinement"]["conditional_coherent_radius_gg"]["scope"])
+        self.assertIn("not an eight-digit guarantee", self.doc["refinement"]["coherent_replacement_gg"]["digits"])
+        self.assertIn("historical", self.doc["error_scope"]["calibration"])
+
+    def test_corruptions_detected(self):
+        for mut in (lambda r: r["component_error_qualification"]["sigma5_exceedances"].pop(),
+                    lambda r: r["component_error_qualification"]["boxes"]["60"].update(residual_ultrafine_over_sigma5=0.9),
+                    lambda r: r["component_error_qualification"]["errors"]["gg/renormalized"]["total"].update(added=1e-9),
+                    lambda r: r["component_error_qualification"]["S1_shift"].update({"gg/bare": 1e-9}),
+                    lambda r: r["coherent_replacement_gg"]["results"]["gg/renormalized"].update(substituted=-0.2902409)):
+            d = copy.deepcopy(self.doc)
+            mut(d["refinement"])
+            self.assertTrue(self.fails(d))
+
+    def test_refinement_pin_refused(self):
+        with FixtureCopy() as fc:
+            b = fc.json("refinement_boxes.json")
+            b["gg"]["60"]["eps3_independent"][0] += 1e-9
+            fc.write_json("refinement_boxes.json", b)
+            m = fc.json("refinement_milestone.json")
+            m["status"] += " "
+            (fc.fix / "refinement_milestone.json").write_text(json.dumps(m))
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 2, out)
+            self.assertIn("refinement", out)
+
+    def test_changed_independent_value_detected(self):
+        """A pre-frozen box value moved so that a fourth box exceeds sigma5: the qualification step refuses."""
+        with FixtureCopy() as fc:
+            b = fc.json("refinement_boxes.json")
+            b["gg"]["59"]["eps3_independent"][0] += 1e-8
+            fc.write_json("refinement_boxes.json", b)
+            rc, out = cli("--check", "--fast", "--no-manifest", "--fixtures", fc.fix)
+            self.assertEqual(rc, 2, out)
+            self.assertIn("exceedances", out)
+
+
 class ReleaseDocRefusals(unittest.TestCase):
     """Corruptions of the signed results document are refused (fast, no pipeline)."""
 

@@ -8,6 +8,8 @@ summed over colour and the 16 HV helicities, with no average. Both channels (q q
 
 An independent physics review checked the result. It found the numerical values **VERIFIED**, the modelled errors **PASS WITH QUALIFICATIONS** and the reproducibility **PASS WITH PROVENANCE QUALIFICATIONS**. Its qualifications and how each was resolved are under [Review](#review).
 
+A later independent [refinement](#independent-refinement-after-the-review) checked the remaining gg masters. After it, all 82 gg columns and all 33 q q̄ columns have independent ε³ checks, and 64 of the 69 distinct 3–5-line masters are in the tight tier. It found three shared gg boxes whose ε³ error the factor-5 model undercovers. Those cells are qualified separately, and the published values and errors are unchanged.
+
 It is **not** the Born–two-loop interference 2Re⟨M0|M2⟩ and not a complete double virtual. It is not a CDR result and adds no finite-amplitude coverage: M1 through ε² is the released one, and only the ε³ coefficient of M1 (needed for S[1]) is new. Everything in `500gev-positive` is unchanged:
 
 - its S[n ≤ 0] and n_l² values,
@@ -112,7 +114,17 @@ The review evaluated all 23 triangles at ε³ with independent code that shares 
 |---:|---:|---:|---:|
 | 0.487 | 0.754 | 0.850 | **0.973** |
 
-The worst columns are gg 20 / q q̄ 16; gg 17 / q q̄ 14 reach 0.936. 20 of the 23 triangles exceed the raw two-representation spread at ε³. This is a common-mode bias of the shared evaluator (its double-exponential cutoff), which the spread cannot see. **Factor 5 still covers every checked master**, but with less than 3% margin on the worst triangle.
+The worst columns are gg 20 / q q̄ 16; gg 17 / q q̄ 14 reach 0.936. 20 of the 23 triangles exceed the raw two-representation spread at ε³. This is a common-mode bias of the shared evaluator (its double-exponential cutoff), which the spread cannot see. At the review, **factor 5 still covered every checked master**, with less than 3% margin on the worst triangle. This triangle result stands as historical.
+
+The [refinement](#independent-refinement-after-the-review) later resolved the 21 shared boxes gg 49–69 to 1e−13…1e−10. **It found three genuine ε³ exceedances of factor 5:**
+
+| Box | \|primary − independent\| / σ₅ | Multiple of the raw spread |
+|---|---:|---:|
+| gg 60 | 2.218 | 11.1× |
+| gg 49 | 1.777 | 8.9× |
+| gg 54 | 1.168 | 5.8× |
+
+Both representations are biased in the same direction (cos +0.988…+0.996). This is the same common-mode evaluator bias. Their component errors are qualified [below](#component-error-qualification-gg-49-54-60). The effect on S[1] is ≤ 1e−13.
 
 ### Common integrals and evaluator
 
@@ -124,6 +136,8 @@ Both representations use the same evaluator, the public `physical_box_pentagon/s
 ### gg 77, the D6 pentagon spread
 
 The λ = 2 D6 integral of gg 77 (tag `c`, record `51f4e68ea285a065-d6-c`) is not converged internally: its `err_sum` is 0.289, against 0.029 for tag `d`. Its spread to tag `d` sets the gg 77 ε³ error, σ₅ = 7.1e−5. That cell carries **36%** of the gg ε³ master error and is the largest correlated raw-record driver. The review's coarse D = 8 check confirms gg 77 to < 3e−3 but does not tighten σ₅.
+
+The refinement determined this D6 integral independently to 1.5e−9 at ε². At ε³, the full gg 77 primary is off by 1.46e−5 (0.21 σ₅) and the secondary by 5.9e−7. So σ₅ covers it. gg 77 accounts for about 97% of the coherent replacement shift (below).
 
 ### Correlations (diagnostic, from the review)
 
@@ -202,17 +216,20 @@ The campaign summary divided single-helicity shifts by the spin-summed error (56
 
 ## Coverage of the independent checks
 
-At ε³ the review used independent code that does not use `secdec1l`.
+At ε³ the review used independent code that does not use `secdec1l`. The first two rows are the state at the review. The refinement row is the state after it.
 
 | | Columns checked | Tiers | ε³ value checked | ε³ error checked | Tight + medium (value / error) |
 |---|---|---|---:|---:|---:|
 | **gg** | **76 / 82** | 13 exact (1–2-line), 36 tight, 12 medium, 15 macro, **6 unchecked** | 96.98% | 99.34% | 59.9% / 31.4% |
 | **q q̄** | **33 / 33** | 11 exact, 18 tight, 4 macro | 100% | 100% | 76.5% / 52.1% |
+| **gg after the refinement** | **82 / 82** | 13 exact, **64 tight**, 0 medium, 5 macro, **0 unchecked** | 100% | 100% | 69.1% / 68.1% |
+
+After the refinement, only the D6 parts of the five top pentagons gg 70, 71, 72, 74 and 75 remain at macro level.
 
 - **Tight (precision level).** The independent precision resolves σ₅. This tier includes all 23 triangles and the 12 Cheng–Wu boxes gg 36–47.
 - **Medium / macro (coarse).** These use finite-ε Cauchy-circle quadrature with self-convergence of 2e−6…5e−3 (9 near-threshold boxes, the 6 checked pentagons gg 70, 71, 72, 74, 75, 77). They confirm the value, sign and sheet and rule out an O(1e−3) bias, but they do not tighten σ₅.
   In a coarse check the σ₅ ratio is not meaningful. Examples: gg 54 differs by 2.7e−9 (8.0 σ₅) against an independent self-convergence of 4.2e−8; gg 68 differs by 1.0e−5 (4.8e4 σ₅) against 1.7e−5. All coarse box differences are within the independent self-convergence. For the pentagons gg 72, 74 and 77, the difference to the primary is 1.05–1.19× the independent self-convergence, all ≤ 2.5e−3. These checks therefore confirm the value and sheet at that level only.
-- **Unchecked.** Six minor gg pentagons: gg 73, 76, 78, 79, 80, 81. Together their ε³ error sensitivity is **4.42e−11**: 0.66% of the gg ε³ error and 0.011% of the gg S[1] error.
+- **Unchecked at the review.** These are now checked by the refinement. Six minor gg pentagons: gg 73, 76, 78, 79, 80, 81. Together their ε³ error sensitivity is **4.42e−11**: 0.66% of the gg ε³ error and 0.011% of the gg S[1] error.
 - **Per order.**
   - ε⁻²…ε²: every 3–5-line master is compared with OneLOop and the released transport (the calibration above).
   - ε³: as in the table.
@@ -232,6 +249,7 @@ At ε³ the review used independent code that does not use `secdec1l`.
 | Wrong parent / index (swap ε³ of gg 70↔71, gg 41↔44, q q̄ 31↔32; +10⁻³ on gg 70, q q̄ 31) | — (internal sensitivity) | Everything | 40–9,640 σ; zero in the other channel |
 | μ law (bare S[1] at μ = m_t vs Σ(2L)ᵏ/k! S[1−k]) | Independent of the master values | Weights, projector | 5e−12 relative |
 | Decomposition S[1] = known(M₋₁…M₂) + r Re V₃ | Algebraic | Everything | residual ≤ 1.1e−16 |
+| **Refinement, zero-secdec1l** (pre-frozen before comparison) | Code, method (recursive dimension shift to D = 14/16, exact rational recurrences, polynomial deformation, Gauss–Legendre) | Definitions, chart, weights, OneLOop; the review's triangle pinches | 7 target pentagons at 0.20–0.30 σ₅; 18 of 21 shared boxes ≤ 0.535 σ₅; gg 60, 49, 54 at 2.218, 1.777, 1.168 σ₅ (qualified) |
 | Same-event fresh integrations (`--fresh`, and 3 pre-edit records) | New processes from scratch | Same evaluator, settings and definitions | Bit-identical to the stored records |
 
 ## Shared inputs
@@ -284,6 +302,12 @@ The review checked them for internal consistency:
   - The 16 controls and the μ law are within their bounds.
 - **Frozen campaign.** S[1], the pairs and the helicities must equal the frozen campaign values to 1e−13, and the errors to 1e−9.
 - **Review.** The values must agree with the review's independent reconstruction to 4e−15. The errors, flavour error bars and per-helicity wrong-sheet ranges must agree with the review's. The corrected tadpole/bubble shift must stay ≤ 1e−14.
+- **Refinement.** The refinement milestone is pinned (0bb44312…). `qualify_components.py` does the following:
+  - recomputes every gg 49–69 ε³ residual from the frozen primaries and the pre-frozen independent values;
+  - requires that exactly gg 49, 54 and 60 exceed σ₅, with the ratios equal to the refinement's to 1e−6;
+  - requires the qualified errors to add ≤ 1e−12 and the three-cell substitution to shift S[1] by ≤ 1e−12.
+
+  The coherent replacement must be consistent with the published value, and the two central values must agree to 8 significant digits.
 - **Signed results.** Equality (1e−12) with the tracked `results_eps1.json`.
 
 The tests corrupt copies of the inputs and require a refusal (exit 2) or a failure (exit 1):
@@ -306,7 +330,7 @@ The campaign ran on the shared login node itphlies (384 cores, load 342–532, n
 | Scope | Measured | How it was measured |
 |---|---|---|
 | **Cached contraction**: masters from the stored integrations, stored weights, 18 assemblies, controls | campaign 7.8 s; review sandbox 11.8 s; this package ≈ 10–15 s | Wall clock of each replay. The review sandbox ran defs, elementary, collect `--safety 5`, controls and summarize from the frozen campaign, with no integration and no native code, and found 0 ULP S[1] difference. This package's replay also runs records_check, helicity and the corrected-table variant. |
-| **Same-event fresh spot check**: gg 20 triangle and gg 38 box re-integrated from scratch (`--fresh`) | Clean `git archive` of 825db5d: triangle 11.3 s wall / 7.8 CPU-s, box 835 s wall / 751 CPU-s, total 848 s | Per-record wall/CPU on a host at load ≈ 520. Both are bit-identical to the stored records. This does not change the published values. |
+| **Same-event fresh spot check**: gg 20 triangle and gg 38 box re-integrated from scratch (`--fresh`) | Clean `git archive` of 825db5d: triangle 11.3 s wall / 7.8 CPU-s, box 835 s wall / 751 CPU-s, total 848 s | Per-record wall/CPU on a host at load ≈ 520. Both are bit-identical to the stored records. It was repeated from a clean `git archive` of a78eda7, which uses the start-time driver hash: triangle 6.4 s, box 782 s wall / 757 CPU-s, again bit-identical. This does not change the published values. |
 | Pre-edit records re-integrated (gg 1658263a…, 3a59fc01…, 618b04cc…) | 765–791 s wall / 732–760 CPU-s each, 3 workers | Bit-identical (Laurent coefficients and evaluation counts) to the stored records stamped with the pre-edit driver hash |
 | **Complete fresh integration** at this event | **167 runs, 30,147.1 CPU-s**, 1.43e10 integrand evaluations; of these **155 runs (29,442.6 CPU-s) enter the result** and 12 superseded λ = 2 D6 pentagon runs (tag `a`, 704.5 CPU-s) do not | Sum of per-process CPU time recorded in each integration record |
 | Same, end-to-end wall | **1,861 s** (10:52:02 → 11:23:03 UTC), ≤ 46 concurrent workers | **Reconstructed** from the job start/end log `logs/pids.txt` (`fixtures/campaign_timing.json`, 1 s resolution). The private campaign README states 36 workers. |
@@ -356,9 +380,10 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 - No new finite-amplitude coverage: M1 through ε² is the released one.
 - No other event, energy or scale besides the μ = m_t control. The authors' 1 TeV event is a separate study.
 - No rigorous error bound.
-- The ε³ margin of the empirical factor 5 is < 3% on the worst triangle.
-- Six minor gg pentagons are not independently checked at ε³ (residual 4.42e−11).
-- The 15 medium/macro checks do not tighten σ₅.
+- The empirical factor 5 does not cover every cell. Its ε³ margin is < 3% on the worst triangle, and it undercovers the shared boxes gg 60, 49 and 54 (2.218, 1.777, 1.168 σ₅). Those three are qualified separately.
+- No eight-digit guarantee. The native and substituted central values agree through 8 significant digits, but the published conservative error supports 6–7.
+- The B2 coherent radius of 8.9e−10 applies to the independently substituted inputs. It is not the error of the published values.
+- The D6 parts of the five top gg pentagons are checked only at macro level and do not tighten σ₅.
 - The chart offset, correlations and ≈ 1e−12 projection/numerator roundoff are not in the budget.
 
 ## Files
@@ -370,10 +395,11 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 | `defs.py`, `elementary.py`, `eval3.py`, `collect.py`, `square.py`, `assemble_square.py`, `controls.py`, `summarize.py` | Campaign pipeline, with path roots changed and the review corrections |
 | `helicity.py` | Per-helicity errors, largest cells, wrong-sheet test against matching errors, separate flavour errors (new) |
 | `records_check.py` | Record identity check, independent of the driver hash (new) |
+| `qualify_components.py` | Component-error qualification of gg 49–69 at ε³ from the refinement (new) |
 | `paths.py` | Repository root and work directory (`EPS1_WORKDIR`) |
 | `regen_weights.sh` | Native weights build, export and comparison |
 | `launch.sh`, `jobs-1..4.txt` | Integration job lists as run |
-| `archive_eps1.py`, `digest_review.py` | Maintainer: campaign → fixtures, review → fixtures |
+| `archive_eps1.py`, `digest_review.py` | Maintainer: campaign → fixtures; review and refinement → fixtures (`--refinement`) |
 | `test_release_eps1.py` | Replay, corruption/refusal and clean `git archive` tests |
 | `fixtures/weights_*_L5.json.gz` | Native depth-5 weights (both channels) |
 | `fixtures/weights_*_L5_subset.json.gz` | Closed-light-quark subset |
@@ -382,6 +408,7 @@ The shipped `eval3.py` now records the driver hash at process start. If the file
 | `fixtures/{definitions,elementary,masters_eps3,controls,campaign_summary}.json` | Frozen intermediates and results |
 | `fixtures/campaign_timing.json` | Job log and build/export log lines |
 | `fixtures/review_milestone.json`, `fixtures/review_tables.json` | Independent review: verbatim milestone (SHA-256 0c1c322e…), independent tadpole/bubble values, correlation tables |
+| `fixtures/refinement_milestone.json`, `fixtures/refinement_boxes.json` | Independent refinement: verbatim milestone (SHA-256 0bb44312…), pre-frozen ε³ values of gg 49–69 and the ultrafine re-verification of gg 49, 54, 60 |
 | `fixtures/origin.json`, `fixtures/manifest.json` | Frozen pins, private-source hashes, file manifest |
 | `../../examples/one_loop_squared_eps1_weights.rs` | Native weight exporter |
 
@@ -411,10 +438,85 @@ How each material objection was resolved:
 
 **Reviewed limits.**
 
-- Six minor gg pentagons are unchecked at ε³ (4.42e−11).
-- The medium/macro checks are coarser than σ₅.
+- Six minor gg pentagons were unchecked at ε³ (4.42e−11). They are now checked by the refinement at 0.20–0.30 σ₅.
+- The medium/macro checks are coarser than σ₅. After the refinement, only the D6 parts of gg 70, 71, 72, 74 and 75 remain at macro level.
 - There is no fresh kinematic point.
 - The chart offset is unbudgeted.
 - The native weights and the OneLOop orders are shared upstream inputs.
 
-The release does not wait for the authors' 1 TeV study or for a further refinement of the six minor pentagons.
+The release does not wait for the authors' 1 TeV study.
+
+## Independent refinement (after the review)
+
+This is a follow-up delivered on 2026-12-09 (`fixtures/refinement_milestone.json`, SHA-256 0bb44312…). It used independent code with no `secdec1l`, no double-exponential cutoff and no sector decomposition. The method is a recursive dimension shift to D = 14 (boxes) or 16 (pentagons), with exact rational Cayley–Menger recurrences, an exact polynomial contour deformation and plain Gauss–Legendre quadrature. It integrated:
+
+- the D6 parts of the seven gg pentagons 77, 73, 76, 78, 79, 80 and 81;
+- the 21 shared boxes gg 49–69.
+
+The run took 61 s wall and 60 CPU-s, single-threaded. No production integration was rerun and no new review was commissioned. **The published values and errors are unchanged.** The native campaign result with its original conservative error remains the public standard. Everything below is in `results_eps1.json → refinement`.
+
+### Component-error qualification (gg 49, 54, 60)
+
+The archived five-spread model undercovers three shared boxes at ε³. For each of them, the qualified cell error is the independent residual plus its radius. The radius is the sum of:
+
+- |ultrafine − pre-frozen|;
+- the triangle-pinch self difference;
+- |C − B| of the D6 part.
+
+| Box | σ₅ (published) | Residual \|primary − independent\| | Residual / σ₅ | Radius | Qualified error |
+|---|---:|---:|---:|---:|---:|
+| gg 49 | 2.09e−10 | 3.71e−10 | 1.777 | 7.2e−13 | 3.71e−10 |
+| gg 54 | 3.38e−10 | 3.95e−10 | 1.168 | 5.6e−13 | 3.96e−10 |
+| gg 60 | 9.12e−11 | 2.02e−10 | 2.218 | 9.7e−13 | 2.03e−10 |
+
+The other 18 boxes reach at most 0.535 σ₅.
+
+Effect on S[1]:
+
+- **Errors.** Propagating the qualified errors adds **4.1e−14** to the gg S[1] errors (bare and renormalized), all of it in n_l⁰. The published errors are 3.9e−7 and 4.5e−7.
+- **Values.** Substituting the three independent values shifts S[1] by **+8.7e−14**.
+
+`--check` reproduces this from the tracked fixtures with `qualify_components.py`.
+
+### Coherent replacement (gg)
+
+The refinement replaced the following inputs simultaneously, propagating the boxes into all 12 pentagons:
+
+- the exact ε⁴ cells;
+- the 23 triangles and all 34 boxes;
+- the seven pentagon D6 parts.
+
+| | Published | With independent inputs | Shift | Shift / published error |
+|---|---:|---:|---:|---:|
+| gg renormalized | −0.290240829302 | −0.290240830599 | −1.297e−9 | −0.0033 |
+| gg bare | −0.450150439870 | −0.450150441016 | −1.145e−9 | −0.0025 |
+
+gg 77 accounts for about 97% of the shift. The six minor pentagons together contribute −6.4e−12 (renormalized) and −9.5e−13 (bare). n_l² does not change.
+
+The two central values agree through eight significant digits: −0.29024083 and −0.45015044. **This is an observed agreement, not an eight-digit guarantee.** The published conservative error supports 6–7 digits.
+
+**Conditional coherent radius (B2).** After substitution, the correlated raw-record L1 radius is 8.865e−10 (gg renormalized) and 9.960e−10 (gg bare). It applies to the independently substituted gg inputs only. It is not the error of the published native values and does not replace it.
+
+### Disclosures
+
+- **Shared inputs.** The refinement shares the following with the central value:
+  - the native IBP weights and numerators;
+  - OneLOop ε⁻²…ε⁰;
+  - the archived binary64 chart and the master definitions;
+  - the review's independent triangle pinches.
+- **Precision varies between masters.** The independent ε³ precision is:
+  - pentagons: 1.4e−8…3.5e−8;
+  - the blind pre-frozen error model of the boxes: 1.3e−9…6.4e−8, which does not resolve σ₅ for gg 49, 54 and 60;
+  - the ultrafine re-verification of those three: ≤ 1e−12.
+- **Partial pre-exposure.**
+  - **Before pre-freezing:** the refinement had read the review milestone (candidate values, errors and the residual tables of the target pentagons). It had also run one geometry/pinch inspection that printed candidate ε³ values and σ₅ of the seven pentagons.
+  - **Blind runs:** the production scripts never opened `masters_eps3.json` or the raw records. Their outputs were hash-frozen before the comparison.
+  - **After unblinding:** the ultrafine re-verification of gg 49, 54 and 60 was run after the comparison.
+- **Remaining limits.**
+  - No new kinematic point was evaluated, and the chart offset is still unbudgeted.
+  - The D6 parts of the five top pentagons, and the two non-bank boxes, were not re-integrated. They are now the leading coherent residual drivers.
+
+Reproduction:
+
+- **Public:** `release_eps1.py --check`, which runs the component qualification above.
+- **Private evidence:** the step scripts listed in the milestone under `reproducible_commands`.

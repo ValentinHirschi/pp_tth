@@ -42,6 +42,7 @@ FIX = HERE / "fixtures"
 RELEASE = HERE / "results_eps1.json"
 MANIFEST = FIX / "manifest.json"
 REVIEW_SHA256 = "0c1c322e5f17c5e13d6ca29aa729eca2afca17620f81d0f43edef46410a98ecb"
+REFINEMENT_SHA256 = "0bb4431262736295a28d3d328de0fc39a9ccae8505cbb2500ec30ba234c8f06a"
 KEYS = [f"{ch}/{s}" for ch in ("qqbar", "gg") for s in ("bare", "renormalized")]
 PIECES = ("total", "nl0", "nl1", "nl2")
 N_L = 5
@@ -57,7 +58,8 @@ PUBLIC_INPUTS = [  # tracked inputs of the 500gev-positive release read by this 
     "one_loop_squared/replay_squared.py", "one_loop_squared/physical_box_pentagon/secdec1l.py",
     "examples/one_loop_squared_eps1_weights.rs", "examples/support/full_comparison.rs"]
 PACKAGE_FILES = ["README.md", "paths.py", "defs.py", "elementary.py", "eval3.py", "collect.py", "square.py",
-                 "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "records_check.py", "release_eps1.py",
+                 "assemble_square.py", "controls.py", "summarize.py", "helicity.py", "records_check.py", "qualify_components.py",
+                 "release_eps1.py",
                  "archive_eps1.py", "digest_review.py", "regen_weights.sh", "launch.sh", "jobs-1.txt", "jobs-2.txt", "jobs-3.txt",
                  "jobs-4.txt", "test_release_eps1.py", "results_eps1.json"]
 FRESH_DEFAULT = [  # (record key, eval3 arguments): the stored primaries are tag a
@@ -163,7 +165,10 @@ ERROR_SCOPE = {
                    "(OneLOop eps^-2..eps^0, release transport eps^1, eps^2): largest realized/allowed ratio 0.83, a "
                    "factor 2 fails (2.04). At eps^3 the independent review's zero-secdec1l triangles reach 0.973 of "
                    "sigma5 (gg 20 = q qbar 16) and 0.936 (gg 17 = q qbar 14): the margin is < 3 %; 20 of 23 triangles "
-                   "exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator)",
+                   "exceed the raw spread (common-mode DE-cutoff bias of the shared evaluator). The 0.973 triangle "
+                   "result is historical: the later independent refinement resolved the shared boxes gg 49..69 and "
+                   "found three genuine eps^3 exceedances, gg 60, 49, 54 at 2.218, 1.777, 1.168 sigma5 (common mode), "
+                   "qualified separately in refinement.component_error_qualification",
     "other_cells": "tadpole/bubble eps^4: 1e-10 max(1,|I|) per cell (frozen table; its actual error is <= 8.42e-11, "
                    "see elementary_endpoint); eps^-2..eps^0: OneLOop error column; tadpole/bubble eps^1..eps^3: "
                    "exact-table error",
@@ -342,11 +347,129 @@ def derive_release(work, fix, elem_check):
             "pre_edit_boxes_independently_verified_eps3": review["driver_provenance_and_reproducibility"][
                 "pre_edit_27_boxes_independent_verification"],
         },
+        "refinement": refinement_block(work, fix, res),
         "costs_and_provenance": costs_and_provenance(fix),
         "controls": {"mu_law_bare_S1": ctrl["mu_law_bare_S1"], "hybrid_minus_independent": ctrl["hybrid_minus_independent"],
                      "shift_over_error": {n: {k: v["shift_over_error"] for k, v in row.items()}
                                           for n, row in ctrl["controls"].items() if n.endswith("/independent")}},
     }
+
+
+def refinement_block(work, fix, res):
+    """Independent post-review refinement of the seven gg pentagons and the 21 shared boxes (non-blocking)."""
+    rm = json.loads((fix / "refinement_milestone.json").read_text())
+    qc = json.loads((work / "results/qualified_components.json").read_text())
+    cov = rm["updated_uncertainty_budgets_and_coverage"]
+    sc = rm["simultaneous_S1_gg_replacements_and_digit_stability"]["scenarios"]
+    s4 = sc["S4_grand_coherent_all_69_except_5top_d6_eps1_to_3"]
+    b2 = cov["budgets"]["B2_7pents_d6_and_21boxes"]
+    pents = rm["seven_pentagons_results"]
+    pre = json.loads((fix / "refinement_boxes.json").read_text())["gg"]
+    sig_p = [p["full_I5_eps3"]["sigma_indep"] for p in pents.values() if "full_I5_eps3" in p]
+    sig_b = [b["eps3_sigma_independent"] for b in pre.values()]
+    coherent = {}
+    for s in ("renormalized", "bare"):
+        k = f"gg/{s}"
+        x = s4[s]
+        coherent[k] = {"published": res[k]["S1_total_nl5"], "substituted": x["new_total"], "shift": x["shift_total"],
+                       "shift_over_published_error": x["shift_total"] / res[k]["error_linear_estimated"],
+                       "shift_nl0": x["shift_nl0"], "shift_nl1": x["shift_nl1"], "shift_nl2": x["shift_nl2"]}
+    return {
+        "milestone": "fixtures/refinement_milestone.json", "sha256": REFINEMENT_SHA256,
+        "completed_utc": rm["completed_utc"],
+        "scope": "independent follow-up after the review (zero secdec1l, high-dimension shift, exact recurrences, "
+                 "Gauss-Legendre); non-blocking supplement. No production integration was rerun and no new review "
+                 "was commissioned. The published values and errors are unchanged: the native campaign result with "
+                 "its original (conservative, uncorrelated) error remains the public standard",
+        "coverage_eps3": {
+            "gg": {"columns_checked": "82/82", "by_tier": cov["updated_gg_eps3_coverage"]["counts_by_tier"],
+                   "value_fraction_tight_or_medium": cov["updated_gg_eps3_coverage"]["frac_35_value_tight_plus_medium"],
+                   "error_fraction_tight_or_medium": cov["updated_gg_eps3_coverage"]["frac_35_error_tight_plus_medium"]},
+            "qqbar": {"columns_checked": "33/33 (from the review)"},
+            "three_to_five_line_masters_tight": "64/69; the D6 parts of the five top pentagons gg 70, 71, 72, 74, "
+                                                "75 stay macro (checked at macro level by the review)"},
+        "component_error_qualification": {
+            "statement": "the archived five-spread scalar model undercovers three shared gg boxes at eps^3 (common-mode "
+                         "evaluator bias, confirmed by an ultrafine post-unblinding re-verification). For these cells the "
+                         "qualified error is the independent residual plus its radius; re-propagating S[1] with them "
+                         "adds `added` to the published errors, and substituting the three ultrafine values shifts S[1] "
+                         "by S1_shift. Both are far below the published error, which is kept",
+            "radius_definition": "|ultrafine - prefrozen| + triangle-pinch self difference + |C - B| of the D6 part",
+            "sigma5_exceedances": qc["sigma5_exceedances"],
+            "boxes": {c: qc["boxes_eps3"][c] for c in qc["sigma5_exceedances"]},
+            "max_residual_over_sigma5_other_18_boxes": max(b["residual_over_sigma5"] for c, b in qc["boxes_eps3"].items()
+                                                           if c not in qc["sigma5_exceedances"]),
+            "errors": qc["errors"],
+            "S1_shift": qc["S1_shift_from_substituting_the_exceeding_cells"],
+            "check": "qualify_components.py (run by --check): recomputes every residual from fixtures/masters_eps3.json "
+                     "and fixtures/refinement_boxes.json, requires the exceedance set to equal the ultrafine set, and "
+                     "re-propagates the errors"},
+        "coherent_replacement_gg": {
+            "scenario": "S4: exact eps^4 + 23 triangles + all 34 boxes propagated into all 12 pentagons + the D6 parts "
+                        "of the 7 target pentagons replaced by the independent values (eps^1..eps^3)",
+            "results": coherent,
+            "dominant": "gg 77 D6 (about 97 % of the shift); the six minor pentagons together shift gg/renormalized "
+                        "by -6.4e-12 and gg/bare by -9.5e-13",
+            "digits": "the native and the substituted central gg values agree through eight significant digits "
+                      "(-0.29024083, -0.45015044). This is an observed agreement of two central values, not an "
+                      "eight-digit guarantee: the published conservative error supports 6-7 digits"},
+        "conditional_coherent_radius_gg": {
+            "renormalized": b2["renormalized"]["correlated_raw_L1_error"],
+            "bare": b2["bare"]["correlated_raw_L1_error"],
+            "scope": "B2: correlated raw-record L1 radius after substituting the independent D6 parts of the 7 "
+                     "pentagons and the 21 boxes. It applies to those independently substituted gg inputs, not to the "
+                     "published native values, and it does not replace the published error"},
+        "disclosures": {
+            "shared_inputs": "native IBP weights and numerators, OneLOop eps^-2..eps^0 (pp_tth 806e96a), the archived "
+                             "binary64 chart and the master definitions; triangle pinches from the review's part 4B",
+            "precision_variation": {"pentagon_eps3_sigma_independent_range": [min(sig_p), max(sig_p)],
+                                    "box_eps3_sigma_independent_prefrozen_range": [min(sig_b), max(sig_b)],
+                                    "ultrafine_radius_three_boxes_max": max(qc["boxes_eps3"][c]["radius_ultrafine"]
+                                                                            for c in qc["sigma5_exceedances"])},
+            "pre_exposure": rm["prefreezing_protocol_and_disclosed_seen_targets"]["disclosed_already_seen_targets"],
+            "blind_protocol": rm["prefreezing_protocol_and_disclosed_seen_targets"]["blind_prefreezing_execution"],
+            "ultrafine_after_unblinding": "the ultrafine re-verification of gg 49, 54, 60 was run after the comparison"},
+        "limitations": rm["honest_limitations"],
+        "timing": {"wall_s": rm["timings_and_environment"]["total_refinement_wall_s"],
+                   "cpu_s": rm["timings_and_environment"]["total_refinement_cpu_s"]},
+        "reproducible": {"public": "python -B one_loop_squared/eps1_500gev/release_eps1.py --check (component "
+                                   "qualification from the tracked fixtures)",
+                         "private_evidence": rm["reproducible_commands"]},
+    }
+
+
+def check_refinement(doc, rm, fails):
+    """The refinement block agrees with the pinned refinement milestone and with this package's own recomputation."""
+    r = doc["refinement"]
+    q = r["component_error_qualification"]
+    if q["sigma5_exceedances"] != ["49", "54", "60"]:
+        fails.append(f"refinement: sigma5 exceedances {q['sigma5_exceedances']} (expected gg 49, 54, 60)")
+    uf = rm["shared_21_boxes_refinement_and_new_safety5_exceedances"]["newly_exposed_eps3_safety5_exceedances"][
+        "ultrafine_verification"]
+    for c, b in q["boxes"].items():
+        if not close(b["residual_ultrafine_over_sigma5"], uf[c]["ratio_over_sigma5"], 1e-6):
+            fails.append(f"refinement gg {c}: residual/sigma5 {b['residual_ultrafine_over_sigma5']} vs {uf[c]['ratio_over_sigma5']}")
+        if not b["qualified_error"] > b["sigma5"]:
+            fails.append(f"refinement gg {c}: qualified error does not exceed sigma5")
+    if q["max_residual_over_sigma5_other_18_boxes"] >= 1:
+        fails.append("refinement: another box exceeds sigma5")
+    for k, e in q["errors"].items():
+        for p, v in e.items():
+            if not 0 <= v["added"] <= 1e-12:
+                fails.append(f"refinement {k} {p}: qualification adds {v['added']:.2e}")
+        if not close(e["total"]["published"], doc["results"][k]["error_linear_estimated"], 1e-12):
+            fails.append(f"refinement {k}: baseline error differs from the published error")
+    for k, v in q["S1_shift"].items():
+        if abs(v) > 1e-12:
+            fails.append(f"refinement {k}: three-cell substitution shifts S[1] by {v:.2e}")
+    base = rm["simultaneous_S1_gg_replacements_and_digit_stability"]["baseline_values"]
+    for k, c in r["coherent_replacement_gg"]["results"].items():
+        if abs(base[k]["total"] - doc["results"][k]["S1_total_nl5"]) > 4e-15:
+            fails.append(f"refinement {k}: baseline differs from the published value")
+        if abs(c["substituted"] - c["published"] - c["shift"]) > 4e-15 or abs(c["shift_over_published_error"]) > 0.01:
+            fails.append(f"refinement {k}: coherent replacement inconsistent")
+        if f"{c['published']:.7e}" != f"{c['substituted']:.7e}":
+            fails.append(f"refinement {k}: eight significant digits differ")
 
 
 def check_against_review(doc, review, fails):
@@ -537,6 +660,10 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     fix = Path(fix)
     if manifest:
         verify_manifest(fix)
+    if sha(fix / "refinement_milestone.json") != REFINEMENT_SHA256:
+        raise Refused("refinement_milestone.json is not the refinement this release was checked against")
+    if json.loads((fix / "refinement_boxes.json").read_text()).get("refinement_milestone_sha256") != REFINEMENT_SHA256:
+        raise Refused("refinement_boxes.json was not digested from the pinned refinement")
     if sha(fix / "review_milestone.json") != REVIEW_SHA256:   # the review is pinned independently of the manifest
         raise Refused("review_milestone.json is not the review this release was checked against")
     rt = json.loads((fix / "review_tables.json").read_text())
@@ -586,6 +713,7 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
         shutil.copy(fix / "controls.json", R / "controls.json")
     step(work, [HERE / "summarize.py"], log)
     step(work, [HERE / "helicity.py"], log)
+    step(work, [HERE / "qualify_components.py", fix / "refinement_boxes.json"], log)
     # observable effect of the corrected tadpole/bubble table (the published S[1] keeps the frozen inputs)
     shutil.copy(R / "elementary_corrected.json", R / "elementary.json")
     step(work, [HERE / "assemble_square.py", "--light-dir", R / "weights-light", "--independent-positive",
@@ -610,6 +738,7 @@ def run(fix=FIX, work=None, controls=True, fresh=None, manifest=True, release_pa
     doc = derive_release(work, fix, elem_check)
     check_release_doc(doc, fails)
     check_against_review(doc, json.loads((fix / "review_milestone.json").read_text()), fails)
+    check_refinement(doc, json.loads((fix / "refinement_milestone.json").read_text()), fails)
     tracked = None
     if release_path is not None and Path(release_path).exists():
         tracked = json.loads(Path(release_path).read_text())
