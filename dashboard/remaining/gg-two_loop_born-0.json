@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "39cb8dba6a3ae7b115801e9181d011e0cb51c0d6",
-  "utc": "2026-12-10T09:51:46Z"
+  "origin_main": "476cbe70fd4dad537707445d69b3e6acc0a1cd08",
+  "utc": "2026-12-10T10:02:26Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -728,20 +728,28 @@
    "title": "Products of two one-loop subgraphs (no closed top)",
    "description": "Reducible two-loop graphs: two one-loop gluon/ghost/top subgraphs joined by tree propagators (284) or sharing one vertex (13), e.g. one-loop vertex corrections at two different vertices or a vertex correction times a top self-energy. No closed fermion trace; Higgs on the open top line.",
    "count": 297,
-   "status": "in_progress",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 53,
     "partial": 0,
-    "in_progress": 59,
+    "in_progress": 6,
     "not_started": 238
    },
-   "public": [],
-   "in_flight": [
+   "public": [
     {
-     "what": "first stage of the pure-gauge factorised products: 59 one-loop x one-loop graphs (6 bubble x bubble, 14 bubble x triangle, 39 bubble x one-loop open-top current) computed privately; not yet reviewed"
+     "what": "Values of 53 pure-gauge graphs that are products of two one-loop subgraphs, with uncertainty allowances, an independent review and a standard-library verifier",
+     "commit": "39cb8dba6a3ae7b115801e9181d011e0cb51c0d6",
+     "path": "benchmarks/gg-pure-gauge-factorised53/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event; six soft-box graphs withheld (no number, in no sum)"
     }
    ],
-   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs. 59 graphs (first-59) computed privately: they count as in_progress until a reviewed public release.",
+   "in_flight": [
+    {
+     "what": "Six soft-box graphs of the first stage of the factorised products: computed; withheld from the release until the soft-box current has an independent evaluation"
+    }
+   ],
+   "remains": "238 graphs have no public graph-level value. 53 became complete with the public release benchmarks/gg-pure-gauge-factorised53 (10 Dec 2026); the six soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 are computed but withheld from it until the soft-box current has an independent evaluation, and count as in progress.",
    "needs": [
     "one-loop tensor integrals with massive top lines through the eps orders needed by the product (eps^2 of each factor against the other's double pole)",
     "graph-level numerator assembly of the product and Born projection"

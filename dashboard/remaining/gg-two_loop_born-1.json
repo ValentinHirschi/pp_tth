@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
-  "utc": "2026-12-10T09:39:23Z"
+  "origin_main": "476cbe70fd4dad537707445d69b3e6acc0a1cd08",
+  "utc": "2026-12-10T10:02:26Z"
  },
  "unit": "graphs",
  "total": {
@@ -934,9 +934,9 @@
    "count": 48,
    "status": "partial",
    "progress": {
-    "complete": 12,
+    "complete": 30,
     "partial": 0,
-    "in_progress": 18,
+    "in_progress": 0,
     "not_started": 18
    },
    "public": [
@@ -946,18 +946,21 @@
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
      "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "bare Born interference of 28 light-bubble insertion graphs (re-sewn D0433, D0434, D0443, D0449; 22 insertions without collinear beam splitting; the s-channel boxes D0431, D0432): computed privately; the first review attempt produced nothing and the review is reassigned"
+     "what": "Bare Born interference of 26 light-bubble triangle graphs (a light-quark bubble on the gluon of a one-loop three-point subgraph attached to the top line), per graph, with an independent review and a standard-library verifier",
+     "commit": "faabd727a54496b1ca1c63b20a07c353b8bc1c7a",
+     "path": "benchmarks/gg-light-bubble-three-point26/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, bare, HV Feynman gauge, per graph only (values depend on the polarisation reference); eps^-3 to eps^1"
     }
    ],
-   "remains": "36 graphs have no public Born projection; 12 (the n_l top self-energy class of the 70) are complete. 18 graphs (bubble-28) computed privately: they count as in_progress until a reviewed public release.",
+   "in_flight": [],
+   "remains": "18 graphs have no public Born projection; 30 are complete (12 of the n_l top self-energy class of the 70, and 18 with the public release benchmarks/gg-light-bubble-three-point26).",
    "needs": [
     "One-loop tensor reduction with an eps-shifted gluon index for 30 integral families (5-7 lines incl. the bubble; up to four top propagators); method controls exist for D1032 (benchmarks/two-loop-bubble-insertion.md, reduction/TWO_LOOP_NF.md) but no physical values",
     "Masters of the eps-shifted one-loop families at the archived event (up to the pentagon with four massive lines)",
-    "Native numerators and Born projection for 36 graphs"
+    "Native numerators and Born projection for 18 graphs"
    ],
    "representative_graphs": [
     {
@@ -1085,9 +1088,9 @@
    "count": 86,
    "status": "partial",
    "progress": {
-    "complete": 2,
+    "complete": 10,
     "partial": 0,
-    "in_progress": 16,
+    "in_progress": 8,
     "not_started": 68
    },
    "public": [
@@ -1097,20 +1100,27 @@
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
      "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    },
+    {
+     "what": "Bare Born interference of 26 light-bubble triangle graphs (a light-quark bubble on the gluon of a one-loop three-point subgraph attached to the top line), per graph, with an independent review and a standard-library verifier",
+     "commit": "faabd727a54496b1ca1c63b20a07c353b8bc1c7a",
+     "path": "benchmarks/gg-light-bubble-three-point26/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, bare, HV Feynman gauge, per graph only (values depend on the polarisation reference); eps^-3 to eps^1; the s-channel boxes D0431 and D0432 are withheld"
     }
    ],
    "in_flight": [
     {
-     "what": "bare Born interference of 28 light-bubble insertion graphs (re-sewn D0433, D0434, D0443, D0449; 22 insertions without collinear beam splitting; the s-channel boxes D0431, D0432): computed privately; the first review attempt produced nothing and the review is reassigned"
+     "what": "s-channel boxes D0431 and D0432: computed; withheld from the light-bubble three-point release until their metric part has an independent evaluation"
     },
     {
      "what": "gluon-channel twins D0140, D0141, D0143, D0144, D0146, D0147 of the six quark-channel top-side three-gluon routes: computed privately from the same kernels; no external per-graph reference; not yet reviewed"
     }
    ],
-   "remains": "84 graphs have no public Born projection; 2 are complete in the 70. 8 graphs (bubble-28) computed privately; 2 graphs (bubble-28 (s-channel boxes D0431, D0432)) computed privately; 6 graphs (three-gluon twins) computed privately: they count as in_progress until a reviewed public release.",
+   "remains": "76 graphs have no public Born projection; 10 are complete (2 in the 70, and 8 with the public release benchmarks/gg-light-bubble-three-point26). The s-channel boxes D0431 and D0432 are computed but withheld from that release until their metric part has an independent evaluation; 6 three-gluon twins are computed privately. These 8 count as in progress until a reviewed public release.",
    "needs": [
     "Same eps-shifted one-loop reduction as the abelian class for 70 integral families (5-7 lines, 1-3 top propagators)",
-    "Masters at the archived event, numerators and Born projection for 84 graphs"
+    "Masters at the archived event, numerators and Born projection for 76 graphs"
    ],
    "representative_graphs": [
     {
@@ -1644,9 +1654,9 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 227,
+   "complete": 253,
    "partial": 8,
-   "in_progress": 34,
+   "in_progress": 8,
    "not_started": 174
   },
   "reconciliation": [
@@ -1714,11 +1724,11 @@
   "exact_zero_complete": 30
  },
  "closing_set": {
-  "statement": "At the archived 500 GeV event 288 graphs lack a public finite Born interference (8 partial, 280 not started). They use 151 distinct fixed-label integral families, 17 maximal under exact containment allowing loop-momentum changes (no crossings); 50 of the 151 equal or lie inside the 4 families of the partial graphs (46 strictly inside). Of the 280 not started at audit time, 106 have been computed privately by three producers (72 massless, 28 bubble insertions incl. the s-channel boxes D0431 and D0432, 6 three-gluon twins) and count as in_progress until reviewed and public; 174 remain not_started. Since then the 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 (10 Dec 2026), so 216 graphs lack a public finite Born interference (8 partial, 34 in progress, 174 not started).",
+  "statement": "At the archived 500 GeV event 288 graphs lack a public finite Born interference (8 partial, 280 not started). They use 151 distinct fixed-label integral families, 17 maximal under exact containment allowing loop-momentum changes (no crossings); 50 of the 151 equal or lie inside the 4 families of the partial graphs (46 strictly inside). Of the 280 not started at audit time, 106 have been computed privately by three producers (72 massless, 28 bubble insertions incl. the s-channel boxes D0431 and D0432, 6 three-gluon twins) and count as in_progress until reviewed and public; 174 remain not_started. Since then the 72 massless graphs and 26 light-bubble triangles became complete with the public releases benchmarks/gg-light-massless72 and benchmarks/gg-light-bubble-three-point26 (10 Dec 2026), so 190 graphs lack a public finite Born interference (8 partial, 8 in progress, 174 not started).",
   "ingredients": [
    "Native all-helicity numerators and Born projection, in the polarization reference of the 101 release, for the 280 graphs without any public projection (only D0934-D0939 and D0409/D0410 have public numerator fits).",
    "Massless two-loop gg -> g* vertex and g* self-energy integrals at q^2 = s (9 distinct families, 4-6 lines, no top line; the per-family lists sum to 16 because the bubble-insertion and light-triangle families coincide with families of the two-loop light subgraphs): IBP plus masters of massless two-loop form-factor type (analytic results are standard in the literature; no repository source is cited here); closed the 72 massless graphs with the public release benchmarks/gg-light-massless72.",
-   "One-loop reductions with an eps-shifted gluon index after integrating the light bubble (98 distinct families, 2 shared between the abelian and non-abelian sets, up to the four-top pentagon), plus the corresponding one-loop masters: closes the 120 open light-dressed gluon graphs.",
+   "One-loop reductions with an eps-shifted gluon index after integrating the light bubble (98 distinct families, 2 shared between the abelian and non-abelian sets, up to the four-top pentagon), plus the corresponding one-loop masters: closes the light-dressed gluon graphs still open (120 at the audit; 26 have since become complete with benchmarks/gg-light-bubble-three-point26).",
    "Full IBP and masters of the light-triangle families with top lines (35 families; four 8-line families have three top lines and need new boundaries): closes 76 open + 2 partial triangle graphs.",
    "Completion of the three 8-line two-top light-box families (10,672 direct keys, induced higher-sector weights, parent-247 rows 5-10, 17, 22, mask 254, mask 220 rank 6, exterior parents) and the six 7-line one-top families of the 12 Higgs-outside boxes."
   ]
@@ -1734,7 +1744,7 @@
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
   "Status rule for partial: a graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not_started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 on 10 Dec 2026. The 34 graphs in progress (28 bubble insertions and 6 three-gluon twins) are computed but not yet public."
+  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 and 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26, both on 10 Dec 2026. The 8 graphs in progress (the s-channel boxes D0431 and D0432, withheld from that release, and 6 three-gluon twins) are computed but not yet public."
  ],
  "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
  "graph_references": [
@@ -1749,42 +1759,6 @@
    "cell": "gg-two_loop_born-1",
    "graph_id": "12f6d89980c526ff6d4018b3d5fecf00",
    "why": "the 101 release's polarisation-reference caveat names this graph range (D0310 to D0313) in several families"
-  },
-  {
-   "name": "D0431",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "46292b812a3fce8b5a9b3c601f152f4e",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
-  },
-  {
-   "name": "D0432",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "f10370996c99ce337ad58cb5a0a86c46",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
-  },
-  {
-   "name": "D0433",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "03266133b4601f0182d8057137c04468",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
-  },
-  {
-   "name": "D0434",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "1242ae208687ecdb488d5ab58e7921ea",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
-  },
-  {
-   "name": "D0443",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "02324e24e29b67cf93db7c3f123fb2e6",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
-  },
-  {
-   "name": "D0449",
-   "cell": "gg-two_loop_born-1",
-   "graph_id": "61c07916149529898bf244da22d4dee0",
-   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
   },
   {
    "name": "D0409",
