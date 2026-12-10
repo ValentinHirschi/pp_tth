@@ -1,5 +1,5 @@
 {
-  "revision": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+  "revision": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -3145,8 +3145,30 @@
       "graphs": 131,
       "stages": {
         "numerators": {
-          "state": "not started",
-          "records": []
+          "state": "public",
+          "records": [
+            {
+              "what": "Exact Born-projected two-loop numerators for all 131 graphs of the family, built over a prime field with complex unit and lifted to exact rational tables per graph and per family combination, exact in epsilon, with an independent review",
+              "commit": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/deedc5899d0718cfe14d0e3bbd6a662266da589a/reduction/COMMON_BORN_SCALAR_REQUESTS.md",
+              "paths": [
+                {
+                  "path": "reduction/COMMON_BORN_SCALAR_REQUESTS.md",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/deedc5899d0718cfe14d0e3bbd6a662266da589a/reduction/COMMON_BORN_SCALAR_REQUESTS.md"
+                },
+                {
+                  "path": "src/exact/family.rs",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/deedc5899d0718cfe14d0e3bbd6a662266da589a/src/exact/family.rs"
+                },
+                {
+                  "path": "examples/t1_exact_numerators.rs",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/deedc5899d0718cfe14d0e3bbd6a662266da589a/examples/t1_exact_numerators.rs"
+                }
+              ],
+              "board_post": null,
+              "scope": "evaluable at any rational phase-space point modulo a prime and along lines; not symbolic in the invariants; tables carry a factor 173.3 (m_t in GeV) relative to the stage-1 request coefficients"
+            }
+          ]
         },
         "reduction": {
           "state": "partial",
@@ -3309,7 +3331,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "0e4dfb784f7482d51eb4957c74126e43b8c394a5",
-    "utc": "2026-12-10T13:21:46Z"
+    "origin_main": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
+    "utc": "2026-12-10T18:18:06Z"
   }
 }

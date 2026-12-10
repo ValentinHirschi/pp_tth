@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "0e4dfb784f7482d51eb4957c74126e43b8c394a5",
-  "utc": "2026-12-10T13:21:46Z"
+  "origin_main": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
+  "utc": "2026-12-10T18:18:06Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -7107,6 +7107,16 @@
     "path": "reduction/sector247_common_native148/README.md",
     "board_post": null,
     "scope": "archived 500 GeV event; the outer sectors of the family are not reduced yet"
+   },
+   {
+    "family": "M50201ed2d8",
+    "stage": "numerators",
+    "state": "public",
+    "what": "Exact Born-projected two-loop numerators for all 131 graphs of the family, built over a prime field with complex unit and lifted to exact rational tables per graph and per family combination, exact in epsilon, with an independent review",
+    "commit": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
+    "path": "reduction/COMMON_BORN_SCALAR_REQUESTS.md; src/exact/family.rs; examples/t1_exact_numerators.rs",
+    "board_post": null,
+    "scope": "evaluable at any rational phase-space point modulo a prime and along lines; not symbolic in the invariants; tables carry a factor 173.3 (m_t in GeV) relative to the stage-1 request coefficients"
    }
   ]
  }
