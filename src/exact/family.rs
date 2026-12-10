@@ -10,6 +10,28 @@
 //! integer chart map. The numerator is a polynomial in ρ on a lower set,
 //! interpolated exactly. A word w (powers of ρ) of a graph with line powers
 //! n gives the scalar request with indices a = n − w.
+//!
+//! Normalisation: the exact coefficients C_a are the spin- and colour-summed
+//! Born interference in top-mass units (Born and numerator both with
+//! m_t = 1). The stage-1/stage-2 binary64 `out/requests` coefficients of the
+//! grouped T1 reduction are C_a / binary64(m_t/GeV), i.e. C_a / 173.3; a
+//! word-by-word swap of exact tables into stage 2 must divide by that factor
+//! (see [`FAMILY_FILE_CONVENTION`]).
+//!
+//! Charts: `Bank` is the published T1 with pt ↔ ptbar only. It is not the
+//! published Z symmetry (which also swaps the beams): the bank integrals are
+//! T1 evaluated at (t13 ↔ t14, t23 ↔ t24).
+//!
+//! Sector embedding: a graph with fewer than eight distinct lines is placed
+//! in T1 by the first embedding [`embed_subset`] finds. That embedding need
+//! not be the one the stage-2 membership chose for the same sector: D002 and
+//! D006 (q q̄, n_l^0) are embedded differently, and the independent review
+//! counted 47 of their 132 exact words absent from the stage-2 request files.
+//! A word-by-word comparison or swap must use one embedding for both sides
+//! (or flag the uncovered words).
+//!
+//! Threads: [`graph_table`] (through `parallel_map`) silently uses at most
+//! eight threads, whatever larger count is passed.
 use crate::{
     contraction::{
         ExactBinding, ExactGraph, ExactPointData, NodeTable, SPIN_DIMENSIONS, TwoLoopGraphInfo,
@@ -32,8 +54,13 @@ use std::collections::{BTreeMap, BTreeSet};
 /// Number of physical T1 lines; rho9…rho11 are irreducible scalar products.
 pub const T1_LINES: usize = 8;
 
+/// Convention string written into every exact family file.
+pub const FAMILY_FILE_CONVENTION: &str = "integrand sum_a C_a(eps) prod_j rho_j^(-a_j); C_a listed as [eps^0, eps^1, eps^2]; D_s = D = 4 - 2 eps; C_a is the Born interference in top-mass units (Born and numerator with m_t = 1); the stage-1/stage-2 out/requests coefficients equal C_a / binary64(m_t/GeV), i.e. C_a / 173.3";
+
 /// The published T1 lines (`Direct`) or the same lines with pt ↔ ptbar
-/// (`Bank`, the orientation of the master bank).
+/// (`Bank`, the orientation of the master bank). `Bank` swaps pt ↔ ptbar
+/// only and is not the published Z symmetry: the bank integrals are T1 at
+/// (t13 ↔ t14, t23 ↔ t24).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 pub enum Chart {
     Direct,
@@ -116,6 +143,10 @@ fn match_lines(chart: Chart, edges: &[(usize, Propagator)]) -> Option<GraphMap> 
 }
 
 /// The first chart in which every loop line of the graph is a T1 line.
+///
+/// Within the chart the lines are placed by the first embedding found; for
+/// graphs with fewer than eight lines this can differ from the stage-2
+/// membership's embedding of the same sector (D002, D006; see module docs).
 pub fn map_graph(info: &TwoLoopGraphInfo) -> Result<Option<GraphMap>, String> {
     let edges = graph_propagators(info)?;
     Ok(Chart::ALL.into_iter().find_map(|c| match_lines(c, &edges)))
@@ -567,7 +598,8 @@ impl<E: Clone> GraphTable<E> {
     }
 }
 
-/// Values of f at every site, in parallel.
+/// Values of f at every site, in parallel, on at most eight threads (a
+/// larger `threads` is silently capped at 8).
 fn parallel_map<T: Send, E: Send>(
     items: &[T],
     threads: usize,
@@ -596,6 +628,7 @@ where
 }
 
 /// The numerator of one graph as an exact polynomial in the chart's ρ.
+/// Sampling uses at most eight threads (`threads` is capped at 8).
 pub fn graph_table<R: Ring>(
     r: &R,
     bind: &ExactBinding<'_, R>,

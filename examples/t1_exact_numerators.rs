@@ -26,6 +26,13 @@
 //!       points in invariant space, each coefficient fitted as a rational
 //!       function of the line parameter (Thiele, two held-out points)
 //!
+//! THREADS is capped at 8 (exact sampling and `fit`); larger values run
+//! on eight threads without a warning.
+//!
+//! Family files: C_a is the Born interference in top-mass units; the
+//! stage-1/stage-2 `out/requests` coefficients equal C_a / binary64(m_t/GeV),
+//! i.e. C_a / 173.3 (`exact::family::FAMILY_FILE_CONVENTION`).
+//!
 //! NAME is a graph name (D0540) or id; names repeat across cells, so a name
 //! selects all graphs carrying it. POINT is paper1, paper2, paper3, fresh or
 //! archived or tev.
@@ -42,7 +49,7 @@ use pp_tth::{
             peak_rss_mib, prepare_jobs, prepare_jobs_in, process_cpu_seconds, reconstruct,
             family_tables, run_prime,
         },
-        family::{Chart, GraphMap, YBasis, rho_sites, t1_ranks},
+        family::{Chart, FAMILY_FILE_CONVENTION, GraphMap, YBasis, rho_sites, t1_ranks},
         field::{Fp2Ring, HighPrecision, Ring, height_bits, primes},
         graphs::t1_graphs,
         point::ExactPoint,
@@ -311,7 +318,7 @@ fn family(point: &str, out: &str, threads: &str, a: &[String]) -> Result<(), Str
         write(
             &out.join(format!("family_{cell}_{}.json", chart.name())),
             &json!({"point": point.name, "cell": cell, "chart": chart, "lines": chart.lines(),
-                    "convention": "integrand sum_a C_a(eps) prod_j rho_j^(-a_j); C_a listed as [eps^0, eps^1, eps^2]; D_s = D = 4 - 2 eps; top-mass units",
+                    "convention": FAMILY_FILE_CONVENTION,
                     "requests": table.iter().map(|(k, c)| json!([k, exact_json(c)])).collect::<Vec<_>>()}),
         )?;
     }
@@ -490,7 +497,8 @@ fn fit(point: &str, out: &str, threads: &str, a: &[String]) -> Result<(), String
         }
     };
     log("exact tables ready".into());
-    // Fits in parallel over graphs.
+    // Fits in parallel over graphs, on at most eight threads (THREADS is
+    // silently capped at 8, as in the exact sampler).
     let next = std::sync::atomic::AtomicUsize::new(0);
     let results: std::sync::Mutex<Vec<Option<Value>>> = std::sync::Mutex::new(vec![None; jobs.len()]);
     std::thread::scope(|s| {
@@ -612,7 +620,7 @@ fn cells(dir: &str) -> Result<(), String> {
         write(
             &dir.join(format!("family_{cell}_{}.json", chart.name())),
             &json!({"point": point.name, "cell": cell, "chart": chart, "lines": chart.lines(),
-                    "convention": "integrand sum_a C_a(eps) prod_j rho_j^(-a_j); C_a listed as [eps^0, eps^1, eps^2]; D_s = D = 4 - 2 eps; top-mass units",
+                    "convention": FAMILY_FILE_CONVENTION,
                     "requests": table.iter().map(|(k, c)| json!([k, exact_json(c)])).collect::<Vec<_>>()}),
         )?;
         eprintln!("{cell}/{}: {} requests, C1 {}", chart.name(), table.len(), c1.passed());
