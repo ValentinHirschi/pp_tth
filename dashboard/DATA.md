@@ -15,7 +15,7 @@ python3 -B dashboard/generate.py --check
 git diff -- dashboard/catalogue.json dashboard/data.json
 ```
 
-The served scientific view reads `data.json` beside the dashboard page. Publish the regenerated file with the updated catalogue. A dashboard-only commit can be newer than the scientific evidence it displays. `snapshot.timestamp` is the pinned scientific commit time in UTC. A repository source's `date` is its last commit date up to that revision. A measurement can be older than either date. Each source link opens the exact version read.
+The served scientific view reads `data.json` beside the dashboard page. The representative drawings are written to `drawings.json` (coordinates rounded to 0.1 of a viewBox unit, whitespace and comments removed), which the page loads after the cards and tables have rendered; `data.json` keeps the list of drawn graphs (`drawing_ids`). `generate.py --check` compares both files. Publish the regenerated file with the updated catalogue. A dashboard-only commit can be newer than the scientific evidence it displays. `snapshot.timestamp` is the pinned scientific commit time in UTC. A repository source's `date` is its last commit date up to that revision. A measurement can be older than either date. Each source link opens the exact version read.
 
 ## Catalogue fields
 

@@ -536,6 +536,18 @@ class RemainingSchema(unittest.TestCase):
         self.rejects("must be qualified")
 
 
+class Drawings(unittest.TestCase):
+    def test_compact_svg_rounds_and_strips(self):
+        svg = '<svg viewBox="0 0 10.04 5.96">\n  <!-- note -->\n  <path d="M1.2345 -0.04L3.96 4.0"/>\n</svg>'
+        self.assertEqual(generate.compact_svg(svg), '<svg viewBox="0 0 10 6"><path d="M1.2 0L4 4"/></svg>')
+
+    def test_split_drawings(self):
+        data = {"snapshot": {"revision": "a" * 40}, "remaining": {"drawings": {"b": "<svg/>", "a": "<svg/>"}}}
+        data, drawings = generate.split_drawings(data)
+        self.assertEqual(data["remaining"], {"drawing_ids": ["a", "b"]})
+        self.assertEqual(drawings["revision"], "a" * 40)
+
+
 class GeneratorCommand(unittest.TestCase):
     """generate.py --check must exit non-zero when a committed inventory is broken."""
 

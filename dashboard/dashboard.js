@@ -407,8 +407,17 @@ function flightItem(item) {
   return entry;
 }
 
+// Drawings arrive separately (drawings.json) after the cards and tables have rendered; data.json lists which graphs have one.
+let drawingStore = null;
+const pendingDrawings = [];
+
+function hasDrawing(graphId) {
+  const remaining = snapshot.remaining;
+  return Boolean(remaining.drawings?.[graphId] || remaining.drawing_ids?.includes(graphId));
+}
+
 function drawingSource(graphId) {
-  const svg = snapshot.remaining.drawings?.[graphId];
+  const svg = (snapshot.remaining.drawings || drawingStore)?.[graphId];
   if (!svg) return null;
   // The page is light only; keep each drawing in its light colours whatever the viewer's preference.
   return svg.replace("@media (prefers-color-scheme:dark){.hkd{color:#e6e0ec}.hkd .hk-accent{stroke:#c4aee0}}", "");
@@ -419,10 +428,36 @@ function isWide(svg) {
   return Boolean(box) && Number(box[1]) > 2.1 * Number(box[2]);
 }
 
+function fillDrawing(image, svg) {
+  if (isWide(svg)) image.classList.add("graph-wide");
+  image.classList.remove("drawing-pending");
+  image.removeAttribute("aria-busy");
+  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+async function loadDrawings() {
+  const remaining = snapshot.remaining;
+  if (!remaining || remaining.drawings || !remaining.drawing_ids?.length) return;
+  document.documentElement.dataset.drawings = "pending";
+  try {
+    const file = await fetchJSON("drawings.json", 90000);
+    if (file.revision !== snapshot.snapshot.revision || typeof file.drawings !== "object") throw new Error("Drawings do not match the snapshot");
+    drawingStore = file.drawings;
+    for (const image of pendingDrawings.splice(0)) {
+      const svg = drawingSource(image.dataset.graph);
+      if (svg) fillDrawing(image, svg);
+    }
+    document.documentElement.dataset.drawings = "loaded";
+  } catch {
+    for (const image of pendingDrawings.splice(0)) image.alt = "The drawing could not be loaded; reload the page to try again.";
+    document.documentElement.dataset.drawings = "failed";
+  }
+}
+
 function drawingImage(graph, family, className) {
   const svg = drawingSource(graph.id);
   const label = graph.name || graph.id;
-  if (!svg) {
+  if (!svg && !hasDrawing(graph.id)) {
     const placeholder = element("div", className + " graph-missing");
     placeholder.setAttribute("role", "img");
     placeholder.setAttribute("aria-label", "No drawing yet for graph " + label);
@@ -431,12 +466,16 @@ function drawingImage(graph, family, className) {
     placeholder.dataset.graph = graph.id;
     return placeholder;
   }
-  const image = element("img", className + (isWide(svg) ? " graph-wide" : ""));
+  const image = element("img", className + " drawing-pending");
   image.alt = "Drawing of graph " + label + ", a representative graph of " + family.title;
   image.decoding = "async";
   image.loading = "lazy";
   image.dataset.graph = graph.id;
-  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  if (svg) fillDrawing(image, svg);
+  else {
+    image.setAttribute("aria-busy", "true");
+    pendingDrawings.push(image);
+  }
   return image;
 }
 
@@ -1469,6 +1508,7 @@ async function start() {
     byId("refresh-campaigns").addEventListener("click", refreshCampaigns);
     void refreshCampaigns();
     window.setInterval(() => { if (!document.hidden) void refreshCampaigns(); }, 60000);
+    void loadDrawings();
     const hash = location.hash.slice(1);
     if (["coverage", "campaigns", "timings", "validation", "sources"].includes(hash) ||
         (hash.startsWith("remaining") && byId(hash) && !byId("remaining").hidden)) byId(hash).scrollIntoView();

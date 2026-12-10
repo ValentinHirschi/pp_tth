@@ -79,6 +79,10 @@ for (const width of [1280, 760, 390, 320]) {
   await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   await page("Page.navigate", {url: pageURL});
   check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
+  // Cards and tables render first; drawings follow from drawings.json when data.json does not carry them.
+  report[`drawingsAtRender${width}`] = await evaluate("document.documentElement.dataset.drawings || 'inline'");
+  check(await waitFor("!['pending'].includes(document.documentElement.dataset.drawings || 'inline')"), `${width}px: drawings did not load`);
+  check((await evaluate("document.documentElement.dataset.drawings || 'inline'")) !== "failed", `${width}px: drawings failed to load`);
   await new Promise(resolve => setTimeout(resolve, 300));
   await evaluate(missingSetup);
   const state = await evaluate(`(() => {

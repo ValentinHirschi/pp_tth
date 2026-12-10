@@ -23,6 +23,7 @@ FILES = {
     "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
     "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
     "/data.json": ("data.json", "application/json; charset=utf-8"),
+    "/drawings.json": ("drawings.json", "application/json; charset=utf-8"),
     "/fonts/inter.woff2": ("fonts/inter.woff2", "font/woff2"),
     "/fonts/ibm-plex-mono.woff2": ("fonts/ibm-plex-mono.woff2", "font/woff2"),
 }

@@ -1164,10 +1164,40 @@ def build_remaining(directory, milestone_rows):
     shared = {"origin_main": commits.pop(), "utc": max(utc for _, utc in snapshots)} if len(commits) == 1 else None
     return {"schema": "pp-tth-dashboard-remaining-v2", "as_of": shared,
             "states": [{"id": state, "meaning": STATE_MEANINGS[state]} for state in STATES],
-            "overview": overview, "one_loop_square": squares, "cells": cells, "drawings": drawings,
+            "overview": overview, "one_loop_square": squares, "cells": cells,
+            "drawings": {graph: compact_svg(svg) for graph, svg in sorted(drawings.items())},
             "missing_drawings": {"reason": missing_reason, "graphs": sorted(missing)} if missing else None,
             "families": families, "history": history,
             "history_changes": history_changes(history), "double_virtual": waits, "ingredients": ingredients}
+
+
+# Step 1 of the move: drawings.json is written and served while data.json still carries them; step 2 removes them.
+SPLIT_DRAWINGS = False
+SVG_NUMBER = re.compile(r"-?\d+\.\d+")
+
+
+def compact_svg(svg):
+    """Smaller drawings: no comments, no whitespace between tags, coordinates rounded to 0.1 of a viewBox unit
+    (a tenth of a pixel or less at the sizes shown)."""
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    svg = re.sub(r">\s+<", "><", svg)
+    svg = re.sub(r"\s{2,}", " ", svg)
+    return SVG_NUMBER.sub(rounded, svg)
+
+
+def rounded(match):
+    text = f"{float(match.group()):.1f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def split_drawings(data):
+    """Move the drawings out of data.json into drawings.json; data.json keeps the list of drawn graphs."""
+    remaining = data.get("remaining")
+    if not remaining or not remaining.get("drawings"):
+        return data, None
+    drawings = remaining.pop("drawings")
+    remaining["drawing_ids"] = sorted(drawings)
+    return data, {"schema_version": 1, "revision": data["snapshot"]["revision"], "drawings": drawings}
 
 
 def build(catalogue, remaining=REMAINING):
@@ -1197,15 +1227,27 @@ def main():
     parser.add_argument("--output", type=Path, default=HERE / "data.json")
     parser.add_argument("--remaining", type=Path, default=REMAINING,
                         help="directory of committed remaining-work inventories (omitted from the output if absent)")
+    parser.add_argument("--drawings", type=Path, default=None,
+                        help="the representative drawings, served separately so the page renders before they load "
+                             "(default: drawings.json next to --output)")
     parser.add_argument("--check", action="store_true", help="compare with the output without writing")
     args = parser.parse_args()
     try:
-        content = json_bytes(build(json.loads(args.catalogue.read_bytes()), args.remaining))
+        data = build(json.loads(args.catalogue.read_bytes()), args.remaining)
+        drawings = None
+        if data.get("remaining", {}).get("drawings"):
+            drawings = {"schema_version": 1, "revision": data["snapshot"]["revision"], "drawings": data["remaining"]["drawings"]}
+            if SPLIT_DRAWINGS:
+                data, drawings = split_drawings(data)
+        drawings_path = args.drawings or args.output.with_name("drawings.json")
+        outputs = [(args.output, json_bytes(data))] + ([(drawings_path, json_bytes(drawings))] if drawings else [])
         if args.check:
-            if args.output.read_bytes() != content:
-                parser.exit(1, "Dashboard data differs from its pinned evidence. Run generate.py.\n")
+            for path, content in outputs:
+                if not path.is_file() or path.read_bytes() != content:
+                    parser.exit(1, f"Dashboard data differs from its pinned evidence ({path.name}). Run generate.py.\n")
         else:
-            write_atomic(args.output, content)
+            for path, content in outputs:
+                write_atomic(path, content)
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError,
             subprocess.CalledProcessError) as error:
         parser.exit(1, f"Dashboard generation failed: {error}\n")
