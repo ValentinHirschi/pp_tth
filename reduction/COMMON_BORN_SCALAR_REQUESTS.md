@@ -51,3 +51,21 @@ To verify the census, exact merged and separate contractions, overlap with the 9
 ```sh
 python -B -I benchmarks/verify-two-loop-family-born-union-extension.py --benchmark
 ```
+
+## Rerunning the exact T1 numerators
+
+The Born-projected numerators of all 131 graphs of the planar family T1 (dashboard family M50201ed2d8) are built exactly in Rust, in `src/exact` and `src/contraction/exact_graph.rs`. Each graph's spin- and colour-summed interference with the Born is evaluated in $\mathbb{F}_p(i)$ at $D_s=6,7,8$ and then interpolated exactly in the T1 propagators and ISPs. The coefficients are lifted to rationals by Chinese remaindering and rational reconstruction. A family table is kept per cell (channel and light-flavour power) and per chart, as integer index vectors with exact coefficients of $\epsilon^0,\epsilon^1,\epsilon^2$. The binary64 fit is used only as a check. Runs need the Symbolica licence wrapper, and `CARGO_TARGET_DIR` must point outside the snapshotted trees.
+
+```sh
+B=target/release/examples/t1_exact_numerators   # under CARGO_TARGET_DIR
+cargo build --release --example t1_exact_numerators
+$B run paper1 OUT 8          # 131 tables, C1, C2, Born Ward, negative controls (6,700 s on 8 threads)
+$B cells OUT                 # per-cell family tables from OUT/graphs.json, C1 on each
+$B fit paper1 FIT.json 8 --tables OUT/graphs.json   # C3: binary64 fit against the exact tables
+$B c4 paper1 C4.json         # C4: one-loop graphs against numerator.rs targets
+$B line paper1 tev LINE.json 60 2 D002 D009 D019 D0003   # rational along a line, mod one prime
+cargo test --release --test exact_t1                     # 4 tests, about 20 s
+cargo test --release --lib exact::
+```
+
+POINT is paper1, paper2 or paper3 (Agarwal et al., $m_H^2/m_t^2=12/23$), fresh, archived (the binary64 500 GeV event) or tev (the Buccioni 1 TeV anchor). At paper1 the tables need 8 primes, plus one stability prime and one verification prime. At the archived binary64 event, the stage-2 graphs need 22 primes, plus the same two. The milestone record `t1-family-exact-numerators.json` lists the measurements and the outputs.

@@ -124,11 +124,14 @@ pub struct GraphTiming {
     pub t1_ranks: [usize; 3],
 }
 
+/// A family table per graph cell (channel and light-flavour power) and chart.
+pub type FamilyKey = (String, Chart);
+
 pub struct PrimeRun {
     pub ring: Fp2Ring,
     pub graphs: Vec<GraphTable<Fp2>>,
     pub timings: Vec<GraphTiming>,
-    pub families: BTreeMap<Chart, BTreeMap<[i32; 11], [Fp2; 3]>>,
+    pub families: BTreeMap<FamilyKey, BTreeMap<[i32; 11], [Fp2; 3]>>,
     pub wall_seconds: f64,
 }
 
@@ -197,14 +200,21 @@ pub fn family_tables<R: Ring>(
     jobs: &[&Job],
     tables: &[GraphTable<R::E>],
     pert: &Perturbation,
-) -> BTreeMap<Chart, BTreeMap<[i32; 11], [R::E; 3]>> {
-    let mut families: BTreeMap<Chart, BTreeMap<[i32; 11], [R::E; 3]>> = BTreeMap::new();
+) -> BTreeMap<FamilyKey, BTreeMap<[i32; 11], [R::E; 3]>> {
+    let mut families: BTreeMap<FamilyKey, BTreeMap<[i32; 11], [R::E; 3]>> = BTreeMap::new();
     for (job, table) in jobs.iter().zip(tables) {
         let w = pert.weight(&job.entry.id);
         if w == 0 {
             continue;
         }
-        accumulate(r, families.entry(job.map.chart).or_default(), table, &r.int(w));
+        accumulate(
+            r,
+            families
+                .entry((job.entry.cell.clone(), job.map.chart))
+                .or_default(),
+            table,
+            &r.int(w),
+        );
     }
     for f in families.values_mut() {
         f.retain(|_, c| !c.iter().all(|x| r.is_zero(x)));
@@ -297,7 +307,7 @@ pub struct Reconstruction {
     pub stability_prime: u64,
     pub verification_prime: u64,
     pub graphs: Vec<BTreeMap<[u8; 11], Exact3>>,
-    pub families: BTreeMap<Chart, BTreeMap<[i32; 11], Exact3>>,
+    pub families: BTreeMap<FamilyKey, BTreeMap<[i32; 11], Exact3>>,
     /// Timings of the first prime.
     pub timings: Vec<GraphTiming>,
     pub prime_seconds: Vec<f64>,
@@ -305,14 +315,14 @@ pub struct Reconstruction {
 
 type Lifted = (
     Vec<BTreeMap<[u8; 11], Exact3>>,
-    BTreeMap<Chart, BTreeMap<[i32; 11], Exact3>>,
+    BTreeMap<FamilyKey, BTreeMap<[i32; 11], Exact3>>,
 );
 
 fn lift_all(runs: &[PrimeRun], jobs: usize) -> Option<Lifted> {
     let graphs = (0..jobs)
         .map(|g| lift(&runs.iter().map(|r| (&r.ring, &r.graphs[g].words)).collect::<Vec<_>>()))
         .collect::<Option<Vec<_>>>()?;
-    let charts: BTreeSet<Chart> = runs.iter().flat_map(|r| r.families.keys().copied()).collect();
+    let charts: BTreeSet<FamilyKey> = runs.iter().flat_map(|r| r.families.keys().cloned()).collect();
     let empty = BTreeMap::new();
     let mut families = BTreeMap::new();
     for c in charts {

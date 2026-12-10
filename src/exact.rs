@@ -11,4 +11,5 @@ pub mod driver;
 pub mod family;
 pub mod field;
 pub mod graphs;
+pub mod line;
 pub mod point;

@@ -16,7 +16,7 @@ mod table;
 mod two_loop;
 mod exact_graph;
 pub use exact_graph::{
-    ExactBinding, ExactGraph, ExactPointData, NodeTable, SPIN_DIMENSIONS, epsilon_coefficients,
+    ExactBinding, ExactGraph, ExactOneLoop, ExactPointData, NodeTable, SPIN_DIMENSIONS, epsilon_coefficients,
     evaluate_cartesian, interpolate_lower_set,
 };
 pub use two_loop::{CubicSpinDegree, TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo, TwoLoopNumerator, TwoLoopWitness};

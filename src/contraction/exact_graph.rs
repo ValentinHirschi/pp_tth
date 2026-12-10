@@ -466,3 +466,206 @@ pub fn evaluate_cartesian<R: Ring>(
     }
     out
 }
+
+/// One native edge of a one-loop graph: momentum loop_sign·K + shift, with K
+/// the canonical loop momentum of `families::route_diagram` (the C4 control).
+struct OneLoopEdge {
+    edge: usize,
+    loop_sign: i16,
+    shift: [i16; 4],
+    /// Squared tree mass in top units: None for loop and external edges,
+    /// Some(0) massless, Some(6) top, Some(25) Higgs.
+    tree_mass: Option<i64>,
+}
+
+/// Exact Born-projected one-loop numerator in the routing and normalization
+/// of `GraphContraction` (tree denominators, graph factor and 1/copies per
+/// closed trace included; loop denominators excluded), as a control of the
+/// Born-density network against the covariant `numerator` projection.
+pub struct ExactOneLoop {
+    pub channel: Channel,
+    pub family: crate::families::Family,
+    pub powers: Vec<usize>,
+    pub closed_fermion: bool,
+    edges: Vec<OneLoopEdge>,
+    nets: Vec<SpinNetwork>,
+}
+
+impl ExactOneLoop {
+    pub fn new(diagram: &FeynmanDiagram, channel: Channel) -> Result<Self, String> {
+        let basis = diagram.loop_momentum_basis();
+        if basis.loop_edges.len() != 1 {
+            return Err("expected a one-loop graph".into());
+        }
+        let carriers = crate::families::external_carriers(diagram)?;
+        let columns = basis
+            .external_edges
+            .iter()
+            .map(|e| carriers.get(e).ok_or("unlabelled external carrier"))
+            .collect::<Result<Vec<_>, _>>()?;
+        let route = crate::families::route_diagram(diagram)?;
+        let (sign, origin) = (route.transform.sign, route.transform.origin);
+        let closed_fermion = route
+            .edges
+            .iter()
+            .filter(|x| x.slot.is_some())
+            .all(|x| (1..=6).contains(&x.pdg.abs()));
+        let mut edges = Vec::new();
+        for (id, _, edge) in diagram.edges() {
+            let sig = basis
+                .edge_signatures
+                .get(&id)
+                .ok_or("missing native graph routing")?;
+            let (loops, external) = sig.integer_coefficients();
+            let l = loops.first().copied().unwrap_or(0) as i16;
+            if external.len() != columns.len() {
+                return Err("mismatched external routing width".into());
+            }
+            let shift = std::array::from_fn(|i| {
+                external
+                    .iter()
+                    .zip(&columns)
+                    .map(|(&a, b)| a as i16 * b[i])
+                    .sum::<i16>()
+                    - l * origin[i]
+            });
+            let tree_mass = if l == 0 && edge.external.is_none() {
+                let particle = diagram
+                    .model()
+                    .particle_by_id(edge.particle)
+                    .map_err(|e| e.to_string())?;
+                Some(if particle.is_massless(diagram.model()) {
+                    0
+                } else {
+                    particle.pdg_code.abs()
+                })
+            } else {
+                None
+            };
+            edges.push(OneLoopEdge {
+                edge: id.0,
+                loop_sign: sign * l,
+                shift,
+                tree_mass,
+            });
+        }
+        let loop_edges: BTreeSet<usize> = edges
+            .iter()
+            .filter(|e| e.loop_sign != 0)
+            .map(|e| e.edge)
+            .collect();
+        let mut nets = Vec::new();
+        for &d in &SPIN_DIMENSIONS[..3] {
+            let (net, root) = super::native_network_full(diagram, channel, d, None, true)?;
+            let degrees = net.degrees(&loop_edges)?;
+            let plan = net.sampling_plan(root, &degrees);
+            let copies = Clifford::new(d)?.copies;
+            nets.push(SpinNetwork {
+                net,
+                root,
+                degrees,
+                plan,
+                copies,
+            });
+        }
+        Ok(Self {
+            channel,
+            family: route.family,
+            powers: route.powers,
+            closed_fermion,
+            edges,
+            nets,
+        })
+    }
+
+    /// Rank in the loop momentum.
+    pub fn rank(&self) -> usize {
+        let sn = &self.nets[0];
+        usize::from(sn.degrees[sn.root])
+    }
+
+    /// Born-projected value at the canonical loop momentum `k` of length
+    /// SPIN_DIMENSIONS[dim] (dim < 3).
+    pub fn value<R: Ring>(
+        &self,
+        r: &R,
+        data: &ExactPointData<R>,
+        dim: usize,
+        k: &[R::E],
+    ) -> Result<R::E, String> {
+        let d = SPIN_DIMENSIONS[dim];
+        if k.len() != d {
+            return Err("loop momentum has the wrong dimension".into());
+        }
+        let sn = &self.nets[dim];
+        let mut factor = if self.closed_fermion {
+            r.inv(&r.int(sn.copies as i64))?
+        } else {
+            r.one()
+        };
+        let size = self.edges.iter().map(|e| e.edge + 1).max().unwrap_or(0);
+        let mut fixed = vec![Vec::new(); size];
+        let mut moving = vec![Vec::new(); size];
+        for e in &self.edges {
+            let mut q = vec![r.zero(); d];
+            for (mu, out) in q.iter_mut().enumerate().take(4) {
+                for (j, &c) in e.shift.iter().enumerate() {
+                    if c != 0 {
+                        *out = r.add(out, &r.scale_i64(&data.momenta[j][mu], i64::from(c)));
+                    }
+                }
+            }
+            if let Some(m) = e.tree_mass {
+                let m2 = match m {
+                    0 => r.zero(),
+                    6 => r.one(),
+                    25 => data.mh2.clone(),
+                    _ => return Err("unrecognized one-loop tree mass".into()),
+                };
+                let den = r.sub(&minkowski(r, &q[..4], &q[..4]), &m2);
+                factor = r.mul(&factor, &r.inv(&den).map_err(|_| "singular tree propagator")?);
+            }
+            fixed[e.edge] = q.clone();
+            if e.loop_sign != 0 {
+                for (mu, v) in q.iter_mut().enumerate() {
+                    *v = r.add(v, &r.scale_i64(&k[mu], i64::from(e.loop_sign)));
+                }
+            }
+            moving[e.edge] = q;
+        }
+        let mut caches = Vec::new();
+        for (colours, density) in &data.densities {
+            let input = ExactInputs {
+                momenta: &data.momenta,
+                edges: &fixed,
+                colours: *colours,
+                density,
+                constants: &data.constants[dim],
+            };
+            caches.push(sn.net.exact_prepare(r, sn.root, &input, &sn.degrees)?);
+        }
+        let pivots: Vec<_> = data
+            .densities
+            .iter()
+            .zip(&caches)
+            .map(|((colours, density), cache)| {
+                (
+                    ExactInputs {
+                        momenta: &data.momenta,
+                        edges: &moving,
+                        colours: *colours,
+                        density,
+                        constants: &data.constants[dim],
+                    },
+                    cache,
+                )
+            })
+            .collect();
+        let sum = sn
+            .net
+            .exact_sample(r, &sn.plan, &pivots)?
+            .iter()
+            .fold(r.zero(), |a, b| r.add(&a, b));
+        Ok(r.mul(&sum, &factor))
+    }
+}

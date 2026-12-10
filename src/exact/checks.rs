@@ -13,7 +13,7 @@ use crate::{
         driver::{Exact3, Job, PointRings, image},
         family::{Chart, ChartData, evaluate_requests, evaluate_words},
         field::{HighPrecision, Ring},
-        point::ExactPoint,
+        point::{ExactPoint, minkowski},
     },
     families::Channel,
     kinematics::PhaseSpacePoint,
@@ -98,17 +98,21 @@ pub fn c1_graph<R: Ring>(
 }
 
 /// C1 for a family sum: Σ_G N_G / Π ρ^n_G against Σ_a C_a Π ρ^(−a), with
-/// the network evaluated once per graph at the common T1 loop momenta.
+/// the network evaluated once per graph at the common T1 loop momenta. The
+/// members are the jobs of the given cell (None: every cell) in the chart.
 pub fn c1_family<R: Ring>(
     r: &R,
     jobs: &[&Job],
     rings: &PointRings<R>,
-    chart: Chart,
+    (cell, chart): (Option<&str>, Chart),
     table: &BTreeMap<[i32; 11], [R::E; 3]>,
     samples: usize,
     rng: &mut Rng,
 ) -> Result<ExactCheck, String> {
-    let members: Vec<&&Job> = jobs.iter().filter(|j| j.map.chart == chart).collect();
+    let members: Vec<&&Job> = jobs
+        .iter()
+        .filter(|j| j.map.chart == chart && cell.is_none_or(|c| j.entry.cell == c))
+        .collect();
     let binds = members
         .iter()
         .map(|j| ExactBinding::new(&j.graph, r, rings.data(j.channel)))
@@ -435,4 +439,129 @@ pub fn fit_comparison(
         cartesian,
         words,
     })
+}
+
+/// C4 for one one-loop graph at an exact point, at D_s = 6, 7, 8.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct OneLoopControl {
+    pub graph: String,
+    pub rank: usize,
+    pub closed_fermion: bool,
+    pub scalar_targets: usize,
+    pub samples: usize,
+    /// |exact − Σ_targets c·ΠX| / max(Σ|c·ΠX|, |exact|) (numerator.rs route).
+    pub targets_max_scaled_error: f64,
+    /// |exact − GraphContraction| / |exact| at the same canonical K.
+    pub native_max_scaled_error: f64,
+    pub largest_value: f64,
+    /// Largest |target term| and |binary64 GraphContraction| value (absolute
+    /// scales, for graphs whose exact value vanishes).
+    pub largest_target_term: f64,
+    pub largest_native_value: f64,
+}
+
+/// C4: the exact Born-density network of a one-loop graph (evaluated in
+/// 320-bit arithmetic at rational loop momenta) against the covariant scalar
+/// targets of `numerator::LoopNumerator` contracted by `WeightContraction`
+/// and against the binary64 helicity route `GraphContraction`. The target
+/// polynomial is compared pointwise: after the Born contraction the
+/// numerator depends on the (D_s−4)-dimensional part of K only through its
+/// square, so the HV tensor reduction is exact at D = D_s.
+pub fn c4_one_loop(
+    diagram: &feynkit_graph::FeynmanDiagram,
+    channel: Channel,
+    point: &ExactPoint,
+    samples: usize,
+    rng: &mut Rng,
+) -> Result<OneLoopControl, String> {
+    use crate::{
+        contraction::{ExactOneLoop, ExactPointData, GraphContraction, WeightContraction},
+        families::Mass,
+        numerator::{Coordinate, LoopNumerator, ProjectionFrame},
+    };
+    use symbolica::atom::Atom;
+    let hp = HighPrecision::default();
+    let data = ExactPointData::new(&hp, point, channel)?;
+    let exact = ExactOneLoop::new(diagram, channel)?;
+    let numerator = LoopNumerator::from_diagram(diagram)?;
+    let invariants = point.named_invariants().map(|q| {
+        Atom::parse(&format!("({})/({})", q.numer(), q.denom()), "pp_tth", Default::default())
+            .expect("integer ratio")
+    });
+    let frame = ProjectionFrame::new(&numerator.route.family, invariants)?;
+    if frame.family != exact.family {
+        return Err("C4 routings disagree on the canonical family".into());
+    }
+    let weights = numerator.targets(&frame)?;
+    let fp = point.f64_point()?;
+    let mut powers: Vec<i16> = exact.powers.iter().map(|&n| n as i16).collect();
+    powers.resize(frame.slots(), 0);
+    let mut out = OneLoopControl {
+        graph: diagram.name().to_owned(),
+        rank: exact.rank(),
+        closed_fermion: exact.closed_fermion,
+        scalar_targets: weights.terms.len(),
+        ..Default::default()
+    };
+    let f = |z: &rug::Complex| {
+        let (re, im) = HighPrecision::to_f64(z);
+        C64::new(re, im)
+    };
+    for (dim, &d) in SPIN_DIMENSIONS[..3].iter().enumerate() {
+        let contracted = WeightContraction::new(&weights, channel, d, exact.closed_fermion)?
+            .evaluate(&fp)?
+            .into_iter()
+            .map(|(key, rows)| Ok((key, born_projection(channel, &fp, &rows)?)))
+            .collect::<Result<BTreeMap<_, _>, String>>()?;
+        let native = GraphContraction::new(diagram, channel, d)?;
+        for _ in 0..samples.div_ceil(3) {
+            let k = random_vector(&hp, rng, d, 64, 16)?;
+            let value = exact.value(&hp, &data, dim, &k)?;
+            let x = frame.coordinates.map(|c| match c {
+                Coordinate::Isp(0) => minkowski(&hp, &k, &k),
+                Coordinate::Isp(i) => hp.scale_i64(&minkowski(&hp, &k[..4], &data.momenta[i - 1]), 2),
+                Coordinate::Propagator(j) => {
+                    let pr = &frame.family.propagators[j];
+                    let mut q = k.clone();
+                    for (mu, v) in q.iter_mut().enumerate().take(4) {
+                        for (t, &c) in pr.shift.iter().enumerate() {
+                            *v = hp.add(v, &hp.scale_i64(&data.momenta[t][mu], i64::from(c)));
+                        }
+                    }
+                    let m2 = match pr.mass {
+                        Mass::Zero => hp.zero(),
+                        Mass::Top => hp.one(),
+                        Mass::Higgs => data.mh2.clone(),
+                    };
+                    hp.sub(&minkowski(&hp, &q, &q), &m2)
+                }
+            });
+            let x = x.map(|v| f(&v));
+            let (mut total, mut size) = (C64::default(), 0f64);
+            for (key, c) in &contracted {
+                let mut term = *c;
+                for (i, &slot) in frame.coordinate_slots.iter().enumerate() {
+                    for _ in 0..(powers[slot] - key[slot]) {
+                        term *= x[i];
+                    }
+                }
+                total += term;
+                size = size.max(abs(term));
+            }
+            let exact_value = f(&value);
+            let scale = size.max(abs(exact_value)).max(1e-300);
+            out.targets_max_scaled_error =
+                out.targets_max_scaled_error.max(abs(exact_value - total) / scale);
+            let kf: Vec<f64> = k.iter().map(|z| f(z).re).collect();
+            let direct = born_projection(channel, &fp, &native.evaluate(&fp, &kf)?)?;
+            out.native_max_scaled_error = out
+                .native_max_scaled_error
+                .max(abs(exact_value - direct) / abs(exact_value).max(1e-300));
+            out.largest_value = out.largest_value.max(abs(exact_value));
+            out.largest_target_term = out.largest_target_term.max(size);
+            out.largest_native_value = out.largest_native_value.max(abs(direct));
+            out.samples += 1;
+        }
+    }
+    Ok(out)
 }
