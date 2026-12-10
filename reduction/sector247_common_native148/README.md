@@ -137,7 +137,7 @@ All agree with the producer and the review; the packing quantization col 19 − 
 
 ## Coverage
 
-Counted by the replay from the Git objects of the released packages at the actual release parent (recorded in [projections.json](projections.json) `coverage.parent`): the public 247-row projections cover **34/36** rows below T1 223; this release adds T1[7] and T1[8], so **36/36**, and no row of the complete 247-row direction count remains open. That is a count of directions, not an amplitude total; work in progress elsewhere is not counted.
+Counted by the replay from the Git objects of the released packages at the parent the package was built on (recorded in [projections.json](projections.json) `coverage.parent`; the release commit was then rebased over later commits that change no file under `reduction/`, and the count at the final parent is identical): the public 247-row projections cover **34/36** rows below T1 223; this release adds T1[7] and T1[8], so **36/36**, and no row of the complete 247-row direction count remains open. That is a count of directions, not an amplitude total; work in progress elsewhere is not counted.
 
 ## Provenance
 
@@ -186,7 +186,7 @@ Left out: the producer's and the review's logs, scripts, plans, pickles and run 
 | Producer cluster | attempt 1 cancelled after about 21 min without computation (a module missing from staging); pilot 8 CPUs about 28 min (6.05 GB); full job 16 CPUs, 12 h 13 min 30 s wall, 56.8 CPU-h, max RSS 30.3 GB; cost-free allocation. UTC times in [provenance.json](provenance.json). |
 | Producer local | one-prime cross-check reruns 42–95 s each (≤ 2.3 GB); contraction, spin, S95 and closed-form controls a few seconds each. |
 | Independent review | local, at most two single-thread workers (1.5 GB each), no cluster job: own chain evaluations 11,386 s (9 points), IBP identity check 2,304 s, the rest about 120 s. |
-| This release's replay | CLEAN_REPLAY_ROW |
+| This release's replay | clean `git archive` of the local candidate `e6b818d` on CPython 3.11, 3.12, 3.13 and 3.14 (standard library only) and 3.14 with mpmath: `release.py` 53–74 s, `test_release.py` 413–521 s (109 tests, 0 failed; the mpmath cross-check of the constants, Γ and ₂F₁ runs only where mpmath is installed); TMPDIR guard empty and tree unchanged in every run. The receipts in [clean-replay.json](clean-replay.json) are of that candidate, because a receipt cannot be inside the commit it certifies; the public commit differs from it only in that file, this row, the coverage-parent sentence and MANIFEST.sha256, and was re-verified from a clean archive after the push. |
 
 ## Reproduce
 

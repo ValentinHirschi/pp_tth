@@ -1,1 +1,303 @@
-{"status": "candidate: the clean-archive receipts of this commit are added in the next commit"}
+{
+ "candidate_revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+ "how": "git archive of the candidate extracted into a new empty directory outside any checkout and verify_archive.py run from the extracted copy with each interpreter (two at a time), receipts written outside the tree; every run gives the children TMPDIR/TEMP/TMP pointing at its own new empty directory outside the tree, which was still empty afterwards and was removed, and checks that the tree is byte-for-byte unchanged afterwards",
+ "relation_to_the_release_commit": "receipts of a local candidate commit, not itself public, because a receipt cannot be inside the commit it certifies; the public commit sits on a later parent (a rebase over commits that change no file under reduction/) and its package differs from the candidate's only in this file, the README's replay row that describes it, the README's sentence on the coverage parent (after a rebase over commits that change no file under reduction/) and MANIFEST.sha256; every fixture, projections.json, release.py, test_release.py and verify_archive.py are byte-identical, and the public commit was re-verified from a clean archive after the push",
+ "runs": {
+  "CPython 3.11.17 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 4280,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "static_imports_clean": true,
+    "tmpdir_guard_empty_after": true,
+    "tmpdir_guard_entries": [],
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.11.17",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 28,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 73.37
+    },
+    "stage_seconds": {
+     "argument_list_controls": 0.657,
+     "closed_form": 19.69,
+     "compare_external": 6.664,
+     "ledger": 5.186,
+     "literal_basis": 0.002,
+     "lowest_orders": 0.106,
+     "masters": 0.001,
+     "negative_controls": 12.338,
+     "overlaps": 11.212,
+     "physics": 2.322,
+     "privacy": 4.56,
+     "reconstruction": 1.584,
+     "s95_control": 0.17,
+     "share215_anchor": 6.349,
+     "spin": 1.885,
+     "structure": 0.004,
+     "total": 72.73
+    },
+    "wall_seconds": 73.71
+   },
+   "revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+   "schema": "ttH-common247-native148-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only (no private path, no network, no native binary: the replay and tests are pure Python and import no network, subprocess or native-binding module, checked statically); they write nothing and create no temporary directory (TMPDIR, TEMP and TMP pointed at a new empty directory outside the tree that was still empty afterwards); the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 103,
+     "failed": [],
+     "passed": 108,
+     "skipped": 1,
+     "tests": 109,
+     "wall_seconds": 413.22
+    },
+    "wall_seconds": 413.44
+   },
+   "total_wall_seconds": 490.84
+  },
+  "CPython 3.12.16 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 4280,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "static_imports_clean": true,
+    "tmpdir_guard_empty_after": true,
+    "tmpdir_guard_entries": [],
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.12.16",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 28,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 52.78
+    },
+    "stage_seconds": {
+     "argument_list_controls": 0.436,
+     "closed_form": 12.363,
+     "compare_external": 5.441,
+     "ledger": 3.338,
+     "literal_basis": 0.002,
+     "lowest_orders": 0.08,
+     "masters": 0.001,
+     "negative_controls": 11.064,
+     "overlaps": 7.713,
+     "physics": 1.809,
+     "privacy": 2.923,
+     "reconstruction": 1.097,
+     "s95_control": 0.121,
+     "share215_anchor": 4.314,
+     "spin": 1.452,
+     "structure": 0.004,
+     "total": 52.16
+    },
+    "wall_seconds": 52.97
+   },
+   "revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+   "schema": "ttH-common247-native148-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only (no private path, no network, no native binary: the replay and tests are pure Python and import no network, subprocess or native-binding module, checked statically); they write nothing and create no temporary directory (TMPDIR, TEMP and TMP pointed at a new empty directory outside the tree that was still empty afterwards); the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 103,
+     "failed": [],
+     "passed": 108,
+     "skipped": 1,
+     "tests": 109,
+     "wall_seconds": 438.8
+    },
+    "wall_seconds": 439.34
+   },
+   "total_wall_seconds": 494.73
+  },
+  "CPython 3.13.16 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 4280,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "static_imports_clean": true,
+    "tmpdir_guard_empty_after": true,
+    "tmpdir_guard_entries": [],
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.13.16",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 28,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 60.23
+    },
+    "stage_seconds": {
+     "argument_list_controls": 0.528,
+     "closed_form": 14.881,
+     "compare_external": 6.582,
+     "ledger": 4.336,
+     "literal_basis": 0.001,
+     "lowest_orders": 0.077,
+     "masters": 0.001,
+     "negative_controls": 11.54,
+     "overlaps": 8.197,
+     "physics": 1.987,
+     "privacy": 3.864,
+     "reconstruction": 1.232,
+     "s95_control": 0.132,
+     "share215_anchor": 4.623,
+     "spin": 1.65,
+     "structure": 0.004,
+     "total": 59.638
+    },
+    "wall_seconds": 60.54
+   },
+   "revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+   "schema": "ttH-common247-native148-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only (no private path, no network, no native binary: the replay and tests are pure Python and import no network, subprocess or native-binding module, checked statically); they write nothing and create no temporary directory (TMPDIR, TEMP and TMP pointed at a new empty directory outside the tree that was still empty afterwards); the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 103,
+     "failed": [],
+     "passed": 108,
+     "skipped": 1,
+     "tests": 109,
+     "wall_seconds": 454.34
+    },
+    "wall_seconds": 454.64
+   },
+   "total_wall_seconds": 518.71
+  },
+  "CPython 3.14.10 (stdlib only)": {
+   "archive_checks": {
+    "files_in_archive": 4280,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "static_imports_clean": true,
+    "tmpdir_guard_empty_after": true,
+    "tmpdir_guard_entries": [],
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": null,
+   "python": "3.14.10",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 28,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 61.76
+    },
+    "stage_seconds": {
+     "argument_list_controls": 0.545,
+     "closed_form": 16.623,
+     "compare_external": 5.978,
+     "ledger": 4.132,
+     "literal_basis": 0.002,
+     "lowest_orders": 0.086,
+     "masters": 0.001,
+     "negative_controls": 12.155,
+     "overlaps": 8.353,
+     "physics": 1.941,
+     "privacy": 3.844,
+     "reconstruction": 1.24,
+     "s95_control": 0.123,
+     "share215_anchor": 4.634,
+     "spin": 1.565,
+     "structure": 0.004,
+     "total": 61.228
+    },
+    "wall_seconds": 62.0
+   },
+   "revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+   "schema": "ttH-common247-native148-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only (no private path, no network, no native binary: the replay and tests are pure Python and import no network, subprocess or native-binding module, checked statically); they write nothing and create no temporary directory (TMPDIR, TEMP and TMP pointed at a new empty directory outside the tree that was still empty afterwards); the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 103,
+     "failed": [],
+     "passed": 108,
+     "skipped": 1,
+     "tests": 109,
+     "wall_seconds": 520.84
+    },
+    "wall_seconds": 521.13
+   },
+   "total_wall_seconds": 585.58
+  },
+  "CPython 3.14.8 with mpmath 1.4.1": {
+   "archive_checks": {
+    "files_in_archive": 4280,
+    "no_campaign_tree": true,
+    "no_git_metadata": true,
+    "static_imports_clean": true,
+    "tmpdir_guard_empty_after": true,
+    "tmpdir_guard_entries": [],
+    "tree_unchanged_after_replay_and_tests": true
+   },
+   "implementation": "CPython",
+   "mpmath": "1.4.1",
+   "python": "3.14.8",
+   "replay": {
+    "exit": 0,
+    "result": {
+     "manifest_entries": 28,
+     "projections_identical": true,
+     "replay": "PASS",
+     "wall_seconds": 56.84
+    },
+    "stage_seconds": {
+     "argument_list_controls": 0.449,
+     "closed_form": 13.557,
+     "compare_external": 5.918,
+     "ledger": 3.741,
+     "literal_basis": 0.008,
+     "lowest_orders": 0.104,
+     "masters": 0.001,
+     "negative_controls": 11.958,
+     "overlaps": 7.861,
+     "physics": 1.786,
+     "privacy": 3.697,
+     "reconstruction": 1.179,
+     "s95_control": 0.117,
+     "share215_anchor": 4.332,
+     "spin": 1.528,
+     "structure": 0.005,
+     "total": 56.243
+    },
+    "wall_seconds": 57.13
+   },
+   "revision": "e6b818d8ab11cfe706ad9138eec4e528a6fb01d5",
+   "schema": "ttH-common247-native148-clean-replay-v1",
+   "statement": "run from a clean git archive with repository inputs only (no private path, no network, no native binary: the replay and tests are pure Python and import no network, subprocess or native-binding module, checked statically); they write nothing and create no temporary directory (TMPDIR, TEMP and TMP pointed at a new empty directory outside the tree that was still empty afterwards); the extracted tree was snapshotted before and after",
+   "tests": {
+    "exit": 0,
+    "result": {
+     "corruption_controls": 103,
+     "failed": [],
+     "passed": 109,
+     "skipped": 0,
+     "tests": 109,
+     "wall_seconds": 425.03
+    },
+    "wall_seconds": 425.29
+   },
+   "total_wall_seconds": 485.28
+  }
+ },
+ "schema": "ttH-common247-native148-clean-replay-set-v1"
+}
