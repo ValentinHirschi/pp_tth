@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
-  "utc": "2026-12-10T10:21:04Z"
+  "origin_main": "19f5e63c3356a5b52c3102ba110c72eb99f088e5",
+  "utc": "2026-12-10T11:05:53Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -742,9 +742,9 @@
    "count": 60,
    "status": "partial",
    "progress": {
-    "complete": 26,
+    "complete": 58,
     "partial": 2,
-    "in_progress": 32,
+    "in_progress": 0,
     "not_started": 0
    },
    "public": [
@@ -754,17 +754,20 @@
      "path": "benchmarks/qqbar-nl0-one-loop-products38/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event"
+    },
+    {
+     "what": "Bare Born interference of the 32 corrected one-loop-product graphs whose top-line factor is UV divergent, per graph, through eps^0 including the true leading pole, with an independent review and a standard-library verifier",
+     "commit": "9f553eaa7bc7ff1314304b5a8daf512329eecccd",
+     "path": "benchmarks/qqbar-nl0-one-loop-products-uv32/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, mu = mt and mu^2 = 1, raw and exp; relative uncertainty 1e-9; single Feynman-gauge graphs, a gauge-dependent subset with no sum over graphs"
     }
    ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
-   "in_flight": [
-    {
-     "what": "32 graphs computed privately: a correction by the producer is being made, and a second independent review is pending"
-    }
-   ],
-   "remains": "26 graphs are complete with the public release benchmarks/qqbar-nl0-one-loop-products38. D462 and D463 have public poles but not yet their finite part. The other 32 are computed and wait for a correction by their producer and a second independent review.",
+   "in_flight": [],
+   "remains": "58 graphs are complete: 26 with the public release benchmarks/qqbar-nl0-one-loop-products38 and 32 with benchmarks/qqbar-nl0-one-loop-products-uv32. D462 and D463 have public poles but not yet their finite part.",
    "needs": [
     "the one-loop open-top current T1 through eps^2 for the 22 Vq1 x T1 graphs (Vq1 has a 1/eps^2 pole); the public T1 ingredients stop at eps^1 (benchmarks/qqbar-bridge-top-current, benchmarks/qqbar-native-amf-8192)",
     "T1 through eps^1 for the 22 bubble x T1 graphs, Vq1 and the gluon/ghost bubbles through eps^2 for the 16 bubble chains: available in the public n_l^1 bridge releases (60-digit oracle through eps^2)"
@@ -1773,9 +1776,9 @@
    }
   ],
   "status_totals": {
-   "complete": 80,
+   "complete": 112,
    "partial": 13,
-   "in_progress": 32,
+   "in_progress": 0,
    "not_started": 514
   }
  },
