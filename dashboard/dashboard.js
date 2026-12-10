@@ -319,6 +319,33 @@ function progressLegend(progress) {
   return list;
 }
 
+// In progress splits into graphs whose value is computed and waits on review or release, and graphs still being computed.
+const productionNote = "production running";
+
+function inProgressSplit(graphs) {
+  const split = {computed: 0, production: 0, partialInFlight: 0};
+  for (const graph of graphs || []) {
+    if (graph.status === "in_progress") split[graph.note === productionNote ? "production" : "computed"] += 1;
+    else if (graph.status === "partial" && graph.waits_on) split.partialInFlight += 1;
+  }
+  return split;
+}
+
+function splitText(split) {
+  const parts = [];
+  if (split.computed) parts.push(count(split.computed) + " computed, awaiting review or release");
+  if (split.production) parts.push(count(split.production) + " being computed");
+  return parts.join("; ");
+}
+
+function flightLine(split) {
+  const parts = [];
+  const total = split.computed + split.production;
+  if (total) parts.push(count(total) + " in progress: " + splitText(split));
+  if (split.partialInFlight) parts.push(count(split.partialInFlight) + " partial graph" + (split.partialInFlight === 1 ? " has" : "s have") + " further work in flight");
+  return parts.join(". ");
+}
+
 function workChip(state) {
   const chip = element("span", "work-chip");
   chip.append(element("span", "work-swatch work-" + state), element("span", "", workStateNames[state] || state));
@@ -597,6 +624,8 @@ function familyRecord(family, unit) {
   // No family-level state word: the four state words are defined per graph only (review finding 4).
   state.append(progressBar(family.progress, family.title + ": " + headline),
     element("span", "family-complete", count(family.progress.complete) + " of " + count(family.count) + " complete"));
+  const flight = flightLine(inProgressSplit(family.graphs));
+  if (flight) state.append(element("span", "family-flight", flight));
   const disclosure = element("span", "disclosure");
   disclosure.setAttribute("aria-hidden", "true");
   summary.append(thumb, name, size, state, disclosure);
@@ -661,6 +690,8 @@ function remainingCell(cell, shared) {
   card.append(header);
   const headline = workHeadline(cell.tally, cell.unit);
   card.append(element("p", "cell-headline", headline), progressBar(cell.tally, headline, true), progressLegend(cell.tally));
+  const cellFlight = flightLine(inProgressSplit(cell.families.flatMap(family => family.graphs || [])));
+  if (cellFlight) card.append(element("p", "cell-flight", cellFlight + "."));
   const notes = element("div", "cell-notes");
   notes.append(asOfLine(cell.as_of, "Inventory"));
   const total = element("p");
@@ -874,6 +905,17 @@ function overviewTable(remaining) {
         cell.dataset.count = String(row.tally[state]);
         cell.className = "state-count" + (row.tally[state] ? "" : " work-zero");
         cell.append(element("span", "work-swatch work-" + state), element("span", "numeric", count(row.tally[state])));
+        const census = remainingCensus.get(row.cell);
+        if (state === "in_progress" && row.tally.in_progress && census) {
+          const split = inProgressSplit(census.families.flatMap(family => family.graphs || []));
+          if (split.computed + split.production === row.tally.in_progress) {
+            const detail = element("span", "state-split");
+            detail.dataset.computed = String(split.computed);
+            detail.dataset.production = String(split.production);
+            detail.append(count(split.computed) + " computed", element("br"), count(split.production) + " being computed");
+            cell.append(detail);
+          }
+        }
       }
     } else {
       total.append(element("span", "work-none", "—"));
@@ -1058,7 +1100,13 @@ function renderRemaining() {
     const group = element("div");
     const term = element("dt");
     term.append(element("span", "work-swatch work-" + state.id), element("span", "", workStateNames[state.id] || state.id));
-    group.append(term, element("dd", "", state.meaning));
+    const meaning = element("dd", "", state.meaning);
+    if (state.id === "in_progress" && remaining.cells.some(cell => cell.families.some(family => family.graphs))) {
+      const split = inProgressSplit(remaining.cells.flatMap(cell => cell.families.flatMap(family => family.graphs || [])));
+      meaning.append(" Of the " + count(split.computed + split.production) + " graphs in progress, " + count(split.computed) +
+        " are computed and await an independent review or a public release, and " + count(split.production) + " are still being computed.");
+    }
+    group.append(term, meaning);
     states.append(group);
   }
   intro.append(states);

@@ -148,6 +148,19 @@ for (const width of [1280, 760, 390, 320]) {
       trackerLegend: !document.getElementById("tracker-legend").hidden,
       familyChips: document.querySelectorAll(".family > summary .work-chip").length,
       familyCompleteTexts: Array.from(document.querySelectorAll(".family > summary .family-complete"), node => node.textContent),
+      // In progress split: computed (awaiting review or release) plus being computed equals the in-progress count, per cell and family.
+      splitRows: Array.from(document.querySelectorAll(".overview-table:not(.group-table) tbody tr")).filter(row => row.querySelector("td[data-state='in_progress']")).map(row => {
+        const cell = row.querySelector("td[data-state='in_progress']");
+        const split = cell.querySelector(".state-split");
+        return {cell: row.dataset.cell, count: Number(cell.dataset.count), split: split ? Number(split.dataset.computed) + Number(split.dataset.production) : null};
+      }),
+      familyFlight: Array.from(document.querySelectorAll(".family")).map(node => {
+        const text = node.querySelector(".family-flight")?.textContent || "";
+        const shown = Number((text.match(/^([\d,]+) in progress/) || [0, "0"])[1].replace(/,/g, ""));
+        const title = node.querySelector(".work-bar")?.getAttribute("aria-label") || "";
+        const expected = Number((title.match(/([\d,]+) in progress/) || [0, "0"])[1].replace(/,/g, ""));
+        return {id: node.id, shown, expected};
+      }).filter(entry => entry.shown !== entry.expected),
       wideElements: Array.from(document.querySelectorAll("#remaining *, #coverage *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
       navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth)
@@ -191,6 +204,8 @@ for (const width of [1280, 760, 390, 320]) {
       check(t.fontPx >= 10, `${width}px: tracker ${t.cell} text below 10px`);
     }
     check(state.trackerLegend, `${width}px: tracker legend missing`);
+    check(state.splitRows.every(row => row.count === 0 || row.split === row.count), `${width}px: in-progress split does not add up: ${JSON.stringify(state.splitRows)}`);
+    check(!state.familyFlight.length, `${width}px: family in-progress lines disagree with the bar: ${state.familyFlight.slice(0, 3).map(entry => entry.id).join(", ")}`);
     check(state.familyChips === 0, `${width}px: ${state.familyChips} family rows carry a graph-state chip`);
     check(state.familyCompleteTexts.length === state.families && state.familyCompleteTexts.every(text => /^[\d,]+ of [\d,]+ complete$/.test(text)),
       `${width}px: family rows without their "k of N complete"`);
