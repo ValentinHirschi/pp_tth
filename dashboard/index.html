@@ -18,6 +18,7 @@
       <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
       <nav aria-label="Dashboard sections">
         <a href="#coverage">Coverage</a>
+        <a id="remaining-nav" href="#remaining" hidden>Remaining</a>
         <a href="#campaigns">Campaigns</a>
         <a href="#timings">Timings</a>
         <a href="#validation">Validation</a>
@@ -60,8 +61,37 @@
           <p class="flavours">Physical multiplicities <span>nₗ = 5</span><span>nₕ = 1</span></p>
         </div>
         <div id="matrices" class="matrices"></div>
+        <p id="remaining-pointer" class="remaining-pointer" hidden></p>
         <article id="coefficient-detail" class="coefficient-detail" aria-labelledby="detail-title"></article>
         <span id="selection-announcement" class="sr-only" role="status"></span>
+      </section>
+      <section id="remaining" class="section remaining" aria-labelledby="remaining-heading" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="remaining-heading">Remaining work, graph by graph</h2>
+            <p>Progress of each Born × two-loop cell counted in graphs. Counts are of graphs, never of contributions; no sum on this page is a channel or amplitude total.</p>
+          </div>
+        </div>
+        <div id="remaining-intro" class="remaining-intro"></div>
+        <div id="remaining-cells" class="remaining-cells"></div>
+        <div id="remaining-families-block" class="remaining-block" hidden>
+          <h3 class="block-heading">Reductions are grouped by integral family</h3>
+          <div id="remaining-families"></div>
+        </div>
+        <div id="remaining-history-block" class="remaining-block" hidden>
+          <h3 class="block-heading">History</h3>
+          <p class="block-intro">One line per cell, appended at each dashboard update since 10 Dec 2026, with the origin/main commit of the update and the commit the inventory describes. Earlier progress is not reconstructed.</p>
+          <div id="remaining-history"></div>
+        </div>
+        <div id="remaining-waits-block" class="remaining-block" hidden>
+          <h3 class="block-heading">Double-virtual cells waiting on these pieces</h3>
+          <div id="remaining-waits" class="wait-grid"></div>
+        </div>
+        <div id="remaining-method-block" class="remaining-block" hidden>
+          <h3 class="block-heading">Method view</h3>
+          <p class="block-intro">Reductions, boundaries, transport, numerators, renormalisation and assembly, counted in their own units. Costs are measured unless marked as an estimate.</p>
+          <div id="remaining-ingredients"></div>
+        </div>
       </section>
       <section id="campaigns" class="section" aria-labelledby="campaigns-heading">
         <div class="section-head">

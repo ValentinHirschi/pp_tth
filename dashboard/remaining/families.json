@@ -1,0 +1,3429 @@
+{
+ "schema": "pp-tth-remaining-inventory-v1",
+ "view": "families",
+ "as_of": {
+  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "utc": "2026-12-10T07:47:08Z"
+ },
+ "unit": "graphs",
+ "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
+ "labels": {
+  "counted": "counted (audited)",
+  "assigned": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+  "upper": "counted upper count (the zero-sector test is only sufficient)",
+  "bound": "bound (power counting; not counted from numerators)",
+  "unaudited": "unaudited producer count (audit running)",
+  "published": "published (paper ancillary basis files, reproduced as a count)",
+  "derived": "counted: per-graph table joined with the per-graph statuses of the final graph views"
+ },
+ "cells": {
+  "gg-two_loop_born-1": {
+   "graphs": 443,
+   "progress": {
+    "complete": 155,
+    "partial": 8,
+    "in_progress": 106,
+    "not_started": 174
+   }
+  },
+  "gg-two_loop_born-0": {
+   "graphs": 3313,
+   "progress": {
+    "complete": 463,
+    "partial": 1,
+    "in_progress": 59,
+    "not_started": 2790
+   }
+  },
+  "qqbar-two_loop_born-1": {
+   "graphs": 87,
+   "progress": {
+    "complete": 55,
+    "partial": 8,
+    "in_progress": 14,
+    "not_started": 10
+   }
+  },
+  "qqbar-two_loop_born-0": {
+   "graphs": 639,
+   "progress": {
+    "complete": 18,
+    "partial": 11,
+    "in_progress": 0,
+    "not_started": 610
+   }
+  }
+ },
+ "totals": {
+  "graphs": {
+   "all": 4482,
+   "open_now": 3791,
+   "open_at_scoping": 3803,
+   "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
+  },
+  "families": {
+   "fixed_label": 1507,
+   "up_to_crossings": 481,
+   "maximal_fixed_label": 360,
+   "maximal_up_to_crossings": 99,
+   "non_planar_maximal_up_to_crossings": 35,
+   "non_planar_maximal_fixed_label": 120,
+   "new_maximal_up_to_crossings": 97,
+   "unit": "families",
+   "label": "counted (audited)"
+  },
+  "graphs_by_family_coverage": {
+   "inside_T1_T2_ZT2_or_NP_D0937": 226,
+   "need_a_new_family": 2579,
+   "label": "counted (audited) (intrinsic, independent of the assignment)"
+  },
+  "sectors": {
+   "distinct_nonzero_fixed_label": 4164,
+   "distinct_nonzero_up_to_crossings": 1302,
+   "new_up_to_crossings": 1234,
+   "new_fixed_label": 4007,
+   "unit": "sectors",
+   "label": "counted upper count (the zero-sector test is only sufficient)"
+  },
+  "masters": {
+   "new_genuine_up_to_crossings": 3236,
+   "new_factorised_up_to_crossings": 215,
+   "published_T1_T2_ZT2_fixed_labels": 127,
+   "published_label": "published (paper ancillary basis files, reproduced as a count)",
+   "unit": "masters",
+   "label": "unaudited producer count (audit running)"
+  }
+ },
+ "groups": [
+  {
+   "id": "released-before-scoping",
+   "title": "Graphs already complete before the family scoping",
+   "description": "Released with an independent check before the scoping ran; no family work needed.",
+   "unit": "graphs",
+   "count": 679,
+   "count_label": "counted (audited)",
+   "status": "complete",
+   "progress": {
+    "complete": 679,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 155,
+     "progress": {
+      "complete": 155,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 0
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 463,
+     "progress": {
+      "complete": 463,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 0
+     }
+    },
+    "qqbar-two_loop_born-1": {
+     "graphs": 55,
+     "progress": {
+      "complete": 55,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 0
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 6,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "one-loop-products",
+   "title": "Products of one-loop integrals",
+   "description": "Graphs whose two loops factorise into one-loop tensor integrals; no two-loop reduction.",
+   "unit": "graphs",
+   "count": 426,
+   "count_label": "counted (audited)",
+   "status": "partial",
+   "progress": {
+    "complete": 12,
+    "partial": 11,
+    "in_progress": 59,
+    "not_started": 344
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 297,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 59,
+      "not_started": 238
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 129,
+     "progress": {
+      "complete": 12,
+      "partial": 11,
+      "in_progress": 0,
+      "not_started": 106
+     }
+    }
+   }
+  },
+  {
+   "id": "massless-bubble-insertions",
+   "title": "Massless bubble insertions (1+eps power)",
+   "description": "A massless gluon, ghost or light-quark bubble inserted on a single massless loop line; integrated as a one-loop integral with a non-integer propagator power; no two-loop reduction.",
+   "unit": "graphs",
+   "count": 548,
+   "count_label": "counted (audited)",
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 8,
+    "in_progress": 70,
+    "not_started": 470
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 142,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 56,
+      "not_started": 86
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 296,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 296
+     }
+    },
+    "qqbar-two_loop_born-1": {
+     "graphs": 26,
+     "progress": {
+      "complete": 0,
+      "partial": 8,
+      "in_progress": 14,
+      "not_started": 4
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 84,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 84
+     }
+    }
+   }
+  },
+  {
+   "id": "exact-zero-scaleless",
+   "title": "Scaleless graphs (q qbar)",
+   "description": "Vanish in dimensional regularisation (Newton-polytope test); flagged exact_zero, but no public graph list establishes the vanishing yet, so they stay not_started.",
+   "unit": "graphs",
+   "count": 4,
+   "count_label": "counted (audited)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "qqbar-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   },
+   "exact_zero": true
+  },
+  {
+   "id": "exact-zero-colour",
+   "title": "Zero colour factor (q qbar)",
+   "description": "Colour contraction with the octet Born vanishes (checked with explicit SU(3) generators); flagged exact_zero; no public record yet, so not_started.",
+   "unit": "graphs",
+   "count": 20,
+   "count_label": "counted (audited)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "qqbar-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   },
+   "exact_zero": true
+  },
+  {
+   "id": "two-loop-families",
+   "title": "Graphs that need a two-loop integral family",
+   "description": "Grouped below into 99 maximal eight-line five-point families up to the beam and top-pair crossings.",
+   "unit": "graphs",
+   "count": 2805,
+   "count_label": "counted (audited)",
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 9,
+    "in_progress": 50,
+    "not_started": 2746
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 146,
+     "progress": {
+      "complete": 0,
+      "partial": 8,
+      "in_progress": 50,
+      "not_started": 88
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 2257,
+     "progress": {
+      "complete": 0,
+      "partial": 1,
+      "in_progress": 0,
+      "not_started": 2256
+     }
+    },
+    "qqbar-two_loop_born-1": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 396,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 396
+     }
+    }
+   }
+  }
+ ],
+ "maximal_families": [
+  {
+   "id": "M292c53ee32",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 2,
+   "planar": true,
+   "graphs_assigned": 356,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 2,
+    "in_progress": 24,
+    "not_started": 330
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 80,
+     "progress": {
+      "complete": 0,
+      "partial": 2,
+      "in_progress": 24,
+      "not_started": 54
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 218,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 218
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 58,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 58
+     }
+    }
+   }
+  },
+  {
+   "id": "Mcd5435b3bd",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": true,
+   "graphs_assigned": 56,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 56
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 40,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 40
+     }
+    }
+   }
+  },
+  {
+   "id": "M0d83a1568c",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": true,
+   "graphs_assigned": 164,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 164
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 126,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 126
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 38,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 38
+     }
+    }
+   }
+  },
+  {
+   "id": "M349fbd42d0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 52,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 52
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 52,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 52
+     }
+    }
+   }
+  },
+  {
+   "id": "M8fe7e9b8b1",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 140,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 140
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 98,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 98
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 42,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 42
+     }
+    }
+   }
+  },
+  {
+   "id": "M57ae364f57",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 144,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 144
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 134,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 134
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 10,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "M5a08cd7164",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": true,
+   "graphs_assigned": 48,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 48
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 40,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 40
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "Md553a7978f",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": true,
+   "graphs_assigned": 68,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 68
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 52,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 52
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M477c971056",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 7,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 7
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 3,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 3
+     }
+    }
+   }
+  },
+  {
+   "id": "Mdb2f06aa16",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 104,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 104
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 102,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 102
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M196db5ca9a",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "M3e653590b0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 12,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 12
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "M1f895bd8b0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 28,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 28,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 28
+     }
+    }
+   }
+  },
+  {
+   "id": "Ma66432b2d7",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 36,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 36
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 30,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 30
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "Mdf3db61ab0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    }
+   }
+  },
+  {
+   "id": "M0025aa4e94",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 36,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 36
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 36,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "M7aef0889cb",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 60,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 60
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 34,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 34
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 26,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "Mc988a2037b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": false,
+   "graphs_assigned": 36,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 36
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 28,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 28
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M9ffb3040ab",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 94,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 94
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 67,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 67
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 27,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 27
+     }
+    }
+   }
+  },
+  {
+   "id": "M1c84cbdd25",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 52,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 52
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 36,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 36
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M7a744cf794",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 18,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 18
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "M2834932df0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M1891882c8a",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "M91e9140ee4",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 40,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 40
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 40,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 40
+     }
+    }
+   }
+  },
+  {
+   "id": "Md744a92e23",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M25df8ed3e8",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 36,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 36
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 36,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "M431399a383",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "Mf3c320fa7d",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 28,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 22,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 22
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "M51f746831b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 18,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 18
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "Mecebecbd83",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 6,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 6
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "M1fe5b46788",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": false,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M9eb936c31b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    }
+   }
+  },
+  {
+   "id": "Meac331a29c",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 62,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 62
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 60,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 60
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M4e373b0d74",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 2,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 2
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M7eb61ca3e7",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M4b7a9e1755",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    }
+   }
+  },
+  {
+   "id": "Mdd794e146e",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M34b6775636",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 40,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 40
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 40,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 40
+     }
+    }
+   }
+  },
+  {
+   "id": "M3108f5c827",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M1806345ba8",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 18,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 18
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "M3a595bc92d",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 28,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 28,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 28
+     }
+    }
+   }
+  },
+  {
+   "id": "M6df38ffde1",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M183e714b4f",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 26,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 26
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 18,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 18
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "Mffd58b148c",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 3,
+   "planar": false,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M1419379e1b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 32,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 32
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M50678e9c81",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 12,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 12
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "Med7808540f",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M4d183e662a",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 32,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 32
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M18f5b86037",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M4a9abab28c",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M88403c7bc0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "Md8dda5b17e",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M4034fbaabc",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "Mc49b92b1ca",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 24,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 24,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 24
+     }
+    }
+   }
+  },
+  {
+   "id": "M8266e378bb",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "Mcf86f99987",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "Mea330275f4",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 14,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 14
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "Me86f17a041",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 18,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 18
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 18,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 18
+     }
+    }
+   }
+  },
+  {
+   "id": "M371dfcbedd",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "Medabaeea29",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M690bb05fa7",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M3ddfcc608f",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M09f650b80d",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M6eca1e1e41",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M6c5f90645f",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "Md814a73fb5",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M50f68da7af",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M6e715c1691",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M8fb58dae75",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "M2d313dc673",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M0742716f24",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M3a35ae74fd",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "Mca74e01615",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M58116cf34a",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M9290afcf03",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 20,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 20
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 20,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "Mcfef22b59e",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": true,
+   "graphs_assigned": 6,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 6
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "M0bf3c4dff3",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": true,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M17a252c00d",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M5be3123d82",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "Mbd696efb09",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 28,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 28,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 28
+     }
+    }
+   }
+  },
+  {
+   "id": "M735b3abbe5",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 14,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 14
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 14,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "M0c6e36cfa0",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "Mb65c2e6e71",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 12,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 12
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 9,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 9
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 3,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 3
+     }
+    }
+   }
+  },
+  {
+   "id": "Mbb435eb96b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "Mf6dbf453e1",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 16,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 16,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "M2dc9c8feb8",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M5b4a77f222",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "Mced3585186",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M2a3d7c1766",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M4a4903674b",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 12,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 12
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "M35383f2eeb",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M0436a1c236",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M6d20856da8",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 5,
+   "planar": false,
+   "graphs_assigned": 8,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 8
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 8,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "M4f54f6aaec",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 2,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 2
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M7f3b91e008",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 4,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 4,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "M70723d3853",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 4,
+   "planar": false,
+   "graphs_assigned": 2,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 2
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "Maba211fa15",
+   "kind": "new family (no master integrals on record in this project)",
+   "n_lines": 8,
+   "n_top_lines": 6,
+   "planar": false,
+   "graphs_assigned": 2,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 2
+   },
+   "by_cell": {
+    "gg-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "M50201ed2d8",
+   "kind": "published T1 family",
+   "n_lines": 8,
+   "n_top_lines": 2,
+   "planar": true,
+   "graphs_assigned": 131,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 4,
+    "in_progress": 20,
+    "not_started": 107
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 38,
+     "progress": {
+      "complete": 0,
+      "partial": 4,
+      "in_progress": 20,
+      "not_started": 14
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 48,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 48
+     }
+    },
+    "qqbar-two_loop_born-1": {
+     "graphs": 6,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 6
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 39,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 39
+     }
+    }
+   }
+  },
+  {
+   "id": "Md5b063bf99",
+   "kind": "non-planar D0937/D0939/D0496 family",
+   "n_lines": 8,
+   "n_top_lines": 2,
+   "planar": false,
+   "graphs_assigned": 31,
+   "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 3,
+    "in_progress": 6,
+    "not_started": 22
+   },
+   "by_cell": {
+    "gg-two_loop_born-1": {
+     "graphs": 12,
+     "progress": {
+      "complete": 0,
+      "partial": 2,
+      "in_progress": 6,
+      "not_started": 4
+     }
+    },
+    "gg-two_loop_born-0": {
+     "graphs": 17,
+     "progress": {
+      "complete": 0,
+      "partial": 1,
+      "in_progress": 0,
+      "not_started": 16
+     }
+    },
+    "qqbar-two_loop_born-0": {
+     "graphs": 2,
+     "progress": {
+      "complete": 0,
+      "partial": 0,
+      "in_progress": 0,
+      "not_started": 2
+     }
+    }
+   }
+  }
+ ],
+ "caveats": [
+  "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
+  "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
+  "Statuses are per graph and describe the public state at ee0e42e; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), so 3,791 are open now.",
+  "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
+ ],
+ "sources": [
+  {
+   "path": "src/two_loop/published_families.rs",
+   "commit": "ee0e42ec25b14685e210316ff8815b7691579a03",
+   "sha256": "50472712b680959bf3878a086645604677372313b9ec5cafd938b18219eec175",
+   "how_counted": "definitions of the published T1, T2 and ZT2 families used to identify the published maximal family"
+  },
+  {
+   "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+   "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+   "sha256": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
+   "how_counted": "gg n_l^0 graph census (3,313 graphs)"
+  },
+  {
+   "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+   "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+   "sha256": "ed3a5a33553032fd1ddef8c045028adb7605fc7e0501c92d3816b5276c915ff6",
+   "how_counted": "gg n_l^1 graph census (443 graphs at one light flavour)"
+  },
+  {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+   "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+   "sha256": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+   "how_counted": "q qbar n_l^1 graph census (87 graphs)"
+  },
+  {
+   "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+   "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+   "sha256": "ad1d7fd5fe9a4aa52f5b1de63b4d604e1604e2fcfdf9e5608cbe6b48bb65a20e",
+   "how_counted": "q qbar n_l^0: 156 single-heavy route records and the trace counts of all 639"
+  }
+ ]
+}

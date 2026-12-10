@@ -163,6 +163,14 @@ function selectCoefficient(record, button, fromClick) {
   heading.append(title, chip);
   panel.replaceChildren(heading);
   appendRecordBody(panel, record);
+  const target = record.status !== "complete" && remainingTargets.get(record.id);
+  if (target) {
+    const line = element("p", "breakdown-link");
+    const link = element("a", "", "Remaining-work breakdown");
+    link.href = "#" + target.anchor;
+    line.append(link, element("span", "work-note", target.headline));
+    panel.append(line);
+  }
   if (fromClick) {
     byId("selection-announcement").textContent = label + ", " + statusNames[record.status] + ". Evidence displayed.";
     if (panel.getBoundingClientRect().top > window.innerHeight - 45) panel.scrollIntoView({block: "start"});
@@ -208,6 +216,13 @@ function renderCoverage() {
         statusContents(button, status);
         button.addEventListener("click", () => selectCoefficient(record, button, true));
         cell.append(button);
+        const target = record.status !== "complete" && remainingTargets.get(record.id);
+        if (target) {
+          const link = element("a", "cell-breakdown", "Breakdown");
+          link.href = "#" + target.anchor;
+          link.setAttribute("aria-label", [name, observableName, flavourName, "remaining-work breakdown"].join(", "));
+          cell.append(link);
+        }
         if (!initial || (channel === "gg" && observable === "double_virtual" && flavour === "n_l^2")) initial = [record, button];
       }
     }
@@ -215,6 +230,668 @@ function renderCoverage() {
     matrices.append(matrix);
   }
   if (initial) selectCoefficient(initial[0], initial[1], false);
+}
+
+const workStates = ["complete", "partial", "in_progress", "not_started"];
+const workStateNames = {complete: "Complete", partial: "Partial", in_progress: "In progress", not_started: "Not started"};
+const ingredientKinds = {reduction: "Reduction", boundary: "Boundary", transport: "Transport", numerator: "Numerator",
+  renormalisation: "Renormalisation", assembly: "Assembly"};
+const remainingTargets = new Map();
+
+const count = value => Number(value).toLocaleString("en-GB");
+
+function cellName(id, short = false) {
+  const record = snapshot.milestones.find(item => item.id === id);
+  if (!record) return id;
+  const channel = short ? (record.channel === "gg" ? "gg" : "qq̄") : channels.get(record.channel);
+  return [channel, flavours.get(record.flavour), observables.get(record.observable)].join(" · ");
+}
+
+function workHeadline(progress, unit) {
+  const total = workStates.reduce((sum, state) => sum + progress[state], 0);
+  return count(progress.complete) + " of " + count(total) + " " + unit + " complete, " + count(progress.partial) +
+    " partial, " + count(progress.in_progress) + " in progress, " + count(progress.not_started) + " not started";
+}
+
+function progressBar(progress, label, large = false) {
+  const total = workStates.reduce((sum, state) => sum + progress[state], 0);
+  const bar = element("div", large ? "work-bar work-bar-large" : "work-bar");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", label);
+  for (const state of workStates) {
+    if (!progress[state]) continue;
+    const segment = element("span", "work-segment work-" + state);
+    segment.style.width = (100 * progress[state] / total) + "%";
+    segment.title = workStateNames[state] + ": " + count(progress[state]);
+    bar.append(segment);
+  }
+  return bar;
+}
+
+function progressLegend(progress) {
+  const list = element("ul", "work-legend");
+  list.setAttribute("aria-hidden", "true");
+  for (const state of workStates) {
+    const item = element("li", progress[state] ? "" : "work-zero");
+    item.append(element("span", "work-swatch work-" + state), element("span", "", workStateNames[state]),
+      element("span", "numeric", count(progress[state])));
+    list.append(item);
+  }
+  return list;
+}
+
+function workChip(state) {
+  const chip = element("span", "work-chip");
+  chip.append(element("span", "work-swatch work-" + state), element("span", "", workStateNames[state] || state));
+  return chip;
+}
+
+function pinnedLink(label, url, commit) {
+  const link = sourceLink(label, url);
+  if (commit) link.title = "Pinned to commit " + commit.slice(0, 12);
+  return link;
+}
+
+function workList(items, render) {
+  if (!items?.length) return element("span", "work-none", "None recorded");
+  const list = element("ul", "work-items");
+  for (const item of items) list.append(render(item));
+  return list;
+}
+
+function publicItem(item) {
+  const entry = element("li");
+  entry.append(pinnedLink(item.what, item.url, item.commit));
+  const notes = element("span", "work-note");
+  if (item.scope) notes.append(item.scope + " · ");
+  const paths = item.paths || [];
+  if (!paths.length) notes.append("commit " + item.commit.slice(0, 8));
+  paths.forEach((path, index) => {
+    if (index) notes.append(", ");
+    notes.append(index ? pinnedLink(path.path, path.url, item.commit) : path.path);
+  });
+  if (paths.length) notes.append(" @ " + item.commit.slice(0, 8));
+  if (item.board_post) notes.append(" · board post #" + item.board_post);
+  entry.append(notes);
+  return entry;
+}
+
+function sourceItems(sources, privateCount = 0) {
+  const list = workList(sources, source => {
+    const entry = element("li");
+    entry.append(pinnedLink(source.path, source.url, source.commit));
+    entry.append(element("span", "work-note", [source.how_counted, "@ " + source.commit.slice(0, 8)].filter(Boolean).join(" · ")));
+    return entry;
+  });
+  if (privateCount) {
+    list.append(element("li", "work-none", "Also " + privateCount + " private evidence file" + (privateCount === 1 ? "" : "s") + " (not public, not linked)"));
+  }
+  return list;
+}
+
+const tagNames = {in_review: "In review", in_production: "In production"};
+
+function tagChip(tag) {
+  return element("span", "family-tag tag-" + tag, tagNames[tag] || tag);
+}
+
+function flightItem(item) {
+  const entry = element("li", "", item.what);
+  for (const tag of item.tags || []) entry.append(" ", tagChip(tag));
+  return entry;
+}
+
+function drawingSource(graphId) {
+  const svg = snapshot.remaining.drawings?.[graphId];
+  if (!svg) return null;
+  // The page is light only; keep each drawing in its light colours whatever the viewer's preference.
+  return svg.replace("@media (prefers-color-scheme:dark){.hkd{color:#e6e0ec}.hkd .hk-accent{stroke:#c4aee0}}", "");
+}
+
+function isWide(svg) {
+  const box = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(svg || "");
+  return Boolean(box) && Number(box[1]) > 2.1 * Number(box[2]);
+}
+
+function drawingImage(graph, family, className) {
+  const svg = drawingSource(graph.id);
+  const label = graph.name || graph.id;
+  if (!svg) {
+    const placeholder = element("div", className + " graph-missing");
+    placeholder.setAttribute("role", "img");
+    placeholder.setAttribute("aria-label", "No drawing yet for graph " + label);
+    placeholder.append(element("span", "", "No drawing yet"));
+    placeholder.title = snapshot.remaining.missing_drawings?.reason || "No drawing yet";
+    placeholder.dataset.graph = graph.id;
+    return placeholder;
+  }
+  const image = element("img", className + (isWide(svg) ? " graph-wide" : ""));
+  image.alt = "Drawing of graph " + label + ", a representative graph of " + family.title;
+  image.decoding = "async";
+  image.loading = "lazy";
+  image.dataset.graph = graph.id;
+  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  return image;
+}
+
+function drawingFigure(graph, family) {
+  const figure = element("figure", "graph-figure");
+  const label = graph.name || graph.id;
+  const caption = element("figcaption");
+  caption.append(element("span", "graph-id", label), element("span", "", " representative graph"));
+  if (graph.name) caption.append(element("span", "graph-hash", "stable id " + graph.id));
+  if (graph.why) caption.append(element("span", "graph-why", graph.why));
+  figure.append(drawingImage(graph, family, "graph-drawing"), caption);
+  return figure;
+}
+
+function graphTable(family) {
+  const wrapper = element("div", "graph-table-wrap");
+  const table = element("table", "graph-table");
+  table.append(element("caption", "", "All " + count(family.graphs.length) + " graphs of this family, least complete first"));
+  const head = table.createTHead().insertRow();
+  for (const label of ["Graph", "Stable id", "Status"]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const graph of family.graphs) {
+    const row = body.insertRow();
+    row.insertCell().append(element("span", "graph-id", graph.name || "—"));
+    row.insertCell().append(element("code", "graph-hash", graph.id));
+    const status = row.insertCell();
+    status.append(workChip(graph.status));
+    if (graph.note) status.append(element("span", "work-note", graph.note));
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
+function familyRecord(family, unit) {
+  const details = element("details", "family");
+  details.id = "family-" + family.cellId + "-" + family.id;
+  details.dataset.family = family.id;
+  const summary = element("summary");
+  const drawn = family.representative_graphs.find(graph => graph.drawn) || family.representative_graphs[0];
+  const thumb = element("span", "family-thumb");
+  thumb.append(drawingImage(drawn, family, "family-drawing"));
+  const name = element("span", "family-name");
+  name.append(element("span", "family-title", family.title));
+  const remains = element("span", "family-remains");
+  remains.append(element("span", "family-remains-label", "Remains: "), family.remains);
+  name.append(remains);
+  if (family.tags?.length) {
+    const tags = element("span", "family-tags");
+    for (const tag of family.tags) tags.append(tagChip(tag));
+    name.append(tags);
+  }
+  const size = element("span", "family-count");
+  size.append(element("span", "numeric", count(family.count)), element("span", "family-unit", family.count === 1 ? unit.replace(/s$/, "") : unit));
+  const state = element("span", "family-state");
+  const headline = workHeadline(family.progress, unit);
+  state.append(progressBar(family.progress, family.title + ": " + headline), workChip(family.status));
+  const disclosure = element("span", "disclosure");
+  disclosure.setAttribute("aria-hidden", "true");
+  summary.append(thumb, name, size, state, disclosure);
+  const body = element("div", "family-body");
+  body.append(element("p", "family-headline", headline + "."), element("p", "family-description-full", family.description));
+  const facts = element("dl", "work-facts");
+  const fact = (label, value) => {
+    const group = element("div");
+    const description = element("dd");
+    description.append(value);
+    group.append(element("dt", "", label), description);
+    facts.append(group);
+  };
+  fact("Public", workList(family.public, publicItem));
+  fact("In progress", workList(family.in_flight, flightItem));
+  fact("Remains", element("span", "", family.remains));
+  fact("Needs", workList(family.needs, need => element("li", "", need)));
+  fact("Counted from", sourceItems(family.sources, family.private_sources));
+  body.append(facts);
+  const others = family.representative_graphs.filter(graph => graph !== drawn);
+  const gallery = element("div", "graph-gallery");
+  for (const graph of [drawn, ...others]) gallery.append(drawingFigure(graph, family));
+  body.append(gallery);
+  details.append(summary, body);
+  if (family.graphs?.length) {
+    let built = false;
+    details.addEventListener("toggle", () => {
+      if (details.open && !built) {
+        built = true;
+        body.append(graphTable(family));
+      }
+    });
+  }
+  return details;
+}
+
+function asOfLine(asOf, prefix) {
+  const line = element("p", "as-of");
+  line.append(prefix + " as of ");
+  line.append(timeElement(asOf.utc, true) || asOf.utc);
+  line.append(", taken at origin/main ");
+  const commit = sourceLink(asOf.origin_main.slice(0, 8), snapshot.snapshot.repository.replace(/\/$/, "") + "/commit/" + asOf.origin_main);
+  commit.classList.add("revision");
+  line.append(commit, ".");
+  return line;
+}
+
+function remainingCell(cell, shared) {
+  const card = element("article", "remaining-cell");
+  card.id = "remaining-" + cell.cell;
+  const header = element("div", "remaining-cell-head");
+  const title = element("h3", "", cellName(cell.cell));
+  title.id = card.id + "-title";
+  card.setAttribute("aria-labelledby", title.id);
+  const chip = element("span", "status-chip status-" + cell.milestone_status);
+  statusContents(chip, cell.milestone_status);
+  chip.prepend(element("span", "sr-only", "Coverage status: "));
+  header.append(title, chip);
+  card.append(header);
+  const headline = workHeadline(cell.tally, cell.unit);
+  card.append(element("p", "cell-headline", headline), progressBar(cell.tally, headline, true), progressLegend(cell.tally));
+  const notes = element("div", "cell-notes");
+  notes.append(asOfLine(cell.as_of, "Inventory"));
+  const total = element("p");
+  total.append(count(cell.total.count) + " " + cell.unit + " in " + cell.families.length + " families, counted from ");
+  total.append(pinnedLink(cell.total.source.path, cell.total.source.url, cell.total.source.commit));
+  notes.append(total);
+  const method = element("details", "cell-method");
+  method.append(element("summary", "", "How this was counted" + (cell.caveats.length ? " and " + cell.caveats.length + " caveat" + (cell.caveats.length === 1 ? "" : "s") : "")));
+  method.append(element("p", "", cell.total.how_counted));
+  if (cell.unit_note) method.append(element("p", "", "Counting unit: " + cell.unit + ", " + cell.unit_note + "."));
+  for (const caveat of cell.caveats) method.append(element("p", "caveat", caveat));
+  notes.append(method);
+  card.append(notes);
+  const list = element("div", "family-list");
+  list.append(element("p", "family-order", "All " + cell.families.length + " families, least complete first, each with one representative drawing. Open a family for its other drawings, public results, work in progress and the list of its graphs."));
+  list.append(...cell.families.map(family => familyRecord({...family, cellId: cell.cell}, cell.unit)));
+  card.append(list);
+  return card;
+}
+
+const shortObservables = {two_loop_born: "Born", one_loop_square: "one-loop square", double_virtual: "double virtual"};
+
+function cellLink(id, compact = false) {
+  const target = remainingTargets.get(id);
+  const record = snapshot.milestones.find(item => item.id === id);
+  const label = compact && record
+    ? [record.channel === "gg" ? "gg" : "qq̄", flavours.get(record.flavour), shortObservables[record.observable]].join(" ")
+    : cellName(id, true);
+  const link = element("a", "cell-link", label);
+  if (compact) link.setAttribute("aria-label", cellName(id));
+  link.href = "#" + (target ? target.anchor : "coverage");
+  return link;
+}
+
+function waitCard(wait, ingredientsById) {
+  const card = element("article", "wait-card");
+  card.id = "remaining-" + wait.cell;
+  const header = element("div", "remaining-cell-head");
+  const title = element("h4", "", cellName(wait.cell));
+  header.append(title);
+  const chip = element("span", "status-chip status-" + wait.milestone_status);
+  statusContents(chip, wait.milestone_status);
+  header.append(chip);
+  card.append(header);
+  const facts = element("dl", "work-facts");
+  const add = (label, value) => {
+    const group = element("div");
+    const description = element("dd");
+    description.append(...value);
+    group.append(element("dt", "", label), description);
+    facts.append(group);
+  };
+  const born = remainingTargets.get(wait.born.cell);
+  add("Born × two-loop", [cellLink(wait.born.cell), " · " + statusNames[wait.born.status] +
+    (born?.headline ? " · " + born.headline : "")]);
+  add("One-loop square", [cellLink(wait.one_loop_square.cell), " · " + statusNames[wait.one_loop_square.status]]);
+  const waiting = wait.ingredients.map(id => ingredientsById.get(id)).filter(Boolean);
+  add("Ingredients", [waiting.length ? workList(waiting, item => {
+    const entry = element("li");
+    const link = element("a", "", item.title);
+    link.href = "#ingredient-" + item.id;
+    entry.append(link, element("span", "work-note", ingredientKinds[item.kind] + " · " + count(item.progress.complete) + " of " + count(item.count) + " " + item.unit + " complete"));
+    return entry;
+  }) : element("span", "work-none", "No ingredient is recorded as blocking this cell beyond its Born cell")]);
+  card.append(facts);
+  return card;
+}
+
+function ingredientTable(ingredients) {
+  const wrapper = element("div", "ingredient-table-wrap");
+  const table = element("table", "ingredient-table");
+  table.append(element("caption", "sr-only", "Method view: remaining ingredients with counts by state, the cells they block and measured costs"));
+  const head = table.createTHead().insertRow();
+  for (const label of ["Ingredient", "Unit", ...workStates.map(state => workStateNames[state]), "Blocks", "Measured cost"]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const item of ingredients.rows) {
+    const row = body.insertRow();
+    row.id = "ingredient-" + item.id;
+    const name = element("th");
+    name.scope = "row";
+    name.append(element("span", "ingredient-kind", ingredientKinds[item.kind]), element("span", "ingredient-title", item.title));
+    name.append(progressBar(item.progress, item.title + ": " + workHeadline(item.progress, item.unit)));
+    const toggle = element("button", "ingredient-toggle", "Details");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    name.append(toggle);
+    row.append(name);
+    const unit = row.insertCell();
+    unit.dataset.label = "Unit";
+    unit.className = "ingredient-unit";
+    unit.append(element("span", "numeric", count(item.count)), " " + item.unit);
+    for (const state of workStates) {
+      const cell = row.insertCell();
+      cell.dataset.label = workStateNames[state];
+      cell.className = "state-count" + (item.progress[state] ? "" : " work-zero");
+      cell.append(element("span", "work-swatch work-" + state), element("span", "numeric", count(item.progress[state])));
+    }
+    const blocks = row.insertCell();
+    blocks.dataset.label = "Blocks";
+    blocks.className = "ingredient-blocks";
+    for (const id of item.blocks_cells) blocks.append(cellLink(id, true));
+    if (!item.blocks_cells.length) blocks.append(element("span", "work-none", "No cell recorded"));
+    const cost = row.insertCell();
+    cost.dataset.label = "Measured cost";
+    const costLine = (entry, full) => {
+      const line = element("li", entry.estimate ? "cost-estimate" : "");
+      const value = element("data", "numeric", displayValue(entry.value, true) + " " + entry.unit);
+      value.value = String(entry.value);
+      line.append(value);
+      if (entry.estimate) line.append(element("span", "estimate-tag", "Estimate"));
+      line.append(element("span", full ? "work-note" : "work-note cost-scope", full ? entry.what + " · source: " + entry.source : entry.what));
+      return line;
+    };
+    const costs = item.measured_cost;
+    cost.append(costs.length ? workList(costs.slice(0, 2), entry => costLine(entry, false)) : element("span", "work-none", "Not measured"));
+    if (costs.length > 2) cost.append(element("span", "work-note", "+ " + (costs.length - 2) + " more in details"));
+    const detail = body.insertRow();
+    detail.className = "ingredient-detail";
+    detail.hidden = true;
+    const detailCell = detail.insertCell();
+    detailCell.colSpan = 9;
+    detailCell.id = row.id + "-detail";
+    toggle.setAttribute("aria-controls", detailCell.id);
+    detailCell.append(element("p", "result-summary", item.description));
+    const facts = element("dl", "work-facts");
+    for (const [label, value] of [["Public", workList(item.public, publicItem)], ["In flight", workList(item.in_flight, flightItem)],
+      ["Remains", element("span", "", item.remains)],
+      ["Measured cost", costs.length ? workList(costs, entry => costLine(entry, true)) : element("span", "work-none", "Not measured")],
+      ["Counted from", sourceItems(item.sources, item.private_sources)]]) {
+      const group = element("div");
+      const description = element("dd");
+      description.append(value);
+      group.append(element("dt", "", label), description);
+      facts.append(group);
+    }
+    detailCell.append(facts);
+    toggle.addEventListener("click", () => {
+      detail.hidden = !detail.hidden;
+      toggle.setAttribute("aria-expanded", String(!detail.hidden));
+      toggle.textContent = detail.hidden ? "Details" : "Hide details";
+    });
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
+function prepareRemaining() {
+  const remaining = snapshot.remaining;
+  if (!remaining) return;
+  for (const cell of remaining.cells) {
+    remainingTargets.set(cell.cell, {anchor: "remaining-" + cell.cell, headline: workHeadline(cell.tally, cell.unit)});
+  }
+  for (const wait of remaining.double_virtual || []) {
+    remainingTargets.set(wait.cell, {anchor: "remaining-" + wait.cell, headline: "waits on " + cellName(wait.born.cell, true)});
+  }
+}
+
+function overviewTable(remaining) {
+  const wrapper = element("div", "overview-wrap");
+  const table = element("table", "overview-table");
+  table.append(element("caption", "sr-only", "Born × two-loop cells: graphs by state"));
+  const head = table.createTHead().insertRow();
+  for (const label of ["Cell", "Graphs", "Progress", ...workStates.map(state => workStateNames[state])]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const row of remaining.overview) {
+    const line = body.insertRow();
+    line.dataset.cell = row.cell;
+    const name = element("th");
+    name.scope = "row";
+    const target = remainingTargets.get(row.cell);
+    const label = cellName(row.cell, true);
+    if (target) {
+      const link = element("a", "cell-link", label);
+      link.href = "#" + target.anchor;
+      name.append(link);
+    } else {
+      name.append(element("span", "cell-link", label));
+    }
+    if (row.as_of) {
+      const when = element("span", "work-note");
+      when.append("as of ", timeElement(row.as_of.utc) || row.as_of.utc.slice(0, 10), ", origin/main ");
+      const commit = sourceLink(row.as_of.origin_main.slice(0, 8), snapshot.snapshot.repository.replace(/\/$/, "") + "/commit/" + row.as_of.origin_main);
+      commit.classList.add("revision");
+      when.append(commit);
+      name.append(when);
+    }
+    line.append(name);
+    const total = line.insertCell();
+    total.dataset.label = "Graphs";
+    total.className = "overview-total";
+    const bar = line.insertCell();
+    bar.dataset.label = "Progress";
+    bar.className = "overview-bar";
+    if (row.tally) {
+      line.dataset.total = String(row.total);
+      total.append(element("span", "numeric", count(row.total)));
+      bar.append(progressBar(row.tally, label + ": " + workHeadline(row.tally, "graphs"), true));
+      for (const state of workStates) {
+        const cell = line.insertCell();
+        cell.dataset.label = workStateNames[state];
+        cell.dataset.state = state;
+        cell.dataset.count = String(row.tally[state]);
+        cell.className = "state-count" + (row.tally[state] ? "" : " work-zero");
+        cell.append(element("span", "work-swatch work-" + state), element("span", "numeric", count(row.tally[state])));
+      }
+    } else {
+      total.append(element("span", "work-none", "—"));
+      const chip = element("span", "status-chip status-" + row.milestone_status);
+      statusContents(chip, row.milestone_status);
+      bar.append(chip);
+      const note = line.insertCell();
+      note.colSpan = 4;
+      note.className = "overview-complete";
+      note.append(element("span", "work-note", row.milestone_status === "complete"
+        ? "Complete; no graph is open. No count is shown because no public census file for this cell is pinned here."
+        : "No graph inventory is published for this cell yet."));
+    }
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
+function squareLine(squares) {
+  const line = element("p", "square-line");
+  line.append(element("span", "square-label", "One-loop square (separate ledger, not graphs of the table above): "));
+  const open = squares.filter(row => row.status !== "complete");
+  if (!open.length) {
+    line.append("all " + squares.length + " cells are complete in the coverage flags, so it has no open graphs.");
+  } else {
+    line.append(open.length + " of " + squares.length + " cells are not complete: ");
+    open.forEach((row, index) => {
+      if (index) line.append(", ");
+      line.append(cellName(row.cell, true) + " (" + (statusNames[row.status] || row.status) + ")");
+    });
+    line.append(".");
+  }
+  return line;
+}
+
+function familiesBlock(view) {
+  const block = byId("remaining-families");
+  const totals = view.totals;
+  block.append(element("p", "block-intro",
+    "Graphs are only the unit used to track progress here; no reduction is run per graph. A reduction is set up for an integral family and serves every graph that the family contains."));
+  block.append(asOfLine(view.as_of, "Family scoping"));
+  const facts = element("ul", "scoping-facts");
+  const fact = (value, text, label) => {
+    const item = element("li");
+    item.append(element("span", "numeric scoping-value", value), element("span", "", text));
+    if (label) item.append(element("span", "count-label", label));
+    facts.append(item);
+  };
+  fact(count(totals.graphs.all), "graphs in the four open Born × two-loop cells, each in exactly one treatment group below", view.labels.counted);
+  fact(count(totals.families.maximal_up_to_crossings), "maximal two-loop integral families, up to the beam and top-pair crossings (" +
+    count(totals.families.non_planar_maximal_up_to_crossings) + " non-planar; " + count(totals.families.new_maximal_up_to_crossings) +
+    " with no master integrals on record in this project)", totals.families.label);
+  fact(count(totals.graphs_by_family_coverage.inside_T1_T2_ZT2_or_NP_D0937) + " / " + count(totals.graphs_by_family_coverage.need_a_new_family),
+    "graphs inside the published T1, T2, ZT2 or the non-planar D0937 family / graphs that need at least one new family", totals.graphs_by_family_coverage.label);
+  fact(count(totals.sectors.distinct_nonzero_up_to_crossings), "distinct non-zero sectors up to crossings, of which " +
+    count(totals.sectors.new_up_to_crossings) + " new", totals.sectors.label);
+  fact(count(totals.masters.new_genuine_up_to_crossings), "master integrals in the new families, up to crossings. Not yet audited.", view.labels.unaudited);
+  block.append(facts);
+  const groups = element("div", "overview-wrap");
+  const table = element("table", "overview-table group-table");
+  table.append(element("caption", "", "Treatment groups (graphs, " + view.labels.counted + ")"));
+  const head = table.createTHead().insertRow();
+  for (const label of ["Group", "Graphs", "Progress", ...workStates.map(state => workStateNames[state])]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const group of view.groups) {
+    const row = body.insertRow();
+    const name = element("th");
+    name.scope = "row";
+    name.append(element("span", "group-title", group.title), element("span", "work-note", group.description));
+    row.append(name);
+    const total = row.insertCell();
+    total.dataset.label = "Graphs";
+    total.className = "overview-total";
+    total.append(element("span", "numeric", count(group.count)));
+    const bar = row.insertCell();
+    bar.dataset.label = "Progress";
+    bar.className = "overview-bar";
+    bar.append(progressBar(group.progress, group.title + ": " + workHeadline(group.progress, "graphs")));
+    for (const state of workStates) {
+      const cell = row.insertCell();
+      cell.dataset.label = workStateNames[state];
+      cell.className = "state-count" + (group.progress[state] ? "" : " work-zero");
+      cell.append(element("span", "work-swatch work-" + state), element("span", "numeric", count(group.progress[state])));
+    }
+  }
+  groups.append(table);
+  block.append(groups);
+  const maximal = element("details", "maximal-families");
+  maximal.append(element("summary", "", "The " + view.maximal_families.length + " maximal families with their graph progress, least complete first"));
+  maximal.append(element("p", "count-label", "Graph counts per family: " + view.labels.assigned + "."));
+  const wrap = element("div", "graph-table-wrap");
+  const list = element("table", "graph-table maximal-table");
+  const top = list.createTHead().insertRow();
+  for (const label of ["Family", "Kind", "Lines (top)", "Graphs assigned", "Progress"]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    top.append(cell);
+  }
+  const rows = list.createTBody();
+  for (const family of view.maximal_families) {
+    const row = rows.insertRow();
+    row.insertCell().append(element("code", "graph-hash", family.id));
+    row.insertCell().append(element("span", "", family.kind + (family.planar ? "" : ", non-planar")));
+    row.insertCell().append(element("span", "numeric", family.lines + " (" + family.top_lines + ")"));
+    row.insertCell().append(element("span", "numeric", count(family.count)));
+    const cell = row.insertCell();
+    cell.append(progressBar(family.progress, family.id + ": " + workHeadline(family.progress, "graphs assigned")));
+    cell.append(element("span", "work-note", workHeadline(family.progress, "graphs")));
+  }
+  wrap.append(list);
+  maximal.append(wrap);
+  block.append(maximal);
+  for (const caveat of view.caveats) block.append(element("p", "caveat", caveat));
+  byId("remaining-families-block").hidden = false;
+}
+
+function historyBlock(history) {
+  const wrap = element("div", "graph-table-wrap history-wrap");
+  const table = element("table", "graph-table history-table");
+  table.append(element("caption", "sr-only", "Progress history, one line per cell and dashboard update"));
+  const head = table.createTHead().insertRow();
+  for (const label of ["Date", "Cell", "origin/main", "Inventory as of", ...workStates.map(state => workStateNames[state])]) {
+    const cell = element("th", "", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  const repository = snapshot.snapshot.repository.replace(/\/$/, "");
+  for (const entry of history) {
+    const row = body.insertRow();
+    row.insertCell().append(element("span", "numeric", entry.date));
+    row.insertCell().append(cellName(entry.cell, true));
+    for (const commit of [entry.origin_main, entry.inventory_as_of]) {
+      const link = sourceLink(commit.slice(0, 8), repository + "/commit/" + commit);
+      link.classList.add("revision");
+      row.insertCell().append(link);
+    }
+    for (const state of workStates) row.insertCell().append(element("span", "numeric", count(entry[state])));
+  }
+  wrap.append(table);
+  byId("remaining-history").append(wrap);
+  byId("remaining-history-block").hidden = false;
+}
+
+function renderRemaining() {
+  const remaining = snapshot.remaining;
+  if (!remaining) return;
+  const intro = byId("remaining-intro");
+  intro.append(overviewTable(remaining));
+  if (remaining.one_loop_square?.length) intro.append(squareLine(remaining.one_loop_square));
+  const states = element("dl", "state-legend");
+  for (const state of remaining.states) {
+    const group = element("div");
+    const term = element("dt");
+    term.append(element("span", "work-swatch work-" + state.id), element("span", "", workStateNames[state.id] || state.id));
+    group.append(term, element("dd", "", state.meaning));
+    states.append(group);
+  }
+  intro.append(states);
+  byId("remaining-cells").replaceChildren(...remaining.cells.map(cell => remainingCell(cell, Boolean(remaining.as_of))));
+  if (remaining.families) familiesBlock(remaining.families);
+  if (remaining.history?.length) historyBlock(remaining.history);
+  const waits = remaining.double_virtual || [];
+  if (waits.length && remaining.ingredients) {
+    const ingredientsById = new Map(remaining.ingredients.rows.map(item => [item.id, item]));
+    byId("remaining-waits").replaceChildren(...waits.map(wait => waitCard(wait, ingredientsById)));
+    byId("remaining-waits-block").hidden = false;
+  }
+  if (remaining.ingredients) {
+    const method = byId("remaining-ingredients");
+    method.append(asOfLine(remaining.ingredients.as_of, "Method view"));
+    method.append(ingredientTable(remaining.ingredients));
+    for (const caveat of remaining.ingredients.caveats) method.append(element("p", "caveat", caveat));
+    byId("remaining-method-block").hidden = false;
+  }
+  const open = remaining.cells.reduce((sum, cell) => sum + cell.tally.partial + cell.tally.in_progress + cell.tally.not_started, 0);
+  const pointer = byId("remaining-pointer");
+  const link = element("a", "", "Graph-by-graph progress");
+  link.href = "#remaining";
+  pointer.replaceChildren(link, " of the " + remaining.cells.length + " partial or open Born × two-loop cells is just below: " +
+    count(open) + " graphs not yet complete, family by family, with drawings.");
+  pointer.hidden = false;
+  byId("remaining").hidden = false;
+  byId("remaining-nav").hidden = false;
 }
 
 function renderSnapshot() {
@@ -397,14 +1074,16 @@ function renderSources() {
 
 async function start() {
   try {
-    snapshot = await fetchJSON("data.json", 20000);
+    snapshot = await fetchJSON("data.json", 90000);
     if (snapshot.schema_version !== 1 || !snapshot.snapshot ||
         !["milestones", "stages", "checks", "sources"].every(key => Array.isArray(snapshot[key]))) {
       throw new Error("Unrecognised snapshot");
     }
     sourceById = new Map(snapshot.sources.map(source => [source.id, source]));
     renderSnapshot();
+    prepareRemaining();
     renderCoverage();
+    renderRemaining();
     renderCampaigns(snapshot.campaigns || [], "Archived campaign observations. Checking for an update…");
     createRecords(snapshot.stages, "stage-filter", "timing-records", "stage", name => name,
       {all: "All stages", group: "Stage", record: "Workload"}, ["wall", "cpu"]);
@@ -417,7 +1096,8 @@ async function start() {
     void refreshCampaigns();
     window.setInterval(() => { if (!document.hidden) void refreshCampaigns(); }, 60000);
     const hash = location.hash.slice(1);
-    if (["coverage", "campaigns", "timings", "validation", "sources"].includes(hash)) byId(hash).scrollIntoView();
+    if (["coverage", "campaigns", "timings", "validation", "sources"].includes(hash) ||
+        (hash.startsWith("remaining") && byId(hash) && !byId("remaining").hidden)) byId(hash).scrollIntoView();
   } catch {
     const link = element("a", "", "Open the JSON snapshot");
     link.href = "./data.json";

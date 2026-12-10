@@ -1,0 +1,246 @@
+// Headless DOM and layout check of the dashboard page over the Chrome DevTools protocol.
+//
+//   node dashboard/tests/render_check.mjs <page URL> <chrome DevTools websocket URL> <screenshot dir|-> [expect]
+//
+// Start chrome-headless-shell with --remote-debugging-port and a page server on 127.0.0.1 yourself;
+// this script only drives an existing browser. `expect` is "remaining" (the section must render) or
+// "none" (no remaining block: the section must stay hidden). Exit status 1 on any failed check.
+
+import {writeFileSync} from "node:fs";
+
+const [pageURL, browserURL, shots = "-", expect = "remaining"] = process.argv.slice(2);
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+const origin = new URL(pageURL).origin;
+
+const browser = new WebSocket(browserURL);
+await new Promise((resolve, reject) => { browser.onopen = resolve; browser.onerror = reject; });
+let nextId = 1;
+const pending = new Map();
+const listeners = [];
+browser.onmessage = event => {
+  const message = JSON.parse(event.data);
+  if (message.id && pending.has(message.id)) {
+    const {resolve, reject} = pending.get(message.id);
+    pending.delete(message.id);
+    message.error ? reject(new Error(JSON.stringify(message.error))) : resolve(message.result);
+  } else {
+    for (const listener of listeners) listener(message);
+  }
+};
+const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, {resolve, reject});
+  browser.send(JSON.stringify({id, method, params, sessionId}));
+});
+
+const {targetId} = await send("Target.createTarget", {url: "about:blank"});
+const {sessionId} = await send("Target.attachToTarget", {targetId, flatten: true});
+const page = (method, params) => send(method, params, sessionId);
+const requests = [];
+const errors = [];
+listeners.push(message => {
+  if (message.sessionId !== sessionId) return;
+  if (message.method === "Network.requestWillBeSent") requests.push(message.params.request.url);
+  if (message.method === "Runtime.exceptionThrown") errors.push(message.params.exceptionDetails.text);
+  // The optional runtime feed campaigns.json is absent on a static preview server; the page falls back by design.
+  if (message.method === "Log.entryAdded" && message.params.entry.level === "error" &&
+      !String(message.params.entry.url || "").endsWith("/campaigns.json")) errors.push(message.params.entry.text + " " + (message.params.entry.url || ""));
+});
+await page("Network.enable");
+await page("Runtime.enable");
+await page("Log.enable");
+await page("Page.enable");
+// The declared no-drawing list comes from the page's own data.json, so the check needs no copy of it.
+const missingSetup = "fetch('data.json').then(r => r.json()).then(d => { window.__missing = d.remaining?.missing_drawings?.graphs || []; })";
+
+const evaluate = async expression => {
+  const result = await page("Runtime.evaluate", {expression, awaitPromise: true, returnByValue: true});
+  if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+  return result.result.value;
+};
+const waitFor = async (expression, timeout = 20000) => {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    if (await evaluate(expression).catch(() => false)) return true;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  return false;
+};
+const key = async (code, shift = false) => {
+  const base = {key: code, code, windowsVirtualKeyCode: code === "Tab" ? 9 : 13, modifiers: shift ? 8 : 0};
+  await page("Input.dispatchKeyEvent", {type: "keyDown", ...base, text: code === "Enter" ? "\r" : undefined});
+  await page("Input.dispatchKeyEvent", {type: "keyUp", ...base});
+};
+
+const report = {};
+for (const width of [1280, 760, 390, 320]) {
+  await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
+  await page("Page.navigate", {url: pageURL});
+  check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
+  await new Promise(resolve => setTimeout(resolve, 300));
+  await evaluate(missingSetup);
+  const state = await evaluate(`(() => {
+    const section = document.getElementById("remaining");
+    return {
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      hidden: section.hidden,
+      cells: document.querySelectorAll(".remaining-cell").length,
+      headlines: Array.from(document.querySelectorAll(".cell-headline"), node => node.textContent),
+      families: document.querySelectorAll(".family").length,
+      visibleFamilies: Array.from(document.querySelectorAll(".family")).filter(node => !node.hidden).length,
+      openFamilies: document.querySelectorAll(".family[open]").length,
+      // Every collapsed family row must show a drawing (or the declared no-drawing placeholder) without interaction.
+      rowsWithoutDrawing: Array.from(document.querySelectorAll(".family > summary")).filter(summary => {
+        const image = summary.querySelector("img.family-drawing[src^='data:image/svg+xml']");
+        const placeholder = summary.querySelector(".graph-missing");
+        const shown = image || placeholder;
+        const box = shown && shown.getBoundingClientRect();
+        const missing = new Set(window.__missing || []);
+        return !shown || box.width < 40 || box.height < 12 || (placeholder && !image && !missing.has(placeholder.dataset.graph));
+      }).map(summary => summary.parentElement.id),
+      placeholders: document.querySelectorAll(".family > summary .graph-missing").length,
+      // Overview: the four numbers of each row add up to its total and the bar segments split the bar in proportion.
+      overview: Array.from(document.querySelectorAll(".overview-table:not(.group-table) tbody tr")).map(row => {
+        const counts = Array.from(row.querySelectorAll("td[data-count]"), cell => Number(cell.dataset.count));
+        const bar = row.querySelector(".work-bar");
+        const segments = bar ? Array.from(bar.querySelectorAll(".work-segment")) : [];
+        const titled = segments.reduce((sum, segment) => sum + Number(segment.title.split(": ")[1].replace(/,/g, "")), 0);
+        return {cell: row.dataset.cell, total: row.dataset.total ? Number(row.dataset.total) : null,
+                shownTotal: row.querySelector(".overview-total")?.textContent || "",
+                sum: counts.reduce((a, b) => a + b, 0), counts: counts.length, titled,
+                barWidth: bar ? bar.clientWidth : 0,
+                segmentWidth: segments.reduce((sum, segment) => sum + segment.getBoundingClientRect().width, 0)};
+      }),
+      squareLine: document.querySelector(".square-line")?.textContent || "",
+      pointer: (() => { const node = document.getElementById("remaining-pointer"); return node && !node.hidden ? node.textContent : ""; })(),
+      navShown: !document.getElementById("remaining-nav").hidden,
+      followsCoverage: document.getElementById("coverage").nextElementSibling === document.getElementById("remaining"),
+      familiesBlock: !document.getElementById("remaining-families-block").hidden,
+      historyRows: document.querySelectorAll(".history-table tbody tr").length,
+      waits: document.querySelectorAll(".wait-card").length,
+      ingredients: document.querySelectorAll(".ingredient-table tbody tr:not(.ingredient-detail)").length,
+      estimates: document.querySelectorAll(".estimate-tag").length,
+      gridLinks: Array.from(document.querySelectorAll(".cell-breakdown"), node => node.getAttribute("href")),
+      brokenLinks: Array.from(document.querySelectorAll("#remaining a[href^='#'], .cell-breakdown, .breakdown-link a"))
+        .map(node => node.getAttribute("href").slice(1)).filter(id => id && !document.getElementById(id)),
+      wideElements: Array.from(document.querySelectorAll("#remaining *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 5).map(node => node.className || node.tagName),
+      navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth)
+    };
+  })()`);
+  report[width] = state;
+  check(state.overflow <= 0, `${width}px: horizontal page scroll of ${state.overflow}px`);
+  check(!state.navOverflow, `${width}px: navigation links overflow`);
+  check(!state.wideElements.length, `${width}px: elements wider than the viewport: ${state.wideElements.join(", ")}`);
+  check(!state.brokenLinks.length, `${width}px: in-page links without a target: ${state.brokenLinks.join(", ")}`);
+  if (expect === "none") {
+    check(state.hidden && !state.cells && !state.gridLinks.length, `${width}px: remaining section should be hidden`);
+  } else {
+    check(!state.hidden && state.cells > 0, `${width}px: remaining section missing`);
+    check(state.openFamilies === 0, `${width}px: families open on load`);
+    check(state.families > 0 && state.visibleFamilies === state.families, `${width}px: some families are hidden`);
+    check(!state.rowsWithoutDrawing.length, `${width}px: family rows without a visible drawing: ${state.rowsWithoutDrawing.slice(0, 5).join(", ")}`);
+    check(state.overview.length === 6, `${width}px: expected six Born x two-loop rows in the overview, got ${state.overview.length}`);
+    for (const row of state.overview) {
+      if (row.total === null) { check(row.counts === 0, `${width}px: ${row.cell} shows counts without a graph view`); continue; }
+      check(row.counts === 4 && row.sum === row.total && row.titled === row.total,
+        `${width}px: overview ${row.cell}: the four numbers (${row.sum}) or bar segments (${row.titled}) do not add up to ${row.total}`);
+      check(Number(row.shownTotal.replace(/,/g, "")) === row.total, `${width}px: overview ${row.cell} shows total ${row.shownTotal}`);
+      check(Math.abs(row.segmentWidth - row.barWidth) <= 8, `${width}px: overview ${row.cell} bar segments span ${row.segmentWidth} of ${row.barWidth}px`);
+    }
+    check(state.pointer.includes("Graph-by-graph progress") && state.navShown && state.followsCoverage,
+      `${width}px: pointer, nav link or placement below the coverage flags missing`);
+    check(state.squareLine.startsWith("One-loop square"), `${width}px: one-loop-square line missing`);
+    check(state.historyRows > 0, `${width}px: history table missing`);
+    check(state.headlines.every(text => /^[\d,]+ of [\d,]+ graphs complete, [\d,]+ partial, [\d,]+ in progress, [\d,]+ not started$/.test(text)),
+      `${width}px: unexpected headline format ${state.headlines[0]}`);
+  }
+  if (shots !== "-") {
+    const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});
+    writeFileSync(`${shots}/page-${width}.png`, Buffer.from(shot.data, "base64"));
+  }
+}
+
+if (expect !== "none") {
+  // Keyboard: Tab from the coverage grid's breakdown link, follow it, then reach and open a family.
+  await page("Emulation.setDeviceMetricsOverride", {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false});
+  await page("Page.navigate", {url: pageURL});
+  await waitFor("!document.getElementById('results').hidden");
+  await evaluate("document.querySelector('.cell-breakdown').focus()");
+  await key("Enter");
+  await new Promise(resolve => setTimeout(resolve, 200));
+  report.afterLink = await evaluate("location.hash");
+  check(report.afterLink.startsWith("#remaining-"), "Enter on a grid breakdown link did not navigate to its breakdown");
+  let reached = null;
+  for (let step = 0; step < 400 && !reached; step++) {
+    await key("Tab");
+    reached = await evaluate("document.activeElement.matches('.family > summary') ? document.activeElement.parentElement.id : null");
+  }
+  check(reached, "Tab never reached a family summary");
+  if (reached) {
+    await key("Enter");
+    await new Promise(resolve => setTimeout(resolve, 400));
+    const opened = await evaluate(`(() => { const node = document.getElementById(${JSON.stringify(reached)});
+      const images = Array.from(node.querySelectorAll("img.graph-drawing"));
+      return {open: node.open, images: images.length, figures: node.querySelectorAll(".graph-figure").length,
+              graphRows: node.querySelectorAll(".graph-table tbody tr").length,
+              decoded: images.filter(image => image.complete && image.naturalWidth > 0).length,
+              captions: Array.from(node.querySelectorAll("figcaption"), caption => caption.textContent)}; })()`);
+    report.keyboard = {family: reached, ...opened};
+    check(opened.open, "Enter did not open the focused family");
+    check(opened.figures >= 1 && opened.figures <= 3 && opened.decoded === opened.images, "family drawings did not decode");
+    check(opened.graphRows > 0, "the opened family lists no graphs");
+    check(opened.captions.every(text => text.includes("representative graph")), "drawing caption lacks the words 'representative graph'");
+  }
+  // Open every family: all drawings decode and the page still has no horizontal scroll.
+  const start = Date.now();
+  report.all = await evaluate(`(async () => {
+    for (const button of document.querySelectorAll(".family-more")) button.click();
+    for (const node of document.querySelectorAll(".family")) node.open = true;
+    for (const button of document.querySelectorAll(".ingredient-toggle")) button.click();
+    // Lazy drawings load as they approach the viewport: scroll through the section.
+    const section = document.getElementById("remaining").getBoundingClientRect();
+    for (let y = section.top + scrollY; y < section.bottom + scrollY; y += innerHeight / 2) {
+      scrollTo(0, y);
+      await new Promise(resolve => setTimeout(resolve, 60));
+    }
+    await new Promise(resolve => setTimeout(resolve, 800));
+    const images = Array.from(document.querySelectorAll("img.graph-drawing, img.family-drawing"));
+    const families = Array.from(document.querySelectorAll(".family"));
+    const lists = families.filter(node => node.querySelector(".graph-table"));
+    const listed = lists.reduce((sum, node) => sum + node.querySelectorAll(".graph-table tbody tr").length, 0);
+    const counted = families.reduce((sum, node) => sum + Number(node.querySelector(".family-count .numeric").textContent.replace(/,/g, "")), 0);
+    return {images: images.length, decoded: images.filter(image => image.complete && image.naturalWidth > 0).length,
+            families: families.length, familiesWithList: lists.length, listed, counted,
+            sizes: [...new Set(images.map(image => Math.round(image.getBoundingClientRect().width) + "x" + Math.round(image.getBoundingClientRect().height)))],
+            overflow: document.documentElement.scrollWidth - window.innerWidth};
+  })()`);
+  report.all.milliseconds = Date.now() - start;
+  check(report.all.decoded === report.all.images, `only ${report.all.decoded} of ${report.all.images} drawings decoded`);
+  check(report.all.overflow <= 0, "horizontal scroll with every family open");
+  check(report.all.familiesWithList === report.all.families && report.all.listed === report.all.counted,
+    `per-graph lists: ${report.all.familiesWithList} of ${report.all.families} families, ${report.all.listed} of ${report.all.counted} graphs`);
+  if (shots !== "-") {
+    for (const width of [1280, 390]) {
+      await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
+      await new Promise(resolve => setTimeout(resolve, 300));
+      const box = await evaluate("(() => { const r = document.getElementById('remaining').getBoundingClientRect(); return {x: 0, y: r.top + scrollY, width: innerWidth, height: Math.min(r.height, 9000)}; })()");
+      const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true, clip: {...box, scale: 1}});
+      writeFileSync(`${shots}/remaining-open-${width}.png`, Buffer.from(shot.data, "base64"));
+    }
+  }
+}
+
+const external = requests.filter(url => !url.startsWith(origin) && !url.startsWith("data:"));
+check(!external.length, `external requests: ${[...new Set(external)].join(", ")}`);
+check(!errors.length, `console errors: ${errors.join(" | ")}`);
+report.requests = [...new Set(requests.map(url => url.startsWith("data:") ? "data:" : url))].length;
+console.log(JSON.stringify(report, null, 1));
+await send("Target.closeTarget", {targetId});
+browser.close();
+if (failures.length) {
+  console.error("FAILED:\n- " + failures.join("\n- "));
+  process.exit(1);
+}
+console.log("render check passed");

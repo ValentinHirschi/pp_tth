@@ -1,0 +1,1290 @@
+{
+ "schema": "pp-tth-remaining-inventory-v1",
+ "cell": "gg-two_loop_born-0",
+ "as_of": {
+  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "utc": "2026-12-10T07:47:08Z"
+ },
+ "unit": "graphs",
+ "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
+ "total": {
+  "count": 3313,
+  "how_counted": "pp_tth example two_loop_family_inventory gg 5 OUT full-labelled, i.e. generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) (HEPKit cd79757: no symmetrisation, native amputation filters); the public census is this output gzipped. Filter: no closed fermion trace with |pdg| <= 5 (equivalently no light-quark edge). Closed top traces (0, 1 or 2) and ghost traces (0-2) are kept; Feynman gauge with explicit ghost graphs. The one-flavour generation generate_full_gg(.., 1, Labelled) gives the same 3,313 ids under different display names.",
+  "source": {
+   "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+   "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+   "sha256": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
+   "sha256_decompressed": "274c541839a8824c9be1b670aff9268f0c1aa06d94e80eb7991f85e0deee4994"
+  },
+  "breakdown": {
+   "no_closed_top": {
+    "ghost0": 1863,
+    "ghost1": 381,
+    "ghost2": 6,
+    "total": 2250
+   },
+   "one_closed_top": {
+    "ghost0": 969,
+    "ghost1": 50,
+    "total": 1019
+   },
+   "two_closed_tops": 44
+  }
+ },
+ "families": [
+  {
+   "id": "double-closed-top",
+   "title": "Two closed top loops (n_h^2)",
+   "description": "Two separate one-loop closed top traces (both orientations kept as distinct directed graphs); the Higgs sits on a closed loop in 38 and on the open top line in 6. Products of one-loop massive integrals, Abelian-type colour on the top traces.",
+   "count": 44,
+   "status": "complete",
+   "progress": {
+    "complete": 44,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "complete two-closed-top Born interference and its UV-renormalised sum, 44 directed gg graphs, independent check (fixtures/independent.json)",
+     "commit": "2182f8bb61ff6820ab17510b7750af131def6161",
+     "path": "double_heavy_double_virtual/README.md",
+     "board_post": null,
+     "scope": "500 GeV and 1 TeV events, mu = m_t and 1 GeV, bare HV and renormalised"
+    },
+    {
+     "what": "classified stable ids of every double-heavy graph",
+     "commit": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+     "path": "double_heavy_double_virtual/fixtures/census.json",
+     "board_post": null,
+     "scope": "census"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing for the bare finite Born interference at the archived event.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "9092c2b4f118f4c631ad976722d15b17",
+     "name_in_generate_full_gg_1_labelled": "D1785",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (20 graphs share it) [5 propagators, 5 massive; loop structure two-separated-one-loop; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D2757"
+    }
+   ],
+   "sources": [
+    {
+     "path": "double_heavy_double_virtual/fixtures/census.json",
+     "commit": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+     "how_counted": "44 ids = every census graph with two closed top traces (checked by [private file])"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "independent currents and six-box scalar replacements; literature CDR interference and published poles (dashboard checks hh-independent, hh-literature)",
+     "commit": "2182f8bb61ff6820ab17510b7750af131def6161",
+     "path": "double_heavy_double_virtual/README.md"
+    }
+   ]
+  },
+  {
+   "id": "single-top-loop-factorised-open-higgs",
+   "title": "Closed top loop x one-loop factor, Higgs on the open line",
+   "description": "One closed top loop (vacuum polarisation or three-gluon triangle on the incoming s-channel) and a separate one-loop factor: an open-top current (33) or an s-channel gluon/ghost loop (28). Higgs on the open top line; the two loops share no propagator.",
+   "count": 61,
+   "status": "complete",
+   "progress": {
+    "complete": 61,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "bare finite Born interference of 33 graphs, COLLIER/PV independent checks",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "path": "benchmarks/gg-single-heavy-open-current/README.md",
+     "board_post": null,
+     "scope": "five events incl. archived 500 GeV, bare HV, Feynman gauge"
+    },
+    {
+     "what": "28 gluon/ghost graphs and the 61-route union",
+     "commit": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9",
+     "path": "benchmarks/gg-single-heavy-gluon-ghost/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and further events; 28 and 61 sums depend on the gluon polarisation reference"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing graph-level. The 61-route sum is gauge- and reference-dependent and is physical only together with the coupled single-heavy families.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "0b3d924988d330c5da4cb50c56c60224",
+     "name_in_generate_full_gg_1_labelled": "D1787",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "README stable-id lookup example of the 33 (word 'B x tH-a~G~atb': closed-top vacuum polarisation times an open-top one-loop current) [5 propagators, 4 massive; loop structure two-separated-one-loop; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2759"
+    },
+    {
+     "id": "bfc190192bb2c222e760e7652c9bc7bb",
+     "name_in_generate_full_gg_1_labelled": "D0146",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "one of the 28: closed top loop times an s-channel ghost loop, Higgs on the open line [5 propagators, 2 massive; loop structure two-separated-one-loop; Higgs on open-top-line; ghost traces 1]",
+     "name": "D0162"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "how_counted": "members (33) + outside_by_directed_id['open_H_s_channel_*'] (28)"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "caveats": [
+    "4 of the 28 gluon/ghost graphs are scaleless (massless one-loop factor); the 28 and 61 sums depend on the gluon polarisation reference."
+   ],
+   "independent_check": [
+    {
+     "what": "33: COLLIER 1.2.9 independently reduces all eleven open tensors; massive-loop and cut checks (dashboard check sh33-cuts, kind external)",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "path": "benchmarks/gg-single-heavy-open-current/README.md"
+    },
+    {
+     "what": "28: light siblings x massive form factors from separately generated kernels, direct simplex integration, massless limit (README section \"Independent checks\"; dashboard check sh61-independent)",
+     "commit": "10d0ffcfd16bdf04f1a51b73bc1f30db86a59ee9",
+     "path": "benchmarks/gg-single-heavy-gluon-ghost/README.md"
+    }
+   ]
+  },
+  {
+   "id": "closed-higgs-factorised",
+   "title": "Closed-Higgs loop x second one-loop factor (180 routes)",
+   "description": "Higgs on a closed one-loop top trace attached to the rest by gluons; the second loop is a separate one-loop factor: gluon/ghost VP 52, gluon/ghost triangle vertices 18, four-gluon contacts 18, or a one-loop correction of the open top line (class A 8, B 28, C 32, D 24).",
+   "count": 180,
+   "status": "complete",
+   "progress": {
+    "complete": 180,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "VP 52",
+     "commit": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+     "path": "benchmarks/gg-single-heavy-closed-higgs-vp/README.md",
+     "board_post": null,
+     "scope": "500 GeV and 1 TeV, mu = m_t and 1 GeV, bare HV, reference dependent"
+    },
+    {
+     "what": "triangle vertices 18",
+     "commit": "01434fb448105d51b1a13680b3772a56f9d43da9",
+     "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/README.md",
+     "board_post": null,
+     "scope": "both events and scales, through eps^1"
+    },
+    {
+     "what": "four-gluon contacts 18 (8 scaleless)",
+     "commit": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+     "path": "benchmarks/gg-closed-higgs-four-gluon-contacts/README.md",
+     "board_post": null,
+     "scope": "both events and scales, through eps^1"
+    },
+    {
+     "what": "class A open-top self-energies 8",
+     "commit": "89e6d070be394312034917c7fbea73ca1470a200",
+     "path": "benchmarks/gg-closed-higgs-open-top-self-energy/README.md",
+     "board_post": null,
+     "scope": "both events and scales, through eps^1"
+    },
+    {
+     "what": "class B Abelian open-top vertices 28 (conditional release: 104/106 gates, 2 declared unmet strict review targets)",
+     "commit": "b5dddce5fb9f745852e2dd58748c1bc668804122",
+     "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/README.md",
+     "board_post": null,
+     "scope": "both events and scales, raw/exp, through eps^1"
+    },
+    {
+     "what": "class C non-Abelian open-top vertices 32 (blind independent review of all 32 in the README)",
+     "commit": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c",
+     "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/README.md",
+     "board_post": null,
+     "scope": "both events and scales"
+    },
+    {
+     "what": "class D open-top boxes 24 (through eps^0; eps^1 not claimed)",
+     "commit": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+     "path": "benchmarks/gg-closed-higgs-open-top-boxes/README.md",
+     "board_post": null,
+     "scope": "both events and scales, through eps^0"
+    },
+    {
+     "what": "class B 28 corrections: disclosure and hygiene (no value or allowance changed); 109 of 111 gates, 2 declared unmet",
+     "commit": "548d4b9618bc5b6c07e04f99e12f29569fc8f409",
+     "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/README.md",
+     "board_post": null,
+     "scope": "both events"
+    },
+    {
+     "what": "class C V2/V3: independent 50-digit check of 16 of the 32 graphs (a check, not a result)",
+     "commit": "6a4f0500172686ab1f10fa9a5049de1e4a2ffff4",
+     "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex-v2v3-check/README.md",
+     "board_post": null,
+     "scope": "both events"
+    },
+    {
+     "what": "class D 3t1g: independent physical-cut finite reference for 8 of the 24 graphs (a check; release values unchanged)",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/README.md",
+     "board_post": null,
+     "scope": "both events, through eps^0"
+    },
+    {
+     "what": "class D 3t1g cut check corrections: strict pre-registered outcome first (FAILED in all 8 computed cells; UNRESOLVED for all 16 event-graph combinations), C++/mpmath difference traced, verifier strengthened; docs and verifier only",
+     "commit": "18c52c10828a2a41217593cd54773e20866a5c61",
+     "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/README.md",
+     "board_post": null,
+     "scope": "both events"
+    },
+    {
+     "what": "class B 28 corrections: gate classification, unmet targets and anchor reach (no value or allowance changed)",
+     "commit": "930caa5935f1bef698b91c29174d0ca9cbd03592",
+     "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/README.md",
+     "board_post": null,
+     "scope": "both events"
+    },
+    {
+     "what": "dashboard card for class B (28 Abelian open-top vertex graphs; release b5dddce with corrections 548d4b9 and 930caa5)",
+     "commit": "3634d25a47dd3bb5fc090809d82cb8770a98fc7d",
+     "path": "dashboard/data.json",
+     "board_post": null,
+     "sha256": "50dba927b168cf57af67d054b47794a9533a5dd9dafed3cb6b0dc95b3c16a2eb"
+    },
+    {
+     "what": "dashboard card for the class-D 3t1g physical-cut check (a78e039, corrections 18c52c1), led by the failed strict protocol",
+     "commit": "9f0dd2cc23baecca3604072b89426111259606a2",
+     "path": "dashboard/data.json",
+     "board_post": null,
+     "sha256": "912493963080ae4a895335b1e53e656e679ad7e936a5267af37ca338396f9a58"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing graph-level at the archived event. Each subset is gauge- and polarisation-reference dependent and is not a physical subtotal.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "2d7d9b2b4d74895e5499e4ccadc1aabb",
+     "name_in_generate_full_gg_1_labelled": "D0290",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "closed-Higgs parent with a gluon vacuum-polarisation insertion (VP 52) [5 propagators, 3 massive; loop structure two-separated-one-loop; Higgs on closed-top-loop; ghost traces 1]",
+     "name": "D0322"
+    },
+    {
+     "id": "088da9a6204411e3bac3886ad6c5f820",
+     "name_in_generate_full_gg_1_labelled": "D0956",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "closed-Higgs parent times a non-Abelian one-loop open-top vertex (class C) [6 propagators, 4 massive; loop structure two-separated-one-loop; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D1248"
+    },
+    {
+     "id": "018e806dbc56f6d85696f17e650b38ab",
+     "name_in_generate_full_gg_1_labelled": "D2897",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "class D open-top box on a closed-Higgs parent (3t1g graph named in the a78e039 cut check) [7 propagators, 6 massive; loop structure two-separated-one-loop; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D4813"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-single-heavy-closed-higgs-vp/results.json",
+     "commit": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+     "how_counted": "inventory.graphs (52) + excluded_closed_H_128 lists; equals membership closed_H classes (180) and the union of the 7 release results.json id sets"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "caveats": [
+    "Class B 28 (b5dddce, corrected by 548d4b9 with no value or allowance change) is a conditional release: 109 of 111 gates pass, 2 are declared unmet (G8 strict direct float64 comparison at mu^2 = 1 GeV^2: Box cells, and ComptonR1 at 1 TeV with no identified cause; the direct values stay inside the allowance), and review target G5 Route 2 is unmet (no second algorithm). The quoted +- is internal convergence only, not an independently verified uncertainty: at 500 GeV the independent engine agrees to 1.3e-9 relative, 23x and 40x the allowance at eps^0. Three gate thresholds were corrected after seeing data (disclosed). A second corrections batch is in flight.",
+    "Class D 24 is released through eps^0 only (eps^1 not claimed; not needed for the finite bare interference). Its 3t1g finite parts are independently confirmed at 500 GeV only to the reviewer quadrature precision (about 2e-6 relative); one cell (D4813 eps^0 at 1 TeV, not the archived event) lies outside reviewer error plus allowance. The later physical-cut check of the 8 3t1g graphs FAILED its pre-registered protocol in all 8 computed cells and is UNRESOLVED for all 16 event-graph combinations; its agreement with the release is post hoc (README at 18c52c1). The release values are unchanged; under SCHEMA item 9 the 24 stay complete on the first independent review, with this caveat.",
+    "Every subset is gauge- and polarisation-reference dependent and is not a physical subtotal; 8 of the 180 (four-gluon contacts) are scaleless.",
+    "Class B (28 Abelian open-top vertices) was released with declared unmet review targets (README at 930caa5: gate classification and unmet targets); under SCHEMA item 9 the graphs stay complete and the unmet targets are this caveat."
+   ],
+   "independent_check": [
+    {
+     "what": "VP 52: MadLoop parents, exact-D self-energy, light-sibling and Compton anchors; reviewer values for the error model (dashboard checks chv-checks, chv-scope)",
+     "commit": "2268296def76fccfe1ed712eee8ca14a95d32fe6",
+     "path": "benchmarks/gg-single-heavy-closed-higgs-vp/README.md"
+    },
+    {
+     "what": "triangle vertices 18: independent review confirmed every central value; independent 32-digit reference (dashboard checks tri18-reference, tri18-errors)",
+     "commit": "01434fb448105d51b1a13680b3772a56f9d43da9",
+     "path": "benchmarks/gg-single-heavy-closed-higgs-triangle-vertex/README.md"
+    },
+    {
+     "what": "four-gluon contacts 18: independent re-implementation and review, MadLoop parents at eps^0 (dashboard checks c18-errors, c18-reference, c18-madloop)",
+     "commit": "3efff402fe15667d98a97b1b919ae7a7391aae51",
+     "path": "benchmarks/gg-closed-higgs-four-gluon-contacts/README.md"
+    },
+    {
+     "what": "class A 8: blind 42-digit independent review predictions (dashboard check ot8-review); MadLoop anchors (ot8-anchors)",
+     "commit": "89e6d070be394312034917c7fbea73ca1470a200",
+     "path": "benchmarks/gg-closed-higgs-open-top-self-energy/README.md"
+    },
+    {
+     "what": "class B 28: README sections \"Independence taxonomy\" and \"Old vs new\": the producer's independent engine (3D boxes, PV Compton) agrees with the release to 1.3e-9 relative at 500 GeV (23x and 40x the internal allowance at eps^0) and 9e-14 at 1 TeV; MadLoop eps^-1 anchors of all six parent classes (gate G3); six-box parent sum vs the public 759b99e to <= 2.9e-12 (external)",
+     "commit": "548d4b9618bc5b6c07e04f99e12f29569fc8f409",
+     "path": "benchmarks/gg-closed-higgs-open-top-abelian-vertex/README.md"
+    },
+    {
+     "what": "class C 32: blind independent review of all 32 graphs (dashboard check c32-review), MadLoop and six-box anchors; separate 50-digit re-derivation of the 16 V2/V3 graphs",
+     "commit": "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c",
+     "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex/README.md"
+    },
+    {
+     "what": "class C V2/V3 independent 50-digit check (16 of 32)",
+     "commit": "6a4f0500172686ab1f10fa9a5049de1e4a2ffff4",
+     "path": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex-v2v3-check/README.md"
+    },
+    {
+     "what": "class D 24: independent review tables and COLLIER COLI/DD vs PV + OneLOop (dashboard checks d24-review, d24-libraries)",
+     "commit": "ae36ad8202b19c601d31946b49149e01ccf12c89",
+     "path": "benchmarks/gg-closed-higgs-open-top-boxes/README.md"
+    },
+    {
+     "what": "class D 3t1g: independent physical-cut finite reference for the 8 3t1g graphs at both events",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "benchmarks/gg-closed-higgs-open-top-boxes-3t1g-cut-check/README.md"
+    }
+   ]
+  },
+  {
+   "id": "pure-gauge-gluon-self-energy",
+   "title": "Pure Yang-Mills gluon self-energy on the s-channel gluon",
+   "description": "Two-loop gluon/ghost self-energy (28 proper, 8 iterated) inserted between the incoming three-gluon Born current and the open top line; massless loops, non-Abelian colour, Higgs on the open line.",
+   "count": 36,
+   "status": "complete",
+   "progress": {
+    "complete": 36,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "finite bare Born interference of the 36-graph sector, checked against Davydychev-Osland-Tarasov and the independent D0453 kite witness",
+     "commit": "a9dd4d3185f7f1674e0d81688bae2c27278dafcc",
+     "path": "benchmarks/two-loop-gluon-self-energy.json",
+     "board_post": null,
+     "scope": "archived 500 GeV, mu = m_t, bare HV, Feynman gauge"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing graph-level (the 36-graph sum is gauge dependent).",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "2ac4f3a1d55ebb01a1e2c504525a9d54",
+     "name_in_generate_full_gg_1_labelled": "D0453",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "proper two-loop gluon self-energy (kite) used for the independent D0453 witness (one-flavour name D0453) [5 propagators, 0 massive; loop structure theta, 2-point, chains [1, 2, 2]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D0501"
+    },
+    {
+     "id": "63e91dac9d23691f94b8642d01aba9b6",
+     "name_in_generate_full_gg_1_labelled": "D0043",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "iterated insertion: two one-loop gluon/ghost bubbles in series on the s-channel gluon [4 propagators, 0 massive; loop structure two-separated-one-loop; Higgs on open-top-line; ghost traces 2]",
+     "name": "D0043"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gluon-self-energy.json",
+     "commit": "a9dd4d3185f7f1674e0d81688bae2c27278dafcc",
+     "how_counted": "catalogue.graphs proper + iterated ids"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "caveats": [
+    "4 of the 36 are scaleless; the 36-graph sum is gauge dependent."
+   ],
+   "independent_check": [
+    {
+     "what": "signed coefficients agree with the independent covariant propagator calculation of Davydychev, Osland and Tarasov (hep-ph/9801380, eqs. 6.3, 6.7, 6.10) within 1.62e-13 (README section on the 36 graphs; fields independent_literature and independent_D0453_check of the benchmark)",
+     "commit": "a9dd4d3185f7f1674e0d81688bae2c27278dafcc",
+     "path": "benchmarks/two-loop-gluon-self-energy.json"
+    },
+    {
+     "what": "top-level README statement of the agreement with the independent covariant propagator calculation within 1.62e-13",
+     "commit": "51ca57943b8acbed3e1fb09ac887a8867de7df06",
+     "path": "README.md"
+    }
+   ]
+  },
+  {
+   "id": "scaleless",
+   "title": "Scaleless graphs (exact zeros)",
+   "description": "126 graphs without a closed top trace whose dimensionally regulated integral has no scale: an independent massless one-loop factor (30 separated, 44 sharing a vertex) or a massless two-loop core with only light-like external momenta (52, of which 32 are massless insertions on an on-shell external gluon). Zero in dimensional regularisation; no integral is needed.",
+   "count": 126,
+   "status": "complete",
+   "progress": {
+    "complete": 126,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "proven-scaleless ids and external insertions of the labelled census (singular_sectors)",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "board_post": null,
+     "scope": "event independent"
+    },
+    {
+     "what": "counts and zero criterion of the full family inventory",
+     "commit": "5babdb104545161d9d835f04837ce2610f6b617b",
+     "path": "benchmarks/two-loop-gg-full-family-inventory.json",
+     "board_post": null,
+     "scope": "census"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing: these graphs vanish identically in dimensional regularisation.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "edbfdb6ae05bcefa0d2c30c0de17cb45",
+     "name_in_generate_full_gg_1_labelled": "D0534",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "proven scaleless: massless one-loop factor sharing a vertex (zero in DR) [5 propagators, 0 massive; loop structure one-vertex-product; Higgs on open-top-line; ghost traces 0]",
+     "name": "D0582"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "caveats": [
+    "Exact zeros, not computed values; the dashboard should show them as a separate state. 16 further scaleless graphs sit inside released sets (8 four-gluon contacts, 4 of the 28 gluon/ghost graphs, 4 of the 36 self-energies).",
+    "Relation of the zero counts, checked id by id against singular_sectors.proven_scaleless_ids of the public census (7212264): this cell has 142 proven-scaleless graphs = 126 here (all without a closed top trace) + 4 inside pure-gauge-gluon-self-energy + 8 four-gluon contacts in closed-higgs-factorised + 4 in single-top-loop-factorised-open-higgs. Pure gauge: 126 + 4 = 130 (the method view's pure-gauge-scaleless-gg-graphs); single heavy: 8 + 4 = 12. The 16 on-shell-external-leg-insertions are a different set: none is scaleless, they are accounted for through the closed-top gluon residue."
+   ],
+   "exact_zero": true,
+   "independent_check": [
+    {
+     "what": "vanishing established from the graphs: public census zero test (singular_sectors.proven_scaleless_ids) and, independently, the auditor's Lee-Pomeransky Newton-polytope test on every edge list (identical 142-id set in the cell)",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz"
+    }
+   ]
+  },
+  {
+   "id": "on-shell-external-leg-insertions",
+   "title": "On-shell external-leg insertions with a closed top loop (LSZ)",
+   "description": "16 graphs in which a two-loop self-energy containing a closed top loop sits on an on-shell incoming gluon: in all 16 the top loop dresses the tadpole gluon of a four-gluon vertex (8 per beam gluon). They are not part of the amputated amplitude; their effect is the two-loop n_h on-shell gluon residue Z_3 times the Born.",
+   "count": 16,
+   "status": "complete",
+   "progress": {
+    "complete": 16,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "two-loop closed-top on-shell gluon residue (C_F and C_A parts) with independent derivation",
+     "commit": "53f691a4b0fbfb9e42ee360779d48b90f70a5884",
+     "path": "benchmarks/renormalization/closed-top-gluon-residue.md",
+     "board_post": null,
+     "scope": "event independent, any m_t and mu"
+    },
+    {
+     "what": "fixed-event single-heavy UV addition containing (Z^2)_{n_h} B",
+     "commit": "0b0837e7e40906ad0d2dc2611b13143608517edd",
+     "path": "benchmarks/renormalization/gg-heavy-mass-insertion/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV, mu = m_t and 1 GeV"
+    },
+    {
+     "what": "the 16 ids (outside_with_on_shell_external_insertion)",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "path": "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+     "board_post": null,
+     "scope": "census"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing graph-level: the public two-loop closed-top on-shell gluon residue (53f691a; Czakon-Mitov-Moch eq. 22 with an independent derivation that includes this four-gluon tadpole diagram) enters the public fixed-event single-heavy UV addition (0b0837e) as (Z^2)_{n_h} B at both events.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "2caec4316b98f8710eceff357dfdf202",
+     "name_in_generate_full_gg_1_labelled": "D1416",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "on-shell external gluon leg with a two-loop self-energy containing the closed top loop (scale present, LSZ) [3 propagators, 2 massive; loop structure theta, 2-point, chains [1, 1, 2]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D1780"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "how_counted": "outside_with_on_shell_external_insertion (16 ids)"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "caveats": [
+    "Not graph values: these amputation-excluded graphs are accounted for through the residue factor, which also covers the other two-loop closed-top external-gluon self-energies that the generator's amputation filter already removed. The dashboard should show them separately from computed graphs."
+   ],
+   "exact_zero": false,
+   "in_lsz_residue": true,
+   "independent_check": [
+    {
+     "what": "two-loop closed-top on-shell gluon residue: independent literature-free exact derivation (closed_top_gluon_residue_derivation.py, includes the four-gluon tadpole with a top insertion) agrees exactly with Czakon-Mitov-Moch eq. (22) through eps^7",
+     "commit": "53f691a4b0fbfb9e42ee360779d48b90f70a5884",
+     "path": "benchmarks/renormalization/closed-top-gluon-residue.md"
+    }
+   ]
+  },
+  {
+   "id": "coupled-top-loop-higgs-on-loop",
+   "title": "Coupled closed top loop, Higgs on the closed loop",
+   "description": "Genuine two-loop (theta) graphs in which the closed top trace carrying the Higgs shares propagators with the second loop: gluon exchanges between the closed top loop and the open top line or incoming gluons. 3-, 4- and 5-point two-loop subgraphs; 75 non-planar.",
+   "count": 446,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 446
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "define two-loop integral families with a closed massive top trace coupled to the open massive top line (5-8 propagators, 3-6 massive)",
+    "IBP reduction of the native numerators in those families (none attempted; no public master integral couples a closed top loop to a second loop)",
+    "masters with several massive lines at the physical point (boundaries and transport; elliptic content not assessed)",
+    "native numerator packets per directed graph and Born projection (all 16 helicities, SU(3) colour)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "b053a227a7b126aad1106473c342d859",
+     "name_in_generate_full_gg_1_labelled": "D0965",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (44 graphs share it) [6 propagators, 4 massive; loop structure theta, 3-point, chains [1, 2, 3]; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D1257"
+    },
+    {
+     "id": "1231936bfa13b5662940d736e58231eb",
+     "name_in_generate_full_gg_1_labelled": "D1777",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (42 graphs share it) [5 propagators, 4 massive; loop structure theta, 3-point, chains [1, 1, 4]; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D2749"
+    },
+    {
+     "id": "b207904a87e144c6017e10e6abcfcf27",
+     "name_in_generate_full_gg_1_labelled": "D1746",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #3 in the family (28 graphs share it) [7 propagators, 5 massive; loop structure theta, 4-point, chains [1, 2, 4]; Higgs on closed-top-loop; ghost traces 0]",
+     "name": "D2718"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "how_counted": "outside_by_directed_id['nonfactorised|ghost0'] (778), Higgs vertex on the closed top trace"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "coupled-top-loop-higgs-on-open-line",
+   "title": "Coupled closed top loop, Higgs on the open line",
+   "description": "Genuine two-loop graphs with a closed top loop inside a gluon two- to five-point function, Higgs radiated from the open top line: top loop inside the two-loop gluon self-energy (28), two-loop ggg and ttg vertices with a top loop, and boxes/pentagons; 12 non-planar.",
+   "count": 316,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 316
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "define two-loop integral families with a closed massive top trace coupled to the open massive top line (5-8 propagators, 3-6 massive)",
+    "two-loop gluon self-energy (28) and three-gluon vertex with a closed massive top loop at off-shell s-channel momentum; for the self-energy the public closed massive-top kite scalar IBP control (reduction/TWO_LOOP_NF.md: 1,200 rows, 19 terminal integrals, 15-dimensional span) exists without master values",
+    "IBP reduction of the native numerators in those families (none attempted; no public master integral couples a closed top loop to a second loop)",
+    "masters with several massive lines at the physical point (boundaries and transport; elliptic content not assessed)",
+    "native numerator packets per directed graph and Born projection (all 16 helicities, SU(3) colour)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "af39a00fa1d106ea4a8f183409daa187",
+     "name_in_generate_full_gg_1_labelled": "D1801",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (40 graphs share it) [6 propagators, 4 massive; loop structure theta, 3-point, chains [1, 2, 3]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2773"
+    },
+    {
+     "id": "9e2336ee0de6cefb18eef67f9f079752",
+     "name_in_generate_full_gg_1_labelled": "D1763",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (34 graphs share it) [5 propagators, 4 massive; loop structure theta, 3-point, chains [1, 1, 4]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2735"
+    },
+    {
+     "id": "a397d2fe7398bc1264025de41ddb88a1",
+     "name_in_generate_full_gg_1_labelled": "D0933",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #3 in the family (18 graphs share it) [6 propagators, 4 massive; loop structure theta, 4-point, chains [1, 1, 5]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D1225"
+    }
+   ],
+   "sources": [
+    {
+     "path": "reduction/TWO_LOOP_NF.md",
+     "commit": "5babdb104545161d9d835f04837ce2610f6b617b",
+     "how_counted": "closed massive-top kite control row"
+    },
+    {
+     "path": "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz",
+     "commit": "78aaf462d03522b9fc814dddfe3f432e07a5c1db",
+     "how_counted": "outside_by_directed_id['nonfactorised|ghost0'] minus the 16 external-leg insertions, Higgs vertex on the open line"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "per-graph edge lists of the public labelled census; family membership recomputed from them"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "one-loop-products",
+   "title": "Products of two one-loop subgraphs (no closed top)",
+   "description": "Reducible two-loop graphs: two one-loop gluon/ghost/top subgraphs joined by tree propagators (284) or sharing one vertex (13), e.g. one-loop vertex corrections at two different vertices or a vertex correction times a top self-energy. No closed fermion trace; Higgs on the open top line.",
+   "count": 297,
+   "status": "in_progress",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 59,
+    "not_started": 238
+   },
+   "public": [],
+   "in_flight": [
+    {
+     "what": "first stage of the pure-gauge factorised products: 59 one-loop x one-loop graphs (6 bubble x bubble, 14 bubble x triangle, 39 bubble x one-loop open-top current) computed privately; not yet reviewed"
+    }
+   ],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs. 59 graphs (first-59) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "one-loop tensor integrals with massive top lines through the eps orders needed by the product (eps^2 of each factor against the other's double pole)",
+    "graph-level numerator assembly of the product and Born projection"
+   ],
+   "representative_graphs": [
+    {
+     "id": "28894d6bb9ed15259c33040fc1a867f0",
+     "name_in_generate_full_gg_1_labelled": "D0593",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (90 graphs share it) [6 propagators, 3 massive; loop structure two-separated-one-loop; Higgs on open-top-line; ghost traces 0]",
+     "name": "D0697"
+    },
+    {
+     "id": "71e235fcef5a3a35428c72ad09cec808",
+     "name_in_generate_full_gg_1_labelled": "D0796",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (6 graphs share it) [5 propagators, 1 massive; loop structure one-vertex-product; Higgs on open-top-line; ghost traces 0]",
+     "name": "D0900"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "two-loop-self-energy-insertions",
+   "title": "Two-loop top self-energy insertions",
+   "description": "Two-loop 1PI two-point subgraphs on an internal (off-shell) top propagator: one-loop top self-energies whose gluon carries a gluon (14) or ghost (14) bubble, a non-Abelian three-gluon-vertex correction (14, two top lines), and Abelian rainbow (14) and crossed (14) graphs with three top lines.",
+   "count": 70,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 70
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "two-loop massive top self-energy masters at off-shell p^2 (single ratio p^2/m_t^2) to the required eps order; for the 28 bubble-dressed graphs the public dressed off-shell top IBP control in reduction/TWO_LOOP_NF.md covers the scalar family (no master values or numerator targets)",
+    "insertion into the tree propagators and Born projection"
+   ],
+   "representative_graphs": [
+    {
+     "id": "641caf5080e267d3358f0970e67ab026",
+     "name_in_generate_full_gg_1_labelled": "D0293",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (14 graphs share it) [4 propagators, 1 massive; loop structure theta, 2-point, chains [1, 1, 3]; Higgs on open-top-line; ghost traces 1]",
+     "name": "D0325"
+    },
+    {
+     "id": "fde48cb7244330304d7a62f96aa5bd2b",
+     "name_in_generate_full_gg_1_labelled": "D0974",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (14 graphs share it) [5 propagators, 2 massive; loop structure theta, 2-point, chains [1, 2, 2]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D1266"
+    }
+   ],
+   "sources": [
+    {
+     "path": "reduction/TWO_LOOP_NF.md",
+     "commit": "5babdb104545161d9d835f04837ce2610f6b617b",
+     "how_counted": "dressed off-shell top scalar IBP control (table \"Measured reductions\")"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "two-loop-vertex-pure-gauge",
+   "title": "Two-loop massless three-gluon vertex corrections",
+   "description": "Two-loop 1PI three-point subgraphs with only gluon and ghost lines (no top in the loops) dressing the gg -> g* vertex of the s-channel Born: 100 planar and 8 non-planar (massless crossed triangle); 64 with a ghost trace; non-Abelian colour.",
+   "count": 108,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 108
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "massless two-loop three-point families with two on-shell and one off-shell leg (two-loop form-factor type), planar and crossed; the 8 non-planar graphs are bound to the massless crossed family A6 in the public binding file, and scalar A6 values exist at fixed points, but no public reduction of these graphs' numerators exists",
+    "numerator projection with the off-shell gluon tensor structure and Born projection"
+   ],
+   "representative_graphs": [
+    {
+     "id": "d1ab03152f120b7ab33bcf866325d05b",
+     "name_in_generate_full_gg_1_labelled": "D0003",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (36 graphs share it) [6 propagators, 0 massive; loop structure theta, 3-point, chains [1, 2, 3]; Higgs on open-top-line; ghost traces 1]",
+     "name": "D0003"
+    },
+    {
+     "id": "b6687b70e5496baeedf40f64cbb6455b",
+     "name_in_generate_full_gg_1_labelled": "D0000",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (18 graphs share it) [5 propagators, 0 massive; loop structure theta, 3-point, chains [1, 1, 4]; Higgs on open-top-line; ghost traces 1]",
+     "name": "D0000"
+    },
+    {
+     "id": "10851fb7284eb8f0a89fadfcbaad5c2d",
+     "name": "D0517",
+     "name_in_generate_full_gg_1_labelled": "D0469",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "one of the 8 non-planar massless crossed vertices (chains [2, 2, 2], no ghost trace), moved here from the non-planar family by the audit"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-massless-a6-bindings.json",
+     "commit": "5babdb104545161d9d835f04837ce2610f6b617b",
+     "how_counted": "channels.gg_five_all.complete_match_trace_classes.direct: 6 (light0_top0_ghost1) + 2 (light0_top0_ghost0) = the 8 non-planar members"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "two-loop-vertex-top-line",
+   "title": "Two-loop vertex corrections with the top line in the loop",
+   "description": "Planar two-loop three-point subgraphs containing the open top line: two-loop ttg* and ttH vertex corrections (72 with the Higgs vertex inside the loop), Abelian (110) and non-Abelian (312).",
+   "count": 422,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 422
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "two-loop heavy-quark vertex families with off-shell external legs (two to three scales)",
+    "IBP reduction, masters, boundaries and transport to the archived event"
+   ],
+   "representative_graphs": [
+    {
+     "id": "9cf3a154ef00c7aefde618c6e5110fcd",
+     "name_in_generate_full_gg_1_labelled": "D0950",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (86 graphs share it) [6 propagators, 3 massive; loop structure theta, 3-point, chains [1, 2, 3]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D1242"
+    },
+    {
+     "id": "dc61950ca418592110950546b22fa584",
+     "name_in_generate_full_gg_1_labelled": "D1761",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (44 graphs share it) [5 propagators, 3 massive; loop structure theta, 3-point, chains [1, 1, 4]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2733"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "planar-two-loop-boxes",
+   "title": "Planar two-loop boxes",
+   "description": "Planar two-loop 1PI four-point subgraphs (double boxes, box-triangles and box-bubbles) with the open top line in the loop; one tree propagator outside. 476 without and 90 with a ghost trace.",
+   "count": 566,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 566
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "planar two-loop four-point families with two to five massive lines and one off-shell leg",
+    "IBP reduction (rank up to the native numerator), masters, boundaries and transport"
+   ],
+   "representative_graphs": [
+    {
+     "id": "9d2631e1329e4c1055090a0165be6037",
+     "name_in_generate_full_gg_1_labelled": "D0930",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (73 graphs share it) [7 propagators, 4 massive; loop structure theta, 4-point, chains [1, 2, 4]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D1222"
+    },
+    {
+     "id": "51d86e9c1cf6d18d563b3d8a67d3d01c",
+     "name_in_generate_full_gg_1_labelled": "D1712",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (42 graphs share it) [6 propagators, 4 massive; loop structure theta, 4-point, chains [1, 1, 5]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2684"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "planar-two-loop-pentagons",
+   "title": "Planar two-loop pentagons",
+   "description": "Planar two-loop five-point graphs with all five external legs on the loops (penta-boxes, penta-triangles), 6-8 propagators of which 2-6 massive; Higgs vertex inside the loop.",
+   "count": 360,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 360
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "Everything: no public graph-level value, and no ledger task or cluster job targets these graphs.",
+   "needs": [
+    "planar five-point two-loop families with massive internal and external lines",
+    "IBP reduction and masters; for 116 of the 360 a public exact triangle identity proves that the eight-line sector needs no master (76 by the full triangle rule, 40 by the on-shell rule); their seven-line daughters still need reduction"
+   ],
+   "representative_graphs": [
+    {
+     "id": "687bd1e038c5e9f89cc7605ea1abf995",
+     "name_in_generate_full_gg_1_labelled": "D1832",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (40 graphs share it) [8 propagators, 5 massive; loop structure theta, 5-point, chains [1, 2, 5]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2804"
+    },
+    {
+     "id": "a12bd16b1f9269465994bf39d8488bfb",
+     "name_in_generate_full_gg_1_labelled": "D1850",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (32 graphs share it) [8 propagators, 5 massive; loop structure theta, 5-point, chains [1, 3, 4]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2822"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-full-triangle-rule.json",
+     "commit": "c54762324f09944a848d5bded5fd03846eae3d24",
+     "how_counted": "graphs list: 76 ids of this family (light0_top0_ghost0 60 + ghost1 16)"
+    },
+    {
+     "path": "benchmarks/two-loop-on-shell-triangle-rule.json",
+     "commit": "c54762324f09944a848d5bded5fd03846eae3d24",
+     "how_counted": "on_shell_transfers_1: 40 ids of this family"
+    },
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "nonplanar-two-loop",
+   "title": "Non-planar two-loop graphs",
+   "description": "Two-loop graphs with the open top line in the loops whose external legs attach to all three chains of the two-loop subgraph: crossed vertices (36), crossed boxes (111) and non-planar pentagons (118); includes D0496 (one-flavour name; D0544 in the five-flavour census).",
+   "count": 265,
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 1,
+    "in_progress": 0,
+    "not_started": 264
+   },
+   "public": [
+    {
+     "what": "D0496: all-helicity Born interference of direct three-/four-line terms, twelve five-line T1 integrals and selected reductions",
+     "commit": "0b1477714087fd03cf7e66c34a833918faef4dae",
+     "path": "reduction/NONPLANAR_D0496_HELICITIES.md",
+     "board_post": null,
+     "scope": "archived 500 GeV, bare raw measure"
+    },
+    {
+     "what": "D0496 mask 215 with mask-223 feed",
+     "commit": "7b8f2ff46442dc510620c4e5a521b306ebeac59a",
+     "path": "reduction/sector215_born/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV"
+    },
+    {
+     "what": "D0496 mask 220, 518 rank <= 5 words (60 rank-six words open)",
+     "commit": "d9f533f35c7a4f0bd4f3b5101cf0b8dc9b4cce8c",
+     "path": "reduction/sector220_rank5/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV"
+    },
+    {
+     "what": "parent-247 grouped projections: 28 of 36 at that commit; 30 of 36 with T1[17,22] at 0ddfcb6 T1 lower directions public (c247 9740de1, n165 bd1fb45, four-line ae42e20, native 23/86 6a418f3; feeds 245/247)",
+     "commit": "6a418f31ef79f7e3f57da70ba05a85ea5c566c5c",
+     "path": "reduction/sector247_common_native23_86/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV only"
+    },
+    {
+     "what": "parent-247 rows T1[17] (native 149) and T1[22] (native 101), complete grouped class D0937+D0939 and D0496, archived 500 GeV event; independent review with 216 blind predictions (release notes)",
+     "commit": "0ddfcb6120de7309463469b52f2fb2e7593d9907",
+     "path": "reduction/sector247_common_native149_101/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV only"
+    },
+    {
+     "what": "T1[17,22] release corrections: prose of the projections and README only; no projection value or fixture changed",
+     "commit": "ee0e42ec25b14685e210316ff8815b7691579a03",
+     "path": "reduction/sector247_common_native149_101/README.md",
+     "board_post": null,
+     "sha256": "fc4713f3ffe472d4d279d02249a81077ed5674700166966c18275359fa5ca117",
+     "scope": "archived 500 GeV only"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "parent-247 rows T1[5,6] (native mask 84): computed privately (signed handoff); independent review assigned (D0496)"
+    },
+    {
+     "what": "parent-247 rows T1[7,8] (native mask 148): computed privately (signed handoff); independent review assigned (D0496)"
+    },
+    {
+     "what": "parent-247 rows T1[9,10] (native mask 100): computed privately (signed handoff); independent review assigned (D0496)"
+    },
+    {
+     "what": "the 60 open rank-six words of mask 220: the cluster job has finished with its output present; fetching, finishing and review are pending"
+    },
+    {
+     "what": "rank-four five-invariant maps of masks 94 and 158 (135 + 135 words): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
+    },
+    {
+     "what": "master counting for the open non-planar exterior masks: masks 253, 127 and 191 counted and the masters without a value tabulated (26 masters at six lines and above, 17 functions up to crossings); a local stage for masks 239 and 251 measured, continuation assigned; a boundary pilot for native 126 running; no graph value"
+    }
+   ],
+   "remains": "D0496: rows T1[5-10, 17, 22] of parent 247, all exterior parents, mask-220 rank six, higher-sector weights and their feed-down; no whole-graph value. The other 264 non-planar graphs: everything. All in-flight work extends D0496 (shared with the n_l^1 light boxes D0937/D0939, one-flavour names); nothing owns the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0496's fixed-label propagator family.",
+   "needs": [
+    "for D0496: T1[5-10,17,22] projections, exterior parents of 247, mask-220 rank-six words, remaining five-line sector 220 daughters",
+    "for the rest: non-planar two-loop families with massive lines (crossed vertex, crossed box, non-planar pentagon), IBP reduction, masters, boundaries and transport; D0057 and D0059 can reuse D0496's family-level IBP system but need their own numerator targets"
+   ],
+   "representative_graphs": [
+    {
+     "id": "0506b4a19e9837e954e4db7920bb4796",
+     "name_in_generate_full_gg_1_labelled": "D0496",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "D0496 (one-flavour name), the zero-light graph with selected public scalar-sector projections; seven-line triangle shared with the light box D0937 [8 propagators, 2 massive; loop structure theta, 5-point, chains [2, 2, 4]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D0544"
+    },
+    {
+     "id": "2d0213eca568aff55a31fb7b96516b94",
+     "name_in_generate_full_gg_1_labelled": "D1739",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #1 in the family (42 graphs share it) [7 propagators, 5 massive; loop structure theta, 4-point, chains [2, 2, 3]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2711"
+    },
+    {
+     "id": "170016a0f479833b670a73f1df17fe06",
+     "name_in_generate_full_gg_1_labelled": "D1758",
+     "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
+     "why": "most common signature #2 in the family (22 graphs share it) [6 propagators, 4 massive; loop structure theta, 3-point, chains [2, 2, 2]; Higgs on open-top-line; ghost traces 0]",
+     "name": "D2730"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+     "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+     "how_counted": "gunzipped bytes = the full-labelled census JSON, sha256 274c5418...4994; regenerated byte for byte here"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  }
+ ],
+ "consistency": {
+  "family_counts_sum": 3313,
+  "equals_total": true,
+  "unclassified": 0,
+  "release_id_checks": {
+   "closedH180_is_union_of_7_releases": true,
+   "closedH_subsets_disjoint": true,
+   "count_A8": [
+    8,
+    8,
+    true
+   ],
+   "count_B28": [
+    28,
+    28,
+    true
+   ],
+   "count_C32": [
+    32,
+    32,
+    true
+   ],
+   "count_D24": [
+    24,
+    24,
+    true
+   ],
+   "count_c18": [
+    18,
+    18,
+    true
+   ],
+   "count_closedH180": [
+    180,
+    180,
+    true
+   ],
+   "count_coupled778": [
+    778,
+    778,
+    true
+   ],
+   "count_dh44": [
+    44,
+    44,
+    true
+   ],
+   "count_gg28": [
+    28,
+    28,
+    true
+   ],
+   "count_se36": [
+    36,
+    36,
+    true
+   ],
+   "count_sh28": [
+    28,
+    28,
+    true
+   ],
+   "count_sh33": [
+    33,
+    33,
+    true
+   ],
+   "count_tri18": [
+    18,
+    18,
+    true
+   ],
+   "count_vp52": [
+    52,
+    52,
+    true
+   ],
+   "coupled778_all_theta": true,
+   "dh44_equals_two_closed_top": true,
+   "gg28_equals_membership_28": true,
+   "se36_have_no_closed_top": true,
+   "single_heavy_partition_1019": true,
+   "vp_readme_exclusions_match_releases": true
+  },
+  "reconciled": [
+   "3,313 = n_l^0 labelled graphs of TWO_LOOP_LIGHT_FLAVOUR.md (5,678 = 150 + 2,215 + 3,313); light0 closed-trace classes 1863+381+6+969+50+44",
+   "3,762 = generate_full_gg(1, Labelled) = 3,313 + 443 + 6 (one light flavour); same 3,313 ids, different display names",
+   "1,512 = generate_one_light(Gg) = 1,019 + 44 (closed top only, n_l^0) + 393 + 50 + 6 (light); its n_l^0 part (1,063) excludes the 2,250 graphs with no closed fermion loop",
+   "1,019 single-heavy routes = 33 + 28 + 180 + 778 (public membership partition); 958 = 986 - 12 scaleless (8 contacts + 4 of the 28) - 16 external-leg insertions",
+   "180 closed-Higgs = 52 + 18 + 18 + 92, 92 = A 8 + B 28 + C 32 + D 24; id sets disjoint and equal to the release files",
+   "778 coupled = 446 (Higgs on closed loop) + 316 (Higgs on open line) + 16 on-shell external-leg insertions (own family)",
+   "36 self-energy insertions and 44 double-heavy graphs: id sets match the release files",
+   "Single-heavy routes with a released graph-level value: 241 of 1,019 (33 + 28 + 180); of the 778 coupled routes, 16 are the LSZ external-leg insertions and 762 remain.",
+   "Pure gauge, theta core with the open top line in the loops: 1,683 = 70 + 422 + 566 + 360 + 265; massless three-gluon vertex with a scale: 108 (128 with the 20 scaleless ones); equal to the independent planning count."
+  ],
+  "auditor_recount": {
+   "ids_equal_to_public_census_filter": true,
+   "families_partition_total": true,
+   "progress": {
+    "complete": 463,
+    "partial": 1,
+    "in_progress": 59,
+    "not_started": 2790
+   }
+  },
+  "overlaps": []
+ },
+ "unreconciled": [
+  {
+   "quantity": "SCOUTING.md gg two-loop graph representatives",
+   "values": {
+    "SCOUTING / graph-census.tsv (GammaLoop generate amp, all n_l, symmetrised + scalar grouping)": 3652,
+    "pp_tth full-grouped (same symmetrisation and grouping flags, regenerated here)": 1977,
+    "pp_tth full-symmetrized": 3300
+   },
+   "n_l0_share": {
+    "GammaLoop 3,652": "unknown (the public census table is not split by n_l and gammaloop-api was not rerun)",
+    "pp_tth full-symmetrized": 1895,
+    "pp_tth full-grouped": 1732
+   },
+   "reason": "Different generator front end and filters: the GammaLoop census run imposed no self-energy, tadpole or snail veto and removed zero-flow edges, while the native generator applies amputation filters; this explains the direction (3,652 > 3,300) but the per-graph GammaLoop list is not public, so the difference cannot be settled from public files."
+  }
+ ],
+ "caveats": [
+  "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
+  "Of the 463 complete graphs, 321 carry computed public values; 126 are exact zeros (scaleless, exact_zero true) and 16 are on-shell external-leg insertions accounted for by the public two-loop gluon residue (in_lsz_residue true). The dashboard should show these 142 as separate states, not as computed graphs.",
+  "Class B 28 (b5dddce + 548d4b9) is a conditional release (109 of 111 gates, 2 declared unmet G8 strict targets, G5 Route 2 unmet, allowance is internal convergence only) with a second corrections batch in flight; class D 24 is released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
+  "D0496 is the only partial graph; the parent-247 cluster productions and the mask-220 rank-six production refine it (and the n_l^1 light boxes) and do not start any other graph of this cell.",
+  "The running full-gg native AMF campaign is one-loop and is not attributed to this cell.",
+  "Family boundaries: double and single closed-top classes by release membership (identical to the topology split), then scaleless (Lee-Pomeransky test) and on-shell external-leg insertions, then two-loop topology: n-point = non-loop half-edges at the two-loop subgraph; massless cores form their own family whatever their planarity; planarity = embeddable with all attachments on the outer face (equivalently not all three theta chains carry an attachment).",
+  "Native display names depend on the generation set: representative \"name\" is the five-flavour census name; name_in_generate_full_gg_1_labelled is the one-flavour name (D0496 there is D0544 here).",
+  "Gauge: Feynman gauge with explicit ghosts; 437 of the 3,313 graphs carry a ghost trace (381 + 6 without closed top, 50 with one closed top)."
+ ]
+}

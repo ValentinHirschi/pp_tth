@@ -1,0 +1,1736 @@
+{
+ "schema": "pp-tth-remaining-inventory-v1",
+ "cell": "gg-two_loop_born-1",
+ "as_of": {
+  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "utc": "2026-12-10T07:47:08Z"
+ },
+ "unit": "graphs",
+ "total": {
+  "count": 443,
+  "how_counted": "Graphs of pp_tth generate_one_light(Gg) (1,512 = 1,019 one closed top + 44 two closed tops + 393 one closed light + 50 light+top + 6 two closed light) with exactly one closed massless-quark trace: 381 without other closed trace, 12 with a ghost trace, 50 with a closed top trace (the n_l n_h set, included here and complete). Same 443 IDs as the public orbit file's light_trace_count == 1 groups; 443 x 5 = 2,215 labelled five-flavour graphs; 3,762 = generate_full_gg(1, Labelled) = 3,313 + 443 + 6.",
+  "source": {
+   "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+   "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+   "sha256": "ed3a5a33553032fd1ddef8c045028adb7605fc7e0501c92d3816b5276c915ff6"
+  }
+ },
+ "families": [
+  {
+   "id": "nlnh-closed-top-and-light-loop",
+   "title": "Mixed light-top loops (n_l n_h)",
+   "description": "One closed light-quark loop and one closed top loop. 12 attach the Higgs to the open top line, 38 to the closed top loop (top triangles, boxes and Compton parents dressed by a light bubble or light triangle). Factorised one-loop x one-loop products.",
+   "count": 50,
+   "status": "complete",
+   "progress": {
+    "complete": 50,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "Complete n_l n_h finite coefficient, all 16 helicities, both ordered colours",
+     "commit": "52c31c736c355d62790198eb638908afe48e24e3",
+     "path": "benchmarks/two-loop-complete-mixed-gg.json",
+     "board_post": null,
+     "scope": "500 GeV archived event; bare and UV-renormalised; per n_l n_h"
+    },
+    {
+     "what": "Native list of the 50 parents",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "benchmarks/two-loop-gg-mixed-parents.json",
+     "board_post": null,
+     "scope": "graph inventory"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing for this cell at the archived event.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "34a2df0bd0674c8f9b830a03acd91996",
+     "name": "D0435",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Higgs on the open top line, light and top bubbles on the s-channel gluon"
+    },
+    {
+     "id": "9c95745f62aa3d4a3d7478a4371fda6b",
+     "name": "D0436",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Higgs on a closed top triangle, light bubble on the gluon"
+    },
+    {
+     "id": "94dee257c153ec797767ff1af54b7ac0",
+     "name": "D0961",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Closed-Higgs top triangle joined to a light triangle carrying both beams"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 38,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "4": 4,
+     "5": 28,
+     "6": 18
+    },
+    "distinct_integral_families": 15,
+    "distinct_integral_families_of_non_complete_graphs": 0,
+    "graphs_by_status": {
+     "complete": [
+      "D0435",
+      "D0436",
+      "D0437",
+      "D0440",
+      "D0441",
+      "D0442",
+      "D0445",
+      "D0448",
+      "D0455",
+      "D0456",
+      "D0457",
+      "D0460",
+      "D0483",
+      "D0484",
+      "D0485",
+      "D0488",
+      "D0960",
+      "D0961",
+      "D0962",
+      "D0965",
+      "D0966",
+      "D0967",
+      "D0970",
+      "D0973",
+      "D0980",
+      "D0983",
+      "D0986",
+      "D0989",
+      "D1008",
+      "D1011",
+      "D1014",
+      "D1017",
+      "D1038",
+      "D1039",
+      "D1041",
+      "D1045",
+      "D1046",
+      "D1047",
+      "D1048",
+      "D1053",
+      "D1054",
+      "D1055",
+      "D1056",
+      "D1060",
+      "D1063",
+      "D1069",
+      "D1076",
+      "D1079",
+      "D1087",
+      "D1092"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": []
+    }
+   },
+   "independent_check": [
+    {
+     "what": "Release notes: independent reconstruction from masked diagrams, massive form factors and COLLIER (400 signed fixed-helicity coefficients, 25 spin sums at five events) and the published Chen et al. gluon simple pole",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "external"
+    },
+    {
+     "what": "Independent class-based finite comparisons",
+     "path": "benchmarks/two-loop-complete-mixed-gg-crosscheck.csv",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "factorised-light-bubble",
+   "title": "Light bubble on a tree gluon x one-loop",
+   "description": "Light-quark vacuum polarisation on a tree-level gluon propagator times an independent one-loop correction elsewhere (top-line vertex or self-energy, gluon or ghost loop on the gg -> g* vertex). Two separate loop momenta; 8 contain a ghost loop.",
+   "count": 31,
+   "status": "complete",
+   "progress": {
+    "complete": 31,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "path": "benchmarks/gg-factorized-top-current/summary.json",
+     "board_post": null,
+     "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing at the archived event (fixed polarization reference; see caveats).",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "e46700c50c567330e1db9f70f762903d",
+     "name": "D0000",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Ghost triangle on gg -> g*, light bubble on the s-channel gluon"
+    },
+    {
+     "id": "3f0ac83993759e12d12b349b3442261d",
+     "name": "D0142",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light bubble on a tree gluon times a one-loop top-line correction"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 5,
+    "scaleless_graphs": 4,
+    "loop_dependent_denominators": {
+     "4": 16,
+     "5": 12,
+     "6": 3
+    },
+    "distinct_integral_families": 15,
+    "distinct_integral_families_of_non_complete_graphs": 0,
+    "graphs_by_status": {
+     "complete": [
+      "D0000",
+      "D0001",
+      "D0002",
+      "D0003",
+      "D0020",
+      "D0021",
+      "D0022",
+      "D0023",
+      "D0062",
+      "D0063",
+      "D0065",
+      "D0066",
+      "D0068",
+      "D0072",
+      "D0142",
+      "D0145",
+      "D0148",
+      "D0304",
+      "D0307",
+      "D0310",
+      "D0312",
+      "D0314",
+      "D0317",
+      "D0427",
+      "D0428",
+      "D0429",
+      "D0430",
+      "D0438",
+      "D0439",
+      "D0446",
+      "D0447"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": []
+    },
+    "exact_zero_items": [
+     {
+      "id": "a76565211bc945e78dc0240d1d7f1968",
+      "name": "D0304",
+      "exact_zero": true
+     },
+     {
+      "id": "fee709808dae28c1a783589d4cd5f882",
+      "name": "D0307",
+      "exact_zero": true
+     },
+     {
+      "id": "4925182efdae6f3337bda08e3e03ce4c",
+      "name": "D0314",
+      "exact_zero": true
+     },
+     {
+      "id": "b7872a5be1d536cd660d94b446d97d96",
+      "name": "D0317",
+      "exact_zero": true
+     }
+    ]
+   },
+   "independent_check": [
+    {
+     "what": "Independent rotated-beam MadLoop and COLLIER calculations and an independent analytic shared-pair subtraction of the 31 new graphs (and the 33) through finite order at 500 GeV",
+     "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "kind": "external"
+    },
+    {
+     "what": "Release notes of the earlier 70: signed union linked to an independent tensor and spinor comparison (board #192)",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    },
+    {
+     "what": "Dashboard checks lt31-union (kind independent: signed 31-, 33- and 101-graph projections at 500 GeV) and gg-top-current-madloop (kind external)",
+     "path": "dashboard/data.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ],
+   "caveats": [
+    "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+   ]
+  },
+  {
+   "id": "factorised-light-triangle",
+   "title": "Light triangle on both beams x one-loop",
+   "description": "One-loop light-quark triangle gg -> g* (both beams on the light loop) times a one-loop correction of the g* -> t tbar H current (top-line vertex, box or self-energy, gluon or ghost loop).",
+   "count": 30,
+   "status": "complete",
+   "progress": {
+    "complete": 30,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "path": "benchmarks/gg-factorized-top-current/summary.json",
+     "board_post": null,
+     "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    }
+   ],
+   "in_flight": [],
+   "remains": "Nothing at the archived event (fixed polarization reference).",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "245558a81cb90e8ac377a0da365fa05f",
+     "name": "D0952",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light triangle gg -> g* times a one-loop open-top current"
+    },
+    {
+     "id": "6cc39f32209f0254915064f32f018ded",
+     "name": "D0136",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light triangle times a non-abelian (three-gluon) one-loop current"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 10,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "5": 12,
+     "6": 12,
+     "7": 6
+    },
+    "distinct_integral_families": 12,
+    "distinct_integral_families_of_non_complete_graphs": 0,
+    "graphs_by_status": {
+     "complete": [
+      "D0040",
+      "D0041",
+      "D0042",
+      "D0043",
+      "D0136",
+      "D0137",
+      "D0138",
+      "D0139",
+      "D0421",
+      "D0422",
+      "D0423",
+      "D0424",
+      "D0425",
+      "D0426",
+      "D0952",
+      "D0953",
+      "D0954",
+      "D0955",
+      "D0956",
+      "D0957",
+      "D0958",
+      "D0959",
+      "D0963",
+      "D0964",
+      "D0968",
+      "D0969",
+      "D0971",
+      "D0972",
+      "D0974",
+      "D0975"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": []
+    }
+   },
+   "independent_check": [
+    {
+     "what": "Independent rotated-beam MadLoop and COLLIER calculations and an independent analytic shared-pair subtraction of the 31 new graphs (and the 33) through finite order at 500 GeV",
+     "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "kind": "external"
+    },
+    {
+     "what": "Release notes of the earlier 70: signed union linked to an independent tensor and spinor comparison (board #192)",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    },
+    {
+     "what": "Dashboard checks lt31-union (kind independent: signed 31-, 33- and 101-graph projections at 500 GeV) and gg-top-current-madloop (kind external)",
+     "path": "dashboard/data.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ],
+   "caveats": [
+    "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+   ]
+  },
+  {
+   "id": "massless-light-bubble-in-gluon-loop",
+   "title": "Light bubble inside a massless gluon loop",
+   "description": "Light vacuum polarisation on a loop gluon of a massless one-loop gg -> g* vertex or g* self-energy (three- or four-gluon vertices); the top current is at tree level. 22 are scale-free.",
+   "count": 32,
+   "status": "partial",
+   "progress": {
+    "complete": 26,
+    "partial": 0,
+    "in_progress": 6,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "path": "benchmarks/gg-factorized-top-current/summary.json",
+     "board_post": null,
+     "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+    }
+   ],
+   "remains": "Six graphs (D0069, D0070, D0071, D0073, D0074, D0075) with a light bubble inside the gluon triangle on gg -> g* have no public Born projection. 6 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "Massless two-loop three-point integrals with two on-shell legs and q^2 = s (bubble-insertion family, 3 integral families of 5 lines): IBP to the standard massless vertex masters, analytic at s These 3 families coincide with 3 vertex families of massless-two-loop-light-subgraph.",
+    "Native numerators of the 6 graphs projected on the Born with the same polarization reference as the 101"
+   ],
+   "representative_graphs": [
+    {
+     "id": "3654cbff8756675009fd48aed2cafdad",
+     "name": "D0069",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Open: light bubble on a side of the gluon triangle in gg -> g*"
+    },
+    {
+     "id": "df0bc77b05d6705bec496267e5ebee8a",
+     "name": "D0849",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Scale-free member (four-gluon vertex on a beam), exact zero"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 0,
+    "scaleless_graphs": 22,
+    "loop_dependent_denominators": {
+     "3": 18,
+     "4": 8,
+     "5": 6
+    },
+    "distinct_integral_families": 7,
+    "distinct_integral_families_of_non_complete_graphs": 3,
+    "graphs_by_status": {
+     "complete": [
+      "D0064",
+      "D0067",
+      "D0302",
+      "D0303",
+      "D0305",
+      "D0306",
+      "D0308",
+      "D0309",
+      "D0311",
+      "D0313",
+      "D0315",
+      "D0316",
+      "D0318",
+      "D0319",
+      "D0849",
+      "D0850",
+      "D0851",
+      "D0852",
+      "D0853",
+      "D0854",
+      "D0855",
+      "D0856",
+      "D0857",
+      "D0858",
+      "D0859",
+      "D0860"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D0069",
+      "D0070",
+      "D0071",
+      "D0073",
+      "D0074",
+      "D0075"
+     ]
+    },
+    "exact_zero_items": [
+     {
+      "id": "0f9793cfa2c764230b138af38e29ccbc",
+      "name": "D0302",
+      "exact_zero": true
+     },
+     {
+      "id": "54a5158db26b71bd3c6984d2fa455246",
+      "name": "D0303",
+      "exact_zero": true
+     },
+     {
+      "id": "894e06672f234661e43defd3257a1ad2",
+      "name": "D0305",
+      "exact_zero": true
+     },
+     {
+      "id": "1c9ab080922722cb2d9f252e51ddc4b8",
+      "name": "D0306",
+      "exact_zero": true
+     },
+     {
+      "id": "9a6d3484b176f4bb30faf3a99ce666f4",
+      "name": "D0308",
+      "exact_zero": true
+     },
+     {
+      "id": "4f5216154671aa45a977cbb2a7837112",
+      "name": "D0309",
+      "exact_zero": true
+     },
+     {
+      "id": "d5c1fb40c5aa20fdf8de924242ba6a56",
+      "name": "D0315",
+      "exact_zero": true
+     },
+     {
+      "id": "0534f538893fd9771c1e411e58ad3c0c",
+      "name": "D0316",
+      "exact_zero": true
+     },
+     {
+      "id": "48e99b472f8f6fa7468643592a9d1858",
+      "name": "D0318",
+      "exact_zero": true
+     },
+     {
+      "id": "96ad68e13ac82411adc30cbb3d69fb56",
+      "name": "D0319",
+      "exact_zero": true
+     },
+     {
+      "id": "df0bc77b05d6705bec496267e5ebee8a",
+      "name": "D0849",
+      "exact_zero": true
+     },
+     {
+      "id": "ca5ec78f1c08806589fd0dd4f267c238",
+      "name": "D0850",
+      "exact_zero": true
+     },
+     {
+      "id": "430d4f9d3f87c489d068940779f3976c",
+      "name": "D0851",
+      "exact_zero": true
+     },
+     {
+      "id": "c837b40a413e176ba13dbb0e8438f746",
+      "name": "D0852",
+      "exact_zero": true
+     },
+     {
+      "id": "6e19b1dd1f84c14d29c63147c47b9530",
+      "name": "D0853",
+      "exact_zero": true
+     },
+     {
+      "id": "b34095a734ea831f43200365608a34da",
+      "name": "D0854",
+      "exact_zero": true
+     },
+     {
+      "id": "b171c2dcb1082f032c4f166d31831092",
+      "name": "D0855",
+      "exact_zero": true
+     },
+     {
+      "id": "782997f4e0e8094d7fb41646da25fec0",
+      "name": "D0856",
+      "exact_zero": true
+     },
+     {
+      "id": "9aca32211bfc977107601207db9630d4",
+      "name": "D0857",
+      "exact_zero": true
+     },
+     {
+      "id": "7f51d13ac8a9e233dbd0b810ccb816ce",
+      "name": "D0858",
+      "exact_zero": true
+     },
+     {
+      "id": "f7df72ad5b5ce5755304e8e4c8ed74d8",
+      "name": "D0859",
+      "exact_zero": true
+     },
+     {
+      "id": "7cc9374e62b9a9279bb32334b03af3e2",
+      "name": "D0860",
+      "exact_zero": true
+     }
+    ]
+   },
+   "independent_check": [
+    {
+     "what": "Independent rotated-beam MadLoop and COLLIER calculations and an independent analytic shared-pair subtraction of the 31 new graphs (and the 33) through finite order at 500 GeV",
+     "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "kind": "external"
+    },
+    {
+     "what": "Release notes of the earlier 70: signed union linked to an independent tensor and spinor comparison (board #192)",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    },
+    {
+     "what": "Dashboard checks lt31-union (kind independent: signed 31-, 33- and 101-graph projections at 500 GeV) and gg-top-current-madloop (kind external)",
+     "path": "dashboard/data.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ],
+   "caveats": [
+    "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+   ]
+  },
+  {
+   "id": "massless-light-triangle-or-box-with-gluon-self-coupling",
+   "title": "Massless two-loop gg -> g* with a light triangle or box",
+   "description": "Light triangle or box coupled through three- or four-gluon vertices into a massless two-loop gg -> g* vertex (or g* propagator) correction; the top current is at tree level. Six are non-planar; four (light triangle on an on-shell beam) are scale-free.",
+   "count": 40,
+   "status": "partial",
+   "progress": {
+    "complete": 4,
+    "partial": 0,
+    "in_progress": 36,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "Proven-scaleless census: 150 labelled light1_top0_ghost0 graphs (30 per flavour), including D0839-D0842",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "benchmarks/two-loop-gg-full-family-inventory.json",
+     "board_post": null,
+     "scope": "graph census, all flavours; zero in dimensional regularisation"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+    }
+   ],
+   "remains": "No public Born projection for the 36 non-scale-free graphs. 36 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "Massless planar and non-planar two-loop vertex families with two on-shell legs and one off-shell leg q^2 = s (5 integral families of 5-6 lines): IBP plus analytic masters 4 of these 5 coincide with families of massless-two-loop-light-subgraph.",
+    "Native numerators and Born projection (tree g* -> t tbar H current) for 36 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "fe791035d566558a938cec76eeb61b07",
+     "name": "D0128",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light triangle carrying one beam, closed through two three-gluon vertices"
+    },
+    {
+     "id": "cadf8f0bc6b493baa785d67ce6f73daf",
+     "name": "D0387",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Non-planar: light box on both beams, its two gluons meet at a three-gluon vertex"
+    },
+    {
+     "id": "f7e8afd040e723c079a0051e1c0e774d",
+     "name": "D0373",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light box carrying one beam and the s-channel gluon"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 6,
+    "higgs_vertex_in_loop": 0,
+    "scaleless_graphs": 4,
+    "loop_dependent_denominators": {
+     "5": 10,
+     "6": 30
+    },
+    "distinct_integral_families": 7,
+    "distinct_integral_families_of_non_complete_graphs": 5,
+    "graphs_by_status": {
+     "complete": [
+      "D0839",
+      "D0840",
+      "D0841",
+      "D0842"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D0120",
+      "D0121",
+      "D0122",
+      "D0123",
+      "D0124",
+      "D0125",
+      "D0126",
+      "D0127",
+      "D0128",
+      "D0129",
+      "D0130",
+      "D0131",
+      "D0132",
+      "D0133",
+      "D0134",
+      "D0135",
+      "D0373",
+      "D0374",
+      "D0375",
+      "D0376",
+      "D0377",
+      "D0378",
+      "D0379",
+      "D0380",
+      "D0381",
+      "D0382",
+      "D0383",
+      "D0384",
+      "D0385",
+      "D0386",
+      "D0387",
+      "D0388",
+      "D0389",
+      "D0390",
+      "D0837",
+      "D0838"
+     ]
+    },
+    "exact_zero_items": [
+     {
+      "id": "36cdf5f2b10d52482a99280bdaf530e7",
+      "name": "D0839",
+      "exact_zero": true
+     },
+     {
+      "id": "62f4f4e8f05e8462821acc6b4cda13c1",
+      "name": "D0840",
+      "exact_zero": true
+     },
+     {
+      "id": "9c8f4259bc95fb202d6d96a7e48cca1f",
+      "name": "D0841",
+      "exact_zero": true
+     },
+     {
+      "id": "13a60174c1f91afac6e1e3886fe938b9",
+      "name": "D0842",
+      "exact_zero": true
+     }
+    ]
+   },
+   "independent_check": [
+    {
+     "what": "Exact zero established from the graph: massless two-loop integral whose only external invariant is an on-shell massless momentum squared (scale-free in dimensional regularisation). Reproduced by the producer's and the auditor's separate classifiers; the public generator records 150 labelled proven-scaleless light1_top0_ghost0 graphs (30 per flavour), matching the 30 exact zeros of this cell.",
+     "path": "benchmarks/two-loop-gg-full-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "exact_zero"
+    }
+   ]
+  },
+  {
+   "id": "massless-two-loop-light-subgraph",
+   "title": "Two-loop light-quark self-energy and triangle",
+   "description": "A gluon exchanged inside the closed light loop: two-loop light vacuum polarisation on the s-channel gluon (6) and the two-loop light triangle gg -> g* (24); the top current is at tree level. Colour C_F T_F n_l and C_A T_F n_l pieces.",
+   "count": 30,
+   "status": "in_progress",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 30,
+    "not_started": 0
+   },
+   "public": [],
+   "in_flight": [
+    {
+     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+    }
+   ],
+   "remains": "No public Born projection. The two-loop massless gluon self-energy is textbook; the two-loop light triangle needs the massless gg -> g* vertex with an internal gluon. 30 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "Two-loop massless self-energy at q^2 = s: the kite (5 lines) and its 4-line repeated-quark subsector (2 denominator sets, 1 maximal), analytic",
+    "Two-loop massless vertex families with an internal gluon in the light loop (6 denominator sets of 5-6 lines, 3 maximal), analytic masters at q^2 = s",
+    "Born projection with the tree g* -> t tbar H current for 30 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "649e54037af8f7055eebf58504df24cc",
+     "name": "D0367",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Exchanged-gluon kite: two-loop light vacuum polarisation on the s-channel gluon (named in reduction/TWO_LOOP_NF.md)"
+    },
+    {
+     "id": "a172f5453a43a22ee915957476eb488b",
+     "name": "D0906",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Two-loop light triangle gg -> g* with a gluon inside the light loop"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 0,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "4": 4,
+     "5": 14,
+     "6": 12
+    },
+    "distinct_integral_families": 8,
+    "distinct_integral_families_of_non_complete_graphs": 8,
+    "graphs_by_status": {
+     "complete": [],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D0365",
+      "D0366",
+      "D0367",
+      "D0369",
+      "D0370",
+      "D0371",
+      "D0906",
+      "D0907",
+      "D0908",
+      "D0909",
+      "D0911",
+      "D0912",
+      "D0913",
+      "D0914",
+      "D0916",
+      "D0917",
+      "D0918",
+      "D0919",
+      "D0920",
+      "D0921",
+      "D0922",
+      "D0923",
+      "D0925",
+      "D0926",
+      "D0927",
+      "D0928",
+      "D0930",
+      "D0931",
+      "D0932",
+      "D0933"
+     ]
+    }
+   }
+  },
+  {
+   "id": "light-dressed-gluon-on-top-line",
+   "title": "Light-dressed gluon exchanged on the top line",
+   "description": "Abelian top-line one-loop corrections (vertex, box, pentagon, top self-energy) whose exchanged gluon carries a light-quark bubble, in graphs with no three- or four-gluon vertex anywhere. 20 have the Higgs vertex inside the loop. Integrating the bubble leaves a one-loop integral with one gluon propagator raised to 1 + eps. The same loops fed by a tree-level s-channel three-gluon vertex are counted in light-dressed-gluon-with-top-line-nonabelian; the two sets share 2 integral families.",
+   "count": 48,
+   "status": "partial",
+   "progress": {
+    "complete": 12,
+    "partial": 0,
+    "in_progress": 18,
+    "not_started": 18
+   },
+   "public": [
+    {
+     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "path": "benchmarks/gg-factorized-top-current/summary.json",
+     "board_post": null,
+     "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "bare Born interference of 28 light-bubble insertion graphs (re-sewn D0433, D0434, D0443, D0449; 22 insertions without collinear beam splitting; the s-channel boxes D0431, D0432): computed privately; the first review attempt produced nothing and the review is reassigned"
+    }
+   ],
+   "remains": "36 graphs have no public Born projection; 12 (the n_l top self-energy class of the 70) are complete. 18 graphs (bubble-28) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "One-loop tensor reduction with an eps-shifted gluon index for 30 integral families (5-7 lines incl. the bubble; up to four top propagators); method controls exist for D1032 (benchmarks/two-loop-bubble-insertion.md, reduction/TWO_LOOP_NF.md) but no physical values",
+    "Masters of the eps-shifted one-loop families at the archived event (up to the pentagon with four massive lines)",
+    "Native numerators and Born projection for 36 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "fa4a7007a40e8c954e717b493305bcea",
+     "name": "D1032",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Pentagon: dressed gluon across the whole top line (method-control graph in TWO_LOOP_NF.md)"
+    },
+    {
+     "id": "942d1a2c376397cdb68f9cae19f12a06",
+     "name": "D1042",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Dressed gluon exchanged between top line vertices, Higgs outside the loop"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 20,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "4": 12,
+     "5": 18,
+     "6": 12,
+     "7": 6
+    },
+    "distinct_integral_families": 36,
+    "distinct_integral_families_of_non_complete_graphs": 30,
+    "graphs_by_status": {
+     "complete": [
+      "D1065",
+      "D1066",
+      "D1071",
+      "D1072",
+      "D1077",
+      "D1078",
+      "D1082",
+      "D1083",
+      "D1089",
+      "D1090",
+      "D1094",
+      "D1095"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D1032",
+      "D1033",
+      "D1034",
+      "D1035",
+      "D1036",
+      "D1037",
+      "D1040",
+      "D1042",
+      "D1043",
+      "D1044",
+      "D1049",
+      "D1050",
+      "D1051",
+      "D1052",
+      "D1057",
+      "D1058",
+      "D1059",
+      "D1061",
+      "D1062",
+      "D1064",
+      "D1067",
+      "D1068",
+      "D1070",
+      "D1073",
+      "D1074",
+      "D1075",
+      "D1080",
+      "D1081",
+      "D1084",
+      "D1085",
+      "D1086",
+      "D1088",
+      "D1091",
+      "D1093",
+      "D1096",
+      "D1097"
+     ]
+    }
+   },
+   "independent_check": [
+    {
+     "what": "Independent rotated-beam MadLoop and COLLIER calculations and an independent analytic shared-pair subtraction of the 31 new graphs (and the 33) through finite order at 500 GeV",
+     "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "kind": "external"
+    },
+    {
+     "what": "Release notes of the earlier 70: signed union linked to an independent tensor and spinor comparison (board #192)",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    },
+    {
+     "what": "Dashboard checks lt31-union (kind independent: signed 31-, 33- and 101-graph projections at 500 GeV) and gg-top-current-madloop (kind external)",
+     "path": "dashboard/data.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ],
+   "caveats": [
+    "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+   ]
+  },
+  {
+   "id": "light-dressed-gluon-with-top-line-nonabelian",
+   "title": "Light-dressed gluon in top-line loops of graphs with a gluon self-coupling",
+   "description": "Light bubble on a loop gluon of a one-loop correction containing the open top line, in graphs with a three- or four-gluon vertex. In 78 the self-coupling is inside the loop; in 8 (D0431, D0432, D0433, D0434, D0443, D0444, D0449, D0450) it is the tree-level s-channel vertex and the loop itself is an abelian top-line vertex or self-energy. 30 have the Higgs vertex inside the loop.",
+   "count": 86,
+   "status": "partial",
+   "progress": {
+    "complete": 2,
+    "partial": 0,
+    "in_progress": 16,
+    "not_started": 68
+   },
+   "public": [
+    {
+     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "path": "benchmarks/gg-factorized-top-current/summary.json",
+     "board_post": null,
+     "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "bare Born interference of 28 light-bubble insertion graphs (re-sewn D0433, D0434, D0443, D0449; 22 insertions without collinear beam splitting; the s-channel boxes D0431, D0432): computed privately; the first review attempt produced nothing and the review is reassigned"
+    },
+    {
+     "what": "gluon-channel twins D0140, D0141, D0143, D0144, D0146, D0147 of the six quark-channel top-side three-gluon routes: computed privately from the same kernels; no external per-graph reference; not yet reviewed"
+    }
+   ],
+   "remains": "84 graphs have no public Born projection; 2 are complete in the 70. 8 graphs (bubble-28) computed privately; 2 graphs (bubble-28 (s-channel boxes D0431, D0432)) computed privately; 6 graphs (three-gluon twins) computed privately: they count as in_progress until a reviewed public release.",
+   "needs": [
+    "Same eps-shifted one-loop reduction as the abelian class for 70 integral families (5-7 lines, 1-3 top propagators)",
+    "Masters at the archived event, numerators and Born projection for 84 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "1068e6cf867611fa187b103aa0ec7909",
+     "name": "D0140",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light bubble on a loop gluon running from the top line to a three-gluon vertex inside the loop; Higgs inside the loop"
+    },
+    {
+     "id": "bf154f4859189c8007a731af83d1a51f",
+     "name": "D0143",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Two three-gluon vertices, one top propagator in the loop"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 30,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "4": 2,
+     "5": 36,
+     "6": 34,
+     "7": 14
+    },
+    "distinct_integral_families": 72,
+    "distinct_integral_families_of_non_complete_graphs": 70,
+    "graphs_by_status": {
+     "complete": [
+      "D0444",
+      "D0450"
+     ],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D0140",
+      "D0141",
+      "D0143",
+      "D0144",
+      "D0146",
+      "D0147",
+      "D0149",
+      "D0150",
+      "D0151",
+      "D0152",
+      "D0153",
+      "D0154",
+      "D0155",
+      "D0156",
+      "D0157",
+      "D0158",
+      "D0159",
+      "D0160",
+      "D0161",
+      "D0162",
+      "D0163",
+      "D0164",
+      "D0165",
+      "D0166",
+      "D0431",
+      "D0432",
+      "D0433",
+      "D0434",
+      "D0443",
+      "D0449",
+      "D0451",
+      "D0452",
+      "D0453",
+      "D0454",
+      "D0458",
+      "D0459",
+      "D0461",
+      "D0462",
+      "D0463",
+      "D0464",
+      "D0465",
+      "D0466",
+      "D0467",
+      "D0468",
+      "D0469",
+      "D0470",
+      "D0471",
+      "D0472",
+      "D0473",
+      "D0474",
+      "D0475",
+      "D0476",
+      "D0477",
+      "D0478",
+      "D0479",
+      "D0480",
+      "D0481",
+      "D0482",
+      "D0486",
+      "D0487",
+      "D0489",
+      "D0490",
+      "D0491",
+      "D0492",
+      "D0493",
+      "D0494",
+      "D0495",
+      "D0496",
+      "D0497",
+      "D0498",
+      "D0499",
+      "D0500",
+      "D0501",
+      "D0502",
+      "D0503",
+      "D0504",
+      "D0505",
+      "D0506",
+      "D0843",
+      "D0844",
+      "D0845",
+      "D0846",
+      "D0847",
+      "D0848"
+     ]
+    }
+   },
+   "independent_check": [
+    {
+     "what": "Independent rotated-beam MadLoop and COLLIER calculations and an independent analytic shared-pair subtraction of the 31 new graphs (and the 33) through finite order at 500 GeV",
+     "path": "benchmarks/gg-factorized-top-current/INDEPENDENT_CHECKS.md",
+     "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+     "kind": "external"
+    },
+    {
+     "what": "Release notes of the earlier 70: signed union linked to an independent tensor and spinor comparison (board #192)",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    },
+    {
+     "what": "Dashboard checks lt31-union (kind independent: signed 31-, 33- and 101-graph projections at 500 GeV) and gg-top-current-madloop (kind external)",
+     "path": "dashboard/data.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "kind": "independent"
+    }
+   ],
+   "caveats": [
+    "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+   ]
+  },
+  {
+   "id": "light-triangle-one-beam-top-line",
+   "title": "Light triangle on one beam, both gluons to the top line",
+   "description": "Light triangle carrying one beam gluon; its two other gluons attach to the open top line (no gluon self-coupling). 16 have the Higgs vertex inside the loop: 8 seven-line graphs with two top propagators and 8 eight-line graphs with three, in which the other beam also attaches inside the loop.",
+   "count": 48,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 48
+   },
+   "public": [],
+   "in_flight": [],
+   "remains": "No public Born projection for any of the 48.",
+   "needs": [
+    "IBP reductions of 20 integral families (6-8 lines, 1-3 top lines; 4 eight-line three-top families are new, not in the T1 or D0409 banks)",
+    "Masters with three internal top lines at the archived event (boundaries and transport)",
+    "Native numerators and Born projection for 48 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "36f53c40d97a2efefc37e99a24ad1c3f",
+     "name": "D0976",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Higgs on the top line between the two triangle gluons (three top propagators)"
+    },
+    {
+     "id": "5e3c21fa377e9c2ef300b1b7b72fb3a7",
+     "name": "D0981",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Higgs outside the loop, one top propagator"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 16,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "6": 24,
+     "7": 16,
+     "8": 8
+    },
+    "distinct_integral_families": 20,
+    "distinct_integral_families_of_non_complete_graphs": 20,
+    "graphs_by_status": {
+     "complete": [],
+     "partial": [],
+     "in_progress": [],
+     "not_started": [
+      "D0976",
+      "D0977",
+      "D0978",
+      "D0979",
+      "D0981",
+      "D0982",
+      "D0984",
+      "D0985",
+      "D0987",
+      "D0988",
+      "D0990",
+      "D0991",
+      "D0992",
+      "D0993",
+      "D0994",
+      "D0995",
+      "D0996",
+      "D0997",
+      "D0998",
+      "D0999",
+      "D1000",
+      "D1001",
+      "D1002",
+      "D1003",
+      "D1004",
+      "D1005",
+      "D1006",
+      "D1007",
+      "D1009",
+      "D1010",
+      "D1012",
+      "D1013",
+      "D1015",
+      "D1016",
+      "D1018",
+      "D1019",
+      "D1020",
+      "D1021",
+      "D1022",
+      "D1023",
+      "D1024",
+      "D1025",
+      "D1026",
+      "D1027",
+      "D1028",
+      "D1029",
+      "D1030",
+      "D1031"
+     ]
+    }
+   }
+  },
+  {
+   "id": "light-triangle-with-three-gluon-vertex-top-loop",
+   "title": "Light triangle via a three-gluon vertex, top in the loop",
+   "description": "Light triangle whose gluons close through a three-gluon vertex and the open top line: 24 with one beam on the triangle (including the charge-conjugate pair D0409/D0410), 6 with both beams at a tree three-gluon vertex.",
+   "count": 30,
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 2,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "public": [
+    {
+     "what": "D0409/D0410: selected faces, sectors 215/95 and e9/e10/e12 daughters at one helicity and ordered colour; two-orientation interference on one helicity; graph-level control says the residual is not a verified physical value",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "reduction/D0409_COMPLETE_215.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, one helicity; not all faces"
+    },
+    {
+     "what": "Two-face D0409+D0410 interference at fixed spin",
+     "commit": "62fdc4a0161e0d67f4a573c43a2e36d2060f05f7",
+     "path": "reduction/fixtures/two-loop-gg-d0409-d0410-two-face-interference.json",
+     "board_post": null,
+     "scope": "probe event one-loop-probes-0 in units mt = mu = 1 (not the archived 500 GeV event), one fixed helicity configuration"
+    }
+   ],
+   "in_flight": [],
+   "remains": "D0409/D0410: all 16 helicities, all faces and the complete IBP of the 8-line two-top families; 28 other graphs have nothing public.",
+   "needs": [
+    "Complete reductions of 15 integral families (6-8 lines, 1-2 top lines), including the D0409 sector-215/95 families beyond the published faces",
+    "All-helicity native numerators (D0409/D0410 have one-helicity public fits) and Born projection for 30 graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "03d24d5e579365973675dfdb14728450",
+     "name": "D0409",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Light triangle on beam 1, Higgs inside the top loop"
+    },
+    {
+     "id": "09d61eb8e4f5d5d7225f895b9c4d5ddc",
+     "name": "D0410",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Charge-conjugate orientation of D0409"
+    },
+    {
+     "id": "a98052984853d850287566d2c2848607",
+     "name": "D0391",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Both beams at a tree three-gluon vertex, light triangle on internal gluons"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 0,
+    "higgs_vertex_in_loop": 10,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "6": 4,
+     "7": 18,
+     "8": 8
+    },
+    "distinct_integral_families": 15,
+    "distinct_integral_families_of_non_complete_graphs": 15,
+    "graphs_by_status": {
+     "complete": [],
+     "partial": [
+      "D0409",
+      "D0410"
+     ],
+     "in_progress": [],
+     "not_started": [
+      "D0391",
+      "D0392",
+      "D0393",
+      "D0394",
+      "D0395",
+      "D0396",
+      "D0397",
+      "D0398",
+      "D0399",
+      "D0400",
+      "D0401",
+      "D0402",
+      "D0403",
+      "D0404",
+      "D0405",
+      "D0406",
+      "D0407",
+      "D0408",
+      "D0411",
+      "D0412",
+      "D0413",
+      "D0414",
+      "D0415",
+      "D0416",
+      "D0417",
+      "D0418",
+      "D0419",
+      "D0420"
+     ]
+    }
+   }
+  },
+  {
+   "id": "light-box-both-beams-top-line",
+   "title": "Light box on both beams, two gluons to the top line",
+   "description": "Light-quark box carrying both beams; its two other gluons attach to the open top line. Six have the Higgs between them (D0934-D0939; 8-line two-top families: two planar pairs and the non-planar T1 pair D0937/D0939); 12 have the Higgs outside the loop (7-line one-top families; 4 non-planar).",
+   "count": 18,
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 6,
+    "in_progress": 0,
+    "not_started": 12
+   },
+   "public": [
+    {
+     "what": "Six light boxes: subtotal over 2,049 distinct direct integrals, independent check",
+     "commit": "e1349ccd6ab431c33b81da5e6eac0d566a9ac609",
+     "path": "benchmarks/six-light-boxes/massive-factorised/README.md",
+     "board_post": 201,
+     "scope": "archived 500 GeV event, all helicities, direct terms only"
+    },
+    {
+     "what": "D0937+D0939 sector projections: masks 213, 87, 151, 94/158 (rank 2-3), 126, 215, 223, 220 (rank <= 5), 245, 254 and the parent-247 grouped rows (28 of 36 at that commit; 30 of 36 with T1[17,22] at 0ddfcb6 lower directions) (dashboard milestone gg-two_loop_born-1, measurements; 28 of 36 at that commit; 30 of 36 with T1[17,22] at 0ddfcb6 lower parent-247 directions public)",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "dashboard/data.json",
+     "board_post": null,
+     "scope": "archived 500 GeV event, D0937+D0939 per light flavour"
+    },
+    {
+     "what": "parent-247 rows T1[17] (native 149) and T1[22] (native 101), complete grouped class D0937+D0939 and D0496, archived 500 GeV event; independent review with 216 blind predictions (release notes)",
+     "commit": "0ddfcb6120de7309463469b52f2fb2e7593d9907",
+     "path": "reduction/sector247_common_native149_101/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV only"
+    },
+    {
+     "what": "T1[17,22] release corrections: prose of the projections and README only; no projection value or fixture changed",
+     "commit": "ee0e42ec25b14685e210316ff8815b7691579a03",
+     "path": "reduction/sector247_common_native149_101/README.md",
+     "board_post": null,
+     "sha256": "fc4713f3ffe472d4d279d02249a81077ed5674700166966c18275359fa5ca117",
+     "scope": "archived 500 GeV only"
+    }
+   ],
+   "in_flight": [
+    {
+     "what": "parent-247 rows T1[5,6] (native mask 84): computed privately (signed handoff); independent review assigned (D0937+D0939)"
+    },
+    {
+     "what": "parent-247 rows T1[7,8] (native mask 148): computed privately (signed handoff); independent review assigned (D0937+D0939)"
+    },
+    {
+     "what": "parent-247 rows T1[9,10] (native mask 100): computed privately (signed handoff); independent review assigned (D0937+D0939)"
+    },
+    {
+     "what": "the 60 open rank-six words of mask 220: the cluster job has finished with its output present; fetching, finishing and review are pending"
+    },
+    {
+     "what": "rank-four five-invariant maps of masks 94 and 158 (135 + 135 words): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
+    }
+   ],
+   "remains": "Six boxes: 10,672 non-scaleless direct keys and all IBP-induced higher-sector weights; for parent 247 rows 5-10, 17, 22 and all exterior parents. The 12 Higgs-outside boxes have nothing public.",
+   "needs": [
+    "Full reduction of the three 8-line two-top families (T1 non-planar and two planar orientations), including masks 247 (rows 5-10, 17, 22), 254, 220 rank 6 and exterior parents",
+    "Reduction and masters of 6 seven-line one-top families for the 12 Higgs-outside boxes",
+    "Native numerators and Born projection for the 12 Higgs-outside boxes"
+   ],
+   "representative_graphs": [
+    {
+     "id": "f8fce767abf4d63bd9fe92c28543fa48",
+     "name": "D0934",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Planar light box, Higgs between the two gluons on the top line"
+    },
+    {
+     "id": "9c3ea7907140e0a1bf78134d2919657a",
+     "name": "D0937",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Non-planar light box (T1 family), Higgs inside the loop"
+    },
+    {
+     "id": "e718a490bd0577776e247bc5fbbbf000",
+     "name": "D0943",
+     "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+     "why": "Non-planar light box, Higgs outside the loop (no public work)"
+    }
+   ],
+   "sources": [
+    {
+     "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ],
+   "structure": {
+    "nonplanar_graphs": 6,
+    "higgs_vertex_in_loop": 6,
+    "scaleless_graphs": 0,
+    "loop_dependent_denominators": {
+     "7": 12,
+     "8": 6
+    },
+    "distinct_integral_families": 9,
+    "distinct_integral_families_of_non_complete_graphs": 9,
+    "graphs_by_status": {
+     "complete": [],
+     "partial": [
+      "D0934",
+      "D0935",
+      "D0936",
+      "D0937",
+      "D0938",
+      "D0939"
+     ],
+     "in_progress": [],
+     "not_started": [
+      "D0940",
+      "D0941",
+      "D0942",
+      "D0943",
+      "D0944",
+      "D0945",
+      "D0946",
+      "D0947",
+      "D0948",
+      "D0949",
+      "D0950",
+      "D0951"
+     ]
+    }
+   }
+  }
+ ],
+ "consistency": {
+  "family_counts_sum": 443,
+  "equals_total": true,
+  "unclassified": 0,
+  "overlaps": [],
+  "status_totals": {
+   "complete": 155,
+   "partial": 8,
+   "in_progress": 106,
+   "not_started": 174
+  },
+  "reconciliation": [
+   {
+    "quoted": "2,215 (board #113, TWO_LOOP_LIGHT_FLAVOUR.md)",
+    "here": "443 x 5 labelled flavour copies (TWO_LOOP_LIGHT_FLAVOUR.md and the orbit file's labelled_graphs_by_light_power; the board post was not re-read)",
+    "reconciled": true
+   },
+   {
+    "quoted": "1,512 (generate_one_light(Gg))",
+    "here": "all graphs with 1-2 closed fermion traces at one light flavour; 443 of them have exactly one light trace",
+    "reconciled": true
+   },
+   {
+    "quoted": "3,762 (generate_full_gg(1, Labelled))",
+    "here": "3,313 + 443 + 6",
+    "reconciled": true
+   },
+   {
+    "quoted": "360 seven-line, 110 eight-line labelled",
+    "here": "72 and 22 per flavour",
+    "reconciled": true
+   },
+   {
+    "quoted": "50 mixed n_l n_h",
+    "here": "family nlnh-closed-top-and-light-loop; 12 open-top Higgs, 38 closed-top Higgs",
+    "reconciled": true
+   },
+   {
+    "quoted": "70 (1aaa969)",
+    "here": "52 short + 28 factorised - 10 shared IDs; all inside the 101",
+    "reconciled": true
+   },
+   {
+    "quoted": "31 new, 101 total (c292896)",
+    "here": "101 = 31 + 30 factorised + 26 massless-bubble (22 scale-free) + 12 abelian + 2 non-abelian top-line bubble",
+    "reconciled": true
+   },
+   {
+    "quoted": "6 light boxes",
+    "here": "D0934-D0939, the Higgs-inside part of light-box-both-beams-top-line",
+    "reconciled": true
+   },
+   {
+    "quoted": "332 coupled gg single-light graphs, 166 routed bubble insertions (TWO_LOOP_NF.md, two-loop-bubble-insertion.md)",
+    "here": "443 - 50 - 61 factorised = 332; non-factorised light bubbles 48 + 118 = 166",
+    "reconciled": true
+   },
+   {
+    "quoted": "150 labelled proven-scaleless light1_top0_ghost0 graphs (full-family inventory)",
+    "here": "30 per flavour: 26 in the 101 plus D0839-D0842",
+    "reconciled": true
+   },
+   {
+    "quoted": "188 canonical families for light1_top0_ghost0",
+    "here": "188 distinct fixed-label denominator sets (2 ghost, 15 n_l n_h; 203 distinct over the 443, the 2 ghost-class families being among the 188)",
+    "reconciled": true
+   },
+   {
+    "quoted": "twenty gg graphs with five distinct outer denominators, five attachments and zero bridges (two-loop-bubble-insertion.md)",
+    "here": "20 graphs, re-implementing select() of examples/two_loop_bubble_insertion.rs on the 166 non-factorised bubble insertions: D0149, D0150, D0151, D0152, D0153, D0154, D0451, D0452, D0453, D0454, D0479, D0480, D0481, D0482, D1032, D1033, D1034, D1035, D1036, D1037; all not_started (6 in light-dressed-gluon-on-top-line, 14 in light-dressed-gluon-with-top-line-nonabelian)",
+    "reconciled": true
+   }
+  ],
+  "exact_zero_complete": 30
+ },
+ "closing_set": {
+  "statement": "At the archived 500 GeV event 288 graphs lack a public finite Born interference (8 partial, 280 not started). They use 151 distinct fixed-label integral families, 17 maximal under exact containment allowing loop-momentum changes (no crossings); 50 of the 151 equal or lie inside the 4 families of the partial graphs (46 strictly inside). Of the 280 not started at audit time, 106 have been computed privately by three producers (72 massless, 28 bubble insertions incl. the s-channel boxes D0431 and D0432, 6 three-gluon twins) and count as in_progress until reviewed and public; 174 remain not_started.",
+  "ingredients": [
+   "Native all-helicity numerators and Born projection, in the polarization reference of the 101 release, for the 280 graphs without any public projection (only D0934-D0939 and D0409/D0410 have public numerator fits).",
+   "Massless two-loop gg -> g* vertex and g* self-energy integrals at q^2 = s (9 distinct families, 4-6 lines, no top line; the per-family lists sum to 16 because the bubble-insertion and light-triangle families coincide with families of the two-loop light subgraphs): IBP plus masters of massless two-loop form-factor type (analytic results are standard in the literature; no repository source is cited here); closes the 72 open massless graphs.",
+   "One-loop reductions with an eps-shifted gluon index after integrating the light bubble (98 distinct families, 2 shared between the abelian and non-abelian sets, up to the four-top pentagon), plus the corresponding one-loop masters: closes the 120 open light-dressed gluon graphs.",
+   "Full IBP and masters of the light-triangle families with top lines (35 families; four 8-line families have three top lines and need new boundaries): closes 76 open + 2 partial triangle graphs.",
+   "Completion of the three 8-line two-top light-box families (10,672 direct keys, induced higher-sector weights, parent-247 rows 5-10, 17, 22, mask 254, mask 220 rank 6, exterior parents) and the six 7-line one-top families of the 12 Higgs-outside boxes."
+  ]
+ },
+ "caveats": [
+  "Status precedence follows the SCHEMA order complete > partial > in_progress > not_started. D0937 and D0939 are partial (public sector projections) and also have running private production, listed under in_flight of light-box-both-beams-top-line; no graph is in_progress only. A search of the private campaign ledger and working files by all five flavour-member IDs and the canonical graph hash found no ledger task or private result for any of the 280 not_started graphs.",
+  "The 101-graph result uses a fixed external polarization reference; per-graph values are reference dependent and only the full sum is reference independent, so the remaining graphs must use the same reference (or be combined in a gauge-invariant subset).",
+  "D0839-D0842 are marked complete as scale-free (zero in dimensional regularisation). The public proof is count-level (150 labelled = 30 per flavour in the full-family inventory); the identification of these four IDs is this inventory's recount, which reproduces the 30.",
+  "Cell-level UV-renormalised poles are public (benchmarks/two-loop-light-poles.json) but are not graph-resolved, so they do not change any graph status.",
+  "Planarity is tested with all five external legs joined to one auxiliary vertex (any leg order); 'non-planar' here means no planar drawing with all legs outside.",
+  "Integral-family counts are distinct denominator sets at fixed labels (they reproduce the public 188/2/15 canonical-family counts); crossings and loop relabellings are not identified, so maximal-family counts are upper bounds.",
+  "The per-graph topology input is a private route export of generate_one_light(Gg); its SHA-256 equals input_sha256.one of the public orbit file, and its 443 IDs, names and trace counts match that file.",
+  "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
+  "Status rule for partial: a graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not_started.",
+  "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
+  "Statuses are per graph and describe the public state. The 106 in_progress graphs are named in the private receipts of three producers (72 massless, 28 bubble insertions, 6 three-gluon twins); all are computed privately and none is reviewed yet."
+ ],
+ "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)"
+}

@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Schema tests for the remaining-work block: a synthetic fixture must pass, each broken copy must fail.
+
+Run from the repository root:  python3 -B -m unittest dashboard/tests/test_remaining.py
+The fixtures are synthetic (see remaining_fixtures.py) and are written to a temporary directory only.
+"""
+
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import remaining_fixtures as fixtures  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("dashboard_generate", HERE.parent / "generate.py")
+generate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generate)
+MILESTONES = json.loads((HERE.parent / "data.json").read_bytes())["milestones"]
+
+
+class RemainingSchema(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.directory = fixtures.write_fixture(Path(self.temporary.name) / "remaining")
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def edit(self, name, change):
+        path = self.directory / name
+        document = json.loads(path.read_text())
+        change(document)
+        path.write_text(json.dumps(document))
+
+    def build(self):
+        return generate.build_remaining(self.directory, MILESTONES)
+
+    def rejects(self, pattern):
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.build()
+
+    def test_fixture_is_valid(self):
+        block = self.build()
+        self.assertEqual([cell["cell"] for cell in block["cells"]], list(fixtures.CELLS))
+        for cell in block["cells"]:
+            self.assertEqual(sum(cell["tally"].values()), cell["total"]["count"])
+            ratios = [generate.coverage_key(family) for family in cell["families"]]
+            self.assertEqual(ratios, sorted(ratios), "families must be least complete first")
+            for family in cell["families"]:
+                self.assertTrue(all(graph["drawn"] and block["drawings"][graph["id"]].startswith("<svg")
+                                    for graph in family["representative_graphs"]))
+                self.assertEqual(len(family["graphs"]), family["count"])
+                self.assertNotIn("ledger_key", json.dumps(family["in_flight"]))
+        overview = {row["cell"]: row for row in block["overview"]}
+        self.assertEqual(len(overview), 6)
+        for row in MILESTONES:
+            if row["observable"] != "two_loop_born":
+                continue
+            if row["status"] == "complete":
+                self.assertIsNone(overview[row["id"]]["tally"], "complete cells carry no unpinned count")
+            else:
+                self.assertEqual(sum(overview[row["id"]]["tally"].values()), overview[row["id"]]["total"])
+        self.assertEqual(len(block["one_loop_square"]), 6)
+        self.assertEqual(len(block["history"]), 4)
+        self.assertEqual(len(block["families"]["maximal_families"]), 4)
+        self.assertEqual({wait["cell"] for wait in block["double_virtual"]},
+                         {row["id"] for row in MILESTONES if row["observable"] == "double_virtual"
+                          and row["status"] != "complete"})
+        self.assertEqual(block["as_of"]["origin_main"], fixtures.AS_OF)
+
+    def test_milestones_are_not_changed(self):
+        before = json.dumps(MILESTONES, sort_keys=True)
+        self.build()
+        self.assertEqual(json.dumps(MILESTONES, sort_keys=True), before)
+
+    # Overlapping families
+    def test_recorded_overlap(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["consistency"]["overlaps"].append(["a", "b"]))
+        self.rejects("no overlaps")
+
+    def test_graph_in_two_families_items(self):
+        path = self.directory / "gg-two_loop_born-0-items.jsonl"
+        lines = path.read_text().splitlines()
+        first, last = json.loads(lines[0]), json.loads(lines[-1])
+        last["graph_id"] = first["graph_id"]
+        path.write_text("\n".join(lines[:-1] + [json.dumps(last)]) + "\n")
+        self.rejects("listed twice")
+
+    def test_representative_graph_in_two_families(self):
+        def change(document):
+            document["families"][1]["representative_graphs"][0]["id"] = \
+                document["families"][0]["representative_graphs"][0]["id"]
+        self.edit("qqbar-two_loop_born-1.json", change)
+        self.rejects("families overlap")
+
+    def test_duplicate_family_id(self):
+        self.edit("qqbar-two_loop_born-0.json", lambda d: d["families"][1].update(id=d["families"][0]["id"]))
+        self.rejects("duplicate family id")
+
+    # Counts that do not sum
+    def test_family_counts_do_not_partition_total(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["total"].update(count=d["total"]["count"] + 1))
+        self.rejects("family counts sum to")
+
+    def test_progress_does_not_sum_to_count(self):
+        def change(document):
+            document["families"][0]["progress"]["not_started"] += 1
+        self.edit("gg-two_loop_born-0.json", change)
+        self.rejects("progress sums to")
+
+    def test_items_disagree_with_progress(self):
+        def change(document):
+            progress = document["families"][2]["progress"]
+            progress["complete"], progress["not_started"] = progress["complete"] + 1, progress["not_started"] - 1
+        self.edit("qqbar-two_loop_born-1.json", lambda d: (change(d), d["families"][2].update(status="partial")))
+        self.rejects("items table disagrees")
+
+    def test_ingredient_progress(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][0].update(count=d["ingredients"][0]["count"] + 5))
+        self.rejects("progress sums to")
+
+    # Missing or unpinned sources
+    def test_family_without_source(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][3].update(sources=[]))
+        self.rejects("at least one pinned source")
+
+    def test_total_without_source(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["total"].pop("source"))
+        self.rejects("expected a source object")
+
+    def test_untracked_source_path(self):
+        self.edit("qqbar-two_loop_born-0.json",
+                  lambda d: d["families"][0]["sources"][0].update(path="checks/private/items.jsonl"))
+        self.rejects("is not tracked")
+
+    def test_short_commit(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][1]["sources"][0].update(commit="52c31c7"))
+        self.rejects("full 40-hex commit")
+
+    def test_source_newer_than_inventory(self):
+        def change(document):
+            document["as_of"]["origin_main"] = fixtures.OLDER
+            document["total"]["source"]["commit"] = fixtures.AS_OF
+        self.edit("gg-two_loop_born-1.json", change)
+        self.rejects("not an ancestor")
+
+    def test_wrong_sha256(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["total"]["source"].update(sha256="0" * 64))
+        self.rejects("sha256 does not match")
+
+    def test_private_source_alone_is_not_enough(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0].update(sources=[
+            {"path": "checks/private/items.jsonl", "commit": None, "how_counted": "private recount"}]))
+        self.rejects("at least one pinned source")
+
+    def test_private_source_is_counted_not_linked(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0]["sources"].append(
+            {"path": "checks/private/items.jsonl", "commit": None, "how_counted": "private recount"}))
+        cell = next(cell for cell in self.build()["cells"] if cell["cell"] == "gg-two_loop_born-1")
+        family = next(family for family in cell["families"] if family["private_sources"])
+        self.assertNotIn("checks/private/items.jsonl", json.dumps(family))
+
+    def test_path_shorthand(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][0]["public"][0].update(
+            path="{TWO_LOOP_LIGHT_FLAVOUR,README}.md; benchmarks/"))
+        row = self.build()["ingredients"]["rows"][0]
+        self.assertEqual([item["path"] for item in row["public"][0]["paths"]],
+                         ["TWO_LOOP_LIGHT_FLAVOUR.md", "README.md", "benchmarks"])
+
+    def test_unbalanced_brace(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][0]["public"][0].update(path="{README.md"))
+        self.rejects("unbalanced braces")
+
+    def test_glob_is_not_a_path(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][0]["public"][0].update(path="benchmarks/*.json"))
+        self.rejects("is not tracked")
+
+    def test_ingredient_cost_without_source(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][1]["measured_cost"][0].pop("source"))
+        self.rejects("missing text 'source'")
+
+    # Vocabulary and structure
+    def test_unknown_status(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0].update(status="done"))
+        self.rejects("unknown status")
+
+    def test_status_contradicts_progress(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0].update(status="complete"))
+        self.rejects("contradicts its progress")
+
+    def test_unknown_blocked_cell(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][0]["blocks_cells"].append("gg-everything-9"))
+        self.rejects("blocks unknown cells")
+
+    def test_cost_unit(self):
+        self.edit("ingredients.json", lambda d: d["ingredients"][1]["measured_cost"][0].update(unit="hours"))
+        self.rejects("expected a finite value")
+
+    def test_inventory_for_complete_cell(self):
+        (self.directory / "gg-two_loop_born-2.json").write_text("{}")
+        self.rejects("unexpected inventory files")
+
+    def test_missing_cell(self):
+        (self.directory / "qqbar-two_loop_born-0.json").unlink()
+        self.rejects("missing graph view")
+
+    # Tags, notes and labels
+    def test_flight_tags(self):
+        cells = self.build()["cells"]
+        tags = {tag for cell in cells for family in cell["families"] for tag in family["tags"]}
+        self.assertEqual(tags, {"in_review", "in_production"})
+
+    def test_item_note_only_in_progress(self):
+        path = self.directory / "qqbar-two_loop_born-1-items.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        row = next(row for row in rows if row["status"] == "not_started")
+        row["note"] = "production running"
+        path.write_text("".join(json.dumps(item) + "\n" for item in rows))
+        self.rejects("in-progress graph carries")
+
+    def test_item_private_note(self):
+        path = self.directory / "qqbar-two_loop_born-1-items.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        row = next(row for row in rows if row["status"] == "in_progress")
+        row["note"] = "see the private handoff"
+        path.write_text("".join(json.dumps(item) + "\n" for item in rows))
+        self.rejects("in-progress graph carries")
+
+    def test_ledger_key_not_published(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
+            {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))
+        self.assertNotIn("secret-ledger-key", json.dumps(self.build()))
+
+    # History
+    def test_history_must_match_counts(self):
+        path = self.directory / "history.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[-1]["complete"] += 1
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        self.rejects("newest line")
+
+    def test_history_appends(self):
+        path = self.directory / "history.jsonl"
+        older = [dict(json.loads(line), date="2026-12-01", complete=0) for line in path.read_text().splitlines()]
+        path.write_text("".join(json.dumps(row) + "\n" for row in older) + path.read_text())
+        self.assertEqual(len(self.build()["history"]), 8)
+
+    def test_history_required(self):
+        (self.directory / "history.jsonl").unlink()
+        self.rejects("missing history")
+
+    # Families view
+    def test_families_cell_mismatch(self):
+        self.edit("families.json", lambda d: d["cells"]["gg-two_loop_born-1"]["progress"].update(
+            complete=d["cells"]["gg-two_loop_born-1"]["progress"]["complete"] + 1,
+            not_started=d["cells"]["gg-two_loop_born-1"]["progress"]["not_started"] - 1))
+        self.rejects("disagrees with its graph view")
+
+    def test_families_masters_need_unaudited_label(self):
+        self.edit("families.json", lambda d: d["totals"]["masters"].update(label=d["labels"]["counted"]))
+        self.rejects("unaudited producer-count label")
+
+    def test_families_assigned_label(self):
+        self.edit("families.json", lambda d: d["maximal_families"][0].update(graphs_assigned_label="counted"))
+        self.rejects("assigned")
+
+    def test_families_groups_partition(self):
+        self.edit("families.json", lambda d: d["groups"][0].update(count=d["groups"][0]["count"] + 1))
+        self.rejects("progress sums to|counts sum to")
+
+    def test_maximal_families_partition(self):
+        def change(document):
+            family = document["maximal_families"][0]
+            family["graphs_assigned"] += 1
+            family["progress"]["not_started"] += 1
+            next(iter(family["by_cell"].values()))["graphs"] += 1
+            next(iter(family["by_cell"].values()))["progress"]["not_started"] += 1
+        self.edit("families.json", change)
+        self.rejects("counts sum to")
+
+    # Drawings
+    def test_listed_missing_drawing(self):
+        manifest = json.loads((self.directory / "renders/render-manifest.json").read_text())
+        document = json.loads((self.directory / "gg-two_loop_born-1.json").read_text())
+        family = document["families"][0]
+        gone = {graph["id"] for graph in family["representative_graphs"]}
+        manifest["renders"] = [entry for entry in manifest["renders"] if entry["graph_id"] not in gone]
+        (self.directory / "renders/render-manifest.json").write_text(json.dumps(manifest))
+        (self.directory / "renders/missing.json").write_text(json.dumps({"reason": "fixture", "graphs": sorted(gone)}))
+        block = self.build()
+        self.assertEqual(block["missing_drawings"]["graphs"], sorted(gone))
+        shown = next(item for cell in block["cells"] for item in cell["families"] if item["id"] == family["id"])
+        self.assertFalse(any(graph["drawn"] for graph in shown["representative_graphs"]))
+
+    def test_missing_list_with_render(self):
+        manifest = json.loads((self.directory / "renders/render-manifest.json").read_text())
+        graph = manifest["renders"][0]["graph_id"]
+        (self.directory / "renders/missing.json").write_text(json.dumps({"reason": "fixture", "graphs": [graph]}))
+        self.rejects("has a render but is listed")
+
+    def test_unused_render(self):
+        manifest = json.loads((self.directory / "renders/render-manifest.json").read_text())
+        extra = dict(manifest["renders"][0], graph_id="N-unused", cell=None)
+        manifest["renders"].append(extra)
+        (self.directory / "renders/render-manifest.json").write_text(json.dumps(manifest))
+        self.rejects("belong to no representative")
+
+    def test_missing_render(self):
+        self.edit("renders/render-manifest.json", lambda d: d["renders"].pop(0))
+        self.rejects("no unique HEPKit render")
+
+    def unsafe(self, svg, pattern):
+        manifest = json.loads((self.directory / "renders/render-manifest.json").read_text())
+        entry = manifest["renders"][0]
+        (self.directory / "renders" / entry["file"]).write_text(svg)
+        entry["sha256"] = None
+        (self.directory / "renders/render-manifest.json").write_text(json.dumps(manifest))
+        self.rejects(pattern)
+
+    def test_svg_script(self):
+        self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><script>alert(1)</script></svg>',
+                    "<script> is not allowed")
+
+    def test_svg_external_reference(self):
+        self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                    'viewBox="0 0 1 1"><use xlink:href="https://example.org/a.svg#g"/></svg>', "not allowed")
+
+    def test_svg_event_handler(self):
+        self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" onload="x()"/>', "not allowed")
+
+    def test_svg_external_style(self):
+        self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><style>@import url(x.css);</style>'
+                    '</svg>', "external or active")
+
+    def test_svg_needs_viewbox(self):
+        self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', "viewBox")
+
+
+class GeneratorCommand(unittest.TestCase):
+    """generate.py --check must exit non-zero when a committed inventory is broken."""
+
+    def test_check_fails_on_violation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = fixtures.write_fixture(Path(temporary) / "remaining")
+            output = Path(temporary) / "data.json"
+            command = [sys.executable, "-B", str(HERE.parent / "generate.py"), "--remaining", str(directory),
+                       "--output", str(output)]
+            subprocess.run(command, check=True)
+            self.assertIn('"remaining"', output.read_text())
+            self.assertEqual(subprocess.run([*command, "--check"]).returncode, 0)
+            path = directory / "gg-two_loop_born-1.json"
+            document = json.loads(path.read_text())
+            document["families"][0]["sources"] = []
+            path.write_text(json.dumps(document))
+            failed = subprocess.run([*command, "--check"], capture_output=True, text=True)
+            self.assertEqual(failed.returncode, 1)
+            self.assertIn("at least one pinned source", failed.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

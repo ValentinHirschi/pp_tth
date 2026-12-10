@@ -5,6 +5,7 @@ import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -13,6 +14,7 @@ import re
 import subprocess
 import tempfile
 from urllib.parse import quote, urlsplit
+from xml.etree import ElementTree
 
 
 HERE = Path(__file__).resolve().parent
@@ -179,7 +181,740 @@ class Evidence:
         return rows
 
 
-def build(catalogue):
+# Remaining-work inventory (owner request, board #250). The committed copies live in dashboard/remaining/;
+# see DATA.md. Counts are of graphs or the stated unit, never of contributions: no amplitude total is formed.
+
+REMAINING = HERE / "remaining"
+STATES = ("complete", "partial", "in_progress", "not_started")
+STATE_MEANINGS = {
+    "complete": "Its finite bare Born-interference contribution is public on origin/main at the archived "
+                "500 GeV event and has an independent check on record.",
+    "partial": "Some but not all of what it needs is public, for example selected projections, poles only, "
+               "one helicity or one colour structure.",
+    "in_progress": "Being computed or reviewed now. Private or not yet independently reviewed results count "
+                   "here and are not shown as results.",
+    "not_started": "There is neither a public result nor a running task for it yet.",
+}
+INGREDIENT_KINDS = ("reduction", "boundary", "transport", "numerator", "renormalisation", "assembly")
+INGREDIENT_UNITS = ("words", "rows", "masters", "columns", "sectors", "graphs")
+COST_UNITS = ("s", "CPU s", "GiB")
+SVG_NS = "http://www.w3.org/2000/svg"
+SVG_TAGS = {"svg", "g", "defs", "symbol", "use", "path", "line", "polyline", "polygon", "circle", "ellipse",
+            "rect", "text", "tspan", "title", "desc", "marker", "linearGradient", "radialGradient", "stop",
+            "clipPath", "mask", "pattern", "style", "metadata"}
+SVG_LIMIT = 256 * 1024
+
+
+def kebab(value):
+    return isinstance(value, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value) is not None
+
+
+def count_value(value, where, minimum=0):
+    if type(value) is not int or value < minimum:
+        raise ValueError(f"{where}: expected an integer count of at least {minimum}")
+    return value
+
+
+def text_value(record, key, where, optional=False):
+    value = record.get(key)
+    if optional and value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{where}: missing text {key!r}")
+    return value.strip()
+
+
+def text_list(value, where):
+    if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
+        raise ValueError(f"{where}: expected a list of non-empty strings")
+    return [item.strip() for item in value]
+
+
+def object_list(value, where):
+    if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
+        raise ValueError(f"{where}: expected a list of objects")
+    return value
+
+
+def progress_value(value, count, where):
+    if not isinstance(value, dict) or set(value) != set(STATES):
+        raise ValueError(f"{where}: progress needs exactly the keys {', '.join(STATES)}")
+    progress = {state: count_value(value[state], f"{where} progress.{state}") for state in STATES}
+    if sum(progress.values()) != count:
+        raise ValueError(f"{where}: progress sums to {sum(progress.values())}, not the count {count}")
+    return progress
+
+
+def git_succeeds(*args):
+    return subprocess.run(["git", "-C", str(HERE.parent), *args], stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL).returncode == 0
+
+
+class Pins:
+    """Verify that every cited commit and path exists and predates the inventory's origin/main."""
+
+    def __init__(self):
+        self.known = {}
+        self.ancestry = {}
+        self.hashes = {}
+
+    def commit(self, value, where):
+        if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{40}", value):
+            raise ValueError(f"{where}: expected a full 40-hex commit ID, got {value!r}")
+        if value not in self.known:
+            self.known[value] = git_succeeds("cat-file", "-e", f"{value}^{{commit}}")
+        if not self.known[value]:
+            raise ValueError(f"{where}: commit {value} is not in the repository")
+        return value
+
+    def within(self, value, head, where):
+        self.commit(value, where)
+        if (value, head) not in self.ancestry:
+            self.ancestry[value, head] = git_succeeds("merge-base", "--is-ancestor", value, head)
+        if not self.ancestry[value, head]:
+            raise ValueError(f"{where}: commit {value[:12]} is not an ancestor of the inventory's origin/main")
+        return value
+
+    def path(self, commit, path, where, allow_tree=False, sha256=None):
+        if not isinstance(path, str):
+            raise ValueError(f"{where}: expected a repository-relative path")
+        pure = PurePosixPath(path)
+        if not path or pure.is_absolute() or ".." in pure.parts or str(pure) != path:
+            raise ValueError(f"{where}: invalid repository path {path!r}")
+        found = subprocess.run(["git", "-C", str(HERE.parent), "cat-file", "-t", f"{commit}:{path}"],
+                               capture_output=True, text=True)
+        kind = found.stdout.strip()
+        if found.returncode:
+            raise ValueError(f"{where}: {path} is not tracked at {commit[:12]}")
+        if kind != "blob" and not (allow_tree and kind == "tree"):
+            raise ValueError(f"{where}: {path} at {commit[:12]} is a {kind}, not a file")
+        if sha256 is not None:
+            if not isinstance(sha256, str) or not re.fullmatch("[0-9a-f]{64}", sha256):
+                raise ValueError(f"{where}: sha256 must be null or 64 lowercase hex digits")
+            key = f"{commit}:{path}"
+            if key not in self.hashes:
+                self.hashes[key] = hashlib.sha256(git("cat-file", "blob", key)).hexdigest()
+            if self.hashes[key] != sha256:
+                raise ValueError(f"{where}: sha256 does not match {path} at {commit[:12]}")
+        return f"{REPOSITORY}/{'tree' if kind == 'tree' else 'blob'}/{commit}/{quote(path)}"
+
+
+def split_paths(value, where):
+    """Expand the inventories' shorthand: "a; b" lists files, "x/{p,q}/f" expands braces, "dir/" is a directory."""
+    if not isinstance(value, str):
+        raise ValueError(f"{where}: expected a repository-relative path")
+    paths = []
+    for part in (piece.strip() for piece in value.split(";")):
+        if not re.fullmatch(r"(?:[^{}]|\{[^{}]*\})+", part):
+            raise ValueError(f"{where}: unbalanced braces or empty path in {value!r}")
+        expanded = [""]
+        for literal, group in re.findall(r"([^{}]*)(?:\{([^{}]*)\})?", part):
+            expanded = [prefix + literal + choice for prefix in expanded
+                        for choice in (group.split(",") if group else [""])]
+        paths.extend(path[:-1] if path.endswith("/") else path for path in expanded)
+    return paths
+
+
+def pinned_source(record, head, pins, where, counted=True):
+    if not isinstance(record, dict):
+        raise ValueError(f"{where}: expected a source object")
+    commit = pins.within(record.get("commit"), head, where)
+    paths = split_paths(record.get("path"), where)
+    if len(paths) != 1:
+        raise ValueError(f"{where}: a total cites exactly one file")
+    source = {"path": paths[0], "commit": commit,
+              "url": pins.path(commit, paths[0], where, sha256=record.get("sha256"))}
+    if counted:
+        source["how_counted"] = text_value(record, "how_counted", where)
+    if record.get("sha256") is not None:
+        source["sha256"] = record["sha256"]
+    return source
+
+
+def source_list(value, head, pins, where):
+    """Pinned repository sources, plus a count of private evidence files that have no commit (not displayed)."""
+    sources, private = [], 0
+    for index, item in enumerate(object_list(value, f"{where} sources")):
+        label = f"{where} source {index}"
+        if item.get("commit") is None:
+            text_value(item, "path", label, optional=True)
+            text_value(item, "how_counted", label)
+            private += 1
+            continue
+        commit = pins.within(item["commit"], head, label)
+        how = text_value(item, "how_counted", label)
+        for path in split_paths(item.get("path"), label):
+            sources.append({"path": path, "commit": commit, "url": pins.path(commit, path, label, allow_tree=True),
+                            "how_counted": how})
+    if not sources:
+        raise ValueError(f"{where}: every count needs at least one pinned source")
+    return sources, private
+
+
+def public_list(value, head, pins, where):
+    rows = []
+    for index, item in enumerate(object_list(value, f"{where} public")):
+        label = f"{where} public {index}"
+        commit = pins.within(item.get("commit"), head, label)
+        row = {"what": text_value(item, "what", label), "commit": commit, "url": f"{REPOSITORY}/commit/{commit}",
+               "paths": []}
+        if item.get("path") is not None:
+            for path in split_paths(item["path"], label):
+                row["paths"].append({"path": path, "url": pins.path(commit, path, label, allow_tree=True)})
+            row["url"] = row["paths"][0]["url"]
+        post = item.get("board_post")
+        if isinstance(post, str) and re.fullmatch(r"#?[1-9]\d*", post.strip()):
+            post = int(post.strip().lstrip("#"))
+        if post is not None and not (type(post) is int and post > 0):
+            raise ValueError(f"{label}: board_post must be null or a positive post number")
+        row["board_post"] = post
+        scope = text_value(item, "scope", label, optional=True)
+        if scope:
+            row["scope"] = scope
+        rows.append(row)
+    return rows
+
+
+FLIGHT_TAGS = {"in_review": r"not yet reviewed|review (?:is |are )?(?:pending|assigned|reassigned)|"
+                            r"reviewed privately|first review attempt",
+               "in_production": r"production running|\brunning\b"}
+
+
+def flight_list(value, where):
+    """Work in progress, each tagged in review and/or in production from the inventory's own wording."""
+    rows = []
+    for index, item in enumerate(object_list(value, f"{where} in_flight")):
+        what = text_value(item, "what", f"{where} in_flight {index}")
+        rows.append({"what": what, "tags": [tag for tag, pattern in FLIGHT_TAGS.items()
+                                            if re.search(pattern, what, re.IGNORECASE)]})
+    return rows
+
+
+def as_of_value(document, pins, where):
+    value = document.get("as_of")
+    if not isinstance(value, dict):
+        raise ValueError(f"{where}: missing as_of")
+    return {"origin_main": pins.commit(value.get("origin_main"), f"{where} as_of"),
+            "utc": utc_time(text_value(value, "utc", f"{where} as_of"))}
+
+
+def css_safe(value, where):
+    lowered = re.sub(r"\s+", "", value.lower())
+    if ("@import" in lowered or "javascript:" in lowered or "expression(" in lowered or "://" in lowered
+            or re.search(r"url\((?!['\"]?#)", lowered)):
+        raise ValueError(f"{where}: SVG refers to an external or active resource")
+
+
+def clean_svg(text, where):
+    if len(text.encode()) > SVG_LIMIT:
+        raise ValueError(f"{where}: SVG exceeds {SVG_LIMIT // 1024} KiB")
+    if re.search(r"<!(?:DOCTYPE|ENTITY)", text, re.IGNORECASE):
+        raise ValueError(f"{where}: SVG must not declare a DOCTYPE or entities")
+    try:
+        root = ElementTree.fromstring(text)
+    except ElementTree.ParseError as error:
+        raise ValueError(f"{where}: SVG is not well-formed XML ({error})") from None
+    if root.tag != f"{{{SVG_NS}}}svg" or not root.get("viewBox"):
+        raise ValueError(f"{where}: expected an <svg> root in the SVG namespace with a viewBox")
+    for node in root.iter():
+        namespace, _, name = node.tag[1:].partition("}") if node.tag.startswith("{") else ("", "", node.tag)
+        if namespace != SVG_NS or name not in SVG_TAGS:
+            raise ValueError(f"{where}: SVG element <{name}> is not allowed")
+        for attribute, value in node.attrib.items():
+            local = attribute.rsplit("}", 1)[-1]
+            if local.lower().startswith("on") or (local == "href" and not value.startswith("#")):
+                raise ValueError(f"{where}: SVG attribute {local!r} is not allowed")
+            css_safe(value, where)
+        if name == "style":
+            css_safe(node.text or "", where)
+    return re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", text).strip()
+
+
+def first_key(record, keys, where):
+    present = [key for key in keys if record.get(key) is not None]
+    if len(present) != 1:
+        raise ValueError(f"{where}: expected exactly one of {', '.join(keys)}")
+    return record[present[0]]
+
+
+def load_missing(directory):
+    """Graph ids that deliberately have no drawing, with the public reason (renders/missing.json)."""
+    path = directory / "renders" / "missing.json"
+    if not path.is_file():
+        return None, set()
+    document = json.loads(path.read_bytes())
+    if not isinstance(document, dict):
+        raise ValueError("missing.json: expected an object")
+    graphs = text_list(document.get("graphs"), "missing.json graphs")
+    if len(set(graphs)) != len(graphs):
+        raise ValueError("missing.json: duplicate graph id")
+    return text_value(document, "reason", "missing.json"), set(graphs)
+
+
+def load_renders(directory):
+    """Return {(cell or None, graph id): svg text} from renders/render-manifest.json."""
+    folder = directory / "renders"
+    manifest_path = folder / "render-manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    manifest = json.loads(manifest_path.read_bytes())
+    entries = manifest
+    if isinstance(manifest, dict):
+        lists = [key for key in ("renders", "graphs", "drawings", "items") if isinstance(manifest.get(key), list)]
+        if len(lists) != 1:
+            raise ValueError("render-manifest.json: expected one list of renders")
+        entries = manifest[lists[0]]
+    renders = {}
+    for index, entry in enumerate(object_list(entries, "render-manifest.json")):
+        where = f"render-manifest.json entry {index}"
+        graph = first_key(entry, ("graph_id", "id", "graph"), where)
+        name = first_key(entry, ("file", "svg", "path"), where)
+        if not isinstance(graph, str) or not graph.strip() or not isinstance(name, str):
+            raise ValueError(f"{where}: invalid graph id or file name")
+        pure = PurePosixPath(name)
+        if pure.parts and pure.parts[0] == "renders":
+            pure = PurePosixPath(*pure.parts[1:])
+        if pure.is_absolute() or ".." in pure.parts or pure.suffix != ".svg":
+            raise ValueError(f"{where}: render file must be an .svg inside renders/")
+        data = (folder / pure).read_bytes()
+        if entry.get("sha256") is not None and hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError(f"{where}: sha256 does not match {pure}")
+        key = (entry.get("cell"), graph.strip())
+        if key in renders:
+            raise ValueError(f"{where}: duplicate render for {graph}")
+        renders[key] = clean_svg(data.decode("utf-8"), f"render {pure}")
+    return renders
+
+
+def find_render(renders, cell, graph, where, missing=frozenset()):
+    """The drawing of a graph, or None when missing.json lists it as deliberately not drawn."""
+    if (cell, graph) in renders:
+        found = renders[cell, graph]
+    else:
+        matches = [svg for (owner, name), svg in renders.items() if owner is None and name == graph]
+        if len(matches) > 1 or not matches and graph not in missing:
+            raise ValueError(f"{where}: no unique HEPKit render for graph {graph}")
+        found = matches[0] if matches else None
+    if found is not None and graph in missing:
+        raise ValueError(f"{where}: graph {graph} has a render but is listed in missing.json")
+    return found
+
+
+def coverage_key(family):
+    count, progress = family["count"], family["progress"]
+    reached = 0
+    key = []
+    for state in STATES[:-1]:
+        reached += progress[state]
+        key.append(reached / count)
+    return (*key, -count, family["id"])
+
+
+ITEM_NOTES = {"computed privately; independent review pending", "production running"}
+
+
+def read_items(path, families, total, where):
+    """Recount the per-graph table (one JSON object per graph with its family and status); return its rows
+    grouped by family as {family id: [{id, name, status, note}]}."""
+    seen = {}
+    tallies = {family["id"]: dict.fromkeys(STATES, 0) for family in families}
+    rows = {family["id"]: [] for family in families}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        label = f"{where} items line {number}"
+        graph = first_key(row, ("graph_id", "id", "graph"), label)
+        if graph in seen:
+            raise ValueError(f"{label}: graph {graph} is listed twice (families {seen[graph]} and {row.get('family')})")
+        if row.get("family") not in tallies or row.get("status") not in STATES:
+            raise ValueError(f"{label}: unknown family or status")
+        note = row.get("note")
+        if note is not None and note not in ITEM_NOTES or (note is not None) != (row["status"] == "in_progress"):
+            raise ValueError(f"{label}: an in-progress graph carries exactly one of the public notes "
+                             f"{sorted(ITEM_NOTES)}, other graphs none")
+        if set(row) - {"graph_id", "id", "graph", "name", "family", "status", "note"}:
+            raise ValueError(f"{label}: unexpected keys {sorted(set(row) - {'graph_id', 'name', 'family', 'status', 'note'})}")
+        seen[graph] = row["family"]
+        tallies[row["family"]][row["status"]] += 1
+        rows[row["family"]].append({"id": graph, "name": text_value(row, "name", label, optional=True),
+                                    "status": row["status"], "note": note})
+    if len(seen) != total:
+        raise ValueError(f"{where}: items table lists {len(seen)} graphs, not the total {total}")
+    for family in families:
+        if tallies[family["id"]] != family["progress"]:
+            raise ValueError(f"{where}: items table disagrees with the progress of family {family['id']}")
+    order = {state: index for index, state in enumerate(STATES)}
+    for graphs in rows.values():
+        graphs.sort(key=lambda graph: (order[graph["status"]], graph["name"] or "", graph["id"]))
+    return rows
+
+
+def graph_view(document, cell, milestone, renders, pins, items, missing=frozenset(), drawings_out=None):
+    where = f"{cell}.json"
+    if document.get("schema") != "pp-tth-remaining-inventory-v1":
+        raise ValueError(f"{where}: unsupported schema {document.get('schema')!r}")
+    if document.get("cell") != cell:
+        raise ValueError(f"{where}: names cell {document.get('cell')!r}")
+    unit = document.get("unit")
+    qualified = re.fullmatch(r"graphs\s*\((.+)\)", unit.strip(), re.DOTALL) if isinstance(unit, str) else None
+    if unit != "graphs" and not qualified:
+        raise ValueError(f"{where}: the graph view counts graphs (optionally 'graphs (qualifier)')")
+    unit_note = qualified.group(1).strip() if qualified else None
+    as_of = as_of_value(document, pins, where)
+    head = as_of["origin_main"]
+    total_record = document.get("total")
+    if not isinstance(total_record, dict):
+        raise ValueError(f"{where}: missing total")
+    total = {"count": count_value(total_record.get("count"), f"{where} total", 1),
+             "how_counted": text_value(total_record, "how_counted", f"{where} total"),
+             "source": pinned_source(total_record.get("source"), head, pins, f"{where} total", counted=False)}
+    families, graphs = [], {}
+    for index, record in enumerate(object_list(document.get("families"), f"{where} families")):
+        label = f"{where} family {record.get('id', index)}"
+        if not kebab(record.get("id")):
+            raise ValueError(f"{label}: family id must be kebab-case")
+        count = count_value(record.get("count"), label, 1)
+        status = record.get("status")
+        if status not in STATES:
+            raise ValueError(f"{label}: unknown status {status!r}")
+        progress = progress_value(record.get("progress"), count, label)
+        if (status == "complete") != (progress["complete"] == count) or \
+                (status == "not_started") != (progress["not_started"] == count):
+            raise ValueError(f"{label}: status {status} contradicts its progress")
+        drawings = object_list(record.get("representative_graphs"), f"{label} representative_graphs")
+        if not 1 <= len(drawings) <= 3:
+            raise ValueError(f"{label}: give 1 to 3 representative graphs")
+        representative = []
+        for graph in drawings:
+            graph_id = text_value(graph, "id", f"{label} representative graph")
+            if graph_id in graphs:
+                raise ValueError(f"{label}: graph {graph_id} also represents family {graphs[graph_id]}; "
+                                 "families overlap")
+            graphs[graph_id] = record["id"]
+            name = text_value(graph, "name", f"{label} graph {graph_id}", optional=True)
+            svg = find_render(renders, cell, graph_id, f"{label} graph {graph_id}", missing)
+            entry = {"id": graph_id, "name": name,
+                     "generation_set": text_value(graph, "generation_set", f"{label} graph {graph_id}"),
+                     "why": text_value(graph, "why", f"{label} graph {graph_id}")}
+            if drawings_out is None:
+                entry["svg"] = svg
+            else:
+                entry["drawn"] = svg is not None
+                if svg is not None:
+                    drawings_out[graph_id] = svg
+            representative.append(entry)
+        drawn = [graph for graph in representative if graph.get("drawn", graph.get("svg") is not None)]
+        if not drawn and not all(graph["id"] in missing for graph in representative):
+            raise ValueError(f"{label}: no representative graph is drawn")
+        flights = flight_list(record.get("in_flight"), label)
+        families.append({
+            "id": record["id"], "title": text_value(record, "title", label),
+            "description": text_value(record, "description", label), "count": count, "status": status,
+            "progress": progress, "public": public_list(record.get("public"), head, pins, label),
+            "in_flight": flights, "tags": [tag for tag in FLIGHT_TAGS if any(tag in row["tags"] for row in flights)],
+            "remains": text_value(record, "remains", label), "needs": text_list(record.get("needs"), f"{label} needs"),
+            "representative_graphs": representative,
+            **dict(zip(("sources", "private_sources"), source_list(record.get("sources"), head, pins, label)))})
+    if not families:
+        raise ValueError(f"{where}: no families")
+    ids = [family["id"] for family in families]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{where}: duplicate family id; families overlap")
+    family_sum = sum(family["count"] for family in families)
+    if family_sum != total["count"]:
+        raise ValueError(f"{where}: family counts sum to {family_sum}, not the total {total['count']}")
+    consistency = document.get("consistency")
+    unclassified = next((family["count"] for family in families if family["id"] == "unclassified"), 0)
+    if not isinstance(consistency, dict) or consistency.get("family_counts_sum") != family_sum or \
+            consistency.get("equals_total") is not True or consistency.get("unclassified") != unclassified or \
+            consistency.get("overlaps") != []:
+        raise ValueError(f"{where}: consistency block must record the family sum, equals_total true, "
+                         "the unclassified count and no overlaps")
+    if items is not None:
+        listed = read_items(items, families, total["count"], where)
+        for family in families:
+            family["graphs"] = listed[family["id"]]
+    families.sort(key=coverage_key)
+    tally = {state: sum(family["progress"][state] for family in families) for state in STATES}
+    recorded = consistency.get("status_totals")
+    if recorded is not None and {state: recorded.get(state, 0) for state in STATES} != tally or \
+            recorded is not None and not set(recorded) <= set(STATES):
+        raise ValueError(f"{where}: consistency.status_totals {recorded} disagrees with the families {tally}")
+    return {"cell": cell, "channel": milestone["channel"], "flavour": milestone["flavour"],
+            "milestone_status": milestone["status"], "as_of": as_of, "unit": "graphs", "unit_note": unit_note,
+            "total": total,
+            "tally": tally, "families": families, "caveats": text_list(document.get("caveats", []), f"{where} caveats")}
+
+
+def ingredient_view(document, milestones, pins):
+    where = "ingredients.json"
+    if document.get("schema") != "pp-tth-remaining-ingredients-v1":
+        raise ValueError(f"{where}: unsupported schema {document.get('schema')!r}")
+    as_of = as_of_value(document, pins, where)
+    head = as_of["origin_main"]
+    rows = []
+    for index, record in enumerate(object_list(document.get("ingredients"), f"{where} ingredients")):
+        label = f"{where} ingredient {record.get('id', index)}"
+        if not kebab(record.get("id")):
+            raise ValueError(f"{label}: ingredient id must be kebab-case")
+        if record.get("kind") not in INGREDIENT_KINDS or record.get("unit") not in INGREDIENT_UNITS:
+            raise ValueError(f"{label}: unknown kind or unit")
+        count = count_value(record.get("count"), label, 1)
+        blocks = text_list(record.get("blocks_cells"), f"{label} blocks_cells")
+        if not set(blocks) <= milestones.keys():
+            raise ValueError(f"{label}: blocks unknown cells {sorted(set(blocks) - milestones.keys())}")
+        costs = []
+        for number, cost in enumerate(object_list(record.get("measured_cost"), f"{label} measured_cost")):
+            entry = f"{label} cost {number}"
+            if not numeric(cost.get("value")) or cost.get("unit") not in COST_UNITS:
+                raise ValueError(f"{entry}: expected a finite value in {', '.join(COST_UNITS)}")
+            if "estimate" in cost and type(cost["estimate"]) is not bool:
+                raise ValueError(f"{entry}: estimate must be true or false")
+            what, source = text_value(cost, "what", entry), text_value(cost, "source", entry)
+            estimate = cost.get("estimate", False) or bool(re.search(r"\b(estimat|extrapolat)", what + " " + source,
+                                                                     re.IGNORECASE))
+            costs.append({"what": what, "value": cost["value"], "unit": cost["unit"], "source": source,
+                          "estimate": estimate})
+        rows.append({
+            "id": record["id"], "kind": record["kind"], "title": text_value(record, "title", label),
+            "description": text_value(record, "description", label), "unit": record["unit"], "count": count,
+            "progress": progress_value(record.get("progress"), count, label),
+            "public": public_list(record.get("public"), head, pins, label),
+            "in_flight": flight_list(record.get("in_flight"), label),
+            "remains": text_value(record, "remains", label), "blocks_cells": blocks, "measured_cost": costs,
+            **dict(zip(("sources", "private_sources"), source_list(record.get("sources"), head, pins, label)))})
+    ids = [row["id"] for row in rows]
+    if not rows or len(set(ids)) != len(ids):
+        raise ValueError(f"{where}: expected ingredients with unique ids")
+    return {"as_of": as_of, "rows": rows, "caveats": text_list(document.get("caveats", []), f"{where} caveats")}
+
+
+def labelled_counts(value, where, labels):
+    """A block of non-negative integer counts plus a text 'label' that must be one of the declared labels."""
+    if not isinstance(value, dict):
+        raise ValueError(f"{where}: expected an object of counts")
+    out = {}
+    for key, item in value.items():
+        if key in ("label", "published_label", "unit"):
+            out[key] = text_value(value, key, where)
+        else:
+            out[key] = count_value(item, f"{where}.{key}")
+    if "label" not in out or not any(out["label"].startswith(text) for text in labels.values()):
+        raise ValueError(f"{where}: every count block carries one of the declared labels")
+    return out
+
+
+def cell_progress(value, where, cells):
+    """{cell: {graphs, progress}} restricted to the graph-view cells; returns it validated."""
+    if not isinstance(value, dict) or not set(value) <= cells:
+        raise ValueError(f"{where}: by_cell must name graph-view cells only")
+    return {cell: {"graphs": count_value(entry.get("graphs"), f"{where} {cell}", 1),
+                   "progress": progress_value(entry.get("progress"), entry.get("graphs"), f"{where} {cell}")}
+            for cell, entry in value.items()}
+
+
+def family_view(document, cells, pins):
+    """Validate families.json (graphs grouped by treatment and by maximal two-loop integral family) against
+    the graph views: every graph once per partition, every per-cell sum equal to the cell's own tally."""
+    where = "families.json"
+    if document.get("schema") != "pp-tth-remaining-inventory-v1" or document.get("view") != "families":
+        raise ValueError(f"{where}: expected the families view of pp-tth-remaining-inventory-v1")
+    as_of = as_of_value(document, pins, where)
+    labels = document.get("labels")
+    if not isinstance(labels, dict) or not {"counted", "assigned", "unaudited"} <= set(labels):
+        raise ValueError(f"{where}: labels must define counted, assigned and unaudited")
+    labels = {key: text_value(labels, key, f"{where} labels") for key in labels}
+    if "unaudited producer count" not in labels["unaudited"] or "assign" not in labels["assigned"]:
+        raise ValueError(f"{where}: the unaudited and assigned labels must say so")
+    by_id = {cell["cell"]: cell for cell in cells}
+    recorded = cell_progress(document.get("cells"), f"{where} cells", set(by_id))
+    if set(recorded) != set(by_id):
+        raise ValueError(f"{where}: must cover exactly the graph-view cells")
+    for cell, entry in recorded.items():
+        if entry["graphs"] != by_id[cell]["total"]["count"] or entry["progress"] != by_id[cell]["tally"]:
+            raise ValueError(f"{where}: cell {cell} disagrees with its graph view")
+    all_graphs = sum(cell["total"]["count"] for cell in cells)
+    totals_in = document.get("totals")
+    if not isinstance(totals_in, dict):
+        raise ValueError(f"{where}: missing totals")
+    totals = {key: labelled_counts(totals_in.get(key), f"{where} totals.{key}", labels)
+              for key in ("graphs", "families", "graphs_by_family_coverage", "sectors", "masters")}
+    if totals["graphs"].get("all") != all_graphs:
+        raise ValueError(f"{where}: totals.graphs.all is not the sum of the cells ({all_graphs})")
+    if totals["masters"]["label"] != labels["unaudited"]:
+        raise ValueError(f"{where}: master counts must carry the unaudited producer-count label")
+
+    def partition(rows, where_rows, total, count_key):
+        summed = {cell: dict.fromkeys(STATES, 0) for cell in by_id}
+        graphs = 0
+        for row in rows:
+            graphs += row[count_key]
+            for cell, entry in row["by_cell"].items():
+                for state in STATES:
+                    summed[cell][state] += entry["progress"][state]
+            if {state: sum(entry["progress"][state] for entry in row["by_cell"].values()) for state in STATES} \
+                    != row["progress"]:
+                raise ValueError(f"{where_rows} {row['id']}: by_cell does not add up to its progress")
+        if graphs != total:
+            raise ValueError(f"{where_rows}: counts sum to {graphs}, not {total}")
+        return summed
+
+    groups = []
+    for index, record in enumerate(object_list(document.get("groups"), f"{where} groups")):
+        label = f"{where} group {record.get('id', index)}"
+        if not kebab(record.get("id")) or record.get("unit") != "graphs":
+            raise ValueError(f"{label}: expected a kebab-case id counting graphs")
+        count = count_value(record.get("count"), label, 1)
+        group = {"id": record["id"], "title": text_value(record, "title", label),
+                 "description": text_value(record, "description", label), "count": count,
+                 "count_label": text_value(record, "count_label", label),
+                 "progress": progress_value(record.get("progress"), count, label),
+                 "by_cell": cell_progress(record.get("by_cell"), f"{label} by_cell", set(by_id)),
+                 "exact_zero": record.get("exact_zero") is True}
+        if group["count_label"] != labels["counted"]:
+            raise ValueError(f"{label}: group counts are audited counts")
+        if group["exact_zero"] and group["progress"]["not_started"] != count:
+            raise ValueError(f"{label}: exact zeros without a public record stay not started")
+        groups.append(group)
+    summed = partition(groups, f"{where} groups", all_graphs, "count")
+    if any(summed[cell] != by_id[cell]["tally"] for cell in by_id):
+        raise ValueError(f"{where}: the groups do not reproduce the per-cell tallies")
+    family_group = [group for group in groups if group["id"] == "two-loop-families"]
+    if len(family_group) != 1:
+        raise ValueError(f"{where}: expected one two-loop-families group")
+    maximal = []
+    for index, record in enumerate(object_list(document.get("maximal_families"), f"{where} maximal_families")):
+        label = f"{where} maximal family {record.get('id', index)}"
+        if not isinstance(record.get("id"), str) or not re.fullmatch(r"M[0-9a-f]{10}", record["id"]):
+            raise ValueError(f"{label}: unexpected id")
+        count = count_value(record.get("graphs_assigned"), label, 1)
+        if record.get("graphs_assigned_label") != labels["assigned"]:
+            raise ValueError(f"{label}: per-family graph counts carry the 'assigned' label")
+        maximal.append({"id": record["id"], "kind": text_value(record, "kind", label),
+                        "lines": count_value(record.get("n_lines"), label, 1),
+                        "top_lines": count_value(record.get("n_top_lines"), label),
+                        "planar": record.get("planar") is True, "count": count,
+                        "progress": progress_value(record.get("progress"), count, label),
+                        "by_cell": cell_progress(record.get("by_cell"), f"{label} by_cell", set(by_id))})
+    if len(maximal) != totals["families"].get("maximal_up_to_crossings"):
+        raise ValueError(f"{where}: {len(maximal)} maximal families listed, totals say "
+                         f"{totals['families'].get('maximal_up_to_crossings')}")
+    summed = partition(maximal, f"{where} maximal families", family_group[0]["count"], "count")
+    if any(summed[cell] != family_group[0]["by_cell"].get(cell, {"progress": dict.fromkeys(STATES, 0)})["progress"]
+           for cell in by_id):
+        raise ValueError(f"{where}: maximal families do not reproduce the two-loop-families group per cell")
+    maximal.sort(key=coverage_key)
+    sources = [pinned_source(record, as_of["origin_main"], pins, f"{where} source {index}")
+               for index, record in enumerate(object_list(document.get("sources"), f"{where} sources"))
+               if record.get("commit") is not None]
+    return {"as_of": as_of, "labels": labels, "totals": totals, "groups": groups, "maximal_families": maximal,
+            "caveats": text_list(document.get("caveats", []), f"{where} caveats"), "sources": sources}
+
+
+def read_history(path, cells, pins):
+    """The dated progress log: one line per graph-view cell and dashboard pass, appended, never rewritten.
+    The newest line of each cell must equal what the page shows now."""
+    if not path.is_file():
+        raise ValueError("remaining/: missing history.jsonl")
+    by_id = {cell["cell"]: cell for cell in cells}
+    rows, latest = [], {}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        where = f"history.jsonl line {number}"
+        record = json.loads(line)
+        if set(record) != {"date", "origin_main", "inventory_as_of", "cell", *STATES}:
+            raise ValueError(f"{where}: expected date, origin_main, inventory_as_of, cell and the four counts")
+        if record["cell"] not in by_id or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(record["date"])):
+            raise ValueError(f"{where}: unknown cell or bad date")
+        if rows and record["date"] < rows[-1]["date"]:
+            raise ValueError(f"{where}: lines must be in date order")
+        pins.commit(record["origin_main"], where)
+        pins.within(record["inventory_as_of"], record["origin_main"], where)
+        row = {"date": record["date"], "origin_main": record["origin_main"],
+               "inventory_as_of": record["inventory_as_of"], "cell": record["cell"],
+               **{state: count_value(record[state], f"{where} {state}") for state in STATES}}
+        rows.append(row)
+        latest[row["cell"]] = row
+    for cell, view in by_id.items():
+        row = latest.get(cell)
+        if row is None or {state: row[state] for state in STATES} != view["tally"] or \
+                row["inventory_as_of"] != view["as_of"]["origin_main"]:
+            raise ValueError(f"history.jsonl: the newest line for {cell} must equal the counts shown now")
+    return rows
+
+
+def build_remaining(directory, milestone_rows):
+    """Validate the committed inventory copies and return the public "remaining" block."""
+    pins = Pins()
+    milestones = {row["id"]: row for row in milestone_rows}
+    expected = [row for row in milestone_rows if row["observable"] == "two_loop_born" and row["status"] != "complete"]
+    present = {path.stem for path in directory.glob("*.json")}
+    unexpected = present - {row["id"] for row in expected} - {"ingredients", "families"}
+    if unexpected:
+        raise ValueError(f"remaining/: unexpected inventory files {sorted(unexpected)}; only partial or open "
+                         "Born x two-loop cells take a graph view")
+    renders = load_renders(directory)
+    missing_reason, missing = load_missing(directory)
+    drawings = {}
+    cells = []
+    for row in expected:
+        path = directory / f"{row['id']}.json"
+        if not path.is_file():
+            raise ValueError(f"remaining/: missing graph view {path.name} for the {row['status']} cell")
+        items = directory / f"{row['id']}-items.jsonl"
+        cells.append(graph_view(json.loads(path.read_bytes()), row["id"], row, renders, pins,
+                                items if items.is_file() else None, missing, drawings))
+    unused = {graph for _, graph in renders} - set(drawings)
+    if unused:
+        raise ValueError(f"remaining/: {len(unused)} renders belong to no representative graph")
+    ingredients, waits = None, []
+    if (directory / "ingredients.json").is_file():
+        ingredients = ingredient_view(json.loads((directory / "ingredients.json").read_bytes()), milestones, pins)
+        for row in milestone_rows:
+            if row["observable"] != "double_virtual" or row["status"] == "complete":
+                continue
+            power = row["flavour"][-1]
+            born, square = (f"{row['channel']}-{kind}-{power}" for kind in ("two_loop_born", "one_loop_square"))
+            blocking = [item["id"] for item in ingredients["rows"] if row["id"] in item["blocks_cells"] or
+                        (born in item["blocks_cells"] and item["kind"] in ("assembly", "renormalisation"))]
+            waits.append({"cell": row["id"], "channel": row["channel"], "flavour": row["flavour"],
+                          "milestone_status": row["status"],
+                          "born": {"cell": born, "status": milestones[born]["status"],
+                                   "breakdown": any(cell["cell"] == born for cell in cells)},
+                          "one_loop_square": {"cell": square, "status": milestones[square]["status"]},
+                          "ingredients": blocking})
+    views = {cell["cell"]: cell for cell in cells}
+    overview = []
+    for row in milestone_rows:
+        if row["observable"] != "two_loop_born":
+            continue
+        view = views.get(row["id"])
+        overview.append({"cell": row["id"], "channel": row["channel"], "flavour": row["flavour"],
+                         "milestone_status": row["status"],
+                         "total": view["total"]["count"] if view else None,
+                         "tally": view["tally"] if view else None,
+                         "as_of": view["as_of"] if view else None})
+    squares = [{"cell": row["id"], "channel": row["channel"], "flavour": row["flavour"], "status": row["status"]}
+               for row in milestone_rows if row["observable"] == "one_loop_square"]
+    families = None
+    if (directory / "families.json").is_file():
+        families = family_view(json.loads((directory / "families.json").read_bytes()), cells, pins)
+    history = read_history(directory / "history.jsonl", cells, pins)
+    snapshots = {(cell["as_of"]["origin_main"], cell["as_of"]["utc"]) for cell in cells}
+    if ingredients:
+        snapshots.add((ingredients["as_of"]["origin_main"], ingredients["as_of"]["utc"]))
+    if families:
+        snapshots.add((families["as_of"]["origin_main"], families["as_of"]["utc"]))
+    commits = {commit for commit, _ in snapshots}
+    shared = {"origin_main": commits.pop(), "utc": max(utc for _, utc in snapshots)} if len(commits) == 1 else None
+    return {"schema": "pp-tth-dashboard-remaining-v2", "as_of": shared,
+            "states": [{"id": state, "meaning": STATE_MEANINGS[state]} for state in STATES],
+            "overview": overview, "one_loop_square": squares, "cells": cells, "drawings": drawings,
+            "missing_drawings": {"reason": missing_reason, "graphs": sorted(missing)} if missing else None,
+            "families": families, "history": history, "double_virtual": waits, "ingredients": ingredients}
+
+
+def build(catalogue, remaining=REMAINING):
     if catalogue["schema_version"] != 1:
         raise ValueError("unsupported dashboard schema")
     evidence = Evidence(catalogue)
@@ -192,7 +927,11 @@ def build(catalogue):
     required = {(c, f, o) for c in CHANNELS for f in FLAVOURS for o in OBSERVABLES}
     if len(keys) != len(required) or set(keys) != required:
         raise ValueError("expected one milestone for each channel, flavour power and observable")
+    if any(row["id"] != f"{row['channel']}-{row['observable']}-{row['flavour'][-1]}" for row in result["milestones"]):
+        raise ValueError("milestone IDs must read <channel>-<observable>-<light power>")
     result["sources"] = list(evidence.sources.values())
+    if remaining is not None and Path(remaining).is_dir():
+        result["remaining"] = build_remaining(Path(remaining), result["milestones"])
     return result
 
 
@@ -200,16 +939,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalogue", type=Path, default=HERE / "catalogue.json")
     parser.add_argument("--output", type=Path, default=HERE / "data.json")
+    parser.add_argument("--remaining", type=Path, default=REMAINING,
+                        help="directory of committed remaining-work inventories (omitted from the output if absent)")
     parser.add_argument("--check", action="store_true", help="compare with the output without writing")
     args = parser.parse_args()
     try:
-        content = json_bytes(build(json.loads(args.catalogue.read_bytes())))
+        content = json_bytes(build(json.loads(args.catalogue.read_bytes()), args.remaining))
         if args.check:
             if args.output.read_bytes() != content:
                 parser.exit(1, "Dashboard data differs from its pinned evidence. Run generate.py.\n")
         else:
             write_atomic(args.output, content)
-    except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError,
+            subprocess.CalledProcessError) as error:
         parser.exit(1, f"Dashboard generation failed: {error}\n")
 
 

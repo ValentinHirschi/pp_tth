@@ -1,0 +1,1756 @@
+{
+ "schema": "pp-tth-remaining-inventory-v1",
+ "cell": "qqbar-two_loop_born-0",
+ "as_of": {
+  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "utc": "2026-12-10T07:47:08Z"
+ },
+ "unit": "graphs",
+ "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
+ "total": {
+  "count": 639,
+  "how_counted": "All graphs with no closed light-quark loop (trace classes light0_*) in the complete ordinary two-loop q qbar -> t tbar H generation with one active light flavour and no closed-loop filter: 477 pure gauge/ghost (400 without, 75 with one, 2 with two ghost loops), 156 single heavy, 6 double heavy; 728 generated in total. The fermionic classes reproduce the public counts and stable ids (156, 6, 87, 2). Public pin: benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz states the full inventory's trace counts and ships the 156 single-heavy routes verbatim; the generator is src/two_loop/inventory.rs and src/families.rs at a78e039.",
+  "source": {
+   "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+   "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+   "sha256": "ad1d7fd5fe9a4aa52f5b1de63b4d604e1604e2fcfdf9e5608cbe6b48bb65a20e"
+  },
+  "private_evidence": {
+   "path": null,
+   "commit": null,
+   "sha256": "736d5905e9259a6612b83196b8df1cdb42de4fe84766707fab911009b8becab6"
+  },
+  "trace_counts": {
+   "light0_top0_ghost0": 400,
+   "light0_top0_ghost1": 75,
+   "light0_top0_ghost2": 2,
+   "light0_top1_ghost0": 148,
+   "light0_top1_ghost1": 8,
+   "light0_top2_ghost0": 6,
+   "light1_top0_ghost0": 75,
+   "light1_top0_ghost1": 4,
+   "light1_top1_ghost0": 8,
+   "light2_top0_ghost0": 2
+  }
+ },
+ "families": [
+  {
+   "id": "double-heavy",
+   "title": "Double heavy (two closed top loops)",
+   "description": "Two closed top loops: two massive vacuum polarisations on the s-channel gluon, or the Higgs on a closed top triangle with a top bubble on an attached gluon. Colour T_F^2.",
+   "count": 6,
+   "status": "complete",
+   "progress": {
+    "complete": 6,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "complete n_h^2 Born interference, all six directed graphs, bare and UV-renormalised",
+     "commit": "2182f8bb61ff6820ab17510b7750af131def6161",
+     "path": "double_heavy_double_virtual/README.md",
+     "board_post": null,
+     "scope": "fixed events at 500 GeV and 1 TeV, HV helicities"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "README section 'Independent numerical coverage': quark channel rebuilt from explicit Weyl spinors, analytic-cut vacuum polarisations and a separate Hgg* parameter integral, all poles, finite interferences and squares compared (max 7.17e-20 and 2.29e-21 GeV^-2 at 500 GeV and 1 TeV)",
+     "kind": "independent",
+     "commit": "2182f8bb61ff6820ab17510b7750af131def6161",
+     "path": "double_heavy_double_virtual/README.md"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Nothing.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "eef284741aa3604c24631c9411828bcd",
+     "name": "D681",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; Higgs on the closed top loop; colour TF2; public double-heavy census name D619"
+    },
+    {
+     "id": "ed1dbe39cfd18f39e4df09e9035bc5dc",
+     "name": "D680",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; spine Vq0|Bt|Bt|T0:H@t; colour TF2; public double-heavy census name D618"
+    }
+   ],
+   "members": [
+    "D680",
+    "D681",
+    "D682",
+    "D686",
+    "D693",
+    "D714"
+   ],
+   "colour_structures": {
+    "TF2": 6
+   },
+   "denominator_counts": {
+    "4": 2,
+    "5": 4
+   },
+   "planar_outer_face": {
+    "True": 6
+   },
+   "graphs_with_ghost_loops": 0,
+   "graphs_with_subleading_colour": 0,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "double_heavy_double_virtual/fixtures/census.json",
+     "commit": "3f386beeea8b6c1e705a79629e0249d11f3fb637",
+     "how_counted": "public six directed double-heavy IDs (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "single-heavy-reducible-chains",
+   "title": "Top bubble in one-loop x one-loop chains",
+   "description": "One-particle reducible: a closed top bubble on the s-channel gluon next to a gluon or ghost bubble, a one-loop incoming q qbar g vertex, or the one-loop open top current (11). The massive analogue of the 23 light-bubble bridge graphs. Colours C_A T_F, C_F T_F, (C_F - C_A/2) T_F.",
+   "count": 23,
+   "status": "partial",
+   "progress": {
+    "complete": 12,
+    "partial": 11,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "the 23 top-bubble chains, bare 2<B|M2> per graph at the archived 500 GeV and the 1 TeV events, mu = m_t and mu^2 = 1 GeV^2, raw and exp; class (b) (12) through eps^1, class (a) (11) through eps^0",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "path": "benchmarks/qqbar-heavy-bubble-chains/results.json",
+     "board_post": null,
+     "scope": "bare HV, Feynman gauge with ghosts; gauge-dependent subset, added to nothing"
+    },
+    {
+     "what": "release notes: calibrations, corrected class (a) allowances, disclosures",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "path": "benchmarks/qqbar-heavy-bubble-chains/README.md",
+     "board_post": null,
+     "scope": "as above"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "README calibration table, row 'review (independent)': class (b) recomputed by the reviewer's own Feynman rules to 2.2e-15 per graph; class (a) by an independent ratio route (3e-14 at 500 GeV); C1: Pi_t against the public massive vacuum polarisation P_h_s to 6.0e-16. Under item 9 this makes class (b) complete; class (a) stays partial because the README lists an independent check of its finite part under 'Not established'",
+     "kind": "independent",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "path": "benchmarks/qqbar-heavy-bubble-chains/README.md"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [
+    "Gauge-dependent Feynman-gauge subset; use the gluon- and ghost-bubble chains only together.",
+    "Class (a) allowances are empirical (internal convergence), corrected by a factor 2 before release; class (a) eps^1 is withheld (not needed for the finite bare value).",
+    "Class (a) (D335, D356, D372, D613, D621, D636, D649, D683, D700, D716, D722) is partial: its finite part has no check independent of the public one-loop current kernels.",
+    "Decision of 2026-12-10 on the audit's open point: the 11 class (a) chains stay partial, because the release's own README lists an independent check of the class (a) finite part under 'Not established'; the 12 class (b) chains are complete (independent review by its own Feynman rules, 2.2e-15)."
+   ],
+   "in_flight": [],
+   "remains": "An independent check of the class (a) finite part (11 graphs) that does not rest on the public N44 one-loop current kernels.",
+   "needs": [
+    "an independent evaluation of the one-loop open-top current T1 at the archived event (for example an external one-loop code with the same Born projection), applied to the 11 class (a) graphs"
+   ],
+   "representative_graphs": [
+    {
+     "id": "84760f20f1ca04d6d8216c8a6b457115",
+     "name": "D335",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; Higgs inside a loop; spine Vq0|Bt|T1; colour CATF"
+    },
+    {
+     "id": "99b5c0ca25b056bd716c76df2770385c",
+     "name": "D073",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; ghost loop; spine Vq0|Bgh|Bt|T0:H@t; colour CATF"
+    },
+    {
+     "id": "b5b53cf4011a9bbfb14e9265b1cdce5e",
+     "name": "D079",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; ghost loop; spine Vq0|Bt|Bgh|T0:H@t; colour CATF"
+    }
+   ],
+   "members": [
+    "D073",
+    "D079",
+    "D083",
+    "D087",
+    "D174",
+    "D180",
+    "D190",
+    "D194",
+    "D283",
+    "D300",
+    "D335",
+    "D356",
+    "D372",
+    "D486",
+    "D514",
+    "D613",
+    "D621",
+    "D636",
+    "D649",
+    "D683",
+    "D700",
+    "D716",
+    "D722"
+   ],
+   "colour_structures": {
+    "CATF": 13,
+    "CFTF+CATF": 6,
+    "CFTF": 4
+   },
+   "denominator_counts": {
+    "4": 10,
+    "5": 10,
+    "6": 3
+   },
+   "planar_outer_face": {
+    "True": 23
+   },
+   "graphs_with_ghost_loops": 4,
+   "graphs_with_subleading_colour": 10,
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+    },
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "benchmarks/two-loop-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    },
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/README.md",
+     "commit": "ee0e42ec25b14685e210316ff8815b7691579a03",
+     "sha256": "090a2d87385946f4889ffc54a20d380f45f547818ea65edc84b3cdfb6d093f5c",
+     "how_counted": "line 562: \"**An independent check of the class (a) finite part.**\" (the release lists it under 'Not established')"
+    }
+   ]
+  },
+  {
+   "id": "closed-higgs-factorised",
+   "title": "Closed-Higgs top triangle times a one-loop correction",
+   "description": "Higgs on a closed top triangle that couples the s-channel gluon to the open top line; a separate one-loop correction (gluon or ghost bubble, incoming vertex, or top line) factorises.",
+   "count": 16,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 16
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Finite Born interference of all 16 graphs.",
+   "needs": [
+    "closed-Higgs one-loop H g g* triangle T_H with one off-shell (s) gluon: through eps^2 for the 4 graphs where it multiplies the one-loop incoming vertex, through eps^1 otherwise; the double-heavy package stores the closed-Higgs one-loop helicity amplitudes through eps^2 at both events (not isolated as T_H)",
+    "one-loop factors as for the chains; gg analogues: closed-Higgs vacuum polarisation (52) and triangle-vertex (18) releases"
+   ],
+   "representative_graphs": [
+    {
+     "id": "7e994882296f5fec9d3331c0c9a293c1",
+     "name": "D284",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; Higgs on the closed top loop; colour CATF"
+    },
+    {
+     "id": "488072ed7337a6741a93b92a0b880d3d",
+     "name": "D074",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF"
+    },
+    {
+     "id": "9ef12efec475f3da21cac823fff9ceb7",
+     "name": "D075",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF"
+    }
+   ],
+   "members": [
+    "D074",
+    "D075",
+    "D080",
+    "D082",
+    "D175",
+    "D176",
+    "D181",
+    "D183",
+    "D284",
+    "D285",
+    "D337",
+    "D339",
+    "D487",
+    "D488",
+    "D614",
+    "D616"
+   ],
+   "colour_structures": {
+    "CATF": 12,
+    "CFTF+CATF": 4
+   },
+   "denominator_counts": {
+    "5": 8,
+    "6": 8
+   },
+   "planar_outer_face": {
+    "True": 16
+   },
+   "graphs_with_ghost_loops": 4,
+   "graphs_with_subleading_colour": 4,
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+    },
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "benchmarks/two-loop-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "closed-higgs-coupled",
+   "title": "Closed-Higgs top loop coupled to a second loop",
+   "description": "Higgs on the closed top loop; the second loop (gluon/ghost or the open top or light line) shares propagators with it: open-top vertex, self-energy and box corrections, incoming-line boxes and four-gluon contacts. Six are non-planar.",
+   "count": 61,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 61
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all 61 graphs.",
+   "needs": [
+    "two-loop massive sectors with a closed top loop and the open top line (5-8 lines)",
+    "methods of the gg closed-Higgs open-top classes A8/B28/C32/D24 and the four-gluon contacts (one-loop insertion into parameter integrals, 3t1g cut check) transfer, with the external gluon off shell",
+    "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
+   ],
+   "representative_graphs": [
+    {
+     "id": "ae0a333a988005599d4f83c48567a07e",
+     "name": "D539",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "8 distinct denominators; Higgs on the closed top loop; loops on light and top lines; colour CFTF+CATF"
+    },
+    {
+     "id": "9a0388798f414fbff094e473ca127114",
+     "name": "D389",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; Higgs on the closed top loop; colour CATF"
+    }
+   ],
+   "members": [
+    "D186",
+    "D188",
+    "D288",
+    "D289",
+    "D294",
+    "D295",
+    "D317",
+    "D319",
+    "D323",
+    "D327",
+    "D346",
+    "D347",
+    "D349",
+    "D358",
+    "D360",
+    "D362",
+    "D389",
+    "D490",
+    "D492",
+    "D494",
+    "D496",
+    "D505",
+    "D507",
+    "D539",
+    "D541",
+    "D545",
+    "D549",
+    "D553",
+    "D555",
+    "D562",
+    "D566",
+    "D572",
+    "D573",
+    "D576",
+    "D579",
+    "D580",
+    "D582",
+    "D629",
+    "D632",
+    "D640",
+    "D642",
+    "D644",
+    "D646",
+    "D647",
+    "D648",
+    "D653",
+    "D655",
+    "D666",
+    "D668",
+    "D673",
+    "D674",
+    "D677",
+    "D679",
+    "D684",
+    "D687",
+    "D689",
+    "D691",
+    "D695",
+    "D698",
+    "D701",
+    "D702"
+   ],
+   "colour_structures": {
+    "CATF": 17,
+    "CFTF": 16,
+    "CFTF+CATF": 28
+   },
+   "denominator_counts": {
+    "5": 7,
+    "6": 22,
+    "7": 24,
+    "8": 8
+   },
+   "planar_outer_face": {
+    "True": 55,
+    "False": 6
+   },
+   "graphs_with_ghost_loops": 0,
+   "graphs_with_subleading_colour": 44,
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+    },
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "benchmarks/two-loop-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "single-heavy-s-channel-and-incoming",
+   "title": "Top loop in the s-channel gluon self-energy or on the incoming vertex (open Higgs)",
+   "description": "Higgs on the open top line; a closed top loop inside the two-loop s-channel gluon polarisation (14: top loop with gluon exchange, top triangle with g g g, gluon loop with top bubble) or on the incoming q qbar g vertex (10: top triangle, top bubble on the exchanged gluon).",
+   "count": 24,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 24
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Finite Born interference of all 24 graphs.",
+   "needs": [
+    "two-loop massive gluon polarisation (massive analogue of the 14-route release 889d7b6)",
+    "massive-bubble insertion in the massless one-loop incoming vertex (analogue of D098/D106) and top triangle on the incoming vertex (analogue of the 104ebe5 light triangles)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "18ed9dad14aeff9d5f592c416ae8a7e2",
+     "name": "D571",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; colour CFTF+CATF"
+    },
+    {
+     "id": "90c1f527881d1dc6fb52153957a1267d",
+     "name": "D387",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "3 distinct denominators; colour CATF"
+    }
+   ],
+   "members": [
+    "D185",
+    "D197",
+    "D291",
+    "D297",
+    "D304",
+    "D308",
+    "D345",
+    "D357",
+    "D364",
+    "D373",
+    "D387",
+    "D390",
+    "D504",
+    "D524",
+    "D571",
+    "D575",
+    "D593",
+    "D596",
+    "D672",
+    "D676",
+    "D678",
+    "D708",
+    "D710",
+    "D712"
+   ],
+   "colour_structures": {
+    "CATF": 12,
+    "CFTF+CATF": 8,
+    "CFTF": 4
+   },
+   "denominator_counts": {
+    "3": 2,
+    "4": 6,
+    "5": 12,
+    "6": 4
+   },
+   "planar_outer_face": {
+    "True": 24
+   },
+   "graphs_with_ghost_loops": 0,
+   "graphs_with_subleading_colour": 12,
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+    },
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "benchmarks/two-loop-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "single-heavy-top-side-and-cross-line",
+   "title": "Top bubble or top triangle on the top side and in light-top boxes (open Higgs)",
+   "description": "Higgs on the open top line; a closed top loop dresses a gluon inside top-line corrections, couples the s-channel gluon to the top line as a triangle, or dresses a gluon of a light-top box or pentagon. Massive analogues of the n_l^1 top-side families.",
+   "count": 32,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 32
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all 32 graphs.",
+   "needs": [
+    "one-loop massive top-side integrals with one gluon propagator dressed by Pi_t (dispersive or two-loop massive sectors, 4-7 lines)",
+    "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
+   ],
+   "representative_graphs": [
+    {
+     "id": "ff5f3c0656aaf3223386f12bcc7de3dd",
+     "name": "D536",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; colour CFTF+CATF"
+    },
+    {
+     "id": "df81138ff4887f81d0604e01aecad028",
+     "name": "D706",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; colour CFTF"
+    }
+   ],
+   "members": [
+    "D314",
+    "D321",
+    "D344",
+    "D354",
+    "D363",
+    "D370",
+    "D536",
+    "D543",
+    "D550",
+    "D560",
+    "D570",
+    "D578",
+    "D587",
+    "D591",
+    "D592",
+    "D598",
+    "D603",
+    "D607",
+    "D624",
+    "D625",
+    "D626",
+    "D630",
+    "D659",
+    "D665",
+    "D694",
+    "D697",
+    "D699",
+    "D706",
+    "D715",
+    "D719",
+    "D721",
+    "D726"
+   ],
+   "colour_structures": {
+    "CATF": 6,
+    "CFTF+CATF": 22,
+    "CFTF": 4
+   },
+   "denominator_counts": {
+    "4": 2,
+    "5": 8,
+    "6": 16,
+    "7": 6
+   },
+   "planar_outer_face": {
+    "True": 32
+   },
+   "graphs_with_ghost_loops": 0,
+   "graphs_with_subleading_colour": 26,
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+     "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+     "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+    },
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "path": "benchmarks/two-loop-family-inventory.json",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-reducible-products",
+   "title": "Pure-gauge one-loop x one-loop chains on the s-channel gluon",
+   "description": "One-particle reducible chains of one-loop blocks on the s-channel spine: one-loop incoming vertex (Abelian or non-Abelian) or gluon/ghost bubbles times the one-loop open top current or a further bubble. Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Twenty further pure-gauge graphs that factorise off the spine are kept in gauge-top-line (12) and gauge-cross-line-planar (8).",
+   "count": 60,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 60
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Finite Born interference of all 60 graphs.",
+   "needs": [
+    "the one-loop open-top current T1 through eps^2 for the 22 Vq1 x T1 graphs (Vq1 has a 1/eps^2 pole); the public T1 ingredients stop at eps^1 (benchmarks/qqbar-bridge-top-current, benchmarks/qqbar-native-amf-8192)",
+    "T1 through eps^1 for the 22 bubble x T1 graphs, Vq1 and the gluon/ghost bubbles through eps^2 for the 16 bubble chains: available in the public n_l^1 bridge releases (60-digit oracle through eps^2)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "711365c70b41c7b84722f31e53275a83",
+     "name": "D145",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; spine Vq1-NA|T1; colour CA2"
+    },
+    {
+     "id": "3f2667b91397eef9e70e799cb5d64e44",
+     "name": "D003",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; ghost loop; spine Vq0|Bgh|Bgh|T0:H@t; colour CA2"
+    },
+    {
+     "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
+     "name": "D034",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; Higgs inside a loop; ghost loop; spine Vq0|Bgh|T1; colour CA2"
+    }
+   ],
+   "members": [
+    "D003",
+    "D007",
+    "D023",
+    "D024",
+    "D026",
+    "D027",
+    "D030",
+    "D033",
+    "D034",
+    "D037",
+    "D040",
+    "D047",
+    "D051",
+    "D065",
+    "D066",
+    "D067",
+    "D069",
+    "D076",
+    "D078",
+    "D084",
+    "D086",
+    "D091",
+    "D094",
+    "D097",
+    "D101",
+    "D103",
+    "D107",
+    "D111",
+    "D125",
+    "D133",
+    "D145",
+    "D152",
+    "D159",
+    "D160",
+    "D161",
+    "D162",
+    "D164",
+    "D177",
+    "D179",
+    "D191",
+    "D193",
+    "D241",
+    "D251",
+    "D261",
+    "D267",
+    "D268",
+    "D269",
+    "D270",
+    "D286",
+    "D287",
+    "D301",
+    "D302",
+    "D462",
+    "D463",
+    "D470",
+    "D477",
+    "D489",
+    "D503",
+    "D515",
+    "D523"
+   ],
+   "colour_structures": {
+    "CA2": 21,
+    "CFCA+CA2": 19,
+    "CFCA": 12,
+    "CF2+CFCA+CA2": 4,
+    "CF2+CFCA": 4
+   },
+   "denominator_counts": {
+    "4": 12,
+    "5": 24,
+    "6": 18,
+    "7": 6
+   },
+   "planar_outer_face": {
+    "True": 60
+   },
+   "graphs_with_ghost_loops": 21,
+   "graphs_with_subleading_colour": 8,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-s-channel-self-energy",
+   "title": "Pure-gauge two-loop s-channel gluon self-energy",
+   "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four scaleless tadpoles (exact zeros).",
+   "count": 28,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 28
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [
+    "D043",
+    "D044",
+    "D115",
+    "D119"
+   ],
+   "caveats": [
+    "4 exact zeros (D043, D044, D115, D119) are established from the graphs in this inventory's private evidence (colour algebra or native scaleless test) but are not yet recorded publicly, so under the item-9 rule they are not counted complete."
+   ],
+   "in_flight": [],
+   "remains": "Finite Born interference of the 24 non-vanishing graphs; a public record of the four exact zeros.",
+   "needs": [
+    "massless two-loop propagator integrals (known analytically); gauge-dependent Feynman-gauge building block like the n_l^1 14-route release",
+    "reusable: the public gluon-channel evaluation of the 36 gluon and ghost propagator insertions against the covariant two-loop gluon self-energy (benchmarks/two-loop-gluon-self-energy.json, a9dd4d3, external check against hep-ph/9801380) is the same pure Yang-Mills polarisation at q = p1 + p2"
+   ],
+   "representative_graphs": [
+    {
+     "id": "48bce2fc3fd5a56fab5cbdb45abc0ec2",
+     "name": "D002",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; ghost loop; colour CA2"
+    },
+    {
+     "id": "929635f35ba0665dd667e7adb71fe07c",
+     "name": "D376",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "3 distinct denominators; colour CA2"
+    },
+    {
+     "id": "d618e83aa5cd231a1b5f4f3437954b51",
+     "name": "D043",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "3 distinct denominators; ghost loop; proven scaleless (exact zero); colour CA2"
+    }
+   ],
+   "members": [
+    "D000",
+    "D001",
+    "D002",
+    "D004",
+    "D005",
+    "D006",
+    "D008",
+    "D009",
+    "D010",
+    "D011",
+    "D022",
+    "D025",
+    "D043",
+    "D044",
+    "D089",
+    "D090",
+    "D092",
+    "D093",
+    "D115",
+    "D116",
+    "D117",
+    "D118",
+    "D119",
+    "D120",
+    "D121",
+    "D122",
+    "D376",
+    "D377"
+   ],
+   "colour_structures": {
+    "CA2": 28
+   },
+   "denominator_counts": {
+    "3": 6,
+    "4": 14,
+    "5": 8
+   },
+   "planar_outer_face": {
+    "True": 28
+   },
+   "graphs_with_ghost_loops": 14,
+   "graphs_with_subleading_colour": 0,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-incoming-vertex",
+   "title": "Pure-gauge two-loop incoming q qbar g vertex (planar)",
+   "description": "Planar two-loop corrections of the incoming vertex (ladder, vertex-in-vertex, self-energy insertions, g g g vertices), tree top line. Colours C_F^2, C_F C_A, C_A^2.",
+   "count": 52,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 52
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Finite Born interference of all 52 graphs.",
+   "needs": [
+    "massless two-loop form-factor masters at q^2 = s (analytically known; the one-loop analogue and the two-loop light series hep-ph/0507061 are already used)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "dbf615af88be56e714a5c93dc60fa49a",
+     "name": "D012",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; ghost loop; colour CA2"
+    },
+    {
+     "id": "dddbe9477753f7a5a0128a84963a9a00",
+     "name": "D028",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "5 distinct denominators; ghost loop; colour CA2"
+    },
+    {
+     "id": "113bc1cd173cb2eb8202fd4b7256e5b6",
+     "name": "D013",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; ghost loop; colour CA2"
+    }
+   ],
+   "members": [
+    "D012",
+    "D013",
+    "D014",
+    "D015",
+    "D028",
+    "D029",
+    "D031",
+    "D032",
+    "D045",
+    "D049",
+    "D095",
+    "D096",
+    "D098",
+    "D099",
+    "D100",
+    "D102",
+    "D123",
+    "D127",
+    "D128",
+    "D131",
+    "D135",
+    "D136",
+    "D200",
+    "D201",
+    "D202",
+    "D203",
+    "D204",
+    "D205",
+    "D215",
+    "D218",
+    "D219",
+    "D222",
+    "D224",
+    "D225",
+    "D226",
+    "D229",
+    "D230",
+    "D233",
+    "D235",
+    "D236",
+    "D378",
+    "D380",
+    "D392",
+    "D394",
+    "D396",
+    "D402",
+    "D404",
+    "D406",
+    "D408",
+    "D410",
+    "D416",
+    "D418"
+   ],
+   "colour_structures": {
+    "CA2": 26,
+    "CFCA+CA2": 14,
+    "CFCA": 2,
+    "CF2+CFCA": 4,
+    "CF2+CFCA+CA2": 6
+   },
+   "denominator_counts": {
+    "5": 26,
+    "6": 26
+   },
+   "planar_outer_face": {
+    "True": 52
+   },
+   "graphs_with_ghost_loops": 10,
+   "graphs_with_subleading_colour": 10,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-top-line",
+   "title": "Pure-gauge two-loop corrections on the open top line (planar)",
+   "description": "q qbar on one vertex; planar two-loop gluon/ghost corrections of the g* -> t tbar H top side: Higgs and g t t vertices, top self-energies, one- and two-loop boxes and pentagons on the top line. Colours C_F^2, C_F C_A, C_A^2. Twelve members (D318, D322, D352, D367, D631, D645, D652, D663, D690, D705, D709, D725) factorise into two one-loop top-line blocks joined by a top propagator (vertex, Higgs-vertex or self-energy corrections).",
+   "count": 145,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 145
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all 145 graphs.",
+   "needs": [
+    "for the 12 factorised members only one-loop massive vertex and self-energy integrals with off-shell top legs, through eps^1",
+    "massive two-loop three- to five-point sectors with one massive line (4-7 lines)",
+    "identical loop integrals to the gg graphs whose beams fuse into g*; Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
+   ],
+   "representative_graphs": [
+    {
+     "id": "5f6eb7ccef471f947521d3b102b55abb",
+     "name": "D016",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "7 distinct denominators; Higgs inside a loop; ghost loop; colour CA2"
+    },
+    {
+     "id": "2af4c2878625f171a9443c588b202d80",
+     "name": "D077",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "4 distinct denominators; ghost loop; colour CFCA"
+    },
+    {
+     "id": "204bfc12c61833505fe5d6f6d5e4acd7",
+     "name": "D017",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "7 distinct denominators; Higgs inside a loop; ghost loop; colour CA2"
+    }
+   ],
+   "members": [
+    "D016",
+    "D017",
+    "D018",
+    "D019",
+    "D020",
+    "D021",
+    "D035",
+    "D036",
+    "D038",
+    "D039",
+    "D041",
+    "D042",
+    "D068",
+    "D070",
+    "D071",
+    "D072",
+    "D077",
+    "D081",
+    "D085",
+    "D088",
+    "D104",
+    "D105",
+    "D106",
+    "D108",
+    "D109",
+    "D110",
+    "D112",
+    "D113",
+    "D114",
+    "D163",
+    "D165",
+    "D166",
+    "D167",
+    "D168",
+    "D169",
+    "D170",
+    "D171",
+    "D178",
+    "D182",
+    "D184",
+    "D189",
+    "D192",
+    "D195",
+    "D196",
+    "D198",
+    "D206",
+    "D207",
+    "D208",
+    "D209",
+    "D210",
+    "D211",
+    "D212",
+    "D213",
+    "D214",
+    "D311",
+    "D312",
+    "D315",
+    "D316",
+    "D318",
+    "D322",
+    "D324",
+    "D326",
+    "D328",
+    "D329",
+    "D330",
+    "D331",
+    "D332",
+    "D333",
+    "D334",
+    "D336",
+    "D338",
+    "D340",
+    "D341",
+    "D342",
+    "D343",
+    "D348",
+    "D350",
+    "D351",
+    "D352",
+    "D353",
+    "D355",
+    "D359",
+    "D361",
+    "D365",
+    "D366",
+    "D367",
+    "D368",
+    "D369",
+    "D371",
+    "D374",
+    "D375",
+    "D385",
+    "D386",
+    "D388",
+    "D391",
+    "D608",
+    "D609",
+    "D610",
+    "D611",
+    "D612",
+    "D615",
+    "D617",
+    "D618",
+    "D619",
+    "D620",
+    "D622",
+    "D623",
+    "D627",
+    "D628",
+    "D631",
+    "D633",
+    "D634",
+    "D639",
+    "D641",
+    "D645",
+    "D652",
+    "D656",
+    "D657",
+    "D658",
+    "D660",
+    "D661",
+    "D662",
+    "D663",
+    "D664",
+    "D667",
+    "D669",
+    "D671",
+    "D675",
+    "D685",
+    "D690",
+    "D692",
+    "D696",
+    "D703",
+    "D704",
+    "D705",
+    "D707",
+    "D709",
+    "D711",
+    "D713",
+    "D717",
+    "D720",
+    "D723",
+    "D724",
+    "D725",
+    "D727"
+   ],
+   "colour_structures": {
+    "CA2": 42,
+    "CFCA": 23,
+    "CFCA+CA2": 30,
+    "CF2+CFCA": 22,
+    "CF2+CFCA+CA2": 16,
+    "CF2": 12
+   },
+   "denominator_counts": {
+    "4": 8,
+    "5": 44,
+    "6": 61,
+    "7": 32
+   },
+   "planar_outer_face": {
+    "True": 145
+   },
+   "graphs_with_ghost_loops": 20,
+   "graphs_with_subleading_colour": 50,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-cross-line-planar",
+   "title": "Pure-gauge planar boxes, pentagons and hexagons between light and top lines",
+   "description": "Planar two-loop graphs whose loops touch both the incoming light line and the top line: double boxes, penta-boxes and hexa-boxes with massless gluon exchanges (6-8 lines). Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Eight members (D540, D544, D554, D561, D585, D589, D600, D604) factorise into a one-loop light-top box and a one-loop top-side block joined by a top propagator.",
+   "count": 135,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 135
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all 135 graphs.",
+   "needs": [
+    "for the 8 factorised members only a one-loop box with off-shell top legs times a one-loop top self-energy or Higgs-vertex correction, through eps^1",
+    "T1 penta-box family and crossings (the same massless k, l denominators as the light-bubble graphs; the gg n_l^0 D0496 programme already projects onto T1 rows, e.g. the mask-254 feed with n_l^0 weights)",
+    "eight-line top sectors and their daughters; Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
+   ],
+   "representative_graphs": [
+    {
+     "id": "f6b48e38ca248044f075524690b9c4a3",
+     "name": "D143",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "8 distinct denominators; Higgs inside a loop; loops on light and top lines; colour CFCA+CA2"
+    },
+    {
+     "id": "aaf1843a2ac6969a2ce6924345b5e595",
+     "name": "D057",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; loops on light and top lines; ghost loop; colour CFCA+CA2"
+    },
+    {
+     "id": "9bffbbda8d802ee41aecd343ad72d567",
+     "name": "D053",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; ghost loop; colour CFCA+CA2"
+    }
+   ],
+   "members": [
+    "D053",
+    "D054",
+    "D055",
+    "D056",
+    "D057",
+    "D058",
+    "D059",
+    "D060",
+    "D061",
+    "D062",
+    "D063",
+    "D064",
+    "D139",
+    "D140",
+    "D141",
+    "D142",
+    "D143",
+    "D144",
+    "D146",
+    "D147",
+    "D148",
+    "D149",
+    "D150",
+    "D151",
+    "D153",
+    "D154",
+    "D155",
+    "D156",
+    "D157",
+    "D158",
+    "D237",
+    "D238",
+    "D239",
+    "D240",
+    "D247",
+    "D248",
+    "D249",
+    "D250",
+    "D257",
+    "D258",
+    "D259",
+    "D260",
+    "D271",
+    "D272",
+    "D273",
+    "D274",
+    "D277",
+    "D278",
+    "D279",
+    "D280",
+    "D290",
+    "D293",
+    "D296",
+    "D299",
+    "D303",
+    "D305",
+    "D307",
+    "D309",
+    "D382",
+    "D383",
+    "D384",
+    "D420",
+    "D421",
+    "D426",
+    "D427",
+    "D428",
+    "D429",
+    "D431",
+    "D432",
+    "D434",
+    "D435",
+    "D440",
+    "D441",
+    "D442",
+    "D443",
+    "D445",
+    "D446",
+    "D448",
+    "D449",
+    "D454",
+    "D455",
+    "D456",
+    "D457",
+    "D459",
+    "D460",
+    "D464",
+    "D465",
+    "D466",
+    "D467",
+    "D493",
+    "D497",
+    "D516",
+    "D518",
+    "D530",
+    "D531",
+    "D532",
+    "D534",
+    "D537",
+    "D538",
+    "D540",
+    "D544",
+    "D546",
+    "D548",
+    "D551",
+    "D552",
+    "D554",
+    "D557",
+    "D558",
+    "D559",
+    "D561",
+    "D563",
+    "D565",
+    "D567",
+    "D568",
+    "D569",
+    "D574",
+    "D577",
+    "D581",
+    "D583",
+    "D584",
+    "D585",
+    "D586",
+    "D588",
+    "D589",
+    "D590",
+    "D594",
+    "D595",
+    "D597",
+    "D599",
+    "D600",
+    "D601",
+    "D602",
+    "D604",
+    "D605",
+    "D606"
+   ],
+   "colour_structures": {
+    "CFCA+CA2": 61,
+    "CF2+CFCA": 24,
+    "CF2+CFCA+CA2": 50
+   },
+   "denominator_counts": {
+    "6": 30,
+    "7": 67,
+    "8": 38
+   },
+   "planar_outer_face": {
+    "True": 135
+   },
+   "graphs_with_ghost_loops": 12,
+   "graphs_with_subleading_colour": 74,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  },
+  {
+   "id": "gauge-nonplanar",
+   "title": "Pure-gauge non-planar graphs",
+   "description": "Non-planar (outer face) crossed vertex, crossed box and crossed penta/hexa-box graphs on the incoming line, the top line or across both. Twenty have an identically vanishing colour factor (exact zeros); the rest carry C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces.",
+   "count": 57,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 57
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [
+    "D129",
+    "D137",
+    "D172",
+    "D173",
+    "D187",
+    "D199",
+    "D242",
+    "D244",
+    "D252",
+    "D254",
+    "D262",
+    "D264",
+    "D275",
+    "D276",
+    "D281",
+    "D282",
+    "D292",
+    "D298",
+    "D306",
+    "D310"
+   ],
+   "caveats": [
+    "20 exact zeros (D129, D137, D172, D173, D187, D199, D242, D244, D252, D254, D262, D264, D275, D276, D281, D282, D292, D298, D306, D310) are established from the graphs in this inventory's private evidence (colour algebra or native scaleless test) but are not yet recorded publicly, so under the item-9 rule they are not counted complete."
+   ],
+   "in_flight": [],
+   "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 colour zeros.",
+   "needs": [
+    "non-planar two-loop sectors with an open massive line (6-8 lines); the gg non-planar sector-126 work (native mask 222/254 feeds for D0496 at n_l^0) is the closest built machinery",
+    "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
+   ],
+   "representative_graphs": [
+    {
+     "id": "7fc6997c4585b76d5d7bf9ed0bf93404",
+     "name": "D471",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "8 distinct denominators; Higgs inside a loop; loops on light and top lines; colour CF2+CFCA+CA2"
+    },
+    {
+     "id": "807ef67117aa27a17a7473cf879b6348",
+     "name": "D403",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; colour CF2+CFCA+CA2"
+    },
+    {
+     "id": "bf1649cebcb481fdba73508e3c3b4590",
+     "name": "D129",
+     "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+     "why": "6 distinct denominators; identically zero colour (exact zero); colour zero"
+    }
+   ],
+   "members": [
+    "D129",
+    "D137",
+    "D172",
+    "D173",
+    "D187",
+    "D199",
+    "D242",
+    "D244",
+    "D252",
+    "D254",
+    "D262",
+    "D264",
+    "D275",
+    "D276",
+    "D281",
+    "D282",
+    "D292",
+    "D298",
+    "D306",
+    "D310",
+    "D313",
+    "D320",
+    "D325",
+    "D403",
+    "D417",
+    "D471",
+    "D472",
+    "D473",
+    "D474",
+    "D478",
+    "D479",
+    "D480",
+    "D481",
+    "D491",
+    "D495",
+    "D506",
+    "D508",
+    "D517",
+    "D519",
+    "D525",
+    "D526",
+    "D533",
+    "D535",
+    "D542",
+    "D547",
+    "D556",
+    "D564",
+    "D635",
+    "D637",
+    "D638",
+    "D643",
+    "D650",
+    "D651",
+    "D654",
+    "D670",
+    "D688",
+    "D718"
+   ],
+   "colour_structures": {
+    "zero": 20,
+    "CFCA+CA2": 3,
+    "CF2+CFCA+CA2": 32,
+    "CF2+CFCA": 2
+   },
+   "denominator_counts": {
+    "6": 10,
+    "7": 27,
+    "8": 20
+   },
+   "planar_outer_face": {
+    "False": 57
+   },
+   "graphs_with_ghost_loops": 0,
+   "graphs_with_subleading_colour": 34,
+   "sources": [
+    {
+     "path": "src/two_loop/inventory.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+    },
+    {
+     "path": "src/families.rs",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "public generate_qcd process definition"
+    },
+    {
+     "commit": null,
+     "how_counted": "private evidence (not public)"
+    }
+   ]
+  }
+ ],
+ "first_bounded_step": {
+  "done_here": "Census of the cell with native routes (this file, private evidence until published): 639 graphs, 12 families, exact colour and planarity per graph. The 23 single-heavy chains were released at 0f5fafb (12 complete, 11 partial).",
+  "next": "An independent one-loop open-top current at the archived event (closes the 11 class (a) chains and the bubble x T1 products); then the 60 pure-gauge chains, which also need T1 through eps^2 for the 22 Vq1 x T1 graphs."
+ },
+ "consistency": {
+  "family_counts_sum": 639,
+  "equals_total": true,
+  "unclassified": 0,
+  "overlaps": [],
+  "public_counts_reconciled": {
+   "single heavy 156 (benchmarks/two-loop-family-inventory.json)": "23 + 16 + 61 + 24 + 32 = 156",
+   "double heavy 6 (double-heavy census)": "same six stable ids",
+   "linear 87 (n_l^1 inventory)": "same 87 stable ids in this generation (outside this cell)",
+   "fermionic total 251 (public one-flavour generation)": "728 - 477 = 251",
+   "five-flavour fermionic 647 (double-heavy README)": "156 + 6 + 5 x 87 + 25 x 2 = 647",
+   "single heavy 156 (route records, 0f5fafb)": "156 public route records identical to this inventory's; 23 + 77 + 56 = (23) + (16 + 61) + (24 + 32)"
+  },
+  "not_reconciled": [
+   {
+    "what": "950 two-loop representatives per light flavour (SCOUTING.md)",
+    "value_a": 950,
+    "value_b": 639,
+    "why": "950 counts symmetrised, numerator-grouped GammaLoop representatives of the whole d dbar amplitude with five internal light species; 639 counts fixed-label directed routes without a closed light loop. The labelled five-flavour total would be 477 + 647 = 1,124 graphs (derived, not generated); no public map relates it to 950."
+   },
+   {
+    "what": "mask-254 feed T1[80,81] (38704c4), cited as n_l^0 work",
+    "value_a": "gluon channel (D0937/D0939 at n_l^1, D0496 at n_l^0)",
+    "value_b": "q qbar",
+    "why": "the release is gluon fusion; it contributes shared T1 machinery but no q qbar graph"
+   },
+   {
+    "what": "pure-gauge and unit single-heavy UV additions (38beb99)",
+    "value_a": "counterterm insertions",
+    "value_b": "bare two-loop graphs",
+    "why": "UV additions are not graphs of this inventory; they do not change any status"
+   }
+  ],
+  "status_totals": {
+   "complete": 18,
+   "partial": 11,
+   "in_progress": 0,
+   "not_started": 610
+  }
+ },
+ "caveats": [
+  "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs and the 12 class (b) top-bubble chains; the 11 class (a) chains are public but partial. No ledger task or cluster job is producing any other graph of this cell (ledger checked 2026-12-10).",
+  "The pure-gauge and single-heavy UV additions (38beb99) and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
+  "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
+  "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",
+  "Display names (Dnnn) are those of the 728-graph generation set and differ from names in the public fermion-filtered inventories; stable ids agree.",
+  "Twenty pure-gauge graphs factorise into two one-loop blocks away from the s-channel gluon; they are listed in the descriptions of gauge-top-line and gauge-cross-line-planar.",
+  "The parent census (all 639 graphs) has been reproduced graph by graph by the independent audit of this inventory, which is private; the public chain release still describes the census as private and under audit."
+ ]
+}

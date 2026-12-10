@@ -1,0 +1,933 @@
+{
+ "schema": "pp-tth-remaining-inventory-v1",
+ "cell": "qqbar-two_loop_born-1",
+ "as_of": {
+  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "utc": "2026-12-10T07:47:08Z"
+ },
+ "unit": "graphs",
+ "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
+ "total": {
+  "count": 87,
+  "how_counted": "All 87 routes of the native one-flavour inventory: pp_tth generate_flavours(Qqbar, 1) (FermionLoopCountRange 1..2, SelfEnergy filter, fixed labels, HEPKit cd79757a), selection 'linear' = exactly one closed light-quark trace (79 light-only + 8 light+top). The five-flavour inventory (qqbar-native-five.json.gz) has 435 = 5 x 87 routes.",
+  "source": {
+   "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+   "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+   "sha256": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9"
+  }
+ },
+ "families": [
+  {
+   "id": "s-channel-bubble-chain-gluon-ghost",
+   "title": "Light bubble chained with a gluon or ghost bubble on the s-channel gluon",
+   "description": "One-particle-reducible: the s-channel gluon carries a closed light-quark bubble and a separate gluon (two g g g vertices) or ghost bubble in either order; tree top line with the Higgs on t or tbar. Colour C_A T_F. Planar.",
+   "count": 8,
+   "status": "complete",
+   "progress": {
+    "complete": 8,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "12 bare light-bubble bridge partners, signed finite Born interference per unit n_l",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and authors' 1 TeV events, eps^-2..eps^0 (eps^1 anchors), bare HV, Feynman gauge"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "README section 'Independent review': first-principles 60-digit oracle for all 12 graphs and five one-loop factors through eps^2, both events and scales (totals within 2.69e-15 relative), plus MadLoop 3.7.0 on the summed one-loop factors per helicity",
+     "kind": "independent",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/README.md"
+    },
+    {
+     "what": "review oracle totals and items",
+     "kind": "independent",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/review-oracle60.json"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Nothing for the finite bare Feynman-gauge value of these graphs. They are not separately gauge invariant; only the full 87-route sum (plus UV) is physical.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "7fabd43c620d3009b026387be27f118c",
+     "name": "D000",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "ghost bubble then light bubble (Vq0|Bgh|Bq|T0)"
+    },
+    {
+     "id": "3468fcf6cc4a642beaef0b8cdb1afaee",
+     "name": "D012",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "gluon bubble then light bubble (Vq0|Bg|Bq|T0)"
+    }
+   ],
+   "members": [
+    "D000",
+    "D001",
+    "D002",
+    "D003",
+    "D012",
+    "D013",
+    "D015",
+    "D016"
+   ],
+   "colour_structures": {
+    "CATF": 8
+   },
+   "denominator_counts": {
+    "4": 8
+   },
+   "planar_outer_face": {
+    "True": 8
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "one-loop-incoming-vertex-x-light-bubble",
+   "title": "One-loop incoming q qbar g vertex times light bubble",
+   "description": "Reducible: one-loop correction of the incoming q qbar g* vertex (Abelian gluon exchange, (C_F - C_A/2) T_F, or non-Abelian g g g triangle, C_A T_F) followed by a light bubble on the s-channel gluon; tree top line.",
+   "count": 4,
+   "status": "complete",
+   "progress": {
+    "complete": 4,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "same 12-partner release (D030, D035, D094, D102)",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/results.json",
+     "board_post": null,
+     "scope": "archived 500 GeV and authors' 1 TeV, bare HV, Feynman gauge"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "README section 'Independent review': first-principles 60-digit oracle for all 12 graphs and five one-loop factors through eps^2, both events and scales (totals within 2.69e-15 relative), plus MadLoop 3.7.0 on the summed one-loop factors per helicity",
+     "kind": "independent",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/README.md"
+    },
+    {
+     "what": "review oracle totals and items",
+     "kind": "independent",
+     "commit": "f2ffd52a98a7f3e8c03cdc203a2d23f6a476b420",
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/review-oracle60.json"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Nothing for the finite bare Feynman-gauge value.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "a34433dc1e937f1ba8d4b3326018683e",
+     "name": "D094",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Abelian incoming vertex x light bubble"
+    },
+    {
+     "id": "6be738a3ccac6fe96021576939fc57fc",
+     "name": "D030",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "non-Abelian (g g g) incoming vertex x light bubble"
+    }
+   ],
+   "members": [
+    "D030",
+    "D035",
+    "D094",
+    "D102"
+   ],
+   "colour_structures": {
+    "CATF": 2,
+    "CFTF+CATF": 2
+   },
+   "denominator_counts": {
+    "5": 4
+   },
+   "planar_outer_face": {
+    "True": 4
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "light-bubble-x-one-loop-top-current",
+   "title": "Light bubble times one-loop open top current",
+   "description": "Reducible chain Vq0|Bq|T1: tree incoming vertex, light bubble on the s-channel gluon, and the complete one-loop g* -> t tbar H current (vertex, self-energy and box/pentagon one-loop topologies on the top side). Colours C_F T_F, C_A T_F and (C_F - C_A/2) T_F.",
+   "count": 11,
+   "status": "complete",
+   "progress": {
+    "complete": 11,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "11 bare light-bubble x open-top-current graphs per unit n_l",
+     "commit": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+     "path": "benchmarks/qqbar-bridge-top-current/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and authors' 1 TeV, bare HV; soft boxes D125/D126 eps^1 anchored independently in e75807f; signed 23-graph union 806e96a"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "per-graph review column (independent transverse eps^1) and the independent analytic Pi(s) oracle route in the release README",
+     "kind": "independent",
+     "commit": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
+     "path": "benchmarks/qqbar-bridge-top-current/README.md"
+    },
+    {
+     "what": "independent eps^1 for the soft boxes D125/D126 at 1 TeV (code sharing only momenta and Born)",
+     "kind": "independent",
+     "commit": "e75807f0d4bee63b72c9d979485fed31a96f1fb8",
+     "path": "benchmarks/qqbar-bridge-soft-box-check/README.md"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [
+    "At 1 TeV the native soft-box eps^1 of D125/D126 differs from the independent value by 1.17e-4 and 2.65e-5 relative (fails the 2e-6 per-graph rule); replacing them shifts the 11-graph total by at most 0.19 of its modelled error (e75807f); central values unchanged."
+   ],
+   "in_flight": [],
+   "remains": "Nothing for the finite bare Feynman-gauge value.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "b91370a43765c42d2602d982e5751b48",
+     "name": "D125",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "soft box on the top side (independently re-checked)"
+    },
+    {
+     "id": "15458ecb913b40674af08aca18765146",
+     "name": "D127",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "one-loop top-line vertex next to the light bubble"
+    }
+   ],
+   "members": [
+    "D042",
+    "D045",
+    "D048",
+    "D125",
+    "D126",
+    "D127",
+    "D129",
+    "D143",
+    "D148",
+    "D155",
+    "D158"
+   ],
+   "colour_structures": {
+    "CATF": 3,
+    "CFTF+CATF": 4,
+    "CFTF": 4
+   },
+   "denominator_counts": {
+    "6": 3,
+    "5": 6,
+    "4": 2
+   },
+   "planar_outer_face": {
+    "True": 11
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "mixed-light-top-nl-nh",
+   "title": "Mixed light-top (n_l n_h) graphs",
+   "description": "One closed light and one closed top loop: both vacuum polarisations on the s-channel gluon (either order), or the Higgs on a closed top triangle with a light bubble on an attached gluon. Colour T_F^2. Gauge-invariant subset.",
+   "count": 8,
+   "status": "complete",
+   "progress": {
+    "complete": 8,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "complete n_l n_h quark-channel finite coefficient (Higgs on open or closed top line)",
+     "commit": "cffa780595f30e3abba0b8f183d7149c5850a55e",
+     "path": "benchmarks/two-loop-mixed-fermions.json",
+     "board_post": null,
+     "scope": "archived 500 GeV benchmarks (mu^2 = 1 GeV^2) and Agarwal et al. points, bare and UV-renormalised, HV and CDR"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "comparison with the published n_l n_h coefficients of Agarwal et al. (arXiv:2402.03301, Appendix A.6, Tables 1-2), recorded in the benchmark's reference field",
+     "kind": "external",
+     "commit": "cffa780595f30e3abba0b8f183d7149c5850a55e",
+     "path": "benchmarks/two-loop-mixed-fermions.json"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Nothing.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "5c5cf82fff8e676fde9e154856b113de",
+     "name": "D140",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "light and top bubbles in series on the s-channel gluon"
+    },
+    {
+     "id": "58cd703ee5963c2a78dc91d51f7e2c13",
+     "name": "D141",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Higgs on the closed top triangle, light bubble on an attached gluon"
+    }
+   ],
+   "members": [
+    "D140",
+    "D141",
+    "D142",
+    "D149",
+    "D150",
+    "D152",
+    "D154",
+    "D159"
+   ],
+   "colour_structures": {
+    "TF2": 8
+   },
+   "denominator_counts": {
+    "4": 4,
+    "5": 4
+   },
+   "planar_outer_face": {
+    "True": 8
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "s-channel-gluon-two-loop-self-energy",
+   "title": "Two-loop s-channel gluon self-energy with a light loop",
+   "description": "1PI two-loop gluon polarisation between the q qbar g* vertex and the tree top line: light loop with an internal quark self-energy or exchanged gluon, light triangle with g g g, gluon loop with a light bubble, and two scaleless four-gluon tadpoles. Colours C_F T_F, C_A T_F.",
+   "count": 14,
+   "status": "complete",
+   "progress": {
+    "complete": 14,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "14 directed routes in full colour (12 nonzero, 2 exact zeros), bare signed 2<B|M2> per unit n_l through eps^1",
+     "commit": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+     "path": "benchmarks/qqbar-light-gluon-polarization14/README.md",
+     "board_post": 244,
+     "scope": "both events and scales, raw and exp measures, Feynman gauge; supersedes the C_F T_F projection of the historic six"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "independent review: exact D-dimensional forms reproduce the reviewer's exact strings (fragments and SU(3) total); literature MS-bar finite parts and Z3 poles; README states no external per-graph check",
+     "kind": "independent",
+     "commit": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+     "path": "benchmarks/qqbar-light-gluon-polarization14/README.md"
+    },
+    {
+     "what": "reviewer's exact results",
+     "kind": "independent",
+     "commit": "889d7b6e15b3ca51f6b712fdd415a1a32b5d7442",
+     "path": "benchmarks/qqbar-light-gluon-polarization14/fixtures/reviewer-exact.json"
+    }
+   ],
+   "exact_zero_members": [
+    "D086",
+    "D087"
+   ],
+   "caveats": [
+    "D086 and D087 are proven scaleless four-gluon tadpoles (exact_zero) from the native family geometry.",
+    "The C_A T_F part is gauge-parameter dependent; it is a Feynman-gauge building block."
+   ],
+   "in_flight": [],
+   "remains": "Nothing for the finite bare Feynman-gauge value (its C_A T_F part is gauge dependent).",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "410e49c37a2fe94f307f0f631410c756",
+     "name": "D091",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "light loop with quark self-energy insertion (C_F T_F)"
+    },
+    {
+     "id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+     "name": "D031",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "light triangle with a g g g vertex (C_A T_F)"
+    },
+    {
+     "id": "42c31d674c5d96cd54294e7b5db0b880",
+     "name": "D014",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "gluon loop with a light bubble on one line"
+    }
+   ],
+   "members": [
+    "D014",
+    "D017",
+    "D031",
+    "D033",
+    "D036",
+    "D038",
+    "D086",
+    "D087",
+    "D091",
+    "D092",
+    "D093",
+    "D099",
+    "D100",
+    "D101"
+   ],
+   "colour_structures": {
+    "CATF": 8,
+    "CFTF": 4,
+    "CFTF+CATF": 2
+   },
+   "denominator_counts": {
+    "4": 6,
+    "5": 6,
+    "3": 2
+   },
+   "planar_outer_face": {
+    "True": 14
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "coupled-incoming-vertex-light-loop",
+   "title": "Two-loop incoming q qbar g vertex with a light loop",
+   "description": "Coupled two-loop corrections of the incoming vertex: closed light triangle, g g g vertex with a dressed internal gluon (C_A T_F), and the Abelian exchange with a light bubble D098/D106 ((C_F - C_A/2) T_F); tree top line.",
+   "count": 10,
+   "status": "complete",
+   "progress": {
+    "complete": 10,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "eight coupled non-Abelian incoming-vertex graphs, bare signed 2<B|M2> per unit n_l through eps^1",
+     "commit": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+     "path": "benchmarks/qqbar-incoming-nonabelian/README.md",
+     "board_post": 241,
+     "scope": "both events and scales, Mellin-Barnes and IBP checks, independent review"
+    },
+    {
+     "what": "D098/D106 bare full-colour finite value (light polarisation on the gluon joining the incoming quarks)",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
+     "board_post": null,
+     "scope": "archived 500 GeV, mu^2 = 1 GeV^2; recomputed as the 104ebe5 control"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "README 'The five review items' and independent Mellin-Barnes anchors of the light-triangle top sector (eight graphs)",
+     "kind": "independent",
+     "commit": "104ebe553cf1aa4ed1c222be8cab6403bd867b38",
+     "path": "benchmarks/qqbar-incoming-nonabelian/README.md"
+    },
+    {
+     "what": "D098/D106: comparison with the published spacelike two-loop series (hep-ph/0507061) and five finite-dimension controls",
+     "kind": "external",
+     "commit": "cffa780595f30e3abba0b8f183d7149c5850a55e",
+     "path": "benchmarks/two-loop-incoming-quark-vertex.json"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Nothing for the finite bare Feynman-gauge value.",
+   "needs": [],
+   "representative_graphs": [
+    {
+     "id": "116608dd2fe537eb953fb6fb521a3b42",
+     "name": "D096",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "closed light triangle on the incoming vertex"
+    },
+    {
+     "id": "9a6b855d24011a097e77176684e4bc1c",
+     "name": "D032",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "g g g incoming vertex with a dressed internal gluon"
+    },
+    {
+     "id": "7b8171dbccf7da2b6ad8b3c3cfff2c62",
+     "name": "D098",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Abelian exchange dressed by a light bubble"
+    }
+   ],
+   "members": [
+    "D032",
+    "D034",
+    "D037",
+    "D039",
+    "D096",
+    "D097",
+    "D098",
+    "D104",
+    "D105",
+    "D106"
+   ],
+   "colour_structures": {
+    "CATF": 4,
+    "CFTF+CATF": 6
+   },
+   "denominator_counts": {
+    "5": 6,
+    "6": 4
+   },
+   "planar_outer_face": {
+    "True": 10
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "top-line-dressed-gluon",
+   "title": "Top-line corrections with a light-bubble-dressed gluon",
+   "description": "q qbar on one vertex; one-loop top-line vertex or self-energy corrections (Higgs vertex, g t t vertex, top self-energy) whose internal gluon carries a light bubble. Colours C_F T_F and (C_F - C_A/2) T_F.",
+   "count": 8,
+   "status": "partial",
+   "progress": {
+    "complete": 0,
+    "partial": 8,
+    "in_progress": 0,
+    "not_started": 0
+   },
+   "public": [
+    {
+     "what": "same eight IDs in full colour with longitudinal pieces, bare HV",
+     "commit": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d",
+     "path": "benchmarks/qqbar-topline-eight-bubble/README.md",
+     "board_post": null,
+     "scope": "three events through eps^1 (docs 9502f7e); C_F T_F projection e68e02d at 500 and 750 GeV"
+    }
+   ],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [
+    "Public on origin/main, but the release README records an independent anchor (codes R and P) only for the C_F g_mu nu fragments at 500 and 750 GeV; the longitudinal pieces, the 1 TeV event and eps^1 are internally tested only, so under the item-9 rule every graph is partial."
+   ],
+   "in_flight": [],
+   "remains": "A publicly documented independent check of the longitudinal pieces (which carry the -C_A T_F/2 completion of D131, D132, D151, D160) at the archived event. The gauge-invariant -C_A T_F/2 sum also needs the six non-Abelian top-vertex graphs.",
+   "needs": [
+    "independent second evaluation of the longitudinal k_mu k_nu / (-k^2)^(2+eps) pieces of the dressed propagator for all eight graphs, published with what was compared"
+   ],
+   "representative_graphs": [
+    {
+     "id": "e1e3dca2c30420d9f3c884d7a4910d4c",
+     "name": "D128",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Higgs-vertex correction with dressed gluon"
+    },
+    {
+     "id": "161c8e6c6008e05bc85b554c3924e05a",
+     "name": "D131",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "g t t vertex correction (extra -C_A T_F/2)"
+    },
+    {
+     "id": "ff3ff5e96c91ce73289846f6cf22159a",
+     "name": "D144",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "top self-energy with dressed gluon"
+    }
+   ],
+   "members": [
+    "D128",
+    "D130",
+    "D131",
+    "D132",
+    "D144",
+    "D151",
+    "D156",
+    "D160"
+   ],
+   "colour_structures": {
+    "CFTF": 4,
+    "CFTF+CATF": 4
+   },
+   "denominator_counts": {
+    "5": 4,
+    "6": 2,
+    "4": 2
+   },
+   "planar_outer_face": {
+    "True": 8
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "nonabelian-top-vertex-light-bubble",
+   "title": "Non-Abelian g* g g top vertex with a light bubble",
+   "description": "q qbar on one vertex; the s-channel gluon splits through a g g g vertex into two gluons attached to the top line (one-loop non-Abelian top vertex, Higgs inside or outside the loop), one of them dressed by a light bubble. Colour i C_A T_F (from f^{abc}). Planar, 5-6 denominators.",
+   "count": 6,
+   "status": "in_progress",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 6,
+    "not_started": 0
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [
+    {
+     "what": "bare Born interference of the six top-side three-gluon routes D040, D041, D043, D044, D046, D047: computed privately at both events (the planned closed-form second route was not built; the producer lists this first); not yet reviewed"
+    }
+   ],
+   "remains": "Numerator projection, reduction and finite Born interference of all six graphs are computed privately; an independent review (and a second route) and a public release remain.",
+   "needs": [
+    "numerator: g g g vertex x top line with dressed gluon, d-dimensional, 16 helicities",
+    "reduction: two-loop vertex/box sectors with one massless bubble insertion (5-6 lines), equivalent to one-loop triangles/boxes with one propagator at index 1+eps; reachable from the T1 penta-box family or by direct fractional-index integration as used for the eight top-line graphs",
+    "masters: same top-side subgraph as gg s-channel graphs where the beams fuse into g*; the gg light T1 bank (benchmarks/two-loop-D0937-planar-daughters.json) may be shared, but no public map from these routes to it exists"
+   ],
+   "representative_graphs": [
+    {
+     "id": "abee8f5975eabd9c2559adc3b37a0e43",
+     "name": "D040",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Higgs inside the non-Abelian loop (6 denominators)"
+    },
+    {
+     "id": "e92aad2763f290924a031643da01c2d1",
+     "name": "D043",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "Higgs outside the loop (5 denominators)"
+    }
+   ],
+   "members": [
+    "D040",
+    "D041",
+    "D043",
+    "D044",
+    "D046",
+    "D047"
+   ],
+   "colour_structures": {
+    "CATF": 6
+   },
+   "denominator_counts": {
+    "6": 2,
+    "5": 4
+   },
+   "planar_outer_face": {
+    "True": 6
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "light-triangle-to-top-line",
+   "title": "Light-quark triangle coupling the s-channel gluon to the top line",
+   "description": "q qbar on one vertex; the s-channel gluon enters a closed light-quark triangle whose two other gluons attach to the top line (Higgs between them or outside). Three Furry orientation pairs. Colour C_F T_F and C_A T_F (d and f parts of Tr T^a T^b T^c). Planar, 6-7 denominators.",
+   "count": 6,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 6
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all six graphs.",
+   "needs": [
+    "numerator: closed light-quark trace with three vector vertices, both orientations (Furry pairing)",
+    "reduction: massless triangle subloop; the public light-triangle rule (benchmarks/two-loop-triangle-rule.json) is derived for gg eight-line graphs, and its transfer to these 6-7 line q qbar graphs is not shown; daughters in T1-type families",
+    "masters: T1 penta-box family and its crossings, shared with the gg n_l^1 programme"
+   ],
+   "representative_graphs": [
+    {
+     "id": "e4b350e0fcd8d98cd4a6c4ad242b98c3",
+     "name": "D111",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "light triangle, Higgs between the two top-line gluons (7 denominators)"
+    },
+    {
+     "id": "a10c5ff829016442f9502d2d4ab34d51",
+     "name": "D117",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "light triangle, Higgs outside (6 denominators)"
+    }
+   ],
+   "members": [
+    "D111",
+    "D112",
+    "D117",
+    "D118",
+    "D123",
+    "D124"
+   ],
+   "colour_structures": {
+    "CFTF+CATF": 6
+   },
+   "denominator_counts": {
+    "7": 2,
+    "6": 4
+   },
+   "planar_outer_face": {
+    "True": 6
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "light-bubble-boxes",
+   "title": "Light-bubble-dressed boxes between light and top lines",
+   "description": "One-loop box with one gluon on the incoming light line and one on the top line exchanged twice, one exchanged gluon dressed by a light bubble; Higgs on the open top line outside the loop. Direct and crossed attachments. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. Planar (outer face), 6 denominators.",
+   "count": 8,
+   "status": "in_progress",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 8,
+    "not_started": 0
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [
+    {
+     "what": "pilot pair of light-bubble-dressed cross-line boxes D113 and D120 with a collinear-safe 1+eps kernel: computed privately at both events (39 of 40 checks pass; one cross-grid comparison misses its threshold); not yet reviewed"
+    },
+    {
+     "what": "the other six light-bubble-dressed cross-line boxes D114, D115, D116, D119, D121, D122: production running with the pilot's kernel"
+    }
+   ],
+   "remains": "D113 and D120 are computed privately (review pending); the other six are in production. All eight need a reviewed public finite Born interference.",
+   "needs": [
+    "numerator: two light-line and two top-line vertices with one dressed gluon",
+    "reduction: six-line two-loop box sectors with a massless bubble; D113 is the first 6-line coupled graph without a direct T1 embedding at fixed labels (benchmarks/two-loop-planar-family-coverage.json), so beam/top crossings of T1 or a new family map are needed",
+    "masters: T1 crossings; physical transport (RustFlow) to the archived event"
+   ],
+   "representative_graphs": [
+    {
+     "id": "8610e30e182b55f8ed8f05a5162604ab",
+     "name": "D113",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "direct box with dressed gluon (no direct T1 embedding)"
+    },
+    {
+     "id": "24f674765cfae34027514723ac2c0d93",
+     "name": "D119",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "box with the Higgs on the other top leg"
+    }
+   ],
+   "members": [
+    "D113",
+    "D114",
+    "D115",
+    "D116",
+    "D119",
+    "D120",
+    "D121",
+    "D122"
+   ],
+   "colour_structures": {
+    "CFTF+CATF": 8
+   },
+   "denominator_counts": {
+    "6": 8
+   },
+   "planar_outer_face": {
+    "True": 8
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  },
+  {
+   "id": "penta-bubble",
+   "title": "Penta-bubble: pentagon between light and top lines with a light bubble",
+   "description": "One-loop pentagon (two light-line, three top-line vertices including the Higgs) with one exchanged gluon dressed by a light bubble. Seven denominators. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. D108 pinches to the published six-line T~2 (PentaBubble), D109 to its crossing.",
+   "count": 4,
+   "status": "not_started",
+   "progress": {
+    "complete": 0,
+    "partial": 0,
+    "in_progress": 0,
+    "not_started": 4
+   },
+   "public": [],
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [],
+   "in_flight": [],
+   "remains": "Numerator projection, reduction and finite Born interference of all four graphs (only scalar masters and numerator sampling are public).",
+   "needs": [
+    "numerator: D108 full numerator sampling exists (D = 6,7,8, 7.23 s; TWO_LOOP_LIGHT_FLAVOUR.md)",
+    "reduction: seven-line two-loop five-point sectors into T~2 / T1 (and crossed) masters",
+    "masters: published T~2 and T1 scalar systems already transported by RustFlow from the AMFlow boundary (public); D107/D110 lack a direct T1 embedding (first unmatched 7-line graph D107)"
+   ],
+   "representative_graphs": [
+    {
+     "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+     "name": "D108",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "T~2 PentaBubble pinch"
+    },
+    {
+     "id": "e5b7ba44f2f025620a19cae1719f3aed",
+     "name": "D109",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "crossed penta-bubble pinch"
+    },
+    {
+     "id": "e5f45ebef02eda123878b2865f85a8e5",
+     "name": "D107",
+     "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "why": "pentagon without a direct T1 embedding"
+    }
+   ],
+   "members": [
+    "D107",
+    "D108",
+    "D109",
+    "D110"
+   ],
+   "colour_structures": {
+    "CFTF+CATF": 4
+   },
+   "denominator_counts": {
+    "7": 4
+   },
+   "planar_outer_face": {
+    "True": 4
+   },
+   "sources": [
+    {
+     "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+     "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+     "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+    }
+   ]
+  }
+ ],
+ "consistency": {
+  "family_counts_sum": 87,
+  "equals_total": true,
+  "unclassified": 0,
+  "overlaps": [],
+  "public_counts_reconciled": {
+   "12 bridge partners (f2ffd52)": "= 8 bubble chains + 4 incoming-vertex x bubble",
+   "11 bridge x top current (aca4b4d)": "= family light-bubble-x-one-loop-top-current",
+   "23 union (806e96a)": "= 12 + 11 on disjoint IDs",
+   "14 s-channel polarisation routes (889d7b6)": "= family s-channel-gluon-two-loop-self-energy",
+   "8 coupled non-Abelian incoming (104ebe5)": "8 of the 10 in coupled-incoming-vertex-light-loop; the other two are D098/D106",
+   "8 top-line graphs (e68e02d / 5623f7e)": "= family top-line-dressed-gluon",
+   "56 coupled": "14 + 10 + 8 + 6 + 6 + 8 + 4",
+   "87 = 12 + 11 + 8 (n_l n_h) + 56": "yes"
+  },
+  "not_reconciled": [
+   {
+    "what": "950 two-loop representatives per light flavour (SCOUTING.md, benchmarks/graph-census.tsv)",
+    "value_a": 950,
+    "value_b": 87,
+    "why": "Different unit and scope: 950 counts GammaLoop symmetrised and numerator-grouped representatives of the whole two-loop d dbar amplitude with five internal light species (all n_l powers); 87 counts fixed-label directed routes with exactly one closed light trace of one species. No public map between the two exists."
+   }
+  ],
+  "status_totals": {
+   "complete": 55,
+   "partial": 8,
+   "in_progress": 14,
+   "not_started": 10
+  }
+ },
+ "caveats": [
+  "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
+  "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
+  "Of the 24 open graphs, 14 are in progress: the six non-Abelian top-vertex routes and the D113/D120 pair are computed privately and await review, and the other six cross-line boxes are in production; 10 are not started (6 light-triangle, 4 penta-bubble). Ledger checked 2026-12-10 07:28 UTC.",
+  "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
+  "Context only: the complete native one-loop quark-channel calculation (33 masters) became public after this count, at origin/main 33d2f948d4d8230fc053869a81802ef370b11bf8 (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
+  "Board post numbers are given only where the ledger records them (241, 244); others are null."
+ ]
+}

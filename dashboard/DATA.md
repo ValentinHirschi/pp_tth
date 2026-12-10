@@ -52,6 +52,47 @@ git archive HEAD dashboard | tar -x -C "$replay_dir"
 GIT_DIR="$repo_objects" python3 -B "$replay_dir/dashboard/generate.py" --check
 ```
 
+## Remaining-work inventory
+
+The "Remaining work, graph by graph" section shows the progress of every Born × two-loop cell in graphs, directly below the coverage flags (owner requests, board #250 and #255). Its inputs are public copies of the remaining-work inventories, committed in `dashboard/remaining/`: graph views with schema `pp-tth-remaining-inventory-v1`, plus an optional method view `pp-tth-remaining-ingredients-v1`. Before committing, the copies are stripped of internal task keys and private file names. When the directory is absent, `data.json` has no `remaining` block and the page hides the section.
+
+| File in `dashboard/remaining/` | Content |
+| --- | --- |
+| `<milestone id>.json` | Graph view for each Born × two-loop cell whose milestone is `partial` or `open`, e.g. `gg-two_loop_born-0.json`. A complete cell takes no file. |
+| `<milestone id>-items.jsonl` | Per-graph table: `graph_id`, `name`, `family`, `status`, and for an in-progress graph one public `note` (`computed privately; independent review pending` or `production running`). The generator recounts every family from it, and the page lists a family's graphs when it is opened. |
+| `families.json` | Families view (`"view": "families"`): the same graphs partitioned once into treatment groups and, for those that need a two-loop integral family, into maximal families. Every count carries one of the declared `labels`. |
+| `history.jsonl` | Dated progress log: one line per cell and dashboard update (`date`, `origin_main` of the update, `inventory_as_of`, the four counts). Lines are appended, never rewritten or back-filled. |
+| `ingredients.json` | Optional method view: reductions, boundaries, transport, numerators, renormalisation and assembly. Not published at present. |
+| `renders/render-manifest.json`, `renders/*.svg` | HEPKit drawings, one SVG per representative graph. The manifest holds a list (top level, or under `renders`) of `{cell, graph_id, file, sha256}`. `cell` may be omitted when the graph ID is unique. |
+| `renders/missing.json` | Representative graphs that deliberately have no drawing yet, with the public reason. The page shows a "No drawing yet" placeholder for them. |
+
+To publish an update, refresh the copies, append one line per cell to `history.jsonl`, then regenerate and check:
+
+```sh
+python3 -B dashboard/generate.py
+python3 -B dashboard/generate.py --check
+python3 -B -m unittest dashboard/tests/test_remaining.py
+```
+
+`generate.py` validates the copies and fails, including under `--check`, on any of the following:
+
+- **Status vocabulary.** A status outside `complete`, `partial`, `in_progress`, `not_started`. A family marked `complete` or `not_started` whose progress says otherwise.
+- **Partition.** Family counts that do not sum to `total.count`. A `progress` that does not sum to its `count`. A consistency block that does not record the same sum with `equals_total: true`, the `unclassified` family's count and `overlaps: []`. A `status_totals` that disagrees with the families.
+- **Overlap.** A duplicate family ID. A representative graph listed in two families. An items table that lists a graph twice, disagrees with a family's progress, or gives a note other than the two public ones (or a note on a graph that is not in progress).
+- **Families view.** Per-cell counts that differ from the graph views. Treatment groups or maximal families that do not partition the graphs, cell by cell. Master counts without the `unaudited producer count` label, or per-family graph counts without the `assigned` label. Exact zeros without a public record that are not `not_started`.
+- **History.** A missing file, lines out of date order, or a newest line per cell that differs from the counts shown.
+- **Missing source.** A count without at least one source pinned to a full 40-hex commit. A cited path that is not tracked at its commit. A cited commit that is not an ancestor of the inventory's `as_of.origin_main`. A `sha256` that does not match. A measured cost without a value in `s`, `CPU s` or `GiB`, or without its source.
+- **Drawings.** A representative graph that has no render and is not listed in `missing.json`. A family with no drawing at all unless all of its representatives are listed. A listed graph that does have a render. A render that belongs to no representative. An SVG that is not well-formed, lacks a `viewBox`, declares a DOCTYPE, exceeds 256 KiB, or contains elements, event handlers, `href`s or CSS that reach outside the drawing.
+- **Files.** A missing graph view for a partial or open Born cell. An inventory file for a complete cell.
+
+The generator expands the inventories' path shorthand: `a; b` lists several files, `dir/{x,y}/f` expands braces, and a trailing `/` names a tracked directory. A source with `commit: null` is private evidence. It counts in `private_sources` but is never linked, and every count still needs one pinned source. Internal task keys in work-in-progress entries are never copied to `data.json`. Each entry is tagged `in_review` or `in_production` only when its own wording says so.
+
+The overview lists all six Born × two-loop cells. A cell with a graph view shows its total and four counts; a complete cell shows no count, because no public census file is pinned for it. The one-loop square is shown as a separate line from its six milestone statuses. The generator sorts each cell's families, and the maximal families, least complete first. The 18 milestone statuses are never read from or changed by the inventory, and no sum is presented as a channel or amplitude total.
+
+Drawings are embedded once in `data.json` (`remaining.drawings`, keyed by stable graph ID), because the origin serves only a fixed list of files. Each family row shows its first drawn representative as a lazily decoded `data:` image without any click. Opening a family shows its other drawings and builds its per-graph list. Images in `data:` URLs cannot run script.
+
+The tests in `dashboard/tests/` use synthetic fixtures written to a temporary directory (`remaining_fixtures.py`). Never copy fixtures into `dashboard/remaining/`. `render_check.mjs` drives a headless Chromium over the DevTools protocol against a local preview of the page, at four widths. It checks for horizontal scroll and external requests. It checks that every collapsed family row shows a drawing, or the declared placeholder, and that the overview's four numbers and bar segments add up to each total. It also checks keyboard access to families, drawing decoding, and that the per-graph lists cover every graph.
+
 ## Native campaign observations
 
 [observe_campaigns.py](observe_campaigns.py) reads the local campaigns separately. The host can call `observe()` during a dashboard request and cache the returned JSON for five minutes. A standalone invocation writes the same public shape atomically.
