@@ -1,0 +1,102 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage2/costs/1",
+ "producer": {
+  "note": "single core per process, local machine; wall seconds summed from the producer's run records",
+  "route_A_graphs": {
+   "archived": {
+    "n": 144,
+    "median_wall_s": 1.6697359983809292,
+    "max_wall_s": 17.430027508176863,
+    "total_wall_s": 476.8500766130164,
+    "total_cpu_s": 469.6077893829999,
+    "note": "first-stage production kernels reused (not recomputed); fig8 graphs from prodf8b"
+   },
+   "1TeV": {
+    "n": 144,
+    "median_wall_s": 1.6354547361843288,
+    "max_wall_s": 19.926017242483795,
+    "total_wall_s": 485.2784378537908,
+    "total_cpu_s": 477.1773046310001,
+    "note": "first-stage production kernels reused (not recomputed); fig8 graphs from prodf8b"
+   }
+  },
+  "route_B_top_currents_wall_s_by_tag_event": {
+   "N45|1TeV": 500.9,
+   "N45|archived": 462.2,
+   "N80|1TeV": 1291.7,
+   "chk2|archived": 22.6,
+   "chk|archived": 22.1,
+   "ctlN4|archived": 318.5,
+   "ctlN5|archived": 665.7,
+   "dN80|1TeV": 912.0,
+   "dSN120|archived": 1749.9,
+   "dSN90|archived": 690.7,
+   "dScap075|archived": 153.5,
+   "dcap075|1TeV": 673.5,
+   "dcap3|1TeV": 1021.7,
+   "lam03|1TeV": 495.3,
+   "lam03|archived": 1417.9,
+   "prod2|1TeV": 7787.0,
+   "prod3|1TeV": 912.9,
+   "prod|1TeV": 1043.8,
+   "prod|archived": 6069.6
+  },
+  "route_B_gauge_blocks": {
+   "archived": {
+    "ghostloop": {
+     "n": 88,
+     "median_wall_s": 1.2261543273925781,
+     "max_wall_s": 2.4947588443756104
+    },
+    "gluonloop": {
+     "n": 56,
+     "median_wall_s": 1.813279628753662,
+     "max_wall_s": 3.592750310897827
+    }
+   },
+   "1TeV": {
+    "ghostloop": {
+     "n": 88,
+     "median_wall_s": 1.3306866884231567,
+     "max_wall_s": 1.7186274528503418
+    },
+    "gluonloop": {
+     "n": 56,
+     "median_wall_s": 2.0625420808792114,
+     "max_wall_s": 4.1463727951049805
+    }
+   }
+  },
+  "route_B_graph_assembly": {
+   "archived": {
+    "n_graph_ref_evaluations": 144,
+    "median_wall_s": 1.246603012084961,
+    "max_wall_s": 3.635974407196045,
+    "note": "per graph and reference, stored currents loaded; includes gauge block"
+   },
+   "1TeV": {
+    "n_graph_ref_evaluations": 144,
+    "median_wall_s": 1.3996316194534302,
+    "max_wall_s": 4.1981165409088135,
+    "note": "per graph and reference, stored currents loaded; includes gauge block"
+   }
+  },
+  "B5_softbox_wall_s": {
+   "D125": 592.1,
+   "D126": 250.1
+  },
+  "producer_directory_size": "21M",
+  "recompute_note": "recomputing the route-B currents takes about 3.5 h per event on one core (dominated by tm~H~mtb); with stored currents the graph assembly takes seconds"
+ },
+ "review": {
+  "builds": "none (ready-made library binaries reused; no cargo build)",
+  "cpu_hours_total_approx": 0.3,
+  "graph_assembly_wall_s": 458,
+  "own_currents_wall_s": {
+   "COLLIER_14": "~30",
+   "NinjaRS_22_word_events": 32,
+   "TIRust_22": "~60"
+  }
+ },
+ "verify_py": "about 1 s, standard library only"
+}

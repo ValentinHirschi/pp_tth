@@ -1,0 +1,172 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage2/disclosures/1",
+ "protocol": {
+  "statement": "The producer wrote its protocol (thresholds, routes, controls) before computing any stage-2 value and appended every later change; the review verified that v2..v8 are strict prefixes of the final text (append-only). The producer's handoff lists the hash history only through v6; the history includes v7 (C8) and v8 (C9).",
+  "hash_history": [
+   {
+    "version": "v1",
+    "sha256": "eb2691d5eab6d0386dfeb1db3b864b8151d93c7ee02fefec5930e0131754317e",
+    "recorded": "2026-12-10T09:25:23Z"
+   },
+   {
+    "version": "v2",
+    "sha256": "0cbe199386019a6d9389dec7e3140d14fe6539019a5b08e84e59f300883812b2",
+    "recorded": "C1,C2 appended 2026-12-10T09:39:24Z; original eb2691d5... at 09:25:23Z"
+   },
+   {
+    "version": "v3",
+    "sha256": "c3548b0963f4b4a8a53b1577be51486bac9188fd7fe7e9884f04bca6f536b188",
+    "recorded": "C3 appended (entry dated 2026-12-10T10:00Z)"
+   },
+   {
+    "version": "v4",
+    "sha256": "f6ac6ea34b42d9dc5ab95e316f16606b5938454df8ba5b75d667da57c6b07b96",
+    "recorded": "2026-12-10T12:20:00Z (time of the hash file; the C4 entry itself carries an unfilled '%Y-%m-%dT%H:%MZ' placeholder)"
+   },
+   {
+    "version": "v5",
+    "sha256": "c1044a3f434886416790a7c9b43fd7cc5270af80788c52471d0f216dc497d4d8",
+    "recorded": "2026-12-10T15:01:42Z"
+   },
+   {
+    "version": "v6",
+    "sha256": "83388e9b9fc1b5519af8c6151a1dd2d69b431092e688258133dd0bb63577f688",
+    "recorded": "2026-12-10T15:10:50Z"
+   },
+   {
+    "version": "v7",
+    "sha256": "af1ffd99bdd09bf81c639f4c0839b4bb733b63b016ddf1aff5a03a6b3bfc79a9",
+    "recorded": "2026-12-10T15:30:13Z"
+   },
+   {
+    "version": "v8",
+    "sha256": "ed2ed76e42bb3b181721c5964d586d18847f5217ab65f2579c3056b42714f9ed",
+    "recorded": "2026-12-10T17:20:19Z"
+   }
+  ],
+  "final_sha256": "ed2ed76e42bb3b181721c5964d586d18847f5217ab65f2579c3056b42714f9ed",
+  "m_t_slip": "the protocol text gives m_t 173.3 for the authors' 1 TeV point; the point used by both routes (and by the first stage) has m_t = 175 GeV, m_H = 125 GeV"
+ },
+ "post_data_changes": [
+  {
+   "id": "C5",
+   "recorded": "2026-12-10T15:01:42Z",
+   "after_data": true,
+   "what": "after calibration B3 failed at 1 TeV for the two four-propagator words tn~H~ntb and tm~H~mtb (route-B deformation cap): diagnosis runs (cap 3.0, N 80); a --cap option with an unchanged default; the frozen B3 failures stand",
+   "review": "justified (diagnosis only, default-preserving); no bias; disclosed"
+  },
+  {
+   "id": "C6",
+   "recorded": "2026-12-10T15:10:50Z",
+   "after_data": true,
+   "what": "for cost only: route-B variations of tm~H~mtb (graph D0906) reduced; a_B of D0906 at 1 TeV built from N 45 alone, reported as incomplete",
+   "review": "cost-only; weakens a_B of D0906 at 1 TeV (incomplete, disclosed); cannot raise the pass rate materially"
+  },
+  {
+   "id": "C7",
+   "recorded": "2026-12-10T15:10:50Z",
+   "after_data": true,
+   "what": "the quark-channel independent soft-box current (appeared 13:07Z) used as a third value T (compared, never substituted)",
+   "review": "justified; disclosed"
+  },
+  {
+   "id": "C8",
+   "recorded": "2026-12-10T15:30:13Z",
+   "after_data": true,
+   "applies_to": "1 TeV graphs with tn~H~ntb or tm~H~mtb: D0092, D0093, D0543, D0906",
+   "what": "the two four-propagator words at 1 TeV recomputed by route B with cap 0.75, N 80 (tag prod3); B3 re-run 131/132 (worst 3.3e-8 vs 3e-8); frozen B3 failures kept",
+   "review": "post-data, chosen after seeing agreement with the first-stage B3 references (tuning toward a reference); the review's libraries confirm prod3 at eps^0 (9.5e-9, frozen 4.9e-5)"
+  },
+  {
+   "id": "C9",
+   "recorded": "2026-12-10T17:20:19Z",
+   "after_data": true,
+   "applies_to": "500 GeV soft-word graphs D0154, D0155, D0158, D0159, D0737, D0738 and the six D0313, D0314, D0697, D0698, D1805, D1806",
+   "what": "route-B archived values of every soft-word graph recomputed with N 120 soft currents (tag dSN120); a_B = |N120 - N90|",
+   "review": "post-data; N 120 currents computed 16:52-17:10Z as diagnosis before the entry; confirmed by the review's libraries and the third value"
+  }
+ ],
+ "post_data_changes_note": "C1 (figure-eight validation threshold written after its 8e-15 result) and the C4 timestamp placeholder are also on record; the review found that with frozen route-B values and frozen variations criterion C passes 576/576 as well: C8/C9 tightened route B and a_B, they did not create the pass.",
+ "calibration_misses_confirmed_by_review": [
+  {
+   "id": "B3",
+   "criterion": "route B top side through eps^2 vs first-stage graphs, 1 TeV <= 3e-8",
+   "result": "FAILED (frozen): 18 rows on D0248, D0519, D0897, D0945, D3494 at 1 TeV, worst 9.3e-5; cause tn~H~ntb / tm~H~mtb at 1 TeV; after C8 1 of 132 above 3e-8 (3.3e-8)"
+  },
+  {
+   "id": "B4",
+   "criterion": "route B vs public light-quark graphs, archived, <= 1e-8",
+   "result": "FAILED: soft words D0427, D0428, D0952, D0953, D0956, D0957, worst 1.8e-4 (N 60); after C9 (N 120) worst 8.5e-7"
+  },
+  {
+   "id": "B5",
+   "criterion": "route-B soft currents vs public independent qqbar values (D125/D126), 1e-8 same order",
+   "result": "FAILED: eps^0 1.5e-8, eps^1 1.3e-7 (eps^-1 1e-11)"
+  },
+  {
+   "id": "B6",
+   "criterion": "scalar masters vs oneloopmaster, 1e-10",
+   "result": "FAILED for the soft scalar boxes: 2.7e-5 (500 GeV, production path), 3.7e-9 (1 TeV); non-soft families and gauge masters <= 8.1e-11"
+  },
+  {
+   "id": "F",
+   "criterion": "repaired (m,m) closed-top kernel vs public D1815/D1826, <= 1e-12 of the largest order",
+   "result": "MISSED BY 10%: 1.1e-12 at archived D1815 eps^2 (D1826 9.5e-13), insensitive to the kernel's own precision; label: validated to 1.1e-12. No graph of this package uses the kernel."
+  }
+ ],
+ "producer_failed_or_unmet_raw": [
+  {
+   "check": "B3 (route B top side through eps^2 vs first stage, 1 TeV <= 3e-8)",
+   "status": "FAILED"
+  },
+  {
+   "check": "B4 (route B vs public light-quark graphs, archived, <= 1e-8)",
+   "status": "FAILED"
+  },
+  {
+   "check": "B5 (route B soft currents vs public independent qqbar values, 1e-8 same order)",
+   "status": "FAILED"
+  },
+  {
+   "check": "B6 (scalar masters vs oneloopmaster, 1e-10)",
+   "status": "FAILED"
+  },
+  {
+   "check": "F (fixed (m,m) kernel vs public D1815/D1826 <= 1e-12 rel to largest order)",
+   "status": "MISSED BY 10%"
+  },
+  {
+   "check": "B3 re-run with prod3 (C8, after data)",
+   "status": "1 of 132 values above 3e-8 (3.3e-8)"
+  },
+  {
+   "check": "B4 soft graphs with N 120 currents (C9, after data)",
+   "status": "FAILED 1e-8 (worst 8.5e-07)"
+  },
+  {
+   "check": "B6 soft scalar boxes (production path, check_b6_soft.py)",
+   "status": "FAILED 1e-10"
+  },
+  {
+   "check": "soft-word graphs at 1 TeV: central route A vs the independent third value",
+   "status": "route A off by up to 8.2e-4 (beam reference, suppressed value) / 4.7e-5 (six); covered by u; route B agrees with the third value to <= 4.7e-7"
+  },
+  {
+   "check": "C allowances",
+   "status": "C passes on all values, but for soft words partly through large a_A/a_B (see not_established)"
+  }
+ ],
+ "shared_inputs": {
+  "statement": "Route A and route B share only these inputs; route B imports no module of route A (verified by the review).",
+  "items": [
+   "event momenta: benchmarks/two-loop-complete-mixed-gg.json (archived) and benchmarks/gg-single-heavy-gluon-ghost/fixtures/points.json (1 TeV)",
+   "native routes (graph data): benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz, native-one.json.gz",
+   "conventions (Peskin-Schroeder rules, measure)",
+   "out/census-raw.json: a byte copy of the first-stage census (sha256 6dd9827e5f8b23d25685885b7c348f039f09b78b85f8d9c6fe4874f77cd2524f, = benchmarks/gg-pure-gauge-factorised53/fixtures/census.json), used by route B to pick a representative graph per top word; it was not listed in the producer's copies manifest (review finding 7)",
+   "the producer's snapshot of the public archive predates commit 6143811 (sectors.py branch-cut fix); none of the 42 graphs uses that kernel"
+  ],
+  "census_raw_sha256": "6dd9827e5f8b23d25685885b7c348f039f09b78b85f8d9c6fe4874f77cd2524f"
+ },
+ "kernel_fix": "the first-stage (m,m) closed-top two-point kernel was repaired in the producer's route-A copy only and validated to 1.1e-12 (criterion F, 1e-12, missed by 10%); none of the 36 or the six uses a two-massive-line bubble",
+ "currents_eps4": "the currents' eps^4 coefficient was computed but not validated; it enters no reported order"
+}

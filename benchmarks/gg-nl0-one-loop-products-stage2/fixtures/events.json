@@ -1,0 +1,86 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage2/events/1",
+ "order": [
+  "p1 (g)",
+  "p2 (g)",
+  "p3 (t)",
+  "p4 (tbar)",
+  "p5 (H)"
+ ],
+ "archived": {
+  "source": "benchmarks/two-loop-complete-mixed-gg.json points[point = 'archived']",
+  "momenta_GeV": [
+   [
+    250.0,
+    0.0,
+    0.0,
+    250.0
+   ],
+   [
+    250.0,
+    0.0,
+    0.0,
+    -250.0
+   ],
+   [
+    175.2342697698334,
+    -4.433226676655815,
+    -23.77594657580581,
+    9.445113415123416
+   ],
+   [
+    181.81135502226388,
+    -35.12091059704763,
+    -0.08258223783436236,
+    42.29649671119161
+   ],
+   [
+    142.95437520790279,
+    39.55413727370344,
+    23.85852881364017,
+    -51.74161012631501
+   ]
+  ],
+  "mt_GeV": 173.3,
+  "mh_GeV": 125.0,
+  "note": "archived 500 GeV point: m_t = 173.3 GeV, m_H = 125 GeV"
+ },
+ "1TeV": {
+  "source": "benchmarks/gg-single-heavy-gluon-ghost/fixtures/points.json ['authors1TeV']",
+  "momenta_GeV": [
+   [
+    500.00000000000006,
+    0.0,
+    0.0,
+    500.00000000000006
+   ],
+   [
+    500.00000000000006,
+    0.0,
+    0.0,
+    -500.00000000000006
+   ],
+   [
+    332.89766719550397,
+    282.15306937620585,
+    0.0,
+    -24.197154084611373
+   ],
+   [
+    267.739858285764,
+    56.73833025891999,
+    6.981115569640106,
+    194.40076548129633
+   ],
+   [
+    399.3624745187321,
+    -338.8913996351258,
+    -6.981115569640106,
+    -170.20361139668495
+   ]
+  ],
+  "mt": "3078632557772803/17592186044416",
+  "mh": "4398046511103981/35184372088832",
+  "mt_GeV_note": "m_t = 175 GeV at the 1 TeV point (the exact binary64 value 3078632557772803/17592186044416 = 175 + 3/2^44 GeV). The producer's protocol text says m_t 173.3 for the 1 TeV point; that is a slip in the text. Every value of this package at 1 TeV was computed with m_t = 175 GeV, m_H = 125 GeV (check mu_scaling: the exact (mu^2)^(2 eps) relation between the two scales holds only with 175)."
+ }
+}

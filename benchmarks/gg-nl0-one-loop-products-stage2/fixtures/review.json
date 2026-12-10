@@ -1,0 +1,143 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage2/review/1",
+ "reviewer": "Claude Opus 5.5, fresh context, on a separate account from the producer; single-model review acting as release gate",
+ "reviewed_handoff_sha256": "0175250a5a7945923ea6028f5e152a479f7165854727ca110405eab4bc10fd76",
+ "review_record_sha256": "565f5a67bbac432739d656e427d2b3d2ffb342390dd2f8967a524510cd5c0baf",
+ "review_signature": "eb31280339b0a684762d260be01213e84414130fdc63a2c09a22ba6c367f5b47",
+ "written_utc": "2026-12-10T18:03:40Z",
+ "overall_verdict": "PASS-WITH-FIXES",
+ "criteria_verdicts": {
+  "G1": "PASS-WITH-FIXES",
+  "G2": "PASS-WITH-FIXES",
+  "G3": "PASS",
+  "G4": "PASS-WITH-FIXES",
+  "G5": "PASS-WITH-FIXES",
+  "G6": "PASS-WITH-FIXES",
+  "G7": "PASS-WITH-FIXES",
+  "G8": "PASS-WITH-FIXES"
+ },
+ "failed_or_unmet_first": [
+  "Route B at 1 TeV is less accurate than stated for non-soft words: its stored currents differ from three libraries (NinjaRS, TIRust, COLLIER with its own masters; mutually <= 6e-14) by 5e-11..2e-8 at eps^-1/eps^0 (eps^-1 is the analytic UV/soft pole), e.g. tH-a~G~atb 6.5e-11/7.2e-10, tH-n~ntb 8.5e-11/8.5e-10, tn~H~ntb prod3 9.5e-9 (frozen prod2 4.9e-5). At graph orders fixed by J<=eps^0 route A matches the libraries to <= 1e-13 while route B is off by 1e-11..1e-10. 1 TeV eps_ind (hence u) of non-soft graphs is set by route-B error: u is conservative for A, not a measure of A.",
+  "G7: the 202-graph plan is gg-only; it does not group factors across the q qbar and gg channels as the owner directed (graphs are the counting unit and the plan is factor-ordered, which is correct).",
+  "G1 not reached: the three figure-eight graphs D0906, D0911, D0916 (open D-dimensional four-gluon legs) and every current order eps^1..eps^3 (no library reaches eps^1 for triangles/boxes; COLLIER neither).",
+  "G1 resolution: for tn~H~ntb at 500 GeV the libraries spread by 3.5e-10 (COLLIER vs NinjaRS/TIRust), so the reported u (8.5e-12..3.4e-11 rel) of D0092, D0093, D0543 at 500 GeV is supported by A-vs-B only; my hybrid sits up to 14 u (1.1e-11..3.7e-11 rel) from A there, within my own resolution.",
+  "Producer-listed failures confirmed as stated: B3 (1 TeV box words, frozen), B4 soft 8.5e-7 vs 1e-8, B5 1.3e-7 vs 1e-8, B6 soft scalar boxes, F missed by 10% (1.1e-12), C4 timestamp placeholder, C5-C9 post-data."
+ ],
+ "findings_ranked": [
+  {
+   "finding": "Route B's 1 TeV currents carry 5e-11..2e-8 errors at eps^-1/eps^0 (three libraries agree to <= 6e-14); the handoff calls route B the stronger route at 1 TeV without qualification and uses it to set eps_ind.",
+   "fix": "State in the release notes that at 1 TeV route A is the more accurate route for non-soft words (graph eps^-2/eps^-1 vs libraries <= 1e-13) and that u there is set by route-B error; optionally rerun the 1 TeV non-soft words with N 80/cap 0.75 or substitute the library eps^-1/eps^0 as a labelled check.",
+   "rank": 1,
+   "severity": "medium"
+  },
+  {
+   "finding": "202-graph plan not grouped across both channels.",
+   "fix": "Build one factor table for gg and q qbar (same key: cyclic (vertex kind, outflow momentum in (p1,p2,pt,ptb), propagator) up to rotation/reflection, plus kinematic family key), attach both channels' graph lists to each factor, and order the attack over the union.",
+   "rank": 2,
+   "severity": "medium"
+  },
+  {
+   "finding": "u is agreement-based and |A - B| <= u holds by construction; the handoff presents C/u without saying so.",
+   "fix": "Label u as 'route-agreement uncertainty'; publish per graph |A - T| (soft) and the reviewer's library confirmation of the J<=eps^0 orders alongside.",
+   "rank": 3,
+   "severity": "medium"
+  },
+  {
+   "finding": "1 TeV soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six: central route A with u up to 1.6e-2 (six 3.5e-4) of graph max while route B agrees with independent values to <= 6e-7.",
+   "fix": "Release route A with u and the label in the table; publish route B as supplementary; any switch of central only via a reviewed protocol amendment before release.",
+   "rank": 4,
+   "severity": "medium"
+  },
+  {
+   "finding": "Negative controls only at 500 GeV and at a 1e-3 threshold; N6b shows C cannot resolve J_3 at 10 a_B for several gluon-loop configurations.",
+   "fix": "Run N1, N6, N6b at 1 TeV; report N6b per word as a sensitivity table in the release.",
+   "rank": 5,
+   "severity": "low"
+  },
+  {
+   "finding": "C4 timestamp placeholder; handoff protocol.hash_history lists v1..v6 only (v7, v8 exist); protocol text gives m_t 173.3 for the 1 TeV point (used: 175).",
+   "fix": "Append a dated amendment note (do not rewrite C4): 'C4 recorded 2026-12-10T12:20Z (PROTOCOL.v4.sha256)', 'the 1 TeV point has m_t = 175 GeV'; list v7 and v8 in the next handoff.",
+   "rank": 6,
+   "severity": "low"
+  },
+  {
+   "finding": "Unlisted shared input out/census-raw.json (first-stage census); pub/ snapshot predates public commit 6143811.",
+   "fix": "Add census-raw.json and the pub/ commit pin to the copies manifest.",
+   "rank": 7,
+   "severity": "low"
+  },
+  {
+   "finding": "Private paths in logs and in src/check_b6.py.",
+   "fix": "Do not ship logs/; replace the uv cache path in check_b6.py by an environment variable or an installed package; refer to the Symbolica wrapper generically.",
+   "rank": 8,
+   "severity": "low"
+  },
+  {
+   "finding": "F missed by 10% (1.1e-12 vs 1e-12) at archived D1815 eps^2; residue insensitive to the kernel's precision.",
+   "fix": "Label the kernel fix 'validated to 1.1e-12'; it enters none of the 36 or the six (all have a massless gauge loop and an open top line).",
+   "rank": 9,
+   "severity": "low"
+  }
+ ],
+ "must_stay_labelled": [
+  "every value: bare HV, Feynman gauge with ghosts, single-graph building block, not physical alone",
+  "1 TeV soft-word graphs and the six: route-A precision-limited u (large), route B supplementary",
+  "500 GeV soft-word graphs and the six: second route from post-data C9 (N 120)",
+  "1 TeV graphs with tn~H~ntb/tm~H~mtb: second route from post-data C8; frozen B3 failure on record; D0906 a_B incomplete (C6)",
+  "u is a route-agreement uncertainty (|A-B| <= u by construction)",
+  "figure-eight graphs D0906, D0911, D0916: no reviewer factor evaluation",
+  "tn~H~ntb graphs at 500 GeV: u supported by A-vs-B only (reviewer resolution ~3e-10)",
+  "kernel fix validated to 1.1e-12, not 1e-12",
+  "currents' eps^4 unvalidated (enters no reported order)"
+ ],
+ "G1_method": "own open-top current J^rho for every non-figure-eight word (11 words, both events): own walk of the native route, own Dirac chain with explicit 8x8 Clifford matrices at D = 5,6,7 (k-tilde along one realised extra direction, linear in D checked to <= 2e-15), numerator fitted exactly in (k4, mu^2), tensor and mu^2 moments from NinjaRS (oneloopmaster masters); cross-checked with TIRust (supplied invariants) and COLLIER (own masters, diagnostic). Recombined with the Born projection, colour and gauge side of a private copy of route B's assembler (sha256-identical copy); orders <= eps^0 of the current are mine, eps^1..eps^3 route B's final tag; a second recombination with J>=1 zeroed separates the dependence.",
+ "G1_summary": "graph eps^-3, eps^-2 (fully determined by my J): mine vs central A <= 1.1e-11 of graph max for every non-soft graph, <= 1e-6 for 1 TeV soft words (route-A error, inside u). Over all orders: mine vs A <= 1.2 u except tn~H~ntb at 500 GeV (resolution-limited) ; mine vs route B <= 2e-7 of graph max everywhere.",
+ "G1_current_level": {
+  "1TeV_non_soft_eps0": "1.8e-13 .. 9.5e-9 (route-B error, see failed_or_unmet)",
+  "1TeV_soft_prod2_eps0": "4.7e-9 / 1.9e-8",
+  "archived_non_soft_eps0": "<= 2.9e-12 except tn~H~ntb 1.9e-10",
+  "archived_soft_N120_eps0": "1.1e-8 / 1.9e-8 (N60 frozen 2.2e-5 / 3.9e-5; N90 4.9e-7 / 8.6e-7)",
+  "archived_soft_vs_third_value_eps0": "3.9e-10 / 2.7e-10",
+  "library_spread": "NinjaRS vs TIRust <= 9.5e-12 archived, <= 4.5e-14 1 TeV; COLLIER vs NinjaRS <= 6e-14 at 1 TeV, 3.5e-10 for tn~H~ntb archived"
+ },
+ "G3_leading_order": {
+  "deepest_pole": "eps^-3 (10 gluon-loop graphs x 2 events); A and B identical leading order everywhere",
+  "exp_vs_exp(2gammaE eps) raw_max_rel": 2.9336295312644264e-16,
+  "leading_order_counts_graph_events": {
+   "[-1]": 4,
+   "[-2]": 48,
+   "[-3]": 20
+  },
+  "mu_scaling_(1/mt^2)^(2eps)_max_rel": 3.110117816918292e-12,
+  "raw_eps-4_max_rel": 1.747447415705899e-14
+ },
+ "G4_decisions": {
+  "decision_1TeV_soft_words": "keep route A central (protocol E) with its u; u is honest: |A - third| and |A - mine| <= 0.087 u (u up to 1.6e-2 of graph max for D0159, from 2 a_A). Publish route B (agrees with third value and reviewer to <= 6e-7) only as a labelled supplementary value; switching the central route would be a post-data change needing a reviewed protocol amendment before release.",
+  "decision_500GeV_soft_words": "adequately converged: N 60 -> 90 -> 120 moves eps^0 by 2.2e-5 -> 4.9e-7 -> 1.1e-8 against my library value (factor ~45 per step); a_B = |N120 - N90| over-covers the N 120 error by ~45x at eps^0; route B vs third value <= 2.5e-7 (third value's own eps^3 precision 1.4e-7); |A - third| <= 0.087 u.",
+  "release_counts": {
+   "release": 48,
+   "release_with_label": 36,
+   "withhold": 0
+  }
+ },
+ "G5_post_data": {
+  "C4": "timestamp left as '%Y-%m-%dT%H:%MZ'; PROTOCOL.v4.sha256 written 12:20:00Z matches the prefix ending with C4; rb_sd.py modified 12:19Z; first calibration file 14:30:22Z, so C4 precedes every calibration and graph value; it follows the 1 TeV wrong-sheet current run (12:14Z), as stated",
+  "C5": "justified (diagnosis only, cap option default-preserving); no bias; disclosed",
+  "C6": "cost-only reduction of tm~H~mtb variations; weakens a_B of D0906 at 1 TeV (incomplete, disclosed); cannot raise the pass rate materially",
+  "C7": "justified (third value compared, not substituted); disclosed",
+  "C8": "post-data, chosen after seeing agreement with the first-stage B3 references (tuning toward a reference); my libraries confirm prod3 at eps^0 (9.5e-9 vs frozen 4.9e-5), so the change moved toward the truth at the orders I can check; disclosed",
+  "C9": "post-data; N 120 currents computed 16:52-17:10Z as diagnosis before the entry (17:20Z); confirmed by my libraries and the third value; disclosed",
+  "pass_rate_effect": "with frozen route-B values and a_B built from the frozen variations (lam03, N45, N80 around the frozen production) C passes 576/576 as well; with the final a_B the frozen values fail 80/576 in 10 graph-events. C8/C9 tightened route B and a_B; they did not create the pass.",
+  "protocol_history": "v1 = body + '(none yet)'; v2..v8 are strict prefixes of the current PROTOCOL.md (append-only verified by hashing every prefix)"
+ },
+ "G6_controls_and_u": {
+  "controls": "N1 (1.2-4.4), N2 (2.0), N3 (0.13-0.61, none non-discriminating), N4 (~1.0), N5 (1.7-1.9), N7 (2.0), N8 (0.26-0.35), N9 (4.7e-9 and 1.3) all fail as required at the 1e-3 control threshold: discriminating for O(1) defects, not at the u level. N6/N6b are the only u-level probes: N6b shows C insensitive to J_3 x (1 + 10 a_B/|J_3|) in many gluon-loop configs (shift/tol 0.013..0.9, e.g. D0799, D0773, D0796, D0571 at mu = 1), and the 22 ghost graphs never see J_3. All controls run at 500 GeV only; none at 1 TeV.",
+  "criterion_C_strength": "C passes at C_ratio <= 0.47; a_B makes up most of the tolerance (aB share up to 1.0); at 1 TeV a_B includes the degraded cap-0.75 variation",
+  "u_definition": "u = max(2 a_A, eps_ind max|f|) with eps_ind = max|A-B|/max|f| per graph-event: |A - B| <= u holds by construction (attained at 1.0 in many rows), so 'A within u of B' cannot fail; u is an agreement-based number, honest only as far as route B is independent and accurate. Independent support: my J<=eps^0 orders reproduce A to <= 1e-13 at 1 TeV, the third value covers soft graphs (<= 0.087 u; six <= 0.36 u)."
+ },
+ "G7_plan": {
+  "grouping": "factor-ordered (greedy by graphs completed), graphs only counted: as directed; but gg channel only, no cross-channel factor table"
+ },
+ "libraries": "NinjaRS (integrand reduction, oneloopmaster masters), TIRust (tensor integrals with supplied invariants), COLLIER 1.2.9 (own masters; diagnostic) for the review's own open-top currents through eps^0; oneloopmaster for the producer's master check B6 (where it reaches: through eps^0, B0 through eps^1)",
+ "omitted": "the review's per-criterion file lists, its G2 import audit details and its G8 scan details (they name private directories); its account identifier"
+}
