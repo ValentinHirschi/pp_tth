@@ -1,0 +1,613 @@
+{
+ "schema": "pp-tth/milestone/qqbar-crossline-dressed-boxes-six-independent/1",
+ "utc": "2026-12-10T10:20Z",
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "reviewed_record": {
+  "name": "qqbar-crossline-dressed-boxes-eight.json",
+  "sha256": "b2651f42d412a1011a0eb92b5c80070d4942c6ca56bc1b68936411a817af8e3a",
+  "sha256_as_briefed": "b2651f42d412a1011a0eb92b5c80070d4942c6ca56bc1b68936411a817af8e3a",
+  "hash_matches_brief": true,
+  "signature_verifies": true,
+  "producer_summary": "producer reports 178 checks passed, 4 failed (L2_D114_authors1tev, L2_D115_authors1tev, L2_D116_archived500, RBL_D114_authors1tev)"
+ },
+ "criteria": {
+  "file": "qqbar-crossline-six-independent-20261210T0821Z/unblind/00-comparison-criteria.md",
+  "sha256": "e4d49f137398fb6079b49759102b7ef2cf7bc6e3ed19f70bbd4a96c88635a221",
+  "written_utc": "2026-12-10T10:15:12Z",
+  "written_before_opening_producer_values": true
+ },
+ "frozen_reviewer_values": {
+  "file": "qqbar-crossline-six-independent-20261210T0821Z/frozen/six-frozen-values.json",
+  "sha256": "cfa72c426baff84112e014846f12ea83ca835db3daa7bdf138bae0dc46df49f1",
+  "frozen_utc": "2026-12-10T10:10:48Z",
+  "record": "W/milestones/qqbar-crossline-dressed-boxes-six-independent-values.json",
+  "record_sha256": "dfd3f836809f949dd1707c4befaf00e75e235fe849a1c4890e24ce3fa49fc87d"
+ },
+ "verdict": "RELEASE AFTER LISTED FIXES (R1-R5) for the eight-graph package QQ-NL1-CROSS8 as a GAUGE-DEPENDENT SUBSET; no value failure; no sum over graphs may be shown as physics",
+ "failed_or_unmet_first": {
+  "C1_fails_allowance_understated": {
+   "count": 14,
+   "value_fails": 0,
+   "summary": "12 analytically-zero longitudinal eps^-3 entries (all six graphs, both events): producer publishes 1.7e-21..3.1e-20 (6e-13..1e-11 of the order scale; circle aliasing) with allowances 0.1-0.5 % smaller than |value|; D119 authors1tev metric eps^-3 Re (d/a_P = 1.20, confirmed by the exact analytic pole: producer - analytic = 5.7e-12 relative, a_P 4.7e-12) and eps^1 Re (d = 3.2e-14 = 4.4e-10 relative, a_P = 2.4e-14, d/a_P = 1.33; my closed-route value is stable to 2e-16 there and reproduced by my second route to 2.5e-14)",
+   "entries": [
+    {
+     "graph": "D114",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 3.1e-20,
+     "a_P": 3.1e-20,
+     "a_R": 2.2e-23,
+     "d_over_order_scale": 6.2e-13,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D114",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 6e-21,
+     "a_P": 6e-21,
+     "a_R": 4.1e-24,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D115",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 3.1e-20,
+     "a_P": 3.1e-20,
+     "a_R": 1.1e-23,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D115",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 6e-21,
+     "a_P": 6e-21,
+     "a_R": 2.3e-24,
+     "d_over_order_scale": 9.9e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D116",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 9e-21,
+     "a_P": 9e-21,
+     "a_R": 4e-24,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D116",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 1.7e-21,
+     "a_P": 1.7e-21,
+     "a_R": 6.5e-25,
+     "d_over_order_scale": 9.9e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D119",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 2.9e-20,
+     "a_P": 2.9e-20,
+     "a_R": 3e-23,
+     "d_over_order_scale": 6.2e-13,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D119",
+     "event": "authors1tev",
+     "part": "metric",
+     "order": -3,
+     "comp": "Re",
+     "d": 1.7e-20,
+     "a_P": 1.4e-20,
+     "a_R": 1.2e-21,
+     "d_over_order_scale": 5.7e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D119",
+     "event": "authors1tev",
+     "part": "metric",
+     "order": 1,
+     "comp": "Re",
+     "d": 3.2e-14,
+     "a_P": 2.4e-14,
+     "a_R": 1.8e-16,
+     "d_over_order_scale": 4.4e-10,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D119",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 7.3e-21,
+     "a_P": 7.2e-21,
+     "a_R": 6.1e-24,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D121",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 8.2e-21,
+     "a_P": 8.2e-21,
+     "a_R": 5.8e-24,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D121",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 2.1e-21,
+     "a_P": 2.1e-21,
+     "a_R": 7.6e-25,
+     "d_over_order_scale": 9.9e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D122",
+     "event": "archived500",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 2.9e-20,
+     "a_P": 2.9e-20,
+     "a_R": 2e-23,
+     "d_over_order_scale": 2.5e-12,
+     "class_": "allowance understated (d > a_R)"
+    },
+    {
+     "graph": "D122",
+     "event": "authors1tev",
+     "part": "long",
+     "order": -3,
+     "comp": "Re",
+     "d": 7.2e-21,
+     "a_P": 7.2e-21,
+     "a_R": 3.6e-24,
+     "d_over_order_scale": 9.9e-12,
+     "class_": "allowance understated (d > a_R)"
+    }
+   ]
+  },
+  "C5_allowance_honesty": "NOT met everywhere: of the 170 components where my value resolves the difference (d > a_R), 35 exceed the producer allowance: D119 authors1tev metric eps^-3 / eps^1 Re (1.20 / 1.33), and 33 entries at d/a_P <= 1.003 and <= 1e-11 of the order scale (long eps^-3, eps^-2 of all six, long eps^-1 Re of the four, D114 authors1tev metric eps^-3 Re). The floor max(internal, 3|n64 - n80|) is honest elsewhere; it under-covers analytically zero or roundoff-level components",
+  "C4_own_criterion_error": "my criteria required longitudinal eps^-2 = 0 for all six; that is wrong for the type-C graphs D115, D116, D121, D122, whose longitudinal part is a massless bubble times the 1/eps prefactor and has a genuine eps^-2 pole. My own frozen values contain it (e.g. D115 archived500 -2.5303522236e-08) and the producer's agree under C1 (PASS). The 8 resulting C4 'FAIL's are mine, not the producer's. The same error is in the earlier record (qqbar-crossline-dressed-boxes-six-independent-values.json: 'long eps^-3, eps^-2 are analytically zero' and 'their eps^-3 and eps^-2 come from the metric part alone'); correct reading: long eps^-3 = 0 for all six, long eps^-2 = 0 for D114 and D119 only",
+  "C1_unresolved": "66 components lie outside the producer allowance but inside the combined allowance (all on the four split-route graphs or at the 1e-13 level): the 27 eps^-3 ones (up to d/a_P = 31) are adjudicated by the exact analytic pole in the producer's favour (producer within 1.1e-10 of the analytic, my split route within 6.5e-9); the remaining 39 (up to d/a_P = 12.6, D121 archived500 metric eps^-2 Re; all <= 1.0e-9 of the order scale) cannot be adjudicated by my accuracy and are covered by R3",
+  "not_established": [
+   "no MadLoop or integer-power control from the reviewer side for the six routes (the producer has MadLoop and oneloopmaster controls; not rerun here)",
+   "two phase-space points only; quark channel only",
+   "independent confirmation of D115, D116, D121, D122 at eps^-2..eps^1 is limited to the reviewer split-route accuracy (differences <= 6.9e-8 of the order scale, recommended published allowance up to 7.3e-7 of the order scale); below that the values rest on the producer route A with the non-independent route L",
+   "the producer's four failed checks stay failed (route L not converged at n 80; direct longitudinal integrand under-resolved at its frozen settings)",
+   "the package is a gauge-dependent subset: the abelian Ward identity needs the dressed-gluon insertions outside the set (pentagons D107-D110 etc.)"
+  ]
+ },
+ "checks": {
+  "C1_tight_raw_mu2_1": {
+   "components": 360,
+   "PASS": 280,
+   "UNRESOLVED": 66,
+   "FAIL": 14,
+   "value_fail": 0,
+   "max_d_over_order_scale_overall": 6.9e-08,
+   "per_graph_event": {
+    "D114/archived500": {
+     "max_d_over_order_scale": 1.4e-09,
+     "PASS": 29,
+     "UNRESOLVED": 0,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 0.0
+    },
+    "D114/authors1tev": {
+     "max_d_over_order_scale": 9.7e-09,
+     "PASS": 27,
+     "UNRESOLVED": 2,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 1.0
+    },
+    "D115/archived500": {
+     "max_d_over_order_scale": 8.3e-10,
+     "PASS": 21,
+     "UNRESOLVED": 8,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 3.8
+    },
+    "D115/authors1tev": {
+     "max_d_over_order_scale": 6.9e-08,
+     "PASS": 23,
+     "UNRESOLVED": 6,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 18.0
+    },
+    "D116/archived500": {
+     "max_d_over_order_scale": 4.1e-09,
+     "PASS": 22,
+     "UNRESOLVED": 7,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 15.0
+    },
+    "D116/authors1tev": {
+     "max_d_over_order_scale": 6.4e-09,
+     "PASS": 27,
+     "UNRESOLVED": 2,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 1.0
+    },
+    "D119/archived500": {
+     "max_d_over_order_scale": 1.9e-09,
+     "PASS": 28,
+     "UNRESOLVED": 1,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 1.0
+    },
+    "D119/authors1tev": {
+     "max_d_over_order_scale": 1.9e-09,
+     "PASS": 25,
+     "UNRESOLVED": 2,
+     "FAIL": 3,
+     "max_d_over_aP_unresolved": 1.2
+    },
+    "D121/archived500": {
+     "max_d_over_order_scale": 1.7e-09,
+     "PASS": 17,
+     "UNRESOLVED": 12,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 13.0
+    },
+    "D121/authors1tev": {
+     "max_d_over_order_scale": 2.7e-09,
+     "PASS": 23,
+     "UNRESOLVED": 6,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 31.0
+    },
+    "D122/archived500": {
+     "max_d_over_order_scale": 5e-09,
+     "PASS": 19,
+     "UNRESOLVED": 10,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 25.0
+    },
+    "D122/authors1tev": {
+     "max_d_over_order_scale": 8.9e-10,
+     "PASS": 19,
+     "UNRESOLVED": 10,
+     "FAIL": 1,
+     "max_d_over_aP_unresolved": 7.5
+    }
+   }
+  },
+  "C2_transport": {
+   "result": "PASS for all eight graphs, both events, three derived charts, all parts and orders (0 FAIL of 720)",
+   "max_dev_over_sum_of_terms": 2.8e-16,
+   "note": "exp and mu = m_t values equal the exact transport of the producer raw mu^2 = 1 series over the full series from eps^-3; this replaces the direct mu = m_t comparison (my allowance there up to 5e-4)"
+  },
+  "C3_charge_conjugation": {
+   "result": "PASS: producer route-A runs of X at C(E) vs C(X) at E, n 80, all parts, max over orders relative to the metric order: <= 2.3e-11 (metric), <= 1.2e-12 (integer power), <= 3.1e-17 (long); producer CC_* checks (24) all passed; my own C-consistency 1e-13, so the producer X(E) vs my C(X)(CE) is the C1 comparison",
+   "max_rel_per_pair_event_part": {
+    "D113(Carchived500)-D120/metric": "missing: True False",
+    "D113(Carchived500)-D120/long": "missing: True False",
+    "D113(Carchived500)-D120/int": "missing: True False",
+    "D113(Cauthors1tev)-D120/metric": "missing: True False",
+    "D113(Cauthors1tev)-D120/long": "missing: True False",
+    "D113(Cauthors1tev)-D120/int": "missing: True False",
+    "D114(C archived500) vs D119(archived500) metric": 7.2e-15,
+    "D114(C archived500) vs D119(archived500) long": 2.4e-17,
+    "D114(C archived500) vs D119(archived500) int": 3.8e-13,
+    "D114(C authors1tev) vs D119(authors1tev) metric": 6.1e-15,
+    "D114(C authors1tev) vs D119(authors1tev) long": 2e-17,
+    "D114(C authors1tev) vs D119(authors1tev) int": 1.8e-13,
+    "D115(C archived500) vs D122(archived500) metric": 2.3e-11,
+    "D115(C archived500) vs D122(archived500) long": 0.0,
+    "D115(C archived500) vs D122(archived500) int": 1.1e-12,
+    "D115(C authors1tev) vs D122(authors1tev) metric": 9.4e-12,
+    "D115(C authors1tev) vs D122(authors1tev) long": 3.1e-17,
+    "D115(C authors1tev) vs D122(authors1tev) int": 1.2e-12,
+    "D116(C archived500) vs D121(archived500) metric": 2.2e-11,
+    "D116(C archived500) vs D121(archived500) long": 0.0,
+    "D116(C archived500) vs D121(archived500) int": 7.7e-13,
+    "D116(C authors1tev) vs D121(authors1tev) metric": 1.2e-11,
+    "D116(C authors1tev) vs D121(authors1tev) long": 3.1e-17,
+    "D116(C authors1tev) vs D121(authors1tev) int": 9.7e-13
+   }
+  },
+  "C4_leading_orders": {
+   "eps^-3_vs_exact_analytic_soft_pole": {
+    "D114/archived500": {
+     "producer_minus_analytic_rel": 1.8e-12,
+     "reviewer_minus_analytic_rel": 2.5e-14,
+     "status": "PASS"
+    },
+    "D114/authors1tev": {
+     "producer_minus_analytic_rel": 8.1e-12,
+     "reviewer_minus_analytic_rel": 2.5e-14,
+     "status": "PASS"
+    },
+    "D115/archived500": {
+     "producer_minus_analytic_rel": 1e-10,
+     "reviewer_minus_analytic_rel": 7.5e-10,
+     "status": "PASS"
+    },
+    "D115/authors1tev": {
+     "producer_minus_analytic_rel": 2.9e-11,
+     "reviewer_minus_analytic_rel": 6.8e-10,
+     "status": "PASS"
+    },
+    "D116/archived500": {
+     "producer_minus_analytic_rel": 7.4e-11,
+     "reviewer_minus_analytic_rel": 4.2e-09,
+     "status": "PASS"
+    },
+    "D116/authors1tev": {
+     "producer_minus_analytic_rel": 1.1e-10,
+     "reviewer_minus_analytic_rel": 6.5e-09,
+     "status": "PASS"
+    },
+    "D119/archived500": {
+     "producer_minus_analytic_rel": 1.5e-12,
+     "reviewer_minus_analytic_rel": 3.4e-14,
+     "status": "PASS"
+    },
+    "D119/authors1tev": {
+     "producer_minus_analytic_rel": 5.7e-12,
+     "reviewer_minus_analytic_rel": 1.4e-14,
+     "status": "PASS"
+    },
+    "D121/archived500": {
+     "producer_minus_analytic_rel": 2.9e-11,
+     "reviewer_minus_analytic_rel": 1.6e-09,
+     "status": "PASS"
+    },
+    "D121/authors1tev": {
+     "producer_minus_analytic_rel": 3.7e-11,
+     "reviewer_minus_analytic_rel": 2.8e-09,
+     "status": "PASS"
+    },
+    "D122/archived500": {
+     "producer_minus_analytic_rel": 5e-11,
+     "reviewer_minus_analytic_rel": 4.9e-09,
+     "status": "PASS"
+    },
+    "D122/authors1tev": {
+     "producer_minus_analytic_rel": 3.4e-11,
+     "reviewer_minus_analytic_rel": 8.9e-10,
+     "status": "PASS"
+    }
+   },
+   "result": "PASS for all 12 (producer within 1.1e-10 of the analytic for the four soft-dressed-gluon graphs and within 8e-12 for D114/D119); the producer's own type-C soft closed form S3nu and its negative control (undressed soft triangle off by 75 % = 1 - 1/4) agree with my soft weight 1/(2(1+eta)^2)",
+   "long_eps^-3_zero": "producer values 1.7e-21..3.1e-20 (aliasing noise), formally outside allowance by <= 0.5 % (same 12 entries as C1)",
+   "long_eps^-2": "zero within allowance for D114, D119; non-zero and in agreement (C1 PASS) for the four type-C graphs (see own criterion error)"
+  },
+  "C5_producer_failed_checks": {
+   "touch_published_values": false,
+   "reason": "the published values are route A; route L and the direct unreduced longitudinal integrand are check routes. For the touched cases my C1 comparison passes or is unresolved within combined allowance: D114 authors1tev (max d 9.7e-9 of the order scale, metric and long), D115 authors1tev (6.9e-8), D116 archived500 (4.1e-9); route L at n 80 differs from route A by up to 1.7e-5, my values differ from route A by <= 6.9e-8, so route L, not route A, is unconverged",
+   "touch_published_allowances": false
+  },
+  "C6_corruption_controls": {
+   "conjugated_i0_D121": {
+    "detected": true,
+    "extra_value_fails": 22,
+    "C1_fail": 36,
+    "C2_fail": 0,
+    "C4_fail": 20
+   },
+   "colour_swap_D116_D115": {
+    "detected": true,
+    "extra_value_fails": 100,
+    "C1_fail": 115,
+    "C2_fail": 0,
+    "C4_fail": 25
+   },
+   "dropped_leading_pole_D122": {
+    "detected": true,
+    "extra_value_fails": 4,
+    "C1_fail": 16,
+    "C2_fail": 63,
+    "C4_fail": 20
+   },
+   "swap_D115_D122": {
+    "detected": true,
+    "extra_value_fails": 100,
+    "C1_fail": 114,
+    "C2_fail": 0,
+    "C4_fail": 24
+   },
+   "swap_D114_D119": {
+    "detected": true,
+    "extra_value_fails": 96,
+    "C1_fail": 108,
+    "C2_fail": 0,
+    "C4_fail": 24
+   }
+  },
+  "C6_result": "all five detected (relative to the uncorrupted baseline of 14 C1 / 20 C4 fails): conjugated i0 (D121) +22 value fails; colour swap (D116 x -7/2, D115 x -2/7) +100; dropped leading pole (D122) +63 transport fails and +4 value fails; swapped C-partners D115<->D122 +100 and D114<->D119 +96",
+  "pair_D113_D120_recheck": {
+   "values_changed_since_pilot": false,
+   "vs_reviewer_pair_frozen": {
+    "D113/archived500": {
+     "max_d_over_order_scale": 2.2e-09,
+     "fails": 0
+    },
+    "D113/authors1tev": {
+     "max_d_over_order_scale": 8.8e-09,
+     "fails": 0
+    },
+    "D120/archived500": {
+     "max_d_over_order_scale": 1.7e-09,
+     "fails": 0
+    },
+    "D120/authors1tev": {
+     "max_d_over_order_scale": 2.3e-09,
+     "fails": 0
+    }
+   },
+   "note": "with the G1 allowance floor, the pair-review understatement (D113 1 TeV metric eps^0 Im) is covered; 0 fails"
+  }
+ },
+ "published_uncertainty_per_graph": {
+  "rule": {
+   "D114, D119": "a_pub = max(a_P, 2 |P - R|): my closed-route values are accurate to ~1e-12 of the order and resolve every difference",
+   "D115, D116, D121, D122": "a_pub = max(a_P, |P - R| + a_R): the independent check is limited by my split route (a_R = 10 x my variation spread)",
+   "eps^-3 of metric and total (all six)": "a_pub = max(a_P, 2 |P - A|) with the exact analytic soft pole A (real)",
+   "analytically zero entries (long eps^-3 of all eight; long eps^-2 of D113, D114, D119, D120)": "publish 0 with a_pub = max(a_P, |P|)",
+   "D113, D120": "producer allowance as published (G1 floor), confirmed by the pair review",
+   "other charts": "transport a_pub to exp and mu = m_t with absolute values (sum |coefficient| x a_pub), as the producer does linearly"
+  },
+  "resulting_max_a_pub_over_order_scale_raw_mu2_1": {
+   "D114/archived500": {
+    "a_pub": 1e-08,
+    "producer": 1e-08,
+    "components_raised": 2
+   },
+   "D114/authors1tev": {
+    "a_pub": 8.1e-07,
+    "producer": 8.1e-07,
+    "components_raised": 4
+   },
+   "D115/archived500": {
+    "a_pub": 3.1e-07,
+    "producer": 3e-09,
+    "components_raised": 22
+   },
+   "D115/authors1tev": {
+    "a_pub": 5.7e-06,
+    "producer": 5.7e-06,
+    "components_raised": 8
+   },
+   "D116/archived500": {
+    "a_pub": 7.3e-07,
+    "producer": 1.9e-07,
+    "components_raised": 18
+   },
+   "D116/authors1tev": {
+    "a_pub": 6.2e-07,
+    "producer": 7.1e-08,
+    "components_raised": 22
+   },
+   "D119/archived500": {
+    "a_pub": 1.4e-08,
+    "producer": 1.4e-08,
+    "components_raised": 2
+   },
+   "D119/authors1tev": {
+    "a_pub": 1.5e-08,
+    "producer": 1.5e-08,
+    "components_raised": 6
+   },
+   "D121/archived500": {
+    "a_pub": 3.1e-07,
+    "producer": 2.3e-09,
+    "components_raised": 22
+   },
+   "D121/authors1tev": {
+    "a_pub": 2.5e-07,
+    "producer": 1.6e-08,
+    "components_raised": 22
+   },
+   "D122/archived500": {
+    "a_pub": 4.9e-08,
+    "producer": 3.3e-09,
+    "components_raised": 22
+   },
+   "D122/authors1tev": {
+    "a_pub": 1.3e-07,
+    "producer": 8e-09,
+    "components_raised": 22
+   }
+  },
+  "why": "the published number must cover the independent check: for D114/D119 it does after the D119 fix; for the four the producer internal allowance (often 1e-9..1e-8 of the order) is below what an independent route has established (<= 7.3e-7)"
+ },
+ "release_conditions": [
+  {
+   "id": "R1",
+   "fix": "publish the analytically zero longitudinal entries (eps^-3 all eight; eps^-2 of D113, D114, D119, D120) as 0, or with allowance >= |value|",
+   "test": "for each such entry |value| <= allowance; compare6.py C1 shows no FAIL among them"
+  },
+  {
+   "id": "R2",
+   "fix": "raise the D119 authors1tev allowances (metric and total, eps^-3 Re and eps^1 Re, and their transports) to at least 2 |P - R| (eps^-3: 2 |P - A|)",
+   "test": "compare6.py C1 reports 0 FAIL for D119 authors1tev"
+  },
+  {
+   "id": "R3",
+   "fix": "publish allowances by the rule above for all six graphs (or larger)",
+   "test": "pubunc-type check: every component has allowance >= the rule value, in raw mu^2 = 1 and in the three transported charts"
+  },
+  {
+   "id": "R4",
+   "fix": "replace 'Six new routes: no independent Laurent-level check' by a reference to this record; keep the four failed checks visible as failed",
+   "test": "record text contains this record name and SHA-256 and lists L2_D114_authors1tev, L2_D115_authors1tev, L2_D116_archived500, RBL_D114_authors1tev as failed"
+  },
+  {
+   "id": "R5",
+   "fix": "keep the gauge-dependent-subset label on every per-graph table and on the eight-graph signed sum; no sum shown as a physics prediction",
+   "test": "every table and the signed sum carry 'GAUGE-DEPENDENT SUBSET'; no cross-section or K-factor built from the subset"
+  }
+ ],
+ "no_side_effects": "read-only on the producer's record and workspace; nothing written there; no edits to tracked files or W/assignments.json; no board posts or messages; no subagents; no cargo, no cluster; python -B; nothing deleted",
+ "rerun": {
+  "cwd": "qqbar-crossline-six-independent-20261210T0821Z/src",
+  "env": "source ../env.sh",
+  "commands": [
+   "$PYX compare6.py <W>/milestones/qqbar-crossline-dressed-boxes-eight.json ../unblind/out",
+   "$PYX cc_producer.py <producer workspace>/eight ../unblind/out/cc_producer.json",
+   "$PYX pair_recheck.py <eight record> <pilot record> <pair-review frozen-predictions.json> ../unblind/out/pair_recheck.json",
+   "$PYX pubunc.py ../unblind/out/compare6.json ../unblind/out/pubunc.json",
+   "$PYX record_unblind.py <eight record> OUT UTC"
+  ]
+ },
+ "evidence_sha256": {
+  "frozen/SHA256SUMS": "44c19d2945e62ded16f0521339f857ab1a98998847410989f7dce2b97a7fb9d0",
+  "frozen/frozen-at.txt": "d4171a3faf01ee623531ff5e4f52926d53348b261728282b129f7ea9eadbffb8",
+  "frozen/six-frozen-values-stability.json": "c135b37da4941351985396c01e93e853237152afa2919bf7693bdce8c2e1b15a",
+  "frozen/six-frozen-values.json": "cfa72c426baff84112e014846f12ea83ca835db3daa7bdf138bae0dc46df49f1",
+  "runs/poles6.json": "ac6ddd40c99ee85a4d967546f28e7505a7a03bc5e3ca9baa236a862c2bfd2b58",
+  "src/cc_producer.py": "4dfaa29ea0d99ac08077ff1e678d83e15fb5fe70fc7ee9259461b9a558ada813",
+  "src/compare6.py": "5656c00dbcd505ac4f712834561624220ab9e9c5293c0ebd9cf185e33737a764",
+  "src/freeze6.py": "fb9239625c6fa4de1079852f0db17417f1a2370a49d1bd95f20343e6610bac72",
+  "src/model6.py": "15b4ad7a512c861a0af45df859746ec6f1b5468132cb9439fcda845c9d41d499",
+  "src/numer6.py": "005e7445cefb5b6c8b3c0ad5cdd1ae8aa60244ad2c524f9d17bad4b93a4869db",
+  "src/pair_recheck.py": "eff35c6defea0e5d837745c57bfd3097472a7bb311c574d98cdbf258de2fbd52",
+  "src/poles6.py": "9894bc5af521ba313a5c0b6eb0193ac98fef032b6b2cfb32566295354b6e88fa",
+  "src/pubunc.py": "824cd1d8a3a52fe890a30f30322bf18758ce6054187c02a1ab19e202477c7069",
+  "src/record_unblind.py": "7439f3d2721add0c186527e5089cce7f2102fde0dde739ddf35566366f3c66bf",
+  "src/routes.py": "98d1c67d63b72e2770b41a0b34cd2a963aeb2fa1318ad0f9e12c992544b3e7aa",
+  "src/split.py": "8c41c7b7ff830927ee715f64f597adcd4726ec5cd3df824f466077ea7df18ed7",
+  "unblind/00-comparison-criteria.md": "e4d49f137398fb6079b49759102b7ef2cf7bc6e3ed19f70bbd4a96c88635a221",
+  "unblind/01-criteria-hash.txt": "a6c38fae861ff9b6785bb788a91c9d4c22b0bf355427732e69ef1cf26ce720ba",
+  "unblind/out/cc_producer.json": "8459556ce2399d96422706d3fe2951ee3044285e73adeddf8f6b23acefd9cc6b",
+  "unblind/out/compare6.json": "486a26bbdcc57f4417b2dbd071775fe58895dfa4aee84c827cc14d97f5ec6850",
+  "unblind/out/pair_recheck.json": "7d8235bef8843f869a493359f01cbef11c573b75c4177ecbfb45f5ea1b4c85f3",
+  "unblind/out/pubunc.json": "76b9db8859806e7f40b03c228622391ed468a8ff44f56f4afa0eecb91bececa2",
+  "unblind/record-draft.json": "ba84e8d0cfa31012c0b730d5211eab8a0b8781d0ed081321b05c692ad430de8c"
+ }
+}

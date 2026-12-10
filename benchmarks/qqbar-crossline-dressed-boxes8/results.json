@@ -1,0 +1,475 @@
+{
+ "checks": {
+  "allowance_rules_R2_R3": {
+   "measured": {
+    "R2_D119_authors1tev": {
+     "metric eps^-3 Re": {
+      "abs_P_minus_R": 1.65e-20,
+      "producer_allowance": 1.38e-20,
+      "published_allowance": 3.32e-20
+     },
+     "metric eps^1 Re": {
+      "abs_P_minus_R": 3.23e-14,
+      "producer_allowance": 2.43e-14,
+      "published_allowance": 6.45e-14
+     },
+     "total eps^-3 Re": {
+      "abs_P_minus_R": 9.3e-21,
+      "producer_allowance": 2.11e-20,
+      "published_allowance": 2.11e-20
+     },
+     "total eps^1 Re": {
+      "abs_P_minus_R": 3.23e-14,
+      "producer_allowance": 3.74e-14,
+      "published_allowance": 6.46e-14
+     }
+    },
+    "components": 480,
+    "max_published_allowance_over_order_scale": {
+     "D113/archived500": 2.91e-08,
+     "D113/authors1tev": 7.13e-08,
+     "D114/archived500": 9.96e-09,
+     "D114/authors1tev": 8.09e-07,
+     "D115/archived500": 3.15e-07,
+     "D115/authors1tev": 5.69e-06,
+     "D116/archived500": 7.32e-07,
+     "D116/authors1tev": 6.24e-07,
+     "D119/archived500": 1.37e-08,
+     "D119/authors1tev": 1.51e-08,
+     "D120/archived500": 1.21e-08,
+     "D120/authors1tev": 8.53e-08,
+     "D121/archived500": 3.13e-07,
+     "D121/authors1tev": 2.54e-07,
+     "D122/archived500": 4.93e-08,
+     "D122/authors1tev": 1.3e-07
+    },
+    "n_failing": 0,
+    "not_equal_to_max_of_producer_and_rule": [],
+    "provenance_inconsistent": [],
+    "raised_above_producer": 200
+   },
+   "pass": true
+  },
+  "analytic_zeros_R1": {
+   "measured": {
+    "entries": 192,
+    "entries_definition": "long eps^-3 of all eight; long eps^-2 of D113, D114, D119, D120",
+    "failing": [],
+    "max_abs_over_order_scale": 1.72e-11
+   },
+   "pass": true
+  },
+  "census_colour": {
+   "measured": {
+    "SU3": {
+     "d.d": "40/3",
+     "f.f": "24",
+     "opposite_order": "-1/3",
+     "same_order": "7/6"
+    },
+    "colour": {
+     "D113": "-1/3",
+     "D114": "7/6",
+     "D115": "7/6",
+     "D116": "-1/3",
+     "D119": "7/6",
+     "D120": "-1/3",
+     "D121": "-1/3",
+     "D122": "7/6"
+    },
+    "ids_in_public_inventory": 8,
+    "issues": [],
+    "type_C": [
+     "D115",
+     "D116",
+     "D121",
+     "D122"
+    ]
+   },
+   "pass": true
+  },
+  "central_values_unchanged": {
+   "measured": {
+    "allowances_lowered": [],
+    "central_values_changed": [],
+    "entries": 960,
+    "n_changed": 0,
+    "n_lowered": 0
+   },
+   "pass": true
+  },
+  "charge_conjugation": {
+   "measured": {
+    "failing": [],
+    "max_rel": 5.6e-12,
+    "note": "colour stripped; partners have equal colour (census_colour)",
+    "per_pair_event_part": {
+     "D113(C archived500) vs D120/int": 4.94e-14,
+     "D113(C archived500) vs D120/long": 5.95e-17,
+     "D113(C archived500) vs D120/metric": 6.85e-15,
+     "D113(C authors1tev) vs D120/int": 6.11e-14,
+     "D113(C authors1tev) vs D120/long": 1.2e-15,
+     "D113(C authors1tev) vs D120/metric": 7.25e-15,
+     "D114(C archived500) vs D119/int": 8.3e-14,
+     "D114(C archived500) vs D119/long": 6.21e-16,
+     "D114(C archived500) vs D119/metric": 3.51e-15,
+     "D114(C authors1tev) vs D119/int": 1.72e-14,
+     "D114(C authors1tev) vs D119/long": 3.27e-16,
+     "D114(C authors1tev) vs D119/metric": 3.08e-15,
+     "D115(C archived500) vs D122/int": 7.05e-15,
+     "D115(C archived500) vs D122/long": 0.0,
+     "D115(C archived500) vs D122/metric": 5.6e-12,
+     "D115(C authors1tev) vs D122/int": 1.06e-14,
+     "D115(C authors1tev) vs D122/long": 2.39e-16,
+     "D115(C authors1tev) vs D122/metric": 1.56e-12,
+     "D116(C archived500) vs D121/int": 2.48e-14,
+     "D116(C archived500) vs D121/long": 0.0,
+     "D116(C archived500) vs D121/metric": 1.49e-12,
+     "D116(C authors1tev) vs D121/int": 1.77e-14,
+     "D116(C authors1tev) vs D121/long": 2.39e-16,
+     "D116(C authors1tev) vs D121/metric": 1.32e-13
+    }
+   },
+   "pass": true
+  },
+  "disclosures_R4": {
+   "measured": {
+    "failed_producer_checks": [
+     "L2_D114_authors1tev",
+     "L2_D115_authors1tev",
+     "L2_D116_archived500",
+     "RBL_D114_authors1tev"
+    ],
+    "issues": [],
+    "missing_items": [],
+    "review_items_checked": 32
+   },
+   "pass": true
+  },
+  "eight_graph_sum": {
+   "measured": {
+    "failing": [],
+    "label": true,
+    "max_rel_allowance_dev": 0.0,
+    "max_rel_value_dev": 2.07e-16,
+    "note": "central values equal the sum of the per-graph values; allowances are the linear sum of the published per-graph allowances"
+   },
+   "pass": true
+  },
+  "labels_R5": {
+   "measured": {
+    "missing_label": [],
+    "physics_keys": [],
+    "readme_tables_without_label": [],
+    "readme_value_tables": 4
+   },
+   "pass": true
+  },
+  "pins": {
+   "measured": {
+    "manifest_extra": [],
+    "manifest_files": 42,
+    "manifest_mismatches": [],
+    "manifest_missing": [],
+    "note": "results.json is compared byte for byte at the end instead",
+    "pin_mismatches": [],
+    "pinned_files": 36
+   },
+   "pass": true
+  },
+  "readme": {
+   "measured": {
+    "missing": [],
+    "required": 15
+   },
+   "pass": true
+  },
+  "recompute_from_route_a": {
+   "measured": {
+    "failing_graphs": [],
+    "max_metric_eps-4_over_eps-3_route_A": 2e-11,
+    "max_rel_producer_allowance_dev": 0.0,
+    "max_rel_value_dev": 0.0
+   },
+   "pass": true
+  },
+  "review_comparison": {
+   "measured": {
+    "counts": {
+     "pair": {
+      "FAIL": 0,
+      "PASS": 460,
+      "UNRESOLVED": 20
+     },
+     "six": {
+      "FAIL": 0,
+      "PASS": 334,
+      "UNRESOLVED": 26
+     }
+    },
+    "failing_graphs": [],
+    "max_d_over_order_scale": {
+     "pair": 6.05e-07,
+     "six": 6.89e-08
+    },
+    "rule": "PASS d <= a_pub; UNRESOLVED a_pub < d <= a_pub + a_R; FAIL d > a_pub + a_R; six: raw mu^2=1 (360 components, as the review's compare6.py); pair: every entry of the pair review's frozen file, all four charts",
+    "value_fails": 0
+   },
+   "pass": true
+  },
+  "soft_poles": {
+   "measured": {
+    "failing_graphs": [],
+    "max_rel_vs_producer_prediction": 1.77e-10,
+    "max_rel_vs_reviewer_analytic": 1.77e-10,
+    "note": "metric and total eps^-3 (raw, mu^2 = 1); analytic difference covered by the published allowance; long eps^-3 numerically zero",
+    "per_graph": {
+     "D113/archived500/metric": 1.43e-12,
+     "D113/archived500/total": 8.06e-13,
+     "D113/authors1tev/metric": 1.77e-10,
+     "D113/authors1tev/total": 1.77e-10,
+     "D114/archived500/metric": 1.75e-12,
+     "D114/archived500/total": 1.13e-12,
+     "D114/authors1tev/metric": 8.13e-12,
+     "D114/authors1tev/total": 5.64e-12,
+     "D115/archived500/metric": 1.04e-10,
+     "D115/archived500/total": 1.05e-10,
+     "D115/authors1tev/metric": 2.87e-11,
+     "D115/authors1tev/total": 2.88e-11,
+     "D116/archived500/metric": 7.42e-11,
+     "D116/archived500/total": 7.5e-11,
+     "D116/authors1tev/metric": 1.06e-10,
+     "D116/authors1tev/total": 1.01e-10,
+     "D119/archived500/metric": 1.5e-12,
+     "D119/archived500/total": 8.77e-13,
+     "D119/authors1tev/metric": 5.69e-12,
+     "D119/authors1tev/total": 3.21e-12,
+     "D120/archived500/metric": 1.61e-12,
+     "D120/archived500/total": 9.92e-13,
+     "D120/authors1tev/metric": 7.01e-12,
+     "D120/authors1tev/total": 4.52e-12,
+     "D121/archived500/metric": 2.93e-11,
+     "D121/archived500/total": 3.11e-11,
+     "D121/authors1tev/metric": 3.75e-11,
+     "D121/authors1tev/total": 4.32e-11,
+     "D122/archived500/metric": 4.99e-11,
+     "D122/archived500/total": 5.17e-11,
+     "D122/authors1tev/metric": 3.36e-11,
+     "D122/authors1tev/total": 4.34e-11
+    }
+   },
+   "pass": true
+  },
+  "transport": {
+   "measured": {
+    "allowance_not_transported": [],
+    "charts": {
+     "exp_mu2=1": "2 gamma_E",
+     "exp_mu=mt": "2 (ln(m_t^2) + gamma_E)",
+     "raw_mu=mt": "2 ln(m_t^2)"
+    },
+    "failing_graphs": [],
+    "max_dev_over_sum_of_terms": 0.0
+   },
+   "pass": true
+  }
+ },
+ "label": "GAUGE-DEPENDENT SUBSET",
+ "negative_controls": {
+  "R1_reverted": {
+   "check_failed": true,
+   "check_that_must_fail": "analytic_zeros_R1",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing": [
+     "D113/archived500/long/raw_mu2=1/eps^-3",
+     "D113/archived500/long/raw_mu=mt/eps^-3",
+     "D113/archived500/long/exp_mu2=1/eps^-3",
+     "D113/archived500/long/exp_mu=mt/eps^-3",
+     "D113/authors1tev/long/raw_mu2=1/eps^-3",
+     "D113/authors1tev/long/raw_mu=mt/eps^-3",
+     "... 70 in all"
+    ]
+   },
+   "reason": "R1 reverted: producer allowances restored on the analytically zero longitudinal entries (all charts)"
+  },
+  "R2_reverted": {
+   "check_failed": true,
+   "check_that_must_fail": "review_comparison",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "counts": {
+     "pair": {
+      "FAIL": 0,
+      "PASS": 460,
+      "UNRESOLVED": 20
+     },
+     "six": {
+      "FAIL": 2,
+      "PASS": 332,
+      "UNRESOLVED": 26
+     }
+    },
+    "failing_graphs": [
+     "D119"
+    ],
+    "value_fails": 0
+   },
+   "reason": "R2 reverted: D119 1 TeV metric and total eps^-3 Re and eps^1 Re allowances back to the producer's (raw chart)"
+  },
+  "colour_swap_classes_colour_fixture": {
+   "check_failed": true,
+   "check_that_must_fail": "recompute_from_route_a",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graphs": [
+     "D113",
+     "D114",
+     "D115",
+     "D116",
+     "D119",
+     "D120",
+     "D121",
+     "D122"
+    ],
+    "max_rel_value_dev": 6.25
+   },
+   "reason": "colour factors swapped between the two colour classes in the colour fixture (published values untouched)"
+  },
+  "colour_swap_classes_values": {
+   "check_failed": true,
+   "check_that_must_fail": "soft_poles",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graphs": [
+     "D113",
+     "D114",
+     "D115",
+     "D116",
+     "D119",
+     "D120",
+     "D121",
+     "D122"
+    ],
+    "max_rel_vs_reviewer_analytic": 4.5
+   },
+   "reason": "colour factors swapped between the two colour classes in the values: -1/3 graphs x (7/6)/(-1/3), 7/6 graphs x (-1/3)/(7/6)"
+  },
+  "conjugated_i0_D121": {
+   "check_failed": true,
+   "check_that_must_fail": "review_comparison",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "counts": {
+     "pair": {
+      "FAIL": 0,
+      "PASS": 460,
+      "UNRESOLVED": 20
+     },
+     "six": {
+      "FAIL": 22,
+      "PASS": 312,
+      "UNRESOLVED": 26
+     }
+    },
+    "failing_graphs": [
+     "D121"
+    ],
+    "value_fails": 22
+   },
+   "reason": "conjugated i0: every coefficient of D121 complex-conjugated (wrong side of the cut)"
+  },
+  "conjugated_i0_cc_run_D115": {
+   "check_failed": true,
+   "check_that_must_fail": "charge_conjugation",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing": [
+     "D115-D122/archived500/metric"
+    ],
+    "max_rel": 1.41
+   },
+   "reason": "conjugated i0 in the producer's conjugated-event run of D115 (route A, n80, metric)"
+  },
+  "dropped_leading_pole_D122": {
+   "check_failed": true,
+   "check_that_must_fail": "transport",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graphs": [
+     "D122"
+    ],
+    "max_dev_over_sum_of_terms": 0.707
+   },
+   "reason": "dropped leading pole: eps^-3 of D122 set to zero in every chart (series published from one order above)"
+  },
+  "label_dropped_D116": {
+   "check_failed": true,
+   "check_that_must_fail": "labels_R5",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "missing_label": [
+     "authors1tev/D116"
+    ]
+   },
+   "reason": "R5 violated: the label removed from the D116 1 TeV table"
+  },
+  "swapped_pair_D114_D119": {
+   "check_failed": true,
+   "check_that_must_fail": "review_comparison",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "counts": {
+     "pair": {
+      "FAIL": 0,
+      "PASS": 460,
+      "UNRESOLVED": 20
+     },
+     "six": {
+      "FAIL": 96,
+      "PASS": 238,
+      "UNRESOLVED": 26
+     }
+    },
+    "failing_graphs": [
+     "D114",
+     "D119"
+    ],
+    "value_fails": 96
+   },
+   "reason": "swapped pair of graphs: the tables of the C-partners D114 and D119 exchanged"
+  },
+  "swapped_pair_D115_D122": {
+   "check_failed": true,
+   "check_that_must_fail": "review_comparison",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "counts": {
+     "pair": {
+      "FAIL": 0,
+      "PASS": 460,
+      "UNRESOLVED": 20
+     },
+     "six": {
+      "FAIL": 100,
+      "PASS": 240,
+      "UNRESOLVED": 20
+     }
+    },
+    "failing_graphs": [
+     "D115",
+     "D122"
+    ],
+    "value_fails": 100
+   },
+   "reason": "swapped pair of graphs: the tables of the C-partners D115 and D122 exchanged"
+  }
+ },
+ "schema": "qqbar-crossline-dressed-boxes8/results/1",
+ "summary": {
+  "checks": 14,
+  "failed_for_stated_reason": 10,
+  "negative_controls": 10,
+  "passed": 14
+ }
+}

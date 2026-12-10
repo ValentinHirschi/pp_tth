@@ -1,0 +1,133 @@
+{
+ "schema": "qqbar-crossline-dressed-boxes8/pins/1",
+ "fixtures": {
+  "fixtures/allowance-provenance.json": "684a6d2d3e5b9a5bbb243d48ef6cafde10f5de216efb5bf2fae4aecf350ae7d2",
+  "fixtures/analytic-poles.json": "7e0ae1fcf5f7134cf368cc8463ea9536f4e2122cb355f274cdf4a826b634663a",
+  "fixtures/census.json": "56f4076b3406c54e15c5ccdb742835a1aec1ee485c57b6cecb33f15ce49daf2a",
+  "fixtures/producer-record-excerpt.json": "4be21b5ff76880016151b0c9107a7f6495102ef62620a3ad39d07586406a796a",
+  "fixtures/producer-table.json.gz": "5f10a095edc591777b3d999bb6c73db8290910e2a3d9601fef8e0f0855a35065",
+  "fixtures/route-a-laurent.json.gz": "81eab96ac77d33894c5ab440dcedc96a3a13e9d565616b0f034517e91a92417c",
+  "fixtures/values.json": "3aa9d8c2a01a99d9c490c2674110d64f54e53112dd2d9d02cc10af8b55336517"
+ },
+ "review": {
+  "review/six/independent-review.json": {
+   "sha256": "5c42fe5fb1ef99ffb6bfabf54b1672907c7123313110ad0d03284d89d409aa6b",
+   "pinned_by": "release brief / producer chain (W/milestones/qqbar-crossline-dressed-boxes-six-independent.json)"
+  },
+  "review/pair/independent-review.json": {
+   "sha256": "b9895a5740fcda89c60f82a864265846c73f72dab1875bce42b664b5f0d1b1e8",
+   "pinned_by": "release brief / producer record (independent_review_of_pilot.milestone_sha256)"
+  },
+  "review/six/frozen/six-frozen-values.json": {
+   "sha256": "cfa72c426baff84112e014846f12ea83ca835db3daa7bdf138bae0dc46df49f1",
+   "pinned_by": "six-graph review record (frozen_reviewer_values.sha256)"
+  },
+  "review/six/src/compare6.py": {
+   "sha256": "5656c00dbcd505ac4f712834561624220ab9e9c5293c0ebd9cf185e33737a764",
+   "pinned_by": "six-graph review record (evidence_sha256)"
+  },
+  "review/six/runs/poles6.json": {
+   "sha256": "ac6ddd40c99ee85a4d967546f28e7505a7a03bc5e3ca9baa236a862c2bfd2b58",
+   "pinned_by": "six-graph review record (evidence_sha256)"
+  },
+  "review/six/00-comparison-criteria.md": {
+   "sha256": "e4d49f137398fb6079b49759102b7ef2cf7bc6e3ed19f70bbd4a96c88635a221",
+   "pinned_by": "six-graph review record (evidence_sha256, criteria.sha256)"
+  },
+  "review/pair/frozen-predictions.json": {
+   "sha256": "71eb63eea8e2d03a6779287b0fbe2c56fddd458ebb9aa33c9c43d8edb43ca6bb",
+   "pinned_by": "pair review record (review_files_sha256)"
+  },
+  "review/pair/poles.json": {
+   "sha256": "ec92ae943f92cca7f4f6a939c30cd2190c6990debab23f7b81509a64a835526d",
+   "pinned_by": "pair review record (review_files_sha256, runs/poles.json)"
+  },
+  "review/pair/REVIEW.md": {
+   "sha256": "38b01db9a54fc0728e2fd7e969d96b27eb8e4c7788453733342d898a30a1b718",
+   "pinned_by": "pair review record (review_files_sha256)"
+  }
+ },
+ "producer": {
+  "producer/src/pair.py": {
+   "sha256": "3f874054445361d99ae6fc6e2af7f88354b11744609f22285d0d4920df873353",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/src/numer.py": {
+   "sha256": "194583231c1837dc0a3e6e847b1b5426b919c0a79bf710755032c475d2b0127c",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/src/secdec.py": {
+   "sha256": "244be634f82072c9bfc8239913189387bd8afbfc20932d925787450eea6f8163",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/src/amp.py": {
+   "sha256": "7e82b692e466744d7e5d543826afd990065567155cecb220b908d970aae8f168",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/src/poles.py": {
+   "sha256": "3047c38c1ee34dc2d396d3e5502206b2fffa58a14e3f3f1e5c6b1dcca6a8efdf",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/src/run.py": {
+   "sha256": "7b1ab81f81ce023af8420e48c39da876186743d093712570ae385b448615cc6c",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/runs/census.json": {
+   "sha256": "45b70d9c83c89670a7df4759f0937fcc04edbda98f917c10f34cde5150b6ee8b",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/kernel.md": {
+   "sha256": "f6dedfa6bbdd131bb5a20e14f51f7883c56f8f84032cfa5d6ebc2ce22f0f6bce",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/protocol.md": {
+   "sha256": "ce0af3fbbaed0fee3c799b236ff00bd501e20278f4a77c0ca3b3f433405d6707",
+   "pinned_by": "producer record (pilot_files_used_read_only_sha256)"
+  },
+  "producer/eight/src/common8.py": {
+   "sha256": "3dfef9ddcf21f575499235c46c6f0e0645f5e0b2223b8e564d45c111c690e822",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/src/amp8.py": {
+   "sha256": "63ccfa3f24db06135bf1b98feff54db5311cbb07a850ac2b9b4b23b7108d3c13",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/src/poles8.py": {
+   "sha256": "d6167f6567bc30badc98a97ecb8d77841c9b4965e080caa6bb73f1ac2fb58044",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/src/run8.py": {
+   "sha256": "6295f15b6b6a518854aa28bfa121cf3d65258977434dc91259c33f9e6242704e",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/protocol8.md": {
+   "sha256": "fbbf9154d77f9024245916498d21b8b7e31b2321db0d7c388224badae157c537",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/protocol8-addendum1.md": {
+   "sha256": "c413327666e2cf8657b10bcdb745bd387c73395afaac5b5f7514512d11943ae9",
+   "pinned_by": "producer record (files_sha256)"
+  },
+  "producer/eight/jobs_all.txt": {
+   "sha256": "c05981112cf02d00e8b62371aa8a2eb97c628a5f44e42e86512039e3cad11212",
+   "pinned_by": "producer record (files_sha256, eight/runs/logs/jobs_all.txt)"
+  },
+  "producer/src/jobs.txt": {
+   "sha256": "ff42315931e4eb327ebdc583664369c66301b364c1964379a43bca0cf4a401d9",
+   "pinned_by": "release steward (not in the producer record lists; hash taken at release)"
+  }
+ },
+ "public": {
+  "commit": "930caa5",
+  "note": "the commit the producer read (its ref/ was a git archive of it); byte-identical at the release commit",
+  "files": {
+   "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+   "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+   "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7"
+  }
+ },
+ "producer_record": {
+  "name": "qqbar-crossline-dressed-boxes-eight.json",
+  "sha256": "b2651f42d412a1011a0eb92b5c80070d4942c6ca56bc1b68936411a817af8e3a"
+ }
+}

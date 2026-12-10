@@ -1,0 +1,146 @@
+{
+ "schema": "pp-tth/milestone/qqbar-crossline-dressed-boxes-pilot-independent/1",
+ "utc": "2026-12-10T08:20Z",
+ "reviewer": "Claude Opus 5.5 (claude-opus-5-5), fresh context, separate account; independent scientific review acting as release gate",
+ "reviewed_handoff": {
+  "name": "qqbar-crossline-dressed-boxes-pilot.json",
+  "sha256": "108b47e5854fdf535cdc4bf4223db57cfbfa2c55af2910344eb05aaf2c244fba",
+  "unchanged_at_end": true
+ },
+ "conclusion": "RELEASE AFTER THE LISTED FIXES (G1-G7) for the D113/D120 pair as a gauge-dependent pilot subset; further routes each need their own independent check",
+ "observable": "2 sum_{spins,colours} B* M_G per light flavour, bare, HV, Feynman gauge, g_s=|y_t|=1, GeV^-2, colour -1/3 included; raw (mu^2)^eps/(16pi^2) d^Dk/(i pi^{D/2}) per loop at mu^2=1 GeV^2 unless stated; exp = raw x e^{gamma_E eps} per loop; mu=m_t by exact transport",
+ "failed_or_unmet_first": {
+  "allowance_understated": {
+   "entry": "D113 authors1tev metric and total eps^0 Im raw mu^2=1",
+   "producer_minus_reviewer": -6.64e-15,
+   "producer_allowance": [
+    4.41e-15,
+    4.69e-15
+   ],
+   "reviewer_uncertainty": 4.1e-18,
+   "ratio": 1.5,
+   "relative_to_component": 2.7e-08
+  },
+  "unresolved_small_exceedances": "16 entries exceed the producer allowance by <=3.0x at the 1e-12-relative level where the reviewer uncertainty exceeds the difference (D120 eps^-3 Re; long eps^-1 Re at mu=m_t)",
+  "allowance_level_claim": "per-component actual errors reach 2.7e-8 (metric eps^0) and 7.6e-8 (metric eps^1) relative to the component at 1 TeV; '1e-8 allowances' is not uniform",
+  "producer_failed_check": "CC_cross_grid_authors1tev_int stays failed as recorded; diagnosis confirmed",
+  "not_done": [
+   "no MadLoop rerun (compared with producer-recorded MadLoop values)",
+   "no D132 recomputation",
+   "other six routes not reviewed",
+   "two events only"
+  ],
+  "blindness": "D113 archived500 raw mu^2=1 eps^-3 and eps^0 total were disclosed in the brief and used to confirm conventions (non-blind); all other entries frozen at 2026-12-10T07:58:31Z before any producer value was read (first comparison 08:01:39Z)"
+ },
+ "checks": {
+  "identification": "PASS: from the public one-flavour inventory, D113/D120 are the cross-line light-bubble boxes and exact images under p1<->p2, p3<->p4",
+  "colour": "PASS: own explicit SU(3): -1/3 for both = T_F/16 (d.d - f.f); crossed ordering +7/6",
+  "independent_laurent_values": {
+   "method": "Feynman parameters (Cheng-Wu), dressed-line parameter integrated in closed form (2F1 + connection formula, explicit i0 phases, no contour deformation), 2D corner sectors with first-order subtraction, Cauchy circle; own explicit-Clifford HV numerators; own Ward reduction for long",
+   "internal_stability_rel": 1e-11,
+   "agreement_raw_mu2_1_rel_to_order_max": {
+    "metric": {
+     "-3": 5.7e-11,
+     "-2": 1.9e-11,
+     "-1": 9.8e-10,
+     "0": 8e-10,
+     "1": 2.1e-09
+    },
+    "long": {
+     "-1": 5.7e-10,
+     "0": 3e-10,
+     "1": 1.7e-10
+    },
+    "total": {
+     "-3": 5.2e-11,
+     "-2": 1.9e-11,
+     "-1": 9.7e-10,
+     "0": 7.9e-10,
+     "1": 2.1e-09
+    }
+   },
+   "agreement_all_charts_rel_to_order_max": {
+    "max_total_eps^-1_mu_mt": 1.9e-07,
+    "note": "transported coefficients at mu=m_t cancel; absolute differences equal the raw ones transported"
+   },
+   "entries_compared": 480,
+   "result": "Laurent-level second route at eps^-1..eps^1 CLOSED for metric and longitudinal, both graphs, both events"
+  },
+  "poles": {
+   "eps^-3_analytic_vs_numeric_max_rel": 7e-12,
+   "dressed_collinear_weight_1_over_(1+eta)_and_sheet_ln_s_minus_i_pi": "holds to 5e-9 (eta=2 prediction); +i0 sheet fails by 10%",
+   "long_eps^-3_eps^-2": "zero (exact cancellation of soft dressed-line poles)"
+  },
+  "ward_reduction": {
+   "integrand_identity_max_rel": 4.3e-15,
+   "legitimacy": "exact algebraic integrand identity, no shift or scaleless drop: Ward-reduced form equals the dimensionally regulated graph by linearity/analytic continuation; producer fixed-eps check tests the implementation, not the expansion"
+  },
+  "subtraction_vs_direct_fixed_eps_max_rel": 2.5e-13,
+  "x3_closed_form_vs_direct_max_rel": 9.7e-15,
+  "cross_grid": {
+   "producer_int_1TeV_eps0_error_vs_reviewer": {
+    "n48": 3.3e-07,
+    "n64": 2.3e-08,
+    "n80": 2.9e-09,
+    "lam5_n64": 3.1e-07
+   },
+   "D113_CE_n64_vs_D120_n64": 1e-14,
+   "verdict": "grid explanation holds; lam=8 n=80 converged; lam5 dominates allowances"
+  },
+  "D132": "producer kernel reproduces public D132 at n64 only to 1.6e-7..5.2e-6; does not limit D113/D120 (independently confirmed) but accuracy is topology-dependent",
+  "madloop": {
+   "isolation": "39 loop diagrams; pentagons and same-group crossed boxes rejected; one box selected (18 / 22); 0 R2 calls",
+   "reviewer_integer_power_box_vs_madloop_max_rel": 3.2e-13,
+   "constrains": "integer-power box only, not the 1+eps power"
+  },
+  "uncertainties": "no factor-two slip (total = metric + long to 6e-13; normalisation agrees at all orders); allowances additive; one understated by 1.5x"
+ },
+ "reach": "same-class routes may proceed with the same code at n>=80, lam 8, with an allowance floor and a per-route independent Laurent-level check; gluon channel (three-gluon vertex, polarisation sums, non-Abelian longitudinal reduction, second-order subtraction) needs new validated capabilities first",
+ "release_gates": [
+  "G1 floor/enlarge allowances (resolve understated entry) and state per-component levels honestly",
+  "G2 include this independent route and comparison as second route; update not_established",
+  "G3 keep the failed CC cross-grid check visible with confirmed diagnosis",
+  "G4 disclose amendment A1 and route-B re-attempts; state lam-5 dominance",
+  "G5 state D132 kernel accuracy as topology caveat",
+  "G6 remove or publish private colour dependency; relative paths; pinned inputs",
+  "G7 state MadLoop control has no R2 and constrains only the integer-power box"
+ ],
+ "producer_files_relied_on": "all 915 producer files hashed at start and end (identical); new files appearing during the review (producer's ongoing six-route work) not used",
+ "review_files_sha256": {
+  "00-acceptance-criteria.md": "50425b700c461e042f9c7595a4939e259c1e25de6f64797a8bf98438a3ab1b39",
+  "01-hashes-start.txt": "878be25adb877b2b524121b635be70cbff1b8b492f939397787bd76e8fbf2137",
+  "02-frozen-hashes.txt": "251074d7f94b153ea16d5b15174e08f9d7a6c9feddb00cc74ee376de0c627d9c",
+  "99-hashes-end.txt": "5ea25382fc76567e7527405d6b5a63dd58c4ca41f344cee56a4258e1b942b700",
+  "frozen-predictions.json": "71eb63eea8e2d03a6779287b0fbe2c56fddd458ebb9aa33c9c43d8edb43ca6bb",
+  "frozen-integer-power-controls.json": "847aaa48041b5ce1e97f044d7b21c0b675d3e44d1796c16e8de3deb074e12d23",
+  "REVIEW.md": "38b01db9a54fc0728e2fd7e969d96b27eb8e4c7788453733342d898a30a1b718",
+  "runs/compare.json": "71c98964e995b8e6c37bac535f9048d469e7d1e127378db1b45d958887fe4aed",
+  "runs/compare_table.md": "bf11f313d3d720f2c3dad4f91bb110115e30f5ccf6ef6ebaf4847ea6a072f5fb",
+  "runs/poles.json": "ec92ae943f92cca7f4f6a939c30cd2190c6990debab23f7b81509a64a835526d",
+  "runs/test_ward.json": "62e6809a2937e7fa1c6c8345a78163dd6ccba52f4ab86ad988a7f2f6b58a83d6",
+  "runs/test_sub.json": "dc4a826fdd426c3c021b3b14efdc87f3ecb0232103ce16a1ef7eb630fd042dd2",
+  "runs/test_J.txt": "e391b464107e08f8e4555fbc17a7e27765353162053f09f08c8e7bec47950040",
+  "runs/colour.json": "2827f3975c97893f4f25da78bb8f8e4cc79ada161be5fd17441f1d66c23b69ad",
+  "runs/intgrid.json": "d7c1ac8b8c1263292d6e81d2823f5d1aa55fdcc079da34a128d38f00365abe4c",
+  "runs/vs_madloop.json": "a25a22e9be4bb07dedd84ff02fc8501bcdd17218e2c3834d1c04116b0d2a05f9",
+  "src/box.py": "037bff8b1649f7d62de7a66e36130a9ef074ebcf7c38fee6ffc9c3f265b3462d",
+  "src/clif.py": "e64ea3d2e020ebf290851f2b77e1d1fbfe1f17203b1cb1876f4b8e007a46bc4d",
+  "src/colour.py": "2d44300945cd9f9763bef8bac9757868286735a71ccaad583aaee323d9b15b8d",
+  "src/compare.py": "61547f66a172ed39aeddc0371266bac50439ed2c1870c030d003656110e1b5f7",
+  "src/freeze.py": "5d28f9169bb251cc9d688105781bdf668076a140e393980e3b9663fcb5fe1df4",
+  "src/integ.py": "a74dad48df32d93a5f8c551cdf286eb0d7176071f7345e577cb99e04723e4d21",
+  "src/intgrid.py": "d2f53c5194ebbadf357f19fc0d734356adcab8b5bbec9a42bf729224d1b36b59",
+  "src/kin.py": "21438a6c47b0987955594234d722a6751da1ae8ddb477238f112b4f58a3dbefa",
+  "src/laurent.py": "5c36cf8a2a96b838a69c1c7ad3fd89734746d7c5b604415516b3389ce9d539e7",
+  "src/model.py": "d9b364af655713fd7eded61f75c3453770d93bdf5003e472a5943f07cc7cdf91",
+  "src/numer.py": "f172aed4cbb5490eb0bab71e848bd2eee4a519d55375939c75bc8215ea2a3ce7",
+  "src/poles.py": "664cc1430130ee64b412eab433aeef7434c90e2a244421da820d4a26d6a5b908",
+  "src/run.py": "a71089af06c84f4f5c29628d73830d960e87911c55171284c9af740df8a145e8",
+  "src/spread.py": "e013d1aa3882f3eacfb166ff01e79fd1c3e6b9e0a6b14da06b9ce0cbdd588d6a",
+  "src/test_J.py": "1c518a6712a1b074e2a45eeb6d7dc08962d217f49fb96b0e410f8310ef389585",
+  "src/test_sub.py": "0c5d2b2e7c7e6b8b7a16079585dd52eb25fe5c9c82154e6648bbe6d125ff4251",
+  "src/test_ward.py": "96aa7d5ec14ff669645adbb7285fd171daf8e02d2fb701e143b23cc9e314c418",
+  "src/vs_madloop.py": "40994577362c54108bdc5a00c1888c03d229b987380fc1e7007bf789226cdf98"
+ },
+ "no_side_effects": "no edits to tracked files, producer files or existing receipts; no pushes, posts or messages; no subagents; at most two single-thread workers; no cargo, no Slurm, no licensed tools"
+}
