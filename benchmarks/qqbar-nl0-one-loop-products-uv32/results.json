@@ -1,0 +1,547 @@
+{
+ "checks": {
+  "chains_leadcheck": {
+   "measured": {
+    "chains": 16,
+    "failures": [],
+    "inputs": "the 38 package's producer-table.json.gz (identical to the producer's chain table) and factor series",
+    "leading_orders": {
+     "D003": [
+      -2
+     ],
+     "D007": [
+      -2
+     ],
+     "D023": [
+      -2
+     ],
+     "D024": [
+      -2
+     ],
+     "D026": [
+      -2
+     ],
+     "D027": [
+      -2
+     ],
+     "D030": [
+      -2
+     ],
+     "D033": [
+      -2
+     ],
+     "D047": [
+      -3
+     ],
+     "D051": [
+      -3
+     ],
+     "D091": [
+      -2
+     ],
+     "D094": [
+      -2
+     ],
+     "D097": [
+      -2
+     ],
+     "D101": [
+      -2
+     ],
+     "D125": [
+      -3
+     ],
+     "D133": [
+      -3
+     ]
+    },
+    "max_rel_exp_A_minus_exp2gE_full_raw": 2.63e-16,
+    "max_rel_raw_A_minus_rebuilt": 2.22e-16,
+    "passed": 16
+   },
+   "pass": true
+  },
+  "events": {
+   "measured": {
+    "max_rel_s_from_momenta": 0.0,
+    "momenta_mt_mh_equal_public_points": true,
+    "mt_GeV": {
+     "archived": 173.3,
+     "authors": 175.00000000000017
+    }
+   },
+   "pass": true
+  },
+  "factor_series": {
+   "measured": {
+    "argument": "s",
+    "factors": [
+     "Bg",
+     "Bgh",
+     "Vq1-A",
+     "Vq1-NA",
+     "q"
+    ],
+    "max_rel_stored_minus_stdlib_closed_form": 5.41e-15,
+    "orders": "eps^-2 .. eps^5",
+    "tolerance": 1e-13
+   },
+   "pass": true
+  },
+  "history": {
+   "measured": {
+    "first_table_exp_equals_exp2gE_times_raw_without_its_leading_pole_max_rel": 2.64e-16,
+    "graphs_whose_first_table_starts_one_order_above_the_true_leading_pole": 32,
+    "max_abs_raw_difference": 0.0,
+    "other": [],
+    "raw_at_the_first_table_orders_bitwise_unchanged_routes_A_and_B": true,
+    "worst_error_of_the_first_table_exp_values_rel_to_the_block_max": {
+     "at": "D269 archived|mu_mt route B",
+     "rel": 0.443
+    },
+    "worst_error_of_the_first_table_exp_values_rel_to_the_same_order": 0.614
+   },
+   "pass": true
+  },
+  "internal_precision": {
+   "measured": {
+    "allowed_N720_vs_N480": 1e-08,
+    "allowed_graphs": 1e-09,
+    "allowed_native_vs_N720": 1e-09,
+    "graphs_route_B_at_N480_minus_central_max_rel": 8.08e-10,
+    "note": "N720 is closer to native than N480 is to N720: the circle converges onto route A",
+    "word_eps_circle_N720_minus_N480_max_rel_by_order": {
+     "eps^-1": 7.59e-15,
+     "eps^0": 4e-12,
+     "eps^1": 1.86e-10,
+     "eps^2": 4.37e-09
+    },
+    "word_native_minus_eps_circle_N720_max_rel_by_order": {
+     "eps^-1": 2.54e-12,
+     "eps^0": 3.27e-11,
+     "eps^1": 9.98e-11,
+     "eps^2": 4.93e-10
+    }
+   },
+   "pass": true
+  },
+  "leading_pole_and_exp": {
+   "measured": {
+    "blocks": 128,
+    "failing_graphs": [],
+    "failures": [],
+    "graphs": 32,
+    "largest_numerical_zero_below_a_leading_order_rel": 3.98e-16,
+    "leads_by_factor_class_(factor,word,graph)": {
+     "Bg": [
+      [
+       -1,
+       -1,
+       -2
+      ]
+     ],
+     "Bgh": [
+      [
+       -1,
+       -1,
+       -2
+      ]
+     ],
+     "Vq1-A": [
+      [
+       -2,
+       -1,
+       -3
+      ]
+     ],
+     "Vq1-NA": [
+      [
+       -1,
+       -1,
+       -2
+      ]
+     ]
+    },
+    "max_rel_exp_minus_exp2gE_raw": 2.2e-16,
+    "max_rel_exp_minus_exp2gE_raw_producer_route_B": 2.19e-16,
+    "numerical_zero_threshold": 1e-11,
+    "tolerance_exp": 1e-12
+   },
+   "pass": true
+  },
+  "pins": {
+   "measured": {
+    "byte_identical_to_the_38_package": {
+     "events.json": true,
+     "factor-series.json": true
+    },
+    "files": 22,
+    "mismatches": []
+   },
+   "pass": true
+  },
+  "poles_vs_collier": {
+   "measured": {
+    "max_rel_to_largest_of_those_poles": {
+     "Bgh|archived|eps^-2..eps^-1": 1.81e-13,
+     "Bgh|authors|eps^-2..eps^-1": 9.33e-13,
+     "Bg|archived|eps^-2..eps^-1": 1.96e-13,
+     "Bg|authors|eps^-2..eps^-1": 1.03e-12,
+     "Vq1-A|archived|eps^-3..eps^-2": 2.01e-13,
+     "Vq1-A|authors|eps^-3..eps^-2": 1.13e-12,
+     "Vq1-NA|archived|eps^-2..eps^-1": 1.97e-13,
+     "Vq1-NA|authors|eps^-2..eps^-1": 1.04e-12
+    },
+    "note": "COLLIER eps^-1 and eps^0 of the word (public external-controls.json.gz, mu = m_t)",
+    "tolerance": 1e-09
+   },
+   "pass": true
+  },
+  "readme": {
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   },
+   "pass": true
+  },
+  "recompute": {
+   "measured": {
+    "blocks": 256,
+    "failing_graphs": [],
+    "failures": [],
+    "graphs": 32,
+    "max_rel": {
+     "producer_route_A": 3.11e-16,
+     "producer_route_B": 3.97e-16,
+     "published": 3.11e-16
+    },
+    "max_rel_by_order_producer_table_vs_recomputed": {
+     "A": {
+      "eps^-1": 2.32e-16,
+      "eps^-2": 7.5e-17,
+      "eps^-3": 0.0,
+      "eps^0": 3.11e-16
+     },
+     "B": {
+      "eps^-1": 1.98e-16,
+      "eps^-2": 8.64e-17,
+      "eps^-3": 2.85e-17,
+      "eps^0": 3.97e-16
+     }
+    },
+    "tolerance": 1e-12
+   },
+   "pass": true
+  },
+  "reviewer_values": {
+   "measured": {
+    "allowed_28": 1e-09,
+    "allowed_first_reviewer": 1e-09,
+    "failures": [],
+    "first_reviewer_blind_blocks": 56,
+    "first_reviewer_blind_max_rel": {
+     "predict1|D076": 4.04e-13,
+     "predict1|D159": 3.37e-12,
+     "predict1|D302": 1.6e-12,
+     "predict1|D477": 2.02e-12,
+     "predict1|D503": 7.41e-13,
+     "predict2|D477": 1.44e-10,
+     "predict2|D503": 5.03e-12
+    },
+    "fix32_reviewer_28_graphs_with_the_7_other_words_max_rel": 6.19e-10,
+    "fix32_reviewer_tH-n~ntb_graphs_max_rel": {
+     "D037": 1.2e-06,
+     "D107": 1.04e-06,
+     "D152": 1.03e-06,
+     "D251": 2.25e-05
+    },
+    "fix32_reviewer_tH-n~ntb_graphs_worst_ratio_to_frozen_criterion": 0.0732,
+    "frozen_criterion_tH-n~ntb": "max(1e-8, 10 x reviewer err_k / block max) (the reviewer's C1); their 1e-9 rests on the producer's two routes",
+    "reviewer_lead_differs": []
+   },
+   "pass": true
+  },
+  "route_B_orders_D462_D463": {
+   "measured": {
+    "blocks_each": 4,
+    "route_B_orders": {
+     "D462": [
+      [
+       -3,
+       -2,
+       -1
+      ]
+     ],
+     "D463": [
+      [
+       -3,
+       -2,
+       -1
+      ]
+     ]
+    }
+   },
+   "pass": true
+  },
+  "route_agreement": {
+   "measured": {
+    "allowed": 1e-09,
+    "failures": [],
+    "max_rel_B_minus_A_by_factor_class": {
+     "Bgh|recomputed": 1.07e-10,
+     "Bgh|stored": 1.07e-10,
+     "Bg|recomputed": 9.87e-11,
+     "Bg|stored": 9.87e-11,
+     "Vq1-A|recomputed": 1.35e-10,
+     "Vq1-A|stored": 1.35e-10,
+     "Vq1-NA|recomputed": 9.81e-11,
+     "Vq1-NA|stored": 9.81e-11
+    },
+    "worst": {
+     "at": "D251 archived|mu_mt raw",
+     "rel": 1.35e-10
+    }
+   },
+   "pass": true
+  },
+  "scope": {
+   "measured": {
+    "classes": {
+     "Bg x UV word": 8,
+     "Bgh x UV word": 8,
+     "Vq1-A x UV word": 8,
+     "Vq1-NA x UV word": 8
+    },
+    "complete_lead_to_eps0_both_events_scales_measures": true,
+    "equal_to_the_38_package_waiting_list_and_the_review_release_list": true,
+    "graphs": 32,
+    "u_covers_1e-9_of_block_max": true
+   },
+   "pass": true
+  },
+  "words": {
+   "measured": {
+    "every_factor_x_word_once": true,
+    "graphs": 32,
+    "mirror_map_is_an_involution_on_the_8_words": true,
+    "mismatches": [],
+    "uv_divergent_words": [
+     "tH-n~ntb",
+     "tn~n-Htb",
+     "ta~H~a-Gtb",
+     "tG-a~H~atb",
+     "tH-a~G~atb",
+     "tH-a~a-Gtb",
+     "ta~G~a-Htb",
+     "tG-a~a-Htb"
+    ]
+   },
+   "pass": true
+  },
+  "words_vs_public_light_graphs": {
+   "measured": {
+    "max_rel_2_Piq_M_minus_public_light_graph": 7.86e-15,
+    "per_word": {
+     "tG-a~H~atb": 7.86e-15,
+     "tG-a~a-Htb": 2.37e-15,
+     "tH-a~G~atb": 1.52e-15,
+     "tH-a~a-Gtb": 1.92e-15,
+     "tH-n~ntb": 5.54e-15,
+     "ta~G~a-Htb": 1.4e-15,
+     "ta~H~a-Gtb": 7.71e-15,
+     "tn~n-Htb": 4.94e-15
+    },
+    "public_graph_of_word": {
+     "tG-a~H~atb": "D129",
+     "tG-a~a-Htb": "D158",
+     "tH-a~G~atb": "D143",
+     "tH-a~a-Gtb": "D148",
+     "tH-n~ntb": "D045",
+     "ta~G~a-Htb": "D155",
+     "ta~H~a-Gtb": "D127",
+     "tn~n-Htb": "D048"
+    },
+    "tolerance": 1e-12
+   },
+   "pass": true
+  }
+ },
+ "mutations": {
+  "colour_sign_flip": {
+   "check_failed": true,
+   "check_that_must_fail": "recompute",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graph_count": 32,
+    "failing_graphs": [
+     "D037",
+     "D040",
+     "D067",
+     "D069",
+     "D076",
+     "D078",
+     "D084",
+     "D086",
+     "D107",
+     "D111",
+     "D152",
+     "D159",
+     "D162",
+     "D164",
+     "D177",
+     "D179",
+     "D191",
+     "D193",
+     "D251",
+     "D261",
+     "D269",
+     "D270",
+     "D286",
+     "D287",
+     "D301",
+     "D302",
+     "D470",
+     "D477",
+     "D489",
+     "D503",
+     "D515",
+     "D523"
+    ],
+    "max_rel": {
+     "producer_route_A": 2.0,
+     "producer_route_B": 2.0,
+     "published": 2.0
+    }
+   },
+   "reason": "colour sign flipped in every stored word series (routes A and B)"
+  },
+  "dropped_leading_pole": {
+   "check_failed": true,
+   "check_that_must_fail": "leading_pole_and_exp",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graph_count": 32,
+    "failing_graphs": [
+     "D037",
+     "D040",
+     "D067",
+     "D069",
+     "D076",
+     "D078",
+     "D084",
+     "D086",
+     "D107",
+     "D111",
+     "D152",
+     "D159",
+     "D162",
+     "D164",
+     "D177",
+     "D179",
+     "D191",
+     "D193",
+     "D251",
+     "D261",
+     "D269",
+     "D270",
+     "D286",
+     "D287",
+     "D301",
+     "D302",
+     "D470",
+     "D477",
+     "D489",
+     "D503",
+     "D515",
+     "D523"
+    ],
+    "max_rel_exp_minus_exp2gE_raw": 0.0
+   },
+   "reason": "the defect of the first table: series reported from one order above the true leading pole, exp shifted from there"
+  },
+  "exp_not_exp_2gammaE_times_raw": {
+   "check_failed": true,
+   "check_that_must_fail": "leading_pole_and_exp",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graph_count": 32,
+    "failing_graphs": [
+     "D037",
+     "D040",
+     "D067",
+     "D069",
+     "D076",
+     "D078",
+     "D084",
+     "D086",
+     "D107",
+     "D111",
+     "D152",
+     "D159",
+     "D162",
+     "D164",
+     "D177",
+     "D179",
+     "D191",
+     "D193",
+     "D251",
+     "D261",
+     "D269",
+     "D270",
+     "D286",
+     "D287",
+     "D301",
+     "D302",
+     "D470",
+     "D477",
+     "D489",
+     "D503",
+     "D515",
+     "D523"
+    ],
+    "max_rel_exp_minus_exp2gE_raw": 0.635
+   },
+   "reason": "exp measure taken as exp(gamma_E eps) x raw instead of exp(2 gamma_E eps) x raw"
+  },
+  "factor_finite_part_1e-6": {
+   "check_failed": true,
+   "check_that_must_fail": "factor_series",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "max_rel_stored_minus_stdlib_closed_form": 8.89e-07
+   },
+   "reason": "finite part (eps^0) of every stored factor series changed by 1e-6 relative"
+  },
+  "word_swapped_with_its_mirror": {
+   "check_failed": true,
+   "check_that_must_fail": "recompute",
+   "failed_for_stated_reason": true,
+   "measured": {
+    "failing_graph_count": 8,
+    "failing_graphs": [
+     "D037",
+     "D040",
+     "D107",
+     "D111",
+     "D152",
+     "D159",
+     "D251",
+     "D261"
+    ],
+    "max_rel": {
+     "producer_route_A": 0.345,
+     "producer_route_B": 0.345,
+     "published": 0.345
+    }
+   },
+   "reason": "the word tH-n~ntb swapped with its mirror word tn~n-Htb (routes A and B)"
+  }
+ },
+ "schema": "qqbar-nl0-one-loop-products-uv32/results/1",
+ "summary": {
+  "checks": 16,
+  "failed_for_stated_reason": 5,
+  "mutations": 5,
+  "passed": 16
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "schema": "pp-tth-private-milestone-v1",
+ "milestone": "qqbar-nl0-one-loop-products-fix32-independent",
+ "reviews": {
+  "handoff": "milestones/qqbar-nl0-one-loop-products-stage1-fix32.json",
+  "handoff_sha256": "f9c40b429030df996a8d2082cdb174aacabe7ce7d73797a6b07698455565692d",
+  "first_stage_review": "milestones/qqbar-nl0-one-loop-products-stage1-independent.json",
+  "first_stage_review_sha256": "2970c3a595fb32e5019687e861d80ed1458103c7d57b307373ff4b489bca1dde",
+  "result_directory": "checks/native-campaign/qq-nl0-products-OJMP9Lse/fix32"
+ },
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "written_utc": "2026-12-10T10:45:29Z",
+ "verdict": "release",
+ "verdict_plain": "All 32 corrected graphs can be released, from the true leading pole (eps^-3 for Vq1-A, eps^-2 otherwise) through eps^0, both events, both scales, both measures, central route A (= route B to <= 1.4e-10). My own independent values (own Feynman-rule words in the first reviewer's D-dim engine x closed-form factors) agree with route A and route B at every order of all 32 graphs within my frozen criteria: <= 6.2e-10 relative for the 28 graphs with the 7 well-behaved words, <= 2.3e-5 for the 4 graphs with tH-n~ntb, where my engine itself is the limiting factor. Exp = exp(2 gamma_E eps) x raw holds over the full series, raw values at the stage-1 orders are bitwise unchanged, colour and assignments match the graph records. No blocking condition; two non-blocking text items.",
+ "release_now": {
+  "graphs": [
+   "D037",
+   "D040",
+   "D067",
+   "D069",
+   "D076",
+   "D078",
+   "D084",
+   "D086",
+   "D107",
+   "D111",
+   "D152",
+   "D159",
+   "D162",
+   "D164",
+   "D177",
+   "D179",
+   "D191",
+   "D193",
+   "D251",
+   "D261",
+   "D269",
+   "D270",
+   "D286",
+   "D287",
+   "D301",
+   "D302",
+   "D470",
+   "D477",
+   "D489",
+   "D503",
+   "D515",
+   "D523"
+  ],
+  "count": 32,
+  "orders": "leading pole .. eps^0",
+  "note": "Feynman-gauge single graphs, no sum over graphs; per-class uncertainty below"
+ },
+ "checks_failed_or_unmet_first": [
+  {
+   "check": "2/8 independent precision for the word tH-n~ntb (graphs D037, D107, D152, D251)",
+   "result": "PARTIAL (limitation of my route, not a producer defect)",
+   "detail": {
+    "my_word_vs_producer_A_and_B_max_rel": {
+     "eps-1": 1.450219966191052e-12,
+     "eps0": 5.3298749005027064e-08,
+     "eps1": 2.3441761364339945e-06,
+     "eps2": 5.2124968132303543e-05
+    },
+    "my_engine_scatter": "K240..720, lambda 2..32, both Feynman-parameter orders: 1e-6 (eps^1) .. 5e-5 (eps^2) of max|W|, not shrinking with K",
+    "producer_internal": "native (route A) vs eps circle (route B, N720) <= 2e-10 at eps^-1..eps^2; eps circle N720 vs N480 <= 6.2e-10; native = public word to 1e-14 through eps^1",
+    "graph_level_worst_r": {
+     "D037/D107/D152 (eps^0)": 1.2010535417860124e-06,
+     "D251 (eps^0)": 2.2451057714235303e-05
+    },
+    "consequence": "these 4 graphs pass my frozen criterion with my stated (wide) error; independently of the producer they are confirmed to ~1.2e-6 (D037, D107, D152) and ~2.3e-5 (D251, eps^0) relative, and exactly in leading order, colour and sign. The 1e-9 release uncertainty rests on the producer's two routes (native, first-principles eps circle) plus the first reviewer's/COLLIER word checks through eps^0."
+   }
+  },
+  {
+   "check": "2 independence of my second route",
+   "result": "NOTE",
+   "detail": "route P (F/Pi_q x public Bq x T1) is NOT independent of producer route A for the words: the public word equals the producer native M1 to 1e-14 through eps^1. Independence rests on my own words (route M), which agree with route A to <= 1.7e-9 at eps^2 for 7 words and to 5e-5 for tH-n~ntb."
+  },
+  {
+   "check": "9 corruption controls, factor finite-part error for tH-n~ntb graphs",
+   "result": "UNMET for 4 graphs",
+   "detail": "a 1e-6 relative factor finite-part error is detected at 160-2100 x threshold on the four control graphs (D078, D177, D159, D489), but would not be detected on D037, D107, D152, D251 (threshold 1.5e-5 .. 5.9e-4 there). Controls run on one graph per factor class, all 8 blocks, not on all 32."
+  },
+  {
+   "check": "7 colour signs of f-containing graphs from the records",
+   "result": "PARTIAL",
+   "detail": "magnitudes, T orderings, word and light-factor identification match for all 32; the sign is fixed from the record only for the 6 f-free graphs (D470 D477 D489 D503 D515 D523, exact match). For the 26 graphs with f^abc the sign depends on the vertex orientation convention and is fixed at value level (C1 passes at every order, so a sign flip would have failed by r = 2)."
+  },
+  {
+   "check": "5 leadcheck scope",
+   "result": "PASS with limitations",
+   "detail": "leadcheck does not read products.py's order window, but re-implements the same lead rule (1e-10 of the largest coefficient at orders <= 1) and uses the same factor code (chains.py) and the same route-A word inputs; it does not cover the 16 chain graphs (chains.json); route-B values are checked only for their leading order and the exp identity, not against a rebuilt series."
+  },
+  {
+   "check": "10 text correction R3(a)",
+   "result": "NIT",
+   "detail": "the text says route B is present \"at eps^-2 and eps^-1\" for D462/D463; the fix32 values carry route B at eps^-3, eps^-2 and eps^-1 in all 4 blocks. The conclusion (two-route through eps^-1, eps^0 single-route) is correct; the order list should read eps^-3..eps^-1."
+  },
+  {
+   "check": "own deviations and mistakes (all before unblinding)",
+   "items": [
+    "2026-12-10T10:19:33Z before unblinding: CRITERIA.md says the word error is the spread over grid variations (K, lambda, parameter order). The 'gluon parameter first' order does not converge for the vertex-type words (1e-4..5e-2 at K360, archived; the first reviewer saw the same for tG-a~H~atb), and lambda=2 converges slower in K (K360 l2 off by up to 3e-7 at eps^2, consistent with the first reviewer's K240/K360 l2 sequence approaching l8). Error estimate fixed as max |W(K480,l8) - W(K240|K360,l8)| (K convergence), plus |mine - public| for word orders <= 1; lambda=2 and parameter-order runs reported as diagnostics, not used in err.",
+    "2026-12-10T10:41:13Z before unblinding: word tH-n~ntb. My engine's K sequence at lambda=8 looks converged (2e-9 at eps^2) but the value is 2-4e-6 (max-normalised) off the public word at eps^1 and depends on lambda (4..32) and on the parameter order at 1e-6 (eps^1) to 5e-5 (eps^2), not shrinking with K (up to 720). For this word only, err = max deviation of the central (K480 l8 g) from all 11 runs (K240..720, lambda 2..32, both parameter orders), plus |mine - public| for eps^-1..1. Its eps^2 is therefore known to me only to about 5e-5 of max|W|; D037, D107, D152 (word through eps^1) and D251 (eps^2 enters eps^0) carry this error.",
+    "2026-12-10T10:32:35Z own mistake: predict.sdiv took round-off coefficients (1e-50) of the Cauchy factor series as the leading order; fixed with a 1e-20 relative threshold before any comparison",
+    "2026-12-10T10:43:13Z own mistake: corruption.py imported predict before unblind, so the first reviewer's scripts/unblind.py (same module name, on sys.path via predict) was imported; it failed at its first file open (nothing read or written). Import order fixed."
+   ]
+  }
+ ],
+ "checks_passed": [
+  {
+   "check": "1 criteria frozen",
+   "detail": "CRITERIA.md hashed 2026-12-10T10:13:17Z before any comparison; error estimates per order in out/predictions.json, hashed 10:41:25Z before unblinding"
+  },
+  {
+   "check": "2 own values, all 32 graphs x 8 blocks, lead..eps^0",
+   "result": "PASS",
+   "detail": {
+    "C1_counts": {
+     "PASS": 1664
+    },
+    "worst_r_by_class": {
+     "Bgh x tH-n~ntb": 1.2010535417860124e-06,
+     "Bgh x other 7 UV words": 1.0966930272992397e-10,
+     "Bg x tH-n~ntb": 1.0366677896167623e-06,
+     "Bg x other 7 UV words": 1.0199588358488179e-10,
+     "Vq1-NA x tH-n~ntb": 1.027348156250064e-06,
+     "Vq1-NA x other 7 UV words": 1.0162087003549542e-10,
+     "Vq1-A x tH-n~ntb": 2.2451057714235303e-05,
+     "Vq1-A x other 7 UV words": 6.186757494566956e-10
+    },
+    "worst_r_over_threshold": 0.07323539423738469,
+    "route": "closed-form factors (checked vs the first reviewer's Feynman-rule engine <= 3.7e-12) x my 8 words (words8.py, own Feynman rules; my definitions reproduce the first reviewer's two words to 1e-14) through eps^2, K480 lambda 8; own Laurent arithmetic",
+    "compared_to": "producer route A and route B, every reported order"
+   }
+  },
+  {
+   "check": "3 leading orders from the stored series",
+   "result": "PASS",
+   "detail": {
+    "word_leads_routeA_routeB": [
+     [
+      -1,
+      -1
+     ]
+    ],
+    "factor_leads": {
+     "Bg": [
+      -1
+     ],
+     "Bgh": [
+      -1
+     ],
+     "Vq1-A": [
+      -2
+     ],
+     "Vq1-NA": [
+      -1
+     ]
+    },
+    "reported_lead_equals_mine": true,
+    "producer_factor_series_vs_my_closed_forms": 3.249079026240795e-42,
+    "note": "Vq1-A x UV word starts at eps^-3, Bg/Bgh/Vq1-NA x UV word at eps^-2; from native-currents M1, rb eps-circle laurent and chains.factors, not from a declared field"
+   }
+  },
+  {
+   "check": "4 measure identity over the full series",
+   "result": "PASS",
+   "detail": {
+    "producer_routes_A_and_B_worst": 2.200805144235625e-16,
+    "mine_worst": 2.1500584220531583e-16,
+    "threshold": 1e-12
+   }
+  },
+  {
+   "check": "5 leadcheck",
+   "result": "PASS",
+   "detail": {
+    "stage1_table_failed": 32,
+    "equals_the_32": true,
+    "my_rerun_reproduces_producer_output": true,
+    "fix32_table": "56/56 pass",
+    "synthetic": {
+     "T0_unmodified": {
+      "modified": 0,
+      "flagged": 0,
+      "exactly": true
+     },
+     "T1_others_dropped_A_and_B": {
+      "modified": 24,
+      "flagged": 24,
+      "exactly": true
+     },
+     "T2_others_dropped_B_only": {
+      "modified": 24,
+      "flagged": 24,
+      "exactly": true
+     },
+     "T3_the32_window_only": {
+      "modified": 32,
+      "flagged": 32,
+      "exactly": true
+     }
+    }
+   }
+  },
+  {
+   "check": "6 scope of the code change",
+   "result": "PASS",
+   "detail": {
+    "products.py": "docstring (fix32 note, new CLI with separate INDIR/OUTDIR); new series_lead(), UV_WORDS, EXPECTED_LEAD_M; main(pub, od, odout); lead = lF + lM read from the factor and route-A word series for every event and scale, asserted equal to route B and to the expected table (stage 1: lead = LEAD[X] + (-1 if soft word)); need_hi = -lF; route-B coverage window uses lF; writes to OUTDIR; adds key fix32. Nothing else changed (factor code, conv, shift, route B assembly identical).",
+    "poles.py": "I/O only: products.json from FIXDIR, output to FIXDIR",
+    "chains.py": "unchanged (identical hash)",
+    "new files": "leadcheck.py, tickoff.py, milestone_fix32.py",
+    "raw_at_stage1_orders": "bitwise equal for all 32 graphs, 4 raw blocks (2 events x 2 scales), routes A and B (max rel diff 0)",
+    "stage1_files": "all 6008 files of the first reviewer's producer-files-start.sha256 unchanged (out/stage1-producer-files-check.txt empty)"
+   }
+  },
+  {
+   "check": "7 colour",
+   "result": "PASS (magnitudes, orderings, assignment; signs see above)",
+   "detail": "colour/Born from the graph records with explicit SU(3): |colour| equals light colour (C_A, C_A, C_A/2, C_F - C_A/2) x word colour for all 32; word and light factor re-derived from the record match the producer's assignment for all 32 (out/colour.json)"
+  },
+  {
+   "check": "8 UV words at eps^2 (both events, both scales; producer A = native, B = eps circle)",
+   "result": "PASS for all 8 within my error; 7 checked to <= 1.7e-9",
+   "detail": {
+    "tH-a~a-Gtb": {
+     "eps-1": 5.672914866741414e-13,
+     "eps0": 4.374876355027049e-12,
+     "eps1": 7.1645796059542665e-12,
+     "eps2": 2.2955091807927264e-11
+    },
+    "tG-a~a-Htb": {
+     "eps-1": 1.0072418117820538e-12,
+     "eps0": 4.079464592745156e-12,
+     "eps1": 7.517647077472362e-12,
+     "eps2": 3.231127576634006e-11
+    },
+    "ta~H~a-Gtb": {
+     "eps-1": 2.863354987386271e-13,
+     "eps0": 2.089393781816134e-12,
+     "eps1": 2.689217551469335e-11,
+     "eps2": 6.994802711341562e-10
+    },
+    "tG-a~H~atb": {
+     "eps-1": 1.4339286439448697e-13,
+     "eps0": 2.351856614715138e-12,
+     "eps1": 2.93747579235064e-11,
+     "eps2": 7.041368817173927e-10
+    },
+    "tH-a~G~atb": {
+     "eps-1": 4.633531514526413e-13,
+     "eps0": 1.0755660965488021e-11,
+     "eps1": 3.266590330731971e-11,
+     "eps2": 2.914693294375073e-10
+    },
+    "ta~G~a-Htb": {
+     "eps-1": 5.151208558273195e-13,
+     "eps0": 1.1966754775136284e-11,
+     "eps1": 6.249670996054455e-11,
+     "eps2": 8.602205437277104e-10
+    },
+    "tH-n~ntb": {
+     "eps-1": 1.450219966191052e-12,
+     "eps0": 5.3298749005027064e-08,
+     "eps1": 2.3441761364339945e-06,
+     "eps2": 5.2124968132303543e-05
+    },
+    "tn~n-Htb": {
+     "eps-1": 2.8419082778423854e-12,
+     "eps0": 2.5330623298231616e-11,
+     "eps1": 7.528528257678809e-11,
+     "eps2": 1.7428593547790192e-09
+    }
+   }
+  },
+  {
+   "check": "9 corruption controls",
+   "result": "PASS on the control graphs",
+   "detail": {
+    "D078": {
+     "baseline": {
+      "flagged": false,
+      "flagged_100x": false,
+      "C1_r_over_thr": 0.001399340004339288
+     },
+     "drop_leading_pole": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 8936959.436188117
+     },
+     "sign_flip": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 200000000.00085807
+     },
+     "swap_with_mirror_word": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 723002593.7257069
+     },
+     "factor_finite_part_1e-6": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 1156.628903986161
+     }
+    },
+    "D177": {
+     "baseline": {
+      "flagged": false,
+      "flagged_100x": false,
+      "C1_r_over_thr": 0.0034310500368306272
+     },
+     "drop_leading_pole": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 2012258.4654533097
+     },
+     "sign_flip": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 200000000.00000945
+     },
+     "swap_with_mirror_word": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 29645115.809040867
+     },
+     "factor_finite_part_1e-6": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 156.81807174293698
+     }
+    },
+    "D159": {
+     "baseline": {
+      "flagged": false,
+      "flagged_100x": false,
+      "C1_r_over_thr": 0.0041945325474388295
+     },
+     "drop_leading_pole": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 12955397.709422208
+     },
+     "sign_flip": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 200000000.0020742
+     },
+     "swap_with_mirror_word": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 18338612.400728147
+     },
+     "factor_finite_part_1e-6": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 2065.4614441764847
+     }
+    },
+    "D489": {
+     "baseline": {
+      "flagged": false,
+      "flagged_100x": false,
+      "C1_r_over_thr": 0.004778664753278947
+     },
+     "drop_leading_pole": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 1091518.5816388065
+     },
+     "sign_flip": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 200000000.00291383
+     },
+     "swap_with_mirror_word": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 24671543.562541142
+     },
+     "factor_finite_part_1e-6": {
+      "flagged": true,
+      "flagged_100x": true,
+      "C1_r_over_thr": 573.5673717500814
+     }
+    }
+   }
+  },
+  {
+   "check": "10 text corrections",
+   "result": "PASS (b); NIT (a)",
+   "detail": "(b) matches W/one-loop-crosscheck-libraries.md v2 (NinjaRS MuTensorNumerator gives HV rational terms, --r2 FDH only; TIRust dimension_shift) and the sources in ext/ (ninjars 41e2123 crates/ninjars/src/fast/tensor_mu.rs: pub struct MuTensorNumerator; TIRust e4f03f1 dimension_shift). (a) see above."
+  },
+  {
+   "check": "consistency with the first reviewer's frozen predictions (not blind)",
+   "result": "PASS",
+   "detail": {
+    "worst_rel": 1.4396152699639096e-10,
+    "target": 1e-09
+   }
+  }
+ ],
+ "D_uncertainty_and_central_route": {
+  "central": "route A (native word x closed-form factor); route B (eps circle) agrees <= 1.4e-10 (producer figure; my comparison was made against both routes separately)",
+  "X x 7 UV words (28 graphs)": {
+   "relative_uncertainty": "1e-9",
+   "independent_confirmation": "my route <= 6.2e-10 at every order"
+  },
+  "X x tH-n~ntb (D037, D107, D152, D251)": {
+   "relative_uncertainty": "1e-9 (producer A vs B, one route first-principles)",
+   "independent_confirmation": "my route to 1.2e-6 (D037, D107, D152) and 2.3e-5 (D251 eps^0); leading orders, colour, sign exact"
+  }
+ },
+ "release_conditions": [
+  {
+   "id": "N1",
+   "blocking_for": [],
+   "condition": "text R3(a): route B for D462/D463 is present at eps^-3, eps^-2, eps^-1",
+   "tick_off_test": "text changed"
+  },
+  {
+   "id": "N2",
+   "blocking_for": [],
+   "condition": "package note: the reviewer's independent check of the tH-n~ntb word at eps^1/eps^2 is at the 2e-6/5e-5 level; its eps^2 rests on native + eps circle",
+   "tick_off_test": "text present"
+  },
+  {
+   "id": "N3",
+   "blocking_for": [],
+   "condition": "optional: run leadcheck (or an equivalent) on chains.json too",
+   "tick_off_test": "check output"
+  }
+ ],
+ "not_checked": [
+  "eps^1 and eps^2 of the word tH-n~ntb beyond 2e-6 / 5e-5 by my own route",
+  "the 24 non-UV graphs of products.json (T_H x light, finite and soft boxes, D462/D463) and the 16 chains, beyond leadcheck synthetic tables",
+  "D462/D463 eps^0 (R4) and the producer's soft-box second route (out/sb, out/s2)",
+  "fix32/out/poles.json (pole comparison against COLLIER) beyond its presence",
+  "corruption controls on graphs other than D078, D177, D159, D489",
+  "any library run or build; provenance of the public inputs (taken as hashed by the first reviewer)",
+  "the 36 graphs not reached"
+ ],
+ "method": {
+  "criteria": {
+   "file": "CRITERIA.md",
+   "sha256": "f5dc43abfb06138cc8945cc2f9da3b1aa8fc5ee591f0f808bd2dd8051abb1c85",
+   "hashed_utc": "2026-12-10T10:13:17Z"
+  },
+  "predictions": {
+   "hash_file": "hashes/predictions-before-unblinding.sha256",
+   "hash_file_sha256": "b01c0f01609c57b40d02c8ab221ec5aa8e27924db8f2ee20d5b41c89e4180805",
+   "predictions_sha256": "3eaca66efa632f8c1c173f464a1accd08181a6298b618c47323410f6f87c272b",
+   "hashed_utc": "2026-12-10T10:41:25Z"
+  },
+  "blinding": "before 10:41:25Z read only the allowed handoff fields; handoff values/checks, fix32/out/*, stage-1 products.json/poles.json/rb not opened; producer sources read after my route was written (10:2x), no values",
+  "scripts": "scripts/words8.py (8 words), predict.py, colour.py, factor_check.py, unblind.py, corruption.py, leadsynth.py; first reviewer's eng.py, kin.py, lightf.py imported read-only",
+  "environment": "uv run --offline --no-project (numpy, mpmath, sympy) python -B, single thread, <= 2 compute processes; no cargo, no cluster, no Symbolica"
+ },
+ "producer_files": {
+  "fix32_start": "hashes/fix32-files-start.sha256",
+  "fix32_end": "hashes/fix32-files-end.sha256",
+  "fix32_unchanged": true,
+  "stage1_files_unchanged": true
+ },
+ "constraints_observed": "no producer, reviewer or tracked file changed; nothing deleted; no board, dashboard or push; W/assignments.json untouched; no credential or licence file read; no lock taken; Python -B; <= 2 compute processes (one brief overlap of a 1 s colour script); CARGO_BUILD_BUILD_DIR untouched; directory < 5 MB",
+ "files_sha256": {
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/CRITERIA.md": "f5dc43abfb06138cc8945cc2f9da3b1aa8fc5ee591f0f808bd2dd8051abb1c85",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/hashes/criteria-before-unblinding.sha256": "730b2d15c83d586134caa2f79a6cbd7dc5060ce5b29711c48f4cf4999bff8d15",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/hashes/fix32-files-end.sha256": "30d01fc57c7c7b5283666776f50605177d5737c35071e11ab4a4fecfb083e828",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/hashes/fix32-files-start.sha256": "30d01fc57c7c7b5283666776f50605177d5737c35071e11ab4a4fecfb083e828",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/hashes/predictions-before-unblinding.sha256": "b01c0f01609c57b40d02c8ab221ec5aa8e27924db8f2ee20d5b41c89e4180805",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/hashes/words-before-unblinding.sha256": "5b0caabbd88ca6b6c399ffd69935930f9c19f2218dec631b4acf9bb571b90ac8",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/colour.json": "d7e9d8f8ff21d98b76f8a3c6dbfafdb8b30c80b56131d849e8fd65867262bf6b",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/corruption-controls.json": "0c443e8432576d813b2ecf1a468db59d346da0d55d59e3a94cb39535ac4d89d4",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/deviations.log": "ee23f6751ef30bfb777562a40b7f1c1df3a38fb3a1d4469b68ea6a05b3e0b0af",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/factor-check.json": "b1f9a05d0a163df0fe46da5a57be8c89a8798ac681264fa5f0f6cb32a084bdd8",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth.json": "80bf86a8ec117345b8353906eae02b64d813653541aff7de3d02fc0b8d0a13de",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/leadcheck-T0.json": "e28e529b0cd50a5d674838d58ec26c49ba23b5d2e72387cc8d6a0cd30ca022d0",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/leadcheck-T1.json": "8a0a3707d81732a591052f671249a672446d3e0e7fb160a2ce644c6e001e6b72",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/leadcheck-T2.json": "0b713049bff6b8bd158fc92744c080cf2929fd62bb92eb437192f05eafd8ca2c",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/leadcheck-T3.json": "0e85cb1ef075db707350605fb5dcc8bd3c29366665887fca86fafe6bf975e954",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/leadcheck-stage1-rerun.json": "ea3f527660e776dbbc57542cf69927e8c58413c9b019de0d97d7d5c635e5227b",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/products-T0.json": "5766f3b0ae1b7e54d15226b034f97509bb9e932505106ba121e22d055f6c37b8",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/products-T1.json": "59cd73a8b2791fac79247a3ce31fb23197acc4c6ead4d67db9f02bf2297c631e",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/products-T2.json": "3608943967a776dea0c8d291ea8bf79e2ce5e97dcd8b9616c9f78630ffb4a17b",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/leadsynth/products-T3.json": "b8b684b3dde3d7949bb1825050e9483f37e0f8b7b54a9bf07c1aa38dfd82c297",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/own-mistakes.log": "adfe66b3aa7cb15a63bff817da30a1bc3533cee8930438a10622aac68e305650",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/predictions.json": "3eaca66efa632f8c1c173f464a1accd08181a6298b618c47323410f6f87c272b",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/runwords.nohup": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/stage1-producer-files-check.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/unblind.json": "3cf5ad5f9265332ba7e07f3a09e809b3c5cf3260564db03f5060adb398b70b6d",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/words-run-thn.log": "0546eda5365d8dac69ff99f8175e8b66c06d519127abbe21089eb087aa430a9f",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/words-run.log": "bd25d0114e4ade1968d771daa14f2666f77947d01befcc5db4b9154f92837b23",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/colour.py": "4dbd14faf01b64c6665aa0ab333bdf140ac1ebcd1f2a3575e467902de3499f07",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/corruption.py": "c908ccf2ffb5e042d1a973f76c8fe16ee1d641c49cb7f56421ff72ad58a48d87",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/factor_check.py": "dc0f2ba1cdcca89da5eb308ae53f1fa26caa0c081bb3d395640508dd9ebac5ca",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/leadsynth.py": "cff9961b486d66e35e84da4af76146d955143fd2b6d6f05918753060e9453c23",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/predict.py": "eae316740434b4cf788cf4e4753fccd30cf1c125808d38099f596397594b0348",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/run.sh": "f98dec5322496b78f783512b4d3ddd7347afb3b98ded48d1a97a72a4e2818fdd",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/runwords.sh": "34c42de963a6a33614059ce47ed887169781c95047fec6d7937672c31ac2d6b7",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/unblind.py": "cd281c01cbac8b9e5f31ead60cd63678c4c6bf29a3fb379e26d2d52f0a76afce",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/words8.py": "a32700ad921905baadc1c1ed4074795c625a4fe34f0fd1d81695d9e95e0cd20e",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/scripts/write_record.py": "f5722af8ac5c6ed7859c6047b99317226abd6c596356d989df0eb3785c2ccb03",
+  "qqbar-nl0-one-loop-products-fix32-independent-20261210/out/words/*.json": "see hashes/words-before-unblinding.sha256 (sha256 5b0caabbd88ca6b6c399ffd69935930f9c19f2218dec631b4acf9bb571b90ac8)"
+ }
+}

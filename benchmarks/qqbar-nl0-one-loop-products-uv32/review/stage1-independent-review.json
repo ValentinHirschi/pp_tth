@@ -1,0 +1,771 @@
+{
+ "schema": "pp-tth-private-milestone-v1",
+ "milestone": "qqbar-nl0-one-loop-products-stage1-independent",
+ "reviews": {
+  "handoff": "milestones/qqbar-nl0-one-loop-products-stage1.json",
+  "handoff_sha256": "81b7af5608512c220998b0e729ddcda60c2f669161e3f43f08c108a4caf15e4d",
+  "result_directory": "checks/native-campaign/qq-nl0-products-OJMP9Lse"
+ },
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "written_utc": "2026-12-10T09:54:55Z",
+ "verdict": "release after listed fixes",
+ "verdict_plain": "38 of the 70 two-route graphs can be released now with the per-class uncertainties below. The other 32 (every bubble, Vq1-NA or Vq1-A factor times one of the 8 UV-divergent open-top words) have a defect in the producer's products.py: their true leading pole is dropped, and the exp-measure values are wrong at every reported order (up to 13% relative). Their raw-measure values at the reported orders are correct. Both producer routes share this code, so their A-vs-B agreement could not see it. Release the 32 after fix R1. D462/D463: release through eps^-1 only; withhold eps^0.",
+ "release_now": {
+  "graphs": [
+   "D003",
+   "D007",
+   "D023",
+   "D024",
+   "D026",
+   "D027",
+   "D030",
+   "D033",
+   "D047",
+   "D051",
+   "D091",
+   "D094",
+   "D097",
+   "D101",
+   "D125",
+   "D133",
+   "D074",
+   "D075",
+   "D080",
+   "D082",
+   "D175",
+   "D176",
+   "D181",
+   "D183",
+   "D284",
+   "D285",
+   "D487",
+   "D488",
+   "D034",
+   "D103",
+   "D145",
+   "D241",
+   "D065",
+   "D066",
+   "D160",
+   "D161",
+   "D267",
+   "D268"
+  ],
+  "count": 38,
+  "by_class": {
+   "chains (16)": [
+    "D003",
+    "D007",
+    "D023",
+    "D024",
+    "D026",
+    "D027",
+    "D030",
+    "D033",
+    "D047",
+    "D051",
+    "D091",
+    "D094",
+    "D097",
+    "D101",
+    "D125",
+    "D133"
+   ],
+   "T_H x light (12)": [
+    "D074",
+    "D075",
+    "D080",
+    "D082",
+    "D175",
+    "D176",
+    "D181",
+    "D183",
+    "D284",
+    "D285",
+    "D487",
+    "D488"
+   ],
+   "X x finite non-Abelian box (4)": [
+    "D034",
+    "D103",
+    "D145",
+    "D241"
+   ],
+   "X x soft box (6)": [
+    "D065",
+    "D066",
+    "D160",
+    "D161",
+    "D267",
+    "D268"
+   ]
+  },
+  "note": "with the per-class uncertainties in D_uncertainty_and_central_route; no sum over graphs; Feynman-gauge single graphs"
+ },
+ "release_after_fixes": {
+  "graphs": [
+   "D037",
+   "D040",
+   "D067",
+   "D069",
+   "D076",
+   "D078",
+   "D084",
+   "D086",
+   "D107",
+   "D111",
+   "D152",
+   "D159",
+   "D162",
+   "D164",
+   "D177",
+   "D179",
+   "D191",
+   "D193",
+   "D251",
+   "D261",
+   "D269",
+   "D270",
+   "D286",
+   "D287",
+   "D301",
+   "D302",
+   "D470",
+   "D477",
+   "D489",
+   "D503",
+   "D515",
+   "D523"
+  ],
+  "count": 32,
+  "fix": "R1 (+R2)"
+ },
+ "not_in_the_70": {
+  "D462, D463": "release eps^-3..eps^-1 (two routes); withhold eps^0 (single native route for the soft-box word at eps^2; see R4)"
+ },
+ "release_conditions": [
+  {
+   "id": "R1",
+   "blocking_for": [
+    "D037",
+    "D040",
+    "D067",
+    "D069",
+    "D076",
+    "D078",
+    "D084",
+    "D086",
+    "D107",
+    "D111",
+    "D152",
+    "D159",
+    "D162",
+    "D164",
+    "D177",
+    "D179",
+    "D191",
+    "D193",
+    "D251",
+    "D261",
+    "D269",
+    "D270",
+    "D286",
+    "D287",
+    "D301",
+    "D302",
+    "D470",
+    "D477",
+    "D489",
+    "D503",
+    "D515",
+    "D523"
+   ],
+   "condition": "In src/products.py set the leading order from the actual series, lead = lead(F_X) + lead(M), where lead(M) = -1 for the 8 UV-divergent words (ta~H~a-Gtb, tH-n~ntb, tn~n-Htb, tG-a~a-Htb, ta~G~a-Htb, tH-a~a-Gtb, tH-a~G~atb, tG-a~H~atb) as well as for the 2 soft boxes. Recompute and republish all 32 graphs and their pole comparisons.",
+   "tick_off_test": [
+    "for every graph and block, the exp series equals exp(2 gamma_E eps) x the raw series over the FULL series (leading pole included), to 1e-12",
+    "reported leading orders: Vq1-A x UV word eps^-3; Bg, Bgh, Vq1-NA x UV word eps^-2",
+    "the recomputed D076, D159, D302, D477, D503 match the reviewer blind predictions out/predict1.json and out/predict2.json (all 4 blocks x 2 measures) to <= 1e-9 relative"
+   ],
+   "evidence": "out/diagnose-lead.json: the producer values equal [my series with the leading order removed, then multiplied by exp(2 gamma_E eps)] to <= 1.5e-10; raw blocks agree with mine to <= 1e-10"
+  },
+  {
+   "id": "R2",
+   "blocking_for": [
+    "D037",
+    "D040",
+    "D067",
+    "D069",
+    "D076",
+    "D078",
+    "D084",
+    "D086",
+    "D107",
+    "D111",
+    "D152",
+    "D159",
+    "D162",
+    "D164",
+    "D177",
+    "D179",
+    "D191",
+    "D193",
+    "D251",
+    "D261",
+    "D269",
+    "D270",
+    "D286",
+    "D287",
+    "D301",
+    "D302",
+    "D470",
+    "D477",
+    "D489",
+    "D503",
+    "D515",
+    "D523"
+   ],
+   "condition": "Add to the producer checks a test that does not share the order window with the values: the leading order of every graph must equal lead(F) + lead(M), with M read from the word series, and the exp/raw check of R1.",
+   "tick_off_test": "the new check fails on the current products.json and passes after R1"
+  },
+  {
+   "id": "R3",
+   "blocking_for": [],
+   "condition": "Correct the handoff text: (a) D462/D463 eps^-1 is two-route (route B is present at eps^-1 in values), only eps^0 is single-route; (b) libraries: NinjaRS and TIRust do give HV rational terms when the mu^2 numerator is supplied explicitly (crates/ninjars/src/fast/tensor_mu.rs); only the automatic R2 of NinjaRS is FDH.",
+   "tick_off_test": "text changed"
+  },
+  {
+   "id": "R4",
+   "blocking_for": [
+    "D462 eps^0",
+    "D463 eps^0"
+   ],
+   "condition": "Release D462/D463 eps^0 only with a second route for the soft-box words at eps^2 (the producer has started this after the handoff: out/sb, out/s2), or with a native error model for eps^2 that a reviewer accepts.",
+   "tick_off_test": "second-route soft-box eps^2 agrees with native within a stated uncertainty at both events"
+  },
+  {
+   "id": "R5",
+   "blocking_for": [],
+   "condition": "Non-blocking: at 1 TeV, use route B (independent soft-box integrator, matches COLLIER to 7e-15 at eps^0) as the central value for the 6 soft-box graphs (and D462/D463 through eps^-1), or quote |A-B| (<= 1.8e-5 relative) as their uncertainty.",
+   "tick_off_test": "package states which route is central and the uncertainty"
+  }
+ ],
+ "checks_failed_or_unmet_first": [
+  {
+   "check": "C blind values: D076, D159, D302, D477, D503 (exp measure)",
+   "result": "FAIL",
+   "detail": {
+    "D076": {
+     "worst_r_exp_vs_A": 0.021342483717445505,
+     "my_leading_order": -2,
+     "producer_leading_order": -1,
+     "raw_measure_r": 3.840162739169372e-13,
+     "producer_equals_mine_with_lead_dropped_then_exp_shifted": 4.019864349856256e-13
+    },
+    "D159": {
+     "worst_r_exp_vs_A": 0.12955397709339134,
+     "my_leading_order": -2,
+     "producer_leading_order": -1,
+     "raw_measure_r": 2.712803775759215e-12,
+     "producer_equals_mine_with_lead_dropped_then_exp_shifted": 3.2334133972887176e-12
+    },
+    "D302": {
+     "worst_r_exp_vs_A": 0.09622553561758479,
+     "my_leading_order": -2,
+     "producer_leading_order": -1,
+     "raw_measure_r": 1.3838062379482806e-12,
+     "producer_equals_mine_with_lead_dropped_then_exp_shifted": 1.5563043488812498e-12
+    },
+    "D477": {
+     "worst_r_exp_vs_A": 0.0790128217257861,
+     "my_leading_order": -3,
+     "producer_leading_order": -2,
+     "raw_measure_r": 9.998816887090429e-11,
+     "producer_equals_mine_with_lead_dropped_then_exp_shifted": 1.454255621994519e-10
+    },
+    "D503": {
+     "worst_r_exp_vs_A": 0.0997799029500664,
+     "my_leading_order": -3,
+     "producer_leading_order": -2,
+     "raw_measure_r": 3.799771721242774e-12,
+     "producer_equals_mine_with_lead_dropped_then_exp_shifted": 5.030854783589011e-12
+    }
+   },
+   "cause": "src/products.py: lead = LEAD[X] + (-1 if soft else 0) assumes non-soft words start at eps^0; the 8 UV words start at eps^-1. orders = range(lead, 1) drops A_lead; shift(A, 2 gamma_E, lead, 0) then misses A_lead (2 gamma_E)^k/k! at every lower order. A_lead is real here, so only 2Re is wrong. Affects 32 graphs (out/affected-graphs.json).",
+   "why_producer_checks_missed_it": "route A and route B use the same factor, the same order window and the same shift; the pole check (factor x COLLIER) uses the same window."
+  },
+  {
+   "check": "C chains criterion r <= 1e-12 (D033, D051)",
+   "result": "FAIL against my frozen criterion; my own mistake in setting the criterion",
+   "detail": {
+    "D033_worst_r": 2.860236031587003e-12,
+    "D051_worst_r": 3.825408078204652e-12,
+    "my_noise_from_D_fit_change": 9.105320873857018e-12
+   },
+   "assessment": "the deviations (2.4e-12..3.8e-12) lie within my own numerical noise (9.1e-12, scripts/chain_noise.py). No sign, factor or colour issue. Chains consistent at 1e-11."
+  },
+  {
+   "check": "C D241 eps^0, D462/D463 eps^0",
+   "result": "NOT TESTED",
+   "detail": "my box word tn~H~ntb (K40) did not converge (eps^0 differs from public J by O(1)); no second route of my own for eps^0 of D241 or for the soft-box words at eps^2. D241, D462, D463 tested only at eps^-3..eps^-1 (predict1: exact ratio x public T1): D241 r = 5.2e-13 vs A, D462 4.1e-12, D463 2.8e-12."
+  },
+  {
+   "check": "C independence for soft boxes",
+   "result": "PARTIAL",
+   "detail": "my predict1 route for D065, D462, D463 (and D161) uses the public native Bq x T1 graphs, i.e. the same native soft-box quadrature as the producer route A. It agrees with A to ~1e-12 and with B only to 1.8e-5 (1 TeV). It is not independent evidence for the soft-box finite parts; the attribution rests on the public COLLIER comparison (below)."
+  },
+  {
+   "check": "C error estimates before unblinding",
+   "result": "UNMET (own mistake)",
+   "detail": "CRITERIA.md asked for my error estimate for D065/D462/D463/D241 before unblinding; for predict1 I wrote none (used arithmetic-only). predict2 estimates were written and hashed before unblinding."
+  },
+  {
+   "check": "A colour census for all 56 graphs",
+   "result": "PARTIAL",
+   "detail": "not recomputed graph by graph; colour verified at value level (sign and magnitude, explicit SU(3)) for the 14 sampled graphs only."
+  },
+  {
+   "check": "C sample coverage",
+   "result": "PARTIAL",
+   "detail": "not sampled: T_H with a K^2 bubble (D080, D082, D181, D183), T_H x vertex (D284, D285, D487, D488). Their factors are verified (K^2 bubbles, F_A, F_NA) and T_H is verified, but no graph value of these was compared."
+  },
+  {
+   "check": "B libraries",
+   "result": "PARTIAL",
+   "detail": "no cargo build or library run by me. Producer statements checked by reading source only: NinjaRS has an explicit-mu^2 tensor numerator (crates/ninjars/src/fast/tensor_mu.rs), so the statement \"HV not implemented\" is incomplete (agrees with the coordinator-supplied, unreviewed evaluation). The producer used the libraries only for massless B0/C0 masters, which I re-derived independently; no released value depends on the disputed statement."
+  },
+  {
+   "check": "own mistakes during the review (all fixed before unblinding unless stated)",
+   "items": [
+    "Thu Dec 10 09:23:33 AM UTC 2026 own mistake: lightf.py SNA projection used lower-index vertex as upper (sign error in F_NA); fixed by raising mu",
+    "Thu Dec 10 09:26:23 AM UTC 2026 own mistake: eng.ser_mul stored products at the wrong index (offset LO); fixed before any comparison",
+    "2026-12-10T09:53:16Z MISTAKE: chain criterion 1e-12 (CRITERIA.md) was tighter than my own method's precision; chain_noise.py shows my chain predictions move by up to 9.1e-12 under a change of the D-fit set. Chain comparisons (2.4e-12..3.8e-12) therefore 'fail' the frozen criterion but are within my noise.",
+    "2026-12-10T09:53:16Z MISTAKE: no explicit numerical error estimate written for predict1 (public-T1 ratio route) before unblinding; CRITERIA required one for D065/D462/D463/D241. Used arithmetic-only (zero) estimate.",
+    "mp.taylor evaluated at the pole eps=0 -> replaced by Cauchy-circle Laurent extraction",
+    "Born D=6 test used D=4 matrices -> test fixed",
+    "ser_poly_D dtype error with mpmath objects -> cast to float",
+    "contour deformation lambda not scaled with GeV^2 units -> lambda / scale",
+    "rank-1 N2 fit assertion; T_H N2 vanishing at D=4 -> assertions changed",
+    "Higgs-vertex word did not converge with the gluon corner on a collapsed face -> gluon parameter last",
+    "T_H slow convergence near threshold -> t1 breakpoints, lambda = 8",
+    "c0_semi root finder errors -> own bisection",
+    "TH2 slow convergence -> propagator order changed"
+   ]
+  },
+  {
+   "check": "stopped or abandoned runs",
+   "items": [
+    "no process was killed by me",
+    "box word tn~H~ntb K40 run (104 s) completed but is wrong; abandoned (out/word-archived-tn~H~ntb-K40-l2.json, not used)",
+    "superseded grid outputs kept in out/superseded/ (9 files)"
+   ]
+  },
+  {
+   "check": "producer directory changed during the review",
+   "result": "NOTE",
+   "detail": "all 6008 files hashed at the start are unchanged (sha256sum -c, exit 0; handoff unchanged), but 60 new files appeared in the result directory after 09:10Z (soft-box and box work: out/sb, out/s2, src/va.py, src/vbx.py, src/epsvec.py, logs/*.pid). They are outside this review; hashes in hashes/producer-new-files-after-start.sha256."
+  }
+ ],
+ "checks_passed": [
+  {
+   "check": "A classification",
+   "result": "PASS",
+   "detail": "my biconnected-block decomposition of the raw routes: 106 product graphs (96 two-disjoint-cycles, 10 figure-eight), class counts 16/22/11/9+2/12, factor pairs and word assignments as the producer for all sampled graphs; scalar factorisation by current conservation; required orders match.",
+   "inventory_corrections": {
+    "(i) NA graphs need T1 only through eps^1": "confirmed (F_NA leading -(C_A/2)/eps/16pi^2, no eps^-2)",
+    "(ii) both T_H gluons off shell": "confirmed (K^2 = 4.08 m_t^2 > 0, s > 0)",
+    "(iii) count mismatch = six 4-gluon figure-eights": "confirmed: families-per-graph has 15 top-line and 11 cross-line, the family text 12 and 8; the extra are D206, D209, D212 and D382, D383, D384, all figure-eights in my topology"
+   }
+  },
+  {
+   "check": "B factors",
+   "result": "PASS",
+   "detail": "Born sum matches public to 1e-15; quark/ghost/gluon bubbles at s and K^2 (new K^2 ones included) by my own Feynman-rule engine vs closed forms <= 4e-12; F_A vs closed form 2e-13; F_NA = -(C_A/2) B0 to 1.5e-12; public pub/ trees byte-identical to git ee0e42e (91 files). New numbers I checked independently: T1 words at eps^2 for tH-a~a-Gtb and tG-a~H~atb (producer native M1 vs mine <= 4e-10 relative at eps^2, both events), T_H at eps^0, eps^1 (anchored to the public double-heavy fixture: 2 x T_H(one orientation) x exp(gamma_E eps) to 3e-11) and eps^2 (TH1 = TH2 to 1e-12)."
+  },
+  {
+   "check": "C blind values passing",
+   "result": "PASS",
+   "detail": {
+    "D075": {
+     "class": "TH_x_light",
+     "worst_r_vs_A": 3.277996797035956e-11,
+     "worst_r_vs_B": 2.3097911994717372e-11,
+     "orders": [
+      "-1",
+      "0"
+     ]
+    },
+    "D175": {
+     "class": "TH_x_light",
+     "worst_r_vs_A": 2.938761231277119e-11,
+     "worst_r_vs_B": 2.8277577433428975e-11,
+     "orders": [
+      "-1",
+      "0"
+     ]
+    },
+    "D161": {
+     "class": "bubble_x_T1",
+     "worst_r_vs_A": 4.277530848702575e-12,
+     "worst_r_vs_B": 4.0962992948674475e-06,
+     "orders": [
+      "-2",
+      "-1",
+      "0"
+     ]
+    },
+    "D065": {
+     "class": "bubble_x_T1",
+     "worst_r_vs_A": 1.1680478508481895e-12,
+     "worst_r_vs_B": 1.8375017961077984e-05,
+     "orders": [
+      "-2",
+      "-1",
+      "0"
+     ]
+    },
+    "D241": {
+     "class": "VqA_x_T1",
+     "worst_r_vs_A": 5.229535358254566e-13,
+     "worst_r_vs_B": 1.0862276991950701e-07,
+     "orders": [
+      "-3",
+      "-2",
+      "-1"
+     ]
+    },
+    "D462": {
+     "class": null,
+     "worst_r_vs_A": 4.048075112431342e-12,
+     "worst_r_vs_B": 1.6967975464182528e-05,
+     "orders": [
+      "-3",
+      "-2",
+      "-1"
+     ]
+    },
+    "D463": {
+     "class": null,
+     "worst_r_vs_A": 2.7470872581903367e-12,
+     "worst_r_vs_B": 3.96128870599212e-06,
+     "orders": [
+      "-3",
+      "-2",
+      "-1"
+     ]
+    }
+   },
+   "note": "D161/D065/D462/D463 vs B up to 1.8e-5 at 1 TeV = the documented native soft-box quadrature error (shared by my route); D241, D462, D463 poles only. Raw-measure blocks of D076, D159, D302, D477, D503 also pass (<= 1e-10).",
+   "second_event": "D051, D076, D159, D503, D075 compared at both events (all four scale/measure blocks)"
+  },
+  {
+   "check": "D residual attributions",
+   "result": "PASS (with R5)",
+   "detail": "D065 1.8e-5 at 1 TeV: public qqbar-bridge-soft-box-check shows native soft box off COLLIER by 8.8e-6 (eps^0) and 1.17e-4 (eps^1, D125) while the independent integrator matches COLLIER to 7e-15; attribution to native quadrature is correct and route B is the better central value. D241 4.8e-7 at 1 TeV: native vs public deps cube (independent of native); COLLIER vs deps cube 1.9e-7 at eps^0 for the word; residual is quadrature of both routes, no third reference at eps^1; quote as uncertainty."
+  },
+  {
+   "check": "E corruption controls",
+   "result": "DONE",
+   "detail": {
+    "chains": {
+     "graph": "D051",
+     "block_and_orders_compared": "archived|mu_mt|exp orders [-3, -2, -1, 0]",
+     "baseline": {
+      "P1_A_vs_B": null,
+      "R_mine_vs_A": 8.600667112131632e-13
+     },
+     "F_shared_factor_finite_part_1e-6": {
+      "P1_A_vs_B_after": null,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 8.274575755373314e-07,
+      "R_detects": true
+     },
+     "C_sign_or_colour_flip": {
+      "P1_A_vs_B_after": null,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 2.000000000000589,
+      "R_detects": true
+     },
+     "A_route_A_only_eps0_1e-6": {
+      "P1_A_vs_B_after": null,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 9.999984111853204e-07,
+      "R_detects": true
+     }
+    },
+    "bubble_x_T1": {
+     "graph": "D161",
+     "block_and_orders_compared": "archived|mu_mt|exp orders [-2, -1, 0]",
+     "baseline": {
+      "P1_A_vs_B": 9.579315917121727e-08,
+      "R_mine_vs_A": 8.168463603223299e-13
+     },
+     "F_shared_factor_finite_part_1e-6": {
+      "P1_A_vs_B_after": 9.579314634665398e-08,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 3.144016932081179e-07,
+      "R_detects": true
+     },
+     "C_sign_or_colour_flip": {
+      "P1_A_vs_B_after": 9.579315917121727e-08,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 1.9999999999992535,
+      "R_detects": true
+     },
+     "A_route_A_only_eps0_1e-6": {
+      "P1_A_vs_B_after": 9.55026727786686e-07,
+      "P1_changes": true,
+      "R_mine_vs_A_after": 9.999997466456795e-07,
+      "R_detects": true
+     }
+    },
+    "VqNA_x_T1": {
+     "graph": "D302",
+     "block_and_orders_compared": "archived|mu_mt|raw orders [-1, 0]",
+     "baseline": {
+      "P1_A_vs_B": 1.7284853689926327e-12,
+      "R_mine_vs_A": 1.3838062379482806e-12
+     },
+     "F_shared_factor_finite_part_1e-6": {
+      "P1_A_vs_B_after": 1.7284853211730717e-12,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 4.676453077156735e-07,
+      "R_detects": true
+     },
+     "C_sign_or_colour_flip": {
+      "P1_A_vs_B_after": 1.7284853689926327e-12,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 1.9999999999989013,
+      "R_detects": true
+     },
+     "A_route_A_only_eps0_1e-6": {
+      "P1_A_vs_B_after": 9.999997375960822e-07,
+      "P1_changes": true,
+      "R_mine_vs_A_after": 1.0000000983682843e-06,
+      "R_detects": true
+     }
+    },
+    "VqA_x_T1": {
+     "graph": "D241",
+     "block_and_orders_compared": "archived|mu_mt|exp orders [-2, -1]",
+     "baseline": {
+      "P1_A_vs_B": 4.646090301240158e-08,
+      "R_mine_vs_A": 2.5788907931999315e-13
+     },
+     "F_shared_factor_finite_part_1e-6": {
+      "P1_A_vs_B_after": 4.646090765969126e-08,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 2.5788907931999315e-13,
+      "R_detects": false
+     },
+     "C_sign_or_colour_flip": {
+      "P1_A_vs_B_after": 4.646090301240158e-08,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 1.999999999999997,
+      "R_detects": true
+     },
+     "A_route_A_only_eps0_1e-6": {
+      "P1_A_vs_B_after": 1.0313915936714302e-06,
+      "P1_changes": true,
+      "R_mine_vs_A_after": 2.5788907931999315e-13,
+      "R_detects": false
+     }
+    },
+    "TH_x_light": {
+     "graph": "D075",
+     "block_and_orders_compared": "archived|mu_mt|exp orders [-1, 0]",
+     "baseline": {
+      "P1_A_vs_B": 9.873330279135306e-13,
+      "R_mine_vs_A": 2.1382801929869444e-12
+     },
+     "F_shared_factor_finite_part_1e-6": {
+      "P1_A_vs_B_after": 9.873329769829057e-13,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 1.782558108329935e-07,
+      "R_detects": true
+     },
+     "C_sign_or_colour_flip": {
+      "P1_A_vs_B_after": 9.873330279135306e-13,
+      "P1_changes": false,
+      "R_mine_vs_A_after": 2.000000000001764,
+      "R_detects": true
+     },
+     "A_route_A_only_eps0_1e-6": {
+      "P1_A_vs_B_after": 1.0000001508529356e-06,
+      "P1_changes": true,
+      "R_mine_vs_A_after": 9.99997236199601e-07,
+      "R_detects": true
+     }
+    },
+    "L_dropped_lead_before_exp_shift": {
+     "graph": "D503",
+     "note": "applied identically to both producer routes -> A vs B blind by construction",
+     "R_mine_vs_buggy": 0.10167780583307819,
+     "R_detects": true,
+     "matches_producer_A": 1.9510433614882095e-12
+    }
+   },
+   "summary": "producer A-vs-B detects only route-specific corruptions (A-only eps^0 error 1e-6: detected for 4 of 4 classes with two series routes; chains have no B series in the handoff). It is blind by construction to shared-factor errors, colour/sign flips and order-window errors (the actual defect). The producer colour census would catch only a census-vs-factor colour mismatch. My blind comparison detects all corruption types in every class except for the Vq1-A x T1 control graph D241, where both the factor finite-part error and the route-A-only error enter only eps^0, which I did not test; there the producer A-vs-B catches the route-A-only error but nothing catches a shared-factor finite-part error except the factor checks (F_A vs closed form, mine 2e-13)."
+  }
+ ],
+ "D_uncertainty_and_central_route": {
+  "chains": {
+   "central": "closed forms (route A)",
+   "relative_uncertainty": "1e-11"
+  },
+  "T_H x light": {
+   "central": "A (public double-heavy T_H) = B (eps circle)",
+   "relative_uncertainty": "1e-10"
+  },
+  "X x UV words (after R1)": {
+   "central": "A or B (agree <= 1.4e-10)",
+   "relative_uncertainty": "1e-9 (eps circle N720 vs N480 at eps^2 up to 1e-8 of the word, entering eps^0 with the F_A double pole)"
+  },
+  "X x finite box": {
+   "central": "A (native)",
+   "relative_uncertainty": "5e-8 at 500 GeV, 5e-7 at 1 TeV (|A-B|)"
+  },
+  "X x soft box": {
+   "central": "500 GeV: A; 1 TeV: B recommended (R5)",
+   "relative_uncertainty": "1.1e-7 at 500 GeV; 1e-8 at 1 TeV with B central, 2e-5 with A central"
+  },
+  "D462/D463": {
+   "central": "through eps^-1 as soft box above",
+   "eps^0": "withheld (R4); single native route, native word eps^1 error at 1 TeV already 8e-5 relative"
+  }
+ },
+ "F_public_package_contents": [
+  "README: conventions (HV, Feynman gauge with ghosts, P&S rules, g_s = |g_Htt| = 1, raw and exp measures, both scales, both events), observable 2 sum B* G per graph, [2Re, 2Im] per order, a statement that single graphs are gauge dependent and that no sum over graphs is formed or meaningful.",
+  "per-graph table for the released graphs only, from the TRUE leading pole through eps^0, both events, both scales, both measures, with class, factor, word, central route and the per-class uncertainty above",
+  "the classification of all 106 graphs (factor pairs, topology), with the 36 not reached listed as such and why",
+  "the three inventory corrections (i)-(iii)",
+  "route descriptions and provenance: public inputs by git commit ee0e42e and file hashes; which numbers are new (14 new factors; T1 words at eps^2; T_H at eps^2) and which public numbers are used and to which order",
+  "a verifier that recomputes the values from the stored factor and word series and includes mutation tests: dropped leading pole, exp != exp(2 gamma_E eps) x raw, colour sign flip, factor finite part, swapped soft boxes",
+  "the corrected library statements (R3b)",
+  "this review record by path and hash; no private paths, tokens or licence values"
+ ],
+ "not_checked": [
+  "graph values of D080, D082, D181, D183, D284, D285, D487, D488 (not sampled)",
+  "eps^0 of D241, D462, D463 by my own route",
+  "colour census for the 42 unsampled product graphs",
+  "the 36 graphs the producer did not reach",
+  "any library run or build (no cargo build by me)",
+  "the 60 files the producer added after the start of this review"
+ ],
+ "method": {
+  "criteria_and_sample": {
+   "file": "CRITERIA.md",
+   "sha256_before_unblinding": "ea28334658c3d8f26ebb0aed563595ba285f96988bb31f9f26848365ece7e546",
+   "hashed_utc": "2026-12-10T09:09:32Z",
+   "sample": "sample.json (seed 20261210): D033 D051 | D076 D161 | D159 D302 | D477 D503 | D075 D175 | forced D065 D241 D462 D463"
+  },
+  "predictions_hashed_before_unblinding": [
+   "073bb954baac94704a87b9525664f690b8a7d5685842bdabcf0d050bf2824a92  out/predict1.json",
+   "d1c22335a6bd8027e7b419b378cfc86b2707f0ffe619c263a01506511e94e231  out/predict2.json",
+   "5650267b7c990116ed73ac6f6c53400ab363315868ae58d867f7c32eb4e393c3  out/anchor-th.json",
+   "ce22c0243680a42c83ba33c65b5836e848973ad475a954f38a044eb356422ff2  scripts/predict2.py",
+   "295169418f57bab22ea2a8d82df7b20d1e34e0230f42a500a65556ef118ce45d  scripts/anchor_th.py",
+   "2026-12-10T09:45:20Z"
+  ],
+  "routes": {
+   "predict1": "my closed-form/engine light factors x exact Laurent ratio F_X/Pi_q x the public Bq x T1 graph series (through eps^1 of the word)",
+   "predict2": "my light factors x my own one-loop words (explicit D-dim Clifford algebra, Feynman parameters, contour deformation, tanh-sinh, Cauchy circle) through eps^2",
+   "T_H anchor": "scripts/anchor_th.py vs public double_heavy_double_virtual fixture"
+  },
+  "environment": "uv run --offline --no-project (numpy, mpmath, sympy) python -B, single thread, <= 2 concurrent processes; no Symbolica, no cargo, no cluster"
+ },
+ "producer_files": {
+  "start_hashes": "hashes/producer-files-start.sha256 (6008 files)",
+  "end_check": "all unchanged (out/producer-files-end-check.txt)",
+  "target_olm_end_hashes": "hashes/producer-target-olm-end.sha256 (9 files; not hashed at the start)",
+  "new_files_after_start": "hashes/producer-new-files-after-start.sha256 (60 files)"
+ },
+ "constraints_observed": "no producer or tracked file changed; nothing deleted; no board contact or token read; W/assignments.json untouched; no Symbolica run; no cargo build; Python with -B; <= 2 compute processes; written < 5 MB",
+ "files_sha256": {
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/sample.json": "3028941fc452837d304497878f37c2ba049aef5fe4c33950ddf003b73c33ba94",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/CRITERIA.md": "ea28334658c3d8f26ebb0aed563595ba285f96988bb31f9f26848365ece7e546",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-th1b.txt": "277dea7358d51befa1196b50df76b1a4a6cb309a9c60d3f7402d74b1834e5781",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-TH1-K60-l8.json": "de38db6bd7080b9c79d3388defff3fd7cda3b35591b7dafe8b2330609432d105",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-hv3.txt": "62a1e9ea1cf0376237d3e25da41c4991685c69e3b5049c5af29681f019471b78",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K120-l2.json": "f8373d17dc740f14f0d11918336aa387bec81feafa0f136f2ee9e48c86d252ee",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K60-l2.json": "5102c5b0f30fb9721ca0a1b20813567528d25baf556a5837b5bccbd2810b852d",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/producer-new-files-list.txt": "4928b4bbd7c58fc4e76119dd2375140f368623f756d0ee4492318476f59222e1",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-hv360.txt": "9f0180493ee73b8dd171cf9416d3fea521490e7d4d27dc8c0d192035a36e8f18",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/chain-noise.json": "d769e8820bcb33d9d1629c43879d55ede8d166c760ceab046f41376c22ed26a1",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/corruption-controls.json": "01e56a7594be755801271ce2daf9681d748abf98a5d62e69cdccec477cddb21a",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/deviations.log": "0644139125239fef07a6aa95d86090bd195bb16f5adc7fad6b068b76d0dcf35f",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-hv2.txt": "acb9a9dc5d4d72150448dec06f03b508263147d2f2b151b10c32c0b760e9499c",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-TH1-K120-l8.json": "67385210a28607ed76bac5fb4326e7870eb7fe33971f4cf92a8caa441c22de63",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/unblind.json": "c6afe283dfc8fa77bdf02b4c5193d27944eca738b5f574b8121e9be453404b94",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/predict2.json": "d1c22335a6bd8027e7b419b378cfc86b2707f0ffe619c263a01506511e94e231",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/light-factors.json": "51c43386fc44b0c7f0e55feb017a06225eb408e36f5ca17e9bb4d12be72625f1",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-TH2-K120-l8.json": "d1bcfbdf2abcd7a360cc25ce4d91529502a61d64d3e3d2974387b1a46850ccc9",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-auth-tG-a~H~atb-360.txt": "7937210c219b103714b682b004cd7db3a00d24d096a884d9d6e9b2b505b66732",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/diagnose-lead.json": "1912cd04374f51476fa0c6f3fb5102cd9277fcffe69c585561e385331037b14b",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/anchor-th.json": "5650267b7c990116ed73ac6f6c53400ab363315868ae58d867f7c32eb4e393c3",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/pids.log": "e44e1c51ad44ddf3c174c268acedd81c6b5b169b69bdd5b7eb36d969c683d547",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/classify-106.txt": "6dfb65ee263b9080c3361fc6ca1447181d00a3fbc145bbe5cf206cbdbbe97a61",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-auth-TH1-60.txt": "24f85b0b8d989541d7b98914b8ea494690efee9b40fe898ac9c46326a90a48c6",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-auth-tH-a~a-Gtb-60.txt": "3df6c0c5131893acca37b9964684c28a6709c261e098f5b7d1cc1d64ec333c68",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-hv.txt": "ab40ba50406d0d198a2a7ea19320f7f51258faa8a8405ec745a46d98b9ce792e",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-box.txt": "1d4ceb6623560a5526fde3d3d3d9310ddb3828234aa92d0ccf185c1671b24160",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K240-l2.json": "a436a2d6852328f05d296e219c47efe73ba2a744544f23ca15606dc3ca11715b",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-th2.txt": "a25fe4d5a76d02d2a1e4b68735523a9b26b1920ca10cf9970a515db632ae4fca",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-tG-a~H~atb-K240-l8.json": "d14668a435b41181dc5f67cc23c784e451faa353b1ce505fcabb8851205f53cd",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tn~H~ntb-K40-l2.json": "0efc6ed7dfe8d18a65defd557a59e2dc0c5bbf27c474d05ba316671e10629902",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-TH1-K60-l8.json": "00d71b00d7208ee91d784befcdc75427bb35c141a5763c82c7e319808320cfbe",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K240-l8.json": "266652531d674f2f0ea375d4e00e9e314ece23d8e12ba16229275799e21dde08",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-th1.txt": "ddeb47e6bb47cacfa1e3cd9dc54715d83e608946c655e20bb37f415463414c81",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-th2b.txt": "a9f07d2523afcfda35126402cdbb0a26a4d88efae384c35a95dfb130347a0918",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-TH1-K120-l8.json": "86bf5598c77c3651dfb42c1b6f47f0d2b18859d1027909d4afabb54c02cc4aa3",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/classify-all-nl0.json": "23c99b5398959b8d8faae753463ddfdfa8dd2f6e1eabdab29692b30e0ddc3374",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/affected-graphs.json": "18aea630bb8bba9171804296e97a2a1ac98ee12c92da4a832a17636f529d5ed3",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K40-l2.json": "4a1dd20499ca7c604e5ea3b5e80fc09b8919e30f8ad389d6d87f0d3ee714a1d5",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-TH2-K120-l8.json": "aa53236ac016d1b055b56797b3d1f576f868e047ba04cc0964b4c554ceefb858",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-hv240.txt": "673154bfced6a353e413d5c533011ab21537203dfdd76f464f6c2b3487d53a41",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-tG-a~H~atb-K360-l2.json": "889fda5a065431ee2fba84823d36a6f8daa305a520bd672de7c2a0fb586c0c4a",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K360-l2.json": "855792f9f3e45e2ee4310c83cc650d8941c05bcb1cbde0a19234e6affeae3b33",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tH-a~a-Gtb-K60-l2.json": "a1fbed26c952c9a0a259df9b7412deaef3b40761c8f7ccd97323da82d616fc4f",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tH-a~a-Gtb-K90-l2.json": "4c054eb63020944b8e8eb555a238db18e0e0e5a4bb6ba46baef51cf12945ed12",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/own-mistakes.log": "256ae8d6c5d5a68468893d8752c6ff1238001ab2ebf978550afe29fd6159037e",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/log-se.txt": "dff2ef89a65963a02bd00acc5c8090aeb3216814d7025cb9b03d8114cc0f093b",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/predict1.json": "073bb954baac94704a87b9525664f690b8a7d5685842bdabcf0d050bf2824a92",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/producer-files-end-check.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-archived-tG-a~H~atb-K120-l8.json": "688e7bda1e5e1bdbe14c685d7ed78e087fb933da7126b658304731028033bd09",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-tH-a~a-Gtb-K60-l2.json": "eac7140f30f0de2f041e804d9dfb35b96eaafd9ca41ffb5fc2fc294cd81994f7",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/word-authors-tH-a~a-Gtb-K90-l2.json": "6bbde87f5aba8dcccdc98ec8f3f4445a81634ffff894da2fa62b3974b79021d0",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH1-K120-l2.json": "f2bfbd24d72919326a15332080c74f73b7d3754657eeb3ba03972dc0c98d4096",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH2-K60-l2.json": "20498852407af8a3a7523dc34be57e98096e15c31fc3c0f5b83b0232c1366746",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-tG-a~H~atb-K60-l2.json": "9a714bbd67af90ec271f4d547758ceb6a87cec9de5330e0fa34e9f7eba8df6d4",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-tG-a~H~atb-K60-l6.json": "9872b59be35fcf49db01c7240e9bcd5ee46f67e0ac69c470ade12a37428af6ad",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH1-K60-l2.json": "122e4b29493139229a9c30570b0418e0dfb9cae259a193da685f8456144324e8",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH2-K60-l8.json": "0179d1ab538101603d2ddb5cc346616a8afcce925a207a4d839dc11135250c68",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-tG-a~H~atb-K120-l2.json": "2379f4e1d3121a880f95e7d7aed1ea9db9a458df7a720b9011187c366c1b6d73",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH2-K120-l8.json": "3763c51ef35d8afd18306dbd02a844d213733483c52866573266c21e9ebb6ad6",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/out/superseded/word-archived-TH2-K120-l4.json": "8292adfd5e2a498ee2ccfe9db5e8567a44384e00cf142994e32ef6d5da543303",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/hashes/producer-files-start.sha256": "a41cce2ddbb7f6479acfd0f90e0d09f393565f7649fd44353eed6b896f8f3b39",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/hashes/producer-target-olm-end.sha256": "d5747d8c56771aac7e7b60ef3d7ee22c0cd57141f948b76398b6614147428589",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/hashes/predictions-before-unblinding.sha256": "052718cab46d1b122cd91586ed4e6f10c589389b332db43a5953adf910cd8e6a",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/hashes/producer-new-files-after-start.sha256": "8e4168298e14d22a5cb99fa2db915ae345c0f74b26f7f500e81e1bfd4b5282ef",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/hashes/criteria-before-unblinding.sha256": "9220bd451af7fa832d191ec38731f13dea5546405f471d04d6320803d27e8791",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/test_numeric.py": "16ff3498ddb65a6b038ed4655cb6303da2efce728c3420013614fa25e33a32b6",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/sample.py": "0fa88a32aff9acd68dd5c723948b4a446f02a727a010d23abe242f2b5fb16ea5",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/test_c0.py": "622a877d1def616d0ee09728674d5e120bc9ad21af3f278a96b58d88b5de4101",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/diagnose_lead.py": "ed3418c7f25245e9cccfe06ea7cbd575bbf8a2edebdc0ebd1f9a6b39e9ea75b7",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/run.sh": "f98dec5322496b78f783512b4d3ddd7347afb3b98ded48d1a97a72a4e2818fdd",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/lightf.py": "964e2ed6d1428199d5cc3aa658f5a0a7cb69314ad2dbdf24a6284d1b8240d3da",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/write_record.py": "dd47c0b2bf8dbb5afa363b0534f50498f5eeb2666d9bb03dec2f146eabaee413",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/wordeng.py": "b6b0105094e28c4c503f61b969c93db94e3b31617d0ab5acbcddb4629f52c9d4",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/eng.py": "74f9f469be65fa098d1a2ed66eaa98b85b30664886175295dec16d90ce813615",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/kin.py": "996b7b67b6bd9d076033a220621075f3456751edcee5e89a4365a7372c85c343",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/corruption.py": "51958c0ca581d7cfd6486443cbb033ebc2d9258a0d3e1f769c8604cd899cd527",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/unblind.py": "fb95eb1e972f59700cc8ee866eaedaf469c330f8f49f72390ce8c806d8f6ad8c",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/classify.py": "210980447a1906451ebd732267fb8351f2b511110b8b9a6c558fabd6e24ec613",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/c0_semi.py": "c57d65df598f26a9ce3b4ce9cb0533ec7a3c88e3190bfef8b530d8f5a92b8be5",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/anchor_th.py": "295169418f57bab22ea2a8d82df7b20d1e34e0230f42a500a65556ef118ce45d",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/words.py": "59aba71b2ced49802404a5f000cc2365aaf1d36ab8f9e3716d38f39b6fbe0f5a",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/predict2.py": "ce22c0243680a42c83ba33c65b5836e848973ad475a954f38a044eb356422ff2",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/cmp_words_pub.py": "a659bfd7452a92a3017e0dca4fe569d3572f0ecdf6c5093b38caa7a02367b08b",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/chain_noise.py": "9de22c1669359a76a77a088e9b6beb13e5d80ac5000d440a6e6df20ece28a0bf",
+  "qqbar-nl0-one-loop-products-stage1-independent-20261210/scripts/predict1.py": "3265b465c171cac36aedf3e0ad0a91efc1d09a220dd676d784e9706a74749e8a"
+ }
+}

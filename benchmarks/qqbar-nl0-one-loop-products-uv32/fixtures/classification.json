@@ -1,0 +1,806 @@
+{
+ "schema": "qqbar-nl0-one-loop-products-uv32/classification/1",
+ "cell": "qqbar-two_loop_born-0",
+ "group": "one-loop-products",
+ "source": "graph ids, families, topologies and factor ids from benchmarks/qqbar-nl0-one-loop-products38/fixtures/classification.json (where these 32 are listed as waiting for a correction); colour facts from the correction review's out/colour.json (sha256 d7e9d8f8ff21d98b76f8a3c6dbfafdb8b30c80b56131d849e8fd65867262bf6b)",
+ "uv_divergent_open_top_words": [
+  "tH-n~ntb",
+  "tn~n-Htb",
+  "ta~H~a-Gtb",
+  "tG-a~H~atb",
+  "tH-a~G~atb",
+  "tH-a~a-Gtb",
+  "ta~G~a-Htb",
+  "tG-a~a-Htb"
+ ],
+ "mirror_word": {
+  "tH-n~ntb": "tn~n-Htb",
+  "ta~H~a-Gtb": "tG-a~H~atb",
+  "tH-a~G~atb": "ta~G~a-Htb",
+  "tH-a~a-Gtb": "tG-a~a-Htb",
+  "tn~n-Htb": "tH-n~ntb",
+  "tG-a~H~atb": "ta~H~a-Gtb",
+  "ta~G~a-Htb": "tH-a~G~atb",
+  "tG-a~a-Htb": "tH-a~a-Gtb"
+ },
+ "classes": {
+  "Bgh x UV word": [
+   "D037",
+   "D040",
+   "D067",
+   "D069",
+   "D076",
+   "D078",
+   "D084",
+   "D086"
+  ],
+  "Bg x UV word": [
+   "D107",
+   "D111",
+   "D162",
+   "D164",
+   "D177",
+   "D179",
+   "D191",
+   "D193"
+  ],
+  "Vq1-NA x UV word": [
+   "D152",
+   "D159",
+   "D269",
+   "D270",
+   "D286",
+   "D287",
+   "D301",
+   "D302"
+  ],
+  "Vq1-A x UV word": [
+   "D251",
+   "D261",
+   "D470",
+   "D477",
+   "D489",
+   "D503",
+   "D515",
+   "D523"
+  ]
+ },
+ "graphs": {
+  "D037": {
+   "id": "d19a5c9eb25d96224cb03f72f7070f41",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "Fbd0a85a8",
+    "object": "tH-n~ntb",
+    "mirror": "tn~n-Htb",
+    "description": "T1 word tH-n~ntb: non-Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 3,
+    "abs_colour_over_born": 4.5,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D040": {
+   "id": "6609851c670fc49a70e67e3ffb1a4351",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "Ff9b68e3e",
+    "object": "tn~n-Htb",
+    "mirror": "tH-n~ntb",
+    "description": "T1 word tn~n-Htb: non-Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 3,
+    "abs_colour_over_born": 4.5,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D067": {
+   "id": "e74cbdad00e6745d53632bb5487ea584",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "F3143625d",
+    "object": "ta~H~a-Gtb",
+    "mirror": "tG-a~H~atb",
+    "description": "T1 word ta~H~a-Gtb: ttH vertex correction (t side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D069": {
+   "id": "3dee5575a835e0d155992b50e2dd2104",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "Ffdb18a0f",
+    "object": "tG-a~H~atb",
+    "mirror": "ta~H~a-Gtb",
+    "description": "T1 word tG-a~H~atb: ttH vertex correction (tbar side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D076": {
+   "id": "0a91fab19b2ea0ab37df2862082f5512",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "F2af90b00",
+    "object": "tH-a~G~atb",
+    "mirror": "ta~G~a-Htb",
+    "description": "T1 word tH-a~G~atb: Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 0.5000000000000002,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D078": {
+   "id": "3fef33ad4ce863cb31c91bd5118df6b2",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "F9b5fc1ac",
+    "object": "tH-a~a-Gtb",
+    "mirror": "tG-a~a-Htb",
+    "description": "T1 word tH-a~a-Gtb: top self-energy Sigma(p3+p5)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D084": {
+   "id": "9c8187addf66e86384b804bbf8e01a6e",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "F000819e6",
+    "object": "ta~G~a-Htb",
+    "mirror": "tH-a~G~atb",
+    "description": "T1 word ta~G~a-Htb: Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 0.5000000000000002,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D086": {
+   "id": "a45b78f2f2288379cb888c4b5ab334e4",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F8ea4b583",
+    "name": "Bgh",
+    "argument": "s",
+    "description": "ghost bubble at s (Bgh)"
+   },
+   "word": {
+    "id": "Fe766f93a",
+    "object": "tG-a~a-Htb",
+    "mirror": "tH-a~a-Gtb",
+    "description": "T1 word tG-a~a-Htb: top self-energy Sigma(p4+p5)"
+   },
+   "class": "Bgh x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D107": {
+   "id": "bee8f184d7065328e3def5d22f154ad7",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "Fbd0a85a8",
+    "object": "tH-n~ntb",
+    "mirror": "tn~n-Htb",
+    "description": "T1 word tH-n~ntb: non-Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 3,
+    "abs_colour_over_born": 4.5,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D111": {
+   "id": "494babbac06523b07440345cc9f7fa2f",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "Ff9b68e3e",
+    "object": "tn~n-Htb",
+    "mirror": "tH-n~ntb",
+    "description": "T1 word tn~n-Htb: non-Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 3,
+    "abs_colour_over_born": 4.5,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D162": {
+   "id": "acfdf40504e51d371cf3bd0d821c526e",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "F3143625d",
+    "object": "ta~H~a-Gtb",
+    "mirror": "tG-a~H~atb",
+    "description": "T1 word ta~H~a-Gtb: ttH vertex correction (t side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D164": {
+   "id": "816c06574ba17d090b18c9eed2d1e85c",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "Ffdb18a0f",
+    "object": "tG-a~H~atb",
+    "mirror": "ta~H~a-Gtb",
+    "description": "T1 word tG-a~H~atb: ttH vertex correction (tbar side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D177": {
+   "id": "85abf101bc93180537c0fa9633d12f84",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "F2af90b00",
+    "object": "tH-a~G~atb",
+    "mirror": "ta~G~a-Htb",
+    "description": "T1 word tH-a~G~atb: Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 0.5000000000000002,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D179": {
+   "id": "99e02d75ad5b38235cb46672438230ea",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "F9b5fc1ac",
+    "object": "tH-a~a-Gtb",
+    "mirror": "tG-a~a-Htb",
+    "description": "T1 word tH-a~a-Gtb: top self-energy Sigma(p3+p5)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D191": {
+   "id": "d44ba14d58bc5d6d5e0e226d77ff1190",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "F000819e6",
+    "object": "ta~G~a-Htb",
+    "mirror": "tH-a~G~atb",
+    "description": "T1 word ta~G~a-Htb: Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 0.5000000000000002,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D193": {
+   "id": "de54db428e54b8919fdf40b7eff23fdc",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F2eaa8458",
+    "name": "Bg",
+    "argument": "s",
+    "description": "gluon bubble at s (Bg)"
+   },
+   "word": {
+    "id": "Fe766f93a",
+    "object": "tG-a~a-Htb",
+    "mirror": "tH-a~a-Gtb",
+    "description": "T1 word tG-a~a-Htb: top self-energy Sigma(p4+p5)"
+   },
+   "class": "Bg x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 4.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D152": {
+   "id": "4977d1bee95f27ee8390c104dd73fc11",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "Fbd0a85a8",
+    "object": "tH-n~ntb",
+    "mirror": "tn~n-Htb",
+    "description": "T1 word tH-n~ntb: non-Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 2.25,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D159": {
+   "id": "ec680d4ae4f91706f77b33402fb359e1",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "Ff9b68e3e",
+    "object": "tn~n-Htb",
+    "mirror": "tH-n~ntb",
+    "description": "T1 word tn~n-Htb: non-Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 2,
+    "abs_colour_over_born": 2.25,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D269": {
+   "id": "343aa810d6695b35d739107674cbaf58",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "F3143625d",
+    "object": "ta~H~a-Gtb",
+    "mirror": "tG-a~H~atb",
+    "description": "T1 word ta~H~a-Gtb: ttH vertex correction (t side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 2.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D270": {
+   "id": "d9bb4ee67fe4e25dcdebbf51d654ef08",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "Ffdb18a0f",
+    "object": "tG-a~H~atb",
+    "mirror": "ta~H~a-Gtb",
+    "description": "T1 word tG-a~H~atb: ttH vertex correction (tbar side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 2.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D286": {
+   "id": "22e8795657fb13037cef8153013d11d6",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "F2af90b00",
+    "object": "tH-a~G~atb",
+    "mirror": "ta~G~a-Htb",
+    "description": "T1 word tH-a~G~atb: Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 0.2500000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D287": {
+   "id": "4a7f73a9107507078ce4c5be80bb7096",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "F9b5fc1ac",
+    "object": "tH-a~a-Gtb",
+    "mirror": "tG-a~a-Htb",
+    "description": "T1 word tH-a~a-Gtb: top self-energy Sigma(p3+p5)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 2.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D301": {
+   "id": "0c0053ef4e302fbb30142543449a90f2",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "F000819e6",
+    "object": "ta~G~a-Htb",
+    "mirror": "tH-a~G~atb",
+    "description": "T1 word ta~G~a-Htb: Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 0.2500000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D302": {
+   "id": "55fd3e314f75cf45ebc25078afde4168",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F1835fd68",
+    "name": "Vq1-NA",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex with g g g (Vq1-NA)"
+   },
+   "word": {
+    "id": "Fe766f93a",
+    "object": "tG-a~a-Htb",
+    "mirror": "tH-a~a-Gtb",
+    "description": "T1 word tG-a~a-Htb: top self-energy Sigma(p4+p5)"
+   },
+   "class": "Vq1-NA x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 2.000000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D251": {
+   "id": "e4f5406b5deab3dc8a61d2cd22b364f3",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "Fbd0a85a8",
+    "object": "tH-n~ntb",
+    "mirror": "tn~n-Htb",
+    "description": "T1 word tH-n~ntb: non-Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 0.2500000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D261": {
+   "id": "db5db48573a25ec4d35a34587cfa989b",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "Ff9b68e3e",
+    "object": "tn~n-Htb",
+    "mirror": "tH-n~ntb",
+    "description": "T1 word tn~n-Htb: non-Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 1,
+    "abs_colour_over_born": 0.2500000000000001,
+    "sign_fixed_by": "value comparison (f^abc orientation convention; the review's C1 passes at every order, a flip would give r = 2)"
+   }
+  },
+  "D470": {
+   "id": "f00c8bde476ff44165a002e1e9aab1d4",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "F3143625d",
+    "object": "ta~H~a-Gtb",
+    "mirror": "tG-a~H~atb",
+    "description": "T1 word ta~H~a-Gtb: ttH vertex correction (t side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.22222222222222224,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  },
+  "D477": {
+   "id": "55d6d803c7b7356d0c6a0a010c39def8",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "Ffdb18a0f",
+    "object": "tG-a~H~atb",
+    "mirror": "ta~H~a-Gtb",
+    "description": "T1 word tG-a~H~atb: ttH vertex correction (tbar side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.22222222222222224,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  },
+  "D489": {
+   "id": "25e2cf1f5fc43f0f54b5e1ed4cb89e22",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "F2af90b00",
+    "object": "tH-a~G~atb",
+    "mirror": "ta~G~a-Htb",
+    "description": "T1 word tH-a~G~atb: Abelian ttg* vertex (H on t side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.027777777777777797,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  },
+  "D503": {
+   "id": "18c3b100ba1032d783691ad64a1d8286",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "F9b5fc1ac",
+    "object": "tH-a~a-Gtb",
+    "mirror": "tG-a~a-Htb",
+    "description": "T1 word tH-a~a-Gtb: top self-energy Sigma(p3+p5)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.22222222222222224,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  },
+  "D515": {
+   "id": "dc0fac3a04bdd727dd4c578d0cc9e9be",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "F000819e6",
+    "object": "ta~G~a-Htb",
+    "mirror": "tH-a~G~atb",
+    "description": "T1 word ta~G~a-Htb: Abelian ttg* vertex (H on tbar side)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.027777777777777797,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  },
+  "D523": {
+   "id": "f1113ce4c6125815749c099f8979eed8",
+   "inventory_family": "gauge-reducible-products",
+   "topology": "two-disjoint-cycles",
+   "light_factor": {
+    "id": "F0cfcd1d0",
+    "name": "Vq1-A",
+    "argument": "s",
+    "description": "incoming q qbar g* vertex, Abelian (Vq1-A)"
+   },
+   "word": {
+    "id": "Fe766f93a",
+    "object": "tG-a~a-Htb",
+    "mirror": "tH-a~a-Gtb",
+    "description": "T1 word tG-a~a-Htb: top self-energy Sigma(p4+p5)"
+   },
+   "class": "Vq1-A x UV word",
+   "colour": {
+    "n_f_abc": 0,
+    "abs_colour_over_born": 0.22222222222222224,
+    "sign_fixed_by": "graph record (f-free, exact match)"
+   }
+  }
+ }
+}
