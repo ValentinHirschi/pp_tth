@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-  "utc": "2026-12-10T10:11:10Z"
+  "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+  "utc": "2026-12-10T10:21:04Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -270,19 +270,27 @@
    "title": "Closed-Higgs top triangle times a one-loop correction",
    "description": "Higgs on a closed top triangle that couples the s-channel gluon to the open top line; a separate one-loop correction (gluon or ghost bubble, incoming vertex, or top line) factorises.",
    "count": 16,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 12,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 4
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Bare Born interference of 38 graphs that are products of one-loop subgraphs, per graph, with an independent review and a standard-library verifier",
+     "commit": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+     "path": "benchmarks/qqbar-nl0-one-loop-products38/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event"
+    }
+   ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "Finite Born interference of all 16 graphs.",
+   "remains": "Finite Born interference of 4 graphs. 12 are complete with the public release benchmarks/qqbar-nl0-one-loop-products38.",
    "needs": [
     "closed-Higgs one-loop H g g* triangle T_H with one off-shell (s) gluon: through eps^2 for the 4 graphs where it multiplies the one-loop incoming vertex, through eps^1 otherwise; the double-heavy package stores the closed-Higgs one-loop helicity amplitudes through eps^2 at both events (not isolated as T_H)",
     "one-loop factors as for the chains; gg analogues: closed-Higgs vacuum polarisation (52) and triangle-vertex (18) releases"
@@ -732,19 +740,31 @@
    "title": "Pure-gauge one-loop x one-loop chains on the s-channel gluon",
    "description": "One-particle reducible chains of one-loop blocks on the s-channel spine: one-loop incoming vertex (Abelian or non-Abelian) or gluon/ghost bubbles times the one-loop open top current or a further bubble. Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Twenty further pure-gauge graphs that factorise off the spine are kept in gauge-top-line (12) and gauge-cross-line-planar (8).",
    "count": 60,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
-    "partial": 0,
-    "in_progress": 0,
-    "not_started": 60
+    "complete": 26,
+    "partial": 2,
+    "in_progress": 32,
+    "not_started": 0
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Bare Born interference of 38 graphs that are products of one-loop subgraphs, per graph, with an independent review and a standard-library verifier; for D462 and D463 only the poles",
+     "commit": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+     "path": "benchmarks/qqbar-nl0-one-loop-products38/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event"
+    }
+   ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
-   "in_flight": [],
-   "remains": "Finite Born interference of all 60 graphs.",
+   "in_flight": [
+    {
+     "what": "32 graphs computed privately: a correction by the producer is being made, and a second independent review is pending"
+    }
+   ],
+   "remains": "26 graphs are complete with the public release benchmarks/qqbar-nl0-one-loop-products38. D462 and D463 have public poles but not yet their finite part. The other 32 are computed and wait for a correction by their producer and a second independent review.",
    "needs": [
     "the one-loop open-top current T1 through eps^2 for the 22 Vq1 x T1 graphs (Vq1 has a 1/eps^2 pole); the public T1 ingredients stop at eps^1 (benchmarks/qqbar-bridge-top-current, benchmarks/qqbar-native-amf-8192)",
     "T1 through eps^1 for the 22 bubble x T1 graphs, Vq1 and the gluon/ghost bubbles through eps^2 for the 16 bubble chains: available in the public n_l^1 bridge releases (60-digit oracle through eps^2)"
@@ -1753,10 +1773,10 @@
    }
   ],
   "status_totals": {
-   "complete": 42,
-   "partial": 11,
-   "in_progress": 0,
-   "not_started": 586
+   "complete": 80,
+   "partial": 13,
+   "in_progress": 32,
+   "not_started": 514
   }
  },
  "caveats": [

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-10",
-    "timestamp": "2026-12-10T10:07:41Z",
-    "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+    "timestamp": "2026-12-10T10:15:58Z",
+    "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -766,7 +766,7 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles).",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles). Release of 10 Dec 2026: 38 graphs that are products of one-loop subgraphs, per graph, with an independent review, and the poles of D462 and D463; 32 further product graphs wait for a correction and a second review.",
       "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs. Released subset behind the partial status: (1) the UV-renormalized double-heavy nₕ² Born interference of all 6 directed graphs at 500 GeV and 1 TeV (hh-release and hh-results at 2182f8b; graph IDs in dh-census-ids at 3f386be); (2) the bare Feynman-gauge Born interference of the 23 single-heavy top-bubble chain graphs, class (b) 12 graphs through ε¹ and class (a) 11 graphs through ε⁰, a gauge-dependent subset added to nothing (qhb-readme and qhb-results at 0f5fafb); (3) the pure-gauge and unit single-heavy UV additions through ε⁰ at two fixed events (qq-gauge-uv at 38beb99, uv at 52c31c7). No value exists for the 477 pure-gauge graphs or for 133 of the 156 single-heavy graphs (77 closed-Higgs, 56 coupled), so no cell total is formed. The release README's \"stays open\" means that the full coefficient is unavailable; it predates this label.",
       "measurements": [
         {
@@ -795,7 +795,8 @@
         "hh-results",
         "qhb-readme",
         "qhb-results",
-        "qz24-readme"
+        "qz24-readme",
+        "qqnl0p38-readme"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
@@ -37444,43 +37445,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/METHOD.md",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/METHOD.md",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ec825fc7b684a24a80d5e98a4290acde9ad0c172/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
       "date": "2026-12-09"
     },
     {
@@ -41744,6 +41745,62 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/7a7e61a06869a9dfcee4eb876151cd7d1daf855a/reduction/sector247_common_native100/README.md",
       "revision": "7a7e61a06869a9dfcee4eb876151cd7d1daf855a",
       "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-readme",
+      "title": "q q̄ n_l⁰ one-loop products 38 · README: 'Read this first' (38 graphs complete from the true leading pole through ε⁰; D462/D463 poles only ε⁻³…ε⁻¹, not complete; 32 graphs withheld until the leading-order correction R1 and a second review; 34 not reached; Feynman-gauge single graphs, no sum over graphs; route B central for the 1 TeV soft boxes; per-class uncertainties; corrected D462/D463 and library statements), table of the 40, checks, mutation tests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/README.md",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-values",
+      "title": "q q̄ n_l⁰ one-loop products 38 · per-graph values: 38 graphs ε^lead…ε⁰ and D462/D463 ε⁻³…ε⁻¹ × 2 events (500 GeV / 1 TeV) × 2 scales (μ = mₜ / μ² = 1) × raw/exp, [2Re, 2Im], central route and u per block",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-classification",
+      "title": "q q̄ n_l⁰ one-loop products 38 · classification of the 106 one-loop-product graphs: factors, topology, release status (38 released, 2 poles only, 32 waiting for R1, 34 not reached with the reason)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/fixtures/classification.json",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-series",
+      "title": "q q̄ n_l⁰ one-loop products 38 · stored factor and heavy-side Laurent series from which every value is recomputed (factors ε⁻²…ε⁵; soft-box words through ε¹, box and T_H through ε²)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/fixtures/heavy-series.json",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-results",
+      "title": "q q̄ n_l⁰ one-loop products 38 · verifier record: 12 checks (factor series from closed forms, heavy series from public files, recomputation of every value, true leading pole and exp = exp(2γ_E ε) × raw, words, route agreement, poles vs COLLIER, scope) and 5 mutation tests",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/results.json",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-verify",
+      "title": "q q̄ n_l⁰ one-loop products 38 · standard-library verifier",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/verify.py",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-review",
+      "title": "q q̄ n_l⁰ one-loop products 38 · the independent review (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate): conditions, every unmet or unchecked item",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/review/RECORD.md",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqnl0p38-manifest",
+      "title": "q q̄ n_l⁰ one-loop products 38 · sha256 of every package file",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/MANIFEST.sha256",
+      "revision": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+      "date": "2026-12-10"
     }
   ],
   "remaining": {
@@ -41844,14 +41901,14 @@
         "milestone_status": "partial",
         "total": 639,
         "tally": {
-          "complete": 42,
-          "partial": 11,
-          "in_progress": 0,
-          "not_started": 586
+          "complete": 80,
+          "partial": 13,
+          "in_progress": 32,
+          "not_started": 514
         },
         "as_of": {
-          "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-          "utc": "2026-12-10T10:11:10Z"
+          "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+          "utc": "2026-12-10T10:21:04Z"
         }
       }
     ],
@@ -75623,8 +75680,8 @@
         "flavour": "n_l^0",
         "milestone_status": "partial",
         "as_of": {
-          "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-          "utc": "2026-12-10T10:11:10Z"
+          "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+          "utc": "2026-12-10T10:21:04Z"
         },
         "unit": "graphs",
         "unit_note": null,
@@ -75639,10 +75696,10 @@
           }
         },
         "tally": {
-          "complete": 42,
-          "partial": 11,
-          "in_progress": 0,
-          "not_started": 586
+          "complete": 80,
+          "partial": 13,
+          "in_progress": 32,
+          "not_started": 514
         },
         "families": [
           {
@@ -78565,547 +78622,6 @@
             ]
           },
           {
-            "id": "gauge-reducible-products",
-            "title": "Pure-gauge one-loop x one-loop chains on the s-channel gluon",
-            "description": "One-particle reducible chains of one-loop blocks on the s-channel spine: one-loop incoming vertex (Abelian or non-Abelian) or gluon/ghost bubbles times the one-loop open top current or a further bubble. Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Twenty further pure-gauge graphs that factorise off the spine are kept in gauge-top-line (12) and gauge-cross-line-planar (8).",
-            "count": 60,
-            "status": "not_started",
-            "progress": {
-              "complete": 0,
-              "partial": 0,
-              "in_progress": 0,
-              "not_started": 60
-            },
-            "public": [],
-            "in_flight": [],
-            "tags": [],
-            "remains": "Finite Born interference of all 60 graphs.",
-            "needs": [
-              "the one-loop open-top current T1 through eps^2 for the 22 Vq1 x T1 graphs (Vq1 has a 1/eps^2 pole); the public T1 ingredients stop at eps^1 (benchmarks/qqbar-bridge-top-current, benchmarks/qqbar-native-amf-8192)",
-              "T1 through eps^1 for the 22 bubble x T1 graphs, Vq1 and the gluon/ghost bubbles through eps^2 for the 16 bubble chains: available in the public n_l^1 bridge releases (60-digit oracle through eps^2)"
-            ],
-            "representative_graphs": [
-              {
-                "id": "711365c70b41c7b84722f31e53275a83",
-                "name": "D145",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; spine Vq1-NA|T1; colour CA2",
-                "drawn": false
-              },
-              {
-                "id": "3f2667b91397eef9e70e799cb5d64e44",
-                "name": "D003",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "4 distinct denominators; ghost loop; spine Vq0|Bgh|Bgh|T0:H@t; colour CA2",
-                "drawn": false
-              },
-              {
-                "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
-                "name": "D034",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "6 distinct denominators; Higgs inside a loop; ghost loop; spine Vq0|Bgh|T1; colour CA2",
-                "drawn": false
-              }
-            ],
-            "sources": [
-              {
-                "path": "src/two_loop/inventory.rs",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/two_loop/inventory.rs",
-                "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
-              },
-              {
-                "path": "src/families.rs",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/families.rs",
-                "how_counted": "public generate_qcd process definition"
-              }
-            ],
-            "private_sources": 1,
-            "graphs": [
-              {
-                "id": "3f2667b91397eef9e70e799cb5d64e44",
-                "name": "D003",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "999f2a0ff1693dc909eb6fdab0d1c400",
-                "name": "D007",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "306c03ea8b737ed13d26a43f570c46ec",
-                "name": "D023",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "2dcbd9ce87d6330353c497f10ad00a92",
-                "name": "D024",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "53f9b0145d185bc1b58f17c2743a4628",
-                "name": "D026",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "ad540ae7a1b05903e62c773eceb7d50e",
-                "name": "D027",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
-                "name": "D030",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "9c954a91858d921d9d170552e6657018",
-                "name": "D033",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
-                "name": "D034",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d19a5c9eb25d96224cb03f72f7070f41",
-                "name": "D037",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "6609851c670fc49a70e67e3ffb1a4351",
-                "name": "D040",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "47e8ee81d439c941c87e3e5148fa4e04",
-                "name": "D047",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "0ac158407d0b05b142c7947efde5ecc0",
-                "name": "D051",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "27d13694aaa09df3d1994bf4e4350cce",
-                "name": "D065",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "43113f7fdf64fbdfc339c38aea31ad82",
-                "name": "D066",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "e74cbdad00e6745d53632bb5487ea584",
-                "name": "D067",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "3dee5575a835e0d155992b50e2dd2104",
-                "name": "D069",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "0a91fab19b2ea0ab37df2862082f5512",
-                "name": "D076",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "3fef33ad4ce863cb31c91bd5118df6b2",
-                "name": "D078",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "9c8187addf66e86384b804bbf8e01a6e",
-                "name": "D084",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "a45b78f2f2288379cb888c4b5ab334e4",
-                "name": "D086",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "2d5ccb7067970dc9eeca68ce9f9a89ec",
-                "name": "D091",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "021a0d24034a8b996732dc51bcc88928",
-                "name": "D094",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f8d098d096c906f5bb5f372ddef1d58c",
-                "name": "D097",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "aaf94a868829bf952cabd4b28ef4c648",
-                "name": "D101",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d7c926a7d7d0f5423533b84dd41e6b01",
-                "name": "D103",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "bee8f184d7065328e3def5d22f154ad7",
-                "name": "D107",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "494babbac06523b07440345cc9f7fa2f",
-                "name": "D111",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f5446d47e20c862524c1d6623b0c8f08",
-                "name": "D125",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "3ae843b7f8ba6845d28e346a93b81174",
-                "name": "D133",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "711365c70b41c7b84722f31e53275a83",
-                "name": "D145",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "4977d1bee95f27ee8390c104dd73fc11",
-                "name": "D152",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "ec680d4ae4f91706f77b33402fb359e1",
-                "name": "D159",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "26ae5c6a29db982fc4baeff2aec2f1de",
-                "name": "D160",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "dafd0900cec641ebaac21f57cfc7f992",
-                "name": "D161",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "acfdf40504e51d371cf3bd0d821c526e",
-                "name": "D162",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "816c06574ba17d090b18c9eed2d1e85c",
-                "name": "D164",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "85abf101bc93180537c0fa9633d12f84",
-                "name": "D177",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "99e02d75ad5b38235cb46672438230ea",
-                "name": "D179",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d44ba14d58bc5d6d5e0e226d77ff1190",
-                "name": "D191",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "de54db428e54b8919fdf40b7eff23fdc",
-                "name": "D193",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "899d8f565f094966a46f1cd5dbb573cd",
-                "name": "D241",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "e4f5406b5deab3dc8a61d2cd22b364f3",
-                "name": "D251",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "db5db48573a25ec4d35a34587cfa989b",
-                "name": "D261",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "54606d1957ba5abdec8b8f92b4e9dba8",
-                "name": "D267",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d8b9f307faca44e9252fca687e72e9bc",
-                "name": "D268",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "343aa810d6695b35d739107674cbaf58",
-                "name": "D269",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d9bb4ee67fe4e25dcdebbf51d654ef08",
-                "name": "D270",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "22e8795657fb13037cef8153013d11d6",
-                "name": "D286",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "4a7f73a9107507078ce4c5be80bb7096",
-                "name": "D287",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "0c0053ef4e302fbb30142543449a90f2",
-                "name": "D301",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "55fd3e314f75cf45ebc25078afde4168",
-                "name": "D302",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "fa12d919fd5a982fdc71cc46b9a8f3fe",
-                "name": "D462",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "ae6185b0a24541eb76d42e2f7ea25332",
-                "name": "D463",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f00c8bde476ff44165a002e1e9aab1d4",
-                "name": "D470",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "55d6d803c7b7356d0c6a0a010c39def8",
-                "name": "D477",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "25e2cf1f5fc43f0f54b5e1ed4cb89e22",
-                "name": "D489",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "18c3b100ba1032d783691ad64a1d8286",
-                "name": "D503",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "dc0fac3a04bdd727dd4c578d0cc9e9be",
-                "name": "D515",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f1113ce4c6125815749c099f8979eed8",
-                "name": "D523",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              }
-            ]
-          },
-          {
             "id": "gauge-incoming-vertex",
             "title": "Pure-gauge two-loop incoming q qbar g vertex (planar)",
             "description": "Planar two-loop corrections of the incoming vertex (ladder, vertex-in-vertex, self-energy insertions, g g g vertices), tree top line. Colours C_F^2, C_F C_A, C_A^2.",
@@ -80162,207 +79678,6 @@
             ]
           },
           {
-            "id": "closed-higgs-factorised",
-            "title": "Closed-Higgs top triangle times a one-loop correction",
-            "description": "Higgs on a closed top triangle that couples the s-channel gluon to the open top line; a separate one-loop correction (gluon or ghost bubble, incoming vertex, or top line) factorises.",
-            "count": 16,
-            "status": "not_started",
-            "progress": {
-              "complete": 0,
-              "partial": 0,
-              "in_progress": 0,
-              "not_started": 16
-            },
-            "public": [],
-            "in_flight": [],
-            "tags": [],
-            "remains": "Finite Born interference of all 16 graphs.",
-            "needs": [
-              "closed-Higgs one-loop H g g* triangle T_H with one off-shell (s) gluon: through eps^2 for the 4 graphs where it multiplies the one-loop incoming vertex, through eps^1 otherwise; the double-heavy package stores the closed-Higgs one-loop helicity amplitudes through eps^2 at both events (not isolated as T_H)",
-              "one-loop factors as for the chains; gg analogues: closed-Higgs vacuum polarisation (52) and triangle-vertex (18) releases"
-            ],
-            "representative_graphs": [
-              {
-                "id": "7e994882296f5fec9d3331c0c9a293c1",
-                "name": "D284",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "6 distinct denominators; Higgs on the closed top loop; colour CATF",
-                "drawn": true
-              },
-              {
-                "id": "488072ed7337a6741a93b92a0b880d3d",
-                "name": "D074",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF",
-                "drawn": true
-              },
-              {
-                "id": "9ef12efec475f3da21cac823fff9ceb7",
-                "name": "D075",
-                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-                "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF",
-                "drawn": true
-              }
-            ],
-            "sources": [
-              {
-                "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
-                "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63/benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
-                "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
-              },
-              {
-                "path": "src/two_loop/inventory.rs",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/two_loop/inventory.rs",
-                "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
-              },
-              {
-                "path": "src/families.rs",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/families.rs",
-                "how_counted": "public generate_qcd process definition"
-              },
-              {
-                "path": "benchmarks/two-loop-family-inventory.json",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-family-inventory.json",
-                "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
-              }
-            ],
-            "private_sources": 1,
-            "graphs": [
-              {
-                "id": "488072ed7337a6741a93b92a0b880d3d",
-                "name": "D074",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "9ef12efec475f3da21cac823fff9ceb7",
-                "name": "D075",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "ed160ca99871d0ba4b8d0ef27a9ae693",
-                "name": "D080",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "75635ec61cf69a2a0c7e7b9b7265ea43",
-                "name": "D082",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "4f151ac6f49b6f7ad68fae01a6c8aa1b",
-                "name": "D175",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "766a00844375ae00e7578419a1184455",
-                "name": "D176",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "d1c6d1ae89482c3211f9f8c2e9aa3f4b",
-                "name": "D181",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "b213093b7feae46228e89f02087bd21b",
-                "name": "D183",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "7e994882296f5fec9d3331c0c9a293c1",
-                "name": "D284",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "b27b210658c8e272db7ffd8a6e79d95b",
-                "name": "D285",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "3cf161d8789d2a3df201ea694758b1d6",
-                "name": "D337",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "64895a60be11e505a53da6dd9955c8b2",
-                "name": "D339",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "e1e8dd4feec81aa8a3001f85713b9bcd",
-                "name": "D487",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "f109ee583b41e5ce8edf0018eff9a707",
-                "name": "D488",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "178386cb9eb0ec922819ade872e6856b",
-                "name": "D614",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              },
-              {
-                "id": "699fc8ddc9198d4e4046379fd425e9e3",
-                "name": "D616",
-                "status": "not_started",
-                "note": null,
-                "group": "one-loop-products",
-                "integral_family": null
-              }
-            ]
-          },
-          {
             "id": "gauge-s-channel-self-energy",
             "title": "Pure-gauge two-loop s-channel gluon self-energy",
             "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four tadpole-type graphs: bare graphs that vanish in dimensional regularisation because they are scaleless.",
@@ -81193,6 +80508,638 @@
             ]
           },
           {
+            "id": "gauge-reducible-products",
+            "title": "Pure-gauge one-loop x one-loop chains on the s-channel gluon",
+            "description": "One-particle reducible chains of one-loop blocks on the s-channel spine: one-loop incoming vertex (Abelian or non-Abelian) or gluon/ghost bubbles times the one-loop open top current or a further bubble. Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Twenty further pure-gauge graphs that factorise off the spine are kept in gauge-top-line (12) and gauge-cross-line-planar (8).",
+            "count": 60,
+            "status": "partial",
+            "progress": {
+              "complete": 26,
+              "partial": 2,
+              "in_progress": 32,
+              "not_started": 0
+            },
+            "public": [
+              {
+                "what": "Bare Born interference of 38 graphs that are products of one-loop subgraphs, per graph, with an independent review and a standard-library verifier; for D462 and D463 only the poles",
+                "commit": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/qqbar-nl0-one-loop-products38/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV event"
+              }
+            ],
+            "in_flight": [
+              {
+                "what": "32 graphs computed privately: a correction by the producer is being made, and a second independent review is pending",
+                "tags": [
+                  "in_review"
+                ]
+              }
+            ],
+            "tags": [
+              "in_review"
+            ],
+            "remains": "26 graphs are complete with the public release benchmarks/qqbar-nl0-one-loop-products38. D462 and D463 have public poles but not yet their finite part. The other 32 are computed and wait for a correction by their producer and a second independent review.",
+            "needs": [
+              "the one-loop open-top current T1 through eps^2 for the 22 Vq1 x T1 graphs (Vq1 has a 1/eps^2 pole); the public T1 ingredients stop at eps^1 (benchmarks/qqbar-bridge-top-current, benchmarks/qqbar-native-amf-8192)",
+              "T1 through eps^1 for the 22 bubble x T1 graphs, Vq1 and the gluon/ghost bubbles through eps^2 for the 16 bubble chains: available in the public n_l^1 bridge releases (60-digit oracle through eps^2)"
+            ],
+            "representative_graphs": [
+              {
+                "id": "711365c70b41c7b84722f31e53275a83",
+                "name": "D145",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; spine Vq1-NA|T1; colour CA2",
+                "drawn": false
+              },
+              {
+                "id": "3f2667b91397eef9e70e799cb5d64e44",
+                "name": "D003",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "4 distinct denominators; ghost loop; spine Vq0|Bgh|Bgh|T0:H@t; colour CA2",
+                "drawn": false
+              },
+              {
+                "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
+                "name": "D034",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "6 distinct denominators; Higgs inside a loop; ghost loop; spine Vq0|Bgh|T1; colour CA2",
+                "drawn": false
+              }
+            ],
+            "sources": [
+              {
+                "path": "src/two_loop/inventory.rs",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/two_loop/inventory.rs",
+                "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+              },
+              {
+                "path": "src/families.rs",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/families.rs",
+                "how_counted": "public generate_qcd process definition"
+              }
+            ],
+            "private_sources": 1,
+            "graphs": [
+              {
+                "id": "3f2667b91397eef9e70e799cb5d64e44",
+                "name": "D003",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "999f2a0ff1693dc909eb6fdab0d1c400",
+                "name": "D007",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "306c03ea8b737ed13d26a43f570c46ec",
+                "name": "D023",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "2dcbd9ce87d6330353c497f10ad00a92",
+                "name": "D024",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "53f9b0145d185bc1b58f17c2743a4628",
+                "name": "D026",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "ad540ae7a1b05903e62c773eceb7d50e",
+                "name": "D027",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
+                "name": "D030",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "9c954a91858d921d9d170552e6657018",
+                "name": "D033",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
+                "name": "D034",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "47e8ee81d439c941c87e3e5148fa4e04",
+                "name": "D047",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "0ac158407d0b05b142c7947efde5ecc0",
+                "name": "D051",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "27d13694aaa09df3d1994bf4e4350cce",
+                "name": "D065",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "43113f7fdf64fbdfc339c38aea31ad82",
+                "name": "D066",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "2d5ccb7067970dc9eeca68ce9f9a89ec",
+                "name": "D091",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "021a0d24034a8b996732dc51bcc88928",
+                "name": "D094",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "f8d098d096c906f5bb5f372ddef1d58c",
+                "name": "D097",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "aaf94a868829bf952cabd4b28ef4c648",
+                "name": "D101",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "d7c926a7d7d0f5423533b84dd41e6b01",
+                "name": "D103",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "f5446d47e20c862524c1d6623b0c8f08",
+                "name": "D125",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "3ae843b7f8ba6845d28e346a93b81174",
+                "name": "D133",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "711365c70b41c7b84722f31e53275a83",
+                "name": "D145",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "26ae5c6a29db982fc4baeff2aec2f1de",
+                "name": "D160",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "dafd0900cec641ebaac21f57cfc7f992",
+                "name": "D161",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "899d8f565f094966a46f1cd5dbb573cd",
+                "name": "D241",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "54606d1957ba5abdec8b8f92b4e9dba8",
+                "name": "D267",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "d8b9f307faca44e9252fca687e72e9bc",
+                "name": "D268",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "fa12d919fd5a982fdc71cc46b9a8f3fe",
+                "name": "D462",
+                "status": "partial",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Poles public; the finite part waits for a second evaluation route of its soft-box terms",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "ae6185b0a24541eb76d42e2f7ea25332",
+                "name": "D463",
+                "status": "partial",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Poles public; the finite part waits for a second evaluation route of its soft-box terms",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "d19a5c9eb25d96224cb03f72f7070f41",
+                "name": "D037",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "6609851c670fc49a70e67e3ffb1a4351",
+                "name": "D040",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "e74cbdad00e6745d53632bb5487ea584",
+                "name": "D067",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "3dee5575a835e0d155992b50e2dd2104",
+                "name": "D069",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "0a91fab19b2ea0ab37df2862082f5512",
+                "name": "D076",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "3fef33ad4ce863cb31c91bd5118df6b2",
+                "name": "D078",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "9c8187addf66e86384b804bbf8e01a6e",
+                "name": "D084",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "a45b78f2f2288379cb888c4b5ab334e4",
+                "name": "D086",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "bee8f184d7065328e3def5d22f154ad7",
+                "name": "D107",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "494babbac06523b07440345cc9f7fa2f",
+                "name": "D111",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "4977d1bee95f27ee8390c104dd73fc11",
+                "name": "D152",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "ec680d4ae4f91706f77b33402fb359e1",
+                "name": "D159",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "acfdf40504e51d371cf3bd0d821c526e",
+                "name": "D162",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "816c06574ba17d090b18c9eed2d1e85c",
+                "name": "D164",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "85abf101bc93180537c0fa9633d12f84",
+                "name": "D177",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "99e02d75ad5b38235cb46672438230ea",
+                "name": "D179",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "d44ba14d58bc5d6d5e0e226d77ff1190",
+                "name": "D191",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "de54db428e54b8919fdf40b7eff23fdc",
+                "name": "D193",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "e4f5406b5deab3dc8a61d2cd22b364f3",
+                "name": "D251",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "db5db48573a25ec4d35a34587cfa989b",
+                "name": "D261",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "343aa810d6695b35d739107674cbaf58",
+                "name": "D269",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "d9bb4ee67fe4e25dcdebbf51d654ef08",
+                "name": "D270",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "22e8795657fb13037cef8153013d11d6",
+                "name": "D286",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "4a7f73a9107507078ce4c5be80bb7096",
+                "name": "D287",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "0c0053ef4e302fbb30142543449a90f2",
+                "name": "D301",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "55fd3e314f75cf45ebc25078afde4168",
+                "name": "D302",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "f00c8bde476ff44165a002e1e9aab1d4",
+                "name": "D470",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "55d6d803c7b7356d0c6a0a010c39def8",
+                "name": "D477",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "25e2cf1f5fc43f0f54b5e1ed4cb89e22",
+                "name": "D489",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "18c3b100ba1032d783691ad64a1d8286",
+                "name": "D503",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "dc0fac3a04bdd727dd4c578d0cc9e9be",
+                "name": "D515",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              },
+              {
+                "id": "f1113ce4c6125815749c099f8979eed8",
+                "name": "D523",
+                "status": "in_progress",
+                "note": "computed privately; independent review pending",
+                "group": "one-loop-products",
+                "integral_family": null,
+                "waits_on": "Value computed; waiting for a correction by its producer and a second independent review",
+                "since": "2026-12-10"
+              }
+            ]
+          },
+          {
             "id": "single-heavy-reducible-chains",
             "title": "Top bubble in one-loop x one-loop chains",
             "description": "One-particle reducible: a closed top bubble on the s-channel gluon next to a gluon or ghost bubble, a one-loop incoming q qbar g vertex, or the one-loop open top current (11). The massive analogue of the 23 light-bubble bridge graphs. Colours C_A T_F, C_F T_F, (C_F - C_A/2) T_F.",
@@ -81482,6 +81429,221 @@
             ]
           },
           {
+            "id": "closed-higgs-factorised",
+            "title": "Closed-Higgs top triangle times a one-loop correction",
+            "description": "Higgs on a closed top triangle that couples the s-channel gluon to the open top line; a separate one-loop correction (gluon or ghost bubble, incoming vertex, or top line) factorises.",
+            "count": 16,
+            "status": "partial",
+            "progress": {
+              "complete": 12,
+              "partial": 0,
+              "in_progress": 0,
+              "not_started": 4
+            },
+            "public": [
+              {
+                "what": "Bare Born interference of 38 graphs that are products of one-loop subgraphs, per graph, with an independent review and a standard-library verifier",
+                "commit": "d79d0b654dc2d80d114e0ca1333bd49feba69a82",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/qqbar-nl0-one-loop-products38/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/d79d0b654dc2d80d114e0ca1333bd49feba69a82/benchmarks/qqbar-nl0-one-loop-products38/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV event"
+              }
+            ],
+            "in_flight": [],
+            "tags": [],
+            "remains": "Finite Born interference of 4 graphs. 12 are complete with the public release benchmarks/qqbar-nl0-one-loop-products38.",
+            "needs": [
+              "closed-Higgs one-loop H g g* triangle T_H with one off-shell (s) gluon: through eps^2 for the 4 graphs where it multiplies the one-loop incoming vertex, through eps^1 otherwise; the double-heavy package stores the closed-Higgs one-loop helicity amplitudes through eps^2 at both events (not isolated as T_H)",
+              "one-loop factors as for the chains; gg analogues: closed-Higgs vacuum polarisation (52) and triangle-vertex (18) releases"
+            ],
+            "representative_graphs": [
+              {
+                "id": "7e994882296f5fec9d3331c0c9a293c1",
+                "name": "D284",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "6 distinct denominators; Higgs on the closed top loop; colour CATF",
+                "drawn": true
+              },
+              {
+                "id": "488072ed7337a6741a93b92a0b880d3d",
+                "name": "D074",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF",
+                "drawn": true
+              },
+              {
+                "id": "9ef12efec475f3da21cac823fff9ceb7",
+                "name": "D075",
+                "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
+                "why": "5 distinct denominators; Higgs on the closed top loop; ghost loop; colour CATF",
+                "drawn": true
+              }
+            ],
+            "sources": [
+              {
+                "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+                "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63/benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+                "how_counted": "156 single-heavy route records, verbatim; census 23 chains + 77 closed-Higgs + 56 coupled"
+              },
+              {
+                "path": "src/two_loop/inventory.rs",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/two_loop/inventory.rs",
+                "how_counted": "public generator; generate_flavours applies FermionLoopCountRange(1,2), so zero-loop graphs need the unfiltered call reproduced by the private evidence"
+              },
+              {
+                "path": "src/families.rs",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/src/families.rs",
+                "how_counted": "public generate_qcd process definition"
+              },
+              {
+                "path": "benchmarks/two-loop-family-inventory.json",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-family-inventory.json",
+                "how_counted": "public trace counts light0_top1 = 156, light0_top2 = 6 (reproduced exactly)"
+              }
+            ],
+            "private_sources": 1,
+            "graphs": [
+              {
+                "id": "488072ed7337a6741a93b92a0b880d3d",
+                "name": "D074",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "9ef12efec475f3da21cac823fff9ceb7",
+                "name": "D075",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "ed160ca99871d0ba4b8d0ef27a9ae693",
+                "name": "D080",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "75635ec61cf69a2a0c7e7b9b7265ea43",
+                "name": "D082",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "4f151ac6f49b6f7ad68fae01a6c8aa1b",
+                "name": "D175",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "766a00844375ae00e7578419a1184455",
+                "name": "D176",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "d1c6d1ae89482c3211f9f8c2e9aa3f4b",
+                "name": "D181",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "b213093b7feae46228e89f02087bd21b",
+                "name": "D183",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "7e994882296f5fec9d3331c0c9a293c1",
+                "name": "D284",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "b27b210658c8e272db7ffd8a6e79d95b",
+                "name": "D285",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "e1e8dd4feec81aa8a3001f85713b9bcd",
+                "name": "D487",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "f109ee583b41e5ce8edf0018eff9a707",
+                "name": "D488",
+                "status": "complete",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "3cf161d8789d2a3df201ea694758b1d6",
+                "name": "D337",
+                "status": "not_started",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "64895a60be11e505a53da6dd9955c8b2",
+                "name": "D339",
+                "status": "not_started",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "178386cb9eb0ec922819ade872e6856b",
+                "name": "D614",
+                "status": "not_started",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              },
+              {
+                "id": "699fc8ddc9198d4e4046379fd425e9e3",
+                "name": "D616",
+                "status": "not_started",
+                "note": null,
+                "group": "one-loop-products",
+                "integral_family": null
+              }
+            ]
+          },
+          {
             "id": "double-heavy",
             "title": "Double heavy (two closed top loops)",
             "description": "Two closed top loops: two massive vacuum polarisations on the s-channel gluon, or the Higgs on a closed top triangle with a top bubble on an attached gluon. Colour T_F^2.",
@@ -81738,8 +81900,8 @@
     },
     "families": {
       "as_of": {
-        "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-        "utc": "2026-12-10T10:11:10Z"
+        "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "utc": "2026-12-10T10:21:04Z"
       },
       "labels": {
         "counted": "counted (audited)",
@@ -81753,7 +81915,7 @@
       "totals": {
         "graphs": {
           "all": 4482,
-          "open_now": 3616,
+          "open_now": 3578,
           "open_at_scoping": 3803,
           "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
         },
@@ -81851,10 +82013,10 @@
           "count": 426,
           "count_label": "counted (audited)",
           "progress": {
-            "complete": 65,
-            "partial": 11,
-            "in_progress": 6,
-            "not_started": 344
+            "complete": 103,
+            "partial": 13,
+            "in_progress": 38,
+            "not_started": 272
           },
           "by_cell": {
             "gg-two_loop_born-0": {
@@ -81869,10 +82031,10 @@
             "qqbar-two_loop_born-0": {
               "graphs": 129,
               "progress": {
-                "complete": 12,
-                "partial": 11,
-                "in_progress": 0,
-                "not_started": 106
+                "complete": 50,
+                "partial": 13,
+                "in_progress": 32,
+                "not_started": 34
               }
             }
           },
@@ -88964,7 +89126,7 @@
       "caveats": [
         "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
         "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-        "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless and 26 light-bubble gg nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs and 24 exact-zero q q̄ nₗ⁰ graphs complete, so 3,616 are open now.",
+        "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless and 26 light-bubble gg nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs, 24 exact-zero and 38 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,578 are open now.",
         "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
       ],
       "sources": [
@@ -89155,6 +89317,16 @@
         "partial": 1,
         "in_progress": 6,
         "not_started": 2790
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "inventory_as_of": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "cell": "qqbar-two_loop_born-0",
+        "complete": 80,
+        "partial": 13,
+        "in_progress": 32,
+        "not_started": 514
       }
     ],
     "history_changes": [
@@ -89355,6 +89527,26 @@
           "partial": 0,
           "in_progress": 0,
           "not_started": 0
+        },
+        "inventory_changed": true
+      },
+      {
+        "cell": "qqbar-two_loop_born-0",
+        "first_date": "2026-12-10",
+        "last_date": "2026-12-10",
+        "first_origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "last_origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "lines": 1,
+        "inventory_as_of": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+        "complete": 80,
+        "partial": 13,
+        "in_progress": 32,
+        "not_started": 514,
+        "change": {
+          "complete": 38,
+          "partial": 2,
+          "in_progress": 32,
+          "not_started": -72
         },
         "inventory_changed": true
       }

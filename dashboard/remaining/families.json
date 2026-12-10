@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-  "utc": "2026-12-10T10:11:10Z"
+  "origin_main": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee",
+  "utc": "2026-12-10T10:21:04Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -47,17 +47,17 @@
   "qqbar-two_loop_born-0": {
    "graphs": 639,
    "progress": {
-    "complete": 42,
-    "partial": 11,
-    "in_progress": 0,
-    "not_started": 586
+    "complete": 80,
+    "partial": 13,
+    "in_progress": 32,
+    "not_started": 514
    }
   }
  },
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 3616,
+   "open_now": 3578,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -157,10 +157,10 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 65,
-    "partial": 11,
-    "in_progress": 6,
-    "not_started": 344
+    "complete": 103,
+    "partial": 13,
+    "in_progress": 38,
+    "not_started": 272
    },
    "by_cell": {
     "gg-two_loop_born-0": {
@@ -175,10 +175,10 @@
     "qqbar-two_loop_born-0": {
      "graphs": 129,
      "progress": {
-      "complete": 12,
-      "partial": 11,
-      "in_progress": 0,
-      "not_started": 106
+      "complete": 50,
+      "partial": 13,
+      "in_progress": 32,
+      "not_started": 34
      }
     }
    }
@@ -7452,7 +7452,7 @@
  "caveats": [
   "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
   "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-  "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless and 26 light-bubble gg nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs and 24 exact-zero q q̄ nₗ⁰ graphs complete, so 3,616 are open now.",
+  "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless and 26 light-bubble gg nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs, 24 exact-zero and 38 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,578 are open now.",
   "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
  ],
  "sources": [
