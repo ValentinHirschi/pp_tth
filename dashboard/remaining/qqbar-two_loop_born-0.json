@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
-  "utc": "2026-12-10T13:12:49Z"
+  "origin_main": "7e4220dab7aab046c0851799848ef45a02e08460",
+  "utc": "2026-12-10T22:52:31Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -897,9 +897,9 @@
    "status": "partial",
    "progress": {
     "complete": 12,
-    "partial": 0,
+    "partial": 1,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 15
    },
    "public": [
     {
@@ -915,6 +915,13 @@
      "path": "benchmarks/massless-host-bubble-insertions/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1, raw and exp, eps^-2 to eps^1, metric and longitudinal parts; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; stated uncertainty 2e-14 of the largest coefficient per graph, chart and part; the 4.0e-15 agreement preset against the released massless-72 package is not met (6.6e-15) and was accepted by coordinator decision"
+    },
+    {
+     "what": "Bare Born interference of 1 T1-family graph of this group (D008) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; partial: D008 (no independent recomputation yet)"
     }
    ],
    "independent_check": [],
@@ -928,7 +935,7 @@
     "4 exact zeros (D043, D044, D115, D119) are scaleless and have a public record (benchmarks/qqbar-exact-zero-graphs), so they are complete."
    ],
    "in_flight": [],
-   "remains": "12 of the 28 graphs are complete: the four tadpole-type graphs, whose public record shows that they vanish in dimensional regularisation because they are scaleless, and 8 bubble insertions on the one-loop s-channel host (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset. Finite Born interference of the other 16 graphs.",
+   "remains": "12 of the 28 graphs are complete: the four tadpole-type graphs, whose public record shows that they vanish in dimensional regularisation because they are scaleless, and 8 bubble insertions on the one-loop s-channel host (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset. D008 is public but partial (T1-family release benchmarks/t1-family-born-values; no independent recomputation yet). Finite Born interference of the other 15 graphs.",
    "needs": [
     "massless two-loop propagator integrals (known analytically); gauge-dependent Feynman-gauge building block like the n_l^1 14-route release",
     "reusable: the public gluon-channel evaluation of the 36 gluon and ghost propagator insertions against the covariant two-loop gluon self-energy (benchmarks/two-loop-gluon-self-energy.json, external check against hep-ph/9801380) is the same pure Yang-Mills polarisation at q = p1 + p2"
@@ -1020,10 +1027,10 @@
    "count": 52,
    "status": "partial",
    "progress": {
-    "complete": 18,
-    "partial": 0,
+    "complete": 22,
+    "partial": 6,
     "in_progress": 0,
-    "not_started": 34
+    "not_started": 24
    },
    "public": [
     {
@@ -1032,13 +1039,29 @@
      "path": "benchmarks/massless-host-bubble-insertions/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1, raw and exp, eps^-3 to eps^1, metric and longitudinal parts; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; stated uncertainty 2e-14 of the largest coefficient per graph, chart and part; the 4.0e-15 agreement preset against the released massless-72 package is not met (6.6e-15) and was accepted by coordinator decision"
+    },
+    {
+     "what": "Bare Born interference of 10 T1-family graphs of this group (D012, D013, D014, D015, D098, D102, D215, D226, D396 and D410) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; complete: D012, D013, D014 and D015 (recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty); partial: D098, D102, D215, D226, D396 and D410 (no independent recomputation yet); the eps^-4 uncertainty of D012, D013, D014 and D015 was raised to cover the exact value 0 (review addendum)"
     }
    ],
-   "independent_check": [],
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): D012, D013, D014 and D015 recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty except at eps^-4, where the exact value is 0 and the released uncertainty was raised to cover it; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "kind": "independent"
+    }
+   ],
    "exact_zero_members": [],
-   "caveats": [],
+   "caveats": [
+    "D012, D013, D014 and D015 (T1-family release): the exact eps^-4 coefficient is 0; the fitted eps^-4 values are numerator-fit noise, and the released uncertainty there is max(stated, |value|) per the review addendum."
+   ],
    "in_flight": [],
-   "remains": "18 of the 52 graphs are complete: bubble insertions on the massless incoming-vertex hosts (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset. Finite Born interference of the other 34 graphs.",
+   "remains": "22 of the 52 graphs are complete: 18 bubble insertions on the massless incoming-vertex hosts (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset, and D012, D013, D014 and D015 from the T1-family release (benchmarks/t1-family-born-values), recomputed independently from the exact numerators (their eps^-4 uncertainty was raised to cover the exact value 0). Six more (D098, D102, D215, D226, D396, D410) are public but partial, with no independent recomputation yet. Finite Born interference of the other 24 graphs.",
    "needs": [
     "massless two-loop form-factor masters at q^2 = s (analytically known; the one-loop analogue and the two-loop light series hep-ph/0507061 are already used)"
    ],
@@ -1156,10 +1179,10 @@
    "count": 145,
    "status": "partial",
    "progress": {
-    "complete": 20,
+    "complete": 21,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 125
+    "not_started": 124
    },
    "public": [
     {
@@ -1168,13 +1191,27 @@
      "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    },
+    {
+     "what": "Bare Born interference of 1 T1-family graph of this group (D021) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; complete: D021 (recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty)"
     }
    ],
-   "independent_check": [],
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): D021 recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "kind": "independent"
+    }
+   ],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "20 of the 145 graphs are complete: bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). Numerator projection, reduction and finite Born interference of the other 125.",
+   "remains": "21 of the 145 graphs are complete: 20 bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and D021 from the T1-family release (benchmarks/t1-family-born-values), recomputed independently from the exact numerators. Numerator projection, reduction and finite Born interference of the other 124.",
    "needs": [
     "for the 12 factorised members only one-loop massive vertex and self-energy integrals with off-shell top legs, through eps^1",
     "massive two-loop three- to five-point sectors with one massive line (4-7 lines)",
@@ -1388,19 +1425,34 @@
    "title": "Pure-gauge planar boxes, pentagons and hexagons between light and top lines",
    "description": "Planar two-loop graphs whose loops touch both the incoming light line and the top line: double boxes, penta-boxes and hexa-boxes with massless gluon exchanges (6-8 lines). Colours C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces. Eight members (D540, D544, D554, D561, D585, D589, D600, D604) factorise into a one-loop light-top box and a one-loop top-side block joined by a top propagator.",
    "count": 135,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
-    "partial": 0,
+    "complete": 1,
+    "partial": 3,
     "in_progress": 0,
-    "not_started": 135
+    "not_started": 131
    },
-   "public": [],
-   "independent_check": [],
+   "public": [
+    {
+     "what": "Bare Born interference of 4 T1-family graphs of this group (D150, D158, D446 and D457) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; complete: D457 (recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty); partial: D150, D158 and D446 (no independent recomputation yet)"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): D457 recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "kind": "independent"
+    }
+   ],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "Numerator projection, reduction and finite Born interference of all 135 graphs.",
+   "remains": "D457 is complete (T1-family release benchmarks/t1-family-born-values, recomputed independently from the exact numerators); D150, D158 and D446 are public but partial (no independent recomputation yet). Numerator projection, reduction and finite Born interference of the other 131 graphs.",
    "needs": [
     "for the 8 factorised members only a one-loop box with off-shell top legs times a one-loop top self-energy or Higgs-vertex correction, through eps^1",
     "T1 penta-box family and crossings (the same massless k, l denominators as the light-bubble graphs; the work on gg nₗ⁰ graph D0544 already projects onto directions in the T1 basis, for example the feed from a seven-line sector with nₗ⁰ weights)",
@@ -1799,15 +1851,15 @@
    }
   ],
   "status_totals": {
-   "complete": 158,
-   "partial": 13,
+   "complete": 164,
+   "partial": 23,
    "in_progress": 0,
-   "not_started": 468
+   "not_started": 452
   }
  },
  "caveats": [
   "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
-  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs and 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets); the 11 class (a) chains and the one-loop products D462 and D463 are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs, 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets) and 6 T1-family graphs (D012, D013, D014, D015, D021, D457; recomputed independently from the exact numerators); the 11 class (a) chains, the one-loop products D462 and D463 and 10 T1-family graphs (no independent recomputation yet) are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
   "The pure-gauge and single-heavy UV additions and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
   "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",

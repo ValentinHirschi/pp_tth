@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "03809737dc5ee6f5b7590d906073c94db71fdad0",
-  "utc": "2026-12-10T22:24:31Z"
+  "origin_main": "7e4220dab7aab046c0851799848ef45a02e08460",
+  "utc": "2026-12-10T22:52:31Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -877,9 +877,9 @@
    "status": "partial",
    "progress": {
     "complete": 36,
-    "partial": 0,
+    "partial": 4,
     "in_progress": 0,
-    "not_started": 72
+    "not_started": 68
    },
    "public": [
     {
@@ -895,10 +895,17 @@
      "path": "benchmarks/massless-host-bubble-insertions/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1, raw and exp, eps^-3 to eps^1, metric and longitudinal parts; opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; stated uncertainty 2e-14 of the largest coefficient per graph, chart and part; the 4.0e-15 agreement preset against the released massless-72 package is not met (6.6e-15) and was accepted by coordinator decision"
+    },
+    {
+     "what": "Bare Born interference of 4 T1-family graphs of this group (D0130, D0131, D0609 and D0612) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; partial: D0130, D0131, D0609 and D0612 (no independent recomputation yet); compatible with zero at every order eps^-3 to eps^0: D0130, D0131, D0609 and D0612"
     }
    ],
    "in_flight": [],
-   "remains": "36 of the 108 graphs are complete: the 8 whose colour tensor vanishes (benchmarks/gg-exact-colour-zero-graphs) and 28 bubble insertions on massless one-loop hosts (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset; four of these (D0283, D0285, D0607, D0610) are zero only for the opposite-beam polarisation reference. The other 72: everything; no public graph-level value, and no private work targets them.",
+   "remains": "36 of the 108 graphs are complete: the 8 whose colour tensor vanishes (benchmarks/gg-exact-colour-zero-graphs) and 28 bubble insertions on massless one-loop hosts (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset; four of these (D0283, D0285, D0607, D0610) are zero only for the opposite-beam polarisation reference. Four T1-family graphs (D0130, D0131, D0609, D0612) are public but partial (benchmarks/t1-family-born-values): their released values are compatible with zero and have no independent recomputation yet. The other 68: everything; no public graph-level value.",
    "needs": [
     "massless two-loop three-point families with two on-shell and one off-shell leg (two-loop form-factor type), planar and crossed; the 8 non-planar graphs are bound to the massless crossed family A6 in the public binding file, and scalar A6 values exist at fixed points, but no public reduction of these graphs' numerators exists",
     "numerator projection with the off-shell gluon tensor structure and Born projection"
@@ -1003,16 +1010,24 @@
    "title": "Planar two-loop boxes",
    "description": "Planar two-loop 1PI four-point subgraphs (double boxes, box-triangles and box-bubbles) with the open top line in the loop; one tree propagator outside. 472 without and 86 with a ghost trace.",
    "count": 558,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
-    "partial": 0,
+    "complete": 4,
+    "partial": 2,
     "in_progress": 0,
-    "not_started": 558
+    "not_started": 552
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Bare Born interference of 6 T1-family graphs of this group (D0061, D0066, D0070, D0554, D0570 and D0952) from the grouped T1 reduction, per graph, with an independent review and its addendum and a standard-library verifier (14 checks pass, 16 negative controls fail)",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; complete: D0061, D0066, D0070 and D0952 (recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty); partial: D0554 and D0570 (no independent recomputation yet)"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "6 of the 558 graphs are public through the T1-family release (benchmarks/t1-family-born-values, 10 Dec 2026): D0061, D0066, D0070 and D0952 are complete (recomputed independently from the exact numerators); D0554 and D0570 are partial (no independent recomputation yet). The other 552 have no public graph-level value.",
    "needs": [
     "planar two-loop four-point families with two to five massive lines and one off-shell leg",
     "IBP reduction (up to the numerator rank of these graphs), masters, boundaries and transport"
@@ -1042,6 +1057,14 @@
     {
      "commit": null,
      "how_counted": "private evidence (not public)"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): D0061, D0066, D0070 and D0952 recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+     "kind": "independent"
     }
    ]
   },
@@ -1350,10 +1373,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 724,
-   "partial": 1,
+   "complete": 728,
+   "partial": 7,
    "in_progress": 0,
-   "not_started": 2588
+   "not_started": 2578
   }
  },
  "unreconciled": [
@@ -1374,9 +1397,9 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 724 complete graphs, 532 carry computed public values (95 of them products of two one-loop subgraphs; 116 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 88 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 728 complete graphs, 536 carry computed public values (4 of them T1-family graphs recomputed independently from the exact numerators; 95 of them products of two one-loop subgraphs; 116 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 88 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
-  "D0544 is the only partial graph; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell.",
+  "D0544 is partial through public sector projections; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell. Six T1-family graphs (D0130, D0131, D0554, D0570, D0609, D0612) are also partial: their values are public (benchmarks/t1-family-born-values) but have no independent recomputation yet.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",
   "Family boundaries: double and single closed-top classes by release membership (identical to the topology split), then scaleless (Lee-Pomeransky test) and on-shell external-leg insertions, then two-loop topology: n-point = non-loop half-edges at the two-loop subgraph; massless cores form their own family whatever their planarity; planarity = embeddable with all attachments on the outer face (equivalently not all three theta chains carry an attachment).",
   "Graph names on this page are those of this cell's list; a name from another cell's list is written with that cell, for example gg nₗ¹ graph D0937.",

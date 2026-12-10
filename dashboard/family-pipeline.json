@@ -1,5 +1,5 @@
 {
-  "revision": "03809737dc5ee6f5b7590d906073c94db71fdad0",
+  "revision": "7e4220dab7aab046c0851799848ef45a02e08460",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -3185,6 +3185,19 @@
               ],
               "board_post": null,
               "scope": "archived 500 GeV event; one sector, not the whole family"
+            },
+            {
+              "what": "Exact reduction rows over Q(eps) of the 2,015 request words used by the 31 released graphs, from the grouped reduction of the family, shipped with the per-graph values and an independent review",
+              "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/7e4220dab7aab046c0851799848ef45a02e08460/benchmarks/t1-family-born-values/fixtures/reduction-rows.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/t1-family-born-values/fixtures/reduction-rows.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/7e4220dab7aab046c0851799848ef45a02e08460/benchmarks/t1-family-born-values/fixtures/reduction-rows.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "archived 500 GeV event (bank chart); each table passed the producer's fresh-prime check-mode rerun, and the review compared the tables of nine graphs at a fresh prime (0 mismatches); the other words and graphs of the family have no public reduction"
             }
           ]
         },
@@ -3227,8 +3240,8 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 20,
-        "partial": 4
+        "complete": 31,
+        "partial": 23
       }
     },
     {
@@ -3331,7 +3344,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "03809737dc5ee6f5b7590d906073c94db71fdad0",
-    "utc": "2026-12-10T22:24:31Z"
+    "origin_main": "7e4220dab7aab046c0851799848ef45a02e08460",
+    "utc": "2026-12-10T22:52:31Z"
   }
 }
