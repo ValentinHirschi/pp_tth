@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-10",
-    "timestamp": "2026-12-10T00:14:58Z",
-    "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+    "timestamp": "2026-12-10T08:36:58Z",
+    "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -15774,8 +15774,8 @@
     {
       "id": "external-wang",
       "kind": "external",
-      "label": "Open discrepancy · inclusive gg simple pole at 2 TeV",
-      "summary": "At the central scale the inclusive CDR simple pole disagrees with the converted exact pole in Wang et al. The linear and quadratic light coefficients agree with their printed poles at 2, 5 and 10 TeV. The discrepancy lies in the inferred nₗ⁰ coefficient with one massive top.",
+      "label": "Reference discrepancy · inclusive gg simple pole at 2 TeV",
+      "summary": "At the central scale the inclusive CDR simple pole disagrees with the converted exact pole in Wang et al. The linear and quadratic light coefficients agree with their printed poles at 2, 5 and 10 TeV. Within printing, the difference lies in the subleading colour coefficients B and C with no closed quark. Without a fitted parameter, it matches the shift from evaluating the two-loop massive cusp on the unphysical side of its cut, at 2, 5 and 10 TeV. Continuation from the space-like region with s+i0 selects the native branch, and the native poles agree with Chen et al. at points 1 and 2, which exclude the other branch. The difference is attributed to the published B and C entries. How they were produced is not known, and the authors have not confirmed this attribution. Four of the 24 compared entries lie at 0.97 to 0.99 of their printed half-widths; this is unexplained and far below the effect.",
       "event": "Wang point 1, √s = 2 TeV and μ = mₜ.",
       "convention": "Five-flavour coupling, no initial-state averaging, mₜ = 1 units. The paper's boosted finite approximation has a distinct scope.",
       "measurements": [
@@ -15813,6 +15813,7 @@
       "source_ids": [
         "wang2",
         "cdr-comparison",
+        "cusp-branch",
         "wang"
       ]
     },
@@ -37357,9 +37358,16 @@
     {
       "id": "cdr-comparison",
       "title": "Inclusive gluon simple-pole comparisons at three scales",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/52c31c736c355d62790198eb638908afe48e24e3/benchmarks/oracle/two_loop_gg/cdr_direct_scales.md",
-      "revision": "52c31c736c355d62790198eb638908afe48e24e3",
-      "date": "2026-12-07"
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/benchmarks/oracle/two_loop_gg/cdr_direct_scales.md",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "cusp-branch",
+      "title": "Massive-cusp branch and the boosted simple poles",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/benchmarks/renormalization/massive-cusp-branch-check.md",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
+      "date": "2026-12-08"
     },
     {
       "id": "wang2",
@@ -37425,43 +37433,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/METHOD.md",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/METHOD.md",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/ee0e42ec25b14685e210316ff8815b7691579a03/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/c3a86ca72799936ceb345d12cb10d8f86231a7dd/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
       "date": "2026-12-09"
     },
     {
@@ -75466,6 +75474,46 @@
       {
         "date": "2026-12-10",
         "origin_main": "f1ac0434446c06d50dad647e8ea47c33d9d900a1",
+        "inventory_as_of": "ee0e42ec25b14685e210316ff8815b7691579a03",
+        "cell": "qqbar-two_loop_born-0",
+        "complete": 18,
+        "partial": 11,
+        "in_progress": 0,
+        "not_started": 610
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "f1dab3cd049c4e3c048762ed94e2c58af34e6698",
+        "inventory_as_of": "ee0e42ec25b14685e210316ff8815b7691579a03",
+        "cell": "gg-two_loop_born-1",
+        "complete": 155,
+        "partial": 8,
+        "in_progress": 106,
+        "not_started": 174
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "f1dab3cd049c4e3c048762ed94e2c58af34e6698",
+        "inventory_as_of": "ee0e42ec25b14685e210316ff8815b7691579a03",
+        "cell": "gg-two_loop_born-0",
+        "complete": 463,
+        "partial": 1,
+        "in_progress": 59,
+        "not_started": 2790
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "f1dab3cd049c4e3c048762ed94e2c58af34e6698",
+        "inventory_as_of": "ee0e42ec25b14685e210316ff8815b7691579a03",
+        "cell": "qqbar-two_loop_born-1",
+        "complete": 55,
+        "partial": 8,
+        "in_progress": 14,
+        "not_started": 10
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "f1dab3cd049c4e3c048762ed94e2c58af34e6698",
         "inventory_as_of": "ee0e42ec25b14685e210316ff8815b7691579a03",
         "cell": "qqbar-two_loop_born-0",
         "complete": 18,

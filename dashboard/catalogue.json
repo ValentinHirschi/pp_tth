@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
+  "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -205,7 +205,13 @@
       "id": "cdr-comparison",
       "title": "Inclusive gluon simple-pole comparisons at three scales",
       "path": "benchmarks/oracle/two_loop_gg/cdr_direct_scales.md",
-      "revision": "52c31c736c355d62790198eb638908afe48e24e3"
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd"
+    },
+    {
+      "id": "cusp-branch",
+      "title": "Massive-cusp branch and the boosted simple poles",
+      "path": "benchmarks/renormalization/massive-cusp-branch-check.md",
+      "revision": "c3a86ca72799936ceb345d12cb10d8f86231a7dd"
     },
     {
       "id": "wang2",
@@ -30656,8 +30662,8 @@
     {
       "id": "external-wang",
       "kind": "external",
-      "label": "Open discrepancy · inclusive gg simple pole at 2 TeV",
-      "summary": "At the central scale the inclusive CDR simple pole disagrees with the converted exact pole in Wang et al. The linear and quadratic light coefficients agree with their printed poles at 2, 5 and 10 TeV. The discrepancy lies in the inferred nₗ⁰ coefficient with one massive top.",
+      "label": "Reference discrepancy · inclusive gg simple pole at 2 TeV",
+      "summary": "At the central scale the inclusive CDR simple pole disagrees with the converted exact pole in Wang et al. The linear and quadratic light coefficients agree with their printed poles at 2, 5 and 10 TeV. Within printing, the difference lies in the subleading colour coefficients B and C with no closed quark. Without a fitted parameter, it matches the shift from evaluating the two-loop massive cusp on the unphysical side of its cut, at 2, 5 and 10 TeV. Continuation from the space-like region with s+i0 selects the native branch, and the native poles agree with Chen et al. at points 1 and 2, which exclude the other branch. The difference is attributed to the published B and C entries. How they were produced is not known, and the authors have not confirmed this attribution. Four of the 24 compared entries lie at 0.97 to 0.99 of their printed half-widths; this is unexplained and far below the effect.",
       "event": "Wang point 1, √s = 2 TeV and μ = mₜ.",
       "convention": "Five-flavour coupling, no initial-state averaging, mₜ = 1 units. The paper's boosted finite approximation has a distinct scope.",
       "measurements": [
@@ -30712,6 +30718,7 @@
       "source_ids": [
         "wang2",
         "cdr-comparison",
+        "cusp-branch",
         "wang"
       ]
     },
