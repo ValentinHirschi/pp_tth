@@ -862,7 +862,9 @@ def family_view(document, cells, pins):
                  "exact_zero": record.get("exact_zero") is True}
         if group["count_label"] != labels["counted"]:
             raise ValueError(f"{label}: group counts are audited counts")
-        if group["exact_zero"] and group["progress"]["not_started"] != count:
+        group["public"] = public_list(record.get("public", []), as_of["origin_main"], pins, label)
+        if group["exact_zero"] and group["progress"]["not_started"] != count and \
+                not (group["public"] and group["progress"]["complete"] == count):
             raise ValueError(f"{label}: exact zeros without a public record stay not started")
         groups.append(group)
     summed = partition(groups, f"{where} groups", all_graphs, "count")

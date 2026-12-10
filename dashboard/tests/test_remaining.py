@@ -289,6 +289,13 @@ class RemainingSchema(unittest.TestCase):
         self.rewrite_items("qqbar-two_loop_born-1", change)
         self.rejects("every graph or none")
 
+    def test_exact_zero_group_needs_public_record_to_complete(self):
+        def change(document):
+            group = document["groups"][0]
+            group["exact_zero"] = True
+        self.edit("families.json", change)
+        self.rejects("exact zeros without a public record stay not started")
+
     def detail_families(self, change=None):
         """Give every fixture maximal family its title, states, order of attack and inventory families."""
         members = {}

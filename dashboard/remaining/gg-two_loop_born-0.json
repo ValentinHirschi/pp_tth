@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "476cbe70fd4dad537707445d69b3e6acc0a1cd08",
-  "utc": "2026-12-10T10:02:26Z"
+  "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
+  "utc": "2026-12-10T10:11:10Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -1106,6 +1106,13 @@
      "path": "reduction/sector220_rank6/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event; a reduction, not a graph value"
+    },
+    {
+     "what": "Parent-247 rows T1[9] and T1[10] projected at the archived event for both flavour sectors through eps^0 (a per-row term, not an amplitude; other parents also feed these rows)",
+     "commit": "7a7e61a06869a9dfcee4eb876151cd7d1daf855a",
+     "path": "reduction/sector247_common_native100/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event"
     }
    ],
    "in_flight": [
@@ -1116,16 +1123,13 @@
      "what": "parent-247 rows T1[7,8] (native mask 148): computed privately (signed handoff); independent review assigned (D0544)"
     },
     {
-     "what": "parent-247 rows T1[9,10] (native mask 100): computed privately (signed handoff); independent review assigned (D0544)"
-    },
-    {
      "what": "rank-four five-invariant maps of masks 94 and 158 (135 + 135 words): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
     },
     {
      "what": "master counting for the open non-planar exterior masks: masks 253, 127 and 191 counted and the masters without a value tabulated (26 masters at six lines and above, 17 functions up to crossings); a local stage for masks 239 and 251 measured, continuation assigned; a boundary pilot for native 126 running; no graph value"
     }
    ],
-   "remains": "D0544: rows T1[5-10, 17, 22] of parent 247, all exterior parents, higher-sector weights and their feed-down; no whole-graph value. The other 264 non-planar graphs: everything. All in-flight work extends D0544 (shared with the light boxes gg nₗ¹ graphs D0937/D0939); nothing owns the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
+   "remains": "D0544: rows T1[5-8] of parent 247, all exterior parents, higher-sector weights and their feed-down; no whole-graph value. The other 264 non-planar graphs: everything. All in-flight work extends D0544 (shared with the light boxes gg nₗ¹ graphs D0937/D0939); nothing owns the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
    "needs": [
     "for D0544: T1[5-10,17,22] projections, exterior parents of 247, mask-220 rank-six words, remaining five-line sector 220 daughters",
     "for the rest: non-planar two-loop families with massive lines (crossed vertex, crossed box, non-planar pentagon), IBP reduction, masters, boundaries and transport; D0057 and D0059 can reuse D0544's family-level IBP system but need their own numerator targets"
