@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "0e4dfb784f7482d51eb4957c74126e43b8c394a5",
-  "utc": "2026-12-10T13:21:46Z"
+  "origin_main": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+  "utc": "2026-12-10T13:54:35Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -122,6 +122,13 @@
      "path": "benchmarks/gg-single-heavy-gluon-ghost/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and further events; 28 and 61 sums depend on the gluon polarisation reference"
+    },
+    {
+     "what": "branch-cut correction: the 33 regenerated with the fixed shared numerical massive bubble; the 61-route union rebuilt",
+     "commit": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+     "path": "benchmarks/gg-single-heavy-open-current/CORRECTIONS.md",
+     "board_post": null,
+     "scope": "all six configurations of the 33 and five of the 61; the 28 and every other package unchanged"
     }
    ],
    "in_flight": [],
@@ -160,7 +167,8 @@
     }
    ],
    "caveats": [
-    "4 of the 28 gluon/ghost graphs are scaleless (massless one-loop factor); the 28 and 61 sums depend on the gluon polarisation reference."
+    "4 of the 28 gluon/ghost graphs are scaleless (massless one-loop factor); the 28 and 61 sums depend on the gluon polarisation reference.",
+    "Corrected 10 December 2026: a branch-cut defect in the shared numerical massive bubble affected only these 33 open-current graphs and, through them, the 61-route union. The 33 were regenerated: 132 of 144 values changed and 90 of the 120 union values followed, every one by less than its published error (largest 0.85 of it, 0.61 at finite order). The 500 GeV result of the 33 is now −2.999471050 × 10⁻⁷ GeV⁻² (was −2.999471076 × 10⁻⁷). The 33 values are bare per-graph interferences with a modelled error; the correction shrinks errors the defect had inflated, most at μ² = 1 GeV². No other package's values change."
    ],
    "independent_check": [
     {
