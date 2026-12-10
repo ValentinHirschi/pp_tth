@@ -1,0 +1,139 @@
+{
+ "controls": [
+  {
+   "all_failing_checks": [
+    "L2_deformation_scan",
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "mutation": "ghost-loop coefficients with the wrong closed-loop sign",
+   "name": "ghost_sign_flipped",
+   "observed": {
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "R1_direct_pair": "2.000e+00 > 1e-11",
+    "R2_pair_transverse": "2.081e-01 > 1e-13"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "L2_deformation_scan",
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "mutation": "gluon-loop coefficients a, b frozen at D = 4 (eps dependence dropped)",
+   "name": "gluon_coefficient_at_D4",
+   "observed": {
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "R1_direct_pair": "3.753e-02 > 1e-11",
+    "R2_pair_transverse": "9.887e-02 > 1e-13"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "L2_deformation_scan",
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "mutation": "C_A/T_F replaced by 1",
+   "name": "no_colour_ratio",
+   "observed": {
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "R1_direct_pair": "8.333e-01 > 1e-11",
+    "R2_pair_transverse": "8.333e-01 > 1e-13"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "L2_deformation_scan",
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "R1_direct_pair",
+    "R2_pair_transverse"
+   ],
+   "mutation": "partner metric and longitudinal parts exchanged",
+   "name": "metric_long_swapped",
+   "observed": {
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "R1_direct_pair": "8.861e+00 > 1e-11",
+    "R2_pair_transverse": "1.164e+02 > 1e-13"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "I1_independent_per_family",
+    "L2_deformation_scan",
+    "P1_public_split_vs_engine2",
+    "P2_public_totals_SL",
+    "Z2_leading_pole"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "P1_public_split_vs_engine2",
+    "I1_independent_per_family"
+   ],
+   "mutation": "engine-2 partner values scaled by 1 + 1e-9",
+   "name": "engine2_perturbed",
+   "observed": {
+    "I1_independent_per_family": "1.060e-09 > 2e-10",
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "P1_public_split_vs_engine2": "1.000e-09 > 1e-12",
+    "P2_public_totals_SL": "1.000e-09 > 1e-11",
+    "Z2_leading_pole": "1.000e-09 > 1e-10"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "C1_charts",
+    "L2_deformation_scan"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "C1_charts"
+   ],
+   "mutation": "exp measure with exp(-2 gamma_E eps)",
+   "name": "exp_gamma_sign",
+   "observed": {
+    "C1_charts": "8.868e-01 > 1e-12",
+    "L2_deformation_scan": "3.118e-10 > 2e-10"
+   }
+  },
+  {
+   "all_failing_checks": [
+    "I1_independent_per_family",
+    "L2_deformation_scan",
+    "Z2_leading_pole"
+   ],
+   "fails_as_stated": true,
+   "must_fail": [
+    "I1_independent_per_family"
+   ],
+   "mutation": "the pilot value of D0434 used for the partner D0433",
+   "name": "pilot_wrong_partner",
+   "observed": {
+    "I1_independent_per_family": "8.935e-02 > 2e-10",
+    "L2_deformation_scan": "3.118e-10 > 2e-10",
+    "Z2_leading_pole": "7.194e-02 > 1e-10"
+   }
+  }
+ ],
+ "note": "each control is build.compute(name): one deliberate mutation of the release computation",
+ "schema": "nl0-bubble-insertions/controls/1"
+}

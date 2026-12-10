@@ -1,0 +1,322 @@
+{
+ "schema": "independent-review/1",
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "date_utc": "2026-12-10",
+ "package": "WP2: 108 n_l^0 gluon-loop / ghost-loop bubble insertions on benign massive hosts (checks/native-campaign/bubble-wp2-fWC80E5e/release/benchmarks/nl0-bubble-insertions-massive-hosts, not committed)",
+ "producer_record": {
+  "path": "checks/native-campaign/post-maintenance-20261209T0909Z/milestones/bubble-wp2-benign-massive-hosts-108.json",
+  "sha256": "d46a370119bf4afeec553cef8825360994672c5715ce0663e0a18085b68b90c0"
+ },
+ "verdict": {
+  "decision": "release after listed fixes",
+  "summary": "Every sampled value is right. 22 graphs (11 partners), both events, all four charts, metric and long, eps^-3..eps^0: 2816/2816 comparisons T1, none T2 or T3. The largest deviation is 1.3e-12 of the raw graph scale. The fixes are about labels and uncertainties, not values.",
+  "can_go_out_now": {
+   "graphs": [
+    "D0252",
+    "D0253",
+    "D0255",
+    "D0256",
+    "D0325",
+    "D0333",
+    "D038",
+    "D039",
+    "D041",
+    "D042",
+    "D0464",
+    "D0465",
+    "D0470",
+    "D0471",
+    "D0476",
+    "D0477",
+    "D0481",
+    "D0482",
+    "D0488",
+    "D0489",
+    "D0493",
+    "D0494",
+    "D0524",
+    "D0525",
+    "D0528",
+    "D0529",
+    "D0715",
+    "D0729",
+    "D108",
+    "D109",
+    "D112",
+    "D113",
+    "D1610",
+    "D1611",
+    "D1616",
+    "D1617",
+    "D1622",
+    "D1623",
+    "D1627",
+    "D1628",
+    "D1634",
+    "D1635",
+    "D1639",
+    "D1640"
+   ],
+   "n": 44,
+   "why": "28 S+L and 16 three-gluon-pilot graphs. Their published delta covers every independent deviation in the sample (0 exceedances of delta_prod alone), and their pilot status is correct at both events."
+  },
+  "go_out_after_fixes": {
+   "R-public (12; condition C2)": [
+    "D068",
+    "D070",
+    "D077",
+    "D081",
+    "D085",
+    "D088",
+    "D163",
+    "D165",
+    "D178",
+    "D182",
+    "D192",
+    "D195"
+   ],
+   "R-pilot on the gg light-bubble pilot, Abelian (44; conditions C1 and C2)": [
+    "D0316",
+    "D0318",
+    "D0329",
+    "D0336",
+    "D0441",
+    "D0443",
+    "D0448",
+    "D0450",
+    "D0456",
+    "D0458",
+    "D0463",
+    "D0466",
+    "D0469",
+    "D0472",
+    "D0473",
+    "D0479",
+    "D0483",
+    "D0484",
+    "D0485",
+    "D0490",
+    "D0495",
+    "D0496",
+    "D0700",
+    "D0702",
+    "D0719",
+    "D0732",
+    "D1587",
+    "D1589",
+    "D1594",
+    "D1596",
+    "D1602",
+    "D1604",
+    "D1609",
+    "D1612",
+    "D1615",
+    "D1618",
+    "D1619",
+    "D1625",
+    "D1629",
+    "D1630",
+    "D1631",
+    "D1636",
+    "D1641",
+    "D1642"
+   ],
+   "R-pilot on the gg light-bubble pilot, four-gluon vertex (8; conditions C1, C2 and C3)": [
+    "D0395",
+    "D0396",
+    "D0397",
+    "D0398",
+    "D0946",
+    "D0947",
+    "D0950",
+    "D0951"
+   ]
+  },
+  "withhold": [],
+  "withhold_note": "Nothing needs to be withheld. The four-gluon-vertex hosts at 1 TeV (check 4) now have an independent value that agrees with engine 2 to <= 1e-12 of graph scale. They need a wider delta (C2, C3), not withholding."
+ },
+ "1_failed_or_unmet_checks_first": [
+  {
+   "check": "5 (pilot inputs) / 9 (honesty of labels)",
+   "status": "UNMET",
+   "finding": "The gg light-bubble pilot (gg-light-bubble-three-point54, review task 164; released as gg-light-bubble-three-point26 at faabd72) has values at 500 GeV only. At 1 TeV the partner of all 52 graphs on that pilot is the package's own engine-2 value. The per-graph partner_source says so, and so do the README table and results-pilot.json \"scope\". But graphs[...].status is a single \"reviewed\" for both events, and so are the README sentence \"All 68 pilot-based graphs have status: reviewed\" and producer record section 7 (\"the 68 pilot-based graphs carry status reviewed\"). The verifier enforces pilot status {\"reviewed\": 68}. At 1 TeV these 52 graphs rest on no external review. This review independently confirms 12 of the 52 (partners D1057, D0449, D0845-D0848) at 1 TeV.",
+   "graphs": [
+    "D0316",
+    "D0318",
+    "D0329",
+    "D0336",
+    "D0395",
+    "D0396",
+    "D0397",
+    "D0398",
+    "D0441",
+    "D0443",
+    "D0448",
+    "D0450",
+    "D0456",
+    "D0458",
+    "D0463",
+    "D0466",
+    "D0469",
+    "D0472",
+    "D0473",
+    "D0479",
+    "D0483",
+    "D0484",
+    "D0485",
+    "D0490",
+    "D0495",
+    "D0496",
+    "D0700",
+    "D0702",
+    "D0719",
+    "D0732",
+    "D0946",
+    "D0947",
+    "D0950",
+    "D0951",
+    "D1587",
+    "D1589",
+    "D1594",
+    "D1596",
+    "D1602",
+    "D1604",
+    "D1609",
+    "D1612",
+    "D1615",
+    "D1618",
+    "D1619",
+    "D1625",
+    "D1629",
+    "D1630",
+    "D1631",
+    "D1636",
+    "D1641",
+    "D1642"
+   ],
+   "event": "authors1tev",
+   "condition": "C1"
+  },
+  {
+   "check": "9 (uncertainty honesty, exceedance recount)",
+   "status": "FAILED for the producer delta taken alone; T1 under the pre-registered combined criterion",
+   "finding": "Excluding analytic zeros, 280 of 1856 sampled entries deviate from the reviewer's value by more than the producer's delta alone. R-public: 204/384, up to x340. Their delta is inherited from the public split's per-number delta, about 1e-16..1e-13 of graph scale. That is below the producer's own P1_public_split_vs_engine2 agreement (1.78e-13) and below this review's agreement with the public split (<= 5.4e-13). Four-gluon hosts at 1 TeV: 68/256, up to x26 (D0946). Their delta is 10 x the engine-2 run spread. Abelian pilot hosts at 1 TeV: marginal, D0456/D1602 eps^-2 at x1.00. S+L and the three-gluon pilot graphs: 0. The deviations themselves are <= 1.3e-12 of the raw graph scale. A floor delta >= 1e-12 x raw graph scale on every non-zero entry (propagated linearly into the other charts) removes every exceedance: 280 -> 0.",
+   "evidence": [
+    "out/exceedance-recount.json",
+    "out/delta-floor-scan.json",
+    "out/comparison.json"
+   ],
+   "condition": "C2, C3"
+  },
+  {
+   "check": "3 (failed deformation scan L2, gg D1057, 1 TeV, metric)",
+   "status": "producer explanation partly wrong; values and delta fine",
+   "finding": "The published values (engine 2) are confirmed. This review's partner has no lambda dependence: the host has no threshold, only the on-shell corner ptb^2 = m_t^2. It agrees with engine 2 to 9.4e-13 of scale (own delta 3.0e-12). Engine B deviates by 5.7e-11 (lambda 0.25), 6.8e-11 (0.5), 8.0e-11 (0.7), 9.9e-11 (1), 1.7e-10 (2) and 3.1e-10 (4). A linear fit gives 6.9e-11 per unit lambda plus a lambda -> 0 offset of about 3e-11. So engine B is off even at weak deformation, not only \"at strong deformation\". The drift is an engine-B systematic at this host, whose dressed corner is on shell. The published partner delta (2 x max over lambda |engine 2 - engine B|, about 6e-10 of scale) covers it, and the sampled graphs D0456/D1602 are T1. Other partners: engine B vs this review <= 1.7e-11 (D1057 1 TeV long), 1.2e-11 (D1057 500 GeV metric) and 1.1e-11 (D130 1 TeV long). None comes near the 2e-10 threshold, so only D1057 is affected.",
+   "evidence": [
+    "out/check3-partner-vs-producer-runs.json"
+   ],
+   "condition": "C4 (wording)"
+  }
+ ],
+ "2_passed": {
+  "check 1 (bubble algebra)": "Own exact D-dimensional derivation (Feynman gauge, ghost sign -1, gluon symmetry 1/2): gluon c_g = C_A(6D-5)/(4(D-1)), c_L = C_A(7D-6)/(4(D-1)); ghost c_g = C_A/(4(D-1)), c_L = -C_A(D-2)/(4(D-1)); quark -2T_F(D-2)/(D-1). Neither the gluon nor the ghost tensor is transverse alone; their sum is transverse with C_A(3D-2)/(2(D-1)). a_g, b_g, a_h, b_h and r are exactly equal to the producer's. The relation was recomputed with the reviewer's coefficients from the declared partner input for all 108 graphs x 2 events (worst 1.6e-16). The partner-free pair consistency gluon/a_g = ghost/a_h (metric, long) holds for all 54 pairs (worst 3.8e-16).",
+  "check 2 (own values)": "11 partners and 22 graphs, both events. S+L D1082, D1071; R-public D130, D160; R-pilot D1057 (check 3), D0847 (four-gluon), D044 (three-gluon), D0449 (Abelian); extension D0845, D0846, D0848 (all four-gluon hosts). The route shares no code with engine B or engine 2. It shares only the public native-one route fixtures, the event files and the stated conventions. The reviewer's own partners also agree with the public/released sources independently of the producer: public split (D130, D160) <= 5.4e-13; public S+L totals (D1071, D1082) <= 9.8e-14; three-point26 release (500 GeV) <= 4.9e-13; 3G6 release <= 2.6e-13. Comparison: {\"T1\": 2816, \"T2\": 0, \"T3\": 0, \"n\": 2816}.",
+  "check 4 (four-gluon hosts at 1 TeV)": "Independent values for all four partners (D0845-D0848) and so for all 8 graphs (D0395-D0398, D0946, D0947, D0950, D0951) at both events. They agree with engine 2 to <= 1e-12 of graph scale and are T1. eps^-2 vanishes (partner eps^-2 < 1e-42 of scale). The published delta (10 x the engine-2 spread) is too small in places (up to x26), so condition C3 applies.",
+  "check 5 (pilots)": "Pilot values in fixtures/evaluations.json are identical to the released reviewed pilots: gg-light-bubble-three-point26 at faabd72, beam reference, 500 GeV (52 comparisons, max 0.0) and qqbar-topside-three-gluon-six at 2961813, both events (32, max 3.8e-18). The 26 gg pilot partners are exactly the 26 released triangles. No partner is D0431/D0432 and no graph depends on them. The 1 TeV labelling is the unmet point above.",
+  "check 6 (leading orders, charts)": "All 108 graphs x 2 events x all components: eps^-3 printed as exact zero; eps^-2 non-zero except on the 16 four-gluon graph-events, where it is printed zero; the declared partner's eps^-3 (and eps^-2 for four-gluon hosts) is noise. 0 failures. Every chart is the exact transform of raw mu^2=1 (worst 2.7e-15 of scale); uncertainty transport is consistent (2.9e-21).",
+  "check 7 (colour)": "Own explicit SU(3) contraction. S+L/R-public side hosts are pure C_F (CA_CF fraction 1). Spanning hosts are C_F - C_A/2 = -1/6 (fractions -8, 9). Three-gluon hosts are one C_A structure. Four-gluon hosts are three terms with a delta^{ab} piece outside the {T1T2, T2T1} span, so full colour only. The published structure components / full colour are exact constants on all graphs: 104 {CA_CF 1}, 64 {-8, 9}, 32 {CA_CA 1}, 16 four-gluon none. They agree with the reviewer for every sampled family.",
+  "check 8 (counts, overlap, inventory)": "108 graphs with unique IDs; modes S+L 28 / R-public 12 / R-pilot 68; channels gg 88 / qq 20; 54 gluon + 54 ghost; 54 partners with one of each; IR class F throughout. No graph ID appears in any public benchmark, so there is no overlap. All 108 are on the dashboard remaining list (not_started, group massless-bubble-insertions). Dashboard family classes: two-loop-vertex-top-line 52, two-loop-self-energy-insertions 28, gauge-top-line 20, planar-two-loop-boxes 8. The 8 four-gluon graphs sit under planar-two-loop-boxes although their host is a three-point function: observation O1.",
+  "check 10 (corruption controls on this comparison)": {
+   "none": {
+    "T1": 1056,
+    "T2": 0,
+    "T3": 0
+   },
+   "ghost_sign_flipped": {
+    "T1": 790,
+    "T2": 0,
+    "T3": 266
+   },
+   "gluon_coefficients_frozen_at_D4": {
+    "T1": 904,
+    "T2": 0,
+    "T3": 152
+   },
+   "C_A_over_T_F_missing": {
+    "T1": 524,
+    "T2": 0,
+    "T3": 532
+   },
+   "metric_long_swapped": {
+    "T1": 516,
+    "T2": 0,
+    "T3": 540
+   },
+   "leading_pole_dropped": {
+    "T1": 884,
+    "T2": 0,
+    "T3": 172
+   }
+  },
+  "check 11 (package)": "verify.py, build.py and laurent.py import the standard library only. VERIFY PASSED in place and from a copy outside the workspace (package plus the four pinned public inputs); --self-test rejects 10/10 corruptions in both places. The 7 negative controls fail their named checks (controls.json: fails_as_stated true). The reported L2 failure is carried as declared. The privacy grep (user, host, absolute paths, e-mail) is clean. The package is 1.1 MB."
+ },
+ "3_not_checked": [
+  "43 of the 54 partners were not evaluated independently. Their graphs rest on the exact relation (checked on all 108) and on the producer's two engines.",
+  "The code of engine B and engine 2 was not read, on purpose, to keep the routes independent. The integer-power library check L1 and the direct pair evaluation R1_direct_pair were not reproduced separately.",
+  "Polarisation reference: only the opposite-beam reference used by the package. The reference dependence of single gg graphs was not checked.",
+  "Orders above eps^0 (not published).",
+  "The reviewed pilots themselves were not re-reviewed. Agreement with their released values is all that was checked.",
+  "Dashboard family assignment beyond the count in check 8."
+ ],
+ "release_conditions": [
+  {
+   "id": "C1",
+   "condition": "Give pilot status per event. For the 52 graphs on the gg light-bubble pilot: archived500 reviewed; authors1tev = own evaluation (engine 2, cross-checked by engine B), not reviewed, or \"independently checked by review <this record>\" for the 12 sampled graphs only. Correct the README sentence \"All 68 pilot-based graphs have status: reviewed\", producer record section 7 and the verifier's counts section to match.",
+   "test": "For every graph g in results-pilot.json with pilot gg-light-bubble-three-point54: status at authors1tev != \"reviewed\" and status at archived500 == \"reviewed\"; for the 16 three-gluon-pilot graphs: \"reviewed\" at both events. grep -c \"All 68 pilot-based graphs have\" README.md -> 0. verify.py passes."
+  },
+  {
+   "id": "C2",
+   "condition": "Floor the published delta at >= 1e-12 x raw graph scale (raw mu^2=1 chart, max over eps^-2..eps^0) on every non-zero entry, propagated linearly into the other charts, at least for the 12 R-public graphs and for the 52 gg-pilot graphs at 1 TeV. Analytic zeros stay exact. State the floor in the README delta section.",
+   "test": "Rerun scripts/delta_floor.py from this review with F = 0 against the new package: 0 exceedances of the producer delta alone. A standard-library check that every non-zero raw entry has delta >= 1e-12 x graph scale for the named graphs."
+  },
+  {
+   "id": "C3",
+   "condition": "The four-gluon hosts at 1 TeV (D0395-D0398, D0946, D0947, D0950, D0951): replace \"delta = 10 x the engine-2 run spread\" by the C2 floor (or 2 x |engine 2 - this review|), and cite this review as the second evaluation in single_evaluation_events.",
+   "test": "Rerun scripts/compare.py: these 8 graphs are T1 with delta_prod alone; README line on four-gluon 1 TeV updated."
+  },
+  {
+   "id": "C4",
+   "condition": "Reword the L2_deformation_scan explanation. Engine B is offset from the lambda-free value already at weak deformation (5.7e-11 at lambda 0.25; about 3e-11 extrapolated to lambda = 0) and drifts linearly with lambda. It is an engine-B systematic on this host with an on-shell dressed corner, not only a strong-deformation effect. The released values (engine 2) are confirmed independently to 9e-13.",
+   "test": "README and results.json check text no longer say the drift appears only at strong deformation; verify.py passes."
+  },
+  {
+   "id": "C5",
+   "condition": "After C1-C4, regenerate provenance and controls with the package's own maintenance flags and rerun the verifier in place and from a copy outside the workspace.",
+   "test": "python -B verify.py and python -B verify.py --self-test -> VERIFY PASSED, 10/10 corruptions rejected, in both places."
+  }
+ ],
+ "observations": [
+  "O1: the dashboard lists the 8 four-gluon-vertex graphs in family planar-two-loop-boxes; their host is a one-loop three-point function. The dashboard steward should check this.",
+  "O2: the reviewer's own error estimates are conservative (up to about 1e-7 of scale on some 1 TeV longitudinal parts, set by a small-lambda variant); the actual agreement with every external source is <= 1e-12."
+ ],
+ "blinding_and_incidents": [
+  "CRITERIA.md was written and the sample drawn (seed 20261210) before any producer value was opened. Predictions were hashed before unblinding: out/predictions-hashes.txt holds the hash and timestamp, followed by the unblinding timestamp.",
+  "Before unblinding, while reading results-pilot.json metadata for check 5, one pair_results entry (D0524+D0253, archived500, exp_mu2=1) was printed. It is not in the sample.",
+  "The finer-quadrature reruns (PARTNER_FINE=1: D0845, D0847, D0848, D0449, D160 at 1 TeV) were started before unblinding because the standard error estimate was loose. The error rule was unchanged.",
+  "After the prediction hash, scripts/run_list.sh and scripts/run_fine.sh were edited only to remove a local interpreter path, and two log lines were stripped of an absolute path (hashes before and after in out/sanitize-local-paths.txt).",
+  "Environment: uv run --offline could not create an environment (home filesystem full). The cached uv environment's interpreter (numpy 2.5.5, mpmath 1.3.0, sympy 1.14.0) was called directly, always with -B and at most 2 compute processes. No cargo, cluster, Symbolica or locks were used."
+ ],
+ "producer_files_unchanged": "All 732 producer, pilot and public input files hashed at the start (out/producer-hashes-start.txt; the 3G6 release package was appended mid-review before use) were unchanged at the end (sha256sum -c: 0 mismatches). No file in the producer workspace is newer than CRITERIA.md. This review wrote only inside its own directory and this record.",
+ "hashes": {
+  "CRITERIA.md": "4894b5ae664ea6e438930f93f08e584129b0d980e4c7cd708b86b204f13a6c85",
+  "out/sample.json": "339da244ce8c46bb24e79ee05f585d23fa41cbe53102378150fcc61dab2495ef",
+  "out/predictions.json": "861bc324c11a032f48a3e471837832aae98a02229cfdb1254939495d33f2d8fe",
+  "out/predictions-hashes.txt": "bf6cd249addadfd12f9bdc6364072aa8b198ea709b08ec0fb661654edc9e707b",
+  "out/comparison.json": "7ec93475deb9ab372ab3cd321a25fbcb9be545f8e572f0267e8d35ede099ae8f",
+  "out/scan-all.json": "b3e4409aa5b5e080a086876501a6000aafb6275389ddaab26cf82d1735f4de3e",
+  "out/corruption-controls.json": "03b0c443dc9af955379e506951ccefc093ce3bb826c6bd60fdc64834b88deed9",
+  "out/producer-hashes-start.txt": "e066227eacdb1014f38adb0289be73cf834c6b27c7856cdd03c9ccf616632272",
+  "out/evidence-manifest.sha256": "f156aff96cc5533aee68dc95db521622210bb9a03c816c27cd3cd9ceded51b4d"
+ },
+ "evidence_directory": "checks/native-campaign/post-maintenance-20261209T0909Z/bubble-wp2-benign-massive-hosts-108-independent-20261210"
+}
