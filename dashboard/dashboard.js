@@ -510,11 +510,7 @@ function integralFamily(graph) {
   const link = element("a", "graph-hash", graph.integral_family);
   link.href = "#maximal-" + graph.integral_family;
   link.addEventListener("click", () => {
-    const target = byId("maximal-" + graph.integral_family);
-    if (target) {
-      target.open = true;
-      target.closest("details.maximal-families")?.setAttribute("open", "");
-    }
+    reveal(byId("maximal-" + graph.integral_family));
   });
   return link;
 }
@@ -561,7 +557,7 @@ function graphTable(family) {
 function showGraph(entry) {
   const details = byId("family-" + entry.cell + "-" + entry.family.id);
   if (!details) return;
-  details.open = true;
+  reveal(details);
   details.buildGraphs?.();
   const row = byId(graphRowId(entry.cell, entry.graph));
   if (!row) return;
@@ -748,12 +744,23 @@ function remainingCell(cell, shared) {
   if (cell.unit_note) method.append(element("p", "", "Counting unit: " + cell.unit + ", " + cell.unit_note + "."));
   for (const caveat of cell.caveats) method.append(element("p", "caveat", caveat));
   notes.append(method);
-  card.append(notes);
   const list = element("div", "family-list");
   list.append(element("p", "family-order", "All " + cell.families.length + " families, least complete first, each with one representative drawing. Open a family for its other drawings, public results, work in progress and the list of its graphs."));
   list.append(...cell.families.map(family => familyRecord({...family, cellId: cell.cell}, cell.unit)));
-  card.append(list);
+  const more = element("details", "cell-more");
+  more.id = card.id + "-more";
+  more.append(element("summary", "", "Show the " + cell.families.length + " families, how they were counted and their drawings"), notes, list);
+  card.append(more);
   return card;
+}
+
+// Open every closed <details> around a target (cell card, family, integral family) so a link or search result is visible.
+function reveal(target) {
+  let node = target?.closest("details");
+  while (node) {
+    node.open = true;
+    node = node.parentElement?.closest("details");
+  }
 }
 
 const shortObservables = {two_loop_born: "Born", one_loop_square: "one-loop square", double_virtual: "double virtual"};
@@ -898,6 +905,13 @@ function prepareRemaining() {
   }
 }
 
+// The release that completed a cell: its README among the milestone sources, else its first source.
+function releaseSource(cell) {
+  const record = snapshot.milestones.find(item => item.id === cell);
+  const sources = (record?.source_ids || []).map(id => snapshot.sources.find(source => source.id === id)).filter(Boolean);
+  return sources.find(source => /README\.md$/.test(source.url || "")) || sources[0] || null;
+}
+
 function overviewTable(remaining) {
   const wrapper = element("div", "overview-wrap");
   const table = element("table", "overview-table");
@@ -969,9 +983,15 @@ function overviewTable(remaining) {
       const note = line.insertCell();
       note.colSpan = 4;
       note.className = "overview-complete";
-      note.append(element("span", "work-note", row.milestone_status === "complete"
-        ? "Complete; no graph is open. No count is shown because no public census file for this cell is pinned here."
-        : "No graph inventory is published for this cell yet."));
+      if (row.milestone_status === "complete") {
+        const text = element("span", "work-note complete-all");
+        text.append(element("strong", "", "Complete: all graphs."));
+        const release = releaseSource(row.cell);
+        if (release) text.append(" Release: ", pinnedLink(release.title, release.url, release.revision));
+        note.append(text);
+      } else {
+        note.append(element("span", "work-note", "No graph inventory is published for this cell yet."));
+      }
     }
   }
   wrapper.append(table);
@@ -1071,8 +1091,7 @@ function integralFamilyRecord(family, view) {
       const link = element("a", "", familyTitles.get(cell + "/" + id) || id);
       link.href = "#family-" + cell + "-" + id;
       link.addEventListener("click", () => {
-        const target = byId("family-" + cell + "-" + id);
-        if (target) target.open = true;
+        reveal(byId("family-" + cell + "-" + id));
       });
       item.append(cellName(cell, true) + ": ", link, " (" + count(number) + " graph" + (number === 1 ? "" : "s") + ")");
       inventory.append(item);
@@ -1096,11 +1115,7 @@ function integralFamilyLinks(graphs) {
     const link = element("a", "", id);
     link.href = "#maximal-" + id;
     link.addEventListener("click", () => {
-      const target = byId("maximal-" + id);
-      if (target) {
-        target.open = true;
-        target.closest("details.maximal-families")?.setAttribute("open", "");
-      }
+      reveal(byId("maximal-" + id));
     });
     item.append(link, " (" + count(number) + " graph" + (number === 1 ? "" : "s") + ")");
     list.append(item);
@@ -1510,8 +1525,16 @@ async function start() {
     window.setInterval(() => { if (!document.hidden) void refreshCampaigns(); }, 60000);
     void loadDrawings();
     const hash = location.hash.slice(1);
+    if (/^(family|maximal)-/.test(hash) && byId(hash) && !byId("remaining").hidden) reveal(byId(hash));
     if (["coverage", "campaigns", "timings", "validation", "sources"].includes(hash) ||
-        (hash.startsWith("remaining") && byId(hash) && !byId("remaining").hidden)) byId(hash).scrollIntoView();
+        (/^(remaining|family|maximal)/.test(hash) && byId(hash) && !byId("remaining").hidden)) byId(hash).scrollIntoView();
+    window.addEventListener("hashchange", () => {
+      const target = byId(location.hash.slice(1));
+      if (target && /^(family|maximal)-/.test(target.id)) {
+        reveal(target);
+        target.scrollIntoView();
+      }
+    });
   } catch {
     const link = element("a", "", "Open the JSON snapshot");
     link.href = "./data.json";

@@ -85,6 +85,30 @@ for (const width of [1280, 760, 390, 320]) {
   check((await evaluate("document.documentElement.dataset.drawings || 'inline'")) !== "failed", `${width}px: drawings failed to load`);
   await new Promise(resolve => setTimeout(resolve, 300));
   await evaluate(missingSetup);
+  // Each cell card loads collapsed to its headline and bar; one click on its summary shows the families.
+  const collapsed = await evaluate(`(() => ({
+    cards: document.querySelectorAll(".remaining-cell").length,
+    more: document.querySelectorAll(".remaining-cell > details.cell-more").length,
+    open: document.querySelectorAll(".cell-more[open]").length,
+    heights: Array.from(document.querySelectorAll(".remaining-cell"), node => Math.round(node.getBoundingClientRect().height)),
+    completeAll: Array.from(document.querySelectorAll(".overview-complete .complete-all"),
+      node => ({text: node.textContent, links: node.querySelectorAll("a[href^='https://']").length})),
+    barOverflow: Array.from(document.querySelectorAll(".work-bar")).filter(bar => bar.offsetParent).map(bar => {
+      const inner = bar.clientWidth;
+      const used = Array.from(bar.children).reduce((sum, child) => sum + child.getBoundingClientRect().width, 0);
+      return Math.round((used - inner) * 10) / 10;
+    }).filter(excess => excess > 0.5)
+  }))()`);
+  report["collapsed" + width] = collapsed;
+  if (expect !== "none") {
+    check(collapsed.more === collapsed.cards && collapsed.open === 0, `${width}px: cell cards not collapsed on load (${collapsed.open} of ${collapsed.more} open)`);
+    check(collapsed.completeAll.length === 2 && collapsed.completeAll.every(row => row.text.startsWith("Complete: all graphs.") && row.links === 1),
+      `${width}px: the complete nₗ² rows do not say "Complete: all graphs." with a link to their release`);
+    check(collapsed.heights.every(height => height <= 520), `${width}px: a collapsed cell card is taller than 520px: ${collapsed.heights.join(", ")}`);
+  }
+  check(!collapsed.barOverflow.length, `${width}px: bar segments exceed their bar by ${collapsed.barOverflow.join(", ")}px`);
+  await evaluate(`document.querySelectorAll(".cell-more").forEach(node => { node.open = true; })`);
+  await new Promise(resolve => setTimeout(resolve, 200));
   const state = await evaluate(`(() => {
     const section = document.getElementById("remaining");
     return {
@@ -314,6 +338,17 @@ if (expect !== "none") {
   await new Promise(resolve => setTimeout(resolve, 200));
   report.afterLink = await evaluate("location.hash");
   check(report.afterLink.startsWith("#remaining-"), "Enter on a grid breakdown link did not navigate to its breakdown");
+  let more = null;
+  for (let step = 0; step < 200 && !more; step++) {
+    await key("Tab");
+    more = await evaluate("document.activeElement.matches('.cell-more > summary') ? document.activeElement.parentElement.id : null");
+  }
+  check(more, "Tab never reached a cell card's 'Show the families' summary");
+  if (more) {
+    await key("Enter");
+    await new Promise(resolve => setTimeout(resolve, 200));
+    check(await evaluate(`document.getElementById(${JSON.stringify(more)}).open`), "Enter did not open the focused cell card");
+  }
   let reached = null;
   for (let step = 0; step < 400 && !reached; step++) {
     await key("Tab");
@@ -338,6 +373,7 @@ if (expect !== "none") {
   // Open every family: all drawings decode and the page still has no horizontal scroll.
   const start = Date.now();
   report.all = await evaluate(`(async () => {
+    for (const node of document.querySelectorAll(".cell-more")) node.open = true;
     for (const button of document.querySelectorAll(".family-more")) button.click();
     for (const node of document.querySelectorAll(".family")) node.open = true;
     for (const button of document.querySelectorAll(".ingredient-toggle")) button.click();

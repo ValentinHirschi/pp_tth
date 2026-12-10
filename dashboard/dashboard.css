@@ -208,7 +208,8 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .state-legend dd { margin-top: 0.15rem; color: var(--muted); font-size: 0.76rem; line-height: 1.45; }
 .work-bar { display: flex; height: 0.7rem; min-width: 4rem; overflow: hidden; border: 1px solid #a9bab6; border-radius: 0.2rem; background: var(--paper); }
 .work-bar-large { height: 1.35rem; margin-top: 0.55rem; border-radius: 0.3rem; }
-.work-segment { flex: none; min-width: 3px; height: 100%; }
+/* Segments may shrink in proportion to their width, so the 3px minimum of a tiny segment never pushes the others past the bar. */
+.work-segment { flex: 0 1 auto; min-width: 3px; height: 100%; }
 .work-segment + .work-segment { border-left: 1.5px solid var(--paper); }
 .work-swatch { display: inline-block; flex: none; width: 0.85rem; height: 0.85rem; border: 1px solid #8fa29e; border-radius: 0.15rem; }
 .work-complete { background: #1d6f5a; }
@@ -236,6 +237,9 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .cell-notes { margin-top: 0.7rem; display: grid; gap: 0.25rem; color: var(--muted); font-size: 0.76rem; overflow-wrap: anywhere; }
 .cell-notes a { font-size: 0.76rem; }
 .caveat { color: var(--muted); font-size: 0.74rem; }
+.cell-more { margin-top: 0.75rem; }
+.cell-more > summary { width: fit-content; min-height: 24px; padding-block: 0.15rem; color: var(--accent); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.cell-more[open] > summary { margin-bottom: 0.1rem; }
 .cell-method > summary { width: fit-content; color: var(--accent); font-size: 0.78rem; font-weight: 555; }
 .cell-method > p { margin-top: 0.35rem; max-width: 95ch; }
 .caveat::before { content: "Caveat · "; font-weight: 600; }
