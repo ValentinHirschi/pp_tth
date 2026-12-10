@@ -1,0 +1,173 @@
+{
+ "note": "Independent review record of this package, copied at release. Sanitised: private work paths replaced by descriptions; every other field is verbatim. sha256 of the original record: f5f246bb712425e62d74807c3d8e99d7476ab968b5aff5bbd72ff629dab2e05a",
+ "schema": "independent-review/1",
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "written_utc": "2026-12-10T11:17:42Z",
+ "subject": {
+  "programme": "pp -> t tbar H, two-loop QCD double-virtual, bubble insertions work package 1",
+  "scope": "54 two-loop n_l^0 graphs (28 gg, 26 q qbar) with gluon-loop, ghost-loop, ghost self-energy or light-quark self-energy bubbles on massless one-loop hosts, plus their 16 n_l^1 partners; eps^-3..eps^1; archived 500 GeV and authors 1 TeV events; charts mu=m_t / mu^2=1 x raw / exp; metric and longitudinal parts",
+  "producer_record": "producer handoff record (work file, not in the repository)",
+  "producer_record_sha256": "1c4c9f6304b8b9b36de6ade3019c4473af5b101120e784b36ff95cdd4d5dc744",
+  "package": "this package as handed over by the producer (before release)",
+  "package_results_sha256": "1f708ffac6bde6eb41e951c58a8d7df369c033e1b886ee1c8ad577be4b44d751",
+  "package_manifest_sha256": "b647817796810b128eda9b4f081d96652adf2c065575e32de39079f5f1916d09"
+ },
+ "verdict": "release after listed fixes",
+ "verdict_summary": "All 54 graph values are confirmed by an independent computation (own Feynman rules, colour, tensor reduction, master integrals and Laurent expansion with exact rational forms and 40-digit overlaps). Every coefficient eps^-3..eps^1, both events, all four charts and all parts agree to 1.23e-14 relative to the largest coefficient of the same graph, chart and part (threshold 1e-12). The fixes are documentation only: state an uncertainty per value, correct the massless-72 floor explanation, and document the reused graph name D032.",
+ "graphs_release_now": "all 54 WP1 graphs (values confirmed; none withheld on value grounds). The package as a whole goes out once conditions C1-C3 are ticked.",
+ "graphs_withhold": [],
+ "graphs_with_caveat": {
+  "D0283, D0285, D0607, D0610 (gg, H253)": "exactly zero only for the opposite-beam polarisation reference (proved on paper and in exact arithmetic). With the top-momentum reference they are non-zero and large (archived: 2e-4..2.5e-3 of the largest gg WP1 graph; 1 TeV: up to 1.6 times it). The README already says so; keep that label with the values."
+ },
+ "failed_or_unmet_first": [
+  {
+   "check": "T9 uncertainties",
+   "status": "unmet",
+   "detail": "results.json and the README state no per-value uncertainty. Only the route-2 agreement (1.3e-13 at fixed eps) and relation residues are quoted, and route 2 does not test the Laurent coefficients. Measured deviation of every stored coefficient from exact values: 1.23e-14 (relative to the largest coefficient of the same graph/chart/part); 0 of 1328 compared series above 1e-12. Nothing to recount, as no uncertainty is stated."
+  },
+  {
+   "check": "T4 massless-72 comparison (weak point d)",
+   "status": "failed as stated (explanation not accepted; values fine)",
+   "detail": "The producer attributes its 6.6e-15 (against the 4.0e-15 reference) to a binary64 conditioning floor of 6.7e-15..9.2e-15. My exact values for the same binary64 inputs show: producer vs exact 5.93e-15, public massless-72 vs exact 1.87e-15, producer vs public 6.26e-15 (max-normalised, 6 partners, archived event, 4 charts). My own binary64 evaluation is within 9.39e-16..1.54e-15 of exact, and 1-ulp momentum perturbations move the values by 4.5e-16..2.7e-15. So the inputs allow better than 4e-15. The public values reach it; the producer's extra ~4e-15 is its own evaluation noise, not an input floor. Order by order (entries above 1e-3 of the maximum) the producer deviates up to 3.3e-14 from exact. All of this is binary64-level and harmless for physics; the wording is wrong."
+  },
+  {
+   "check": "T8 identity",
+   "status": "partly failed (documentation)",
+   "detail": "Graph names are not unique: D032 names both a WP1 q qbar ghost-loop graph and the released n_l^1 partner D032 (different stable ids). results.json is keyed by id, so no value is wrong. But the README tables quote both \"D032\" rows without saying which is which, and a name-keyed consumer would silently collide (this happened in my own first run; caught before unblinding)."
+  },
+  {
+   "check": "T6b chart conversion (own threshold 1e-14)",
+   "status": "marginally unmet, judged not a defect",
+   "detail": "Transforming the producer's stored raw mu=m_t series to the other charts (in 50-digit arithmetic) reproduces the stored charts to 1.10e-14 (worst: D0240, authors1tev, metric, mu=m_t exp, eps^1). The excess over my 1e-14 threshold comes from binary64 rounding of the stored inputs, amplified by log terms. Every chart was also compared directly with exact values (T1, <= 1.23e-14)."
+  },
+  {
+   "check": "T10 corruption controls",
+   "status": "42 of 46 detected; the rest not applicable",
+   "detail": "The 4 undetected controls are the missing-colour-ratio and flipped-ghost-sign relations on the D0311/D0313 pairs. These are identically zero in the opposite-beam reference, so no corruption can move them. The frozen-at-D=4 control does not apply to ghost self-energy graphs (A = 1/2 has no D dependence)."
+  },
+  {
+   "check": "T1b stored zeros (advisory)",
+   "status": "passed with a cosmetic finding",
+   "detail": "No stored exact zero is wrong. 516 stored entries are numerical residues where the exact value is 0: 2Im at the leading pole orders, at most 1.45e-19 of the graph scale."
+  }
+ ],
+ "passed": [
+  {
+   "check": "T1 Laurent coefficients by an independent route (weak point a)",
+   "detail": "Independent forms: own SU(3) colour networks, own D-dim Dirac traces, own tensor bubble/triangle reduction to Gamma functions, own Laurent expansion (exact rationals x zeta series), own Born overlaps (40 digits). Compared: 54 graphs + 16 partners x 2 events x 4 charts x parts x eps^-3..eps^1 x (2Re, 2Im), 1328 series. Worst rel 1.23e-14 (entries seen before blinding: 5.33e-15; unseen: 1.23e-14). 0 above 1e-12; no missing entries; leading orders all agree. Own Laurent series vs contour integral: 4.6e-39. This covers what route 2 does not reach."
+  },
+  {
+   "check": "T2 bubble algebra and r(eps)",
+   "detail": "Self-energy tensors derived in D dimensions: gluon loop A=(6D-5)/(4(D-1)), B=-(7D-6)/(4(D-1)); ghost loop A=-1/(4(D-1)), B=-(D-2)/(4(D-1)); light-quark loop A=-2(D-2)/(D-1), B=+2(D-2)/(D-1); with colour, (gluon+ghost)/quark = 6 r(eps), r=-(5-3eps)/(4(1-eps)). Relation exact (symbolic difference 0) for all 16 pairs, part by part. On the producer's values: worst 5.3e-15."
+  },
+  {
+   "check": "T3 exact zeros (weak point c)",
+   "detail": "gg H253 (D0283, D0285, D0607, D0610): the four-gluon vertex and the host combine to f^{abg}(a2-a3)[e1^t(e2.p1) - e2^t(e1.p2)]. This vanishes iff e1.p2 = e2.p1 = 0, so it is exactly zero for the opposite-beam reference and non-zero for the top reference. My top-reference values of the public partners D0311/D0313 match the released top-reference values to 8.6e-14. q qbar Hc3d longitudinal parts: Kslash next to the on-shell spinor cancels the adjacent propagator and leaves a scaleless integral, so they are exactly zero (my forms are empty)."
+  },
+  {
+   "check": "T4 extended precision (2 seeded partners D0074, D0071)",
+   "detail": "Exact forms with 40-digit overlaps for the exact binary64 inputs; reviewer binary64 within 9.4e-16 / 1.5e-15 of exact. The producer values themselves are within 5.9e-15 of exact (see the failed T4 wording item)."
+  },
+  {
+   "check": "T5 q qbar partner calibration (weak point e)",
+   "detail": "The q qbar partners are not self-calibrated: D032, D034, D037, D039, D098 and D106 are released in qqbar-incoming-nonabelian, and D014 and D017 in qqbar-light-gluon-polarization14. My values computed from the shipped route records match the released values to <= 7.0e-16 (D014/D017: identical floats). The package verifier also checks this (1.8e-15). The 34 shipped q qbar route records are byte-identical to the pinned non-public inventory. Only the route records, not the partner values, lack a public anchor."
+  },
+  {
+   "check": "T6 leading orders",
+   "detail": "First non-zero order identical for every graph/chart; all stored lower orders exactly 0."
+  },
+  {
+   "check": "T7 colour",
+   "detail": "My SU(3) colour projections equal the producer kappa_su3 exactly for all 70 entries (ratio 1); the producer Casimir forms reproduce kappa_su3 for all entries."
+  },
+  {
+   "check": "T8 counts",
+   "detail": "54 = 28 gg + 26 q qbar. Classes: gg ghost SE 12, ghost loop 8, gluon loop 8; q qbar ghost SE 4, ghost loop 8, gluon loop 8, light-quark SE 6. 16 pairs, each partner used twice; 22 without partner (16 ghost SE + 6 light-quark SE; all non-zero; my values for them agree to 1.05e-14). Ids unique. The id set equals the plan WP1.ids (54/54), which is all not-started class-M rows. No WP1 id is in the massless-72 values. One WP1 id (D000) appears in qqbar-exact-zero-graphs only as a listed non-member control, so nothing is double-counted."
+  },
+  {
+   "check": "T10 corruption controls",
+   "detail": "Ghost sign flip (rel 2), gluon/ghost coefficients frozen at D=4 (0.022..0.23), swapped metric/longitudinal (>=1.4), dropped leading pole (0.012..0.066), missing C_A/T_F=6 in the relation (5.0), ghost sign in the relation (0.10..0.25): all detected on the seeded graphs D045, D005, D096, D0015 (+ D0503)."
+  },
+  {
+   "check": "T11 package",
+   "detail": "verify.py (quick and --full) passes from a copy outside the workspace with only the 6 pinned public inputs and the stdlib interpreter. All 8 built-in negative controls are detected. Three external negative controls fail for the stated reason: altered public input (pin mismatch), results.json changed by 1e-10 (manifest + recomputation), missing public inputs (root not found). The name scan of the shipped files found no private path, host, user or address."
+  }
+ ],
+ "not_checked": [
+  "Route 2 was not rerun (verify.py --route2 not run); its stored agreement was taken from the package verifier only.",
+  "The producer's route-1 code was not audited line by line; it was checked by independent recomputation of its outputs.",
+  "Polarisation references other than opposite-beam and top-momentum; gauges other than Feynman.",
+  "Channel totals and gauge-invariant combinations (the package provides none).",
+  "eps^2 and higher orders; events other than the two given.",
+  "Why some massless two-point hosts (e.g. gg s-channel self-energy) sit in other plan classes (F/S) rather than class M; I checked only that the 54 equal the plan WP1 not-started set.",
+  "Generation of the non-public q qbar route inventory itself (only byte identity of the 34 records with the pinned file).",
+  "The 22 in-progress class-M n_l^1 graphs beyond the 6 massless-72 partners used here."
+ ],
+ "release_conditions": [
+  {
+   "id": "C1",
+   "condition": "State an uncertainty per value in the README and results.json, e.g. \"each coefficient is accurate to 2e-14 of the largest |coefficient| of the same graph, chart and part\".",
+   "tick_off_test": "results.json (or README) contains the stated delta, and delta >= 1.23e-14 (worst in this review: out/comparison.json worst.all). Rerun scripts/compare.py on the new results.json: n_rows_over_1e12 = 0 and worst.all <= delta."
+  },
+  {
+   "id": "C2",
+   "condition": "Correct the massless-72 item (weak point d). Say the 6.6e-15 is the producer's own evaluation noise: its values are within ~6e-15 of exact for the binary64 inputs, the public values within 1.9e-15. Either record an explicit decision to accept it against 4.0e-15, or evaluate the overlaps more precisely so it meets 4.0e-15.",
+   "tick_off_test": "The producer record no longer says the differences \"sit inside\" a binary64 floor of 6.7e-15..9.2e-15 as the justification; it either cites the exact-value distances (out/check4-partners.json) with an explicit acceptance decision, or scripts/check4.py on new values gives producer_vs_public <= 4.0e-15 for all 6 partners."
+  },
+  {
+   "id": "C3",
+   "condition": "Document that graph names are not unique (D032 = WP1 ghost-loop graph and = released n_l^1 partner); ids are the key; label the partner rows in the README tables.",
+   "tick_off_test": "README mentions the D032 name reuse and the id key. Every README table row naming D032 is unambiguous (role or id given)."
+  }
+ ],
+ "advisory_not_conditions": [
+  "Replace the 516 stored residues (<= 1.5e-19 of the graph scale, 2Im at leading poles) with exact 0, or note them.",
+  "run.sh says route 2 takes \"about 15 minutes\"; the README says about 33 minutes and 118 CPU minutes. Make them consistent.",
+  "Keep the reference-dependence label next to the four gg H253 zeros wherever they are quoted."
+ ],
+ "deviations_disclosed": [
+  "Blinding: the producer README (with an eps^0 2Re raw mu=m_t table) was read before predicting. Those entries are reported separately (seen worst 5.33e-15, unseen worst 1.23e-14). No producer value file was opened before the predictions were hashed.",
+  "Environment: the home filesystem was full, so \"uv run --offline\" could not create its environment. scripts/run.sh falls back to the same uv-cached interpreter and packages (Python 3.14.8, numpy 2.5.5, mpmath 1.3.0, sympy 1.14.0), BLAS threads pinned to 1, at most 2 processes.",
+  "A name collision in my own code (D032) was found and fixed before unblinding; superseded outputs are kept in logs/.",
+  "After unblinding, scripts/run.sh was edited only to replace a literal home path with $HOME (hash before c621cc51..., after 06baaa71...). Post-unblinding scripts: compare.py, zeros_charts.py, check4.py, controls.py, colour_counts.py, make_record.py."
+ ],
+ "hashes": {
+  "criteria": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "27a10d373cfebb8d94ba8eedb7d5e84a89764df7ab1056e8589ea5a00548ed64"
+  },
+  "predictions_hash_list_before_unblinding": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "0558c4c68f4f66157ac5ec9db2eeda85df49b30ab41348089c1c6f886e3ff72f"
+  },
+  "predictions": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "d05c4d055a171ee6413d22298cea62c26bd381b377a9e2e5da685f27ab099cec"
+  },
+  "reviewer_forms": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "34310b86f5db423c89e1e2836e1b77a9e5a8c1e140a5e474e56301bb2b925fa4"
+  },
+  "evidence_hash_list": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "6b6dc7a2ea14457eec4f86e350c6729c3c23e2173c5f26a2b7a92bce36bb77fc"
+  },
+  "evidence": {
+   "calibration-public.json": "7ae03f8b470831a061e1c36450f1b2736d0e49a5267b9948a425c43f40779013",
+   "check4-partners.json": "7457e9646c6a5b45990a5c65bc04f7339ea718c23a4aae12cf7c70343b3ccb53",
+   "colour-and-counts.json": "c0376f1555539fc60920d9d91b7c5c78169a13c7b231dc89e30c2a44c4e8bde6",
+   "comparison.json": "11b5991ccee210b5338ec15469d9bd4edeab870db565064d45fd64f64ebc1abb",
+   "controls.json": "cfe085fb7f151014219c0cf5365a0834bbf6a6d35c4797e68ea9cc7822455629",
+   "precision.json": "40246d971ff623afb256cf606f63cc1253c0b4db23ac58731ee2610d369bb687",
+   "predictions.json": "d05c4d055a171ee6413d22298cea62c26bd381b377a9e2e5da685f27ab099cec",
+   "reviewer-forms.json": "34310b86f5db423c89e1e2836e1b77a9e5a8c1e140a5e474e56301bb2b925fa4",
+   "zeros-and-charts.json": "6bf29f65cf1faaa9ba17edb1016342843959a6993317742fa0e48be8ff529bb8"
+  },
+  "producer_files_start": {
+   "path": "reviewer work file (not in the repository)",
+   "sha256": "bd25a56c21335af18eb0822ded5ebb563d0b2cec226e9101b0e144efdc913f26",
+   "unchanged_at_end": true
+  }
+ },
+ "constraints_respected": "Read-only outside the review directory and this record. No git operations, no cargo, no cluster, no Symbolica, no locks, no board posts or pushes; Python run with -B; nothing deleted."
+}

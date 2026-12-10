@@ -1,0 +1,107 @@
+{
+ "note": "The reviewer's comparison script (scripts/compare.py of the independent review) rerun by the release steward on this package's results.json (with the abs_uncertainty field). Unchanged except for three redirections: it reads this package, reads the reviewer's stored predictions, and writes its output to scratch. Its full output is byte-identical to the reviewer's evidence file comparison.json (sha256 below).",
+ "results_json_sha256": "7573258ead98430f5bf2ae265f623570ee2a0030f1725d1cf415db107fcb3c50",
+ "comparison_json_sha256": "11b5991ccee210b5338ec15469d9bd4edeab870db565064d45fd64f64ebc1abb",
+ "reviewer_evidence_comparison_json_sha256": "11b5991ccee210b5338ec15469d9bd4edeab870db565064d45fd64f64ebc1abb",
+ "measure": "rel = |reviewer exact - stored| / M, M = max |coefficient| over orders -3..1 and (2Re, 2Im) of the same graph, chart and part",
+ "n_rows": 1328,
+ "n_rows_over_1e12": 0,
+ "worst": {
+  "all": 1.2319862920146672e-14,
+  "seen": 5.327955635791136e-15,
+  "unseen": 1.2319862920146672e-14
+ },
+ "missing": [],
+ "lead_issues": [],
+ "n_zero_issues": 516,
+ "zero_issues_meaning": "stored numerical residues (2Im at the leading pole orders, at most 1.5e-19 of the graph scale) where the exact value is 0; not edited",
+ "chart_transform_worst": 1.1067543294387767e-14,
+ "worst_rows": [
+  {
+   "absdiff": 3.2756352257099896e-22,
+   "chart": "authors1tev|mu=mt|raw",
+   "graph": "D0245",
+   "part": "metric",
+   "rel": 1.2319862920146672e-14,
+   "scale": 2.6588244097694816e-08
+  },
+  {
+   "absdiff": 1.819797347616661e-22,
+   "chart": "authors1tev|mu=mt|exp",
+   "graph": "D0246",
+   "part": "graph",
+   "rel": 1.217109774098148e-14,
+   "scale": 1.495179306209328e-08
+  },
+  {
+   "absdiff": 5.399835038746165e-21,
+   "chart": "archived|mu=mt|raw",
+   "graph": "partner:D0074",
+   "part": "metric",
+   "rel": 1.07856539456776e-14,
+   "scale": 5.006497580900204e-07
+  },
+  {
+   "absdiff": 1.1745964698252993e-22,
+   "chart": "authors1tev|mu2=1|raw",
+   "graph": "D0001",
+   "part": "graph",
+   "rel": 1.0507029422795774e-14,
+   "scale": 1.1179148954098537e-08
+  },
+  {
+   "absdiff": 2.6469779601696886e-22,
+   "chart": "authors1tev|mu=mt|exp",
+   "graph": "D0245",
+   "part": "metric",
+   "rel": 1.0465034558817032e-14,
+   "scale": 2.529354246555783e-08
+  },
+  {
+   "absdiff": 1.0960143116327617e-23,
+   "chart": "authors1tev|mu=mt|raw",
+   "graph": "D0016",
+   "part": "graph",
+   "rel": 9.973564285668446e-15,
+   "scale": 1.098919383522382e-09
+  },
+  {
+   "absdiff": 4.7645603283054394e-21,
+   "chart": "authors1tev|mu=mt|exp",
+   "graph": "D0518",
+   "part": "graph",
+   "rel": 9.800920588487286e-15,
+   "scale": 4.861339590795339e-07
+  },
+  {
+   "absdiff": 2.6469779601696886e-21,
+   "chart": "archived|mu=mt|raw",
+   "graph": "D0244",
+   "part": "metric",
+   "rel": 9.691975193123945e-15,
+   "scale": 2.731102698289622e-07
+  },
+  {
+   "absdiff": 4.393983413881683e-21,
+   "chart": "authors1tev|mu=mt|exp",
+   "graph": "D0518",
+   "part": "metric",
+   "rel": 9.66952140130172e-15,
+   "scale": 4.5441581144752013e-07
+  },
+  {
+   "absdiff": 9.595295105615121e-23,
+   "chart": "authors1tev|mu2=1|exp",
+   "graph": "D0001",
+   "part": "graph",
+   "rel": 9.47512369321643e-15,
+   "scale": 1.0126828330995536e-08
+  }
+ ],
+ "stated_uncertainty": 2e-14,
+ "tick_off_C1": {
+  "delta_ge_1.23e-14": true,
+  "n_rows_over_1e12_is_0": true,
+  "worst_all_le_delta": true
+ }
+}

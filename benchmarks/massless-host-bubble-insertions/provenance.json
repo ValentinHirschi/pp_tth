@@ -1,0 +1,94 @@
+{
+ "schema": "massless-host-bubble-insertions/provenance/1",
+ "package_sha256": {
+  "analyse.py": "03d1fa7d7e59463e1f68ea82028388a1f67e887c452c2a4585a01c245b398a46",
+  "colour.py": "bb5bc648ebd3fb3855a98774f16b947f741ebcd233b1a688fec629e710a24295",
+  "common.py": "0aa1e7795d3cf8bc6d11923ec0c94a77f52a5885c665760d765bfe29a337039f",
+  "costs.json": "7145c23cdac2a3f614995ac7d87942223a9997cac1fd7dde34077a153d4ebddf",
+  "derive.py": "d6434f6e15496b9bbeec8efd03ea11bdd51b48f001688111d15752c62cb336c4",
+  "exact.py": "e67f9440a97f06592c860de1f8a9f7214d8a504aa565a1d23bd40a717bd6340b",
+  "fixtures/graphs.json": "af736baf58156a65feaa747d9fbd012804c243b27b6198fb9a10a7b4eed2447a",
+  "fixtures/public-pins.json": "b0aab282c0cc463a7c39b69aa54956420d3bb350e81a9e690cc17c60b7f948bd",
+  "fixtures/qqbar-routes.json": "cc175c0c787b8169d6742ae05312b37c6815ed869456a19819b0fda55f35d405",
+  "forms.json": "0c72c1d0397906504d03c2df8bd3cd8464972ef053eae80c9410f559ce4f00c6",
+  "graphs.py": "01bd6f11e44fd092f960a1a195e62539125095687d79352b71efff69bc6a5b1f",
+  "kinematics.py": "92f9add3d35d6f9be8ccecf467fb8dc652b2a1aa362be50d6c2d3dffe1b10d95",
+  "loopint.py": "a41280bd7be502a57cc469d818c07fb6ec21f2ae3f4ffb06ffa368b71219d704",
+  "observable.py": "e0ba04544d1a252a6bffe0b1a068f02da966423c719b4887880c778dcf812dd1",
+  "results.json": "1f708ffac6bde6eb41e951c58a8d7df369c033e1b886ee1c8ad577be4b44d751",
+  "route2/compare.py": "c58c3cc4a1c4c65286e0a4cca09e69890718c893fea3d508ff4af7a226e3ced6",
+  "route2/merge.py": "5068406f7ba35a7ce6f33795ce3c101505bfaa23cfea89c3ab4d217fc64cca4d",
+  "route2/r2graph.py": "250b85d6e7c8d19cd6499caaa6223f5834de8dff84433fcb7191fd506d89e633",
+  "route2/r2kin.py": "d2f9eda193211e4e5474950be52e444b6335cfd308de14055d5e13db82908a5e",
+  "route2/r2quad.py": "ffa24e182372e7e7a8231506cb623971bb93fed5883ef0509f367d00c9e69fcd",
+  "route2/results.json": "5dbc373576e62bb4193c293bb14f910e08aefc0ae232227e1cf65889de9db90b",
+  "run.sh": "80c4d9bb3697ba7488f2c09c9e00d8edc71905c350ac78b14d58bfe5abb3efd5",
+  "tensor.py": "58cee907da742b6c9d1194cc159addf362eb5765cdd60ab800391edf48e7bd2d",
+  "verify.py": "b0cc5a215765859e2c0c294a259f5b25e942203ebe8c8ef981aaa65131835498"
+ },
+ "public_inputs_sha256": {
+  "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+  "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
+  "benchmarks/qqbar-light-gluon-polarization14/results.json": "9c55e5782e5cb5e424888c695d55e1f029680e06cbe588af90a0dd204db562d1",
+  "benchmarks/qqbar-incoming-nonabelian/results.json": "88d33dd667eabe675de80914b4fcdcb235b7ca869521781ee4c089df049b80df",
+  "benchmarks/two-loop-gg-short-light-union.json.gz": "77a0906b71aaec82519e6883b9eb15db861d1d8433e30a5aac32ce5df6af32ac"
+ },
+ "route_records": {
+  "gg": "the 28 gg graphs and 8 gg partners are read from benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz (generator output, five active light flavours); identical records",
+  "qqbar": "the 26 q qbar graphs and 8 q qbar partners are shipped in fixtures/qqbar-routes.json, extracted verbatim from the generator's full q qbar route inventory (generation 5, one active light flavour, full selection without closed-loop filter, 728 routes; file sha256 736d5905e9259a6612b83196b8df1cdb42de4fe84766707fab911009b8becab6). That inventory is not part of the repository."
+ },
+ "graph_list": "the 54 not-started graphs of the bubble-insertion grouping on massless hosts (n_l^0 cells gg-two_loop_born-0 and qqbar-two_loop_born-0), with their n_l^1 partners on the same host; ids and names as in the generator cells",
+ "repository_base": "origin/main 62cc74dd179a1eebe16e6baa315b2cf45d43f2d4 (inputs read, nothing modified)",
+ "software": {
+  "python": "3.14.10",
+  "numpy": "2.5.4 (route 2 only)"
+ },
+ "not_used": "no licensed tool, no compiled code, no network",
+ "package_sha256_note": "package_sha256 lists the files as handed over by the producer. The files changed at release are listed under release.release_changes with both hashes; manifest.json holds the released hashes.",
+ "release": {
+  "repository_base": "origin/main 818284d74baacf811d1a5779518c00867e31fba4 when the release was prepared",
+  "summary": "documentation release after the independent review (conditions C1-C3); no value changed: results.json without the added abs_uncertainty field and uncertainty statement is byte-identical to the producer's file",
+  "release_changes": {
+   "README.md": {
+    "producer_sha256": "0cbdf306322641030406e32f8e9244a2d0f83779243e803bd0f80bee60a7dbf0",
+    "release_sha256": "a5f47cb721b61ff9134541f5794d14d3cb3dd590e57c50960b815be24715f748"
+   },
+   "analyse.py": {
+    "producer_sha256": "03d1fa7d7e59463e1f68ea82028388a1f67e887c452c2a4585a01c245b398a46",
+    "release_sha256": "3e1909b8e90e8cba94c40e49a5f874f2955e885570d214304aa17fc8c9a1a4db"
+   },
+   "common.py": {
+    "producer_sha256": "0aa1e7795d3cf8bc6d11923ec0c94a77f52a5885c665760d765bfe29a337039f",
+    "release_sha256": "e1d46d9f83299efc2553ea402279780a8bfe6853e42d1a8628a6b631dd4aac7a"
+   },
+   "results.json": {
+    "producer_sha256": "1f708ffac6bde6eb41e951c58a8d7df369c033e1b886ee1c8ad577be4b44d751",
+    "release_sha256": "7573258ead98430f5bf2ae265f623570ee2a0030f1725d1cf415db107fcb3c50"
+   },
+   "route2/compare.py": {
+    "producer_sha256": "c58c3cc4a1c4c65286e0a4cca09e69890718c893fea3d508ff4af7a226e3ced6",
+    "release_sha256": "b161cb3bd43c009572f1385f7104c9fd086878387597a17123f517493a844211"
+   },
+   "run.sh": {
+    "producer_sha256": "80c4d9bb3697ba7488f2c09c9e00d8edc71905c350ac78b14d58bfe5abb3efd5",
+    "release_sha256": "099d23a6f297bfed7b660df82f2f790370c14636955687165ba9d8d51d0681f0"
+   },
+   "verify.py": {
+    "producer_sha256": "b0cc5a215765859e2c0c294a259f5b25e942203ebe8c8ef981aaa65131835498",
+    "release_sha256": "298f10f07ba501c492b88827dbffecd9195a21e6acc1bcaf41427ed22b349431"
+   }
+  },
+  "added": [
+   "catalogue-entry.json",
+   "review/RECORD.md",
+   "review/check4-partners.json",
+   "review/comparison-summary.json",
+   "review/independent-review.json"
+  ],
+  "removed": [],
+  "software": {
+   "python": "3.14.10 and 3.12.16 (verifier replay); 3.11.17, 3.13.16, 3.14.8 (recomputation tolerance check)"
+  }
+ }
+}
