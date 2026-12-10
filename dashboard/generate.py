@@ -812,6 +812,92 @@ def family_view(document, cells, pins):
             "caveats": text_list(document.get("caveats", []), f"{where} caveats"), "sources": sources}
 
 
+GRAPH_NAME = re.compile(r"\bD\d{3,4}\b")
+NAME_LIST = r"D\d{3,4}(?:(?:\+|/|, | and | or |-|–)D\d{3,4})*"
+CELL_QUALIFIER = re.compile(r"\b(gg|q q̄) (?:nₗ|n_l\^)([⁰¹²012]) graphs? (" + NAME_LIST + r")")
+FILE_NAME = re.compile(r"[\w./{},+-]*\.(?:jsonl|json|md|py|rs|gz|txt|tsv|patch|sh|log|svg)\b")
+NAME_SKIP = {"id", "graph_id", "path", "url", "commit", "generation_set", "name", "sha256", "board_post", "dot_path",
+             "graph_references"}
+
+
+def qualified_cell(channel, power):
+    return f"{'gg' if channel == 'gg' else 'qqbar'}-two_loop_born-{'⁰¹²'.index(power) if power in '⁰¹²' else int(power)}"
+
+
+def name_mentions(text):
+    """(name, qualifying cell or None) for every graph name in a displayed text; names inside file names are not
+    graph references."""
+    text = FILE_NAME.sub(" ", text)
+    mentions, spans = [], []
+    for match in CELL_QUALIFIER.finditer(text):
+        cell = qualified_cell(match.group(1), match.group(2))
+        mentions.extend((name, cell) for name in GRAPH_NAME.findall(match.group(3)))
+        spans.append(match.span(3))
+    for match in GRAPH_NAME.finditer(text):
+        if not any(start <= match.start() < end for start, end in spans):
+            mentions.append((match.group(0), None))
+    return mentions
+
+
+def displayed_texts(value, key=None):
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if name not in NAME_SKIP and not name.startswith("name_"):
+                yield from displayed_texts(item, name)
+    elif isinstance(value, list):
+        for item in value:
+            yield from displayed_texts(item, key)
+    elif isinstance(value, str):
+        yield value
+
+
+def check_graph_names(documents, cells, families_document=None):
+    """Graph names are per cell (the same name is a different graph in another cell or generation). A name in a
+    cell's displayed text must be a graph of that cell's list; one that sits in another family of the cell, or a
+    name qualified with another cell ("gg nₗ¹ graph D0937"), must be declared in the cell's graph_references with
+    the stable id it means, and the declared id must carry that name in the named cell's list."""
+    names = {cell["cell"]: {graph["name"]: (graph["id"], family["id"]) for family in cell["families"]
+                            for graph in family.get("graphs", []) if graph["name"]} for cell in cells}
+    for cell_id, document in documents.items():
+        where = f"{cell_id}.json"
+        declared = {}
+        for index, record in enumerate(object_list(document.get("graph_references", []), f"{where} graph_references")):
+            label = f"{where} graph_references {index}"
+            key = (text_value(record, "cell", label), text_value(record, "name", label))
+            if key[0] not in names or names[key[0]].get(key[1], (None,))[0] != text_value(record, "graph_id", label):
+                raise ValueError(f"{label}: {key[1]} is not graph {record.get('graph_id')} in the list of {key[0]}")
+            declared[key] = record["graph_id"]
+        used = set()
+
+        def check(text, family, label):
+            for name, cell in name_mentions(text):
+                target = cell or cell_id
+                if name not in names.get(target, {}):
+                    raise ValueError(f"{label}: graph name {name} is not in the list of {target}; use that cell's "
+                                     f"name or qualify it with its cell")
+                if cell or (family is not None and names[target][name][1] != family):
+                    if (target, name) not in declared:
+                        raise ValueError(f"{label}: {name} is {'a graph of ' + target if cell else 'a graph of family ' + names[target][name][1]}"
+                                         f"; declare the graph it means in graph_references")
+                    used.add((target, name))
+
+        for key in ("caveats",):
+            for text in displayed_texts(document.get(key, [])):
+                check(text, None, f"{where} {key}")
+        for text in displayed_texts(document.get("total", {})):
+            check(text, None, f"{where} total")
+        for family in document.get("families", []):
+            for text in displayed_texts(family):
+                check(text, family.get("id"), f"{where} family {family.get('id')}")
+        if set(declared) - used:
+            raise ValueError(f"{where}: graph_references declares unused names {sorted(n for _, n in set(declared) - used)}")
+    if families_document is not None:
+        for text in displayed_texts({key: families_document.get(key) for key in ("groups", "maximal_families", "caveats")}):
+            for name, cell in name_mentions(text):
+                if cell is None or name not in names.get(cell, {}):
+                    raise ValueError(f"families.json: graph name {name} must be qualified with the cell whose list has it")
+
+
 def read_history(path, cells, pins):
     """The dated progress log: one line per graph-view cell and dashboard pass, appended, never rewritten.
     The newest line of each cell must equal what the page shows now."""
@@ -856,13 +942,14 @@ def build_remaining(directory, milestone_rows):
     renders = load_renders(directory)
     missing_reason, missing = load_missing(directory)
     drawings = {}
-    cells = []
+    cells, documents = [], {}
     for row in expected:
         path = directory / f"{row['id']}.json"
         if not path.is_file():
             raise ValueError(f"remaining/: missing graph view {path.name} for the {row['status']} cell")
         items = directory / f"{row['id']}-items.jsonl"
-        cells.append(graph_view(json.loads(path.read_bytes()), row["id"], row, renders, pins,
+        documents[row["id"]] = json.loads(path.read_bytes())
+        cells.append(graph_view(documents[row["id"]], row["id"], row, renders, pins,
                                 items if items.is_file() else None, missing, drawings))
     unused = {graph for _, graph in renders} - set(drawings)
     if unused:
@@ -896,9 +983,12 @@ def build_remaining(directory, milestone_rows):
                          "as_of": view["as_of"] if view else None})
     squares = [{"cell": row["id"], "channel": row["channel"], "flavour": row["flavour"], "status": row["status"]}
                for row in milestone_rows if row["observable"] == "one_loop_square"]
-    families = None
+    families, families_document = None, None
     if (directory / "families.json").is_file():
-        families = family_view(json.loads((directory / "families.json").read_bytes()), cells, pins)
+        families_document = json.loads((directory / "families.json").read_bytes())
+        families = family_view(families_document, cells, pins)
+    if all(family.get("graphs") is not None for cell in cells for family in cell["families"]):
+        check_graph_names(documents, cells, families_document)
     history = read_history(directory / "history.jsonl", cells, pins)
     snapshots = {(cell["as_of"]["origin_main"], cell["as_of"]["utc"]) for cell in cells}
     if ingredients:

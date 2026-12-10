@@ -73,13 +73,13 @@
      "id": "eef284741aa3604c24631c9411828bcd",
      "name": "D681",
      "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-     "why": "5 distinct denominators; Higgs on the closed top loop; colour TF2; public double-heavy census name D619"
+     "why": "5 distinct denominators; Higgs on the closed top loop; colour TF2; also listed in the public double-heavy census"
     },
     {
      "id": "ed1dbe39cfd18f39e4df09e9035bc5dc",
      "name": "D680",
      "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
-     "why": "4 distinct denominators; spine Vq0|Bt|Bt|T0:H@t; colour TF2; public double-heavy census name D618"
+     "why": "4 distinct denominators; spine Vq0|Bt|Bt|T0:H@t; colour TF2; also listed in the public double-heavy census"
     }
    ],
    "members": [
@@ -529,7 +529,7 @@
    "remains": "Finite Born interference of all 24 graphs.",
    "needs": [
     "two-loop massive gluon polarisation (massive analogue of the 14-route release 889d7b6)",
-    "massive-bubble insertion in the massless one-loop incoming vertex (analogue of D098/D106) and top triangle on the incoming vertex (analogue of the 104ebe5 light triangles)"
+    "massive-bubble insertion in the massless one-loop incoming vertex (analogue of q q̄ nₗ¹ graphs D098/D106) and top triangle on the incoming vertex (analogue of the 104ebe5 light triangles)"
    ],
    "representative_graphs": [
     {
@@ -1349,7 +1349,7 @@
    "remains": "Numerator projection, reduction and finite Born interference of all 135 graphs.",
    "needs": [
     "for the 8 factorised members only a one-loop box with off-shell top legs times a one-loop top self-energy or Higgs-vertex correction, through eps^1",
-    "T1 penta-box family and crossings (the same massless k, l denominators as the light-bubble graphs; the gg n_l^0 D0496 programme already projects onto T1 rows, e.g. the mask-254 feed with n_l^0 weights)",
+    "T1 penta-box family and crossings (the same massless k, l denominators as the light-bubble graphs; the programme for gg nₗ⁰ graph D0544 already projects onto T1 rows, e.g. the mask-254 feed with n_l^0 weights)",
     "eight-line top sectors and their daughters; Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
    ],
    "representative_graphs": [
@@ -1583,7 +1583,7 @@
    "in_flight": [],
    "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 colour zeros.",
    "needs": [
-    "non-planar two-loop sectors with an open massive line (6-8 lines); the gg non-planar sector-126 work (native mask 222/254 feeds for D0496 at n_l^0) is the closest built machinery",
+    "non-planar two-loop sectors with an open massive line (6-8 lines); the gg non-planar sector-126 work (native mask 222/254 feeds for gg nₗ⁰ graph D0544) is the closest built machinery",
     "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
    ],
    "representative_graphs": [
@@ -1752,5 +1752,25 @@
   "Display names (Dnnn) are those of the 728-graph generation set and differ from names in the public fermion-filtered inventories; stable ids agree.",
   "Twenty pure-gauge graphs factorise into two one-loop blocks away from the s-channel gluon; they are listed in the descriptions of gauge-top-line and gauge-cross-line-planar.",
   "The parent census (all 639 graphs) has been reproduced graph by graph by the independent audit of this inventory, which is private; the public chain release still describes the census as private and under audit."
+ ],
+ "graph_references": [
+  {
+   "name": "D098",
+   "cell": "qqbar-two_loop_born-1",
+   "graph_id": "7b8171dbccf7da2b6ad8b3c3cfff2c62",
+   "why": "the light-quark incoming-vertex graphs whose massive analogue is needed"
+  },
+  {
+   "name": "D106",
+   "cell": "qqbar-two_loop_born-1",
+   "graph_id": "e51c1b18f3c762ab0e9d3a0ab5b970de",
+   "why": "the light-quark incoming-vertex graphs whose massive analogue is needed"
+  },
+  {
+   "name": "D0544",
+   "cell": "gg-two_loop_born-0",
+   "graph_id": "0506b4a19e9837e954e4db7920bb4796",
+   "why": "the gluon-channel non-planar programme referred to as closest machinery"
+  }
  ]
 }

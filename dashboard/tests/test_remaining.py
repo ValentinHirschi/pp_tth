@@ -340,6 +340,53 @@ class RemainingSchema(unittest.TestCase):
     def test_svg_needs_viewbox(self):
         self.unsafe('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', "viewBox")
 
+    # Graph names are per cell (board review finding 1): a name in a cell's text must be that cell's graph.
+    def graph_in(self, cell, family_index, which=0):
+        names = [json.loads(line) for line in (self.directory / f"{cell}-items.jsonl").read_text().splitlines()]
+        family = json.loads((self.directory / f"{cell}.json").read_text())["families"][family_index]["id"]
+        rows = [row for row in names if row["family"] == family]
+        return rows[which]
+
+    def test_name_not_in_cell_list(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0].update(remains="Graph D9999 needs a reduction."))
+        self.rejects("D9999 is not in the list of gg-two_loop_born-1")
+
+    def test_name_of_other_family_needs_declaration(self):
+        other = self.graph_in("gg-two_loop_born-1", 1)
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0].update(remains=f"Shares a basis with {other['name']}."))
+        self.rejects("declare the graph it means")
+        self.edit("gg-two_loop_born-1.json", lambda d: d.update(graph_references=[
+            {"name": other["name"], "cell": "gg-two_loop_born-1", "graph_id": other["graph_id"], "why": "test"}]))
+        self.build()
+
+    def test_qualified_name_resolves_in_named_cell(self):
+        other = self.graph_in("gg-two_loop_born-1", 0)
+        self.edit("qqbar-two_loop_born-0.json", lambda d: d["families"][0].update(
+            remains=f"Analogue of gg nₗ¹ graph {other['name']}."))
+        self.rejects("declare the graph it means")
+        wrong = self.graph_in("gg-two_loop_born-1", 0, 1)
+        self.edit("qqbar-two_loop_born-0.json", lambda d: d.update(graph_references=[
+            {"name": other["name"], "cell": "gg-two_loop_born-1", "graph_id": wrong["graph_id"], "why": "test"}]))
+        self.rejects("is not graph")
+        self.edit("qqbar-two_loop_born-0.json", lambda d: d.update(graph_references=[
+            {"name": other["name"], "cell": "gg-two_loop_born-1", "graph_id": other["graph_id"], "why": "test"}]))
+        self.build()
+
+    def test_unused_declaration(self):
+        other = self.graph_in("gg-two_loop_born-1", 1)
+        self.edit("gg-two_loop_born-1.json", lambda d: d.update(graph_references=[
+            {"name": other["name"], "cell": "gg-two_loop_born-1", "graph_id": other["graph_id"], "why": "test"}]))
+        self.rejects("unused names")
+
+    def test_names_inside_file_names_are_not_references(self):
+        self.edit("gg-two_loop_born-1.json", lambda d: d["families"][0]["needs"].append(
+            "see benchmarks/two-loop-D9999-planar-daughters.json"))
+        self.build()
+
+    def test_families_view_names_must_be_qualified(self):
+        self.edit("families.json", lambda d: d["groups"][0].update(description="Contains D0001."))
+        self.rejects("must be qualified")
+
 
 class GeneratorCommand(unittest.TestCase):
     """generate.py --check must exit non-zero when a committed inventory is broken."""

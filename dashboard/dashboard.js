@@ -797,7 +797,7 @@ function familiesBlock(view) {
     count(totals.families.non_planar_maximal_up_to_crossings) + " non-planar; " + count(totals.families.new_maximal_up_to_crossings) +
     " with no master integrals on record in this project)", totals.families.label);
   fact(count(totals.graphs_by_family_coverage.inside_T1_T2_ZT2_or_NP_D0937) + " / " + count(totals.graphs_by_family_coverage.need_a_new_family),
-    "graphs inside the published T1, T2, ZT2 or the non-planar D0937 family / graphs that need at least one new family", totals.graphs_by_family_coverage.label);
+    "graphs inside the published T1, T2, ZT2 or the non-planar family of gg nₗ¹ graph D0937 / graphs that need at least one new family", totals.graphs_by_family_coverage.label);
   fact(count(totals.sectors.distinct_nonzero_up_to_crossings), "distinct non-zero sectors up to crossings, of which " +
     count(totals.sectors.new_up_to_crossings) + " new", totals.sectors.label);
   fact(count(totals.masters.new_genuine_up_to_crossings), "master integrals in the new families, up to crossings. Not yet audited.", view.labels.unaudited);

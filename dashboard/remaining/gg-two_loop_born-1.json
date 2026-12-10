@@ -1526,7 +1526,7 @@
      "scope": "archived 500 GeV event, D0937+D0939 per light flavour"
     },
     {
-     "what": "parent-247 rows T1[17] (native 149) and T1[22] (native 101), complete grouped class D0937+D0939 and D0496, archived 500 GeV event; independent review with 216 blind predictions (release notes)",
+     "what": "parent-247 rows T1[17] (native 149) and T1[22] (native 101), complete grouped class D0937+D0939 and gg nₗ⁰ graph D0544, archived 500 GeV event; independent review with 216 blind predictions (release notes)",
      "commit": "0ddfcb6120de7309463469b52f2fb2e7593d9907",
      "path": "reduction/sector247_common_native149_101/README.md",
      "board_post": null,
@@ -1732,5 +1732,67 @@
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
   "Statuses are per graph and describe the public state. The 106 in_progress graphs are named in the private receipts of three producers (72 massless, 28 bubble insertions, 6 three-gluon twins); all are computed privately and none is reviewed yet."
  ],
- "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)"
+ "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
+ "graph_references": [
+  {
+   "name": "D0310",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "c32606de3841dc290798c2e0545ab862",
+   "why": "the 101 release's polarisation-reference caveat names this graph range (D0310 to D0313) in several families"
+  },
+  {
+   "name": "D0313",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "12f6d89980c526ff6d4018b3d5fecf00",
+   "why": "the 101 release's polarisation-reference caveat names this graph range (D0310 to D0313) in several families"
+  },
+  {
+   "name": "D0431",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "46292b812a3fce8b5a9b3c601f152f4e",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0432",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "f10370996c99ce337ad58cb5a0a86c46",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0433",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "03266133b4601f0182d8057137c04468",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0434",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "1242ae208687ecdb488d5ab58e7921ea",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0443",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "02324e24e29b67cf93db7c3f123fb2e6",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0449",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "61c07916149529898bf244da22d4dee0",
+   "why": "the 28-graph light-bubble batch spans two families; this graph is in the non-Abelian family"
+  },
+  {
+   "name": "D0409",
+   "cell": "gg-two_loop_born-1",
+   "graph_id": "03d24d5e579365973675dfdb14728450",
+   "why": "the master basis built for this partial graph (three-gluon-vertex top-loop family)"
+  },
+  {
+   "name": "D0544",
+   "cell": "gg-two_loop_born-0",
+   "graph_id": "0506b4a19e9837e954e4db7920bb4796",
+   "why": "the zero-light non-planar graph whose grouped class shares the public rows"
+  }
+ ]
 }
