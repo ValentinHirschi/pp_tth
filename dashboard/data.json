@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-10",
-    "timestamp": "2026-12-10T10:40:48Z",
-    "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+    "timestamp": "2026-12-10T10:46:20Z",
+    "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -662,7 +662,7 @@
       "flavour": "n_l^1",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23. Release 889d7b6 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of the 14 light-quark two-loop self-energy routes of the s-channel gluon in full colour (12 nonzero, 2 exact zeros), at both events and scales in both measures. Six of them carry the earlier finite bare Abelian vacuum-polarization projection (C_F T_F, now stated to be in the exp measure); the new part is the whole C_A T_F increment, which adds to that projection, or all 14 replace it. It is a separate Feynman-gauge building block, not added to the 12, 11, 23 or the eight incoming graphs. Release 5623f7e (2026-12-09) gives the same eight top-line IDs in full colour with longitudinal pieces, bare, at three events through ε⁺¹; no new ID and no gauge-invariant subset, so the status is unchanged. Release of 10 Dec 2026: the six top-side three-gluon graphs, bare and per graph, with an independent review.",
+      "summary": "All UV-renormalized poles, the mixed light–top finite coefficient and finite bare Abelian vacuum-polarization and incoming-quark projections are available. The independently checked eight-graph C_F T_F nₗ top-line class adds bare and hard finite values at 500 and 750 GeV. The remaining all-colour finite terms are open. The 12 bare light-bubble bridge partners of release f2ffd52 (incoming-vertex corrections and gluon/ghost bubble chains next to the light bubble) add a signed finite Born interference per unit nₗ at 500 GeV and 1 TeV. Release aca4b4d adds the 11 bare light-bubble × one-loop open-top-current graphs at the same two events, a standalone signed finite value per unit nₗ with conditional empirical errors. Release 806e96a records their signed union, the 23 bridge-bubble graphs, once: it is the 11 + 12 above added per order, not a further contribution. Release 104ebe5 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of eight of the 56 coupled graphs, the light-quark triangle pair and the dressed three-gluon vertex on the incoming q q̄ g* vertex (C_A T_F nₗ), at both events and scales with δ per order; it is a separate Feynman-gauge subset, not added to the 12, 11 or 23. Release 889d7b6 (2026-12-09) adds the bare signed 2⟨B|M⁽²⁾⟩ per unit nₗ through ε¹ of the 14 light-quark two-loop self-energy routes of the s-channel gluon in full colour (12 nonzero, 2 exact zeros), at both events and scales in both measures. Six of them carry the earlier finite bare Abelian vacuum-polarization projection (C_F T_F, now stated to be in the exp measure); the new part is the whole C_A T_F increment, which adds to that projection, or all 14 replace it. It is a separate Feynman-gauge building block, not added to the 12, 11, 23 or the eight incoming graphs. Release 5623f7e (2026-12-09) gives the same eight top-line IDs in full colour with longitudinal pieces, bare, at three events through ε⁺¹; no new ID and no gauge-invariant subset, so the status is unchanged. Release of 10 Dec 2026: the six top-side three-gluon graphs, bare and per graph, with an independent review. Release of 10 Dec 2026: the eight light-bubble-dressed cross-line boxes, bare and per graph, with two independent reviews, as a GAUGE-DEPENDENT SUBSET.",
       "scope": "One massive top. Published finite values at three points supply external targets for the remaining ordinary light-loop colour structures. The 12 bridge partners are a Feynman-gauge subset of the 87 one-flavour nₗ routes and are not separately gauge invariant. The 56 coupled and 8 nₗnₕ graphs are outside it. The 11 light-bubble × top-current graphs are released separately; in release aca4b4d two of their soft boxes lack an independent ε¹ anchor at 1 TeV; the later check e75807f supplies both (11 of 11) and changes no published central value or error, so no row is added for it. The 23-graph union (806e96a) is the signed sum of those 11 and 12 on disjoint graph IDs; its rows replace, never add to, the 11 and 12 rows, and it is still a bare Feynman-gauge subset. The one-loop square has its own complete ledger and is not part of this Born interference. The eight of release 104ebe5 belong to the 56 coupled graphs; the other 48 (D098/D106, used there only as a control against the historic series, 14 current self-energies and 32 top-side loops) have no value in that package, and the eight are never added to the 12, 11 or 23 rows. The 14 s-channel gluon self-energy routes of release 889d7b6 are a Feynman-gauge building block whose C_A T_F part depends on the gauge parameter; they are disjoint from the 12, 11, 23, the eight incoming non-Abelian graphs and D098/D106, and their C_A T_F increment is counted once, on top of the C_F T_F projection of the historic six, never together with all 14.",
       "measurements": [
         {
@@ -759,7 +759,8 @@
         "qlg14-results",
         "qlg14-light-doc",
         "qq8f-readme",
-        "q3g6-readme"
+        "q3g6-readme",
+        "qqxl8-readme"
       ]
     },
     {
@@ -37447,43 +37448,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/METHOD.md",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/METHOD.md",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/041381dc9f9f289157d1951da7a23afacc79e05a/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "041381dc9f9f289157d1951da7a23afacc79e05a",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/83ef844d7d13a0a6d65bbc36977ee50587b6e69f/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
       "date": "2026-12-09"
     },
     {
@@ -41866,6 +41867,76 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/2961813f2d9cc684603ecd2301fdce49d2ecb2a5/benchmarks/qqbar-topside-three-gluon-six/provenance.json",
       "revision": "2961813f2d9cc684603ecd2301fdce49d2ecb2a5",
       "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-readme",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · README: 'Read this first' (GAUGE-DEPENDENT SUBSET: D113, D114, D115, D116, D119, D120, D121, D122, single Feynman-gauge graphs, the eight-graph sum is not a channel total; per-graph allowances raised by the review rule R1-R3, no central value changed; type-C graphs confirmed only to the reviewer's split-route accuracy; two events only; C pairs D113/D120, D114/D119, D115/D122, D116/D121; the producer's four failed checks stay failed), values at 500 GeV and 1 TeV, checks, negative controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/README.md",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-values",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · per-graph values (GAUGE-DEPENDENT SUBSET): 8 graphs × 2 events (500 GeV / 1 TeV) × metric/long/total × 4 charts (raw/exp × μ² = 1/μ = mₜ) × ε⁻³…ε¹ × [Re, Im, aRe, aIm], each table labelled; the signed eight-graph sum, labelled",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/fixtures/values.json",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-allowances",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · allowance provenance: per raw component the producer allowance, the release rule (R1 analytic zeros, R3 closed/split route, ε⁻³ analytic pole), its value and the published allowance",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/fixtures/allowance-provenance.json",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-route-a",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · the producer's route-A Laurent coefficients (colour stripped, n80 and the n64/K32/λ5 variants, conjugated-event runs) from which every published value is recomputed",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/fixtures/route-a-laurent.json.gz",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-results",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · verifier record: 14 checks (pins, census and SU(3) colour, central values unchanged, recomputation from route A, exact transport, charge conjugation, soft poles vs analytic, analytic zeros R1, allowance rules R2/R3, comparison with both reviews' frozen values, signed sum, labels R5, disclosures R4, README) and 10 negative controls",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/results.json",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-verify",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · standard-library verifier",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/verify.py",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-producer",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · the producer's route-A source (verbatim, relative paths) with the steward's rerun and compare scripts; what was left out and why",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/producer/README.md",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-review",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · the two independent reviews (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate): verdicts, conditions R1-R5 and how they are met, every failed, unmet and not-established item, the reviewer's own correction",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/review/RECORD.md",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-pins",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · sha256 pins of every fixture, review copy, producer file and public input",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/fixtures/pins.json",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "qqxl8-manifest",
+      "title": "q q̄ n_l¹ cross-line dressed boxes 8 · sha256 of every package file",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/MANIFEST.sha256",
+      "revision": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+      "date": "2026-12-10"
     }
   ],
   "remaining": {
@@ -41949,14 +42020,14 @@
         "milestone_status": "partial",
         "total": 87,
         "tally": {
-          "complete": 61,
+          "complete": 69,
           "partial": 8,
-          "in_progress": 8,
+          "in_progress": 0,
           "not_started": 10
         },
         "as_of": {
-          "origin_main": "041381dc9f9f289157d1951da7a23afacc79e05a",
-          "utc": "2026-12-10T10:43:21Z"
+          "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+          "utc": "2026-12-10T10:47:57Z"
         }
       },
       {
@@ -74299,8 +74370,8 @@
         "flavour": "n_l^1",
         "milestone_status": "partial",
         "as_of": {
-          "origin_main": "041381dc9f9f289157d1951da7a23afacc79e05a",
-          "utc": "2026-12-10T10:43:21Z"
+          "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+          "utc": "2026-12-10T10:47:57Z"
         },
         "unit": "graphs",
         "unit_note": null,
@@ -74315,9 +74386,9 @@
           }
         },
         "tally": {
-          "complete": 61,
+          "complete": 69,
           "partial": 8,
-          "in_progress": 8,
+          "in_progress": 0,
           "not_started": 10
         },
         "families": [
@@ -74503,151 +74574,6 @@
                 "note": null,
                 "group": "massless-bubble-insertions",
                 "integral_family": null
-              }
-            ]
-          },
-          {
-            "id": "light-bubble-boxes",
-            "title": "Light-bubble-dressed boxes between light and top lines",
-            "description": "One-loop box with one gluon on the incoming light line and one on the top line exchanged twice, one exchanged gluon dressed by a light bubble; Higgs on the open top line outside the loop. Direct and crossed attachments. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. Planar (outer face), 6 denominators.",
-            "count": 8,
-            "status": "in_progress",
-            "progress": {
-              "complete": 0,
-              "partial": 0,
-              "in_progress": 8,
-              "not_started": 0
-            },
-            "public": [],
-            "in_flight": [
-              {
-                "what": "pilot pair of light-bubble-dressed cross-line boxes D113 and D120 with a collinear-safe 1+eps kernel: computed privately at both events (39 of 40 checks pass; one cross-grid comparison misses its threshold); not yet reviewed",
-                "tags": [
-                  "in_review"
-                ]
-              },
-              {
-                "what": "the other six light-bubble-dressed cross-line boxes D114, D115, D116, D119, D121, D122: production running with the pilot's kernel",
-                "tags": [
-                  "in_production"
-                ]
-              }
-            ],
-            "tags": [
-              "in_review",
-              "in_production"
-            ],
-            "remains": "D113 and D120 are computed privately (review pending); the other six are in production. All eight need a reviewed public finite Born interference.",
-            "needs": [
-              "numerator: two light-line and two top-line vertices with one dressed gluon",
-              "reduction: six-line two-loop box sectors with a massless bubble; D113 is the first 6-line coupled graph without a direct T1 embedding at fixed labels (benchmarks/two-loop-planar-family-coverage.json), so beam/top crossings of T1 or a new family map are needed",
-              "masters: T1 crossings; physical transport (RustFlow) to the archived event"
-            ],
-            "representative_graphs": [
-              {
-                "id": "8610e30e182b55f8ed8f05a5162604ab",
-                "name": "D113",
-                "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
-                "why": "direct box with dressed gluon (no direct T1 embedding)",
-                "drawn": true
-              },
-              {
-                "id": "24f674765cfae34027514723ac2c0d93",
-                "name": "D119",
-                "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
-                "why": "box with the Higgs on the other top leg",
-                "drawn": true
-              }
-            ],
-            "sources": [
-              {
-                "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
-                "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
-              }
-            ],
-            "private_sources": 0,
-            "graphs": [
-              {
-                "id": "8610e30e182b55f8ed8f05a5162604ab",
-                "name": "D113",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed as a pilot pair; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "251e2bf9346589b29b707169096d6701",
-                "name": "D114",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "989c7a7e6b33f3c889b86f241d3dee13",
-                "name": "D115",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "961b5651e6daebd678e330b99b75dbf5",
-                "name": "D116",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "24f674765cfae34027514723ac2c0d93",
-                "name": "D119",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
-                "name": "D120",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed as a pilot pair; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "d4b1d06260d1755039d2ee72b389b7bb",
-                "name": "D121",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0de6c018fc47d6ae389c2dc6a7a33e45",
-                "name": "D122",
-                "status": "in_progress",
-                "note": "production running",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Being computed with the method of the reviewed pilot pair D113 and D120",
-                "since": "2026-12-10"
               }
             ]
           },
@@ -75268,6 +75194,133 @@
             ]
           },
           {
+            "id": "light-bubble-boxes",
+            "title": "Light-bubble-dressed boxes between light and top lines",
+            "description": "One-loop box with one gluon on the incoming light line and one on the top line exchanged twice, one exchanged gluon dressed by a light bubble; Higgs on the open top line outside the loop. Direct and crossed attachments. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. Planar (outer face), 6 denominators.",
+            "count": 8,
+            "status": "complete",
+            "progress": {
+              "complete": 8,
+              "partial": 0,
+              "in_progress": 0,
+              "not_started": 0
+            },
+            "public": [
+              {
+                "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the eight light-bubble-dressed cross-line boxes D113, D114, D115, D116, D119, D120, D121 and D122, per graph, with two independent reviews and a standard-library verifier",
+                "commit": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/qqbar-crossline-dressed-boxes8/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/252ae2c7ee94fde1acb567b75f207d1b26b4f7e2/benchmarks/qqbar-crossline-dressed-boxes8/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV and 1 TeV events, bare, single Feynman gauge, per graph with an uncertainty on every component; metric and longitudinal parts and total, eps^-3 to eps^1; the eight-graph sum is also a gauge-dependent subset, not a channel total"
+              }
+            ],
+            "in_flight": [],
+            "tags": [],
+            "remains": "Nothing remains for the bare per-graph values: all eight graphs are complete with the public release benchmarks/qqbar-crossline-dressed-boxes8, released as a gauge-dependent subset.",
+            "needs": [
+              "numerator: two light-line and two top-line vertices with one dressed gluon",
+              "reduction: six-line two-loop box sectors with a massless bubble; D113 is the first 6-line coupled graph without a direct T1 embedding at fixed labels (benchmarks/two-loop-planar-family-coverage.json), so beam/top crossings of T1 or a new family map are needed",
+              "masters: T1 crossings; physical transport (RustFlow) to the archived event"
+            ],
+            "representative_graphs": [
+              {
+                "id": "8610e30e182b55f8ed8f05a5162604ab",
+                "name": "D113",
+                "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+                "why": "direct box with dressed gluon (no direct T1 embedding)",
+                "drawn": true
+              },
+              {
+                "id": "24f674765cfae34027514723ac2c0d93",
+                "name": "D119",
+                "generation_set": "pp_tth examples/two_loop_family_inventory qqbar 1 OUT.json (default 'linear' selection: exactly one closed light trace), archived as benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+                "why": "box with the Higgs on the other top leg",
+                "drawn": true
+              }
+            ],
+            "sources": [
+              {
+                "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
+                "how_counted": "[private file]: route class, colour and topology; per-ID membership of the public releases (census-partners.json, qqbar-incoming-nonabelian/census.json, two-loop-current-graphs.json, qqbar-light-gluon-polarization14/census.json, qqbar-topline-nl.json)"
+              }
+            ],
+            "private_sources": 0,
+            "graphs": [
+              {
+                "id": "8610e30e182b55f8ed8f05a5162604ab",
+                "name": "D113",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "251e2bf9346589b29b707169096d6701",
+                "name": "D114",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "989c7a7e6b33f3c889b86f241d3dee13",
+                "name": "D115",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "961b5651e6daebd678e330b99b75dbf5",
+                "name": "D116",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "24f674765cfae34027514723ac2c0d93",
+                "name": "D119",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+                "name": "D120",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "d4b1d06260d1755039d2ee72b389b7bb",
+                "name": "D121",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+                "name": "D122",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              }
+            ]
+          },
+          {
             "id": "mixed-light-top-nl-nh",
             "title": "Mixed light-top (n_l n_h) graphs",
             "description": "One closed light and one closed top loop: both vacuum polarisations on the s-channel gluon (either order), or the Higgs on a closed top triangle with a light bubble on an attached gluon. Colour T_F^2. Gauge-invariant subset.",
@@ -75719,7 +75772,7 @@
         "caveats": [
           "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
           "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
-          "Of the 18 open graphs, 8 are in progress: the cross-line boxes D113 and D120 are computed privately and await review, and the other six cross-line boxes are in production; 10 are not started (6 light-triangle, 4 penta-bubble). The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
+          "The 10 open graphs are not started (6 light-triangle, 4 penta-bubble); no graph is in progress. The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six and the eight cross-line boxes with benchmarks/qqbar-crossline-dressed-boxes8, both on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
           "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
           "Context only: the complete native one-loop quark-channel calculation (33 masters) became public after this count, at origin/main 33d2f948d4d8230fc053869a81802ef370b11bf8 (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
           "Board post numbers are given only where the ledger records them (241, 244); others are null."
@@ -81852,8 +81905,8 @@
     },
     "families": {
       "as_of": {
-        "origin_main": "041381dc9f9f289157d1951da7a23afacc79e05a",
-        "utc": "2026-12-10T10:43:21Z"
+        "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "utc": "2026-12-10T10:47:57Z"
       },
       "labels": {
         "counted": "counted (audited)",
@@ -81867,7 +81920,7 @@
       "totals": {
         "graphs": {
           "all": 4482,
-          "open_now": 3566,
+          "open_now": 3558,
           "open_at_scoping": 3803,
           "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
         },
@@ -82000,9 +82053,9 @@
           "count": 548,
           "count_label": "counted (audited)",
           "progress": {
-            "complete": 60,
+            "complete": 68,
             "partial": 8,
-            "in_progress": 10,
+            "in_progress": 2,
             "not_started": 470
           },
           "by_cell": {
@@ -82027,9 +82080,9 @@
             "qqbar-two_loop_born-1": {
               "graphs": 26,
               "progress": {
-                "complete": 6,
+                "complete": 14,
                 "partial": 8,
-                "in_progress": 8,
+                "in_progress": 0,
                 "not_started": 4
               }
             },
@@ -89078,7 +89131,7 @@
       "caveats": [
         "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
         "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-        "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon q q̄ nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs, 24 exact-zero and 38 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,566 are open now.",
+        "Statuses are per graph and describe the public state at the date above; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon and 8 cross-line-box q q̄ nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs, 24 exact-zero and 38 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,558 are open now.",
         "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
       ],
       "sources": [
@@ -89299,6 +89352,16 @@
         "partial": 8,
         "in_progress": 2,
         "not_started": 174
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "inventory_as_of": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "cell": "qqbar-two_loop_born-1",
+        "complete": 69,
+        "partial": 8,
+        "in_progress": 0,
+        "not_started": 10
       }
     ],
     "history_changes": [
@@ -89558,6 +89621,26 @@
           "complete": 6,
           "partial": 0,
           "in_progress": -6,
+          "not_started": 0
+        },
+        "inventory_changed": true
+      },
+      {
+        "cell": "qqbar-two_loop_born-1",
+        "first_date": "2026-12-10",
+        "last_date": "2026-12-10",
+        "first_origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "last_origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "lines": 1,
+        "inventory_as_of": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+        "complete": 69,
+        "partial": 8,
+        "in_progress": 0,
+        "not_started": 10,
+        "change": {
+          "complete": 8,
+          "partial": 0,
+          "in_progress": -8,
           "not_started": 0
         },
         "inventory_changed": true

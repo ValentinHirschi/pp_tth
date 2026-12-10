@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-1",
  "as_of": {
-  "origin_main": "041381dc9f9f289157d1951da7a23afacc79e05a",
-  "utc": "2026-12-10T10:43:21Z"
+  "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
+  "utc": "2026-12-10T10:47:57Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
@@ -765,26 +765,29 @@
    "title": "Light-bubble-dressed boxes between light and top lines",
    "description": "One-loop box with one gluon on the incoming light line and one on the top line exchanged twice, one exchanged gluon dressed by a light bubble; Higgs on the open top line outside the loop. Direct and crossed attachments. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. Planar (outer face), 6 denominators.",
    "count": 8,
-   "status": "in_progress",
+   "status": "complete",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
-    "in_progress": 8,
+    "in_progress": 0,
     "not_started": 0
    },
-   "public": [],
-   "independent_check": [],
-   "exact_zero_members": [],
-   "caveats": [],
-   "in_flight": [
+   "public": [
     {
-     "what": "pilot pair of light-bubble-dressed cross-line boxes D113 and D120 with a collinear-safe 1+eps kernel: computed privately at both events (39 of 40 checks pass; one cross-grid comparison misses its threshold); not yet reviewed"
-    },
-    {
-     "what": "the other six light-bubble-dressed cross-line boxes D114, D115, D116, D119, D121, D122: production running with the pilot's kernel"
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the eight light-bubble-dressed cross-line boxes D113, D114, D115, D116, D119, D120, D121 and D122, per graph, with two independent reviews and a standard-library verifier",
+     "commit": "252ae2c7ee94fde1acb567b75f207d1b26b4f7e2",
+     "path": "benchmarks/qqbar-crossline-dressed-boxes8/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, bare, single Feynman gauge, per graph with an uncertainty on every component; metric and longitudinal parts and total, eps^-3 to eps^1; the eight-graph sum is also a gauge-dependent subset, not a channel total"
     }
    ],
-   "remains": "D113 and D120 are computed privately (review pending); the other six are in production. All eight need a reviewed public finite Born interference.",
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [
+    "The released values are a gauge-dependent subset: per graph, or summed over the eight, they are not a physical quantity on their own."
+   ],
+   "in_flight": [],
+   "remains": "Nothing remains for the bare per-graph values: all eight graphs are complete with the public release benchmarks/qqbar-crossline-dressed-boxes8, released as a gauge-dependent subset.",
    "needs": [
     "numerator: two light-line and two top-line vertices with one dressed gluon",
     "reduction: six-line two-loop box sectors with a massless bubble; D113 is the first 6-line coupled graph without a direct T1 embedding at fixed labels (benchmarks/two-loop-planar-family-coverage.json), so beam/top crossings of T1 or a new family map are needed",
@@ -922,16 +925,16 @@
    }
   ],
   "status_totals": {
-   "complete": 61,
+   "complete": 69,
    "partial": 8,
-   "in_progress": 8,
+   "in_progress": 0,
    "not_started": 10
   }
  },
  "caveats": [
   "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
   "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
-  "Of the 18 open graphs, 8 are in progress: the cross-line boxes D113 and D120 are computed privately and await review, and the other six cross-line boxes are in production; 10 are not started (6 light-triangle, 4 penta-bubble). The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
+  "The 10 open graphs are not started (6 light-triangle, 4 penta-bubble); no graph is in progress. The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six and the eight cross-line boxes with benchmarks/qqbar-crossline-dressed-boxes8, both on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
   "Context only: the complete native one-loop quark-channel calculation (33 masters) became public after this count, at origin/main 33d2f948d4d8230fc053869a81802ef370b11bf8 (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
   "Board post numbers are given only where the ledger records them (241, 244); others are null."
