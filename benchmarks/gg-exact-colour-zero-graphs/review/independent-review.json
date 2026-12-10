@@ -1,0 +1,660 @@
+{
+ "schema": "review-record/1",
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "written_utc": "2026-12-10",
+ "subject": {
+  "handoff": "W/milestones/gg-exact-colour-zero-56.json",
+  "handoff_sha256": "de4b19181b29a2e0a9e69475ccb2a6e8f1d1193b7caa0be42cc299339bd54008",
+  "package": "P/checks/native-campaign/gg-zeros-iNexjd7d/benchmarks/gg-exact-colour-zero-graphs (not committed)",
+  "package_files_match_handoff_hashes_at_end_of_review": true,
+  "origin_main_used": "bdc1f288e231a8cfc9aa28c58152afb7b64fa6ee (as shipped in P; read only)"
+ },
+ "verdict": "release after listed fixes",
+ "failed_or_unmet_checks": [
+  {
+   "check": "5 bookkeeping (status of the six n_l^1 cross-references)",
+   "finding": "selection.json, provenance.json ('unchanged since 15dbcf9') and the handoff counts give status in_progress for D0374, D0377, D0380, D0383, D0387, D0390 (gg n_l^1); on origin/main bdc1f28 all six are 'complete'. Copied at faabd72. Not counted, so no double count; the shipped data are stale.",
+   "severity": "minor, fix before release"
+  },
+  {
+   "check": "2/3 wording on four-gluon structures",
+   "finding": "none of the 56 graphs and none of the 9 controls has a four-gluon vertex, so 'for all 56 graphs and every four-gluon structure' (README method A, verifier check text, handoff demonstrations.method_A) is vacuous; the per-structure rule matters only in the sweep (547 V_37 graphs, 119 with some but not all structures zero, none zero)",
+   "severity": "minor wording, fix before release"
+  },
+  {
+   "check": "9 corruption 'dropped four-gluon structure'",
+   "finding": "changes the reviewer's per-structure answer for every V_37 graph (own controls D0128, D0275, D0277, D0597, D1643) but cannot change any zero/non-zero verdict in either cell (no graph has exactly one non-vanishing structure or becomes zero when one structure is dropped) and cannot touch the producer's 9 controls (no V_37)",
+   "severity": "met with that qualification; no action on the package"
+  },
+  {
+   "check": "process (reviewer's own)",
+   "finding": "one of my own runs (first identities.py, unbounded einsum) was stopped by matching its unique command line, not by a recorded PID; the other two stops used recorded PIDs 1586759 and 1847598; only my own processes were affected"
+  }
+ ],
+ "passed": {
+  "1_own_colour_N3_full_sweep": "3756 graphs (3313 + 443, ids from origin/main inventory), explicit SU(3) generators, full tensor per V_37 structure; 5.5 CPU-s; 56 zero; largest zero max|C|/scale 5.0e-17, smallest non-zero 9.3e-3; tensor-zero == projection-zero on all graphs; no graph with P1 = P2 = 0 and P3 != 0. 'Zero' = full colour tensor vanishes for every four-gluon structure; producer's claim checked in the same sense",
+  "2_general_N": "own exact birdtrack/Fierz reducer on ALL 3756 graphs and every V_37 structure: projections are the zero Laurent polynomial exactly for the 56 (no term-level mismatch with N=3 numerics); value-by-value agreement with explicit generators at N=2,3,4 (crosscheck_N234.log, 55 terms incl. all mechanisms and controls) and at N=3 on every graph. Spanning: dim Inv(adj x adj x F x Fbar) = 3 for N>=3, 2 for N=2; Gram rank 3 at N=3,4,5 and 2 at N=2 with P1+P2 = P3/2; projection test equivalent to tensor test for all N>=2",
+  "3_mechanisms": "README derivations (I'), (I), M2 trace, (III) step by step, adjoint reality, ffd = -(N/2) d consistency: all correct, also numerically at N=2..5 (identities.json); every one of the 56 has the topology of its assigned mechanism by the reviewer's own detector (24 M1, 24 M2, 8 M3)",
+  "4_completeness_iff": "own sweep finds exactly the same 56; own detector fires on exactly the 56 and on none of the other 3700; mine == producer's == earlier reviewer's ids56.txt (56 ids, same cells and names)",
+  "5_identity_bookkeeping": "65 fixture records JSON-equal to native-five.json.gz at 7212264; flavour-selected cells == inventory ids; 50 n_l^0 = 24 nonplanar-two-loop + 12 coupled-top-loop-higgs-on-loop + 6 coupled-top-loop-higgs-on-open-line + 8 two-loop-vertex-pure-gauge, all not_started on origin/main; 6 n_l^1 in e53bf43 gg-light-massless72 routes (records equal up to cell name) and listed there as colour zeros; none of the 50 appears on origin/main outside inventory/dashboard listings; no duplicates; controls disjoint from the 56",
+  "6_controls": "all 9 non-zero (N=3 and exact); reviewer's detector finds nothing; each stated feature confirmed by own code; near misses per mechanism present (M1 D0786/D1231, M2 D2902/D1942/D2755, M3 D0028/D0042/D0063). Observation: no control for M2's 'exactly four' clause, but the sweep has 50 three-attachment loops with a separated meeting pair, all non-zero",
+  "7_scaleless": "own Lee-Pomeransky Newton-polytope test: 142 + 30, equal graph by graph to the fixture's proven_scaleless_ids; none of the 56 scaleless; README claims no more",
+  "8_package": "bare copy outside the workspace: stdlib-only with --sweep 138 PASS 0 FAIL 3 SKIPPED; numpy (one thread) 214 PASS 0 FAIL 1 SKIPPED; tamper copies fail for their stated reasons (producer's 3: 4, 6, 2 FAIL; reviewer's 3: status 3, control-as-zero 6, private path 2 FAIL); no private names (only generic words); empty generator/ harmless (not in provenance, skipped by scan, not tracked by git)",
+  "9_corruptions": "one-component f sign flip turns all 56 zeros non-zero and changes all 9 controls' projections; swapped external gluons leave the zero set invariant (symmetry) and change the projection polynomials of 7 of 9 controls; dropped V_37 structure: see failed_or_unmet"
+ },
+ "not_checked": [
+  "regeneration of native-five.json.gz from the generator (needs cargo/Symbolica, not permitted)",
+  "the producer's code line by line (replaced by independent code and output comparison)",
+  "prose descriptions in graphs.json/controls.json",
+  "planarity of the M1 graphs beyond the inventory family label",
+  "other light-flavour copies of the n_l^1 graphs; anything outside the two cells; any integrand or kinematics"
+ ],
+ "release_conditions": [
+  {
+   "condition": "status of the six n_l^1 cross-references refreshed to origin/main (complete) in selection.json, or explicitly labelled as the faabd72 snapshot; provenance 'unchanged since 15dbcf9' sentence corrected",
+   "tick_off": "for each of the six ids, selection.json inventory_status == status in `git show origin/main:dashboard/remaining/gg-two_loop_born-1-items.jsonl` (or the field is renamed/labelled as the faabd72 snapshot), and verify.py still passes"
+  },
+  {
+   "condition": "README (method A), the verifier check text and the handoff state that none of the 56 contains a four-gluon vertex (per-structure rule exercised only in the sweep)",
+   "tick_off": "grep README.md for a sentence saying no graph of the 56 has a four-gluon vertex; zero-list graphs with V_37 == 0 (reviewer sweep-N3.json.gz, n_g4)"
+  },
+  {
+   "condition": "package files re-hashed after the edits; full verifier rerun",
+   "tick_off": "python3 -B verify.py --sweep native-five.json.gz from a bare copy: 0 FAIL"
+  }
+ ],
+ "recommended_not_required": [
+  "verify.py --sweep could compare the selected cell ids with the inventory ids, not only the sizes (reviewer confirmed they are equal)",
+  "an M2 near-miss control with a three-attachment loop (e.g. D1256)",
+  "do not ship the empty generator/ directory"
+ ],
+ "may_be_counted_complete_exact_zero": {
+  "cell": "gg-two_loop_born-0 (n_l^0), all currently not_started",
+  "count": 50,
+  "graphs": [
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0030",
+    "native_five_name": "D0030",
+    "id": "a6d669fc13de5b36b6c0b259e649c767",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0033",
+    "native_five_name": "D0033",
+    "id": "ee531c04d36a74e2328a4f595074e857",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0035",
+    "native_five_name": "D0035",
+    "id": "eab2e1da93661706b9f5b2970290be07",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0038",
+    "native_five_name": "D0038",
+    "id": "d50e67c7daa10ab2bf518d7212fb7077",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0049",
+    "native_five_name": "D0049",
+    "id": "08617650a0205036e9b6e5ec9ebf70d7",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0052",
+    "native_five_name": "D0052",
+    "id": "4fde28595fac69e2c96018590e7f1c07",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0509",
+    "native_five_name": "D0509",
+    "id": "27076c54533895b43e8ae7159aecb6cd",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0517",
+    "native_five_name": "D0517",
+    "id": "10851fb7284eb8f0a89fadfcbaad5c2d",
+    "inventory_family": "two-loop-vertex-pure-gauge",
+    "mechanism": "M3",
+    "reviewer_mechanism": "M3"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0709",
+    "native_five_name": "D0709",
+    "id": "8e7c70fc0e3483296049fd14e5e89c5c",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0710",
+    "native_five_name": "D0710",
+    "id": "aad6c9a81b4349e1001008ac21fd52bc",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0724",
+    "native_five_name": "D0724",
+    "id": "24fd892772b36003fc72ce5daf694582",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D0736",
+    "native_five_name": "D0736",
+    "id": "f8600f8b1a844171dc58951c6f450480",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1445",
+    "native_five_name": "D1445",
+    "id": "4422e26b4d3d9c2f97d7270dc96aa7bc",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1446",
+    "native_five_name": "D1446",
+    "id": "e1ccd225dc1dc62fc79a3659a412f004",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1449",
+    "native_five_name": "D1449",
+    "id": "916164ec3e91b6ef62d395094b131574",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1464",
+    "native_five_name": "D1464",
+    "id": "bd8b52ebf875e54f48689bcecb018714",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1473",
+    "native_five_name": "D1473",
+    "id": "509b1ccda4fc2c279a6bdc01bba8e348",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1474",
+    "native_five_name": "D1474",
+    "id": "85824287dc638e2f40be0c6423ee3eac",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1475",
+    "native_five_name": "D1475",
+    "id": "6ea83ff9c31192498d990d6c74754392",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1476",
+    "native_five_name": "D1476",
+    "id": "024a590b000a1e5fee8a0f4b9ae058e8",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1487",
+    "native_five_name": "D1487",
+    "id": "fba21a6a5dffd53f47339a99699db1f8",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1488",
+    "native_five_name": "D1488",
+    "id": "016e23c89ce0491108e1db86a7282546",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1528",
+    "native_five_name": "D1528",
+    "id": "b3b0595f742b450fc283661195d6dabc",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1529",
+    "native_five_name": "D1529",
+    "id": "b342e15e24bf5b8ff246755d707f2304",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1532",
+    "native_five_name": "D1532",
+    "id": "2d26b008a5a359cf8d7fd40d177f4874",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1547",
+    "native_five_name": "D1547",
+    "id": "bf686fc4332d5faf7314dad2976dba14",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1556",
+    "native_five_name": "D1556",
+    "id": "cc4c41d575c6c707c5181b0588151648",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1557",
+    "native_five_name": "D1557",
+    "id": "8c18788b8c762d8f6b6a4b67f05a71ac",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1558",
+    "native_five_name": "D1558",
+    "id": "2812a5f4c84c3ca9b8454c7040e17692",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1559",
+    "native_five_name": "D1559",
+    "id": "bcb217528b965c3f19364e4f674c8be8",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1570",
+    "native_five_name": "D1570",
+    "id": "96e2b7c54c90c19f71dfd99d3609e4f8",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D1571",
+    "native_five_name": "D1571",
+    "id": "fc4865b502c333f1338e1a8a73945846",
+    "inventory_family": "nonplanar-two-loop",
+    "mechanism": "M1",
+    "reviewer_mechanism": "M1"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D2908",
+    "native_five_name": "D2908",
+    "id": "c9fb51acb685458f5838c63afb63a39a",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D2909",
+    "native_five_name": "D2909",
+    "id": "b1b55e58c38d5dd27a7bacf91299811b",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D2910",
+    "native_five_name": "D2910",
+    "id": "2de70c56a182926910468d4bfa5fd268",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D2917",
+    "native_five_name": "D2917",
+    "id": "791bf58e4445c2b760fe291d34a67eba",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D2935",
+    "native_five_name": "D2935",
+    "id": "2dc4d95ebc17f6c3f04a4cacb4b06a1e",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3034",
+    "native_five_name": "D3034",
+    "id": "7ac39fcb99b3c7fc79fe0104382fa04d",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3172",
+    "native_five_name": "D3172",
+    "id": "45ff20648ae64745b6b9642f1de40628",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3173",
+    "native_five_name": "D3173",
+    "id": "4f23529e8bae8b1402789bea65596a15",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3174",
+    "native_five_name": "D3174",
+    "id": "c1f69c5a4b74f31f79116b4576b63d46",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3181",
+    "native_five_name": "D3181",
+    "id": "afb876f2720d774df0eae054c0494118",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3199",
+    "native_five_name": "D3199",
+    "id": "5c8135940f3dc841c0b79565a9643dbc",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3298",
+    "native_five_name": "D3298",
+    "id": "ad2d56fae6d6b616464518db4a6c2c27",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3384",
+    "native_five_name": "D3384",
+    "id": "0666b8ef94855fed20c55fc55256f2ec",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3389",
+    "native_five_name": "D3389",
+    "id": "0305936cabf62bed0ba595d9099624ac",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3400",
+    "native_five_name": "D3400",
+    "id": "ad2144dc3bee1bf33b909c6e9b2b23e6",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3405",
+    "native_five_name": "D3405",
+    "id": "aaa0b89de8678130e5572752cdee4461",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3406",
+    "native_five_name": "D3406",
+    "id": "f2befe6669d8b9adfbd7e4d787da6044",
+    "inventory_family": "coupled-top-loop-higgs-on-loop",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   },
+   {
+    "cell": "gg-two_loop_born-0",
+    "name": "D3491",
+    "native_five_name": "D3491",
+    "id": "e6e8732bda0df16a6d15cc6d48609cc3",
+    "inventory_family": "coupled-top-loop-higgs-on-open-line",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2"
+   }
+  ]
+ },
+ "cross_referenced_not_counted_again": {
+  "cell": "gg-two_loop_born-1 (n_l^1), already complete via released benchmarks/gg-light-massless72 (e53bf43)",
+  "count": 6,
+  "graphs": [
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0374",
+    "native_five_name": "D1943",
+    "id": "f194bd0d6ba4a38ed0e91790151f30d3",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   },
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0377",
+    "native_five_name": "D1946",
+    "id": "11625f30b70fe9fa4dc577da4983d853",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   },
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0380",
+    "native_five_name": "D1949",
+    "id": "592402e612b71fb635efec9c879e891b",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   },
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0383",
+    "native_five_name": "D1952",
+    "id": "a0a0b4eed2433962eda8af700eb60d9b",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   },
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0387",
+    "native_five_name": "D1956",
+    "id": "cadf8f0bc6b493baa785d67ce6f73daf",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   },
+   {
+    "cell": "gg-two_loop_born-1",
+    "name": "D0390",
+    "native_five_name": "D1959",
+    "id": "6a958658108a6c1692c65a19eccb58bf",
+    "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "mechanism": "M2",
+    "reviewer_mechanism": "M2",
+    "status_on_origin_main": "complete",
+    "status_in_selection_json": "in_progress"
+   }
+  ]
+ },
+ "comparison_of_three_lists": "reviewer (blinded) == producer selection.json == earlier reviewer ids56.txt: identical 56 ids; mechanisms identical to producer for all 56 (mech56.json carries colour words, not mechanism labels)",
+ "hashes": {
+  "CRITERIA.md": "6ec8f6602d689d73dff40c28fdb91bb39af1ccff2ddf4b68546b214e91494ec4",
+  "my-zero-list.txt": "d0324dcc72c0b8ef2ab8f01e9eba4d713efc606f7be91e6abaef5c6c26cb08e7",
+  "my-mechanism-classes-v2.json": "949a7816301e886ffd898911436dbcc0cc901b5b154ec7008c230e823c287210",
+  "HASHES-before-unblinding.txt": "4b34981555f33d6cc20e72247ad1ec2b14fd52938297fb542e85e73e332e0c78",
+  "sweep-N3.json (uncompressed)": "4493bddec72e62cebc3ce4315b74a9472ce16f9b7a36eedd4d474ae4cfcd8632",
+  "evidence_files": {
+   "CRITERIA.md": "6ec8f6602d689d73dff40c28fdb91bb39af1ccff2ddf4b68546b214e91494ec4",
+   "HASHES-before-unblinding.txt": "4b34981555f33d6cc20e72247ad1ec2b14fd52938297fb542e85e73e332e0c78",
+   "REVIEW.md": "3446455f2d23fdf3803801f0ee671c8ef881551d51fb16a698ef5ced121a2367",
+   "UNCOMPRESSED-SHA256.txt": "8acb93da0b982ecd6c1cfaa70c8f88aaa2ea552167fb2ce4dc27c5e0bd61d8a2",
+   "cellcheck.log": "9c0663938104f4e9ef4dc30038bc5a1276e26d46674e41e230c44f6ae961196f",
+   "cellcheck.py": "5356824d9702204276fe8919704bae6a3be25ff90f07368cb4157de791a71a37",
+   "corruption.json": "76580918e1f0b41076ac5ef6d610c713d5bed65da043c773a517533a96884db6",
+   "corruption.log": "75025cab7aaa1bd86dd29f1acbebc4e7a75507e98da9c047ad9d9499c7be573f",
+   "corruption.py": "06574f5183520d53519cecf92b09c7200cf0643f929ff4c4415fbb569dde07b6",
+   "crosscheck_N234.log": "491fd135734f049a3f2c51df1f496613d9777cc93bac0f33404426b040a6f18d",
+   "crosscheck_N234.py": "109633b8d51c133e34ab17103f284d60e24777a0822db57d1bf9027ccf03313e",
+   "ctrlfeatures.json": "46f29e8f61108f73aaedab09dee0e9c5ec20535f1df947dbc0c8ac379d1c940d",
+   "ctrlfeatures.log": "36977c4a709569a0276a7329f29197c4a762d56cfc7b5ecdc2f37caad183bfd5",
+   "ctrlfeatures.py": "a700beca3074d16e9b0ed36b8aa2c780bf1184466172121b96a253d7edea2a60",
+   "describe.py": "967704811b30d62c73f1b7164a635b82bc7df33c63d2bba7fd5075c0d68b41fb",
+   "e53bf43-massless72-census.json": "eeadcf203cc58e34b679ffbca59eb95f1b9f58701fda825e4c941a1922624944",
+   "e53bf43-massless72-routes.json.gz": "25e84917d76edeec42aa8ed707cd4e6e1809588031398c02e9fe320cae4e9542",
+   "gram.json": "4b1b512b4ecef9af6b4f5998deccf56202ac29bb25db0357b2e202346a0a6935",
+   "gram.py": "0ffbf0a76a6f82a2ac7b6d48240fbb10a50cc47a7e0e4173638ac0f68f98185a",
+   "identities.json": "e6199b2b3c89b18c94da0297a09bba468fe457c774add4e0c786584cdf0d411a",
+   "identities.py": "089e6e96745bd2625a83ad5e03ee786293fac57001620de25639ae8597b3ccc4",
+   "inv-0-faabd72.jsonl.gz": "8302b859a3bcf397af025035119869b47ba122ccfc6f67f72cfdaaf3a691ffbb",
+   "inv-0-origin-main.jsonl.gz": "34d893b072056a1f897b9a8d10770d50ce74ad7c70058a795408815a8b1a1dda",
+   "inv-1-faabd72.jsonl.gz": "3adf7890979413b3280a97d7a5fdd2fc3b6735bc28608e914f38f604d0e595c7",
+   "inv-1-origin-main.jsonl.gz": "e58a812f2c388f7412bd71145fc557f8c2cc333ae052b32724aa07fb57f27f14",
+   "my-mechanism-classes-v2.json": "949a7816301e886ffd898911436dbcc0cc901b5b154ec7008c230e823c287210",
+   "my-mechanism-classes.json": "ded1db56c95b8b893641184ec65f63f708e5ad578c304008871302b99c7834fb",
+   "my-zero-list.txt": "d0324dcc72c0b8ef2ab8f01e9eba4d713efc606f7be91e6abaef5c6c26cb08e7",
+   "my-zero-topology.txt": "3178a4f84899db5648f9907ddc686aea1a33226519792747fc57b00a5f9fc769",
+   "native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
+   "rcolour.py": "c761064bcf2fefe3f18a362d8236362ca1bba13352d6547f23b192fc1c13e122",
+   "rexact.py": "1e418418924054efe64c2e52df90d51335d149cf34f0cb23c98341f7e363996e",
+   "rmech-sweep.json.gz": "050f0f309e53033698e4459deb5d3b6b261bbbca4cf636a5b855b0f1fb72a6d7",
+   "rmech.py": "17d22515826783a1a0e8396751f183d3dae6e6f49707f4281d810c11fcda58b4",
+   "rscaleless.log": "fde328c84993c8a5ad9e724acf657997fceb16469f412d6cd4ffe3d77c0c2374",
+   "rscaleless.py": "97c98b442ded339c50fd4ab49a756c8e695e3692f59bbfd1d19be814d28c1028",
+   "scaleless-sweep.json.gz": "5de9e7c101d53d563eaec3bae99a43fe25c0f50d0aeca439c7ceafc6d647d7ac",
+   "sweep-N3.json.gz": "2987813b26f811956f80f94d98ddc9034cdb252d6e0ff2955d6ca12fad7512cc",
+   "sweep-N3.log": "a80490c52d321578300b5c31ecdaf01d615da4c9731b71d41fa792043642797d",
+   "sweep.py": "8e349ba22f5a24a36dc6515293f4c9ef0b2855be9c47dd3159243db24e2b9fa9",
+   "package-runs/tamper-T1-selection-mechanism.log": "e39d72f5df1254a143111391aaa987d529891c9e47e51ee7e098d16cd083463e",
+   "package-runs/tamper-T2-route-rewired.log": "5643a143bd78fec24a4148ec6e8ac3a761402d070aa309a53abf9aaa56f43c8a",
+   "package-runs/tamper-T3-results-value.log": "abd9f67bb1c711a0a31abbd3a1050ac54d53b2cdc4177af085f3bfc320a51db9",
+   "package-runs/tamper-T4-status-complete.log": "029bc082ff95ea6496be64784a92b4648b1de28199469f98dec5795738c48d77",
+   "package-runs/tamper-T5-control-as-zero.log": "3035cc9491a78c311c3168f2b2a10f3348107ebff69d608681a665a68f7d71bc",
+   "package-runs/tamper-T6-private-path.log": "633517ae9cffe0104672cbaa69ddb5f1de0a01f35f3f82c7e3ce7f3cfe76c761",
+   "package-runs/tamper.py": "2b2a51e4ac150e254ab3d13bdfe610f8802370d7b134ed925d6ad31464c2b36b",
+   "package-runs/verify-numpy.log": "ee73586064011727d088ff7890efdd4250eda8117f14142df7f74cf02dfb3c9b",
+   "package-runs/verify-stdlib-sweep.log": "efc9796f1476e09bdd3156e5c98a63e3fa830fc1735f8957ef16b804c80541ac"
+  }
+ },
+ "evidence_directory": "W/gg-exact-colour-zero-56-independent-20261210",
+ "resource_use": "at most 2 compute processes; all single-threaded (OMP/OPENBLAS/MKL=1); no cargo build, cluster, Symbolica or locks; read-only on P except this directory and this record; no git operations that change P; nothing outside my directory deleted"
+}

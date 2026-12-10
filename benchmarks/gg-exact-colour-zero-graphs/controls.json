@@ -1,0 +1,1367 @@
+{
+ "process": "g(p1) g(p2) -> t(pt) tbar(ptbar) H(pH), two-loop QCD, Feynman gauge with ghosts, fixed-label graphs of generate_full_gg(5, Labelled)",
+ "source": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz at 7212264",
+ "controls": [
+  {
+   "id": "c7cfa30744493479bf54e3b4b3cedd34",
+   "name": "D0705",
+   "control_for": "M1",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0705",
+   "inventory_family": "planar-two-loop-boxes",
+   "why": "planar partner: same vertices and number of denominators as the 3-letter M1 graphs D0709-D0736, but the two gluons that meet at the three-gluon vertex are adjacent on the top line (no crossed sub-vertex)",
+   "expected_feature": "open_line_adjacent_pair_meets",
+   "route_sha256": "49770cb11fac71763840cae6f5a364ed2606ca10d7da1e21a73d3bece7a55f4b",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "g(p1)",
+      "g(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v0",
+      "momentum": "-k1 - k2 - pt",
+      "arrow": "arrow v0 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v3",
+      "momentum": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "arrow v3 -> v0",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v2 -> v1",
+      "momentum": "-k2 - pt",
+      "arrow": "arrow v1 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v6",
+      "momentum": "k1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v5",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v5",
+      "momentum": "p1 + p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v5 -> v6",
+      "momentum": "k2 + p1 + p2",
+      "arrow": "undirected",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_137",
+     "v4": "V_36",
+     "v5": "V_36",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e10",
+      "e8",
+      "e9"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v4": [
+       "e11",
+       "a1",
+       "a2"
+      ],
+      "v5": [
+       "e9",
+       "e11",
+       "e12"
+      ],
+      "v6": [
+       "e8",
+       "e10",
+       "e12"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "2b3b6d2564564490d808449f92f7c3c1",
+   "name": "D0786",
+   "control_for": "M1",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0786",
+   "inventory_family": "nonplanar-two-loop",
+   "why": "same shape, different attachment: non-planar graph of the same family with a crossed sub-vertex on a 3-letter top-line word, but its middle gluon x and third leg a do not meet at a second vertex, so (I) leaves -(i/4) delta^{ax} contracted with a non-vanishing tensor",
+   "expected_feature": "open_line_crossed_pair_without_second_meeting",
+   "route_sha256": "99774e4b0995e6abeeef59a5fb87f3c3cc6e09f414357ee268a5e9ae2628a75f",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "g(p1)"
+     ],
+     "v4": [
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v2",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v2 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v2 -> v1",
+      "momentum": "-k2 - p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v3",
+      "momentum": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "arrow v3 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v5",
+      "momentum": "k1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v6",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v5",
+      "momentum": "-k1 - p1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v6",
+      "momentum": "k1 + p1 + p2",
+      "arrow": "undirected",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_137",
+     "v4": "V_36",
+     "v5": "V_36",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e10",
+      "e8",
+      "e9"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v4": [
+       "e11",
+       "e12",
+       "a2"
+      ],
+      "v5": [
+       "e8",
+       "e11",
+       "a1"
+      ],
+      "v6": [
+       "e9",
+       "e10",
+       "e12"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "307400df8c283e4a424de990f795a17d",
+   "name": "D1231",
+   "control_for": "M1",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D1231",
+   "inventory_family": "nonplanar-two-loop",
+   "why": "same as D0786 for a 4-letter top-line word (like D1445-D1571): crossed sub-vertex present, x and a do not meet",
+   "expected_feature": "open_line_crossed_pair_without_second_meeting",
+   "route_sha256": "524b8a0dfd1e0e05e6b4d7f84e637ed8cdf9d88776a6a3f39bb338049c05fd44",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "g(p1)",
+      "g(p2)"
+     ],
+     "v4": [
+      "t(pt)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v0",
+      "momentum": "k1 + p1 + p2 - pt - ptbar",
+      "arrow": "arrow v0 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v2",
+      "momentum": "k1",
+      "arrow": "arrow v2 -> v0",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v4 -> v1",
+      "momentum": "k1 + k2 + p1 + p2 - pt - ptbar",
+      "arrow": "arrow v1 -> v4",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v6",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v2 -> v3",
+      "momentum": "-k2 - p1 - p2 + ptbar",
+      "arrow": "arrow v3 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v4",
+      "momentum": "k1 + k2 + p1 + p2 - ptbar",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "-k2 - p1 - p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v5 -> v6",
+      "momentum": "p1 + p2",
+      "arrow": "undirected",
+      "loop_line": false
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_137",
+     "v4": "V_137",
+     "v5": "V_36",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e11",
+      "e10",
+      "e8",
+      "e10"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v5": [
+       "e12",
+       "a1",
+       "a2"
+      ],
+      "v6": [
+       "e8",
+       "e11",
+       "e12"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "578fada02fd8172f096b5202987551b6",
+   "name": "D2902",
+   "control_for": "M2",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D2902",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "why": "planar partner: closed top loop with four attachments where the two gluons meeting at the three-gluon vertex are adjacent on the loop",
+   "expected_feature": "loop4_adjacent_pair_meets",
+   "route_sha256": "d70e1d37d71707449dd47caf1460ecebe7cb06e679d36899d0c9652af455ec05",
+   "description": {
+    "external_legs": {
+     "v6": [
+      "g(p1)"
+     ],
+     "v1": [
+      "g(p2)"
+     ],
+     "v5": [
+      "t(pt)",
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v0",
+      "momentum": "k1 + p2",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v4",
+      "momentum": "k1 - p1 + pt + ptbar",
+      "arrow": "arrow v0 -> v4",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v3 -> v1",
+      "momentum": "k1",
+      "arrow": "arrow v3 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v2 -> v3",
+      "momentum": "k1 - k2 - p1",
+      "arrow": "arrow v2 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v4 -> v2",
+      "momentum": "k1 - p1",
+      "arrow": "arrow v4 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v6",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "-k2 - p1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v5",
+      "momentum": "pt + ptbar",
+      "arrow": "undirected",
+      "loop_line": false
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_137",
+     "v4": "V_137",
+     "v5": "V_137",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e12"
+     ],
+     "closed_quark_loop_words": [
+      [
+       "a2",
+       "e12",
+       "e10",
+       "e11"
+      ]
+     ],
+     "gauge_vertices": {
+      "v6": [
+       "e10",
+       "e11",
+       "a1"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "4fbe47108ea6183a85de3ff66a27fa73",
+   "name": "D2755",
+   "control_for": "M2",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D2755",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "why": "same shape, different attachment: closed top loop with four attachments (word e12 e11 e9 e11) of which no two meet at a three-gluon vertex; the would-be partner of the outer pair is a gluon exchanged across the loop, so identity (I) never applies",
+   "expected_feature": "loop4_no_two_attachments_meet",
+   "route_sha256": "79efc84900b9b15d28f92efab43722748332d671d3571accc321d3be5c32d855",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "g(p1)",
+      "g(p2)"
+     ],
+     "v6": [
+      "t(pt)",
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v3 -> v0",
+      "momentum": "k1",
+      "arrow": "arrow v3 -> v0",
+      "loop_line": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v4",
+      "momentum": "k1 - p1 - p2 + pt + ptbar",
+      "arrow": "arrow v0 -> v4",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v2",
+      "momentum": "k2",
+      "arrow": "arrow v1 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v4 -> v1",
+      "momentum": "k2 + pt + ptbar",
+      "arrow": "arrow v4 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v6",
+      "momentum": "pt + ptbar",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e10",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v2 -> v3",
+      "momentum": "k1 - p1 - p2",
+      "arrow": "arrow v2 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v4",
+      "momentum": "-k1 + k2 + p1 + p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v5",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_137",
+     "v4": "V_137",
+     "v5": "V_36",
+     "v6": "V_137"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e9"
+     ],
+     "closed_quark_loop_words": [
+      [
+       "e12",
+       "e11",
+       "e9",
+       "e11"
+      ]
+     ],
+     "gauge_vertices": {
+      "v5": [
+       "e12",
+       "a1",
+       "a2"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "f7e8afd040e723c079a0051e1c0e774d",
+   "name": "D1942",
+   "control_for": "M2",
+   "cell": "gg-two_loop_born-1",
+   "cell_display_name": "D0373",
+   "inventory_family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+   "why": "planar partner of the six n_l^1 light-loop graphs (light-quark box with adjacent gluons meeting); cell name in the n_l^1 cell given in controls.json",
+   "expected_feature": "loop4_adjacent_pair_meets",
+   "route_sha256": "41bbe5b32f4105fc2d32ade2f67f95e2e373e7876c29d88d283d5cd0c0de493b",
+   "description": {
+    "external_legs": {
+     "v6": [
+      "g(p1)"
+     ],
+     "v2": [
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v1",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v5",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e7",
+      "field": "d quark",
+      "mass": "zero",
+      "between": "v4 -> v2",
+      "momentum": "k1",
+      "arrow": "arrow v4 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "d quark",
+      "mass": "zero",
+      "between": "v2 -> v5",
+      "momentum": "k1 + p2",
+      "arrow": "arrow v2 -> v5",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "between": "v3 -> v4",
+      "momentum": "k1 - k2 - p1",
+      "arrow": "arrow v3 -> v4",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "between": "v5 -> v3",
+      "momentum": "k1 - p1",
+      "arrow": "arrow v5 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v6",
+      "momentum": "-k2 - p1",
+      "arrow": "undirected",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_74",
+     "v3": "V_74",
+     "v4": "V_74",
+     "v5": "V_74",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e6"
+     ],
+     "closed_quark_loop_words": [
+      [
+       "e12",
+       "a2",
+       "e6",
+       "e11"
+      ]
+     ],
+     "gauge_vertices": {
+      "v6": [
+       "e11",
+       "e12",
+       "a1"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "518b31838eb9c44a3acb762ebe6bc433",
+   "name": "D0028",
+   "control_for": "M3",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0028",
+   "inventory_family": "two-loop-vertex-pure-gauge",
+   "why": "planar partner: same vertices and number of denominators as D0030-D0052; the adjoint four-cycle's adjacent (not opposite) off-cycle legs meet at the fifth vertex",
+   "expected_feature": "cycle4_adjacent_off_legs_meet",
+   "route_sha256": "35b8a20eb68c9e2ecc3448b392ae0e385aea14ed2391249c420e274d94baf761",
+   "description": {
+    "external_legs": {
+     "v2": [
+      "g(p1)"
+     ],
+     "v3": [
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v1",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v6",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e7",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v3 -> v2",
+      "momentum": "k1",
+      "arrow": "arrow v3 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v2 -> v5",
+      "momentum": "k1 + p1",
+      "arrow": "arrow v2 -> v5",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v4 -> v3",
+      "momentum": "k1 - p2",
+      "arrow": "arrow v4 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v5 -> v4",
+      "momentum": "k2",
+      "arrow": "arrow v5 -> v4",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v6",
+      "momentum": "-k1 + k2 + p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v5 -> v6",
+      "momentum": "k1 - k2 + p1",
+      "arrow": "undirected",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_35",
+     "v3": "V_35",
+     "v4": "V_35",
+     "v5": "V_35",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e6"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v2": [
+       "e7",
+       "e8",
+       "a1"
+      ],
+      "v3": [
+       "e7",
+       "e9",
+       "a2"
+      ],
+      "v4": [
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "v5": [
+       "e8",
+       "e10",
+       "e12"
+      ],
+      "v6": [
+       "e6",
+       "e11",
+       "e12"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "4dbcab2dd46b31f984a78fa2171fabd0",
+   "name": "D0042",
+   "control_for": "M3",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0042",
+   "inventory_family": "pure-gauge-gluon-self-energy",
+   "why": "same structure, different attachment: pure-gauge graph whose colour network contains an adjoint four-cycle (a ghost box) whose opposite off-cycle legs do not meet",
+   "expected_feature": "cycle4_opposite_off_legs_do_not_meet",
+   "route_sha256": "790be2ea879758175df2b45ccc327b9f3c600420f2c6e52e4afeedb72cc5f395",
+   "description": {
+    "external_legs": {
+     "v6": [
+      "g(p1)",
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v1",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v5",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e7",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v2 -> v3",
+      "momentum": "k1",
+      "arrow": "arrow v2 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v4 -> v2",
+      "momentum": "k1 - p1 - p2",
+      "arrow": "arrow v4 -> v2",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v6",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v4",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v3 -> v5",
+      "momentum": "k1 - k2",
+      "arrow": "arrow v3 -> v5",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v5 -> v4",
+      "momentum": "k1 - k2 - p1 - p2",
+      "arrow": "arrow v5 -> v4",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_35",
+     "v3": "V_35",
+     "v4": "V_35",
+     "v5": "V_35",
+     "v6": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e6"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v2": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "v3": [
+       "e7",
+       "e10",
+       "e11"
+      ],
+      "v4": [
+       "e8",
+       "e10",
+       "e12"
+      ],
+      "v5": [
+       "e6",
+       "e11",
+       "e12"
+      ],
+      "v6": [
+       "e9",
+       "a1",
+       "a2"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "6cfb27f3910aae8d04cfb655fc7df9fe",
+   "name": "D0063",
+   "control_for": "M3",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0063",
+   "inventory_family": "nonplanar-two-loop",
+   "why": "non-planar graph of the nonplanar-two-loop family with an adjoint four-cycle whose opposite off-cycle legs do not meet: non-planarity alone does not give a zero",
+   "expected_feature": "cycle4_opposite_off_legs_do_not_meet",
+   "route_sha256": "0a85c379a73a5d00d9aeb0a02fde7e986235dce3e5c9dba2ec9d79538a6b750b",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "g(p1)"
+     ],
+     "v3": [
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v1",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v1 -> v2",
+      "momentum": "-k1 - p1 - p2 + ptbar",
+      "arrow": "arrow v2 -> v1",
+      "loop_line": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v6",
+      "momentum": "k1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v5",
+      "momentum": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v5 -> v3",
+      "momentum": "-k1 + k2 - p1 - p2",
+      "arrow": "arrow v5 -> v3",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v3 -> v6",
+      "momentum": "-k1 + k2 - p1",
+      "arrow": "arrow v3 -> v6",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v4 -> v5",
+      "momentum": "k2",
+      "arrow": "arrow v4 -> v5",
+      "loop_line": true
+     },
+     {
+      "line": "e12",
+      "field": "ghost",
+      "mass": "zero",
+      "between": "v6 -> v4",
+      "momentum": "k2 - p1",
+      "arrow": "arrow v6 -> v4",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_137",
+     "v3": "V_35",
+     "v4": "V_35",
+     "v5": "V_35",
+     "v6": "V_35"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e8",
+      "e7"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v3": [
+       "e9",
+       "e10",
+       "a2"
+      ],
+      "v4": [
+       "e11",
+       "e12",
+       "a1"
+      ],
+      "v5": [
+       "e8",
+       "e9",
+       "e11"
+      ],
+      "v6": [
+       "e7",
+       "e10",
+       "e12"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  },
+  {
+   "id": "2c67a2af12656535378dc9bf326bcac2",
+   "name": "D0597",
+   "control_for": "four-gluon structures",
+   "cell": "gg-two_loop_born-0",
+   "cell_display_name": "D0597",
+   "inventory_family": "two-loop-vertex-pure-gauge",
+   "why": "partial zero: a pure-gauge two-loop vertex graph with one four-gluon vertex; of its three four-gluon colour structures one vanishes and two do not, so the graph is not a colour zero. It is the only shipped graph with a four-gluon vertex: it makes the per-structure rule and the 'dropped four-gluon structure' corruption test act on a shipped control (chosen from the independent reviewer's four-gluon controls)",
+   "expected_feature": "four_gluon_vertex",
+   "route_sha256": "2fbbe4252b8731d680fc07e7b6025340ae598555a1134d9b6186d68b6f110f05",
+   "description": {
+    "external_legs": {
+     "v2": [
+      "g(p1)"
+     ],
+     "v4": [
+      "g(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "between": "v0 -> v1",
+      "momentum": "-p1 - p2 + ptbar",
+      "arrow": "arrow v1 -> v0",
+      "loop_line": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v1 -> v5",
+      "momentum": "-p1 - p2",
+      "arrow": "undirected",
+      "loop_line": false
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v3",
+      "momentum": "k1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v2 -> v4",
+      "momentum": "-k1 + p1",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v4",
+      "momentum": "k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v3 -> v5",
+      "momentum": "k1 - k2",
+      "arrow": "undirected",
+      "loop_line": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "between": "v4 -> v5",
+      "momentum": "-k1 + k2 + p1 + p2",
+      "arrow": "undirected",
+      "loop_line": true
+     }
+    ],
+    "vertex_rules": {
+     "v0": "V_141",
+     "v1": "V_137",
+     "v2": "V_36",
+     "v3": "V_36",
+     "v4": "V_37",
+     "v5": "V_36"
+    },
+    "colour_reading": {
+     "open_top_line_word": [
+      "e6"
+     ],
+     "closed_quark_loop_words": [],
+     "gauge_vertices": {
+      "v2": [
+       "e7",
+       "e8",
+       "a1"
+      ],
+      "v3": [
+       "e7",
+       "e9",
+       "e10"
+      ],
+      "v4": [
+       "e8",
+       "e9",
+       "e11",
+       "a2"
+      ],
+      "v5": [
+       "e6",
+       "e10",
+       "e11"
+      ]
+     }
+    },
+    "conventions": "momenta from the first to the second vertex of 'between', in the basis k1, k2 (native loop momenta of this record), p1, p2, pt, ptbar; pH = p1 + p2 - pt - ptbar. Words list the gluon labels met along the fermion arrow (a1, a2 = the external gluons)."
+   }
+  }
+ ]
+}

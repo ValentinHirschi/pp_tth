@@ -1,0 +1,41 @@
+{
+ "schema": "gg-exact-colour-zero-graphs/provenance/1",
+ "sources": {
+  "repository": "pp_tth (public)",
+  "route_records": {
+   "file": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+   "commit": "72122649694f18539e6bfa98b0ceae8dffd02b49",
+   "gunzipped_sha256": "274c541839a8824c9be1b670aff9268f0c1aa06d94e80eb7991f85e0deee4994",
+   "content": "all 5678 fixed-label two-loop graphs of g g -> t tbar H with five active light flavours, generate_full_gg(model, 5, FullGrouping::Labelled); the 65 records used here are copied verbatim into fixtures/routes.json.gz",
+   "regenerated": "the file was regenerated with the unchanged generator (examples/two_loop_family_inventory.rs, `two_loop_family_inventory gg 5 OUT.json full-labelled`, feynkit revision cd79757a5285b44dbe29feed37040a731ace795e) and the output is byte-identical (same SHA-256); the generator sources (src, examples/two_loop_family_inventory*, Cargo.toml, Cargo.lock) are unchanged between 7212264 and the origin/main commit below"
+  },
+  "inventory_cells": {
+   "files": "dashboard/remaining/gg-two_loop_born-0-items.jsonl (3313 graphs, n_l^0) and dashboard/remaining/gg-two_loop_born-1-items.jsonl (443 graphs, n_l^1)",
+   "commit": "440318c38fd63daf732620331b32eb8a0b27a344 (origin/main when the package was prepared for release)",
+   "use": "inventory_family, cell_display_name and inventory_status_as_of_commit in selection.json are read from these files at the commit above (ids, names and families are the same at faabd72, where the package was built). The statuses are a snapshot of that commit only: they change as the campaign proceeds, and verify.py checks no status"
+  },
+  "cross_reference": {
+   "package": "benchmarks/gg-light-massless72",
+   "commit": "e53bf43de56272379ec5d097100784e9826ae771 (an ancestor of origin/main)",
+   "use": "its routes fixture contains the six n_l^1 graphs of this package (cell names D0374, D0377, D0380, D0383, D0387, D0390) as its six non-planar zero-colour graphs"
+  }
+ },
+ "package_files_sha256": {
+  "README.md": "c6246930a63701d8024205844d99dcd45e49aae8e9f59ca7372b352378f70ca1",
+  "build.py": "4b93327b3674273632a6a9aa9c665a3b5d945cab55bebb76550017a33c4a5095",
+  "catalogue-entry.json": "11cef519cc91254fdb81df47523bc6f5a329e2594d9dcf8c14e3248a9eed8e52",
+  "colour_exact.py": "8a035a3ab9bbea44e4839e348fe66a6bffbd86a256e51065e09a0e2117b203fc",
+  "colour_generators.py": "4f6498a3b930e7a6f493780c0d7bae78dff90edf4612ed27cad04f0c9423ec0b",
+  "controls.json": "720a18b1fbd0d5bdb30a0146d4fee445633f1a222f2e044b366b7eba87cc6bd5",
+  "fixtures/routes.json.gz": "de1e145fc0dd5c322d845c27d339fcd896ac52bf2d86329dc94f3772ceda8a90",
+  "graphs.json": "34a283dfbc3a998ff551fbd8482da1093f647d45d0a75094dfdf1eb2cc74fc81",
+  "mechanism.py": "18a254c29b815af789fdeb9a8292685aa8133855729cd793bcdf29379d058a80",
+  "provenance.py": "f5d04f2238543938de4b5b1f82f04eba26fad8f0f82dfa68de38d1915cf73f53",
+  "results.json": "c1e1e634f0bb06664caf099a0a4706eafa7a441e25c7432b179b70a39f250773",
+  "review/independent-review.json": "3b7acd852aa400e9d71bfcb10bb0f95698232e6a5b81e4df54bee4ff6a35c386",
+  "scaleless_newton.py": "09a7f274efb63280ab9a6bc5eddaf912c9bd4a4dd359498d91c3b8b7450527ad",
+  "selection.json": "e6196a48fc9c245cc4d81815faa4a971d8899063037214b16b74b4ce76c5878e",
+  "sweep-results.json": "5d25a9fe3b63ca856774e0b1097bd04ec086a188f2d4008710a33c10462b03e6",
+  "verify.py": "6af1c033aad92c22315595ff73f1f1905573d42bdae173a7e05c7f0b5af6e699"
+ }
+}

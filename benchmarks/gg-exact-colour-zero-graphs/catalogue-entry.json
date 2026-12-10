@@ -1,0 +1,66 @@
+{
+ "schema": "gg-exact-colour-zero-graphs/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward. Dashboard wording: 50 gg n_l^0 graphs (24 nonplanar-two-loop, 12 coupled-top-loop-higgs-on-loop, 6 coupled-top-loop-higgs-on-open-line, 8 two-loop-vertex-pure-gauge) have an SU(N) colour tensor that vanishes identically in N, so each graph is exactly zero for every N, kinematic point, scheme and gauge parameter; six further gg n_l^1 graphs with vanishing colour are already complete via benchmarks/gg-light-massless72 (e53bf43) and are only cross-referenced here.",
+ "sources": [
+  {
+   "id": "ggzero56-readme",
+   "title": "g g exact colour-zero graphs 56 · README: 56 two-loop gluon-channel graphs (50 gg n_l^0, 6 gg n_l^1) whose SU(N) colour tensor vanishes identically in N, so each graph is exactly zero; none has a four-gluon vertex; three mechanisms (open top line, closed quark loop with four attachments, adjoint four-cycle) with paper derivations; 10 controls (D0597 with a four-gluon vertex added at release); completeness sweep over all 3756 graphs of the two cells; the 6 n_l^1 graphs are a cross-reference to gg-light-massless72 (e53bf43), not counted again; statuses as of commit 440318c; independent review",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-graphs",
+   "title": "g g exact colour-zero graphs 56 · the 56 graphs: stable ids, names, cell, inventory family, mechanism, lines, momenta, vertices, colour words",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/graphs.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-controls",
+   "title": "g g exact colour-zero graphs 56 · the 10 non-vanishing control graphs (9 from the producer, D0597 with a four-gluon vertex from the independent reviewer's controls) with their expected failure",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/controls.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-results",
+   "title": "g g exact colour-zero graphs 56 · verifier record: exact general-N projections (method A) and explicit generators at N = 2, 3, 4 (method B) for the 56 and the 10 controls, mechanisms, control features",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-sweep",
+   "title": "g g exact colour-zero graphs 56 · completeness sweep record over all 3756 graphs of gg n_l^0 and n_l^1: cell sizes, the 56 colour-zero ids, four-gluon counts (547, 119 partial, none zero), scaleless counts",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/sweep-results.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-verify",
+   "title": "g g exact colour-zero graphs 56 · verifier: every check from the package alone, optional --sweep over the public native-five file; numpy optional (exact checks run with the standard library); checks no inventory status",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-selection",
+   "title": "g g exact colour-zero graphs 56 · hand-checked input: the 56 with cell, family, inventory status as of commit 440318c, mechanism and bookkeeping; the 10 controls with reasons",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/selection.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-routes",
+   "title": "g g exact colour-zero graphs 56 · the 66 route records (56 graphs, 10 controls), verbatim from the public native-five file (commit 7212264)",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/fixtures/routes.json.gz",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-review",
+   "title": "g g exact colour-zero graphs 56 · the independent review (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate), byte-identical copy",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/review/independent-review.json",
+   "revision": null
+  },
+  {
+   "id": "ggzero56-provenance",
+   "title": "g g exact colour-zero graphs 56 · SHA-256 of every package file, the source commits and the regeneration provenance",
+   "path": "benchmarks/gg-exact-colour-zero-graphs/provenance.json",
+   "revision": null
+  }
+ ]
+}
