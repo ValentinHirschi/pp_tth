@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "18c52c10828a2a41217593cd54773e20866a5c61",
+  "revision": "ee0e42ec25b14685e210316ff8815b7691579a03",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -3515,6 +3515,144 @@
       "title": "gg closed-Higgs open-top boxes 24 (class D) · README at 18c52c1: one added cross-link line to the 3t1g cut check; values, allowances and the D4813 exception unchanged",
       "path": "benchmarks/gg-closed-higgs-open-top-boxes/README.md",
       "revision": "18c52c10828a2a41217593cd54773e20866a5c61"
+    },
+    {
+      "id": "qhb-readme",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · README at 0f5fafb: 'Read this first' disclosures (gauge dependence, bare, cell open, private parent census, empirical class (a) allowances corrected by 2, class (a) ε¹ withheld, 1 TeV mass convention, calibrations), headline tables, allowance, class (b) precision, checks, controls, costs",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/README.md",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-results",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · results: census of the 156 single-heavy graphs, the 23 graphs, selections per event × scale with orders, raw/exp [2Re, 2Im], class (a) allowance and class (b) δ, error model, review summary, 23 checks",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/results.json",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-verify",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · standard-library decimal verifier: regenerates results.json and every README table, 15 negative controls, --self-test with 15 corruptions",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/verify.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-build",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · release computation from the shipped fixtures (route B, error model, assembly)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/build.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-census",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · standard-library census of the 156 single-heavy route records",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/census.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-decnum",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · 60-digit decimal numerics used by build.py and verify.py",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/decnum.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-tables",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · README table generator",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/tables.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-costs",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · timings: build, verify, self-test, native route C, producer hand-off",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/costs.json",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-controls",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · the 15 deliberate mutations and the checks each must fail",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/controls.json",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-provenance",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · sha256 pins of package files, fixtures and public inputs",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/provenance.json",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-producer",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · producer's route-A per-graph values (central values enter as this fixture)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/producer-values.json.gz",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-routes",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · route records of the 156 single-heavy graphs plus one control route",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-native",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · native route C cross-check with and without the causal-log fix",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/native-crosscheck.json.gz",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-review-fixture",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · the independent review's findings used by the package",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/fixtures/review-findings.json",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "qhb-causal",
+      "title": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · verbatim copy of the public massive-bubble kernel with the two lines marked # CAUSAL (branch-cut fix)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains/native/causal_log.py",
+      "revision": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63"
+    },
+    {
+      "id": "n149-readme",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · README at ee0e42e (release 0ddfcb6 with its 2026-12-10 corrections): values, poles, conventions, uncertainty tiers, double counting, coverage 30/36, gates, costs",
+      "path": "reduction/sector247_common_native149_101/README.md",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-projections",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · projections: Laurent series of total/induced/direct per master source (s4, s0, bank, analytic), comparisons, coverage, controls, uncertainties",
+      "path": "reduction/sector247_common_native149_101/projections.json",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-release-py",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · standard-library replay (regenerates projections.json)",
+      "path": "reduction/sector247_common_native149_101/release.py",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-tests",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · 51 tests including 48 corruption controls",
+      "path": "reduction/sector247_common_native149_101/test_release.py",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-provenance",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · pins and costs kept separate",
+      "path": "reduction/sector247_common_native149_101/provenance.json",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-review",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · the independent review's frozen blind predictions and unblinding",
+      "path": "reduction/sector247_common_native149_101/review.json",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n149-manifest",
+      "title": "Native 247 → 149, 101 · T1[17], T1[22] · sha256 of every package file",
+      "path": "reduction/sector247_common_native149_101/MANIFEST.sha256",
+      "revision": "ee0e42ec25b14685e210316ff8815b7691579a03"
+    },
+    {
+      "id": "n2386-readme-docfix",
+      "title": "Native 247 → 23, 86 · README at 4be7303: frozen mass constant printed as 4877960949324185/2⁴⁸ = 17.329998589 GeV, with a dated correction note (docs only)",
+      "path": "reduction/sector247_common_native23_86/README.md",
+      "revision": "4be7303ca17982292a8d0f974f3cd69e7b1b6c7c"
     }
   ],
   "milestones": [
@@ -3576,7 +3714,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "All UV-renormalized poles and the 50-graph mixed light–top finite coefficient are available. The six light boxes now have an independently checked subtotal for 2,049 distinct direct integrals at P. An independent evaluation checked all 309 additional kernels and the 1,986- and 2,049-key signed sums. The full linear finite coefficient is open.",
-      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0937+D0939 per light flavour raw finite +0.007167698852780776 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0937+D0939 per light flavour raw finite −1.210293326443612 × 10⁻⁴ and +4.15747760951144 × 10⁻³ GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0937+D0939 per light flavour raw finite −1.780576573466125 × 10⁻³ and +7.198727177754327 × 10⁻⁴ GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added.",
+      "scope": "The 63 sector-151 additions are included once in the 2,049. Higher-sector weights induced by IBP and 10,672 non-scaleless direct requests remain outside the six-box subtotal. Mask 215 has a separately scoped D0937/D0939 projection. The 31 new top-current graphs give 101 distinct IDs with the earlier 70 at both archived 500 GeV scales. Their selected graph result has a fixed external polarization reference. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for D0937 + D0939 per massless flavour. Its proper lower sectors and other sources of 245 remain open. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0937+D0939 per light flavour raw finite +0.007167698852780776 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0937+D0939 per light flavour raw finite −1.210293326443612 × 10⁻⁴ and +4.15747760951144 × 10⁻³ GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0937+D0939 per light flavour raw finite −1.780576573466125 × 10⁻³ and +7.198727177754327 × 10⁻⁴ GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added. Later (2026-12-10; release 0ddfcb6 of 2026-12-09, corrections ee0e42e): the complete grouped classes on T1[17] (native 149) and T1[22] (native 101) at 500 GeV only, D0937+D0939 per light flavour raw finite +1.716029228242 × 10⁻³ and +1.131125124818 × 10⁻³ GeV⁻² (n149 records, never added). For parent 247 alone 30 of 36 lower directions are now public; rows 5–10 and all exterior parents remain outside this public union, so no physical 247 or channel total exists.",
       "event": "Archived 500 GeV event, mₜ = 173.3 GeV.",
       "convention": "Bare, unaveraged HV 2 Re Σ B†GM per light flavour in GeV⁻², 16 helicities and SU(3) colour sum, unit couplings. The two finite columns use the raw measure and its product with exp(2γᴱε).",
       "measurements": [
@@ -3802,7 +3940,9 @@
         "f4l-readme",
         "f4l-projections",
         "n2386-readme",
-        "n2386-projections"
+        "n2386-projections",
+        "n149-readme",
+        "n149-projections"
       ]
     },
     {
@@ -3812,7 +3952,7 @@
       "observable": "two_loop_born",
       "status": "partial",
       "summary": "The 36 gluon and ghost self-energy insertions have a finite bare result. D0496 has selected all-helicity scalar-sector projections, including the mask-223 contribution to mask 215. The UV addition for one closed top loop is complete through ε⁰. The bare single-heavy open-line Higgs current now has 33 signed graphs at five events. The complete bare and UV-renormalized single-heavy terms are open, as are the remaining finite graph families and higher-sector weights. Check 6a4f050 (2026-12-09) independently re-derives the 8 V2 and 8 V3 of these 32 graphs at both events and leaves every value, u and coverage statement unchanged.",
-      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) had released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes had no released value. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0496 raw finite +2.799963023411247 × 10⁻⁴ and +8.798805317971063 × 10⁻² GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0496 raw finite −1.031757227185662 × 10⁻² and −4.539904910076492 × 10⁻² GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added. Release b5dddce (2026-12-09; disclosure corrections 548d4b9 and 930caa5, no value changed) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 28 class-B closed-Higgs open-top Abelian vertex graphs (V1/V2/V3 = 12/8/8) at both events and scales, with an internal-convergence allowance that is not an independent uncertainty (independently supported to about 1.3 × 10⁻⁹ relative at 500 GeV and 9 × 10⁻¹⁴ at 1 TeV); Class B alone depends on the gluon polarisation reference, and it is never added to any other set. After it, all 92 open-top routes (A8 + B28 + C32 + D24) and all 180 closed-Higgs routes (52 + 18 + 18 + 92) have released class tables, and 241 of the 1,019 single-heavy routes (33 + 28 + 180); the 778 coupled routes have no released value. These are membership counts by directed ID, not a physical total (b28 records).",
+      "scope": "The constant at nₕ = 1 includes the pure gauge term and closed-top terms. D0496 is one zero-light graph. An inclusive 2 TeV CDR single-pole discrepancy is recorded separately. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 44 directed graphs. The independently checked 247 → 215 and 254 → 222 feeds supply separate fixed row pairs. Their nine shared lower rows and open daughters prevent a whole-word total. The rank-two masks 94 and 158 are nested in the earlier fixed-chart contributions at 500 GeV. Their rank-3 maps (fd9f0cb) are likewise overlaps at 500 GeV, with zero new amplitude increment. The 247 → 245 daughter now supplies T1[85,86] for the zero-light graph D0496. Its proper lower sectors and other sources of 245 remain open. The single-heavy 33 routes account for the open-H bubble and directed triangles. Their fixed-event bare interference is separate from the heavy UV counterterm. Mask 220 now adds 518 newly covered rank ≤ 5 words at 500 GeV for D0937+D0939 and D0496 through its named source chain. Sixty rank-six words, other parent feeds and other graphs remain open, so the whole mask-220 term is not complete. The 28 single-heavy gluon/ghost graphs join the 33 to give 61 factorised open-Higgs routes at five events. At that release 958 single-heavy routes remained, and the 28 and 61 sums depend on the gluon polarisation reference. Release 2268296 adds the bare finite Born interference of 52 of the 180 closed-Higgs routes (26 gluon + 26 ghost vacuum-polarization insertions) at 500 GeV and 1 TeV, both scales; it is a separate, reference-dependent subset, disjoint from and never added to the 61 (no physical 113), and 906 single-heavy routes then remained uncomputed. Release 89e6d07 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 8 internal open-top self-energies (Class A of the 92 closed-Higgs routes with an open top in the second loop) at the same events and scales. They are disjoint from the 52, the 61, the 84 other open-top routes (28 + 32 + 24), the 18 + 18 vertex and contact routes and the 778 coupled routes, depend on gauge and polarisation reference, and are never added to any of them; 898 single-heavy routes (84 + 18 + 18 + 778) then still had no released value. Release 01434fb adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs gluon/ghost triangle-vertex routes (6 gluon + 12 ghost) at the same events and scales, with componentwise radii; they are a distinct family from the 52 VP, the 18 four-gluon contacts and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 880 single-heavy routes (84 + 18 + 778) had no released value. Release 9740de1 adds the fixed native-247 row's combined-class projections onto the 16 five-line T1 rows 39–46, 53/54 and 68–73 at 500 GeV, with complete daughter sets and fixed 245/215 mother bases. With rows 78/79 and 85/86, 20 of 36 lower directions were projected at 9740de1 (still 20 at f0d0124); rows 5–10, 17–26 and all exterior parents were then open, so no physical 247 total existed. Rows 39–46 replace, and are never added to, the 215-only shares of the 247 → 215 whole-word diagnostic. Release 19b1aa0 adds direct scalar controls of the two masters T1[45,46] (native mask 214, T1 sector 94) under fixed coefficients; it adds no Born increment and no direction, so 20 of 36 stayed unchanged. Release e0d4d6f adds direct scalar controls of T1[39–44] (native masks 213, 87 and 151) at three charts; it likewise adds no Born increment and no direction. Release bd1fb45 adds the complete grouped class of the same fixed signed 247 row on the two four-line directions T1[23] and T1[24] (native 165, T1 sector 149; sources 245, 231, 183 through mids 167, 181, 229) at 500 GeV: D0496 raw finite +0.3203731228289699 GeV⁻² (n165 records). At bd1fb45 it made 22 of 36 lower directions public; rows 5–10, 17–22, 25, 26 and all exterior parents then had no public value, so no physical 247 total existed. The private mask-231 rows-23/24 values are an order-dependent share contained in this class and are never added. Release 3efff40 adds the bare 2⟨B|M⁽²⁾⟩ through ε¹ of the 18 closed-Higgs four-gluon contact-bubble routes (8 scaleless, 2 zero only at the nominal reference, 8 active) at the same events and scales, with componentwise u; they are disjoint from the 52 VP, the 18 triangle vertices and the 92 open-top routes, depend on gauge and polarisation reference, and are never added to any other set. After it, 862 single-heavy routes (84 + 778) had no released value. Release 5473a14 (with 759b99e, 2026-12-09) independently checks the six heavy-top box class of the UV addition's mass insertion (central and m∂/∂M through ε², both events); every shift is ≤ 2.7 × 10⁻⁴ of the modelled error and released values are unchanged. Release ae36ad8 (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁰ (ε¹ not claimed) of the 24 class-D closed-Higgs open-top boxes (1t3g 8, 2t2g 4 divergent + 4 finite, 3t1g 8) at both events and scales, with empirical componentwise allowances; they are disjoint from the 8 Class-A self-energies, the 52 VP, the 18 triangle vertices and the 18 contacts, depend on gauge and polarisation reference, and are never added to any other set. After it, 120 of the 180 closed-Higgs routes (32 of the 92 open-top: A8 + D24) had released class tables; the 60 open-top routes of classes B/C and the 778 coupled routes had no released value. Release 66a4f6b (2026-12-09) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 32 class-C closed-Higgs open-top non-Abelian vertex graphs (V1/V2/V3/V4 = 12/8/8/4; 28 three-gluon, 4 four-gluon contact triangles) at both events and scales, with componentwise empirical u; they are disjoint from every other released class, depend on gauge and polarisation reference, and are never added to any other set. After it, 152 of the 180 closed-Higgs routes (64 of the 92 open-top: A8 + D24 + C32) had released class tables; the 28 Abelian open-top routes of class B and the 778 coupled routes had no released value. Release ae42e20 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the four-line directions T1[18,19] (native 212, T1 sector 86; parents 245, 246, 215) and T1[25,26] (native 228, T1 sector 150; parents 245, 246, 231) at 500 GeV only: D0496 raw finite +2.799963023411247 × 10⁻⁴ and +8.798805317971063 × 10⁻² GeV⁻² (four-line records). For parent 247 alone 26 of 36 lower directions are public; rows 5–10, 17, 20–22 and all exterior parents remain outside this public union, so no physical 247 total exists. The 215-only share of rows 18/19 is already contained in the 247 → 215 whole-word diagnostic and is never added; single-parent shares are ordering-dependent and unpublished. Release 6a418f3 (2026-12-09) adds the complete grouped classes of the same fixed signed 247 row on the single-master directions T1[20] (native 23, T1 sector 89; sources 215, 183, 119) and T1[21] (native 86, T1 sector 90; sources 246, 215, 119) at 500 GeV only: D0496 raw finite −1.031757227185662 × 10⁻² and −4.539904910076492 × 10⁻² GeV⁻² (n2386 records). The 26/36 above dates from ae42e20 (#246); for parent 247 alone 28 of 36 lower directions are now public; rows 5–10, 17, 22 and all exterior parents remain outside this public union, so no physical 247 or channel total exists. Single-parent shares are ordering-dependent ledgers and are never added. Release b5dddce (2026-12-09; disclosure corrections 548d4b9 and 930caa5, no value changed) adds the bare 2⟨B|M⁽²⁾⟩ through ε⁺¹ of the 28 class-B closed-Higgs open-top Abelian vertex graphs (V1/V2/V3 = 12/8/8) at both events and scales, with an internal-convergence allowance that is not an independent uncertainty (independently supported to about 1.3 × 10⁻⁹ relative at 500 GeV and 9 × 10⁻¹⁴ at 1 TeV); Class B alone depends on the gluon polarisation reference, and it is never added to any other set. After it, all 92 open-top routes (A8 + B28 + C32 + D24) and all 180 closed-Higgs routes (52 + 18 + 18 + 92) have released class tables, and 241 of the 1,019 single-heavy routes (33 + 28 + 180); the 778 coupled routes have no released value. These are membership counts by directed ID, not a physical total (b28 records). Later (2026-12-10; release 0ddfcb6 of 2026-12-09, corrections ee0e42e): the complete grouped classes on T1[17] (native 149) and T1[22] (native 101) at 500 GeV only, D0496 raw finite −4.666052778919 × 10⁻² and +1.972538019023 × 10⁻² GeV⁻² (n149 records, never added). For parent 247 alone 30 of 36 lower directions are now public; rows 5–10 and all exterior parents remain outside this public union, so no physical 247 or channel total exists.",
       "event": "Bare graph projections use the archived 500 GeV event (mₜ = 173.3 GeV). The separate UV addition covers that event and the published 1 TeV event (mₜ = 175 GeV), each at μ = mₜ and μ = 1 GeV.",
       "convention": "The tabulated graph projections use bare HV Born interference in Feynman gauge, μ = mₜ, unit couplings and no initial-state average. The signed, Born-normalized UV sums are tabulated in Validation & stability.",
       "measurements": [
@@ -4159,7 +4299,9 @@
         "n2386-readme",
         "n2386-projections",
         "b28-readme",
-        "b28-results"
+        "b28-results",
+        "n149-readme",
+        "n149-projections"
       ]
     },
     {
@@ -4805,7 +4947,7 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "open",
-      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open.",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)); the cell stays open.",
       "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs.",
       "measurements": [
         {
@@ -4851,7 +4993,9 @@
         "dh-census",
         "dh-census-ids",
         "hh-release",
-        "hh-results"
+        "hh-results",
+        "qhb-readme",
+        "qhb-results"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
@@ -67180,7 +67324,7 @@
       "id": "n2386-mass",
       "kind": "internal",
       "label": "Native 247 → 23 and 86 · binary64 versus decimal 173.3 prefactor shift and the superseded ≈17.33 GeV comparator",
-      "summary": "Central values use decimal mₜ = 1733/10. The replay regenerates both full series with float(173.3) = 3048725841497293/2⁴⁴; only the explicit 1/mₜ of the native phase changes (relative −1/15243629207486465 ≈ −6.56 × 10⁻¹⁷). Signed shift, binary64 − decimal, finite raw: T1[20] nₗ⁰ +6.76844872794 × 10⁻¹⁹, nₗ¹ +1.16807916883 × 10⁻¹⁹; T1[21] nₗ⁰ +2.97823100279 × 10⁻¹⁸, nₗ¹ −4.72244967374 × 10⁻²⁰ GeV⁻². This controls one explicit external prefactor, not any other degree-0/1 binary64 effect of the numerators (unmeasured). Superseded reviewer statements (originals kept byte-identical and hash-pinned): the frozen blind predictions' binary64 series used 4877960949324185/2⁴⁴ ≈ 17.33 GeV, ten times too small (reproduced as that wrong rescaling to 4.8 × 10⁻²⁸); the spin file's 0.0928582 and 0.408591 follow from it; the report's 4.230 × 10⁻¹⁹ and 1.861 × 10⁻¹⁸ match neither. Valid: all 72 decimal-mₜ blind values (plus 12 exact ε⁻⁴ zeros) and the absolute values of the review milestone's mt_decimal_vs_binary64 entries.",
+      "summary": "Central values use decimal mₜ = 1733/10. The replay regenerates both full series with float(173.3) = 3048725841497293/2⁴⁴; only the explicit 1/mₜ of the native phase changes (relative −1/15243629207486465 ≈ −6.56 × 10⁻¹⁷). Signed shift, binary64 − decimal, finite raw: T1[20] nₗ⁰ +6.76844872794 × 10⁻¹⁹, nₗ¹ +1.16807916883 × 10⁻¹⁹; T1[21] nₗ⁰ +2.97823100279 × 10⁻¹⁸, nₗ¹ −4.72244967374 × 10⁻²⁰ GeV⁻². This controls one explicit external prefactor, not any other degree-0/1 binary64 effect of the numerators (unmeasured). Superseded reviewer statements (originals kept byte-identical and hash-pinned): the frozen blind predictions' binary64 series used 4877960949324185/2⁴⁴ ≈ 17.33 GeV, ten times too small (reproduced as that wrong rescaling to 4.8 × 10⁻²⁸); the spin file's 0.0928582 and 0.408591 follow from it; the report's 4.230 × 10⁻¹⁹ and 1.861 × 10⁻¹⁸ match neither. Valid: all 72 decimal-mₜ blind values (plus 12 exact ε⁻⁴ zeros) and the absolute values of the review milestone's mt_decimal_vs_binary64 entries. Correction (2026-12-09, 4be7303): this row copied the reviewer's frozen mass constant from the T1[20,21] README as 4877960949324185/2⁴⁴; the correct exponent is 2⁴⁸, i.e. 4877960949324185/2⁴⁸ = 17.329998589 GeV (projections.json MT_FROZEN = 4877960949324185/281474976710656). It was a prose typo only; no published number changed.",
       "scope": "One explicit prefactor; a tiny tier-2 effect, far below every numerator diagnostic.",
       "event": "Archived 500 GeV chart only.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
@@ -67259,7 +67403,8 @@
       "source_ids": [
         "n2386-projections",
         "n2386-readme",
-        "n2386-review"
+        "n2386-review",
+        "n2386-readme-docfix"
       ]
     },
     {
@@ -67494,7 +67639,7 @@
       "id": "n2386-coverage",
       "kind": "internal",
       "label": "Native 247 · public coverage of the 36 T1 rows below T1 223: 26/36 at 5623f7e, 28/36 after 6a418f3",
-      "summary": "Recomputed by the dashboard steward from the Git objects (not from the release text): at 5623f7e the public union is the sixteen five-line rows 39–46, 53, 54, 68–73 (9740de1), 18/19 and 25/26 (ae42e20), 23/24 (native 165), 78/79 (sector 215) and 85/86 (sector-245 feed) = 26/36, the same 26 as at ae42e20 (posted in #246). Release 6a418f3 adds 20 and 21: 28/36. Open public rows: 5–10, 17, 22. In-progress private work is never counted and no inference about it is made. Physical totals remain blocked by the open rows and by every parent outside the 247 row; no channel total is formed.",
+      "summary": "Recomputed by the dashboard steward from the Git objects (not from the release text): at 5623f7e the public union is the sixteen five-line rows 39–46, 53, 54, 68–73 (9740de1), 18/19 and 25/26 (ae42e20), 23/24 (native 165), 78/79 (sector 215) and 85/86 (sector-245 feed) = 26/36, the same 26 as at ae42e20 (posted in #246). Release 6a418f3 adds 20 and 21: 28/36. Open public rows: 5–10, 17, 22. In-progress private work is never counted and no inference about it is made. Physical totals remain blocked by the open rows and by every parent outside the 247 row; no channel total is formed. Later (2026-12-10): release 0ddfcb6 (corrections ee0e42e) adds 17 and 22: 30/36; open rows 5–10 (n149-coverage).",
       "scope": "Public Git objects only; parent 247 alone. All 18 matrix statuses unchanged.",
       "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
@@ -67528,7 +67673,8 @@
         "n2386-provenance",
         "n2386-provenance-py",
         "n2386-readme",
-        "n2386-projections"
+        "n2386-projections",
+        "n149-projections"
       ]
     },
     {
@@ -70260,6 +70406,1309 @@
             "d3c-costs",
             "mp50fix_corrected_module_N128",
             "elapsed_s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhb-disclosures",
+      "kind": "internal",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · read first: Feynman-gauge subset, bare, added to nothing; class (a) through ε⁰ with empirical allowances (corrected ×2); class (b) through ε¹; cell open",
+      "summary": "First bare two-loop values in the quark-channel n_l⁰ cell: the 23 reducible graphs with a closed top bubble on the s-channel gluon, class (a) 11 graphs (top bubble × one-loop open-top current) and class (b) 12 graphs (top bubble × one-loop incoming q q̄ g vertex, Abelian 2 or with a g g g vertex 2, or gluon 4 or ghost 4 bubble). Read first: (1) the class and every sub-selection are gauge dependent (Feynman gauge with ghosts); gluon and ghost chains only together; (2) bare, added to nothing; (3) the cell stays open: 133 of the 156 single-heavy graphs (77 closed-Higgs, 56 coupled) and all 477 pure-gauge graphs have no value; (4) the parent 728-route census is private (unmerged generator change) and under a separate audit, pinned only by sha256 and trace counts; (5) the class (a) allowances are empirical internal-convergence variations, not rigorous bounds, and the producer's were too small by a factor 2 (corrected); (6) class (a) is released through ε⁰ only: ε¹ is withheld for all 11 graphs and every selection containing them, with no independent check of class (a) at ε¹; class (b) is released through ε¹; (7) the n_l n_h calibration (C3) is quoted, not re-run by the package.",
+      "scope": "Not established: gauge independence; any value for the other 133 single-heavy or 477 pure-gauge graphs; the parent census; class (a) at ε¹; an independent check of the class (a) finite part beyond the public light release's checks of the same one-loop kernels; rigour of the class (a) allowances; C3 re-run; UV renormalisation. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-readme",
+        "qhb-results",
+        "qhb-routes",
+        "qhb-census"
+      ],
+      "measurements": [
+        {
+          "label": "Single-heavy graphs in the one-flavour inventory",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "single_heavy_total"
+          ]
+        },
+        {
+          "label": "Graphs in this class",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "class_size"
+          ]
+        },
+        {
+          "label": "Class (a): light siblings in qqbar-bridge-top-current",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "public_light_siblings",
+            "top_current_11"
+          ]
+        },
+        {
+          "label": "Class (b): light siblings in qqbar-bridge-partners",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "public_light_siblings",
+            "partners_12"
+          ]
+        },
+        {
+          "label": "Single-heavy closed-Higgs graphs without a value",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "partition_of_156",
+            "closed-Higgs"
+          ]
+        },
+        {
+          "label": "Single-heavy coupled graphs without a value",
+          "kind": "count",
+          "unit": "graphs",
+          "ref": [
+            "qhb-results",
+            "census",
+            "partition_of_156",
+            "coupled"
+          ]
+        },
+        {
+          "label": "Pure-gauge graphs (no closed quark) without a value",
+          "kind": "count",
+          "unit": "graphs",
+          "value": 477,
+          "detail": "Steward count from results.json at 0f5fafb. light0_top0_* trace counts of the private 728-route inventory."
+        },
+        {
+          "label": "Parent inventory routes (private, sha256-pinned)",
+          "kind": "count",
+          "unit": "routes",
+          "ref": [
+            "qhb-results",
+            "census",
+            "full_inventory",
+            "full_inventory_routes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhb-values",
+      "kind": "internal",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · ε⁰ values at 500 GeV and 1 TeV (raw, μ = mₜ), class (a), class (b) and all 23",
+      "summary": "Raw measure, μ = mₜ, ε⁰ 2Re in GeV⁻²: 500 GeV: (a) +2.5466285481 × 10⁻⁶ ± 1.3 × 10⁻¹², (b) +1.0407469601 × 10⁻⁵ ± 3.3 × 10⁻²⁰, all 23 +1.2954098150 × 10⁻⁵; 1 TeV: (a) +8.9649010361 × 10⁻⁹ ± 2.5 × 10⁻¹², (b) +2.4566148040 × 10⁻⁷ ± 2.9 × 10⁻²¹, all 23 +2.5462638144 × 10⁻⁷. Class (a) uncertainties are the corrected empirical allowance, class (b) δ = max(|route A − route B|, 3 × 10⁻¹⁵ × largest physical coefficient), all 23 their sum (componentwise). The 2Im parts, μ² = 1 GeV², the exp measure, ε⁻⁴…ε⁻¹ and class (b) ε¹ are in results.json. The central values are the producer's route A, shipped as a fixture; the verifier reproduces them by an independent route B (qhb-checks).",
+      "scope": "Values of a gauge-dependent subset, not a physical number. Class (a) and all-23 ε¹ withheld. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-results",
+        "qhb-readme",
+        "qhb-producer"
+      ],
+      "measurements": [
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · class (a)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "a_top_current_11",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · class (a) · corrected empirical allowance",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "a_top_current_11",
+            "allowance",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · class (a)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "a_top_current_11",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · class (a) · corrected empirical allowance",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "a_top_current_11",
+            "allowance",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · class (b)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "b_partners_12",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · class (b) · δ",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "b_partners_12",
+            "delta",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · class (b)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "b_partners_12",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · class (b) · δ",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "b_partners_12",
+            "delta",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · all 23",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "all_23",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Re · all 23 · allowance (a) + δ (b)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "all_23",
+            "allowance",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · all 23",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "all_23",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε⁰ 2Im · all 23 · allowance (a) + δ (b)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "all_23",
+            "allowance",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · class (a)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "a_top_current_11",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · class (a) · corrected empirical allowance",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "a_top_current_11",
+            "allowance",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · class (a)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "a_top_current_11",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · class (a) · corrected empirical allowance",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "a_top_current_11",
+            "allowance",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · class (b)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "b_partners_12",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · class (b) · δ",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "b_partners_12",
+            "delta",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · class (b)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "b_partners_12",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · class (b) · δ",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "b_partners_12",
+            "delta",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · all 23",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "all_23",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Re · all 23 · allowance (a) + δ (b)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "all_23",
+            "allowance",
+            "raw",
+            4,
+            0
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · all 23",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "all_23",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "1 TeV, μ = mₜ · raw ε⁰ 2Im · all 23 · allowance (a) + δ (b)",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "authors_mu_mt",
+            "all_23",
+            "allowance",
+            "raw",
+            4,
+            1
+          ]
+        },
+        {
+          "label": "500 GeV, μ = mₜ · raw ε¹ 2Re · class (b)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "qhb-results",
+            "selections",
+            "archived_mu_mt",
+            "b_partners_12",
+            "raw",
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhb-allowance",
+      "kind": "internal",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · class (a) allowance: empirical, corrected by a factor 2 after the review; quoted with the independently measured agreement",
+      "summary": "The class (a) allowance is the componentwise maximum of internal-convergence variations of the one-loop current kernels (grid, contour, displacements, route A vs N44 route B, the light release's terms through the heavy/light ratio). The producer formed some terms from un-doubled run totals; corrected, the ε⁻¹ and ε⁰ allowances are 1.9999999994–2.0000000021 × the producer's (32 values), agree with the independent review to 6.0 × 10⁻¹⁰ and between two assembly paths to 1.8 × 10⁻⁸. One graph carries 83.5 % of the ε⁰ allowance. Beside it, measured agreement: route B vs route A for the class (a) sum 2.2 × 10⁻¹³ relative; the review's per-graph ratio route ≤ 3.1 × 10⁻¹³ (all events, scales and measures). The 1 TeV soft boxes D613/D621, propagated exactly, shift the values by at most 0.193 of the corrected allowance.",
+      "scope": "Empirical allowances, not rigorous bounds. No independent check of the class (a) finite part beyond the public light release's checks of the same N44 one-loop kernels. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-results",
+        "qhb-readme"
+      ],
+      "measurements": [
+        {
+          "label": "Corrected / producer allowance, ε⁻¹ and ε⁰ · minimum",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "E2_correction_is_exactly_2",
+            "measured",
+            0
+          ]
+        },
+        {
+          "label": "Corrected / producer allowance, ε⁻¹ and ε⁰ · maximum",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "E2_correction_is_exactly_2",
+            "measured",
+            1
+          ]
+        },
+        {
+          "label": "Corrected allowance vs independent review · max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "E3_allowance_vs_review",
+            "measured"
+          ]
+        },
+        {
+          "label": "Allowance by two assembly paths · max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "E1_allowance_two_paths",
+            "measured"
+          ]
+        },
+        {
+          "label": "Largest single-graph share of the ε⁰ allowance",
+          "kind": "other",
+          "unit": "fraction",
+          "ref": [
+            "qhb-results",
+            "class_a_error_model_notes",
+            "largest_single_graph_allowance_over_total_allowance_eps0"
+          ]
+        },
+        {
+          "label": "Route B vs route A, class (a) · max relative",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "V1a_route_B_vs_A_class_a",
+            "measured"
+          ]
+        },
+        {
+          "label": "Review ratio route, 1 TeV μ² = 1 exp (largest block) · max relative per graph",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "review",
+            "class_a_ratio_route_max_rel_eps_m4_to_0",
+            "authors_mu2_1",
+            "exp"
+          ]
+        },
+        {
+          "label": "1 TeV soft boxes · heavy shift / corrected allowance (max)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "S2_soft_box_heavy_shift_inside_allowance",
+            "measured"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhb-review",
+      "kind": "independent",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · independent review: central values verified; class (b) Feynman rules to 2.2 × 10⁻¹⁵; class (a) ε¹ of D700/D722 checked but withheld",
+      "summary": "An independent review (verdict CENTRAL_VALUES_VERIFIED_WITH_BLOCKING_RELEASE_GATES, review file sha256 a7fe684d…) recomputed the class (b) graphs from the Feynman rules to 2.2 × 10⁻¹⁵ relative per graph (route B vs A 2.3 × 10⁻¹⁶), hence the δ floor 3 × 10⁻¹⁵; it checked the class (a) heavy/light ratio route per graph and computed D700 and D722 directly at ε¹ (≤ 4.1 × 10⁻¹² relative). Those two ε¹ values stay withheld because the package cannot regenerate them. The release gates raised by the review (allowance doubling, ε¹ withholding, private patches, diagnoses, portability, disclosures) are recorded as met in the package's gate table, portability with one stated limit (central values enter as fixtures, reproduced by route B).",
+      "scope": "Independent of the producer's assembly; the class (a) one-loop kernels are the stored public N44 kernels shared with the light release. At 1 TeV with mₜ = 175 GeV exactly the class (b) ε⁰ would move by ≤ 9.5 × 10⁻²² GeV⁻², not included in δ. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-results",
+        "qhb-readme",
+        "qhb-review-fixture"
+      ],
+      "measurements": [
+        {
+          "label": "Class (b) · review Feynman-rule recomputation · max relative per graph",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "class_b_precision",
+            "review_feynman_rules_max_rel_per_graph"
+          ]
+        },
+        {
+          "label": "Class (b) · route B vs A · max relative per graph",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "class_b_precision",
+            "route_B_vs_A_max_rel_per_graph"
+          ]
+        },
+        {
+          "label": "Class (b) · δ floor",
+          "kind": "other",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "class_b_precision",
+            "floor_rel"
+          ]
+        },
+        {
+          "label": "D700 · ε¹ direct review check, 1 TeV μ = mₜ raw (withheld value)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "review",
+            "class_a_direct_D700_D722_eps1_rel_raw",
+            "authors_mu_mt",
+            "D700(D148)"
+          ]
+        },
+        {
+          "label": "D722 · ε¹ direct review check, 1 TeV μ = mₜ raw (withheld value)",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "review",
+            "class_a_direct_D700_D722_eps1_rel_raw",
+            "authors_mu_mt",
+            "D722(D158)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhb-checks",
+      "kind": "internal",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · 23 checks pass (2,726 values); native route agrees to 5.4 × 10⁻¹³ only with a branch-cut fix to the public massive-bubble kernel",
+      "summary": "results.json records 23 checks, all passing over 2,726 values: census, top-bubble π_t (quadrature, poles, absorptive part, massless limit, vs producer), π_t vs the public value 6.0 × 10⁻¹⁶, route B vs A (2.2 × 10⁻¹³ class (a), 2.3 × 10⁻¹⁶ class (b)), UV/IR pole identities, scale transport, and the native route: 5.4 × 10⁻¹³ with the fix, 5.8 × 10⁻⁹ without. The difference is a branch-cut defect in the public fresh massive-bubble kernel (log of Q with Im Q rounding to ≥ 0 at Re Q < 0); the package ships a corrected copy (native/causal_log.py) and leaves the public package untouched; the native route never enters a central value.",
+      "scope": "Whether other users of the public kernel are affected is not established by this package. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-results",
+        "qhb-readme",
+        "qhb-native",
+        "qhb-causal"
+      ],
+      "measurements": [
+        {
+          "label": "C1_pi_t_vs_public_P_h_s · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "C1_pi_t_vs_public_P_h_s",
+            "measured"
+          ]
+        },
+        {
+          "label": "V1a_route_B_vs_A_class_a · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "V1a_route_B_vs_A_class_a",
+            "measured"
+          ]
+        },
+        {
+          "label": "V1b_route_B_vs_A_class_b · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "V1b_route_B_vs_A_class_b",
+            "measured"
+          ]
+        },
+        {
+          "label": "I1_uv_ir_pole_identities · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "I1_uv_ir_pole_identities",
+            "measured"
+          ]
+        },
+        {
+          "label": "X1_native_with_causal_log_fix · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "X1_native_with_causal_log_fix",
+            "measured"
+          ]
+        },
+        {
+          "label": "X2_native_without_fix_shows_the_defect · measured",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "qhb-results",
+            "checks",
+            "X2_native_without_fix_shows_the_defect",
+            "measured"
+          ]
+        },
+        {
+          "label": "Checks in results.json, all passing",
+          "kind": "count",
+          "unit": "checks",
+          "value": 23,
+          "detail": "Steward count from results.json at 0f5fafb."
+        },
+        {
+          "label": "Values compared by those checks",
+          "kind": "count",
+          "unit": "values",
+          "value": 2726,
+          "detail": "Steward count from results.json at 0f5fafb."
+        }
+      ]
+    },
+    {
+      "id": "qhb-controls",
+      "kind": "internal",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains 23 · steward: verify.py PASS from a clean archive (10,882 values, 15 controls), self-test 15/15 corruptions rejected",
+      "summary": "From a clean git archive of ee0e42e (the package is byte-identical to 0f5fafb) the dashboard steward ran python3 -B verify.py: 11 sections, none failed, 10,882 values compared, the 23 recorded checks (2,726 values) and 15 negative controls, 14.5 s; verify.py --self-test rejected all 15 corruptions (17.7 s); no bytecode written. Package costs: verify.py 15.7 s; producer full rerun 132.9 s single-threaded, reusing the stored public N44 one-loop kernels (public cold cost 482 s / 476 s per event); no cluster jobs.",
+      "scope": "Validation of the shipped evidence; the steward ran no new science computation. Timings from a shared, loaded host, indicative only, never summed with other costs. Science commit 0f5fafb (2026-12-10). A Feynman-gauge, gauge-dependent subset, bare and added to nothing: no sub-selection is physical and no cell total is formed. The q q̄ n_l⁰ cell stays open.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event (mₜ = 173.3 GeV, m_H = 125 GeV) and the authors' 1 TeV event (binary64 mₜ = 175.00000000000017 GeV, m_H = 124.99999999999945 GeV, not rounded), the events of the public light siblings, each at μ = mₜ and μ² = 1 GeV².",
+      "convention": "Bare 2 Σ_{h,c} B* M₂ as [2Re, 2Im] in GeV⁻², 16 four-dimensional helicities and SU(3) colours summed, no initial-state average, one closed top quark (n_h = 1), no closed light quark; HV, D = 4 − 2ε; Feynman gauge with Faddeev–Popov ghosts; gₛ = |g_Htt| = 1, +i0. Raw measure (μ²)^ε/(16π²) d^Dk/(iπ^{D/2}) per loop; exp = raw × e^{2γ_E ε}. No counterterm, LSZ factor or IR subtraction. Released orders: class (a) and all 23 ε⁻⁴…ε⁰; class (b) ε⁻⁴…ε¹.",
+      "source_ids": [
+        "qhb-verify",
+        "qhb-controls",
+        "qhb-costs",
+        "qhb-provenance",
+        "qhb-readme",
+        "qhb-results",
+        "qhb-build"
+      ],
+      "measurements": [
+        {
+          "label": "Steward · verify.py values compared",
+          "kind": "count",
+          "unit": "values",
+          "value": 10882,
+          "detail": "Steward run, clean archive of ee0e42e, python3 -B."
+        },
+        {
+          "label": "Steward · negative controls run",
+          "kind": "count",
+          "unit": "controls",
+          "value": 15,
+          "detail": "Steward run, same archive."
+        },
+        {
+          "label": "Steward · self-test corruptions rejected (of 15)",
+          "kind": "count",
+          "unit": "corruptions",
+          "value": 15,
+          "detail": "Steward run of verify.py --self-test."
+        },
+        {
+          "label": "Steward · verify.py wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 14.461,
+          "detail": "Steward run, external wall clock."
+        },
+        {
+          "label": "Controls failing for their stated reason (of 15)",
+          "kind": "count",
+          "unit": "controls",
+          "value": 15,
+          "detail": "Steward count from controls.json at 0f5fafb."
+        },
+        {
+          "label": "Package · verify.py wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "qhb-costs",
+            "this_package",
+            "verify_py",
+            "wall_s"
+          ]
+        },
+        {
+          "label": "Package · producer full rerun wall",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "qhb-costs",
+            "producer",
+            "full_rerun_wall_s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n149-projections",
+      "kind": "independent",
+      "label": "Native 247 → 149, 101 · T1[17], T1[22] · complete grouped parent-247 class at 500 GeV, both flavour sectors (release 0ddfcb6, corrections ee0e42e)",
+      "summary": "The last two four-line T1 directions below T1 223, T1[17] (native mask 149, paper sector 85) and T1[22] (native mask 101, paper sector 147). Finite raw, GeV⁻²: T1[17] nₗ⁰ −4.666052778919 × 10⁻², nₗ¹ +1.716029228242 × 10⁻³; T1[22] nₗ⁰ +1.972538019023 × 10⁻², nₗ¹ +1.131125124818 × 10⁻³. With e^{2γ_E ε}: −4.429239485250 × 10⁻², +1.636675997971 × 10⁻³, +9.107380970707 × 10⁻³, +3.309804493709 × 10⁻⁴ (same order). The ε⁻⁴ and ε⁻³ coefficients are exactly zero; the first pole is ε⁻². Four master sources agree to 1.3 × 10⁻³⁰ GeV⁻² and the reviewer's blind reduction agrees with the shipped exact coefficients to 6.7 × 10⁻³⁰ relative to the largest order; these test the reduction and the contraction only, because producer and reviewer share the binary64 numerator packets, the 247 triangle plans and the Born projector.",
+      "scope": "No external anchor for the 247 coefficient (the D0409 and analytic anchors fix masters and conventions only) and no second event. Release 0ddfcb6 (2026-12-09); corrections ee0e42e (2026-12-10) change prose and privacy scanners only. Building blocks, not an amplitude, parent or channel total; the two directions are never added.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV (decimal), m_H = 125 GeV, crossed paper chart (mₜ = 1); one fixed signed native-247 row.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = whole series × e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496 (spin scheme L68). s4 masters on their causal sheet, principal root +√G₃. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
+      "source_ids": [
+        "n149-projections",
+        "n149-readme",
+        "n149-review"
+      ],
+      "measurements": [
+        {
+          "label": "T1[17] · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "T1[17] · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "T1[22] · D0496 (nₗ⁰) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "T1[22] · D0937+D0939 (nₗ¹) · raw finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "0"
+          ]
+        },
+        {
+          "label": "T1[17] · D0496 (nₗ⁰) · exp finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^0",
+            "total",
+            "s4",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "T1[17] · D0937+D0939 (nₗ¹) · exp finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^1",
+            "total",
+            "s4",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "T1[22] · D0496 (nₗ⁰) · exp finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^0",
+            "total",
+            "s4",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "T1[22] · D0937+D0939 (nₗ¹) · exp finite, s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^1",
+            "total",
+            "s4",
+            "finite_exp"
+          ]
+        },
+        {
+          "label": "T1[17] · D0496 (nₗ⁰) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "T1[17] · D0937+D0939 (nₗ¹) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[17]",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "T1[22] · D0496 (nₗ⁰) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^0",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "T1[22] · D0937+D0939 (nₗ¹) · raw ε⁻², s4",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "physics",
+            "T1[22]",
+            "n_l^1",
+            "total",
+            "s4",
+            "raw",
+            "-2"
+          ]
+        },
+        {
+          "label": "Review blind predictions vs shipped · max / largest order",
+          "kind": "accuracy",
+          "unit": "relative",
+          "ref": [
+            "n149-projections",
+            "comparisons",
+            "review_blind_predictions",
+            "max_relative_to_largest_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n149-uncertainty",
+      "kind": "internal",
+      "label": "Native 247 → 149, 101 · T1[17], T1[22] · uncertainty tiers kept separate; a common binary64 numerator bias is not bounded",
+      "summary": "Tiers (finite raw, GeV⁻², not a total error): master transport about 10⁻³⁰; binary64 mₜ prefactor and review-only colour-route controls about 10⁻¹⁷; D0937/D0939 orientation 3.6 × 10⁻¹⁴ to 8.4 × 10⁻¹⁴ and the D0496 c′ε² term up to 6.8 × 10⁻¹⁴; D0496 spin shift P − L68 1.6 × 10⁻¹² (T1[17]) and 5.2 × 10⁻¹² (T1[22]). Convention-stable to about ten significant digits. Not established: a common degree-0 or degree-1 (in ε) bias of the shared binary64 numerator inputs is not bounded by any internal check; single-parent shares depend on the ordering and are never additive (for T1[22] nₗ⁰ the review-supplied 231-only share is 2.82 × the total); the induced/direct split of the spin and orientation effects is a single reviewer evaluation; the DEQ identity was checked numerically by the review (< 10⁻¹⁴) and the DEQ file is not shipped; review gate 3 is only partly met (four mask-231 plan files used only in a known-answer cross-check have no public pin).",
+      "scope": "Release 0ddfcb6 (2026-12-09); corrections ee0e42e (2026-12-10) change prose and privacy scanners only. Building blocks, not an amplitude, parent or channel total; the two directions are never added.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV (decimal), m_H = 125 GeV, crossed paper chart (mₜ = 1); one fixed signed native-247 row.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = whole series × e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496 (spin scheme L68). s4 masters on their causal sheet, principal root +√G₃. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
+      "source_ids": [
+        "n149-projections",
+        "n149-readme"
+      ],
+      "measurements": [
+        {
+          "label": "T1[17] · nₗ⁰ · P − L68 quadratic spin shift · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[17]",
+            "n_l^0|P_minus_L68_quadratic_spin_shift"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ⁰ · P − L68 quadratic spin shift · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[22]",
+            "n_l^0|P_minus_L68_quadratic_spin_shift"
+          ]
+        },
+        {
+          "label": "T1[17] · nₗ¹ · D0939 − D0937 orientation · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[17]",
+            "n_l^1|orientation_D0939_minus_D0937"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ¹ · D0939 − D0937 orientation · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[22]",
+            "n_l^1|orientation_D0939_minus_D0937"
+          ]
+        },
+        {
+          "label": "T1[17] · nₗ⁰ · c′ε² term · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[17]",
+            "n_l^0|cprime_eps2"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ⁰ · c′ε² term · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[22]",
+            "n_l^0|cprime_eps2"
+          ]
+        },
+        {
+          "label": "T1[17] · nₗ⁰ · binary64 mₜ shift · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[17]",
+            "n_l^0|binary64_mt_shift"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ⁰ · binary64 mₜ shift · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[22]",
+            "n_l^0|binary64_mt_shift"
+          ]
+        },
+        {
+          "label": "T1[17] · nₗ⁰ · s4 − analytic · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[17]",
+            "n_l^0|s4_minus_analytic"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ⁰ · s4 − analytic · finite raw",
+          "kind": "accuracy",
+          "unit": "GeV⁻²",
+          "ref": [
+            "n149-projections",
+            "uncertainty_hierarchy",
+            "T1[22]",
+            "n_l^0|s4_minus_analytic"
+          ]
+        },
+        {
+          "label": "T1[22] · nₗ⁰ · review-supplied 231-only share / total (never additive)",
+          "kind": "other",
+          "unit": "ratio",
+          "ref": [
+            "n149-projections",
+            "double_counting",
+            "T1[22]|n_l^0",
+            "kalt_from231",
+            "share_over_total"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n149-coverage",
+      "kind": "internal",
+      "label": "Native 247 → 149, 101 · T1[17], T1[22] · public coverage of parent 247: 28 → 30 of 36; rows 5–10 (three-line) open",
+      "summary": "Recomputed by the dashboard steward: the package's 28 public rows at its parent 18c52c1 are exactly the 28 of n2386-coverage (after 6a418f3); adding 17 and 22 gives 30 of the 36 T1 rows below T1 223. Open public rows: 5–10, the six three-line directions. In-progress private work is never counted. Physical totals remain blocked by the open rows and by every parent outside the 247 row; no channel total is formed.",
+      "scope": "Public Git objects only; parent 247 alone. All 18 matrix statuses unchanged. Release 0ddfcb6 (2026-12-09); corrections ee0e42e (2026-12-10) change prose and privacy scanners only. Building blocks, not an amplitude, parent or channel total; the two directions are never added.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV (decimal), m_H = 125 GeV, crossed paper chart (mₜ = 1); one fixed signed native-247 row.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = whole series × e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496 (spin scheme L68). s4 masters on their causal sheet, principal root +√G₃. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
+      "source_ids": [
+        "n149-projections",
+        "n149-readme",
+        "n2386-projections"
+      ],
+      "measurements": [
+        {
+          "label": "T1 rows below T1 223",
+          "kind": "count",
+          "unit": "rows",
+          "value": 36,
+          "detail": "Steward count from projections.json at ee0e42e."
+        },
+        {
+          "label": "Public rows before (dashboard n2386-coverage)",
+          "kind": "count",
+          "unit": "of 36",
+          "value": 28,
+          "detail": "Steward comparison with the existing coverage row."
+        },
+        {
+          "label": "Public rows after 0ddfcb6",
+          "kind": "count",
+          "unit": "of 36",
+          "value": 30,
+          "detail": "Steward count from projections.json at ee0e42e."
+        },
+        {
+          "label": "Open rows (5–10)",
+          "kind": "count",
+          "unit": "rows",
+          "value": 6,
+          "detail": "Steward count from projections.json at ee0e42e."
+        }
+      ]
+    },
+    {
+      "id": "n149-controls",
+      "kind": "internal",
+      "label": "Native 247 → 149, 101 · T1[17], T1[22] · corrections ee0e42e change no value; steward replay PASS and 50/51 tests (1 skipped) from a clean archive",
+      "summary": "Corrections ee0e42e (2026-12-10) to release 0ddfcb6 fix prose (shared review inputs, recorded-only checks, review-supplied shares, one printed digit, conventions, ratios) and the privacy scanners of this and the two earlier common-247 packages (native165, native23_86). Steward diff 0ddfcb6 → ee0e42e: projections.json 1,641 leaves, 4 changed, all prose, 0 numeric; the five data fixtures byte-identical; native165 and native23_86 projections.json byte-identical. From a clean git archive of ee0e42e: python3 -B -I release.py → replay PASS, projections.json regenerated identically, 23 manifest entries, 9.9 s; test_release.py 50 passed, 1 skipped (the mpmath constants test; mpmath not installed), 0 failed, 48 corruption controls, 119 s. Package costs: producer on the cluster one full job (9129 s elapsed, 25,953 CPU-s, 8 CPUs, cost-free allocation) plus a pilot (752.2 s stage sum); independent review 2726 s local compute, no cluster jobs.",
+      "scope": "Validation of the shipped evidence; no new science computation. Costs kept separate, never summed. Release 0ddfcb6 (2026-12-09); corrections ee0e42e (2026-12-10) change prose and privacy scanners only. Building blocks, not an amplitude, parent or channel total; the two directions are never added.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV (decimal), m_H = 125 GeV, crossed paper chart (mₜ = 1); one fixed signed native-247 row.",
+      "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = whole series × e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496 (spin scheme L68). s4 masters on their causal sheet, principal root +√G₃. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
+      "source_ids": [
+        "n149-release-py",
+        "n149-tests",
+        "n149-provenance",
+        "n149-manifest",
+        "n149-readme",
+        "n149-projections"
+      ],
+      "measurements": [
+        {
+          "label": "Steward · projections.json leaves changed by ee0e42e",
+          "kind": "count",
+          "unit": "leaves",
+          "value": 4,
+          "detail": "Steward diff of the Git objects 0ddfcb6 → ee0e42e; all prose."
+        },
+        {
+          "label": "Steward · numeric leaves changed by ee0e42e",
+          "kind": "count",
+          "unit": "leaves",
+          "value": 0,
+          "detail": "Steward diff of the Git objects 0ddfcb6 → ee0e42e."
+        },
+        {
+          "label": "Steward · tests passed (of 51; 1 skipped)",
+          "kind": "count",
+          "unit": "tests",
+          "value": 50,
+          "detail": "Steward run, clean archive of ee0e42e, python3 -B -I."
+        },
+        {
+          "label": "Steward · corruption controls",
+          "kind": "count",
+          "unit": "controls",
+          "value": 48,
+          "detail": "Steward run, same archive."
+        },
+        {
+          "label": "Steward · release.py replay wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 9.854,
+          "detail": "Steward run, external wall clock."
+        },
+        {
+          "label": "Steward · test_release.py wall",
+          "kind": "wall",
+          "unit": "s",
+          "value": 119.284,
+          "detail": "Steward run, external wall clock."
+        },
+        {
+          "label": "Producer · full cluster job elapsed",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "n149-provenance",
+            "costs_kept_separate",
+            "producer_cluster",
+            "full_job_elapsed_s"
+          ]
+        },
+        {
+          "label": "Producer · full cluster job CPU",
+          "kind": "cpu",
+          "unit": "CPU-s",
+          "ref": [
+            "n149-provenance",
+            "costs_kept_separate",
+            "producer_cluster",
+            "full_job_cpu_s"
+          ]
+        },
+        {
+          "label": "Independent review · measured local compute",
+          "kind": "wall",
+          "unit": "s",
+          "ref": [
+            "n149-provenance",
+            "costs_kept_separate",
+            "independent_review_local",
+            "total_measured_compute_wall_s"
           ]
         }
       ]
