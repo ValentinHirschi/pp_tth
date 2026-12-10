@@ -1,0 +1,544 @@
+{
+ "C1_target_basis": "PASS blind: basis.m rows 5,6 = sector 82 = native 84 under D3->rho5, D5->rho7, D7->rho2; X84=(1+v15)W57=T1[5]/eps^2, Y84=2W57-v15W35=T1[6]/eps^2 exact; 1+v15 = native t24 exactly; own closed-form sunset vs s4 5.5e-27/1.7e-27, vs s0 1.4e-29/8.4e-30 (weights 0-4), uncrossed off 26%/12%, T1[1] calibration 2.6e-26; own S95 control crossed 1.35e-40, uncrossed 0.82; all intermediate bases equal literal basis.m spans; zero-master sectors have no rows",
+ "C2_routing": "PASS blind: 4 sources (246,245,215,119), 6 five-line, 4 four-line; 24 paths, 32 edges; dynamic sweep found exactly 15 masks, no late word, each word consumed once; row-word counts into 84 equal producer's (12608/17656/15752/10560); direct feeds are MU definition words",
+ "C3_exactness": {
+  "col16_cells_equal": "2128/2128 (main, alt plans, k-alt, reversed order; all 152 functions)",
+  "eps_per_prime": 2,
+  "fresh_primes": [
+   "2305843009213693951",
+   "3000000000000000037"
+  ],
+  "kalt_default_plans_KeyError": "harmless plan coverage: 708 words on mask 212 absent from pruned plan212 targets, all in plan212-alt targets and in plan212 seed range, produced only by k-alt rows/plans; main ordering fully covered (driver checks every word)",
+  "negatives_fail_as_required": [
+   "244 rotated to UNIT,D5dot: 32/32 X84/Y84 differ",
+   "drop sector 118: 32/32 differ",
+   "drop row words on 212: 32/32 differ",
+   "drop 212 entirely: triangular solve aborts"
+  ],
+  "own_sector84_solver_vs_engine": [
+   {
+    "agree": "9/9",
+    "prime": "2^61-1",
+    "seeds": "rank 2, dots 1"
+   },
+   {
+    "agree": "180/180 (all targets rank<=2, dots<=1)",
+    "prime": "3000000000000000037",
+    "seeds": "rank 3, dots 2"
+   },
+   {
+    "agree": "not completed (stopped by reviewer after 40 CPU-min); higher-rank targets checked only via the plan engine",
+    "prime": "2^61-1",
+    "seeds": "rank 4, dots 3"
+   }
+  ],
+  "spin_cells_equal": "456/456 (all 114 functions, alt lower plans)"
+ },
+ "C4_released_overlap": {
+  "class_vs_215_only": "0/32 equal (contained, never add)",
+  "exact_function_cells": {
+   "five_line": 80,
+   "four_line_212": 16,
+   "mismatches": 0,
+   "native100_released_after_the_review": 48,
+   "native149_101_mids": 32,
+   "native165": 0,
+   "native23_86_X86_times_c21": 8,
+   "native23_86_mids": 32,
+   "private_sibling_in_review": 96,
+   "total": 312
+  },
+  "share215_vs_sector247_feed": "128/128 exact (k and k-alt)",
+  "sum_of_four_shares_eq_class": "32/32"
+ },
+ "C5_numbers": {
+  "agreement": "56/56 Laurent values (s4,s0,raw,exp,total/induced/direct) <= 3.9e-16 rel; bounds identical; max weight 4; replay.sh contract 8/8 byte-identical",
+  "finite_exp": {
+   "n_l^0": "3.590245067452033e-2",
+   "n_l^1": "-1.693357754969615e-3"
+  },
+  "finite_raw": {
+   "n_l^0_D0496": "4.820547968227685e-2",
+   "n_l^1_D0937+D0939": "-2.588000975716328e-3"
+  },
+  "s4_minus_s0_max": {
+   "n_l^0": "2.0653e-30",
+   "n_l^1": "1.0472e-31"
+  },
+  "transport_bound_finite": {
+   "n_l^0": "5.7609e-27",
+   "n_l^1": "3.3515e-28"
+  }
+ },
+ "C6_spin": "PASS: inputs total-only; amended 119 = attempt-1 on total entries; col-19 totals equal main rows; packed col19 1.02838348863e-12, c'eps^2 1.88023418574e-14, P-L68 1.04718583048e-12, orientation -3.21449602687e-14 (finite raw) reproduced; quantization 1.0e-29",
+ "C7_coverage_at_review_time": "public 30/36 at origin/main; adds T1[5],T1[6] (n_l^0, n_l^1, column 16, 500 GeV event) -> 32/36; not rows 7-10, other parents, columns, events or amplitude totals",
+ "C8_bounds_cluster": "bounds are master-only; common degree-0/1 numerator bias not bounded; 28/28 fetched hashes verified; no requeues; cluster-record bookkeeping defects (stale job_kind, unlabelled local sacct times, thread/account labels, absolute path in a check file) not shipped",
+ "closed_form_sunset": {
+  "rows": {
+   "T1[1]": {
+    "max_abs_diff_vs_s0": "9.8801e-28",
+    "max_abs_diff_vs_s4": "2.6178e-26",
+    "weights_reviewer": [
+     "1.0",
+     "-1.15443132980306572121302418016",
+     "8.89102618185656953099882810594",
+     "-0.936153843741036605408484337126",
+     "77.364138050592498267297673544"
+    ]
+   },
+   "T1[5]": {
+    "max_abs_diff_vs_s0": "1.4374e-29",
+    "max_abs_diff_vs_s4": "5.4762e-27",
+    "uncrossed_max_rel_diff_vs_s4": "0.26226",
+    "weights_reviewer": [
+     "-1.73199155682658729153911938997e-62",
+     "-1.31668712191227586585539635133",
+     "3.17491120534606183133681349278",
+     "-8.46163347397010204115834807391",
+     "19.3986063015814800408341204287"
+    ]
+   },
+   "T1[6]": {
+    "max_abs_diff_vs_s0": "8.4271e-30",
+    "max_abs_diff_vs_s4": "1.6676e-27",
+    "uncrossed_max_rel_diff_vs_s4": "0.12249",
+    "weights_reviewer": [
+     "-1.0",
+     "3.78780557362761745292381688282",
+     "-8.32609323133831446429596284229",
+     "21.0077439729539897596747857494",
+     "-43.0254942070251905391930741229"
+    ]
+   }
+  },
+  "s_crossed": "-6149756259985921/2251799813685248",
+  "s_uncrossed": "-4671626480743829/2251799813685248",
+  "t24_equals_mTsq_plus_v15_crossed": true,
+  "t24_native": "-6149756259985921/2251799813685248"
+ },
+ "comparison_summaries": {
+  "cmp-fit-all.json": {
+   "equal": 2128,
+   "fit_functions_covered": 152,
+   "fit_functions_total": 152,
+   "mismatch": 0,
+   "missing_in_fit": []
+  },
+  "cmp-share215.json": {
+   "equal": 128,
+   "mismatch": 0
+  },
+  "cmp-sharesum.json": {
+   "check": "sum of reviewer single-source shares (245,246,215,119) == complete class, X84/Y84, prime 2^61-1, 2 eps x 8 keys",
+   "equal": 32,
+   "mismatch": 0,
+   "nonzero_cells_per_source": {
+    "119": 32,
+    "215": 32,
+    "245": 32,
+    "246": 32
+   }
+  },
+  "cmp-spin-fit.json": {
+   "equal": 456,
+   "fit_functions_covered": 114,
+   "fit_functions_total": 114,
+   "mismatch": 0,
+   "missing_in_fit": []
+  }
+ },
+ "contraction": {
+  "n_l^0|16|direct": {
+   "s4": {
+    "born": {
+     "-1": "-0.001119300942085422644",
+     "-2": "0.0001601956970941771159",
+     "-3": "-0.00018344061175526315768",
+     "-4": "-0.000017820460030743557328",
+     "0": "0.001400232836234213227"
+    },
+    "finite_exp": "0.000166467329171905454"
+   }
+  },
+  "n_l^0|16|induced": {
+   "lowest_raw_order": {
+    "X84": -1,
+    "Y84": -2
+   },
+   "max_weight_needed_for_eps0": 4,
+   "s0": {
+    "born": {
+     "-1": "-0.012704764138369556818",
+     "-2": "0.005725266458205244026",
+     "-3": "-0.00087872563415596347952",
+     "-4": "0.0001050321657669834368",
+     "0": "0.046805246846042635432"
+    },
+    "finite_exp": "0.035735983345348422541"
+   },
+   "s4": {
+    "born": {
+     "-1": "-0.012704764138369556818",
+     "-2": "0.005725266458205244026",
+     "-3": "-0.00087872563415596347952",
+     "-4": "0.0001050321657669834368",
+     "0": "0.046805246846042635432"
+    },
+    "finite_exp": "0.035735983345348422541"
+   },
+   "s4_minus_s0_max": "3.5955e-30",
+   "transport_bound_finite_GeV-2": "5.6669e-27"
+  },
+  "n_l^0|16|total": {
+   "lowest_raw_order": {
+    "X84": -1,
+    "Y84": -2
+   },
+   "max_weight_needed_for_eps0": 4,
+   "s0": {
+    "born": {
+     "-1": "-0.013824065080454979462",
+     "-2": "0.0058854621552994211419",
+     "-3": "-0.0010621662459112266372",
+     "-4": "0.000087211705736239879472",
+     "0": "0.048205479682276848659"
+    },
+    "finite_exp": "0.035902450674520327995"
+   },
+   "s4": {
+    "born": {
+     "-1": "-0.013824065080454979462",
+     "-2": "0.0058854621552994211419",
+     "-3": "-0.0010621662459112266372",
+     "-4": "0.000087211705736239879472",
+     "0": "0.048205479682276848659"
+    },
+    "finite_exp": "0.035902450674520327995"
+   },
+   "s4_minus_s0_max": "2.0653e-30",
+   "transport_bound_finite_GeV-2": "5.7609e-27"
+  },
+  "n_l^1|16|direct": {
+   "s4": {
+    "born": {
+     "-1": "-0.00005586236919674814495",
+     "-2": "0.00007963255953777117472",
+     "-3": "-0.000010158768537273828667",
+     "-4": "1.1225345744951884062e-6",
+     "0": "0.0005181894750105679318"
+    },
+    "finite_exp": "0.0005042419823255335824"
+   }
+  },
+  "n_l^1|16|induced": {
+   "lowest_raw_order": {
+    "X84": -1,
+    "Y84": -2
+   },
+   "max_weight_needed_for_eps0": 4,
+   "s0": {
+    "born": {
+     "-1": "0.0010214208695760538695",
+     "-2": "-0.00043333174985553664202",
+     "-3": "0.000072495268815515310269",
+     "-4": "-5.4817989055624964108e-6",
+     "0": "-0.0031061904507268962811"
+    },
+    "finite_exp": "-0.0021975997372951490741"
+   },
+   "s4": {
+    "born": {
+     "-1": "0.0010214208695760538695",
+     "-2": "-0.00043333174985553664202",
+     "-3": "0.000072495268815515310269",
+     "-4": "-5.4817989055624964108e-6",
+     "0": "-0.0031061904507268962811"
+    },
+    "finite_exp": "-0.0021975997372951490741"
+   },
+   "s4_minus_s0_max": "2.0489e-31",
+   "transport_bound_finite_GeV-2": "4.177e-28"
+  },
+  "n_l^1|16|total": {
+   "lowest_raw_order": {
+    "X84": -1,
+    "Y84": -2
+   },
+   "max_weight_needed_for_eps0": 4,
+   "s0": {
+    "born": {
+     "-1": "0.00096555850037930572455",
+     "-2": "-0.0003536991903177654673",
+     "-3": "0.000062336500278241481602",
+     "-4": "-4.3592643310673080046e-6",
+     "0": "-0.0025880009757163283493"
+    },
+    "finite_exp": "-0.0016933577549696154917"
+   },
+   "s4": {
+    "born": {
+     "-1": "0.00096555850037930572455",
+     "-2": "-0.0003536991903177654673",
+     "-3": "0.000062336500278241481602",
+     "-4": "-4.3592643310673080046e-6",
+     "0": "-0.0025880009757163283493"
+    },
+    "finite_exp": "-0.0016933577549696154917"
+   },
+   "s4_minus_s0_max": "1.0472e-31",
+   "transport_bound_finite_GeV-2": "3.3515e-28"
+  }
+ },
+ "conventions": "Born column 16 (route A), bare unaveraged 2Re sum_h B_h^dag G M_h, GeV^-2, raw measure d^Dk/(i pi^{D/2}) per loop, D=4-2eps, m_t=mu=1733/10 GeV, phase -i/[(16pi^2)^2 m_t], crossed paper chart (m_t=1), s4 masters, archived 500 GeV event, class all; exp = finite part of e^{2 gamma_E eps} x series",
+ "failed_or_unmet_first": [
+  "F0 own sector-84 solver covers only targets up to rank 2, one dot (180/180); rank-4/dots-3 run stopped unfinished",
+  "F1 reviewer tool: first own sector-84 solver had a pivot-substitution sign error (all words -> 0); fixed, faulty output kept; one faulty rank-3 run killed by its timeout",
+  "F2 handoff coverage text stale: says public 22/36 (bd1fb45) -> 24/36; correct public 30/36 -> 32/36",
+  "F3 provenance-inputs.json overwritten after the spin amendment: lists fitK.py bfccc640... for all products, but fit84.pkl was produced by fitK.py 90534ae1... (not retained locally); result validated independently",
+  "F4 CRT margin not quoted: log2(M/2H^2) = 55.5 bits (main), 77.0 bits (spin), M = 16244 bits; precedents 168-227 bits",
+  "F5 replay.sh not portable: uv, mktemp and four private sibling directories",
+  "F6 no binary64 m_t prefactor control (present in the 149/101 release)"
+ ],
+ "not_checked": [
+  "source rows not re-derived from numerator packets (inherited; consistent with released mids exactly)",
+  "Mu11 definition of 245/215 inherited from released work"
+ ],
+ "note": "EXTRACT of the independent reviewer's numbers and statements (comparison and disclosure only; nothing here is an input of the published values). The reviewer froze its criteria before opening any result value and derived the target, basis and routing blind.",
+ "objections_release_gates": [
+  "O1 coverage text 30/36 -> 32/36 recounted from Git",
+  "O2 per-product script digests; public digest pins for rows246, plan214, plan87, k-alt inputs, new plans 118/116/86/85/84 (+alt), rows119-spinT, sec.py",
+  "O3 quote reconstruction margin and fresh-field ledgers",
+  "O4 portable stdlib package: pinned fixtures, byte-identical projections, clean git-archive replay on >=2 CPython versions, negative controls failing for stated reasons, self-scanning hygiene scanner",
+  "O5 add binary64 m_t control; state that no external anchor of the 247-row coefficient exists",
+  "O6 disclose KeyError meaning, total-only spin, unbounded common numerator bias, fixed-event binary64 scope, never-add rule for the sector247_feed 215-only rows-5/6 share"
+ ],
+ "overlaps_by_fixture": {
+  "control_X86_without_c21_must_fail": false,
+  "five_line A/B (244,214,213,117,87)": {
+   "cells": 80,
+   "equal": 80,
+   "mismatch": 0
+  },
+  "four_line X212/Y212": {
+   "cells": 16,
+   "equal": 16,
+   "mismatch": 0
+  },
+  "native 100 package (released after the review): A/B 117, 244 and alpha/beta 245": {
+   "cells": 48,
+   "equal": 48,
+   "mismatch": 0
+  },
+  "native149_101 mids A/B 213 (via 149), 117 (via 101)": {
+   "cells": 32,
+   "equal": 32,
+   "mismatch": 0
+  },
+  "native165_shared_function_names": [],
+  "native23_86 X86 (x c21)": {
+   "cells": 8,
+   "equal": 8,
+   "mismatch": 0
+  },
+  "native23_86 mids A/B 214,87": {
+   "cells": 32,
+   "equal": 32,
+   "mismatch": 0
+  },
+  "private sibling fit in review (shared functions with this fit)": {
+   "cells": 96,
+   "equal": 96,
+   "mismatch": 0
+  },
+  "total_cells": 312,
+  "total_mismatch": 0
+ },
+ "own_sector84_solver": {
+  "rsolve84-r2d1": {
+   "agree": 9,
+   "disagree": [],
+   "engine_masters": [
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "eps": 271828182845,
+   "equations": 2160,
+   "my_irreducibles_seen": [
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "pivots": 1368,
+   "prime": 2305843009213693951,
+   "sample": 9,
+   "seconds": {
+    "solve": 2.4448287803679705,
+    "total": 3.12853071000427
+   },
+   "seed_dots": 1,
+   "seed_rank": 2,
+   "seeds": 180
+  },
+  "rsolve84-r3d2": {
+   "agree": 180,
+   "disagree": [],
+   "engine_masters": [
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "eps": 1618033988749,
+   "equations": 19800,
+   "my_irreducibles_seen": [
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "pivots": 9123,
+   "prime": 3000000000000000037,
+   "sample": 180,
+   "seconds": {
+    "solve": 78.95206172857434,
+    "total": 80.13547395728528
+   },
+   "seed_dots": 2,
+   "seed_rank": 3,
+   "seeds": 1650
+  }
+ },
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "s95_control": {
+  "native_paper_chart": {
+   "max_rel_diff": "0.82417",
+   "orders_compared": 10,
+   "v15": "-6923426294429077/2251799813685248"
+  },
+  "top_crossed_paper_chart": {
+   "max_rel_diff": "1.3545e-40",
+   "orders_compared": 10,
+   "v15": "-8401556073671169/2251799813685248"
+  }
+ },
+ "schema": "ttH-common247-native84-review-reference-v1",
+ "sources_private_pinned": {
+  "CRITERIA.md": "330a5d99b63b1fd33e6ef9a8bc3349dce66f9cb75b41f41a5693dffdcac5fdb6",
+  "REVIEW.md": "2fd991a63868cae7113dc1a09aae33dc02b41261cf79ea31013d9c59f5ef12f7",
+  "review_milestone": "a98ad68c38be986573d2259f9401b3e4a68063303fe5f1d79ba60f3daea0fef7"
+ },
+ "spin_recontraction": {
+  "n_l^0 P-L68 = c'(eps+1)(eps+2)": {
+   "finite_exp": "6.22498985405e-13",
+   "finite_raw": "1.04718583048e-12"
+  },
+  "n_l^0 c' eps^2": {
+   "finite_exp": "1.63276995976e-14",
+   "finite_raw": "1.88023418574e-14"
+  },
+  "n_l^0 packed col19": {
+   "finite_exp": "6.06171285808e-13",
+   "finite_raw": "1.02838348863e-12"
+  },
+  "n_l^1 orientation D0939-D0937 col19": {
+   "finite_exp": "-2.21341067583e-14",
+   "finite_raw": "-3.21449602687e-14"
+  },
+  "quantization col19 - (2+3eps)c'": {
+   "finite_exp": "1.52933792431e-29",
+   "finite_raw": "1.00732161378e-29"
+  }
+ },
+ "verdict": "RELEASE AFTER THE LISTED FIXES"
+}

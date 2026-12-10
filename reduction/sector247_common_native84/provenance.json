@@ -1,0 +1,640 @@
+{
+ "chain_inputs_by_configuration": {
+  "cfg84": "main ordering k, default plans (fit84 column 16)",
+  "cfg84-alt": "main ordering k, alternative lower plans (cross-check)",
+  "cfg84-kalt": "other 247 ordering k-alt with its own source rows and plans (cross-check)",
+  "cfg84-kalt-defaultplans": "k-alt rows with the default plan212 (the KeyError run)",
+  "cfg84-spinT": "spin fit: total-only source rows (amended rows119-spinT)",
+  "cfgKA212": "four-line 212 check against the released four-line fixture"
+ },
+ "chain_inputs_by_file": {
+  "plan116-alt.pkl": {
+   "role": "sector 116 plan (IBP system)",
+   "sha256": "48fb256083f115ec3fcf7d11d8d2d42a7a3185707eb6cd792e7f1c77fb937910",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan116.pkl": {
+   "role": "sector 116 plan (IBP system)",
+   "sha256": "fa92fff65c589ef70ed6dd3c4a2f17178a37967fc2994d542c4699e6e86dfcf4",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT"
+   ]
+  },
+  "plan117-kalt.pkl": {
+   "role": "sector 117 plan (IBP system)",
+   "sha256": "063151c397ed6bda31f2cc925d2ea60a9c84e98b61c3defff85038a42c57af8c",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan117.pkl": {
+   "role": "sector 117 plan (IBP system)",
+   "sha256": "3c19193f9e47aa160c578f2abafac010967cd0fba59e15c10044e3849b54f6b6",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT"
+   ]
+  },
+  "plan118-alt.pkl": {
+   "role": "sector 118 plan (IBP system)",
+   "sha256": "c3ee9b7e15598753e68116c7310f28ad98d8540df1235d93b9ba55e15c349376",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan118.pkl": {
+   "role": "sector 118 plan (IBP system)",
+   "sha256": "5bc65e645603e548b07861fb7c43639ca2c96da1e8aad3cc3e994b9b2e8d5644",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT"
+   ]
+  },
+  "plan119-kalt.pkl": {
+   "role": "source 119 plan (IBP system)",
+   "sha256": "fac13f138e3624bc11c83b98922853ba804e6f46dfab097d553bbcc8ddacc454",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan119.pkl": {
+   "role": "source 119 plan (IBP system)",
+   "sha256": "4b93c28bce0635c70497286bf876928fada344a8a5f349e53d05b4ef5e06b1cb",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT"
+   ]
+  },
+  "plan212-alt.pkl": {
+   "role": "sector 212 plan (IBP system)",
+   "sha256": "e984f02827ee3a9865e8ccdf55f159cf5dc651c111b0c8245fc6da1ff5bdf01c",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan212.pkl": {
+   "role": "sector 212 plan (IBP system)",
+   "sha256": "02c9496aedff2dd22a0f344ac3127c15b7a0a26b3ca1c34bd5cce3d78acf9d20",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan213-kalt.pkl": {
+   "role": "sector 213 plan (IBP system)",
+   "sha256": "27930de7ae4ce6f25f06b2c4956e508dcb5b6745076f97494f6fe8138bc8ec62",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan213.pkl": {
+   "role": "sector 213 plan (IBP system)",
+   "sha256": "325ba55c06f9636cae2b6edb5889c8c4f3b72defab2445bf98c46faa705412d8",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan214-kalt.pkl": {
+   "role": "sector 214 plan (IBP system)",
+   "sha256": "7fe4d3fe3fbd5a4d1aa34cb78eb3872e72a552684b22c10193d53af18e6e0543",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan214.pkl": {
+   "role": "sector 214 plan (IBP system)",
+   "sha256": "96814cda7a7b3faf067da842cdc9bb12f0ddb8af64183e0bae62e4a5eb452a27",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan215-kalt.pkl": {
+   "role": "source 215 plan (IBP system)",
+   "sha256": "89fd8c9109bb7ad958927f740360e7947fdeff3ac05a54db440ee0a94bfa3f41",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan215.pkl": {
+   "role": "source 215 plan (IBP system)",
+   "sha256": "9b1fd17bde533ee685725c94ad3f986ea53af942bf505bc9c962d02488d2f5bf",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan244-kalt.pkl": {
+   "role": "sector 244 plan (IBP system)",
+   "sha256": "cf7e255782c46bc058e9496897aa34ec6f8ab9d37ab76471fdf1bcbad2adcba2",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan244.pkl": {
+   "role": "sector 244 plan (IBP system)",
+   "sha256": "1874d81efe7df0d88b975cd5a32f44d55504aabfb6b3f10e65e94e340c78b279",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan245-kalt.pkl": {
+   "role": "source 245 plan (IBP system)",
+   "sha256": "ce3f92ff67ee21ad22f9d1f1dd8f6e845a6adebb803072d3013ddaac2cd5c55c",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan245.pkl": {
+   "role": "source 245 plan (IBP system)",
+   "sha256": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan246-kalt.pkl": {
+   "role": "source 246 plan (IBP system)",
+   "sha256": "1fd455f12f53f3baa74fb27f9d6e013ad5adfef18e30ded8385e59c4e8bbeb0c",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan246.pkl": {
+   "role": "source 246 plan (IBP system)",
+   "sha256": "0d55783f2178450d9862cb06ff34ca37cc3e299c4cd109cb097fd96c85b79c98",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan84-alt.pkl": {
+   "role": "sector 84 plan (IBP system)",
+   "sha256": "8d9dd22e8ec4972fea2fd6e6e342c267fdb0b55ab00d70908590e1319e1ccf02",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan84.pkl": {
+   "role": "sector 84 plan (IBP system)",
+   "sha256": "aae107eaa3a0f98822c5b7bd750f9e9f947aadc38cd3727f13c3b220d6cd6f4a",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT"
+   ]
+  },
+  "plan85-alt.pkl": {
+   "role": "sector 85 plan (IBP system)",
+   "sha256": "f23baed7910a6ccaba59a80d67f416a6a9f740bddb03adffc72c9bbca58eeaed",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan85.pkl": {
+   "role": "sector 85 plan (IBP system)",
+   "sha256": "f027f421898b074821bfae53e3694bab7b9340f86feb7aee2917ece11c5db39d",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT"
+   ]
+  },
+  "plan86-alt.pkl": {
+   "role": "sector 86 plan (IBP system)",
+   "sha256": "5fc1d55710622aee24aed6424910b7276d24e2043e147632a83e4a42450c1967",
+   "used_by": [
+    "cfg84-alt",
+    "cfg84-kalt"
+   ]
+  },
+  "plan86.pkl": {
+   "role": "sector 86 plan (IBP system)",
+   "sha256": "4d4c208043529d5bc4c6234a2b91e8bfbdd1ace068d848d518f4e33252987267",
+   "used_by": [
+    "cfg84",
+    "cfg84-kalt-defaultplans",
+    "cfg84-spinT"
+   ]
+  },
+  "plan87-kalt.pkl": {
+   "role": "sector 87 plan (IBP system)",
+   "sha256": "0aa7731d55328c4778c5c1cafcae7079befc33da60f56e83bae8cc183cf9b562",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "plan87.pkl": {
+   "role": "sector 87 plan (IBP system)",
+   "sha256": "6317c4f24c8d65466ae5bfd6b6d0a71c6d7660aaf1daf398526290d1a270a716",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfg84-spinT"
+   ]
+  },
+  "rows119-kalt.pkl": {
+   "role": "source 119 rows (weighted 247 words)",
+   "sha256": "0d2859568ac69edd6c897a9c7d6d0461a564ac3023fe70a9d0194822a317b3eb",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "rows119-spinT.pkl": {
+   "role": "source 119 rows (weighted 247 words)",
+   "sha256": "f3a7ff83827573771cb4e211fe6c69fb925c24e2ffbd890fd7b253f95b21474a",
+   "used_by": [
+    "cfg84-spinT"
+   ]
+  },
+  "rows119.pkl": {
+   "role": "source 119 rows (weighted 247 words)",
+   "sha256": "1377a19a9bdc2086e7a3e724fcad00cea608bd485585134ecd295e85754f0054",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt"
+   ]
+  },
+  "rows215-kalt.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "0d48208c5a7e9e26777e165b27fb6241a329c77435df1e16917ca356806e1c05",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "rows215-spinT.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "119b8c08e4a8f9236e340e5000c7747c026d8c958e925208e3c8133e891b2680",
+   "used_by": [
+    "cfg84-spinT"
+   ]
+  },
+  "rows215ctl.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "b322a118e82ba4c0ff2d8c9b103f8ddc933c162396da1180afb893e40e161092",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfgKA212"
+   ]
+  },
+  "rows245-kalt.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "f8401e0d8562d34f0f68caabd63c533ed729b3e5406540c96e30b4a69bfbb049",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "rows245-spinT.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "077388872268749e9db09532b218d5d8e9447cf4ce656419f43b2d8fc8371331",
+   "used_by": [
+    "cfg84-spinT"
+   ]
+  },
+  "rows245.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "35c8ac5ce7175f5d5fd999fd64153ddf07d80f5cf15b49fa064def713f4bf9dd",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfgKA212"
+   ]
+  },
+  "rows246-kalt.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "552aefbf6c377031a3419828d045c1f00d8245c5fe8e53bf4f4edaca0a7a7e51",
+   "used_by": [
+    "cfg84-kalt",
+    "cfg84-kalt-defaultplans"
+   ]
+  },
+  "rows246-spinT.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "e14893a4e5c88fd5fb804aced977523846a442a4601e2003a33cb04a5d376ecc",
+   "used_by": [
+    "cfg84-spinT"
+   ]
+  },
+  "rows246.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "8d7f155d13dd87b9c1d88e327a819a300da5a7b4fdb33e55340a35c9f7c64481",
+   "used_by": [
+    "cfg84",
+    "cfg84-alt",
+    "cfgKA212"
+   ]
+  }
+ },
+ "cluster_jobs_utc": {
+  "allocation": "cost-free (the scheduler reports no charge); account, partition and node names not recorded here",
+  "fetch": {
+   "files_verified": "28/28",
+   "utc": "2026-12-10T06:05:30Z"
+  },
+  "full": {
+   "cancelled": "2026-12-10T02:48:44Z",
+   "cpus": 16,
+   "elapsed_at_cancel": "9:14:49",
+   "job": "24748793",
+   "memory_reserved": "96G",
+   "stages": "s00..s61 complete (fit 15126 s, cgroup peak 43.5 GB); s70 spin crash-looped in a pool initializer (spin rows of source 119 carried induced and total keys) and was cancelled; about 4.1 h of the job were lost (cost-free)",
+   "submitted": "2026-12-09T17:29:22Z"
+  },
+  "note": "the scheduler accounting prints local CET (UTC+1) without a zone suffix: spin rerun 2026-12-10T03:49:23 .. 07:02:55 local = the UTC times above; other times are from the record's own UTC history and attempts log",
+  "pilot": {
+   "cgroup_peak_GB": 5.96,
+   "completed": "2026-12-09T17:29:22Z",
+   "cpus": 4,
+   "job": "24748651",
+   "submitted": "2026-12-09T17:19:49Z",
+   "wall": "8:19"
+  },
+  "pilot_attempt_1": {
+   "job": "24748569",
+   "result": "failed after 9 s on a staging omission (a module missing from the manifest); no computation",
+   "submitted": "2026-12-09T17:16:50Z"
+  },
+  "spin_rerun": {
+   "cpu_time": "1-00:59:46",
+   "cpus": 16,
+   "elapsed": "3:13:32",
+   "end": "2026-12-10T06:02:55Z",
+   "job": "24776120",
+   "max_rss_bytes": 27980418048,
+   "memory_reserved": "96G",
+   "stage": "s70 spin fit only (11604 s), after amend 1",
+   "start": "2026-12-10T02:49:23Z"
+  }
+ },
+ "code_by_product": {
+  "fit84.pkl (column 16, 152 functions)": {
+   "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+   "fitK.py": "90534ae19a7f6c01361d54c45018d9e58e30c6dc6609b8781998ff3618b8fb49",
+   "statement": "produced by the pre-amendment fitK.py (recorded in the producer's provenance-inputs-attempt1 and its staging receipts). That version is not kept in the native-84 directory; a byte-identical copy (same SHA-256) exists in a sibling producer directory. The producer's provenance-inputs.json was overwritten after the spin amendment and lists the amended fitK.py for every product, which is wrong for fit84. fit84 was validated independently of fitK.py by the review's fresh-prime evaluations (2128/2128) and is re-checked here against them"
+  },
+  "spin84.pkl (columns 19 and c', 114 functions)": {
+   "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+   "fitK.py": "bfccc6406c8c2594868d204f6e47024edbdab03857f40be0cc04cdf77a723967",
+   "statement": "produced by the amended fitK.py (a fail-fast row-key precheck) from the rerun job, with the amended total-only spin rows of source 119; the amendment changed no number of the main fit"
+  }
+ },
+ "costs_kept_separate": {
+  "independent_review_local": "about 900 s of driver and solver runs, about 1200 s lost to a faulty solver run of its own (killed by its timeout) and a rank-4 solver run stopped unfinished after 40 CPU-min; at most two single-thread workers; no cluster job",
+  "producer_cluster": "pilot 4 CPUs 8:19 (5.96 GB); full job 16 CPUs (fit 15126 s, 43.5 GB; cancelled at the spin stage after 9:14:49); spin rerun 16 CPUs 3:13:32 (spin fit 11604 s, 29.7 GB); cost-free allocation",
+  "producer_local": "118 52s, 116 8.0min, 86 9.5min, 85 1.7min, 84 9.7min (<=4.5 GB, single-thread)",
+  "release": "measured on the clean archive; see clean-replay.json"
+ },
+ "fixtures": {
+  "coefficients.json.gz": "b1b3ec55e7454e7ff00e3c925a1386646e09e2c81337c0780e1175c3ebbcbd78",
+  "ledger.json.gz": "acec73340ca5170f00a509ea6ac15ef762db4533530c51a311e1efaf4a73cabd",
+  "paper-tables.json": "832ed6c1b723d046f7bb630daade2ac4dd6f52ffb47de2d258a234f5b2822a0f",
+  "producer.json": "38b6e35b3381bda9db33cc90620856ee1dd453a574c4c16598246602901754cf",
+  "review.json": "5b203c5bfa087f1c9d1acd8a7753b24ee931546151eb9bb78cb9c387b33e0653"
+ },
+ "private_code_pins": {
+  "census84.py": "f76d74500034a480716254027ca7874992fb42d6488eabd6add1c40d98a29390",
+  "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+  "fitK.py": "bfccc6406c8c2594868d204f6e47024edbdab03857f40be0cc04cdf77a723967 (amended; used for spin84 only)",
+  "manifest84.py": "be193a1c5e51aed1a68e853ab6f9f351d55279d8dbe94ed389f2726c917a8151",
+  "mkcfg.py": "7f9ac1af6ab18308d714c761c16d32b6e3684ffa6f55ce5e5da41beb8644fba0",
+  "planK.py": "8b22d017c680a584fd700ad71bc92bbca20011f279b4277f33ac32ddf4dbfb76",
+  "sharepolesK.py": "f6dbc6a227c72bad567ba5da6300fd815f3ebb975621a93162e484f05a7f5f8e",
+  "upstream chain.py": "ff916774deea6fe12b625dfec58aebba0636ee5016deb6e590afb69e6e096e73",
+  "upstream chainLp.py": "159368d8d4f7b1d61cff0c3dfa62e3379bf9af7af63c0b178aa4b3aa3e911979",
+  "upstream family254.py": "820001be69cdf276d20789cbec18b6832ce06164895af585849ff690f8e5b146",
+  "upstream fit245.py": "24b53a54deeefb42805303041243bca194436414e42b7f02316e204560eccf00",
+  "upstream laporta254.py": "6f7d5579ec21dd03a7c585a96a4d2fb15911594e99dc1d565fcc7066f60e6694",
+  "upstream manifest.py": "6760b40d0b45ade37efd8f3dbd73f1db2edb6445414723ae166802f4180fd72f",
+  "upstream plan.py": "8318ef8a369b50a69fbf50c30088d87e50b85f70062b77b91f74416f3da639ad",
+  "upstream planL.py": "06e4205d0563a2f28dd58fd221854171aa7d900c78761290874db00b7141bf3c",
+  "upstream sec.py": "3be83d5b52be3e0ac4ec0e90f2f1ed6fe052ce19935ff9e25eda289d6f949b5a",
+  "upstream sector245.py": "7370e8df1501f877fb5a4f4fcb008ce0c6a134f852f4a217a129e7db5fdd0b51",
+  "upstream sys254.py": "fe9a439bdf4b4168fe0a229ce3ae81e0bbec21cdec78eabbbe63103b77ba7775",
+  "upstream three_line_sunsets.py": "644f152701f714f29f0150cb63e9775f4d829e3743ed7686c3239f53f9fce51f",
+  "xcheckK.py": "872754073306917bd8f515113eed4eba589d5f60ac3cb5c974d09de82d8789f1"
+ },
+ "private_defects_not_edited": [
+  "the producer's provenance-inputs.json was overwritten after the spin amendment and names the amended fitK.py for every product; corrected here per product",
+  "the producer milestone, README and summary give a stale coverage (22/36 -> 24/36); recounted here from Git",
+  "the cluster record carries a stale job kind next to the spin-rerun job id, a refresh command naming the failed pilot, unlabelled local scheduler times, thread and account labels, and a check file with an absolute cluster path containing the user name; none of it is shipped",
+  "the producer's replay script needs a package runner, a temporary directory and four private sibling directories; it is not shipped (release.py is the verifier)"
+ ],
+ "private_sources_pinned": {
+  "basis.m (arXiv:2312.08131v2 anc/T1)": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+  "census84.json": "6a4e670a8691f51e90b8eda5abd657bee1935e857b7a59fe3317c69dc5077209",
+  "cluster_milestone": "1449e9e731518e8b3a9262b51e6eabe393b25edba1811585c3911e36e438e3cc",
+  "fit84.pkl": "cd610835775d5b1df8932208bd2e874b06bd09e39753b49ce6c93b4ea7ef2d9d",
+  "producer_milestone": "05dcac04e5b12ba4498e714d878edd30decfec95201c571ca677a751355f18b7",
+  "provenance-inputs-attempt1.json (producer)": "1fa69f7c35723a17e0d24edc706c68ad1c56c4b3f0f0001da26af2afe90dcfa3",
+  "provenance-inputs.json (producer, overwritten after the spin amendment)": "91dc3e5cd8cb8acc339b7ddd00180b08082b2624d5534c409407b7bba83c8899",
+  "provenance.json (producer)": "b390107e9d7df7a8e40608a7956b34fff0aabaceed48131d33f54498837e64b9",
+  "review_milestone": "a98ad68c38be986573d2259f9401b3e4a68063303fe5f1d79ba60f3daea0fef7",
+  "spin84.json": "68596936b28b1ecb597d3a5234231396e78c92e9c9f65e77ac9b62a325707113",
+  "spin84.pkl": "ea11e1d51b910f45d7b5dcd940d5fe629efcd1a14084e166cd35582049474f8d",
+  "top84-coefficients.json.gz": "30f9b98ae1afaf45580975b8d95bad35d12f38e3db1b5a8622cdfa2adb77c3a0",
+  "top84.json": "53b80f9d0149e6fe3db5fb91d5cd0e0a86e1210f36f6a54ba4194e3c29241172"
+ },
+ "public_digest_pins_requested": {
+  "files": [
+   "plan116-alt.pkl",
+   "plan116.pkl",
+   "plan117-kalt.pkl",
+   "plan118-alt.pkl",
+   "plan118.pkl",
+   "plan119-kalt.pkl",
+   "plan213-kalt.pkl",
+   "plan214-kalt.pkl",
+   "plan214.pkl",
+   "plan215-kalt.pkl",
+   "plan244-kalt.pkl",
+   "plan245-kalt.pkl",
+   "plan246-kalt.pkl",
+   "plan84-alt.pkl",
+   "plan84.pkl",
+   "plan85-alt.pkl",
+   "plan85.pkl",
+   "plan86-alt.pkl",
+   "plan86.pkl",
+   "plan87-kalt.pkl",
+   "plan87.pkl",
+   "rows119-kalt.pkl",
+   "rows119-spinT.pkl",
+   "rows215-kalt.pkl",
+   "rows245-kalt.pkl",
+   "rows246-kalt.pkl",
+   "rows246.pkl",
+   "sec.py"
+  ],
+  "sec.py": "3be83d5b52be3e0ac4ec0e90f2f1ed6fe052ce19935ff9e25eda289d6f949b5a",
+  "statement": "rows246, plan214, plan87, every k-alt input, the five new plans 118/116/86/85/84 and their -alt variants, the amended total-only rows119-spinT and sec.py, by file name and SHA-256; the files stay private"
+ },
+ "public_row_union": {
+  "packages": {
+   "reduction/sector245_feed/README.md": {
+    "blob": "0c1eb43f7cb691f7b3901e6b64a9a8dace3e5010",
+    "how": "literal 'T1\\[85\\] and T1\\[86\\]'",
+    "rows": [
+     85,
+     86
+    ]
+   },
+   "reduction/sector247_common_five_line/projections.json": {
+    "blob": "cd26fcb1a41a5ebb486e0c9ffe3921bc50070a5b",
+    "how": "targets[*].T1_rows",
+    "rows": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     53,
+     54,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   "reduction/sector247_common_four_line/projections.json": {
+    "blob": "f9ddb7f0d58b587de755fb9992a0b95690bbdf26",
+    "how": "scope 'onto T1[a,b] and T1[c,d]'",
+    "rows": [
+     18,
+     19,
+     25,
+     26
+    ]
+   },
+   "reduction/sector247_common_native100/projections.json": {
+    "blob": "952199d37b61a9cb13e6d9e60f33fdf1c6bd938b",
+    "how": "structure.target.T1_rows",
+    "rows": [
+     9,
+     10
+    ]
+   },
+   "reduction/sector247_common_native149_101/projections.json": {
+    "blob": "9fbed551a65cfac4dea337a95ad87e1e430f0a56",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     17,
+     22
+    ]
+   },
+   "reduction/sector247_common_native165/projections.json": {
+    "blob": "99f5b8e4f468cc2b78b4588a6077323bd7b8a420",
+    "how": "structure.T1_rows",
+    "rows": [
+     23,
+     24
+    ]
+   },
+   "reduction/sector247_common_native23_86/projections.json": {
+    "blob": "dc3d7ab8e0bacb069c71fdb5594e22486719c967",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     20,
+     21
+    ]
+   },
+   "reduction/sector247_feed/README.md": {
+    "blob": "6837179bf558b0f5e72e04328fb8c4c1e19efc1e",
+    "how": "literal 'Fixed T1\\[78\\]\\+T1\\[79\\] contribution'",
+    "rows": [
+     78,
+     79
+    ]
+   }
+  },
+  "parent": "041381dc9f9f289157d1951da7a23afacc79e05a",
+  "parent_subject": "dashboard: data.json without drawings; the page loads drawings.json after the cards",
+  "public_count_at_parent": 32,
+  "public_rows_at_parent": [
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "statement": "counted from the Git objects at the parent (tracked projections and READMEs of every released native-247 row package; an unknown package stops the count); private or in-review work is never counted"
+ },
+ "schema": "ttH-common247-native84-provenance-v1",
+ "timestamps_utc": {
+  "producer_milestone": "2026-12-10T06:07Z",
+  "review_criteria_frozen": "2026-12-10T07:45Z",
+  "review_milestone": "2026-12-10T08:52:02Z"
+ }
+}
