@@ -32,17 +32,24 @@ REPLAY_RECEIPT_SHA = "58625f9df3fc0b3360c19f6f747cf9669652ddb4c00f237097a1aaef5e
 TARGET_COMMIT = "66a4f6b3efa4a3b058209fedb6e54fb69b74a64c"
 TARGET_COMMIT_UTC = "2026-12-09T18:55:45Z"  # git log -1 --format=%cI 66a4f6b
 PUBLIC_PINS = {
-    f"{C}/results.json": "39a053e4aea51219733c5407c264f233e32269ad07af585040efa2bfab29321c",
+    f"{C}/results.json": "2e16f469f8d7ac82c3132a5196ee82ec2af8c34f7041cecce9495244d7c981bc",
     f"{C}/graph_helicities.json.gz": "94ca5f86a24d770159934710751652310c79e4e16a232bbf4f298ac1129315cd",
     f"{C}/census_classC.py": "154f87381a9096aceb72072ed4c4466d012c16982c9cc9bc6fe495ae437f96b3",
     f"{C}/fixtures/review/indep_blind_predictions.json.gz": "4ae58cf0a28f5415b8087605017ec00c6a9c42b8b52c4b3a5572c93311c430ff",
     f"{C}/fixtures/review/indep_post_unblind_audit.json.gz": "24adc95a31c94f175fbf5cff1f81929d50f6ea05b3339548c6509d6d9c7e2a77",
     f"{C}/fixtures/release/v3-moments-third-archived.json.gz": "e98dd235a04e4d8c582cd1a67905c91c35ca24ed5abc3e854e52251d326d54d9",
     f"{C}/fixtures/release/v3-moments-third-authors1TeV.json.gz": "4b44b96b2b39c1ca3ed6eaffbd2a6be7e868d3f5d8b503472d24c7b00760fe4a",
-    f"{CA}/results.json": "52025ce7fe325b756e3953dc104ebf502eca1f3f94043e44a770b1d983e600ef",
+    f"{CA}/results.json": "29669b7ee65858e036bc881f005f67a50f9e1193c73079df163a1c453d139134",
     "benchmarks/gg-single-heavy-gluon-ghost/fixtures/points.json": "9ded8d36767d7d58fc5eca40a967aab0a79d081b2591543993d42d139a973fa2",
     "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
 }
+# Re-pin of 2026-12-10 (sectors branch-cut corrections): the reviewer saw the bytes of C/results.json at 66a4f6b. The
+# current file differs from them only in two embedded upstream pin strings; gate (b) substitutes them back.
+REVIEWED_C_RESULTS_SHA = "39a053e4aea51219733c5407c264f233e32269ad07af585040efa2bfab29321c"  # reviewed at 66a4f6b
+REPIN_SUBSTITUTIONS = (  # (reviewed string, current string, upstream file whose sha256 prefix it is)
+    ("0a35a5f72e78", "7d8d149ae952", "benchmarks/gg-closed-higgs-four-gluon-contacts/results.json"),
+    ("928a36300eec", "258b91985e2c", "benchmarks/gg-single-heavy-gluon-ghost/results.json"),
+)
 REVIEWER_OUT = {  # bundled gz -> name in the review MANIFEST / milestone pins
     "frozen_blind_predictions.json.gz": "frozen_blind_predictions.json",
     "frozen_intermediates.json.gz": "frozen_intermediates.json",
@@ -220,7 +227,13 @@ def gate_provenance(ctx, g, res):
     for p, h in PUBLIC_PINS.items():
         g(f"provenance:public input {p.split('/')[-1]} ({p.split('/')[1]}) sha256 pinned", sha(r[p]) == h)
     for p, h in M["pins"]["public_git_objects"]["files_sha256"].items():
-        if p in PUBLIC_PINS:
+        if p == f"{C}/results.json":
+            b = r[p]
+            for old, new, _ in REPIN_SUBSTITUTIONS:
+                b = b.replace(new.encode(), old.encode()) if b.count(new.encode()) == 1 else b""
+            g("provenance:review pin for results.json = reviewed literal (66a4f6b)", h == REVIEWED_C_RESULTS_SHA)
+            g("provenance:results.json with the re-pinned hash strings substituted back = reviewed bytes", sha(b) == REVIEWED_C_RESULTS_SHA)
+        elif p in PUBLIC_PINS:
             g(f"provenance:review pin for {p.split('/')[-1]} = this release's pin", PUBLIC_PINS[p] == h)
     rb, rr = ctx["RB"], ctx["RR"]
     g("provenance:coordinator readback sha256 and its review/commit references",
@@ -881,6 +894,14 @@ def m_floor(ctx):
     RHO_COLOUR_LEAK = D("1e-16")
 
 
+def m_repin_value(ctx):
+    raw = bytearray(ctx["raw"][f"{C}/results.json"])
+    i = re.search(rb'"-?[0-9]\.([0-9]+)e[-+][0-9]+"', bytes(raw)).start(1)  # first mantissa digit of a numeric value
+    raw[i] = ord("1") if raw[i] != ord("1") else ord("2")
+    ctx["raw"][f"{C}/results.json"] = bytes(raw)
+    parse(ctx)
+
+
 MUTATIONS = (
     ("V2 omission: D2870 removed from the frozen evidence", m_drop("D2870")),
     ("V3 omission: D3441 removed from the frozen evidence", m_drop("D3441")),
@@ -900,6 +921,7 @@ MUTATIONS = (
     ("tampered frozen byte (one digit)", m_tamper_frozen),
     ("isolation: n = 48 claimed converged for D3441/D3444 eps^0", m_isolation),
     ("check floor RHO_COLOUR_LEAK / 10", m_floor),
+    ("re-pin gate: one digit changed in a value of the current Class C results.json", m_repin_value),
 )
 
 

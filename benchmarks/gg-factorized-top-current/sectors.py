@@ -29,6 +29,23 @@ import sympy as sp
 import oneloop as ol
 
 
+def causal_log(Q):
+    """log(Q - i0) on the deformed contour.
+
+    The global deformation gives Im Q = -lam sum_i x_i [(2 A x)_i - 2 Q]^2 <= 0 exactly, so the
+    contour never leaves the closed lower half plane.  Where the deformation vanishes at an interior
+    stationary point of Q (for example the equal-mass bubble at x = (1/2, 1/2), reached by the
+    tanh-sinh nodes that accumulate at the Cheng-Wu seam z -> 1), Im Q is O(dist^2) and binary64
+    rounding of 2 A x - 2 Q can make it +0.0 or slightly positive while Re Q < 0.  The principal
+    branch then returns +i pi instead of the Feynman value -i pi.  Take the limit from below there.
+    """
+    Q = np.asarray(Q)
+    upper = (Q.real < 0) & (Q.imag >= 0)
+    if not np.any(upper):
+        return np.log(Q)
+    return np.where(upper, np.log(-Q) - 1j * np.pi, np.log(Q))
+
+
 # ------------------------------------------------------------------ symbolic decomposition
 def _min_kill_set(P, zs):
     for r in range(1, len(zs) + 1):
@@ -49,6 +66,8 @@ class Sectorized:
     """Symbolic sector decomposition of one family (scaled A) into numeric leaf integrands."""
 
     def __init__(self, A, lam=1.0):
+        if not lam > 0:
+            raise ValueError("the -i0 contour (and causal_log) needs a positive deformation lam")
         self.A = np.asarray(A, dtype=float)
         self.n = n = self.A.shape[0]
         self.lam = lam
@@ -148,7 +167,7 @@ class Sectorized:
             Qc = np.einsum("pi,ij,pj->p", xt, A, xt)
             self.max_imQ = max(self.max_imQ, float(np.max(Qc.imag / np.abs(Qc))))
             base = w * jac * Jd
-            logQ = np.log(Qc)
+            logQ = causal_log(Qc)
             L = logQ + logscale
             for im, al in enumerate(mons):
                 xm = np.prod(xt ** al[None, :], axis=1)

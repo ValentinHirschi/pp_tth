@@ -1,5 +1,7 @@
 # Closed-Higgs gluon/ghost triangle-vertex graphs in gluon fusion (18 graphs, bare, n_h^1 n_l^0)
 
+> **Re-pin note (10 December 2026).** On 10 December 2026 a branch-cut defect in the numerical massive bubble of the shared [`sectors.py`](../gg-factorized-top-current/README.md) was corrected. The 33 diagrams of [gg-single-heavy-open-current](../gg-single-heavy-open-current/CORRECTIONS.md) were regenerated and the 61-route union of [gg-single-heavy-gluon-ghost](../gg-single-heavy-gluon-ghost/README.md) was rebuilt, so that package's `results.json` has new bytes (sha256 `928a3630…` → `258b9198…`). This package records that file as a repository input. This re-pin propagates the branch-cut correction: `provenance.json` was re-pinned with this package's own `python3 -B build.py --pin`, which updates that input hash and the hash of this README. **The verifier and `results.json` are unchanged.** **No published value of this package moved** (largest shift: zero).
+
 Some two-loop graphs of $gg\to t\bar tH$ attach the Higgs to a closed top loop and correct one of the three-gluon vertices that connect it to the beams with a one-loop gluon or Faddeev–Popov ghost triangle. This package publishes all 18 of them: 6 gluon-loop and 12 ghost-loop directed routes.
 <!-- BEGIN generated:headline -->
 Their bare finite Born interference (raw 2Re ε⁰, all 18, μ = mₜ, opposite-beam polarization reference) is **-7.184384791e-07 ± 7.8e-20 GeV⁻²** at the archived 500 GeV event and **-3.754851286e-07 ± 1.7e-20 GeV⁻²** at the authors’ 1 TeV event.

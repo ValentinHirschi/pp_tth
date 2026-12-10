@@ -43,7 +43,7 @@ PUBLIC = {
     "gg-single-heavy-closed-higgs-vp/selection.py": "72e4ff4c9a3c36befd536a947823865b77ee099ffcb48e657d9ce5fb80a079f2",
     "gg-factorized-top-current/fixtures/native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
     "gg-single-heavy-open-current/fixtures/membership.json.gz": "89457fc842a5fcb6d2e08674fa624da9e109318631f99297d8f464d4cfa98dce",
-    "gg-single-heavy-gluon-ghost/results.json": "928a36300eec876b6ade34e544890d7e4de03817dd004256134df555cd6f1c57",
+    "gg-single-heavy-gluon-ghost/results.json": "258b91985e2cac4c0feec20e98d7858125b8fed0ecf3fe390745061e8007f74e",
     "gg-single-heavy-gluon-ghost/fixtures/points.json": "9ded8d36767d7d58fc5eca40a967aab0a79d081b2591543993d42d139a973fa2",
     "oracle/two_loop_gg/closed_higgs_classes.csv": "85c2ea0c926f7cec5d7e958d6314bae0329b6317d99e9439d4a82e94f12218f3",
 }

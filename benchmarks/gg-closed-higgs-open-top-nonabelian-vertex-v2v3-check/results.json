@@ -7,8 +7,8 @@
   "status": "named check-side allowance; the released per-helicity u is unchanged"
  },
  "gates": {
-  "count": 207,
-  "passed": 207,
+  "count": 208,
+  "passed": 208,
   "rows": [
    [
     "provenance:review milestone (bundled, decompressed) sha256 = coordinator pin",
@@ -181,7 +181,12 @@
     ""
    ],
    [
-    "provenance:review pin for results.json = this release's pin",
+    "provenance:review pin for results.json = reviewed literal (66a4f6b)",
+    true,
+    ""
+   ],
+   [
+    "provenance:results.json with the re-pinned hash strings substituted back = reviewed bytes",
     true,
     ""
    ],
@@ -1154,6 +1159,12 @@
    "example": "helicity:archived |shared factor| / leak(h,c) <= RHO_COLOUR_LEAK = 1e-15 (binary64 colour-coordinate leakage)",
    "gates_failing": 2,
    "mutation": "check floor RHO_COLOUR_LEAK / 10",
+   "refused": true
+  },
+  {
+   "example": "provenance:public input results.json (gg-closed-higgs-open-top-nonabelian-vertex) sha256 pinned",
+   "gates_failing": 2,
+   "mutation": "re-pin gate: one digit changed in a value of the current Class C results.json",
    "refused": true
   }
  ],

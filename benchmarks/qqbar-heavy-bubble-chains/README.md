@@ -1,5 +1,7 @@
 # q q̄ → t t̄ H at two loops, n_l⁰ cell: the 23 single-heavy top-bubble chains
 
+> **Correction note (10 December 2026).** The branch-cut defect of the massive-bubble kernel described in [Corrections §1](#1-native-discrepancy-a-branch-cut-defect-not-slow-convergence) is now fixed in `benchmarks/gg-factorized-top-current/sectors.py` itself (`causal_log`, equivalent to `native/causal_log.py`). No value of this package changes: route C is only a cross-check, and its stored runs (`fixtures/native-crosscheck.json.gz`, controls X1 and X2) are kept as they are. In this README, "public `sectors.py`" means the routine before the fix (sha256 `e0f6a7f3…`, as at commit ee0e42e). `provenance.json` now pins the fixed file. Without `--causal`, `native/run_native.py` now runs the fixed routine, so it no longer reproduces X2; that needs the pre-fix file (`git show ee0e42e:benchmarks/gg-factorized-top-current/sectors.py`). The other users of the kernel have since been audited. Of the public packages, `gg-single-heavy-open-current` used the affected bubble directly; its values were regenerated and stay inside their published errors. The 61-route union of `gg-single-heavy-gluon-ghost` contains those 33 graphs and moved with them: 90 of its 120 values changed, all inside their published errors. The verifier of this package (`verify.py`) did not change.
+
 These are the **first bare two-loop values in the quark-channel n_l⁰ cell** of pp → t t̄ H. The cell **stays open**: these 23 graphs are a Feynman-gauge, gauge-dependent subset and are added to nothing.
 
 The 23 graphs are the reducible graphs in which a closed top-quark bubble (n_h = 1, no closed light quark) sits on the s-channel gluon of q q̄ → t t̄ H, next to a second one-loop piece:
@@ -379,7 +381,7 @@ That puts a few nodes next to the seam on the wrong sheet at every quadrature or
 - [`native/heavy_blocks.py`](native/heavy_blocks.py) is the producer's block-label patch: a closed top-only block is driven as a trace.
 - [`native/causal_log.py`](native/causal_log.py) is a verbatim copy of `Sectorized.kernels` (public `sectors.py`, sha256 `e0f6a7f3…`) with exactly two lines changed, both marked `# CAUSAL`. It is applied by monkeypatching at run time.
 
-**Scope.** No central value here uses route C. We did not assess whether other users of the public kernel are affected.
+**Scope.** No central value here uses route C. Other users of the kernel were assessed after this release; see the correction note at the top.
 
 ### 2. The scale-transport miss: two stored soft-box kernels, not binary64 rounding
 
@@ -529,7 +531,7 @@ The native cross-check (optional) needs numpy, sympy and mpmath for the public e
 python -B native/run_native.py {a|b} {archived|authors} [--causal] --out RUN.json
 ```
 
-Without `--causal` it runs the public `sectors.py` unchanged. `fixtures/native-crosscheck.json.gz` holds the eight runs used here.
+Without `--causal` it runs `benchmarks/gg-factorized-top-current/sectors.py` as found. Since the fix of 10 December 2026 that is the corrected routine, so X2 is reproduced only with the pre-fix file (see the note at the top). `fixtures/native-crosscheck.json.gz` holds the eight runs used here.
 
 Costs are recorded in [`costs.json`](costs.json):
 
@@ -563,4 +565,4 @@ Each figure is single-threaded on a shared host.
 - **The class (a) allowances as rigorous bounds.** They are empirical.
 - **`C3`.** It was not re-run here.
 - **UV renormalisation.** It is not included.
-- **Other users of the public massive-bubble kernel.** We did not assess whether they are affected by the branch-cut defect.
+- **Other users of the public massive-bubble kernel.** Not assessed by this package. Assessed afterwards (10 December 2026): of the public packages `gg-single-heavy-open-current` was affected, and through it the 61-route union of `gg-single-heavy-gluon-ghost`; see the note at the top.

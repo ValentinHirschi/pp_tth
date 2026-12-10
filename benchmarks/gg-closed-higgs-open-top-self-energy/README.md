@@ -1,5 +1,7 @@
 # gg → tt̄H: the eight internal open-top self-energies (Class A of the 92 closed-Higgs open-top routes)
 
+> **Re-pin note (10 December 2026).** On 10 December 2026 a branch-cut defect in the numerical massive bubble of the shared [`sectors.py`](../gg-factorized-top-current/README.md) was corrected. The 33 diagrams of [gg-single-heavy-open-current](../gg-single-heavy-open-current/CORRECTIONS.md) were regenerated and the 61-route union of [gg-single-heavy-gluon-ghost](../gg-single-heavy-gluon-ghost/README.md) was rebuilt, so that package's `results.json` has new bytes (sha256 `928a3630…` → `258b9198…`). This package pins that file as a public input. This re-pin propagates the branch-cut correction: the new hash replaces the old one in `verify.py` and in `provenance.json` (`runtime_inputs_public`), and `results.json` was rebuilt with `python3 -B verify.py --write`. The only change in `results.json` is the embedded 16-character pin string `928a36300eec876b` → `258b91985e2cac4c`. The `files_sha256` entries of `provenance.json` for this README, `results.json` and `verify.py` were updated to the new bytes; the rest of `provenance.json` is unchanged. **The verifier changed only in its pinned hashes.** **No published value of this package moved** (largest shift: zero).
+
 This package releases one small, fully specified class of two-loop gg → tt̄H interference contributions and
 the stdlib-only verifier that recomputes everything from fixtures and pinned public files:
 

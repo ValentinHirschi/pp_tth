@@ -28,7 +28,7 @@ PUBLIC_PINS = {
     "gg-single-heavy-closed-higgs-vp/selection.py": "72e4ff4c9a3c36befd536a947823865b77ee099ffcb48e657d9ce5fb80a079f2",
     "gg-factorized-top-current/fixtures/native-five.json.gz": "3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c",
     "gg-single-heavy-open-current/fixtures/membership.json.gz": "89457fc842a5fcb6d2e08674fa624da9e109318631f99297d8f464d4cfa98dce",
-    "gg-single-heavy-gluon-ghost/results.json": "928a36300eec876b6ade34e544890d7e4de03817dd004256134df555cd6f1c57",
+    "gg-single-heavy-gluon-ghost/results.json": "258b91985e2cac4c0feec20e98d7858125b8fed0ecf3fe390745061e8007f74e",
     "gg-single-heavy-gluon-ghost/fixtures/points.json": "9ded8d36767d7d58fc5eca40a967aab0a79d081b2591543993d42d139a973fa2",
     "oracle/two_loop_gg/closed_higgs_classes.csv": "85c2ea0c926f7cec5d7e958d6314bae0329b6317d99e9439d4a82e94f12218f3",
 }
@@ -71,7 +71,7 @@ PUBLIC_PINS.update({
     "gg-closed-higgs-open-top-self-energy/census_classA.py": "3617eac5bc0aac885d5aeec306b282f7923d3b2048c6fd7a6ee5259e6d3a051e",
     "gg-closed-higgs-open-top-self-energy/colour_exact.py": "b735c32955c60130a96ed089708650b43f31152c21709d0c8d72696e2f7c7d08",
     "renormalization/gg-heavy-six-boxes-check/results.json": "137fb961465415833a153c7154e26f17fac5ed49e0ef0356618a2ed2be172382",
-    "gg-closed-higgs-four-gluon-contacts/results.json": "0a35a5f72e785d29b6d709030c2a97b26513991a744033cd78a530f9c6f660dd",
+    "gg-closed-higgs-four-gluon-contacts/results.json": "7d8d149ae952d5df891e6b51dc14a63e7a2f800d523a821bba05be126991e611",
 })
 RUNS = {  # released base runs and their roles (fixture paths)
     "prod": {(e, s): f"producer/results/production/{e}-{s}.json" for e in K.EVENTS for s in K.SCALES},

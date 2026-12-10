@@ -1,5 +1,7 @@
 # Closed-Higgs four-gluon contact bubbles in gluon fusion (18 graphs, bare, n_h^1 n_l^0)
 
+> **Re-pin note (10 December 2026).** On 10 December 2026 a branch-cut defect in the numerical massive bubble of the shared [`sectors.py`](../gg-factorized-top-current/README.md) was corrected. The 33 diagrams of [gg-single-heavy-open-current](../gg-single-heavy-open-current/CORRECTIONS.md) were regenerated and the 61-route union of [gg-single-heavy-gluon-ghost](../gg-single-heavy-gluon-ghost/README.md) was rebuilt, so that package's `results.json` has new bytes (sha256 `928a3630…` → `258b9198…`). This package pins that file as a public input. This re-pin propagates the branch-cut correction: the new hash replaces the old one in `public-pins.json` and in the `PUBLIC` table of `verify.py`, and `results.json` was rebuilt with `python3 -B verify.py --write`. The only change in `results.json` is the embedded pin string, which also gives it new bytes. **The verifier changed only in its pinned hashes.** **No published value of this package moved** (largest shift: zero).
+
 Some two-loop graphs of $gg\to t\bar tH$ attach the Higgs to a closed top loop and close a two-gluon loop on a four-gluon vertex next to a tree three-gluon vertex: a *contact bubble*. This package publishes all 18 such directed routes. Their bare Born interference (raw, μ = mₜ, ε⁰) is
 
 - archived 500 GeV event: **2Re = −3.2679991040e−8 ± 3.9e−21 GeV⁻²**, 2Im = −1.5042192539e−7 ± 2.8e−21 GeV⁻²;

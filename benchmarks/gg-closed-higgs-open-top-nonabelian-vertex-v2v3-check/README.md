@@ -1,5 +1,7 @@
 # Independent check of the Class C V2 and V3 routes (16 graphs, both events)
 
+> **Re-pin note (10 December 2026).** On 10 December 2026 a branch-cut defect in the numerical massive bubble of the shared [`sectors.py`](../gg-factorized-top-current/README.md) was corrected. The 33 diagrams of [gg-single-heavy-open-current](../gg-single-heavy-open-current/CORRECTIONS.md) were regenerated and the 61-route union of [gg-single-heavy-gluon-ghost](../gg-single-heavy-gluon-ghost/README.md) was rebuilt, so that package's `results.json` has new bytes (sha256 `928a3630…` → `258b9198…`). The released [non-Abelian vertex](../gg-closed-higgs-open-top-nonabelian-vertex/README.md) `results.json` embeds 12-character pins of that file and of the four-gluon contacts `results.json`, so it was rebuilt and has new bytes (`39a053e4…` → `2e16f469…`), with no value changed. The [self-energy](../gg-closed-higgs-open-top-self-energy/README.md) `results.json` changed bytes in the same way (`52025ce7…` → `29669b7e…`). This re-pin propagates the branch-cut correction: `verify.py` pins the two new hashes. The reviewer saw the bytes of the release file at 66a4f6b, and the current file differs from them only in two pinned hash strings. The verifier now checks exactly that, replacing the single gate that compared the reviewer's pin with this package's pin. (a) The reviewer record's hash for the file must equal the named literal `REVIEWED_C_RESULTS_SHA` (`39a053e4…`, reviewed at 66a4f6b). (b) The current file, with each pin string listed in `REPIN_SUBSTITUTIONS` substituted back to its reviewed value, must have that SHA-256. (c) The byte gate on the current pin is kept. A new refused corruption changes one digit of a value in the current release file; it fails (b) and (c). The verifier now runs 208 gates (was 207) and 19 corruptions (was 18). `reviewer/milestone.json.gz`, its pinned digest and the `coordinator/` records are unchanged. **No checked or published value of this package moved** (largest shift: zero).
+
 This package is a **check, not a result**. It re-derives the 8 + 8 non-Abelian vertex graphs of type V2 and V3 published in [`../gg-closed-higgs-open-top-nonabelian-vertex`](../gg-closed-higgs-open-top-nonabelian-vertex/README.md) (release commit `66a4f6b`) with an independent 50-digit implementation. It then compares them with the released values: per graph, per helicity, per order, at both events, at both scales and with both measures.
 
 - No released Class C value, uncertainty, coverage statement or spin-summed result is changed.
@@ -9,8 +11,8 @@ This package is a **check, not a result**. It re-derives the 8 + 8 non-Abelian v
 [Verifier](verify.py) · [Results](results.json) · [Cold replay record](runs/cold-replay.json) · [Replay script](replay.sh) · [Reviewer sources](reviewer/src/) · [Frozen evidence](reviewer/out/) · [Release-added checks](check/)
 
 ```
-python3 -B verify.py                 # stdlib only: 207 gates + the stored corruption table (seconds)
-python3 -B verify.py --mutations     # re-run the 18 refused corruptions
+python3 -B verify.py                 # stdlib only: 208 gates + the stored corruption table (seconds)
+python3 -B verify.py --mutations     # re-run the 19 refused corruptions
 ./replay.sh /tmp/c32-replay PYTHON   # cold out-of-tree recomputation (needs mpmath; about 2–4 min wall)
 ```
 
@@ -169,8 +171,9 @@ The two workers run in parallel, so a replay takes about 2.3 to 3.6 minutes of w
 | one digit of the frozen file changed | 5 |
 | n = 48 claimed converged for D3441/D3444 ε⁰ | 1 |
 | check floor ρ/10 | 2 |
+| one digit of a value in the current release `results.json` changed (re-pin gate) | 2 |
 
-All 18 are refused.
+All 19 are refused.
 
 ## Honest limits
 

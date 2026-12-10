@@ -187,9 +187,19 @@ def tanh_sinh(N, h):
 
 
 class NumericKernels:
-    """K[alpha, a, k] for one massive family by deformed tanh-sinh quadrature."""
+    """K[alpha, a, k] for one massive family by deformed tanh-sinh quadrature.
 
-    def __init__(self, fam, d, powers, kmax, N=60, h=None, lam=0.5, scale=None):
+    WARNING (2026-12-10): not used by any code in this repository, and not valid above threshold.  Where the
+    gradient of Q vanishes (for example the equal-mass bubble at the central node t = 1/2) the deformation
+    vanishes, Q stays real and negative, and np.log(Q) returns +i pi instead of the Feynman value -i pi.  The
+    log kernels of an equal-mass bubble above threshold are then wrong by several percent.  Use
+    sectors.Sectorized / sectors.FamilyKernels.  Construction is refused unless known_branch_cut_defect=True.
+    """
+
+    def __init__(self, fam, d, powers, kmax, N=60, h=None, lam=0.5, scale=None, known_branch_cut_defect=False):
+        if not known_branch_cut_defect:
+            raise RuntimeError("oneloop.NumericKernels has a branch-cut defect above threshold and no caller; "
+                               "use sectors.FamilyKernels (pass known_branch_cut_defect=True to run it anyway)")
         self.fam, self.d, self.powers, self.kmax = fam, d, tuple(powers), kmax
         self.scale = scale or max(abs(x) for row in fam.invariants() for x in row) or max(fam.m2)
         self.N, self.h, self.lam = N, h or (3.2 / N), lam
