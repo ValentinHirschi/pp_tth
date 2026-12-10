@@ -732,6 +732,76 @@ def cell_progress(value, where, cells):
             for cell, entry in value.items()}
 
 
+WORK_STATES = ("not started", "plan", "pilot", "production", "done", "public")
+MASTER_COUNT_KEYS = ("masters_one_per_function_class", "new_genuine_masters", "sector_classes_nonzero",
+                     "shared_with_published_T1_T2_ZT2")
+
+
+def integral_family_details(record, label, labels, head, pins, by_id):
+    """Readable name, reduction and masters state, work in flight, order of attack and the inventory families of one
+    maximal family. Master counts stay labelled unaudited unless an audit by another worker is on record."""
+    work = {}
+    for key in ("reduction", "masters"):
+        entry = record.get(key)
+        if not isinstance(entry, dict) or entry.get("state") not in WORK_STATES:
+            raise ValueError(f"{label}: {key}.state must be one of {', '.join(WORK_STATES)}")
+        work[key] = {"state": entry["state"], "detail": text_value(entry, "detail", f"{label} {key}")}
+    masters = record["masters"]
+    counts = masters.get("counts")
+    if not isinstance(counts, dict) or set(counts) != set(MASTER_COUNT_KEYS):
+        raise ValueError(f"{label}: masters.counts must give {', '.join(MASTER_COUNT_KEYS)}")
+    work["masters"]["counts"] = {key: count_value(counts[key], f"{label} masters", 0) for key in MASTER_COUNT_KEYS}
+    work["masters"]["label"] = text_value(masters, "label", f"{label} masters")
+    if work["masters"]["label"] != labels["unaudited"] and "audited by" not in work["masters"]["label"]:
+        raise ValueError(f"{label}: master counts carry the unaudited label until an audit by another worker is on record")
+    if masters.get("published") is not None:
+        published = masters["published"]
+        if not isinstance(published, dict) or published.get("label") != labels.get("published"):
+            raise ValueError(f"{label}: published master counts carry the 'published' label")
+        work["masters"]["published"] = {key: (count_value(value, f"{label} published", 0) if key != "label" else value)
+                                        for key, value in published.items()}
+    flights = []
+    for index, item in enumerate(object_list(record.get("in_flight", []), f"{label} in_flight")):
+        what = text_value(item, "what", f"{label} in_flight {index}")
+        since = item.get("since")
+        if WAIT_FORBIDDEN.search(what) or "ledger_key" in item or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(since)):
+            raise ValueError(f"{label} in_flight {index}: plain prose with a since date (YYYY-MM-DD), no task keys or numbers")
+        flights.append({"what": what, "since": since})
+    unlocks = record.get("unlocks")
+    if not isinstance(unlocks, dict) or unlocks.get("label") != labels["unaudited"]:
+        raise ValueError(f"{label}: the order of attack is an unaudited producer count")
+    representative = record.get("representative_graph")
+    if not isinstance(representative, dict) or representative.get("cell") not in by_id:
+        raise ValueError(f"{label}: representative_graph needs a cell of the graph views")
+    names = {graph["id"]: graph.get("name") for family in by_id[representative["cell"]]["families"]
+             for graph in family.get("graphs") or []}
+    if names and names.get(representative.get("id")) != representative.get("name"):
+        raise ValueError(f"{label}: representative graph {representative.get('name')} is not that graph of {representative['cell']}")
+    inventory = record.get("inventory_families")
+    if not isinstance(inventory, dict) or set(inventory) - set(by_id):
+        raise ValueError(f"{label}: inventory_families must be keyed by cell")
+    for cell, families in inventory.items():
+        known = {family["id"] for family in by_id[cell]["families"]}
+        if not isinstance(families, dict) or set(families) - known:
+            raise ValueError(f"{label}: inventory_families of {cell} names an unknown family")
+    return {"title": text_value(record, "title", label), **work, "in_flight": flights,
+            "completed": public_list(record.get("completed", []), head, pins, label),
+            "unlocks": {"order_step": count_value(unlocks.get("order_step"), f"{label} unlocks", 1),
+                        "graphs_newly_unlocked": count_value(unlocks.get("graphs_newly_unlocked"), f"{label} unlocks", 0),
+                        "label": unlocks["label"]},
+            "representative_graph": {"id": text_value(representative, "id", label), "name": text_value(representative, "name", label),
+                                     "cell": representative["cell"]},
+            "inventory_families": {cell: {family: count_value(n, label, 1) for family, n in families.items()}
+                                   for cell, families in inventory.items()}}
+
+
+def work_key(family):
+    """Families with work beyond planning first, then the most graphs."""
+    busy = family.get("reduction", {}).get("state", "not started") != "not started" or \
+        family.get("masters", {}).get("state") in ("pilot", "production", "done")
+    return (not busy, -family["count"], family["id"])
+
+
 def family_view(document, cells, pins):
     """Validate families.json (graphs grouped by treatment and by maximal two-loop integral family) against
     the graph views: every graph once per partition, every per-cell sum equal to the cell's own tally."""
@@ -815,6 +885,14 @@ def family_view(document, cells, pins):
                         "planar": record.get("planar") is True, "count": count,
                         "progress": progress_value(record.get("progress"), count, label),
                         "by_cell": cell_progress(record.get("by_cell"), f"{label} by_cell", set(by_id))})
+        if "title" in record:
+            maximal[-1].update(integral_family_details(record, label, labels, as_of["origin_main"], pins, by_id))
+            for cell, families in maximal[-1]["inventory_families"].items():
+                if sum(families.values()) != maximal[-1]["by_cell"].get(cell, {"graphs": 0})["graphs"]:
+                    raise ValueError(f"{label}: inventory families of {cell} do not add up to its graphs there")
+    detailed = sum("title" in family for family in maximal)
+    if detailed not in (0, len(maximal)):
+        raise ValueError(f"{where}: every maximal family or none carries its title, states and order of attack")
     if len(maximal) != totals["families"].get("maximal_up_to_crossings"):
         raise ValueError(f"{where}: {len(maximal)} maximal families listed, totals say "
                          f"{totals['families'].get('maximal_up_to_crossings')}")
@@ -822,7 +900,7 @@ def family_view(document, cells, pins):
     if any(summed[cell] != family_group[0]["by_cell"].get(cell, {"progress": dict.fromkeys(STATES, 0)})["progress"]
            for cell in by_id):
         raise ValueError(f"{where}: maximal families do not reproduce the two-loop-families group per cell")
-    maximal.sort(key=coverage_key)
+    maximal.sort(key=work_key if detailed else coverage_key)
     sources = [pinned_source(record, as_of["origin_main"], pins, f"{where} source {index}")
                for index, record in enumerate(object_list(document.get("sources"), f"{where} sources"))
                if record.get("commit") is not None]
@@ -892,6 +970,18 @@ def check_graph_assignments(cells, families):
     if tally != expected:
         bad = sorted(str(key) for key in set(tally) | set(expected) if tally.get(key) != expected.get(key))[:5]
         raise ValueError(f"items: per-graph groups or integral families disagree with families.json at {bad}")
+    members = {}
+    for cell in cells:
+        for family in cell["families"]:
+            for graph in family.get("graphs", []):
+                if graph["integral_family"]:
+                    key = (graph["integral_family"], cell["cell"], family["id"])
+                    members[key] = members.get(key, 0) + 1
+    listed = {(row["id"], cell, family): n for row in families["maximal_families"]
+              for cell, entry in row.get("inventory_families", {}).items() for family, n in entry.items()}
+    if listed and listed != members:
+        bad = sorted(str(key) for key in set(listed) | set(members) if listed.get(key) != members.get(key))[:5]
+        raise ValueError(f"items: inventory families of the integral families disagree with the per-graph table at {bad}")
 
 
 def check_graph_names(documents, cells, families_document=None):

@@ -257,6 +257,42 @@ for (const width of [1280, 760, 390, 320]) {
       check(!search.waits || search.waitsShown.startsWith(search.waits), `${width}px: waits-on text not shown in the graph row`);
       check(search.byId >= 1 && search.nothing === 0 && search.status.startsWith("No graph"), `${width}px: search by stable id or empty result wrong`);
     }
+    // Integral families: one row per maximal family, families with work first then the most graphs, each with both states;
+    // a graph row's integral-family link opens that family, and the family links back to its inventory families.
+    const integral = await evaluate(`(() => {
+      const view = snapshot.remaining.families;
+      if (!view || !view.maximal_families.every(family => family.title)) return {skip: true};
+      const rows = Array.from(document.querySelectorAll(".ifamily"));
+      const counts = rows.map(row => Number(row.querySelector(".family-count .numeric").textContent.replace(/,/g, "")));
+      const chipsOf = row => Array.from(row.querySelectorAll(".ifamily-state"), chip => chip.textContent.replace(/\\s+/g, " "));
+      const busy = rows.map(row => { const [reduction, masters] = chipsOf(row); return !/^Reduction: ?not started$/.test(reduction) || /^Masters: ?(pilot|production|done)$/.test(masters); });
+      const firstIdle = busy.indexOf(false);
+      const idleSorted = counts.slice(firstIdle).every((value, index, list) => index === 0 || list[index - 1] >= value);
+      const chips = rows.every(row => row.querySelectorAll(".ifamily-state").length === 2);
+      const wide = rows.some(row => row.getBoundingClientRect().right > window.innerWidth + 1);
+      const graph = snapshot.remaining.cells.flatMap(cell => cell.families.flatMap(family => (family.graphs || []).map(g => ({cell: cell.cell, family: family.id, graph: g})))).find(entry => entry.graph.integral_family);
+      const details = document.getElementById("family-" + graph.cell + "-" + graph.family);
+      details.open = true; details.buildGraphs?.();
+      const link = document.getElementById("graph-" + graph.cell + "-" + graph.graph.id).querySelector("a[href^='#maximal-']");
+      link.click();
+      const target = document.getElementById("maximal-" + graph.graph.integral_family);
+      const opened = Boolean(target?.open && target.closest("details.maximal-families")?.open);
+      const facts = target ? target.querySelectorAll(".work-facts > div").length : 0;
+      const back = target ? Array.from(target.querySelectorAll(".work-facts a[href^='#family-']")).every(a => document.getElementById(a.getAttribute("href").slice(1))) : false;
+      const masterLabel = target ? target.textContent.includes(view.labels.unaudited) : false;
+      const after = document.documentElement.scrollWidth - window.innerWidth;
+      target && (target.open = false); details.open = false; document.getElementById("integral-families").open = false;
+      history.replaceState(null, "", location.pathname);
+      return {rows: rows.length, expected: view.maximal_families.length, firstIdle, busyAfterIdle: busy.slice(Math.max(firstIdle, 0)).some(Boolean),
+              idleSorted, chips, wide, opened, facts, back, masterLabel, after};
+    })()`);
+    report[width].integral = integral;
+    if (!integral.skip) {
+      check(integral.rows === integral.expected && integral.chips, `${width}px: ${integral.rows} integral families for ${integral.expected}, or state chips missing`);
+      check(integral.firstIdle > 0 && !integral.busyAfterIdle && integral.idleSorted, `${width}px: integral families not ordered by work, then graphs`);
+      check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or unaudited label wrong`);
+      check(!integral.wide && integral.after <= 0, `${width}px: integral families overflow`);
+    }
   }
   if (shots !== "-") {
     const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});

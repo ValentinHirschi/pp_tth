@@ -471,8 +471,11 @@ function integralFamily(graph) {
   const link = element("a", "graph-hash", graph.integral_family);
   link.href = "#maximal-" + graph.integral_family;
   link.addEventListener("click", () => {
-    const details = byId("maximal-" + graph.integral_family)?.closest("details");
-    if (details) details.open = true;
+    const target = byId("maximal-" + graph.integral_family);
+    if (target) {
+      target.open = true;
+      target.closest("details.maximal-families")?.setAttribute("open", "");
+    }
   });
   return link;
 }
@@ -644,6 +647,8 @@ function familyRecord(family, unit) {
   fact("Remains", element("span", "", family.remains));
   fact("Needs", workList(family.needs, need => element("li", "", need)));
   fact("Counted from", sourceItems(family.sources, family.private_sources));
+  const integral = integralFamilyLinks(family.graphs);
+  if (integral) fact("Integral families", integral);
   body.append(facts);
   const others = family.representative_graphs.filter(graph => graph !== drawn);
   const gallery = element("div", "graph-gallery");
@@ -951,6 +956,119 @@ function squareLine(squares) {
   return line;
 }
 
+const familyTitles = new Map();
+
+function stateChip(kind, state) {
+  const chip = element("span", "ifamily-state ifamily-" + state.replace(/ /g, "-"));
+  chip.append(element("span", "ifamily-state-kind", kind + ":"), state);
+  return chip;
+}
+
+function integralFamilyRecord(family, view) {
+  const details = element("details", "ifamily");
+  details.id = "maximal-" + family.id;
+  details.dataset.family = family.id;
+  const summary = element("summary");
+  const thumb = element("span", "family-thumb");
+  const representative = family.representative_graph;
+  thumb.append(drawingImage(representative, family, "family-drawing"));
+  const name = element("span", "family-name");
+  name.append(element("span", "family-title", family.title));
+  const states = element("span", "family-tags");
+  states.append(stateChip("Reduction", family.reduction.state), stateChip("Masters", family.masters.state));
+  name.append(states);
+  const work = family.in_flight.map(item => item.what).join("; ");
+  if (work) {
+    const line = element("span", "family-remains");
+    line.append(element("span", "family-remains-label", "In flight: "), work);
+    name.append(line);
+  }
+  const size = element("span", "family-count");
+  size.append(element("span", "numeric", count(family.count)), element("span", "family-unit", family.count === 1 ? "graph" : "graphs"));
+  const state = element("span", "family-state");
+  state.append(progressBar(family.progress, family.title + ": " + workHeadline(family.progress, "graphs")),
+    element("span", "family-complete", count(family.progress.complete) + " of " + count(family.count) + " complete"),
+    element("span", "family-flight", "Step " + family.unlocks.order_step + " of " + view.maximal_families.length + " in the order of attack"));
+  const disclosure = element("span", "disclosure");
+  disclosure.setAttribute("aria-hidden", "true");
+  summary.append(thumb, name, size, state, disclosure);
+  const body = element("div", "family-body");
+  const facts = element("dl", "work-facts");
+  const fact = (label, value) => {
+    const group = element("div");
+    const description = element("dd");
+    description.append(value);
+    group.append(element("dt", "", label), description);
+    facts.append(group);
+  };
+  const reduction = element("span", "");
+  reduction.append(element("strong", "", family.reduction.state + ". "), family.reduction.detail);
+  fact("Reduction", reduction);
+  const masters = element("span", "");
+  const counts = family.masters.counts;
+  masters.append(element("strong", "", family.masters.state + ". "), family.masters.detail);
+  masters.append(element("span", "work-note", count(counts.masters_one_per_function_class) + " master integrals (one per function class), " +
+    count(counts.shared_with_published_T1_T2_ZT2) + " of them shared with the published T1, T2 or ZT2 families, " +
+    count(counts.new_genuine_masters) + " new; " + count(counts.sector_classes_nonzero) + " non-zero sector classes. Counts: " + family.masters.label + "."));
+  if (family.masters.published) {
+    const published = family.masters.published;
+    masters.append(element("span", "work-note", "Published: " + ["T1", "T2", "ZT2"].filter(key => key in published)
+      .map(key => count(published[key]) + " for " + key).join(", ") + " (" + published.label + ")."));
+  }
+  fact("Master integrals", masters);
+  fact("Completed", workList(family.completed, publicItem));
+  fact("In flight", workList(family.in_flight, item => {
+    const entry = element("li", "", item.what);
+    entry.append(element("span", "work-note", "since " + sinceText(item)));
+    return entry;
+  }));
+  fact("Order of attack", element("span", "", "Step " + family.unlocks.order_step + " of " + view.maximal_families.length + ": covering this family " +
+    (family.unlocks.graphs_newly_unlocked ? "unlocks " + count(family.unlocks.graphs_newly_unlocked) + " more graphs" : "unlocks no further graph by itself") +
+    ". Order: " + family.unlocks.label + "."));
+  const inventory = element("ul", "work-list");
+  for (const [cell, families] of Object.entries(family.inventory_families)) {
+    for (const [id, number] of Object.entries(families)) {
+      const item = element("li");
+      const link = element("a", "", familyTitles.get(cell + "/" + id) || id);
+      link.href = "#family-" + cell + "-" + id;
+      link.addEventListener("click", () => {
+        const target = byId("family-" + cell + "-" + id);
+        if (target) target.open = true;
+      });
+      item.append(cellName(cell, true) + ": ", link, " (" + count(number) + " graph" + (number === 1 ? "" : "s") + ")");
+      inventory.append(item);
+    }
+  }
+  fact("Graphs, by cell and family", inventory);
+  const sample = element("span", "");
+  sample.append(cellName(representative.cell, true) + " graph " + representative.name + " ", element("code", "graph-hash", representative.id.slice(0, 8)));
+  fact("Representative graph", sample);
+  body.append(facts);
+  details.append(summary, body);
+  return details;
+}
+
+function integralFamilyLinks(graphs) {
+  const counts = new Map();
+  for (const graph of graphs || []) if (graph.integral_family) counts.set(graph.integral_family, (counts.get(graph.integral_family) || 0) + 1);
+  const list = element("ul", "work-list");
+  for (const [id, number] of [...counts.entries()].sort((a, b) => b[1] - a[1])) {
+    const item = element("li");
+    const link = element("a", "", id);
+    link.href = "#maximal-" + id;
+    link.addEventListener("click", () => {
+      const target = byId("maximal-" + id);
+      if (target) {
+        target.open = true;
+        target.closest("details.maximal-families")?.setAttribute("open", "");
+      }
+    });
+    item.append(link, " (" + count(number) + " graph" + (number === 1 ? "" : "s") + ")");
+    list.append(item);
+  }
+  return counts.size ? list : null;
+}
+
 function familiesBlock(view) {
   const block = byId("remaining-families");
   const totals = view.totals;
@@ -1008,30 +1126,42 @@ function familiesBlock(view) {
   groups.append(table);
   block.append(groups);
   const maximal = element("details", "maximal-families");
-  maximal.append(element("summary", "", "The " + view.maximal_families.length + " maximal families with their graph progress, least complete first"));
+  maximal.id = "integral-families";
+  const detailed = view.maximal_families.every(family => family.title);
+  maximal.append(element("summary", "", "The " + view.maximal_families.length + " integral families" +
+    (detailed ? ", families with work first, then the most graphs" : " with their graph progress, least complete first")));
   maximal.append(element("p", "count-label", "Graph counts per family: " + view.labels.assigned + "."));
-  const wrap = element("div", "graph-table-wrap");
-  const list = element("table", "graph-table maximal-table");
-  const top = list.createTHead().insertRow();
-  for (const label of ["Family", "Kind", "Lines (top)", "Graphs assigned", "Progress"]) {
-    const cell = element("th", "", label);
-    cell.scope = "col";
-    top.append(cell);
+  if (detailed) {
+    maximal.append(element("p", "family-order", "Each maximal two-loop integral family, with how far its reduction and its master integrals " +
+      "are (not started, plan, pilot, production, done, public), the work in flight, and its step in the order of attack. " +
+      "Master counts and the order of attack: " + view.labels.unaudited + "."));
+    const list = element("div", "family-list ifamily-list");
+    list.append(...view.maximal_families.map(family => integralFamilyRecord(family, view)));
+    maximal.append(list);
+  } else {
+    const wrap = element("div", "graph-table-wrap");
+    const list = element("table", "graph-table maximal-table");
+    const top = list.createTHead().insertRow();
+    for (const label of ["Family", "Kind", "Lines (top)", "Graphs assigned", "Progress"]) {
+      const cell = element("th", "", label);
+      cell.scope = "col";
+      top.append(cell);
+    }
+    const rows = list.createTBody();
+    for (const family of view.maximal_families) {
+      const row = rows.insertRow();
+      row.id = "maximal-" + family.id;
+      row.insertCell().append(element("code", "graph-hash", family.id));
+      row.insertCell().append(element("span", "", family.kind + (family.planar ? "" : ", non-planar")));
+      row.insertCell().append(element("span", "numeric", family.lines + " (" + family.top_lines + ")"));
+      row.insertCell().append(element("span", "numeric", count(family.count)));
+      const cell = row.insertCell();
+      cell.append(progressBar(family.progress, family.id + ": " + workHeadline(family.progress, "graphs assigned")));
+      cell.append(element("span", "work-note", workHeadline(family.progress, "graphs")));
+    }
+    wrap.append(list);
+    maximal.append(wrap);
   }
-  const rows = list.createTBody();
-  for (const family of view.maximal_families) {
-    const row = rows.insertRow();
-    row.id = "maximal-" + family.id;
-    row.insertCell().append(element("code", "graph-hash", family.id));
-    row.insertCell().append(element("span", "", family.kind + (family.planar ? "" : ", non-planar")));
-    row.insertCell().append(element("span", "numeric", family.lines + " (" + family.top_lines + ")"));
-    row.insertCell().append(element("span", "numeric", count(family.count)));
-    const cell = row.insertCell();
-    cell.append(progressBar(family.progress, family.id + ": " + workHeadline(family.progress, "graphs assigned")));
-    cell.append(element("span", "work-note", workHeadline(family.progress, "graphs")));
-  }
-  wrap.append(list);
-  maximal.append(wrap);
   block.append(maximal);
   for (const caveat of view.caveats) block.append(element("p", "caveat", caveat));
   byId("remaining-families-block").hidden = false;
@@ -1087,6 +1217,7 @@ function renderRemaining() {
   if (!remaining) return;
   const intro = byId("remaining-intro");
   for (const group of remaining.families?.groups || []) groupTitles.set(group.id, group.title);
+  for (const cell of remaining.cells) for (const family of cell.families) familyTitles.set(cell.cell + "/" + family.id, family.title);
   for (const cell of remaining.cells) {
     for (const family of cell.families) {
       for (const graph of family.graphs || []) graphIndex.push({cell: cell.cell, family, graph});

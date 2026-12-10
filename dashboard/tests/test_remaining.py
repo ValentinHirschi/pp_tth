@@ -289,6 +289,66 @@ class RemainingSchema(unittest.TestCase):
         self.rewrite_items("qqbar-two_loop_born-1", change)
         self.rejects("every graph or none")
 
+    def detail_families(self, change=None):
+        """Give every fixture maximal family its title, states, order of attack and inventory families."""
+        members = {}
+        for cell in fixtures.CELLS:
+            for line in (self.directory / f"{cell}-items.jsonl").read_text().splitlines():
+                row = json.loads(line)
+                if row.get("integral_family"):
+                    members.setdefault(row["integral_family"], {}).setdefault(cell, {}).setdefault(row["family"], 0)
+                    members[row["integral_family"]][cell][row["family"]] += 1
+
+        def details(document):
+            unaudited = document["labels"]["unaudited"]
+            for step, row in enumerate(document["maximal_families"], 1):
+                cell = next(iter(row["by_cell"]))
+                items = [json.loads(line) for line in (self.directory / f"{cell}-items.jsonl").read_text().splitlines()]
+                sample = next(item for item in items if item.get("integral_family") == row["id"])
+                row.update(title=f"Fixture family {step}", reduction={"state": "pilot" if step == 1 else "not started", "detail": "Fixture."},
+                           masters={"state": "plan", "detail": "Fixture.", "label": unaudited,
+                                    "counts": {"masters_one_per_function_class": 3, "new_genuine_masters": 1,
+                                               "sector_classes_nonzero": 2, "shared_with_published_T1_T2_ZT2": 2}},
+                           in_flight=[{"what": "Fixture audit of the master counts", "since": "2026-12-10"}], completed=[],
+                           unlocks={"order_step": step, "graphs_newly_unlocked": 5, "label": unaudited},
+                           representative_graph={"id": sample["graph_id"], "name": sample["name"], "cell": cell},
+                           inventory_families=members[row["id"]])
+            if change:
+                change(document)
+        self.edit("families.json", details)
+
+    def test_integral_family_details(self):
+        self.detail_families()
+        view = self.build()["families"]
+        self.assertTrue(all(family["title"] and family["reduction"]["state"] for family in view["maximal_families"]))
+        self.assertEqual(view["maximal_families"][0]["reduction"]["state"], "pilot")
+
+    def test_integral_family_state_vocabulary(self):
+        self.detail_families(lambda d: d["maximal_families"][0]["reduction"].update(state="nearly done"))
+        self.rejects("reduction.state must be one of")
+
+    def test_integral_family_masters_stay_unaudited(self):
+        self.detail_families(lambda d: d["maximal_families"][0]["masters"].update(label="counted"))
+        self.rejects("unaudited label until an audit")
+
+    def test_integral_family_flight_is_plain(self):
+        self.detail_families(lambda d: d["maximal_families"][0]["in_flight"].append({"what": "job 1234567 on the cluster", "since": "2026-12-10"}))
+        self.rejects("plain prose with a since date")
+
+    def test_integral_family_inventory_must_match_items(self):
+        def change(document):
+            row = document["maximal_families"][0]
+            cell = next(iter(row["inventory_families"]))
+            family = next(iter(row["inventory_families"][cell]))
+            row["inventory_families"][cell][family] += 1
+        self.detail_families(change)
+        with self.assertRaisesRegex(ValueError, "do not add up|disagree with the per-graph table"):
+            self.build()
+
+    def test_integral_family_details_all_or_none(self):
+        self.detail_families(lambda d: d["maximal_families"][1].pop("title"))
+        self.rejects("every maximal family or none")
+
     def test_ledger_key_not_published(self):
         self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
             {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))

@@ -241,16 +241,16 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .caveat::before { content: "Caveat · "; font-weight: 600; }
 .family-list { margin-top: 0.95rem; border-top: 1px solid var(--line); }
 .family-order { padding-block: 0.55rem 0.4rem; color: var(--muted); font-size: 0.72rem; }
-.family { border-top: 1px solid #e3e9e5; }
-.family > summary { display: grid; grid-template-columns: 10.5rem minmax(0, 2.3fr) minmax(4.5rem, auto) minmax(7.5rem, 1.15fr) 1rem; align-items: center; column-gap: 1rem; padding: 0.6rem 0.4rem; list-style: none; cursor: pointer; }
-.family > summary::-webkit-details-marker { display: none; }
-.family > summary:hover, .family[open] > summary { background: #f3f7f3; }
-.family > summary:focus-visible { outline-offset: -3px; }
+:is(.family, .ifamily) { border-top: 1px solid #e3e9e5; }
+:is(.family, .ifamily) > summary { display: grid; grid-template-columns: 10.5rem minmax(0, 2.3fr) minmax(4.5rem, auto) minmax(7.5rem, 1.15fr) 1rem; align-items: center; column-gap: 1rem; padding: 0.6rem 0.4rem; list-style: none; cursor: pointer; }
+:is(.family, .ifamily) > summary::-webkit-details-marker { display: none; }
+:is(.family, .ifamily) > summary:hover, :is(.family, .ifamily)[open] > summary { background: #f3f7f3; }
+:is(.family, .ifamily) > summary:focus-visible { outline-offset: -3px; }
 .family-name { display: grid; min-width: 0; }
 .family-title { font-size: 0.88rem; font-weight: 590; line-height: 1.35; overflow-wrap: anywhere; }
 .family-remains { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 0.74rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .family-remains-label { color: var(--ink); font-weight: 570; }
-.family[open] .family-remains { display: block; }
+:is(.family, .ifamily)[open] .family-remains { display: block; }
 .family-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
 .family-tag { display: inline-block; padding: 0.02rem 0.4rem; border: 1px solid; border-radius: 0.7rem; font-size: 0.66rem; font-weight: 600; white-space: nowrap; }
 .tag-in_review { border-color: #24608f; color: #1d4f76; background: #eaf2f9; }
@@ -345,7 +345,7 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .cost-estimate .numeric { font-style: italic; }
 .ingredient-detail td { padding: 0.25rem 1rem 0.9rem; background: #fafbf9; border-top: 0; }
 @media (max-width: 53rem) {
-  .family > summary { grid-template-columns: 8.5rem minmax(0, 1fr) auto 0.8rem; grid-template-areas: "thumb name count arrow" "thumb state state arrow"; row-gap: 0.4rem; column-gap: 0.75rem; }
+  :is(.family, .ifamily) > summary { grid-template-columns: 8.5rem minmax(0, 1fr) auto 0.8rem; grid-template-areas: "thumb name count arrow" "thumb state state arrow"; row-gap: 0.4rem; column-gap: 0.75rem; }
   .family-thumb { grid-area: thumb; align-self: start; }
   .family-name { grid-area: name; }
   .overview-table thead { display: none; }
@@ -359,7 +359,7 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .overview-table td.overview-bar::before, .overview-table td.overview-complete::before { content: none; }
   .family-count { grid-area: count; }
   .family-state { grid-area: state; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0.7rem; }
-  .family > summary > .disclosure { grid-area: arrow; }
+  :is(.family, .ifamily) > summary > .disclosure { grid-area: arrow; }
   .ingredient-table thead { display: none; }
   .ingredient-table, .ingredient-table tbody, .ingredient-table tr, .ingredient-table th, .ingredient-table td { display: block; width: auto; }
   .ingredient-table tbody tr:not(.ingredient-detail) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0.75rem 0.9rem 0.8rem; border-top: 1px solid var(--line); }
@@ -381,7 +381,7 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .cell-tracker-counts { grid-template-columns: max-content; justify-items: start; }
 }
 @media (max-width: 41rem) {
-  .family > summary { grid-template-columns: minmax(0, 1fr) auto 0.8rem; grid-template-areas: "thumb thumb arrow" "name count arrow" "state state arrow"; }
+  :is(.family, .ifamily) > summary { grid-template-columns: minmax(0, 1fr) auto 0.8rem; grid-template-areas: "thumb thumb arrow" "name count arrow" "state state arrow"; }
   .family-thumb { max-width: 18rem; }
   .overview-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .remaining-cell, .wait-card { padding: 0.85rem 0.9rem 0.95rem; }
@@ -485,3 +485,9 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .cell-flight { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.78rem; }
 .state-split { display: block; color: var(--muted); font-size: 0.66rem; font-weight: 450; line-height: 1.25; white-space: nowrap; }
 .graph-results:empty, .graph-search-status:empty { display: none; }
+.ifamily-list { margin-top: 0.6rem; }
+.ifamily-state { display: inline-flex; align-items: baseline; gap: 0.25rem; padding: 0.08rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+.ifamily-state-kind { color: var(--muted); font-weight: 500; }
+.ifamily-public, .ifamily-done { border-color: var(--accent); background: #edf5ef; }
+.ifamily-pilot, .ifamily-production { border-color: #207aaf; background: #eef5fa; }
+.ifamily-not-started { border-style: dashed; }
