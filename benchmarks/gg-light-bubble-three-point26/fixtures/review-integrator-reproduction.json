@@ -1,0 +1,97 @@
+{
+ "schema": "gg-light-bubble-three-point26/review-integrator-reproduction/1",
+ "note": "verbatim copy of the independent review's integrator reproduction (review code/repro_integ.py, grid t3, gluon power exactly 1, metric table) against COLLIER. Methods: x0 = integ_x0.oneloop_n2 (shipped); fixed = the public algorithm's fixed rotation y -> y e^{i phi} (shipped as integ_ext.oneloop2); auto = the producer's private pointwise choice of the rotation side (not shipped). S_negative_fraction: share of the deformed points of the public algorithm with Re S < 0.",
+ "review_file_sha256": {
+  "out/repro-integ-D1073-t3.json": "874b0610c42243d46d7be705d4ad37ce933be984402f8d57291ace8ffbc13181",
+  "out/repro-integ-D0433-t3.json": "6e6bd2defaa286c46e335e40c2e20c8124f2e9b322f1f4908e54946f62a7f522"
+ },
+ "records": {
+  "D1073": {
+   "graph": "D1073",
+   "grid": "t3",
+   "geometry_kind": "all-off-shell",
+   "offshell": [
+    0,
+    1
+   ],
+   "L": [
+    -68188.64497773611,
+    112053.92586672773
+   ],
+   "runs": {
+    "x0": {
+     "rel_vs_collier": {
+      "-1": 1.0541485297174717e-15,
+      "0": 9.956637594152795e-16
+     },
+     "max_ImF_over_absF": 0.0,
+     "flipped_rotation_points": 392844,
+     "seconds": 2.056525230407715
+    },
+    "fixed": {
+     "rel_vs_collier": {
+      "-1": 1.0479213479180709e-15,
+      "0": 0.0025549465450400224
+     },
+     "max_ImF_over_absF": 0.2955202066613366,
+     "flipped_rotation_points": 0,
+     "seconds": 0.5787532329559326
+    },
+    "auto": {
+     "rel_vs_collier": {
+      "-1": 2.711963310663151e-05,
+      "0": 0.002524881904096846
+     },
+     "max_ImF_over_absF": -1.2522227555392085e-17,
+     "flipped_rotation_points": 52551,
+     "seconds": 0.5541963577270508
+    }
+   },
+   "S_negative_fraction": 0.7327117919921875,
+   "seconds": 3.3348894119262695
+  },
+  "D0433": {
+   "graph": "D0433",
+   "grid": "t3",
+   "geometry_kind": "one-off-shell-x0",
+   "offshell": [
+    1
+   ],
+   "L": [
+    -1.0913936421275139e-11,
+    -68188.64497773611
+   ],
+   "runs": {
+    "x0": {
+     "rel_vs_collier": {
+      "-1": 5.1523109540073506e-14,
+      "0": 1.2353865894707231e-14
+     },
+     "max_ImF_over_absF": -3.428202282976834e-29,
+     "flipped_rotation_points": 0,
+     "seconds": 1.076840877532959
+    },
+    "fixed": {
+     "rel_vs_collier": {
+      "-1": 5.152319346925898e-14,
+      "0": 1.2380020576138327e-14
+     },
+     "max_ImF_over_absF": -4.391291855438705e-16,
+     "flipped_rotation_points": 0,
+     "seconds": 0.6340658664703369
+    },
+    "auto": {
+     "rel_vs_collier": {
+      "-1": 2.1009783851152535e-10,
+      "0": 1.4474916684898756e-08
+     },
+     "max_ImF_over_absF": 0.9999989704667184,
+     "flipped_rotation_points": 11239,
+     "seconds": 0.5910871028900146
+    }
+   },
+   "S_negative_fraction": 1.0,
+   "seconds": 2.411506414413452
+  }
+ }
+}

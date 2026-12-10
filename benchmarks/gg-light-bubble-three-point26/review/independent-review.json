@@ -1,0 +1,2316 @@
+{
+ "schema": "pp-tth-private-independent-review-v1",
+ "created_utc": "2026-12-10T09:09Z",
+ "reviewer_model": "Claude Opus 5.5, fresh context (no access to the producer reasoning); acting as independent scientific review and release gate",
+ "reviewed_target": {
+  "milestone": "gg-light-bubble-three-point54.json",
+  "sha256_at_start": "b95e79f6cc9e2e2eb8d81e8e3aa088d8d057dfffb0ec4124b87172158c2023ca",
+  "sha256_at_end": "b95e79f6cc9e2e2eb8d81e8e3aa088d8d057dfffb0ec4124b87172158c2023ca",
+  "audit": "coordinator-sectors-branch-cut-defect-impact.json",
+  "audit_sha256_at_start": "830d527edfb51e0632103d4e148bab0bae7b379f0a9acf4d6d56cc946e38d06a",
+  "audit_sha256_at_end": "830d527edfb51e0632103d4e148bab0bae7b379f0a9acf4d6d56cc946e38d06a",
+  "producer_files_outside_src": 291,
+  "producer_files_unchanged_at_end": true,
+  "producer_files_new_since_start": 0,
+  "public_base": "origin/main ee0e42e (read only, not checked out)"
+ },
+ "VERDICT": {
+  "overall": "RELEASE AFTER LISTED FIXES (the 26 triangles, and the longitudinal parts of the 2 bonus boxes); the METRIC parts of the bonus boxes D0431, D0432 are NOT independently validated: withhold them from a portable release until the gate G3 is met, or release them separately flagged as unvalidated",
+  "values": "8 sample graphs covering every sub-class (Abelian beam-vertex D1042 one-off-shell and D1085 both-off-shell; Higgs-vertex D1044 one-off-shell and D1067 both-off-shell; four-gluon D0845 tb-side and D0848 t-side (snapped invariant); stage-1 Vg D0443; stage-1 VH D0433 extra) computed independently, frozen and hashed before unblinding: 960 compared numbers (8 graphs x metric/long/total x 4 charts x eps^-3..eps^1 x Re/Im), 960 AGREE, 0 UNRESOLVED, 0 FAIL under the pre-registered tolerances",
+  "census": "54-graph census reproduced id by id with identical classes; 28 stage ids disjoint from the public 101 (0 of 28)"
+ },
+ "unmet_or_failed_first": [
+  "UNMET (mine): bonus box D0431/D0432 metric part: neither my own evaluation nor an integer-power check was completed (my nested arbitrary-precision 2-D box integral did not finish one eps node in 16 min; stopped by PID). Their metric parts therefore rest only on the producer internal method variation (no COLLIER D, no independent value). Box longitudinal parts ARE covered (exact Ward identity, see anchors).",
+  "UNMET (mine, pre-registration deviation): calibration on the public quark-channel VH/Vg numbers was replaced by two public dressed top self energies of the 101 set (D0444, D1065: reproduced to <= 4e-12 relative at eps^-2..eps^0, raw and exp charts).",
+  "DEVIATION (mine): d_s = 4, 6, 8 used instead of 4..10 (numerator polynomial degree in d_s <= 2 for every tensor rank present; residuals of the fit 1e-14; calibration graphs reproduced).",
+  "DEVIATION (mine): delta_mine uses per-order relative floors (eps^-2 1e-10, eps^-1 3e-9, eps^0 3e-9, eps^1 3e-7) fixed BEFORE unblinding from my own dps20/h0.1 vs dps30/h0.07 spread of two longitudinal parts.",
+  "CONDUCT (mine): a pkill -f with a name pattern was issued by mistake early in the review (matched no process; my own test was then stopped by PID); a third short timing process briefly exceeded the two-worker limit and was stopped by PID; short (< 10 s) bookkeeping/parse scripts ran next to the workers; one duplicate run of my own job (identical output) occurred when two single-worker queues overlapped (never more than two workers).",
+  "PRODUCER TEXT ERROR: the handoff attributes the ~1e-8 integer-power offset to the PUBLIC point map (\"not_established\" item 6 and \"changed_after_seeing_data\" item 6). Reproduced: the public algorithm (fixed rotation) agrees with COLLIER to 1.2e-14 on D0433; the 1.4474916685e-8 offset comes only from the producer own phi_mode=auto variant of integ_ext.oneloop2. Must be corrected (fix F1).",
+  "PRODUCER TEXT ERROR: \"not_established\" says the longitudinal parts of the 6 Higgs-vertex graphs have no Ward partner. In fact 4 of them (D1044, D1051, D1070, D1080; one top off shell) are in the passed C5 pairs (n_g = 0); the unpaired longitudinal parts are D1067, D1084 (Higgs), D1073, D1085, D1096, D1097 (Abelian, both tops off shell, NOT listed by the producer) and D0845-D0848 (four-gluon). Must be corrected (fix F2).",
+  "PRODUCER: amended C7 wording (\"Im Q <= 0 at y = 0 and no zero swept\") admits Im F > 0 regions, which is exactly the failure mode that makes the protocol integrator wrong by 2.5e-3 (reproduced on D1073: max Im F/|F| = +0.30). Harmless now (all triangles use integ_x0, literal criterion holds) but the amended criterion must not be cited as a passed control (fix F3)."
+ ],
+ "conventions_of_every_number": {
+  "observable": "2 sum_{h,c} B^* M_G, complex (Re = signed 2Re interference), GeV^-2, per light flavour (n_l = 1, T_F = 1/2), 16 helicities and colours summed, no averaging",
+  "scheme": "HV (D = 4 - 2 eps, Tr 1 = 4, 4-dim external states)",
+  "gauge": "Feynman gauge",
+  "couplings": "g_s = |g_Htt| = 1, bare (no counterterms)",
+  "reference": "opposite-beam gluon polarisation reference unless marked top (reference vector p3, eps -> eps - (eps.p3)/(p_i.p3) p_i)",
+  "measure": "raw: per loop (mu^2)^eps/(16 pi^2) d^Dk/(i pi^{D/2}); exp: raw x exp(2 gamma_E eps)",
+  "scale": "mu^2 = 1 GeV^2 unless marked mu = m_t",
+  "event": "archived 500 GeV event, m_t = 173.3 GeV, m_H = 125 GeV",
+  "components": "metric (g^{mu nu}) and longitudinal (k^mu k^nu) parts of the dressed gluon; total = sum"
+ },
+ "method_reviewer": "own Feynman rules (Peskin-Schroeder) written from the native edge lists, explicit Clifford matrices in d_s = 4, 6, 8, tensor reduction by sphere cubature, traces for spin sums, explicit SU(3) matrices for colour (incl. the four-gluon vertex); light bubble derived independently; nested Feynman parameters with the dressed-line parameter integrated in closed form (Beta x 2F1, mpmath), one-dimensional real-line integration split at the zeros of A0, A1 with -i0, analytic subtraction of |A0|^(-1-4eps) terms, Laurent coefficients from 20 real Chebyshev eps nodes. Different integration representation from the producer (2-D deformed grid + Cauchy circle).",
+ "calibration": {
+  "born": "public Born 0.0027450736166469035 reproduced to 7e-16 (both references)",
+  "public_graphs": "D0444 and D1065 (public 101, dressed top self energies) metric+long reproduced to <= 4e-12 relative, raw mu^2=1 eps^-2..eps^0 and exp mu=m_t"
+ },
+ "blinding": {
+  "preregistration_sha256": "aebc3cdb3ffe4427f4e51b7ea9af10199c5504f2d11b1e0994666148c9a3a71d",
+  "predictions_frozen_sha256": "db494e660b01c90b095f4fcef03b81d86c892ec13db16b19c960ec867f6c2605",
+  "frozen_utc": "2026-12-10T09:04:50Z",
+  "blind_parts": "census, all sample values (metric/long, both references), Ward-pair colour factor derivation, snapping criterion: done before opening any producer value",
+  "not_blind_parts": "post-hoc-change evaluation, integrator reproduction (uses the producer code and stored COLLIER numbers), uncertainty audit, the bonus-box Ward partner check",
+  "earlier_abandoned_review_directory": "not opened"
+ },
+ "independent_values": {
+  "chart": "raw mu^2 = 1 (other three charts compared as transports, all AGREE)",
+  "reference": "opposite beam",
+  "tolerance": "AGREE if |d| <= max(1e-7|c|, 3(delta_mine+delta_theirs)) for eps^-3..eps^0, max(1e-6|c|, ...) at eps^1; FAIL if > 1e-4|c|; |c| complex modulus; analytic zeros on 1e-12|c_-2|",
+  "verdict_counts": {
+   "AGREE": 960
+  },
+  "worst_resolved_relative_difference_raw_chart": {
+   "long|-2": {
+    "n": 6,
+    "worst_rel": 1.2220598498362076e-11,
+    "at": [
+     "D0443",
+     "Re"
+    ]
+   },
+   "long|-1": {
+    "n": 13,
+    "worst_rel": 3.682503605179973e-08,
+    "at": [
+     "D0845",
+     "Re"
+    ]
+   },
+   "long|0": {
+    "n": 14,
+    "worst_rel": 4.2627309793975695e-08,
+    "at": [
+     "D0845",
+     "Im"
+    ]
+   },
+   "long|1": {
+    "n": 14,
+    "worst_rel": 1.2217021375500133e-06,
+    "at": [
+     "D0845",
+     "Im"
+    ]
+   },
+   "metric|-2": {
+    "n": 6,
+    "worst_rel": 1.495291753699461e-13,
+    "at": [
+     "D0443",
+     "Re"
+    ]
+   },
+   "metric|-1": {
+    "n": 14,
+    "worst_rel": 4.8027018083953635e-11,
+    "at": [
+     "D0848",
+     "Re"
+    ]
+   },
+   "metric|0": {
+    "n": 14,
+    "worst_rel": 3.9387692738722317e-11,
+    "at": [
+     "D1085",
+     "Im"
+    ]
+   },
+   "metric|1": {
+    "n": 14,
+    "worst_rel": 6.070532752590756e-09,
+    "at": [
+     "D0845",
+     "Re"
+    ]
+   },
+   "total|-2": {
+    "n": 3,
+    "worst_rel": 2.411823333475554e-13,
+    "at": [
+     "D0433",
+     "Re"
+    ]
+   },
+   "total|-1": {
+    "n": 14,
+    "worst_rel": 6.932138944834812e-09,
+    "at": [
+     "D0845",
+     "Re"
+    ]
+   },
+   "total|0": {
+    "n": 14,
+    "worst_rel": 7.077162880298698e-09,
+    "at": [
+     "D0845",
+     "Re"
+    ]
+   },
+   "total|1": {
+    "n": 15,
+    "worst_rel": 0.9999986558290159,
+    "at": [
+     "D1042",
+     "Im"
+    ]
+   },
+   "zero_or_skipped": {
+    "eps-3 or transported": 768,
+    "('metric', -2)": 10,
+    "('long', -2)": 10,
+    "('total', -2)": 13,
+    "('metric', -1)": 2,
+    "('metric', 0)": 2,
+    "('metric', 1)": 2,
+    "('long', -1)": 3,
+    "('long', 0)": 2,
+    "('long', 1)": 2,
+    "('total', -1)": 2,
+    "('total', 0)": 2,
+    "('total', 1)": 1
+   }
+  },
+  "reading": "metric parts agree to <= 5e-11 (eps^-2..eps^0) and 6e-9 (eps^1); longitudinal to <= 4e-8 (eps^-1, eps^0) and 1.2e-6 of a component at eps^1 (D0845); totals to <= 7e-9 (eps^-1, eps^0) and <= 2e-7 (eps^1, D1042/D0443). Remaining differences are at my resolution (my long parts are the limiting piece); my spurious Im parts of real graphs (D1042, D1067, D0845 long eps^-1) are < 1.3e-7 of the coefficient modulus.",
+  "per_graph": {
+   "D0443": {
+    "class": "Vg",
+    "native_id": "02324e24e29b67cf93db7c3f123fb2e6",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": -1.7221150114387e-24,
+       "theirs": 9.047287949796e-26,
+       "rel_diff_to_coefficient_modulus": 0.00127,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -7.0526794790664e-26,
+       "theirs": 9.639669898893e-26,
+       "rel_diff_to_coefficient_modulus": 0.000117,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 1.4244645381438e-09,
+       "theirs": 1.424464538144e-09,
+       "rel_diff_to_coefficient_modulus": 1.5e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.5570091259424e-25,
+       "theirs": 1.5423471838232e-24,
+       "rel_diff_to_coefficient_modulus": 9.73e-16,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -4.9366964383806e-08,
+       "theirs": -4.936696438384e-08,
+       "rel_diff_to_coefficient_modulus": 6.25e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.1700981886958e-08,
+       "theirs": 2.170098188696e-08,
+       "rel_diff_to_coefficient_modulus": 3.73e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 5.911046082779e-07,
+       "theirs": 5.91104608278e-07,
+       "rel_diff_to_coefficient_modulus": 1.31e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.9750294878317e-07,
+       "theirs": -4.975029487832e-07,
+       "rel_diff_to_coefficient_modulus": 3.88e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -3.972440434912e-06,
+       "theirs": -3.972440434798e-06,
+       "rel_diff_to_coefficient_modulus": 1.67e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 5.5632965065584e-06,
+       "theirs": 5.563296506563e-06,
+       "rel_diff_to_coefficient_modulus": 6.79e-13,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": -1.7402097560987e-21,
+       "theirs": 9.316552472114e-26,
+       "rel_diff_to_coefficient_modulus": 1.22,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2004218032141e-21,
+       "theirs": -3.365806528943e-26,
+       "rel_diff_to_coefficient_modulus": 0.843,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -1.4244645381614e-09,
+       "theirs": -1.424464538144e-09,
+       "rel_diff_to_coefficient_modulus": 1.22e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2467311837248e-20,
+       "theirs": -2.681874642262e-25,
+       "rel_diff_to_coefficient_modulus": 8.75e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 3.1516349487446e-08,
+       "theirs": 3.151634941659e-08,
+       "rel_diff_to_coefficient_modulus": 2.13e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.0456897298806e-08,
+       "theirs": -1.045689734768e-08,
+       "rel_diff_to_coefficient_modulus": 1.47e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -3.1319443334003e-07,
+       "theirs": -3.131944340576e-07,
+       "rel_diff_to_coefficient_modulus": 1.86e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.2643957486162e-07,
+       "theirs": 2.26439574354e-07,
+       "rel_diff_to_coefficient_modulus": 1.31e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 1.8297880440633e-06,
+       "theirs": 1.829788515289e-06,
+       "rel_diff_to_coefficient_modulus": 1.57e-07,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.3855718271158e-06,
+       "theirs": -2.385571502307e-06,
+       "rel_diff_to_coefficient_modulus": 1.08e-07,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": -1.7419318711102e-21,
+       "theirs": 1.836384042191e-25,
+       "rel_diff_to_coefficient_modulus": 80700000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2004923300089e-21,
+       "theirs": 6.27386336995e-26,
+       "rel_diff_to_coefficient_modulus": 55600000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -1.7613156783092e-20,
+       "theirs": 7.651420666116e-24,
+       "rel_diff_to_coefficient_modulus": 0.817,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2467156136335e-20,
+       "theirs": 1.274159719597e-24,
+       "rel_diff_to_coefficient_modulus": 0.578,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.7850614896361e-08,
+       "theirs": -1.785061496725e-08,
+       "rel_diff_to_coefficient_modulus": 3.36e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.1244084588152e-08,
+       "theirs": 1.124408453928e-08,
+       "rel_diff_to_coefficient_modulus": 2.32e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 2.7791017493787e-07,
+       "theirs": 2.779101742204e-07,
+       "rel_diff_to_coefficient_modulus": 1.85e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.7106337392155e-07,
+       "theirs": -2.710633744292e-07,
+       "rel_diff_to_coefficient_modulus": 1.31e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -2.1426523908487e-06,
+       "theirs": -2.142651919509e-06,
+       "rel_diff_to_coefficient_modulus": 1.23e-07,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 3.1777246794426e-06,
+       "theirs": 3.177725004256e-06,
+       "rel_diff_to_coefficient_modulus": 8.47e-08,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D0433": {
+    "class": "VH",
+    "native_id": "03266133b4601f0182d8057137c04468",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": -2.0688612030611e-23,
+       "theirs": 1.1804556658308e-24,
+       "rel_diff_to_coefficient_modulus": 0.00048,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.0941970441545e-28,
+       "theirs": -5.169878828456e-26,
+       "rel_diff_to_coefficient_modulus": 1.13e-06,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -4.5582865220601e-08,
+       "theirs": -4.55828652206e-08,
+       "rel_diff_to_coefficient_modulus": 1.64e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.888660090232e-26,
+       "theirs": -7.809963616854e-23,
+       "rel_diff_to_coefficient_modulus": 1.71e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 8.9555030007294e-07,
+       "theirs": 8.955503000725e-07,
+       "rel_diff_to_coefficient_modulus": 4.96e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 5.0454868212527e-08,
+       "theirs": 5.045486821249e-08,
+       "rel_diff_to_coefficient_modulus": 4.12e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -9.6426717580551e-06,
+       "theirs": -9.642671758054e-06,
+       "rel_diff_to_coefficient_modulus": 1.18e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -8.8359951737212e-07,
+       "theirs": -8.83599517372e-07,
+       "rel_diff_to_coefficient_modulus": 1.2e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 7.2627974017548e-05,
+       "theirs": 7.262797401891e-05,
+       "rel_diff_to_coefficient_modulus": 1.86e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 7.6143205903955e-06,
+       "theirs": 7.6143205904e-06,
+       "rel_diff_to_coefficient_modulus": 6.22e-14,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": 8.6583314607592e-22,
+       "theirs": -6.634677829852e-25,
+       "rel_diff_to_coefficient_modulus": 0.0253,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 5.989745636052e-22,
+       "theirs": -2.154116178524e-26,
+       "rel_diff_to_coefficient_modulus": 0.0175,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 1.1395716305159e-08,
+       "theirs": 1.139571630515e-08,
+       "rel_diff_to_coefficient_modulus": 7.89e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 6.2088890738835e-21,
+       "theirs": -1.169254261703e-23,
+       "rel_diff_to_coefficient_modulus": 5.46e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -2.5213079536798e-07,
+       "theirs": -2.521307953327e-07,
+       "rel_diff_to_coefficient_modulus": 1.33e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 8.3655178757023e-08,
+       "theirs": 8.365517878141e-08,
+       "rel_diff_to_coefficient_modulus": 9.18e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 2.5055554721042e-06,
+       "theirs": 2.50555547246e-06,
+       "rel_diff_to_coefficient_modulus": 1.15e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.8115165950849e-06,
+       "theirs": -1.811516594832e-06,
+       "rel_diff_to_coefficient_modulus": 8.18e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -1.4638307887843e-05,
+       "theirs": -1.463830812231e-05,
+       "rel_diff_to_coefficient_modulus": 9.75e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.9084572180534e-05,
+       "theirs": 1.908457201845e-05,
+       "rel_diff_to_coefficient_modulus": 6.74e-09,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": 8.4514453404531e-22,
+       "theirs": 5.169878828456e-25,
+       "rel_diff_to_coefficient_modulus": 0.0247,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 5.989741541855e-22,
+       "theirs": -7.32399500698e-26,
+       "rel_diff_to_coefficient_modulus": 0.0175,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -3.4187148915442e-08,
+       "theirs": -3.418714891545e-08,
+       "rel_diff_to_coefficient_modulus": 2.41e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 6.2088701872826e-21,
+       "theirs": -8.979217878557e-23,
+       "rel_diff_to_coefficient_modulus": 1.84e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 6.4341950470496e-07,
+       "theirs": 6.434195047398e-07,
+       "rel_diff_to_coefficient_modulus": 5.3e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.3411004696955e-07,
+       "theirs": 1.341100469939e-07,
+       "rel_diff_to_coefficient_modulus": 3.7e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -7.1371162859509e-06,
+       "theirs": -7.137116285594e-06,
+       "rel_diff_to_coefficient_modulus": 4.68e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.695116112457e-06,
+       "theirs": -2.695116112204e-06,
+       "rel_diff_to_coefficient_modulus": 3.32e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 5.7989666129705e-05,
+       "theirs": 5.79896658966e-05,
+       "rel_diff_to_coefficient_modulus": 3.65e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.669889277093e-05,
+       "theirs": 2.669889260885e-05,
+       "rel_diff_to_coefficient_modulus": 2.54e-09,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D1042": {
+    "class": "abelian-beam-vertex",
+    "native_id": "942d1a2c376397cdb68f9cae19f12a06",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": 2.57726281566e-24,
+       "theirs": -1.1309109937245e-25,
+       "rel_diff_to_coefficient_modulus": 0.000466,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.4543782444449e-29,
+       "theirs": -3.4465858856377e-26,
+       "rel_diff_to_coefficient_modulus": 5.97e-06,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 5.7688965527908e-09,
+       "theirs": 5.768896552791e-09,
+       "rel_diff_to_coefficient_modulus": 3.48e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 9.4548317420344e-25,
+       "theirs": -1.0356990586338e-23,
+       "rel_diff_to_coefficient_modulus": 1.96e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.0901739850399e-07,
+       "theirs": -1.0901739850399e-07,
+       "rel_diff_to_coefficient_modulus": 3.29e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.8390383565992e-23,
+       "theirs": 2.5887306587023e-22,
+       "rel_diff_to_coefficient_modulus": 2.54e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 1.1186650114904e-06,
+       "theirs": 1.1186650114898e-06,
+       "rel_diff_to_coefficient_modulus": 5.12e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.0199496850466e-22,
+       "theirs": -1.3951779665057e-21,
+       "rel_diff_to_coefficient_modulus": 1.43e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -8.077321943712e-06,
+       "theirs": -8.0773219438818e-06,
+       "rel_diff_to_coefficient_modulus": 2.1e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.0508118921339e-21,
+       "theirs": 1.0589676492655e-19,
+       "rel_diff_to_coefficient_modulus": 1.35e-14,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": 5.8737272571179e-22,
+       "theirs": -3.231174267785e-26,
+       "rel_diff_to_coefficient_modulus": 0.102,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.0334336501981e-22,
+       "theirs": 3.015762649933e-26,
+       "rel_diff_to_coefficient_modulus": 0.0699,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -5.768896552785e-09,
+       "theirs": -5.768896552791e-09,
+       "rel_diff_to_coefficient_modulus": 1.05e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.1831774722947e-21,
+       "theirs": -5.454222164022e-24,
+       "rel_diff_to_coefficient_modulus": 7.26e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 1.1797353397064e-07,
+       "theirs": 1.179735339946e-07,
+       "rel_diff_to_coefficient_modulus": 2.03e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.6420464611775e-17,
+       "theirs": 8.440688833927e-23,
+       "rel_diff_to_coefficient_modulus": 1.39e-10,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.2410464145984e-06,
+       "theirs": -1.241046414356e-06,
+       "rel_diff_to_coefficient_modulus": 1.95e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.7032348200376e-16,
+       "theirs": 3.132257252867e-22,
+       "rel_diff_to_coefficient_modulus": 1.37e-10,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 8.9393455600082e-06,
+       "theirs": 8.939345400949e-06,
+       "rel_diff_to_coefficient_modulus": 1.78e-08,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.0914113431782e-13,
+       "theirs": 4.080757688595e-20,
+       "rel_diff_to_coefficient_modulus": 1.22e-08,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": 5.8994998852745e-22,
+       "theirs": -1.454028420503e-25,
+       "rel_diff_to_coefficient_modulus": 81900000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.0334334047603e-22,
+       "theirs": -4.308232357047e-27,
+       "rel_diff_to_coefficient_modulus": 56000000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 5.8705008072888e-21,
+       "theirs": 2.64697796017e-23,
+       "rel_diff_to_coefficient_modulus": 0.811,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.1841229554689e-21,
+       "theirs": -1.581121275036e-23,
+       "rel_diff_to_coefficient_modulus": 0.583,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 8.9561354666456e-09,
+       "theirs": 8.956135490611e-09,
+       "rel_diff_to_coefficient_modulus": 2.68e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.6420483002159e-17,
+       "theirs": 3.432799542095e-22,
+       "rel_diff_to_coefficient_modulus": 1.83e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.2238140310798e-07,
+       "theirs": -1.223814028662e-07,
+       "rel_diff_to_coefficient_modulus": 1.98e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.7032328000879e-16,
+       "theirs": -1.081952241219e-21,
+       "rel_diff_to_coefficient_modulus": 1.39e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 8.6202361629619e-07,
+       "theirs": 8.620234570672e-07,
+       "rel_diff_to_coefficient_modulus": 1.85e-07,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.0914113126701e-13,
+       "theirs": 1.467043418125e-19,
+       "rel_diff_to_coefficient_modulus": 1.27e-07,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D1085": {
+    "class": "abelian-beam-vertex",
+    "native_id": "cf08ff13cce793210e99daca66f29646",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": -3.477339365652e-25,
+       "theirs": 3.381962400282e-25,
+       "rel_diff_to_coefficient_modulus": 0.000119,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 7.899448112729e-24,
+       "theirs": -3.446585885638e-26,
+       "rel_diff_to_coefficient_modulus": 0.00138,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 5.7688965527908e-09,
+       "theirs": 5.768896552791e-09,
+       "rel_diff_to_coefficient_modulus": 4e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.4516398241255e-22,
+       "theirs": -3.101927297074e-25,
+       "rel_diff_to_coefficient_modulus": 2.52e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.2319565962229e-07,
+       "theirs": -1.2319565962231e-07,
+       "rel_diff_to_coefficient_modulus": 1.3e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.5206457287263e-09,
+       "theirs": -4.52064572857e-09,
+       "rel_diff_to_coefficient_modulus": 1.27e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 1.371580099235e-06,
+       "theirs": 1.3715800992334e-06,
+       "rel_diff_to_coefficient_modulus": 1.14e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 7.2205442024456e-08,
+       "theirs": 7.22054420273e-08,
+       "rel_diff_to_coefficient_modulus": 2.07e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -1.0488032563431e-05,
+       "theirs": -1.0488032563436e-05,
+       "rel_diff_to_coefficient_modulus": 4.38e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.6358915241366e-07,
+       "theirs": -5.63589152883e-07,
+       "rel_diff_to_coefficient_modulus": 4.47e-11,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": 6.6829194560635e-28,
+       "theirs": 1.987172174688e-25,
+       "rel_diff_to_coefficient_modulus": 3.43e-05,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 6.4903974122824e-30,
+       "theirs": -1.346322611577e-26,
+       "rel_diff_to_coefficient_modulus": 2.33e-06,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -5.7688965527909e-09,
+       "theirs": -5.768896552791e-09,
+       "rel_diff_to_coefficient_modulus": 1.73e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.3676369912096e-25,
+       "theirs": 1.378634354255e-25,
+       "rel_diff_to_coefficient_modulus": 1.71e-17,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 1.1090730926599e-07,
+       "theirs": 1.10907309266e-07,
+       "rel_diff_to_coefficient_modulus": 6.26e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2188583304554e-08,
+       "theirs": -1.218858330455e-08,
+       "rel_diff_to_coefficient_modulus": 3.79e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.0560294302939e-06,
+       "theirs": -1.056029430294e-06,
+       "rel_diff_to_coefficient_modulus": 8.3e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.3724646668089e-07,
+       "theirs": 2.372464666809e-07,
+       "rel_diff_to_coefficient_modulus": 1.13e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 6.6301570924504e-06,
+       "theirs": 6.630157092451e-06,
+       "rel_diff_to_coefficient_modulus": 8.21e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.2872653122902e-06,
+       "theirs": -2.28726531229e-06,
+       "rel_diff_to_coefficient_modulus": 2.69e-14,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": -3.4706564461959e-25,
+       "theirs": 5.36913457497e-25,
+       "rel_diff_to_coefficient_modulus": 4980000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 7.8994546031264e-24,
+       "theirs": -4.792908497215e-26,
+       "rel_diff_to_coefficient_modulus": 44800000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -1.0174321534402e-22,
+       "theirs": 2.895132143936e-23,
+       "rel_diff_to_coefficient_modulus": 0.736,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.4540074611167e-22,
+       "theirs": -1.723292942819e-25,
+       "rel_diff_to_coefficient_modulus": 0.82,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.2288350356301e-08,
+       "theirs": -1.228835035631e-08,
+       "rel_diff_to_coefficient_modulus": 4.37e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.6709229033281e-08,
+       "theirs": -1.670922903312e-08,
+       "rel_diff_to_coefficient_modulus": 7.74e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 3.1555066894106e-07,
+       "theirs": 3.155506689394e-07,
+       "rel_diff_to_coefficient_modulus": 3.75e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 3.0945190870534e-07,
+       "theirs": 3.094519087082e-07,
+       "rel_diff_to_coefficient_modulus": 6.46e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -3.857875470981e-06,
+       "theirs": -3.857875470985e-06,
+       "rel_diff_to_coefficient_modulus": 8.38e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.8508544647039e-06,
+       "theirs": -2.850854465173e-06,
+       "rel_diff_to_coefficient_modulus": 9.78e-11,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D1044": {
+    "class": "higgs-vertex-t-channel",
+    "native_id": "9becd009d0569bbfa330225b9f109d80",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": -4.8945883430561e-23,
+       "theirs": 3.257023661928e-24,
+       "rel_diff_to_coefficient_modulus": 0.000478,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.0503298838495e-27,
+       "theirs": -2.75726870851e-25,
+       "rel_diff_to_coefficient_modulus": 2.52e-06,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -1.0918507923816e-07,
+       "theirs": -1.0918507923816e-07,
+       "rel_diff_to_coefficient_modulus": 1.58e-15,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.6399250752303e-24,
+       "theirs": -1.3620907420039e-22,
+       "rel_diff_to_coefficient_modulus": 1.26e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 2.1376181606513e-06,
+       "theirs": 2.1376181606507e-06,
+       "rel_diff_to_coefficient_modulus": 2.74e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.1342295932937e-07,
+       "theirs": 1.134229593294e-07,
+       "rel_diff_to_coefficient_modulus": 1.27e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -2.2932224593995e-05,
+       "theirs": -2.2932224593991e-05,
+       "rel_diff_to_coefficient_modulus": 1.89e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.9992042757101e-06,
+       "theirs": -1.999204275711e-06,
+       "rel_diff_to_coefficient_modulus": 3.8e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 0.00017221669543853,
+       "theirs": 0.00017221669544173,
+       "rel_diff_to_coefficient_modulus": 1.85e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.7339131713289e-05,
+       "theirs": 1.733913171328e-05,
+       "rel_diff_to_coefficient_modulus": 4.98e-14,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": -4.3031783562094e-22,
+       "theirs": -1.361401424827e-24,
+       "rel_diff_to_coefficient_modulus": 0.00524,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.2616647455599e-22,
+       "theirs": 7.582488948403e-25,
+       "rel_diff_to_coefficient_modulus": 0.00399,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 2.7296269809536e-08,
+       "theirs": 2.729626980954e-08,
+       "rel_diff_to_coefficient_modulus": 1.63e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.4701708383035e-21,
+       "theirs": -4.628764844411e-23,
+       "rel_diff_to_coefficient_modulus": 1.25e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -6.0551012412122e-07,
+       "theirs": -6.055101241387e-07,
+       "rel_diff_to_coefficient_modulus": 2.75e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.9587835499107e-07,
+       "theirs": 1.958783549778e-07,
+       "rel_diff_to_coefficient_modulus": 2.08e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 6.0724346883045e-06,
+       "theirs": 6.072434688121e-06,
+       "rel_diff_to_coefficient_modulus": 2.47e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.2666756992813e-06,
+       "theirs": -4.266675699422e-06,
+       "rel_diff_to_coefficient_modulus": 1.9e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -3.6079838335947e-05,
+       "theirs": -3.607983821953e-05,
+       "rel_diff_to_coefficient_modulus": 2.01e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.530834727793e-05,
+       "theirs": 4.530834736611e-05,
+       "rel_diff_to_coefficient_modulus": 1.52e-09,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": -4.792637190515e-22,
+       "theirs": 1.895622237101e-24,
+       "rel_diff_to_coefficient_modulus": 0.00588,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.2616752488587e-22,
+       "theirs": 4.825220239893e-25,
+       "rel_diff_to_coefficient_modulus": 0.00399,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -8.1888809428624e-08,
+       "theirs": -8.188880942862e-08,
+       "rel_diff_to_coefficient_modulus": 5.24e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.4685309132283e-21,
+       "theirs": -1.824967226445e-22,
+       "rel_diff_to_coefficient_modulus": 4.01e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 1.5321080365301e-06,
+       "theirs": 1.532108036512e-06,
+       "rel_diff_to_coefficient_modulus": 1.16e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 3.0930131432044e-07,
+       "theirs": 3.093013143072e-07,
+       "rel_diff_to_coefficient_modulus": 8.47e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.6859789905691e-05,
+       "theirs": -1.685978990587e-05,
+       "rel_diff_to_coefficient_modulus": 9.96e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -6.2658799749914e-06,
+       "theirs": -6.265879975133e-06,
+       "rel_diff_to_coefficient_modulus": 7.87e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 0.00013613685710258,
+       "theirs": 0.0001361368572222,
+       "rel_diff_to_coefficient_modulus": 7.98e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 6.2647478991219e-05,
+       "theirs": 6.264747907939e-05,
+       "rel_diff_to_coefficient_modulus": 5.88e-10,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D1067": {
+    "class": "higgs-vertex-t-channel",
+    "native_id": "6d75ed5c4b7d6769fff95ac23e7633de",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": 6.5521486486542e-23,
+       "theirs": 6.427882676715e-24,
+       "rel_diff_to_coefficient_modulus": 0.000769,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.030495738078e-39,
+       "theirs": -6.893171771273e-26,
+       "rel_diff_to_coefficient_modulus": 8.97e-07,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 7.6889346758482e-08,
+       "theirs": 7.688934675848e-08,
+       "rel_diff_to_coefficient_modulus": 2.32e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.2053801980981e-24,
+       "theirs": 2.467755494117e-23,
+       "rel_diff_to_coefficient_modulus": 3.05e-16,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.7616974326957e-06,
+       "theirs": -1.7616974326941e-06,
+       "rel_diff_to_coefficient_modulus": 9.35e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -6.8600983604095e-23,
+       "theirs": -3.77745813066e-22,
+       "rel_diff_to_coefficient_modulus": 1.75e-16,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 2.0579969822613e-05,
+       "theirs": 2.0579969822606e-05,
+       "rel_diff_to_coefficient_modulus": 3.28e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.1172935270189e-21,
+       "theirs": 1.5484821067e-21,
+       "rel_diff_to_coefficient_modulus": 2.1e-17,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -0.00016323706285297,
+       "theirs": -0.00016323706285729,
+       "rel_diff_to_coefficient_modulus": 2.65e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.0480722102435e-20,
+       "theirs": -2.20934427076e-20,
+       "rel_diff_to_coefficient_modulus": 7.11e-17,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": -1.3046800602618e-26,
+       "theirs": -1.706060013391e-24,
+       "rel_diff_to_coefficient_modulus": 2.94e-05,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.5170507820367e-43,
+       "theirs": -4.308232357047e-26,
+       "rel_diff_to_coefficient_modulus": 7.47e-07,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -1.922233668962e-08,
+       "theirs": -1.922233668962e-08,
+       "rel_diff_to_coefficient_modulus": 2.13e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -9.5814161287035e-25,
+       "theirs": -6.05220481518e-23,
+       "rel_diff_to_coefficient_modulus": 3.1e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 4.4200209740915e-07,
+       "theirs": 4.420020974091e-07,
+       "rel_diff_to_coefficient_modulus": 1.18e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.9865952624056e-23,
+       "theirs": 1.489476556337e-21,
+       "rel_diff_to_coefficient_modulus": 3.32e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -5.1900605353459e-06,
+       "theirs": -5.190060535346e-06,
+       "rel_diff_to_coefficient_modulus": 1.52e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.098086706453e-22,
+       "theirs": -1.786875559237e-20,
+       "rel_diff_to_coefficient_modulus": 3.4e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 4.1417852298184e-05,
+       "theirs": 4.141785229819e-05,
+       "rel_diff_to_coefficient_modulus": 1.43e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.5081880748196e-21,
+       "theirs": 1.481072401314e-19,
+       "rel_diff_to_coefficient_modulus": 3.54e-15,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": 6.550843968594e-23,
+       "theirs": 4.721822663324e-24,
+       "rel_diff_to_coefficient_modulus": 0.00105,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.0302440329998e-39,
+       "theirs": -1.120140412832e-25,
+       "rel_diff_to_coefficient_modulus": 1.94e-06,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 5.7667010068861e-08,
+       "theirs": 5.766701006886e-08,
+       "rel_diff_to_coefficient_modulus": 2.39e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 2.472385852278e-25,
+       "theirs": -3.584449321063e-23,
+       "rel_diff_to_coefficient_modulus": 6.26e-16,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -1.3196953352866e-06,
+       "theirs": -1.319695335285e-06,
+       "rel_diff_to_coefficient_modulus": 1.21e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.8735030980039e-23,
+       "theirs": 1.111730743271e-21,
+       "rel_diff_to_coefficient_modulus": 8.79e-16,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 1.5389909287267e-05,
+       "theirs": 1.538990928726e-05,
+       "rel_diff_to_coefficient_modulus": 4.43e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 9.0748485637364e-22,
+       "theirs": -1.632027348567e-20,
+       "rel_diff_to_coefficient_modulus": 1.12e-15,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -0.00012181921055478,
+       "theirs": -0.0001218192105591,
+       "rel_diff_to_coefficient_modulus": 3.54e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -8.9725340276151e-21,
+       "theirs": 1.260137974238e-19,
+       "rel_diff_to_coefficient_modulus": 1.11e-15,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D0845": {
+    "class": "four-gluon-vertex",
+    "native_id": "c5e18720447c3a395e72e55efebb3644",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": -2.5525433169278e-24,
+       "theirs": -3.554291694564e-25,
+       "rel_diff_to_coefficient_modulus": 562000000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.1667449503192e-26,
+       "theirs": -1.023205184799e-26,
+       "rel_diff_to_coefficient_modulus": 8040000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -3.593437992863e-24,
+       "theirs": 3.2311742677855e-25,
+       "rel_diff_to_coefficient_modulus": 1.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.5375435072857e-24,
+       "theirs": 3.16655078243e-25,
+       "rel_diff_to_coefficient_modulus": 0.312,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -4.4961744895482e-09,
+       "theirs": -4.4961744895994e-09,
+       "rel_diff_to_coefficient_modulus": 3.59e-12,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.3517883603126e-08,
+       "theirs": 1.351788360312e-08,
+       "rel_diff_to_coefficient_modulus": 4.02e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 5.330920293687e-08,
+       "theirs": 5.330920293698e-08,
+       "rel_diff_to_coefficient_modulus": 3.46e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.1475336241642e-07,
+       "theirs": -3.1475336241646e-07,
+       "rel_diff_to_coefficient_modulus": 1.32e-13,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -2.7701696893064e-08,
+       "theirs": -2.77016967249e-08,
+       "rel_diff_to_coefficient_modulus": 4.66e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 3.6047207492945e-06,
+       "theirs": 3.6047207492975e-06,
+       "rel_diff_to_coefficient_modulus": 8.3e-13,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": -6.4315648498468e-22,
+       "theirs": 3.18405297638e-26,
+       "rel_diff_to_coefficient_modulus": 80200000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.5080745528289e-22,
+       "theirs": 2.507525864063e-26,
+       "rel_diff_to_coefficient_modulus": 56200000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -6.5106934367572e-21,
+       "theirs": -9.855081516745e-26,
+       "rel_diff_to_coefficient_modulus": 0.812,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.6771005837719e-21,
+       "theirs": 1.397482870817e-25,
+       "rel_diff_to_coefficient_modulus": 0.583,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 7.1112798420871e-10,
+       "theirs": 7.111279580214e-10,
+       "rel_diff_to_coefficient_modulus": 3.68e-08,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.8352659556971e-17,
+       "theirs": -9.794873969555e-23,
+       "rel_diff_to_coefficient_modulus": 2.58e-08,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.5891005217635e-08,
+       "theirs": -1.589100548256e-08,
+       "rel_diff_to_coefficient_modulus": 1.6e-08,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 4.4681489278292e-09,
+       "theirs": 4.468148737364e-09,
+       "rel_diff_to_coefficient_modulus": 1.15e-08,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 1.6712509411876e-07,
+       "theirs": 1.671252682821e-07,
+       "rel_diff_to_coefficient_modulus": 8.95e-07,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -9.9846254146832e-08,
+       "theirs": -9.984613216445e-08,
+       "rel_diff_to_coefficient_modulus": 6.27e-07,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": -6.4570902830161e-22,
+       "theirs": -3.235886396926e-25,
+       "rel_diff_to_coefficient_modulus": 80500000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.508491227324e-22,
+       "theirs": 1.484320679264e-26,
+       "rel_diff_to_coefficient_modulus": 56200000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": -6.51428687475e-21,
+       "theirs": 2.245666116111e-25,
+       "rel_diff_to_coefficient_modulus": 0.812,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.6755630402646e-21,
+       "theirs": 4.564033653247e-25,
+       "rel_diff_to_coefficient_modulus": 0.583,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -3.7850465053395e-09,
+       "theirs": -3.785046531578e-09,
+       "rel_diff_to_coefficient_modulus": 1.87e-09,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.3517883621478e-08,
+       "theirs": 1.351788360312e-08,
+       "rel_diff_to_coefficient_modulus": 1.31e-09,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 3.7418197719235e-08,
+       "theirs": 3.741819745442e-08,
+       "rel_diff_to_coefficient_modulus": 8.47e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -3.1028521348859e-07,
+       "theirs": -3.102852136791e-07,
+       "rel_diff_to_coefficient_modulus": 6.1e-10,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 1.3942339722569e-07,
+       "theirs": 1.394235715572e-07,
+       "rel_diff_to_coefficient_modulus": 4.97e-08,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 3.5048744951476e-06,
+       "theirs": 3.504874617133e-06,
+       "rel_diff_to_coefficient_modulus": 3.48e-08,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   },
+   "D0848": {
+    "class": "four-gluon-vertex",
+    "native_id": "25c0c412af378f21037fa3a4a88af92c",
+    "metric": {
+     "-3": {
+      "Re": {
+       "mine": 1.4089851217495e-23,
+       "theirs": 1.6748253288017e-25,
+       "rel_diff_to_coefficient_modulus": 136000000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.480450219471e-24,
+       "theirs": -1.8309987517452e-26,
+       "rel_diff_to_coefficient_modulus": 53400000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 8.581461480574e-23,
+       "theirs": -2.0248692078123e-25,
+       "rel_diff_to_coefficient_modulus": 0.841,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.5669379233503e-23,
+       "theirs": 9.154993758725e-26,
+       "rel_diff_to_coefficient_modulus": 0.545,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 6.3737336349979e-09,
+       "theirs": 6.373733635304e-09,
+       "rel_diff_to_coefficient_modulus": 3.5e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -6.0038172445296e-09,
+       "theirs": -6.003817244667e-09,
+       "rel_diff_to_coefficient_modulus": 1.57e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -1.0631432622918e-07,
+       "theirs": -1.0631432622559e-07,
+       "rel_diff_to_coefficient_modulus": 1.87e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.6017768672434e-07,
+       "theirs": 1.6017768672252e-07,
+       "rel_diff_to_coefficient_modulus": 9.49e-12,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 7.6337861849071e-07,
+       "theirs": 7.633786176089e-07,
+       "rel_diff_to_coefficient_modulus": 4.12e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.9983619825548e-06,
+       "theirs": -1.9983619822152e-06,
+       "rel_diff_to_coefficient_modulus": 1.59e-10,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "long": {
+     "-3": {
+      "Re": {
+       "mine": -5.5836041134454e-28,
+       "theirs": -1.017819894352e-25,
+       "rel_diff_to_coefficient_modulus": 22400000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -2.5610968297411e-29,
+       "theirs": 2.827277484312e-27,
+       "rel_diff_to_coefficient_modulus": 630000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 4.4132882417002e-24,
+       "theirs": 1.949475141564e-25,
+       "rel_diff_to_coefficient_modulus": 0.932,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.0117261036244e-24,
+       "theirs": -5.92381949094e-26,
+       "rel_diff_to_coefficient_modulus": 0.21,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": -2.7883065408976e-09,
+       "theirs": -2.788306540898e-09,
+       "rel_diff_to_coefficient_modulus": 1.19e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.8523866734189e-09,
+       "theirs": 1.852386673419e-09,
+       "rel_diff_to_coefficient_modulus": 3.8e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": 5.1858701371996e-08,
+       "theirs": 5.1858701372e-08,
+       "rel_diff_to_coefficient_modulus": 5.54e-14,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.4622355694824e-08,
+       "theirs": -5.462235569482e-08,
+       "rel_diff_to_coefficient_modulus": 5.76e-14,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": -4.4302035442381e-07,
+       "theirs": -4.430203544236e-07,
+       "rel_diff_to_coefficient_modulus": 2.5e-13,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 7.3704241949122e-07,
+       "theirs": 7.370424194912e-07,
+       "rel_diff_to_coefficient_modulus": 2.56e-14,
+       "verdict": "AGREE"
+      }
+     }
+    },
+    "total": {
+     "-3": {
+      "Re": {
+       "mine": 1.4089292857083e-23,
+       "theirs": 6.570054344497e-26,
+       "rel_diff_to_coefficient_modulus": 132000000000.0,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.4804758304393e-24,
+       "theirs": -1.548271003314e-26,
+       "rel_diff_to_coefficient_modulus": 51300000000.0,
+       "verdict": "AGREE"
+      }
+     },
+     "-2": {
+      "Re": {
+       "mine": 9.022790304744e-23,
+       "theirs": -7.539406624832e-27,
+       "rel_diff_to_coefficient_modulus": 0.847,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -5.6681105337128e-23,
+       "theirs": 3.231174267785e-26,
+       "rel_diff_to_coefficient_modulus": 0.532,
+       "verdict": "AGREE"
+      }
+     },
+     "-1": {
+      "Re": {
+       "mine": 3.5854270941003e-09,
+       "theirs": 3.585427094406e-09,
+       "rel_diff_to_coefficient_modulus": 5.57e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -4.1514305711107e-09,
+       "theirs": -4.151430571248e-09,
+       "rel_diff_to_coefficient_modulus": 2.5e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "0": {
+      "Re": {
+       "mine": -5.4455624857187e-08,
+       "theirs": -5.445562485359e-08,
+       "rel_diff_to_coefficient_modulus": 3.03e-11,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": 1.0555533102952e-07,
+       "theirs": 1.055553310277e-07,
+       "rel_diff_to_coefficient_modulus": 1.53e-11,
+       "verdict": "AGREE"
+      }
+     },
+     "1": {
+      "Re": {
+       "mine": 3.203582640669e-07,
+       "theirs": 3.203582631853e-07,
+       "rel_diff_to_coefficient_modulus": 6.77e-10,
+       "verdict": "AGREE"
+      },
+      "Im": {
+       "mine": -1.2613195630636e-06,
+       "theirs": -1.261319562724e-06,
+       "rel_diff_to_coefficient_modulus": 2.61e-10,
+       "verdict": "AGREE"
+      }
+     }
+    }
+   }
+  }
+ },
+ "reference_shift_C8": {
+  "graphs": [
+   "D1044",
+   "D1067"
+  ],
+  "reference": "top momentum p3 vs opposite beam",
+  "chart": "raw mu^2 = 1",
+  "result": "my top-reference totals agree with the producer total_top_momentum_reference to <= 1.8e-10 (eps^-2..eps^0) and 1.4e-8 (eps^1); the shift top - beam is reproduced to <= 3e-8 (D1044 eps^-1..eps^0; shift/|beam| = 6.1e-3..6.4e-3) and <= 1e-9 (D1067; shift/|beam| = 2e-5..4.6e-4). Every graph value is reference dependent.",
+  "rows": {
+   "D1044": [
+    {
+     "order": -3,
+     "mine_top": [
+      -6.591489704913197e-21,
+      -4.5544372567172104e-21
+     ],
+     "theirs_top": [
+      2.722802849654e-24,
+      1.270928545329e-24
+     ],
+     "rel": 2667.3414929939936,
+     "delta_mine": 6.440034896871737e-20,
+     "shift_mine": [
+      -6.112225985861699e-21,
+      -4.228269731831338e-21
+     ],
+     "shift_theirs": [
+      8.271806125529998e-25,
+      7.884065213397001e-25
+     ],
+     "shift_rel_to_beam": 0.5841924787428596,
+     "shift_agree_rel": 6504.932811880687
+    },
+    {
+     "order": -2,
+     "mine_top": [
+      -8.237984045083126e-08,
+      -4.716631997908342e-20
+     ],
+     "theirs_top": [
+      -8.237984045076e-08,
+      -1.886661113798e-22
+     ],
+     "rel": 1.0361734451001706e-12,
+     "delta_mine": 1.6938204498401342e-17,
+     "shift_mine": [
+      -4.910310222069746e-10,
+      -4.369778906585517e-20
+     ],
+     "shift_theirs": [
+      -4.910310221399929e-10,
+      -6.169388735299991e-24
+     ],
+     "shift_rel_to_beam": 0.00599631409427206,
+     "shift_agree_rel": 1.6286541424204003e-10
+    },
+    {
+     "order": -1,
+     "mine_top": [
+      1.541348966901356e-06,
+      3.117528304431094e-07
+     ],
+     "theirs_top": [
+      1.541348966634e-06,
+      3.117528302577e-07
+     ],
+     "rel": 2.068950707956349e-10,
+     "delta_mine": 8.418193747068085e-15,
+     "shift_mine": [
+      9.240930371293803e-09,
+      2.4515161226713536e-09
+     ],
+     "shift_theirs": [
+      9.240930122000148e-09,
+      2.4515159504999957e-09
+     ],
+     "shift_rel_to_beam": 0.006116748050018127,
+     "shift_agree_rel": 3.16894053746479e-08
+    },
+    {
+     "order": 0,
+     "mine_top": [
+      -1.6965187729185063e-05,
+      -6.312369258150336e-06
+     ],
+     "theirs_top": [
+      -1.696518773187e-05,
+      -6.312369260071e-06
+     ],
+     "rel": 1.8237119070950395e-10,
+     "delta_mine": 1.4238959504765388e-13,
+     "shift_mine": [
+      -1.0539782349417524e-07,
+      -4.648928315894709e-08
+     ],
+     "shift_theirs": [
+      -1.0539782600000024e-07,
+      -4.6489284938000036e-08
+     ],
+     "shift_rel_to_beam": 0.006404545965669718,
+     "shift_agree_rel": 2.6677651115204243e-08
+    },
+    {
+     "order": 1,
+     "mine_top": [
+      0.00013701142299616322,
+      6.308521126506083e-05
+     ],
+     "theirs_top": [
+      0.0001370114247711,
+      6.30852124975e-05
+     ],
+     "rel": 1.4325758155800794e-08,
+     "delta_mine": 6.972144605118758e-11,
+     "shift_mine": [
+      8.745658935826095e-07,
+      4.377322738421182e-07
+     ],
+     "shift_theirs": [
+      8.745675489000128e-07,
+      4.3773341810999903e-07
+     ],
+     "shift_rel_to_beam": 0.006526083801669447,
+     "shift_agree_rel": 2.057590549317945e-06
+    }
+   ],
+   "D1067": [
+    {
+     "order": -3,
+     "mine_top": [
+      6.547962639610931e-23,
+      -7.151651031666724e-41
+     ],
+     "theirs_top": [
+      4.618425086754e-24,
+      -3.618915179919e-25
+     ],
+     "rel": 13.137873774765207,
+     "delta_mine": 6.259007438975355e-21,
+     "shift_mine": [
+      -2.881328983049546e-26,
+      -4.1017605433164434e-39
+     ],
+     "shift_theirs": [
+      -1.033975765699998e-25,
+      -2.4987747670870005e-25
+     ],
+     "shift_rel_to_beam": 0.05725525967310657,
+     "shift_agree_rel": 0.9643001585748027
+    },
+    {
+     "order": -2,
+     "mine_top": [
+      5.766580689164844e-08,
+      7.62949850085928e-24
+     ],
+     "theirs_top": [
+      5.766580689165e-08,
+      -2.350571574005e-23
+     ],
+     "rel": 2.6972850792199117e-14,
+     "delta_mine": 9.610967815274737e-18,
+     "shift_mine": [
+      -1.2031772129340983e-12,
+      7.38225991563148e-24
+     ],
+     "shift_theirs": [
+      -1.2031772100025702e-12,
+      1.2338777470580001e-23
+     ],
+     "shift_rel_to_beam": 2.0864220436708267e-05,
+     "shift_agree_rel": 2.4364925271693793e-09
+    },
+    {
+     "order": -1,
+     "mine_top": [
+      -1.319402810659532e-06,
+      -1.4271180417247606e-22
+     ],
+     "theirs_top": [
+      -1.319402810658e-06,
+      1.02074087589e-21
+     ],
+     "rel": 1.1611854035268776e-12,
+     "delta_mine": 6.609610953192659e-15,
+     "shift_mine": [
+      2.925246270620992e-10,
+      -9.397677319243713e-23
+     ],
+     "shift_theirs": [
+      2.9252462700005403e-10,
+      -9.098986738100006e-23
+     ],
+     "shift_rel_to_beam": 0.00022166072666831145,
+     "shift_agree_rel": 2.1210235902039832e-10
+    },
+    {
+     "order": 0,
+     "mine_top": [
+      1.538436086495137e-05,
+      1.355261536411592e-21
+     ],
+     "theirs_top": [
+      1.538436086495e-05,
+      -1.611016961008e-20
+     ],
+     "rel": 8.898105526477384e-14,
+     "delta_mine": 7.728275307331174e-14,
+     "shift_mine": [
+      -5.548422315455279e-09,
+      4.477766800379484e-22
+     ],
+     "shift_theirs": [
+      -5.548422310000387e-09,
+      2.1010387558999774e-22
+     ],
+     "shift_rel_to_beam": 0.000360523392726782,
+     "shift_agree_rel": 9.831429333819193e-10
+    },
+    {
+     "order": 1,
+     "mine_top": [
+      -0.00012176345438256863,
+      -8.676049750992693e-21
+     ],
+     "theirs_top": [
+      -0.0001217634543869,
+      1.342547221398e-19
+     ],
+     "rel": 3.557203719884535e-11,
+     "delta_mine": 6.136999973998962e-11,
+     "shift_mine": [
+      5.575617221306034e-08,
+      2.964842766223764e-22
+     ],
+     "shift_theirs": [
+      5.5756172199995704e-08,
+      8.240924716000011e-21
+     ],
+     "shift_rel_to_beam": 0.0004576960558527496,
+     "shift_agree_rel": 2.343173513964453e-10
+    }
+   ]
+  }
+ },
+ "post_hoc_changes": {
+  "C5_colour_factor": "LEGITIMATE CORRECTION, not fitted. Derived independently: T^b T^a T^b = (C_F - C_A/2) T^a = -T^a/(2N), so c_X/c_SE = -1/(2 N C_F) = -1/8 exactly for one spanned gluon vertex (Tr T^a = 0, no trace term). The pairing code admits exactly one vertex between the two loop tops, so n_g is 0 or 1 for every pair (16 pairs: 6 with n_g = 0, 10 with n_g = 1). (-1/8)^n_g would NOT be exact for n_g = 2 (T^b T^a T^c T^b = -T^a T^c/6 + delta^{ac}/4) but no such pair exists. Re-run from stored numbers: 88 compared values (42 n_g=0, 46 n_g=1), worst 1.6e-13 (n_g=0) and 4.3e-14 (n_g=1); without the factor all 46 n_g=1 values fail, none of the n_g=0: the check CAN fail and is non-trivial (triangle integrator vs closed-form 2F1 self energy). The 40 set-aside components are Im parts of real-valued pairs, max |value| 6.0e-20, i.e. analytic zeros; setting them aside is legitimate. Confirmed on my own numbers: D0443^L = (1/8) D0444^L to 1.5e-11 (eps^-2), 2.6e-9 (eps^-1), 2.3e-9 (eps^0), 1.9e-7 (eps^1); D0433^L = -D0444^L to 9e-13, 1.6e-10, 1.4e-10, 1.2e-8.",
+  "d12_snap": "LEGITIMATE (exact on-shell kinematics). My scan of all 28 graphs: the producer 1e-12 rule fires only on D0846 ((r1-r2) = p4, antitop) and D0848 ((r1-r2) = p3, top); both are external on-shell momenta (changes 1e-15 relative). Recommend replacing the tolerance rule by a momentum-identity rule (fix F4). My independent D0848 (with my own identity-based snap) agrees.",
+  "C3_eps_minus1_normalisation": "LEGITIMATE: four-gluon integer-power eps^-1 is analytically zero (my dressed four-gluon values also have eps^-2 = 0); comparing to |V0| is the right scale.",
+  "V4_skip": "LEGITIMATE: one trial skipped whose Ward violation was itself at round-off (ratio of two ~1e-15 numbers).",
+  "C7_wording": "NOT ACCEPTABLE AS A CONTROL (see unmet list): the amendment admits the wrong-side region; superseded in practice because every reported triangle uses integ_x0 (literal Im F <= 0 holds).",
+  "integrator_switch": "ACCEPTED, but the stated reason is wrong: the public fixed map is NOT off by 1e-8 (reproduced 1.2e-14); the switch is nevertheless harmless: integ_x0 and the public map agree on the dressed values to 4.6e-14 (C10) and my independent values agree with the integ_x0 values.",
+  "N2_N5": "reporting changes only; no thresholds moved."
+ },
+ "integrator_question": {
+  "protocol_integrator_2p5e_3": "REPRODUCED on D1073 (both tops off shell, integer-power control, grid t3): integ_ext.oneloop2 fixed rotation (the protocol integrator) eps^0 rel 2.55e-3 vs COLLIER (eps^-1 1e-15), max Im F/|F| = +0.296; phi_mode=auto 2.52e-3 (eps^-1 2.7e-5) with Im F <= 0 everywhere; integ_x0 1.0e-15. Mechanism: with two non-zero L'_i of opposite sign (D1073: L' = m^2 - r^2 = -6.8e4 and +1.1e5 GeV^2) S = sum x_i L'_i changes sign inside the simplex (S < 0 on 73% of the deformed points) and S/t is not constant, so (a) the fixed ray y -> y e^{i phi} puts F on the anti-causal side where S < 0, and (b) the (t,u) deformation driven by dQ (not dF) plus a pointwise choice of the rotation side does not reproduce the analytic continuation either. integ_x0 does not deform t, rotates x0 by exp(-i sign(S) phi) on intervals split at the exact zeros of Q and S, so Im F <= 0 holds literally.",
+  "sampler_variant_1e_8": "REPRODUCED on D0433 (grid t3): public algorithm (fixed rotation) 1.2e-14 vs COLLIER; producer phi_mode=auto 1.4474916685e-8 (identical to the audit), with 11239 flipped points and max Im F/|F| = +0.99999 on the flipped rays. Cause: the auto rule picks the rotation side from the position of the zero y* of F at the already deformed (t,u); where the (t,u) deformation has carried y* across the positive real y axis the correct continuation is the fixed ray (which sweeps y*), and auto puts those points on the anti-causal side. Not a log branch-cut effect (a log choice cannot repair a contour side).",
+  "audit_claims": "VERIFIED: public routine fixed rotation agrees with COLLIER to ~1e-14 (D0433 reproduced to the digit, 1.2380020576e-14); the ~1e-8 offset appears only with phi_mode=auto (reproduced 1.4474916685e-8 to all printed digits); it is not in a public routine (no phi_mode in the public source). NOT re-checked by me: the causal-log variant numbers, D0443/D1044 audit numbers, and the published-run diagnostic max Im F/|F| = -3.76e-18 over 102 runs.",
+  "can_auto_touch_values": "NO. Code reading and run records: phi_mode=auto is used only in compute.job_int when the geometry kind is public, which cannot occur for a triangle with TRI_X0 = True; all 26 triangle records (tri and tric) carry geometry kinds one-off-shell-x0 / all-off-shell / four-gluon; boxes use the public integ.oneloop which has no phi_mode; the public source contains no phi_mode. No reported or public value is computed with it."
+ },
+ "anchors": {
+  "eps1": "ANCHORED for 8 graphs (all sample graphs) by my independent values: metric <= 6e-9, totals <= 2e-7 relative; the mu = m_t and exp charts are exact transports and agree for all 8 graphs.",
+  "longitudinal_higgs_vertex": "ANCHORED: D1044 (also Ward-paired) and D1067 (unpaired) independent long parts agree (<= 4e-8 at eps^0). D1084 unanchored except by method (same class as D1067).",
+  "longitudinal_four_gluon": "ANCHORED for D0845 and D0848 (independent, incl. my own SU(3) colour of the 4g vertex): <= 4.3e-8 (eps^0), 1.2e-6 of a component (eps^1). D0846, D0847 not sampled.",
+  "longitudinal_abelian_both_off_shell": "ANCHORED for D1085 (independent); D1073, D1096, D1097 not sampled (no Ward partner).",
+  "Vg_triangles": "D0443: independent value (metric, long) agrees; Ward closed form X^L = (1/8) SE^L checked on MY numbers (above). D0449: anchored only by the producer C5 pair D0449+D0450 (closed-form self energy, 1e-13).",
+  "bonus_boxes": "LONGITUDINAL: box^L = -Vg^L is an exact Ward-Takahashi identity here (derived: both ends of the dressed gluon on external on-shell spinors, the box spans the s-channel g* and H vertices; the Vg partner spans g* and shares the off-shell top propagator; H is colourless so the colour factors are equal). Partner structure verified from the routes: D0432 <-> D0443 share q = p3 + p_H, D0431 <-> D0449 share q = p4 + p_H. D0432^L therefore inherits my D0443^L check. METRIC: UNVALIDATED (no COLLIER D, no independent value). Producer fixed-eps box test (unpinched long vs partner) is only 1.6e-6..5e-5, which also bounds how well the producer box integrator is checked at fixed eps."
+ },
+ "sign_phase_colour_reference": {
+  "poles": "eps^-3 = 0 for all; metric eps^-2 cancels long eps^-2 exactly for D0443, D1042, D1085 (soft pole of a dressed gluon between on-shell top legs); four-gluon graphs have no eps^-2; Higgs-vertex eps^-2 non-zero in both parts (UV x bubble). Producer agrees in every case.",
+  "conventions": "same as the public set: my Born and two public 101 graphs reproduced; opposite-beam reference identical to public kin.py; Im sign (causal) agrees on every above-threshold component.",
+  "four_gluon_colour": "independently confirmed at loop level for D0845 and D0848 (explicit SU(3) four-gluon vertex colour), beyond the producer tree-level V4 check.",
+  "reference": "C8 shifts reproduced for D1044 and D1067 (above)."
+ },
+ "uncertainties": {
+  "meaning": "producer delta = internal method variation (grid ladder, second contour, second circle), per Re/Im, linear sums for totals and transports; not an independent error.",
+  "doubling_search": "NO factor-2 error found: the factor 2 of 2 B^*M sits in the prefactor before any delta is formed (my values confirm the normalisation); deltas are differences of final values; total = metric + long linearly; transports sum |a_k| delta; class-sum deltas equal the linear sum of member deltas to 4.7e-13 (480 numbers checked).",
+  "supported_precision": "producer quotes 1e-14..1e-12 relative (boxes ~1e-11); internally consistent with C1 (2.9e-13), C3 (1.6e-13) and C5 (1.6e-13). Independently supported by me only to my resolution: metric ~5e-11 (eps^-2..eps^0), long ~4e-8, totals ~7e-9 at eps^0 and ~2e-7 at eps^1. Box metric deltas are not independently supported. A portable release should quote the producer delta AND state the independently verified level."
+ },
+ "objections": [
+  "O1 (text, must fix): misattribution of the 1e-8 integer-power offset to the public point map (F1).",
+  "O2 (text, must fix): wrong scope of unanchored longitudinal parts (F2).",
+  "O3 (control): amended C7 criterion admits the anti-causal region; remove it from the list of passed controls (F3).",
+  "O4 (method hygiene): tolerance-based d12 snap; correct on these 28, but should be an identity check before reuse (F4).",
+  "O5 (coverage): bonus-box metric parts have no independent anchor (G3).",
+  "O6 (coverage): D0449 longitudinal and the unpaired long parts of D1073, D1084, D1096, D1097, D0846, D0847 rest on method validation only (same integrator as validated graphs of the same geometry kind); acceptable for release, to be stated."
+ ],
+ "fixes_required": [
+  "F1: correct not_established item 6 and changed_after_seeing_data item 6: the ~1e-8 offset is produced by the producer phi_mode=auto variant; the public fixed algorithm agrees with COLLIER to ~1e-14.",
+  "F2: correct the not_established list of longitudinal parts without Ward partner (D1067, D1084, D1073, D1085, D1096, D1097, D0845-D0848; D1044/D1051/D1070/D1080 are paired) and cite this review as independent anchor for D1067, D1085, D0845, D0848.",
+  "F3: mark the amended C7 wording as superseded / not a control.",
+  "F4: replace the 1e-12 d12 snap by a momentum-identity test (or document that it fires only on D0846/D0848 with external tops).",
+  "F5 (portable): move integ_x0.py and the compute.py geometry changes into a public benchmark directory with their tests; keep phi_mode=auto out of any public code path (or delete it), and ship the COLLIER control recipe."
+ ],
+ "release_gates_portable": [
+  "G1: fixes F1-F5 applied, the handoff re-signed with a new SHA-256.",
+  "G2: the 26 triangle graphs: released per graph with explicit reference/measure/scale/scheme labels; no class sum described as physical.",
+  "G3: bonus boxes D0431/D0432 metric parts: an independent anchor (COLLIER D_cll integer-power control or an independent evaluation) before they enter the portable release; until then publish only flagged as unvalidated, or withhold.",
+  "G4: the uncertainty statement quotes both the internal delta and the independently verified level (this review).",
+  "G5: public rerun recipe without private paths; no licensed component needed."
+ ],
+ "release_scope": "Release the 28 (26 triangles + 2 boxes with G3) as their own per-graph package; do NOT bundle them with the 4 twins (not computed in this package) or the massless72 package (separate methods, own unmet items, no independent review seen by me). None of these sets is gauge or reference invariant; the scientifically valuable test is a reference-independence check (opposite-beam vs top reference) of the complete n_l gg set, which needs the 24 collinear graphs, the 4 twins, the 28 and the massless72 together. Recommend scheduling that combined check, not delaying the validated per-graph values for it.",
+ "conduct": {
+  "review_directory": "new private review directory (Opus-stamped) inside the coordination tree; no edits to tracked files, to the producer directory or to any receipt",
+  "workers": "at most two single-thread workers (see unmet list for the one early excess and the pattern-kill incident)",
+  "memory": "< 0.5 GB per worker",
+  "licensed_native_work": "none",
+  "cargo": "none",
+  "slurm": "none",
+  "pushes_posts_messages": "none",
+  "subagents": "none",
+  "bytecode": "python3 -B throughout; nothing deleted",
+  "producer_code": "run read-only (imported with bytecode writing disabled) for the integrator reproduction only; outputs written into the review directory"
+ },
+ "private_artifacts_sha256": {
+  "census_reviewer_all.json": "29e4342d87504460071b7223e4561b2919751903ff414e77245f61101883ea03",
+  "census_reviewer_class.json": "fcca4a7653bb398062b0a6a5e1d57c27fa92f2bc005c80ee23173f13dc98d0d1",
+  "code/boxint.py": "421810d9078ed1f746e4a2df80200c785ef48e5922c3000e0d13a28d5ad0a21b",
+  "code/boxpair.py": "e86b288b609e9a856d2cfbe72b0f0b28f12dc1c4d04efd656ad0e165727ecb48",
+  "code/boxtime.py": "6caf7d0dfe9b087fb2335ee73e0823663ecbd8b5e1c01c1249958abac1e6d000",
+  "code/census.py": "caabfae5a1ca5c60c89ab793826cafef847552de49c640db88c26eab744afc73",
+  "code/freeze.py": "8475e329ad0e92af0bc1bf14619059ea8d052340449963dfd53968d38859b588",
+  "code/graph.py": "017bb330a82d438cc7e8ddaac9ee53eccfcfbaca92d514349ddff70caacc3aff",
+  "code/integ.py": "8bcf2048b5f8eb2d7c6a384a6576adcbc7c6d8d1b19672c634deb38f248e3cf5",
+  "code/milestone.py": "87448f50e65cdd8a138ab34f3c1803fd2169688abbc2b191063e5b8ca91e1aa6",
+  "code/posthoc.py": "cb235d9775320e977a7fc6dbe6770164fc394ffdfa081c8f2040203a4df218a3",
+  "code/repro_integ.py": "57e25010bfc72c14321b17a21ce9931c83db92f98ba6098ffb6882760c173f55",
+  "code/rev.py": "7f7418d9de4e31730010049f337530616767f5f32e044d5d60cd5d70acb6dab9",
+  "code/run.py": "4a19e7e789b07f721d243148c00b63eaaaae60366f7fac62313c20347b661bf1",
+  "code/snapscan.py": "c78f485d2197cd9b3393b42658c7291e8376d07e7919676ba28333bd40c47c47",
+  "code/summarize.py": "aa8111dc54294cc40afdb68e382675518676740b920e9cb50367346fed51dd6b",
+  "code/topref.py": "6a2ccac4cb9f65cb06fc4d81dc8bcab37856cef05f083136c06ce9d3f76e0529",
+  "code/transport.py": "7812bfb15441c09073317482b54e683bffb94faf5b1c3cdca43409f6c0672954",
+  "code/unblind.py": "d3bd5359e63cbcc118383faefbdb67736b23b99915a15f33ac21eb185757edc7",
+  "comparison.json": "461635061673ec6f555a73960d1bec813af93aa4d441cd66d2127c35b1765c73",
+  "out/D0433-long-beam.json": "b430b2786e30d43a7b77ebca3f6cad768b73ec76213a09990b316aab9a738bf1",
+  "out/D0433-metric-beam.json": "e5aa30f029af0115d52f456412a34355f42f0d35dcab486cc2b4ae3f368390da",
+  "out/D0443-long-beam-dps20h01.json": "c91eb4e8341da0ed88209350208ccb41ce581185c6a1750365cbb5f5efe3582f",
+  "out/D0443-long-beam.json": "2ab73d30247b312c6f3644ea3d1cdbd47b0e2e799db2e8a7672470f9b5f64be2",
+  "out/D0443-metric-beam.json": "5a409c99d5ae857cfd759f4ae07ef1d3fc7c971122d3739af25718c6944d1a7f",
+  "out/D0444-long-beam.json": "e52b29caad17b73d923aded30c57d329e7d9c886f97920b89cc4363b75808d89",
+  "out/D0444-metric-beam.json": "1f43d66f04c163260dda9185e6172c1bdbd5e9b7104e2c7eb779f96f25ab1320",
+  "out/D0845-long-beam.json": "3457fcc1c20434d92a0bb5f22f59e9b8723d1eede4cee7cca95dccf20df99fd9",
+  "out/D0845-metric-beam.json": "54aace3d67085469697f0f65b783eb60e946ba9ecc20a125334394d32dded256",
+  "out/D0848-long-beam.json": "80c6af622f7a533e9ea56547b23b6832442fd200a1caf9acded87050d431beba",
+  "out/D0848-metric-beam.json": "d5c8dadc5f72ac8a5dbbd6cfebe486dd30d6912c89dbac13e02dcc6a70e174ec",
+  "out/D1042-long-beam-dps20h01.json": "14f648d92e01c89efcf6133b4bf38d2068f5046b0cff5958ad7015d6d4004d45",
+  "out/D1042-long-beam.json": "d86d052633fabd6cb67aec7e1e7cd34141ac5e6475aa8585327a5117a51b4cb4",
+  "out/D1042-metric-beam.json": "1aa84cd25ab6583f6fb6403433642a79602aabc79636b5911e909afb3046f457",
+  "out/D1044-long-beam.json": "9ddd0057cff1f57fd5c94cf20507dbc9bcb9a82151f5e5c67fa9e6164717b1a4",
+  "out/D1044-long-top.json": "b3eb092676fa5e727d27e2463171987869ad0440dcd69343b910fbecb609e0e2",
+  "out/D1044-metric-beam.json": "ea21058897be106ea267fef78e436fc6778531a72d0a73c03b0b438950a51d3e",
+  "out/D1044-metric-top.json": "99e152de2f52577f7fa8a451bef92606fb48071e9493e964fc5a71d8a21e6ec4",
+  "out/D1065-long-beam.json": "0905d4c8d850e5ea37b66bd46f5d5c7116eee07b38d6c439a77049b858c2960b",
+  "out/D1065-metric-beam.json": "217e2a53f374d109449378e4f14183a795ffcaf0343270b744994fb5cd2b14b3",
+  "out/D1067-long-beam.json": "d9e5f8e86191a02ededebc4961ab766b33ade7217991366dff60c47638338773",
+  "out/D1067-long-top.json": "6f3f505c133e8eb42c173f24ca4b48338446377d081886769735aebbd8502cf6",
+  "out/D1067-metric-beam.json": "ba5dd83ffe9c861df38d9a55b2c85684b7677b4a0103120a32be66f49390adc0",
+  "out/D1067-metric-top.json": "4769793e2bdaa72d878590287c5973d46c113cfac18d6f40ff5283871f266c15",
+  "out/D1085-long-beam.json": "fbc209db38b5edd0d014f205e14d3166e98d1925ceb24fa432bdfbce483094c6",
+  "out/D1085-metric-beam.json": "9077b0fe3730b87ec2b17b1c775d51f9ee49deb02363e54630540eee685d595b",
+  "out/boxpair.json": "243c00c0076fa30fde3afa0f62847742127b716165f1b7fba42c0a8acacd476b",
+  "out/comparison_summary.json": "ea4a8b7946d9c2ac1a5b727f1bd09852bf96044a89b6acac1b1959d16a5af156",
+  "out/posthoc.json": "b2e9b52b36649810231fda0db7a00b7a2f7e49395799e8a9486c3668b4dc428e",
+  "out/repro-integ-D0433-t3.json": "6e6bd2defaa286c46e335e40c2e20c8124f2e9b322f1f4908e54946f62a7f522",
+  "out/repro-integ-D1073-t3.json": "874b0610c42243d46d7be705d4ad37ce933be984402f8d57291ace8ffbc13181",
+  "out/snapscan.json": "a84d26a1435eba26473d4317268b2b506076e697e6dc30d8d3aa736475e7b21f",
+  "out/topref_comparison.json": "2a2f3520de6805391d19a65158e950104f37ca35684e156e8940727a3449ad03",
+  "predictions_frozen.json": "db494e660b01c90b095f4fcef03b81d86c892ec13db16b19c960ec867f6c2605",
+  "preregistration.md": "aebc3cdb3ffe4427f4e51b7ea9af10199c5504f2d11b1e0994666148c9a3a71d"
+ },
+ "signature": {
+  "kind": "reviewer attestation by SHA-256 (no key)",
+  "body_sha256_canonical": "7f49f974835677403d6e4d79c330bbbfb83b8c8d031112fadab9279fe3fcf425",
+  "canonicalisation": "json.dumps(milestone without \"signature\", sort_keys=True, separators=(\",\",\":\"))"
+ }
+}

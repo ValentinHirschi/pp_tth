@@ -1,0 +1,114 @@
+{
+ "schema": "gg-light-bubble-three-point26/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward.",
+ "sources": [
+  {
+   "id": "gb26-readme",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · README: 'Read this first' (26 triangles only, boxes D0431/D0432 withheld with no number; per graph, gauge- and polarisation-reference-dependent, no physical sums, not bundled with the massless 72 or the 4 twins; internal δ ~1e-13 vs independently verified 5e-11 metric / 4e-8 long / 2e-7 totals at ε¹), corrections F1–F3, F4 before/after, F5 integrator control and library table, ε⁰ table, checks, controls, costs, rerun recipe",
+   "path": "benchmarks/gg-light-bubble-three-point26/README.md",
+   "revision": null
+  },
+  {
+   "id": "gb26-values",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · per-graph values: 26 graphs × 4 charts (raw/exp × μ² = 1/μ = mₜ) × metric/long/total (beam reference) + total and shift in the top-momentum reference × ε⁻³…ε¹ × [Re, Im, dRe, dIm]",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+   "revision": null
+  },
+  {
+   "id": "gb26-results",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · verifier record: 13 checks (pins, census, assembly of 8,320 numbers, C1, C3 vs COLLIER, C5 Ward pairs in both references, C6, C7 literal Im F ≤ 0, C8, review agreement 960/960, F4, F5) and 4 negative controls",
+   "path": "benchmarks/gg-light-bubble-three-point26/results.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-verify",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · standard-library verifier: re-assembles every released number from the per-job Laurent tables; 4 negative controls",
+   "path": "benchmarks/gg-light-bubble-three-point26/verify.py",
+   "revision": null
+  },
+  {
+   "id": "gb26-tests",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · numpy tests: rerun of all 26 at grid t3 (bit-for-bit vs the released runs), F4 geometry before/after, integrator integer-power control (integ_x0 vs fixed rotation)",
+   "path": "benchmarks/gg-light-bubble-three-point26/tests/run_tests.py",
+   "revision": null
+  },
+  {
+   "id": "gb26-integ-x0",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · integ_x0: breakpoint/Duffy one-loop three-point integrator with x₀ rotation exp(−i sign(S) φ), literal Im F ≤ 0, momentum-identity d12 rule",
+   "path": "benchmarks/gg-light-bubble-three-point26/code/integ_x0.py",
+   "revision": null
+  },
+  {
+   "id": "gb26-runs",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · per-job Laurent tables of the producer runs (26 triangles: ladders, second contour, second circle, top reference, integer-power control; 14 self energies)",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/runs.json.gz",
+   "revision": null
+  },
+  {
+   "id": "gb26-integer-power",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · integer-power control: COLLIER V₋₁, V₀ of the 26 triangles at gluon power 1 (raw, μ² = 1)",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/integer-power-control.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-integrator-control",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · integrator control on D1073 and D0433: integ_x0 9.96e-16, fixed rotation 2.55e-3 (D1073), review record of the pointwise variant",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/integrator-control.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-geometry",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · integ_x0 geometry of the 26 triangles and the F4 identity-vs-tolerance comparison",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/geometry.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-ward-pairs",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · the 16 Ward pairs (triangle, public self energy, n_g) and the (−1/8)^n_g derivation",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/ward-pairs.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-census",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · census: the 26 released graphs, the 2 withheld boxes, what is not in this package, the 14 calibration self energies",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/census.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-review",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · the independent review (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate), shipped unchanged",
+   "path": "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-review-prereg",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · the independent review's pre-registration",
+   "path": "benchmarks/gg-light-bubble-three-point26/review/preregistration.md",
+   "revision": null
+  },
+  {
+   "id": "gb26-review-predictions",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · the independent review's frozen blind values (8 graphs), hashed before unblinding",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/review-predictions-frozen.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-costs",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · costs: producer jobs behind the released numbers, verifier and tests",
+   "path": "benchmarks/gg-light-bubble-three-point26/costs.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-pins",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · sha256 pins of every fixture and of the 4 public inputs",
+   "path": "benchmarks/gg-light-bubble-three-point26/fixtures/pins.json",
+   "revision": null
+  },
+  {
+   "id": "gb26-manifest",
+   "title": "g g n_l¹ light-bubble three-point graphs 26 · sha256 manifest of the package",
+   "path": "benchmarks/gg-light-bubble-three-point26/MANIFEST.sha256",
+   "revision": null
+  }
+ ]
+}

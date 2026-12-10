@@ -1,0 +1,209 @@
+{
+ "schema": "gg-light-bubble-three-point26/results/1",
+ "checks": {
+  "pins": {
+   "passed": true,
+   "compared": 13,
+   "mismatches": [],
+   "threshold": "sha256 equal"
+  },
+  "census": {
+   "passed": true,
+   "compared": 26,
+   "counts": {
+    "stage1:VH": 2,
+    "stage1:Vg": 2,
+    "stage2:four-gluon-vertex": 4,
+    "stage2:abelian-beam-vertex": 12,
+    "stage2:higgs-vertex-t-channel": 6
+   },
+   "overlap_with_public_union": [],
+   "calibration_graphs_in_public_union": true,
+   "withheld_boxes_without_numbers": true,
+   "threshold": "counts {'stage1:VH': 2, 'stage1:Vg': 2, 'stage2:abelian-beam-vertex': 12, 'stage2:higgs-vertex-t-channel': 6, 'stage2:four-gluon-vertex': 4}; disjoint from the public union; no number for D0431, D0432"
+  },
+  "assembly": {
+   "passed": true,
+   "compared": 8320,
+   "worst_rel": "0.000e+00",
+   "worst_at": null,
+   "threshold": "released table = assembly of the per-job Laurent tables, <= 1e-15 relative"
+  },
+  "C1_calibration": {
+   "passed": true,
+   "compared": 84,
+   "worst_rel": "2.865e-13",
+   "threshold": "<= 1e-9 relative (public 2Re; the public set gives 2Re only)"
+  },
+  "C3_integer_power": {
+   "passed": true,
+   "compared": 104,
+   "worst_rel_eps0": "1.658e-13",
+   "worst_rel_eps_minus1": "9.982e-13",
+   "threshold": "eps^0 <= 1e-7, eps^-1 <= 1e-9 (relative to |V_0| where COLLIER's pole is zero, the four-gluon triangles)"
+  },
+  "C5_ward_pairs": {
+   "passed": true,
+   "compared": 88,
+   "compared_n_g_1": 46,
+   "worst_rel": "1.557e-13",
+   "threshold": "|X^L + (-1/8)^n_g SE^L| <= max(1e-11 x piece, combined delta); 88 values, 46 of them in n_g = 1 pairs"
+  },
+  "C5_ward_pairs_top_ref": {
+   "passed": true,
+   "compared": 88,
+   "worst_rel": "1.559e-13",
+   "threshold": "same relation with the top-momentum reference, <= 1e-11 x piece (central values only)"
+  },
+  "C6_laurent_zeros": {
+   "passed": true,
+   "compared": 40,
+   "worst_rel": "8.190e-17",
+   "worst_at": "D1067",
+   "threshold": "|c_-4|, |c_-3| <= 1e-9 |c_-2| of the central total (raw, mu^2 = 1), or 1e-9 |c_-1| where c_-2 vanishes (four-gluon triangles); 26 triangles and the 14 calibration self energies (the producer's definition)"
+  },
+  "C7_causal_side": {
+   "passed": true,
+   "compared": 286,
+   "max_ImF_over_absF": "0.000e+00",
+   "threshold": "literal criterion Im F <= 0 at every point (max Im F/|F| <= 1e-12) for every integ_x0 run entering a released number; the producer's amended wording (Im Q <= 0 at y = 0, nothing swept) is superseded and not used"
+  },
+  "C8_reference_shift": {
+   "passed": true,
+   "compared": 26,
+   "min_rel": "3.605e-04",
+   "max_rel": "4.813e-01",
+   "threshold": "every graph moves by more than 1e-6 (reported, demonstrates reference dependence)"
+  },
+  "review_agreement": {
+   "passed": true,
+   "compared": 960,
+   "verdicts": {
+    "AGREE": 960,
+    "UNRESOLVED": 0,
+    "FAIL": 0
+   },
+   "frozen_predictions_hash_equal": true,
+   "worst_rel_raw_mu2_1": {
+    "long eps^-1": "3.683e-08",
+    "long eps^0": "1.605e-08",
+    "long eps^1": "8.946e-07",
+    "metric eps^-1": "3.492e-11",
+    "metric eps^0": "1.870e-11",
+    "metric eps^1": "4.122e-10",
+    "total eps^-1": "3.360e-09",
+    "total eps^0": "1.975e-09",
+    "total eps^1": "1.847e-07"
+   },
+   "threshold": "the review's pre-registered rule: AGREE if |diff| <= max(1e-7 |c| (1e-6 at eps^1), 3 (delta_review + delta_producer)); analytic zeros on 1e-12 |c_-2|"
+  },
+  "F4_d12_identity": {
+   "passed": true,
+   "compared": 26,
+   "fires_tolerance_rule": [
+    "D0846",
+    "D0848"
+   ],
+   "fires_identity_rule": [
+    "D0846",
+    "D0848"
+   ],
+   "d12_used_in_released_runs_equals_identity_value": true,
+   "rows": {
+    "D0846": {
+     "d12_minus_mt2_rel": "8.479e-16",
+     "tolerance_rule": true,
+     "identity_rule": true,
+     "identity": "p4 (antitop)"
+    },
+    "D0848": {
+     "d12_minus_mt2_rel": "7.268e-16",
+     "tolerance_rule": true,
+     "identity_rule": true,
+     "identity": "p3 (top)"
+    }
+   },
+   "threshold": "identity fires on exactly D0846 and D0848; same set and the same d12 as the old rule, so Q(t) and every released number are unchanged"
+  },
+  "F5_integrator_control": {
+   "passed": true,
+   "compared": 6,
+   "D1073": {
+    "integ_x0": "9.957e-16",
+    "fixed_rotation": "2.555e-03",
+    "pointwise_rotation_review_record": "2.525e-03"
+   },
+   "D0433": {
+    "integ_x0": "1.235e-14",
+    "fixed_rotation": "1.238e-14",
+    "pointwise_rotation_review_record": "1.447e-08"
+   },
+   "threshold": "integer-power control vs COLLIER at eps^0: integ_x0 <= 1e-15 on D1073; fixed rotation and the pointwise-rotation variant fail (> 1e-7, the C3 threshold); D0433 fixed rotation <= 1e-13 (F1)"
+  }
+ },
+ "negative_controls": {
+  "drop_ward_colour_factor": {
+   "check_that_must_fail": "C5_ward_pairs",
+   "failing_n_g_1": 46,
+   "failing_n_g_0": 0,
+   "failed_for_stated_reason": true,
+   "reason": "without (-1/8)^n_g every one of the 46 values of the n_g = 1 pairs fails (X^L/SE^L = 1/8, not -1); no n_g = 0 value is affected"
+  },
+  "swap_polarisation_reference": {
+   "check_that_must_fail": "review_agreement",
+   "non_agree_total_values": 180,
+   "failing_graphs": [
+    "D0433",
+    "D0443",
+    "D0845",
+    "D0848",
+    "D1042",
+    "D1044",
+    "D1067",
+    "D1085"
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "the released totals in the top-momentum reference disagree with the review's opposite-beam values for every one of the 8 sampled graphs: the per-graph values depend on the reference"
+  },
+  "flip_i0": {
+   "check_that_must_fail": "C5_ward_pairs",
+   "failing_values": 24,
+   "failing_parts": [
+    "Im"
+   ],
+   "failing_pairs": [
+    "D0433+D0444",
+    "D0434+D0450",
+    "D0443+D0444",
+    "D0449+D0450",
+    "D1044+D1090",
+    "D1051+D1094",
+    "D1070+D1072",
+    "D1080+D1083"
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "the self energies' longitudinal closed form on the anti-causal sheet (i0 -> -i0) conjugates the loop function: the Im parts of the pairs whose self energy is above threshold no longer cancel; Re parts cannot see the sheet (the public calibration is 2Re only, so C1 cannot fail on it)"
+  },
+  "perturb_one_value_1e-9": {
+   "check_that_must_fail": "C5_ward_pairs",
+   "mutation": "D0443 longitudinal, raw mu^2 = 1, eps^0, Re x (1 + 1e-9)",
+   "failing_values": [
+    [
+     "D0443+D0444",
+     0,
+     "Re",
+     "1.000e-09"
+    ]
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "the Ward relation holds to ~1e-13; a 1e-9 change of one released value breaks exactly that value"
+  }
+ },
+ "summary": {
+  "checks": 13,
+  "checks_passed": 13,
+  "values_compared": 10067,
+  "controls": 4,
+  "controls_failed_for_stated_reason": 4
+ }
+}
