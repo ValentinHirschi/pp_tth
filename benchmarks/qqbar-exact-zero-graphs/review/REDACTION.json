@@ -1,0 +1,19 @@
+{
+ "schema": "qqbar-exact-zero-graphs/review-redaction/1",
+ "file": "review/independent-review.json",
+ "original_sha256": "6d901fda429a2e04f554d75a6abed77669564b17d2c593a38610fcee8a4b6e65",
+ "shipped_sha256": "4266d7aa92d31fd9b1096121fda4c4669613cf36c0a303dd26a3dce2ac636296",
+ "redactions": [
+  {
+   "replaced_by": "[the licensed Symbolica launcher]",
+   "occurrences": 1,
+   "what": "a home-directory path of the launcher script"
+  },
+  {
+   "replaced_by": "[producer directory]/",
+   "occurrences": 1,
+   "what": "the private producer directory name"
+  }
+ ],
+ "note": "the independent review record, unchanged except for these replacements (privacy only); the review's working files (its own code, logs and outputs) stay private and are listed with their SHA-256 in the record's 'files' block"
+}

@@ -1,0 +1,168 @@
+{
+ "schema": "milestone/qqbar-exact-zero-24-independent/1",
+ "written_utc": "2026-12-10",
+ "reviewer": "Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate",
+ "subject": {
+  "receipt": "milestones/qqbar-exact-zero-24.json",
+  "receipt_sha256": "1a33140e3a5ca1fb2dfc9716cbf1eca7fb9b0f7d35dbbf3c5befdf8574e0b06c",
+  "package": "[producer directory]/benchmarks/qqbar-exact-zero-graphs (19 files; all 19 SHA-256 equal the receipt)",
+  "origin_main_at_review": "62cc74dd179a1eebe16e6baa315b2cf45d43f2d4 (receipt and package pin ee0e42e; src/examples/Cargo.* unchanged a78e039..62cc74d)"
+ },
+ "criteria": {
+  "file": "criteria.md",
+  "sha256": "ebffaf86830a288d60f15d5e536762d0327f6105c5bd8ddd7e375ce84af868ae",
+  "note": "written and hashed before reading results.json, the README or any verify output"
+ },
+ "producer_files_unchanged": "60 files (receipt + package + work dir) hashed at start and end: identical (producer-hashes-start.txt, producer-hashes-end.txt)",
+ "failed_or_unmet": [
+  {
+   "item": "Regeneration from a clean origin/main was NOT done by a fresh build (no cargo build allowed).",
+   "what_was_done": "Licence precondition tested: present (launcher execs directly; no lock taken or waited on). Clean git archive of origin/main 62cc74d in a reviewer scratch dir + generator/inventory-full-qqbar.patch (applies cleanly) + generator/qqbar_full_inventory.rs. Compared with the source tree of the existing build recorded in the census evidence (build-and-run.log): src, Cargo.toml, Cargo.lock identical; the patched inventory.rs and the example differ only in comment lines; no source newer than the binary. Ran that existing binary through [the licensed Symbolica launcher]: '728 generated', same trace counts, exit 0; generator/extract_routes.py: 'compared 32 routes: identical', exit 0; all 728 route records identical, in order, to the census 736d5905...becab6. Binary SHA-256 in regen-binary.sha256; output SHA-256 in regen-out.sha256 (not byte-reproducible: run time).",
+   "status": "equivalent-binary regeneration passed; a build from the clean tree remains undone"
+  },
+  {
+   "item": "Public graphs.json is misleading in 22 of 24 graph descriptions",
+   "detail": "description.loop_denominators names its momenta k1, k2 but uses the record's transformed (canonical) loop basis, while description.lines uses the native basis under the same names. Example D043: lines carry k2 twice, k1 once; loop_denominators says k1 on 2 lines, k2 on 1. The one-line note 'after the unimodular transform' does not let an outside reader reconcile them."
+  },
+  {
+   "item": "README not fully readable outside the project",
+   "detail": "Regeneration step 2 says to run the binary 'the way the repository runs its other Symbolica binaries' without saying that a Symbolica licence is needed; it also states the fixture was not regenerated (now superseded by this review) and pins ee0e42e while origin/main is 62cc74d."
+  },
+  {
+   "item": "Public dashboard wording (origin/main 62cc74d, dashboard/remaining/qqbar-two_loop_born-0.json) is wrong for 14 of the 20",
+   "detail": "gauge-nonplanar says 'Twenty have an identically vanishing colour factor'. Only 6 have a vanishing colour tensor; 14 are non-zero colour singlets whose Born projection vanishes. The package README itself is correct on this point."
+  },
+  {
+   "item": "Receipt report-only bookkeeping for the 56 gluon-channel graphs is wrong",
+   "detail": "Receipt: 32 nonplanar-two-loop, all not_started. Inventory (families-per-graph.jsonl) and public dashboard 62cc74d: 24 nonplanar-two-loop, 8 two-loop-vertex-pure-gauge, 12 coupled-top-loop-higgs-on-loop, 6 coupled-top-loop-higgs-on-open-line (gg n_l^0, not_started), and the 6 gg n_l^1 graphs are in_progress (massless-72 batch, whose own private review already treats them as colour zeros). Not a package defect."
+  },
+  {
+   "item": "Substitution test strength overstated",
+   "detail": "verify.py's 112 corrupted lists fail exactly when the substituted control fails its member check, so they carry the information of the 8 control checks, not 112 independent tests. Each control does fail for its stated reason. Wording point only."
+  },
+  {
+   "item": "results.json byte-reproducibility checked only on this machine (same Python 3.14 / numpy 2.5.4 as the producer)",
+   "detail": "not tested on a different platform"
+  },
+  {
+   "item": "Reviewer mistakes and stopped or failed runs",
+   "detail": [
+    "first bare-copy verify.py launch failed to start: /usr/bin/time is not installed (verify-copy.attempt1.log); relaunched without it",
+    "bug in my own sparse contraction (contracted labels kept in the merged tensor) caught by the identity test before any graph was evaluated; fixed",
+    "first crossed-sub-vertex detector ignored external gluons and Higgs-separated attachments; replaced by mechanism.py (works on the colour network)",
+    "out32.json carries a meaningless always-true field 'fixedN_agrees' from a stray line, removed before the 728 run; agreement is computed by analyse.py",
+    "no run was stopped; every run finished inside 30 minutes (longest 902 s)"
+   ]
+  }
+ ],
+ "passed": {
+  "1_identity": "The 24 ids (receipt list = selection.json = graphs.json) equal id by id the 4 exact-zero-scaleless and 20 exact-zero-colour rows of families-per-graph.jsonl and the exact_zero_members of qqbar-two_loop_born-0.final.json; the 639 cell ids match. None is counted elsewhere: public dashboard 62cc74d lists all 24 as not_started in the same families; the ids occur on origin/main only in dashboard files. The 32 fixture records equal the census records.",
+  "2_scaleless": {
+   "own_method": "indep.py newton_scaleless: Symanzik U, F built from the edge momenta and masses at two random rational on-shell points (exact Fractions), Newton polytope of U+F. D043, D044, D115, D119: n = 3 distinct denominators, dimension 2, F identically 0. Routing argument (vacuum_cut): all four loop lines massless and carry no external momentum; the two-loop subgraph meets the rest of the graph only at the four-gluon vertex, so momentum conservation forbids any external momentum inside it. Controls: D376/D377 dim 3 = n, D000 dim 4 = n.",
+   "numerator": "The loop subgraph contains only the four-gluon vertex (momentum independent), ghost/three-gluon vertices and Feynman-gauge propagators of loop lines; the numerator is a polynomial in k1, k2 with indices contracted into the rest of the graph. Each term is a massless tensor vacuum integral: by Lorentz covariance a product of metric tensors times a constant of mass dimension 2d - 2 sum(nu) + rank, with no scale available, hence zero in dimensional regularisation. The full numerator vanishes, not only the scalar integral.",
+   "what_zero_means": "Bare graph, dimensionally regularised (d = 4 - 2 eps, eps_UV = eps_IR): the outer integral int d^d k (k^2)^(-2-eps) x polynomial is scaleless; its UV and IR poles cancel and it is set to zero. Safe to publish as 'the bare graph contributes exactly zero to the Born x two-loop interference in dimensional regularisation' provided the counterterms are MS-bar (pure UV poles) and treated elsewhere, and IR poles are matched with the same convention (standard). The README states this correctly. The colour factors are non-zero (alpha = -N^2, -N^2, 0 and 0, N^2, N^2 per four-gluon structure, reproduced by my code).",
+   "check_against_generator": "my Newton test equals the generator's proven_scaleless flag on all 728 census graphs (6 scaleless: the 4 plus D379/D381 of n_l^1)"
+  },
+  "3_colour": {
+   "identity_by_hand": "f^{abc} T^b T^x T^c = T^b T^x (f^{abc} T^c) with f^{abc} T^c = -i [T^a, T^b]; then sum_b T^b Y T^b = (Tr Y - Y/N)/2 gives -i [ (delta^{ax}/2 - T^x T^a/N)/2 + T^x T^a/(2N) ] = -(i/4) delta^{ax} 1, for every N (Tr T^aT^b = delta/2, [T^a,T^b] = i f^{abc} T^c). Checked exactly by projection on the three invariants: general N (method A) and N = 2, 3, 4 (method B) (t_identity.py).",
+   "own_methods": "A: f -> traces, every adjoint pair by the Fierz identity, delta-loop counting -> exact Laurent polynomial in N. B: explicit integer sl(N) basis (E_ij, H_k) with the exact inverse metric G_ab = 2 Tr(X_a X_b), sparse exact Fraction contraction, N = 2, 3, 4. Neither imports or reads the producer's modules. A and B agree at every fixed N evaluated (32 graphs at N=2,3,4; 728 at N=2,3; 0 mismatches).",
+   "result": "Born projection identically 0 in N for all 20 (none has a four-gluon vertex). Full tensor zero exactly for D129, D137, D172, D173, D187, D199; the other 14 are pure singlets with beta = -(+-)(i/8)(N - 1/N) (singlet/crossed projection ratio exactly N). Controls D127, D184, D247, D290, D320: Born projection non-zero; alpha values -N^2/4, N^2/4, i/2, i/2, -i/4 reproduced."
+  },
+  "4_completeness": "All 728 census graphs (regenerated identically) with both my tests: in the 639-graph n_l^0 cell exactly 20 Born-projection zeros (all four-gluon structures) and exactly 4 scaleless graphs, no overlap; no Born-projection zero among the 89 n_l^1/n_l^2 graphs; momentum conservation holds at every vertex of every graph. 13 graphs (the 4 tadpoles, D378, D380, D385-D391) have a zero projection in some but not all four-gluon structures and are correctly not counted.",
+  "5_controls": "verify.py from a bare copy: each of the 8 controls fails for its stated reason (scaleless controls: full-dimensional polytope and non-zero Gamma-function scalar integral; colour controls: alpha != 0 in C1 and C2, C3 not applicable); the producer's file-level tamper (D129 -> D127, rehashed) fails with C1/C2/C3 for D127. Own controls run through the producer's own per-graph checks (own_controls.json): D387 (the same tadpole topology with a top-quark bubble, loop lines external-free but massive) is rejected as scaleless for the right reason (massive lines, polytope dim 3 = n); D378 (four-gluon graph whose Born projection vanishes in one of three structures only) is rejected as a colour zero. Positive check: D379 (n_l^1 light-quark-bubble tadpole) passes the scaleless checks.",
+  "6_public_object": "verify.py from a copy of the package alone, cwd an empty directory: 'ALL CHECKS PASSED', exit 0, 98 s, results.json reproduced byte for byte. Needs Python >= 3.9 and numpy (stated in README and verify.py docstring); numpy is used only by C1 and the identity check, so a standard-library route for the exact parts is feasible (indep.py does both an explicit-generator method and a general-N method with Fractions only). In-process privacy scan (privacy_scan.py; terms built at runtime, nothing written into the package): no paths, host, account, email, cluster, tool, model or licence words; only false positives (Cargo.lock, interaction_assignment_count, the word 'census'). Public pins quoted in provenance.json exist on origin/main (0f5fafb quotes the census SHA-256; native-five.json.gz at 7212264 is byte-identical to the copy used; 5babdb1). The README physics (identity, B/S decomposition, (N^2-1)/4 norm, alpha and beta values, what is not claimed, UV/IR statement) is correct."
+ },
+ "verdict": "release after the listed fixes",
+ "release_conditions": [
+  "RC1 graphs.json: give the loop_denominators momenta names distinct from the line momenta (or rewrite them in the line basis) and state the transform; rerun build.py, provenance.py and verify.py --write.",
+  "RC2 README 'Regenerating the graphs': say plainly that the generator binary needs a Symbolica licence; replace 'The fixture was not regenerated for this package' by the reviewer's regeneration (existing build of a code-identical tree at origin/main 62cc74d, 728 and 32 identical, record path); pin the origin/main used at merge time.",
+  "RC3 When the dashboard counts the 24: reword gauge-nonplanar 'Twenty have an identically vanishing colour factor' to 'twenty have a vanishing Born-projected colour factor (6 with a vanishing colour tensor; 14 non-zero colour singlets that do not interfere with the Born)'; label the 4 tadpoles 'bare graph vanishes in dimensional regularisation (scaleless)'; count all 24 as zero contributions to Born x two-loop only.",
+  "RC4 After RC1-RC2: verify.py passes from a bare copy of the final package, and the commit records the new file hashes."
+ ],
+ "recommendations_not_conditions": [
+  "README: say the substitution test is the 8 control checks applied to every list slot (112 lists, not 112 independent tests).",
+  "Make numpy optional (skip C1 with a message), since C2 is exact and standard-library.",
+  "README cites Lee-Pomeransky for an 'if and only if' scaleless criterion; only the direction used here (not full-dimensional => scaleless) is needed; say so."
+ ],
+ "gluon_channel_56_report_only": {
+  "label": "OUTSIDE THE PACKAGE",
+  "tested": "all 56, exactly, general N (method A) and explicit N = 2, 3, 4 (method B), full colour tensor via projections on (T^a1 T^a2), (T^a2 T^a1) and delta^{a1a2} delta (spans the invariant space). Route records from native-five.json.gz, byte-identical to the public file at 7212264.",
+  "result": "All 56: the full colour tensor is identically zero for every N (not only the Born projection). No graph is scaleless.",
+  "mechanism": {
+   "open top line, crossed sub-vertex, x and a meet at a second f (as D129/D172)": "24 = the 24 nonplanar-two-loop graphs (4 with a 3-letter top-line word, 20 with a 4-letter word)",
+   "closed quark loop with 4 gluon attachments, crossed sub-vertex leaves Tr T = 0": "24 = 12 coupled-top-loop-higgs-on-loop + 6 coupled-top-loop-higgs-on-open-line + 6 gg n_l^1 light loops",
+   "pure-gauge f-only network, the adjoint non-planar two-loop vertex (no quark-line sub-vertex)": "8 = two-loop-vertex-pure-gauge (6 with a ghost loop)"
+  },
+  "completeness": "My sweep of all 3756 graphs of the gg n_l^0 (3313) and n_l^1 (443) cells finds exactly these 56 Born-projection zeros, all full-tensor zeros.",
+  "bookkeeping": "50 are not_started in gg n_l^0 (24 nonplanar-two-loop, not 32); the 6 n_l^1 graphs are in_progress in the massless-72 batch. Recording all 56 would remove 50 not-started graphs (24 from the non-planar class) and must not double-count the 6.",
+  "verdict": "Can be recorded as exact zeros (whole graph zero for every N) after a package of the same kind that shows: the route records; an exact general-N computation of the full tensor in a basis spanning the gg colour space (not N = 2, 3 numerics only); the mechanism per graph including the adjoint identity for the 8 pure-gauge graphs; planar-partner controls; a completeness sweep of both cells; corrected family/status counts and coordination with the massless-72 release for the 6 n_l^1 graphs; an independent review."
+ },
+ "not_checked": [
+  "a fresh cargo build of the generator from the clean tree",
+  "results.json reproducibility on another platform or numpy version",
+  "a line-by-line audit of the producer's modules (they were run and tested with controls, not reread)",
+  "the 142 + 30 scaleless gg graphs beyond noting that my Newton test flags exactly 142 (n_l^0) and 30 (n_l^1) as the receipt says",
+  "Lorentz-level cancellations between graphs (outside the claim)"
+ ],
+ "files": {
+  "analyse.py": "7c98694fdf4c429e01e6570c28d94b11a3b7bfd4b10af419aa5f452bf38191f2",
+  "criteria.md": "ebffaf86830a288d60f15d5e536762d0327f6105c5bd8ddd7e375ce84af868ae",
+  "criteria.sha256": "4e0da2c63b63e269fe330977b9b1abcac328f84303e4048787844245b427a6e3",
+  "ids56.txt": "0e59217e1c63518adea2d9f197efe5d7827d271fb0cd6628841271570201cc68",
+  "ids_spot.txt": "20d72920a77282d7cf757851d11595ce9f45d775e1144c1fd5b8e58fa34f83ed",
+  "idsgg_a.txt": "8a57f33fd45ea4f04367c55410175241b1e4af1cbc3a69f4c992e9f65467b2fe",
+  "idsgg_b.txt": "2f1b4b1350c056d2d2e7747cfa9a473bb7e63bd492ef3726ca5c60f36d3007a4",
+  "indep.py": "3435a06df5402f993be007cb64539af53fbddb7bcf4f5837457a6214374c4902",
+  "mech32.json": "1eedf7d4d30107f168fe770186325c8923911a6f1221fb8d8799877b9b0429c4",
+  "mech32.log": "8e02708697fce567c1f8934593b830a7e257d1a7c460791f80cc29713476f426",
+  "mech56.json": "3c6db6e71afabc130092d36a813ab808a07fba454ec02024aee7c7bab1ca7bd2",
+  "mech56.log": "6ab26f59913cc82756de9ee997f84660e52051b1ce71a0a23657c250398935fb",
+  "mechanism.py": "e1e60051ee7bc6dcd057e27cb98478e41a46a9535249dda0f95cbe4d55d1764d",
+  "names32.txt": "fac941b911ef94dba3f1dbdbae5b6c5166a670dd4c934442d440f2259ecddad3",
+  "out32.json": "a87a1d540c60445e5d651647318f3fdf810001a3ad2c530373fa09884674c1b9",
+  "out56.json": "685cc0186befce4e14a6640f4a3f465101152efbd3e1df603823cb18a4fbfafd",
+  "out56_N24.json": "674dd4778ff0fd97f6ff8375970c1f5114a145ec69998c850b68c64c182570fb",
+  "out728.json": "d2178e8f6bd65a86149433583aad07f700615b69fe7707a10029be7391a68bfe",
+  "outgg_a.json": "79d287f4449896eff92953282408943c31bcbff9b6a8bc5bcd94bc022c8de57b",
+  "outgg_b.json": "cc837ef51c12d19b84f64c9b54da3fa4ab7e3a889d48e410d1f65fb76d9849ee",
+  "outgg_spot.json": "ce38c6ddf89be83aa794ee5fd45d69487149ce21c181d870f9a2c6959478abc9",
+  "own_controls.json": "59d078db5a767689336906353baa9b472b8e34fe1af21b01705292bc374579dc",
+  "own_controls.log": "12c5db8bd8118f6d79bd98470bdfc4d6803acc64d74ced65f164f873ddf611b5",
+  "own_controls.pid": "719148980e5b49b45879c9b8acb228c0562c9fe0e672371312c36703e9e0ed06",
+  "own_controls.py": "338fc035794e17abb1d24e040ae0efea45a0ac814bddd79d44dddc1675dfaf4d",
+  "pkg-now.txt": "4222e7508c84350960523267565d2371a3a639771a3452f87674f0b4ed3952a7",
+  "privacy_scan.out": "6a0df001eea83a49eb102b690ce59f8f39ddbad11d0d94a2c5d118242c019b46",
+  "privacy_scan.py": "65f6a8944460df2a1f91b9e9e03df69aeed4253e0ad572da1b93828b23322ddc",
+  "producer-hashes-end.txt": "6b7d92936797cc2ff8df2685636c1476eeb930a3650eb6c0a88ba43774ee901f",
+  "producer-hashes-start.txt": "76b6e93c846ec4047a4516bb14a902dd3657a6dcd4885eaa698d56c4b3287c34",
+  "public-cell-62cc74d.json": "a3d28bbfb113556c8821f636a95e2f03859e9c2be96b98674814020cb2de3a10",
+  "public-gg-two_loop_born-0-items-62cc74d.jsonl": "4ac8205045ce01ab436d1ef10da2f9ad703290d606e097884c154b864abb442e",
+  "public-gg-two_loop_born-1-items-62cc74d.jsonl": "e37d9ab1414a914181657d0e092997adc137844acf9bcb7891115ce5168e7450",
+  "public-items-62cc74d.jsonl": "143f54ea83b1c9fe65b001ce433d3ed04949c37a8310c0d4a4fcdf8622f2073b",
+  "regen-binary.sha256": "ad1ffaac26309bcec25d2cb0b1b9eaea9001cbcfc90692ad8b7ef5b213f30059",
+  "regen-gen.log": "993012c5e2f41f85a86910af63555d6f58cfdda0aa42612dc3b4fcc639f074d5",
+  "regen-out.sha256": "4d7ce8a5eb9d01e94d9c81b18b3ee32a45f2ec17f14df63b30193ce7597032c1",
+  "regen.pid": "e90ca80f8d9bfe0b3f5f9171625fb23b223c09c93ac3167220ba98daa5c86148",
+  "run32.pid": "619e9dfc8bbe7e8042c982a449a008aec0dc714e9781a0f3cf6ae6eb2fd49d1d",
+  "run56.log": "b228f0823a908eb97093b70d435664ce6889470cdb74b16dbe1245d6d7f87d4d",
+  "run56.pid": "d5773a92fad45bb49e074d2eabd90c4d1baa6a8c97762b1e0f19926bdb530375",
+  "run56_N24.log": "1ed606ca7bbe62fe96ed7368d3277cab96a5d9a96423bb9424c6f7cd1678551a",
+  "run56_N24.pid": "0ce796b14a8bffd8ed4236a4bbfb604f443ae3973ffb74cc56e3a3598d8ffec9",
+  "run728.log": "7c2e40bdcaa45a737cec390c2c66c1e8ba620c1707bd479d26a547f5c4bbdc79",
+  "run728.pid": "21ce58cd3c1a219eff7b401140c510a85c72b410c907c15445a9c01c0265dde7",
+  "run_gg.py": "622a6209b4e2dfdc86b5ff6a43af62061ef2ebd530bbf5017d3a7b389373a464",
+  "run_qqbar.py": "8e99fdef122cc22aab1337ec52f9690937a161c19b739954afe52506407dd020",
+  "rungg_a.log": "a7b94f56ee16656ec6894b32f7e01527223c4e7819e0eef52a749ab9f7da505e",
+  "rungg_a.pid": "aad593f57b85806663e9f46596193b62450295702f6e809b48a46d9bbafd508c",
+  "rungg_b.log": "a85bf60611a92fc20ca14cd5fbf05cf842c1b5f8623a71b50a97d3084bd41914",
+  "rungg_b.pid": "f72f4bdd1ba0d641d049bd2e8b4183ea11e645a9a5e9ea1a9ac4019bfe445c3c",
+  "rungg_spot.log": "39bb8ebbcfbe8d874fe3358d3aaafbb79f1cbc0e4d3d1925212d8b6b0f71f605",
+  "rungg_spot.pid": "c6cc527a71e7807baa20762561199df686f430938d2a08c22bb79af655cfb136",
+  "spotcheck.py": "34a66fa19a75a4111f8b48b8b42ff4dc66e1866fdc3ee7ca78aa07284790e3ff",
+  "t_identity.py": "25824329b4ba1a338fa0371431fb494509f2d1d595892cef7f998633c4582d74",
+  "verify-copy.attempt1.log": "44c1a3dcecbb6c8178b85034e477ee747285f1330ee8beadb42152587d93b21f",
+  "verify-copy.log": "f707f0be52237e1441afacaaa498d892fbb4166d814569c3707498b9ac3888c3",
+  "verify-copy.pid": "468757a36e12ec20a0f7e658fdcd42d2f022649427ac55e95c850816f58e1cf9",
+  "write_record.py": "32f4caeabfdf7829d17c252272e656f00034f0776f11e38ec41bdb543a20f1be"
+ }
+}

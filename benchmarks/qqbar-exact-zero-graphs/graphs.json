@@ -1,0 +1,6367 @@
+{
+ "schema": "qqbar-exact-zero-graphs/list/1",
+ "process": "d(p1) dbar(p2) -> t(pt) tbar(ptbar) H(pH), pH = p1 + p2 - pt - ptbar; two-loop QCD, no closed quark loop (n_l^0, no closed top loop); Feynman gauge; ghosts included",
+ "interference": "2 Re <Born|two-loop graph>, colour summed, Born = the tree q qbar -> g* -> t tbar H graphs, colour tensor sum_g (T^g)_{dbar,d} (T^g)_{t,tbar}",
+ "generator": "pp_tth generate_qcd(Channel::Qqbar, 2, tt_h_model(), &[1], GenerationOptions::default()) via generate_full_qqbar(model, 1) of generator/inventory-full-qqbar.patch; example generator/qqbar_full_inventory.rs, invoked as `qqbar_full_inventory 1 OUT.json`",
+ "census": {
+  "active_light_flavours": 1,
+  "channel": "qqbar",
+  "generated": 728,
+  "generation": {
+   "completed": true,
+   "interaction_assignment_count": 1265,
+   "retained_count": 728,
+   "topology_count": 1265,
+   "zero_numerator_count": 0
+  },
+  "selection": "full (no closed-loop filter)",
+  "trace_counts": {
+   "light0_top0_ghost0": 400,
+   "light0_top0_ghost1": 75,
+   "light0_top0_ghost2": 2,
+   "light0_top1_ghost0": 148,
+   "light0_top1_ghost1": 8,
+   "light0_top2_ghost0": 6,
+   "light1_top0_ghost0": 75,
+   "light1_top0_ghost1": 4,
+   "light1_top1_ghost0": 8,
+   "light2_top0_ghost0": 2
+  }
+ },
+ "graphs": [
+  {
+   "id": "d618e83aa5cd231a1b5f4f3437954b51",
+   "name": "D043",
+   "class": "scaleless",
+   "type": "tadpole-ghost",
+   "inventory_family": "gauge-s-channel-self-energy",
+   "trace_class": "light0_top0_ghost1",
+   "route_sha256": "63a9f01456e144b92c1f6a77c361f2b2304ccd1f39af4165db4058274409f569",
+   "claim": "the bare graph vanishes in dimensional regularisation (scaleless integral), hence also its two-loop x Born interference",
+   "topology": "The s-channel gluon (p1 + p2) passes through a four-gluon vertex; the other two legs of that vertex close into a gluon loop of momentum k2 that carries no external momentum, and a ghost self-energy bubble (k1, k1 - k2) is inserted on it. Tree top line with the Higgs on it. The two members differ only in the top-line leg that carries the Higgs.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "ghost",
+      "mass": "zero",
+      "from_to": "v3 -> v2",
+      "momentum_from_to": "k1",
+      "arrow": "ghost arrow v3 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "ghost",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "k1 - k2",
+      "arrow": "ghost arrow v2 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_35",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_35",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e8",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_37",
+      "kind": "four-gluon, colour sum of three f f structures",
+      "legs": [
+       "e6",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 + k2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 2,
+      "lines": [
+       "e9",
+       "e10"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2",
+     "l2": "-k1 + k2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e6})_{t,tbar} f^{e7,e8,e9} f^{e7,e8,e10} V4[e6,e9,e10,e11]",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": null
+  },
+  {
+   "id": "f650cf5c83102a7c49169d778da571ab",
+   "name": "D044",
+   "class": "scaleless",
+   "type": "tadpole-ghost",
+   "inventory_family": "gauge-s-channel-self-energy",
+   "trace_class": "light0_top0_ghost1",
+   "route_sha256": "30425ee2939fba1e7e8face83e0dc3275bc755d5d69b90e7490ca7efdc03fe5e",
+   "claim": "the bare graph vanishes in dimensional regularisation (scaleless integral), hence also its two-loop x Born interference",
+   "topology": "The s-channel gluon (p1 + p2) passes through a four-gluon vertex; the other two legs of that vertex close into a gluon loop of momentum k2 that carries no external momentum, and a ghost self-energy bubble (k1, k1 - k2) is inserted on it. Tree top line with the Higgs on it. The two members differ only in the top-line leg that carries the Higgs.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v1": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "ghost",
+      "mass": "zero",
+      "from_to": "v3 -> v2",
+      "momentum_from_to": "k1",
+      "arrow": "ghost arrow v3 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "ghost",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "k1 - k2",
+      "arrow": "ghost arrow v2 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_35",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_35",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e8",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_37",
+      "kind": "four-gluon, colour sum of three f f structures",
+      "legs": [
+       "e6",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 + k2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 2,
+      "lines": [
+       "e9",
+       "e10"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2",
+     "l2": "-k1 + k2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e6})_{t,tbar} f^{e7,e8,e9} f^{e7,e8,e10} V4[e6,e9,e10,e11]",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": null
+  },
+  {
+   "id": "42359b639eddef74a272a5d3217290df",
+   "name": "D115",
+   "class": "scaleless",
+   "type": "tadpole-gluon",
+   "inventory_family": "gauge-s-channel-self-energy",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "52c0df6a8a2612f913748c4b65e68378b5bd1bdce2ba2a3871b4be822df070ed",
+   "claim": "the bare graph vanishes in dimensional regularisation (scaleless integral), hence also its two-loop x Born interference",
+   "topology": "As tadpole-ghost, with a gluon self-energy bubble (two three-gluon vertices) instead of the ghost bubble on the gluon tadpole of the four-gluon vertex.",
+   "description": {
+    "external_legs": {
+     "v2": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 - k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "-k2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e7"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e9",
+       "e11"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_37",
+      "kind": "four-gluon, colour sum of three f f structures",
+      "legs": [
+       "e6",
+       "e7",
+       "e10",
+       "e11"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 2,
+      "lines": [
+       "e10",
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k1 + k2",
+     "l2": "k2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e7})_{dbar,d} (T^{e6})_{t,tbar} f^{e8,e9,e10} f^{e8,e9,e11} V4[e6,e7,e10,e11]",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": null
+  },
+  {
+   "id": "b02ad1d50ef3c8feba6842a85edc1479",
+   "name": "D119",
+   "class": "scaleless",
+   "type": "tadpole-gluon",
+   "inventory_family": "gauge-s-channel-self-energy",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "b3c8aee823eeb63b30c3099dbe667b70f0edae836891bddd7b86baecc529cf3f",
+   "claim": "the bare graph vanishes in dimensional regularisation (scaleless integral), hence also its two-loop x Born interference",
+   "topology": "As tadpole-ghost, with a gluon self-energy bubble (two three-gluon vertices) instead of the ghost bubble on the gluon tadpole of the four-gluon vertex.",
+   "description": {
+    "external_legs": {
+     "v2": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v1": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 - k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "-k2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e7"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e9",
+       "e11"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_37",
+      "kind": "four-gluon, colour sum of three f f structures",
+      "legs": [
+       "e6",
+       "e7",
+       "e10",
+       "e11"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 2,
+      "lines": [
+       "e10",
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k1 + k2",
+     "l2": "k2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e7})_{dbar,d} (T^{e6})_{t,tbar} f^{e8,e9,e10} f^{e8,e9,e11} V4[e6,e7,e10,e11]",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": null
+  },
+  {
+   "id": "bf1649cebcb481fdba73508e3c3b4590",
+   "name": "D129",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "197b92cc395799d2640308669935d12f5e18fc6ace60c8773147d7f4e94df3d6",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Two-loop non-planar (crossed) vertex correction of the incoming light line: the light line emits three gluons; the first and third meet at a three-gluon vertex, whose third leg meets the middle gluon at a second three-gluon vertex that emits the s-channel gluon; tree top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v3": [
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "k2 - p2",
+      "arrow": "fermion arrow v2 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v2",
+      "momentum_from_to": "k1",
+      "arrow": "fermion arrow v4 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1 - k2 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "-k1 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 + k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e6",
+       "e9",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p2",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1 + p1",
+     "l2": "-k1 + k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e10} T^{e9} T^{e11})_{dbar,d} (T^{e6})_{t,tbar} f^{e10,e11,e12} f^{e6,e9,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e10",
+      "e11"
+     ],
+     "middle": "e9",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "13089e20173a8e5d981fda4f381dc21c",
+   "name": "D137",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "c7d7471c8c04b89ed96f97ba1b4de3a1924ad966a9576db3d61c9ea8fc0bb2e3",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Two-loop non-planar (crossed) vertex correction of the incoming light line: the light line emits three gluons; the first and third meet at a three-gluon vertex, whose third leg meets the middle gluon at a second three-gluon vertex that emits the s-channel gluon; tree top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v3": [
+      "dbar(p2)"
+     ],
+     "v1": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "-p1 - p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e7",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "k2 - p2",
+      "arrow": "fermion arrow v2 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v2",
+      "momentum_from_to": "k1",
+      "arrow": "fermion arrow v4 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1 - k2 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "-k1 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 + k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e6",
+       "e9",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p2",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1 + p1",
+     "l2": "-k1 + k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e10} T^{e9} T^{e11})_{dbar,d} (T^{e6})_{t,tbar} f^{e10,e11,e12} f^{e6,e9,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e10",
+      "e11"
+     ],
+     "middle": "e9",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "036ca4f542f9f127ebb9c4962c131b6a",
+   "name": "D172",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "97adfd37ea26bc611f37ac32c555ff5c541d153e1ef3a118fd5ff47432a13254",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "The same crossed non-abelian vertex on the top line: the light line emits the s-channel gluon, which meets the middle of three gluons attached to the top line at a three-gluon vertex; the outer two top-line gluons meet the third leg of that vertex at a second three-gluon vertex. The members differ by the position of the Higgs on the top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "k1 + k2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v0",
+      "momentum_from_to": "k1 + k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k2 + ptbar",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + ptbar",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2 - pt",
+      "momentum_in_family_basis": "l1 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k1 + k2 + p1 + p2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "a85a24afae69d977800e487f8cebe0ca",
+   "name": "D173",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "989a8b798cd2e22e19618c3be1dad72773aa4ae5c0711438054a6c8de1530521",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "The same crossed non-abelian vertex on the top line: the light line emits the s-channel gluon, which meets the middle of three gluons attached to the top line at a three-gluon vertex; the outer two top-line gluons meet the third leg of that vertex at a second three-gluon vertex. The members differ by the position of the Higgs on the top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "-k1 - k2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v3",
+      "momentum_from_to": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v3 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k2 - pt",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - pt",
+      "momentum_in_family_basis": "l1 - l2 + p1 + p2 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 - pt",
+      "momentum_in_family_basis": "l1 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "eb9ec34326fff9a98966fc78e9388a60",
+   "name": "D187",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "616180abb95075774479d351a0efacaac6881426b4be9ac87e438b42af600615",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "The same crossed non-abelian vertex on the top line: the light line emits the s-channel gluon, which meets the middle of three gluons attached to the top line at a three-gluon vertex; the outer two top-line gluons meet the third leg of that vertex at a second three-gluon vertex. The members differ by the position of the Higgs on the top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v2",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v2 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v3",
+      "momentum_from_to": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v3 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "abfbb74a7543d6d7297702d83cd41bb6",
+   "name": "D199",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-s-channel",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "5d136875a955d66f4d41c48e48a71e9e73456866eeb8eff52ba0920b90bfd300",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "The same crossed non-abelian vertex on the top line: the light line emits the s-channel gluon, which meets the middle of three gluons attached to the top line at a three-gluon vertex; the outer two top-line gluons meet the third leg of that vertex at a second three-gluon vertex. The members differ by the position of the Higgs on the top line. Colour tensor vanishes identically.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)",
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v2",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v1",
+      "momentum_from_to": "k1 + k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v1 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v5",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "p1 + p2",
+      "arrow": "undirected",
+      "in_loop": false
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "qb",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)",
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2 + pt",
+      "momentum_in_family_basis": "l1 - l2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 - p1 - p2 + pt",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "zero-tensor: x and a meet at a second three-gluon vertex, delta^{ax} f^{ax.} = 0"
+    }
+   ]
+  },
+  {
+   "id": "167aa9024a76b95a73f448d1d9ea8099",
+   "name": "D242",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "7d6fafd15b3579e8579b2229fc38ccea8d3989228b253fd703faf04ec76d7be9",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v1": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "k1 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v0",
+      "momentum_from_to": "k1 + p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e5",
+       "e7"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 - p1",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + ptbar",
+      "momentum_in_family_basis": "l2 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2 - pt",
+      "momentum_in_family_basis": "l2 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e8} T^{e12})_{dbar,d} (T^{e8} T^{e7})_{t,tbar} f^{e7,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e8",
+     "third_leg": "e7",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "d8045cec890426209be818a7ef3a01bf",
+   "name": "D244",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "90ee6fe2d36f3c8762d9ee9a413e16554fbfb7a0d0f1bd70dbd1e841a11df7c3",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v1": [
+      "t(pt)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "-k1 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v2",
+      "momentum_from_to": "-k1 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v2 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e5",
+       "e7"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1 + p2",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l2 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - pt",
+      "momentum_in_family_basis": "l2 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2 + p1",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e8} T^{e12})_{dbar,d} (T^{e7} T^{e8})_{t,tbar} f^{e7,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e8",
+     "third_leg": "e7",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "076e6f3b6f4b8660ef3695972b43876f",
+   "name": "D252",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "7d15423c930a4309fdde89d56862aba51921deb9ea190ccaae6f2688b4e68fe3",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "-k1 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1 + p2",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l2 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2 + p1",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e8} T^{e12})_{dbar,d} (T^{e7} T^{e8})_{t,tbar} f^{e7,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e8",
+     "third_leg": "e7",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "fe9e52c08a0a857617c235d20c00032d",
+   "name": "D254",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "0e8464c3ce65fee69c9412641c4ce00f551bb0aba57b09294ba0c55f05190c24",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k1 + ptbar",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e7",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 - p1",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + ptbar",
+      "momentum_in_family_basis": "l2 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e7} T^{e12})_{dbar,d} (T^{e7} T^{e8})_{t,tbar} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e7",
+     "third_leg": "e8",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "1fb9678011ba5c682cbca69630a168e7",
+   "name": "D262",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "dac665792a6b77f685b8a4769806fc41ab1caae02dabbbaaadba8f4f8080b50d",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "k1 + p1 + p2 - pt",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e7",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1 + p2",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2 + pt",
+      "momentum_in_family_basis": "l2 - p1 - p2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k2 + p1",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e8} T^{e12})_{dbar,d} (T^{e8} T^{e7})_{t,tbar} f^{e7,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e8",
+     "third_leg": "e7",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "8c94633eb9860aceb6a1db65a2640e5d",
+   "name": "D264",
+   "class": "colour",
+   "type": "crossed-light-vertex-to-top-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "aa95236d1cd56ca280af8f2507d37fc3f1d1e0518563dc0294a8b094993f7c6d",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Non-planar light-top graphs: the light line emits three gluons; its outer two meet at a three-gluon vertex whose third leg ends on the top line; the middle gluon also ends on the top line (two gluon attachments on the top line, in either order, Higgs anywhere on it). The light line is a colour singlet, so only the singlet (non-Born) colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k1 - pt",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v3",
+      "momentum_from_to": "-k1 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v3 -> v4",
+      "momentum_from_to": "-k1 + k2 - p1 - p2",
+      "arrow": "fermion arrow v3 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v3",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v5 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v5 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e8"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e7",
+       "e9",
+       "e10"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e9",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e10",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e8",
+       "e11",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + p1 + p2",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2 + p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 - p1",
+      "momentum_in_family_basis": "l1 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + pt",
+      "momentum_in_family_basis": "l2 - p1 - p2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2",
+     "l2": "k1 + p1 + p2",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e11} T^{e7} T^{e12})_{dbar,d} (T^{e8} T^{e7})_{t,tbar} f^{e8,e11,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "light",
+     "outer": [
+      "e11",
+      "e12"
+     ],
+     "middle": "e7",
+     "third_leg": "e8",
+     "consequence": "singlet-line: b x c is the whole light line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "513eb21cbd6de145b205fadd6d0e83a8",
+   "name": "D275",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "fc112ca8166b84800b3d94efddbbd04e2a49305c98be916d4d9fc01d52e371ce",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "k1 + k2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v0",
+      "momentum_from_to": "k1 + k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k2 + ptbar",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v4",
+      "momentum_from_to": "k1 + p1",
+      "arrow": "fermion arrow v5 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "k1 + p1 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 - ptbar",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2 + pt",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - ptbar",
+      "momentum_in_family_basis": "l1",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1 - k2 - ptbar",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e12} T^{e8})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "a0c8adf24be5f04d935f0808c1af33b8",
+   "name": "D276",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "5cfe7bb04c4d3b6a63c6fe440620087c8cd35637fb4d6ee983ec5a5313954f42",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "-k1 - k2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v3",
+      "momentum_from_to": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v3 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k2 - pt",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v4",
+      "momentum_from_to": "k1 + p1",
+      "arrow": "fermion arrow v5 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "k1 + p1 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l1 - l2 + pt",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 - pt",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - k2 - pt",
+      "momentum_in_family_basis": "l1",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1 - k2 - pt",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e12} T^{e8})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "390bbf39015af99db9d3fc0a0d231548",
+   "name": "D281",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "efcf059b5bbd0ddfc8b2c6cc508ac60cdbb9ee2ab20531521e9bf29d96fba57a",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v5": [
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v2": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v1",
+      "momentum_from_to": "k1 - k2 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v0",
+      "momentum_from_to": "k1 - k2 + p1 - pt",
+      "arrow": "fermion arrow v0 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k1 + ptbar",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-k2 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v4 -> v5",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 - k2 + p1 - pt",
+      "momentum_in_family_basis": "l1 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k1 - k2 + p1",
+     "l2": "-k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e8} T^{e12})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "f12784da38bad9e53e28daded6da3418",
+   "name": "D282",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "8b95002f0cc048f23fee2239f858639c1b37696a1fc9d4991bcdd0365739f3ea",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v5": [
+      "dbar(p2)"
+     ],
+     "v2": [
+      "t(pt)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ],
+     "v0": [
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v0",
+      "momentum_from_to": "-k1 + k2 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v3",
+      "momentum_from_to": "-k1 + k2 - p1 + ptbar",
+      "arrow": "fermion arrow v3 -> v0",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k1 - pt",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-k2 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v4 -> v5",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "H",
+       "e5",
+       "e6"
+      ],
+      "external_legs": [
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e9"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e6",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 + p2 - pt",
+      "momentum_in_family_basis": "l1 - l2 + p1 + p2 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e5"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - pt",
+      "momentum_in_family_basis": "l1 - pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1",
+     "l2": "-k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e8} T^{e12})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "ca5bbe8828a20edf6e66440c6699d64e",
+   "name": "D292",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "d7c67d9cac61646efdec19c07e2722af9581bc6f1860c131082efa27373caf6f",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v2",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v2 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v3",
+      "momentum_from_to": "-k1 - k2 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v3 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v4",
+      "momentum_from_to": "k1 + p1",
+      "arrow": "fermion arrow v5 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "k1 + p1 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2 - ptbar",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 + p1 + p2 - ptbar",
+      "momentum_in_family_basis": "l1",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2 + p1 + p2 - ptbar",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e12} T^{e8})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "bbd0f8404ebbd8f70c715d5a2aa49aee",
+   "name": "D298",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "78a9e45da645af501ffaebb0910cb51303a13f2936b55527407b6ea81010dc21",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v5": [
+      "dbar(p2)"
+     ],
+     "v0": [
+      "t(pt)",
+      "H(pH)"
+     ],
+     "v3": [
+      "tbar(ptbar)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v0 -> v2",
+      "momentum_from_to": "-p1 - p2 + ptbar",
+      "arrow": "fermion arrow v2 -> v0",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v1",
+      "momentum_from_to": "-k1 - p1 - p2 + ptbar",
+      "arrow": "fermion arrow v1 -> v2",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v3",
+      "momentum_from_to": "-k1 + k2 - p1 + ptbar",
+      "arrow": "fermion arrow v3 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-k2 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v4 -> v5",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "t",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "t(pt)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "tb",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "tbar(ptbar)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 + ptbar",
+      "momentum_in_family_basis": "l1 - l2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2 + ptbar",
+      "momentum_in_family_basis": "l1 - p1 - p2 + ptbar",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1",
+     "l2": "-k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e8} T^{e12})_{dbar,d} (T^{e9} T^{e8} T^{e10})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e9",
+      "e10"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "bbb48ab8a5673aedbd9f72f185ebfecc",
+   "name": "D306",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "655154d504db50f024518c07916312da6179efadf61d302eb049cab398e8dfc0",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v5": [
+      "d(p1)"
+     ],
+     "v4": [
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v2",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v1",
+      "momentum_from_to": "k1 + k2 + p1 + p2 - pt",
+      "arrow": "fermion arrow v1 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 - k2 - p1 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v5 -> v4",
+      "momentum_from_to": "k1 + p1",
+      "arrow": "fermion arrow v5 -> v4",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "k1 + p1 + p2",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2",
+      "momentum_in_family_basis": "l1 - l2 + pt",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k1 + k2 + p1 + p2 - pt",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "k2 + p1 + p2 - pt",
+      "momentum_in_family_basis": "l1",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "k2 + p1 + p2 - pt",
+     "l2": "-k1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e12} T^{e8})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  },
+  {
+   "id": "a1cd6d4e044707e566685d87f2f10e6c",
+   "name": "D310",
+   "class": "colour",
+   "type": "crossed-top-vertex-to-light-line",
+   "inventory_family": "gauge-nonplanar",
+   "trace_class": "light0_top0_ghost0",
+   "route_sha256": "a8e8697f57fefe1e8f6ce5c0d9435fa800bc3c73dea2d1d2a0bec46463e559c3",
+   "claim": "its colour factor projected on the octet Born colour tensor vanishes for every N, hence its two-loop x Born interference vanishes",
+   "topology": "Mirror of the previous type: three gluons on the top line; its outer two meet at a three-gluon vertex whose third leg ends on the light line, and the middle gluon also ends on the light line. The top line is a colour singlet; only the singlet colour component survives.",
+   "description": {
+    "external_legs": {
+     "v4": [
+      "d(p1)"
+     ],
+     "v5": [
+      "dbar(p2)"
+     ],
+     "v3": [
+      "t(pt)"
+     ],
+     "v0": [
+      "tbar(ptbar)",
+      "H(pH)"
+     ]
+    },
+    "lines": [
+     {
+      "line": "e5",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v2 -> v0",
+      "momentum_from_to": "p1 + p2 - pt",
+      "arrow": "fermion arrow v0 -> v2",
+      "in_loop": false
+     },
+     {
+      "line": "e6",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v1 -> v2",
+      "momentum_from_to": "k1 + p1 + p2 - pt",
+      "arrow": "fermion arrow v2 -> v1",
+      "in_loop": true
+     },
+     {
+      "line": "e7",
+      "field": "top quark",
+      "mass": "top",
+      "from_to": "v3 -> v1",
+      "momentum_from_to": "k1 - k2 + p1 - pt",
+      "arrow": "fermion arrow v1 -> v3",
+      "in_loop": true
+     },
+     {
+      "line": "e8",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v1 -> v5",
+      "momentum_from_to": "-k2 - p2",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e9",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v2 -> v6",
+      "momentum_from_to": "k1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e10",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v3 -> v6",
+      "momentum_from_to": "-k1 + k2 - p1",
+      "arrow": "undirected",
+      "in_loop": true
+     },
+     {
+      "line": "e11",
+      "field": "d quark",
+      "mass": "zero",
+      "from_to": "v4 -> v5",
+      "momentum_from_to": "k2",
+      "arrow": "fermion arrow v4 -> v5",
+      "in_loop": true
+     },
+     {
+      "line": "e12",
+      "field": "gluon",
+      "mass": "zero",
+      "from_to": "v4 -> v6",
+      "momentum_from_to": "-k2 + p1",
+      "arrow": "undirected",
+      "in_loop": true
+     }
+    ],
+    "vertices": [
+     {
+      "vertex": "v0",
+      "rule": "V_141",
+      "kind": "top-top-Higgs, colour delta",
+      "legs": [
+       "tb",
+       "H",
+       "e5"
+      ],
+      "external_legs": [
+       "tbar(ptbar)",
+       "H(pH)"
+      ]
+     },
+     {
+      "vertex": "v1",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v2",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "e5",
+       "e6",
+       "e9"
+      ],
+      "external_legs": []
+     },
+     {
+      "vertex": "v3",
+      "rule": "V_137",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "t",
+       "e7",
+       "e10"
+      ],
+      "external_legs": [
+       "t(pt)"
+      ]
+     },
+     {
+      "vertex": "v4",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "q",
+       "e11",
+       "e12"
+      ],
+      "external_legs": [
+       "d(p1)"
+      ]
+     },
+     {
+      "vertex": "v5",
+      "rule": "V_74",
+      "kind": "quark-quark-gluon, colour (T^a)_{out,in}",
+      "legs": [
+       "qb",
+       "e8",
+       "e11"
+      ],
+      "external_legs": [
+       "dbar(p2)"
+      ]
+     },
+     {
+      "vertex": "v6",
+      "rule": "V_36",
+      "kind": "three-gluon or ghost-ghost-gluon, colour f^{abc}",
+      "legs": [
+       "e9",
+       "e10",
+       "e12"
+      ],
+      "external_legs": []
+     }
+    ],
+    "loop_denominators": [
+     {
+      "momentum_in_line_basis": "-k2 - p2",
+      "momentum_in_family_basis": "l2 - p1 - p2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e8"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2",
+      "momentum_in_family_basis": "l2 - p1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e11"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k2 + p1",
+      "momentum_in_family_basis": "l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e12"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1",
+      "momentum_in_family_basis": "l1 - l2",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e10"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1",
+      "momentum_in_family_basis": "l1",
+      "mass": "zero",
+      "lines_on_it": 1,
+      "lines": [
+       "e9"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 + k2 - p1 + pt",
+      "momentum_in_family_basis": "l1 - l2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e7"
+      ]
+     },
+     {
+      "momentum_in_line_basis": "-k1 - p1 - p2 + pt",
+      "momentum_in_family_basis": "l1 - p1 - p2 + pt",
+      "mass": "top",
+      "lines_on_it": 1,
+      "lines": [
+       "e6"
+      ]
+     }
+    ],
+    "family_loop_momenta": {
+     "l1": "-k1",
+     "l2": "-k2 + p1",
+     "note": "family loop momenta l1, l2 of the record's integral family, in the line basis (k1, k2, p1, p2, pt, ptbar) of 'lines'; a denominator a*l1 + b*l2 + q is the line momentum a*(l1) + b*(l2) + q with these substituted (record field transform.new_from_native)"
+    },
+    "colour_tensor": "(T^{e8} T^{e12})_{dbar,d} (T^{e10} T^{e8} T^{e9})_{t,tbar} f^{e9,e10,e12}",
+    "colour_convention": "line labels e<n> double as colour indices; words are arrow-ordered products (leftmost = last attachment before the arrow leaves the line); f legs in increasing edge number; V4 = the four-gluon colour structures"
+   },
+   "crossed_substructure": [
+    {
+     "line": "top",
+     "outer": [
+      "e10",
+      "e9"
+     ],
+     "middle": "e8",
+     "third_leg": "e12",
+     "consequence": "singlet-line: b x c is the whole top line, which is therefore proportional to the unit matrix; the octet (Born) projection vanishes"
+    }
+   ]
+  }
+ ]
+}

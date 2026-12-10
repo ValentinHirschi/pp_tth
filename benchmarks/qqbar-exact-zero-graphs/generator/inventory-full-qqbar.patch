@@ -1,0 +1,19 @@
+--- a/src/two_loop/inventory.rs
++++ b/src/two_loop/inventory.rs
+@@ -37,6 +37,16 @@
+     ScalarGrouping,
+ }
+ 
++/// Full q qbar census: the same ordinary two-loop q qbar generation as
++/// generate_flavours, without its FermionLoopCountRange((1,2)) filter, so that
++/// graphs without a closed quark loop (pure gauge/ghost) are retained.
++pub fn generate_full_qqbar(model: Arc<Model>, n_light: usize) -> Result<GenerationResult, String> {
++    if !(1..=5).contains(&n_light) {
++        return Err("choose between one and five active light flavours".into());
++    }
++    generate_qcd(Channel::Qqbar, 2, model, &[1, 2, 3, 4, 5][..n_light], GenerationOptions::default())
++}
++
+ /// Ordinary two-loop QCD graphs with native amputation filters and no closed
+ /// line-count restriction. Use RoutedGraph::external_insertions to audit the
+ /// residual external-leg graphs that survive the generator's filters.

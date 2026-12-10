@@ -1,0 +1,60 @@
+{
+ "schema": "qqbar-exact-zero-graphs/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward. Dashboard wording (RC3, for the dashboard steward): twenty graphs have a vanishing Born-projected colour factor (six with a vanishing colour tensor, fourteen non-zero colour singlets that do not interfere with the Born); the four tadpoles are bare graphs that vanish in dimensional regularisation because they are scaleless; all 24 are zero contributions to the Born × two-loop interference only, nothing claimed about counterterm graphs.",
+ "sources": [
+  {
+   "id": "qz24-readme",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · README: twenty graphs have a vanishing Born-projected colour factor (six with a vanishing colour tensor, fourteen non-zero colour singlets that do not interfere with the Born); the four tadpoles are bare graphs that vanish in dimensional regularisation because they are scaleless; all 24 are zero contributions to the Born × two-loop interference only, nothing claimed about counterterm graphs; two demonstrations per mechanism, identity f^{abc}T^bT^xT^c = −(i/4)δ^{ax}, 10 controls (2 from the review), substitution test, regeneration (needs a Symbolica licence; done by the review), independent review",
+   "path": "benchmarks/qqbar-exact-zero-graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "qz24-graphs",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · the 24 graphs: stable ids, names, class, type, lines, vertices, loop denominators in the line basis and the family basis with the transformation, colour tensors",
+   "path": "benchmarks/qqbar-exact-zero-graphs/graphs.json",
+   "revision": null
+  },
+  {
+   "id": "qz24-controls",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · the 10 non-vanishing control graphs (8 from the producer, D387 and D378 from the independent review) with their expected failure",
+   "path": "benchmarks/qqbar-exact-zero-graphs/controls.json",
+   "revision": null
+  },
+  {
+   "id": "qz24-results",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · verifier record: S1 Newton polytope and S2 loop-by-loop for the 4, C1 explicit generators N = 2, 3, 4 and C2 exact general-N traces and C3 identity for the 20, the 10 controls, 136-list substitution test",
+   "path": "benchmarks/qqbar-exact-zero-graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "qz24-verify",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · verifier: every check from the package alone; numpy optional (exact checks run with the standard library)",
+   "path": "benchmarks/qqbar-exact-zero-graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "qz24-routes",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · the 34 route records (24 graphs, 10 controls), verbatim from the 728-graph census",
+   "path": "benchmarks/qqbar-exact-zero-graphs/fixtures/routes.json.gz",
+   "revision": null
+  },
+  {
+   "id": "qz24-generator",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · generator patch adding generate_full_qqbar (no closed-loop filter) to the public inventory",
+   "path": "benchmarks/qqbar-exact-zero-graphs/generator/inventory-full-qqbar.patch",
+   "revision": null
+  },
+  {
+   "id": "qz24-review",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · the independent review (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate), redacted for privacy only",
+   "path": "benchmarks/qqbar-exact-zero-graphs/review/independent-review.json",
+   "revision": null
+  },
+  {
+   "id": "qz24-provenance",
+   "title": "q q̄ n_l⁰ exact-zero graphs 24 · SHA-256 of every package file, the release base and the generator provenance",
+   "path": "benchmarks/qqbar-exact-zero-graphs/provenance.json",
+   "revision": null
+  }
+ ]
+}

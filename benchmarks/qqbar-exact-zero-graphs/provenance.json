@@ -1,0 +1,48 @@
+{
+ "schema": "qqbar-exact-zero-graphs/provenance/1",
+ "sources": {
+  "repository": "pp_tth",
+  "origin_main": "476cbe70fd4dad537707445d69b3e6acc0a1cd08",
+  "origin_main_note": "the origin/main this package is released on (its parent commit); the producer prepared it at ee0e42e and the independent review ran at 62cc74d",
+  "generator_revision_of_census": "a78e039f9d47078e2385561045c01869cffabf8a",
+  "generator_unchanged": "git diff a78e039 ee0e42e, ee0e42e 62cc74d and 62cc74d 476cbe7 -- src examples Cargo.toml Cargo.lock are all empty, so the census call is the same at the release base; generator/inventory-full-qqbar.patch applies cleanly there",
+  "symbolica_licence": "the generator binary links Symbolica; regenerating the route records needs a Symbolica licence. Nothing else in this package does (verify.py is Python; numpy optional)",
+  "regeneration": "done by the independent review (review/independent-review.json, failed_or_unmet[0]): the existing release build of the example, from a source tree identical in code to origin/main 62cc74d with the patch (src, Cargo.toml, Cargo.lock identical; the patched inventory.rs and the example differ in comment lines only), run once: '728 generated', the same trace counts, extract_routes.py 'compared 32 routes: identical', all 728 records identical in order to the census. Not a fresh cargo build",
+  "hepkit_feynkit_revision": "cd79757a5285b44dbe29feed37040a731ace795e (Cargo.toml)",
+  "generator_call": "generate_full_qqbar(tt_h_model(), 1) = generate_qcd(Channel::Qqbar, 2, model, &[1], GenerationOptions::default()) (generator/inventory-full-qqbar.patch), run as `qqbar_full_inventory 1 OUT.json` (generator/qqbar_full_inventory.rs)",
+  "census_output": {
+   "routes": 728,
+   "sha256": "736d5905e9259a6612b83196b8df1cdb42de4fe84766707fab911009b8becab6",
+   "public_pin": "the same SHA-256 and trace counts are quoted by the public file benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz (commit 0f5fafb), which ships 156 other routes of the same census verbatim",
+   "status": "the census file itself is not public; the 34 route records used here (24 graphs, 8 producer controls, the reviewer's controls D387 and D378) are shipped verbatim in fixtures/routes.json.gz (written by generator/extract_routes.py --write; the 32 earlier records are unchanged)"
+  },
+  "patch_note": "generator/inventory-full-qqbar.patch and generator/qqbar_full_inventory.rs are the census patch and example with their header comments reworded; the code lines are unchanged",
+  "related_public_records": {
+   "gluon channel scaleless ids": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz (commit 7212264), key singular_sectors",
+   "gluon channel family inventory": "benchmarks/two-loop-gg-full-family-inventory.json (commit 5babdb1)"
+  }
+ },
+ "package_files_sha256": {
+  "README.md": "c02908dfcd5f6c8da63b5448a3e0410597998314871dd114253af3203036f667",
+  "build.py": "27870c099a7d94b25e6b83f37ac2c5799655b8f7b3726b9445208a9a46584b9c",
+  "catalogue-entry.json": "77206ec60b172c7278cb8453e4a0bec6279cce99aa435843d388e17e22a6e2f5",
+  "colour_generators.py": "ac1b1bd11c8327da3ee204e74f667da407d4d85024ffb4cb85ce0c3e8908ef52",
+  "colour_traces.py": "4a3b27ec29436f333dd9823ca58b050d76b3b574f04d86bd8abdef30b5c53fa3",
+  "controls.json": "4c3389b1d48136128e5d5477168c768a05d5cfef39d1bb20643144c821435869",
+  "describe.py": "2e0c1ecda125202355acc8e4681d0a000a1a2da48ee4d1eb76b1fb771f90229a",
+  "fixtures/routes.json.gz": "eb65aa536da0bf7505ddcc2af8d910dc96ad10dc709bd570910efddf7a2268ea",
+  "generator/extract_routes.py": "c70c5fb6b69084846353f688a002e6e7d7ac8ccb23a09fbff984a2c1842f24b5",
+  "generator/inventory-full-qqbar.patch": "e4e729a9796b3c336abe0ee3f13f2d874a70e55c4ceb2c97de1aab6f2bd015fb",
+  "generator/qqbar_full_inventory.rs": "acc607a43896b9ee7eb9affc4e1da053084f0495d2c192f886ae8699a889d670",
+  "graphs.json": "ba379c2cc189db3bcc9b4e4daa4ee19be736a5970a7c50faf076c5d4b1c0c77a",
+  "provenance.py": "82c8fe80cb7756166aa907e3dcfdb390f093aa14ce4934c67340ff0408656cdd",
+  "results.json": "f6003ff69b10d56e50265db3610a33215d92135b53a1732b047a4aa0cbb27f0f",
+  "review/REDACTION.json": "2e728d53afbb4b14fb2ee3f04f31a92efcf3b2c59456d74b09e6f43135c36fd1",
+  "review/independent-review.json": "4266d7aa92d31fd9b1096121fda4c4669613cf36c0a303dd26a3dce2ac636296",
+  "routes.py": "9e50fc9d207664e8b7bb533257ceb7fb9219f3e301e250fcffbadc753ec4e7e3",
+  "scaleless_loopwise.py": "08bec11ed1b1b8684882143f37b747a0b430e3d73cfd6f1e07ab89dd89cb6d8b",
+  "scaleless_newton.py": "09a7f274efb63280ab9a6bc5eddaf912c9bd4a4dd359498d91c3b8b7450527ad",
+  "selection.json": "4380ce87eac535164a86c5ff56b26ef2ada514157a9a98323ddb7118fc397051",
+  "verify.py": "3a230bbd9e95cae17e3c7844f65a673945c8fd6299c8ed1d2cefed8f08a9e4a5"
+ }
+}
