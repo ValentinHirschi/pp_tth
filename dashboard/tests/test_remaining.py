@@ -413,6 +413,35 @@ class RemainingSchema(unittest.TestCase):
         self.edit("families.json", lambda d: d["totals"]["masters"].update(label=d["labels"]["counted"]))
         self.rejects("unaudited producer-count label")
 
+    def audited(self, d, **changes):
+        d["labels"]["audited_upper"] = "upper count (independent audit of the producer count: confirmed with corrections)"
+        d["totals"]["masters"].update(label=d["labels"]["audited_upper"], audit=dict({
+            "record": "audit.json", "sha256": "a" * 64, "verdict": "confirmed with corrections", "statement": "At most 120.",
+            "estimate": "about 110-118", "new_genuine_upper": 120, "factorised_upper": 5, "in_published_families": 20,
+            "not_in_published_upper": 100, "first_families_for_half": 3, "first_families_masters_upper": 40,
+            "elliptic_flag_classes": 2, "not_checked": ["Late families were not sampled."]}, **changes))
+
+    def test_families_master_audit_accepted(self):
+        self.edit("families.json", lambda d: self.audited(d))
+        data = self.build()
+        audit = data["families"]["totals"]["masters"]["audit"]
+        self.assertEqual((audit["new_genuine_upper"], audit["not_checked"]), (120, ["Late families were not sampled."]))
+
+    def test_families_master_audit_needs_its_label(self):
+        def change(d):
+            self.audited(d)
+            d["totals"]["masters"]["label"] = d["labels"]["unaudited"]
+        self.edit("families.json", change)
+        self.rejects("audited_upper")
+
+    def test_families_master_audit_cannot_exceed_producer(self):
+        self.edit("families.json", lambda d: self.audited(d, new_genuine_upper=124))
+        self.rejects("exceeds the producer")
+
+    def test_families_master_audit_says_what_it_did_not_check(self):
+        self.edit("families.json", lambda d: self.audited(d, not_checked=[]))
+        self.rejects("did not check")
+
     def test_families_assigned_label(self):
         self.edit("families.json", lambda d: d["maximal_families"][0].update(graphs_assigned_label="counted"))
         self.rejects("assigned")

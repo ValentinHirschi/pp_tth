@@ -307,7 +307,8 @@ for (const width of [1280, 760, 390, 320]) {
       const opened = Boolean(target?.open && target.closest("details.maximal-families")?.open);
       const facts = target ? target.querySelectorAll(".work-facts > div").length : 0;
       const back = target ? Array.from(target.querySelectorAll(".work-facts a[href^='#family-']")).every(a => document.getElementById(a.getAttribute("href").slice(1))) : false;
-      const masterLabel = target ? target.textContent.includes(view.labels.unaudited) : false;
+      const family = view.maximal_families.find(entry => entry.id === graph.graph.integral_family);
+      const masterLabel = target && family ? target.textContent.includes(family.masters.label) : false;
       const after = document.documentElement.scrollWidth - window.innerWidth;
       target && (target.open = false); details.open = false; document.getElementById("integral-families").open = false;
       history.replaceState(null, "", location.pathname);
@@ -318,7 +319,7 @@ for (const width of [1280, 760, 390, 320]) {
     if (!integral.skip) {
       check(integral.rows === integral.expected && integral.chips, `${width}px: ${integral.rows} integral families for ${integral.expected}, or state chips missing`);
       check(integral.firstIdle > 0 && !integral.busyAfterIdle && integral.idleSorted, `${width}px: integral families not ordered by work, then graphs`);
-      check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or unaudited label wrong`);
+      check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or master-count label wrong`);
       check(!integral.wide && integral.after <= 0, `${width}px: integral families overflow`);
     }
   }

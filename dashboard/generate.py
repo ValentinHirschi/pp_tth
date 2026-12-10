@@ -723,6 +723,34 @@ def labelled_counts(value, where, labels):
     return out
 
 
+AUDIT_COUNTS = ("new_genuine_upper", "factorised_upper", "in_published_families", "not_in_published_upper",
+                "first_families_for_half", "first_families_masters_upper", "elliptic_flag_classes")
+
+
+def master_audit(value, masters, labels, where):
+    """An independent audit of the producer's master counts: the audited upper counts, the verdict, a plain statement and
+    what the audit did not check. With it the total carries the 'audited_upper' label; the producer's number stays in the
+    data and an audited upper count may not exceed it."""
+    if value is None:
+        return None
+    label = f"{where} totals.masters.audit"
+    if not isinstance(value, dict) or masters.get("label") != labels.get("audited_upper"):
+        raise ValueError(f"{label}: an audited master count carries the 'audited_upper' label and an audit object")
+    out = {key: text_value(value, key, label) for key in ("record", "verdict", "statement", "estimate")}
+    if not re.fullmatch(r"[0-9a-f]{64}", str(value.get("sha256"))):
+        raise ValueError(f"{label}: sha256 of the audit record required")
+    out["sha256"] = value["sha256"]
+    out.update({key: count_value(value.get(key), f"{label}.{key}") for key in AUDIT_COUNTS})
+    if out["new_genuine_upper"] > count_value(masters.get("new_genuine_up_to_crossings"), f"{label} producer count"):
+        raise ValueError(f"{label}: the audited upper count exceeds the producer's count")
+    if out["in_published_families"] + out["not_in_published_upper"] > masters["new_genuine_up_to_crossings"]:
+        raise ValueError(f"{label}: published and unpublished parts exceed the producer's count")
+    out["not_checked"] = text_list(value.get("not_checked"), f"{label}.not_checked")
+    if not out["not_checked"]:
+        raise ValueError(f"{label}: say what the audit did not check")
+    return out
+
+
 def cell_progress(value, where, cells):
     """{cell: {graphs, progress}} restricted to the graph-view cells; returns it validated."""
     if not isinstance(value, dict) or not set(value) <= cells:
@@ -826,12 +854,16 @@ def family_view(document, cells, pins):
     totals_in = document.get("totals")
     if not isinstance(totals_in, dict):
         raise ValueError(f"{where}: missing totals")
-    totals = {key: labelled_counts(totals_in.get(key), f"{where} totals.{key}", labels)
+    masters_in = dict(totals_in.get("masters") or {})
+    audit = master_audit(masters_in.pop("audit", None), masters_in, labels, where)
+    totals = {key: labelled_counts(masters_in if key == "masters" else totals_in.get(key), f"{where} totals.{key}", labels)
               for key in ("graphs", "families", "graphs_by_family_coverage", "sectors", "masters")}
     if totals["graphs"].get("all") != all_graphs:
         raise ValueError(f"{where}: totals.graphs.all is not the sum of the cells ({all_graphs})")
-    if totals["masters"]["label"] != labels["unaudited"]:
-        raise ValueError(f"{where}: master counts must carry the unaudited producer-count label")
+    if audit is None and totals["masters"]["label"] != labels["unaudited"]:
+        raise ValueError(f"{where}: master counts must carry the unaudited producer-count label until an audit is on record")
+    if audit is not None:
+        totals["masters"]["audit"] = audit
 
     def partition(rows, where_rows, total, count_key):
         summed = {cell: dict.fromkeys(STATES, 0) for cell in by_id}

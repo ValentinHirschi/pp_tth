@@ -1144,8 +1144,28 @@ function familiesBlock(view) {
     "graphs inside the published T1, T2, ZT2 or the non-planar family of gg nₗ¹ graph D0937 / graphs that need at least one new family", totals.graphs_by_family_coverage.label);
   fact(count(totals.sectors.distinct_nonzero_up_to_crossings), "distinct non-zero sectors up to crossings, of which " +
     count(totals.sectors.new_up_to_crossings) + " new", totals.sectors.label);
-  fact(count(totals.masters.new_genuine_up_to_crossings), "master integrals in the new families, up to crossings. Not yet audited.", view.labels.unaudited);
+  const audit = totals.masters.audit;
+  if (audit) {
+    fact("≤ " + count(audit.new_genuine_upper), "new genuine master integrals in the new families, up to crossings (estimate " + audit.estimate +
+      "), plus at most " + count(audit.factorised_upper) + " one-loop products; " + count(audit.in_published_families) +
+      " lie in families already published, so at most " + count(audit.not_in_published_upper) + " are in no published family found", totals.masters.label);
+  } else {
+    fact(count(totals.masters.new_genuine_up_to_crossings), "master integrals in the new families, up to crossings. Not yet audited.", view.labels.unaudited);
+  }
   block.append(facts);
+  if (audit) {
+    const note = element("div", "master-audit");
+    note.id = "master-audit";
+    note.append(element("p", "", audit.statement));
+    const gaps = element("details", "cell-method");
+    gaps.append(element("summary", "", "What the audit did not check"));
+    const list = element("ul", "work-items");
+    for (const item of audit.not_checked) list.append(element("li", "", item));
+    gaps.append(list, element("p", "work-note", "Audit verdict: " + audit.verdict + ". The record is private (" + audit.record + ", SHA-256 " +
+      audit.sha256.slice(0, 12) + "…); the producer's count was " + count(totals.masters.new_genuine_up_to_crossings) + "."));
+    note.append(gaps);
+    block.append(note);
+  }
   const groups = element("div", "overview-wrap");
   const table = element("table", "overview-table group-table");
   table.append(element("caption", "", "Treatment groups (graphs, " + view.labels.counted + ")"));
@@ -1188,7 +1208,7 @@ function familiesBlock(view) {
   if (detailed) {
     maximal.append(element("p", "family-order", "Each maximal two-loop integral family, with how far its reduction and its master integrals " +
       "are (not started, plan, pilot, production, done, public), the work in flight, and its step in the order of attack. " +
-      "Master counts and the order of attack: " + view.labels.unaudited + "."));
+      "Master counts per family: " + (view.labels.producer_upper || view.labels.unaudited) + ". Order of attack: " + view.labels.unaudited + "."));
     const list = element("div", "family-list ifamily-list");
     list.append(...view.maximal_families.map(family => integralFamilyRecord(family, view)));
     maximal.append(list);

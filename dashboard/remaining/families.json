@@ -12,9 +12,11 @@
   "assigned": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
   "upper": "counted upper count (the zero-sector test is only sufficient)",
   "bound": "bound (power counting; not counted from numerators)",
-  "unaudited": "unaudited producer count (audit running)",
+  "unaudited": "unaudited producer count",
   "published": "published (paper ancillary basis files, reproduced as a count)",
-  "derived": "counted: per-graph table joined with the per-graph statuses of the final graph views"
+  "derived": "counted: per-graph table joined with the per-graph statuses of the final graph views",
+  "producer_upper": "producer count, an upper count (audited by another worker on a sample of 12 families)",
+  "audited_upper": "upper count (independent audit of the producer count, 10 Dec 2026: confirmed with corrections)"
  },
  "cells": {
   "gg-two_loop_born-1": {
@@ -91,7 +93,28 @@
    "published_T1_T2_ZT2_fixed_labels": 127,
    "published_label": "published (paper ancillary basis files, reproduced as a count)",
    "unit": "masters",
-   "label": "unaudited producer count (audit running)"
+   "label": "upper count (independent audit of the producer count, 10 Dec 2026: confirmed with corrections)",
+   "audit": {
+    "record": "coordinator-grouped-reduction-master-counts-audit.json",
+    "sha256": "da4babdab2ef429fdafce60cda5348ad59703968a01994906fd6e9aa617e5c33",
+    "verdict": "confirmed with corrections",
+    "statement": "New integral families: 97 of the 99 maximal families have sectors outside the published T1, T2 and ZT2 families and the non-planar family of gg nₗ¹ graph D0937. The number of new genuine master integrals is an upper count: at most 3,228 (finite-seed Laporta counts; an independent check of 12 families found 8 over-counts and none under; estimate about 3,106–3,189), plus at most 215 one-loop products. 588 of them lie in families already published (arXiv:2402.03301, 2504.13011), so at most 2,648 are in no published family found. The first 13 families in the order of attack cover half of the graphs, with at most 534 new masters. 343 classes contain an elliptic sunrise subsector (a flag, not a classification).",
+    "estimate": "about 3,106–3,189",
+    "new_genuine_upper": 3228,
+    "factorised_upper": 215,
+    "in_published_families": 588,
+    "not_in_published_upper": 2648,
+    "first_families_for_half": 13,
+    "first_families_masters_upper": 534,
+    "elliptic_flag_classes": 343,
+    "not_checked": [
+     "The 12 audited families were not chosen at random; late non-planar families with five or six top lines were not sampled.",
+     "8 classes, mostly five-line sectors, stay bracketed between a lower bound and the producer's count.",
+     "19 small classes of at most four lines (9 genuine, 10 one-loop products) are undetermined.",
+     "Whether the flagged classes are themselves elliptic is not established; the 1,703 masters in them are an upper count.",
+     "Published top-pair-plus-jet families were not compared line by line."
+    ]
+   }
   }
  },
  "groups": [
@@ -419,21 +442,16 @@
      "sector_classes_nonzero": 24,
      "shared_with_published_T1_T2_ZT2": 39
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b46 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 1,
     "graphs_newly_unlocked": 292,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0aa3a6ba443c65d3ac77a6526addcbc4",
@@ -508,21 +526,16 @@
      "sector_classes_nonzero": 22,
      "shared_with_published_T1_T2_ZT2": 18
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 2,
     "graphs_newly_unlocked": 56,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "02c628b5ca4d4bf27aa676cf5da4bedb",
@@ -586,21 +599,16 @@
      "sector_classes_nonzero": 47,
      "shared_with_published_T1_T2_ZT2": 29
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 3,
     "graphs_newly_unlocked": 164,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "7175fe6be7272316294876c520c0f11b",
@@ -660,21 +668,16 @@
      "sector_classes_nonzero": 46,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 4,
     "graphs_newly_unlocked": 128,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "ac27d55dfd571365fa61c1704963bfb6",
@@ -736,21 +739,16 @@
      "sector_classes_nonzero": 51,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 5,
     "graphs_newly_unlocked": 136,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "125b0622b620004b53bb2fe879f7e3a4",
@@ -819,21 +817,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 6,
     "graphs_newly_unlocked": 76,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "55e36e409e242e1619bf3f3e84b327bf",
@@ -902,21 +895,16 @@
      "sector_classes_nonzero": 61,
      "shared_with_published_T1_T2_ZT2": 34
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 7,
     "graphs_newly_unlocked": 64,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "555d2e9af544e93002cc817050d2e5b1",
@@ -982,21 +970,16 @@
      "sector_classes_nonzero": 75,
      "shared_with_published_T1_T2_ZT2": 57
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 8,
     "graphs_newly_unlocked": 52,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2d6c8006b5e0a32cbea57de2a51a7f85",
@@ -1063,21 +1046,16 @@
      "sector_classes_nonzero": 48,
      "shared_with_published_T1_T2_ZT2": 31
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 9,
     "graphs_newly_unlocked": 21,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2a3cef5ad0f029378d6919e575abdcc4",
@@ -1142,21 +1120,16 @@
      "sector_classes_nonzero": 52,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. An independent audit found 8 of its classes one too high: 96–104 new genuine masters, not 112. Equal, up to relabelling and crossings, to family b90 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 10,
     "graphs_newly_unlocked": 100,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "06f70caddb1471f5312a43d0c146c4fc",
@@ -1210,21 +1183,16 @@
      "sector_classes_nonzero": 61,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 11,
     "graphs_newly_unlocked": 40,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "445615a1cd3a854290ea77d0a5b4a71f",
@@ -1277,21 +1245,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 12,
     "graphs_newly_unlocked": 36,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "421c81874d3ccd85bc9cc11824cf71c2",
@@ -1343,21 +1306,16 @@
      "sector_classes_nonzero": 51,
      "shared_with_published_T1_T2_ZT2": 9
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 13,
     "graphs_newly_unlocked": 28,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "17172d1fdd1f7df510910a47a2ac53c2",
@@ -1419,21 +1377,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 14,
     "graphs_newly_unlocked": 36,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "15c3f922811560a0ba6b74ce531d09f9",
@@ -1491,21 +1444,16 @@
      "sector_classes_nonzero": 45,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 15,
     "graphs_newly_unlocked": 24,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "003c21544e60f684a3180473e11bffad",
@@ -1557,21 +1505,16 @@
      "sector_classes_nonzero": 52,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 16,
     "graphs_newly_unlocked": 52,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "25d187d432dd9c50cc5e282ab67d0f07",
@@ -1631,21 +1574,16 @@
      "sector_classes_nonzero": 77,
      "shared_with_published_T1_T2_ZT2": 14
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b8 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 17,
     "graphs_newly_unlocked": 60,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "01c8bb80675f1df9cb47ee8fb1ec958e",
@@ -1715,21 +1653,16 @@
      "sector_classes_nonzero": 72,
      "shared_with_published_T1_T2_ZT2": 34
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 18,
     "graphs_newly_unlocked": 36,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "3ef734f0dd70efb8f1f53bccfdf51e2d",
@@ -1792,21 +1725,16 @@
      "sector_classes_nonzero": 87,
      "shared_with_published_T1_T2_ZT2": 2
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b25 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 19,
     "graphs_newly_unlocked": 94,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "203e14fed76eaa2820778d8b7d20e4c3",
@@ -1869,21 +1797,16 @@
      "sector_classes_nonzero": 89,
      "shared_with_published_T1_T2_ZT2": 14
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b13 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 20,
     "graphs_newly_unlocked": 52,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "14a269aba2afb3e7243b83a7bfef8e5c",
@@ -1950,21 +1873,16 @@
      "sector_classes_nonzero": 63,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 21,
     "graphs_newly_unlocked": 40,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1e856f5d0931a3d38b6450e449552704",
@@ -2022,21 +1940,16 @@
      "sector_classes_nonzero": 86,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 22,
     "graphs_newly_unlocked": 32,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2274154c9f2b67e41aee45fcc732da29",
@@ -2089,21 +2002,16 @@
      "sector_classes_nonzero": 78,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 23,
     "graphs_newly_unlocked": 28,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0adae5cfc4ce14a53249b61f2082667e",
@@ -2156,21 +2064,16 @@
      "sector_classes_nonzero": 68,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 24,
     "graphs_newly_unlocked": 20,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1ad95987b4bd3bf19bd86e3ee352bfb6",
@@ -2234,21 +2137,16 @@
      "sector_classes_nonzero": 64,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 25,
     "graphs_newly_unlocked": 28,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2acbbbfa540a2d69cbcf7f6c3615d112",
@@ -2303,21 +2201,16 @@
      "sector_classes_nonzero": 99,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 26,
     "graphs_newly_unlocked": 36,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "40c087c30f4b47608a7d7c6d8ea04ca1",
@@ -2368,21 +2261,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 27,
     "graphs_newly_unlocked": 20,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1032f3af8ef011612adddc41e886bb26",
@@ -2443,21 +2331,16 @@
      "sector_classes_nonzero": 63,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 28,
     "graphs_newly_unlocked": 28,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0168bcd4af2b0ca3654dcd9f9a1a71b0",
@@ -2520,21 +2403,16 @@
      "sector_classes_nonzero": 95,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 29,
     "graphs_newly_unlocked": 24,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "031adcff516cd72eac7459fb3bcd9385",
@@ -2588,21 +2466,16 @@
      "sector_classes_nonzero": 50,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 30,
     "graphs_newly_unlocked": 10,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "3e731679bcf25eb90edf0bed944336ae",
@@ -2663,21 +2536,16 @@
      "sector_classes_nonzero": 80,
      "shared_with_published_T1_T2_ZT2": 28
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 31,
     "graphs_newly_unlocked": 24,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "09c3dded3eda1450608f91df66ab2bdd",
@@ -2731,21 +2599,16 @@
      "sector_classes_nonzero": 81,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 32,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "17091bd6e13266fbabfad4be08f5f990",
@@ -2807,21 +2670,16 @@
      "sector_classes_nonzero": 77,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 33,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "87e0a8188539c14c5d23fe64044435d5",
@@ -2878,21 +2736,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 34,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "bb937803de82f81920188d06dd7281be",
@@ -2943,21 +2796,16 @@
      "sector_classes_nonzero": 73,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 35,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "349fa6ddfff5292bd03bbcc3e6f2c528",
@@ -3010,21 +2858,16 @@
      "sector_classes_nonzero": 80,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 36,
     "graphs_newly_unlocked": 24,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "68ce0b5dc2b778566abaf351c3c025e3",
@@ -3077,21 +2920,16 @@
      "sector_classes_nonzero": 72,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 37,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "25b09586eb31eddfbbeed4c6d8b0bbf8",
@@ -3143,21 +2981,16 @@
      "sector_classes_nonzero": 89,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 38,
     "graphs_newly_unlocked": 32,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "4e4d15af0660fc0e0cae7554cb8626cb",
@@ -3220,21 +3053,16 @@
      "sector_classes_nonzero": 62,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 39,
     "graphs_newly_unlocked": 20,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1c02639ac12451ce338eedac354298a5",
@@ -3297,21 +3125,16 @@
      "sector_classes_nonzero": 98,
      "shared_with_published_T1_T2_ZT2": 2
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 40,
     "graphs_newly_unlocked": 24,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "164bc4b2279a1ecd467b08e95dc914f2",
@@ -3369,21 +3192,16 @@
      "sector_classes_nonzero": 82,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 41,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0539c1bb02e2f4615c3c420ba134adb0",
@@ -3443,21 +3261,16 @@
      "sector_classes_nonzero": 60,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 42,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "6b32c4fe280118e82d99891cc9343a55",
@@ -3522,21 +3335,16 @@
      "sector_classes_nonzero": 99,
      "shared_with_published_T1_T2_ZT2": 31
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 43,
     "graphs_newly_unlocked": 26,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "383a32c0fce827671c8764d9e244b1bc",
@@ -3590,21 +3398,16 @@
      "sector_classes_nonzero": 88,
      "shared_with_published_T1_T2_ZT2": 55
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 44,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "47e7238a3961c11a274fc5369f86da3f",
@@ -3664,21 +3467,16 @@
      "sector_classes_nonzero": 92,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 45,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "5f5775a102d91fb7244e7da743170114",
@@ -3735,21 +3533,16 @@
      "sector_classes_nonzero": 68,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 46,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2c054ccd5b8f6821b6de937b0169194e",
@@ -3802,21 +3595,16 @@
      "sector_classes_nonzero": 59,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 47,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "7fd6b6966b16ffb31538699bc48463c8",
@@ -3877,21 +3665,16 @@
      "sector_classes_nonzero": 97,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 48,
     "graphs_newly_unlocked": 32,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "564909dcc2caadf9567f4cd735d2e666",
@@ -3960,21 +3743,16 @@
      "sector_classes_nonzero": 98,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 49,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "056944c8a7d9b97e27e31fa52c9b7ceb",
@@ -4039,21 +3817,16 @@
      "sector_classes_nonzero": 61,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 50,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "3762c120444f18a8291835c92de73745",
@@ -4117,21 +3890,16 @@
      "sector_classes_nonzero": 90,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 51,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2584a75ebaed2b091674a1b352d9c472",
@@ -4188,21 +3956,16 @@
      "sector_classes_nonzero": 48,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 52,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "13fc74d1af77b71eb263ada7e86ecdeb",
@@ -4253,21 +4016,16 @@
      "sector_classes_nonzero": 55,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 53,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2b954ed7a1c4dea2880487ba0334a0fb",
@@ -4320,21 +4078,16 @@
      "sector_classes_nonzero": 58,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 54,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "513a1a214e03a528eb499c08bad16da9",
@@ -4387,21 +4140,16 @@
      "sector_classes_nonzero": 75,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 55,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "68e989f7f01149db6184c328a74190ec",
@@ -4454,21 +4202,16 @@
      "sector_classes_nonzero": 89,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 56,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1c338696d080d1d43924afe7629f8f05",
@@ -4530,21 +4273,16 @@
      "sector_classes_nonzero": 67,
      "shared_with_published_T1_T2_ZT2": 31
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 57,
     "graphs_newly_unlocked": 14,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "07f2fb9e479851fb488f0c9b0eaca3e4",
@@ -4600,21 +4338,16 @@
      "sector_classes_nonzero": 93,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 58,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "20728a578ac77440aa7711fe269fb3b5",
@@ -4666,21 +4399,16 @@
      "sector_classes_nonzero": 80,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 59,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "6d57d5442c8ea898bcb2d8d7ceefa90d",
@@ -4733,21 +4461,16 @@
      "sector_classes_nonzero": 98,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 60,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "29f00850e1cdf7ad0c2a2e44e7fff806",
@@ -4798,21 +4521,16 @@
      "sector_classes_nonzero": 86,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 61,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "247da7835ea031ed7c5e9b60f69f5e4e",
@@ -4863,21 +4581,16 @@
      "sector_classes_nonzero": 92,
      "shared_with_published_T1_T2_ZT2": 2
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 62,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "297786d3520fdc8194f74b78356a505a",
@@ -4929,21 +4642,16 @@
      "sector_classes_nonzero": 91,
      "shared_with_published_T1_T2_ZT2": 2
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 63,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "35d7317fee2bd71fa322206d45c6f9ec",
@@ -4994,21 +4702,16 @@
      "sector_classes_nonzero": 64,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 64,
     "graphs_newly_unlocked": 20,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0ad914df2d6157393d70eb794f92855e",
@@ -5059,21 +4762,16 @@
      "sector_classes_nonzero": 90,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 65,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "18bbf69fddb9b200ce5996ec942ff245",
@@ -5125,21 +4823,16 @@
      "sector_classes_nonzero": 104,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 66,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "315d7ce2c3d14bebbdf672f03070724c",
@@ -5191,21 +4884,16 @@
      "sector_classes_nonzero": 78,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 67,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "4087f4630c9d88cf539456fcfa67a378",
@@ -5256,21 +4944,16 @@
      "sector_classes_nonzero": 77,
      "shared_with_published_T1_T2_ZT2": 15
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 68,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "5826dae0f1aa94cf642ec5d629501808",
@@ -5321,21 +5004,16 @@
      "sector_classes_nonzero": 100,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 69,
     "graphs_newly_unlocked": 20,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "29dba942d01043346c6018f987265a91",
@@ -5386,21 +5064,16 @@
      "sector_classes_nonzero": 95,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 70,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "83258a68f5078465a7e8be6141a8eb8a",
@@ -5452,21 +5125,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 71,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "77fb8d076131f3f365e5fcc991f5c46c",
@@ -5518,21 +5186,16 @@
      "sector_classes_nonzero": 76,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 72,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "204a437587d078504913ad0c47af1125",
@@ -5583,21 +5246,16 @@
      "sector_classes_nonzero": 90,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 73,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2674f32534187632a48cf058f132466b",
@@ -5658,21 +5316,16 @@
      "sector_classes_nonzero": 53,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 74,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "38327d20e1960f761e3b85287a276875",
@@ -5726,21 +5379,16 @@
      "sector_classes_nonzero": 91,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 75,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "04636b22027d20860450209367dee5cf",
@@ -5791,21 +5439,16 @@
      "sector_classes_nonzero": 59,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 76,
     "graphs_newly_unlocked": 6,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "4c9acf3e98a9801442b323c1979acec3",
@@ -5856,21 +5499,16 @@
      "sector_classes_nonzero": 84,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 77,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2fb4da7c7c36e656335b9803b59466bb",
@@ -5922,21 +5560,16 @@
      "sector_classes_nonzero": 104,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 78,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "09d4ac25d540c6290d26e9aa89919466",
@@ -5987,21 +5620,16 @@
      "sector_classes_nonzero": 44,
      "shared_with_published_T1_T2_ZT2": 1
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 79,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "ab68b3e1e83c1a054eb893ab8e4c3ca2",
@@ -6052,21 +5680,16 @@
      "sector_classes_nonzero": 103,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 80,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "162812db504500541a8d6f4ee34bff4d",
@@ -6117,21 +5740,16 @@
      "sector_classes_nonzero": 114,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 81,
     "graphs_newly_unlocked": 14,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "1b25deab57538938dee610dcd9f5ec51",
@@ -6191,21 +5809,16 @@
      "sector_classes_nonzero": 111,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 82,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "29fec7c818844149fd805d1bab419fea",
@@ -6268,21 +5881,16 @@
      "sector_classes_nonzero": 79,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 83,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2de1031b2ca412e6c7f499d50b37baf9",
@@ -6345,21 +5953,16 @@
      "sector_classes_nonzero": 115,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 84,
     "graphs_newly_unlocked": 16,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "5052accdccd3b2b35a6e604fc9b0622c",
@@ -6413,21 +6016,16 @@
      "sector_classes_nonzero": 113,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 85,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "5d6908d88fd471ec7cb9ca412a8f5cb5",
@@ -6478,21 +6076,16 @@
      "sector_classes_nonzero": 100,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 86,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0e22a6c0b05cab19a7b78904db25a226",
@@ -6552,21 +6145,16 @@
      "sector_classes_nonzero": 100,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 87,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0c4932865a36dba9eb9cd8473134a2b6",
@@ -6620,21 +6208,16 @@
      "sector_classes_nonzero": 112,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 88,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "153ed303bffcddd0b0c4eba722303079",
@@ -6685,21 +6268,16 @@
      "sector_classes_nonzero": 118,
      "shared_with_published_T1_T2_ZT2": 7
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 89,
     "graphs_newly_unlocked": 8,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "66ac40c47d130943f13ec24c254d1364",
@@ -6750,21 +6328,16 @@
      "sector_classes_nonzero": 91,
      "shared_with_published_T1_T2_ZT2": 0
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 90,
     "graphs_newly_unlocked": 12,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "16e03ac07851a4cedb1e62df8d184761",
@@ -6815,21 +6388,16 @@
      "sector_classes_nonzero": 97,
      "shared_with_published_T1_T2_ZT2": 3
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 91,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "2cb0ebfa13abdd33df672e7cd6ac52cc",
@@ -6880,21 +6448,16 @@
      "sector_classes_nonzero": 100,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 92,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "076953011f3b51544162323d9d6e2731",
@@ -6945,21 +6508,16 @@
      "sector_classes_nonzero": 103,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 93,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "b730a0607a55065a3027a8bd18601ec3",
@@ -7010,21 +6568,16 @@
      "sector_classes_nonzero": 59,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 94,
     "graphs_newly_unlocked": 2,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "645c0c68dd1bf5dda5e78137a2fdf7c6",
@@ -7075,21 +6628,16 @@
      "sector_classes_nonzero": 107,
      "shared_with_published_T1_T2_ZT2": 5
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 95,
     "graphs_newly_unlocked": 4,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "22d640df7c6c9f2bd00e30065e3a8990",
@@ -7140,21 +6688,16 @@
      "sector_classes_nonzero": 61,
      "shared_with_published_T1_T2_ZT2": 11
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 96,
     "graphs_newly_unlocked": 2,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "ad84f10ac122ddab260e18bf7ccc6a0c",
@@ -7205,21 +6748,16 @@
      "sector_classes_nonzero": 68,
      "shared_with_published_T1_T2_ZT2": 4
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [
-    {
-     "what": "Audit of the master counts by another worker",
-     "since": "2026-12-10"
-    }
-   ],
+   "in_flight": [],
    "completed": [],
    "unlocks": {
     "order_step": 97,
     "graphs_newly_unlocked": 2,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "19a667797abcd8c198ac3ab8a2f35d22",
@@ -7297,9 +6835,9 @@
      "sector_classes_nonzero": 35,
      "shared_with_published_T1_T2_ZT2": 69
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "public",
-    "detail": "The master integrals of the published T1, T2 and ZT2 families are public with the paper.",
+    "detail": "The master integrals of the published T1, T2 and ZT2 families are public with the paper. Equal, up to relabelling and crossings, to family b41 of arXiv:2402.03301 (defined and reduced there; no master values published).",
     "published": {
      "T1": 111,
      "T2": 19,
@@ -7326,7 +6864,7 @@
    "unlocks": {
     "order_step": 98,
     "graphs_newly_unlocked": 0,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "234c241002ee18915ef2d329a581bef6",
@@ -7413,7 +6951,7 @@
      "sector_classes_nonzero": 25,
      "shared_with_published_T1_T2_ZT2": 31
     },
-    "label": "unaudited producer count (audit running)",
+    "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
     "detail": "The master integrals of the open outer sectors are counted and those without a value are listed; a pilot for their boundary values is running."
    },
@@ -7427,7 +6965,7 @@
    "unlocks": {
     "order_step": 99,
     "graphs_newly_unlocked": 0,
-    "label": "unaudited producer count (audit running)"
+    "label": "unaudited producer count"
    },
    "representative_graph": {
     "id": "0506b4a19e9837e954e4db7920bb4796",
