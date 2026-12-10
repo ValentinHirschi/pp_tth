@@ -1,0 +1,180 @@
+{
+ "schema": "pp-tth/t1-family-born-values/provenance/v1",
+ "repository": "pp_tth",
+ "origin_main_base": "a3752260edab88566f246e135b8115940e8d753f",
+ "roles": {
+  "producer": "stage-2 grouped T1 reduction (producer records below)",
+  "independent_reviewer": "Claude Opus 5.5, independent account",
+  "release_steward": "Claude Opus 5.5 (prepared this package; neither producer nor reviewer)"
+ },
+ "public_inputs_sha256": {
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+  "benchmarks/oracle/native_planar/events.json": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+  "reduction/sector247_common_native84/paper-tables.json": "832ed6c1b723d046f7bb630daade2ac4dd6f52ffb47de2d258a234f5b2822a0f"
+ },
+ "public_inputs_git_blob": {
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "0ac2ae30058c385d654efaf460e2e02287d1f084",
+  "benchmarks/oracle/native_planar/events.json": "a8cdfe34a9678f308633273699c296d99d0e652d",
+  "reduction/sector247_common_native84/paper-tables.json": "bcb8fa89dab7a4d81b7e33acd877c074fbdb1466"
+ },
+ "private_sources_pinned": {
+  "note": "not public; named by role, pinned by SHA-256 (sha256 of the file bytes; content_sha256 as defined inside each record)",
+  "producer_records": [
+   {
+    "name": "t1-family-grouped-values-stage2-final.json",
+    "sha256": "9bf2e8064ef0344ec9d4e80b5cb456b0d415a0f387a5d8b0f40eeb2f2e439efc",
+    "content_sha256": "32ec5c095476f121d427b0fa41e9b0fb49f6b9b48360fd8e3f1bb7cfac1ef843",
+    "schema": "t1-family-grouped-values-stage2-final-v1",
+    "written_utc": "2026-12-10T21:13:23Z",
+    "role": "producer value record (frozen graphs, values, uncertainties)",
+    "producer_files_cited_by_record_sha256": {
+     "freeze.py": "b965fbc12b332fd2e9c3b5b89ced3d1c900298cfc459865665c1d745e8b64a16",
+     "make_final.py": "df75b53e4c71f352d7513d4044d76856c68ce0439020680dc628225bc0b28dc9",
+     "freeze-bank.json (out)": "d5bfb38c18769161d0ac1d289518eb43c4bc8763d1ac41479751107f1effbbb4",
+     "values-bank.json (out)": "76646eb56004cf698820d9951d448eb25ef2121f547e0b380f76df0e16b37134"
+    }
+   },
+   {
+    "name": "t1-family-grouped-values-stage2-batch1.json",
+    "sha256": "b3b5297cca9567f31b49469a1c7be22fa9f4138c0df7a1a1ea79db30862adaff",
+    "content_sha256": "4647d69d5ef78b5fdc628676e81bec7a1d3591797dbf45f15187a2d5369547fd",
+    "schema": "t1-family-grouped-values-stage2-batch-v1",
+    "written_utc": "2026-12-10T21:38:27Z",
+    "role": "producer value record (frozen graphs, values, uncertainties)",
+    "producer_files_cited_by_record_sha256": {
+     "freeze.py": "b965fbc12b332fd2e9c3b5b89ced3d1c900298cfc459865665c1d745e8b64a16",
+     "make_final.py": "df75b53e4c71f352d7513d4044d76856c68ce0439020680dc628225bc0b28dc9",
+     "make_batch.py": "603b1736b8ea128536dc2084801e016d99e24a2fdf08ff3d7217a1732a4089ad",
+     "freeze-bank.json (out)": "e352c5af695f7dcd261da351b87ae460c732c04c04afc38562fef0c405740646",
+     "values-bank.json (out)": "76646eb56004cf698820d9951d448eb25ef2121f547e0b380f76df0e16b37134"
+    }
+   }
+  ],
+  "independent_review_record": {
+   "name": "t1-family-grouped-values-stage2-final-independent.json",
+   "sha256": "f26e363d91a07e8258165492c549867045870e4a53970c25ff60568bb105efe3",
+   "content_sha256": "7452b90d97f58d92a4d20dd49000c21faadaf0414cdf0239334c1af5de314964",
+   "schema": "pp-tth/milestone/t1-family-grouped-values-stage2-final-independent/v1",
+   "reviewer_model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "overall_verdict": "NOT READY FOR RELEASE. T2 PASS-WITH-FIXES, T3 PASS, T4 PASS, T5 answered; T1 UNMET (reviewer budget overrun, no contrary evidence: own assembly reproduces 25/26 to 1.5e-16 and the uncertainty model is conservative by >= 800x on 6 exact tests); T6 FAIL. Release after T1 is completed (about 0.6 CPU-h), D0944's rotation is checked, and the T6 package exists."
+  },
+  "review_addenda": [
+   {
+    "name": "t1-family-grouped-values-stage2-final-independent-addendum.json",
+    "sha256": "8bb7fc97c0b65d62c4752830748168a41eca61ebf40c0cbb5a79dcbff285c221",
+    "content_sha256": "15016f2d0d34d4838df19ea7d23a48b225bf42fb2b9bc429666d1a0cce84257d",
+    "T1_verdict": "MET (requirement satisfied by 7 graphs incl. q qbar n_l^0, gg n_l^0, gg n_l^1 and 3 of batch1), WITH A FAILED SUB-FINDING: the producer stated uncertainty is wrong at eps^-4 for 4 q qbar n_l^0 graphs"
+   }
+  ],
+  "release_decisions": "graphs released or withheld, coordinator decisions (D0837 withheld) and the eps^-4 uncertainty fix of D012-D015 are listed in fixtures/release-table.json",
+  "exact_numerators_release_receipt": {
+   "name": "t1-family-exact-numerators-release.json",
+   "sha256": "7e5d8615a30e4284b81dd383b7811657947a1c98b167699b12b3db63ee765930",
+   "content_sha256": "07def1b61047a554c0f6eb860f6a69de541a696df3eca3bc1e8b089573e7eff6",
+   "released_commit": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
+   "use_here": "none (labels and the /173.3 rule only)"
+  },
+  "producer_code_sha256": {
+   "values.py (stage-2 values)": "8cfa82dd2a95be3ef7be7f293218260eaf7ecad59e430286d5fba26888a60496",
+   "pilot.py (stage-1 library)": "445864ddb8478203a457f74e1440c3b8a689815e470528152b4751a5ce0efc40",
+   "t1basis.py (stage-1 library)": "17b30e5685513c35b20ca56f851a4cca6f5e01f57467fe047dba60e236aec3f6",
+   "weight_depth.py (stage-1 library)": "6a141b1f80b0c72be6182788b40e1b304c25a4f4d806eea2a37807a698e282b7",
+   "rotation.py (stage-2 values)": "8683b607a8ef9ae7a06e5727685a5c714dab13ce70a46560a1cad8f79b9c6039"
+  },
+  "producer_intermediates_sha256": {
+   "t1 basis at the bank chart": "fad9c38b174c2f86ab05138709604bd5cb9c99207930b577a07770ff16231b87",
+   "zero-sector census": "e36b6c3740aacf1e43e22d0b0a1d0d51da28f7db8c4d1b244083c8ceb0f1f29d",
+   "graph membership and embeddings": "bc88bd2f6a1f919b754a8b8f4ef4c63dda4895d41727bd919f6149df1eff4555"
+  },
+  "reduction_tables_supplying_released_words_sha256": {
+   "b57-all": "8132d1cbc7721df18237fe60acb8d8b4494cb821bf064acf34c1c8007ed54824",
+   "job-bank-S251-A": "04ea3de2cafeae716007cf5a0be31790236216732dec744344899d83896d57d5",
+   "b121-all": "c1f8ffa9bd8c389e371c23ef8595e53c5e812e8ff22cf8bf05a568413eb84690",
+   "job-bank-S253-A": "b4e43800d188153c5f5ae16aa51f3c034bb1c482f8b625b674cb003d1e367408",
+   "s2-bank-S249-T": "7ca5c1644a51bec1edb1680dd8ce31d7a1d299d61728eebe384a7ba51aac4dc8",
+   "b187-sym": "39523179c64a0915fbd76ea72977689ac38802d9a3961eb36c1302431dea1289",
+   "b251s-r3": "180349bf5281306ddeb3b95a09d76ebb5f1355c433690eda2efa077f0868b2a6",
+   "b251s-r4": "5cb794eb225ccf265898cbe15fdc819ecefd768eecfa70e84633e46cfb0b4ac6",
+   "job-bank-S191-A": "8e05c2fc5ac5d2aa527e2e90984c78e3c843fc008a2c5d369a367c0fa073f422",
+   "s2-bank-S253-B": "195321425c55ea6197fff085d696fd3a0d4184319a2d2ea9c4aeb83796246df7",
+   "s2-bank-S187-T": "34c4e9b53028708d42c0228af0e28a7bef3991f892a463c4fa983ec5d9d8f8f3"
+  },
+  "request_files_fitted_bank_chart_sha256": {
+   "D008 (7ea44ec3fad94453cfb717a3663a55e6)": "6b126aa5effb0f0bb9c391ec6d750d09d2f00ea183ee866dd7c4078c46ecd4de",
+   "D012 (dbf615af88be56e714a5c93dc60fa49a)": "b7ac4e26ed74332dfaf74394727e68847bf14ac1ec8d1e9881e160c1f70c344b",
+   "D013 (113bc1cd173cb2eb8202fd4b7256e5b6)": "9ddd62d22f40936972436cb19b40abdd85ce218408d8f8848a2fd7d48c484ec5",
+   "D014 (57bfb2aef2e977d74bcf911091449c76)": "e87951e7760e574eb1fed4634a3b5cfe6f22e17b1f293bd71f1026c09cc6698c",
+   "D015 (39ed9f74a192166bc97faf5431e2ff62)": "bad28f41627771cd17f9adb3f7ee7c4b11e77a5743a6effeb857b1fe52c52eea",
+   "D021 (97dd0d2208005dfe4b704be8d54f3295)": "aef97bbf6d5627745c46676203fff0d7c80c2fb597b447aaa0dba5799348fe56",
+   "D098 (f9e49c645da6a6fddf5761310acad0d8)": "819a2ef41cc87d8eedfcfa6579092a26f10fda7a76d68476f1c65ea72c6421cc",
+   "D102 (4dd6f0b5b82cb35da4f309b479c33004)": "397b4838d875a91f5438da08b42471dae1aa2346805b4784d6b1a6919faa810c",
+   "D150 (fcce896e624be77a6a489d4546be0eb1)": "0a7c05082597308bfd743d765d804146bb6721aca268ee7005a99241d40adde2",
+   "D158 (3aa5fa8fd5bf3af4c7b8134c6e4aab9b)": "57545053bac5cc328fad58ecbcb6084656fe4109dd39b67e4f52e9f507070131",
+   "D215 (eda4a962ef3ac54dc1a591913c466d88)": "6565b319cb28caae7ccb73273fe84c62bdc4ba63eac994dcd1307ae63cde0c4d",
+   "D226 (57b9704a0efb6aad6f71ef9994f1eff4)": "607d33b486aafa6b881552bf80a20fc59b642c9a01f210d62f622a35f862ad5a",
+   "D396 (ae57e307c619f1ef999958abc3f8708a)": "881dbf3b0820702359ab2576921859dcd9c09759733116ad14f5f6df18366650",
+   "D410 (8dc8a8d361a8a7ff9d2ac3de0694cfe6)": "929502829a3f1c439f39290685e8a3879c4bce7287b776f47cf898c1b55350f3",
+   "D446 (019ce27a824515148b3c47b3fd36604f)": "e889b8199f76c3a2d3c24a49491990a95604f67c987ff8113439e73de6b9f9c5",
+   "D457 (6ad749c07c83cf1e0ebd04cab04696b1)": "1cf40154634bb7c9a0c0ff3045baa435fb2fd136aea110e14d3ee831d55a2c27",
+   "D0061 (a0d0eb2862ffacc3578b4bf959b6f408)": "d20f3457e1529d6752a4620f10cafe80b197885c4c301f6c81868a8c894f3426",
+   "D0066 (5ba26d1f36a689ff0c295faa72a9f714)": "5e65bd444e6fde24928a2d4beb309abe7825ee0ba898f1bc5d848c2e948d0e9c",
+   "D0070 (f45622023488c34faf8796b12c5de4e8)": "fcbe8356edc041e2309b5b30f8c9cfb00a5f4c2951085badf17805dff7935570",
+   "D0130 (95c728605cf1a89383d586e3577934cc)": "a8786d6639b69d54fd0ffde0f815a04a07ebb947d3a5eaccc7fff6d04b7fe687",
+   "D0131 (cc6deb7beb4b5badb2257b09604ee416)": "b8c374e11133b361f0223c1b81b50a3bbdce1107e95d7d7416afd6fa854584bd",
+   "D0554 (c7e5afa8360ef975ab3bc344e34f690a)": "624a3f80f6c51dcd24b958995d067eee26d6b1d68b234b68cbffbba55428efff",
+   "D0570 (055371cf2f73f7b1a5046f061a101d1e)": "dd11d9218446ec40753e765db3561e042dd1ae6b6025cbd201550b8856b05c9b",
+   "D0609 (21a3b531a9338a155318d45b40e12b2e)": "1f3dc312b83ba03e37deb292a3dfc50bbc139f1376c4b2d536f53feccfad9319",
+   "D0612 (21078ad56d38343f5a123898c99f0a50)": "662f4ec010ef637be811867da1109a4bee0c955ff77dd34fc7cbdf267fe9e4a4",
+   "D0838 (6db4b081cc2b0f5e62a2823d1c727185)": "6085ec2687614e4942f711c004b60076e84b9afcc338c0d04612fb83ad6fc889",
+   "D0941 (5318f6cd8c3fe2ebe7963b4b6437dd70)": "23f91e4189606d8130d2ccf994e3b506e5748bcfda88b834fb2aee62700f497f",
+   "D0942 (5fb6ad789cfd44159aba8c833a2c5056)": "a4fbf51ef18791779c14239cda0dc4a0437dce9afd041193d0a1f560a360a93e",
+   "D0946 (89618747aefe91b90790a30f68b06d56)": "74fd444ce95c8cafc6075171a3c8a7d6355d86ad549a7b91e6334126c5af5528",
+   "D0950 (a9c9f79ba9ce5feb6621ba053e65ef0c)": "dfa9c6dddaa71f57c6c2bdf7ed4e13b04bf858727e4024526d0d8bc2f4a379eb",
+   "D0952 (d6e71b6571a549ab9f816272b34ce922)": "c597f512ad19130e01b9901ecdfd514c13654dc9b1fe6e6ae36da0ea79976c6b"
+  },
+  "roots.m (arXiv:2312.08131v2 anc)": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
+  "steward_tools_sha256 (not shipped)": {
+   "export.py": "df2c6dd760e336e24c7b78b30351a20327d8802ff325b152404dc01121f8e86d",
+   "build_package.py": "84f59e53f7a660fa00469b475fd9588d81fedae46a59b7b1dec5c1732196e73c",
+   "gen_provenance.py": "eb1aec5d8746e31bff0b6adbb57399520e74eccf4647d5393f21aa11bcb60118"
+  }
+ },
+ "package_files_sha256": {
+  "README.md": "f819e95d682517739d8ff26e0feaebff1ac2444a39c085c5bc7dfb8d64c5c893",
+  "fixtures/conventions.json": "82a5380d6b688e57756bd19ed30e5b0421b4fcd9ad58205f0d46d3f1cb697dd8",
+  "fixtures/graphs/D0061.json.gz": "d02ba771b7c52cd7056e0d4d9cf51486f83b39a55d7361b03de5b76f19f3627c",
+  "fixtures/graphs/D0066.json.gz": "8d286c9711af8dc101b93e537d9d00d268b5f836291d9774b17039c4e84019a1",
+  "fixtures/graphs/D0070.json.gz": "8edcb58b3e9b69a1cf9ee059fe046bfc7745929b391bad47bc1c3c264bc6c204",
+  "fixtures/graphs/D008.json.gz": "91b0153aa0f2849f435f0f5c4b55d29e9528088a8fe8bd2d778ed84fe4c037fd",
+  "fixtures/graphs/D012.json.gz": "3225c25c7faed871e44a9fbce6f46845ac6962ae313a61391bca0d80367f6c96",
+  "fixtures/graphs/D013.json.gz": "163feb6a576fe034038c81da7280d4bf7b7d130359c201590d051498ec4551ef",
+  "fixtures/graphs/D0130.json.gz": "7003b921ca92fce01abc18d9dd1f9f498c1b11208e8f28be97ef67f86960818f",
+  "fixtures/graphs/D0131.json.gz": "7de83766156f5cef1442d1c7759517f1ab8b0cdab21c85432454c75331b2d989",
+  "fixtures/graphs/D014.json.gz": "e903f08036d8ee6f9c7f7580dea29789b90271c5d69a092ff40c11cfb6f7bcdd",
+  "fixtures/graphs/D015.json.gz": "1c4a349362b430a7c13fc2c9f8186da9e15a2e621351511a35acf0edb4a09914",
+  "fixtures/graphs/D021.json.gz": "2e2a41359b769983f1b744667fc0576b972074409468a127648c114d2b830ad3",
+  "fixtures/graphs/D0554.json.gz": "1520cda0f3f51c450004ffb59258e9d08179fc5ce38b42ebc115428a9d7414dc",
+  "fixtures/graphs/D0570.json.gz": "f06e4a902293a9815acda635604c469604e819d5bc6dbe7e0f11039de1812263",
+  "fixtures/graphs/D0609.json.gz": "0a6e6edf469e5f4d425d01afa94edaac0d2f7d41c9024149507842756bc9bfeb",
+  "fixtures/graphs/D0612.json.gz": "4af7d56a1cfb7ce3ef666562d3b428b10ae2b3480c860c890567b24eed2cbd23",
+  "fixtures/graphs/D0838.json.gz": "c8afe0e83a7059501770daab66e6e4ccd6f5012114a93e5a23ccc4f82bcdb44a",
+  "fixtures/graphs/D0941.json.gz": "c62ca8b3c3c3e7ba61264bfc0ba3d1c9a085c6e8ed8a5c6cdfc501f47ea40db3",
+  "fixtures/graphs/D0942.json.gz": "6ffe318f65d1be075b79ab65f611a015e3c38a6d2b00ec59de9666baede2cad1",
+  "fixtures/graphs/D0946.json.gz": "27bf1da802d91fea3a32726e61f6f8bd6f46f9adbff5f241920234265119d4ee",
+  "fixtures/graphs/D0950.json.gz": "c18558926b065887c292d7f6286a4067474a906a1a8d3fd6ccee24560564939a",
+  "fixtures/graphs/D0952.json.gz": "281d4d81b3dba38c17dc1604f5e655e73b7048559a56864ab582fb9750ba7f21",
+  "fixtures/graphs/D098.json.gz": "b674d17b4ce7b8cdb8aa290ec5d326682f5f55fcb89654c5394b99ff15c5978e",
+  "fixtures/graphs/D102.json.gz": "3847efa4e249ddfb3f52a91a639ce5cd0f45d3c6cba93c90e4c9176c205918b3",
+  "fixtures/graphs/D150.json.gz": "0affa943533324f9e189d6a6ba295536d0a8898facebfb8b438ca7acaf8503ad",
+  "fixtures/graphs/D158.json.gz": "6dbf0eee21b1fb1719f95ceeb58f99500d691bad1f96f54494354c98200b2a25",
+  "fixtures/graphs/D215.json.gz": "e5075185ede12583904f4073e744871a6b6d1f8df84602556582215f212a1885",
+  "fixtures/graphs/D226.json.gz": "2c2e83f4bac13883fdea004c32ad5ae2b68c8e0e484011d2da2f4a8559e0f9a5",
+  "fixtures/graphs/D396.json.gz": "9c8c2e9f5d93dc008eb1bec81a54c98eb4cfb93d62e4290b456b03f39c2a8ef3",
+  "fixtures/graphs/D410.json.gz": "c8027f87a72763159251a8250de03095becf632aa5cb49a76e5f2a3945f73f46",
+  "fixtures/graphs/D446.json.gz": "2c0e5cc301c9684b2447f6ceead04ef2ce3e95920cb705e8a362d3efd6121943",
+  "fixtures/graphs/D457.json.gz": "237217e8491eac0e78d5214ea7a86f78963cb1200365587d49261deba04dfe1d",
+  "fixtures/reduction-rows.json.gz": "5751ae2f1261c16ffc3b9470193142a18e4970eb99bf7fdcd514fa92768dd424",
+  "fixtures/release-table.json": "f5c9b41194d1649362f05ed5988c656233fb2330ee80148bc993c0b54021c6f1",
+  "verify.py": "c5392260103c813874e6bd2ef31af1431c4a04b67c2fc4b2498c6a2098169c2a"
+ }
+}
