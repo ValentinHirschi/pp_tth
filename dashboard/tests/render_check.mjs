@@ -145,6 +145,8 @@ for (const width of [1280, 760, 390, 320]) {
       }),
       censusCells: Object.keys(window.__census || {}),
       trackerLegend: !document.getElementById("tracker-legend").hidden,
+      familyChips: document.querySelectorAll(".family > summary .work-chip").length,
+      familyCompleteTexts: Array.from(document.querySelectorAll(".family > summary .family-complete"), node => node.textContent),
       wideElements: Array.from(document.querySelectorAll("#remaining *, #coverage *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
       navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth)
@@ -187,6 +189,9 @@ for (const width of [1280, 760, 390, 320]) {
       check(t.fontPx >= 10, `${width}px: tracker ${t.cell} text below 10px`);
     }
     check(state.trackerLegend, `${width}px: tracker legend missing`);
+    check(state.familyChips === 0, `${width}px: ${state.familyChips} family rows carry a graph-state chip`);
+    check(state.familyCompleteTexts.length === state.families && state.familyCompleteTexts.every(text => /^[\d,]+ of [\d,]+ complete$/.test(text)),
+      `${width}px: family rows without their "k of N complete"`);
     check(state.headlines.every(text => /^[\d,]+ of [\d,]+ graphs complete, [\d,]+ partial, [\d,]+ in progress, [\d,]+ not started$/.test(text)),
       `${width}px: unexpected headline format ${state.headlines[0]}`);
   }

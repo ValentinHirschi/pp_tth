@@ -469,7 +469,9 @@ function familyRecord(family, unit) {
   size.append(element("span", "numeric", count(family.count)), element("span", "family-unit", family.count === 1 ? unit.replace(/s$/, "") : unit));
   const state = element("span", "family-state");
   const headline = workHeadline(family.progress, unit);
-  state.append(progressBar(family.progress, family.title + ": " + headline), workChip(family.status));
+  // No family-level state word: the four state words are defined per graph only (review finding 4).
+  state.append(progressBar(family.progress, family.title + ": " + headline),
+    element("span", "family-complete", count(family.progress.complete) + " of " + count(family.count) + " complete"));
   const disclosure = element("span", "disclosure");
   disclosure.setAttribute("aria-hidden", "true");
   summary.append(thumb, name, size, state, disclosure);
