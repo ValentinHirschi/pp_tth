@@ -1,0 +1,60 @@
+{
+ "schema": "qqbar-topside-three-gluon-six/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward. Dashboard wording (for the dashboard steward): bare, gauge-dependent per-graph benchmarks of six q q̄ n_l¹ top-side three-gluon graphs and their six gg twins; gg twins in the opposite-beam polarisation reference (q1, q2) = (p2, p1) (8.0% shift under (p3, p4), 38% under (pH, pH)); no class or ten-graph sum is released; Ward partner classes are an expectation only.",
+ "sources": [
+  {
+   "id": "q3g6-readme",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · README: failed and unmet items first (review F1: 52 cells of its own pre-registered A2; the producer's box second route never built), independently supported precision per class (triangles 2e-8, box metric 1e-8, box longitudinal 7e-9 at 500 GeV and 7e-8 at 1 TeV; producer 1e-10 is an internal allowance), gg twins valid only in the opposite-beam reference (q1, q2) = (p2, p1) with 8.0% / 38% reference dependence, Ward remainder (plain colour-dressed sum of each group = 2 × colour-dressed outermost = −2κ × colour-stripped outermost; partner classes an expectation), no class or ten-graph sum as physics",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/README.md",
+   "revision": null
+  },
+  {
+   "id": "q3g6-results",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · values: D040 D041 D043 D044 D046 D047 and gg twins D0140 D0141 D0143 D0144 D0146 D0147 (gg in the opposite-beam reference (q1, q2) = (p2, p1)), metric and longitudinal parts and total, ε⁻³..ε¹, archived 500 GeV and authors 1 TeV, raw and exp at μ² = 1 and μ = m_t; ε⁻³ and box ε⁻² printed as analytic 0",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/results.json",
+   "revision": null
+  },
+  {
+   "id": "q3g6-verify",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · verifier (standard library): producer vs independent per class within the quoted precision, transports between charts, analytic zeros, Ward identity against a closed form, gg reference dependence, C1 rerun with the final code, five negative controls; --replay recomputes six production grids with src/",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/verify.py",
+   "revision": null
+  },
+  {
+   "id": "q3g6-producer-values",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · producer values with internal-convergence allowances (gg in the opposite-beam reference (q1, q2) = (p2, p1)), census, conventions, closed-form Ward remainder",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json",
+   "revision": null
+  },
+  {
+   "id": "q3g6-independent-values",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · independent values (frozen before unblinding; gg in the opposite-beam reference (q1, q2) = (p2, p1)), every box run of the review and three post-unblinding release-steward runs of its unchanged code, Ward-route box longitudinal parts",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json",
+   "revision": null
+  },
+  {
+   "id": "q3g6-reference",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · gg polarisation-reference dependence of the four gg triangle twins: references (p2, p1) (released), (p3, p4) (8.0%) and (pH, pH) (38%); gg Born² unchanged",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json",
+   "revision": null
+  },
+  {
+   "id": "q3g6-review",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · the independent review (Claude Opus 5.5, fresh context, separate account, single-model review acting as release gate): record, report with the failed pre-registered criterion A2 (52 cells), pre-registration; shipped unchanged",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/review/independent-review.json",
+   "revision": null
+  },
+  {
+   "id": "q3g6-src",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · code: open-index kernel, deformed-contour integrator, gg closure, Ward and colour modules, job lists and run.sh for the full regeneration (numpy + mpmath); pinned dirac.py",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/src/kernel.py",
+   "revision": null
+  },
+  {
+   "id": "q3g6-provenance",
+   "title": "q q̄ top-side three-gluon 6 + gg twins 6 · SHA-256 of every package file and of the pinned public inputs, the release base, the source records and the port of src/",
+   "path": "benchmarks/qqbar-topside-three-gluon-six/provenance.json",
+   "revision": null
+  }
+ ]
+}

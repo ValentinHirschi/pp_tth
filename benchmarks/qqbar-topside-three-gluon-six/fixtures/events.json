@@ -1,0 +1,128 @@
+{
+ "schema": "qqbar-topside-three-gluon-six/events/1",
+ "note": "momenta from the public sources as read by benchmarks/qqbar-topline-eight-bubble/common.events(); born_trace_T[closure][X] = sum_alpha Tr[born top string X gamma^alpha closed with R_alpha] (src/ward.py T_born; X = A: H next to t, B: H next to tbar; gg with the opposite-beam reference); used by the closed-form Ward remainder and the triangle eps^-2 poles",
+ "events": {
+  "archived500": {
+   "momenta_GeV": [
+    [
+     250.0,
+     0.0,
+     0.0,
+     250.0
+    ],
+    [
+     250.0,
+     0.0,
+     0.0,
+     -250.0
+    ],
+    [
+     175.2342697698334,
+     4.4891203021437756,
+     23.765456723047972,
+     9.445113415123403
+    ],
+    [
+     181.81135502226388,
+     35.121007687591174,
+     0.0,
+     42.296496711191615
+    ],
+    [
+     142.95437520790273,
+     -39.61012798973495,
+     -23.765456723047972,
+     -51.74161012631502
+    ]
+   ],
+   "order": "p1, p2 (incoming), p3 (t), p4 (tbar), pH",
+   "mt_GeV": 173.3,
+   "mh_GeV": 125.0,
+   "s_GeV2": 250000.0,
+   "source": "point-table-campaign archive_index 0",
+   "born_trace_T": {
+    "qq": {
+     "A": [
+      0.0,
+      -25352157.609787144
+     ],
+     "B": [
+      0.0,
+      -23202105.531291872
+     ]
+    },
+    "gg": {
+     "A": [
+      8.207280188798904e-09,
+      -19980834.605388828
+     ],
+     "B": [
+      7.607013685628772e-09,
+      -18543324.300615393
+     ]
+    }
+   }
+  },
+  "authors1tev": {
+   "momenta_GeV": [
+    [
+     500.0,
+     0.0,
+     0.0,
+     500.0
+    ],
+    [
+     500.0,
+     0.0,
+     0.0,
+     -500.0
+    ],
+    [
+     332.897667195504,
+     282.15306937620596,
+     0.0,
+     -24.197154084611423
+    ],
+    [
+     267.739858285764,
+     56.73833025891994,
+     6.981115569641404,
+     194.40076548129633
+    ],
+    [
+     399.362474518732,
+     -338.8913996351259,
+     -6.981115569641404,
+     -170.20361139668492
+    ]
+   ],
+   "order": "p1, p2 (incoming), p3 (t), p4 (tbar), pH",
+   "mt_GeV": 175.00000000000017,
+   "mh_GeV": 124.99999999999945,
+   "s_GeV2": 1000000.0,
+   "source": "qqbar-bridge-partners/fixtures/authors1tev-point.json",
+   "born_trace_T": {
+    "qq": {
+     "A": [
+      -7.275957614183426e-12,
+      -19412070.13715229
+     ],
+     "B": [
+      0.0,
+      -23361629.62978941
+     ]
+    },
+    "gg": {
+     "A": [
+      -2.3283064365386963e-10,
+      -27488631.048038106
+     ],
+     "B": [
+      -2.9103830456733704e-10,
+      -47323764.565173715
+     ]
+    }
+   }
+  }
+ }
+}

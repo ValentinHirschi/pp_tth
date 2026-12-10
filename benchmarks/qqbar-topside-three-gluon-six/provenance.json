@@ -1,0 +1,146 @@
+{
+ "schema": "qqbar-topside-three-gluon-six/provenance/1",
+ "release_base": "eb3304ffcf01f095fc5d5669c2cb182735173940",
+ "files": {
+  "README.md": "3a4bb088c858377a7050db9efb05ab02538d808540b67222ace823b617d4add6",
+  "catalogue-entry.json": "503efa811c98a9c1c49a16052c65a23df07f8da1ef3f3ba858a2e408de7e6da4",
+  "results.json": "ceb998e3f980e4b1f53473b97d4127eea596ab358a753ea8098158bb0c2a4d6b",
+  "run.sh": "ee74f43c01a17285f9ea80a6c6774fe95cd6b6917a55d97de9f04b601cd2e760",
+  "verify.py": "bcdf4076b34ba457fffab24e824c14ac29387b26d232adc1a8ba1d0d14929ac0",
+  "fixtures/c1-rerun-final-code.json": "d8e04939d8b6ab5834d0aab3880e913441bca40eddd28c35adb5d6590340032a",
+  "fixtures/events.json": "924d6cf55c0da9e7b172d6a473ca5cb884f6477afff06cddf9df738ec39f2a2b",
+  "fixtures/gg-reference-dependence.json": "fd1748c1f2979094000c6c7a4d0cdeb9765022b17a82fef8670bdd6df85fc97f",
+  "fixtures/independent-values.json": "02af08ee5b14aaf82af3c9753a50aa3a512f2f152b9e54950561422f74ceac8c",
+  "fixtures/producer-values.json": "5fb50b4dce72f0781b9c279c393225835ccd5bf4c52b90938e92f7b67483e4de",
+  "fixtures/replay-reference.json": "e84d979d33528903ad667e213ae586ccf70e400735bd8fd4e40dfa78d152197c",
+  "jobs/c1.txt": "0eeeb2d20cbd0a97ed41411edf5a733603631c5cc2cd467a43eeb4af2b8ae31d",
+  "jobs/gg-A.txt": "909d21dae9df27d801d9f99d5479c8ad45b74959b48aa8596514cac7e458e741",
+  "jobs/gg-B.txt": "bcc56a74cebbbaeaa9abe6384f970ddcd29ca47c633d88c602a6571f3e7e6dd7",
+  "jobs/qq-A.txt": "00392ea849854eb6fa84943c010a24e0fb03009e9eb6cbd1a5ef19123db544d4",
+  "jobs/qq-B.txt": "4d26280848b06e35216307e20e59e539245158618bdf23a605dcf92e049d16d5",
+  "review/REDACTION.json": "02963e751afe670fdcf83ac95fa2f9c847ea4d563b5549025ee6d3e1b552c315",
+  "review/independent-review.json": "24a68fe674381133eb050f848e689301d40411dc4fd51ef2d0163ce6076309a2",
+  "review/independent-review.md": "73e824826209f279fe3ce4f423b2ec3a8e93103621156b1e3f8fb9b24a342938",
+  "review/preregistration.md": "37832afe72e9222e62866d3f8163e026bc098a4dbb9f99c25619e06fc5b4c16e",
+  "src/assemble.py": "8f466944e92148183fb0802f790b603a3901566bc23b90f3973ff754af63e903",
+  "src/c1.py": "791ed7ec0fcbdb537e9acef9d2088faf7df8b4757537a9aa9a5f6317fdbc4c8d",
+  "src/checks_misc.py": "98e94ed09ff64e176ee0edb0cae24a4cddb6bc63b79b2ffab5b5ef31a5f7416b",
+  "src/colour.py": "4856a1a6e2caea4562dac9b7992a8208d9df9e36e4780a34b0b872fdc8b84146",
+  "src/cost_tables.py": "7f107923c8ef4b3b28d225a5287c7b8bda898d7988d26ca23ac66d59e9351ec0",
+  "src/dirac.py": "241703a30d3745f0384702e44484936e1e1487dee7dad070c7da74c09472df1e",
+  "src/gg.py": "740ce8e217e9faa4c1d06ac6f69dbf4fd6069489e13899803eb313be1ac1ff6f",
+  "src/integ2.py": "7a6b29b0f973c34959bc923a90d4a8247bb5f3a5f291ae0af9ca5ddaafdbcde6",
+  "src/kernel.py": "e022ae86c2796dd86fd908b87fe9a8e69ce100b669da303bcd01cd1c1114d1a9",
+  "src/run.py": "413faa794bbc03f7d8abb31211717efd3e8e2cd7e8148ec54d3021ada2c603ec",
+  "src/setup.py": "8a2cf0a6fab964d8521b09b59f10025ccf61572bdd6e361e4aded6533fbb09bf",
+  "src/topo.py": "dddbab886383fb76378ab7e51faae4fc0a3f5149e46cd3560405931c2ac411a7",
+  "src/unc.py": "9ba3c450eeb114bc261c8dd422d93997ba5664f9ad9f7144d6c9d3ea2ff0c884",
+  "src/ward.py": "56ec3042e6ed3bbeed373d018154c884946f814aa8d30d989b6912e7af63aa2a"
+ },
+ "inputs": {
+  "benchmarks/qqbar-topline-eight-bubble/dirac.py": "241703a30d3745f0384702e44484936e1e1487dee7dad070c7da74c09472df1e",
+  "benchmarks/qqbar-topline-eight-bubble/common.py": "caa2597e3cf0fb544d213861f5256ebe84b02dc6aa016d4b91de03f762072819",
+  "benchmarks/qqbar-topline-eight-bubble/integ.py": "30156126a6c9fea60f58253302326ca2ca38ff53a0f8e4787ff62de551817cb3",
+  "benchmarks/qqbar-topline-eight-bubble/results.json": "f606d96451f19fac324aa284cbffbcc7855ae5709ffbb8e9b9909747c497c827",
+  "benchmarks/gg-factorized-top-current/kin.py": "8db296822104498b413703e366377ed4f01d6803f8873119f80c6f773a35f4d6",
+  "benchmarks/gg-factorized-top-current/fixtures/native-one.json.gz": "a287d6a6ea965c4066d566c87a58df8f333087de62eae3151f76d17bf02e8779",
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-five.json.gz": "cc463b2921e846b3d2723a3739f3341add6abe2435a638ee53398230d7076832",
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+  "benchmarks/qqbar-bridge-top-current/results.json": "d8f009e4e7cf89048c63e99a5530d4aa69169cb43d4e1e376c83bba258a5fe37",
+  "reduction/fixtures/point-table-campaign.json": "fe4daa1355148af960c5ea1bfa4f1b191c2bc34609138e1ad52f05076252e5c5"
+ },
+ "port": {
+  "note": "src/ is the producer's code; only setup.py changed (paths: this repository instead of a frozen archive, run outputs under $QQ3G6_WORK, the public gg routes and bridge results instead of private copies with identical content, the pinned dirac.py imported first). The producer's milestone writer is not shipped.",
+  "files": {
+   "assemble.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "8f466944e92148183fb0802f790b603a3901566bc23b90f3973ff754af63e903",
+    "sha256": "8f466944e92148183fb0802f790b603a3901566bc23b90f3973ff754af63e903",
+    "identical": true
+   },
+   "c1.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "791ed7ec0fcbdb537e9acef9d2088faf7df8b4757537a9aa9a5f6317fdbc4c8d",
+    "sha256": "791ed7ec0fcbdb537e9acef9d2088faf7df8b4757537a9aa9a5f6317fdbc4c8d",
+    "identical": true
+   },
+   "checks_misc.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "98e94ed09ff64e176ee0edb0cae24a4cddb6bc63b79b2ffab5b5ef31a5f7416b",
+    "sha256": "98e94ed09ff64e176ee0edb0cae24a4cddb6bc63b79b2ffab5b5ef31a5f7416b",
+    "identical": true
+   },
+   "colour.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "4856a1a6e2caea4562dac9b7992a8208d9df9e36e4780a34b0b872fdc8b84146",
+    "sha256": "4856a1a6e2caea4562dac9b7992a8208d9df9e36e4780a34b0b872fdc8b84146",
+    "identical": true
+   },
+   "cost_tables.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "7f107923c8ef4b3b28d225a5287c7b8bda898d7988d26ca23ac66d59e9351ec0",
+    "sha256": "7f107923c8ef4b3b28d225a5287c7b8bda898d7988d26ca23ac66d59e9351ec0",
+    "identical": true
+   },
+   "dirac.py": {
+    "origin": "benchmarks/qqbar-topline-eight-bubble/dirac.py (pinned copy)",
+    "sha256": "241703a30d3745f0384702e44484936e1e1487dee7dad070c7da74c09472df1e",
+    "identical": true
+   },
+   "gg.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "740ce8e217e9faa4c1d06ac6f69dbf4fd6069489e13899803eb313be1ac1ff6f",
+    "sha256": "740ce8e217e9faa4c1d06ac6f69dbf4fd6069489e13899803eb313be1ac1ff6f",
+    "identical": true
+   },
+   "integ2.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "7a6b29b0f973c34959bc923a90d4a8247bb5f3a5f291ae0af9ca5ddaafdbcde6",
+    "sha256": "7a6b29b0f973c34959bc923a90d4a8247bb5f3a5f291ae0af9ca5ddaafdbcde6",
+    "identical": true
+   },
+   "kernel.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "e022ae86c2796dd86fd908b87fe9a8e69ce100b669da303bcd01cd1c1114d1a9",
+    "sha256": "e022ae86c2796dd86fd908b87fe9a8e69ce100b669da303bcd01cd1c1114d1a9",
+    "identical": true
+   },
+   "run.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "413faa794bbc03f7d8abb31211717efd3e8e2cd7e8148ec54d3021ada2c603ec",
+    "sha256": "413faa794bbc03f7d8abb31211717efd3e8e2cd7e8148ec54d3021ada2c603ec",
+    "identical": true
+   },
+   "setup.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "762173172f23b937c536cd7d3ba15518727b46cd70ae5bdff31721a02bf9b970",
+    "sha256": "8a2cf0a6fab964d8521b09b59f10025ccf61572bdd6e361e4aded6533fbb09bf",
+    "identical": false
+   },
+   "topo.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "dddbab886383fb76378ab7e51faae4fc0a3f5149e46cd3560405931c2ac411a7",
+    "sha256": "dddbab886383fb76378ab7e51faae4fc0a3f5149e46cd3560405931c2ac411a7",
+    "identical": true
+   },
+   "unc.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "9ba3c450eeb114bc261c8dd422d93997ba5664f9ad9f7144d6c9d3ea2ff0c884",
+    "sha256": "9ba3c450eeb114bc261c8dd422d93997ba5664f9ad9f7144d6c9d3ea2ff0c884",
+    "identical": true
+   },
+   "ward.py": {
+    "origin": "producer working copy",
+    "producer_sha256": "56ec3042e6ed3bbeed373d018154c884946f814aa8d30d989b6912e7af63aa2a",
+    "sha256": "56ec3042e6ed3bbeed373d018154c884946f814aa8d30d989b6912e7af63aa2a",
+    "identical": true
+   }
+  }
+ },
+ "sources": {
+  "producer handoff milestone (qqbar-topside-three-gluon-six)": "933c20754a79bd4900eee47b0c354a25c9295d4ccae16be0a0b11ea38ccff966",
+  "independent review record (qqbar-topside-three-gluon-six-independent)": "24a68fe674381133eb050f848e689301d40411dc4fd51ef2d0163ce6076309a2"
+ },
+ "note": "SHA-256 of every package file (except this one) and of the public inputs the code and the verifier read; verify.py checks both."
+}

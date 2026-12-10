@@ -1,0 +1,285 @@
+{
+ "schema": "independent-scientific-review/v1",
+ "utc": "2026-12-10T09:40:06Z",
+ "reviewer": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "context": "fresh context, separate account from the producer, acting as release gate (external reviewers out of quota)",
+  "statement": "I am Claude Opus 5.5."
+ },
+ "target": {
+  "milestone": "qqbar-topside-three-gluon-six",
+  "package": "QQ-NL1-3G6",
+  "sha256": "933c20754a79bd4900eee47b0c354a25c9295d4ccae16be0a0b11ea38ccff966",
+  "sha256_verified_at_start": true,
+  "sha256_verified_at_end": true,
+  "producer_files_unchanged_start_to_end": true,
+  "public_eight_bubble_results_blob": "994c6b2781ac99c059615f08921a423a807f9c14 (identical at 51ca579, ee0e42e, 4d3a495)"
+ },
+ "verdict": "release after the listed fixes",
+ "conventions": {
+  "quantity": "value = 2 sum_{spins,colours} B^* M_graph per light flavour, unaveraged, GeV^-2, as [2Re, 2Im]",
+  "theory": "bare (g_s = |y_t| = 1, no counterterms), HV scheme, Feynman gauge for undressed and s-channel gluons; dressed gluon i c(D) T_F G(eps)[g/(-k^2)^{1+eps} + kk/(-k^2)^{2+eps}]/(16 pi^2); metric and longitudinal parts separate",
+  "measure": "raw (mu^2)^eps d^Dk/(i pi^{D/2})/(16 pi^2) per loop; primary chart mu^2 = 1 GeV^2; exp charts x e^{2 gamma_E eps}; mu = m_t charts by exact coefficient transport",
+  "events": "archived500 (sqrt s 500 GeV, m_t 173.3), authors1tev (sqrt s 1 TeV, m_t 175)",
+  "closures": "qq: spin-summed light trace; gg: 16 helicities, physical polarizations with opposite-beam reference (eps_i.p1 = eps_i.p2 = 0) unless stated",
+  "relative_measure": "rel. to graph scale = |diff| / max over orders and components of |value| for that graph/part/event/chart"
+ },
+ "failed_or_unmet_first": [
+  "F1 reviewer pre-registered A2 FAILED (strict) on 52 cells: box longitudinal (and totals) at authors1tev eps^-1, qq and gg, all charts; frozen direct value off by up to 5e-4 of graph scale (2% of component), every cell inside the reviewer's frozen delta (|diff|/(d_mine+d_prod) <= 0.74). Cause: reviewer setting (lambda 1, N 50) under-converged. Resolved post-unblinding (declared): exact Ward route from the reviewer's frozen triangles reproduces the producer to <= 7.2e-8 of graph scale; reviewer lambda/grid scan converges to the producer (3.7e-8 at N60 lambda 4). Reviewer imprecision, not a producer error.",
+  "F2 gg twins are strongly polarization-reference dependent (producer: not established): changing the reference to (p3,p4) moves every gg triangle twin value by 8.0%, to (pH,pH) by 38% (metric and long, all orders, archived500, raw mu^2=1); gg Born^2 invariant to 4e-16; opposite-beam reference reproduces frozen values exactly. Expected physics (J(p1, eps2) = s eps2 != 0), but gg numbers are meaningless without their reference.",
+  "F3 producer-unmet items: (a) producer C4a second route still not built (replaced by this review's independent route); (b) gg twins still have no published external per-graph reference (independent reconstruction in the same conventions supplied here); (c) Ward partner classes not verified (expectation only).",
+  "F4 minor: box eps^-2 analytic zeros: producer delta 3-5x below the observed ~1e-23 noise (about 1e-18 of graph scale) in 8 cells; archived C1 outputs predate the last integrator source edit (not itemised beyond 'lambda = 4') and use the 2-D integrator mode only, so C1 does not exercise the box path."
+ ],
+ "blindness": {
+  "preregistration_sha256": "37832afe72e9222e62866d3f8163e026bc098a4dbb9f99c25619e06fc5b4c16e",
+  "frozen_predictions_sha256": "0a0657da6a5413499a3845f466bc0223de93e9a4a412f779a193f299764af0e1",
+  "frozen_utc": "2026-12-10T09:14:57Z",
+  "unblinded_utc": "2026-12-10T09:16:29Z",
+  "not_blind": "the brief (claimed pass categories and tolerances) and the public eight-bubble package",
+  "post_unblinding_analyses": [
+   "Ward route for box longitudinal parts (derivation pre-registered under A5, application decided after unblinding)",
+   "lambda/grid scan of the qq boxes at authors1tev",
+   "gg polarization-reference probe",
+   "uncertainty-coverage and ten-graph checks"
+  ]
+ },
+ "acceptance": {
+  "A1_census": "pass",
+  "A2_poles": "FAIL (strict) on 52 reviewer-imprecision cells, see F1; all other pole cells pass",
+  "A3_finite": "pass: 0 cells with |diff| > d_mine + d_prod at eps^-1..eps^1",
+  "A4_lambda": "pass: independent integrator converges onto producer values with increasing lambda",
+  "A5_ward": "pass (closed form to 1.3e-15; integrated to 7e-8); partner classes untested",
+  "A6_uncertainty": "pass except 8 box eps^-2 zero cells (F4); no factor-two slip",
+  "A7_gg": "pass for the opposite-beam reference; reference dependence large (F2)"
+ },
+ "independent_method": "all lines incl. the 1+eps dressed line on one Feynman simplex; primary sectors; Duffy blow-up at massless corners with sqrt map for quadratic variables; tanh-sinh quadrature; deformation of all variables with exact Jacobian; complex-eps circle K=32 rho=0.1; own D-dim Dirac algebra, Feynman rules, colour, gg current and polarizations. Coverage: all 12 graphs, both events, 4 charts, eps^-3..eps^1 (2828 compared cells).",
+ "agreement_tables": {
+  "direct": {
+   "gg box long archived500": {
+    "n": 48,
+    "max_rel_to_graph_scale": 1.2e-05,
+    "max_diff_over_combined_delta": 0.38,
+    "n_diff_gt_combined": 0
+   },
+   "gg box long authors1tev": {
+    "n": 48,
+    "max_rel_to_graph_scale": 0.017,
+    "max_diff_over_combined_delta": 0.74,
+    "n_diff_gt_combined": 0
+   },
+   "gg box metric archived500": {
+    "n": 48,
+    "max_rel_to_graph_scale": 9.6e-09,
+    "max_diff_over_combined_delta": 0.0013,
+    "n_diff_gt_combined": 0
+   },
+   "gg box metric authors1tev": {
+    "n": 48,
+    "max_rel_to_graph_scale": 2.8e-05,
+    "max_diff_over_combined_delta": 0.0068,
+    "n_diff_gt_combined": 0
+   },
+   "gg triangle long archived500": {
+    "n": 96,
+    "max_rel_to_graph_scale": 6.2e-09,
+    "max_diff_over_combined_delta": 0.24,
+    "n_diff_gt_combined": 0
+   },
+   "gg triangle long authors1tev": {
+    "n": 96,
+    "max_rel_to_graph_scale": 1.7e-08,
+    "max_diff_over_combined_delta": 0.2,
+    "n_diff_gt_combined": 0
+   },
+   "gg triangle metric archived500": {
+    "n": 96,
+    "max_rel_to_graph_scale": 2.5e-09,
+    "max_diff_over_combined_delta": 0.1,
+    "n_diff_gt_combined": 0
+   },
+   "gg triangle metric authors1tev": {
+    "n": 96,
+    "max_rel_to_graph_scale": 2.8e-09,
+    "max_diff_over_combined_delta": 0.27,
+    "n_diff_gt_combined": 0
+   },
+   "qq box long archived500": {
+    "n": 48,
+    "max_rel_to_graph_scale": 1.2e-05,
+    "max_diff_over_combined_delta": 0.38,
+    "n_diff_gt_combined": 0
+   },
+   "qq box long authors1tev": {
+    "n": 48,
+    "max_rel_to_graph_scale": 0.016,
+    "max_diff_over_combined_delta": 0.74,
+    "n_diff_gt_combined": 0
+   },
+   "qq box metric archived500": {
+    "n": 48,
+    "max_rel_to_graph_scale": 9.7e-09,
+    "max_diff_over_combined_delta": 0.0013,
+    "n_diff_gt_combined": 0
+   },
+   "qq box metric authors1tev": {
+    "n": 48,
+    "max_rel_to_graph_scale": 1.8e-05,
+    "max_diff_over_combined_delta": 0.012,
+    "n_diff_gt_combined": 0
+   },
+   "qq triangle long archived500": {
+    "n": 96,
+    "max_rel_to_graph_scale": 6.2e-09,
+    "max_diff_over_combined_delta": 0.24,
+    "n_diff_gt_combined": 0
+   },
+   "qq triangle long authors1tev": {
+    "n": 96,
+    "max_rel_to_graph_scale": 2e-08,
+    "max_diff_over_combined_delta": 0.2,
+    "n_diff_gt_combined": 0
+   },
+   "qq triangle metric archived500": {
+    "n": 96,
+    "max_rel_to_graph_scale": 2.5e-09,
+    "max_diff_over_combined_delta": 0.1,
+    "n_diff_gt_combined": 0
+   },
+   "qq triangle metric authors1tev": {
+    "n": 96,
+    "max_rel_to_graph_scale": 2.9e-09,
+    "max_diff_over_combined_delta": 0.61,
+    "n_diff_gt_combined": 0
+   }
+  },
+  "ward_route": {
+   "gg box long archived500 (Ward route from reviewer triangles)": {
+    "n": 48,
+    "max_rel_to_graph_scale": 6.8e-09,
+    "max_diff_over_combined_delta": 0.031
+   },
+   "gg box long authors1tev (Ward route from reviewer triangles)": {
+    "n": 48,
+    "max_rel_to_graph_scale": 6.4e-08,
+    "max_diff_over_combined_delta": 0.18
+   },
+   "qq box long archived500 (Ward route from reviewer triangles)": {
+    "n": 48,
+    "max_rel_to_graph_scale": 6.8e-09,
+    "max_diff_over_combined_delta": 0.031
+   },
+   "qq box long authors1tev (Ward route from reviewer triangles)": {
+    "n": 48,
+    "max_rel_to_graph_scale": 7.2e-08,
+    "max_diff_over_combined_delta": 0.15
+   }
+  }
+ },
+ "post_unblinding_scan_authors1tev_raw": {
+  "D041 metric N60 lambda2": 3.2e-10,
+  "D041 metric N70 lambda1": 9.3e-08,
+  "D041 long N60 lambda4": 3.7e-08,
+  "D041 long N60 lambda2": 2.4e-07,
+  "D040 long N60 lambda2": 1e-07,
+  "D040 long N50 lambda4": 6.7e-07,
+  "D041 long N50 lambda4": 7.8e-07,
+  "frozen-run reference (pre-unblinding data)": {
+   "D040 metric N50 lambda2": 9.4e-09,
+   "D041 metric N50 lambda2": 4e-09,
+   "D040 metric N50 lambda0.5": 0.00041,
+   "D041 long N40 lambda1": 0.023
+  },
+  "measure": "max |mine - producer| / graph scale over eps^-1..eps^1 and 2Re/2Im"
+ },
+ "independently_supported_precision": {
+  "triangles": "<= 2e-8 rel. to graph scale through eps^1 (all charts)",
+  "box_metric": "<= 1e-8 (500 GeV and 1 TeV; 3e-10 where rescanned)",
+  "box_longitudinal": "<= 7e-9 (500 GeV), <= 7e-8 (1 TeV) via exact Ward route",
+  "producer_headline_1e-10": "internal-convergence allowance; not independently supported at that level"
+ },
+ "post_hoc_changes": {
+  "duffy_corner_coordinates": "bug fix",
+  "cancellation_free_A": "precision fix (algebraically identical)",
+  "box_lambda_1_to_2_to_4": "convergence parameter, not tuning; two-step change (brief says 1 to 4)",
+  "other_values_unmoved": "triangles (post-fix code) agree with independent values to <= 2e-8; box metric at 500 GeV <= 1e-8"
+ },
+ "ward": {
+  "derived": "k_mu V^{al mu nu} = [Q^2 g - QQ] - [k_c^2 g - k_c k_c]; telescoping kslash on the top line; colour-stripped three-insertion sum = 0; dressed weights (+,+,-) for (dHu,Hdu,Hud) and (+,-,-) for (duH,udH,uHd); plain colour-dressed group sum = 2 x colour-dressed outermost = -2 kappa x colour-stripped outermost = Born diagram x massless two-point function",
+  "closed_form_vs_producer_remainder": 1.3e-15,
+  "integrated_closure": 7.2e-08,
+  "public_minus_CA_over_2_long_pairs": "cancel exactly (0.0) in the public file; cannot absorb the remainder",
+  "ten_graph_sum": {
+   "public_parts_copied": 0.0,
+   "arithmetic": 2.3e-16,
+   "with_reviewer_six": "<= 3e-6",
+   "long_part": "identically the remainder"
+  },
+  "partner_classes": "plausible (incoming-side dressed 3g D032/D034/D037/D039; two-loop s-channel gluon self-energies with dressed internal gluon); NOT verified"
+ },
+ "gg_twins": {
+  "sign_colour_normalisation": "reproduced independently (<= 3e-9 triangles and box metric, <= 7e-8 box long via Ward)",
+  "born2_vs_public": 2.5e-15,
+  "qq_born2_vs_public": 3e-16,
+  "external_sewing_controls": {
+   "D0145": 5.6e-10,
+   "D0148": 1.3e-10,
+   "D0142": 1.9e-07
+  },
+  "reference_dependence": {
+   "(p3,p4)": "8.0% on every triangle twin value",
+   "(pH,pH)": "38% on every triangle twin value",
+   "born2_change": 4e-16
+  }
+ },
+ "uncertainty_audit": {
+  "factor_two": "none: values are [2Re, 2Im] of 2 sum B^* M, numerically equal to the independent 2 sum B^* M; deltas computed in the same units (kin spread x colour, Re/Im swapped correctly for imaginary colour)",
+  "coverage": "287 cells where the reviewer is more precise than the difference; producer delta >= |diff|/3 in all but 8 box eps^-2 zero cells"
+ },
+ "release_gates": [
+  "G1 quote independently supported precision per class (triangles <= 2e-8, box metric <= 1e-8, box longitudinal <= 7e-8, rel. to graph scale, through eps^1); label producer deltas as internal allowances; cite this review as the second route",
+  "G2 print the gg polarization reference with every gg twin number and disclose the measured reference dependence (8% for (p3,p4), 38% for (pH,pH))",
+  "G3 state the Ward remainder unambiguously: plain colour-dressed group sum = 2 x colour-dressed outermost = -2 kappa x colour-stripped outermost; partner classes remain an expectation",
+  "G4 keep the ten-graph sum labelled a gauge-dependent subset whose longitudinal part equals the remainder; no progress claim toward a gauge-invariant total",
+  "G5 print box eps^-2 as analytic 0 or inflate its delta to the noise floor",
+  "G6 disclose the two-step lambda change (1 -> 2 -> 4) and that archived C1 outputs predate the last integrator edit and do not exercise the box path (or rerun C1)",
+  "G7 no combination (class sums, ten-graph sum) as physics until the Ward partners exist"
+ ],
+ "release_scope_recommendation": "release the twelve per-graph values now as bare, gauge-dependent (and for gg reference-dependent) per-graph benchmarks under G1-G6; hold any cancellation or combination claim until the Ward partner classes are computed",
+ "review_artifacts_sha256": {
+  "00-preregistration.md": "37832afe72e9222e62866d3f8163e026bc098a4dbb9f99c25619e06fc5b4c16e",
+  "10-frozen-predictions.json": "0a0657da6a5413499a3845f466bc0223de93e9a4a412f779a193f299764af0e1",
+  "20-comparison.json": "7f2ec490a61a07c3c1d2bcd54b1e8ec2d834e0b8522463a65a2758626a6c66da",
+  "21-score.json": "9f47cca4c3df58cf4e302a17f90ca1f00532ae4dfd85dc738a276356e0f5621f",
+  "22-ward-box-route.json": "581c9ccd38fa9c10bf40173b343ce4865be000fd2dede597740265a326fb9a0b",
+  "23-a6.json": "512e37bdd6e96c44917564b0557d552f909795aac4d94a3c30fd0024e6a2b386",
+  "24-ten-graph-check.json": "06accd64c565cb78342d10d95edb7de9aa3c9361032b7e410f346cee1e3f8410",
+  "25-refdep.json": "1015252849f5e05137fee5badd2bbfd1ab7e40681da32c3a6c10cc846699405c",
+  "26-postscan.json": "f0bf05fff8b718b29a4c60a6e356a601549353c4b818b502bec5178fd3edb4a3",
+  "27-remainder-check.json": "af81f4d4dc340758e6291bcc75eb102174dbcd3871d09321d23c871a63ed3697",
+  "28-wardcheck-mine.json": "eb8af4f458bf537e424f8705c957448bbcb69bf412a4b5727ded5da3c011e439",
+  "29-summary-table.json": "ab070155ee59c7fc1c7c13725fad41da2111471934b5eddbb9c176fb55960761",
+  "30-review.md": "73e824826209f279fe3ce4f423b2ec3a8e93103621156b1e3f8fb9b24a342938",
+  "a6.py": "5b5a7604c31020a4798e26e6ece41b316aa574cc67f44b58d55ee2bdf778a8ea",
+  "amp.py": "6e97cfbfc87551ed3dcd113804715bc3274c0dcf2f4fc30fd4e4ad16e52e31be",
+  "bridge_ref.py": "db1601fe22df5551a5e9a5cee32f8948e9b34f6ecaefa729e99ec1a31f62c687",
+  "census.py": "888b766ea4e9a526c4699d743a476ca1c09675a0ae0889823ce52c6dd2b24b4e",
+  "compare.py": "58468775bba4b2901a019f7a46237fb25e0174b84edff3a81bfe38a4f604eab6",
+  "drive.py": "76e9d7dc9117a2dd569ebc10a8fedd2fe298992a5ca60c6d75ae3adef2a02e37",
+  "eng.py": "2a711131c20c759a2415ee13bec1e214b40dd9332fc2c08265456a1d6f6d8ee5",
+  "freeze.py": "e959ee0cd35761b0a2e434005023a8e2a2ef3568e92b782154fbf105918eefab",
+  "integ.py": "91ae9847987bee7c3032a6179a359bba72161f890c6e9444963df5515b03cc9f",
+  "postscan.py": "72f681bc32e87b0678843db6ee4a4ab41110d1919d63ffa1ff75ac69b461563b",
+  "produce_post.py": "e8b9cacf51b14120f74c09919cc7cba1dad611186f49096f0d5e0adebc2d2073",
+  "produce.py": "3e42810fb800468d0c5330fa63b716d30f14c49480f0f9a0f68bccbf38179fc4",
+  "refdep.py": "070d20ee4d9bcbabfdc960fabeee5bedb423b05a86ac8c04336faa083b765bf9",
+  "remcheck.py": "2063b8cdc4b2d1fb777fc597c476297a7347feb77918d5cfdcc8d73ce27dd7aa",
+  "score.py": "71e8673dae7235390871d7dc4cb63cd5659d55aac0a69823801d379693f01868",
+  "summary.py": "1175e3c144ad13f284a7231234977dbc5ca86ee54909f12bb19916af32832591",
+  "tencheck.py": "eeb06102d9139188a095480f30fdfaa21711097fced9750c5b463bec38f08941",
+  "test_power.py": "0e1b5a42de0e58028cc914ab702dfd844256f7cd542f0c3f9eb1c991b25b0945",
+  "ward_box.py": "5357cdf0ea6213b0146ab15b3c09aa769e6defbe376a2dd0411ef10b9dd0d8cf",
+  "wardcheck.py": "bceb9119afc4ef238e6a58915b9eb51ff962904a91777eb28b754b638b158fc2",
+  "ward.py": "6a8a0663c4cb5daa1a21db36a7273f82fd03030d855e56bcba4409f86b72049f"
+ },
+ "limits_respected": "private review directory only; no edits to tracked files, the producer directory or receipts; no pushes, posts or messages; no subagents; <= 2 single-thread workers (peak RSS < 0.6 GB); no licensed native tool and no lock; no cargo builds; no Slurm; python -B throughout"
+}
