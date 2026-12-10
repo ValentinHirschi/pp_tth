@@ -41373,10 +41373,7 @@
   ],
   "remaining": {
     "schema": "pp-tth-dashboard-remaining-v2",
-    "as_of": {
-      "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
-      "utc": "2026-12-10T07:47:08Z"
-    },
+    "as_of": null,
     "states": [
       {
         "id": "complete",
@@ -41412,14 +41409,14 @@
         "milestone_status": "partial",
         "total": 443,
         "tally": {
-          "complete": 155,
+          "complete": 227,
           "partial": 8,
-          "in_progress": 106,
+          "in_progress": 34,
           "not_started": 174
         },
         "as_of": {
-          "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
-          "utc": "2026-12-10T07:47:08Z"
+          "origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+          "utc": "2026-12-10T09:39:23Z"
         }
       },
       {
@@ -41528,8 +41525,8 @@
         "flavour": "n_l^1",
         "milestone_status": "partial",
         "as_of": {
-          "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
-          "utc": "2026-12-10T07:47:08Z"
+          "origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+          "utc": "2026-12-10T09:39:23Z"
         },
         "unit": "graphs",
         "unit_note": null,
@@ -41544,9 +41541,9 @@
           }
         },
         "tally": {
-          "complete": 155,
+          "complete": 227,
           "partial": 8,
-          "in_progress": 106,
+          "in_progress": 34,
           "not_started": 174
         },
         "families": [
@@ -41980,364 +41977,6 @@
                 "note": null,
                 "group": "two-loop-families",
                 "integral_family": "M292c53ee32"
-              }
-            ]
-          },
-          {
-            "id": "massless-two-loop-light-subgraph",
-            "title": "Two-loop light-quark self-energy and triangle",
-            "description": "A gluon exchanged inside the closed light loop: two-loop light vacuum polarisation on the s-channel gluon (6) and the two-loop light triangle gg -> g* (24); the top current is at tree level. Colour C_F T_F n_l and C_A T_F n_l pieces.",
-            "count": 30,
-            "status": "in_progress",
-            "progress": {
-              "complete": 0,
-              "partial": 0,
-              "in_progress": 30,
-              "not_started": 0
-            },
-            "public": [],
-            "in_flight": [
-              {
-                "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed",
-                "tags": [
-                  "in_review"
-                ]
-              }
-            ],
-            "tags": [
-              "in_review"
-            ],
-            "remains": "No public Born projection. The two-loop massless gluon self-energy is textbook; the two-loop light triangle needs the massless gg -> g* vertex with an internal gluon. 30 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-            "needs": [
-              "Two-loop massless self-energy at q^2 = s: the kite (5 lines) and its 4-line repeated-quark subsector (2 denominator sets, 1 maximal), analytic",
-              "Two-loop massless vertex families with an internal gluon in the light loop (6 denominator sets of 5-6 lines, 3 maximal), analytic masters at q^2 = s",
-              "Born projection with the tree g* -> t tbar H current for 30 graphs"
-            ],
-            "representative_graphs": [
-              {
-                "id": "649e54037af8f7055eebf58504df24cc",
-                "name": "D0367",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Exchanged-gluon kite: two-loop light vacuum polarisation on the s-channel gluon (named in reduction/TWO_LOOP_NF.md)",
-                "drawn": true
-              },
-              {
-                "id": "a172f5453a43a22ee915957476eb488b",
-                "name": "D0906",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Two-loop light triangle gg -> g* with a gluon inside the light loop",
-                "drawn": true
-              }
-            ],
-            "sources": [
-              {
-                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
-              }
-            ],
-            "private_sources": 1,
-            "graphs": [
-              {
-                "id": "6f4d0be65934f92d8e3eb3a061b8df18",
-                "name": "D0365",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "460b3c498fe15a630fd726f4384a7b6e",
-                "name": "D0366",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "649e54037af8f7055eebf58504df24cc",
-                "name": "D0367",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "182c6267ddc86c0dcb308b42c364d744",
-                "name": "D0369",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0ad6dcfd70d5fae32b74ec984f41185a",
-                "name": "D0370",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "a0cc0a85615d5425ec05689310426988",
-                "name": "D0371",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "a172f5453a43a22ee915957476eb488b",
-                "name": "D0906",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "ed25504e632fdb6484c418b33f0406f9",
-                "name": "D0907",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "a4a24909e4c555de9cbf04734c013dfb",
-                "name": "D0908",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "89b1ed1402ae048abb2389fa114c1a7b",
-                "name": "D0909",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "d0fcf97adaefd300d477b1592f3c11d1",
-                "name": "D0911",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "45fd01d4b0e14a42aa3d59b984b1142b",
-                "name": "D0912",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0e75f675dcca28aa5d4f33d2d702570b",
-                "name": "D0913",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "16a91aab0aa962c00e0dd2a0e95dad59",
-                "name": "D0914",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "ac5c397bfd4315f27c8a94c7b1a6e183",
-                "name": "D0916",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "366051e6b386b87c6d6aa6cc829403b5",
-                "name": "D0917",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "f8ae775db98d8b3231ebf0ed9aabdd87",
-                "name": "D0918",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "e7871c1be43727325af4dd640c4c7c33",
-                "name": "D0919",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0d3fb566a361561a4ccf9679e094a50b",
-                "name": "D0920",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "b3ed6b28a0b17f20df3cdb0a1cd555c9",
-                "name": "D0921",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "595a1cc2e93701ca53525f459a43257b",
-                "name": "D0922",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "8d435846454a63e671b6e4cc5f8e01fb",
-                "name": "D0923",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "d6bf67708f98850cf8055d8300e0eec1",
-                "name": "D0925",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "43e62a4bc7d7d53e13d802f6ab809cab",
-                "name": "D0926",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "cc9af5ce58fad386c10934d840abb38b",
-                "name": "D0927",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "53e38b59a74ec7cc3e531ef479ab6529",
-                "name": "D0928",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "a8e62a925dfc98eefc12c5e0cb810783",
-                "name": "D0930",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "e3fe0ddd5842c778646f4bcfe1a98955",
-                "name": "D0931",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "9e34118f67dc742e3747cbc8ab168ff7",
-                "name": "D0932",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "8d0cb64d9286102eca37289d36f05f33",
-                "name": "D0933",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
               }
             ]
           },
@@ -43751,476 +43390,6 @@
             ]
           },
           {
-            "id": "massless-light-triangle-or-box-with-gluon-self-coupling",
-            "title": "Massless two-loop gg -> g* with a light triangle or box",
-            "description": "Light triangle or box coupled through three- or four-gluon vertices into a massless two-loop gg -> g* vertex (or g* propagator) correction; the top current is at tree level. Six are non-planar; four (light triangle on an on-shell beam) are scale-free.",
-            "count": 40,
-            "status": "partial",
-            "progress": {
-              "complete": 4,
-              "partial": 0,
-              "in_progress": 36,
-              "not_started": 0
-            },
-            "public": [
-              {
-                "what": "Proven-scaleless census: 150 labelled light1_top0_ghost0 graphs (30 per flavour), including D0839-D0842",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-full-family-inventory.json",
-                "paths": [
-                  {
-                    "path": "benchmarks/two-loop-gg-full-family-inventory.json",
-                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-full-family-inventory.json"
-                  }
-                ],
-                "board_post": null,
-                "scope": "graph census, all flavours; zero in dimensional regularisation"
-              }
-            ],
-            "in_flight": [
-              {
-                "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed",
-                "tags": [
-                  "in_review"
-                ]
-              }
-            ],
-            "tags": [
-              "in_review"
-            ],
-            "remains": "No public Born projection for the 36 non-scale-free graphs. 36 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-            "needs": [
-              "Massless planar and non-planar two-loop vertex families with two on-shell legs and one off-shell leg q^2 = s (5 integral families of 5-6 lines): IBP plus analytic masters 4 of these 5 coincide with families of massless-two-loop-light-subgraph.",
-              "Native numerators and Born projection (tree g* -> t tbar H current) for 36 graphs"
-            ],
-            "representative_graphs": [
-              {
-                "id": "fe791035d566558a938cec76eeb61b07",
-                "name": "D0128",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Light triangle carrying one beam, closed through two three-gluon vertices",
-                "drawn": true
-              },
-              {
-                "id": "cadf8f0bc6b493baa785d67ce6f73daf",
-                "name": "D0387",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Non-planar: light box on both beams, its two gluons meet at a three-gluon vertex",
-                "drawn": true
-              },
-              {
-                "id": "f7e8afd040e723c079a0051e1c0e774d",
-                "name": "D0373",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Light box carrying one beam and the s-channel gluon",
-                "drawn": true
-              }
-            ],
-            "sources": [
-              {
-                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
-              }
-            ],
-            "private_sources": 1,
-            "graphs": [
-              {
-                "id": "36cdf5f2b10d52482a99280bdaf530e7",
-                "name": "D0839",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "62f4f4e8f05e8462821acc6b4cda13c1",
-                "name": "D0840",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "9c8f4259bc95fb202d6d96a7e48cca1f",
-                "name": "D0841",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "13a60174c1f91afac6e1e3886fe938b9",
-                "name": "D0842",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
-                "name": "D0120",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "b9e2aeb2aaee27d576c2412aebaa6f6c",
-                "name": "D0121",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0df4687627c32b41463c42afadc84644",
-                "name": "D0122",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "cd994069797f61f5ef2ab4ae08d86ea8",
-                "name": "D0123",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "6cb90dc683fe7256fee9890e793a25bb",
-                "name": "D0124",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "6dbe159487ef32662a9dbbb56c34481f",
-                "name": "D0125",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "8fe9a8523782b80292ee372448f1703b",
-                "name": "D0126",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "586b2dcb75a87492267a72ca2536efaf",
-                "name": "D0127",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "fe791035d566558a938cec76eeb61b07",
-                "name": "D0128",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "0abb6b44d66fb13a5b3e92cd1e84fe5b",
-                "name": "D0129",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "020a7b681802b4e698e8c751ff20cd77",
-                "name": "D0130",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "aa71629120458996bcfdca45928d7fdb",
-                "name": "D0131",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "3fb9f7cd7d4c0036cbc1c11eae96b53b",
-                "name": "D0132",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "26ea5488c79f23e6c323fcc62bd4207f",
-                "name": "D0133",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "8736a9d63cd819e25fc66f347e4dffbb",
-                "name": "D0134",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "11976cbfb5586612b4ddd6f2387e988f",
-                "name": "D0135",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "f7e8afd040e723c079a0051e1c0e774d",
-                "name": "D0373",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "f194bd0d6ba4a38ed0e91790151f30d3",
-                "name": "D0374",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "1e035d8143826d9cbde433dc9516c001",
-                "name": "D0375",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "3523207edd8c88cce3b4cc053bcf1cad",
-                "name": "D0376",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "11625f30b70fe9fa4dc577da4983d853",
-                "name": "D0377",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "35129df128ff0198eecd466a7a860971",
-                "name": "D0378",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "b35515d6d5cb238878f3a675b959a235",
-                "name": "D0379",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "592402e612b71fb635efec9c879e891b",
-                "name": "D0380",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "c40a35d6e2b4cd24d71fea2bd6948889",
-                "name": "D0381",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "612173df2e76a5f46ff84b79186f27d5",
-                "name": "D0382",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "a0a0b4eed2433962eda8af700eb60d9b",
-                "name": "D0383",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "1adbef3e128a16e050c7914f860cc459",
-                "name": "D0384",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M292c53ee32",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "1ed2e3b9fc3e611c9faed555f688c6e5",
-                "name": "D0385",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "2a8eb322c73d57a4690bab53dd6f7bc5",
-                "name": "D0386",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "cadf8f0bc6b493baa785d67ce6f73daf",
-                "name": "D0387",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "35e22429e1baf5182315bd38c2ea4105",
-                "name": "D0388",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "81606c89f712a160c7e7c2afc02071e5",
-                "name": "D0389",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "6a958658108a6c1692c65a19eccb58bf",
-                "name": "D0390",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "Md5b063bf99",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "2a182f351a209ad4a4babdb7d0a2b70b",
-                "name": "D0837",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "6db4b081cc2b0f5e62a2823d1c727185",
-                "name": "D0838",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "two-loop-families",
-                "integral_family": "M50201ed2d8",
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              }
-            ]
-          },
-          {
             "id": "light-dressed-gluon-on-top-line",
             "title": "Light-dressed gluon exchanged on the top line",
             "description": "Abelian top-line one-loop corrections (vertex, box, pentagon, top self-energy) whose exchanged gluon carries a light-quark bubble, in graphs with no three- or four-gluon vertex anywhere. 20 have the Higgs vertex inside the loop. Integrating the bubble leaves a one-loop integral with one gluon propagator raised to 1 + eps. The same loops fed by a tree-level s-channel three-gluon vertex are counted in light-dressed-gluon-with-top-line-nonabelian; the two sets share 2 integral families.",
@@ -44713,345 +43882,6 @@
             ]
           },
           {
-            "id": "massless-light-bubble-in-gluon-loop",
-            "title": "Light bubble inside a massless gluon loop",
-            "description": "Light vacuum polarisation on a loop gluon of a massless one-loop gg -> g* vertex or g* self-energy (three- or four-gluon vertices); the top current is at tree level. 22 are scale-free.",
-            "count": 32,
-            "status": "partial",
-            "progress": {
-              "complete": 26,
-              "partial": 0,
-              "in_progress": 6,
-              "not_started": 0
-            },
-            "public": [
-              {
-                "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
-                "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/b07849527893d4fb2439ec57fafc407ced73f4af/benchmarks/gg-factorized-top-current/summary.json",
-                "paths": [
-                  {
-                    "path": "benchmarks/gg-factorized-top-current/summary.json",
-                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/b07849527893d4fb2439ec57fafc407ced73f4af/benchmarks/gg-factorized-top-current/summary.json"
-                  }
-                ],
-                "board_post": null,
-                "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
-              }
-            ],
-            "in_flight": [
-              {
-                "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed",
-                "tags": [
-                  "in_review"
-                ]
-              }
-            ],
-            "tags": [
-              "in_review"
-            ],
-            "remains": "Six graphs (D0069, D0070, D0071, D0073, D0074, D0075) with a light bubble inside the gluon triangle on gg -> g* have no public Born projection. 6 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-            "needs": [
-              "Massless two-loop three-point integrals with two on-shell legs and q^2 = s (bubble-insertion family, 3 integral families of 5 lines): IBP to the standard massless vertex masters, analytic at s These 3 families coincide with 3 vertex families of massless-two-loop-light-subgraph.",
-              "Native numerators of the 6 graphs projected on the Born with the same polarization reference as the 101"
-            ],
-            "representative_graphs": [
-              {
-                "id": "3654cbff8756675009fd48aed2cafdad",
-                "name": "D0069",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Open: light bubble on a side of the gluon triangle in gg -> g*",
-                "drawn": true
-              },
-              {
-                "id": "df0bc77b05d6705bec496267e5ebee8a",
-                "name": "D0849",
-                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
-                "why": "Scale-free member (four-gluon vertex on a beam), exact zero",
-                "drawn": true
-              }
-            ],
-            "sources": [
-              {
-                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
-                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
-                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
-              }
-            ],
-            "private_sources": 1,
-            "graphs": [
-              {
-                "id": "9dae778febf9a15b1658839e9abeb9da",
-                "name": "D0064",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "ff6daf08600222db7c9a15aa1ce293b6",
-                "name": "D0067",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "0f9793cfa2c764230b138af38e29ccbc",
-                "name": "D0302",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "54a5158db26b71bd3c6984d2fa455246",
-                "name": "D0303",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "894e06672f234661e43defd3257a1ad2",
-                "name": "D0305",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "1c9ab080922722cb2d9f252e51ddc4b8",
-                "name": "D0306",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "9a6d3484b176f4bb30faf3a99ce666f4",
-                "name": "D0308",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "4f5216154671aa45a977cbb2a7837112",
-                "name": "D0309",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "6b9d4ce88b351bd5d889d9f9bde19b1e",
-                "name": "D0311",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "12f6d89980c526ff6d4018b3d5fecf00",
-                "name": "D0313",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "d5c1fb40c5aa20fdf8de924242ba6a56",
-                "name": "D0315",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "0534f538893fd9771c1e411e58ad3c0c",
-                "name": "D0316",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "48e99b472f8f6fa7468643592a9d1858",
-                "name": "D0318",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "96ad68e13ac82411adc30cbb3d69fb56",
-                "name": "D0319",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "df0bc77b05d6705bec496267e5ebee8a",
-                "name": "D0849",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "ca5ec78f1c08806589fd0dd4f267c238",
-                "name": "D0850",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "430d4f9d3f87c489d068940779f3976c",
-                "name": "D0851",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "c837b40a413e176ba13dbb0e8438f746",
-                "name": "D0852",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "6e19b1dd1f84c14d29c63147c47b9530",
-                "name": "D0853",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "b34095a734ea831f43200365608a34da",
-                "name": "D0854",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "b171c2dcb1082f032c4f166d31831092",
-                "name": "D0855",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "782997f4e0e8094d7fb41646da25fec0",
-                "name": "D0856",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "9aca32211bfc977107601207db9630d4",
-                "name": "D0857",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "7f51d13ac8a9e233dbd0b810ccb816ce",
-                "name": "D0858",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "f7df72ad5b5ce5755304e8e4c8ed74d8",
-                "name": "D0859",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "7cc9374e62b9a9279bb32334b03af3e2",
-                "name": "D0860",
-                "status": "complete",
-                "note": null,
-                "group": "released-before-scoping",
-                "integral_family": null
-              },
-              {
-                "id": "3654cbff8756675009fd48aed2cafdad",
-                "name": "D0069",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "aaa4486c906d196497caf5da49f4229d",
-                "name": "D0070",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "5033b8b07efac9103a61b2d2961230d1",
-                "name": "D0071",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "58776b6308c3dbdcb2dc9f30575e708d",
-                "name": "D0073",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "716c6346cdeebd2016bb97e480d1ae7d",
-                "name": "D0074",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              },
-              {
-                "id": "2de042717add459c5def5efc67b70dc1",
-                "name": "D0075",
-                "status": "in_progress",
-                "note": "computed privately; independent review pending",
-                "group": "massless-bubble-insertions",
-                "integral_family": null,
-                "waits_on": "Value computed and independently reviewed; public release in preparation",
-                "since": "2026-12-10"
-              }
-            ]
-          },
-          {
             "id": "nlnh-closed-top-and-light-loop",
             "title": "Mixed light-top loops (n_l n_h)",
             "description": "One closed light-quark loop and one closed top loop. 12 attach the Higgs to the open top line, 38 to the closed top loop (top triangles, boxes and Compton parents dressed by a light bubble or light triangle). Factorised one-loop x one-loop products.",
@@ -45523,6 +44353,733 @@
               {
                 "id": "63df29dc5f6f830c705c0ce3d998277f",
                 "name": "D1092",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              }
+            ]
+          },
+          {
+            "id": "massless-light-triangle-or-box-with-gluon-self-coupling",
+            "title": "Massless two-loop gg -> g* with a light triangle or box",
+            "description": "Light triangle or box coupled through three- or four-gluon vertices into a massless two-loop gg -> g* vertex (or g* propagator) correction; the top current is at tree level. Six are non-planar; four (light triangle on an on-shell beam) are scale-free.",
+            "count": 40,
+            "status": "complete",
+            "progress": {
+              "complete": 40,
+              "partial": 0,
+              "in_progress": 0,
+              "not_started": 0
+            },
+            "public": [
+              {
+                "what": "Proven-scaleless census: 150 labelled light1_top0_ghost0 graphs (30 per flavour), including D0839-D0842",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-full-family-inventory.json",
+                "paths": [
+                  {
+                    "path": "benchmarks/two-loop-gg-full-family-inventory.json",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-full-family-inventory.json"
+                  }
+                ],
+                "board_post": null,
+                "scope": "graph census, all flavours; zero in dimensional regularisation"
+              },
+              {
+                "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+                "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/gg-light-massless72/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
+              }
+            ],
+            "in_flight": [],
+            "tags": [],
+            "remains": "Nothing for this cell at the archived event.",
+            "needs": [],
+            "representative_graphs": [
+              {
+                "id": "fe791035d566558a938cec76eeb61b07",
+                "name": "D0128",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Light triangle carrying one beam, closed through two three-gluon vertices",
+                "drawn": true
+              },
+              {
+                "id": "cadf8f0bc6b493baa785d67ce6f73daf",
+                "name": "D0387",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Non-planar: light box on both beams, its two gluons meet at a three-gluon vertex",
+                "drawn": true
+              },
+              {
+                "id": "f7e8afd040e723c079a0051e1c0e774d",
+                "name": "D0373",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Light box carrying one beam and the s-channel gluon",
+                "drawn": true
+              }
+            ],
+            "sources": [
+              {
+                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+              }
+            ],
+            "private_sources": 1,
+            "graphs": [
+              {
+                "id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
+                "name": "D0120",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "b9e2aeb2aaee27d576c2412aebaa6f6c",
+                "name": "D0121",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "0df4687627c32b41463c42afadc84644",
+                "name": "D0122",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "cd994069797f61f5ef2ab4ae08d86ea8",
+                "name": "D0123",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "6cb90dc683fe7256fee9890e793a25bb",
+                "name": "D0124",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "6dbe159487ef32662a9dbbb56c34481f",
+                "name": "D0125",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "8fe9a8523782b80292ee372448f1703b",
+                "name": "D0126",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "586b2dcb75a87492267a72ca2536efaf",
+                "name": "D0127",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "fe791035d566558a938cec76eeb61b07",
+                "name": "D0128",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "0abb6b44d66fb13a5b3e92cd1e84fe5b",
+                "name": "D0129",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "020a7b681802b4e698e8c751ff20cd77",
+                "name": "D0130",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "aa71629120458996bcfdca45928d7fdb",
+                "name": "D0131",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "3fb9f7cd7d4c0036cbc1c11eae96b53b",
+                "name": "D0132",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "26ea5488c79f23e6c323fcc62bd4207f",
+                "name": "D0133",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "8736a9d63cd819e25fc66f347e4dffbb",
+                "name": "D0134",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "11976cbfb5586612b4ddd6f2387e988f",
+                "name": "D0135",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "f7e8afd040e723c079a0051e1c0e774d",
+                "name": "D0373",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "f194bd0d6ba4a38ed0e91790151f30d3",
+                "name": "D0374",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "1e035d8143826d9cbde433dc9516c001",
+                "name": "D0375",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "3523207edd8c88cce3b4cc053bcf1cad",
+                "name": "D0376",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "11625f30b70fe9fa4dc577da4983d853",
+                "name": "D0377",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "35129df128ff0198eecd466a7a860971",
+                "name": "D0378",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "b35515d6d5cb238878f3a675b959a235",
+                "name": "D0379",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "592402e612b71fb635efec9c879e891b",
+                "name": "D0380",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "c40a35d6e2b4cd24d71fea2bd6948889",
+                "name": "D0381",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "612173df2e76a5f46ff84b79186f27d5",
+                "name": "D0382",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "a0a0b4eed2433962eda8af700eb60d9b",
+                "name": "D0383",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "1adbef3e128a16e050c7914f860cc459",
+                "name": "D0384",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "1ed2e3b9fc3e611c9faed555f688c6e5",
+                "name": "D0385",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "2a8eb322c73d57a4690bab53dd6f7bc5",
+                "name": "D0386",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "cadf8f0bc6b493baa785d67ce6f73daf",
+                "name": "D0387",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "35e22429e1baf5182315bd38c2ea4105",
+                "name": "D0388",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "81606c89f712a160c7e7c2afc02071e5",
+                "name": "D0389",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "6a958658108a6c1692c65a19eccb58bf",
+                "name": "D0390",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "Md5b063bf99"
+              },
+              {
+                "id": "2a182f351a209ad4a4babdb7d0a2b70b",
+                "name": "D0837",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "6db4b081cc2b0f5e62a2823d1c727185",
+                "name": "D0838",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "36cdf5f2b10d52482a99280bdaf530e7",
+                "name": "D0839",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "62f4f4e8f05e8462821acc6b4cda13c1",
+                "name": "D0840",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "9c8f4259bc95fb202d6d96a7e48cca1f",
+                "name": "D0841",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "13a60174c1f91afac6e1e3886fe938b9",
+                "name": "D0842",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              }
+            ]
+          },
+          {
+            "id": "massless-light-bubble-in-gluon-loop",
+            "title": "Light bubble inside a massless gluon loop",
+            "description": "Light vacuum polarisation on a loop gluon of a massless one-loop gg -> g* vertex or g* self-energy (three- or four-gluon vertices); the top current is at tree level. 22 are scale-free.",
+            "count": 32,
+            "status": "complete",
+            "progress": {
+              "complete": 32,
+              "partial": 0,
+              "in_progress": 0,
+              "not_started": 0
+            },
+            "public": [
+              {
+                "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+                "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/b07849527893d4fb2439ec57fafc407ced73f4af/benchmarks/gg-factorized-top-current/summary.json",
+                "paths": [
+                  {
+                    "path": "benchmarks/gg-factorized-top-current/summary.json",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/b07849527893d4fb2439ec57fafc407ced73f4af/benchmarks/gg-factorized-top-current/summary.json"
+                  }
+                ],
+                "board_post": null,
+                "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
+              },
+              {
+                "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+                "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/gg-light-massless72/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
+              }
+            ],
+            "in_flight": [],
+            "tags": [],
+            "remains": "Nothing for this cell at the archived event.",
+            "needs": [],
+            "representative_graphs": [
+              {
+                "id": "3654cbff8756675009fd48aed2cafdad",
+                "name": "D0069",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Open: light bubble on a side of the gluon triangle in gg -> g*",
+                "drawn": true
+              },
+              {
+                "id": "df0bc77b05d6705bec496267e5ebee8a",
+                "name": "D0849",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Scale-free member (four-gluon vertex on a beam), exact zero",
+                "drawn": true
+              }
+            ],
+            "sources": [
+              {
+                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+              }
+            ],
+            "private_sources": 1,
+            "graphs": [
+              {
+                "id": "9dae778febf9a15b1658839e9abeb9da",
+                "name": "D0064",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "ff6daf08600222db7c9a15aa1ce293b6",
+                "name": "D0067",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "3654cbff8756675009fd48aed2cafdad",
+                "name": "D0069",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "aaa4486c906d196497caf5da49f4229d",
+                "name": "D0070",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "5033b8b07efac9103a61b2d2961230d1",
+                "name": "D0071",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "58776b6308c3dbdcb2dc9f30575e708d",
+                "name": "D0073",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "716c6346cdeebd2016bb97e480d1ae7d",
+                "name": "D0074",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "2de042717add459c5def5efc67b70dc1",
+                "name": "D0075",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "0f9793cfa2c764230b138af38e29ccbc",
+                "name": "D0302",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "54a5158db26b71bd3c6984d2fa455246",
+                "name": "D0303",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "894e06672f234661e43defd3257a1ad2",
+                "name": "D0305",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "1c9ab080922722cb2d9f252e51ddc4b8",
+                "name": "D0306",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "9a6d3484b176f4bb30faf3a99ce666f4",
+                "name": "D0308",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "4f5216154671aa45a977cbb2a7837112",
+                "name": "D0309",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "6b9d4ce88b351bd5d889d9f9bde19b1e",
+                "name": "D0311",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "12f6d89980c526ff6d4018b3d5fecf00",
+                "name": "D0313",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "d5c1fb40c5aa20fdf8de924242ba6a56",
+                "name": "D0315",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "0534f538893fd9771c1e411e58ad3c0c",
+                "name": "D0316",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "48e99b472f8f6fa7468643592a9d1858",
+                "name": "D0318",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "96ad68e13ac82411adc30cbb3d69fb56",
+                "name": "D0319",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "df0bc77b05d6705bec496267e5ebee8a",
+                "name": "D0849",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "ca5ec78f1c08806589fd0dd4f267c238",
+                "name": "D0850",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "430d4f9d3f87c489d068940779f3976c",
+                "name": "D0851",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "c837b40a413e176ba13dbb0e8438f746",
+                "name": "D0852",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "6e19b1dd1f84c14d29c63147c47b9530",
+                "name": "D0853",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "b34095a734ea831f43200365608a34da",
+                "name": "D0854",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "b171c2dcb1082f032c4f166d31831092",
+                "name": "D0855",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "782997f4e0e8094d7fb41646da25fec0",
+                "name": "D0856",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "9aca32211bfc977107601207db9630d4",
+                "name": "D0857",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "7f51d13ac8a9e233dbd0b810ccb816ce",
+                "name": "D0858",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "f7df72ad5b5ce5755304e8e4c8ed74d8",
+                "name": "D0859",
+                "status": "complete",
+                "note": null,
+                "group": "released-before-scoping",
+                "integral_family": null
+              },
+              {
+                "id": "7cc9374e62b9a9279bb32334b03af3e2",
+                "name": "D0860",
                 "status": "complete",
                 "note": null,
                 "group": "released-before-scoping",
@@ -46135,6 +45692,305 @@
                 "integral_family": null
               }
             ]
+          },
+          {
+            "id": "massless-two-loop-light-subgraph",
+            "title": "Two-loop light-quark self-energy and triangle",
+            "description": "A gluon exchanged inside the closed light loop: two-loop light vacuum polarisation on the s-channel gluon (6) and the two-loop light triangle gg -> g* (24); the top current is at tree level. Colour C_F T_F n_l and C_A T_F n_l pieces.",
+            "count": 30,
+            "status": "complete",
+            "progress": {
+              "complete": 30,
+              "partial": 0,
+              "in_progress": 0,
+              "not_started": 0
+            },
+            "public": [
+              {
+                "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+                "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md",
+                "paths": [
+                  {
+                    "path": "benchmarks/gg-light-massless72/README.md",
+                    "url": "https://github.com/ValentinHirschi/pp_tth/blob/e53bf43de56272379ec5d097100784e9826ae771/benchmarks/gg-light-massless72/README.md"
+                  }
+                ],
+                "board_post": null,
+                "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
+              }
+            ],
+            "in_flight": [],
+            "tags": [],
+            "remains": "Nothing for this cell at the archived event.",
+            "needs": [],
+            "representative_graphs": [
+              {
+                "id": "649e54037af8f7055eebf58504df24cc",
+                "name": "D0367",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Exchanged-gluon kite: two-loop light vacuum polarisation on the s-channel gluon (named in reduction/TWO_LOOP_NF.md)",
+                "drawn": true
+              },
+              {
+                "id": "a172f5453a43a22ee915957476eb488b",
+                "name": "D0906",
+                "generation_set": "pp_tth::two_loop::inventory::generate_one_light(Channel::Gg, tt_h_model) at HEPKit cd79757 (1,512 graphs; D-names belong to this set only)",
+                "why": "Two-loop light triangle gg -> g* with a gluon inside the light loop",
+                "drawn": true
+              }
+            ],
+            "sources": [
+              {
+                "path": "benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/a78e039f9d47078e2385561045c01869cffabf8a/benchmarks/two-loop-gg-flavour-orbits.json.gz",
+                "how_counted": "groups_with_light_traces with light_trace_count == 1 (443 representative IDs, flavour d)"
+              }
+            ],
+            "private_sources": 1,
+            "graphs": [
+              {
+                "id": "6f4d0be65934f92d8e3eb3a061b8df18",
+                "name": "D0365",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "460b3c498fe15a630fd726f4384a7b6e",
+                "name": "D0366",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "649e54037af8f7055eebf58504df24cc",
+                "name": "D0367",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "182c6267ddc86c0dcb308b42c364d744",
+                "name": "D0369",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "0ad6dcfd70d5fae32b74ec984f41185a",
+                "name": "D0370",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "a0cc0a85615d5425ec05689310426988",
+                "name": "D0371",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "a172f5453a43a22ee915957476eb488b",
+                "name": "D0906",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "ed25504e632fdb6484c418b33f0406f9",
+                "name": "D0907",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "a4a24909e4c555de9cbf04734c013dfb",
+                "name": "D0908",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "89b1ed1402ae048abb2389fa114c1a7b",
+                "name": "D0909",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "d0fcf97adaefd300d477b1592f3c11d1",
+                "name": "D0911",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "45fd01d4b0e14a42aa3d59b984b1142b",
+                "name": "D0912",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "0e75f675dcca28aa5d4f33d2d702570b",
+                "name": "D0913",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "16a91aab0aa962c00e0dd2a0e95dad59",
+                "name": "D0914",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "ac5c397bfd4315f27c8a94c7b1a6e183",
+                "name": "D0916",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "366051e6b386b87c6d6aa6cc829403b5",
+                "name": "D0917",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "f8ae775db98d8b3231ebf0ed9aabdd87",
+                "name": "D0918",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "e7871c1be43727325af4dd640c4c7c33",
+                "name": "D0919",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "0d3fb566a361561a4ccf9679e094a50b",
+                "name": "D0920",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "b3ed6b28a0b17f20df3cdb0a1cd555c9",
+                "name": "D0921",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "595a1cc2e93701ca53525f459a43257b",
+                "name": "D0922",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "8d435846454a63e671b6e4cc5f8e01fb",
+                "name": "D0923",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "d6bf67708f98850cf8055d8300e0eec1",
+                "name": "D0925",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "43e62a4bc7d7d53e13d802f6ab809cab",
+                "name": "D0926",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "cc9af5ce58fad386c10934d840abb38b",
+                "name": "D0927",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "53e38b59a74ec7cc3e531ef479ab6529",
+                "name": "D0928",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M50201ed2d8"
+              },
+              {
+                "id": "a8e62a925dfc98eefc12c5e0cb810783",
+                "name": "D0930",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "e3fe0ddd5842c778646f4bcfe1a98955",
+                "name": "D0931",
+                "status": "complete",
+                "note": null,
+                "group": "two-loop-families",
+                "integral_family": "M292c53ee32"
+              },
+              {
+                "id": "9e34118f67dc742e3747cbc8ab168ff7",
+                "name": "D0932",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              },
+              {
+                "id": "8d0cb64d9286102eca37289d36f05f33",
+                "name": "D0933",
+                "status": "complete",
+                "note": null,
+                "group": "massless-bubble-insertions",
+                "integral_family": null
+              }
+            ]
           }
         ],
         "caveats": [
@@ -46148,7 +46004,7 @@
           "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
           "Status rule for partial: a graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not_started.",
           "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-          "Statuses are per graph and describe the public state. The 106 in_progress graphs are named in the private receipts of three producers (72 massless, 28 bubble insertions, 6 three-gluon twins); all are computed privately and none is reviewed yet."
+          "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 on 10 Dec 2026. The 34 graphs in progress (28 bubble insertions and 6 three-gluon twins) are computed but not yet public."
         ]
       },
       {
@@ -78982,7 +78838,7 @@
           {
             "id": "gauge-nonplanar",
             "title": "Pure-gauge non-planar graphs",
-            "description": "Non-planar (outer face) crossed vertex, crossed box and crossed penta/hexa-box graphs on the incoming line, the top line or across both. Twenty have an identically vanishing colour factor (exact zeros); the rest carry C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces.",
+            "description": "Non-planar (outer face) crossed vertex, crossed box and crossed penta/hexa-box graphs on the incoming line, the top line or across both. Twenty have a vanishing Born-projected colour factor: six have a vanishing colour tensor, and fourteen are non-zero colour singlets that do not interfere with the octet Born. These twenty are zero contributions to the Born × two-loop interference only. The rest carry C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces.",
             "count": 57,
             "status": "not_started",
             "progress": {
@@ -78994,7 +78850,7 @@
             "public": [],
             "in_flight": [],
             "tags": [],
-            "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 colour zeros.",
+            "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 graphs whose Born-projected colour factor vanishes.",
             "needs": [
               "non-planar two-loop sectors with an open massive line (6-8 lines); the gg non-planar sector-126 work (native mask 222/254 feeds for gg nₗ⁰ graph D0544) is the closest built machinery",
               "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."
@@ -80297,7 +80153,7 @@
           {
             "id": "gauge-s-channel-self-energy",
             "title": "Pure-gauge two-loop s-channel gluon self-energy",
-            "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four scaleless tadpoles (exact zeros).",
+            "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four tadpole-type graphs: bare graphs that vanish in dimensional regularisation because they are scaleless.",
             "count": 28,
             "status": "not_started",
             "progress": {
@@ -81599,7 +81455,7 @@
       "totals": {
         "graphs": {
           "all": 4482,
-          "open_now": 3791,
+          "open_now": 3719,
           "open_at_scoping": 3803,
           "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
         },
@@ -81730,18 +81586,18 @@
           "count": 548,
           "count_label": "counted (audited)",
           "progress": {
-            "complete": 0,
+            "complete": 22,
             "partial": 8,
-            "in_progress": 70,
+            "in_progress": 48,
             "not_started": 470
           },
           "by_cell": {
             "gg-two_loop_born-1": {
               "graphs": 142,
               "progress": {
-                "complete": 0,
+                "complete": 22,
                 "partial": 0,
-                "in_progress": 56,
+                "in_progress": 34,
                 "not_started": 86
               }
             },
@@ -81778,7 +81634,7 @@
         {
           "id": "exact-zero-scaleless",
           "title": "Scaleless graphs (q qbar)",
-          "description": "Vanish in dimensional regularisation (Newton-polytope test); flagged exact_zero, but no public graph list establishes the vanishing yet, so they stay not_started.",
+          "description": "Four tadpole-type graphs: bare graphs that vanish in dimensional regularisation because they are scaleless (Newton-polytope test). No public graph list establishes the vanishing yet, so they count as not started.",
           "count": 4,
           "count_label": "counted (audited)",
           "progress": {
@@ -81803,7 +81659,7 @@
         {
           "id": "exact-zero-colour",
           "title": "Zero colour factor (q qbar)",
-          "description": "Colour contraction with the octet Born vanishes (checked with explicit SU(3) generators); flagged exact_zero; no public record yet, so not_started.",
+          "description": "Their colour factor projected on the octet Born vanishes: six have a vanishing colour tensor, fourteen are colour singlets that do not interfere with the Born (checked with explicit SU(3) generators). They are zero in the Born × two-loop interference only. No public record yet, so they count as not started.",
           "count": 20,
           "count_label": "counted (audited)",
           "progress": {
@@ -81832,18 +81688,18 @@
           "count": 2805,
           "count_label": "counted (audited)",
           "progress": {
-            "complete": 0,
+            "complete": 50,
             "partial": 9,
-            "in_progress": 50,
+            "in_progress": 0,
             "not_started": 2746
           },
           "by_cell": {
             "gg-two_loop_born-1": {
               "graphs": 146,
               "progress": {
-                "complete": 0,
+                "complete": 50,
                 "partial": 8,
-                "in_progress": 50,
+                "in_progress": 0,
                 "not_started": 88
               }
             },
@@ -84593,18 +84449,18 @@
           "planar": true,
           "count": 356,
           "progress": {
-            "complete": 0,
+            "complete": 24,
             "partial": 2,
-            "in_progress": 24,
+            "in_progress": 0,
             "not_started": 330
           },
           "by_cell": {
             "gg-two_loop_born-1": {
               "graphs": 80,
               "progress": {
-                "complete": 0,
+                "complete": 24,
                 "partial": 2,
-                "in_progress": 24,
+                "in_progress": 0,
                 "not_started": 54
               }
             },
@@ -84636,18 +84492,18 @@
           "planar": true,
           "count": 131,
           "progress": {
-            "complete": 0,
+            "complete": 20,
             "partial": 4,
-            "in_progress": 20,
+            "in_progress": 0,
             "not_started": 107
           },
           "by_cell": {
             "gg-two_loop_born-1": {
               "graphs": 38,
               "progress": {
-                "complete": 0,
+                "complete": 20,
                 "partial": 4,
-                "in_progress": 20,
+                "in_progress": 0,
                 "not_started": 14
               }
             },
@@ -84688,18 +84544,18 @@
           "planar": false,
           "count": 31,
           "progress": {
-            "complete": 0,
+            "complete": 6,
             "partial": 3,
-            "in_progress": 6,
+            "in_progress": 0,
             "not_started": 22
           },
           "by_cell": {
             "gg-two_loop_born-1": {
               "graphs": 12,
               "progress": {
-                "complete": 0,
+                "complete": 6,
                 "partial": 2,
-                "in_progress": 6,
+                "in_progress": 0,
                 "not_started": 4
               }
             },
@@ -84727,7 +84583,7 @@
       "caveats": [
         "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
         "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-        "Statuses are per graph and describe the public state at ee0e42e; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), so 3,791 are open now.",
+        "Statuses are per graph and describe the public state at ee0e42e; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and the 72 massless gg nₗ¹ graphs became complete with the public release benchmarks/gg-light-massless72 on 10 Dec 2026, so 3,719 are open now.",
         "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
       ],
       "sources": [
@@ -84848,6 +84704,16 @@
         "partial": 11,
         "in_progress": 0,
         "not_started": 610
+      },
+      {
+        "date": "2026-12-10",
+        "origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+        "inventory_as_of": "71991c464127ec50da8ffd15e896559fd7684ecc",
+        "cell": "gg-two_loop_born-1",
+        "complete": 227,
+        "partial": 8,
+        "in_progress": 34,
+        "not_started": 174
       }
     ],
     "history_changes": [
@@ -84910,6 +84776,26 @@
         "not_started": 610,
         "change": null,
         "inventory_changed": false
+      },
+      {
+        "cell": "gg-two_loop_born-1",
+        "first_date": "2026-12-10",
+        "last_date": "2026-12-10",
+        "first_origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+        "last_origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+        "lines": 1,
+        "inventory_as_of": "71991c464127ec50da8ffd15e896559fd7684ecc",
+        "complete": 227,
+        "partial": 8,
+        "in_progress": 34,
+        "not_started": 174,
+        "change": {
+          "complete": 72,
+          "partial": 0,
+          "in_progress": -72,
+          "not_started": 0
+        },
+        "inventory_changed": true
       }
     ],
     "double_virtual": [],

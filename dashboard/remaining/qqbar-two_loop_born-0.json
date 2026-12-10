@@ -869,7 +869,7 @@
   {
    "id": "gauge-s-channel-self-energy",
    "title": "Pure-gauge two-loop s-channel gluon self-energy",
-   "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four scaleless tadpoles (exact zeros).",
+   "description": "Two-loop gluon and ghost polarisation of the s-channel gluon (massless), q qbar on one vertex, tree top line. Colour C_A^2. Includes four tadpole-type graphs: bare graphs that vanish in dimensional regularisation because they are scaleless.",
    "count": 28,
    "status": "not_started",
    "progress": {
@@ -1544,7 +1544,7 @@
   {
    "id": "gauge-nonplanar",
    "title": "Pure-gauge non-planar graphs",
-   "description": "Non-planar (outer face) crossed vertex, crossed box and crossed penta/hexa-box graphs on the incoming line, the top line or across both. Twenty have an identically vanishing colour factor (exact zeros); the rest carry C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces.",
+   "description": "Non-planar (outer face) crossed vertex, crossed box and crossed penta/hexa-box graphs on the incoming line, the top line or across both. Twenty have a vanishing Born-projected colour factor: six have a vanishing colour tensor, and fourteen are non-zero colour singlets that do not interfere with the octet Born. These twenty are zero contributions to the Born × two-loop interference only. The rest carry C_F^2, C_F C_A, C_A^2 with 1/N_c^2 pieces.",
    "count": 57,
    "status": "not_started",
    "progress": {
@@ -1581,7 +1581,7 @@
     "20 exact zeros (D129, D137, D172, D173, D187, D199, D242, D244, D252, D254, D262, D264, D275, D276, D281, D282, D292, D298, D306, D310) are established from the graphs in this inventory's private evidence (colour algebra or native scaleless test) but are not yet recorded publicly, so under the item-9 rule they are not counted complete."
    ],
    "in_flight": [],
-   "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 colour zeros.",
+   "remains": "Finite Born interference of the 37 non-zero graphs; a public record of the 20 graphs whose Born-projected colour factor vanishes.",
    "needs": [
     "non-planar two-loop sectors with an open massive line (6-8 lines); the gg non-planar sector-126 work (native mask 222/254 feeds for gg nₗ⁰ graph D0544) is the closest built machinery",
     "Integral families are shared with gg: both channels have massless p1, p2, massive t, tbar and H, so every q qbar denominator set also occurs in gg (a q qbar g* vertex is a pinch of the gg three-gluon fusion); numerators, colour and the massless quark propagators of the incoming line are quark specific."

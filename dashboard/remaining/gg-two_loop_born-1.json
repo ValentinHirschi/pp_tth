@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
-  "utc": "2026-12-10T07:47:08Z"
+  "origin_main": "71991c464127ec50da8ffd15e896559fd7684ecc",
+  "utc": "2026-12-10T09:39:23Z"
  },
  "unit": "graphs",
  "total": {
@@ -436,11 +436,11 @@
    "title": "Light bubble inside a massless gluon loop",
    "description": "Light vacuum polarisation on a loop gluon of a massless one-loop gg -> g* vertex or g* self-energy (three- or four-gluon vertices); the top current is at tree level. 22 are scale-free.",
    "count": 32,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 26,
+    "complete": 32,
     "partial": 0,
-    "in_progress": 6,
+    "in_progress": 0,
     "not_started": 0
    },
    "public": [
@@ -450,18 +450,18 @@
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
      "scope": "500 GeV archived event, bare HV Feynman gauge, per light flavour, 16 helicities and SU(3) summed, raw and exp(2 gamma_E eps) measures"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+     "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+     "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+     "path": "benchmarks/gg-light-massless72/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
     }
    ],
-   "remains": "Six graphs (D0069, D0070, D0071, D0073, D0074, D0075) with a light bubble inside the gluon triangle on gg -> g* have no public Born projection. 6 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-   "needs": [
-    "Massless two-loop three-point integrals with two on-shell legs and q^2 = s (bubble-insertion family, 3 integral families of 5 lines): IBP to the standard massless vertex masters, analytic at s These 3 families coincide with 3 vertex families of massless-two-loop-light-subgraph.",
-    "Native numerators of the 6 graphs projected on the Born with the same polarization reference as the 101"
-   ],
+   "in_flight": [],
+   "remains": "Nothing for this cell at the archived event.",
+   "needs": [],
    "representative_graphs": [
     {
      "id": "3654cbff8756675009fd48aed2cafdad",
@@ -681,11 +681,11 @@
    "title": "Massless two-loop gg -> g* with a light triangle or box",
    "description": "Light triangle or box coupled through three- or four-gluon vertices into a massless two-loop gg -> g* vertex (or g* propagator) correction; the top current is at tree level. Six are non-planar; four (light triangle on an on-shell beam) are scale-free.",
    "count": 40,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 4,
+    "complete": 40,
     "partial": 0,
-    "in_progress": 36,
+    "in_progress": 0,
     "not_started": 0
    },
    "public": [
@@ -695,18 +695,18 @@
      "path": "benchmarks/two-loop-gg-full-family-inventory.json",
      "board_post": null,
      "scope": "graph census, all flavours; zero in dimensional regularisation"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+     "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+     "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+     "path": "benchmarks/gg-light-massless72/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
     }
    ],
-   "remains": "No public Born projection for the 36 non-scale-free graphs. 36 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-   "needs": [
-    "Massless planar and non-planar two-loop vertex families with two on-shell legs and one off-shell leg q^2 = s (5 integral families of 5-6 lines): IBP plus analytic masters 4 of these 5 coincide with families of massless-two-loop-light-subgraph.",
-    "Native numerators and Born projection (tree g* -> t tbar H current) for 36 graphs"
-   ],
+   "in_flight": [],
+   "remains": "Nothing for this cell at the archived event.",
+   "needs": [],
    "representative_graphs": [
     {
      "id": "fe791035d566558a938cec76eeb61b07",
@@ -833,25 +833,25 @@
    "title": "Two-loop light-quark self-energy and triangle",
    "description": "A gluon exchanged inside the closed light loop: two-loop light vacuum polarisation on the s-channel gluon (6) and the two-loop light triangle gg -> g* (24); the top current is at tree level. Colour C_F T_F n_l and C_A T_F n_l pieces.",
    "count": 30,
-   "status": "in_progress",
+   "status": "complete",
    "progress": {
-    "complete": 0,
+    "complete": 30,
     "partial": 0,
-    "in_progress": 30,
+    "in_progress": 0,
     "not_started": 0
    },
-   "public": [],
-   "in_flight": [
+   "public": [
     {
-     "what": "bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type incl. 6 non-planar, the latter through exact colour zeros): computed privately for all 72; not yet reviewed"
+     "what": "Bare Born interference of the 72 massless single-scale gg n_l^1 graphs (12 self-energy type, 60 gg -> g* vertex type, 6 of them non-planar and zero through their colour factor): per-graph values with an independent review and a standard-library verifier",
+     "commit": "e53bf43de56272379ec5d097100784e9826ae771",
+     "path": "benchmarks/gg-light-massless72/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, bare, HV Feynman gauge, the polarisation reference of the 101 release (per-graph values depend on it; only full sums do not), eps^-4 to eps^1, raw and exp(2 gamma_E eps) measures; no channel-level pole check"
     }
    ],
-   "remains": "No public Born projection. The two-loop massless gluon self-energy is textbook; the two-loop light triangle needs the massless gg -> g* vertex with an internal gluon. 30 graphs (massless-72) computed privately: they count as in_progress until a reviewed public release.",
-   "needs": [
-    "Two-loop massless self-energy at q^2 = s: the kite (5 lines) and its 4-line repeated-quark subsector (2 denominator sets, 1 maximal), analytic",
-    "Two-loop massless vertex families with an internal gluon in the light loop (6 denominator sets of 5-6 lines, 3 maximal), analytic masters at q^2 = s",
-    "Born projection with the tree g* -> t tbar H current for 30 graphs"
-   ],
+   "in_flight": [],
+   "remains": "Nothing for this cell at the archived event.",
+   "needs": [],
    "representative_graphs": [
     {
      "id": "649e54037af8f7055eebf58504df24cc",
@@ -1640,9 +1640,9 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 155,
+   "complete": 227,
    "partial": 8,
-   "in_progress": 106,
+   "in_progress": 34,
    "not_started": 174
   },
   "reconciliation": [
@@ -1710,10 +1710,10 @@
   "exact_zero_complete": 30
  },
  "closing_set": {
-  "statement": "At the archived 500 GeV event 288 graphs lack a public finite Born interference (8 partial, 280 not started). They use 151 distinct fixed-label integral families, 17 maximal under exact containment allowing loop-momentum changes (no crossings); 50 of the 151 equal or lie inside the 4 families of the partial graphs (46 strictly inside). Of the 280 not started at audit time, 106 have been computed privately by three producers (72 massless, 28 bubble insertions incl. the s-channel boxes D0431 and D0432, 6 three-gluon twins) and count as in_progress until reviewed and public; 174 remain not_started.",
+  "statement": "At the archived 500 GeV event 288 graphs lack a public finite Born interference (8 partial, 280 not started). They use 151 distinct fixed-label integral families, 17 maximal under exact containment allowing loop-momentum changes (no crossings); 50 of the 151 equal or lie inside the 4 families of the partial graphs (46 strictly inside). Of the 280 not started at audit time, 106 have been computed privately by three producers (72 massless, 28 bubble insertions incl. the s-channel boxes D0431 and D0432, 6 three-gluon twins) and count as in_progress until reviewed and public; 174 remain not_started. Since then the 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 (10 Dec 2026), so 216 graphs lack a public finite Born interference (8 partial, 34 in progress, 174 not started).",
   "ingredients": [
    "Native all-helicity numerators and Born projection, in the polarization reference of the 101 release, for the 280 graphs without any public projection (only D0934-D0939 and D0409/D0410 have public numerator fits).",
-   "Massless two-loop gg -> g* vertex and g* self-energy integrals at q^2 = s (9 distinct families, 4-6 lines, no top line; the per-family lists sum to 16 because the bubble-insertion and light-triangle families coincide with families of the two-loop light subgraphs): IBP plus masters of massless two-loop form-factor type (analytic results are standard in the literature; no repository source is cited here); closes the 72 open massless graphs.",
+   "Massless two-loop gg -> g* vertex and g* self-energy integrals at q^2 = s (9 distinct families, 4-6 lines, no top line; the per-family lists sum to 16 because the bubble-insertion and light-triangle families coincide with families of the two-loop light subgraphs): IBP plus masters of massless two-loop form-factor type (analytic results are standard in the literature; no repository source is cited here); closed the 72 massless graphs with the public release benchmarks/gg-light-massless72.",
    "One-loop reductions with an eps-shifted gluon index after integrating the light bubble (98 distinct families, 2 shared between the abelian and non-abelian sets, up to the four-top pentagon), plus the corresponding one-loop masters: closes the 120 open light-dressed gluon graphs.",
    "Full IBP and masters of the light-triangle families with top lines (35 families; four 8-line families have three top lines and need new boundaries): closes 76 open + 2 partial triangle graphs.",
    "Completion of the three 8-line two-top light-box families (10,672 direct keys, induced higher-sector weights, parent-247 rows 5-10, 17, 22, mask 254, mask 220 rank 6, exterior parents) and the six 7-line one-top families of the 12 Higgs-outside boxes."
@@ -1730,7 +1730,7 @@
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
   "Status rule for partial: a graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not_started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-  "Statuses are per graph and describe the public state. The 106 in_progress graphs are named in the private receipts of three producers (72 massless, 28 bubble insertions, 6 three-gluon twins); all are computed privately and none is reviewed yet."
+  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72 on 10 Dec 2026. The 34 graphs in progress (28 bubble insertions and 6 three-gluon twins) are computed but not yet public."
  ],
  "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
  "graph_references": [

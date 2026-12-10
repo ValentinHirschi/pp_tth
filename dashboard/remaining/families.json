@@ -20,9 +20,9 @@
   "gg-two_loop_born-1": {
    "graphs": 443,
    "progress": {
-    "complete": 155,
+    "complete": 227,
     "partial": 8,
-    "in_progress": 106,
+    "in_progress": 34,
     "not_started": 174
    }
   },
@@ -57,7 +57,7 @@
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 3791,
+   "open_now": 3719,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -192,18 +192,18 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 22,
     "partial": 8,
-    "in_progress": 70,
+    "in_progress": 48,
     "not_started": 470
    },
    "by_cell": {
     "gg-two_loop_born-1": {
      "graphs": 142,
      "progress": {
-      "complete": 0,
+      "complete": 22,
       "partial": 0,
-      "in_progress": 56,
+      "in_progress": 34,
       "not_started": 86
      }
     },
@@ -239,7 +239,7 @@
   {
    "id": "exact-zero-scaleless",
    "title": "Scaleless graphs (q qbar)",
-   "description": "Vanish in dimensional regularisation (Newton-polytope test); flagged exact_zero, but no public graph list establishes the vanishing yet, so they stay not_started.",
+   "description": "Four tadpole-type graphs: bare graphs that vanish in dimensional regularisation because they are scaleless (Newton-polytope test). No public graph list establishes the vanishing yet, so they count as not started.",
    "unit": "graphs",
    "count": 4,
    "count_label": "counted (audited)",
@@ -266,7 +266,7 @@
   {
    "id": "exact-zero-colour",
    "title": "Zero colour factor (q qbar)",
-   "description": "Colour contraction with the octet Born vanishes (checked with explicit SU(3) generators); flagged exact_zero; no public record yet, so not_started.",
+   "description": "Their colour factor projected on the octet Born vanishes: six have a vanishing colour tensor, fourteen are colour singlets that do not interfere with the Born (checked with explicit SU(3) generators). They are zero in the Born × two-loop interference only. No public record yet, so they count as not started.",
    "unit": "graphs",
    "count": 20,
    "count_label": "counted (audited)",
@@ -299,18 +299,18 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 50,
     "partial": 9,
-    "in_progress": 50,
+    "in_progress": 0,
     "not_started": 2746
    },
    "by_cell": {
     "gg-two_loop_born-1": {
      "graphs": 146,
      "progress": {
-      "complete": 0,
+      "complete": 50,
       "partial": 8,
-      "in_progress": 50,
+      "in_progress": 0,
       "not_started": 88
      }
     },
@@ -355,18 +355,18 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 24,
     "partial": 2,
-    "in_progress": 24,
+    "in_progress": 0,
     "not_started": 330
    },
    "by_cell": {
     "gg-two_loop_born-1": {
      "graphs": 80,
      "progress": {
-      "complete": 0,
+      "complete": 24,
       "partial": 2,
-      "in_progress": 24,
+      "in_progress": 0,
       "not_started": 54
      }
     },
@@ -3298,18 +3298,18 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 20,
     "partial": 4,
-    "in_progress": 20,
+    "in_progress": 0,
     "not_started": 107
    },
    "by_cell": {
     "gg-two_loop_born-1": {
      "graphs": 38,
      "progress": {
-      "complete": 0,
+      "complete": 20,
       "partial": 4,
-      "in_progress": 20,
+      "in_progress": 0,
       "not_started": 14
      }
     },
@@ -3352,18 +3352,18 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 6,
     "partial": 3,
-    "in_progress": 6,
+    "in_progress": 0,
     "not_started": 22
    },
    "by_cell": {
     "gg-two_loop_born-1": {
      "graphs": 12,
      "progress": {
-      "complete": 0,
+      "complete": 6,
       "partial": 2,
-      "in_progress": 6,
+      "in_progress": 0,
       "not_started": 4
      }
     },
@@ -3391,7 +3391,7 @@
  "caveats": [
   "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
   "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-  "Statuses are per graph and describe the public state at ee0e42e; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), so 3,791 are open now.",
+  "Statuses are per graph and describe the public state at ee0e42e; private results count as in_progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and the 72 massless gg nₗ¹ graphs became complete with the public release benchmarks/gg-light-massless72 on 10 Dec 2026, so 3,719 are open now.",
   "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
  ],
  "sources": [
