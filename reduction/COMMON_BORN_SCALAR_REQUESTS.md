@@ -68,4 +68,4 @@ cargo test --release --test exact_t1                     # 4 tests, about 20 s
 cargo test --release --lib exact::
 ```
 
-POINT is paper1, paper2 or paper3 (Agarwal et al., $m_H^2/m_t^2=12/23$), fresh, archived (the binary64 500 GeV event) or tev (the Buccioni 1 TeV anchor). At paper1 the tables need 8 primes, plus one stability prime and one verification prime. At the archived binary64 event, the stage-2 graphs need 22 primes, plus the same two. The milestone record `t1-family-exact-numerators.json` lists the measurements and the outputs.
+POINT is paper1, paper2 or paper3 (Agarwal et al., $m_H^2/m_t^2=12/23$), fresh, archived (the binary64 500 GeV event) or tev (the Buccioni 1 TeV anchor). At paper1 the tables need 8 primes, plus one stability prime and one verification prime. At fresh, the small-denominator point within 0.5% of the archived 500 GeV event, they need 7 primes plus the same two, with the same request support. At the archived binary64 event, the stage-2 graphs need 22 primes, plus the same two. The milestone record `t1-family-exact-numerators.json` lists the measurements and the outputs.
