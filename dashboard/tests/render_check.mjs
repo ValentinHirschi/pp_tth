@@ -119,7 +119,7 @@ for (const width of [1280, 760, 390, 320]) {
       followsCoverage: document.getElementById("coverage").nextElementSibling === document.getElementById("remaining"),
       familiesBlock: !document.getElementById("remaining-families-block").hidden,
       historyRows: document.querySelectorAll(".history-table tbody tr").length,
-      historyRowsData: Array.from(document.querySelectorAll(".history-table tbody tr"), tr => tr.dataset.cell + "|" + tr.querySelector(".history-change").textContent),
+      historyRowsData: Array.from(document.querySelectorAll(".history-table tbody tr"), tr => tr.dataset.cell + "|" + tr.cells[2].textContent + "|" + tr.querySelector(".history-change").textContent),
       waits: document.querySelectorAll(".wait-card").length,
       ingredients: document.querySelectorAll(".ingredient-table tbody tr:not(.ingredient-detail)").length,
       estimates: document.querySelectorAll(".estimate-tag").length,
