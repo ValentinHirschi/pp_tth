@@ -1171,8 +1171,8 @@ def build_remaining(directory, milestone_rows):
             "history_changes": history_changes(history), "double_virtual": waits, "ingredients": ingredients}
 
 
-# Step 1 of the move: drawings.json is written and served while data.json still carries them; step 2 removes them.
-SPLIT_DRAWINGS = False
+# The drawings live in drawings.json only; data.json lists the drawn graphs (drawing_ids).
+SPLIT_DRAWINGS = True
 SVG_NUMBER = re.compile(r"-?\d+\.\d+")
 
 
