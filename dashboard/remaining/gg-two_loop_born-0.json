@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
-  "utc": "2026-12-10T13:12:49Z"
+  "origin_main": "0e4dfb784f7482d51eb4957c74126e43b8c394a5",
+  "utc": "2026-12-10T13:21:46Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -935,18 +935,18 @@
   {
    "id": "two-loop-vertex-top-line",
    "title": "Two-loop vertex corrections with the top line in the loop",
-   "description": "Planar two-loop three-point subgraphs containing the open top line: two-loop ttg* and ttH vertex corrections (72 with the Higgs vertex inside the loop), Abelian (110) and non-Abelian (312).",
-   "count": 422,
+   "description": "Planar two-loop three-point subgraphs containing the open top line: two-loop ttg* and ttH vertex corrections (72 with the Higgs vertex inside the loop), Abelian (110) and non-Abelian (320). Includes eight bubble insertions on a one-loop host whose four-gluon vertex joins both beam gluons (D0395–D0398, D0946, D0947, D0950, D0951), moved here from the planar boxes on 10 Dec 2026.",
+   "count": 430,
    "status": "partial",
    "progress": {
-    "complete": 52,
+    "complete": 60,
     "partial": 0,
     "in_progress": 0,
     "not_started": 370
    },
    "public": [
     {
-     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 52 gluon-loop and ghost-loop bubble insertions on massive one-loop three-point hosts with the top line in the loop, per graph, with an independent review and a standard-library verifier",
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 60 gluon-loop and ghost-loop bubble insertions on massive one-loop three-point hosts with the top line in the loop (eight of them on a host with a four-gluon vertex), per graph, with an independent review and a standard-library verifier",
      "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
      "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
      "board_post": null,
@@ -954,7 +954,7 @@
     }
    ],
    "in_flight": [],
-   "remains": "52 of the 422 graphs are complete: bubble insertions on massive one-loop three-point hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). The other 370: everything; no public graph-level value, and no private work targets them.",
+   "remains": "60 of the 430 graphs are complete: bubble insertions on massive one-loop three-point hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). The other 370: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "two-loop heavy-quark vertex families with off-shell external legs (two to three scales)",
     "IBP reduction, masters, boundaries and transport to the archived event"
@@ -990,26 +990,18 @@
   {
    "id": "planar-two-loop-boxes",
    "title": "Planar two-loop boxes",
-   "description": "Planar two-loop 1PI four-point subgraphs (double boxes, box-triangles and box-bubbles) with the open top line in the loop; one tree propagator outside. 476 without and 90 with a ghost trace.",
-   "count": 566,
-   "status": "partial",
+   "description": "Planar two-loop 1PI four-point subgraphs (double boxes, box-triangles and box-bubbles) with the open top line in the loop; one tree propagator outside. 472 without and 86 with a ghost trace.",
+   "count": 558,
+   "status": "not_started",
    "progress": {
-    "complete": 8,
+    "complete": 0,
     "partial": 0,
     "in_progress": 0,
     "not_started": 558
    },
-   "public": [
-    {
-     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 8 gluon-loop and ghost-loop bubble insertions on a massive one-loop host with a four-gluon vertex, per graph, with an independent review and a standard-library verifier",
-     "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
-     "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
-     "board_post": null,
-     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; gg values for the opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
-    }
-   ],
+   "public": [],
    "in_flight": [],
-   "remains": "8 of the 566 graphs are complete (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset): D0395, D0396, D0397, D0398, D0946, D0947, D0950 and D0951, bubble insertions whose host is a one-loop three-point function (a four-gluon vertex joins both beam gluons); the release steward and its reviewer read them as two-loop three-point graphs with the open top line, so they may move to the top-line vertex family when the inventory is next revised. The other 558: everything; no public graph-level value.",
+   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
    "needs": [
     "planar two-loop four-point families with two to five massive lines and one off-shell leg",
     "IBP reduction (up to the numerator rank of these graphs), masters, boundaries and transport"
