@@ -1,0 +1,414 @@
+{
+ "schema": "qqbar-bubble-wp5-nl0/review/1",
+ "reviewer": "Claude Opus 5.5, independent account",
+ "kind": "single-model independent review acting as release gate (fresh context, separate account)",
+ "record": {
+  "name": "bubble-wp5-qqbar-batches-ab-independent.json",
+  "sha256": "95e6a364d8da11d984daf03510c4b931d57fe223169820e039539f73e986f4d0",
+  "schema": "pp-tth/review/bubble-wp5-qqbar-batches-ab-independent/1",
+  "created_utc": "2026-12-10T22:51:21Z",
+  "signature_sha256": "0eb75c082135629cafec48ee4e4cada7040c96b35bcfa5d7ec84dff87f066f5f",
+  "signature_verified_by_steward": true
+ },
+ "reviewed": {
+  "batchA": {
+   "name": "bubble-wp5-qqbar-batchA.json",
+   "sha256": "01d78ae672483b624861c36e3c2ef79aa198ae7ca11ec2641de988d4c0213dae"
+  },
+  "batchB": {
+   "name": "bubble-wp5-qqbar-batchB.json",
+   "sha256": "ac25165a72e1e85be0953f94db5e231154abd12b7f3b4311c164c7279d931143"
+  }
+ },
+ "overall_verdict": "PASS-WITH-FIXES: batch A (16) release with label; batch B (4) release with label, with archived500 values independently confirmed and authors1tev values labelled single-route; apply F1-F3, F6, F7 to the public text, F4-F5 to the batch-B record",
+ "criteria_verdicts": {
+  "A1": "PASS",
+  "A2": "PASS",
+  "A3": "PASS",
+  "B1": "PASS (archived500, all four graphs); authors1tev not covered",
+  "B2": "PASS",
+  "B3": "PASS-WITH-FIXES",
+  "R": "release with label for all 20 (batch B with the 1 TeV single-route label), after the listed record fixes; no private absolute paths or user names found in either handoff, but repo-relative links to private work directories (F7)"
+ },
+ "A1_relation": {
+  "own_derivation": "Peskin-Schroeder rules, D dims, Feynman gauge, closed-loop signs, 1/2 for the gluon loop, colours T_F, C_A (the reviewer's own bubble derivation)",
+  "rho_gluon": {
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))"
+  },
+  "rho_ghost": {
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4"
+  },
+  "identical_to_record": {
+   "gluon": [
+    true,
+    true
+   ],
+   "ghost": [
+    true,
+    true
+   ]
+  },
+  "gluon_plus_ghost_transverse": true,
+  "quark_loop_transverse": true,
+  "negative_control_ghost_sign_flipped_not_transverse": true,
+  "host_identity": "16/16 by own census parse (bubble removed, dressed line kept, canonical labelled-graph comparison), pairs matched by stable id; 16/16 wrong-partner negative controls differ",
+  "census_weights_match_record": "16/16 (gluon loop 1/AutG(2), ghost loop InternalFermionLoopSign(-1), partner InternalFermionLoopSign(-1))",
+  "colour": "|C_X/C_Q| = 6 = C_A/T_F for all 16 (record colours 2, -2, 7, -7 vs -1/3, 7/6)"
+ },
+ "A2_recomputation": {
+  "graphs_recomputed": 16,
+  "components": 4608,
+  "max_abs_diff": 0.0,
+  "fails": 0,
+  "allowances_recomputed_max_rel_dev": 0.0,
+  "note": "all 16 graphs x 2 events x 4 charts x 3 parts x eps^-4..eps^1 x Re/Im from benchmarks/qqbar-crossline-dressed-boxes8/fixtures/values.json with own exact rho series: bit-identical values and allowances"
+ },
+ "A3_support": {
+  "S7_recomputed": {
+   "D113/archived500 partner n96 vs released (|d|/a_Q max)": 0.11163547263260763,
+   "D057/archived500 via D113": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.08698843840416598,
+    "worst_rel": 0.001025451711478906
+   },
+   "D146/archived500 via D113": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.10153056381303305,
+    "worst_rel": 0.0012608360220623502
+   },
+   "D113/authors1tev partner n96 vs released (|d|/a_Q max)": 0.5193377515729568,
+   "D057/authors1tev via D113": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.292484772075965,
+    "worst_rel": 0.000539187946228202
+   },
+   "D146/authors1tev via D113": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.40666890237978387,
+    "worst_rel": 0.0006622518399053481
+   },
+   "D115/archived500 partner n96 vs released (|d|/a_Q max)": 0.3513951973951975,
+   "D059/archived500 via D115": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.3513951973951975,
+    "worst_rel": 6.65966547988006e-05
+   },
+   "D148/archived500 via D115": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.3513951973951975,
+    "worst_rel": 6.659665479880079e-05
+   },
+   "D115/authors1tev partner n96 vs released (|d|/a_Q max)": 0.14656562755321179,
+   "D059/authors1tev via D115": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.14656562755321176,
+    "worst_rel": 3.33952258185517e-06
+   },
+   "D148/authors1tev via D115": {
+    "fails": 0,
+    "worst_diff_over_allowance": 0.14656562755321179,
+    "worst_rel": 3.3395225818580097e-06
+   }
+  },
+  "S7_fails": 0,
+  "S7_worst_diff_over_allowance": 0.40666890237978387,
+  "allowance_origin": "a_X = sum_j |rho_j| a_Q, a_Q = published allowances of the released n_l^1 package (raised by the six-review rules R1-R3 before batch A existed); deterministic, recomputed exactly (A2); fixed before the batch-A comparison",
+  "S2": "27/960 misses under the producer-internal allowance are the same under-statement the six review corrected; informational; not recounted here",
+  "caveat": "S1 is partly by construction for the six hosts (producer states this); the real independent content of batch A is the exact relation (A1, re-derived) applied to already reviewed released values"
+ },
+ "B1_second_route": {
+  "route": "own FORM D-dim traces from the census routes (HV: Born index and spin sums 4-dim via N_D - N_tilde, k~^2 = k^2 - (k.p)^T G^-1 (k.p)) x pySecDec 1.6.6 (geometric sector decomposition, contour deformation, QMC korobov3) of the box with the dressed propagator at power 1+eps; phase calibrated on the closed-form massless bubble (1e-16)",
+  "preregistration": "the reviewer's pre-registration written before any box integration; tolerance |R-P| <= 5 sigma_R + a_P + 1e-12 S_n",
+  "anchors": {
+   "D113 metric (released, same box as D434)": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.1827,
+    "max_rel_diff_eps_m3_to_eps0": 5.4e-09
+   },
+   "D114 metric (released, same box as D435)": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.379,
+    "max_rel_diff_eps_m3_to_eps0": 6.5e-10
+   }
+  },
+  "targets": {
+   "D434/archived500": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.5,
+    "max_rel_diff_eps_m3_to_eps0": 5.92e-09
+   },
+   "D435/archived500": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.5,
+    "max_rel_diff_eps_m3_to_eps0": 4.26e-11
+   },
+   "D449/archived500 (D434 at C(E))": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.5,
+    "max_rel_diff_eps_m3_to_eps0": 7.19e-11
+   },
+   "D448/archived500 (D435 at C(E))": {
+    "pass_": true,
+    "max_diff_over_tolerance": 0.5,
+    "max_rel_diff_eps_m3_to_eps0": 2.23e-10
+   }
+  },
+  "authors1tev": "not covered: pySecDec positive-polynomial sign check aborts at minimum deformation for all packages (geometric and iterative); tooling that would close it: a newer pySecDec with the sign-check fix or a different decomposition/deformation (e.g. tropical sampling with deformation), or the same route with an analytic continuation from a Euclidean point"
+ },
+ "B2_normalisation": {
+  "b_q": "re-derived from the census vertex rules (V_74 x V_74, gluon -i g/p^2, quark i pslash/p^2, measure i/(16 pi^2) per loop): S(-i Sigma)S = S b_q (-q^2)^-eps, b_q = (2-D)/2 G(eps)/(16 pi^2), identical to the record; at D = 4 it is the textbook Feynman-gauge massless quark self-energy, Z_2 = 1 - C_F alpha_s/(4 pi eps)",
+  "overall_assembly": "the same pipeline with b_q replaced by the released dressed-gluon factor b' reproduces the RELEASED D113 and D114 metric values (max rel 5.4e-9 and 6.5e-10, eps^-3..eps^0) and with b_q reproduces D434/D435 (max rel 5.9e-9, 4.3e-11): overall sign and normalisation of the self-energy builder confirmed in the released convention"
+ },
+ "B3_eps_m3_allowance": {
+  "per_point": {
+   "D435/archived500": {
+    "R": 3.373802964778075e-08,
+    "P_n80": 3.3738029647647546e-08,
+    "sigma_R": 4.0974611995552916e-23,
+    "published_allowance": 3.4503798873805246e-19,
+    "abs_P_minus_R_over_allowance": 0.38605183414097766,
+    "R3_with_reviewer_R_2absPminusR": 2.664050968012783e-19,
+    "n96": 3.373802964729509e-08,
+    "abs_n96_minus_R_over_allowance": 1.4075577604173328,
+    "rel_n96_minus_R": 1.43950581512095e-11,
+    "rel_n80_minus_R": 3.9481424905737216e-12,
+    "rel_R_minus_analytic_A": 7.747609338648216e-14
+   },
+   "D434/archived500": {
+    "R": 9.639437042223631e-09,
+    "P_n80": 9.639437042196645e-09,
+    "sigma_R": 9.257950794224992e-24,
+    "published_allowance": 3.9325710391247703e-19,
+    "abs_P_minus_R_over_allowance": 0.06862162192481573,
+    "R3_with_reviewer_R_2absPminusR": 5.397188060785995e-20
+   },
+   "D449/archived500": {
+    "R": 8.821940876131949e-09,
+    "P_n80": 8.821940876061703e-09,
+    "sigma_R": 8.155051734706175e-24,
+    "published_allowance": 1.6657138194685613e-19,
+    "abs_P_minus_R_over_allowance": 0.42171609047249087,
+    "R3_with_reviewer_R_2absPminusR": 1.4049166395845643e-19
+   },
+   "D448/archived500": {
+    "R": 3.087679306646132e-08,
+    "P_n80": 3.0876793066271225e-08,
+    "sigma_R": 3.0609573348556435e-23,
+    "published_allowance": 5.727832371593971e-19,
+    "abs_P_minus_R_over_allowance": 0.3318754982291603,
+    "R3_with_reviewer_R_2absPminusR": 3.8018544441917237e-19
+   }
+  },
+  "noise_floor": "route-A eps^-3 variants (n64, n80, n96, K32, lam5) scatter by up to 1.4e-11 relative around the independent value; the eps^-3 producer allowance (|colour| x max(spread, 3|n80-n64|)) is ~1e-11 relative, i.e. at the floor",
+  "rule_applied_without_post_hoc_change": "the producer rule was applied unchanged; R3 (2|P-A|) was applied after seeing results and declared; it raised 4 eps^-3 allowances (D435/1TeV, D448/1TeV, D449/500, D449/1TeV) by max(producer, rule), the form of the released rule; A is not the released exact soft pole but b_q^(-1)/3 x NinjaRS integer-power eps^-2 on the producer numerator; the independent value R agrees with A to <= 8e-14 at 500 GeV; with R in place of A no 500 GeV allowance would need raising beyond the published one"
+ },
+ "failed_or_unmet_first": [
+  "B1 at authors1tev (1 TeV): NOT COVERED by the reviewer route. pySecDec 1.6.6 aborts in its positive-polynomial sign check at 1 TeV kinematics for both boxes, the anchors, the C-conjugated event and an iterative-decomposition rebuild (all 500 GeV runs succeed). The 1 TeV batch-B values stay single-route.",
+  "B3: the n96 support failure (D435/archived500/eps^-3, 1.02 x allowance) is real as recorded; it is n96 noise at the kernel floor, not a value problem (independent value: n80 at 0.39 x allowance, n96 at 1.41 x).",
+  "Reviewer post-hoc change (declared): the first reviewer numerator took the Born gluon index D-dimensional; the D434 comparison then failed at eps^-2..eps^0 (up to 11% at eps^0, eps^-3 and Im eps^-2 agreed). It was corrected to the released convention (Born index and closing spin sums 4-dimensional, released kernel benchmarks/qqbar-crossline-dressed-boxes8/producer/src/numer.py docstring) before any anchor was run; tolerance and formula unchanged (the reviewer's pre-registration, pinned by sha256 in the review record).",
+  "A3: the S2 count 27/960 itself was not recounted (it needs the reviewers frozen host values times the producer-internal allowance); its inputs and the S7 numbers were recomputed and agree exactly."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "item": "Batch B is recorded as SINGLE-ROUTE / NOT RELEASED with the second route unmet",
+   "fix": "Producer issues a new batch-B release record (this handoff stays unamended) that cites this review: second route met at archived500 for D434, D435 (direct) and D448, D449 (via C(E)), anchors D113/D114 metric; authors1tev values labelled SINGLE-ROUTE with the label text in the release table"
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "item": "HV convention under-specified in the public text: the Born gluon index and closing spin sums are 4-dimensional (released released kernel benchmarks/qqbar-crossline-dressed-boxes8/producer/src/numer.py) but the records say only \"HV\"; taking the Born index D-dimensional changes D434 Re eps^-2..eps^0 by 4-11%",
+   "fix": "Add to the conventions of both batches and the release README: \"HV: loop momentum and internal gluon indices D-dimensional; external momenta, the Born gluon index and the closing spin sums 4-dimensional\""
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "item": "Graph names collide across inventories: in the 728-route nl1active inventory D113..D122 are different graphs; the released partners are D436, D437, D438, D439, D450, D451, D452, D453 there. Batch A mixes the two namespaces (X names from the full inventory, partner names from the public 87-route inventory)",
+   "fix": "In every public table give the stable id for each graph and name the inventory of each name; add the mapping D113=D436, D114=D437, D115=D438, D116=D439, D119=D450, D120=D451, D121=D452, D122=D453 (full-inventory names)"
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "item": "eps^-3 allowance sits at the route-A noise floor; n96 support fails at D435/archived500 (1.02 x)",
+   "fix": "Keep the recorded failure. Add the independent value: |n80 - R| = 0.39 x allowance, |n96 - R| = 1.41 x, R vs analytic pole 7.7e-14. For future packages pre-register an eps^-3 floor of 3e-11 x |value| in the allowance rule"
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "item": "R3 in batch B uses A = b_q^(-1)/3 x NinjaRS int^(-2) built on the producer numerator, not the released exact analytic soft pole",
+   "fix": "Describe A as a library-based leading-pole relation on the producer numerator; cite the reviewer value R (agreement with A <= 8e-14 at 500 GeV) as its independent confirmation"
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "item": "Inconsistent totals: batch A wp5_qqbar_total = 20, batch B wp5_qqbar_total = 28",
+   "fix": "State once: 28 q qbar WP5 graphs = 8 released n_l^1 + 16 batch A + 4 batch B (20 of them n_l^0)"
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "item": "Both handoffs link private work directories (four non-public work directories, not named here); no absolute paths or user names",
+   "fix": "In anything public cite only public fixtures (benchmarks/...) by path and sha256; move the census inventory, plan table and event files needed for reruns into the public package"
+  },
+  {
+   "id": "F8",
+   "severity": "info",
+   "item": "Batch-B resource deviation (5th process, ~5 min) declared by the producer",
+   "fix": "none"
+  },
+  {
+   "id": "F9",
+   "severity": "info",
+   "item": "Reviewer route covers 500 GeV only (pySecDec sign check at 1 TeV)",
+   "fix": "see B1.authors1tev"
+  }
+ ],
+ "release_table": {
+  "D057": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D113",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D058": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D114",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D059": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D115",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D060": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D116",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D061": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D119",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D062": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D120",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D063": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D121",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D064": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D122",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D146": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D113",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D147": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D114",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D148": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D115",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D149": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D116",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D153": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D119",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D154": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D120",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D155": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D121",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D156": {
+   "batch": "A",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+   "partner_public87_name": "D122",
+   "condition": "fixes F2, F3, F6, F7 in the public text"
+  },
+  "D434": {
+   "batch": "B",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control).",
+   "second_route_500GeV": "direct",
+   "condition": "fixes F1, F2, F3, F4, F5, F6, F7; owner to confirm that a 1 TeV single-route value with this label meets the release standard, otherwise withhold the authors1tev values only"
+  },
+  "D435": {
+   "batch": "B",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control).",
+   "second_route_500GeV": "direct",
+   "condition": "fixes F1, F2, F3, F4, F5, F6, F7; owner to confirm that a 1 TeV single-route value with this label meets the release standard, otherwise withhold the authors1tev values only"
+  },
+  "D448": {
+   "batch": "B",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control).",
+   "second_route_500GeV": "D435 at C(archived500)",
+   "condition": "fixes F1, F2, F3, F4, F5, F6, F7; owner to confirm that a 1 TeV single-route value with this label meets the release standard, otherwise withhold the authors1tev values only"
+  },
+  "D449": {
+   "batch": "B",
+   "decision": "release with label",
+   "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control).",
+   "second_route_500GeV": "D434 at C(archived500)",
+   "condition": "fixes F1, F2, F3, F4, F5, F6, F7; owner to confirm that a 1 TeV single-route value with this label meets the release standard, otherwise withhold the authors1tev values only"
+  }
+ },
+ "R_record": {
+  "verdict": "release with label for all 20 (batch B with the 1 TeV single-route label), after the listed record fixes; no private absolute paths or user names found in either handoff, but repo-relative links to private work directories (F7)"
+ }
+}

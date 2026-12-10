@@ -1,0 +1,83 @@
+{
+ "schema": "pp-tth/qqbar-bubble-wp5-nl0/provenance/v1",
+ "repository": "pp_tth",
+ "origin_main_base": "ff99960fc20fb8183774deb69126f35fbc1c529d",
+ "roles": {
+  "producer": "WP5 q qbar implementation sub-agent (records below)",
+  "independent_reviewer": "Claude Opus 5.5, independent account",
+  "release_steward": "Claude Opus 5.5 (prepared this package; neither producer nor reviewer)"
+ },
+ "package_files_sha256": {
+  "README.md": "0b90a1517bc8567100d6e0c9623e4aacf13f6780470b29c479d17781a123e687",
+  "fixtures/conventions.json": "1fa0085433c10ffdbd69798bc793db7549c12019d6a11cb7d8bfee3391e1f7d5",
+  "fixtures/graphs.json": "cf6bd5cb9b620fdf4cf890436e968278a00fa27d06c787ee4f3c94efd633895c",
+  "fixtures/inventory-excerpt.json.gz": "df28c8b1939e59dc059831e5e770e4d556f9b67ffe65fdc8600fc70fe3105a02",
+  "fixtures/producer-record.json": "ed736c1b3e4550c4ea682690fac0cf19c7085251c1d5701c66c2ca091d5bb735",
+  "fixtures/review.json": "f1d176d9a543676090a08dc0e93f03273aaf03fa9d36d9eddff433a6ddf251ec",
+  "fixtures/route-a-batchB.json.gz": "e8304e3fb16e95e3687e02bd6182c81c0f213851c692f9942d4369cd2827bf84",
+  "fixtures/values-batchA.json.gz": "df54ac949017948eb1cec7ea2e76d0b0b01cd7811bfe9a897051f471fc03297e",
+  "fixtures/values-batchB.json.gz": "4aa953b5142c9648de58854dc80fa49a9581ddb978545daf49a95b7b3fb1b371",
+  "verify.py": "9e7c2689ac48ad642f1a32fd6e9204479612b1c5065403b50423d30d10d9e66b"
+ },
+ "public_inputs_sha256": {
+  "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": "430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9",
+  "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/route-a-laurent.json.gz": "81eab96ac77d33894c5ab440dcedc96a3a13e9d565616b0f034517e91a92417c",
+  "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/values.json": "3aa9d8c2a01a99d9c490c2674110d64f54e53112dd2d9d02cc10af8b55336517"
+ },
+ "public_inputs_git_blob": {
+  "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json": "fbf4c242b66415ffe5874ae2a9c459758dc27d97",
+  "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json": "a8b6c2e51fe5325c1e9d5712ec65871c03aaa50f",
+  "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz": "e5ec142ed20337dea3f5d7189042292b26649620",
+  "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/route-a-laurent.json.gz": "0ebab695752dad3cd3af758a8a456011e452fb3a",
+  "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/values.json": "51759b373faeeb8925e3dd1f149fb1d386b9301b"
+ },
+ "private_sources_pinned": {
+  "note": "not public; named by role, pinned by SHA-256 of the file bytes; signature = the record's own sha256 of its JSON without the signature field (verified by the steward)",
+  "records": [
+   {
+    "role": "batch A record",
+    "name": "bubble-wp5-qqbar-batchA.json",
+    "sha256": "01d78ae672483b624861c36e3c2ef79aa198ae7ca11ec2641de988d4c0213dae",
+    "schema": "pp-tth/milestone/bubble-wp5-qqbar-batchA/1",
+    "created_utc": "2026-12-10T21:35:13Z",
+    "signature_sha256": "ba7b793198f2e68941d246b60ecd374b0d784259ce1862dbd49b43deefe4efd4"
+   },
+   {
+    "role": "batch B record",
+    "name": "bubble-wp5-qqbar-batchB.json",
+    "sha256": "ac25165a72e1e85be0953f94db5e231154abd12b7f3b4311c164c7279d931143",
+    "created_utc": "2026-12-10T22:21:11Z",
+    "signature_sha256": "d13b446094096285686d3dffb61fa384d1dac47d6e484bc5d70dc49be6de6c58"
+   },
+   {
+    "role": "independent review",
+    "name": "bubble-wp5-qqbar-batches-ab-independent.json",
+    "sha256": "95e6a364d8da11d984daf03510c4b931d57fe223169820e039539f73e986f4d0",
+    "schema": "pp-tth/review/bubble-wp5-qqbar-batches-ab-independent/1",
+    "created_utc": "2026-12-10T22:51:21Z",
+    "signature_sha256": "0eb75c082135629cafec48ee4e4cada7040c96b35bcfa5d7ec84dff87f066f5f"
+   }
+  ],
+  "full_inventory_sha256": "736d5905e9259a6612b83196b8df1cdb42de4fe84766707fab911009b8becab6",
+  "producer_run_files": "each batch-B route-A entry in fixtures/route-a-batchB.json.gz carries the SHA-256 of its run file, as pinned in the batch-B record"
+ },
+ "release_decision": {
+  "graphs_released": 20,
+  "withheld": [],
+  "batchA_label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+  "batchB_label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control).",
+  "authors1tev_batchB": "released as SINGLE-ROUTE with the batch-B label (precedent d6c3a5b)",
+  "review_fixes_applied": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "values_changed_by_steward": 0
+ }
+}

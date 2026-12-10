@@ -1,0 +1,1165 @@
+{
+ "schema": "qqbar-bubble-wp5-nl0/producer-record/1",
+ "producer": "WP5 q qbar implementation sub-agent (route A of the released kernel; exact bubble relation)",
+ "records": {
+  "batchA": {
+   "name": "bubble-wp5-qqbar-batchA.json",
+   "sha256": "01d78ae672483b624861c36e3c2ef79aa198ae7ca11ec2641de988d4c0213dae",
+   "schema": "pp-tth/milestone/bubble-wp5-qqbar-batchA/1",
+   "created_utc": "2026-12-10T21:35:13Z",
+   "signature_sha256": "ba7b793198f2e68941d246b60ecd374b0d784259ce1862dbd49b43deefe4efd4"
+  },
+  "batchB": {
+   "name": "bubble-wp5-qqbar-batchB.json",
+   "sha256": "ac25165a72e1e85be0953f94db5e231154abd12b7f3b4311c164c7279d931143",
+   "created_utc": "2026-12-10T22:21:11Z",
+   "signature_sha256": "d13b446094096285686d3dffb61fa384d1dac47d6e484bc5d70dc49be6de6c58"
+  }
+ },
+ "batchA": {
+  "relation": {
+   "statement": "Same host (identical light line, top line, tree part and dressed momentum; checked per pair from the census, host_identical_to_partner): V_X^metric = rho_g(eps) V_Q^metric, V_X^long = rho_L(eps) V_Q^long, V_X^total = V_X^metric + V_X^long, with Q the released n_l^1 partner (light-quark loop, one flavour) and the released split into the g_mn (power 1+eps) and k_m k_n (power 2+eps) parts.",
+   "derivation": [
+    "Dressed line (raw measure): -i/K^2 M^{ab}(K) (-i/K^2) x census weight, M = amputated bubble with the census model's vertex rules (V_36 = -G VVV1 f(1,2,3); V_35 = -G (-P(3,2)) f(3,1,2); V_74 = iG gamma T), propagators gluon -i g/p^2, ghost i/p^2, quark i pslash/p^2; loop measure d^Dl/(2pi)^D = i/(16 pi^2) d^Dl/(i pi^{D/2}).",
+    "M^{ab} = i/(16pi^2) G(eps)(-K^2)^(-eps) [a_X K^2 g^{ab} + b_X K^a K^b], G = Gamma(eps)Gamma(1-eps)^2/Gamma(2-2eps); a_X, b_X from the g and K K projections, Feynman parameter x, shift, symmetric integration, Beta functions, exact in D = 4 - 2eps (producer bubble derivation).",
+    "Results (own derivation): quark loop (Q): -w_Q a_Q = w_Q b_Q = c(D) = -2(D-2)/(D-1) with w_Q = InternalFermionLoopSign(-1) -> reproduces the producer's b' = c(D) G/(16pi^2) exactly (positive control, all 8 partners); gluon loop: a, b give -w a = (6D-5)/(4(D-1)), w b = (7D-6)/(4(D-1)) with w = 1/AutG(2) (times C_A from colour); ghost loop: 1/(4(D-1)), -(D-2)/(4(D-1)) with w = InternalFermionLoopSign(-1).",
+    "Colour (explicit SU(3), whole graph against the Born colour, same leg order as the Lorentz part): C_X/C_Q = +6 (gluon loop, sorted-edge f-order) and -6 (ghost loop, f(gluon, ghost in, ghost out)); the signs combine with the Lorentz part to |C_A/T_F| = 6 in rho.",
+    "rho_g = C_X w_X a_X/(C_Q w_Q a_Q), rho_L = C_X w_X b_X/(C_Q w_Q b_Q): gluon loop rho_g = -3(19-12eps)/(8(1-eps)), rho_L = -3(11-7eps)/(4(1-eps)); ghost loop rho_g = -3/(8(1-eps)), rho_L = 3/4. Identical (sympy, exact) to the plan relation (C_A/T_F)(cg_X/c), (C_A/T_F)(cL_X/c) for all 16 graphs.",
+    "rho is regular at eps = 0: V_X reaches exactly the released orders; the transfer is applied per chart (it commutes with the exact chart transport; S3).",
+    "BRST: rho_g(gluon) + rho_g(ghost) = rho_L(gluon) + rho_L(ghost) = (C_A/T_F) r(eps), r = -(3D-2)/(4(D-2)) (transverse sum, gluon alone not transverse; per host, exact)."
+   ],
+   "fixed_eps_quadrature_check": "Feynman-parameter quadrature (mpmath) of the shifted integrand without the Beta-function step, eps = 0.3 and -0.2: max rel deviation 8.8e-14 (all 16 graphs and partners)"
+  },
+  "per_host_bubble_checks": {
+   "D113": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D114": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D115": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D116": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D119": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D120": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D121": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   },
+   "D122": {
+    "transverse_gluon_plus_ghost": true,
+    "gluon_alone_transverse": false,
+    "negative_control_ghost_sign_flipped_transverse": false,
+    "rho_sum": "-3*(3*eps - 5)/(2*(eps - 1))",
+    "rho_sum_equals_CA_TF_r": true
+   }
+  },
+  "failed": [
+   "S2 (informational, expected): with only the PRODUCER-INTERNAL route-A allowance (variant spread, 3|n80-n64|, before the reviews raised it) the transferred values miss the independent evaluation in 27 of 960 raw components (D058/archived500 1, D058/authors1tev 1, D059/archived500 1, D059/authors1tev 1, D060/archived500 1, D060/authors1tev 1, D061/archived500 1, D061/authors1tev 3, D063/archived500 1, D063/authors1tev 1, D064/archived500 1, D064/authors1tev 1, D147/archived500 1, D147/authors1tev 1, D148/archived500 1, D148/authors1tev 1, D149/archived500 1, D149/authors1tev 1, D153/archived500 1, D153/authors1tev 2, D155/archived500 1, D155/authors1tev 1, D156/archived500 1, D156/authors1tev 1); with the published allowances (S1) there are 0 misses. This is the same under-statement the six-graph review fixed (R1-R3); batch A uses the published allowances."
+  ],
+  "unmet": [
+   "The independent evaluation is not a new two-loop computation: it is (bubble re-derived from each n_l^0 graph's own census route and UFO vertex rules) x (explicit SU(3) colour of the n_l^0 graph) x (the REVIEWERS' frozen host values: pair review closed route for D113/D120, six review closed route for D114/D119 and split route for D115/D116/D121/D122). It is independent of the producer's route A and of the plan's relation, but it reuses the reviewers' host integrals; no third host evaluation was made.",
+   "S1 can fail only partly: for the six graphs the published allowances were set by release rule R3 from |producer - reviewer| (D114, D119: 2|P-R|; D115, D116, D121, D122: |P-R| + a_R), so S1 is satisfied by construction on those components after the exact |rho| propagation; it is a genuine test only for the D113/D120 partners (D146, D057, D154, D062) and where the producer allowance dominates. The genuinely fresh test is S7 (new route-A grid n96 on two hosts, both events) and S2 (fails at the producer-internal level, as expected).",
+   "S7 uses the producer's route A again (finer grid, same method): it tests grid convergence, not the method.",
+   "Inherited from the release (not re-established here): for the type-C hosts D115, D116, D121, D122 (partners D148, D149, D155, D156, D059, D060, D063, D064) independent confirmation reaches only the reviewer's split-route accuracy (published allowance up to 5.7e-6 of the order scale, D115 at 1 TeV); neither review reran a MadLoop/integer-power control for the six; the producer's four failed route-L/RB-long checks stay failed (they do not touch a published value).",
+   "Two events only (archived 500 GeV, authors 1 TeV); quark channel only. Neither event is C-symmetric (s13 != s24, s14 != s23 at both), so the C-conjugation pairs give no additional values here; they are used as a check (S5) only.",
+   "eps^-4 is analytically zero (leading pole eps^-3); it is listed as 0 with a numerical allowance 2|rho_g(0) colour route-A eps^-4| (n80), not computed separately.",
+   "Allowances are estimates (linear |rho|-propagation of the published allowances), not bounds; total = metric + long allowances added linearly.",
+   "The gluon-channel part of WP5 is not done here (waits for kernel extensions); the 4 partnerless incoming-quark self-energy graphs are batch B."
+  ],
+  "changes_after_seeing_results": [
+   "bubble derivation: the fixed-eps quadrature check first divided by the K K projection of the transverse quark loop (analytically zero, ZeroDivisionError); the scale was changed to the larger projection of the same bubble. No value changed.",
+   "transfer: first runs crashed on the released file layout ([part][chart] instead of [chart][part]); fixed by re-indexing; the scratch outputs were superseded by the final transfer, identical numbers."
+  ],
+  "checks": {
+   "S1_transfer_vs_independent_evaluation": {
+    "what": "every component (16 graphs x 2 events x 4 charts x 3 parts x eps^-3..eps^1 x Re/Im): |transfer - independent| <= a_X + a_independent",
+    "components": 3840,
+    "fails": 0,
+    "worst_diff_over_allowance": 0.9783459919037585,
+    "worst_diff_over_order_scale": 1.1626642577807623e-05,
+    "per_graph_event": {
+     "D057/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.1374,
+      "worst_rel": 1.44e-07
+     },
+     "D057/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.4555,
+      "worst_rel": 7.54e-08
+     },
+     "D058/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 1.44e-08
+     },
+     "D058/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 9.11e-06
+     },
+     "D059/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.9172,
+      "worst_rel": 2.29e-07
+     },
+     "D059/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.978,
+      "worst_rel": 3.1e-06
+     },
+     "D060/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.9198,
+      "worst_rel": 1.21e-06
+     },
+     "D060/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.9777,
+      "worst_rel": 9.94e-07
+     },
+     "D061/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.4997,
+      "worst_rel": 1.81e-08
+     },
+     "D061/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 4.88e-08
+     },
+     "D062/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.1652,
+      "worst_rel": 1.7e-08
+     },
+     "D062/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.192,
+      "worst_rel": 5.17e-07
+     },
+     "D063/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.9192,
+      "worst_rel": 5.65e-07
+     },
+     "D063/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.9783,
+      "worst_rel": 1.31e-07
+     },
+     "D064/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.9184,
+      "worst_rel": 4.57e-07
+     },
+     "D064/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.977,
+      "worst_rel": 3.94e-07
+     },
+     "D146/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.1603,
+      "worst_rel": 2.37e-07
+     },
+     "D146/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.6334,
+      "worst_rel": 9.38e-08
+     },
+     "D147/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 3.82e-08
+     },
+     "D147/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 1.16e-05
+     },
+     "D148/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.5622,
+      "worst_rel": 1.88e-07
+     },
+     "D148/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.5899,
+      "worst_rel": 2.62e-06
+     },
+     "D149/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.5633,
+      "worst_rel": 1.09e-06
+     },
+     "D149/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.5897,
+      "worst_rel": 1.57e-06
+     },
+     "D153/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.4997,
+      "worst_rel": 4.18e-08
+     },
+     "D153/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.4998,
+      "worst_rel": 8.77e-08
+     },
+     "D154/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.1653,
+      "worst_rel": 4.08e-08
+     },
+     "D154/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.1928,
+      "worst_rel": 7.23e-07
+     },
+     "D155/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.563,
+      "worst_rel": 4.67e-07
+     },
+     "D155/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.5901,
+      "worst_rel": 1.13e-07
+     },
+     "D156/archived500": {
+      "fails": 0,
+      "worst_ratio": 0.5626,
+      "worst_rel": 3.8e-07
+     },
+     "D156/authors1tev": {
+      "fails": 0,
+      "worst_ratio": 0.5895,
+      "worst_rel": 3.98e-07
+     }
+    }
+   },
+   "S2_producer_internal_allowance_only": {
+    "components": 960,
+    "fails": 27,
+    "failing": {
+     "D058/archived500": 1,
+     "D058/authors1tev": 1,
+     "D059/archived500": 1,
+     "D059/authors1tev": 1,
+     "D060/archived500": 1,
+     "D060/authors1tev": 1,
+     "D061/archived500": 1,
+     "D061/authors1tev": 3,
+     "D063/archived500": 1,
+     "D063/authors1tev": 1,
+     "D064/archived500": 1,
+     "D064/authors1tev": 1,
+     "D147/archived500": 1,
+     "D147/authors1tev": 1,
+     "D148/archived500": 1,
+     "D148/authors1tev": 1,
+     "D149/archived500": 1,
+     "D149/authors1tev": 1,
+     "D153/archived500": 1,
+     "D153/authors1tev": 2,
+     "D155/archived500": 1,
+     "D155/authors1tev": 1,
+     "D156/archived500": 1,
+     "D156/authors1tev": 1
+    },
+    "note": "expected; documents why the published (raised) allowances are needed"
+   },
+   "S3_chart_consistency_max_rel": 6.148039955116287e-13,
+   "S4_eps_m3_vs_rho_g0_times_reviewers_analytic_soft_pole": {
+    "worst_rel": 7.60446432470982e-11,
+    "all_covered_by_allowance": true,
+    "long_eps_m3_zero_within_allowance": true
+   },
+   "S5_charge_conjugation": {
+    "what": "X transferred from the producer's conjugated-event route-A runs (Q at C(E), n80) vs the C-partner X' at E, all parts, raw mu^2 = 1, max |diff| / order scale",
+    "max_rel": 2.2513309963419824e-11,
+    "per_pair": {
+     "D146(C(archived500)) vs D154(archived500)": 6.944061455926374e-15,
+     "D146(C(authors1tev)) vs D154(authors1tev)": 7.65415114567779e-15,
+     "D057(C(archived500)) vs D062(archived500)": 8.269249389157755e-15,
+     "D057(C(authors1tev)) vs D062(authors1tev)": 8.950341388147344e-15,
+     "D147(C(archived500)) vs D153(archived500)": 6.73784934788177e-15,
+     "D147(C(authors1tev)) vs D153(authors1tev)": 5.711590146213053e-15,
+     "D058(C(archived500)) vs D061(archived500)": 7.048672755304008e-15,
+     "D058(C(authors1tev)) vs D061(authors1tev)": 5.74608042489031e-15,
+     "D148(C(archived500)) vs D156(archived500)": 2.251330996335513e-11,
+     "D148(C(authors1tev)) vs D156(authors1tev)": 8.75165230743583e-12,
+     "D059(C(archived500)) vs D064(archived500)": 2.2513309963419824e-11,
+     "D059(C(authors1tev)) vs D064(authors1tev)": 8.751811637064473e-12,
+     "D149(C(archived500)) vs D155(archived500)": 1.902024684930092e-11,
+     "D149(C(authors1tev)) vs D155(authors1tev)": 1.0277252038317564e-11,
+     "D060(C(archived500)) vs D063(archived500)": 1.902017666342487e-11,
+     "D060(C(authors1tev)) vs D063(authors1tev)": 1.0277220089546184e-11
+    },
+    "threshold": 1e-08,
+    "passed": true
+   },
+   "S6_gluon_plus_ghost_equals_CA_TF_r_eps_times_partner_total_max_rel": 3.678857628867119e-13,
+   "S7_fresh_routeA_n96": {
+    "what": "new route-A runs at n96 (never run before; producer code verbatim: the released kernel benchmarks/qqbar-crossline-dressed-boxes8/producer), hosts D113 and D115, both events, metric and long, transferred to D146, D057, D148, D059 and compared with the batch-A values: |diff| <= a_X",
+    "results": {
+     "D146/archived500": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.1015,
+      "worst_diff_over_order_scale": 1.44e-09
+     },
+     "D057/archived500": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.087,
+      "worst_diff_over_order_scale": 1.6e-09
+     },
+     "D146/authors1tev": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.4067,
+      "worst_diff_over_order_scale": 5.68e-09
+     },
+     "D057/authors1tev": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.2925,
+      "worst_diff_over_order_scale": 6.24e-09
+     },
+     "D148/archived500": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.3514,
+      "worst_diff_over_order_scale": 2.5e-10
+     },
+     "D059/archived500": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.3514,
+      "worst_diff_over_order_scale": 2.9e-10
+     },
+     "D148/authors1tev": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.1466,
+      "worst_diff_over_order_scale": 6.95e-08
+     },
+     "D059/authors1tev": {
+      "fails": 0,
+      "worst_diff_over_allowance": 0.1466,
+      "worst_diff_over_order_scale": 7.63e-08
+     }
+    },
+    "fails": 0
+   },
+   "census": {
+    "host_identical_to_partner": "16/16",
+    "c_map_positive_controls": {
+     "D113<->D120": true,
+     "D114<->D119": true,
+     "D115<->D122": true,
+     "D116<->D121": true,
+     "negative_control_reverse_without_swap_D113<->D120": false
+    },
+    "partner_dressed_line_equals_producer_bprime": "16/16",
+    "relation_equals_plan": "16/16"
+   }
+  },
+  "negative_controls": {
+   "criterion": "each control must FAIL S1 (transfer vs independent evaluation) at both events",
+   "results": {
+    "swapped_metric_long_coefficients": {
+     "entries": 32,
+     "entries_failing": 32,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 96
+    },
+    "wrong_colour_ratio_CA_over_CF": {
+     "entries": 32,
+     "entries_failing": 32,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 96
+    },
+    "gluon_symmetry_factor_dropped": {
+     "entries": 16,
+     "entries_failing": 16,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 96
+    },
+    "ghost_loop_sign_dropped": {
+     "entries": 16,
+     "entries_failing": 16,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 96
+    },
+    "partner_swapped_with_C_partner": {
+     "entries": 32,
+     "entries_failing": 32,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 96
+    },
+    "conjugated_i0": {
+     "entries": 32,
+     "entries_failing": 32,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 44
+    },
+    "eps_dependence_of_rho_dropped": {
+     "entries": 32,
+     "entries_failing": 32,
+     "all_fail": true,
+     "events_failing": [
+      "archived500",
+      "authors1tev"
+     ],
+     "min_fails_per_entry": 56
+    }
+   },
+   "all_failed_as_required": true,
+   "bubble_level": {
+    "ghost_loop_sign_flipped_gluon_plus_ghost_transverse": false,
+    "c_map_without_momentum_swap": false
+   }
+  },
+  "cpu_h": 0.191
+ },
+ "batchB": {
+  "failed_or_unmet_first": [
+   {
+    "item": "n96 vs allowance (independent support)",
+    "status": "FAILED",
+    "detail": "1 of 40 components outside the published allowance: D435/archived500/-3, n96 - n80 = 1.02 x allowance, at 1e-11 relative to the value (kernel noise floor at eps^-3); allowance NOT changed after this result"
+   },
+   {
+    "item": "second route at Laurent level",
+    "status": "UNMET",
+    "detail": "No independent second route for the four graphs. The hypergeometric route condition fails for all four fixed families at both events (F1 > 0 and F0 changes sign); the six-graph review split route covers only F0 sign changes with F1 <= 0. An extended or Mellin-Barnes route for a box with one massless propagator at power 1+eps, a massive top line and three scales was not feasible within the cap (no MB tooling offline; the one-loop libraries need integer powers and stop at eps^0). All four graphs are labelled SINGLE-ROUTE and are NOT released."
+   },
+   {
+    "item": "overall Feynman-rule normalisation of the self-energy builder",
+    "status": "UNMET (no external check)",
+    "detail": "The builder (the producer's self-energy builder) follows the released kernel conventions, and its pieces are checked internally: numerator and integration against NinjaRS/TIRust, b_q against an independent momentum-space evaluation, analytic leading pole, C conjugation, host-family match. No released self-energy value in this convention exists to compare the overall sign and normalisation with."
+   },
+   {
+    "item": "resource limit",
+    "status": "DEVIATION",
+    "detail": "2026-12-10 21:47-21:52 UTC: one interactive integer-power test (285 CPU-s) ran as a 5th single-thread process beside the 4 queue jobs for about 5 minutes; every later run went through the 4-slot queue."
+   },
+   {
+    "item": "integer-power control library order",
+    "status": "NOTE",
+    "detail": "NinjaRS (with oneloopmaster native binary64 masters) first, TIRust (supplied invariants) second. Standalone oneloopmaster (olm_eps) covers only A0/B0 and does not reach the box; COLLIER was not needed and not used. None of the libraries reaches the 1+eps power, so the control covers the integer-power host box (eps^-2..eps^0) only."
+   },
+   {
+    "item": "n48 vs allowance",
+    "status": "FAILED (planned support test, uninformative)",
+    "detail": "32 of 40 components outside the allowance (worst D449/archived500/-2, ratio 2.2e+03). n48 is coarser than the n64 used in the allowance rule; the grid sequence n48 -> n64 -> n80 -> n96 converges by roughly a factor 50 per step, so n48 tests convergence, not the n80 allowance. Planned before the results; kept here as observed."
+   },
+   {
+    "item": "change after seeing results",
+    "status": "DECLARED",
+    "detail": "4 eps^-3 allowances raised by the released rule R3 (2 |P - A|, A = analytic leading-pole relation x NinjaRS integer-power eps^-2), adopted after the producer eps^-3 allowance (~1e-11 relative) was found below the kernel-based pole difference at 4 of 8 points; the n96 excess at D435 archived500 remains after R3. No central value changed."
+   }
+  ],
+  "derivation": {
+   "self_energy": "census subgraph V_74 x V_74 with a gluon and a quark propagator, weight ExternalFermionOrderingSign(-1)/AutG(1), no loop sign: -i Sigma(q) = -(2-D) int d^Dl/(2pi)^D lslash/(l^2 (q-l)^2) = -i (2-D) qslash G (-q^2)^(-eps)/(32 pi^2); S(q)(-i Sigma)S(q) = S(q) b_q (-q^2)^(-eps), b_q = (2-D)/2 G/(16 pi^2): the dressed quark is -i qslash/D_q^(1+eps) times b_q",
+   "leading_pole": "The eps^-3 pole comes from the gluon soft and collinear to the external light quark next to the dressed line. In that region the triangle with the dressed quark at power nu gives the Cheng-Wu soft integral 1/(1 - 2 eps - nu) and the collinear integral 1/(1 - nu - eps); at the double pole T(1+eps)/T(1) -> (2/3)(1/2) = 1/3, hence se^(-3) = b_q^(-1) (1/3) int^(-2), b_q^(-1) = -1/(16 pi^2), and se^(-4) = 0.",
+   "c_conjugation": "C: p1 <-> p2, p3 <-> p4, fermion flow reversed; D434 <-> D449 (colour -8/9), D435 <-> D448 (colour 28/9); a graph at C(E) equals its partner at E"
+  },
+  "checks": {
+   "host_family_match": {
+    "all": true,
+    "per": {
+     "D434/archived500": true,
+     "D434/authors1tev": true,
+     "D435/archived500": true,
+     "D435/authors1tev": true,
+     "D448/archived500": true,
+     "D448/authors1tev": true,
+     "D449/archived500": true,
+     "D449/authors1tev": true
+    }
+   },
+   "eps_m3_rule_R3": {
+    "rule": "released rule R3 (six-graph review): eps^-3 allowance = max(producer, 2 |P - A|), A = b_q^(-1)/3 x NinjaRS integer-power eps^-2 (independent of the kernel); adopted AFTER seeing that the producer eps^-3 allowance (~1e-11 relative, the kernel noise floor) was not covered by n96 at 1 of 8 points and by the kernel-based pole at 4 of 8; no central value changed",
+    "raised": 4,
+    "per": {
+     "D434/archived500": {
+      "producer": [
+       3.9325710391247703e-19,
+       2.269011565607125e-19
+      ],
+      "rule": [
+       5.039551927500846e-20,
+       2.2438167880552454e-20
+      ],
+      "raised": false,
+      "P_minus_A_rel": 2.86142347116187e-12
+     },
+     "D434/authors1tev": {
+      "producer": [
+       3.2880403982110734e-17,
+       2.869642858277542e-17
+      ],
+      "rule": [
+       6.33828063458327e-20,
+       1.4858516019997287e-19
+      ],
+      "raised": false,
+      "P_minus_A_rel": 1.7508924016172822e-10
+     },
+     "D435/archived500": {
+      "producer": [
+       3.4503798873805246e-19,
+       4.723290143002839e-19
+      ],
+      "rule": [
+       3.347235979532579e-19,
+       1.9728574009931505e-19
+      ],
+      "raised": false,
+      "P_minus_A_rel": 5.7581564737980575e-12
+     },
+     "D435/authors1tev": {
+      "producer": [
+       5.114283100397164e-20,
+       1.1508150272143993e-20
+      ],
+      "rule": [
+       1.0455994914767935e-19,
+       8.646255768292043e-21
+      ],
+      "raised": true,
+      "P_minus_A_rel": 3.249065718394877e-11
+     },
+     "D448/archived500": {
+      "producer": [
+       5.727832371593971e-19,
+       6.555908790114074e-19
+      ],
+      "rule": [
+       3.5273775351552403e-19,
+       6.360303288562603e-20
+      ],
+      "raised": false,
+      "P_minus_A_rel": 5.804134165948533e-12
+     },
+     "D448/authors1tev": {
+      "producer": [
+       3.5358570555234784e-20,
+       2.661398475515197e-20
+      ],
+      "rule": [
+       8.894296300059213e-20,
+       1.285433031407895e-20
+      ],
+      "raised": true,
+      "P_minus_A_rel": 2.3125039840486566e-11
+     },
+     "D449/archived500": {
+      "producer": [
+       5.1044028875250046e-20,
+       1.6089539112879317e-19
+      ],
+      "rule": [
+       1.6657138194685613e-19,
+       3.4887194909310473e-20
+      ],
+      "raised": true,
+      "P_minus_A_rel": 9.64558773434315e-12
+     },
+     "D449/authors1tev": {
+      "producer": [
+       1.4147178107537483e-20,
+       2.375938446123147e-21
+      ],
+      "rule": [
+       2.878588531684537e-20,
+       2.0118606797449144e-21
+      ],
+      "raised": true,
+      "P_minus_A_rel": 2.5988894860447546e-11
+     }
+    }
+   },
+   "leading_pole": {
+    "max_rel": 3.2776975772986105e-11,
+    "max_rel_vs_library_int": 1.7508924016172822e-10,
+    "all_within_allowance": true,
+    "max_eps_m4_over_eps_m3": 1.6535778365016465e-11,
+    "per": {
+     "D434/archived500": {
+      "se_m3": [
+       -1.0844366672471225e-08,
+       1.263049649994303e-20
+      ],
+      "predicted": [
+       -1.084436667250176e-08,
+       9.707632472310956e-22
+      ],
+      "rel": 3.0141478157666138e-12,
+      "rel_vs_library_int": 2.86142347116187e-12,
+      "se_m4_over_m3": 3.2635686628821793e-12,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.9999999999971843,
+      "neg_dressing_dropped_rel": 0.6666666666676053
+     },
+     "D434/authors1tev": {
+      "se_m3": [
+       -5.189686654709367e-10,
+       8.358089679884271e-20
+      ],
+      "predicted": [
+       -5.189686654820987e-10,
+       8.783675877140855e-20
+      ],
+      "rel": 2.301833843853071e-11,
+      "rel_vs_library_int": 1.7508924016172822e-10,
+      "se_m4_over_m3": 9.145963296349789e-12,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.999999999978492,
+      "neg_dressing_dropped_rel": 0.666666666673836
+     },
+     "D435/archived500": {
+      "se_m3": [
+       1.0844366672458142e-08,
+       -3.171686195399159e-20
+      ],
+      "predicted": [
+       1.0844366672501794e-08,
+       -8.602911439944658e-22
+      ],
+      "rel": 4.929447728710237e-12,
+      "rel_vs_library_int": 5.7581564737980575e-12,
+      "se_m4_over_m3": 3.8625447025910985e-12,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.9999999999959748,
+      "neg_dressing_dropped_rel": 0.6666666666680084
+     },
+     "D435/authors1tev": {
+      "se_m3": [
+       5.18968665490045e-10,
+       1.385148401578901e-21
+      ],
+      "predicted": [
+       5.18968665507005e-10,
+       7.889692161788672e-23
+      ],
+      "rel": 3.2776975772986105e-11,
+      "rel_vs_library_int": 3.249065718394877e-11,
+      "se_m4_over_m3": 1.6535778365016465e-11,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.99999999996732,
+      "neg_dressing_dropped_rel": 0.66666666667756
+     },
+     "D448/archived500": {
+      "se_m3": [
+       9.924683485587176e-09,
+       -1.0042248363264606e-20
+      ],
+      "predicted": [
+       9.924683485648834e-09,
+       -9.120676671332722e-22
+      ],
+      "rel": 6.280337853954599e-12,
+      "rel_vs_library_int": 5.804134165948533e-12,
+      "se_m4_over_m3": 3.2383228555440673e-12,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.9999999999937874,
+      "neg_dressing_dropped_rel": 0.6666666666687375
+     },
+     "D448/authors1tev": {
+      "se_m3": [
+       6.245574875376315e-10,
+       2.0656078529803355e-21
+      ],
+      "predicted": [
+       6.245574875518842e-10,
+       8.465252005898001e-23
+      ],
+      "rel": 2.3039734802037528e-11,
+      "rel_vs_library_int": 2.3125039840486566e-11,
+      "se_m4_over_m3": 1.166777890317541e-11,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.9999999999771798,
+      "neg_dressing_dropped_rel": 0.6666666666742734
+     },
+     "D449/archived500": {
+      "se_m3": [
+       -9.924683485569414e-09,
+       1.9620999856628666e-20
+      ],
+      "predicted": [
+       -9.924683485649078e-09,
+       9.977503630685527e-22
+      ],
+      "rel": 8.243280977432108e-12,
+      "rel_vs_library_int": 9.64558773434315e-12,
+      "se_m4_over_m3": 3.341856080210083e-12,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.999999999991973,
+      "neg_dressing_dropped_rel": 0.6666666666693424
+     },
+     "D449/authors1tev": {
+      "se_m3": [
+       -6.245574875349348e-10,
+       -1.1324447244439511e-21
+      ],
+      "predicted": [
+       -6.245574875518931e-10,
+       -9.651874930531531e-23
+      ],
+      "rel": 2.7203016789305673e-11,
+      "rel_vs_library_int": 2.5988894860447546e-11,
+      "se_m4_over_m3": 1.4428714396223733e-11,
+      "within_allowance": true,
+      "neg_wrong_bq_sign_rel": 1.9999999999728475,
+      "neg_dressing_dropped_rel": 0.6666666666757175
+     }
+    }
+   },
+   "c_conjugation": {
+    "max_rel": 1.576158365849309e-12,
+    "per": {
+     "D434(C(archived500)) vs D449(archived500)": {
+      "-3": {
+       "rel": 1.576158365849309e-12,
+       "neg_wrong_partner_rel": 2.0000000000026454,
+       "neg_other_class_colour_rel": 4.500000000002993
+      },
+      "-2": {
+       "rel": 7.017263981140325e-13,
+       "neg_wrong_partner_rel": 2.0505238525801497,
+       "neg_other_class_colour_rel": 4.692530164116818
+      },
+      "-1": {
+       "rel": 5.849591963430952e-13,
+       "neg_wrong_partner_rel": 2.206348207595324,
+       "neg_other_class_colour_rel": 5.121191254033457
+      },
+      "0": {
+       "rel": 6.729181514342516e-13,
+       "neg_wrong_partner_rel": 2.354167874027931,
+       "neg_other_class_colour_rel": 5.504155632079347
+      }
+     },
+     "D434(C(authors1tev)) vs D449(authors1tev)": {
+      "-3": {
+       "rel": 1.2314580320944138e-12,
+       "neg_wrong_partner_rel": 2.00000000000326,
+       "neg_other_class_colour_rel": 4.499999999996297
+      },
+      "-2": {
+       "rel": 3.420261470501827e-13,
+       "neg_wrong_partner_rel": 2.080729597153649,
+       "neg_other_class_colour_rel": 4.657170451822042
+      },
+      "-1": {
+       "rel": 1.839416788920559e-13,
+       "neg_wrong_partner_rel": 2.234347506944963,
+       "neg_other_class_colour_rel": 5.064977443899819
+      },
+      "0": {
+       "rel": 1.5983563532557495e-13,
+       "neg_wrong_partner_rel": 2.408872732853819,
+       "neg_other_class_colour_rel": 5.567970723928569
+      }
+     },
+     "D435(C(archived500)) vs D448(archived500)": {
+      "-3": {
+       "rel": 1.0636821285997662e-12,
+       "neg_wrong_partner_rel": 1.9999999999971765,
+       "neg_other_class_colour_rel": 1.2857142857139905
+      },
+      "-2": {
+       "rel": 4.811243341620872e-13,
+       "neg_wrong_partner_rel": 2.109315840673165,
+       "neg_other_class_colour_rel": 1.332955107895783
+      },
+      "-1": {
+       "rel": 4.2301069963179334e-13,
+       "neg_wrong_partner_rel": 2.328838260191349,
+       "neg_other_class_colour_rel": 1.4499006476378469
+      },
+      "0": {
+       "rel": 5.239616590667714e-13,
+       "neg_wrong_partner_rel": 2.534995543189363,
+       "neg_other_class_colour_rel": 1.5658840551669713
+      }
+     },
+     "D435(C(authors1tev)) vs D448(authors1tev)": {
+      "-3": {
+       "rel": 1.1117803380580453e-12,
+       "neg_wrong_partner_rel": 1.9999999999955678,
+       "neg_other_class_colour_rel": 1.285714285714253
+      },
+      "-2": {
+       "rel": 4.0091871125075127e-13,
+       "neg_wrong_partner_rel": 2.019666810550924,
+       "neg_other_class_colour_rel": 1.3071750424873319
+      },
+      "-1": {
+       "rel": 2.776438697255334e-13,
+       "neg_wrong_partner_rel": 2.125872881788276,
+       "neg_other_class_colour_rel": 1.3629568915634005
+      },
+      "0": {
+       "rel": 2.7255350496773943e-13,
+       "neg_wrong_partner_rel": 2.277694740142654,
+       "neg_other_class_colour_rel": 1.4348243123562587
+      }
+     }
+    }
+   },
+   "n96_vs_allowance": {
+    "max_ratio": 1.0215101882514397,
+    "fails": 1,
+    "n": 40,
+    "worst": [
+     "D435/archived500/-3",
+     {
+      "ratio_to_allowance": 1.0215101882514397,
+      "rel": 1.0490296196988323e-11
+     }
+    ]
+   },
+   "n48_vs_allowance": {
+    "max_ratio": 2196.4807184838673,
+    "fails": 32,
+    "n": 40,
+    "worst": [
+     "D449/archived500/-2",
+     {
+      "ratio_to_allowance": 2196.4807184838673,
+      "rel": 1.6036998888355975e-08
+     }
+    ]
+   },
+   "integer_power_control": {
+    "method": "host box with the dressed quark at power 1 (bubble removed); own explicit-Clifford numerator in d = 6, 8, 10, fitted as a degree-2 polynomial in d - 4 and checked at d = 4 and 12; tensor integrals from the libraries at mu^2 = 1, compared with the kernel int n80 run at eps^-2..eps^0",
+    "max_rel_dev": {
+     "ninjars": 3.467159143142036e-08,
+     "tirust": 3.469213118532462e-08
+    },
+    "per": {
+     "D434/archived500": {
+      "numerator_fit_residual": 3.9855383803939386e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 5.46637943919143e-14,
+       "12": 5.360235848390878e-14
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 2.0180714803252296e-13,
+         "-1": 7.822951034071819e-10,
+         "0": 3.2551991567542307e-10
+        },
+        "wall_s": 0.04288458824157715
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 5.767331730537298e-13,
+         "-1": 7.82179372623425e-10,
+         "0": 3.2567905979439837e-10
+        },
+        "wall_s": 0.02066826820373535
+       }
+      }
+     },
+     "D434/authors1tev": {
+      "numerator_fit_residual": 4.2187557998790985e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 1.24454004674502e-13,
+       "12": 8.317486865028573e-14
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.6924916748770517e-10,
+         "-1": 1.3147288482195024e-10,
+         "0": 4.3141895053057466e-11
+        },
+        "wall_s": 0.016772031784057617
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.6924853264900877e-10,
+         "-1": 1.3142355383971023e-10,
+         "0": 4.3226960554169844e-11
+        },
+        "wall_s": 0.015082359313964844
+       }
+      }
+     },
+     "D435/archived500": {
+      "numerator_fit_residual": 4.187688093748212e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 3.261314294509993e-14,
+       "12": 5.492739533953341e-14
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 9.35336561101715e-13,
+         "-1": 6.594661002943114e-13,
+         "0": 1.0877646458447368e-11
+        },
+        "wall_s": 0.026432275772094727
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.8945800147399625e-12,
+         "-1": 2.6577145513533285e-13,
+         "0": 1.0863444201780764e-11
+        },
+        "wall_s": 0.015508174896240234
+       }
+      }
+     },
+     "D435/authors1tev": {
+      "numerator_fit_residual": 3.786249326949968e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 2.9997415345259866e-14,
+       "12": 1.2476042494898247e-13
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 2.999503119120745e-13,
+         "-1": 3.467159143142036e-08,
+         "0": 1.565257400704178e-08
+        },
+        "wall_s": 0.016178607940673828
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.4536500794596007e-11,
+         "-1": 3.469213118532462e-08,
+         "0": 1.565229205888334e-08
+        },
+        "wall_s": 0.01728987693786621
+       }
+      }
+     },
+     "D448/archived500": {
+      "numerator_fit_residual": 3.9029041619059833e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 5.874868773912218e-14,
+       "12": 6.586969324319437e-14
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 5.004663671112918e-13,
+         "-1": 5.6225443411138e-12,
+         "0": 1.4851732474651613e-11
+        },
+        "wall_s": 0.019133806228637695
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 3.0188318623772197e-12,
+         "-1": 8.607463479464263e-12,
+         "0": 1.5414192732126414e-11
+        },
+        "wall_s": 0.016930103302001953
+       }
+      }
+     },
+     "D448/authors1tev": {
+      "numerator_fit_residual": 3.3897153123173216e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 3.4891880382971232e-15,
+       "12": 1.4659276576325043e-13
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.3596695826063177e-13,
+         "-1": 4.903612805787017e-11,
+         "0": 1.9496349566290545e-11
+        },
+        "wall_s": 0.025378704071044922
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.3596287397716232e-13,
+         "-1": 4.903482258137468e-11,
+         "0": 1.9492031022061484e-11
+        },
+        "wall_s": 0.018705129623413086
+       }
+      }
+     },
+     "D449/archived500": {
+      "numerator_fit_residual": 4.587598288196586e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 3.767753521300398e-14,
+       "12": 9.007205552742825e-14
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.4138445101113469e-12,
+         "-1": 1.4498850262150465e-12,
+         "0": 1.326287488017393e-11
+        },
+        "wall_s": 0.07160186767578125
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.275792898478023e-11,
+         "-1": 1.5742097794219195e-11,
+         "0": 1.4496566385845171e-11
+        },
+        "wall_s": 0.1823899745941162
+       }
+      }
+     },
+     "D449/authors1tev": {
+      "numerator_fit_residual": 4.80707167986914e-14,
+      "numerator_polynomial_checks_d4_d12": {
+       "4": 5.278298055503994e-14,
+       "12": 1.7611123769885073e-13
+      },
+      "libs": {
+       "ninjars": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.2266981991818513e-12,
+         "-1": 5.53353375664993e-11,
+         "0": 7.971468484643507e-11
+        },
+        "wall_s": 0.016971111297607422
+       },
+       "tirust": {
+        "rel_dev_vs_kernel_int_n80": {
+         "-2": 1.219004496940775e-12,
+         "-1": 5.533515159755757e-11,
+         "0": 7.971980189016216e-11
+        },
+        "wall_s": 0.04384803771972656
+       }
+      }
+     }
+    }
+   },
+   "b_q": {
+    "dirac_contraction_max_dev": {
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "10": 0.0
+    },
+    "vector_integral": {
+     "0.7": {
+      "direct": 2.690270793026501,
+      "closed": 2.6902723175907606,
+      "rel": 5.66695144597759e-07,
+      "negative_control_scalar_norm_rel": 0.5000002833475723,
+      "negative_control_4d_contraction_rel": 2.333333333333333
+     },
+     "0.6": {
+      "direct": 2.2887496842264285,
+      "closed": 2.2887496952967505,
+      "rel": 4.836842539221983e-09,
+      "negative_control_scalar_norm_rel": 0.5000000024184212,
+      "negative_control_4d_contraction_rel": 1.5000000000000004
+     }
+    },
+    "pass": true,
+    "cpu_s": 296.263987127
+   }
+  },
+  "negative_controls": {
+   "wrong_bq_sign": {
+    "check": "leading_pole",
+    "min_rel": 1.99999999996732,
+    "fails_all": true
+   },
+   "dressing_dropped_power_1": {
+    "check": "leading_pole",
+    "min_rel": 0.6666666666676053,
+    "fails_all": true
+   },
+   "wrong_c_partner": {
+    "check": "c_conjugation",
+    "min_rel": 1.9999999999955678,
+    "fails_all_events": true
+   },
+   "other_class_colour": {
+    "check": "c_conjugation",
+    "min_rel": 1.2857142857139905,
+    "fails_all_events": true
+   },
+   "conjugated_i0": {
+    "check": "integer_power_control (NinjaRS vs conj(kernel)) at eps^-1, eps^0",
+    "min_rel": 0.4236407349079269,
+    "fails_all": true
+   }
+  },
+  "hypergeometric_route_condition": {
+   "D434": "fails at both events (F1 <= 0 fails, F0 >= 0 fails; (producer's hypergeometric route-condition table, not public)",
+   "D435": "fails at both events (F1 <= 0 fails, F0 >= 0 fails; (producer's hypergeometric route-condition table, not public)",
+   "D448": "fails at both events (F1 <= 0 fails, F0 >= 0 fails; (producer's hypergeometric route-condition table, not public)",
+   "D449": "fails at both events (F1 <= 0 fails, F0 >= 0 fails; (producer's hypergeometric route-condition table, not public)"
+  },
+  "cpu_h": 2.072408333333334,
+  "record_status_superseded": "the batch-B record says 'SINGLE-ROUTE: NOT RELEASED' because no second route existed when it was written; the independent review (B1) then supplied a second route at archived500, and the release decision releases all four graphs with the label of finding F1 (this package, README item 2)."
+ }
+}

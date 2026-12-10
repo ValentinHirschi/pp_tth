@@ -1,0 +1,59 @@
+{
+ "schema": "qqbar-bubble-wp5-nl0/conventions/1",
+ "observable": "2 sum_{spins,colours} B^* M_graph (signed Re, Im), GeV^-2, unaveraged, g_s = |y_t| = 1, bare (no counterterm), D = 4 - 2 eps, Feynman gauge with ghosts (the ghost-loop graphs are listed), exact SU(3) colour included; n_l^0 graphs (no light-flavour factor)",
+ "scheme": "HV: loop momentum and internal gluon indices D-dimensional; external momenta, the Born gluon index and the closing spin sums 4-dimensional",
+ "charts": {
+  "raw_mu2=1": "(mu^2)^eps/(16 pi^2) d^Dk/(i pi^{D/2}) per loop, mu^2 = 1 GeV^2",
+  "raw_mu=mt": "same, mu = m_t of the event",
+  "exp_mu2=1": "raw x exp(gamma_E eps) per loop (exp(2 gamma_E eps) for the two loops)",
+  "exp_mu=mt": "same, mu = m_t",
+  "transport": "chart c = raw_mu2=1 x exp(2 eps ell_c), ell = ln(m_t^2/GeV^2) [mu = m_t] + gamma_E [exp]"
+ },
+ "events": {
+  "archived500": {
+   "file": "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json",
+   "sha256": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b",
+   "sqrt_s_GeV": 500.0,
+   "m_t_GeV": 173.3,
+   "m_H_GeV": 125.0
+  },
+  "authors1tev": {
+   "file": "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json",
+   "sha256": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+   "sqrt_s_GeV": 1000.0,
+   "m_t_GeV": 175.00000000000017,
+   "m_H_GeV": 124.99999999999945
+  }
+ },
+ "parts": {
+  "metric": "g_mn part of the dressed gluon (power 1+eps)",
+  "long": "k_m k_n part (power 2+eps)",
+  "total": "metric + long (batch A); batch B has the single part total (the dressed quark has one qslash structure)"
+ },
+ "orders": {
+  "A": "eps^-4..eps^1 (eps^-4 analytically zero, listed as 0 with a numerical allowance)",
+  "B": "eps^-4..eps^0, as in the batch-B record (no eps^1)"
+ },
+ "format": "[Re, Im, aRe, aIm]",
+ "relation_A": "V_X^metric = rho_g(eps) V_Q^metric, V_X^long = rho_L(eps) V_Q^long, V_X^total = V_X^metric + V_X^long; Q = the released n_l^1 partner (one light flavour, colour included), applied per chart and per order as a Cauchy product with the Taylor series of rho",
+ "rho": {
+  "gluon loop": {
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))"
+  },
+  "ghost loop": {
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4"
+  },
+  "brst": "rho_g(gluon) + rho_g(ghost) = rho_L(gluon) + rho_L(ghost) = (C_A/T_F) r(eps), r = -(3D-2)/(4(D-2))",
+  "colour": "|C_X/C_Q| = C_A/T_F = 6"
+ },
+ "allowance_A": "a_X[n] = sum_j |rho_j| a_Q[n-j] per part, Re and Im separately (rho real), a_Q = published allowance of the released partner; total = metric + long allowances added linearly; eps^-4: 2 |rho_g(0) or rho_L(0)| |colour_Q| max(|Re|, |Im|) of the partner's route-A n80 eps^-4 (benchmarks/qqbar-crossline-dressed-boxes8/fixtures/route-a-laurent.json.gz)",
+ "value_B": "colour x route-A n80 Laurent coefficient of pref x b_q(eps) x Box_{1+eps}(eps) (released kernel), b_q = (2-D)/2 G(eps)/(16 pi^2), G = Gamma(eps) Gamma(1-eps)^2/Gamma(2-2eps)",
+ "allowance_B": "|colour| x max(spread of n64, K32, lam5 around n80, 3 |n80 - n64|), Re and Im separately; eps^-4: >= 2 |value|; eps^-3: >= 2 |P - A| (release rule R3), where A = b_q^(-1)/3 x the NinjaRS integer-power eps^-2 of the host box on the producer numerator (a library-based leading-pole relation, review finding F5); derived charts by transport with absolute values. An estimate, not a bound.",
+ "labels": {
+  "A": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+  "B": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control)."
+ },
+ "count": "28 q qbar WP5 graphs = 8 released n_l^1 (benchmarks/qqbar-crossline-dressed-boxes8) + 16 batch A + 4 batch B; the 20 of batches A and B are n_l^0 and are released here"
+}

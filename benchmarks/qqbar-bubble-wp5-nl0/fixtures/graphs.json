@@ -1,0 +1,607 @@
+{
+ "schema": "qqbar-bubble-wp5-nl0/graphs/1",
+ "labels": {
+  "A": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity",
+  "B": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control)."
+ },
+ "count": "28 q qbar WP5 graphs = 8 released n_l^1 (benchmarks/qqbar-crossline-dressed-boxes8) + 16 batch A + 4 batch B; the 20 of batches A and B are n_l^0 and are released here",
+ "inventories": {
+  "full728": "names of the full 728-route q qbar inventory (fixtures/inventory-excerpt.json, sha256 736d5905e9259a6612b83196b8df1cdb42de4fe84766707fab911009b8becab6)",
+  "public87": "names of the public 87-route one-flavour inventory benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz (sha256 430f08aa980814de5bbe59a18e61e74de254bb5d3122aa52cf3b820e69918aa9), used by benchmarks/qqbar-crossline-dressed-boxes8"
+ },
+ "name_collision": "D113..D122 name different graphs in the two inventories; the released partners are",
+ "public87_to_full728": {
+  "D113": "D436",
+  "D114": "D437",
+  "D115": "D438",
+  "D116": "D439",
+  "D119": "D450",
+  "D120": "D451",
+  "D121": "D452",
+  "D122": "D453"
+ },
+ "partners_nl1": [
+  {
+   "public87_name": "D113",
+   "full728_name": "D436",
+   "stable_id": "8610e30e182b55f8ed8f05a5162604ab",
+   "colour": "-1/3",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D114",
+   "full728_name": "D437",
+   "stable_id": "251e2bf9346589b29b707169096d6701",
+   "colour": "7/6",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D115",
+   "full728_name": "D438",
+   "stable_id": "989c7a7e6b33f3c889b86f241d3dee13",
+   "colour": "7/6",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D116",
+   "full728_name": "D439",
+   "stable_id": "961b5651e6daebd678e330b99b75dbf5",
+   "colour": "-1/3",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D119",
+   "full728_name": "D450",
+   "stable_id": "24f674765cfae34027514723ac2c0d93",
+   "colour": "7/6",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D120",
+   "full728_name": "D451",
+   "stable_id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+   "colour": "-1/3",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D121",
+   "full728_name": "D452",
+   "stable_id": "d4b1d06260d1755039d2ee72b389b7bb",
+   "colour": "-1/3",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "public87_name": "D122",
+   "full728_name": "D453",
+   "stable_id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+   "colour": "7/6",
+   "released_in": "benchmarks/qqbar-crossline-dressed-boxes8"
+  }
+ ],
+ "graphs": [
+  {
+   "name": "D057",
+   "inventory": "full728",
+   "stable_id": "aaf1843a2ac6969a2ce6924345b5e595",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "2",
+   "fixed_label_family": "Hd463c965b3",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D113",
+    "full728_name": "D436",
+    "stable_id": "8610e30e182b55f8ed8f05a5162604ab",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D062",
+    "stable_id": "0f7b09ccd1ae455cd4ad14f15e479a2b"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (pair review (closed route))"
+  },
+  {
+   "name": "D058",
+   "inventory": "full728",
+   "stable_id": "3459b0088a64f614b55bcec772a57c83",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-7",
+   "fixed_label_family": "H4d7f8148ea",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D114",
+    "full728_name": "D437",
+    "stable_id": "251e2bf9346589b29b707169096d6701",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D061",
+    "stable_id": "eb0a968f3483a352c56bb5132b55cbe5"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (closed route))"
+  },
+  {
+   "name": "D059",
+   "inventory": "full728",
+   "stable_id": "1c12d8bc23996ff00036b9e340cee0f3",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-7",
+   "fixed_label_family": "Hb5a833fa6c",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D115",
+    "full728_name": "D438",
+    "stable_id": "989c7a7e6b33f3c889b86f241d3dee13",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D064",
+    "stable_id": "fbf48d69c33abaf6d5e3d46789f10ea5"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D060",
+   "inventory": "full728",
+   "stable_id": "f4df810b73c00fdebae20f68b2b91f55",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "2",
+   "fixed_label_family": "H0fd4168caf",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D116",
+    "full728_name": "D439",
+    "stable_id": "961b5651e6daebd678e330b99b75dbf5",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D063",
+    "stable_id": "29b0824e97edb578492f1b6e9b16149b"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D061",
+   "inventory": "full728",
+   "stable_id": "eb0a968f3483a352c56bb5132b55cbe5",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-7",
+   "fixed_label_family": "H1bdba2e154",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D119",
+    "full728_name": "D450",
+    "stable_id": "24f674765cfae34027514723ac2c0d93",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D058",
+    "stable_id": "3459b0088a64f614b55bcec772a57c83"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (closed route))"
+  },
+  {
+   "name": "D062",
+   "inventory": "full728",
+   "stable_id": "0f7b09ccd1ae455cd4ad14f15e479a2b",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "2",
+   "fixed_label_family": "H61a06504ac",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D120",
+    "full728_name": "D451",
+    "stable_id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D057",
+    "stable_id": "aaf1843a2ac6969a2ce6924345b5e595"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (pair review (closed route))"
+  },
+  {
+   "name": "D063",
+   "inventory": "full728",
+   "stable_id": "29b0824e97edb578492f1b6e9b16149b",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "2",
+   "fixed_label_family": "Hd38a5c49a9",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D121",
+    "full728_name": "D452",
+    "stable_id": "d4b1d06260d1755039d2ee72b389b7bb",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D060",
+    "stable_id": "f4df810b73c00fdebae20f68b2b91f55"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D064",
+   "inventory": "full728",
+   "stable_id": "fbf48d69c33abaf6d5e3d46789f10ea5",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "ghost loop",
+   "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-7",
+   "fixed_label_family": "Hf4a1339106",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D122",
+    "full728_name": "D453",
+    "stable_id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D059",
+    "stable_id": "1c12d8bc23996ff00036b9e340cee0f3"
+   },
+   "rho_g": "3/(8*(eps - 1))",
+   "rho_L": "3/4",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D146",
+   "inventory": "full728",
+   "stable_id": "2d169f2e09b573b4143e5a06900552c7",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "-2",
+   "fixed_label_family": "Hd463c965b3",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D113",
+    "full728_name": "D436",
+    "stable_id": "8610e30e182b55f8ed8f05a5162604ab",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D154",
+    "stable_id": "fbaccfdfe09c9356d282079dea1cc7bd"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (pair review (closed route))"
+  },
+  {
+   "name": "D147",
+   "inventory": "full728",
+   "stable_id": "0c16c1950c6e82be4117983d09e4108d",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "7",
+   "fixed_label_family": "H4d7f8148ea",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D114",
+    "full728_name": "D437",
+    "stable_id": "251e2bf9346589b29b707169096d6701",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D153",
+    "stable_id": "998db27c173a0bfc79f1053a529209df"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (closed route))"
+  },
+  {
+   "name": "D148",
+   "inventory": "full728",
+   "stable_id": "58b5d50baceba96ce6385f5768b7c767",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "7",
+   "fixed_label_family": "Hb5a833fa6c",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D115",
+    "full728_name": "D438",
+    "stable_id": "989c7a7e6b33f3c889b86f241d3dee13",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D156",
+    "stable_id": "bbab4d298918def2d5c4172eb06eb019"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D149",
+   "inventory": "full728",
+   "stable_id": "9e661cfdd680a8ba3a724b320dbe8429",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "-2",
+   "fixed_label_family": "H0fd4168caf",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D116",
+    "full728_name": "D439",
+    "stable_id": "961b5651e6daebd678e330b99b75dbf5",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D155",
+    "stable_id": "ce1ecb11c3791b1431ae81b8352611ff"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D153",
+   "inventory": "full728",
+   "stable_id": "998db27c173a0bfc79f1053a529209df",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "7",
+   "fixed_label_family": "H1bdba2e154",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D119",
+    "full728_name": "D450",
+    "stable_id": "24f674765cfae34027514723ac2c0d93",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D147",
+    "stable_id": "0c16c1950c6e82be4117983d09e4108d"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (closed route))"
+  },
+  {
+   "name": "D154",
+   "inventory": "full728",
+   "stable_id": "fbaccfdfe09c9356d282079dea1cc7bd",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "-2",
+   "fixed_label_family": "H61a06504ac",
+   "cross_family": "X4d7f8148ea",
+   "partner_nl1": {
+    "public87_name": "D120",
+    "full728_name": "D451",
+    "stable_id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D146",
+    "stable_id": "2d169f2e09b573b4143e5a06900552c7"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (pair review (closed route))"
+  },
+  {
+   "name": "D155",
+   "inventory": "full728",
+   "stable_id": "ce1ecb11c3791b1431ae81b8352611ff",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "-2",
+   "fixed_label_family": "Hd38a5c49a9",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D121",
+    "full728_name": "D452",
+    "stable_id": "d4b1d06260d1755039d2ee72b389b7bb",
+    "colour": "-1/3",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D149",
+    "stable_id": "9e661cfdd680a8ba3a724b320dbe8429"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D156",
+   "inventory": "full728",
+   "stable_id": "bbab4d298918def2d5c4172eb06eb019",
+   "batch": "A",
+   "label_class": "A",
+   "bubble": "gluon loop",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+   "colour": "7",
+   "fixed_label_family": "Hf4a1339106",
+   "cross_family": "Xf4a1339106",
+   "partner_nl1": {
+    "public87_name": "D122",
+    "full728_name": "D453",
+    "stable_id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+    "colour": "7/6",
+    "census_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)"
+   },
+   "c_partner": {
+    "name": "D148",
+    "stable_id": "58b5d50baceba96ce6385f5768b7c767"
+   },
+   "rho_g": "-3*(12*eps - 19)/(8*(eps - 1))",
+   "rho_L": "-3*(7*eps - 11)/(4*(eps - 1))",
+   "orders": "eps^-4..eps^1",
+   "independent_confirmation": "exact relation re-derived by the review (A1), values recomputed bit-identically from the released partner (A2); partner host independently reviewed (six review (split route))"
+  },
+  {
+   "name": "D434",
+   "inventory": "full728",
+   "stable_id": "f489d78e4b986cb69b3171323b9d8371",
+   "batch": "B",
+   "label_class": "B",
+   "bubble": "light-quark self-energy on the light line (dressed quark at power 1+eps)",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-8/9",
+   "colour_float_used": -0.888888888888889,
+   "fixed_label_family": "H2b0fc29a5f",
+   "cross_family": "X4a2ee4496e",
+   "denominators": "k-p1-p2[0]^1 k-p1[0]^1+eps k[0]^1 k-ptb[mt]^1",
+   "c_partner": {
+    "name": "D449",
+    "stable_id": "c96b12fb9ac56b32d52a3be17c4351e5"
+   },
+   "orders": "eps^-4..eps^0",
+   "independent_confirmation": {
+    "archived500": "confirmed by the review's independent second route (B1): D434/archived500, max rel diff 5.92e-09 (eps^-3..eps^0), within the published allowances",
+    "authors1tev": "SINGLE-ROUTE: producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control"
+   }
+  },
+  {
+   "name": "D435",
+   "inventory": "full728",
+   "stable_id": "093bbd48406f06fa3ca5191196a36b95",
+   "batch": "B",
+   "label_class": "B",
+   "bubble": "light-quark self-energy on the light line (dressed quark at power 1+eps)",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "28/9",
+   "colour_float_used": 3.1111111111111107,
+   "fixed_label_family": "H4a2ee4496e",
+   "cross_family": "X4a2ee4496e",
+   "denominators": "k-p1-p2[0]^1 k-p1[0]^1+eps k[0]^1 k-pt-pH[mt]^1",
+   "c_partner": {
+    "name": "D448",
+    "stable_id": "c9b9735c907d8c0ed6621bd5d0b2e041"
+   },
+   "orders": "eps^-4..eps^0",
+   "independent_confirmation": {
+    "archived500": "confirmed by the review's independent second route (B1): D435/archived500, max rel diff 4.26e-11 (eps^-3..eps^0), within the published allowances",
+    "authors1tev": "SINGLE-ROUTE: producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control"
+   }
+  },
+  {
+   "name": "D448",
+   "inventory": "full728",
+   "stable_id": "c9b9735c907d8c0ed6621bd5d0b2e041",
+   "batch": "B",
+   "label_class": "B",
+   "bubble": "light-quark self-energy on the light line (dressed quark at power 1+eps)",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "28/9",
+   "colour_float_used": 3.111111111111112,
+   "fixed_label_family": "H1f77e730d4",
+   "cross_family": "X4a2ee4496e",
+   "denominators": "k-p1-p2[0]^1 k-p1[0]^1+eps k[0]^1 k-pt[mt]^1",
+   "c_partner": {
+    "name": "D435",
+    "stable_id": "093bbd48406f06fa3ca5191196a36b95"
+   },
+   "orders": "eps^-4..eps^0",
+   "independent_confirmation": {
+    "archived500": "confirmed by the review's independent second route (B1): D448/archived500 (D435 at C(E)), max rel diff 2.23e-10 (eps^-3..eps^0), within the published allowances",
+    "authors1tev": "SINGLE-ROUTE: producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control"
+   }
+  },
+  {
+   "name": "D449",
+   "inventory": "full728",
+   "stable_id": "c96b12fb9ac56b32d52a3be17c4351e5",
+   "batch": "B",
+   "label_class": "B",
+   "bubble": "light-quark self-energy on the light line (dressed quark at power 1+eps)",
+   "census_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+   "colour": "-8/9",
+   "colour_float_used": -0.8888888888888891,
+   "fixed_label_family": "Hc33f6819a9",
+   "cross_family": "X4a2ee4496e",
+   "denominators": "k-p1-p2[0]^1 k-p1[0]^1+eps k[0]^1 k-ptb-pH[mt]^1",
+   "c_partner": {
+    "name": "D434",
+    "stable_id": "f489d78e4b986cb69b3171323b9d8371"
+   },
+   "orders": "eps^-4..eps^0",
+   "independent_confirmation": {
+    "archived500": "confirmed by the review's independent second route (B1): D449/archived500 (D434 at C(E)), max rel diff 7.19e-11 (eps^-3..eps^0), within the published allowances",
+    "authors1tev": "SINGLE-ROUTE: producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control"
+   }
+  }
+ ]
+}
