@@ -54,9 +54,12 @@
 **Test output.**
 
 - The producer README never contained the floor wording; it was in the producer's handoff record, which is not shipped.
-- A case-insensitive search for "sit inside" over the package finds it in two places only, both quoting the rule rather than using it as a justification:
+- A case-insensitive search for "sit inside" over the package finds it in three files only. None uses it as a justification:
   - `verify.py`, where it is the forbidden pattern;
-  - [`independent-review.json`](independent-review.json), where the review's tick-off test is quoted.
+  - [`independent-review.json`](independent-review.json), where the review's tick-off test is quoted;
+  - this record, which quotes the withdrawn wording.
+
+  The README does not contain it.
 - The README quotes the decision and has a per-partner table copied from `check4-partners.json`.
 - `check4-partners.json` was copied from the reviewer's evidence and checked identical to it (sha256 `7457e9646c6a5b45990a5c65bc04f7339ea718c23a4aae12cf7c70343b3ccb53`). It was also reproduced byte for byte by rerunning the reviewer's `scripts/check4.py` on the new `results.json`.
 - `verify.py` checks the README wording, with a negative control.
