@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-1",
  "as_of": {
-  "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
-  "utc": "2026-12-10T07:47:08Z"
+  "origin_main": "041381dc9f9f289157d1951da7a23afacc79e05a",
+  "utc": "2026-12-10T10:43:21Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
@@ -629,23 +629,29 @@
    "title": "Non-Abelian g* g g top vertex with a light bubble",
    "description": "q qbar on one vertex; the s-channel gluon splits through a g g g vertex into two gluons attached to the top line (one-loop non-Abelian top vertex, Higgs inside or outside the loop), one of them dressed by a light bubble. Colour i C_A T_F (from f^{abc}). Planar, 5-6 denominators.",
    "count": 6,
-   "status": "in_progress",
+   "status": "complete",
    "progress": {
-    "complete": 0,
+    "complete": 6,
     "partial": 0,
-    "in_progress": 6,
+    "in_progress": 0,
     "not_started": 0
    },
-   "public": [],
-   "independent_check": [],
-   "exact_zero_members": [],
-   "caveats": [],
-   "in_flight": [
+   "public": [
     {
-     "what": "bare Born interference of the six top-side three-gluon routes D040, D041, D043, D044, D046, D047: computed privately at both events (the planned closed-form second route was not built; the producer lists this first); not yet reviewed"
+     "what": "Bare Born interference of the six top-side three-gluon graphs D040, D041, D043, D044, D046 and D047, per graph, with an independent review and a standard-library verifier; their six gluon-channel twins are in the same release",
+     "commit": "2961813f2d9cc684603ecd2301fdce49d2ecb2a5",
+     "path": "benchmarks/qqbar-topside-three-gluon-six/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, bare, per graph only (gauge dependent); metric and longitudinal parts of the dressed gluon, eps^-3 to eps^1; no class sum and no ten-graph sum"
     }
    ],
-   "remains": "Numerator projection, reduction and finite Born interference of all six graphs are computed privately; an independent review (and a second route) and a public release remain.",
+   "independent_check": [],
+   "exact_zero_members": [],
+   "caveats": [
+    "Quoted precision, relative to the largest value of each graph: triangles 2×10⁻⁸; boxes 10⁻⁸ for the metric part, 7×10⁻⁹ (500 GeV) and 7×10⁻⁸ (1 TeV) for the longitudinal part. The producer's planned second route for the boxes was never built; the independent review is the second route. One of the review's own pre-registered criteria failed on 52 box values at 1 TeV and was settled after unblinding; the release lists this first."
+   ],
+   "in_flight": [],
+   "remains": "Nothing remains for the bare per-graph values: all six graphs are complete with the public release benchmarks/qqbar-topside-three-gluon-six. No sum over the six or over a larger gauge-invariant set is released.",
    "needs": [
     "numerator: g g g vertex x top line with dressed gluon, d-dimensional, 16 helicities",
     "reduction: two-loop vertex/box sectors with one massless bubble insertion (5-6 lines), equivalent to one-loop triangles/boxes with one propagator at index 1+eps; reachable from the T1 penta-box family or by direct fractional-index integration as used for the eight top-line graphs",
@@ -916,16 +922,16 @@
    }
   ],
   "status_totals": {
-   "complete": 55,
+   "complete": 61,
    "partial": 8,
-   "in_progress": 14,
+   "in_progress": 8,
    "not_started": 10
   }
  },
  "caveats": [
   "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
   "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
-  "Of the 24 open graphs, 14 are in progress: the six non-Abelian top-vertex routes and the D113/D120 pair are computed privately and await review, and the other six cross-line boxes are in production; 10 are not started (6 light-triangle, 4 penta-bubble). Ledger checked 2026-12-10 07:28 UTC.",
+  "Of the 18 open graphs, 8 are in progress: the cross-line boxes D113 and D120 are computed privately and await review, and the other six cross-line boxes are in production; 10 are not started (6 light-triangle, 4 penta-bubble). The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
   "Context only: the complete native one-loop quark-channel calculation (33 masters) became public after this count, at origin/main 33d2f948d4d8230fc053869a81802ef370b11bf8 (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
   "Board post numbers are given only where the ledger records them (241, 244); others are null."
