@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "ec825fc7b684a24a80d5e98a4290acde9ad0c172",
-  "utc": "2026-12-10T10:11:10Z"
+  "origin_main": "f2fe72ebb66cc776d08551140d9cbf5153633b7e",
+  "utc": "2026-12-10T11:20:36Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -1113,14 +1113,18 @@
      "path": "reduction/sector247_common_native100/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event"
+    },
+    {
+     "what": "Two more directions of the main seven-line sector in the T1 basis (34 of its 36 directions are now public), projected at the archived event for both flavour sectors through eps^0, with an independent review (a term per direction, not an amplitude)",
+     "commit": "440318c38fd63daf732620331b32eb8a0b27a344",
+     "path": "reduction/sector247_common_native84/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event"
     }
    ],
    "in_flight": [
     {
-     "what": "A further pair of directions of the main seven-line sector in the T1 basis: computed privately; independent review assigned (D0544)"
-    },
-    {
-     "what": "A second further pair of directions of the main seven-line sector: computed privately; independent review assigned (D0544)"
+     "what": "The last pair of directions of the main seven-line sector in the T1 basis: computed privately; independent review assigned (D0544)"
     },
     {
      "what": "Reduction tables at numerator rank four, in five kinematic invariants, for two five-line sectors (135 integrals each): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
@@ -1129,7 +1133,7 @@
      "what": "Master integrals counted for three of the other seven-line non-planar sectors, with the masters that still lack a value tabulated (26 masters with six or more lines, 17 functions up to crossings); a first stage for two more seven-line sectors measured, its continuation assigned; a boundary-value pilot for a six-line sector running; no graph value"
     }
    ],
-   "remains": "D0544: four directions of the main seven-line sector in the T1 basis, all other seven-line sectors, and the contributions of higher sectors to lower ones; no whole-graph value. The other 264 non-planar graphs: everything. All work in progress extends D0544 (shared with the gg nₗ¹ graphs D0937/D0939, the light boxes); no one is working on the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
+   "remains": "D0544: the last two directions of the main seven-line sector in the T1 basis, all other seven-line sectors, and the contributions of higher sectors to lower ones; no whole-graph value. The other 264 non-planar graphs: everything. All work in progress extends D0544 (shared with the gg nₗ¹ graphs D0937/D0939, the light boxes); no one is working on the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
    "needs": [
     "For D0544: the remaining directions of the main seven-line sector in the T1 basis, the other seven-line sectors, and the remaining subsectors",
     "for the rest: non-planar two-loop families with massive lines (crossed vertex, crossed box, non-planar pentagon), IBP reduction, masters, boundaries and transport; D0057 and D0059 can reuse D0544's family-level IBP system but need their own numerator targets"
