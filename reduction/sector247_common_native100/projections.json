@@ -1,0 +1,1318 @@
+{
+ "closed_form_sunset": {
+  "controls_must_fail": {
+   "-i0 side": {
+    "by_source_and_row": {
+     "bank T1[10]": "1.8274e0",
+     "bank T1[9]": "1.9352e0",
+     "s0 T1[10]": "1.8274e0",
+     "s0 T1[9]": "1.9352e0",
+     "s4 T1[10]": "1.8274e0",
+     "s4 T1[9]": "1.9352e0"
+    },
+    "fails": true,
+    "min_over_sources_and_rows": "1.827e0"
+   },
+   "s = 1 - u": {
+    "by_source_and_row": {
+     "bank T1[10]": "1.2238e0",
+     "bank T1[9]": "1.0769e0",
+     "s0 T1[10]": "1.2238e0",
+     "s0 T1[9]": "1.0769e0",
+     "s4 T1[10]": "1.2238e0",
+     "s4 T1[9]": "1.0769e0"
+    },
+    "fails": true,
+    "min_over_sources_and_rows": "1.077e0"
+   },
+   "s = u (no m_t^2)": {
+    "by_source_and_row": {
+     "bank T1[10]": "1.0697e0",
+     "bank T1[9]": "1.5042e0",
+     "s0 T1[10]": "1.0697e0",
+     "s0 T1[9]": "1.5042e0",
+     "s4 T1[10]": "1.0697e0",
+     "s4 T1[9]": "1.5042e0"
+    },
+    "fails": true,
+    "min_over_sources_and_rows": "1.070e0"
+   },
+   "uncrossed chart s = 1 + u'": {
+    "by_source_and_row": {
+     "bank T1[10]": "1.5330e-1",
+     "bank T1[9]": "2.3169e-1",
+     "s0 T1[10]": "1.5330e-1",
+     "s0 T1[9]": "2.3169e-1",
+     "s4 T1[10]": "1.5330e-1",
+     "s4 T1[9]": "2.3169e-1"
+    },
+    "fails": true,
+    "min_over_sources_and_rows": "1.533e-1"
+   }
+  },
+  "method": "Gamma functions x 2F1 (1/z transformation above threshold), Cauchy contour |eps| = 1/10 with 64 points, 52 digits; measure d^Dl/(i pi^{D/2}) per loop, m_t = 1, no exp(gamma eps)",
+  "metric": "max over weights 0..4 of |closed form - table| / max(1, |table|) (complex modulus)",
+  "physical": {
+   "bank T1[10]": "1.703e-31",
+   "bank T1[9]": "3.487e-31",
+   "max_abs_eps^-2_eps^-1": "1.58e-45",
+   "s0 T1[10]": "5.911e-31",
+   "s0 T1[9]": "1.165e-30",
+   "s4 T1[10]": "4.683e-28",
+   "s4 T1[9]": "7.567e-28"
+  }
+ },
+ "comparisons": {
+  "closed_form_controls_agree_with_review": true,
+  "closed_form_vs_review": {
+   "s0 T1[10]": "5.9112e-31",
+   "s0 T1[9]": "1.165e-30",
+   "s4 T1[10]": "4.6827e-28",
+   "s4 T1[9]": "7.5666e-28"
+  },
+  "producer_126_numbers": {
+   "compared": 126,
+   "max_relative_difference": "3.75e-16",
+   "scope": "Born s4 and s0 orders eps^-4..eps^0, exp finite s4 and s0, T1[9]/T1[10] split; total, induced, direct; both flavours (printed to 16 digits)"
+  },
+  "producer_s4_minus_s0_and_bound_figures": {
+   "compared": 36,
+   "scope": "max_k |Born s4 - s0| and max_k |z s4 - z s0| for all three classes; the propagated T1 bound (finite Born and complex, every order) for total and induced; the producer's direct-class bound is total + induced, below",
+   "tolerance": "1e-3 relative (printed to 5 digits)"
+  },
+  "propagated_bound_convention": {
+   "n_l^0": {
+    "bound_from_the_direct_coefficients_themselves": "2.2464e-27",
+    "producer_direct_bound_equals_total_plus_induced_bounds": "1.7071e-26"
+   },
+   "n_l^1": {
+    "bound_from_the_direct_coefficients_themselves": "1.2275e-28",
+    "producer_direct_bound_equals_total_plus_induced_bounds": "8.4525e-28"
+   }
+  },
+  "review_22_digit_values": {
+   "compared": 12,
+   "max_relative_difference": "3.53e-20"
+  },
+  "spin_orientation_vs_producer": {
+   "compared": 12,
+   "max_relative_difference": "0"
+  }
+ },
+ "conventions": {
+  "classes": "total = all weighted 247 words; induced = eight-line upper-row tails; direct = total - induced (exact)",
+  "column": "16 = Born route A",
+  "directions": "X100 = T1[9]/eps^2 = (1+u) W76, Y100 = T1[10]/eps^2 = 2 W76 - u W36, u = qsq + v23",
+  "flavours": "n_l^1 = D0937 + D0939 (per light flavour), n_l^0 = D0496",
+  "measure_exp": "whole Laurent series times e^{2 gamma_E eps}",
+  "measure_raw": "d^Dk/(i pi^{D/2}) per loop, D = 4 - 2 eps; native phase -i/[(16 pi^2)^2 m_t]",
+  "observable": "bare unaveraged 2 Re sum_h B_h^dagger G M_h in GeV^-2, g_s = |g_Htt| = 1",
+  "scale": "m_t = mu = 173.3 GeV (decimal), archived 500 GeV event, crossed paper chart (m_t = 1)",
+  "sources": "s4 = D0409-matched transport, s0 = independent boundary, bank = native planar bank (transport-route check with s0 lineage, NOT an independent master source)",
+  "spin_scheme": "D0496 numerators of the central values: linear spin fit L68 through D_s = 6, 8",
+  "sunset": "s = (p1+p4+p5)^2 = 1 + u > 1 on the +i0 side (no square root)"
+ },
+ "coverage": {
+  "new_directions": [
+   9,
+   10
+  ],
+  "open_rows": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "parent": "ff02e475bfb580914606eeed881fc37489e6ca9f",
+  "public_count_after_release": "32/36",
+  "public_count_at_parent": "30/36",
+  "public_rows_after_release": [
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "public_rows_at_parent": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "statement": "T1[9] and T1[10] are two of the six three-line directions below T1 223; rows 5-8 remain open; in-progress private work is never counted; no amplitude total"
+ },
+ "double_counting": {
+  "mask231_rows_9_10": "the private mask-231 ledger's rows 9 and 10 are the from231 share of this same row and are already contained here (the review matched them cell for cell, 2688/2688)",
+  "other_247_projections": "the released four-line, five-line and native149_101 packages share intermediate functions with this chain (identical, checked above) but project onto other rows",
+  "other_parents": "other parents (the D0409 complete-215 diagram and the mask-255 masters, disjoint from this row) also feed T1[9] and T1[10]; they are outside this row and the per-row sum is open",
+  "shares": "single-source shares (from246, from245, from231, from119) are ordering-dependent routing ledgers contained in the complete class; they carry spurious poles and must never be added to it, to each other across orderings, or to any other result (checked above: shares differ between the two 247 orderings while the complete class is identical)"
+ },
+ "fresh_field_ledger": {
+  "A_k_default": {
+   "column19_induced_cells_not_in_the_spin_fit": 0,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "128/128",
+    "col16:A229": "128/128",
+    "col16:A244": "128/128",
+    "col16:B117": "128/128",
+    "col16:B229": "128/128",
+    "col16:B244": "128/128",
+    "col16:X100": "128/128",
+    "col16:X101": "128/128",
+    "col16:X228": "128/128",
+    "col16:Y100": "128/128",
+    "col16:Y228": "128/128"
+   },
+   "ordering": "k",
+   "primes": [
+    1099511628779,
+    2305843009213693967,
+    3000000000000000037,
+    4000000000000012369
+   ],
+   "single_source_shares_sum_to_complete": "256/256"
+  },
+  "B_kalt_alternate_plans": {
+   "column19_induced_cells_not_in_the_spin_fit": 0,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "96/96",
+    "col16:A229": "96/96",
+    "col16:A244": "96/96",
+    "col16:B117": "96/96",
+    "col16:B229": "96/96",
+    "col16:B244": "96/96",
+    "col16:X100": "96/96",
+    "col16:X101": "96/96",
+    "col16:X228": "96/96",
+    "col16:Y100": "96/96",
+    "col16:Y228": "96/96"
+   },
+   "ordering": "kalt",
+   "primes": [
+    1099511628779,
+    2305843009213693967,
+    4000000000000012369
+   ],
+   "single_source_shares_sum_to_complete": "192/192"
+  },
+  "C1_k_default": {
+   "column19_induced_cells_not_in_the_spin_fit": 132,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "24/24",
+    "col16:A229": "24/24",
+    "col16:A244": "24/24",
+    "col16:B117": "24/24",
+    "col16:B229": "24/24",
+    "col16:B244": "24/24",
+    "col16:X100": "24/24",
+    "col16:X101": "24/24",
+    "col16:X228": "24/24",
+    "col16:Y100": "24/24",
+    "col16:Y228": "24/24",
+    "col19:A117": "12/12",
+    "col19:A229": "12/12",
+    "col19:A244": "12/12",
+    "col19:B117": "12/12",
+    "col19:B229": "12/12",
+    "col19:B244": "12/12",
+    "col19:X100": "12/12",
+    "col19:X101": "12/12",
+    "col19:X228": "12/12",
+    "col19:Y100": "12/12",
+    "col19:Y228": "12/12"
+   },
+   "ordering": "k",
+   "primes": [
+    1210039931
+   ],
+   "single_source_shares_sum_to_complete": "96/96"
+  },
+  "C2_k_default": {
+   "column19_induced_cells_not_in_the_spin_fit": 132,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "24/24",
+    "col16:A229": "24/24",
+    "col16:A244": "24/24",
+    "col16:B117": "24/24",
+    "col16:B229": "24/24",
+    "col16:B244": "24/24",
+    "col16:X100": "24/24",
+    "col16:X101": "24/24",
+    "col16:X228": "24/24",
+    "col16:Y100": "24/24",
+    "col16:Y228": "24/24",
+    "col19:A117": "12/12",
+    "col19:A229": "12/12",
+    "col19:A244": "12/12",
+    "col19:B117": "12/12",
+    "col19:B229": "12/12",
+    "col19:B244": "12/12",
+    "col19:X100": "12/12",
+    "col19:X101": "12/12",
+    "col19:X228": "12/12",
+    "col19:Y100": "12/12",
+    "col19:Y228": "12/12"
+   },
+   "ordering": "k",
+   "primes": [
+    2147483647
+   ],
+   "single_source_shares_sum_to_complete": "96/96"
+  },
+  "C3_kalt_alternate_plans": {
+   "column19_induced_cells_not_in_the_spin_fit": 132,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "24/24",
+    "col16:A229": "24/24",
+    "col16:A244": "24/24",
+    "col16:B117": "24/24",
+    "col16:B229": "24/24",
+    "col16:B244": "24/24",
+    "col16:X100": "24/24",
+    "col16:X101": "24/24",
+    "col16:X228": "24/24",
+    "col16:Y100": "24/24",
+    "col16:Y228": "24/24",
+    "col19:A117": "12/12",
+    "col19:A229": "12/12",
+    "col19:A244": "12/12",
+    "col19:B117": "12/12",
+    "col19:B229": "12/12",
+    "col19:B244": "12/12",
+    "col19:X100": "12/12",
+    "col19:X101": "12/12",
+    "col19:X228": "12/12",
+    "col19:Y100": "12/12",
+    "col19:Y228": "12/12"
+   },
+   "ordering": "kalt",
+   "primes": [
+    1210039931
+   ],
+   "single_source_shares_sum_to_complete": "96/96"
+  },
+  "C4_kalt_alternate_plans": {
+   "column19_induced_cells_not_in_the_spin_fit": 132,
+   "complete_class_vs_exact_fixture": {
+    "col16:A117": "24/24",
+    "col16:A229": "24/24",
+    "col16:A244": "24/24",
+    "col16:B117": "24/24",
+    "col16:B229": "24/24",
+    "col16:B244": "24/24",
+    "col16:X100": "24/24",
+    "col16:X101": "24/24",
+    "col16:X228": "24/24",
+    "col16:Y100": "24/24",
+    "col16:Y228": "24/24",
+    "col19:A117": "12/12",
+    "col19:A229": "12/12",
+    "col19:A244": "12/12",
+    "col19:B117": "12/12",
+    "col19:B229": "12/12",
+    "col19:B244": "12/12",
+    "col19:X100": "12/12",
+    "col19:X101": "12/12",
+    "col19:X228": "12/12",
+    "col19:Y100": "12/12",
+    "col19:Y228": "12/12"
+   },
+   "ordering": "kalt",
+   "primes": [
+    2147483647
+   ],
+   "single_source_shares_sum_to_complete": "96/96"
+  },
+  "ordering_dependence": {
+   "C1_k_default vs C3_kalt_alternate_plans": {
+    "complete_class_equal": "528/528",
+    "share_cells_differing": "384/384"
+   },
+   "C2_k_default vs C4_kalt_alternate_plans": {
+    "complete_class_equal": "528/528",
+    "share_cells_differing": "384/384"
+   }
+  },
+  "scope": "an EXTRACT of the independent review's fresh-field evaluations (its own driver on the shared engine and stored plan IBP systems; not an independent IBP solver): the shipped exact functions are re-evaluated here modulo primes that no producer record uses and must agree with every recorded value"
+ },
+ "literal_basis": {
+  "W36": [
+   0,
+   0,
+   2,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "W76": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  "one_plus_u": "3682216965512563/1125899906842624",
+  "raw_directions": {
+   "X100": "(3682216965512563/1125899906842624) I(0, 0, 1, 0, 0, 2, 2, 0)",
+   "Y100": "(2) I(0, 0, 1, 0, 0, 2, 2, 0) + (-2556317058669939/1125899906842624) I(0, 0, 2, 0, 0, 2, 1, 0)"
+  },
+  "released_D0409_complete_215_map": {
+   "S146_28": "W76 (exact, through the literal rows)",
+   "S146_58": "W36 (exact, through the literal rows)"
+  },
+  "rows": {
+   "T1[10]": "Topology[{0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0}, Insertion[(ep^2*((2*mTsq)/z2 - (qsq + v23)/z5))/z8]]",
+   "T1[9]": "Topology[{0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0}, Insertion[(ep^2*(qsq + mTsq + v23))/(z2*z8)]]"
+  },
+  "u_crossed": "2556317058669939/1125899906842624",
+  "u_uncrossed_native_chart": "2802884727416021/1125899906842624",
+  "virtuality": {
+   "K2_from_native_event": "3682216965512563/1125899906842624",
+   "K_in_native_basis_k1_k2_pt_ptb": [
+    "1",
+    "1",
+    "0",
+    "-1"
+   ],
+   "decimal": "3.2704656454219387385e0",
+   "equals_one_plus_u_crossed": true,
+   "invariant_convention_vs_explicit_momenta_max_rel": "4.3e-16",
+   "one_plus_u_uncrossed": "3928784634258645/1125899906842624",
+   "sunset": "massive rho2 (l1+p1), massless rho5 (l1+l2) and rho8 (l2+p4+p5): external momentum K = p1+p4+p5"
+  }
+ },
+ "lowest_orders": {
+  "lowest_orders": {
+   "X100|n_l^0|induced": -1,
+   "X100|n_l^0|total": -1,
+   "X100|n_l^1|induced": -1,
+   "X100|n_l^1|total": -1,
+   "Y100|n_l^0|induced": -2,
+   "Y100|n_l^0|total": -2,
+   "Y100|n_l^1|induced": -2,
+   "Y100|n_l^1|total": -2
+  },
+  "statement": "X100 starts at eps^-1 and Y100 at eps^-2; with T1[9], T1[10] starting at eps^2 (weight 0 of T1[9] is zero) the Born series starts at eps^-4 and needs T1 weights 0..4 through eps^0"
+ },
+ "mass_control": {
+  "binary64_mt_exact": "3048725841497293/17592186044416",
+  "decimal_mt": "1733/10",
+  "relative_change_of_prefactor": "-6.56011758347e-17",
+  "scope": "only the explicit 1/m_t of the native phase changes; numerator packets, chart, coefficients and masters are fixed; not a bound on any other binary64 effect of the numerators",
+  "signed_shift_binary64_minus_decimal": {
+   "n_l^0": {
+    "finite_exp": "2.47043e-19",
+    "finite_raw": "-1.48733e-18"
+   },
+   "n_l^1": {
+    "finite_exp": "5.14721e-22",
+    "finite_raw": "8.53238e-20"
+   }
+  }
+ },
+ "masters": {
+  "explicit_zeros": {
+   "bank": {
+    "T1[10]_w0": "-1.00000000000e0",
+    "T1[9]_w0": "0"
+   },
+   "s0": {
+    "T1[10]_w0": "-1.00000000000e0",
+    "T1[9]_w0": "0"
+   },
+   "s4": {
+    "T1[10]_w0": "-1.00000000000e0",
+    "T1[9]_w0": "0"
+   }
+  }
+ },
+ "n_l1_cancellation": {
+  "n_l^0": {
+   "amplification_of_a_bias_in_the_direct_class_only": "3.490e-1",
+   "amplification_of_a_bias_in_the_induced_class_only": "1.349e0",
+   "exp_direct": "1.314408279e-3",
+   "exp_induced": "-5.080241849e-3",
+   "exp_induced_and_direct_opposite_sign": true,
+   "exp_total": "-3.765833570e-3",
+   "exp_total_over_induced": "7.413e-1",
+   "raw_direct": "1.938753806e-3",
+   "raw_induced": "2.073361390e-2",
+   "raw_induced_and_direct_same_sign": true,
+   "raw_total": "2.267236770e-2"
+  },
+  "n_l^1": {
+   "amplification_of_a_bias_in_the_direct_class_only": "1.663e2",
+   "amplification_of_a_bias_in_the_induced_class_only": "1.653e2",
+   "exp_direct": "-1.304957737e-3",
+   "exp_induced": "1.297111528e-3",
+   "exp_induced_and_direct_opposite_sign": true,
+   "exp_total": "-7.846208449e-6",
+   "exp_total_over_induced": "-6.049e-3",
+   "raw_direct": "-7.376366773e-4",
+   "raw_induced": "-5.630074685e-4",
+   "raw_induced_and_direct_same_sign": true,
+   "raw_total": "-1.300644146e-3"
+  },
+  "statement": "n_l^1, exp measure: the total is a 0.6 % residual of the induced and direct parts. A relative bias delta in ONE class only (class-specific bias) moves the total by about 165 delta relative; a bias common to all classes only rescales the total by (1 + delta). In the raw measure induced and direct have the same sign and there is no cancellation; the cancellation comes from the exp(2 gamma_E eps) mixing of the poles. Quote the n_l^1 exp total only together with its induced and direct parts and the raw value."
+ },
+ "negative_controls": {
+  "agreement_with_the_producer_controls_max_rel": "3.79e-16",
+  "bank": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "-5.08024184925e-3",
+     "finite_raw": "2.07336138968e-2",
+     "relative_move_from_central": "1.18e-28"
+    },
+    "total": {
+     "finite_exp": "-3.76583357024e-3",
+     "finite_raw": "2.26723677031e-2",
+     "relative_move_from_central": "7.95e-29"
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "1.29711152821e-3",
+     "finite_raw": "-5.63007468523e-4",
+     "relative_move_from_central": "2.49e-28"
+    },
+    "total": {
+     "finite_exp": "-7.84620844913e-6",
+     "finite_raw": "-1.30064414580e-3",
+     "relative_move_from_central": "4.26e-29"
+    }
+   }
+  },
+  "flipX": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "-6.38677837597e-2",
+     "finite_raw": "-7.41561170705e-2",
+     "relative_move_from_central": "4.58e0"
+    },
+    "total": {
+     "finite_exp": "-8.27898880728e-2",
+     "finite_raw": "-8.33206535483e-2",
+     "relative_move_from_central": "4.67e0"
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "3.97631240174e-4",
+     "finite_raw": "2.17310227413e-3",
+     "relative_move_from_central": "4.86e0"
+    },
+    "total": {
+     "finite_exp": "1.03212076005e-3",
+     "finite_raw": "1.91739861094e-3",
+     "relative_move_from_central": "2.47e0"
+    }
+   }
+  },
+  "flipY": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "6.38677837597e-2",
+     "finite_raw": "7.41561170705e-2",
+     "relative_move_from_central": "2.58e0"
+    },
+    "total": {
+     "finite_exp": "8.27898880728e-2",
+     "finite_raw": "8.33206535483e-2",
+     "relative_move_from_central": "2.67e0"
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "-3.97631240174e-4",
+     "finite_raw": "-2.17310227413e-3",
+     "relative_move_from_central": "2.86e0"
+    },
+    "total": {
+     "finite_exp": "-1.03212076005e-3",
+     "finite_raw": "-1.91739861094e-3",
+     "relative_move_from_central": "4.74e-1"
+    }
+   }
+  },
+  "rowswap": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "-4.12247380212e-2",
+     "finite_raw": "-6.98641672410e-2",
+     "relative_move_from_central": "4.37e0"
+    },
+    "total": {
+     "finite_exp": "-5.35386080249e-2",
+     "finite_raw": "-8.01618923622e-2",
+     "relative_move_from_central": "4.54e0"
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "-4.84263649120e-3",
+     "finite_raw": "-1.97142832975e-3",
+     "relative_move_from_central": "2.50e0"
+    },
+    "total": {
+     "finite_exp": "-2.46617666362e-3",
+     "finite_raw": "-5.07451311015e-4",
+     "relative_move_from_central": "6.10e-1"
+    }
+   }
+  },
+  "statement": "uncrossed chart (u -> u' of the native chart in the T1[9]/T1[10] directions), sign flip of X100 or Y100, and the T1 row swap 9 <-> 10 each move the finite values by > 0.1 %; the bank masters (transport-route check, s0 lineage) do not. Every control reproduces the producer's own control contraction to binary64 printing precision.",
+  "uncrossed": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "-3.93524486516e-3",
+     "finite_raw": "1.95484190940e-2",
+     "relative_move_from_central": "5.72e-2"
+    },
+    "total": {
+     "finite_exp": "-2.28299859629e-3",
+     "finite_raw": "2.14733762585e-2",
+     "relative_move_from_central": "5.29e-2"
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "1.10240602678e-3",
+     "finite_raw": "-6.18009136747e-4",
+     "relative_move_from_central": "9.77e-2"
+    },
+    "total": {
+     "finite_exp": "-7.95412131547e-5",
+     "finite_raw": "-1.26437879937e-3",
+     "relative_move_from_central": "2.79e-2"
+    }
+   }
+  }
+ },
+ "not_established": [
+  "nothing bounds a bias of the binary64 numerator inputs (common or class-specific)",
+  "the induced/direct split of the spin and orientation effects (not computed by anyone)",
+  "a helicity split (columns 0-15 not computed)",
+  "eps^1 (needs T1 weight 5)",
+  "a second kinematic point (one archived event only; exact in eps at fixed kinematics, not a function of kinematics)",
+  "no external anchor of the 247-row coefficient on T1[9,10] (the closed form, the D0409 map and the bank fix masters and conventions only)",
+  "no amplitude and no per-row sum: other parents feed T1[9] and T1[10]; rows 5-8 below T1 223 are open"
+ ],
+ "orders": "poles eps^-4..eps^-1 and the finite part are complete (T1 weights 0..4); eps^1 would need T1 weight 5, which is not tabulated, so the finite order is the highest available",
+ "overlaps_with_released_fixtures": {
+  "five_line_117": {
+   "column16_total_induced": "16/16",
+   "spin_columns_total": "12/12"
+  },
+  "five_line_229": {
+   "column16_total_induced": "16/16",
+   "spin_columns_total": "12/12"
+  },
+  "five_line_244": {
+   "column16_total_induced": "16/16",
+   "spin_columns_total": "12/12"
+  },
+  "four_line_228": {
+   "column16_total_induced": "16/16",
+   "spin_columns_total": "36/36"
+  },
+  "native149_101_101": {
+   "column16_total_induced": "40/40",
+   "spin_columns_total": "30/30"
+  }
+ },
+ "physics": {
+  "n_l^0": {
+   "direct": {
+    "bank": {
+     "finite_exp": "1.31440827900549423870655e-3",
+     "raw": {
+      "-1": "-3.91752771400657044463838e-4",
+      "-2": "-3.18106204335113432618787e-4",
+      "-3": "1.50375040675774883881957e-4",
+      "-4": "1.78204600307435573321554e-5",
+      "0": "1.93875380622821908131949e-3"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "3.85377879964563572669930e-3",
+      "-2": "1.76614597198020575755605e-4",
+      "-3": "0",
+      "0": "5.55164514199311271770906e-3"
+     },
+     "Y100": {
+      "-1": "-4.24553157104629277116314e-3",
+      "-2": "-4.94720801533134008374392e-4",
+      "-3": "1.50375040675774883881957e-4",
+      "-4": "1.78204600307435573321554e-5",
+      "0": "-3.61289133576489363638956e-3"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "3.6206e-22",
+     "-2": "1.8279e-23",
+     "-3": "4.8045e-25",
+     "-4": "3.8506e-28",
+     "0": "4.8539e-21"
+    },
+    "propagated_T1_bound_finite_born": "2.2464e-27",
+    "s0": {
+     "finite_exp": "1.31440827900549423870655e-3",
+     "raw": {
+      "-1": "-3.91752771400657044463838e-4",
+      "-2": "-3.18106204335113432618787e-4",
+      "-3": "1.50375040675774883881957e-4",
+      "-4": "1.78204600307435573321554e-5",
+      "0": "1.93875380622821908131949e-3"
+     }
+    },
+    "s4": {
+     "finite_exp": "1.31440827900549423870655e-3",
+     "raw": {
+      "-1": "-3.91752771400657044463838e-4",
+      "-2": "-3.18106204335113432618787e-4",
+      "-3": "1.50375040675774883881957e-4",
+      "-4": "1.78204600307435573321554e-5",
+      "0": "1.93875380622821908131949e-3"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "6.4716e-31",
+    "s4_minus_bank_finite_exp": "-1.1168e-30",
+    "s4_minus_bank_finite_raw": "-6.4716e-31",
+    "s4_minus_s0_born_max_all_orders": "6.4175e-31",
+    "s4_minus_s0_complex_max": "3.3008e-24",
+    "s4_minus_s0_finite_exp": "-1.1074e-30",
+    "s4_minus_s0_finite_raw": "-6.4175e-31"
+   },
+   "induced": {
+    "bank": {
+     "finite_exp": "-5.08024184924771992688351e-3",
+     "raw": {
+      "-1": "-2.23381929775503472055091e-2",
+      "-2": "-3.10970465422431490366912e-4",
+      "-3": "7.37241501745943966560340e-4",
+      "-4": "-1.05032165766983436804251e-4",
+      "0": "2.07336138968382028541146e-2"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "-1.51320755197039156866583e-2",
+      "-2": "-8.73636009433530765872432e-4",
+      "-3": "0",
+      "0": "4.74448654836692617894634e-2"
+     },
+     "Y100": {
+      "-1": "-7.20611745784643151885077e-3",
+      "-2": "5.62665544011099275505520e-4",
+      "-3": "7.37241501745943966560340e-4",
+      "-4": "-1.05032165766983436804251e-4",
+      "0": "-2.67112515868310589353488e-2"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "1.5260e-21",
+     "-2": "8.7781e-23",
+     "-3": "2.8158e-24",
+     "-4": "2.2695e-27",
+     "0": "1.8645e-20"
+    },
+    "propagated_T1_bound_finite_born": "8.6289e-27",
+    "s0": {
+     "finite_exp": "-5.08024184924771992688351e-3",
+     "raw": {
+      "-1": "-2.23381929775503472055091e-2",
+      "-2": "-3.10970465422431490366912e-4",
+      "-3": "7.37241501745943966560340e-4",
+      "-4": "-1.05032165766983436804251e-4",
+      "0": "2.07336138968382028541146e-2"
+     }
+    },
+    "s4": {
+     "finite_exp": "-5.08024184924771992688351e-3",
+     "raw": {
+      "-1": "-2.23381929775503472055091e-2",
+      "-2": "-3.10970465422431490366912e-4",
+      "-3": "7.37241501745943966560340e-4",
+      "-4": "-1.05032165766983436804251e-4",
+      "0": "2.07336138968382028541146e-2"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "2.4506e-30",
+    "s4_minus_bank_finite_exp": "1.6672e-30",
+    "s4_minus_bank_finite_raw": "2.4506e-30",
+    "s4_minus_s0_born_max_all_orders": "2.4483e-30",
+    "s4_minus_s0_complex_max": "1.4728e-23",
+    "s4_minus_s0_finite_exp": "1.6553e-30",
+    "s4_minus_s0_finite_raw": "2.4483e-30"
+   },
+   "total": {
+    "bank": {
+     "finite_exp": "-3.76583357024222568817697e-3",
+     "raw": {
+      "-1": "-2.27299457489510042499729e-2",
+      "-2": "-6.29076669757544922985699e-4",
+      "-3": "8.87616542421718850442296e-4",
+      "-4": "-8.72117057362398794720954e-5",
+      "0": "2.26723677030664219354341e-2"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "-1.12782967200582799599590e-2",
+      "-2": "-6.97021412235510190116826e-4",
+      "-3": "0",
+      "0": "5.29965106256623745071725e-2"
+     },
+     "Y100": {
+      "-1": "-1.14516490288927242900139e-2",
+      "-2": "6.79447424779652671311277e-5",
+      "-3": "8.87616542421718850442296e-4",
+      "-4": "-8.72117057362398794720954e-5",
+      "0": "-3.03241429225959525717384e-2"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "1.4555e-21",
+     "-2": "8.0203e-23",
+     "-3": "2.3440e-24",
+     "-4": "1.8844e-27",
+     "0": "1.8241e-20"
+    },
+    "propagated_T1_bound_finite_born": "8.4421e-27",
+    "s0": {
+     "finite_exp": "-3.76583357024222568817697e-3",
+     "raw": {
+      "-1": "-2.27299457489510042499729e-2",
+      "-2": "-6.29076669757544922985699e-4",
+      "-3": "8.87616542421718850442296e-4",
+      "-4": "-8.72117057362398794720954e-5",
+      "0": "2.26723677030664219354341e-2"
+     }
+    },
+    "s4": {
+     "finite_exp": "-3.76583357024222568817697e-3",
+     "raw": {
+      "-1": "-2.27299457489510042499729e-2",
+      "-2": "-6.29076669757544922985699e-4",
+      "-3": "8.87616542421718850442296e-4",
+      "-4": "-8.72117057362398794720954e-5",
+      "0": "2.26723677030664219354341e-2"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "1.8034e-30",
+    "s4_minus_bank_finite_exp": "5.5037e-31",
+    "s4_minus_bank_finite_raw": "1.8034e-30",
+    "s4_minus_s0_born_max_all_orders": "1.8065e-30",
+    "s4_minus_s0_complex_max": "1.7190e-23",
+    "s4_minus_s0_finite_exp": "5.4787e-31",
+    "s4_minus_s0_finite_raw": "1.8065e-30"
+   }
+  },
+  "n_l^1": {
+   "direct": {
+    "bank": {
+     "finite_exp": "-1.30495773665868783785390e-3",
+     "raw": {
+      "-1": "-5.06674420126604475747070e-4",
+      "-2": "2.63313884431205819965446e-5",
+      "-3": "5.33356934672821026178066e-7",
+      "-4": "-1.12253457449518840623309e-6",
+      "0": "-7.37636677279541316514500e-4"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "-6.14105811878257908231975e-4",
+      "-2": "-2.97350615936961582478132e-5",
+      "-3": "0",
+      "0": "-2.40966507046426183449013e-4"
+     },
+     "Y100": {
+      "-1": "1.07431391751653432484905e-4",
+      "-2": "5.60664500368167402443578e-5",
+      "-3": "5.33356934672821026178066e-7",
+      "-4": "-1.12253457449518840623309e-6",
+      "0": "-4.96670170233115133065487e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "1.8264e-23",
+     "-2": "9.1064e-25",
+     "-3": "3.0048e-26",
+     "-4": "2.4255e-29",
+     "0": "2.6523e-22"
+    },
+    "propagated_T1_bound_finite_born": "1.2275e-28",
+    "s0": {
+     "finite_exp": "-1.30495773665868783785390e-3",
+     "raw": {
+      "-1": "-5.06674420126604475747070e-4",
+      "-2": "2.63313884431205819965446e-5",
+      "-3": "5.33356934672821026178066e-7",
+      "-4": "-1.12253457449518840623309e-6",
+      "0": "-7.37636677279541316514500e-4"
+     }
+    },
+    "s4": {
+     "finite_exp": "-1.30495773665868783785390e-3",
+     "raw": {
+      "-1": "-5.06674420126604475747070e-4",
+      "-2": "2.63313884431205819965446e-5",
+      "-3": "5.33356934672821026178066e-7",
+      "-4": "-1.12253457449518840623309e-6",
+      "0": "-7.37636677279541316514500e-4"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "8.4780e-32",
+    "s4_minus_bank_finite_exp": "8.4982e-32",
+    "s4_minus_bank_finite_raw": "8.4780e-32",
+    "s4_minus_s0_born_max_all_orders": "8.3552e-32",
+    "s4_minus_s0_complex_max": "5.1715e-25",
+    "s4_minus_s0_finite_exp": "8.3041e-32",
+    "s4_minus_s0_finite_raw": "8.3552e-32"
+   },
+   "induced": {
+    "bank": {
+     "finite_exp": "1.29711152820955472837780e-3",
+     "raw": {
+      "-1": "1.65924358542987377834094e-3",
+      "-2": "-7.28561264596596557085547e-5",
+      "-3": "-2.81621456541406823293473e-5",
+      "-4": "5.48179890556249641081285e-6",
+      "0": "-5.63007468523100083943824e-4"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "1.52921431705411381015722e-3",
+      "-2": "7.86698247483375616142050e-5",
+      "-3": "0",
+      "0": "-1.36805487132502742169241e-3"
+     },
+     "Y100": {
+      "-1": "1.30029268375759968183728e-4",
+      "-2": "-1.51525951207997217322760e-4",
+      "-3": "-2.81621456541406823293473e-5",
+      "-4": "5.48179890556249641081285e-6",
+      "0": "8.05047402801927337748590e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "7.8456e-23",
+     "-2": "4.3544e-24",
+     "-3": "1.4674e-25",
+     "-4": "1.1845e-28",
+     "0": "1.0190e-21"
+    },
+    "propagated_T1_bound_finite_born": "4.7160e-28",
+    "s0": {
+     "finite_exp": "1.29711152820955472837780e-3",
+     "raw": {
+      "-1": "1.65924358542987377834094e-3",
+      "-2": "-7.28561264596596557085547e-5",
+      "-3": "-2.81621456541406823293473e-5",
+      "-4": "5.48179890556249641081285e-6",
+      "0": "-5.63007468523100083943824e-4"
+     }
+    },
+    "s4": {
+     "finite_exp": "1.29711152820955472837780e-3",
+     "raw": {
+      "-1": "1.65924358542987377834094e-3",
+      "-2": "-7.28561264596596557085547e-5",
+      "-3": "-2.81621456541406823293473e-5",
+      "-4": "5.48179890556249641081285e-6",
+      "0": "-5.63007468523100083943824e-4"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "1.4021e-31",
+    "s4_minus_bank_finite_exp": "-9.6775e-32",
+    "s4_minus_bank_finite_raw": "-1.4021e-31",
+    "s4_minus_s0_born_max_all_orders": "1.3866e-31",
+    "s4_minus_s0_complex_max": "1.5045e-24",
+    "s4_minus_s0_finite_exp": "-9.3706e-32",
+    "s4_minus_s0_finite_raw": "-1.3866e-31"
+   },
+   "total": {
+    "bank": {
+     "finite_exp": "-7.84620844913310947610110e-6",
+     "raw": {
+      "-1": "1.15256916530326930259387e-3",
+      "-2": "-4.65247380165390737120101e-5",
+      "-3": "-2.76287887194678613031692e-5",
+      "-4": "4.35926433106730800457976e-6",
+      "0": "-1.30064414580264140045832e-3"
+     }
+    },
+    "by_direction_s4": {
+     "X100": {
+      "-1": "9.15108505175855901925241e-4",
+      "-2": "4.89347631546414033663918e-5",
+      "-3": "0",
+      "0": "-1.60902137837145360514143e-3"
+     },
+     "Y100": {
+      "-1": "2.37460660127413400668633e-4",
+      "-2": "-9.54595011711804770784019e-5",
+      "-3": "-2.76287887194678613031692e-5",
+      "-4": "4.35926433106730800457976e-6",
+      "0": "3.08377232568812204683103e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "6.3894e-23",
+     "-2": "3.5828e-24",
+     "-3": "1.1680e-25",
+     "-4": "9.4194e-29",
+     "0": "8.0737e-22"
+    },
+    "propagated_T1_bound_finite_born": "3.7365e-28",
+    "s0": {
+     "finite_exp": "-7.84620844913310947610110e-6",
+     "raw": {
+      "-1": "1.15256916530326930259387e-3",
+      "-2": "-4.65247380165390737120101e-5",
+      "-3": "-2.76287887194678613031692e-5",
+      "-4": "4.35926433106730800457976e-6",
+      "0": "-1.30064414580264140045832e-3"
+     }
+    },
+    "s4": {
+     "finite_exp": "-7.84620844913310947610110e-6",
+     "raw": {
+      "-1": "1.15256916530326930259387e-3",
+      "-2": "-4.65247380165390737120101e-5",
+      "-3": "-2.76287887194678613031692e-5",
+      "-4": "4.35926433106730800457976e-6",
+      "0": "-1.30064414580264140045832e-3"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "5.5426e-32",
+    "s4_minus_bank_finite_exp": "-1.1792e-32",
+    "s4_minus_bank_finite_raw": "-5.5426e-32",
+    "s4_minus_s0_born_max_all_orders": "5.5107e-32",
+    "s4_minus_s0_complex_max": "9.9692e-25",
+    "s4_minus_s0_finite_exp": "-1.0665e-32",
+    "s4_minus_s0_finite_raw": "-5.5107e-32"
+   }
+  }
+ },
+ "privacy": {
+  "files_scanned": 13,
+  "forbidden_patterns": 33,
+  "hits": 0,
+  "rules": "forbidden patterns (private paths, user, host, cluster, account, partition, provider and model names, thread id, token, key, e-mail), absolute-path tokens, other private native lanes; no file of the package is exempt, its own sources included"
+ },
+ "provenance_checks": {
+  "all_utc_labelled": true,
+  "timestamps_checked": 11
+ },
+ "reconstruction": {
+  "main": {
+   "crt_modulus_bits": 15872,
+   "crt_primes": 256,
+   "fit_points_per_prime": 45,
+   "fresh_primes": 4,
+   "functions_in_fit": 104,
+   "functions_shipped": 88,
+   "holdout_points_per_prime": 4,
+   "log2_M_over_2H2_shipped": "196.80",
+   "max_degree": 18,
+   "max_height_bits_shipped": 7838,
+   "stability_primes": 2
+  },
+  "spin": {
+   "crt_modulus_bits": 15872,
+   "crt_primes": 256,
+   "fit_points_per_prime": 45,
+   "fresh_primes": 4,
+   "functions_in_fit": 78,
+   "functions_shipped": 66,
+   "holdout_points_per_prime": 4,
+   "log2_M_over_2H2_shipped": "217.52",
+   "max_degree": 18,
+   "max_height_bits_shipped": 7827,
+   "stability_primes": 2
+  },
+  "statement": "M > 2 H^2 with H the largest recovered numerator/denominator: a reconstruction check conditional on that height (plus held-out stability and fresh primes), not an a-priori bound."
+ },
+ "review_reach": "the review had no fully independent IBP solver: its fresh-prime evaluations use the shared engine and the stored plan IBP systems with its own routing, rotation, extraction and comparison code, plus a closed-form sunset check of every scalar sector-100 normal form (<= 8.8e-15); its own sector-100 plans were not obtained, so master-basis invariance at sector 100 rests on the producer's two plans",
+ "schema": "ttH-common247-native100-projections-v1",
+ "scope": "complete grouped parent-247 coefficient projected onto T1[9] and T1[10] (native 100, T1 sector 146) at the archived 500 GeV event, both flavour sectors, through the finite order; per-row terms of ONE parent row of the two-loop gg amplitude: NOT an amplitude, not a per-row sum (other parents also feed T1[9] and T1[10]), not a second-event result",
+ "spin_orientation": {
+  "identities": "P - L68 = c'(eps+1)(eps+2) = (2c' + 3c' eps) + c' eps^2 for the quadratic fit through D_s = 6, 7, 8; L67 - L68 = c'(1+eps)/2; L78 - L68 = -c'(1+eps/2); all formed exactly before contraction",
+  "n_l^0": {
+   "L67_minus_L68": {
+    "finite_exp": "-2.73917988174e-13",
+    "finite_raw": "-6.33093613247e-13"
+   },
+   "L78_minus_L68": {
+    "finite_exp": "8.42809294777e-13",
+    "finite_raw": "1.52094821631e-12"
+   },
+   "P_minus_L68_full_spin_shift": {
+    "finite_exp": "-4.51012193170e-13",
+    "finite_raw": "-1.93846075397e-12",
+    "laurent_raw_s4": {
+     "-1": "1.24710121531e-12",
+     "-2": "9.24067000861e-14",
+     "-3": "-5.33049012269e-14",
+     "-4": "-2.04606464544e-15",
+     "0": "-1.93846075397e-12"
+    },
+    "over_propagated_T1_bound_raw": "2.296e14",
+    "relative_to_column16_total_raw": "8.550e-11",
+    "s4_minus_s0_finite_raw": "-6.89e-41"
+   },
+   "cprime_eps2": {
+    "finite_exp": "5.47131226709e-14",
+    "finite_raw": "8.43917193985e-14",
+    "laurent_raw_s4": {
+     "-1": "-2.51179021294e-14",
+     "-2": "-1.02303232272e-15",
+     "0": "8.43917193985e-14"
+    },
+    "over_propagated_T1_bound_raw": "9.997e12",
+    "relative_to_column16_total_raw": "3.722e-12",
+    "s4_minus_s0_finite_raw": "8.81e-42"
+   },
+   "packed_col19_2cprime_plus_3cprime_eps": {
+    "finite_exp": "-5.05725315841e-13",
+    "finite_raw": "-2.02285247337e-12",
+    "laurent_raw_s4": {
+     "-1": "1.27221911744e-12",
+     "-2": "9.34297324089e-14",
+     "-3": "-5.33049012269e-14",
+     "-4": "-2.04606464544e-15",
+     "0": "-2.02285247337e-12"
+    },
+    "over_propagated_T1_bound_raw": "2.396e14",
+    "relative_to_column16_total_raw": "8.922e-11",
+    "s4_minus_s0_finite_raw": "-7.77e-41"
+   }
+  },
+  "n_l^1": {
+   "orientation_D0939_minus_D0937_col19": {
+    "finite_exp": "7.79667848150e-14",
+    "finite_raw": "3.86733316499e-14",
+    "laurent_raw_s4": {
+     "-1": "3.24216893505e-14",
+     "-2": "3.23457086183e-15",
+     "-3": "-1.13387627197e-15",
+     "-4": "2.88278235285e-18",
+     "0": "3.86733316499e-14"
+    },
+    "over_propagated_T1_bound_raw": "1.035e14",
+    "relative_to_column16_total_raw": "2.973e-11",
+    "s4_minus_s0_finite_raw": "-6.38e-42"
+   }
+  },
+  "scope": "total kind from the producer's exact spin fit; the central values use L68 (linear spin fit through D_s = 6, 8). The induced/direct split of these effects is NOT established (not computed by anyone)"
+ },
+ "structure": {
+  "crossing": {
+   "gluons": "k1,k2",
+   "native_line_to_T1_rho": {
+    "D1": "rho1",
+    "D2": "rho4",
+    "D3": "rho5",
+    "D5": "rho7",
+    "D6": "rho8",
+    "D7": "rho2",
+    "D8": "rho3"
+   },
+   "tops": "tbar=-p1, t=-p3 (top-crossed)"
+  },
+  "rows_below_T1_223": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "target": {
+   "T1_rho": [
+    2,
+    5,
+    8
+   ],
+   "T1_rows": [
+    9,
+    10
+   ],
+   "T1_sector": 146,
+   "directed_feeds_found_by_review": 29,
+   "extra_direct_feed": "245->116 (one word per key)",
+   "hasse_edges_to_target": 28,
+   "lattice_by_line_count": {
+    "3": [
+     100
+    ],
+    "4": [
+     101,
+     102,
+     116,
+     228
+    ],
+    "5": [
+     103,
+     117,
+     118,
+     229,
+     230,
+     244
+    ],
+    "6": [
+     119,
+     231,
+     245,
+     246
+    ],
+    "7": [
+     247
+    ]
+   },
+   "native_lines": [
+    "D3",
+    "D6",
+    "D7"
+   ],
+   "native_masters": [
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "parents_containing_target": [
+    246,
+    245,
+    231,
+    119
+   ],
+   "parents_refused": {
+    "183": "lacks D7",
+    "215": "lacks D6",
+    "243": "lacks D3"
+   }
+  }
+ }
+}

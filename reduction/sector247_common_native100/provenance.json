@@ -1,0 +1,235 @@
+{
+ "cluster_jobs_utc": {
+  "allocation": "cost-free (the scheduler reports no charge); account, partition and node names not recorded here",
+  "corrective": {
+   "cpus": 4,
+   "elapsed": "4:46",
+   "end": "2026-12-10T00:41:05Z",
+   "job": "24767984",
+   "reason": "the full job's cross-check stages s43/s44 passed the primes and regulators in the MUTATE slot of the producer's cross-check script, aborted with ValueError and still exited 0 (the script records the exception and returns 0); the corrective job reran them with the intended arguments: k-alt rows with default plans 208/208 and the other processing order 1248/1248",
+   "start": "2026-12-10T00:36:24Z"
+  },
+  "full": {
+   "cgroup_peak_bytes": 29808922624,
+   "cpu_time": "1-07:06:06",
+   "cpus": 16,
+   "elapsed": "05:52:04",
+   "end": "2026-12-10T00:36:05Z",
+   "job": "24752529",
+   "memory_reserved": "64G",
+   "stage_walls_s": {
+    "negatives_20": "~20x33-63",
+    "s30_fit100": 10672,
+    "s40-s44": 481,
+    "s59": 34,
+    "s60_poles_main": 778,
+    "s61_poles_kalt": 340,
+    "s70_spin100": 7892
+   },
+   "start": "2026-12-09T18:44:01Z"
+  },
+  "note": "the scheduler accounting prints local CET (UTC+1) without a zone suffix: full job 2026-12-09T19:44:01 .. 2026-12-10T01:36:05 local = the UTC times above; stage times are from the job's own UTC attempts log",
+  "pilot": {
+   "cgroup_peak_GB": 5.7,
+   "completed_by": "2026-12-09T18:28:21Z",
+   "cpus": 8,
+   "job": "24750419",
+   "scope": "plans, static coverage, routing, probe, known answers; stopped after the known answers by design",
+   "submitted": "2026-12-09T17:57:44Z",
+   "wall": "30:16"
+  }
+ },
+ "costs_kept_separate": {
+  "independent_review_local": "single-threaded local runs, no cluster job; two own sector-100 plan discoveries stopped at 30 CPU-min each",
+  "producer_cluster": "pilot 8 CPUs 30:16 (peak 5.7 GB); full 16 CPUs 5:52:04 elapsed, 31:06:06 CPU (fit 10672 s, spin 7892 s, peak 29.8 GB); corrective 4 CPUs 4:46; cost-free allocation",
+  "producer_local": "census 70 s, scalar/contractions/replay < 1 min total, single thread",
+  "release": "measured on the clean archive; see clean-replay.json"
+ },
+ "fixtures": {
+  "coefficients.json.gz": "2eb1858cd11e6eaa3270d4e3092e76cf3417729496db9afd9941145d7de2f7f4",
+  "ledger.json.gz": "e9e15c713e1cded4ef06fa6042ee59ff1b63ff0823eaf09109f64eabc533dedb",
+  "paper-tables.json": "fb2a63a4b6b11882e905adb39cd1f6e80138f05c32e03d826f0845211f6dd38e",
+  "producer.json": "f6ae41359c24972d77e793c747b60773c902589ef4ff10bd102cc5e43103e028",
+  "review.json": "be522f82b778a73c03cc15dd3bca426cd49edace913dfc32435cd00cd7d248cb"
+ },
+ "private_chain_inputs_by_role": {
+  "main: sector 100 plan": "b3b276a761155b9ebbef7d5560d2295c0f4dd03c468d6163c5094e7a43113072",
+  "main: sector 101 plan": "6ef6aa389a2a8c2959b7a926b212fe0e35d7aaa1ac0637eef7e2cd5311e7b14d",
+  "main: sector 102 plan": "86efdcd51cc2640c5b9f6b258e9ee323a154a0660db4e557816eb4b868698601",
+  "main: sector 103 plan": "517fa16241448bf541002a8021d254c8d0e0ea344f97ec87831a8219041d6c77",
+  "main: sector 116 plan": "fa92fff65c589ef70ed6dd3c4a2f17178a37967fc2994d542c4699e6e86dfcf4",
+  "main: sector 117 plan": "3c19193f9e47aa160c578f2abafac010967cd0fba59e15c10044e3849b54f6b6",
+  "main: sector 118 plan": "5bc65e645603e548b07861fb7c43639ca2c96da1e8aad3cc3e994b9b2e8d5644",
+  "main: sector 228 plan": "e0f0b292c0e684cb97089a2ddd2cb8317c71dc0717b93c4214abb907bd3ae833",
+  "main: sector 229 plan": "4b845ee591e86754969dd7f56f3b474d8a42689fa9324f0b3c34e69dd7d775e6",
+  "main: sector 230 plan": "1d11454604e12ae5616185c9ffb6f7ddc95b01967dac031187fe3eca7a891ec1",
+  "main: sector 244 plan": "1874d81efe7df0d88b975cd5a32f44d55504aabfb6b3f10e65e94e340c78b279",
+  "main: source 119 plan": "4b93c28bce0635c70497286bf876928fada344a8a5f349e53d05b4ef5e06b1cb",
+  "main: source 119 rows": "1377a19a9bdc2086e7a3e724fcad00cea608bd485585134ecd295e85754f0054",
+  "main: source 231 plan": "aabcdc675184eccf1e1477b5c3bf302f1243aaa9320cc2de6106ee0aadc69478",
+  "main: source 231 rows": "575f986b7a66746bf68ccb2f2fc9943640360fe0df5cfef78171941c092b71de",
+  "main: source 245 plan": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+  "main: source 245 rows": "35c8ac5ce7175f5d5fd999fd64153ddf07d80f5cf15b49fa064def713f4bf9dd",
+  "main: source 246 plan": "0d55783f2178450d9862cb06ff34ca37cc3e299c4cd109cb097fd96c85b79c98",
+  "main: source 246 rows": "8d7f155d13dd87b9c1d88e327a819a300da5a7b4fdb33e55340a35c9f7c64481",
+  "spin: sector 100 plan": "b3b276a761155b9ebbef7d5560d2295c0f4dd03c468d6163c5094e7a43113072",
+  "spin: sector 101 plan": "6ef6aa389a2a8c2959b7a926b212fe0e35d7aaa1ac0637eef7e2cd5311e7b14d",
+  "spin: sector 102 plan": "86efdcd51cc2640c5b9f6b258e9ee323a154a0660db4e557816eb4b868698601",
+  "spin: sector 103 plan": "517fa16241448bf541002a8021d254c8d0e0ea344f97ec87831a8219041d6c77",
+  "spin: sector 116 plan": "fa92fff65c589ef70ed6dd3c4a2f17178a37967fc2994d542c4699e6e86dfcf4",
+  "spin: sector 117 plan": "3c19193f9e47aa160c578f2abafac010967cd0fba59e15c10044e3849b54f6b6",
+  "spin: sector 118 plan": "5bc65e645603e548b07861fb7c43639ca2c96da1e8aad3cc3e994b9b2e8d5644",
+  "spin: sector 228 plan": "e0f0b292c0e684cb97089a2ddd2cb8317c71dc0717b93c4214abb907bd3ae833",
+  "spin: sector 229 plan": "4b845ee591e86754969dd7f56f3b474d8a42689fa9324f0b3c34e69dd7d775e6",
+  "spin: sector 230 plan": "1d11454604e12ae5616185c9ffb6f7ddc95b01967dac031187fe3eca7a891ec1",
+  "spin: sector 244 plan": "1874d81efe7df0d88b975cd5a32f44d55504aabfb6b3f10e65e94e340c78b279",
+  "spin: source 119 plan": "4b93c28bce0635c70497286bf876928fada344a8a5f349e53d05b4ef5e06b1cb",
+  "spin: source 119 rows": "5e54a06f38f484ca6354f6a10e76b4257d2ce7149fa8c315e2d797ba88962603",
+  "spin: source 231 plan": "aabcdc675184eccf1e1477b5c3bf302f1243aaa9320cc2de6106ee0aadc69478",
+  "spin: source 231 rows": "84938df14778646e2c44667c3c5e5f02d5e18746cf90ade15233a779ec4d68b6",
+  "spin: source 245 plan": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+  "spin: source 245 rows": "077388872268749e9db09532b218d5d8e9447cf4ce656419f43b2d8fc8371331",
+  "spin: source 246 plan": "0d55783f2178450d9862cb06ff34ca37cc3e299c4cd109cb097fd96c85b79c98",
+  "spin: source 246 rows": "e14893a4e5c88fd5fb804aced977523846a442a4601e2003a33cb04a5d376ecc"
+ },
+ "private_defects_not_edited": [
+  "the cluster milestone names a workstation host although it states that none is recorded; it is kept byte-identical, not shipped, and no host name appears in this package",
+  "the cluster milestone prints the scheduler start/end in local CET without a zone suffix; converted to UTC here",
+  "60 producer files (fetched logs, check outputs and cluster scripts) embed absolute remote paths containing the user name; none of them is shipped (only numbers and short statements are extracted)",
+  "the producer's cross-check script exits 0 on an exception; the two affected stages carry stage markers although they aborted; it is not shipped and the corrective job's outputs are what count",
+  "the producer milestone calls the native planar bank a 'third master source' and says a 'common numerator bias' is amplified about 165x; corrected here (transport-route check with s0 lineage; class-specific bias)"
+ ],
+ "private_sources_pinned": {
+  "basis.m (arXiv:2312.08131v2 anc/T1)": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+  "census100.json": "fc56bc629ab5661252a6f1f59177cc806c6a3780abca944dc6ad8badcaf39a6c",
+  "cluster_milestone": "c63c67c518df1bf8e766463affdd93dfc7dae9a468ad214310fdf8589a2a2206",
+  "fit100.pkl": "9981a210dcfba21bde687c8710889653981ac0e1a2c721b412304e2e295cc519",
+  "producer_milestone": "46b49f62bb99d7f07f2d101bfde4a5b75acd9d655bce15b2e7229b5f31446d00",
+  "provenance.json (producer)": "6e8e82be5fdd3f146d0e38e5ce3eb6e19c4b8fd4723f56201bfecdb1be94ece5",
+  "review_milestone": "2ba3adc390c2d9cb9ee3fced746f305d3b4b8e385e5429358abeb24eb1ba8d06",
+  "spin100.json": "d931d31a664e0ae4888ca043fb180e105027b6c5fa2c39c2ef265ee15559ea09",
+  "spin100.pkl": "f3619415e4def83eb4fb13b5cf6c85f4fddb8c2899aca0a002198e244c2022ed",
+  "top100-coefficients.json.gz": "37ca66bff24a65bc77f1aa2e200395848feb8b7eb2733f193aa727c77faead28",
+  "top100.json": "e3d314b14fc9d3c2f0ff7b8780889757fe7cba8d6640fb0bb13020e2aa456483"
+ },
+ "public_row_union": {
+  "packages": {
+   "reduction/sector245_feed/README.md": {
+    "blob": "0c1eb43f7cb691f7b3901e6b64a9a8dace3e5010",
+    "how": "literal 'T1\\[85\\] and T1\\[86\\]'",
+    "rows": [
+     85,
+     86
+    ]
+   },
+   "reduction/sector247_common_five_line/projections.json": {
+    "blob": "cd26fcb1a41a5ebb486e0c9ffe3921bc50070a5b",
+    "how": "targets[*].T1_rows",
+    "rows": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     53,
+     54,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   "reduction/sector247_common_four_line/projections.json": {
+    "blob": "f9ddb7f0d58b587de755fb9992a0b95690bbdf26",
+    "how": "scope 'onto T1[a,b] and T1[c,d]'",
+    "rows": [
+     18,
+     19,
+     25,
+     26
+    ]
+   },
+   "reduction/sector247_common_native149_101/projections.json": {
+    "blob": "9fbed551a65cfac4dea337a95ad87e1e430f0a56",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     17,
+     22
+    ]
+   },
+   "reduction/sector247_common_native165/projections.json": {
+    "blob": "99f5b8e4f468cc2b78b4588a6077323bd7b8a420",
+    "how": "structure.T1_rows",
+    "rows": [
+     23,
+     24
+    ]
+   },
+   "reduction/sector247_common_native23_86/projections.json": {
+    "blob": "dc3d7ab8e0bacb069c71fdb5594e22486719c967",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     20,
+     21
+    ]
+   },
+   "reduction/sector247_feed/README.md": {
+    "blob": "6837179bf558b0f5e72e04328fb8c4c1e19efc1e",
+    "how": "literal 'Fixed T1\\[78\\]\\+T1\\[79\\] contribution'",
+    "rows": [
+     78,
+     79
+    ]
+   }
+  },
+  "parent": "ff02e475bfb580914606eeed881fc37489e6ca9f",
+  "parent_subject": "dashboard: family rows say \"k of N complete\" instead of a graph-state chip",
+  "public_count_at_parent": 30,
+  "public_rows_at_parent": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "statement": "counted from the Git objects at the parent (tracked projections and READMEs of the released native-247 packages); private or in-review work is never counted"
+ },
+ "schema": "ttH-common247-native100-provenance-v1",
+ "timestamps_utc": {
+  "cluster_staged": "2026-12-09T17:57:40Z",
+  "outputs_fetched_and_verified": "2026-12-10T00:43:48Z",
+  "producer_milestone": "2026-12-10T01:05:00Z",
+  "review_milestone": "2026-12-10T08:32:40Z",
+  "review_started": "2026-12-10T07:31Z"
+ }
+}
