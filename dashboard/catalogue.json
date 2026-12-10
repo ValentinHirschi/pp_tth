@@ -808,7 +808,7 @@
     },
     {
       "id": "five94-fold",
-      "title": "Signed 500 GeV projections and paper1 raw scalar endpoint values",
+      "title": "Signed 500 GeV projections and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) raw scalar endpoint values",
       "path": "reduction/five_invariant_94_158/data/physical-reference.json.gz",
       "revision": "abde074ce55d3a097de7322c1142ab6955e15630"
     },
@@ -6936,7 +6936,7 @@
       "workload": "Compiled ttH · event to 745 master coefficients and two signed Born rows",
       "summary": "In a fresh 32-worker process at 500 GeV, binary64 took 0.23281 s through the master table and 0.40036 s through both signed rows. Double-double took 6.06546 s and 6.23166 s. A second instrumented run is listed separately.",
       "scope": "The clock starts in the running Python interpreter and includes checking the event, reading substitution rules, launching the fresh evaluator, parsing its output and applying the common scale at 75 decimal digits. The final subtotal reads and contracts existing weights for T1[78,79]. Original IBP, numerator generation, boundary preparation, native transport and compiler work have their own scopes.",
-      "event": "Archived 500 GeV event with Born weights; paper1 and fresh rational events through master evaluation.",
+      "event": "Archived 500 GeV event with Born weights; 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) and fresh rational events through master evaluation.",
       "convention": "Each event total is cumulative. Child user and system CPU cover the compiled evaluator process only. The source also records the later comparison with pre-existing native endpoints.",
       "source_ids": [
         "pf501-release",
@@ -7093,7 +7093,7 @@
           ]
         },
         {
-          "label": "Paper1 · binary64 · functions within this call",
+          "label": "1054.8 GeV point · binary64 · functions within this call",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -7105,7 +7105,7 @@
           ]
         },
         {
-          "label": "Paper1 · binary64 · event through 745 masters",
+          "label": "1054.8 GeV point · binary64 · event through 745 masters",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -7360,7 +7360,7 @@
           ]
         },
         {
-          "label": "dp · paper1 instrumented susceptible calls",
+          "label": "dp · 1054.8 GeV point instrumented susceptible calls",
           "kind": "count",
           "unit": "calls",
           "ref": [
@@ -7374,7 +7374,7 @@
           ]
         },
         {
-          "label": "dp · paper1 full-function rescues",
+          "label": "dp · 1054.8 GeV point full-function rescues",
           "kind": "count",
           "unit": "calls",
           "ref": [
@@ -8329,12 +8329,12 @@
       "id": "s126-plan",
       "stage": "IBP reduction",
       "workload": "Sector 126 · pivot plan to reconstructed table",
-      "summary": "The 16-worker release rediscovers the Laporta plan at fixed-mass paper1, then probes the 500 GeV chart at 23 regulator points and reconstructs rational functions of ε. The physical assembly consumes stored T1 transports.",
-      "event": "Archived 500 GeV and fixed-mass paper1; D0937/D0496 helicity-11 projection.",
+      "summary": "The 16-worker release rediscovers the Laporta plan at the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point), then probes the 500 GeV chart at 23 regulator points and reconstructs rational functions of ε. The physical assembly consumes stored T1 transports.",
+      "event": "Archived 500 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point); D0937/D0496 helicity-11 projection.",
       "convention": "Wall times share stages of the same run. The inclusive replay time already contains discovery, both maps and assembly.",
       "measurements": [
         {
-          "label": "Plan discovery at paper1",
+          "label": "Plan discovery at the 1054.8 GeV point",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -9210,9 +9210,9 @@
       "id": "planar-bank-cost",
       "stage": "Numerical transport",
       "workload": "Native planar bank · 149 rows × weights 0–4 (745 coefficients) at three physical events",
-      "summary": "One event needs one T1, one T2 and one ZT2 solve for all 127 planar masters. From the supplied s1 state this took 23.2, 18.4 and 19.7 s of serial wall time at the archived, fresh and paper1 events. Only 3.3, 3.2 and 1.5 s of that is transport; event-dependent symbolic preparation of the T1 auxiliary system dominates. All ten check routes for one event take 38–41 s with ten parallel processes.",
+      "summary": "One event needs one T1, one T2 and one ZT2 solve for all 127 planar masters. From the supplied s1 state this took 23.2, 18.4 and 19.7 s of serial wall time at the archived, fresh and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) events. Only 3.3, 3.2 and 1.5 s of that is transport; event-dependent symbolic preparation of the T1 auxiliary system dominates. All ten check routes for one event take 38–41 s with ten parallel processes.",
       "scope": "Planar scalar masters only. Times start from the published boundary tables and exclude producing them. The cold build, the per-event solve and the 30-route validation replay are separate wall scopes. Numerators, reduction and the nonplanar families are not included, so the full-amplitude cost is unmeasured. The compiled #213 evaluator has its own record.",
-      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) events.",
       "convention": "Wall clock on a shared 384-core host at load 150–350. One transport worker per process. CPU is user time of the build or of all replay processes.",
       "measurements": [
         {
@@ -9228,7 +9228,7 @@
           "value": 18.4
         },
         {
-          "label": "Paper1 · all 127 masters from the s1 state · serial wall",
+          "label": "1054.8 GeV point · all 127 masters from the s1 state · serial wall",
           "kind": "wall",
           "unit": "s",
           "value": 19.7
@@ -9246,7 +9246,7 @@
           "value": 3.2
         },
         {
-          "label": "Paper1 · transport part of that time",
+          "label": "1054.8 GeV point · transport part of that time",
           "kind": "wall",
           "unit": "s",
           "value": 1.5
@@ -9274,7 +9274,7 @@
           ]
         },
         {
-          "label": "Paper1 · ten routes in parallel · longest process",
+          "label": "1054.8 GeV point · ten routes in parallel · longest process",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -10890,8 +10890,8 @@
       "id": "five94-physical-time",
       "stage": "Amplitude evaluation",
       "workload": "Masks 94 and 158 · contracting rank-two weights with stored masters",
-      "summary": "After exact chart restriction, the 500 GeV kernel contraction uses stored graph weights, followed by a fold with the previously transported T1 banks. At paper1 the folds yield raw scalar integrals. The reported whole-process wall time covers both masks and both endpoints.",
-      "event": "Archived 500 GeV event and rational paper1 point.",
+      "summary": "After exact chart restriction, the 500 GeV kernel contraction uses stored graph weights, followed by a fold with the previously transported T1 banks. At 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) the folds yield raw scalar integrals. The reported whole-process wall time covers both masks and both endpoints.",
+      "event": "Archived 500 GeV event and rational 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point).",
       "convention": "The stored master banks and graph weights are inputs to this workload. A signed amplitude at a new point requires its own graph weights and a matching physical master solution.",
       "source_ids": [
         "five94",
@@ -10954,7 +10954,7 @@
           ]
         },
         {
-          "label": "Mask 94 · paper1 raw integrals, stored master fold",
+          "label": "Mask 94 · 1054.8 GeV point raw integrals, stored master fold",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11010,7 +11010,7 @@
           ]
         },
         {
-          "label": "Mask 158 · paper1 raw integrals, stored master fold",
+          "label": "Mask 158 · 1054.8 GeV point raw integrals, stored master fold",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11030,7 +11030,7 @@
       "stage": "Numerical transport",
       "workload": "T1 rank-two endpoint checks · four fresh physical transports",
       "summary": "A prebuilt solver transported 38 canonical rows at Laurent weights zero through four. At each endpoint it checked 190 complex coefficients per boundary against the stored bank, using the combined reported numerical errors. The two boundary calculations gave 20 and 21 verified digits.",
-      "event": "Archived 500 GeV event and rational paper1 endpoint. Each imported boundary value has its own path to each endpoint.",
+      "event": "Archived 500 GeV event and rational 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (endpoint). Each imported boundary value has its own path to each endpoint.",
       "convention": "One solver worker. The s4 boundary uses the published 28-digit benchmark and the s0 route imports the 95-digit AMFlow boundary. The integrations exclude compilation and upstream boundary generation. The process totals include preparing both paths and constructing the endpoint bank.",
       "source_ids": [
         "five94",
@@ -11110,7 +11110,7 @@
           ]
         },
         {
-          "label": "paper1 · process wall, both boundaries",
+          "label": "1054.8 GeV point · process wall, both boundaries",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11121,7 +11121,7 @@
           ]
         },
         {
-          "label": "paper1 · s4 preparation",
+          "label": "1054.8 GeV point · s4 preparation",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11136,7 +11136,7 @@
           ]
         },
         {
-          "label": "paper1 · s4 integration",
+          "label": "1054.8 GeV point · s4 integration",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11151,7 +11151,7 @@
           ]
         },
         {
-          "label": "paper1 · s0 preparation",
+          "label": "1054.8 GeV point · s0 preparation",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -11166,7 +11166,7 @@
           ]
         },
         {
-          "label": "paper1 · s0 integration",
+          "label": "1054.8 GeV point · s0 integration",
           "kind": "wall",
           "unit": "s",
           "ref": [
@@ -12518,7 +12518,7 @@
       "workload": "T1[45,46] direct control · Methods A, B and C at three charts, post-freeze comparison and replays",
       "summary": "The original freeze (10:32:31Z) took 260.4 s wall on 8 workers, Method A 143.5 s of it in parallel; the original comparison (10:38:05Z) took 55.4 s. The release re-froze bit-identically in 162.3 s and its comparison receipt (10:51:47Z) took 68.9 s. A clean git-archive replay with re-freeze and tests took 271.9 s (re-freeze 211.4 s, tests 5.1 s). The cached check without re-freeze (release.py) takes about 69 s; the remote-tarball verify_archive took 57.6 s.",
       "scope": "Costs of this check only; separate from every Born, transport or compiled cost.",
-      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (both with exact h = (125/173.3)²). The 1054.8 GeV point is not the authors’ exact 1 TeV event.",
       "convention": "Shared 384-core host, load about 430–590, Python 3.14.8 with mpmath 1.4.1 and numpy 2.5.5; 8 worker processes. Wall times include contention. ‘Original’ = the independent review run, ‘release’ = the re-freeze from the public package, ‘clean archive’ = git archive of the package commit, ‘cached check’ = verification against the frozen receipts without re-evaluation. The clean-archive receipt was run on the package commit before its own receipt and README timing row were added; every other package file is byte-identical.",
       "measurements": [
         {
@@ -12639,7 +12639,7 @@
       "workload": "Masks 94 and 158 rank 3 · sparse reconstruction, CRT, validation and clean replay",
       "summary": "On the matched single word B (mask 158, one prime, 8 workers) the sparse lower set in adapted coordinates needs 124,362 probes instead of 1,747,200 and 86.6 s wall instead of 840.7 s, with identical 310,294 coefficients; this is a representative speedup, and the block-wide dense runs (39.6 GB / 91 GB arrays) were not run. Per prime the three groups take 2,159–3,452 CPU-s (158) and 4,593–7,565 CPU-s (94) at about 4.7 ms per probe. The hardened CRT audit takes 196 s for both masks. The clean-archive replay took 2,029 s.",
       "scope": "Producer reconstruction and this release's checks. The 2,029 s clean-archive replay ran on the release candidate 09325a7, whose rank-3 code and every replay dependency are byte-identical to fd9f0cb (which adds only the replay evidence, costs and README figures); the 409-file manifest and public-clone checks apply to fd9f0cb itself.",
-      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and paper1 (h = 1562500/3003289).",
+      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (h = 1562500/3003289).",
       "convention": "Shared 384-core login node at load averages of roughly 150–700; wall seconds unless marked CPU. Dense and sparse matched runs use one prime and 8 workers.",
       "measurements": [
         {
@@ -12932,7 +12932,7 @@
           "kind": "wall",
           "unit": "s",
           "value": null,
-          "detail": "Not measured in this release (costs3.json master_transport_new_event); the rank ≤ 2 release measured 84.9 s at 500 GeV and 28.5 s at paper1 for the shared bank."
+          "detail": "Not measured in this release (costs3.json master_transport_new_event); the rank ≤ 2 release measured 84.9 s at 500 GeV and 28.5 s at the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) for the shared bank."
         },
         {
           "label": "New graph/helicity numerator weights at a new event",
@@ -12952,9 +12952,9 @@
       "id": "t139-cost",
       "stage": "Master integrals",
       "workload": "T1[39–44] direct control · six rows at three physical charts, blind fresh freeze, level-6 contour rescope and replays",
-      "summary": "Setup is at most 0.003 s per row and chart and the lip check 3.9 s. The main six-row evaluation costs 6.1 s CPU at 500 GeV, 5.7 s at paper1 and 4.4 s at fresh. The inherited draft campaign (receipt 633c38cd, six charts) took 106.4 s wall on 8 workers, the blind fresh campaign 47.4 s and the level-6 θ = 0.35/1.15 contour rescope 104.7 s wall (287 s CPU) on 4. The inherited θ and circle-radius variants cost 32 s and 26 s CPU. The clean git-archive replay of candidate 9189eb4 took 449 s wall before the push; the post-push replay of the GitHub tarball of c1d1e35 took 336 s. The stdlib verifier takes about 0.5 s.",
+      "summary": "Setup is at most 0.003 s per row and chart and the lip check 3.9 s. The main six-row evaluation costs 6.1 s CPU at 500 GeV, 5.7 s at the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) and 4.4 s at fresh. The inherited draft campaign (receipt 633c38cd, six charts) took 106.4 s wall on 8 workers, the blind fresh campaign 47.4 s and the level-6 θ = 0.35/1.15 contour rescope 104.7 s wall (287 s CPU) on 4. The inherited θ and circle-radius variants cost 32 s and 26 s CPU. The clean git-archive replay of candidate 9189eb4 took 449 s wall before the push; the post-push replay of the GitHub tarball of c1d1e35 took 336 s. The stdlib verifier takes about 0.5 s.",
       "scope": "Costs of this scalar check only; separate from every IBP, numerator, Born, transport or compiled cost. 9189eb4 was rebased unchanged onto 1d950b8 as e0d4d6f (package tree diff empty); the remote-tarball replay ran on the public c1d1e35.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Shared 384-core login node, load 300–460, one BLAS thread per worker, Python 3.14.8, numpy 2.5.5, mpmath 1.4.1. CPU from the receipts’ per-job timers; wall times include contention.",
       "measurements": [
         {
@@ -12989,7 +12989,7 @@
           ]
         },
         {
-          "label": "Main six rows · paper1 · CPU",
+          "label": "Main six rows · 1054.8 GeV point · CPU",
           "kind": "cpu",
           "unit": "s",
           "ref": [
@@ -16302,7 +16302,7 @@
       "workload": "Native 247 → 23 and 86 · T1[20], T1[21] · producer cluster job, independent review and release validation (6a418f3)",
       "summary": "Producer: one cluster job on a cost-free preemptable allocation (8 CPUs, 48 GB reserved), 42 stages in 1 h 53 m 24 s elapsed and 5 h 38 m 14 s CPU, cgroup peak 8.26 GiB. Inside it the exact CRT fits took 725.9 s (native 23) and 1,673.9 s (native 86), the spin fits 522.5 s and 1,222.4 s, the plans 67–154 s each except plan 86 (705.0 s) and plan 86-alt (226.3 s). Locally the producer's mpmath direct masters took 196 s and the contract/spin replay 1.3 s. Independent review: local only (≤ 2 single-threaded processes, no cluster job, no Rust build); its seven stage wall times sum to 709.7 s, but stages overlapped, so this is neither CPU nor elapsed time. Release validation on the release host: replay 5.08 s, 35 tests 80.05 s, optional three-event scalar anchor 484.94 s (147.1 / 132.2 / 205.5 s). Clean-archive checks of 6a418f3: coordinator 109.14 s (replay 9.28 s + tests 99.85 s); dashboard steward 96.9 s wall, 91.8 s CPU, without the scalar anchor.",
       "scope": "Separate measurements that must not be added: cluster elapsed and CPU are one job; review stage times overlap; release validation and clean-archive checks are replays of shipped fixtures, not cold fits. No end-to-end cold reproduction and no new-point cost were measured; none is quoted. Covers rows 20 and 21 of this one 247 row at the archived event only.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Producer elapsed and CPU from scheduler accounting; local stages single-threaded; steward run with uv (mpmath 1.4.1) and python -B -I on a clean git archive.",
       "measurements": [
         {
@@ -18211,7 +18211,7 @@
       "label": "Compiled ttH functions · 149 labelled master rows, 127 distinct directions",
       "summary": "The official ttH implementation evaluates 211 complex functions at weights 1–4. Five published substitution tables map them to 111 T1, 19 T2 and 19 crossed ZT2 rows. Eleven T2 labels equal T1 rows and eleven ZT2 labels equal signed T1 rows.",
       "scope": "The resulting 745 coefficients represent 635 distinct coefficients, including 189 exact zeros and 446 nonzero entries. Three T1 directions vanish through the supplied weight-four truncation. The fresh rational event has a compiled reference and no corresponding native transport.",
-      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "event": "Archived 500 GeV Born point, 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
       "convention": "Dimensionless raw canonical coefficients through weight four, with dᴰℓ/(iπᴰᐟ²) per loop and Feynman +i0. The official substitution at μ² = 1 is rescaled to native top-mass units.",
       "source_ids": [
         "pf501-release",
@@ -18348,8 +18348,8 @@
       "kind": "independent",
       "label": "Native transport overlap · 63 distinct masters at 500 GeV",
       "summary": "At 500 GeV the two published-boundary native transports cover 55 of 111 T1 rows and all 19 T2 rows. Eleven T2 directions already occur in T1. Their 370 labelled entries reduce to 315 coefficients in 63 distinct masters, including 83 exact zeros and 232 nonzero values.",
-      "scope": "The 56 untested T1 directions include all seven- and eight-line top sectors. Paper1 has 38 directly compared T1 rows. A simultaneous beam/top exchange checks 95 ZT2 coefficients against those same 19 T2 masters; direct native ZT2 transport remains open. The alternate top routing has three tested T1 directions at either native endpoint. The later native planar bank (e951f88) adds all T1 rows, direct ZT2 transports and the fresh point; see its separate records.",
-      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "scope": "The 56 untested T1 directions include all seven- and eight-line top sectors. 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) has 38 directly compared T1 rows. A simultaneous beam/top exchange checks 95 ZT2 coefficients against those same 19 T2 masters; direct native ZT2 transport remains open. The alternate top routing has three tested T1 directions at either native endpoint. The later native planar bank (e951f88) adds all T1 rows, direct ZT2 transports and the fresh point; see its separate records.",
+      "event": "Archived 500 GeV Born point, 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
       "convention": "Dimensionless raw canonical coefficients through weight four, with dᴰℓ/(iπᴰᐟ²) per loop and Feynman +i0. The official substitution at μ² = 1 is rescaled to native top-mass units.",
       "source_ids": [
         "pf501-release",
@@ -18465,7 +18465,7 @@
           ]
         },
         {
-          "label": "Paper1 · directly compared T1 masters",
+          "label": "1054.8 GeV point · directly compared T1 masters",
           "kind": "count",
           "unit": "masters",
           "ref": [
@@ -18478,7 +18478,7 @@
           ]
         },
         {
-          "label": "Paper1 · all compared T1 coefficients",
+          "label": "1054.8 GeV point · all compared T1 coefficients",
           "kind": "count",
           "unit": "coefficients",
           "ref": [
@@ -18523,7 +18523,7 @@
       "label": "Published boundaries, analytic controls and native endpoint transports",
       "summary": "The official library starts from its authors’ physical AMFlow boundary computed to 70 digits. The two native transports use the earlier authors’ s4 and s0 inputs; the native s0 trajectory passes a threshold. The earlier s4 table independently checks 740 compiled scalar coefficients and also supplies starting values to the native s4 route. The five ZT2[19] values are supplied only by the later archive.",
       "scope": "The published funcs.m vector is stored output from the same library. Independent checks include a massive tadpole, a causal sunset, and a separate 80-digit substitution. Three fresh compiled calls reproduced the frozen 211-value vectors. None of these endpoint evaluation clocks includes production of the imported boundary data.",
-      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "event": "Archived 500 GeV Born point, 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
       "convention": "Scaled differences are |z − r| / max(1, |r|). Pure relative differences divide by |r| and exclude coefficients with a zero reference.",
       "source_ids": [
         "pf501-release",
@@ -18800,8 +18800,8 @@
       "kind": "internal",
       "label": "Working precision and persistent evaluator state",
       "summary": "Binary64, double-double (about 31 decimal digits) and quad-double (about 62 digits) were run separately to measure precision sensitivity at fixed points. Substituting the functions into raw masters can amplify their numerical differences. At 500 GeV, all 320 positive native error estimates on each transport covered its quad-double differences, and the 50 zero-estimate coefficients agreed at the recorded precision. Twenty double-double comparisons lay outside the native s0 estimates. A same-precision fresh executable run tests reproducibility.",
-      "scope": "In the ordered sequence 500 GeV → paper1 → fresh → 500 GeV the printed vectors matched separate-process values. Visiting the fresh point immediately after 500 GeV gave a 5.84 × 10⁻¹⁴ scaled change in binary64. v5.0.1 can reuse stored quadrature measures depending on the numerical break points. These are observed sensitivities.",
-      "event": "Archived 500 GeV Born point, fixed-mass paper1 and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
+      "scope": "In the ordered sequence 500 GeV → 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) → fresh → 500 GeV the printed vectors matched separate-process values. Visiting the fresh point immediately after 500 GeV gave a 5.84 × 10⁻¹⁴ scaled change in binary64. v5.0.1 can reuse stored quadrature measures depending on the numerical break points. These are observed sensitivities.",
+      "event": "Archived 500 GeV Born point, 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)and a fresh rational point at √s ≈ 500.774 GeV. The published s4 point is a separate reference.",
       "convention": "Scaled differences are |z − r| / max(1, |r|). Pure relative differences divide by |r| and exclude coefficients with a zero reference.",
       "source_ids": [
         "pf501-release",
@@ -18918,7 +18918,7 @@
       "label": "Native planar bank · s1, s4 and crossing routes against the s0 primary at three events",
       "summary": "The primary route transports the 2024 AMFlow s0 boundary via s1 to each event. Transports from the published s1 and s4 tables and the Z-crossed T2 solve agree with it on every one of the 745 coefficients within the combined modelled error. Each event has 530 nonzero entries, 131 exact zeros and 84 zeros within error. A clean replay reproduced 26 of 30 routes bit for bit; four T1 routes changed only in their last printed digits.",
       "scope": "The s1 and s4 tables are DiffExp transports of the same 2024 s0 boundary, so they test path, contour and solver, not an independent boundary. All routes share the 2024 differential equations. ZT2[19] at s4 is the 2026 import and is used only by that check. The modelled error is the larger of the route estimate and |s0 − s4|; it is not rigorous. The T2/ZT2 s4 floor of about 5 × 10⁻²⁵ is ODE truncation at the 12-digit setting.",
-      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) events.",
       "convention": "Raw canonical masters through weight four, dᴰk/(iπᴰᐟ²) per loop, mₜ² = μ² = 1, no exp(εγᴱ). Scaled difference |a − b|/max(1, |b|).",
       "measurements": [
         {
@@ -18972,7 +18972,7 @@
           ]
         },
         {
-          "label": "Paper1 · labelled coefficients",
+          "label": "1054.8 GeV point · labelled coefficients",
           "kind": "count",
           "unit": "coefficients",
           "ref": [
@@ -18984,7 +18984,7 @@
           ]
         },
         {
-          "label": "Paper1 · nonzero coefficients",
+          "label": "1054.8 GeV point · nonzero coefficients",
           "kind": "count",
           "unit": "coefficients",
           "ref": [
@@ -19075,7 +19075,7 @@
           ]
         },
         {
-          "label": "Paper1 · T1 s4 vs s0-via-s1",
+          "label": "1054.8 GeV point · T1 s4 vs s0-via-s1",
           "kind": "accuracy",
           "unit": "scaled difference",
           "ref": [
@@ -19088,7 +19088,7 @@
           ]
         },
         {
-          "label": "Paper1 · T2 s4 vs s0-via-s1",
+          "label": "1054.8 GeV point · T2 s4 vs s0-via-s1",
           "kind": "accuracy",
           "unit": "scaled difference",
           "ref": [
@@ -19101,7 +19101,7 @@
           ]
         },
         {
-          "label": "Paper1 · crossing ZT2(E) vs T2(EZ), both from s0",
+          "label": "1054.8 GeV point · crossing ZT2(E) vs T2(EZ), both from s0",
           "kind": "accuracy",
           "unit": "scaled difference",
           "ref": [
@@ -19240,7 +19240,7 @@
       "label": "Native planar bank · compiled #213 v5.0.1 with its own boundary, after freezing",
       "summary": "Each native table was frozen before any compiled value was opened. Against the #213 PentagonFunctions++ v5.0.1 packet, which starts from its own 70-digit AMFlow boundary at a different point, all 745 coefficients agree within the native modelled error at every event, at most 3.8 × 10⁻²⁶ scaled. The 20-digit T2 s4 route agrees with compiled quad-double to 9.3 × 10⁻³⁵.",
       "scope": "Independent boundary and implementation; both use the published master basis. The largest differences sit on T2[4] = ZT2[4] = T1[1] at weight three and come from the 12-digit T2/ZT2 transport. An independent review added 20 closed-form masters, a Feynman-parameter check of T1[82] and twelve rejected mutations. Two calculations at three points do not make the error model rigorous.",
-      "event": "Archived 500 GeV, fresh rational 500.774 GeV and fixed-mass paper1 1054.82 GeV events.",
+      "event": "Archived 500 GeV, fresh rational 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) events.",
       "convention": "Scaled difference |a − b|/max(1, |b|); compiled packet from commit fca6eed, not rebuilt.",
       "measurements": [
         {
@@ -19280,7 +19280,7 @@
           ]
         },
         {
-          "label": "Paper1 · quad-double · all 745",
+          "label": "1054.8 GeV point · quad-double · all 745",
           "kind": "accuracy",
           "unit": "scaled difference",
           "ref": [
@@ -27862,7 +27862,7 @@
       "id": "five94-projections",
       "kind": "internal",
       "label": "Masks 94 and 158 · nested 500 GeV graph projections",
-      "summary": "At 500 GeV both independently transported boundary banks reproduce the prior fixed-chart results. The rank-two pieces are already contained in those all-word sector contributions. The new amplitude increment is zero. Across the complex finite projections, the largest difference between s4 and s0 is at most 4.64 × 10⁻²³, inside the propagated uncertainties. At paper1 the release checks 124 raw word integrals per mask.",
+      "summary": "At 500 GeV both independently transported boundary banks reproduce the prior fixed-chart results. The rank-two pieces are already contained in those all-word sector contributions. The new amplitude increment is zero. Across the complex finite projections, the largest difference between s4 and s0 is at most 4.64 × 10⁻²³, inside the propagated uncertainties. At 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) the release checks 124 raw word integrals per mask.",
       "event": "Archived 500 GeV event with its binary64-derived mH²/mₜ² and inherited Born mass. Signed graph weights are available here at this event.",
       "convention": "Bare, unaveraged 2 Re[−iS/((16π²)²mₜ)] in GeV⁻². D0937+D0939 is per light flavour and D0496 has zero light flavours. Values use the s4 solution. The exponential column multiplies by exp(2γᴱε) before extracting ε⁰. Conjugating masters and flipping the labelled roots separately test the complex and real projections.",
       "source_ids": [
@@ -31233,7 +31233,7 @@
           ]
         },
         {
-          "label": "Quark closed form at paper1, absolute difference",
+          "label": "Quark closed form at the 1054.8 GeV point, absolute difference",
           "kind": "accuracy",
           "unit": "paper units",
           "ref": [
@@ -34900,9 +34900,9 @@
       "id": "t145-direct",
       "kind": "independent",
       "label": "T1[45,46] · direct Feynman-parameter evaluation against the frozen native bank at three charts",
-      "summary": "T1[45] and T1[46] are evaluated directly from their momentum-space propagators (analytic bubble, two-sector Feynman/Lee–Pomeransky integration, exact truncated ε series), frozen at 10:32:31Z with no T1 differential equation, transport, compiled or witness input, and compared afterwards. At the archived 500 GeV chart all five canonical weights agree with the native bank (e951f88) to 1.32 × 10⁻²¹ (T1[45]) and 8.37 × 10⁻²¹ (T1[46]), 0.122 and 0.116 of the combined modelled error; s4, s0, D0937 s4 and compiled PentagonFunctions++ agree equally. Paper1 and fresh agree to ≤ 8.53 × 10⁻²¹. T1[45] has w0 = w1 = 0 exactly; T1[46] has w0 = −1/6 and Im w1 = −π/2.",
+      "summary": "T1[45] and T1[46] are evaluated directly from their momentum-space propagators (analytic bubble, two-sector Feynman/Lee–Pomeransky integration, exact truncated ε series), frozen at 10:32:31Z with no T1 differential equation, transport, compiled or witness input, and compared afterwards. At the archived 500 GeV chart all five canonical weights agree with the native bank (e951f88) to 1.32 × 10⁻²¹ (T1[45]) and 8.37 × 10⁻²¹ (T1[46]), 0.122 and 0.116 of the combined modelled error; s4, s0, D0937 s4 and compiled PentagonFunctions++ agree equally. 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) and fresh agree to ≤ 8.53 × 10⁻²¹. T1[45] has w0 = w1 = 0 exactly; T1[46] has w0 = −1/6 and Im w1 = −π/2.",
       "scope": "Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36 (count at 19b1aa0), and no independent IBP or D0409 anchor for rows 41–46. Before 19b1aa0 both rows had transported values only. Comparators share the symbolic basis.m/roots.m definitions; the compiled comparator also shares the canonical basis, while the native bank is an independent DE route.",
-      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (both with exact h = (125/173.3)²). The 1054.8 GeV point is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
         {
@@ -35018,7 +35018,7 @@
           ]
         },
         {
-          "label": "Paper1 ≈ 1054.8 GeV · T1[45] · max |direct − native bank|",
+          "label": "1054.8 GeV point · T1[45] · max |direct − native bank|",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -35032,7 +35032,7 @@
           ]
         },
         {
-          "label": "Paper1 ≈ 1054.8 GeV · T1[46] · max |direct − paper1 s4 (D0937)|",
+          "label": "1054.8 GeV point · T1[46] · max |direct − 1054.8 GeV point s4 (D0937)|",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -35084,7 +35084,7 @@
       "label": "T1[45,46] · second numerical method, unreduced integrand and routing",
       "summary": "An independent NumPy complex128 Cauchy-circle evaluation (Method B) agrees with the bank to 4.75 × 10⁻¹⁴ (T1[45]) and 7.32 × 10⁻¹¹ (T1[46]) at the archived chart; this is the worst ratio of the release (0.257 of the combined modelled error). An unreduced 3-D Cheng–Wu quadrature (Method C) confirms the analytic reduction to 8.0 × 10⁻⁸ on W_dot3 but stalls near 10⁻³ on W_unit. An exhaustive search finds exactly two unimodular maps of mask 214 into T1; the Z-paired one gives T1[45,46](E) = T1[39,40](E_Z), checked at 0.12 of the error.",
       "scope": "Methods B and C share the frozen map, the symbolic definitions and the chart with Method A. Method C tests finite real ε only (sign and normalisation), not Laurent orders. Two published masters, T1[45] and T1[46] = native mask 214 {D2, D3, D5, D7, D8} → published T1 sector 94 (top-crossed map, det 1), at three charts. Not the separate symbolic native mask-94/158 five-invariant maps (T1 sectors 122/124, rows 49–52). A master-level control: no new Born increment, no physical total, no direction added to the 20 of 36 (count at 19b1aa0), and no independent IBP or D0409 anchor for rows 41–46. The Z identity validates T1[39,40] at the crossed event E_Z; release e0d4d6f checks them directly at the original charts (T1[39–44] direct records).",
-      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (both with exact h = (125/173.3)²). The 1054.8 GeV point is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
         {
@@ -35138,7 +35138,7 @@
           ]
         },
         {
-          "label": "Paper1 · worst ratio, all comparators",
+          "label": "1054.8 GeV point · worst ratio, all comparators",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -35209,7 +35209,7 @@
       "label": "T1[45,46] · 12 negative controls at the archived chart",
       "summary": "Twelve deliberate corruptions are recomputed and all rejected, by factors 9.5 × 10⁸ to 1.7 × 10³⁰ over the frozen modelled error: √G2 root sign, Euclidean dot, rows 45 ↔ 46, anti-causal −i0 sheet, three wrong crossings, an extra e^{2γ_E ε}, dropped (1 − 2ε), v15 for v34 in the row-46 factor, v23 × (1 + 10⁻⁶) and exact decimal h in place of binary64 h. The decimal-versus-dyadic chart mix-up alone shifts the T1 values by about 10⁻¹⁴.",
       "scope": "Controls at the archived 500 GeV chart only. Detection factors are over modelled, not rigorous, errors.",
-      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and paper1 ≈ 1054.8 GeV (both with exact h = (125/173.3)²). Paper1 is not the authors’ exact 1 TeV event.",
+      "event": "Three physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h = 2343056035488559/2⁵², s = 16h), fresh 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (both with exact h = (125/173.3)²). The 1054.8 GeV point is not the authors’ exact 1 TeV event.",
       "convention": "Canonical T1 masters, complex weights w = 0…4 (weight 5 also computed). Measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε, no e^{γ_E ε}, Minkowski propagators q² − m² + i0. T1[45] = (1 − 2ε) ε³ √G2 · W_unit, T1[46] = ε³ (qsq + v23) v34 · W_dot3 from the literal basis.m and roots.m rows. Errors are modelled (10 × step + contour-angle + precision variation), not bounds.",
       "measurements": [
         {
@@ -35445,9 +35445,9 @@
       "id": "r3-structure",
       "kind": "independent",
       "label": "Masks 94 and 158 · exact rank-3 maps over five invariants (342 words)",
-      "summary": "All 171 numerator-rank-3 words of each mask are exact rational functions of ε, h and five independent invariants: 1,363 + 1,537 word/row coefficients and 34,250,260 integer monomials (largest integers 39 and 53 bits). Held out of the producer, every word agrees with the scalar oracle at two points modulo each of two fresh primes, under the recorded and an alternate elimination order (2,736 and 3,078 checks per prime), and exactly over ℚ at four charts including paper1, h = −23/41 and h = 0. Four mutations per mask are caught. The hardened CRT lift checks every shipped coefficient against every stored prime. An independent review (conditionally approved, conditions addressed) found zero mismatches, including 44 direct two-loop momentum-space IBP identities.",
+      "summary": "All 171 numerator-rank-3 words of each mask are exact rational functions of ε, h and five independent invariants: 1,363 + 1,537 word/row coefficients and 34,250,260 integer monomials (largest integers 39 and 53 bits). Held out of the producer, every word agrees with the scalar oracle at two points modulo each of two fresh primes, under the recorded and an alternate elimination order (2,736 and 3,078 checks per prime), and exactly over ℚ at four charts including the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point), h = −23/41 and h = 0. Four mutations per mask are caught. The hardened CRT lift checks every shipped coefficient against every stored prime. An independent review (conditionally approved, conditions addressed) found zero mismatches, including 44 direct two-loop momentum-space IBP identities.",
       "scope": "The 171 numerator-rank-3 words of each native mask (158 → T1 sector 124, 94 → T1 sector 122), extending the 124 rank ≤ 2 words per mask to 295 of 580. Not the native mask 214 = T1 sector 94 masters. Probabilistic in the finite-field sense, with no a-priori degree or height bound. Rank 4–6 words (285 per mask) are outside this release. No amplitude increment and no coverage change. Oracle pivot-plan breakdowns (e.g. 94 at t₁₃ = 1, t₂₃ = 1; ε = ±1/2, 2/3, 3/2) are not map poles.",
-      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and paper1 (h = 1562500/3003289).",
+      "event": "General rational charts (h, s, t₁₃, t₁₄, t₂₃, t₂₄) in units of mₜ², off the declared denominator surfaces and regulator poles; the fixed controls use the archived 500 GeV chart (binary64-derived h = 2343056035488559/2⁵²) and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (h = 1562500/3003289).",
       "convention": "I_w = Σ_r b_{w,r} T1[r]/root_r with b exact over ℚ in ε, h and five independent invariants; numerators are stored in unimodular adapted coordinates (a₁, a₂, a₃) = (2p₁·p, 2p₂·p, 2p_t·p_t̄) with p the spectator top. The only roots are √G₄ on row 16 (158) and √G₃ on row 14 (94); each radicand equals the declared λ, and physical endpoints use the principal-sheet root with T1 on its physical sheet, as for rank ≤ 2.",
       "measurements": [
         {
@@ -35839,9 +35839,9 @@
       "id": "t139-direct",
       "kind": "independent",
       "label": "T1[39–44] · direct Feynman-parameter evaluation against both T1 transports, the native bank and compiled values",
-      "summary": "T1[39,40], T1[41,42] and T1[43,44] are computed from their momentum-space definitions: analytic massless l₂ bubble, rotated and sector-decomposed projective 2-D Lee–Pomeransky integral, and a Cauchy circle in ε. No T1 boundary value, transport, IBP table or repository native↔paper map enters. At archived 500 GeV and paper1 the 60 direct values (six rows × weights 0–4 × two charts) agree with the s4 and the s0 D0937 transports, the e951f88 native bank and compiled PentagonFunctions++ qd: at most 1.38 × 10⁻¹³ at 500 GeV and 8.47 × 10⁻¹² at paper1, both row 44, weight 4, at most 0.176 of the release tolerance. These two charts were exposed earlier: the inherited receipt 633c38cd was frozen before any T1 value was read, but the unpublished draft had already compared them. Only the fresh chart is new and blind.",
+      "summary": "T1[39,40], T1[41,42] and T1[43,44] are computed from their momentum-space definitions: analytic massless l₂ bubble, rotated and sector-decomposed projective 2-D Lee–Pomeransky integral, and a Cauchy circle in ε. No T1 boundary value, transport, IBP table or repository native↔paper map enters. At archived 500 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) the 60 direct values (six rows × weights 0–4 × two charts) agree with the s4 and the s0 D0937 transports, the e951f88 native bank and compiled PentagonFunctions++ qd: at most 1.38 × 10⁻¹³ at 500 GeV and 8.47 × 10⁻¹² at the 1054.8 GeV point, both row 44, weight 4, at most 0.176 of the release tolerance. These two charts were exposed earlier: the inherited receipt 633c38cd was frozen before any T1 value was read, but the unpublished draft had already compared them. Only the fresh chart is new and blind.",
       "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. The transports, the bank and the compiled values all start from published DEs and boundaries, so they are not independent of each other beyond the boundary.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
         {
@@ -35897,7 +35897,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 44 · max |direct − s4 transport|",
+          "label": "1054.8 GeV point · row 44 · max |direct − s4 transport|",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -35910,7 +35910,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 43 · max |direct − compiled qd|",
+          "label": "1054.8 GeV point · row 43 · max |direct − compiled qd|",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -35934,7 +35934,7 @@
           ]
         },
         {
-          "label": "Paper1 · worst ratio to tolerance vs s0",
+          "label": "1054.8 GeV point · worst ratio to tolerance vs s0",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -35980,7 +35980,7 @@
       "label": "T1[39–44] · blind fresh 500.774 GeV chart, frozen before any fresh reference",
       "summary": "The direct values at the new fresh chart were frozen at 11:26:42Z (fresh_direct.json e2858533…) before bank-fresh or the compiled values were read. All 30 agree with the e951f88 native bank and with compiled qd to at most 1.33 × 10⁻¹³ (row 42), 0.141 of the tolerance. The review froze its own fresh values at 11:48:08Z with separate code and they agree at the same ratio. From native kinematics the native box words reproduce row/insertion in 36 entries at 8.9 × 10⁻⁴ of the tolerance, and 22 fresh controls are detected.",
       "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Blind at the fresh chart only, for both this package and the review.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
         {
@@ -36217,9 +36217,9 @@
       "id": "t139-review",
       "kind": "independent",
       "label": "T1[39–44] · independent review methods: 1D polylog (rows 41–44) and 2D exact-ε series (rows 39/40)",
-      "summary": "The review shares no code with the package. Rows 41–44 come from an exact 1D polylogarithm reduction with no contour angle and no Cauchy circle, accurate to about 37 digits and within 9 × 10⁻³⁷ of compiled values at all three charts. Rows 39/40 come from a separate non-projective 2D exact-ε-series method in clongdouble. The package agrees with the 1D values at 0.104 (500 GeV), 0.176 (paper1) and at most 0.173 (s1–s4) of the tolerance. Only the review’s fresh values were blind; its archived, paper1 and s1–s4 values were computed with references available. Its shipped solver reproduces the blind fixture, rows 41–44 to 4.6 × 10⁻³⁷ and rows 39/40 bit for bit.",
+      "summary": "The review shares no code with the package. Rows 41–44 come from an exact 1D polylogarithm reduction with no contour angle and no Cauchy circle, accurate to about 37 digits and within 9 × 10⁻³⁷ of compiled values at all three charts. Rows 39/40 come from a separate non-projective 2D exact-ε-series method in clongdouble. The package agrees with the 1D values at 0.104 (500 GeV), 0.176 (1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)) and at most 0.173 (s1–s4) of the tolerance. Only the review’s fresh values were blind; its archived, the 1054.8 GeV point and s1–s4 values were computed with references available. Its shipped solver reproduces the blind fixture, rows 41–44 to 4.6 × 10⁻³⁷ and rows 39/40 bit for bit.",
       "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Methods: the package’s rotated 2-D sector integral, the review’s 1D polylog (41–44) and 2D series (39/40). References, not methods: the D0937 s4/s0 transports, the e951f88 bank and the compiled PentagonFunctions++ fixture.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
         {
@@ -36234,7 +36234,7 @@
           ]
         },
         {
-          "label": "Paper1 · worst ratio vs review 1D polylog",
+          "label": "1054.8 GeV point · worst ratio vs review 1D polylog",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -36313,9 +36313,9 @@
       "id": "t139-errors",
       "kind": "internal",
       "label": "T1[39–44] · corrected contour and quadrature error model, 550 acceptance comparisons",
-      "summary": "The release acceptance test (revised_check.py) passes all 550 comparisons, including the review’s values, with worst ratio 0.176 (paper1). Its scopes are quadrature level 6 vs 5 at θ = 0.7, Cauchy r = 0.09/40 vs 0.15/48, clongdouble vs complex128, and the contour spread θ ∈ {0.35, 1.15} now at level 6. The inherited level-5 θ = 0.35 variant was quadrature under-convergence near the real pole u* = 1/(1 + v45), not contour dependence: it reached 2.0 × 10⁻⁶ (rows 41/42) and 2.7 × 10⁻⁵ (43/44) at paper1, inflated tolerances by 10³–10⁷ and is kept only as a diagnostic. Against the most accurate reference the true discrepancy is at most 0.92 of the revised budget at all 38 (chart, row) pairs. The inherited checker with the old scopes also still passes (0.173).",
+      "summary": "The release acceptance test (revised_check.py) passes all 550 comparisons, including the review’s values, with worst ratio 0.176 (1054.8 GeV point (five published invariants with the physical mass ratio, not a published point)). Its scopes are quadrature level 6 vs 5 at θ = 0.7, Cauchy r = 0.09/40 vs 0.15/48, clongdouble vs complex128, and the contour spread θ ∈ {0.35, 1.15} now at level 6. The inherited level-5 θ = 0.35 variant was quadrature under-convergence near the real pole u* = 1/(1 + v45), not contour dependence: it reached 2.0 × 10⁻⁶ (rows 41/42) and 2.7 × 10⁻⁵ (43/44) at the 1054.8 GeV point, inflated tolerances by 10³–10⁷ and is kept only as a diagnostic. Against the most accurate reference the true discrepancy is at most 0.92 of the revised budget at all 38 (chart, row) pairs. The inherited checker with the old scopes also still passes (0.173).",
       "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. The ~2 × 10⁻¹² Cauchy scope on dotted rows 40/42/44 is r⁻⁷ roundoff amplification, a conservative budget. Weight 5 has no external reference and is informational against the review only.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
         {
@@ -36329,7 +36329,7 @@
           ]
         },
         {
-          "label": "Worst ratio to tolerance · paper1 vs s4",
+          "label": "Worst ratio to tolerance · 1054.8 GeV point vs s4",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -36340,7 +36340,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 44 · inherited level-5 θ spread (diagnostic)",
+          "label": "1054.8 GeV point · row 44 · inherited level-5 θ spread (diagnostic)",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -36354,7 +36354,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 44 · converged level-6 contour scope",
+          "label": "1054.8 GeV point · row 44 · converged level-6 contour scope",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -36368,7 +36368,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 44 · revised budget",
+          "label": "1054.8 GeV point · row 44 · revised budget",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -36382,7 +36382,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 44 · true discrepancy vs compiled qd",
+          "label": "1054.8 GeV point · row 44 · true discrepancy vs compiled qd",
           "kind": "accuracy",
           "unit": "absolute",
           "ref": [
@@ -36446,9 +36446,9 @@
       "id": "t139-controls",
       "kind": "internal",
       "label": "T1[39–44] · 105 negative controls, routing uniqueness and native word identity",
-      "summary": "All 105 negative controls are detected under the release tolerance: 18 other-lip (θ = −0.7), 18 e^{2εγ_E}, 9 other root sheet, 9 Euclidean-sign dot, 30 row interchanges and 21 kinematic 10⁻⁶ shifts. The weakest discrete control fails by 1.34 × 10¹² and the weakest kinematic one by 8.0 × 10⁵ (paper1, row 43, v34), which the inherited tolerance missed (0.31). Stdlib routing finds the unique bijection 213↔39/40, 87↔41/42, 151↔43/44 at all three charts, and four routing controls per chart break it. Native box words reproduce row/insertion in 144 inherited entries (0.0038). Six replay mutations of the package are rejected.",
+      "summary": "All 105 negative controls are detected under the release tolerance: 18 other-lip (θ = −0.7), 18 e^{2εγ_E}, 9 other root sheet, 9 Euclidean-sign dot, 30 row interchanges and 21 kinematic 10⁻⁶ shifts. The weakest discrete control fails by 1.34 × 10¹² and the weakest kinematic one by 8.0 × 10⁵ (1054.8 GeV point (five published invariants with the physical mass ratio, not a published point), row 43, v34), which the inherited tolerance missed (0.31). Stdlib routing finds the unique bijection 213↔39/40, 87↔41/42, 151↔43/44 at all three charts, and four routing controls per chart break it. Native box words reproduce row/insertion in 144 inherited entries (0.0038). Six replay mutations of the package are rejected.",
       "scope": "Six published masters: T1[39,40] = native mask 213 (T1 sector 87), T1[41,42] = native mask 87 (T1 sector 91), T1[43,44] = native mask 151 (T1 sector 93). A scalar-master control: it tests master inputs only, not parent IBP reduction, numerators, colour or helicity weights, the 247 → five-line pair projections or D0409 anchors (rows 41–46 still have none). No new Born increment, no physical total and no direction added: 20 of 36 unchanged at e0d4d6f. Not the T1[45,46] (native 214) package. Controls cannot detect an error common to every route and reference (the T1 definition and the literal insertions), and the bubble 1/z5 ↔ 1/z7 swap is not added as a control.",
-      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), fixed-mass paper1 ≈ 1054.8 GeV (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
+      "event": "Physical charts with mₜ² = μ² = 1: archived 500 GeV (binary64 h of the D0937 bank), 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (exact h; not the authors’ exact 1 TeV event) and fresh 500.774 GeV (exact h = (1250/1733)²), all at q²/4mₜ² = 0.130; published benchmarks s1–s4 rescaled to m_T² = 1.",
       "convention": "Raw canonical T1 rows (published insertion × integral), weights 0–4 = ε⁰…ε⁴. Measure d^dl/(iπ^{d/2}) per loop, d = 4 − 2ε, ρᵢ = q² − m² + i0, no e^{εγ_E}, principal roots. Release tolerance 5 × (sum of direct error scopes + reference error) + 2 × 10⁻¹⁵ max(1, |ref|) with the converged level-6 contour scope; scopes are modelled, not bounds.",
       "measurements": [
         {
@@ -36468,7 +36468,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 43 · v34 × (1 + 10⁻⁶) · factor",
+          "label": "1054.8 GeV point · row 43 · v34 × (1 + 10⁻⁶) · factor",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -36479,7 +36479,7 @@
           ]
         },
         {
-          "label": "Paper1 · row 41 · v15 × (1 + 10⁻⁶) · factor",
+          "label": "1054.8 GeV point · row 41 · v15 × (1 + 10⁻⁶) · factor",
           "kind": "other",
           "unit": "ratio",
           "ref": [
@@ -46277,9 +46277,9 @@
       "id": "n165-anchor",
       "kind": "independent",
       "label": "Native 247 → native 165 · three-event scalar ₂F₁ anchor of the masters T1[23], T1[24]",
-      "summary": "The reviewer evaluated T1[23] and T1[24] without IBP, differential equations or T1 transport: the massless k-loop bubble analytically and the massive triangle with Feynman parameters as an exact ₂F₁ on a complex contour, ε expansion from a Cauchy circle. Through weight 4 it agrees with s4, s0 and the bank to ≤ 1.7 × 10⁻²⁶ at the archived event and with the bank to ≤ 1.6 × 10⁻²⁶ at fresh and paper1. This anchors the masters, the principal √G4 root and the crossed-chart (a, b) factors of row 24; mutations fail as they must (flipped √G4 2.0, un-crossed (a, b) 0.061, flipped b 0.11 relative at ε = 0.04). With anchor masters the complete class differs from s4 by −8.97 × 10⁻²⁷ (nₗ⁰) and −3.13 × 10⁻²⁸ GeV⁻² (nₗ¹).",
+      "summary": "The reviewer evaluated T1[23] and T1[24] without IBP, differential equations or T1 transport: the massless k-loop bubble analytically and the massive triangle with Feynman parameters as an exact ₂F₁ on a complex contour, ε expansion from a Cauchy circle. Through weight 4 it agrees with s4, s0 and the bank to ≤ 1.7 × 10⁻²⁶ at the archived event and with the bank to ≤ 1.6 × 10⁻²⁶ at fresh and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point). This anchors the masters, the principal √G4 root and the crossed-chart (a, b) factors of row 24; mutations fail as they must (flipped √G4 2.0, un-crossed (a, b) 0.061, flipped b 0.11 relative at ε = 0.04). With anchor masters the complete class differs from s4 by −8.97 × 10⁻²⁷ (nₗ⁰) and −3.13 × 10⁻²⁸ GeV⁻² (nₗ¹).",
       "scope": "The anchor checks masters and the row-24 factors, not the complete-247 coefficient: the 247 coefficient has no external anchor and no second-point Born value. The anchor shares the public event kinematics and literal T1 definitions with the producer. The metric is max over weights 0–4 of |anchor − reference| / max(1, |reference|).",
-      "event": "Archived 500 GeV Born point (s4, s0, bank) plus fresh 500.77 GeV and paper1 1054.8 GeV (bank only; D0409 transports exist only at the archived event).",
+      "event": "Archived 500 GeV Born point (s4, s0, bank) plus fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (bank only; D0409 transports exist only at the archived event).",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ]. Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 native planar bank. Complete grouped class only; single-source shares are ordering-dependent ledgers and never added.",
       "measurements": [
         {
@@ -46361,7 +46361,7 @@
           ]
         },
         {
-          "label": "Paper1 1054.8 GeV · T1[23] anchor vs bank",
+          "label": "1054.8 GeV point · T1[23] anchor vs bank",
           "kind": "accuracy",
           "unit": "scaled",
           "ref": [
@@ -46374,7 +46374,7 @@
           ]
         },
         {
-          "label": "Paper1 1054.8 GeV · T1[24] anchor vs bank",
+          "label": "1054.8 GeV point · T1[24] anchor vs bank",
           "kind": "accuracy",
           "unit": "scaled",
           "ref": [
@@ -46476,7 +46476,7 @@
           "kind": "accuracy",
           "unit": "relative",
           "value": null,
-          "detail": "None: the masters exist at fresh and paper1, but the signed 247 reduction is specific to the archived chart."
+          "detail": "None: the masters exist at fresh and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point), but the signed 247 reduction is specific to the archived chart."
         }
       ],
       "source_ids": [
@@ -65928,9 +65928,9 @@
       "id": "f4l-anchor",
       "kind": "independent",
       "label": "Native 247 → 212 and 228 · parametric scalar anchor of T1[18,19,25,26] at three events and S95 row-convention control",
-      "summary": "The four masters are recomputed without IBP or transport (method credited to the independent review): a massless bubble inserted into a two-mass triangle, the inner integral as a closed-form ₂F₁ and one Feynman-parameter quadrature, Taylor coefficients by a 32-point Cauchy circle (|ε| = 0.03). Times the principal roots they agree with the transported masters through weight 4 to 2.44 × 10⁻²² (archived: bank, s4, s0) and 3.61 × 10⁻²² (fresh and paper1 charts: bank), scaled as |Δ|/max(|value|, 1); root-sheet flips give 2.0 and √G5 ↔ √G2 1.48. Contracting the grouped exact coefficients with the anchor masters reproduces all eight finite values at 500 GeV to 4.4 × 10⁻²². Separately, the released S95 exact weights of graph D0409 (S86_5, S86_2plus3) taken through the same X/Y rotation and literal factors reproduce the released S95 rows 18 and 19 at every order to 9.9 × 10⁻⁴¹.",
-      "scope": "A scalar-master validation at all three events; the signed chart-specific reduction and the Born observable exist only at the archived 500 GeV event, and no fresh-chart Born is computed (that needs a new numerator, mask-247 weights, rows, plans and fits). The S95 control uses a different graph and fixes only the row conventions (rotation, ε powers, roots) of rows 18/19, not these values; rows 25/26 contain ρ8 and have no published coefficient control beyond the anchor. An earlier private statement that no T1 transport existed at another chart was wrong: the e951f88 bank holds all four rows at the fresh and paper1 charts.",
-      "event": "Masters: archived 500 GeV, fresh 500.774 GeV and paper1 1054.8 GeV charts. Born contraction and S95 control: archived 500 GeV only.",
+      "summary": "The four masters are recomputed without IBP or transport (method credited to the independent review): a massless bubble inserted into a two-mass triangle, the inner integral as a closed-form ₂F₁ and one Feynman-parameter quadrature, Taylor coefficients by a 32-point Cauchy circle (|ε| = 0.03). Times the principal roots they agree with the transported masters through weight 4 to 2.44 × 10⁻²² (archived: bank, s4, s0) and 3.61 × 10⁻²² (fresh and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts: bank), scaled as |Δ|/max(|value|, 1); root-sheet flips give 2.0 and √G5 ↔ √G2 1.48. Contracting the grouped exact coefficients with the anchor masters reproduces all eight finite values at 500 GeV to 4.4 × 10⁻²². Separately, the released S95 exact weights of graph D0409 (S86_5, S86_2plus3) taken through the same X/Y rotation and literal factors reproduce the released S95 rows 18 and 19 at every order to 9.9 × 10⁻⁴¹.",
+      "scope": "A scalar-master validation at all three events; the signed chart-specific reduction and the Born observable exist only at the archived 500 GeV event, and no fresh-chart Born is computed (that needs a new numerator, mask-247 weights, rows, plans and fits). The S95 control uses a different graph and fixes only the row conventions (rotation, ε powers, roots) of rows 18/19, not these values; rows 25/26 contain ρ8 and have no published coefficient control beyond the anchor. An earlier private statement that no T1 transport existed at another chart was wrong: the e951f88 bank holds all four rows at the fresh and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
+      "event": "Masters: archived 500 GeV, fresh 500.774 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts. Born contraction and S95 control: archived 500 GeV only.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary. Grouped class of all contributing parents only; single-parent shares are ordering-dependent and were never computed or added.",
       "measurements": [
         {
@@ -65978,7 +65978,7 @@
           ]
         },
         {
-          "label": "Parametric master anchor vs bank · paper1 1054.8 GeV chart · max scaled difference",
+          "label": "Parametric master anchor vs bank · 1054.8 GeV point chart · max scaled difference",
           "kind": "accuracy",
           "unit": "scaled",
           "ref": [
@@ -67065,7 +67065,7 @@
       "label": "Native 247 → 23 and 86 · T1[20] and T1[21] · complete grouped classes, signed finite projections and poles",
       "summary": "Release 6a418f3 (2026-12-09) gives the complete grouped contribution of the fixed signed native-247 row on two single-master T1 directions at 500 GeV: native 23 = D1 D2 D3 D5 → ρ1 ρ4 ρ5 ρ7 = T1 sector 89, row 20 (sources 215, 183, 119; mids 55, 87, 151) and native 86 = D2 D3 D5 D7 → ρ4 ρ5 ρ7 ρ2 = T1 sector 90, row 21 (sources 246, 215, 119; mids 87, 118, 214). Literal rows without roots: T1[20] = (1−3ε)(1−2ε)ε²·UNIT, T1[21] = ε³ c21 Ḋ3 with c21 = s + t14 − 1 = 13514190191011047/2⁵¹ on the crossed chart. Raw finite at s4: T1[20] −1.031757227185662 × 10⁻² (nₗ⁰) and −1.780576573466125 × 10⁻³ (nₗ¹); T1[21] −4.539904910076492 × 10⁻² (nₗ⁰) and +7.198727177754327 × 10⁻⁴ GeV⁻² (nₗ¹). Every raw coefficient starts at ε⁻¹, so the series start at ε⁻³ (T1[20]) and ε⁻⁴ (T1[21]); the ε⁻⁴ term of T1[21] is exactly 0 (weight 0 of T1[21] vanishes identically in s4, s0 and the bank), so the first nonzero pole of both rows is ε⁻³. The clean-archive replay reproduces 132 producer values to 3.7 × 10⁻¹⁶ of the largest order and 72 frozen blind review values (plus 12 exact ε⁻⁴ zeros) to 5.2 × 10⁻¹⁷; a clean-archive check of 6a418f3 by the dashboard steward passed (projections.json byte-identical, 35/35 tests).",
       "scope": "Partial lower projections of one fixed signed 247 row at one chart: building blocks, not amplitudes, parent, channel or second-point totals. The two directions are independent and are never added to each other or to other 247 rows. Only T1[20] and T1[21] are new. The S95 rows 20/21 belong to graph D0409 and are not this row. Do not form a channel total.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
@@ -67408,7 +67408,7 @@
       "label": "Native 247 → 23 and 86 · signed induced/direct decomposition of the grouped classes at s4",
       "summary": "Direct is formed exactly on the coefficients before contraction. Raw finite, s4: T1[20] nₗ⁰ induced −1.500482158079 × 10⁻², direct +4.687249308931 × 10⁻³; nₗ¹ induced +3.552005388235 × 10⁻⁴, direct −2.135777112290 × 10⁻³. T1[21] nₗ⁰ induced −4.907083892912 × 10⁻², direct +3.671789828356 × 10⁻³; nₗ¹ induced +8.023620060623 × 10⁻⁴, direct −8.248928828685 × 10⁻⁵ GeV⁻². Each class is given for every raw order and the exp measure with all four master sources in projections.json.",
       "scope": "Same as n2386-projections; induced and direct are a presentation of the grouped class, not separately physical.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
@@ -67543,7 +67543,7 @@
       "label": "Native 247 → 23 and 86 · exact CRT fits, fresh-field ledger, same-order shares, modular poles and one master per sector",
       "summary": "Four CRT fits (native 23 main/spin: 82 primes, 5,084-bit modulus, heights 2,474/2,465 bits; native 86 main/spin: 130 primes, 8,060 bits, heights 3,920/3,915 bits) all satisfy M > 2H² (log₂(M/2H²) = 135.05, 154.91, 220.01, 230.86), each with 40 points + 4 hold-outs per prime, 2 stability and 4 fresh primes — a reconstruction check conditional on the recovered height, not an a-priori bound. Fresh-field ledger at three unused primes and four regulators: every shipped function equals the sum of its single-source shares in 96/96 cells (default chain, alternate pivoting, k-alt ordering). The class is the same in both orderings (96/96), but mixing one k-alt share with default shares, omitting any parent or doubling any parent each give 0/96; a doubled run equals the class plus one more default share in 480/480 cells — only the complete class is a coefficient, a share is an ordering-dependent ledger. In the k ordering the 119 and 246 shares of X86 carry ε⁻² poles that cancel exactly (mod p) in the class. Dropping any reachable mid is rejected. The 87/151/214 mids equal the released five-line coefficients (16/16 column-16, 12/12 spin). Independent review: det(Y_0S) = 0 identically for natives 23 and 86 (two-term recurrence → exactly one master each, versus two for 215/87/151/214); the producer's plan23-alt and plan86-alt select the same unique UNIT master, so the alternative is eliminated, not a new master. Fresh-prime probes: 144 target and 576 five-line probes, 0 mismatches. Mutations blind on single functions are stated in the README (the target functions X23, X86 detect every one).",
       "scope": "Exact reduction and projection; masters enter only at contraction. Height and hold-out conditions as stated.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
@@ -67664,9 +67664,9 @@
       "id": "n2386-anchor",
       "kind": "independent",
       "label": "Native 247 → 23 and 86 · transport-free scalar anchor of T1[20], T1[21] at three events, sheet control and corrected contour convergence",
-      "summary": "The masters are recomputed without IBP, differential equation or T1 transport: T1[20] in closed form (½Γ(1+ε)Γ(1+2ε)Γ(1−ε)²Γ(1−2ε)/Γ(1−3ε)·(−s−i0)^(−2ε)); T1[21] with the dotted massless k-bubble analytic, the dotted-line Feynman parameter as a ₂F₁ and the massive-line parameter on the causal contour t = u − iμ·a·u/(a+u)², a = |A|, which passes the near-singularity at distance μ/4 at every event; the ε expansion by a Cauchy circle (N = 32, R = 1/16, 40 digits). Contour convergence (corrected): an unscaled or weaker deformation does not converge at 40 digits — the first unscaled attempt disagreed by 1.2 × 10⁻⁵ at paper1 (|A| = 13.6); with the scaled contour the μ = 1 vs 2 spread is ≤ 1.4 × 10⁻³². Largest scaled difference over weights 0–4: archived vs s4 1.08 × 10⁻²⁸ (T1[20]) and 3.21 × 10⁻²⁸ (T1[21]); vs bank at fresh 7.0 × 10⁻³² / 2.5 × 10⁻²⁹ and paper1 6.9 × 10⁻³² / 1.25 × 10⁻²⁸. Sheet control at ε = 1/20: the causal sheet differs from the s4 series by 1.2 × 10⁻⁴ / 2.2 × 10⁻⁴ (truncation), the wrong sheet by 0.62 / 2.0. With the anchor masters the complete classes differ from s4 by ≤ 4.0 × 10⁻³¹ (finite raw). Root/causal control on the Born: both raw coefficients are imaginary to |Re c|/|c| ≤ 6.9 × 10⁻¹¹ (X23) and 1.1 × 10⁻⁸ (X86) at every order, so 2 Im(c M) ≈ Im(c) Re(M) barely sees M → conj(M): a wrong-sheet master moves the finite Born by only 5.1 × 10⁻¹¹ and 1.1 × 10⁻¹¹ relative, while the master-level difference is 62 and 9.5. The physical Born is therefore insensitive to the master sheet here; the sheet is fixed at master level by this scalar check and by the S95 control, not by the Born value. The reviewer independently matched both masters to the arXiv:2312.08131v2 benchmarks s0–s4 (T1[20] ≤ 6.7 × 10⁻³⁹; T1[21] 4.7 × 10⁻³⁶ at s0, 4.0 × 10⁻³⁵ at s1, ≤ 5.6 × 10⁻³⁹ at s2–s4).",
+      "summary": "The masters are recomputed without IBP, differential equation or T1 transport: T1[20] in closed form (½Γ(1+ε)Γ(1+2ε)Γ(1−ε)²Γ(1−2ε)/Γ(1−3ε)·(−s−i0)^(−2ε)); T1[21] with the dotted massless k-bubble analytic, the dotted-line Feynman parameter as a ₂F₁ and the massive-line parameter on the causal contour t = u − iμ·a·u/(a+u)², a = |A|, which passes the near-singularity at distance μ/4 at every event; the ε expansion by a Cauchy circle (N = 32, R = 1/16, 40 digits). Contour convergence (corrected): an unscaled or weaker deformation does not converge at 40 digits — the first unscaled attempt disagreed by 1.2 × 10⁻⁵ at the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) (|A| = 13.6); with the scaled contour the μ = 1 vs 2 spread is ≤ 1.4 × 10⁻³². Largest scaled difference over weights 0–4: archived vs s4 1.08 × 10⁻²⁸ (T1[20]) and 3.21 × 10⁻²⁸ (T1[21]); vs bank at fresh 7.0 × 10⁻³² / 2.5 × 10⁻²⁹ and the 1054.8 GeV point 6.9 × 10⁻³² / 1.25 × 10⁻²⁸. Sheet control at ε = 1/20: the causal sheet differs from the s4 series by 1.2 × 10⁻⁴ / 2.2 × 10⁻⁴ (truncation), the wrong sheet by 0.62 / 2.0. With the anchor masters the complete classes differ from s4 by ≤ 4.0 × 10⁻³¹ (finite raw). Root/causal control on the Born: both raw coefficients are imaginary to |Re c|/|c| ≤ 6.9 × 10⁻¹¹ (X23) and 1.1 × 10⁻⁸ (X86) at every order, so 2 Im(c M) ≈ Im(c) Re(M) barely sees M → conj(M): a wrong-sheet master moves the finite Born by only 5.1 × 10⁻¹¹ and 1.1 × 10⁻¹¹ relative, while the master-level difference is 62 and 9.5. The physical Born is therefore insensitive to the master sheet here; the sheet is fixed at master level by this scalar check and by the S95 control, not by the Born value. The reviewer independently matched both masters to the arXiv:2312.08131v2 benchmarks s0–s4 (T1[20] ≤ 6.7 × 10⁻³⁹; T1[21] 4.7 × 10⁻³⁶ at s0, 4.0 × 10⁻³⁵ at s1, ≤ 5.6 × 10⁻³⁹ at s2–s4).",
       "scope": "A scalar-master validation at three events. It checks masters, not the 247 coefficients; the signed reduction and the Born exist only at the archived chart, so there is no external complete-247 coefficient anchor and no second physical Born event. The anchor was not rerun by the dashboard steward (release-host and producer runs only).",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
@@ -67735,7 +67735,7 @@
           ]
         },
         {
-          "label": "Paper1 1054.8 GeV · T1[21] anchor vs bank",
+          "label": "1054.8 GeV point · T1[21] anchor vs bank",
           "kind": "accuracy",
           "unit": "scaled",
           "ref": [
@@ -67761,7 +67761,7 @@
           ]
         },
         {
-          "label": "Paper1 · first unscaled contour vs reference (superseded, not converged)",
+          "label": "1054.8 GeV point · first unscaled contour vs reference (superseded, not converged)",
           "kind": "accuracy",
           "unit": "relative",
           "value": 1.2e-05
@@ -68255,7 +68255,7 @@
       "label": "Native 247 · public coverage of the 36 T1 rows below T1 223: 26/36 at 5623f7e, 28/36 after 6a418f3",
       "summary": "Recomputed by the dashboard steward from the Git objects (not from the release text): at 5623f7e the public union is the sixteen five-line rows 39–46, 53, 54, 68–73 (9740de1), 18/19 and 25/26 (ae42e20), 23/24 (native 165), 78/79 (sector 215) and 85/86 (sector-245 feed) = 26/36, the same 26 as at ae42e20 (posted in #246). Release 6a418f3 adds 20 and 21: 28/36. Open public rows: 5–10, 17, 22. In-progress private work is never counted and no inference about it is made. Physical totals remain blocked by the open rows and by every parent outside the 247 row; no channel total is formed. Later (2026-12-10): release 0ddfcb6 (corrections ee0e42e) adds 17 and 22: 30/36; open rows 5–10 (n149-coverage).",
       "scope": "Public Git objects only; parent 247 alone. All 18 matrix statuses unchanged.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
@@ -68297,7 +68297,7 @@
       "label": "Native 247 → 23 and 86 · clean-archive replay, 34 corruption tests and comparisons",
       "summary": "From a clean git archive of 6a418f3 the dashboard steward ran verify_archive.py (uv, mpmath 1.4.1, python -B -I): PASS, projections.json byte-identical, 35/35 tests (positive replay and 34 corruptions, including uncrossed chart, swapped rows, root added to row 20, nonzero weight 0 of T1[21], wrong causal sheet of the anchor, unconverged anchor deformation, flipped native phase, wrong exp convention, order-independent shares, single source 215 added again, frozen wrong mass as central, frozen binary64 series taken as valid, review spin split not closing, public-union overlap and privacy leak); 96.9 s wall, 91.8 s CPU (a repeat run: 91.7 s wall). The scalar anchor (484.9 s on the release host) was not rerun. The coordinator's clean archive gave the same PASS in 109.14 s.",
       "scope": "Replay of shipped fixtures; it does not rerun the cluster fits.",
-      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and paper1 1054.8 GeV charts.",
+      "event": "Archived 500 GeV gg → tt̄H Born point, mₜ = μ = 173.3 GeV, m_H = 125 GeV, sixteen helicities; one fixed signed native-247 row on one chart (top-crossed: p₁ = −p_t̄, p₃ = −p_t). Masters (scalar anchor only) also at the fresh 500.77 GeV and the 1054.8 GeV point (five published invariants with the physical mass ratio, not a published point) charts.",
       "convention": "Bare, unaveraged 2 Re Σ_h B_h† G M_h in GeV⁻² with gₛ = |g_Htt| = 1 and native phase −i/[(16π²)² mₜ], column 16 (Born route A). Raw measure d^Dk/(iπ^{D/2}) per loop, D = 4 − 2ε; exp = finite part after e^{2γ_E ε}. nₗ¹ = D0937+D0939 per light flavour, nₗ⁰ = D0496. Masters: s4 primary transport (default), s0 independent boundary, e951f88 bank, transport-free scalar anchor. Complete grouped class of all contributing parents only; single-parent shares are ordering-dependent ledgers and are never added.",
       "measurements": [
         {
