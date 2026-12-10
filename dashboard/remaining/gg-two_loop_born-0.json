@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
-  "utc": "2026-12-10T13:54:35Z"
+  "origin_main": "03809737dc5ee6f5b7590d906073c94db71fdad0",
+  "utc": "2026-12-10T18:24:45Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -754,10 +754,10 @@
    "count": 297,
    "status": "partial",
    "progress": {
-    "complete": 53,
+    "complete": 95,
     "partial": 0,
-    "in_progress": 6,
-    "not_started": 238
+    "in_progress": 0,
+    "not_started": 202
    },
    "public": [
     {
@@ -765,15 +765,18 @@
      "commit": "39cb8dba6a3ae7b115801e9181d011e0cb51c0d6",
      "path": "benchmarks/gg-pure-gauge-factorised53/README.md",
      "board_post": null,
-     "scope": "archived 500 GeV event; six soft-box graphs withheld (no number, in no sum)"
-    }
-   ],
-   "in_flight": [
+     "scope": "archived 500 GeV event; six soft-box graphs withheld from this package (released with stage 2, below)"
+    },
     {
-     "what": "Six soft-box graphs of the first stage of the factorised products: computed; withheld from the release until the soft-box current has an independent evaluation"
+     "what": "Values of 42 more products of two one-loop subgraphs (36 triangle x current graphs and the six bubble x soft-box graphs of the first stage), bare single-graph building blocks with a route-agreement uncertainty, an independent review and a standard-library verifier (14 checks)",
+     "commit": "d6c3a5b107f659af601bcbddacccc629f69a35be",
+     "path": "benchmarks/gg-nl0-one-loop-products-stage2/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four configurations, raw and exp; NinjaRS, TIRust and COLLIER agree with one another to 6e-14 and with route A to about 1e-13 at the orders they reach; 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV"
     }
    ],
-   "remains": "238 graphs have no public graph-level value. 53 became complete with the public release benchmarks/gg-pure-gauge-factorised53 (10 Dec 2026); the six soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 are computed but withheld from it until the soft-box current has an independent evaluation, and count as in progress.",
+   "in_flight": [],
+   "remains": "202 graphs have no public graph-level value. 95 are complete: 53 with the release benchmarks/gg-pure-gauge-factorised53 and 42 with benchmarks/gg-nl0-one-loop-products-stage2 (10 Dec 2026), the 36 triangle x current graphs and the six bubble x soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 that the first stage withheld. Stage-2 labels: 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV.",
    "needs": [
     "one-loop tensor integrals with massive top lines through the eps orders needed by the product (eps^2 of each factor against the other's double pole)",
     "graph-level numerator assembly of the product and Born projection"
@@ -1347,10 +1350,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 682,
+   "complete": 724,
    "partial": 1,
-   "in_progress": 6,
-   "not_started": 2624
+   "in_progress": 0,
+   "not_started": 2588
   }
  },
  "unreconciled": [
@@ -1371,7 +1374,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 682 complete graphs, 490 carry computed public values (116 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 88 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 724 complete graphs, 532 carry computed public values (95 of them products of two one-loop subgraphs; 116 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 88 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is the only partial graph; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",

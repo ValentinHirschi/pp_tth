@@ -152,8 +152,10 @@ for (const width of [1280, 760, 390, 320]) {
       historyRowsData: Array.from(document.querySelectorAll(".history-table tbody tr"), tr => tr.dataset.cell + "|" + tr.cells[2].textContent + "|" + tr.querySelector(".history-change").textContent),
       // Narrow screens stack each history row; no word may be split across lines (a cell narrower than its longest word).
       historySplitWords: Array.from(document.querySelectorAll(".history-table tbody td"), td => {
-        return Array.from(td.querySelectorAll("span, a")).some(node => node.getClientRects().length > 1 && !/\s/.test(node.textContent.trim()));
+        return Array.from(td.querySelectorAll("span, a")).some(node => node.getClientRects().length > 1 && !/\\s/.test(node.textContent.trim()));
       }).filter(Boolean).length,
+      historySplitTexts: Array.from(document.querySelectorAll(".history-table tbody td span, .history-table tbody td a"))
+        .filter(node => node.getClientRects().length > 1 && !/\\s/.test(node.textContent.trim())).map(node => node.textContent.trim()).slice(0, 5),
       historyStacked: getComputedStyle(document.querySelector(".history-table tbody tr") || document.body).display === "grid",
       waits: document.querySelectorAll(".wait-card").length,
       ingredients: document.querySelectorAll(".ingredient-table tbody tr:not(.ingredient-detail)").length,
@@ -231,7 +233,7 @@ for (const width of [1280, 760, 390, 320]) {
     check(state.squareLine.startsWith("One-loop square"), `${width}px: one-loop-square line missing`);
     check(state.historyRows > 0, `${width}px: history table missing`);
     check(new Set(state.historyRowsData).size === state.historyRowsData.length, `${width}px: history shows identical rows twice`);
-    check(state.historySplitWords === 0, `${width}px: ${state.historySplitWords} history cells split a word across lines`);
+    check(state.historySplitWords === 0, `${width}px: ${state.historySplitWords} history cells split a word across lines (${state.historySplitTexts.join(", ")})`);
     check(state.historyStacked === (width <= 848), `${width}px: history rows ${state.historyStacked ? "" : "not "}stacked`);
     check(state.trackers.length === state.censusCells.length && state.censusCells.every(cell => state.trackers.some(t => t.cell === cell)),
       `${width}px: ${state.trackers.length} trackers for ${state.censusCells.length} census cells (a cell without a census must show no numbers)`);
