@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "4f4422119e00f9ab32a1047afe3d887adbb293b7",
-  "utc": "2026-12-10T11:25:40Z"
+  "origin_main": "29ac0519c262e137bd5dd17596503ced90519e31",
+  "utc": "2026-12-10T11:54:03Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -857,10 +857,10 @@
    "count": 108,
    "status": "partial",
    "progress": {
-    "complete": 8,
+    "complete": 36,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 100
+    "not_started": 72
    },
    "public": [
     {
@@ -869,10 +869,17 @@
      "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
      "board_post": null,
      "scope": "exact, at every phase-space point, for every N"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 28 bubble insertions on massless one-loop hosts (8 gluon-loop, 8 ghost-loop, 12 ghost self-energy bubbles), per graph, with an independent review and a standard-library verifier",
+     "commit": "29ac0519c262e137bd5dd17596503ced90519e31",
+     "path": "benchmarks/massless-host-bubble-insertions/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1, raw and exp, eps^-3 to eps^1, metric and longitudinal parts; opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; stated uncertainty 2e-14 of the largest coefficient per graph, chart and part; the 4.0e-15 agreement preset against the released massless-72 package is not met (6.6e-15) and was accepted by coordinator decision"
     }
    ],
    "in_flight": [],
-   "remains": "The 8 graphs whose colour tensor vanishes are complete with their public record (benchmarks/gg-exact-colour-zero-graphs). The other 100: everything; no public graph-level value, and no private work targets them.",
+   "remains": "36 of the 108 graphs are complete: the 8 whose colour tensor vanishes (benchmarks/gg-exact-colour-zero-graphs) and 28 bubble insertions on massless one-loop hosts (benchmarks/massless-host-bubble-insertions), released as a gauge-dependent subset; four of these (D0283, D0285, D0607, D0610) are zero only for the opposite-beam polarisation reference. The other 72: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "massless two-loop three-point families with two on-shell and one off-shell leg (two-loop form-factor type), planar and crossed; the 8 non-planar graphs are bound to the massless crossed family A6 in the public binding file, and scalar A6 values exist at fixed points, but no public reduction of these graphs' numerators exists",
     "numerator projection with the off-shell gluon tensor structure and Born projection"
@@ -1310,7 +1317,8 @@
     "not_started": 2790
    }
   },
-  "overlaps": []
+  "overlaps": [],
+  "status_totals": null
  },
  "unreconciled": [
   {
@@ -1330,7 +1338,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 566 complete graphs, 374 carry computed public values; 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 594 complete graphs, 402 carry computed public values (28 of them a gauge-dependent subset of bubble insertions on massless hosts, four of which are zero only for the opposite-beam polarisation reference); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is the only partial graph; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",
