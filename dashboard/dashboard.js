@@ -1255,22 +1255,23 @@ function historyBlock(entries) {
   }
   const body = table.createTBody();
   const repository = snapshot.snapshot.repository.replace(/\/$/, "");
+  // Each cell repeats its column name for the stacked layout of narrow screens (dashboard.css).
+  const labelled = (row, label) => { const cell = row.insertCell(); cell.dataset.label = label; return cell; };
   for (const entry of entries) {
     const row = body.insertRow();
     row.dataset.cell = entry.cell;
     row.dataset.lines = String(entry.lines);
-    const when = row.insertCell();
+    const when = labelled(row, "Recorded");
     when.append(element("span", "numeric", entry.first_date === entry.last_date ? entry.first_date : entry.first_date + " to " + entry.last_date));
     if (entry.lines > 1) when.append(element("span", "work-note", entry.lines + " identical lines"));
-    row.insertCell().append(cellName(entry.cell, true));
+    labelled(row, "Cell").append(cellName(entry.cell, true));
     const link = sourceLink(entry.inventory_as_of.slice(0, 8), repository + "/commit/" + entry.inventory_as_of);
     link.classList.add("revision");
-    row.insertCell().append(link);
+    labelled(row, "Inventory as of").append(link);
     for (const state of workStates) {
-      const cell = row.insertCell();
-      cell.append(element("span", "numeric", count(entry[state])));
+      labelled(row, workStateNames[state]).append(element("span", "numeric", count(entry[state])));
     }
-    const change = row.insertCell();
+    const change = labelled(row, "Change");
     change.className = "history-change";
     if (!entry.change) {
       change.append(element("span", "work-note", "first record"));

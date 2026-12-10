@@ -293,6 +293,20 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .history-wrap { max-height: none; }
 .maximal-table, .history-table { table-layout: fixed; }
 .maximal-table td, .maximal-table th, .history-table td, .history-table th { overflow-wrap: anywhere; }
+@media (max-width: 53rem) {
+  /* Narrow screens: each history row becomes a small card, the four counts side by side. */
+  .history-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .history-table, .history-table tbody { display: block; }
+  .history-table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem 0.6rem; padding: 0.55rem 0.7rem; border-top: 1px solid var(--line); }
+  .history-table tr:first-child { border-top: 0; }
+  .graph-table.history-table td { display: block; padding: 0; border: 0; overflow-wrap: normal; }
+  .history-table td:nth-child(2) { order: -1; grid-column: 1 / -1; font-weight: 600; }
+  .history-table td:nth-child(1), .history-table td:nth-child(3) { grid-column: span 2; }
+  .history-table td.history-change { grid-column: 1 / -1; }
+  .history-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.66rem; }
+  .history-table td .work-note { display: inline; margin-left: 0.4rem; }
+  .history-table td.history-change > .work-note:only-child { margin-left: 0; }
+}
 .maximal-table th:nth-child(1) { width: 22%; }
 .maximal-table th:nth-child(5) { width: 30%; }
 .graph-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
