@@ -898,8 +898,13 @@ def check_graph_names(documents, cells, families_document=None):
                     raise ValueError(f"families.json: graph name {name} must be qualified with the cell whose list has it")
 
 
+# Lines written before the append rule (10 Dec 2026): the second dashboard update repeated the first one's counts.
+LEGACY_REPEATS = {"f1dab3cd049c4e3c048762ed94e2c58af34e6698"}
+
+
 def read_history(path, cells, pins):
-    """The dated progress log: one line per graph-view cell and dashboard pass, appended, never rewritten.
+    """The dated progress log, appended and never rewritten. A line is appended for a cell only when its counts or
+    its inventory change, so a line equal to the previous line of its cell is an error (except the legacy repeats).
     The newest line of each cell must equal what the page shows now."""
     if not path.is_file():
         raise ValueError("remaining/: missing history.jsonl")
@@ -919,6 +924,11 @@ def read_history(path, cells, pins):
         row = {"date": record["date"], "origin_main": record["origin_main"],
                "inventory_as_of": record["inventory_as_of"], "cell": record["cell"],
                **{state: count_value(record[state], f"{where} {state}") for state in STATES}}
+        previous = latest.get(row["cell"])
+        if previous is not None and row["origin_main"] not in LEGACY_REPEATS and \
+                all(previous[key] == row[key] for key in ("inventory_as_of", *STATES)):
+            raise ValueError(f"{where}: repeats the previous line of {row['cell']}; append only when its counts or "
+                             "its inventory change")
         rows.append(row)
         latest[row["cell"]] = row
     for cell, view in by_id.items():
@@ -927,6 +937,24 @@ def read_history(path, cells, pins):
                 row["inventory_as_of"] != view["as_of"]["origin_main"]:
             raise ValueError(f"history.jsonl: the newest line for {cell} must equal the counts shown now")
     return rows
+
+
+def history_changes(rows):
+    """Collapse consecutive identical lines of each cell and state what changed since its previous distinct line."""
+    entries, last = [], {}
+    for row in rows:
+        entry = last.get(row["cell"])
+        if entry is not None and all(entry[key] == row[key] for key in ("inventory_as_of", *STATES)):
+            entry["last_date"], entry["last_origin_main"], entry["lines"] = row["date"], row["origin_main"], entry["lines"] + 1
+            continue
+        change = None if entry is None else {state: row[state] - entry[state] for state in STATES}
+        entry = {"cell": row["cell"], "first_date": row["date"], "last_date": row["date"],
+                 "first_origin_main": row["origin_main"], "last_origin_main": row["origin_main"], "lines": 1,
+                 "inventory_as_of": row["inventory_as_of"], **{state: row[state] for state in STATES},
+                 "change": change, "inventory_changed": entry is not None and entry["inventory_as_of"] != row["inventory_as_of"]}
+        entries.append(entry)
+        last[row["cell"]] = entry
+    return entries
 
 
 def build_remaining(directory, milestone_rows):
@@ -1001,7 +1029,8 @@ def build_remaining(directory, milestone_rows):
             "states": [{"id": state, "meaning": STATE_MEANINGS[state]} for state in STATES],
             "overview": overview, "one_loop_square": squares, "cells": cells, "drawings": drawings,
             "missing_drawings": {"reason": missing_reason, "graphs": sorted(missing)} if missing else None,
-            "families": families, "history": history, "double_virtual": waits, "ingredients": ingredients}
+            "families": families, "history": history,
+            "history_changes": history_changes(history), "double_virtual": waits, "ingredients": ingredients}
 
 
 def build(catalogue, remaining=REMAINING):

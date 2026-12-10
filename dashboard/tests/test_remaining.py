@@ -249,6 +249,29 @@ class RemainingSchema(unittest.TestCase):
         older = [dict(json.loads(line), date="2026-12-01", complete=0) for line in path.read_text().splitlines()]
         path.write_text("".join(json.dumps(row) + "\n" for row in older) + path.read_text())
         self.assertEqual(len(self.build()["history"]), 8)
+        changes = self.build()["history_changes"]
+        self.assertEqual(len(changes), 8)
+        first, second = changes[0], changes[4]
+        self.assertIsNone(first["change"])
+        self.assertEqual(second["change"]["complete"], second["complete"])
+        self.assertEqual(second["cell"], first["cell"])
+
+    def test_history_repeat_is_rejected(self):
+        path = self.directory / "history.jsonl"
+        lines = path.read_text().splitlines()
+        repeat = dict(json.loads(lines[0]), date="2026-12-11")
+        path.write_text(path.read_text() + json.dumps(repeat) + "\n")
+        self.rejects("append only when its counts or its inventory change")
+
+    def test_history_legacy_repeats_collapse(self):
+        path = self.directory / "history.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        legacy = [dict(row, origin_main=next(iter(generate.LEGACY_REPEATS))) for row in rows]
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows + legacy))
+        block = self.build()
+        self.assertEqual(len(block["history"]), 2 * len(rows))
+        self.assertEqual(len(block["history_changes"]), len(rows))
+        self.assertTrue(all(entry["lines"] == 2 for entry in block["history_changes"]))
 
     def test_history_required(self):
         (self.directory / "history.jsonl").unlink()

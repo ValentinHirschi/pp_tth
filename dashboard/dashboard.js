@@ -866,28 +866,45 @@ function familiesBlock(view) {
   byId("remaining-families-block").hidden = false;
 }
 
-function historyBlock(history) {
+function historyBlock(entries) {
+  // One row per cell and distinct state: identical consecutive lines are shown once, with what changed since the
+  // cell's previous distinct line (review finding 3).
   const wrap = element("div", "graph-table-wrap history-wrap");
   const table = element("table", "graph-table history-table");
-  table.append(element("caption", "sr-only", "Progress history, one line per cell and dashboard update"));
+  table.append(element("caption", "sr-only", "Progress history: one row per cell and distinct count, with the change since the previous row of that cell"));
   const head = table.createTHead().insertRow();
-  for (const label of ["Date", "Cell", "origin/main", "Inventory as of", ...workStates.map(state => workStateNames[state])]) {
+  for (const label of ["Recorded", "Cell", "Inventory as of", ...workStates.map(state => workStateNames[state]), "Change"]) {
     const cell = element("th", "", label);
     cell.scope = "col";
     head.append(cell);
   }
   const body = table.createTBody();
   const repository = snapshot.snapshot.repository.replace(/\/$/, "");
-  for (const entry of history) {
+  for (const entry of entries) {
     const row = body.insertRow();
-    row.insertCell().append(element("span", "numeric", entry.date));
+    row.dataset.cell = entry.cell;
+    row.dataset.lines = String(entry.lines);
+    const when = row.insertCell();
+    when.append(element("span", "numeric", entry.first_date === entry.last_date ? entry.first_date : entry.first_date + " to " + entry.last_date));
+    if (entry.lines > 1) when.append(element("span", "work-note", entry.lines + " identical lines"));
     row.insertCell().append(cellName(entry.cell, true));
-    for (const commit of [entry.origin_main, entry.inventory_as_of]) {
-      const link = sourceLink(commit.slice(0, 8), repository + "/commit/" + commit);
-      link.classList.add("revision");
-      row.insertCell().append(link);
+    const link = sourceLink(entry.inventory_as_of.slice(0, 8), repository + "/commit/" + entry.inventory_as_of);
+    link.classList.add("revision");
+    row.insertCell().append(link);
+    for (const state of workStates) {
+      const cell = row.insertCell();
+      cell.append(element("span", "numeric", count(entry[state])));
     }
-    for (const state of workStates) row.insertCell().append(element("span", "numeric", count(entry[state])));
+    const change = row.insertCell();
+    change.className = "history-change";
+    if (!entry.change) {
+      change.append(element("span", "work-note", "first record"));
+    } else {
+      const moved = workStates.filter(state => entry.change[state]).map(state =>
+        (entry.change[state] > 0 ? "+" : "−") + count(Math.abs(entry.change[state])) + " " + workStateNames[state].toLowerCase());
+      change.append(element("span", "", moved.length ? moved.join(", ") : "counts unchanged"));
+      if (entry.inventory_changed) change.append(element("span", "work-note", "new inventory"));
+    }
   }
   wrap.append(table);
   byId("remaining-history").append(wrap);
@@ -911,7 +928,7 @@ function renderRemaining() {
   intro.append(states);
   byId("remaining-cells").replaceChildren(...remaining.cells.map(cell => remainingCell(cell, Boolean(remaining.as_of))));
   if (remaining.families) familiesBlock(remaining.families);
-  if (remaining.history?.length) historyBlock(remaining.history);
+  if (remaining.history_changes?.length) historyBlock(remaining.history_changes);
   const waits = remaining.double_virtual || [];
   if (waits.length && remaining.ingredients) {
     const ingredientsById = new Map(remaining.ingredients.rows.map(item => [item.id, item]));

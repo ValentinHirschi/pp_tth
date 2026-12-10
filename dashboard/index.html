@@ -81,7 +81,7 @@
         </div>
         <div id="remaining-history-block" class="remaining-block" hidden>
           <h3 class="block-heading">History</h3>
-          <p class="block-intro">One line per cell, appended at each dashboard update since 10 Dec 2026, with the origin/main commit of the update and the commit the inventory describes. Earlier progress is not reconstructed.</p>
+          <p class="block-intro">A line is recorded for a cell when its graph counts or its inventory change (since 10 Dec 2026; earlier progress is not reconstructed). Each row shows the counts and what changed since the previous row of the same cell. The log itself is append-only and kept in full in the snapshot JSON.</p>
           <div id="remaining-history"></div>
         </div>
         <div id="remaining-waits-block" class="remaining-block" hidden>

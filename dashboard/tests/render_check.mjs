@@ -119,6 +119,7 @@ for (const width of [1280, 760, 390, 320]) {
       followsCoverage: document.getElementById("coverage").nextElementSibling === document.getElementById("remaining"),
       familiesBlock: !document.getElementById("remaining-families-block").hidden,
       historyRows: document.querySelectorAll(".history-table tbody tr").length,
+      historyRowsData: Array.from(document.querySelectorAll(".history-table tbody tr"), tr => tr.dataset.cell + "|" + tr.querySelector(".history-change").textContent),
       waits: document.querySelectorAll(".wait-card").length,
       ingredients: document.querySelectorAll(".ingredient-table tbody tr:not(.ingredient-detail)").length,
       estimates: document.querySelectorAll(".estimate-tag").length,
@@ -179,6 +180,7 @@ for (const width of [1280, 760, 390, 320]) {
       `${width}px: pointer, nav link or placement below the coverage flags missing`);
     check(state.squareLine.startsWith("One-loop square"), `${width}px: one-loop-square line missing`);
     check(state.historyRows > 0, `${width}px: history table missing`);
+    check(new Set(state.historyRowsData).size === state.historyRowsData.length, `${width}px: history shows identical rows twice`);
     check(state.trackers.length === state.censusCells.length && state.censusCells.every(cell => state.trackers.some(t => t.cell === cell)),
       `${width}px: ${state.trackers.length} trackers for ${state.censusCells.length} census cells (a cell without a census must show no numbers)`);
     for (const t of state.trackers) {
