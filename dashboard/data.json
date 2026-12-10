@@ -755,9 +755,9 @@
       "channel": "qqbar",
       "flavour": "n_l^0",
       "observable": "two_loop_born",
-      "status": "open",
-      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The bare two-loop gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain open. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)); the cell stays open.",
-      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs.",
+      "status": "partial",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable.",
+      "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs. Released subset behind the partial status: (1) the UV-renormalized double-heavy nₕ² Born interference of all 6 directed graphs at 500 GeV and 1 TeV (hh-release and hh-results at 2182f8b; graph IDs in dh-census-ids at 3f386be); (2) the bare Feynman-gauge Born interference of the 23 single-heavy top-bubble chain graphs, class (b) 12 graphs through ε¹ and class (a) 11 graphs through ε⁰, a gauge-dependent subset added to nothing (qhb-readme and qhb-results at 0f5fafb); (3) the pure-gauge and unit single-heavy UV additions through ε⁰ at two fixed events (qq-gauge-uv at 38beb99, uv at 52c31c7). No value exists for the 477 pure-gauge graphs or for 133 of the 156 single-heavy graphs (77 closed-Higgs, 56 coupled), so no cell total is formed. The release README's \"stays open\" means that the full coefficient is unavailable; it predates this label.",
       "measurements": [
         {
           "label": "500 GeV · double-heavy nₕ² UV interference",
@@ -41469,7 +41469,7 @@
         "cell": "qqbar-two_loop_born-0",
         "channel": "qqbar",
         "flavour": "n_l^0",
-        "milestone_status": "open",
+        "milestone_status": "partial",
         "total": 639,
         "tally": {
           "complete": 18,
@@ -67445,7 +67445,7 @@
         "cell": "qqbar-two_loop_born-0",
         "channel": "qqbar",
         "flavour": "n_l^0",
-        "milestone_status": "open",
+        "milestone_status": "partial",
         "as_of": {
           "origin_main": "ee0e42ec25b14685e210316ff8815b7691579a03",
           "utc": "2026-12-10T07:47:08Z"
