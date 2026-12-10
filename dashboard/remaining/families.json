@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "19f5e63c3356a5b52c3102ba110c72eb99f088e5",
-  "utc": "2026-12-10T11:05:53Z"
+  "origin_main": "4f4422119e00f9ab32a1047afe3d887adbb293b7",
+  "utc": "2026-12-10T11:25:40Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -31,10 +31,10 @@
   "gg-two_loop_born-0": {
    "graphs": 3313,
    "progress": {
-    "complete": 516,
+    "complete": 566,
     "partial": 1,
     "in_progress": 6,
-    "not_started": 2790
+    "not_started": 2740
    }
   },
   "qqbar-two_loop_born-1": {
@@ -59,7 +59,7 @@
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 3526,
+   "open_now": 3476,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -98,7 +98,7 @@
     "record": "coordinator-grouped-reduction-master-counts-audit.json",
     "sha256": "da4babdab2ef429fdafce60cda5348ad59703968a01994906fd6e9aa617e5c33",
     "verdict": "confirmed with corrections",
-    "statement": "New integral families: 97 of the 99 maximal families have sectors outside the published T1, T2 and ZT2 families and the non-planar family of gg nₗ¹ graph D0937. The number of new genuine master integrals is an upper count: at most 3,228 (finite-seed Laporta counts; an independent check of 12 families found 8 over-counts and none under; estimate about 3,106–3,189), plus at most 215 one-loop products. 588 of them lie in families already published (arXiv:2402.03301, 2504.13011), so at most 2,648 are in no published family found. The first 13 families in the order of attack cover half of the graphs, with at most 534 new masters. 343 classes contain an elliptic sunrise subsector (a flag, not a classification).",
+    "statement": "New integral families: 97 of the 99 maximal families have sectors outside the published T1, T2 and ZT2 families and the non-planar family of gg nₗ¹ graph D0937. The number of new genuine master integrals is an upper count: at most 3,228 (finite-seed Laporta counts; an independent check of 12 families found 8 over-counts and none under; estimate about 3,106–3,189), plus at most 215 one-loop products. 588 of them lie in families already published (arXiv:2402.03301, 2504.13011), so at most 2,648 are in no published family found. The first 13 families in the order of attack cover half of the graphs, with at most 534 new masters. Without the 50 exact colour zeros, half, three quarters and nine tenths of the 2,755 graphs that need a two-loop reduction are covered by 12, 32 and 63 families, with at most 508, 1,479 and 2,390 new masters (one-loop products included). 343 classes contain an elliptic sunrise subsector (a flag, not a classification).",
     "estimate": "about 3,106–3,189",
     "new_genuine_upper": 3228,
     "factorised_upper": 215,
@@ -334,16 +334,16 @@
   {
    "id": "two-loop-families",
    "title": "Graphs that need a two-loop integral family",
-   "description": "Grouped below into 99 maximal eight-line five-point families up to the beam and top-pair crossings.",
+   "description": "Grouped below into 99 maximal eight-line five-point families up to the beam and top-pair crossings. 50 of these gluon-channel graphs are exact colour zeros, complete since their public record of 10 Dec 2026, so 2,755 graphs need a two-loop reduction; the 99 families and the master counts do not change.",
    "unit": "graphs",
    "count": 2805,
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 50,
+    "complete": 100,
     "partial": 9,
     "in_progress": 0,
-    "not_started": 2746
+    "not_started": 2696
    },
    "by_cell": {
     "gg-two_loop_born-1": {
@@ -358,10 +358,10 @@
     "gg-two_loop_born-0": {
      "graphs": 2257,
      "progress": {
-      "complete": 0,
+      "complete": 50,
       "partial": 1,
       "in_progress": 0,
-      "not_started": 2256
+      "not_started": 2206
      }
     },
     "qqbar-two_loop_born-1": {
@@ -1614,21 +1614,21 @@
    "planar": false,
    "graphs_assigned": 36,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 12,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 36
+    "not_started": 24
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 28,
      "progress": {
-      "complete": 0,
+      "complete": 12,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 28
+      "not_started": 16
      }
     },
     "qqbar-two_loop_born-0": {
@@ -2497,21 +2497,21 @@
    "planar": false,
    "graphs_assigned": 24,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 24
+    "not_started": 16
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 16,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 16
+      "not_started": 8
      }
     },
     "qqbar-two_loop_born-0": {
@@ -3368,21 +3368,21 @@
    "planar": false,
    "graphs_assigned": 16,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 12
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 16,
      "progress": {
-      "complete": 0,
+      "complete": 4,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 16
+      "not_started": 12
      }
     }
    },
@@ -4369,21 +4369,21 @@
    "planar": false,
    "graphs_assigned": 16,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 8
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 16,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 16
+      "not_started": 8
      }
     }
    },
@@ -5216,21 +5216,21 @@
    "planar": false,
    "graphs_assigned": 8,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 8
+    "not_started": 4
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 8,
      "progress": {
-      "complete": 0,
+      "complete": 4,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 4
      }
     }
    },
@@ -5590,21 +5590,21 @@
    "planar": false,
    "graphs_assigned": 8,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 2,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 8
+    "not_started": 6
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 8,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 6
      }
     }
    },
@@ -6298,21 +6298,21 @@
    "planar": false,
    "graphs_assigned": 12,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 12
+    "not_started": 8
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 12,
      "progress": {
-      "complete": 0,
+      "complete": 4,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 12
+      "not_started": 8
      }
     }
    },
@@ -6905,10 +6905,10 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 6,
+    "complete": 14,
     "partial": 3,
     "in_progress": 0,
-    "not_started": 22
+    "not_started": 14
    },
    "by_cell": {
     "gg-two_loop_born-1": {
@@ -6923,10 +6923,10 @@
     "gg-two_loop_born-0": {
      "graphs": 17,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 1,
       "in_progress": 0,
-      "not_started": 16
+      "not_started": 8
      }
     },
     "qqbar-two_loop_born-0": {
@@ -6990,7 +6990,7 @@
  "caveats": [
   "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
   "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-  "Statuses are per graph and describe the public state at the date above; private results count as in progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon and 8 cross-line-box q q̄ nₗ¹ graphs, 53 factorised gg nₗ⁰ graphs, 24 exact-zero and 70 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,526 are open now.",
+  "Statuses are per graph and describe the public state at the date above; private results count as in progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon and 8 cross-line-box q q̄ nₗ¹ graphs, 53 factorised and 50 exact-colour-zero gg nₗ⁰ graphs, 24 exact-zero and 70 one-loop-product q q̄ nₗ⁰ graphs complete, so 3,476 are open now.",
   "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
  ],
  "sources": [

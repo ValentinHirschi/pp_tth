@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "f2fe72ebb66cc776d08551140d9cbf5153633b7e",
-  "utc": "2026-12-10T11:20:36Z"
+  "origin_main": "4f4422119e00f9ab32a1047afe3d887adbb293b7",
+  "utc": "2026-12-10T11:25:40Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -600,16 +600,24 @@
    "title": "Coupled closed top loop, Higgs on the closed loop",
    "description": "Genuine two-loop (theta) graphs in which the closed top trace carrying the Higgs shares propagators with the second loop: gluon exchanges between the closed top loop and the open top line or incoming gluons. 3-, 4- and 5-point two-loop subgraphs; 75 non-planar.",
    "count": 446,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 12,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 446
+    "not_started": 434
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Public record that these graphs have an SU(N) colour tensor that vanishes identically, so they contribute exactly zero (exact general-N projection, explicit generators, a completeness sweep over all gluon-channel graphs, controls and an independent review)",
+     "commit": "a83b70a6603aaffe3464a701b9cbfd335ce26cfb",
+     "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
+     "board_post": null,
+     "scope": "exact, at every phase-space point, for every N"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "The 12 graphs whose colour tensor vanishes are complete with their public record (benchmarks/gg-exact-colour-zero-graphs). The other 434: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "define two-loop integral families with a closed massive top trace coupled to the open massive top line (5-8 propagators, 3-6 massive)",
     "IBP reduction of these graphs' numerators in those families (none attempted; no public master integral couples a closed top loop to a second loop)",
@@ -661,16 +669,24 @@
    "title": "Coupled closed top loop, Higgs on the open line",
    "description": "Genuine two-loop graphs with a closed top loop inside a gluon two- to five-point function, Higgs radiated from the open top line: top loop inside the two-loop gluon self-energy (28), two-loop ggg and ttg vertices with a top loop, and boxes/pentagons; 12 non-planar.",
    "count": 316,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 6,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 316
+    "not_started": 310
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Public record that these graphs have an SU(N) colour tensor that vanishes identically, so they contribute exactly zero (exact general-N projection, explicit generators, a completeness sweep over all gluon-channel graphs, controls and an independent review)",
+     "commit": "a83b70a6603aaffe3464a701b9cbfd335ce26cfb",
+     "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
+     "board_post": null,
+     "scope": "exact, at every phase-space point, for every N"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "The 6 graphs whose colour tensor vanishes are complete with their public record (benchmarks/gg-exact-colour-zero-graphs). The other 310: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "define two-loop integral families with a closed massive top trace coupled to the open massive top line (5-8 propagators, 3-6 massive)",
     "two-loop gluon self-energy (28) and three-gluon vertex with a closed massive top loop at off-shell s-channel momentum; for the self-energy the public closed massive-top kite scalar IBP control (reduction/TWO_LOOP_NF.md: 1,200 rows, 19 terminal integrals, 15-dimensional span) exists without master values",
@@ -839,16 +855,24 @@
    "title": "Two-loop massless three-gluon vertex corrections",
    "description": "Two-loop 1PI three-point subgraphs with only gluon and ghost lines (no top in the loops) dressing the gg -> g* vertex of the s-channel Born: 100 planar and 8 non-planar (massless crossed triangle); 64 with a ghost trace; non-Abelian colour.",
    "count": 108,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 108
+    "not_started": 100
    },
-   "public": [],
+   "public": [
+    {
+     "what": "Public record that these graphs have an SU(N) colour tensor that vanishes identically, so they contribute exactly zero (exact general-N projection, explicit generators, a completeness sweep over all gluon-channel graphs, controls and an independent review)",
+     "commit": "a83b70a6603aaffe3464a701b9cbfd335ce26cfb",
+     "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
+     "board_post": null,
+     "scope": "exact, at every phase-space point, for every N"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "The 8 graphs whose colour tensor vanishes are complete with their public record (benchmarks/gg-exact-colour-zero-graphs). The other 100: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "massless two-loop three-point families with two on-shell and one off-shell leg (two-loop form-factor type), planar and crossed; the 8 non-planar graphs are bound to the massless crossed family A6 in the public binding file, and scalar A6 values exist at fixed points, but no public reduction of these graphs' numerators exists",
     "numerator projection with the off-shell gluon tensor structure and Born projection"
@@ -1051,10 +1075,10 @@
    "count": 265,
    "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 24,
     "partial": 1,
     "in_progress": 0,
-    "not_started": 264
+    "not_started": 240
    },
    "public": [
     {
@@ -1120,6 +1144,13 @@
      "path": "reduction/sector247_common_native84/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event"
+    },
+    {
+     "what": "Public record that these graphs have an SU(N) colour tensor that vanishes identically, so they contribute exactly zero (exact general-N projection, explicit generators, a completeness sweep over all gluon-channel graphs, controls and an independent review)",
+     "commit": "a83b70a6603aaffe3464a701b9cbfd335ce26cfb",
+     "path": "benchmarks/gg-exact-colour-zero-graphs/README.md",
+     "board_post": null,
+     "scope": "exact, at every phase-space point, for every N"
     }
    ],
    "in_flight": [
@@ -1133,7 +1164,7 @@
      "what": "Master integrals counted for three of the other seven-line non-planar sectors, with the masters that still lack a value tabulated (26 masters with six or more lines, 17 functions up to crossings); a first stage for two more seven-line sectors measured, its continuation assigned; a boundary-value pilot for a six-line sector running; no graph value"
     }
    ],
-   "remains": "D0544: the last two directions of the main seven-line sector in the T1 basis, all other seven-line sectors, and the contributions of higher sectors to lower ones; no whole-graph value. The other 264 non-planar graphs: everything. All work in progress extends D0544 (shared with the gg nₗ¹ graphs D0937/D0939, the light boxes); no one is working on the other 264, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
+   "remains": "D0544: the last two directions of the main seven-line sector in the T1 basis, all other seven-line sectors, and the contributions of higher sectors to lower ones; no whole-graph value. The 24 graphs whose colour tensor vanishes are complete with their public record (benchmarks/gg-exact-colour-zero-graphs). The other 240 non-planar graphs: everything. All work in progress extends D0544 (shared with the gg nₗ¹ graphs D0937/D0939, the light boxes); no one is working on the other 240, including the two ghost-loop graphs D0057 and D0059 that share D0544's fixed-label propagator family.",
    "needs": [
     "For D0544: the remaining directions of the main seven-line sector in the T1 basis, the other seven-line sectors, and the remaining subsectors",
     "for the rest: non-planar two-loop families with massive lines (crossed vertex, crossed box, non-planar pentagon), IBP reduction, masters, boundaries and transport; D0057 and D0059 can reuse D0544's family-level IBP system but need their own numerator targets"
@@ -1299,7 +1330,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 463 complete graphs, 321 carry computed public values; 126 are exact zeros (scaleless integrals) and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 142 are complete without a computed value of their own.",
+  "Of the 566 complete graphs, 374 carry computed public values; 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is the only partial graph; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",
