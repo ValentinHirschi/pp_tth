@@ -1,0 +1,2 @@
+2026-12-10T08:03:06Z incident: numcheck.py was started (as a foreground tool call that auto-backgrounded) while w2,w3 ran -> briefly 3 compute processes for ~2 min; stopped via the harness task id (own process only). Rerun after w2/w3 finished.
+2026-12-10T08:12:42Z incident: w5 (PID [redacted]) was started while w4 and numcheck were still running (my wait loop timed out) -> 3 workers for ~5 s; w5 stopped by its recorded PID; rerun later.

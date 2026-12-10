@@ -1,0 +1,332 @@
+{
+ "schema": "gg-light-massless72/results/1",
+ "package": "GG-NL1-MASSLESS72",
+ "checks": {
+  "fixture_and_public_pins": {
+   "pass": true,
+   "compared": 18,
+   "mismatches": [],
+   "threshold": "sha256 equal to fixtures/pins.json"
+  },
+  "event_is_public_archived_point": {
+   "pass": true,
+   "compared": 20,
+   "threshold": "identical binary64 momenta, m_t, m_H"
+  },
+  "census": {
+   "pass": true,
+   "compared": 72,
+   "measured": {
+    "by_class": {
+     "nonplanar_vertex": 6,
+     "planar_vertex": 54,
+     "q_only_vertex": 2,
+     "self_energy": 10
+    },
+    "twin_pairs": 36,
+    "distinct_gg_sides_with_form_factors": 33
+   },
+   "threshold": "54 planar + 10 self-energy + 6 nonplanar + 2 q-only; 36 twin pairs; 33 gg sides"
+  },
+  "masters_closed_form": {
+   "pass": true,
+   "compared": 1099,
+   "measured": {
+    "table_vs_closed_form_rel": "2.863e-61",
+    "map_entries_vs_series_rel": "0.000e+00",
+    "distinct_masters": 97,
+    "uses": 150,
+    "distinct_series": 3,
+    "route_a_masters_missing_from_map": 0,
+    "route_a_distinct_masters_used_by_shipped_reduction": 54
+   },
+   "threshold": "table: 1e-58 relative per coefficient (stored 61 digits); map: 1e-58 relative to the leading coefficient; 97 masters, 150 uses, 3 series"
+  },
+  "form_factors_rebuilt_vs_producer": {
+   "pass": true,
+   "compared": 2730,
+   "measured": {
+    "physical_6_projections_rel": "2.062e-32",
+    "worst_at": "D0125 d|B1 eps^2",
+    "longitudinal_rel": "1.657e-25",
+    "sides": 37
+   },
+   "threshold": "1e-30 (stored 32 digits), longitudinal 1e-23 (stored 25 digits); relative to the side's largest coefficient"
+  },
+  "C4a_self_energy_longitudinal": {
+   "pass": true,
+   "compared": 168,
+   "measured": {
+    "f:L1_rel": "1.301e-79",
+    "f:L2_rel": "1.301e-79",
+    "max_individual": "2.174e+02",
+    "per_side_max_abs_L1": {
+     "D0120": "1.431e+02",
+     "D0121": "1.431e+02",
+     "D0365": "3.178e+01",
+     "D0366": "3.178e+01",
+     "D0367": "7.946e+00",
+     "D0064": "2.174e+02"
+    },
+    "d_part": "identically zero"
+   },
+   "threshold": "|sum| <= 1e-40 x max individual per order eps^-4..eps^2, every side non-zero",
+   "sides": [
+    "D0120",
+    "D0121",
+    "D0365",
+    "D0366",
+    "D0367",
+    "D0064"
+   ]
+  },
+  "C4b_vertex_ward_27_planar": {
+   "pass": true,
+   "compared": 756,
+   "measured": {
+    "f:W1=A1+A2": "8.742e-80",
+    "d:W1=A1+A2": "5.975e-80",
+    "f:W2=E211+E212": "9.590e-81",
+    "d:W2=E211+E212": "5.637e-80",
+    "max_individual": "2.296e+02",
+    "sides_with_nonzero_own_combination": {
+     "f:W1=A1+A2": 18,
+     "d:W1=A1+A2": 16,
+     "f:W2=E211+E212": 18,
+     "d:W2=E211+E212": 16
+    },
+    "q_only_own_combinations_max_abs": "0.000e+00"
+   },
+   "threshold": "|sum| <= 1e-40 x max individual per colour part and order eps^-4..eps^2",
+   "sides": [
+    "D0069",
+    "D0070",
+    "D0071",
+    "D0124",
+    "D0125",
+    "D0128",
+    "D0129",
+    "D0132",
+    "D0133",
+    "D0373",
+    "D0375",
+    "D0379",
+    "D0381",
+    "D0385",
+    "D0386",
+    "D0906",
+    "D0907",
+    "D0908",
+    "D0909",
+    "D0911",
+    "D0912",
+    "D0913",
+    "D0914",
+    "D0916",
+    "D0917",
+    "D0918",
+    "D0919"
+   ]
+  },
+  "furry_pairs_exact": {
+   "pass": true,
+   "compared": 552,
+   "measured": {
+    "sides_with_d_part": 24,
+    "pairs": [
+     "D0124-D0125",
+     "D0128-D0129",
+     "D0132-D0133",
+     "D0373-D0375",
+     "D0379-D0381",
+     "D0385-D0386",
+     "D0906-D0913",
+     "D0907-D0908",
+     "D0909-D0914",
+     "D0911-D0917",
+     "D0912-D0916",
+     "D0918-D0919"
+    ],
+    "each_has_exactly_one_partner": true
+   },
+   "threshold": "exact equality over Q(D) of sum_nu R_nu(D) grouped by master series: f equal, d opposite"
+  },
+  "colour_exact_su3": {
+   "pass": true,
+   "compared": 70,
+   "measured": {
+    "nonplanar_exact_zeros": [
+     "D0374",
+     "D0377",
+     "D0380",
+     "D0383",
+     "D0387",
+     "D0390"
+    ],
+    "failures": [],
+    "f_d_decomposition_exact_and_magnitudes_equal_producer": 64
+   },
+   "threshold": "exact rational SU(N) trace algebra: sum_abc |C|^2 = 0 for the six (N = 2..8); C = c_f f + c_d d with zero remainder and |c_f|, |c_d| equal to the producer's for every other gg side without a four-gluon vertex"
+  },
+  "born": {
+   "pass": true,
+   "compared": 2,
+   "measured": {
+    "sum_abs_B_squared_GeV-2": "2.74507361664690550505e-3",
+    "rel_vs_public": "7.304e-16",
+    "rel_beam_vs_top_reference": "1.313e-18"
+   },
+   "threshold": "1e-13 vs the public binary64 value; reference independence 1e-15 (the binary64 event conserves momentum only to rounding)"
+  },
+  "values_72_graphs_8_charts": {
+   "pass": true,
+   "compared": 6912,
+   "measured": {
+    "worst_rel": "4.314e-14",
+    "worst_at": "D0837 top|mu2=1|raw",
+    "worst_rel_by_class": {
+     "nonplanar_vertex": "0.000e+00",
+     "planar_vertex": "5.078e-15",
+     "q_only_vertex": "0.000e+00",
+     "q_only_vertex|top": "4.314e-14",
+     "self_energy": "3.899e-15"
+    },
+    "published_zero_entries_are_exact_zeros_of_the_rebuild": true,
+    "beam_reference_B1_C2_E211_E212_weights_exactly_zero": true,
+    "q_only_side_A1_A2_form_factors_identically_zero": true,
+    "D0837_D0838_beam_exactly_zero": true
+   },
+   "threshold": "|rebuilt - table| <= 1e-13 x max over orders and components, per graph and chart"
+  },
+  "independent_reproduction_agreement": {
+   "pass": true,
+   "compared": 528,
+   "measured": {
+    "planar_vertex": "4.02e-15",
+    "q_only_vertex|top": "1.47e-13",
+    "self_energy": "3.20e-15"
+   },
+   "threshold": "review fixture covers all 66 non-zero graphs x 8 charts; <= 4.1e-15 (q-only top reference <= 1.5e-13)",
+   "note": "measured by the independent review with its own code (binary64 overlaps); quoted, not recomputed"
+  },
+  "public_calibration": {
+   "pass": true,
+   "compared": 60,
+   "measured": {
+    "D0064_D0067_vs_public_rel": "1.585e-15",
+    "D0311_D0313_beam_max_abs_over_D0064_eps0": "0.000e+00",
+    "calibration_sides_vs_producer_table_rel": "4.330e-14"
+   },
+   "threshold": "D0064/D0067: 1e-12 x max|public| per order (public 2Re, beam, mu = m_t, raw and exp, eps^-4..eps^0); D0311/D0313 beam: |value| <= 1e-40 x |D0064 eps^0|"
+  },
+  "reference_shift_all72_bookkeeping": {
+   "pass": true,
+   "compared": 2,
+   "measured": {
+    "beam_2Re_eps0_raw_mu_mt": "-6.9332745064e-6",
+    "top_2Re_eps0_raw_mu_mt": "-6.8153869245e-6",
+    "relative_shift": "1.700e-02"
+   },
+   "threshold": "the review's 1.700e-2 (bookkeeping sum of a gauge- and reference-dependent subset, not physical)"
+  },
+  "public_cross_references": {
+   "pass": true,
+   "compared": 576,
+   "measured": {
+    "overlap_with_public_101_50_70": [],
+    "ids_named": {
+     "benchmarks/two-loop-massless-a6-bindings.json": [
+      "D0374",
+      "D0377",
+      "D0380",
+      "D0383",
+      "D0387",
+      "D0390"
+     ],
+     "reduction/fixtures/two-loop-nf-campaign.json": [
+      "D0367",
+      "D0370"
+     ],
+     "reduction/fixtures/two-loop-nf-graph-bindings.json": [
+      "D0367",
+      "D0370"
+     ],
+     "benchmarks/two-loop-family-inventory.json": [
+      "D0367"
+     ],
+     "benchmarks/two-loop-planar-family-coverage.json": [
+      "D0069",
+      "D0070",
+      "D0124",
+      "D0128"
+     ]
+    }
+   },
+   "threshold": "disjoint from the public 101, the 50 mixed parents and the 70-set; the files naming some of the 72 ids are exactly those listed in the README (route inventories aside), with exactly these ids"
+  },
+  "readme_table": {
+   "pass": true,
+   "compared": 432,
+   "measured": {
+    "mismatches": []
+   },
+   "threshold": "README eps^0 table equals fixtures/values.json.gz (beam, mu = m_t, raw)"
+  }
+ },
+ "controls": {
+  "drop_D0373_from_C4b": {
+   "check_that_must_fail": "C4b_vertex_ward_27_planar",
+   "measured_rel": "1.000e+00",
+   "threshold": "1e-40",
+   "failed_for_stated_reason": true,
+   "reason": "the 26 remaining planar sides do not close the vertex Ward identity"
+  },
+  "drop_D0064_from_C4a": {
+   "check_that_must_fail": "C4a_self_energy_longitudinal",
+   "measured_rel": "1.519e+00",
+   "threshold": "1e-40",
+   "failed_for_stated_reason": true,
+   "reason": "Pi_L of the five private self-energy sides alone is not cancelled without public D0064"
+  },
+  "wrong_sheet_in_2Im": {
+   "check_that_must_fail": "values_72_graphs_8_charts (2Im)",
+   "measured_rel_2Im": "2.000e+00",
+   "measured_rel_2Re": "3.003e-14",
+   "threshold": "1e-13",
+   "failed_for_stated_reason": true,
+   "reason": "the -s + i0 sheet conjugates the time-like phase; the table's 2Im is on the physical sheet (2Re is reported to show whether it alone would detect it)"
+  },
+  "flip_D0124_orientation_colour": {
+   "check_that_must_fail": "furry_pairs_exact",
+   "D0124_partners_after_flip": [],
+   "measured_f_mismatch_D0124_vs_D0125": "2.000e+00",
+   "C4b_rel_after_flip": "5.975e-80",
+   "failed_for_stated_reason": true,
+   "reason": "the reversed-orientation colour conjugates the trace (f -> -f): D0124 loses its Furry partner (f-part mismatch 2); C4b is blind to it because D0124's own Ward combinations vanish"
+  },
+  "swap_polarisation_reference": {
+   "check_that_must_fail": "values_72_graphs_8_charts",
+   "measured_worst_rel_planar_and_self_energy": "1.162e-01",
+   "all72_eps0_shift_rel": "1.700e-02",
+   "threshold": "1e-13",
+   "failed_for_stated_reason": true,
+   "reason": "the per-graph values depend on the gluon polarisation reference (a gauge- and reference-dependent subset)"
+  },
+  "perturb_one_form_factor_coefficient_1e-20": {
+   "check_that_must_fail": "C4b_vertex_ward_27_planar",
+   "mutation": "F_{f,A1}(D0373) eps^0 += 1e-20",
+   "measured_C4b_rel": "4.356e-23",
+   "threshold": "1e-40",
+   "values_check_rel_after_mutation": "4.800e-15",
+   "failed_for_stated_reason": true,
+   "reason": "the series-level Ward sum resolves a 1e-20 change; the 1e-13 value comparison cannot (shown)"
+  }
+ },
+ "summary": {
+  "checks": 16,
+  "checks_passed": 16,
+  "values_compared": 13997,
+  "controls": 6,
+  "controls_failed_for_stated_reason": 6
+ }
+}
