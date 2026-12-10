@@ -356,6 +356,40 @@ class RemainingSchema(unittest.TestCase):
         self.detail_families(lambda d: d["maximal_families"][1].pop("title"))
         self.rejects("every maximal family or none")
 
+    PIPELINE_LABEL = "States come only from public commits; a stage is \"not started\" unless a public record says otherwise."
+
+    def test_family_pipeline_defaults_to_not_started(self):
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": []}))
+        view = self.build()["families"]
+        steps = [family["unlocks"]["order_step"] for family in view["maximal_families"]]
+        self.assertEqual(steps, sorted(steps))
+        self.assertEqual({stage["state"] for family in view["maximal_families"] for stage in family["pipeline"]["stages"].values()},
+                         {"not started"})
+        self.assertEqual(len(view["pipeline_file"]["rows"]), len(view["maximal_families"]))
+
+    def test_family_pipeline_state_needs_public_commit(self):
+        def change(document):
+            family = document["maximal_families"][0]["id"]
+            document["pipeline"] = {"label": self.PIPELINE_LABEL, "records": [
+                {"family": family, "stage": "reduction", "state": "partial", "what": "Fixture reduction", "commit": None, "path": None}]}
+        self.detail_families(change)
+        self.rejects("every state needs a public commit")
+
+    def test_family_pipeline_state_vocabulary(self):
+        def change(document):
+            family = document["maximal_families"][0]["id"]
+            document["pipeline"] = {"label": self.PIPELINE_LABEL, "records": [
+                {"family": family, "stage": "reduction", "state": "pilot", "what": "Fixture reduction"}]}
+        self.detail_families(change)
+        self.rejects("sets the state partial or public")
+
+    def test_family_pipeline_order_numbers_each_family_once(self):
+        def change(document):
+            document["maximal_families"][1]["unlocks"]["order_step"] = 1
+            document["pipeline"] = {"label": self.PIPELINE_LABEL, "records": []}
+        self.detail_families(change)
+        self.rejects("number the families 1 to")
+
     def test_ledger_key_not_published(self):
         self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
             {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))

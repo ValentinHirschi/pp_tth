@@ -139,7 +139,9 @@ for (const width of [1280, 760, 390, 320]) {
                 shownTotal: row.querySelector(".overview-total")?.textContent || "",
                 sum: counts.reduce((a, b) => a + b, 0), counts: counts.length, titled,
                 barWidth: bar ? bar.clientWidth : 0,
-                segmentWidth: segments.reduce((sum, segment) => sum + segment.getBoundingClientRect().width, 0)};
+                segmentWidth: segments.reduce((sum, segment) => sum + segment.getBoundingClientRect().width, 0),
+                gauge: row.querySelector(".gauge-marker")?.textContent || "",
+                gaugeExpected: (snapshot.remaining.overview.find(entry => entry.cell === row.dataset.cell) || {}).gauge_dependent?.complete_upper ?? null};
       }),
       squareLine: document.querySelector(".square-line")?.textContent || "",
       pointer: (() => { const node = document.getElementById("remaining-pointer"); return node && !node.hidden ? node.textContent : ""; })(),
@@ -216,6 +218,8 @@ for (const width of [1280, 760, 390, 320]) {
     check(!state.rowsWithoutDrawing.length, `${width}px: family rows without a visible drawing: ${state.rowsWithoutDrawing.slice(0, 5).join(", ")}`);
     check(state.overview.length === 6, `${width}px: expected six Born x two-loop rows in the overview, got ${state.overview.length}`);
     for (const row of state.overview) {
+      check(row.gaugeExpected === null ? !row.gauge : row.gauge.includes("gauge-dependent") && row.gauge.includes("up to " + row.gaugeExpected.toLocaleString("en-US")),
+        `${width}px: gauge-dependent marker of ${row.cell} wrong (${row.gauge || "none"})`);
       if (row.total === null) { check(row.counts === 0, `${width}px: ${row.cell} shows counts without a graph view`); continue; }
       check(row.counts === 4 && row.sum === row.total && row.titled === row.total,
         `${width}px: overview ${row.cell}: the four numbers (${row.sum}) or bar segments (${row.titled}) do not add up to ${row.total}`);
@@ -303,7 +307,15 @@ for (const width of [1280, 760, 390, 320]) {
       const busy = rows.map(row => { const [reduction, masters] = chipsOf(row); return !/^Reduction: ?not started$/.test(reduction) || /^Masters: ?(pilot|production|done)$/.test(masters); });
       const firstIdle = busy.indexOf(false);
       const idleSorted = counts.slice(firstIdle).every((value, index, list) => index === 0 || list[index - 1] >= value);
-      const chips = rows.every(row => row.querySelectorAll(".ifamily-state").length === 2);
+      const pipeline = view.pipeline;
+      const byId = new Map(view.maximal_families.map(family => [family.id, family]));
+      const chips = pipeline
+        ? rows.every(row => { const family = byId.get(row.dataset.family);
+            return chipsOf(row).map(text => text.replace(/: ?/, ": ")).join("|") ===
+              pipeline.stages.map(stage => stage.title + ": " + family.pipeline.stages[stage.id].state).join("|"); })
+        : rows.every(row => row.querySelectorAll(".ifamily-state").length === 2);
+      const steps = rows.map(row => byId.get(row.dataset.family)?.unlocks.order_step);
+      const stepSorted = steps.every((value, index) => value === index + 1);
       const wide = rows.some(row => row.getBoundingClientRect().right > window.innerWidth + 1);
       const graph = snapshot.remaining.cells.flatMap(cell => cell.families.flatMap(family => (family.graphs || []).map(g => ({cell: cell.cell, family: family.id, graph: g})))).find(entry => entry.graph.integral_family);
       const details = document.getElementById("family-" + graph.cell + "-" + graph.family);
@@ -320,12 +332,13 @@ for (const width of [1280, 760, 390, 320]) {
       target && (target.open = false); details.open = false; document.getElementById("integral-families").open = false;
       history.replaceState(null, "", location.pathname);
       return {rows: rows.length, expected: view.maximal_families.length, firstIdle, busyAfterIdle: busy.slice(Math.max(firstIdle, 0)).some(Boolean),
-              idleSorted, chips, wide, opened, facts, back, masterLabel, after};
+              idleSorted, chips, wide, opened, facts, back, masterLabel, after, pipeline: Boolean(pipeline), stepSorted};
     })()`);
     report[width].integral = integral;
     if (!integral.skip) {
       check(integral.rows === integral.expected && integral.chips, `${width}px: ${integral.rows} integral families for ${integral.expected}, or state chips missing`);
-      check(integral.firstIdle > 0 && !integral.busyAfterIdle && integral.idleSorted, `${width}px: integral families not ordered by work, then graphs`);
+      if (integral.pipeline) check(integral.stepSorted, `${width}px: integral families not in the order of attack`);
+      else check(integral.firstIdle > 0 && !integral.busyAfterIdle && integral.idleSorted, `${width}px: integral families not ordered by work, then graphs`);
       check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or master-count label wrong`);
       check(!integral.wide && integral.after <= 0, `${width}px: integral families overflow`);
     }

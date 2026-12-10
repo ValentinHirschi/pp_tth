@@ -956,6 +956,17 @@ function overviewTable(remaining) {
       line.dataset.total = String(row.total);
       total.append(element("span", "numeric", count(row.total)));
       bar.append(progressBar(row.tally, label + ": " + workHeadline(row.tally, "graphs"), true));
+      if (row.gauge_dependent) {
+        const gauge = row.gauge_dependent;
+        const marker = element("span", "gauge-marker", "◆ Complete includes gauge-dependent subsets (up to " +
+          count(gauge.complete_upper) + " of " + count(row.tally.complete) + ")");
+        marker.title = "Up to " + count(gauge.complete_upper) + " of the " + count(row.tally.complete) + " complete graphs are in " +
+          count(gauge.families.length) + (gauge.families.length === 1 ? " family" : " families") +
+          " whose public results are gauge-dependent subsets, not physical on their own: " +
+          gauge.families.map(family => family.title + " (" + count(family.complete) + ")").join("; ") + ".";
+        bar.append(marker);
+        line.dataset.gaugeDependent = String(gauge.complete_upper);
+      }
       for (const state of workStates) {
         const cell = line.insertCell();
         cell.dataset.label = workStateNames[state];
@@ -1034,7 +1045,11 @@ function integralFamilyRecord(family, view) {
   const name = element("span", "family-name");
   name.append(element("span", "family-title", family.title));
   const states = element("span", "family-tags");
-  states.append(stateChip("Reduction", family.reduction.state), stateChip("Masters", family.masters.state));
+  if (family.pipeline) {
+    for (const stage of view.pipeline.stages) states.append(stateChip(stage.title, family.pipeline.stages[stage.id].state));
+  } else {
+    states.append(stateChip("Reduction", family.reduction.state), stateChip("Masters", family.masters.state));
+  }
   name.append(states);
   const work = family.in_flight.map(item => item.what).join("; ");
   if (work) {
@@ -1060,12 +1075,25 @@ function integralFamilyRecord(family, view) {
     group.append(element("dt", "", label), description);
     facts.append(group);
   };
-  const reduction = element("span", "");
-  reduction.append(element("strong", "", family.reduction.state + ". "), family.reduction.detail);
-  fact("Reduction", reduction);
+  if (family.pipeline) {
+    const stages = element("ul", "work-items pipeline-stages");
+    for (const stage of view.pipeline.stages) {
+      const entry = family.pipeline.stages[stage.id];
+      const item = element("li");
+      item.append(element("strong", "", stage.title + ": " + entry.state + ". "), element("span", "work-note", stage.meaning + "."));
+      if (entry.records.length) item.append(workList(entry.records, publicItem));
+      stages.append(item);
+    }
+    fact("Pipeline", stages);
+  } else {
+    const reduction = element("span", "");
+    reduction.append(element("strong", "", family.reduction.state + ". "), family.reduction.detail);
+    fact("Reduction", reduction);
+  }
   const masters = element("span", "");
   const counts = family.masters.counts;
-  masters.append(element("strong", "", family.masters.state + ". "), family.masters.detail);
+  if (family.pipeline) masters.append(family.masters.detail);
+  else masters.append(element("strong", "", family.masters.state + ". "), family.masters.detail);
   masters.append(element("span", "work-note", count(counts.masters_one_per_function_class) + " master integrals (one per function class), " +
     count(counts.shared_with_published_T1_T2_ZT2) + " of them shared with the published T1, T2 or ZT2 families, " +
     count(counts.new_genuine_masters) + " new; " + count(counts.sector_classes_nonzero) + " non-zero sector classes. Counts: " + family.masters.label + "."));
@@ -1203,12 +1231,18 @@ function familiesBlock(view) {
   maximal.id = "integral-families";
   const detailed = view.maximal_families.every(family => family.title);
   maximal.append(element("summary", "", "The " + view.maximal_families.length + " integral families" +
-    (detailed ? ", families with work first, then the most graphs" : " with their graph progress, least complete first")));
+    (detailed ? (view.pipeline ? ", in the order of attack, with their pipeline" : ", families with work first, then the most graphs")
+      : " with their graph progress, least complete first")));
   maximal.append(element("p", "count-label", "Graph counts per family: " + view.labels.assigned + "."));
   if (detailed) {
-    maximal.append(element("p", "family-order", "Each maximal two-loop integral family, with how far its reduction and its master integrals " +
-      "are (not started, plan, pilot, production, done, public), the work in flight, and its step in the order of attack. " +
-      "Master counts per family: " + (view.labels.producer_upper || view.labels.unaudited) + ". Order of attack: " + view.labels.unaudited + "."));
+    maximal.append(element("p", "family-order", view.pipeline
+      ? "Each maximal two-loop integral family in the order of attack, with the state of each pipeline stage (" +
+        view.pipeline.stages.map(stage => stage.title.toLowerCase()).join(", ") + "), the work in flight and its graph progress. " +
+        view.pipeline.label + " Master counts per family: " + (view.labels.producer_upper || view.labels.unaudited) +
+        ". Order of attack: " + view.labels.unaudited + "."
+      : "Each maximal two-loop integral family, with how far its reduction and its master integrals " +
+        "are (not started, plan, pilot, production, done, public), the work in flight, and its step in the order of attack. " +
+        "Master counts per family: " + (view.labels.producer_upper || view.labels.unaudited) + ". Order of attack: " + view.labels.unaudited + "."));
     const list = element("div", "family-list ifamily-list");
     list.append(...view.maximal_families.map(family => integralFamilyRecord(family, view)));
     maximal.append(list);

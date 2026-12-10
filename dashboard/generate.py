@@ -830,6 +830,68 @@ def work_key(family):
     return (not busy, -family["count"], family["id"])
 
 
+# Family pipeline (coordinator brief, 10 Dec 2026): one row per maximal family in the order of attack, one state per
+# stage. A state comes only from a public commit on origin/main; without a record a stage is "not started". Work in
+# flight is listed with the family and never sets a state.
+PIPELINE_STAGES = (
+    ("numerators", "Numerators", "Born-projected numerators of the whole family, exact"),
+    ("reduction", "Reduction", "IBP reduction of the family's integrals to master integrals"),
+    ("differential_equations", "Differential equations", "differential equations of the master integrals and their transport"),
+    ("boundary", "Boundary values", "master-integral values at a starting point, carried to the physical points"),
+)
+PIPELINE_STATES = ("not started", "partial", "public")
+PIPELINE_FILE = "family-pipeline.json"
+GAUGE_DEPENDENT = re.compile(r"gauge[- ]dependent|gauge- and reference-dependent|not gauge invariant", re.I)
+
+
+def pipeline_view(spec, maximal, head, pins):
+    where = "families.json pipeline"
+    if not isinstance(spec, dict):
+        raise ValueError(f"{where}: expected an object with a label and records")
+    label = text_value(spec, "label", where)
+    if "public commit" not in label or "not started" not in label:
+        raise ValueError(f"{where}: the label must say that states come only from public commits")
+    families = {family["id"]: family for family in maximal}
+    stage_ids = [stage for stage, _, _ in PIPELINE_STAGES]
+    records = {}
+    for index, record in enumerate(object_list(spec.get("records", []), f"{where} records")):
+        here = f"{where} record {index}"
+        if record.get("family") not in families or record.get("stage") not in stage_ids:
+            raise ValueError(f"{here}: unknown family or stage")
+        if record.get("state") not in PIPELINE_STATES[1:]:
+            raise ValueError(f"{here}: a public record sets the state partial or public")
+        if WAIT_FORBIDDEN.search(record.get("what", "")):
+            raise ValueError(f"{here}: plain prose, no task keys")
+        item = {key: record[key] for key in ("what", "commit", "path", "board_post", "scope") if key in record}
+        if not item.get("commit") or not item.get("path"):
+            raise ValueError(f"{here}: every state needs a public commit and path")
+        row = public_list([item], head, pins, here)[0]
+        records.setdefault((record["family"], record["stage"]), []).append((record["state"], row))
+    ordered = sorted(maximal, key=lambda family: (family["unlocks"]["order_step"], family["id"]))
+    if [family["unlocks"]["order_step"] for family in ordered] != list(range(1, len(ordered) + 1)):
+        raise ValueError(f"{where}: the order of attack must number the families 1 to {len(ordered)} once each")
+    rows = []
+    for family in ordered:
+        stages = {}
+        for stage in stage_ids:
+            found = records.get((family["id"], stage), [])
+            states = {state for state, _ in found}
+            stages[stage] = {"state": "public" if "public" in states else "partial" if found else "not started",
+                             "records": [row for _, row in found]}
+        progress = family["progress"]
+        values = "public" if progress["complete"] == family["count"] else \
+            "partial" if progress["complete"] or progress["partial"] else "not started"
+        rows.append({"family": family["id"], "order_step": family["unlocks"]["order_step"], "title": family["title"],
+                     "lines": family["lines"], "top_lines": family["top_lines"], "planar": family["planar"],
+                     "graphs": family["count"], "stages": stages,
+                     "graph_values": {"state": values, "complete": progress["complete"], "partial": progress["partial"]}})
+        family["pipeline"] = {"stages": stages, "graph_values": rows[-1]["graph_values"]}
+    return {"schema": "pp-tth-family-pipeline-v1", "label": label,
+            "stages": [{"id": stage, "title": title, "meaning": meaning} for stage, title, meaning in PIPELINE_STAGES],
+            "states": list(PIPELINE_STATES), "order": "order of attack (greedy order of the family study; " +
+            ordered[0]["unlocks"]["label"] + ")", "rows": rows}
+
+
 def family_view(document, cells, pins):
     """Validate families.json (graphs grouped by treatment and by maximal two-loop integral family) against
     the graph views: every graph once per partition, every per-cell sum equal to the cell's own tally."""
@@ -934,12 +996,22 @@ def family_view(document, cells, pins):
     if any(summed[cell] != family_group[0]["by_cell"].get(cell, {"progress": dict.fromkeys(STATES, 0)})["progress"]
            for cell in by_id):
         raise ValueError(f"{where}: maximal families do not reproduce the two-loop-families group per cell")
-    maximal.sort(key=work_key if detailed else coverage_key)
+    pipeline = None
+    if detailed and document.get("pipeline") is not None:
+        pipeline = pipeline_view(document["pipeline"], maximal, as_of["origin_main"], pins)
+        pipeline["as_of"] = as_of
+        maximal.sort(key=lambda family: (family["unlocks"]["order_step"], family["id"]))
+    else:
+        maximal.sort(key=work_key if detailed else coverage_key)
     sources = [pinned_source(record, as_of["origin_main"], pins, f"{where} source {index}")
                for index, record in enumerate(object_list(document.get("sources"), f"{where} sources"))
                if record.get("commit") is not None]
-    return {"as_of": as_of, "labels": labels, "totals": totals, "groups": groups, "maximal_families": maximal,
+    view = {"as_of": as_of, "labels": labels, "totals": totals, "groups": groups, "maximal_families": maximal,
             "caveats": text_list(document.get("caveats", []), f"{where} caveats"), "sources": sources}
+    if pipeline is not None:
+        view["pipeline"] = {key: value for key, value in pipeline.items() if key != "rows"}
+        view["pipeline_file"] = pipeline
+    return view
 
 
 GRAPH_NAME = re.compile(r"\bD\d{3,4}\b")
@@ -1167,6 +1239,21 @@ def build_remaining(directory, milestone_rows):
                           "ingredients": blocking})
     views = {cell["cell"]: cell for cell in cells}
     overview = []
+
+    def gauge_dependent(view):
+        """Families with complete graphs whose public text calls their results a gauge-dependent subset (or gauge-
+        and reference-dependent, or not gauge invariant). The graph table has no per-graph flag, so the count is an
+        upper bound: every complete graph of such a family."""
+        if view is None:
+            return None
+        flagged = []
+        for family in view["families"]:
+            texts = [family.get("description") or "", family.get("remains") or ""] + \
+                [(item.get("what") or "") + " " + (item.get("scope") or "") for item in family.get("public", [])]
+            if family["progress"]["complete"] and any(GAUGE_DEPENDENT.search(text) for text in texts):
+                flagged.append({"id": family["id"], "title": family["title"], "complete": family["progress"]["complete"]})
+        return {"families": flagged, "complete_upper": sum(row["complete"] for row in flagged)} if flagged else None
+
     for row in milestone_rows:
         if row["observable"] != "two_loop_born":
             continue
@@ -1175,7 +1262,8 @@ def build_remaining(directory, milestone_rows):
                          "milestone_status": row["status"],
                          "total": view["total"]["count"] if view else None,
                          "tally": view["tally"] if view else None,
-                         "as_of": view["as_of"] if view else None})
+                         "as_of": view["as_of"] if view else None,
+                         "gauge_dependent": gauge_dependent(view)})
     squares = [{"cell": row["id"], "channel": row["channel"], "flavour": row["flavour"], "status": row["status"]}
                for row in milestone_rows if row["observable"] == "one_loop_square"]
     families, families_document = None, None
@@ -1272,7 +1360,11 @@ def main():
             if SPLIT_DRAWINGS:
                 data, drawings = split_drawings(data)
         drawings_path = args.drawings or args.output.with_name("drawings.json")
-        outputs = [(args.output, json_bytes(data))] + ([(drawings_path, json_bytes(drawings))] if drawings else [])
+        pipeline = (data.get("remaining", {}).get("families") or {}).pop("pipeline_file", None)
+        if pipeline is not None:
+            pipeline = {"revision": data["snapshot"]["revision"], **pipeline}
+        outputs = [(args.output, json_bytes(data))] + ([(drawings_path, json_bytes(drawings))] if drawings else []) + \
+            ([(args.output.with_name(PIPELINE_FILE), json_bytes(pipeline))] if pipeline else [])
         if args.check:
             for path, content in outputs:
                 if not path.is_file() or path.read_bytes() != content:

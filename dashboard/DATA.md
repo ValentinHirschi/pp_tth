@@ -66,6 +66,10 @@ The "Remaining work, graph by graph" section shows the progress of every Born ×
 | `renders/render-manifest.json`, `renders/*.svg` | HEPKit drawings, one SVG per representative graph. The manifest holds a list (top level, or under `renders`) of `{cell, graph_id, file, sha256}`. `cell` may be omitted when the graph ID is unique. |
 | `renders/missing.json` | Representative graphs that deliberately have no drawing yet, with the public reason. The page shows a "No drawing yet" placeholder for them. |
 
+**Family pipeline.** An optional `pipeline` object in `families.json` gives a `label` and `records`. Each record names a maximal family, a stage (`numerators`, `reduction`, `differential_equations`, `boundary`), a state (`partial` or `public`) and the public commit and path that establish it. A stage without a record is "not started"; work in flight never sets a state. The generator writes [family-pipeline.json](family-pipeline.json): one row per maximal family in the order of attack (the greedy order of the family study, which must number the families 1 to N once each), with the four stage states, their records and the graph progress. The page shows the same states in the integral-family list in place of the former reduction and master-integral states. `generate.py --check` compares this file too.
+
+**Gauge-dependent marker.** Each overview row of a Born × two-loop cell carries `gauge_dependent` when some of its complete graphs lie in families whose public text calls the results a gauge-dependent subset (or gauge- and reference-dependent, or not gauge invariant). The per-graph table has no such flag, so `complete_upper` counts every complete graph of those families and is an upper bound. The overview bar shows it as a marker.
+
 To publish an update, refresh the copies, append a line to `history.jsonl` for each cell whose counts or inventory changed, then regenerate and check:
 
 ```sh

@@ -7024,5 +7024,90 @@
    "sha256": "ad1d7fd5fe9a4aa52f5b1de63b4d604e1604e2fcfdf9e5608cbe6b48bb65a20e",
    "how_counted": "q qbar n_l^0: 156 single-heavy route records and the trace counts of all 639"
   }
- ]
+ ],
+ "pipeline": {
+  "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
+  "records": [
+   {
+    "family": "M50201ed2d8",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "One sector (sector 118 of the published T1 family) reduced completely up to numerator rank six: all 580 integrals",
+    "commit": "4d3a49582f854e7d4b171c07c7075060d17cb132",
+    "path": "reduction/sector220_rank6/README.md",
+    "board_post": null,
+    "scope": "archived 500 GeV event; one sector, not the whole family"
+   },
+   {
+    "family": "M50201ed2d8",
+    "stage": "differential_equations",
+    "state": "public",
+    "what": "The published differential equations of the T1 family solved with our own solver for all 111 master integrals, weights 0 to 4",
+    "commit": "e951f884fec8f0e678c731be8bc66b9ca7f2f391",
+    "path": "benchmarks/oracle/native_planar/README.md",
+    "board_post": null,
+    "scope": "equations of arXiv:2312.08131 (inputs); three physical events: the archived 500 GeV point, a fresh rational point and the authors' point"
+   },
+   {
+    "family": "M50201ed2d8",
+    "stage": "boundary",
+    "state": "public",
+    "what": "Boundary values of all 111 master integrals from the authors' published values, carried to three physical events",
+    "commit": "e951f884fec8f0e678c731be8bc66b9ca7f2f391",
+    "path": "benchmarks/oracle/native_planar/README.md",
+    "board_post": null,
+    "scope": "boundary values of arXiv:2312.08131 are inputs, not computed here; transport checked against the authors' benchmark values (section on external validation)"
+   },
+   {
+    "family": "Md5b063bf99",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Sector projections for eleven sectors of five to seven lines, some only up to a given numerator rank",
+    "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
+    "path": "dashboard/data.json",
+    "board_post": null,
+    "scope": "archived 500 GeV event, per light flavour"
+   },
+   {
+    "family": "Md5b063bf99",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Two more directions of the main seven-line sector, in the T1 basis",
+    "commit": "0ddfcb6120de7309463469b52f2fb2e7593d9907",
+    "path": "reduction/sector247_common_native149_101/README.md",
+    "board_post": null,
+    "scope": "archived 500 GeV event"
+   },
+   {
+    "family": "Md5b063bf99",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Two more directions of the main seven-line sector, in the T1 basis",
+    "commit": "7a7e61a06869a9dfcee4eb876151cd7d1daf855a",
+    "path": "reduction/sector247_common_native100/README.md",
+    "board_post": null,
+    "scope": "archived 500 GeV event, both flavour sectors, through order zero in epsilon"
+   },
+   {
+    "family": "Md5b063bf99",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Two more directions of the main seven-line sector (34 of its 36 now public), with an independent review",
+    "commit": "440318c38fd63daf732620331b32eb8a0b27a344",
+    "path": "reduction/sector247_common_native84/README.md",
+    "board_post": null,
+    "scope": "archived 500 GeV event, both flavour sectors, through order zero in epsilon"
+   },
+   {
+    "family": "Md5b063bf99",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "The last two directions of the main seven-line sector: all 36 public, with an independent review",
+    "commit": "4bf88e375fd03fdc06d2a3a75fcc5da51d9294eb",
+    "path": "reduction/sector247_common_native148/README.md",
+    "board_post": null,
+    "scope": "archived 500 GeV event; the outer sectors of the family are not reduced yet"
+   }
+  ]
+ }
 }
