@@ -59,7 +59,7 @@ There are 64 native mask-151 words; 46 are also daughters and are counted once, 
 - the 551 new daughters are **exactly** the mask-151 labels the tracked [sector-87 ledger](fixtures/two-loop-gg-sector87-ledger.json) lists as open (2,171 open before, 1,620 after in masks 220/94/158);
 - all 571 words have mask 151; the ledger labels equal the labels of the signed input;
 - disjoint, label by label, from the 571 sector-87 and 571 sector-213 words, from the released masks **94 and 158** (supports recomputed from the same chain: 542 daughters + 38 direct-only per mask and 46 native daughters, exactly as pinned in the 94/158 summary; their 540 new daughters are exactly the open mask-94/158 labels), from mask **220** (540 open labels and its native words), and from **T1 sector 126 = native mask 222** (six lines; no sector-151 word has mask 222, and 151 ⊄ 222 so nothing there feeds down);
-- after 213, 87, 151, 94 and 158, exactly the 540 mask-220 labels remain open.
+- after 213, 87, 151, 94 and 158, exactly the 540 mask-220 labels remain open. *(Update, 10 December 2026: all 540 have since been reduced, 480 in [sector220_rank5](sector220_rank5/README.md) and the 60 rank-six labels in [sector220_rank6](sector220_rank6/README.md), so the chain-daughter ledger is 3,273 of 3,273 by count for this source chain.)*
 
 ## Method: reuse of the committed sector-87/213 machinery
 
@@ -131,7 +131,7 @@ Weights 0–3 agree at least as well. The contour scope is the spread of the les
 
 - **Five invariants / fixed kinematics.** The bubble map and IBP system are generic, but the $\epsilon$ reconstruction is exact only chart by chart; there is no symbolic dependence on the five invariants. A new rational chart costs one reconstruction (measured below at four charts, including a generic five-invariant chart), but numeric values there need rows 7, 8, 17, 20, 43, 44 transported to it, and signed values need native numerator packets, which exist only at the 500 GeV event.
 - **Row 44** is tested here at finite negative $\epsilon$ (full function, weight 4 to 0.5 %/8 %), and order by order only by the untracked direct-master campaign referenced above.
-- **Partial values.** Increments and cumulatives only: the 540 open mask-220 daughters, the open six-, seven- and eight-line words and the other graphs remain.
+- **Partial values.** Increments and cumulatives only: the 540 open mask-220 daughters, the open six-, seven- and eight-line words and the other graphs remain. *(Update, 10 December 2026: the 540 mask-220 daughters are now reduced in [sector220_rank5](sector220_rank5/README.md) and [sector220_rank6](sector220_rank6/README.md); the other items remain.)*
 
 ## Reproduction and measured cost
 

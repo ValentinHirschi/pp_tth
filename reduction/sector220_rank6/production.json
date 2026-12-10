@@ -1,0 +1,193 @@
+{
+ "schema": "sector220-rank6-production-v1",
+ "scope": "Production record of the 580-word IBP table of native mask 220 (paper T1 sector 118) at the 500 GeV event: dots <= 2, numerator rank <= 6, 13 literal T1 rows. Values are read from the solver's table metadata (table-meta.json), its per-prime progress log, its memory samples and the scheduler accounting; identifiers of people, hosts, nodes, jobs, queues and storage are omitted.",
+ "class": {
+  "words": 580,
+  "rank_le5_words": 520,
+  "rank6_words": 60,
+  "rank6_words_all_chain_daughters": true,
+  "max_dots": 2,
+  "max_numerator_rank": 6,
+  "T1_rows": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   12,
+   13,
+   18,
+   19,
+   47,
+   48
+  ],
+  "event": "archived 500 GeV event (chart coordinates in inputs/manifest-580.json.gz)"
+ },
+ "solver": {
+  "description": "native Laporta reduction with modular sampling and rational reconstruction (RustRed/Symbolica example 'sector220_table'), frozen campaign version v8",
+  "source": "solver/sector220_table_v8.rs",
+  "source_sha256": "d0c2f3408e356802a3110d3267e380639984dc717cc054d8601cc4c56599d6dd",
+  "binary_sha256": "f09e7191831b5a9e7cb7b1076249c61fc39e52dafa2d4da372319b2710d32135",
+  "binary_shipped": false,
+  "source_binary_pairing": "recorded by the producer when the binary was built (also published as v8_source_sha256 and solver_executable_sha256.v8 in ../sector220_rank5/production.json); this release pins both digests and does not rebuild the solver",
+  "portable_formatted_copy": "reduction/examples/sector220_rank5_table.rs (the v8 source with an updated driver comment and Rust formatting)",
+  "runtime_note": "the binary needs a newer C library than the cluster provides and was run through a bundled dynamic loader and libraries, which are not part of this release",
+  "seed_box": {
+   "d": 2,
+   "extra_s": 1,
+   "r": 7,
+   "s": 7,
+   "truncate": 0
+  },
+  "threads": 2,
+  "slices": 1,
+  "input_manifest": "inputs/solver-manifest-580.json.gz",
+  "input_manifest_sha256_uncompressed": "9b4f259e580752a79310f68e168f990c681eca846a523bf30a2f102463b9e071"
+ },
+ "selection": {
+  "candidate_rows": 5041872,
+  "closure_pivots": 198574,
+  "columns": 1782916,
+  "kira_box": {
+   "d": 2,
+   "extra_s": 1,
+   "r": 7,
+   "s": 7,
+   "truncate": 0
+  },
+  "master_count": 13,
+  "nonzero_terms": 53938852,
+  "rank": 1743165,
+  "seeds": 420156,
+  "selected_rows": 366052,
+  "selection_wall_seconds": 8473.00302173,
+  "zero_targets": 0
+ },
+ "run": {
+  "primes": 72,
+  "primes_from_local_checkpoint": 2,
+  "primes_this_job": 70,
+  "samples": 1461,
+  "samples_from_local_checkpoint": 48,
+  "samples_this_job": 1413,
+  "samples_per_prime_histogram": {
+   "24": 2,
+   "21": 55,
+   "18": 11,
+   "15": 4
+  },
+  "singular_samples": 0,
+  "misfits": 0,
+  "distinct_nonzero_functions": 7447,
+  "functions_open_after_last_prime": 0,
+  "seconds_per_prime_this_job": {
+   "definition": "differences of the solver's progress clock between consecutive primes 2..71",
+   "mean": 682.5,
+   "min": 464.7,
+   "max": 803.1
+  },
+  "seconds_per_prime_training_record": {
+   "definition": "per-prime sampling seconds stored in table-meta.json 'training', primes 2..71",
+   "mean": 679.3,
+   "min": 464.4,
+   "max": 798.6
+  },
+  "max_decimal_digits": 839,
+  "max_numerator_denominator_degree": [
+   9,
+   10
+  ]
+ },
+ "timings_seconds": {
+  "row_selection": 8473.0,
+  "modular_sampling": 47540.3,
+  "reconstruction_clock_at_last_prime": 47776.6,
+  "held_out_verification": 787.0,
+  "same_session_dump": 339.4,
+  "solver_wall": 57038.8,
+  "job_elapsed": 57047,
+  "job_elapsed_hms": "15:50:47",
+  "queue_wait": 34
+ },
+ "resources": {
+  "allocation": "free (no-cost, preemptable) CPU allocation of a university computing cluster",
+  "cpus": 2,
+  "memory_reserved_GiB": 192,
+  "peak_memory_GiB": {
+   "solver_VmHWM_at_exit": 94.09,
+   "solver_VmHWM_max_of_60s_samples": 94.09,
+   "control_group_peak_max_of_60s_samples": 94.28,
+   "scheduler_MaxRSS_batch_step": 94.0
+  },
+  "memory_samples_60s": 949,
+  "total_cpu_hms": "16:41:47",
+  "cpu_efficiency": 0.527,
+  "restarts": 0,
+  "exit": "0:0"
+ },
+ "dates_utc": {
+  "local_checkpoint_primes_0_1": "2026-12-09",
+  "job": "2026-12-09T11:04Z to 2026-12-10T02:55Z",
+  "retrieval_and_finishing": "2026-12-10",
+  "release": "2026-12-10"
+ },
+ "held_out_verification": [
+  {
+   "cells": 7540,
+   "epsilons": [
+    2284519091694719415,
+    1754340005862249949,
+    2973782681154397721
+   ],
+   "prime": 4611686018427379303,
+   "repeated_pivot_selection": true
+  },
+  {
+   "cells": 7540,
+   "epsilons": [
+    101607789719538517,
+    1616062106133185931,
+    4450365936028889463
+   ],
+   "prime": 4611686018427379217,
+   "repeated_pivot_selection": true
+  }
+ ],
+ "prime_images": {
+  "total": 72,
+  "present_on_the_producer_workstation": 2,
+  "shipped": 0,
+  "remote_output_manifest": "remote-outputs.sha256",
+  "remote_output_manifest_sha256": "9740af1fd8a10dc6b06a3eb1fdba6209ba28ffd9ffa9ddb58d53c2fcd621b077",
+  "entries": 75,
+  "consequence": "the rank-six table cannot be refitted from this package alone; a reader who obtains the 72 images, survey.json and checks.json can verify them against remote-outputs.sha256"
+ },
+ "authentication_of_the_product": {
+  "producer_record": "remote sha256sum --check of all 75 outputs passed on 2026-12-10 before and after retrieval; the retrieved product file equalled the remote and mirror copies",
+  "this_release": "finish.py rebuilds the cluster product file table-d2r6-slice0.json byte for byte from table-580.json.gz, table-meta.json and session-dump-580.json.gz and requires its SHA-256 to equal the remote-outputs.sha256 entry"
+ },
+ "cluster_run_inputs": {
+  "inputs_manifest_sha256": "42398988738c19442d87b64863ba73eb421315386df951d577ae3d5eed504d72",
+  "initial_checkpoint_manifest_sha256": "8a44db1ee64bd12282d31ad029336414818d1a63fd90bf534b10ea987b292cbb",
+  "note": "digests of the staged-input and checkpoint manifests (solver binary, solver manifest, runtime libraries, batch script, two checkpointed primes); the manifests themselves are not shipped"
+ },
+ "producer_finisher": {
+  "private_original_sha256": "d3822b99e8436bff342db11348526c4e8d66fe503f281c810cdde22d06708b43",
+  "replaced_by": "finish.py",
+  "changes": [
+   "inputs are rebuilt from this package instead of read from a private campaign directory",
+   "the slice-agreement step is dropped (one slice; it compared the table with itself)",
+   "numerical 30-digit additivity is replaced by exact additivity of the signed kernels over Q against the public rank-five kernels",
+   "the negative control that counted any crash as detection is replaced by three controls that each require their own rejection message, two of them changing a rank-six table entry",
+   "the independent review's generalized-cut check and a lower-sector rank-six mutation are added",
+   "the steward's added checks (public rank-five byte identity, exact additivity, Born versus public, weight sizes) are folded in"
+  ]
+ },
+ "producer_scope_fix": {
+  "file": "reduction/cluster/sector220_physical.py",
+  "before_sha256": "0778d378130abcc7f01ae1170ae9d1c3e557fcd3134685d5fee43c01dae3496a",
+  "change": "the literal 'all 542 five-line words ... H11 ordered colour singlet' scope string now states the number of integrated words of each run and the 500 GeV event; no number changes"
+ }
+}
