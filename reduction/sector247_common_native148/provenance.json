@@ -1,0 +1,627 @@
+{
+ "chain_inputs_by_configuration": {
+  "cfg148": "main ordering k, default plans (fit148 column 16)",
+  "cfg148-alt": "main ordering k, alternate plans 182/180/150/149/148-alt and 212-alt (cross-check)",
+  "cfg148-kalt": "other 247 ordering k-alt with its own source rows and plans (cross-check)",
+  "cfg148-kalt-defaultplans": "k-alt rows and mids with the default new plans (cross-check s43)",
+  "cfg148-order": "main ordering with another processing order of the mids (cross-check s44)",
+  "cfg148-spinT": "spin fit: total-only source rows (rows183-spinT is new to this chain)",
+  "cfgKA212": "four-line 212 known answer against the archived fit212"
+ },
+ "chain_inputs_by_file": {
+  "plan148-alt.pkl": {
+   "role": "sector 148 plan (IBP system)",
+   "sha256": "20e8a4f0309afd7b483a8a4392d860e076957d7428b62effb13545662517e81c",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt"
+   ]
+  },
+  "plan148.pkl": {
+   "role": "sector 148 plan (IBP system)",
+   "sha256": "47cb400c09d7265f631e2b2eb79bb0ae7639de3a35123072b2c8dc673c4af2b3",
+   "used_by": [
+    "cfg148",
+    "cfg148-kalt-defaultplans",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan149-alt.pkl": {
+   "role": "sector 149 plan (IBP system)",
+   "sha256": "1f1506caecc383bf795f04cf0e6e3584fcde471bcebd4d4e54cb4ea3804795ce",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt"
+   ]
+  },
+  "plan149.pkl": {
+   "role": "sector 149 plan (IBP system)",
+   "sha256": "864dac7b823af37ec842c461417a4325f95c22efd623155f0e1168d3e3a56917",
+   "used_by": [
+    "cfg148",
+    "cfg148-kalt-defaultplans",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan150-alt.pkl": {
+   "role": "sector 150 plan (IBP system)",
+   "sha256": "8d9d7f37df6fe784532468666a5c8bbbe671df8b8254226fdff131017bacd7f5",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt"
+   ]
+  },
+  "plan150.pkl": {
+   "role": "sector 150 plan (IBP system)",
+   "sha256": "cb437ee274f5c43bc03594c6f2f5f88b80b66374d87b2582f0ca2023d98190e0",
+   "used_by": [
+    "cfg148",
+    "cfg148-kalt-defaultplans",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan151-kalt.pkl": {
+   "role": "sector 151 plan (IBP system)",
+   "sha256": "c3f8f955e8e5ba735d3b79979ee9945a0ee1fd0ca1b3fc987702db709d42ca3d",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan151.pkl": {
+   "role": "sector 151 plan (IBP system)",
+   "sha256": "b2776b2838fa63ffe378edcca54e6bb73d1d4227dc51b23707b4b866a8de0d34",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan180-alt.pkl": {
+   "role": "sector 180 plan (IBP system)",
+   "sha256": "278b02f3d5c4f4144715e421ea4d90c42b6f3c0af25aab2118b585a038559939",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt"
+   ]
+  },
+  "plan180.pkl": {
+   "role": "sector 180 plan (IBP system)",
+   "sha256": "6ee3cbb82100478ed8deb3841a89df8692de0357e72c70c7aa157ffeebb350a2",
+   "used_by": [
+    "cfg148",
+    "cfg148-kalt-defaultplans",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan181-kalt.pkl": {
+   "role": "sector 181 plan (IBP system)",
+   "sha256": "20e193e0a9c86a8a974ecb0d4402e153e1a9a0a9722391c18c29fc8aaa797872",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan181.pkl": {
+   "role": "sector 181 plan (IBP system)",
+   "sha256": "508a690c738c0ec9f0f9b83ce4c47a4eea262c258f0ac4f32627aa36f394bb00",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan182-alt.pkl": {
+   "role": "sector 182 plan (IBP system)",
+   "sha256": "917e6df0ea3829d6e07c05ed3130060f0af6f1c0d1a017785df8b03f52dbee39",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt"
+   ]
+  },
+  "plan182.pkl": {
+   "role": "sector 182 plan (IBP system)",
+   "sha256": "7e0827690650d9b2dd6247b6f1f1008c9b7063f941dcdb52ab122e517b96bab3",
+   "used_by": [
+    "cfg148",
+    "cfg148-kalt-defaultplans",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan183-kalt.pkl": {
+   "role": "source 183 plan (IBP system)",
+   "sha256": "2b97fa4c5dcb742bec5c2cff6e91e6f10c5b50b2989fa244014af96ad8f98bf3",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan183.pkl": {
+   "role": "source 183 plan (IBP system)",
+   "sha256": "7cb393a5cd7ea1aa3405e17077d4424b39ee0f73253f845e4c2c25d613872340",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT"
+   ]
+  },
+  "plan212-alt.pkl": {
+   "role": "sector 212 plan (IBP system)",
+   "sha256": "e984f02827ee3a9865e8ccdf55f159cf5dc651c111b0c8245fc6da1ff5bdf01c",
+   "used_by": [
+    "cfg148-alt",
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan212.pkl": {
+   "role": "sector 212 plan (IBP system)",
+   "sha256": "02c9496aedff2dd22a0f344ac3127c15b7a0a26b3ca1c34bd5cce3d78acf9d20",
+   "used_by": [
+    "cfg148",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan213-kalt.pkl": {
+   "role": "sector 213 plan (IBP system)",
+   "sha256": "27930de7ae4ce6f25f06b2c4956e508dcb5b6745076f97494f6fe8138bc8ec62",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan213.pkl": {
+   "role": "sector 213 plan (IBP system)",
+   "sha256": "325ba55c06f9636cae2b6edb5889c8c4f3b72defab2445bf98c46faa705412d8",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan214-kalt.pkl": {
+   "role": "sector 214 plan (IBP system)",
+   "sha256": "7fe4d3fe3fbd5a4d1aa34cb78eb3872e72a552684b22c10193d53af18e6e0543",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan214.pkl": {
+   "role": "sector 214 plan (IBP system)",
+   "sha256": "96814cda7a7b3faf067da842cdc9bb12f0ddb8af64183e0bae62e4a5eb452a27",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan215-kalt.pkl": {
+   "role": "source 215 plan (IBP system)",
+   "sha256": "89fd8c9109bb7ad958927f740360e7947fdeff3ac05a54db440ee0a94bfa3f41",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan215.pkl": {
+   "role": "source 215 plan (IBP system)",
+   "sha256": "9b1fd17bde533ee685725c94ad3f986ea53af942bf505bc9c962d02488d2f5bf",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan244-kalt.pkl": {
+   "role": "sector 244 plan (IBP system)",
+   "sha256": "cf7e255782c46bc058e9496897aa34ec6f8ab9d37ab76471fdf1bcbad2adcba2",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan244.pkl": {
+   "role": "sector 244 plan (IBP system)",
+   "sha256": "1874d81efe7df0d88b975cd5a32f44d55504aabfb6b3f10e65e94e340c78b279",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan245-kalt.pkl": {
+   "role": "source 245 plan (IBP system)",
+   "sha256": "ce3f92ff67ee21ad22f9d1f1dd8f6e845a6adebb803072d3013ddaac2cd5c55c",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan245.pkl": {
+   "role": "source 245 plan (IBP system)",
+   "sha256": "965b02bd14d8c1c5513ddfe764010819ef4b6822d5038ae8df170166431149f8",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "plan246-kalt.pkl": {
+   "role": "source 246 plan (IBP system)",
+   "sha256": "1fd455f12f53f3baa74fb27f9d6e013ad5adfef18e30ded8385e59c4e8bbeb0c",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "plan246.pkl": {
+   "role": "source 246 plan (IBP system)",
+   "sha256": "0d55783f2178450d9862cb06ff34ca37cc3e299c4cd109cb097fd96c85b79c98",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfg148-spinT",
+    "cfgKA212"
+   ]
+  },
+  "rows183-kalt.pkl": {
+   "role": "source 183 rows (weighted 247 words)",
+   "sha256": "0bee05277f0e5c3d09d1f62a50455e3670fd0a0309eb8b94279697955f8537fc",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "rows183-spinT.pkl": {
+   "role": "source 183 rows (weighted 247 words)",
+   "sha256": "6392b2f3407caff635e829de7c38bc175cdd7670ebbee9f59983b9f02a48ada8",
+   "used_by": [
+    "cfg148-spinT"
+   ]
+  },
+  "rows183.pkl": {
+   "role": "source 183 rows (weighted 247 words)",
+   "sha256": "92e479afd8006daa4e0f38ea5bb047f75e3beaaa523f0a9506ce41c5abffa2ee",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order"
+   ]
+  },
+  "rows215-kalt.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "0d48208c5a7e9e26777e165b27fb6241a329c77435df1e16917ca356806e1c05",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "rows215-spinT.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "119b8c08e4a8f9236e340e5000c7747c026d8c958e925208e3c8133e891b2680",
+   "used_by": [
+    "cfg148-spinT"
+   ]
+  },
+  "rows215ctl.pkl": {
+   "role": "source 215 rows (weighted 247 words)",
+   "sha256": "b322a118e82ba4c0ff2d8c9b103f8ddc933c162396da1180afb893e40e161092",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfgKA212"
+   ]
+  },
+  "rows245-kalt.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "f8401e0d8562d34f0f68caabd63c533ed729b3e5406540c96e30b4a69bfbb049",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "rows245-spinT.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "077388872268749e9db09532b218d5d8e9447cf4ce656419f43b2d8fc8371331",
+   "used_by": [
+    "cfg148-spinT"
+   ]
+  },
+  "rows245.pkl": {
+   "role": "source 245 rows (weighted 247 words)",
+   "sha256": "35c8ac5ce7175f5d5fd999fd64153ddf07d80f5cf15b49fa064def713f4bf9dd",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfgKA212"
+   ]
+  },
+  "rows246-kalt.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "552aefbf6c377031a3419828d045c1f00d8245c5fe8e53bf4f4edaca0a7a7e51",
+   "used_by": [
+    "cfg148-kalt",
+    "cfg148-kalt-defaultplans"
+   ]
+  },
+  "rows246-spinT.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "e14893a4e5c88fd5fb804aced977523846a442a4601e2003a33cb04a5d376ecc",
+   "used_by": [
+    "cfg148-spinT"
+   ]
+  },
+  "rows246.pkl": {
+   "role": "source 246 rows (weighted 247 words)",
+   "sha256": "8d7f155d13dd87b9c1d88e327a819a300da5a7b4fdb33e55340a35c9f7c64481",
+   "used_by": [
+    "cfg148",
+    "cfg148-alt",
+    "cfg148-order",
+    "cfgKA212"
+   ]
+  }
+ },
+ "cluster_jobs_utc": {
+  "allocation": "cost-free (the scheduler reports no charge); account, partition, QOS and node names not recorded here",
+  "attempt_1": {
+   "cancelled": "2026-12-09T17:32:19Z",
+   "job": "24748510",
+   "result": "import failure before any computation (a module missing from the staging manifest), cancelled by the owner; no science impact",
+   "submitted": "2026-12-09T17:11:00Z"
+  },
+  "fetch": {
+   "files_verified": "63/63",
+   "utc": "2026-12-10T06:50:25Z"
+  },
+  "full": {
+   "cpu_time": "2-08:48:20",
+   "cpus": 16,
+   "elapsed": "12:13:30",
+   "end": "2026-12-10T06:40:33Z",
+   "job": "24751066",
+   "max_rss_bytes": 31071249408,
+   "memory_reserved": "64G",
+   "start": "2026-12-09T18:27:03Z",
+   "state": "COMPLETED, exit 0"
+  },
+  "note": "the scheduler accounting prints local CET (UTC+1) without a zone suffix; the full-run start and end above are those local times minus one hour; the record's history has a placeholder submission time for the full run and two pilot entries out of order; none of it is shipped",
+  "pilot": {
+   "cgroup_peak_GB": 6.05,
+   "completed": "2026-12-09T18:02:10Z",
+   "cpus": 8,
+   "job": "24748824",
+   "memory_reserved": "32G",
+   "submitted": "2026-12-09T17:33:15Z"
+  }
+ },
+ "code_by_product": {
+  "fit148.pkl (column 16, 152 functions)": {
+   "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+   "fitK.py": "90534ae19a7f6c01361d54c45018d9e58e30c6dc6609b8781998ff3618b8fb49"
+  },
+  "spin148.pkl (columns 19 and c', 114 functions)": {
+   "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+   "fitK.py": "90534ae19a7f6c01361d54c45018d9e58e30c6dc6609b8781998ff3618b8fb49"
+  },
+  "statement": "both products come from the same fitK.py and chainK.py, byte-identical copies (same SHA-256) of the native-84 producer's chain scripts, kept in the native-148 producer directory together with their copy record"
+ },
+ "costs_kept_separate": {
+  "independent_review_local": "about 13,800 s single-thread: own chain evaluations 11,386 s (9 points), IBP identity check 2,304 s, the rest about 120 s; at most two workers, 1.5 GB each; no cluster job",
+  "producer_cluster": "full run 16 CPUs, 12:13:30 wall, 56.8 CPU-h, max RSS 30.3 GB (cgroup peak 33.0 GB); pilot 8 CPUs about 28 min (6.05 GB); attempt 1 cancelled after about 21 min without computation; cost-free allocation",
+  "producer_local": "one-prime cross-check reruns 42-95 s each at <= 2.3 GB; contraction, spin, S95 and closed form controls a few seconds each",
+  "release": "measured on the clean archive; see clean-replay.json"
+ },
+ "fixtures": {
+  "coefficients.json.gz": "8134ab3b227d8b3e6bd7a6924b78eae7cbed2cc18a7f492d5c882202ffeba9f5",
+  "ledger.json.gz": "85b6eff9081db2eb241cf303db13455552ed8a97dc37b785ae0de132b9d0c189",
+  "paper-tables.json": "287e48cce417a3535f04d5e9fa3c4d075e8d753effc7f4c8b0a6ccbff9dfffb0",
+  "producer.json": "c904e27a7475543f7632248439db56162b3ffc512f948398224f92b99d209188",
+  "review.json": "026eead4def12a3ec3b4f3f1f9fb787820bf65bda3cd5b4d3ec54a6e3e9bc54a"
+ },
+ "private_code_pins": {
+  "census148.py": "ba76aabf756611acde735796c55bc859239ae773d6eaf865bc47bbba8061a6d7",
+  "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+  "contract148.py": "c418f9601006fec37b432cd7e606cf470f1642d733a00dc8b427a2fceff171b5",
+  "fitK.py": "90534ae19a7f6c01361d54c45018d9e58e30c6dc6609b8781998ff3618b8fb49",
+  "ledger148.py": "ed7daa4c22c995865b5350374ff53829446fcd6103f6fda4b84e538e0c1c2fd2",
+  "manifest148.py": "fc5ef1858c85eeac6ab1e5d5ab2dcce374acad138587b80d213af193586a522c",
+  "mkcfg148.py": "0e9d1b25263ba2665dfb46c87a35c6eca91a1caaacf3bf8cffb447cf7a9fabdc",
+  "planK.py": "8b22d017c680a584fd700ad71bc92bbca20011f279b4277f33ac32ddf4dbfb76",
+  "scalar148.py": "5e545c14f9a52e94559283a8c5f9a71c652c018b663145a45b1d632bec9b95dc",
+  "sharepolesK.py": "255bac25db067523295212b05690a06bbca1b90e9df3e278914a598579c6c814",
+  "xcheckK.py": "872754073306917bd8f515113eed4eba589d5f60ac3cb5c974d09de82d8789f1"
+ },
+ "private_defects_not_edited": [
+  "the cluster check stages s43/s44 omit the empty MUTATE slot (job script); the check script exits 0 after an error and the job gated only s01/s22, so both stages were marked done holding an error and no comparison",
+  "the handoff's disclosure of that failure ('two engine threads, cause not identified') is wrong; corrected here",
+  "the handoff says both local replacements ran at two primes; x-kalt-defaultplans ran at one",
+  "the handoff's open item on the 149/101 overlap is outdated (X149 is a fitted function; checked here)",
+  "fit148.json carries a schema label naming native 84 (copied script); its content is native 148",
+  "the producer provenance hashes 91 files, the brief said 90 (all 91 match)",
+  "the cluster record has unlabelled local scheduler times, a placeholder time, out-of-order history entries and infrastructure names; the job script names account, partition and QOS; neither is shipped",
+  "the producer's replay script needs a temporary directory (mktemp) and private sibling directories; it is not shipped (release.py is the verifier)"
+ ],
+ "private_sources_pinned": {
+  "basis.m (arXiv:2312.08131v2 anc/T1)": "fa7168145d785bdf970283720fc45a851d102572af2122be3756d788c86106a4",
+  "census148.json": "b73e227fc6bc58411955fd78a9323c91849ffdbd4614499b33e28a9197bbff17",
+  "cluster_milestone": "df42a2d80d8c3c70b07bbe483166fb0425078b6ff3d6f0d149f7c510f5c20997",
+  "fit148.pkl": "79919a258965d50e160522402d40dbbd5aeb0475d00f8700e3e39f90cf736913",
+  "job script (private: names account, partition and QOS)": "799593bd2371398797db3bd6cfa98d13b11eda9c8f4006cc5052d7d08849ca80",
+  "producer_milestone": "56d7118917bbb788e7cfb5b236618963ebaeb2d44381b92a0f902810493687a5",
+  "provenance.json (producer, 91 files)": "bf927680df2385e44f197444e7e1b2e87fb6954a9b11b26ec1d355858e0d7bf6",
+  "review_milestone": "0a0850f875093ce3f1563db89dab9414ceef522722b41bd3974554b687b57f79",
+  "spin148.json": "22dda87002b1ae46ca1459da248b63316c06c6b87ad453986a4710dac0fbf658",
+  "spin148.pkl": "29732c131ad8cbda4e77e2e90559ab012f71e8b10beca7f2942f709f376f7b9b",
+  "top148-coefficients.json.gz": "61e2bd8654268b9628e718f6e5ae05fd34d58de4cf106c7e117a45be282b16e3",
+  "top148.json": "af7322bdb6ff06f6a2d685d22794acc5b852ac6564cfda07de96a3593182efe3"
+ },
+ "public_digest_pins_requested": {
+  "files": [
+   "rows183-spinT.pkl"
+  ],
+  "statement": "the reviewer found no public pin of the total-only spin rows of source 183 (byte-identical to a private copy of another lane); pinned here by file name and SHA-256, the file stays private. The other three spinT inputs are pinned in sector247_common_four_line"
+ },
+ "public_row_union": {
+  "packages": {
+   "reduction/sector245_feed/README.md": {
+    "blob": "0c1eb43f7cb691f7b3901e6b64a9a8dace3e5010",
+    "how": "literal 'T1\\[85\\] and T1\\[86\\]'",
+    "rows": [
+     85,
+     86
+    ]
+   },
+   "reduction/sector247_common_five_line/projections.json": {
+    "blob": "cd26fcb1a41a5ebb486e0c9ffe3921bc50070a5b",
+    "how": "targets[*].T1_rows",
+    "rows": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     53,
+     54,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   "reduction/sector247_common_four_line/projections.json": {
+    "blob": "f9ddb7f0d58b587de755fb9992a0b95690bbdf26",
+    "how": "scope 'onto T1[a,b] and T1[c,d]'",
+    "rows": [
+     18,
+     19,
+     25,
+     26
+    ]
+   },
+   "reduction/sector247_common_native100/projections.json": {
+    "blob": "952199d37b61a9cb13e6d9e60f33fdf1c6bd938b",
+    "how": "structure.target.T1_rows",
+    "rows": [
+     9,
+     10
+    ]
+   },
+   "reduction/sector247_common_native149_101/projections.json": {
+    "blob": "9fbed551a65cfac4dea337a95ad87e1e430f0a56",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     17,
+     22
+    ]
+   },
+   "reduction/sector247_common_native165/projections.json": {
+    "blob": "99f5b8e4f468cc2b78b4588a6077323bd7b8a420",
+    "how": "structure.T1_rows",
+    "rows": [
+     23,
+     24
+    ]
+   },
+   "reduction/sector247_common_native23_86/projections.json": {
+    "blob": "dc3d7ab8e0bacb069c71fdb5594e22486719c967",
+    "how": "structure.targets[*].T1_rows",
+    "rows": [
+     20,
+     21
+    ]
+   },
+   "reduction/sector247_common_native84/projections.json": {
+    "blob": "07f79f75016e278217ded1f6315ea1699ec6f94c",
+    "how": "structure.target.T1_rows",
+    "rows": [
+     5,
+     6
+    ]
+   },
+   "reduction/sector247_feed/README.md": {
+    "blob": "6837179bf558b0f5e72e04328fb8c4c1e19efc1e",
+    "how": "literal 'Fixed T1\\[78\\]\\+T1\\[79\\] contribution'",
+    "rows": [
+     78,
+     79
+    ]
+   }
+  },
+  "parent": "29ac0519c262e137bd5dd17596503ced90519e31",
+  "parent_subject": "massless-host bubble insertions: correct the C2 search statement in review/RECORD.md",
+  "public_count_at_parent": 34,
+  "public_rows_at_parent": [
+   5,
+   6,
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "statement": "counted from the Git objects at the parent (tracked projections and READMEs of every released native-247 row package; an unknown package stops the count); private or in-review work is never counted"
+ },
+ "schema": "ttH-common247-native148-provenance-v1",
+ "timestamps_utc": {
+  "producer_milestone": "2026-12-10T06:53:58Z",
+  "review_criteria_frozen": "2026-12-10T07:35Z",
+  "review_milestone": "2026-12-10T09:55Z"
+ }
+}

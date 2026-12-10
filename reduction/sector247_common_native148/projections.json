@@ -1,0 +1,1944 @@
+{
+ "argument_list_controls": {
+  "MUTATE slot left out (the cluster job line)": {
+   "argv": [
+    "default",
+    "1210039931",
+    "13,901"
+   ],
+   "error": "xcheck: 3 argument slots given, exactly 4 required (RUNSET MUTATE PRIMES EPS; an empty MUTATE must be passed as ''): a slot is missing, so the list would be shifted",
+   "fatal": true
+  },
+  "a 4-bit prime with eps = 13": {
+   "argv": [
+    "default",
+    "",
+    "13",
+    "13"
+   ],
+   "error": "xcheck: prime 13 is too small for a fresh-field check (needs > 40 bits)",
+   "fatal": true
+  },
+  "a point without a pinned record": {
+   "argv": [
+    "default",
+    "",
+    "1152921504606846883",
+    "13"
+   ],
+   "error": "xcheck: no pinned fresh-field record for default at (prime, eps) [(1152921504606846883, 13)]",
+   "fatal": true
+  },
+  "correct list": {
+   "argv": [
+    "default",
+    "",
+    "2305843009213693951",
+    "271828"
+   ],
+   "cells_equal": "152/152",
+   "fatal": false
+  },
+  "eps = 0 mod p": {
+   "argv": [
+    "default",
+    "",
+    "2305843009213693951",
+    "2305843009213693951"
+   ],
+   "error": "xcheck: eps = 2305843009213693951 is 0 mod 2305843009213693951: the regulator is not invertible",
+   "fatal": true
+  },
+  "primes 13 and 901 (901 = 17 * 53)": {
+   "argv": [
+    "default",
+    "",
+    "901",
+    "271828"
+   ],
+   "error": "xcheck: 901 is not prime (901 = 17 * 53)",
+   "fatal": true
+  },
+  "shifted into a fourth slot (MUTATE = a prime)": {
+   "argv": [
+    "default",
+    "1210039931",
+    "13,901",
+    "13,1234567,98765431,901"
+   ],
+   "error": "xcheck: MUTATE '1210039931' is not a mutation ('' or double/omit/only + a parent): the argument list is shifted",
+   "fatal": true
+  }
+ },
+ "class_split": {
+  "n_l^0": {
+   "amplification_of_a_bias_in_the_direct_class_only": "2.165e-1",
+   "amplification_of_a_bias_in_the_induced_class_only": "1.216e0",
+   "exp_direct": "-3.846729429e-3",
+   "exp_induced": "2.161554366e-2",
+   "exp_total": "1.776881424e-2",
+   "exp_total_over_induced": "8.220e-1",
+   "raw_direct": "-3.927631569e-3",
+   "raw_induced": "2.058131968e-2",
+   "raw_total": "1.665368811e-2"
+  },
+  "n_l^1": {
+   "amplification_of_a_bias_in_the_direct_class_only": "1.499e-1",
+   "amplification_of_a_bias_in_the_induced_class_only": "8.501e-1",
+   "exp_direct": "1.301771476e-4",
+   "exp_induced": "7.381059699e-4",
+   "exp_total": "8.682831175e-4",
+   "exp_total_over_induced": "1.176e0",
+   "raw_direct": "3.598827494e-4",
+   "raw_induced": "3.871566579e-4",
+   "raw_total": "7.470394073e-4"
+  },
+  "statement": "no strong cancellation between the classes: a relative bias confined to one class moves the exp total by at most 1.22e0 times that bias; a bias common to all classes rescales the total. Neither kind of bias of the binary64 numerator inputs is bounded"
+ },
+ "closed_form_sunset": {
+  "controls_must_fail": {
+   "s = -u (the producer's rejected Q^2 = -v34)": {
+    "by_source_and_row": {
+     "bank T1[7]": "1.0105e1",
+     "bank T1[8]": "4.3659e0",
+     "s0 T1[7]": "1.0105e1",
+     "s0 T1[8]": "4.3659e0",
+     "s4 T1[7]": "1.0105e1",
+     "s4 T1[8]": "4.3659e0"
+    },
+    "fails": true,
+    "max_relative_by_source_and_row": {
+     "bank T1[7]": "1.0105e1",
+     "bank T1[8]": "4.3659e0",
+     "s0 T1[7]": "1.0105e1",
+     "s0 T1[8]": "4.3659e0",
+     "s4 T1[7]": "1.0105e1",
+     "s4 T1[8]": "4.3659e0"
+    },
+    "min_over_sources_and_rows": "4.366e0"
+   },
+   "s = 1 - u": {
+    "by_source_and_row": {
+     "bank T1[7]": "1.0551e1",
+     "bank T1[8]": "4.4299e0",
+     "s0 T1[7]": "1.0551e1",
+     "s0 T1[8]": "4.4299e0",
+     "s4 T1[7]": "1.0551e1",
+     "s4 T1[8]": "4.4299e0"
+    },
+    "fails": true,
+    "max_relative_by_source_and_row": {
+     "bank T1[7]": "1.0551e1",
+     "bank T1[8]": "4.4299e0",
+     "s0 T1[7]": "1.0551e1",
+     "s0 T1[8]": "4.4299e0",
+     "s4 T1[7]": "1.0551e1",
+     "s4 T1[8]": "4.4299e0"
+    },
+    "min_over_sources_and_rows": "4.430e0"
+   },
+   "s = u (no m_t^2)": {
+    "by_source_and_row": {
+     "bank T1[7]": "6.6205e-1",
+     "bank T1[8]": "2.2907e-1",
+     "s0 T1[7]": "6.6205e-1",
+     "s0 T1[8]": "2.2907e-1",
+     "s4 T1[7]": "6.6205e-1",
+     "s4 T1[8]": "2.2907e-1"
+    },
+    "fails": true,
+    "max_relative_by_source_and_row": {
+     "bank T1[7]": "6.6205e-1",
+     "bank T1[8]": "2.2907e-1",
+     "s0 T1[7]": "6.6205e-1",
+     "s0 T1[8]": "2.2907e-1",
+     "s4 T1[7]": "6.6205e-1",
+     "s4 T1[8]": "2.2907e-1"
+    },
+    "min_over_sources_and_rows": "2.291e-1"
+   },
+   "uncrossed chart s = 1 + u'": {
+    "by_source_and_row": {
+     "bank T1[7]": "2.9785e-1",
+     "bank T1[8]": "1.0835e-1",
+     "s0 T1[7]": "2.9785e-1",
+     "s0 T1[8]": "1.0835e-1",
+     "s4 T1[7]": "2.9785e-1",
+     "s4 T1[8]": "1.0835e-1"
+    },
+    "fails": true,
+    "max_relative_by_source_and_row": {
+     "bank T1[7]": "2.9785e-1",
+     "bank T1[8]": "1.0835e-1",
+     "s0 T1[7]": "2.9785e-1",
+     "s0 T1[8]": "1.0835e-1",
+     "s4 T1[7]": "2.9785e-1",
+     "s4 T1[8]": "1.0835e-1"
+    },
+    "min_over_sources_and_rows": "1.083e-1"
+   }
+  },
+  "i0_side": "s < 0: the sunset is real and has no cut here, so the i0 side plays no role (no side control)",
+  "method": "Gamma functions x 2F1 (1/z transformation for |s| > 1: real logarithm for s < -1, +i0 above threshold), Cauchy contour |eps| = 1/10 with 64 points, 52 digits; measure d^Dl/(i pi^{D/2}) per loop, m_t = 1, no exp(gamma eps)",
+  "metric": "max over weights 0..4 of |closed form - table| / max(1, |table|) (complex modulus)",
+  "physical": {
+   "bank T1[7]": "3.720e-31",
+   "bank T1[8]": "6.460e-32",
+   "max_abs_eps^-2_eps^-1": "2.30e-45",
+   "s0 T1[7]": "3.783e-30",
+   "s0 T1[8]": "8.297e-31",
+   "s4 T1[7]": "4.162e-28",
+   "s4 T1[8]": "1.809e-28"
+  },
+  "producer_scalar_check": {
+   "scalar148": "4.162e-28",
+   "scalar148-rejected-minus": "9.267",
+   "scalar148-rejected-uncrossed": "0.2978",
+   "statement": "the producer's own closed-form check agrees and both of its rejected virtualities fail; its rejected-variant figures keep the physical row prefactors, so they are not equal to the controls above, which move the prefactors with s"
+  },
+  "review_feynman_parameter_sunset": {
+   "crossed_max_scaled": "7.73e-29",
+   "method": "Feynman-parameter quadrature, Cauchy N=96 r=0.15, dps 44",
+   "rows_swapped_max_scaled": "1.35",
+   "uncrossed_max_scaled_by_row": {
+    "T1[7]": "7.88e-47",
+    "T1[8]": "3.25e-34"
+   },
+   "uncrossed_metric_agrees_to_5e-3": true
+  }
+ },
+ "comparisons": {
+  "eps^-4_from_Y_only": "exact: the X148 contribution at eps^-4 is 0 for every flavour and class",
+  "producer_printed_numbers": {
+   "compared": 132,
+   "max_relative_difference": "4.07e-16",
+   "scope": "Born s4 and s0 orders eps^-4..eps^0, exp finite s4 and s0, T1[7]/T1[8] split; total, induced, direct; both flavours (printed to 16 digits)"
+  },
+  "producer_s4_minus_s0_and_bound_figures": {
+   "compared": 36,
+   "scope": "max_k |Born s4 - s0| and max_k |z s4 - z s0| for all three classes; the propagated T1 bound (finite Born and complex, every order) for total and induced; the producer's direct-class bound is total + induced, below",
+   "tolerance": "1e-3 relative (printed to 5 digits)"
+  },
+  "propagated_bound_convention": {
+   "n_l^0": {
+    "bound_from_the_direct_coefficients_themselves": "1.9221e-27",
+    "producer_direct_bound_equals_total_plus_induced_bounds": "5.5815e-27"
+   },
+   "n_l^1": {
+    "bound_from_the_direct_coefficients_themselves": "2.1977e-28",
+    "producer_direct_bound_equals_total_plus_induced_bounds": "4.2070e-28"
+   }
+  },
+  "reconstruction_margin": {
+   "main": "185.59 bits",
+   "spin": "206.84 bits"
+  },
+  "review_contraction_values": {
+   "columns": [
+    "n_l^0|direct",
+    "n_l^0|induced",
+    "n_l^0|total",
+    "n_l^1|direct",
+    "n_l^1|induced",
+    "n_l^1|total"
+   ],
+   "compared": 100,
+   "max_relative_difference": "9.58e-20",
+   "tolerance": "1e-18 relative (the review prints about 20 digits)"
+  },
+  "review_corruption_contractions": {
+   "compared": 60,
+   "controls": [
+    "rows 7 <-> 8 swapped",
+    "X sign flipped",
+    "Y sign flipped"
+   ],
+   "max_relative_difference": "4.07e-20"
+  },
+  "review_headline_values": {
+   "compared": 4,
+   "tolerance": "1e-15 relative (printed to 17 digits)"
+  },
+  "spin_orientation_vs_producer": {
+   "compared": 12,
+   "max_relative_difference": "0"
+  },
+  "spin_orientation_vs_review": {
+   "compared": 11,
+   "max_relative_difference": "0",
+   "quantization_review_max_abs": "3.075e-29"
+  }
+ },
+ "conventions": {
+  "classes": "total = all weighted 247 words; induced = eight-line upper-row tails; direct = total - induced (exact)",
+  "column": "16 = Born route A",
+  "directions": "X148 = T1[7]/eps^2 = (1+v34) W37, Y148 = T1[8]/eps^2 = 2 W37 - v34 W57",
+  "flavours": "n_l^1 = D0937 + D0939 (per light flavour), n_l^0 = D0496",
+  "measure_exp": "whole Laurent series times e^{2 gamma_E eps}",
+  "measure_raw": "d^Dk/(i pi^{D/2}) per loop, D = 4 - 2 eps; native phase -i/[(16 pi^2)^2 m_t]",
+  "observable": "bare unaveraged 2 Re sum_h B_h^dagger G M_h in GeV^-2, g_s = |g_Htt| = 1",
+  "scale": "m_t = mu = 173.3 GeV (decimal), archived 500 GeV event, crossed paper chart (m_t = 1)",
+  "sources": "s4 = D0409-matched transport, s0 = independent boundary, bank = native planar bank (transport-route check with s0 lineage, NOT an independent master source)",
+  "spin_scheme": "D0496 numerators of the central values: linear spin fit L68 through D_s = 6, 8",
+  "sunset": "s = (p1-pt)^2 = 1 + v34 = native t13 < 0: below threshold, real, no cut"
+ },
+ "coverage": {
+  "new_directions": [
+   7,
+   8
+  ],
+  "open_rows": [],
+  "parent": "29ac0519c262e137bd5dd17596503ced90519e31",
+  "public_count_after_release": "36/36",
+  "public_count_at_parent": "34/36",
+  "public_rows_after_release": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "public_rows_at_parent": [
+   5,
+   6,
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "statement": "T1[7] and T1[8] are two of the six three-line directions below T1 223; no row remains open in the count of directions of the complete 247 row; counted from the Git objects of the released packages at the parent; in-progress private work is never counted. A direction count, not an amplitude: other parents feed the same rows"
+ },
+ "disclosure_i_cluster_crosschecks": {
+  "cause": "their job lines omit the empty MUTATE slot that every other cross-check call passes, so the check script read MUTATE = '1210039931' (a no-op string), PRIMES = [13, 901] and its default eps list [13, 1234567, 98765431, 901]. At p = 13 the regulator eps = 13 is 0 mod p and an inverse fails ('base is not invertible'); 901 = 17 * 53 is not prime. The script recorded the error and exited 0, and the job gated only two other stages, so both stages were marked done while holding an error and no comparison. It was not a two-thread transient (the handoff's wording is wrong).",
+  "every_other_check_ran_with_its_intended_arguments": "the main, alternate-plan and k-alt cross-checks (3 primes x 4 eps), the known answers and all 16 negatives (prime 1210039931, eps 13 and 901, intended MUTATE) record their intended lists (checked above)",
+  "fix_in_this_package": "release.py xcheck takes RUNSET MUTATE PRIMES EPS with all four slots required; a missing slot, a MUTATE that is not a mutation, a composite or small prime, eps = 0 mod p or a point without a pinned record stops with an error and exit status 1, and a result passes only if every compared cell is equal (argument_list_controls)",
+  "local_reruns": {
+   "x-kalt-defaultplans-p62": "304/304 at p = 4611686018427387761, eps 13, 901",
+   "x-order-p31-local": "304/304 at p = 1210039931, eps 13, 901",
+   "x-order-p62": "304/304 at p = 4611686018427387761, eps 13, 901"
+  },
+  "not_rerun_on_the_cluster": true,
+  "recorded": {
+   "x-kalt-defaultplans": {
+    "compared": 0,
+    "eps": [
+     "13",
+     "1234567",
+     "98765431",
+     "901"
+    ],
+    "error": "ValueError('base is not invertible for the given modulus')",
+    "mutate": "1210039931",
+    "primes": [
+     "13",
+     "901"
+    ]
+   },
+   "x-order": {
+    "compared": 0,
+    "eps": [
+     "13",
+     "1234567",
+     "98765431",
+     "901"
+    ],
+    "error": "ValueError('base is not invertible for the given modulus')",
+    "mutate": "1210039931",
+    "primes": [
+     "13",
+     "901"
+    ]
+   }
+  },
+  "substitute": "the reviewer's fresh-field ledger (primes 2^61-1 and 1152921504606846883, eps 271828 and 314159265; 1368/1368 cells; both 247 orderings and the alternate plans), shipped as a pinned fixture and re-checked here",
+  "what_failed": "the cluster cross-checks s43 (k-alt rows and mids with the default new plans) and s44 (another processing order of the mids)",
+  "what_it_does_not_replace": "the two specific configurations: the mixed one (k-alt rows and mids with the default new plans) and the other processing order of the mids. The reviewer's driver uses its own interleaved order, the k-alt runs use the k-alt plans and the alternate run the alternate plans. For those two configurations only the producer's local reruns exist: the other processing order at p = 4611686018427387761 and at p = 1210039931; the mixed k-alt/default-plans configuration only at p = 4611686018427387761 (one run, not two as the handoff says)",
+  "what_the_substitute_replaces": "the purpose of s43/s44: exact agreement of the complete class across a different 247 ordering (k-alt) and across different plans, at primes outside the fit"
+ },
+ "disclosures": {
+  "anchors": "no external anchor of the complete-class coefficient on T1[7], T1[8]; the part of the 246, 245 and 183 contributions that passes through the last four-line -> 148 step (212/180/150/149 -> 148) has internal checks only (exact IBP identities, ordering independence, alternate plans, fresh fields)",
+  "cluster_crosschecks": "their job lines omit the empty MUTATE slot that every other cross-check call passes, so the check script read MUTATE = '1210039931' (a no-op string), PRIMES = [13, 901] and its default eps list [13, 1234567, 98765431, 901]. At p = 13 the regulator eps = 13 is 0 mod p and an inverse fails ('base is not invertible'); 901 = 17 * 53 is not prime. The script recorded the error and exited 0, and the job gated only two other stages, so both stages were marked done while holding an error and no comparison. It was not a two-thread transient (the handoff's wording is wrong).",
+  "numerator_bias": "a common degree-0/1 bias of the binary64 numerator inputs is unbounded (the transport bound covers the masters only)",
+  "reconstruction_margin": "log2(M / 2 H^2) = 185.59 bits (main), 206.84 bits (spin) for the shipped functions; held-out stability primes, four fresh primes per fit and the review's fresh-field cells all agree",
+  "scope": "one fixed event with binary64 inputs; exact in eps at fixed kinematics, not a function of kinematics",
+  "spin_inputs": "the spin fit's source rows are total-only; no induced/direct split of spin or orientation"
+ },
+ "double_counting": {
+  "never_add_to_this_class": {
+   "D0409 S95 / complete-215 rows 7, 8": "another graph (used here only as a rotation and master anchor)",
+   "native-220 rank-six table rows 7, 8": "another parent, disjoint words",
+   "sector247_feed whole-word diagnostic": "the released sector247_feed '17 lower directions' diagnostic contains the from215 S84 share of this row (equal to the review's from215 share at fresh primes, checked above)",
+   "single-parent shares": "from246, from245, from215, from183 are ordering-dependent routing ledgers contained in the complete class (they differ between the two 247 orderings while the class does not); never add one to the class, to each other across orderings, or to any other result"
+  },
+  "other_247_projections": "the released four-line, five-line, native23_86, native149_101, native165, native100 and native84 packages share intermediate functions with this chain (identical, checked above) but project onto other rows",
+  "review_list": [
+   "single-parent shares",
+   "sector247_feed whole-word 17-lower-direction diagnostic (contains the from215 S84 share)",
+   "D0409 S95/complete-215 rows 7/8 (other graph)",
+   "native-220 rank-six table rows 7/8 (other parent)"
+  ]
+ },
+ "fresh_field_ledger": {
+  "negative_controls_fresh_field": {
+   "double183": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "double215": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "double245": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "double246": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "mixed: default shares 215, 183 + k-alt shares 246, 245": [
+    "32/32 differ"
+   ],
+   "mixed: default shares 246, 245 + k-alt shares 215, 183": [
+    "32/32 differ"
+   ],
+   "omit183": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "omit215": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "omit245": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "omit246": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "only183": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "only215": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "only245": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ],
+   "only246": [
+    "32/32 differ (default)",
+    "32/32 differ (kalt)"
+   ]
+  },
+  "ordering_dependence": {
+   "all": "32/32 equal (k vs k-alt)",
+   "from183": "0/32 equal (k vs k-alt)",
+   "from215": "0/32 equal (k vs k-alt)",
+   "from245": "0/32 equal (k vs k-alt)",
+   "from246": "0/32 equal (k vs k-alt)"
+  },
+  "runs": {
+   "alt-p60": {
+    "cells_equal": "152/152",
+    "eps": [
+     "271828"
+    ],
+    "functions": 19,
+    "prime": "1152921504606846883",
+    "set": "alt",
+    "single_parent_shares": false
+   },
+   "def-p60-sh": {
+    "cells_equal": "304/304",
+    "eps": [
+     "271828",
+     "314159265"
+    ],
+    "functions": 19,
+    "prime": "1152921504606846883",
+    "set": "default",
+    "single_parent_shares": true
+   },
+   "def-p61-e1": {
+    "cells_equal": "152/152",
+    "eps": [
+     "271828"
+    ],
+    "functions": 19,
+    "prime": "2305843009213693951",
+    "set": "default",
+    "single_parent_shares": false
+   },
+   "def-p61-e2": {
+    "cells_equal": "152/152",
+    "eps": [
+     "314159265"
+    ],
+    "functions": 19,
+    "prime": "2305843009213693951",
+    "set": "default",
+    "single_parent_shares": false
+   },
+   "kalt-p60-sh": {
+    "cells_equal": "304/304",
+    "eps": [
+     "271828",
+     "314159265"
+    ],
+    "functions": 19,
+    "prime": "1152921504606846883",
+    "set": "kalt",
+    "single_parent_shares": true
+   },
+   "kalt-p61": {
+    "cells_equal": "304/304",
+    "eps": [
+     "271828",
+     "314159265"
+    ],
+    "functions": 19,
+    "prime": "2305843009213693951",
+    "set": "kalt",
+    "single_parent_shares": false
+   }
+  },
+  "scope": "an EXTRACT of the independent review's fresh-field evaluations (its own eliminator and driver on the stored plan IBP systems): every shipped column-16 function is re-evaluated here modulo primes that no producer record uses and must agree with every recorded value; the spin fit has no fresh-field ledger of the review (its fresh primes and the exact spin overlaps below cover it)",
+  "shares_statement": "the complete class is the same in both 247 orderings; every single-parent share differs between them: shares are an ordering-dependent ledger, never physical",
+  "sum_of_four_shares_equals_class": "480/480",
+  "total": "1368/1368",
+  "w_basis_route": "400/400"
+ },
+ "independent_review": {
+  "credit": "Claude Opus 5.5, fresh context, separate account, single-model review",
+  "not_verified_by_the_review": "the per-parent share pole statements (the eps^-3 cancellation between the 246 and 183 shares) at Laurent level; the review verified the complete class's lowest order and the ordering dependence of the shares",
+  "reach": "own modular eliminator and driver on the stored plan IBP systems at two fresh primes and two regulators (1368/1368 fit cells, both orderings, alternate plans), own IBP-identity check of 72,926 sampled rows of all 30 plans (0 failures), own Feynman-parameter sunset, own S95 anchor and contraction; the 247-row inputs (source rows and MU definitions) are released upstream fixtures and were not re-derived",
+  "unanchored": "the 246/245/183 contributions through the final four-line -> 148 step beyond the released intermediate functions (internal checks only)",
+  "verdict": "RELEASE AFTER THE LISTED FIXES (science passes; fixes are disclosure and packaging)"
+ },
+ "literal_basis": {
+  "W37": [
+   0,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "W57": [
+   0,
+   0,
+   2,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "one_plus_u": "-3963452720962105/2251799813685248",
+  "raw_directions": {
+   "X148": "(-3963452720962105/2251799813685248) I(0, 0, 1, 0, 2, 0, 0, 2)",
+   "Y148": "(2) I(0, 0, 1, 0, 2, 0, 0, 2) + (6215252534647353/2251799813685248) I(0, 0, 2, 0, 2, 0, 0, 1)"
+  },
+  "released_D0409_linear_map": {
+   "S84_37": "W37 (exact, through the literal rows)",
+   "S84_57": "W57 (exact, through the literal rows)",
+   "exact_inverse_of_the_literal_rows": true
+  },
+  "rows": {
+   "T1[7]": "Topology[{0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0}, Insertion[(ep^2*(mTsq + v34))/(z3*z7)]]",
+   "T1[8]": "Topology[{0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0}, Insertion[(ep^2*((2*mTsq)/z3 - v34/z5))/z7]]"
+  },
+  "sunset_powers_massive_l1l2_l2line": {
+   "W37": [
+    2,
+    1,
+    2
+   ],
+   "W57": [
+    1,
+    2,
+    2
+   ]
+  },
+  "u_crossed": "-6215252534647353/2251799813685248",
+  "u_symbol": "v34",
+  "u_uncrossed_native_chart": "-5230258092897425/2251799813685248",
+  "virtuality": {
+   "K2_from_native_event": "-3963452720962105/2251799813685248",
+   "K_in_native_basis_k1_k2_pt_ptb": [
+    "-1",
+    "0",
+    "1",
+    "0"
+   ],
+   "below_threshold": true,
+   "decimal": "-1.7601265871301419175e0",
+   "equals_native_invariants": [
+    "t13"
+   ],
+   "equals_one_plus_u_crossed": true,
+   "invariant_convention_vs_explicit_momenta_max_rel": "4.3e-16",
+   "one_plus_u_uncrossed": "-2978458279212177/2251799813685248",
+   "sunset": "massive rho3 (l1+p1+p2), massless rho5 (l1+l2) and rho7 (l2+p5): external momentum K = p1+p2+p5",
+   "uncrossed_equals_native_invariants": [
+    "t14"
+   ]
+  }
+ },
+ "lowest_orders": {
+  "lowest_orders": {
+   "X148|n_l^0|induced": -2,
+   "X148|n_l^0|total": -2,
+   "X148|n_l^1|induced": -2,
+   "X148|n_l^1|total": -2,
+   "Y148|n_l^0|induced": -2,
+   "Y148|n_l^0|total": -2,
+   "Y148|n_l^1|induced": -2,
+   "Y148|n_l^1|total": -2
+  },
+  "statement": "X148 and Y148 both start at eps^-2; with T1[7], T1[8] starting at eps^2 the Born series starts at eps^-4 and needs T1 weights 0..4 through eps^0. Weight 0 of T1[7] is exactly zero, so the eps^-4 term comes from Y148 = T1[8]/eps^2 only (checked exactly below)"
+ },
+ "mass_control": {
+  "binary64_mt_exact": "3048725841497293/17592186044416",
+  "decimal_mt": "1733/10",
+  "relative_change_of_prefactor": "-6.56011758347e-17",
+  "scope": "only the explicit 1/m_t of the native phase changes; numerator packets, chart, coefficients and masters are fixed; not a bound on any other binary64 effect of the numerators",
+  "signed_shift_binary64_minus_decimal": {
+   "n_l^0": {
+    "finite_exp": "-1.16566e-18",
+    "finite_raw": "-1.09250e-18"
+   },
+   "n_l^1": {
+    "finite_exp": "-5.69604e-20",
+    "finite_raw": "-4.90067e-20"
+   }
+  }
+ },
+ "masters": {
+  "explicit_zeros": {
+   "bank": {
+    "T1[7]_w0": "0",
+    "T1[8]_w0": "-1.00000000000e0",
+    "max_abs_imaginary_part_w0_4": "3.09e-33"
+   },
+   "s0": {
+    "T1[7]_w0": "0",
+    "T1[8]_w0": "-1.00000000000e0",
+    "max_abs_imaginary_part_w0_4": "0"
+   },
+   "s4": {
+    "T1[7]_w0": "0",
+    "T1[8]_w0": "-1.00000000000e0",
+    "max_abs_imaginary_part_w0_4": "0"
+   }
+  }
+ },
+ "negative_controls": {
+  "agreement_with_the_producer_controls_max_rel": "3.97e-16",
+  "bank": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "2.16155436640e-2",
+     "finite_raw": "2.05813196828e-2",
+     "relative_move_from_central": "1.79e-28",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "1.77688142353e-2",
+     "finite_raw": "1.66536881137e-2",
+     "relative_move_from_central": "1.85e-28",
+     "reproduces_the_producer_control": true
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "7.38105969867e-4",
+     "finite_raw": "3.87156657903e-4",
+     "relative_move_from_central": "1.40e-27",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "8.68283117510e-4",
+     "finite_raw": "7.47039407304e-4",
+     "relative_move_from_central": "4.26e-28",
+     "reproduces_the_producer_control": true
+    }
+   }
+  },
+  "flipX": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "-3.26986689244e-2",
+     "finite_raw": "-1.77485430364e-2",
+     "relative_move_from_central": "1.86e0",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "-2.45238044303e-2",
+     "finite_raw": "-1.27176771826e-2",
+     "relative_move_from_central": "1.76e0",
+     "reproduces_the_producer_control": true
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "-6.29360902609e-4",
+     "finite_raw": "-8.75392896609e-4",
+     "relative_move_from_central": "3.26e0",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "-4.48171202560e-4",
+     "finite_raw": "-5.01286401467e-4",
+     "relative_move_from_central": "1.67e0",
+     "reproduces_the_producer_control": true
+    }
+   }
+  },
+  "flipY": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "3.26986689244e-2",
+     "finite_raw": "1.77485430364e-2",
+     "relative_move_from_central": "1.38e-1",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "2.45238044303e-2",
+     "finite_raw": "1.27176771826e-2",
+     "relative_move_from_central": "2.36e-1",
+     "reproduces_the_producer_control": true
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "6.29360902609e-4",
+     "finite_raw": "8.75392896609e-4",
+     "relative_move_from_central": "1.26e0",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "4.48171202560e-4",
+     "finite_raw": "5.01286401467e-4",
+     "relative_move_from_central": "3.29e-1",
+     "reproduces_the_producer_control": true
+    }
+   }
+  },
+  "rowswap": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "1.37971773304e-1",
+     "finite_raw": "1.22451365449e-1",
+     "relative_move_from_central": "4.95e0",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "1.39142159378e-1",
+     "finite_raw": "1.25860432020e-1",
+     "relative_move_from_central": "6.56e0",
+     "reproduces_the_producer_control": true
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "4.54984673176e-3",
+     "finite_raw": "3.75935954960e-3",
+     "relative_move_from_central": "8.71e0",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "3.54264361270e-3",
+     "finite_raw": "2.83397193762e-3",
+     "relative_move_from_central": "2.79e0",
+     "reproduces_the_producer_control": true
+    }
+   }
+  },
+  "statement": "uncrossed chart (u -> u' of the native chart in the T1[7]/T1[8] directions), sign flip of X148 or Y148, and the T1 row swap 7 <-> 8 each move the finite values by > 0.1 %; the bank masters (transport-route check, s0 lineage) do not. All five reproduce the producer's own control contractions to binary64 printing precision; the swap and both flips also reproduce the reviewer's own contractions (comparisons)",
+  "uncrossed": {
+   "n_l^0": {
+    "induced": {
+     "finite_exp": "2.71653670226e-2",
+     "finite_raw": "2.50344472013e-2",
+     "relative_move_from_central": "2.16e-1",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "2.25614611691e-2",
+     "finite_raw": "2.03556199660e-2",
+     "relative_move_from_central": "2.22e-1",
+     "reproduces_the_producer_control": true
+    }
+   },
+   "n_l^1": {
+    "induced": {
+     "finite_exp": "1.13181227830e-3",
+     "finite_raw": "6.71016672999e-4",
+     "relative_move_from_central": "7.33e-1",
+     "reproduces_the_producer_control": true
+    },
+    "total": {
+     "finite_exp": "1.19322553341e-3",
+     "finite_raw": "1.02024332447e-3",
+     "relative_move_from_central": "3.66e-1",
+     "reproduces_the_producer_control": true
+    }
+   }
+  }
+ },
+ "not_established": [
+  "nothing bounds a bias of the binary64 numerator inputs (common degree-0/1 or class-specific)",
+  "the induced/direct split of the spin and orientation effects (spin inputs total-only)",
+  "a helicity split (columns 0-15 not computed)",
+  "eps^1 (needs T1 weight 5)",
+  "a second kinematic point (one archived event only)",
+  "an external anchor of the complete-class coefficient on T1[7], T1[8] (the closed form, the S95 anchor, the D0409 map, the bank and the sector247_feed 215 share fix masters, conventions and one share only)",
+  "the per-parent share pole statements at Laurent level (not re-verified by the review)",
+  "no amplitude and no per-row sum: other parents feed T1[7] and T1[8]"
+ ],
+ "orders": "poles eps^-4..eps^-1 and the finite part are complete (T1 weights 0..4); eps^1 would need T1 weight 5, which is not tabulated, so the finite order is the highest available",
+ "overlaps_with_released_fixtures": {
+  "X149_identity": {
+   "c17": "11821021989479395/2251799813685248 (qsq + v12 - v34 from the literal T1[17] on the crossed chart)",
+   "cells_equal": "56/56",
+   "control_X149_times_c17": "0/8 equal (must be 0)",
+   "statement": "X149, the coefficient of I149(D3^2) = T1[17]/(eps^3 c17) fitted inside this chain, is identical to the released 149/101 coefficient of the same direction (column 16 and spin columns); this replaces the producer's open item on the 149/101 overlap"
+  },
+  "cell_counts_match_review": {
+   "149/101": 98,
+   "165": 28,
+   "23/86": 56,
+   "4L": 16,
+   "5L": 120,
+   "fit84(sibling)": 96,
+   "spin84(sibling)": 72
+  },
+  "five_line_151": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A151",
+    "B151"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "five_line_181": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A181",
+    "B181"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "five_line_213": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A213",
+    "B213"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "five_line_214": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A214",
+    "B214"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "five_line_244": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A244",
+    "B244"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "five_line_cprime0_pairing": {
+   "cells_equal": "0/20",
+   "statement": "the review's overlap file also pairs c' column 1 with the five-line 'cprime0' record and finds 0/20, as here: that record is not the c' column-1 function; the matching pairing (cprime1) is 20/20 above. The review's '806/806' therefore counts 786 equal cells of 806 compared, the 20 being this non-matching pairing"
+  },
+  "four_line_212": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "X212",
+    "Y212"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "four_line_212_spin_other_functions": {
+   "functions": [
+    "A213",
+    "A214",
+    "A244",
+    "B213",
+    "B214",
+    "B244",
+    "alpha215",
+    "alpha245",
+    "beta215",
+    "beta245"
+   ],
+   "spin_columns_total": "60/60"
+  },
+  "native100": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A244",
+    "B244"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "native100_note": "the review compared 56 cells with the native-100 fit before its release (alpha/beta 245 and A/B 244); the released native-100 package ships A/B 244 (and not alpha/beta 245), compared here",
+  "native149_101": {
+   "column16_total_induced": "56/56",
+   "functions": [
+    "A151",
+    "B151",
+    "A181",
+    "B181",
+    "A213",
+    "B213",
+    "X149"
+   ],
+   "spin_columns_total": "42/42"
+  },
+  "native165": {
+   "column16_total_induced": "16/16",
+   "functions": [
+    "A181",
+    "B181"
+   ],
+   "spin_columns_total": "12/12"
+  },
+  "native23_86": {
+   "column16_total_induced": "32/32",
+   "functions": [
+    "A151",
+    "B151",
+    "A214",
+    "B214"
+   ],
+   "spin_columns_total": "24/24"
+  },
+  "native84": {
+   "column16_total_induced": "96/96",
+   "functions": [
+    "alpha245",
+    "beta245",
+    "alpha215",
+    "beta215",
+    "A244",
+    "B244",
+    "A214",
+    "B214",
+    "A213",
+    "B213",
+    "X212",
+    "Y212"
+   ],
+   "spin_columns_total": "72/72"
+  }
+ },
+ "physics": {
+  "n_l^0": {
+   "direct": {
+    "bank": {
+     "finite_exp": "-3.84672942866325573955893e-3",
+     "raw": {
+      "-1": "3.39519762720597155987459e-4",
+      "-2": "-5.58642269610843138966701e-4",
+      "-3": "2.41600481518739079970618e-4",
+      "-4": "-1.00929575645319261148857e-5",
+      "0": "-3.92763156919246170298403e-3"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "-9.35463134689348531773372e-4",
+      "-2": "-6.61973603014467524480080e-4",
+      "-3": "-4.09885722824510369257188e-5",
+      "-4": "0",
+      "0": "-4.47924871151804905710271e-3"
+     },
+     "Y148": {
+      "-1": "1.27498289740994568776083e-3",
+      "-2": "1.03331333403624385513379e-4",
+      "-3": "2.82589053801190116896337e-4",
+      "-4": "-1.00929575645319261148857e-5",
+      "0": "5.51617142325587354118678e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "3.0137e-22",
+     "-2": "1.4063e-23",
+     "-3": "2.8319e-25",
+     "-4": "2.1809e-28",
+     "0": "4.1533e-21"
+    },
+    "propagated_T1_bound_finite_born": "1.9221e-27",
+    "s0": {
+     "finite_exp": "-3.84672942866325573955893e-3",
+     "raw": {
+      "-1": "3.39519762720597155987459e-4",
+      "-2": "-5.58642269610843138966701e-4",
+      "-3": "2.41600481518739079970618e-4",
+      "-4": "-1.00929575645319261148857e-5",
+      "0": "-3.92763156919246170298403e-3"
+     }
+    },
+    "s4": {
+     "finite_exp": "-3.84672942866325573955893e-3",
+     "raw": {
+      "-1": "3.39519762720597155987459e-4",
+      "-2": "-5.58642269610843138966701e-4",
+      "-3": "2.41600481518739079970618e-4",
+      "-4": "-1.00929575645319261148857e-5",
+      "0": "-3.92763156919246170298403e-3"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "5.9930e-31",
+    "s4_minus_bank_finite_exp": "-9.4330e-31",
+    "s4_minus_bank_finite_raw": "-5.9930e-31",
+    "s4_minus_s0_born_max_all_orders": "6.2125e-31",
+    "s4_minus_s0_complex_max": "1.3424e-24",
+    "s4_minus_s0_finite_exp": "-9.7961e-31",
+    "s4_minus_s0_finite_raw": "-6.2125e-31"
+   },
+   "induced": {
+    "bank": {
+     "finite_exp": "2.16155436640058371819412e-2",
+     "raw": {
+      "-1": "7.92543984243196176775936e-4",
+      "-2": "4.29451739244190050027970e-4",
+      "-3": "-6.54032388506720929876355e-4",
+      "-4": "1.11632095350377236796460e-5",
+      "0": "2.05813196828490295851099e-2"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "6.98036147745821183287798e-3",
+      "-2": "-1.15717680731387743129937e-4",
+      "-3": "4.26490736976274212988914e-5",
+      "-4": "0",
+      "0": "1.91649313596295468479233e-2"
+     },
+     "Y148": {
+      "-1": "-6.18781749321501565610204e-3",
+      "-2": "5.45169419975577793157906e-4",
+      "-3": "-6.96681462204348351175246e-4",
+      "-4": "1.11632095350377236796460e-5",
+      "0": "1.41638832321948273718666e-3"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "5.4905e-22",
+     "-2": "2.4764e-23",
+     "-3": "3.2005e-25",
+     "-4": "2.4121e-28",
+     "0": "7.6461e-21"
+    },
+    "propagated_T1_bound_finite_born": "3.5386e-27",
+    "s0": {
+     "finite_exp": "2.16155436640058371819412e-2",
+     "raw": {
+      "-1": "7.92543984243196176775936e-4",
+      "-2": "4.29451739244190050027970e-4",
+      "-3": "-6.54032388506720929876355e-4",
+      "-4": "1.11632095350377236796460e-5",
+      "0": "2.05813196828490295851099e-2"
+     }
+    },
+    "s4": {
+     "finite_exp": "2.16155436640058371819412e-2",
+     "raw": {
+      "-1": "7.92543984243196176775936e-4",
+      "-2": "4.29451739244190050027970e-4",
+      "-3": "-6.54032388506720929876355e-4",
+      "-4": "1.11632095350377236796460e-5",
+      "0": "2.05813196828490295851099e-2"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "3.6748e-30",
+    "s4_minus_bank_finite_exp": "5.0767e-30",
+    "s4_minus_bank_finite_raw": "3.6748e-30",
+    "s4_minus_s0_born_max_all_orders": "3.8094e-30",
+    "s4_minus_s0_complex_max": "8.2313e-24",
+    "s4_minus_s0_finite_exp": "5.2333e-30",
+    "s4_minus_s0_finite_raw": "3.8094e-30"
+   },
+   "total": {
+    "bank": {
+     "finite_exp": "1.77688142353425814423822e-2",
+     "raw": {
+      "-1": "1.13206374696379333276339e-3",
+      "-2": "-1.29190530366653088938731e-4",
+      "-3": "-4.12431906987981849905736e-4",
+      "-4": "1.07025197050579756476029e-6",
+      "0": "1.66536881136565678821259e-2"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "6.04489834276886330110460e-3",
+      "-2": "-7.77691283745855267610017e-4",
+      "-3": "1.66050141517638437317266e-6",
+      "-4": "0",
+      "0": "1.46856826481114977908206e-2"
+     },
+     "Y148": {
+      "-1": "-4.91283459580506996834121e-3",
+      "-2": "6.48500753379202178671285e-4",
+      "-3": "-4.14092408403158234278909e-4",
+      "-4": "1.07025197050579756476029e-6",
+      "0": "1.96800546554507009130534e-3"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "2.9644e-22",
+     "-2": "1.1513e-23",
+     "-3": "3.6855e-26",
+     "-4": "2.3126e-29",
+     "0": "4.4142e-21"
+    },
+    "propagated_T1_bound_finite_born": "2.0429e-27",
+    "s0": {
+     "finite_exp": "1.77688142353425814423822e-2",
+     "raw": {
+      "-1": "1.13206374696379333276339e-3",
+      "-2": "-1.29190530366653088938731e-4",
+      "-3": "-4.12431906987981849905736e-4",
+      "-4": "1.07025197050579756476029e-6",
+      "0": "1.66536881136565678821259e-2"
+     }
+    },
+    "s4": {
+     "finite_exp": "1.77688142353425814423822e-2",
+     "raw": {
+      "-1": "1.13206374696379333276339e-3",
+      "-2": "-1.29190530366653088938731e-4",
+      "-3": "-4.12431906987981849905736e-4",
+      "-4": "1.07025197050579756476029e-6",
+      "0": "1.66536881136565678821259e-2"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "3.0755e-30",
+    "s4_minus_bank_finite_exp": "4.1333e-30",
+    "s4_minus_bank_finite_raw": "3.0755e-30",
+    "s4_minus_s0_born_max_all_orders": "3.1882e-30",
+    "s4_minus_s0_complex_max": "6.8889e-24",
+    "s4_minus_s0_finite_exp": "4.2537e-30",
+    "s4_minus_s0_finite_raw": "3.1882e-30"
+   }
+  },
+  "n_l^1": {
+   "direct": {
+    "bank": {
+     "finite_exp": "1.30177147643391126527296e-4",
+     "raw": {
+      "-1": "-2.29520290335243452271540e-4",
+      "-2": "6.90181302577965471585301e-5",
+      "-3": "-4.20283148498679941563335e-5",
+      "-4": "6.23025283240578322745653e-7",
+      "0": "3.59882749400331218544666e-4"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "-3.10500576337541905333935e-5",
+      "-2": "2.52147072010430144297495e-5",
+      "-3": "2.53017182452458696547113e-6",
+      "-4": "0",
+      "0": "-7.11187287050949574531708e-6"
+     },
+     "Y148": {
+      "-1": "-1.98470232701489261738146e-4",
+      "-2": "4.38034230567535327287806e-5",
+      "-3": "-4.45584866743925811218046e-5",
+      "-4": "6.23025283240578322745653e-7",
+      "0": "3.66994622270840714289983e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "3.4926e-23",
+     "-2": "1.5461e-24",
+     "-3": "1.8067e-26",
+     "-4": "1.3462e-29",
+     "0": "4.7487e-22"
+    },
+    "propagated_T1_bound_finite_born": "2.1977e-28",
+    "s0": {
+     "finite_exp": "1.30177147643391126527296e-4",
+     "raw": {
+      "-1": "-2.29520290335243452271540e-4",
+      "-2": "6.90181302577965471585301e-5",
+      "-3": "-4.20283148498679941563335e-5",
+      "-4": "6.23025283240578322745653e-7",
+      "0": "3.59882749400331218544666e-4"
+     }
+    },
+    "s4": {
+     "finite_exp": "1.30177147643391126527296e-4",
+     "raw": {
+      "-1": "-2.29520290335243452271540e-4",
+      "-2": "6.90181302577965471585301e-5",
+      "-3": "-4.20283148498679941563335e-5",
+      "-4": "6.23025283240578322745653e-7",
+      "0": "3.59882749400331218544666e-4"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "2.2265e-31",
+    "s4_minus_bank_finite_exp": "3.0190e-31",
+    "s4_minus_bank_finite_raw": "2.2265e-31",
+    "s4_minus_s0_born_max_all_orders": "2.2123e-31",
+    "s4_minus_s0_complex_max": "4.7803e-25",
+    "s4_minus_s0_finite_exp": "3.0060e-31",
+    "s4_minus_s0_finite_raw": "2.2123e-31"
+   },
+   "induced": {
+    "bank": {
+     "finite_exp": "7.38105969866874163997455e-4",
+     "raw": {
+      "-1": "2.86162935463658270561885e-4",
+      "-2": "7.70814325293739400326774e-6",
+      "-3": "6.02690258864998231596113e-5",
+      "-4": "4.40829025560846344811478e-8",
+      "0": "3.87156657903413167617318e-4"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "3.83469777565179420251439e-5",
+      "-2": "1.25678098302077489395271e-5",
+      "-3": "-7.21186406225067793904297e-7",
+      "-4": "0",
+      "0": "6.31274777255961535930203e-4"
+     },
+     "Y148": {
+      "-1": "2.47815957707140328536742e-4",
+      "-2": "-4.85966657727035493625940e-6",
+      "-3": "6.09902122927248909535156e-5",
+      "-4": "4.40829025560846344811478e-8",
+      "0": "-2.44118119352548368312884e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "4.2042e-23",
+     "-2": "1.6062e-24",
+     "-3": "2.8318e-27",
+     "-4": "9.5253e-31",
+     "0": "6.1353e-22"
+    },
+    "propagated_T1_bound_finite_born": "2.8394e-28",
+    "s0": {
+     "finite_exp": "7.38105969866874163997455e-4",
+     "raw": {
+      "-1": "2.86162935463658270561885e-4",
+      "-2": "7.70814325293739400326774e-6",
+      "-3": "6.02690258864998231596113e-5",
+      "-4": "4.40829025560846344811478e-8",
+      "0": "3.87156657903413167617318e-4"
+     }
+    },
+    "s4": {
+     "finite_exp": "7.38105969866874163997455e-4",
+     "raw": {
+      "-1": "2.86162935463658270561885e-4",
+      "-2": "7.70814325293739400326774e-6",
+      "-3": "6.02690258864998231596113e-5",
+      "-4": "4.40829025560846344811478e-8",
+      "0": "3.87156657903413167617318e-4"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "5.4084e-31",
+    "s4_minus_bank_finite_exp": "-6.9427e-31",
+    "s4_minus_bank_finite_raw": "-5.4084e-31",
+    "s4_minus_s0_born_max_all_orders": "5.3628e-31",
+    "s4_minus_s0_complex_max": "1.1588e-24",
+    "s4_minus_s0_finite_exp": "-6.8898e-31",
+    "s4_minus_s0_finite_raw": "-5.3628e-31"
+   },
+   "total": {
+    "bank": {
+     "finite_exp": "8.68283117510265290524751e-4",
+     "raw": {
+      "-1": "5.66426451284148182903456e-5",
+      "-2": "7.67262735107339411617978e-5",
+      "-3": "1.82407110366318290032778e-5",
+      "-4": "6.67108185796662957226801e-7",
+      "0": "7.47039407303744386161984e-4"
+     }
+    },
+    "by_direction_s4": {
+     "X148": {
+      "-1": "7.29692012276375149175037e-6",
+      "-2": "3.77825170312507633692766e-5",
+      "-3": "1.80898541829951917156684e-6",
+      "-4": "0",
+      "0": "6.24162904385452040184886e-4"
+     },
+     "Y148": {
+      "-1": "4.93457250056510667985952e-5",
+      "-2": "3.89437564794831777925212e-5",
+      "-3": "1.64317256183323098317110e-5",
+      "-4": "6.67108185796662957226801e-7",
+      "0": "1.22876502918292345977098e-4"
+     }
+    },
+    "propagated_T1_bound_complex": {
+     "-1": "2.0995e-23",
+     "-2": "9.4695e-25",
+     "-3": "1.8267e-26",
+     "-4": "1.4415e-29",
+     "0": "2.9551e-22"
+    },
+    "propagated_T1_bound_finite_born": "1.3676e-28",
+    "s0": {
+     "finite_exp": "8.68283117510265290524751e-4",
+     "raw": {
+      "-1": "5.66426451284148182903456e-5",
+      "-2": "7.67262735107339411617978e-5",
+      "-3": "1.82407110366318290032778e-5",
+      "-4": "6.67108185796662957226801e-7",
+      "0": "7.47039407303744386161984e-4"
+     }
+    },
+    "s4": {
+     "finite_exp": "8.68283117510265290524751e-4",
+     "raw": {
+      "-1": "5.66426451284148182903456e-5",
+      "-2": "7.67262735107339411617978e-5",
+      "-3": "1.82407110366318290032778e-5",
+      "-4": "6.67108185796662957226801e-7",
+      "0": "7.47039407303744386161984e-4"
+     }
+    },
+    "s4_minus_bank_born_max_all_orders": "3.1819e-31",
+    "s4_minus_bank_finite_exp": "-3.9237e-31",
+    "s4_minus_bank_finite_raw": "-3.1819e-31",
+    "s4_minus_s0_born_max_all_orders": "3.1504e-31",
+    "s4_minus_s0_complex_max": "6.8074e-25",
+    "s4_minus_s0_finite_exp": "-3.8838e-31",
+    "s4_minus_s0_finite_raw": "-3.1504e-31"
+   }
+  }
+ },
+ "privacy": {
+  "files_carrying_the_credit": [
+   "README.md",
+   "build.py",
+   "projections.json",
+   "review.json"
+  ],
+  "files_scanned": 13,
+  "forbidden_patterns": 36,
+  "hits": 0,
+  "rules": "forbidden patterns (private paths, user, host, cluster, compute-node, account, partition and QOS names, scheduler option assignments, provider and model names, thread id, the private producer directory suffix, token, key, e-mail), absolute-path tokens, date-times without a UTC label, other private native lanes; no file of the package is exempt, its own sources included",
+  "sanctioned_text": "the exact reviewer credit sentence requested by the coordinator is the only allowed model name; it is replaced before the scan, nothing else is"
+ },
+ "provenance_checks": {
+  "all_utc_labelled": true,
+  "chain_input_files_pinned": 42,
+  "requested_public_pins": {
+   "rows183-spinT.pkl": "6392b2f3407caff635e829de7c38bc175cdd7670ebbee9f59983b9f02a48ada8"
+  },
+  "scripts_by_product": {
+   "fit148 and spin148": {
+    "chainK.py": "2dd6c8c6136ccee7c412dc9ea2b24764bfe58fca4d8edd5be4bbe5d403468dad",
+    "fitK.py": "90534ae19a7f6c01361d54c45018d9e58e30c6dc6609b8781998ff3618b8fb49"
+   }
+  },
+  "timestamps_checked": 10
+ },
+ "reconstruction": {
+  "main": {
+   "crt_modulus_bits": 16616,
+   "crt_primes": 268,
+   "fit_points_per_prime": 45,
+   "fresh_primes": 4,
+   "functions_in_fit": 152,
+   "functions_shipped": 152,
+   "holdout_points_per_prime": 4,
+   "log2_M_over_2H2_shipped": "185.59",
+   "max_degree": 18,
+   "max_height_bits_shipped": 8215,
+   "stability_primes": 2
+  },
+  "spin": {
+   "crt_modulus_bits": 16616,
+   "crt_primes": 268,
+   "fit_points_per_prime": 45,
+   "fresh_primes": 4,
+   "functions_in_fit": 114,
+   "functions_shipped": 114,
+   "holdout_points_per_prime": 4,
+   "log2_M_over_2H2_shipped": "206.84",
+   "max_degree": 18,
+   "max_height_bits_shipped": 8205,
+   "stability_primes": 2
+  },
+  "statement": "M > 2 H^2 with H the largest recovered numerator/denominator: a reconstruction check conditional on that height (plus held-out stability and fresh primes), not an a-priori bound."
+ },
+ "s95_control": {
+  "corruptions_must_fail": {
+   "Y_sign_flipped": {
+    "fails": true,
+    "max_relative_difference": "2.00000e0",
+    "review": "2.0"
+   },
+   "eps_power_3": {
+    "fails": true,
+    "max_relative_difference": "4.28415e2",
+    "review": "428.415"
+   },
+   "rows_swapped": {
+    "fails": true,
+    "max_relative_difference": "3.44787e0",
+    "review": "3.44787"
+   },
+   "uncrossed": {
+    "fails": true,
+    "max_relative_difference": "2.41632e-1",
+    "review": "0.241632"
+   }
+  },
+  "crossed": {
+   "cells": 10,
+   "max_relative_difference": "3.54e-40",
+   "review": "3.53921e-40"
+  },
+  "statement": "released complete-95 diagram (another graph, disjoint from this row): its exact coefficients of S84_37 and S84_57, rotated onto X148/Y148 with the literal rows and contracted with the s4 masters, reproduce its published T1[7], T1[8] contributions (10 cells); uncrossed chart, swapped rows, a flipped Y sign and an eps power off by one fail with the review's values (the eps-power control keeps every available weight and the orders k <= 0, as the review did). This fixes the rotation, the chart and the masters, not the 247-row coefficient"
+ },
+ "schema": "ttH-common247-native148-projections-v1",
+ "scope": "complete grouped parent-247 coefficient projected onto T1[7] and T1[8] (native 148, T1 sector 84) at the archived 500 GeV event, both flavour sectors, through the finite order; per-row terms of ONE parent row of the two-loop gg amplitude: NOT an amplitude, not a per-row sum (other parents also feed T1[7] and T1[8]), one phase-space point, binary64 numerator inputs",
+ "share215_anchor": {
+  "by_run": {
+   "def-p60-sh": "32/32",
+   "kalt-p60-sh": "32/32"
+  },
+  "cells_equal": "64/64",
+  "producer_ledgers": {
+   "ledger215-k": "192/192",
+   "ledger215-kalt": "192/192"
+  },
+  "rotation": "S84_37 = W37, S84_57 = W57: B = -c(S84_57) / u, A = (c(S84_37) - 2 B) / (1 + u)",
+  "share_differs_between_orderings": "16/16",
+  "share_equals_complete_class_exactly": "0/16 (must be 0)",
+  "statement": "an exact public anchor of ONE single-parent share (the 215-only share released in sector247_feed) at the review's fresh primes, both orderings; the share is contained in the complete class and must never be added to it. Not an anchor of the 247-row coefficient"
+ },
+ "spin_orientation": {
+  "identities": "P - L68 = c'(eps+1)(eps+2) = (2c' + 3c' eps) + c' eps^2 for the quadratic fit through D_s = 6, 7, 8; L67 - L68 = c'(1+eps)/2; L78 - L68 = -c'(1+eps/2); all formed exactly before contraction",
+  "n_l^0": {
+   "L67_minus_L68": {
+    "finite_exp": "-6.03340976353e-13",
+    "finite_raw": "-6.13503042944e-13"
+   },
+   "L78_minus_L68": {
+    "finite_exp": "1.21354817178e-12",
+    "finite_raw": "1.23245794937e-12"
+   },
+   "P_minus_L68_full_spin_shift": {
+    "finite_exp": "-2.41214617159e-12",
+    "finite_raw": "-2.42613402616e-12",
+    "laurent_raw_s4": {
+     "-1": "4.83321829095e-14",
+     "-2": "-4.12317176148e-14",
+     "-3": "-5.47519759470e-14",
+     "-4": "-3.96994800783e-15",
+     "0": "-2.42613402616e-12"
+    },
+    "over_propagated_T1_bound_raw": "1.188e15",
+    "relative_to_column16_total_raw": "1.457e-10",
+    "s4_minus_s0_finite_raw": "5.54e-40"
+   },
+   "cprime_eps2": {
+    "finite_exp": "-1.25147043213e-14",
+    "finite_raw": "1.69744186460e-14",
+    "laurent_raw_s4": {
+     "-1": "-2.43985269676e-14",
+     "-2": "-1.98497400391e-15",
+     "0": "1.69744186460e-14"
+    },
+    "over_propagated_T1_bound_raw": "8.309e12",
+    "relative_to_column16_total_raw": "1.019e-12",
+    "s4_minus_s0_finite_raw": "1.01e-41"
+   },
+   "packed_col19_2cprime_plus_3cprime_eps": {
+    "finite_exp": "-2.39963146727e-12",
+    "finite_raw": "-2.44310844481e-12",
+    "laurent_raw_s4": {
+     "-1": "7.27307098772e-14",
+     "-2": "-3.92467436108e-14",
+     "-3": "-5.47519759470e-14",
+     "-4": "-3.96994800783e-15",
+     "0": "-2.44310844481e-12"
+    },
+    "over_propagated_T1_bound_raw": "1.196e15",
+    "relative_to_column16_total_raw": "1.467e-10",
+    "s4_minus_s0_finite_raw": "5.44e-40"
+   },
+   "quantization_col19_minus_2_3eps_cprime": {
+    "finite_exp": "3.36323422092e-29",
+    "finite_raw": "3.07504862205e-29"
+   }
+  },
+  "n_l^1": {
+   "orientation_D0939_minus_D0937_col19": {
+    "finite_exp": "1.33313230357e-14",
+    "finite_raw": "9.64492921662e-15",
+    "laurent_raw_s4": {
+     "-1": "2.56020063228e-15",
+     "-2": "1.20284320894e-15",
+     "-3": "-2.70700889324e-16",
+     "-4": "-1.74352887263e-17",
+     "0": "9.64492921662e-15"
+    },
+    "over_propagated_T1_bound_raw": "7.052e13",
+    "relative_to_column16_total_raw": "1.291e-11",
+    "s4_minus_s0_finite_raw": "-7.57e-43"
+   }
+  },
+  "scope": "total kind from the producer's exact spin fit (its inputs are total-only); the central values use L68 (linear spin fit through D_s = 6, 8). The induced/direct split of these effects is NOT established"
+ },
+ "structure": {
+  "crossing": {
+   "gluons": "k1,k2",
+   "native_line_to_T1_rho": {
+    "D1": "rho1",
+    "D2": "rho4",
+    "D3": "rho5",
+    "D5": "rho7",
+    "D6": "rho8",
+    "D7": "rho2",
+    "D8": "rho3"
+   },
+   "tops": "tbar=-p1, t=-p3 (top-crossed)"
+  },
+  "rows_below_T1_223": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   53,
+   54,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   78,
+   79,
+   85,
+   86
+  ],
+  "target": {
+   "T1_rho": [
+    3,
+    5,
+    7
+   ],
+   "T1_rows": [
+    7,
+    8
+   ],
+   "T1_sector": 84,
+   "fit_chain_order": [
+    244,
+    214,
+    182,
+    213,
+    181,
+    151,
+    212,
+    180,
+    150,
+    149,
+    148
+   ],
+   "hasse_edges_including_247": 32,
+   "intermediate_masters": {
+    "149": [
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "150": [],
+    "151": [
+     [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      -1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "180": [],
+    "181": [
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "182": [],
+    "212": [
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "213": [
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "214": [
+     [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "244": [
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "lattice_by_line_count": {
+    "3": [
+     148
+    ],
+    "4": [
+     149,
+     150,
+     180,
+     212
+    ],
+    "5": [
+     151,
+     181,
+     182,
+     213,
+     214,
+     244
+    ],
+    "6": [
+     183,
+     215,
+     245,
+     246
+    ],
+    "7": [
+     247
+    ]
+   },
+   "lattice_generators": [
+    "D1",
+    "D2",
+    "D6",
+    "D7"
+   ],
+   "masks_below_247": 15,
+   "mids_without_master": [
+    150,
+    180,
+    182
+   ],
+   "native_lines": [
+    "D3",
+    "D5",
+    "D8"
+   ],
+   "native_masters": [
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "parents_containing_target": [
+    246,
+    245,
+    215,
+    183
+   ],
+   "parents_refused": {
+    "119": "lacks D8",
+    "231": "lacks D5",
+    "243": "lacks D3"
+   },
+   "paths_247_to_target": 24,
+   "routed_edges": {
+    "adjacent_below_the_sources": 28,
+    "single_word_skip_feeds": [
+     "215->149",
+     "215->150",
+     "215->212",
+     "245->180"
+    ],
+    "statement": "the producer's '32 edges' are the 28 adjacent lattice edges below the six-line sources plus these 4 skip feeds (both orderings); the 32 Hasse edges of [148, 247] include the 4 edges from 247"
+   },
+   "row_words_into_target_by_four_line_mask": {
+    "149": 15968,
+    "150": 12808,
+    "180": 21120,
+    "212": 12232
+   }
+  }
+ }
+}
