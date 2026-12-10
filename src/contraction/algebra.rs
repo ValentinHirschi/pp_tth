@@ -105,6 +105,9 @@ pub(super) enum TensorLeaf {
     Polarization(usize),
     EvanescentBorn(Arc<super::evanescent::EvanescentDensity>),
     ColourState,
+    /// Exact Born spin density on the four external ports; only the exact
+    /// evaluator (`network::exact`) supplies its values.
+    Density,
 }
 
 impl TensorLeaf {
@@ -143,6 +146,7 @@ impl TensorLeaf {
                 .unwrap_or_default(),
             Self::EvanescentBorn(density) => density.element(index, input.colours),
             Self::ColourState => real(1.),
+            Self::Density => C64::default(),
         }
     }
 }

@@ -14,6 +14,11 @@ mod network;
 mod polynomial;
 mod table;
 mod two_loop;
+mod exact_graph;
+pub use exact_graph::{
+    ExactBinding, ExactGraph, ExactPointData, NodeTable, SPIN_DIMENSIONS, epsilon_coefficients,
+    evaluate_cartesian, interpolate_lower_set,
+};
 pub use two_loop::{CubicSpinDegree, TwoLoopCheck, TwoLoopEdge, TwoLoopGraphInfo, TwoLoopNumerator, TwoLoopWitness};
 mod wide;
 pub use assembly::{MasterProjection, MasterValues, NumeratorAccuracy, RawAmplitude};
@@ -89,21 +94,26 @@ fn input_indices(x: AtomView<'_>, net: &mut Network, vec: &mut Vec<usize>) -> Re
     Ok(())
 }
 
-fn native_network(
-    diagram: &FeynmanDiagram,
-    channel: Channel,
-    spin_dimension: usize,
-) -> Result<(Network, usize), String> {
-    native_network_with_density(diagram, channel, spin_dimension, None)
-}
-
 fn native_network_with_density(
     diagram: &FeynmanDiagram,
     channel: Channel,
     spin_dimension: usize,
     density: Option<std::sync::Arc<evanescent::EvanescentDensity>>,
 ) -> Result<(Network, usize), String> {
+    native_network_full(diagram, channel, spin_dimension, density, false)
+}
+
+/// With `born_density` the external wavefunctions are replaced by the exact
+/// Born spin density leaf of `network::exact`.
+fn native_network_full(
+    diagram: &FeynmanDiagram,
+    channel: Channel,
+    spin_dimension: usize,
+    density: Option<std::sync::Arc<evanescent::EvanescentDensity>>,
+    born_density: bool,
+) -> Result<(Network, usize), String> {
     let mut net = Network::new(spin_dimension, external_hedges(diagram)?)?;
+    net.born_density = born_density;
     net.bind_couplings(crate::families::unit_qcd_couplings(diagram.model())?);
     let mut factors = vec![];
     for fragment in diagram

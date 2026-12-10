@@ -8,7 +8,7 @@
 //! Each generated massless flavour contributes once. Two-loop integration
 //! measures, UV counterterms and IR subtraction enter the amplitude later.
 use super::{
-    ColourHelicities, decompose, native_network,
+    ColourHelicities, decompose,
     network::{Inputs, Network, SamplingPlan, StaticCache},
     pivots,
     polynomial::{interpolate_lower_set, top_units},
@@ -209,6 +209,16 @@ fn two_loop_network(
     channel: Channel,
     d: usize,
 ) -> Result<(Network, usize), String> {
+    two_loop_network_full(g, graph, channel, d, false)
+}
+
+pub(super) fn two_loop_network_full(
+    g: &FeynmanDiagram,
+    graph: &TwoLoopGraphInfo,
+    channel: Channel,
+    d: usize,
+    born_density: bool,
+) -> Result<(Network, usize), String> {
     use feynkit_graph::{NumeratorInterface, expressions::evaluate_overall_factor};
     use symbolica::{atom::AtomView, prelude::AtomCore};
     let quartic = |v: usize| {
@@ -224,9 +234,10 @@ fn two_loop_network(
         valence == 4 && incident.iter().all(|e| e.pdg == 21)
     };
     if !g.vertices().any(|(v, _)| quartic(v.0)) {
-        return native_network(g, channel, d);
+        return super::native_network_full(g, channel, d, None, born_density);
     }
     let mut net = Network::new(d, super::external_hedges(g)?)?;
+    net.born_density = born_density;
     net.bind_couplings(crate::families::unit_qcd_couplings(g.model())?);
     let mut fixed = Vec::new();
     let mut choices = vec![Vec::<usize>::new()];
@@ -436,7 +447,7 @@ impl BoundGraph {
     }
 }
 
-fn sites([r, r1, r2]: [usize; 3], first_axis: usize) -> Vec<Index> {
+pub(super) fn sites([r, r1, r2]: [usize; 3], first_axis: usize) -> Vec<Index> {
     const GRADE: [[usize; 2]; 11] = [
         [1, 0],
         [1, 0],
@@ -483,7 +494,7 @@ fn sites([r, r1, r2]: [usize; 3], first_axis: usize) -> Vec<Index> {
     out
 }
 
-fn node(i: usize, n: u8) -> f64 {
+pub(super) fn node(i: usize, n: u8) -> f64 {
     let signed = if n % 2 == 0 {
         -f64::from(n / 2)
     } else {

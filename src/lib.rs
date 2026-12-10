@@ -4,6 +4,7 @@ pub mod amplitude;
 pub mod blocked_bank;
 pub mod calculator;
 pub mod contraction;
+pub mod exact;
 pub mod families;
 pub mod kinematics;
 pub mod master_bank;

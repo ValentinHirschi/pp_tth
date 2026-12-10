@@ -2,6 +2,7 @@
 //! program can evaluate many loop momenta or fixed external colour samples.
 
 use super::algebra::{Clifford, TensorLeaf};
+pub(super) mod exact;
 use crate::amplitude::C64;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
@@ -44,6 +45,10 @@ pub(super) struct Network {
     nodes: Vec<Node>,
     native_external: BTreeMap<usize, usize>,
     helicity_axes: [usize; 4],
+    /// Replace external wavefunctions by the exact Born density leaf.
+    pub(super) born_density: bool,
+    /// Exact Gaussian-rational values of numeric leaves read from atoms.
+    exact_numbers: HashMap<NodeId, (rug::Rational, rug::Rational)>,
 }
 
 struct Node {
@@ -132,6 +137,8 @@ impl Network {
             clifford: Clifford::new(dim)?,
             native_external,
             helicity_axes,
+            born_density: false,
+            exact_numbers: HashMap::new(),
         })
     }
 
@@ -251,10 +258,14 @@ impl Network {
             return Ok(*n);
         }
         let id = match x {
-            AtomView::Num(_) => self.leaf(
-                TensorLeaf::Number(C64::try_from(x).map_err(str::to_owned)?),
-                vec![],
-            )?,
+            AtomView::Num(_) => {
+                let id = self.leaf(
+                    TensorLeaf::Number(C64::try_from(x).map_err(str::to_owned)?),
+                    vec![],
+                )?;
+                self.exact_numbers.insert(id, exact::gaussian_rational(x)?);
+                id
+            }
             AtomView::Var(v) => {
                 let symbol = v.get_symbol();
                 let name = symbol.get_stripped_name();
@@ -471,6 +482,25 @@ impl Network {
                 .position(|a| a.space == space && a.leg == Some(leg))
                 .ok_or_else(|| format!("missing {space:?} port on leg {leg}"))
         };
+        if self.born_density {
+            // Port order: gg (spin t, spin t̄, Lorentz g1, Lorentz g2);
+            // q q̄ (spin q, spin q̄, spin t, spin t̄).
+            let slots = if gg {
+                vec![
+                    axis(self, Space::Spin, 2)?,
+                    axis(self, Space::Spin, 3)?,
+                    axis(self, Space::Lorentz, 0)?,
+                    axis(self, Space::Lorentz, 1)?,
+                ]
+            } else {
+                (0..4)
+                    .map(|leg| axis(self, Space::Spin, leg))
+                    .collect::<Result<Vec<_>, _>>()?
+            };
+            factors.push(self.leaf(TensorLeaf::Density, slots)?);
+            factors.extend(self.external_colours()?);
+            return Ok(factors);
+        }
         let pair = |net: &mut Network, a, b| {
             let slots = vec![
                 axis(net, Space::Spin, a)?,
@@ -566,7 +596,10 @@ impl Network {
             if !live[i] {
                 continue;
             }
-            let mut depends = matches!(&n.op, Op::Leaf(TensorLeaf::EvanescentBorn(_), _))
+            let mut depends = matches!(
+                &n.op,
+                Op::Leaf(TensorLeaf::EvanescentBorn(_) | TensorLeaf::Density, _)
+            )
                 || matches!(&n.op,Op::Leaf(_,slots) if slots.iter().any(|&j|{
                     let axis=self.axes[j];axis.leg.is_some() && matches!(axis.space,Space::Fund|Space::Adj)
                 }));
