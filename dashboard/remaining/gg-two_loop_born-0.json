@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "4bf88e375fd03fdc06d2a3a75fcc5da51d9294eb",
-  "utc": "2026-12-10T12:48:01Z"
+  "origin_main": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+  "utc": "2026-12-10T13:12:49Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -803,16 +803,24 @@
    "title": "Two-loop top self-energy insertions",
    "description": "Two-loop 1PI two-point subgraphs on an internal (off-shell) top propagator: one-loop top self-energies whose gluon carries a gluon (14) or ghost (14) bubble, a non-Abelian three-gluon-vertex correction (14, two top lines), and Abelian rainbow (14) and crossed (14) graphs with three top lines.",
    "count": 70,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 28,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 70
+    "not_started": 42
    },
-   "public": [],
+   "public": [
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 28 gluon-loop and ghost-loop bubble insertions in the one-loop top self-energy, per graph, with an independent review and a standard-library verifier",
+     "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+     "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; gg values for the opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "28 of the 70 graphs are complete: all bubble insertions of this family (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). The other 42: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "two-loop massive top self-energy masters at off-shell p^2 (single ratio p^2/m_t^2) to the required eps order; for the 28 bubble-dressed graphs the public dressed off-shell top IBP control in reduction/TWO_LOOP_NF.md covers the scalar family (no master values or numerator targets)",
     "insertion into the tree propagators and Born projection"
@@ -929,16 +937,24 @@
    "title": "Two-loop vertex corrections with the top line in the loop",
    "description": "Planar two-loop three-point subgraphs containing the open top line: two-loop ttg* and ttH vertex corrections (72 with the Higgs vertex inside the loop), Abelian (110) and non-Abelian (312).",
    "count": 422,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 52,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 422
+    "not_started": 370
    },
-   "public": [],
+   "public": [
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 52 gluon-loop and ghost-loop bubble insertions on massive one-loop three-point hosts with the top line in the loop, per graph, with an independent review and a standard-library verifier",
+     "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+     "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; gg values for the opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "52 of the 422 graphs are complete: bubble insertions on massive one-loop three-point hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). The other 370: everything; no public graph-level value, and no private work targets them.",
    "needs": [
     "two-loop heavy-quark vertex families with off-shell external legs (two to three scales)",
     "IBP reduction, masters, boundaries and transport to the archived event"
@@ -976,16 +992,24 @@
    "title": "Planar two-loop boxes",
    "description": "Planar two-loop 1PI four-point subgraphs (double boxes, box-triangles and box-bubbles) with the open top line in the loop; one tree propagator outside. 476 without and 90 with a ghost trace.",
    "count": 566,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 566
+    "not_started": 558
    },
-   "public": [],
+   "public": [
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 8 gluon-loop and ghost-loop bubble insertions on a massive one-loop host with a four-gluon vertex, per graph, with an independent review and a standard-library verifier",
+     "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+     "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; gg values for the opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    }
+   ],
    "in_flight": [],
-   "remains": "Everything: no public graph-level value, and no private work targets these graphs.",
+   "remains": "8 of the 566 graphs are complete (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset): D0395, D0396, D0397, D0398, D0946, D0947, D0950 and D0951, bubble insertions whose host is a one-loop three-point function (a four-gluon vertex joins both beam gluons); the release steward and its reviewer read them as two-loop three-point graphs with the open top line, so they may move to the top-line vertex family when the inventory is next revised. The other 558: everything; no public graph-level value.",
    "needs": [
     "planar two-loop four-point families with two to five massive lines and one off-shell leg",
     "IBP reduction (up to the numerator rank of these graphs), masters, boundaries and transport"
@@ -1322,7 +1346,12 @@
    }
   },
   "overlaps": [],
-  "status_totals": null
+  "status_totals": {
+   "complete": 682,
+   "partial": 1,
+   "in_progress": 6,
+   "not_started": 2624
+  }
  },
  "unreconciled": [
   {
@@ -1342,7 +1371,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 594 complete graphs, 402 carry computed public values (28 of them a gauge-dependent subset of bubble insertions on massless hosts, four of which are zero only for the opposite-beam polarisation reference); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 682 complete graphs, 490 carry computed public values (116 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 88 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is the only partial graph; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",

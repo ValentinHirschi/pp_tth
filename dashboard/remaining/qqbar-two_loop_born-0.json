@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "29ac0519c262e137bd5dd17596503ced90519e31",
-  "utc": "2026-12-10T11:54:03Z"
+  "origin_main": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+  "utc": "2026-12-10T13:12:49Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -1154,19 +1154,27 @@
    "title": "Pure-gauge two-loop corrections on the open top line (planar)",
    "description": "q qbar on one vertex; planar two-loop gluon/ghost corrections of the g* -> t tbar H top side: Higgs and g t t vertices, top self-energies, one- and two-loop boxes and pentagons on the top line. Colours C_F^2, C_F C_A, C_A^2. Twelve members (D318, D322, D352, D367, D631, D645, D652, D663, D690, D705, D709, D725) factorise into two one-loop top-line blocks joined by a top propagator (vertex, Higgs-vertex or self-energy corrections).",
    "count": 145,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 20,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 145
+    "not_started": 125
    },
-   "public": [],
+   "public": [
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 20 gluon-loop and ghost-loop bubble insertions on massive one-loop hosts of the top line, per graph, with an independent review and a standard-library verifier",
+     "commit": "fe3d3feea4942f39a7c0b728ed7026a6a1ee3e96",
+     "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    }
+   ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "Numerator projection, reduction and finite Born interference of all 145 graphs.",
+   "remains": "20 of the 145 graphs are complete: bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). Numerator projection, reduction and finite Born interference of the other 125.",
    "needs": [
     "for the 12 factorised members only one-loop massive vertex and self-energy integrals with off-shell top legs, through eps^1",
     "massive two-loop three- to five-point sectors with one massive line (4-7 lines)",
@@ -1791,15 +1799,15 @@
    }
   ],
   "status_totals": {
-   "complete": 138,
+   "complete": 158,
    "partial": 13,
    "in_progress": 0,
-   "not_started": 488
+   "not_started": 468
   }
  },
  "caveats": [
   "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
-  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs and 26 bubble insertions on massless hosts (the last two sets are gauge-dependent subsets); the 11 class (a) chains and the one-loop products D462 and D463 are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs and 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets); the 11 class (a) chains and the one-loop products D462 and D463 are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
   "The pure-gauge and single-heavy UV additions and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
   "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",
