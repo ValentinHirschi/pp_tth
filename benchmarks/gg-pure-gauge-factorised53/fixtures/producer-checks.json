@@ -1,0 +1,172 @@
+{
+ "schema": "gg-pure-gauge-factorised53/producer-checks/1",
+ "what": "extracts of the producer's own checks as recorded in its private handoff (sha256 1d9c3242...); the verifier re-tests only what can be re-tested from the shipped fixtures (see results.json)",
+ "5a_bubble_transversality_rows": {
+  "columns": [
+   "eps order",
+   "open-index component",
+   "|q_mu (Pi_gl + Pi_gh)^{mu nu}| / scale"
+  ],
+  "rows": [
+   [
+    -1,
+    0,
+    7.859749904563322e-16
+   ],
+   [
+    -1,
+    1,
+    7.859749904563322e-16
+   ],
+   [
+    0,
+    0,
+    2.2275976349520647e-15
+   ],
+   [
+    0,
+    1,
+    2.2275976349520647e-15
+   ],
+   [
+    1,
+    0,
+    1.2370379867046893e-14
+   ],
+   [
+    1,
+    1,
+    1.2370379867046893e-14
+   ],
+   [
+    2,
+    0,
+    1.2018656721064627e-13
+   ],
+   [
+    2,
+    1,
+    1.2018656721064627e-13
+   ],
+   [
+    3,
+    0,
+    1.3301902853313182e-12
+   ],
+   [
+    3,
+    1,
+    1.3301902853313182e-12
+   ]
+  ],
+  "negative_control_ghost_sign_reversed_min_rel": 1.9999999999995233,
+  "individual_gluon_q_contraction_over_scale": 1.0
+ },
+ "5b_replaced": {
+  "reason": "non-discriminating: each piece of the summed vertex is separately transverse, so reversed four-gluon sign, dropped seagull and all-ghost sign cannot fail it",
+  "negative_controls_min_rel": {
+   "helicity": {
+    "one_ghost_orientation_sign": 1.9999999999999536,
+    "v4_sign": 2.1000692429128464e-15,
+    "no_seagull": 2.1000692429128464e-15,
+    "all_ghost_sign": 1.983323936474276e-15
+   },
+   "helicity_ref_top": {
+    "one_ghost_orientation_sign": 1.9999999999998574,
+    "v4_sign": 3.606161029183365e-15,
+    "no_seagull": 2.694131380845532e-15,
+    "all_ghost_sign": 1.986788618413327e-15
+   }
+  }
+ },
+ "5c_known_defect": {
+  "max_rel_to_largest_order": 4.738896469073739e-09,
+  "tolerance": 1e-09,
+  "negative_v4_sign": [
+   [
+    "archived",
+    "D1815",
+    1.9999999962198776
+   ],
+   [
+    "archived",
+    "D1826",
+    1.9999999962198842
+   ],
+   [
+    "1TeV",
+    "D1815",
+    1.9999999952611047
+   ],
+   [
+    "1TeV",
+    "D1826",
+    1.9999999952611036
+   ]
+  ]
+ },
+ "4a_scalar_B0_C0": {
+  "compared": 11,
+  "max_rel": 1.0587911840678754e-15,
+  "tolerance": 1e-11
+ },
+ "4b_tensor_bubbles": {
+  "compared": 160,
+  "max_rel": 1.123389045717638e-12,
+  "tolerance": 1e-11
+ },
+ "6a_madloop": {
+  "compared": 110,
+  "zero_born_helicities_max_abs_over_inclusive_born": 0.0,
+  "zero_born_helicities": 8,
+  "max_per_helicity_abs_over_born_eps-1_eps0": 7.713417214035232e-09,
+  "max_inclusive_relative_eps-1_eps0": 3.6918156787196344e-09,
+  "tolerances": {
+   "per_helicity_over_born": 1e-06,
+   "inclusive_relative": 1e-07
+  },
+  "pass": true,
+  "negative_control_drop_nonabelian_inclusive_relative_eps0": 0.28755677876060115
+ },
+ "6b_ratio_to_public": {
+  "mt": {
+   "graphs": 22,
+   "compared_nontrivial_complex_values": 86,
+   "max_rel_production": 3.647948754240863e-14,
+   "max_rel_shared_analytic": 1.3831819324391114e-12,
+   "tolerance": 1e-09,
+   "negative_controls": {
+    "min_swapped_current": 0.7242356486091207,
+    "min_wrong_loop_ratio": 0.941063075565847,
+    "fail_as_required": true
+   }
+  },
+  "mu1": {
+   "graphs": 22,
+   "compared_nontrivial_complex_values": 86,
+   "max_rel_production": 6.364084273728087e-16,
+   "max_rel_shared_analytic": 3.907239248886653e-14,
+   "tolerance": 1e-09,
+   "negative_controls": {
+    "min_swapped_current": 0.15822875581817483,
+    "min_wrong_loop_ratio": 0.9502566477019643,
+    "fail_as_required": true
+   }
+  }
+ },
+ "3_calibration": {
+  "tolerance": 1e-10,
+  "max_rel": 1.900824140711741e-15,
+  "negative_control_drop_one_graph_min_rel": 0.001232753945159664
+ },
+ "reproducibility": {
+  "max_rel_diff": 0.0,
+  "tolerance": "bit-identical"
+ },
+ "refinement_N52_lambda6": {
+  "nontrivial_values": 1004,
+  "within_allowance": 926,
+  "worst_ratio": 1.408464862053802,
+  "worst_at": "1TeV|1|helicity_ref_top D1828 eps^1"
+ }
+}

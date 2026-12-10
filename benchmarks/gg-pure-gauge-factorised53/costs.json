@@ -1,0 +1,91 @@
+{
+ "schema": "gg-pure-gauge-factorised53/costs/1",
+ "producer": {
+  "note": "single core; run totals cover all configurations of one run (a run evaluates every graph in 4 configurations after building the shared kernels once); 'graph_eval_*_this_config' is the per-configuration evaluation time; for the first configuration of a run (mu = m_t, opposite-beam reference, listed first in --configs) it includes the kernel build triggered by the first graph",
+  "one_off": "massive kernels (11 families, production N 44): archived 873 s wall / 857 s CPU, 1 TeV 981 s / 956 s; kernels are event-specific, so this is per event in practice",
+  "per_event_production": "about 1660-1760 s wall per event for all 69 graphs x 4 configurations, of which ~900-1000 s kernels",
+  "production_runs": {
+   "all-1TeV-N44-1-helicity": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1760.9,
+    "run_cpu_s_all_configs_incl_kernels": 1718.8,
+    "kernel_wall_s": 981.0,
+    "kernel_cpu_s": 955.7,
+    "graph_eval_wall_s_this_config": 195.4
+   },
+   "all-1TeV-N44-1-helicity_ref_top": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1761.4,
+    "run_cpu_s_all_configs_incl_kernels": 1719.3,
+    "kernel_wall_s": 981.0,
+    "kernel_cpu_s": 955.7,
+    "graph_eval_wall_s_this_config": 193.6
+   },
+   "all-1TeV-N44-mt-helicity": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1760.6,
+    "run_cpu_s_all_configs_incl_kernels": 1718.5,
+    "kernel_wall_s": 981.0,
+    "kernel_cpu_s": 955.7,
+    "graph_eval_wall_s_this_config": 1177.5
+   },
+   "all-1TeV-N44-mt-helicity_ref_top": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1761.2,
+    "run_cpu_s_all_configs_incl_kernels": 1719.0,
+    "kernel_wall_s": 981.0,
+    "kernel_cpu_s": 955.7,
+    "graph_eval_wall_s_this_config": 193.2
+   },
+   "all-archived-N44-1-helicity": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1664.4,
+    "run_cpu_s_all_configs_incl_kernels": 1629.5,
+    "kernel_wall_s": 872.9,
+    "kernel_cpu_s": 856.6,
+    "graph_eval_wall_s_this_config": 198.1
+   },
+   "all-archived-N44-1-helicity_ref_top": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1665.0,
+    "run_cpu_s_all_configs_incl_kernels": 1630.0,
+    "kernel_wall_s": 872.9,
+    "kernel_cpu_s": 856.6,
+    "graph_eval_wall_s_this_config": 197.4
+   },
+   "all-archived-N44-mt-helicity": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1664.2,
+    "run_cpu_s_all_configs_incl_kernels": 1629.2,
+    "kernel_wall_s": 872.9,
+    "kernel_cpu_s": 856.6,
+    "graph_eval_wall_s_this_config": 1070.9
+   },
+   "all-archived-N44-mt-helicity_ref_top": {
+    "graphs": 69,
+    "run_wall_s_all_configs_incl_kernels": 1664.7,
+    "run_cpu_s_all_configs_incl_kernels": 1629.7,
+    "kernel_wall_s": 872.9,
+    "kernel_cpu_s": 856.6,
+    "graph_eval_wall_s_this_config": 197.0
+   }
+  },
+  "sum_of_recorded_run_wall_s_all_runs": 18514.2,
+  "recorded_runs": 71,
+  "memory": "about 0.3 GB RSS per worker (producer's sampling); at most 2 single-thread workers"
+ },
+ "replay_by_release_steward": {
+  "what": "producer/run_graphs.py, archived event, mu = m_t, opposite beam, the 53 released graphs, public engine, fresh kernels",
+  "result": "53 of 53 bit-identical to the shipped production values (producer/compare_replay.py)",
+  "wall_s": 186.9,
+  "user_s": 176.4,
+  "max_rss_GiB": 0.806,
+  "kernel_families": 9,
+  "kernel_wall_s": 34.0,
+  "environment": "uv --offline: Python 3.14.8, numpy 2.5.5, mpmath 1.3.0, sympy 1.14.0; BLAS/OpenMP 1 thread"
+ },
+ "verify_py": {
+  "wall_s_approx": 1.5,
+  "note": "standard library; measured on the release steward's machine, see the release receipt for the clean-archive run"
+ }
+}

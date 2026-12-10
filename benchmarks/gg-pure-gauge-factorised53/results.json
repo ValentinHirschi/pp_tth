@@ -1,0 +1,340 @@
+{
+ "schema": "gg-pure-gauge-factorised53/results/1",
+ "package": "GG-NL0-PGFACT95 first stage (53 graphs)",
+ "checks": {
+  "pins": {
+   "pass": true,
+   "compared": 15,
+   "measured": {
+    "files": 15,
+    "mismatches": []
+   }
+  },
+  "events": {
+   "pass": true,
+   "compared": 2,
+   "measured": {
+    "equal_to_public_sources": true,
+    "max_rel_shell_or_conservation": 6.75e-15,
+    "events": {
+     "archived": {
+      "sqrt_s_GeV": 500.0,
+      "mt_GeV": 173.3,
+      "mh_GeV": 125.0
+     },
+     "1TeV": {
+      "sqrt_s_GeV": 1000.0,
+      "mt_GeV": 175.0,
+      "mh_GeV": 125.0
+     }
+    }
+   }
+  },
+  "census": {
+   "pass": true,
+   "compared": 2250,
+   "measured": {
+    "regenerated_equals_fixture_bytes": true,
+    "pure_gauge": 2250,
+    "factorised": 381,
+    "by_class": {
+     "bubble_x_bubble_no_top_loop": 6,
+     "bubble_x_current": 39,
+     "bubble_x_triangle_no_top_loop": 14,
+     "deferred_both_loops_on_top_line": 202,
+     "public": 10,
+     "scaleless": 74,
+     "triangle_x_current": 36
+    },
+    "one_loop_products_family_equal": true,
+    "scaleless_in_family": true,
+    "public_in_family": true,
+    "computed_by_producer": 59,
+    "withheld_soft_boxes": [
+     "D0313",
+     "D0314",
+     "D0697",
+     "D0698",
+     "D1805",
+     "D1806"
+    ],
+    "released": 53,
+    "released_equal_published": true,
+    "released_ids_found_in_public_value_files": {
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz": 0,
+     "benchmarks/gg-factorized-top-current/fixtures/shared-analytic.json.gz": 0,
+     "benchmarks/gg-single-heavy-gluon-ghost/results.json": 0,
+     "benchmarks/two-loop-gluon-self-energy.json": 0
+    }
+   }
+  },
+  "components": {
+   "pass": true,
+   "compared": 10176,
+   "measured": {
+    "2Re_2Im_not_twice_complex": 0,
+    "exp_vs_exp(2gammaE eps)_x_raw_rel_graph_max": 1.96e-16
+   }
+  },
+  "allowances": {
+   "pass": true,
+   "compared": 4368,
+   "measured": {
+    "mismatches": [],
+    "structural_zero_producer_residual_max_GeV^-2": 2.63e-38
+   }
+  },
+  "class_sums": {
+   "pass": true,
+   "compared": 2224,
+   "measured": {
+    "equal_to_sum_of_graphs": true,
+    "groups": 17,
+    "withheld_graphs_in_any_sum": []
+   }
+  },
+  "gluon_ghost_ratio": {
+   "pass": true,
+   "compared": 864,
+   "measured": {
+    "exact_A_gl_over_A_gh": "6d-5 = 19-12eps",
+    "pairs": 9,
+    "top_words": [
+     "tG-a~H~atb",
+     "tG-a~a-Htb",
+     "tH-a~G~atb",
+     "tH-a~a-Gtb",
+     "tH-n~ntb",
+     "ta~G~a-Htb",
+     "ta~H~a-Gtb",
+     "tn~H~ntb",
+     "tn~n-Htb"
+    ],
+    "max_rel_graph_max": 1.89e-14
+   }
+  },
+  "reference_zeros": {
+   "pass": true,
+   "compared": 1440,
+   "measured": {
+    "structural_zeros_all_59": [
+     "D0284",
+     "D0286",
+     "D0608",
+     "D0611",
+     "D0945",
+     "D0949",
+     "D0953",
+     "D1650",
+     "D1652",
+     "D1805",
+     "D1806",
+     "D1807",
+     "D1808",
+     "D1818",
+     "D1819",
+     "D1827",
+     "D1828"
+    ],
+    "released_zeros": 15,
+    "nonzero_at_beam": 0,
+    "first_nonzero": [],
+    "min_graph_max_at_top_reference_GeV^-2": 7.9e-10
+   }
+  },
+  "independent": {
+   "pass": true,
+   "compared": 5088,
+   "measured": {
+    "values": 5088,
+    "failures": [],
+    "structural_zero_values": 720,
+    "max_d_over_u": 0.795,
+    "max_rel_graph_max": {
+     "1TeV|C3|eps^-1": 1.98e-14,
+     "1TeV|C3|eps^-2": 3.44e-15,
+     "1TeV|C3|eps^-3": 5.53e-16,
+     "1TeV|C3|eps^-4": 1.32e-17,
+     "1TeV|C3|eps^0": 1.06e-13,
+     "1TeV|C3|eps^1": 2.11e-13,
+     "1TeV|C4b|eps^-1": 4.44e-10,
+     "1TeV|C4b|eps^-2": 6.19e-15,
+     "1TeV|C4b|eps^-3": 3.7e-17,
+     "1TeV|C4b|eps^-4": 4.44e-18,
+     "1TeV|C4b|eps^0": 2.73e-09,
+     "1TeV|C4b|eps^1": 8.32e-09,
+     "archived|C3|eps^-1": 2.14e-14,
+     "archived|C3|eps^-2": 4.04e-15,
+     "archived|C3|eps^-3": 3.42e-16,
+     "archived|C3|eps^-4": 4.25e-17,
+     "archived|C3|eps^0": 8.12e-14,
+     "archived|C3|eps^1": 2.95e-13,
+     "archived|C4b|eps^-1": 3.13e-11,
+     "archived|C4b|eps^-2": 1.88e-14,
+     "archived|C4b|eps^-3": 1.01e-15,
+     "archived|C4b|eps^-4": 1.03e-16,
+     "archived|C4b|eps^0": 2.09e-10,
+     "archived|C4b|eps^1": 7.95e-10
+    }
+   }
+  },
+  "exact_pieces_20_without_top_loop": {
+   "pass": true,
+   "compared": 1920,
+   "measured": {
+    "max_rel_graph_max": 2.95e-13,
+    "tolerance": 1e-11
+   }
+  },
+  "seagull_and_shared_vertex_top_reference": {
+   "pass": true,
+   "compared": 720,
+   "measured": {
+    "graphs": 15,
+    "max_d_over_u": 0.795
+   }
+  },
+  "C4a_ratio_to_public": {
+   "pass": true,
+   "compared": 216,
+   "measured": {
+    "graphs": 18,
+    "max_rel_graph_max": 1.38e-12,
+    "tolerance": 1e-09,
+    "pairing": "same top word, from the public native routes"
+   }
+  },
+  "ward_gg_to_gg": {
+   "pass": true,
+   "compared": 4096,
+   "measured": {
+    "residual_rel": 1.2e-16,
+    "tolerance": 1e-13
+   }
+  },
+  "5a_bubble_transversality_precision": {
+   "pass": true,
+   "compared": 10,
+   "measured": {
+    "order_scaled_tolerance": "1e-14 x 10^k at eps^k",
+    "max_residual_over_tolerance": 0.786,
+    "residual_eps3": 1.33e-12,
+    "note": "recorded producer residuals; binary64 cancellation growing ~10x per order (exact evaluation is zero, review)"
+   }
+  },
+  "refinement_vs_allowance": {
+   "pass": true,
+   "compared": 844,
+   "measured": {
+    "values": 844,
+    "exceed_a": 78,
+    "worst_ratio": 1.41,
+    "component_exceed": 78,
+    "component_allowance": "2a",
+    "max_rel_graph_max_of_exceedances": 1.58e-11
+   }
+  },
+  "allowance_not_a_bound": {
+   "pass": true,
+   "compared": 208,
+   "measured": {
+    "values_tested": 208,
+    "exceed_bare_allowance": 17,
+    "worst_ratio": 1.97,
+    "max_rel_graph_max_of_exceedances": 1.57e-13
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 66,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "ghost_sign_flipped": {
+   "check_that_must_fail": "gluon_ghost_ratio",
+   "measured_max_rel": 2.0,
+   "failed_for_stated_reason": true,
+   "reason": "gluon-bubble graph = (19 - 12 eps) x ghost-bubble graph holds only with the closed-ghost-loop sign -1"
+  },
+  "four_gluon_sign_flipped": {
+   "check_that_must_fail": "ward_gg_to_gg and independent",
+   "ward_residual": 0.627,
+   "graphs_failing_independent": [
+    "D0284",
+    "D0286",
+    "D0586",
+    "D0592",
+    "D0608",
+    "D0611",
+    "D0897",
+    "D0900",
+    "D0903",
+    "D0945",
+    "D0949",
+    "D0953",
+    "D1807",
+    "D1808",
+    "D1818",
+    "D1819",
+    "D1827",
+    "D1828"
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "g g -> g g is gauge invariant only with the correct relative sign of the four-gluon vertex; every released graph with one four-gluon vertex flips sign and leaves the independent values"
+  },
+  "seagull_dropped": {
+   "check_that_must_fail": "independent (top reference)",
+   "graphs": 9,
+   "failures": 280,
+   "failing_references": [
+    "helicity_ref_top"
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "the seagull x current graphs vanish at the opposite beam but not at the top reference"
+  },
+  "reference_swapped": {
+   "check_that_must_fail": "reference_zeros and independent",
+   "zeros_check_passes": false,
+   "zeros_nonzero_at_beam": 120,
+   "independent_failures": 3344,
+   "failed_for_stated_reason": true,
+   "reason": "the 15 released reference-zero graphs vanish only at the opposite-beam reference"
+  },
+  "component_allowance_without_factor_2": {
+   "check_that_must_fail": "refinement_vs_allowance",
+   "component_exceed": 111,
+   "failed_for_stated_reason": true,
+   "reason": "the allowance is the modulus of a complex shift; 2Re and 2Im need 2a"
+  },
+  "one_value_perturbed_by_2u": {
+   "check_that_must_fail": "independent",
+   "target": [
+    "D0505",
+    "archived|mt|helicity",
+    "raw",
+    4
+   ],
+   "failures": [
+    [
+     "D0505",
+     "archived|mt|helicity",
+     "raw",
+     4
+    ]
+   ],
+   "failed_for_stated_reason": true,
+   "reason": "a shift of 2u exceeds u on that value and on no other"
+  }
+ },
+ "summary": {
+  "checks": 17,
+  "checks_passed": 17,
+  "values_compared": 34507,
+  "controls": 6,
+  "controls_failed_for_stated_reason": 6
+ }
+}
