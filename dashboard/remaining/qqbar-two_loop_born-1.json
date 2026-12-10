@@ -9,7 +9,7 @@
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
  "total": {
   "count": 87,
-  "how_counted": "All 87 routes of the native one-flavour inventory: pp_tth generate_flavours(Qqbar, 1) (FermionLoopCountRange 1..2, SelfEnergy filter, fixed labels, HEPKit cd79757a), selection 'linear' = exactly one closed light-quark trace (79 light-only + 8 light+top). The five-flavour inventory (qqbar-native-five.json.gz) has 435 = 5 x 87 routes.",
+  "how_counted": "All 87 routes of the project's own one-flavour inventory: pp_tth generate_flavours(Qqbar, 1) (FermionLoopCountRange 1..2, SelfEnergy filter, fixed labels; the HEPKit version is pinned in the census source), selection 'linear' = exactly one closed light-quark trace (79 light-only + 8 light+top). The five-flavour inventory (qqbar-native-five.json.gz) has 435 = 5 x 87 routes.",
   "source": {
    "path": "benchmarks/qqbar-bridge-partners/fixtures/qqbar-native-one.json.gz",
    "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
@@ -194,7 +194,7 @@
      "commit": "aca4b4de1f528d5dcd025afe086e129dd385aac5",
      "path": "benchmarks/qqbar-bridge-top-current/README.md",
      "board_post": null,
-     "scope": "archived 500 GeV and authors' 1 TeV, bare HV; soft boxes D125/D126 eps^1 anchored independently in e75807f; signed 23-graph union 806e96a"
+     "scope": "archived 500 GeV and authors' 1 TeV, bare HV; soft boxes D125/D126 eps^1 anchored independently in a later release; a signed 23-graph union released separately"
     }
    ],
    "independent_check": [
@@ -470,7 +470,7 @@
      "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
      "path": "TWO_LOOP_LIGHT_FLAVOUR.md",
      "board_post": null,
-     "scope": "archived 500 GeV, mu^2 = 1 GeV^2; recomputed as the 104ebe5 control"
+     "scope": "archived 500 GeV, mu^2 = 1 GeV^2; recomputed as a control in the release of the coupled non-Abelian incoming vertices"
     }
    ],
    "independent_check": [
@@ -561,7 +561,7 @@
      "commit": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d",
      "path": "benchmarks/qqbar-topline-eight-bubble/README.md",
      "board_post": null,
-     "scope": "three events through eps^1 (docs 9502f7e); C_F T_F projection e68e02d at 500 and 750 GeV"
+     "scope": "three events through eps^1 (with a later documentation fix); the earlier C_F T_F projection at 500 and 750 GeV"
     }
    ],
    "independent_check": [],
@@ -936,7 +936,7 @@
   "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
   "The 10 open graphs are not started (6 light-triangle, 4 penta-bubble); no graph is in progress. The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six and the eight cross-line boxes with benchmarks/qqbar-crossline-dressed-boxes8, both on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
-  "Context only: the complete native one-loop quark-channel calculation (33 masters) became public after this count, at origin/main 33d2f948d4d8230fc053869a81802ef370b11bf8 (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
-  "Board post numbers are given only where the ledger records them (241, 244); others are null."
+  "Context only: the complete one-loop quark-channel calculation (33 masters) became public after this count (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
+  "Board post numbers are given only where the project records name them (241, 244); the others are left blank."
  ]
 }

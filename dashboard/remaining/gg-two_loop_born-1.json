@@ -19,7 +19,7 @@
   {
    "id": "nlnh-closed-top-and-light-loop",
    "title": "Mixed light-top loops (n_l n_h)",
-   "description": "One closed light-quark loop and one closed top loop. 12 attach the Higgs to the open top line, 38 to the closed top loop (top triangles, boxes and Compton parents dressed by a light bubble or light triangle). Factorised one-loop x one-loop products.",
+   "description": "One closed light-quark loop and one closed top loop. 12 attach the Higgs to the open top line, 38 to the closed top loop (top triangles, boxes and Compton-like diagrams dressed by a light bubble or light triangle). Factorised one-loop x one-loop products.",
    "count": 50,
    "status": "complete",
    "progress": {
@@ -37,7 +37,7 @@
      "scope": "500 GeV archived event; bare and UV-renormalised; per n_l n_h"
     },
     {
-     "what": "Native list of the 50 parents",
+     "what": "List of these 50 graphs in the project's own inventory",
      "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
      "path": "benchmarks/two-loop-gg-mixed-parents.json",
      "board_post": null,
@@ -176,7 +176,7 @@
    },
    "public": [
     {
-     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "what": "101 distinct single-light graphs (70 from a first release plus 31 from a second): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
      "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
@@ -322,7 +322,7 @@
    },
    "public": [
     {
-     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "what": "101 distinct single-light graphs (70 from a first release plus 31 from a second): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
      "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
@@ -445,7 +445,7 @@
    },
    "public": [
     {
-     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "what": "101 distinct single-light graphs (70 from a first release plus 31 from a second): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
      "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
@@ -941,7 +941,7 @@
    },
    "public": [
     {
-     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "what": "101 distinct single-light graphs (70 from a first release plus 31 from a second): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
      "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
@@ -1095,7 +1095,7 @@
    },
    "public": [
     {
-     "what": "101 distinct single-light IDs (70 of 1aaa969 plus 31 of c292896): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
+     "what": "101 distinct single-light graphs (70 from a first release plus 31 from a second): signed finite bare Born interference at the archived 500 GeV event, mu = mt, fixed external polarization reference; independent tensor/spinor (board #192) and MadLoop/COLLIER checks",
      "commit": "b07849527893d4fb2439ec57fafc407ced73f4af",
      "path": "benchmarks/gg-factorized-top-current/summary.json",
      "board_post": null,
@@ -1429,7 +1429,7 @@
    "remains": "D0409/D0410: all 16 helicities, all faces and the complete IBP of the 8-line two-top families; 28 other graphs have nothing public.",
    "needs": [
     "Complete reductions of 15 integral families (6-8 lines, 1-2 top lines), including the D0409 sector-215/95 families beyond the published faces",
-    "All-helicity native numerators (D0409/D0410 have one-helicity public fits) and Born projection for 30 graphs"
+    "All-helicity numerators (D0409/D0410 have one-helicity public fits) and Born projection for 30 graphs"
    ],
    "representative_graphs": [
     {
@@ -1534,21 +1534,21 @@
      "scope": "archived 500 GeV event, all helicities, direct terms only"
     },
     {
-     "what": "D0937+D0939 sector projections: masks 213, 87, 151, 94/158 (rank 2-3), 126, 215, 223, 220 (rank <= 5), 245, 254 and the parent-247 grouped rows (28 of 36 at that commit; 30 of 36 with T1[17,22] at 0ddfcb6 lower directions) (dashboard milestone gg-two_loop_born-1, measurements; 28 of 36 at that commit; 30 of 36 with T1[17,22] at 0ddfcb6 lower parent-247 directions public)",
+     "what": "D0937+D0939 sector projections for eleven sectors of five to seven lines (some only up to a given numerator rank) and the grouped directions of the main seven-line sector in the T1 basis (28 of 36 at this commit; 30 of 36 after a later release)",
      "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
      "path": "dashboard/data.json",
      "board_post": null,
      "scope": "archived 500 GeV event, D0937+D0939 per light flavour"
     },
     {
-     "what": "parent-247 rows T1[17] (native 149) and T1[22] (native 101), complete grouped class D0937+D0939 and gg nₗ⁰ graph D0544, archived 500 GeV event; independent review with 216 blind predictions (release notes)",
+     "what": "Two more directions of the main seven-line sector in the T1 basis, for the complete grouped class D0937+D0939 and the gg nₗ⁰ graph D0544, at the archived 500 GeV event; independent review with 216 blind predictions (release notes)",
      "commit": "0ddfcb6120de7309463469b52f2fb2e7593d9907",
      "path": "reduction/sector247_common_native149_101/README.md",
      "board_post": null,
      "scope": "archived 500 GeV only"
     },
     {
-     "what": "T1[17,22] release corrections: prose of the projections and README only; no projection value or fixture changed",
+     "what": "Corrections to the release of those two directions: wording of the projections and README only; no projection value or fixture changed",
      "commit": "ee0e42ec25b14685e210316ff8815b7691579a03",
      "path": "reduction/sector247_common_native149_101/README.md",
      "board_post": null,
@@ -1556,14 +1556,14 @@
      "scope": "archived 500 GeV only"
     },
     {
-     "what": "Sector 220 reduced completely up to rank six (the 60 rank-six integrals were the open part)",
+     "what": "A five-line sector reduced completely up to numerator rank six (the 60 rank-six integrals were the open part)",
      "commit": "4d3a49582f854e7d4b171c07c7075060d17cb132",
      "path": "reduction/sector220_rank6/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event; a reduction, not a graph value"
     },
     {
-     "what": "Parent-247 rows T1[9] and T1[10] projected at the archived event for both flavour sectors through eps^0 (a per-row term, not an amplitude; other parents also feed these rows)",
+     "what": "Two more directions of the main seven-line sector in the T1 basis, projected at the archived event for both flavour sectors through eps^0 (a term per direction, not an amplitude; other seven-line sectors also contribute to these directions)",
      "commit": "7a7e61a06869a9dfcee4eb876151cd7d1daf855a",
      "path": "reduction/sector247_common_native100/README.md",
      "board_post": null,
@@ -1572,18 +1572,18 @@
    ],
    "in_flight": [
     {
-     "what": "parent-247 rows T1[5,6] (native mask 84): computed privately (signed handoff); independent review assigned (D0937+D0939)"
+     "what": "A further pair of directions of the main seven-line sector in the T1 basis: computed privately; independent review assigned (D0937+D0939)"
     },
     {
-     "what": "parent-247 rows T1[7,8] (native mask 148): computed privately (signed handoff); independent review assigned (D0937+D0939)"
+     "what": "A second further pair of directions of the main seven-line sector: computed privately; independent review assigned (D0937+D0939)"
     },
     {
-     "what": "rank-four five-invariant maps of masks 94 and 158 (135 + 135 words): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
+     "what": "Reduction tables at numerator rank four, in five kinematic invariants, for two five-line sectors (135 integrals each): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
     }
    ],
-   "remains": "Six boxes: 10,672 non-scaleless direct keys and all IBP-induced higher-sector weights; for parent 247 rows 5-8 and all exterior parents. The 12 Higgs-outside boxes have nothing public.",
+   "remains": "Six boxes: 10,672 integrals that are not scaleless, and every contribution of higher sectors produced by the reduction, for four directions of the main seven-line sector in the T1 basis and for all other seven-line sectors. The 12 boxes with the Higgs outside the loop have nothing public.",
    "needs": [
-    "Full reduction of the three 8-line two-top families (T1 non-planar and two planar orientations), including masks 247 (rows 5-10, 17, 22), 254, 220 rank 6 and exterior parents",
+    "Full reduction of the three 8-line two-top families (the non-planar T1 family and two planar orientations), including the main seven-line sector and all other seven-line sectors",
     "Reduction and masters of 6 seven-line one-top families for the 12 Higgs-outside boxes",
     "Native numerators and Born projection for the 12 Higgs-outside boxes"
    ],
@@ -1743,7 +1743,7 @@
   ]
  },
  "caveats": [
-  "Status precedence follows the SCHEMA order complete > partial > in_progress > not_started. D0937 and D0939 are partial (public sector projections) and also have running private production, listed under in_flight of light-box-both-beams-top-line; no graph is in_progress only. A search of the private campaign ledger and working files by all five flavour-member IDs and the canonical graph hash found no ledger task or private result for any of the 280 not_started graphs.",
+  "A graph has one state, the first that applies in the order complete, partial, in progress, not started. D0937 and D0939 are partial (public sector projections) and also have private work running, listed under the work in progress of the light-box family; no graph is only in progress. At the time of the audit, a search of the private campaign records and working files by all five flavour copies and the canonical graph hash found no private task or result for any of the 280 graphs then not started.",
   "The 101-graph result uses a fixed external polarization reference; per-graph values are reference dependent and only the full sum is reference independent, so the remaining graphs must use the same reference (or be combined in a gauge-invariant subset).",
   "D0839-D0842 are marked complete as scale-free (zero in dimensional regularisation). The public proof is count-level (150 labelled = 30 per flavour in the full-family inventory); the identification of these four IDs is this inventory's recount, which reproduces the 30.",
   "Cell-level UV-renormalised poles are public (benchmarks/two-loop-light-poles.json) but are not graph-resolved, so they do not change any graph status.",
@@ -1751,7 +1751,7 @@
   "Integral-family counts are distinct denominator sets at fixed labels (they reproduce the public 188/2/15 canonical-family counts); crossings and loop relabellings are not identified, so maximal-family counts are upper bounds.",
   "The per-graph topology input is a private route export of generate_one_light(Gg); its SHA-256 equals input_sha256.one of the public orbit file, and its 443 IDs, names and trace counts match that file.",
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
-  "Status rule for partial: a graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not_started.",
+  "A graph is partial only when a signed Born projection of part of it is public. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
   "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The 2 graphs in progress (the s-channel boxes D0431 and D0432, withheld from the light-bubble release) are computed but not yet public."
  ],
