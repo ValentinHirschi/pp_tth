@@ -424,12 +424,49 @@ function drawingFigure(graph, family) {
   return figure;
 }
 
+const groupTitles = new Map();
+const graphIndex = [];
+
+function sinceText(graph) {
+  const date = new Date(graph.since + "T00:00:00Z");
+  return Number.isNaN(date.getTime()) ? graph.since : dateFormat.format(date);
+}
+
+function waitsOn(graph) {
+  if (!graph.waits_on) return element("span", "work-zero", "—");
+  const text = element("span", "graph-waits");
+  text.append(graph.waits_on, element("span", "work-note", "since " + sinceText(graph)));
+  return text;
+}
+
+function integralFamily(graph) {
+  if (!graph.integral_family) return element("span", "work-zero", graph.group ? "— (treated with its group)" : "—");
+  const link = element("a", "graph-hash", graph.integral_family);
+  link.href = "#maximal-" + graph.integral_family;
+  link.addEventListener("click", () => {
+    const details = byId("maximal-" + graph.integral_family)?.closest("details");
+    if (details) details.open = true;
+  });
+  return link;
+}
+
+function stableId(graph) {
+  const code = element("code", "graph-hash", graph.id.slice(0, 8));
+  code.title = "Stable id " + graph.id;
+  code.setAttribute("aria-label", "Stable id " + graph.id);
+  return code;
+}
+
+function graphRowId(cellId, graph) {
+  return "graph-" + cellId + "-" + graph.id;
+}
+
 function graphTable(family) {
   const wrapper = element("div", "graph-table-wrap");
   const table = element("table", "graph-table");
   table.append(element("caption", "", "All " + count(family.graphs.length) + " graphs of this family, least complete first"));
   const head = table.createTHead().insertRow();
-  for (const label of ["Graph", "Stable id", "Status"]) {
+  for (const label of ["Graph", "Status", "Treatment group", "Integral family", "Waits on", "Stable id"]) {
     const cell = element("th", "", label);
     cell.scope = "col";
     head.append(cell);
@@ -437,14 +474,102 @@ function graphTable(family) {
   const body = table.createTBody();
   for (const graph of family.graphs) {
     const row = body.insertRow();
+    row.id = graphRowId(family.cellId, graph);
+    row.tabIndex = -1;
     row.insertCell().append(element("span", "graph-id", graph.name || "—"));
-    row.insertCell().append(element("code", "graph-hash", graph.id));
     const status = row.insertCell();
     status.append(workChip(graph.status));
     if (graph.note) status.append(element("span", "work-note", graph.note));
+    row.insertCell().append(element("span", "graph-group", groupTitles.get(graph.group) || graph.group || "—"));
+    row.insertCell().append(integralFamily(graph));
+    row.insertCell().append(waitsOn(graph));
+    row.insertCell().append(stableId(graph));
   }
   wrapper.append(table);
   return wrapper;
+}
+
+function showGraph(entry) {
+  const details = byId("family-" + entry.cell + "-" + entry.family.id);
+  if (!details) return;
+  details.open = true;
+  details.buildGraphs?.();
+  const row = byId(graphRowId(entry.cell, entry.graph));
+  if (!row) return;
+  for (const old of document.querySelectorAll(".graph-found")) old.classList.remove("graph-found");
+  row.classList.add("graph-found");
+  row.scrollIntoView({block: "center"});
+  row.focus({preventScroll: true});
+}
+
+function graphResult(entry) {
+  const item = element("li", "graph-result");
+  const head = element("div", "graph-result-head");
+  head.append(element("span", "graph-id", entry.graph.name || entry.graph.id.slice(0, 8)), workChip(entry.graph.status),
+    element("span", "graph-result-cell", cellName(entry.cell)));
+  item.append(head);
+  const facts = element("dl", "graph-result-facts");
+  const fact = (label, value) => {
+    const group = element("div");
+    const description = element("dd");
+    description.append(value);
+    group.append(element("dt", "", label), description);
+    facts.append(group);
+  };
+  fact("Family", element("span", "", entry.family.title));
+  fact("Treatment group", element("span", "", groupTitles.get(entry.graph.group) || entry.graph.group || "—"));
+  fact("Integral family", integralFamily(entry.graph));
+  fact("Waits on", waitsOn(entry.graph));
+  if (entry.graph.note) fact("Note", element("span", "", entry.graph.note));
+  fact("Stable id", element("code", "graph-hash", entry.graph.id));
+  item.append(facts);
+  const button = element("button", "secondary-button", "Show in its family");
+  button.type = "button";
+  button.addEventListener("click", () => showGraph(entry));
+  item.append(button);
+  return item;
+}
+
+function graphSearch() {
+  const box = element("div", "graph-search");
+  box.id = "graph-search";
+  const label = element("label", "graph-search-label", "Find a graph");
+  label.htmlFor = "graph-search-input";
+  const input = element("input");
+  input.id = "graph-search-input";
+  input.type = "search";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.placeholder = "Name, e.g. D0544, or stable id";
+  const hint = element("p", "work-note", "Searches all " + count(graphIndex.length) +
+    " graphs of the four cells by name or by the start of the stable id. Names repeat across cells, so every result names its cell.");
+  hint.id = "graph-search-hint";
+  input.setAttribute("aria-describedby", hint.id);
+  const status = element("p", "graph-search-status");
+  status.setAttribute("role", "status");
+  const results = element("ol", "graph-results");
+  const limit = 12;
+  const run = () => {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) {
+      status.textContent = "";
+      return;
+    }
+    const exact = [], prefix = [];
+    for (const entry of graphIndex) {
+      const name = (entry.graph.name || "").toLowerCase();
+      if (name === query || entry.graph.id === query) exact.push(entry);
+      else if (name.startsWith(query) || query.length >= 4 && entry.graph.id.startsWith(query)) prefix.push(entry);
+    }
+    const found = [...exact, ...prefix];
+    status.textContent = found.length ? count(found.length) + " graph" + (found.length === 1 ? "" : "s") + " found" +
+      (found.length > limit ? "; the first " + limit + " are shown, type more to narrow" : "") : "No graph has this name or stable id.";
+    results.append(...found.slice(0, limit).map(graphResult));
+  };
+  input.addEventListener("input", run);
+  box.append(label, input, hint, status, results);
+  return box;
 }
 
 function familyRecord(family, unit) {
@@ -498,11 +623,14 @@ function familyRecord(family, unit) {
   details.append(summary, body);
   if (family.graphs?.length) {
     let built = false;
-    details.addEventListener("toggle", () => {
-      if (details.open && !built) {
+    details.buildGraphs = () => {
+      if (!built) {
         built = true;
         body.append(graphTable(family));
       }
+    };
+    details.addEventListener("toggle", () => {
+      if (details.open) details.buildGraphs();
     });
   }
   return details;
@@ -851,6 +979,7 @@ function familiesBlock(view) {
   const rows = list.createTBody();
   for (const family of view.maximal_families) {
     const row = rows.insertRow();
+    row.id = "maximal-" + family.id;
     row.insertCell().append(element("code", "graph-hash", family.id));
     row.insertCell().append(element("span", "", family.kind + (family.planar ? "" : ", non-planar")));
     row.insertCell().append(element("span", "numeric", family.lines + " (" + family.top_lines + ")"));
@@ -915,7 +1044,14 @@ function renderRemaining() {
   const remaining = snapshot.remaining;
   if (!remaining) return;
   const intro = byId("remaining-intro");
+  for (const group of remaining.families?.groups || []) groupTitles.set(group.id, group.title);
+  for (const cell of remaining.cells) {
+    for (const family of cell.families) {
+      for (const graph of family.graphs || []) graphIndex.push({cell: cell.cell, family, graph});
+    }
+  }
   intro.append(overviewTable(remaining));
+  if (graphIndex.length) intro.append(graphSearch());
   if (remaining.one_loop_square?.length) intro.append(squareLine(remaining.one_loop_square));
   const states = element("dl", "state-legend");
   for (const state of remaining.states) {

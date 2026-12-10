@@ -511,6 +511,9 @@ def coverage_key(family):
 
 
 ITEM_NOTES = {"computed privately; independent review pending", "production running"}
+# What a graph waits on is plain prose: no task keys, job or account numbers, commit hashes, file names or ledger words.
+WAIT_FORBIDDEN = re.compile(r"\b[A-Za-z]+[-_]\d+\b|\b\d{4,}\b|\b[0-9a-f]{7,40}\b|@|\.(?:jsonl?|md|py)\b|"
+                            r"\b(?:ledger|handoff|account|job|slurm|task|batch|native|parent|exterior)\b", re.I)
 
 
 def read_items(path, families, total, where):
@@ -533,12 +536,27 @@ def read_items(path, families, total, where):
         if note is not None and note not in ITEM_NOTES or (note is not None) != (row["status"] == "in_progress"):
             raise ValueError(f"{label}: an in-progress graph carries exactly one of the public notes "
                              f"{sorted(ITEM_NOTES)}, other graphs none")
-        if set(row) - {"graph_id", "id", "graph", "name", "family", "status", "note"}:
-            raise ValueError(f"{label}: unexpected keys {sorted(set(row) - {'graph_id', 'name', 'family', 'status', 'note'})}")
+        keys = {"graph_id", "id", "graph", "name", "family", "status", "note", "group", "integral_family", "waits_on", "since"}
+        if set(row) - keys:
+            raise ValueError(f"{label}: unexpected keys {sorted(set(row) - keys)}")
+        waits, since = row.get("waits_on"), row.get("since")
+        if (waits is None) != (since is None) or since is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(since)):
+            raise ValueError(f"{label}: waits_on and since (YYYY-MM-DD) come together")
+        if note is not None and waits is None or waits is not None and row["status"] not in ("in_progress", "partial"):
+            raise ValueError(f"{label}: an in-progress graph says what it waits on; complete and not-started graphs do not")
+        if waits is not None and WAIT_FORBIDDEN.search(text_value(row, "waits_on", label)):
+            raise ValueError(f"{label}: waits_on must be plain prose without task keys, numbers, hashes or file names")
+        family_id = row.get("integral_family")
+        if family_id is not None and not re.fullmatch(r"M[0-9a-f]{10}", str(family_id)):
+            raise ValueError(f"{label}: integral_family must be null or a maximal family id")
         seen[graph] = row["family"]
         tallies[row["family"]][row["status"]] += 1
-        rows[row["family"]].append({"id": graph, "name": text_value(row, "name", label, optional=True),
-                                    "status": row["status"], "note": note})
+        entry = {"id": graph, "name": text_value(row, "name", label, optional=True), "status": row["status"], "note": note}
+        if "group" in row:
+            entry.update(group=text_value(row, "group", label), integral_family=family_id)
+        if waits is not None:
+            entry.update(waits_on=waits.strip(), since=since)
+        rows[row["family"]].append(entry)
     if len(seen) != total:
         raise ValueError(f"{where}: items table lists {len(seen)} graphs, not the total {total}")
     for family in families:
@@ -851,6 +869,31 @@ def displayed_texts(value, key=None):
         yield value
 
 
+def check_graph_assignments(cells, families):
+    """The per-graph group and integral family must reproduce the families view, cell by cell and state by state."""
+    graphs = [(cell["cell"], graph) for cell in cells for family in cell["families"] for graph in family.get("graphs", [])]
+    if not graphs or not all("group" in graph for _, graph in graphs):
+        if any("group" in graph for _, graph in graphs):
+            raise ValueError("items: every graph or none carries its treatment group")
+        return
+    tally = {}
+    for cell, graph in graphs:
+        if (graph["integral_family"] is not None) != (graph["group"] == "two-loop-families"):
+            raise ValueError(f"items {cell} {graph['id']}: an integral family is given exactly for two-loop-family graphs")
+        for key in (("group", graph["group"]), ("maximal", graph["integral_family"])):
+            if key[1] is not None:
+                tally.setdefault((key, cell), dict.fromkeys(STATES, 0))[graph["status"]] += 1
+    expected = {}
+    for kind, rows in (("group", families["groups"]), ("maximal", families["maximal_families"])):
+        for row in rows:
+            for cell, entry in row["by_cell"].items():
+                if entry["graphs"]:
+                    expected[((kind, row["id"]), cell)] = entry["progress"]
+    if tally != expected:
+        bad = sorted(str(key) for key in set(tally) | set(expected) if tally.get(key) != expected.get(key))[:5]
+        raise ValueError(f"items: per-graph groups or integral families disagree with families.json at {bad}")
+
+
 def check_graph_names(documents, cells, families_document=None):
     """Graph names are per cell (the same name is a different graph in another cell or generation). A name in a
     cell's displayed text must be a graph of that cell's list; one that sits in another family of the cell, or a
@@ -1017,6 +1060,8 @@ def build_remaining(directory, milestone_rows):
         families = family_view(families_document, cells, pins)
     if all(family.get("graphs") is not None for cell in cells for family in cell["families"]):
         check_graph_names(documents, cells, families_document)
+        if families is not None:
+            check_graph_assignments(cells, families)
     history = read_history(directory / "history.jsonl", cells, pins)
     snapshots = {(cell["as_of"]["origin_main"], cell["as_of"]["utc"]) for cell in cells}
     if ingredients:

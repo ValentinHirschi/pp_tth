@@ -231,6 +231,64 @@ class RemainingSchema(unittest.TestCase):
         path.write_text("".join(json.dumps(item) + "\n" for item in rows))
         self.rejects("in-progress graph carries")
 
+    def rewrite_items(self, cell, change):
+        path = self.directory / f"{cell}-items.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        change(rows)
+        path.write_text("".join(json.dumps(item) + "\n" for item in rows))
+
+    def test_items_carry_group_family_and_wait(self):
+        graphs = [graph for cell in self.build()["cells"] for family in cell["families"] for graph in family["graphs"]]
+        self.assertTrue(all("group" in graph and "integral_family" in graph for graph in graphs))
+        waiting = [graph for graph in graphs if graph["status"] == "in_progress"]
+        self.assertTrue(waiting and all(graph["waits_on"] and graph["since"] for graph in waiting))
+        self.assertFalse(any("waits_on" in graph for graph in graphs if graph["status"] in ("complete", "not_started")))
+
+    def test_in_progress_graph_needs_wait(self):
+        def change(rows):
+            row = next(row for row in rows if row["status"] == "in_progress")
+            del row["waits_on"], row["since"]
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("says what it waits on")
+
+    def test_wait_needs_date(self):
+        def change(rows):
+            next(row for row in rows if row["status"] == "in_progress")["since"] = "10 Dec"
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("waits_on and since")
+
+    def test_complete_graph_does_not_wait(self):
+        def change(rows):
+            next(row for row in rows if row["status"] == "complete").update(waits_on="Fixture review", since="2026-12-10")
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("complete and not-started graphs do not")
+
+    def test_wait_without_task_keys(self):
+        def change(rows):
+            next(row for row in rows if row["status"] == "in_progress")["waits_on"] = "review TASK-1234 in the ledger"
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_integral_family_only_for_two_loop_families(self):
+        def change(rows):
+            next(row for row in rows if row["status"] == "complete")["integral_family"] = "M0000000003"
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("integral family is given exactly")
+
+    def test_group_must_match_families_view(self):
+        def change(rows):
+            row = next(row for row in rows if row["status"] == "not_started")
+            row["integral_family"] = "M0000000000"
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("disagree with families.json")
+
+    def test_group_all_or_none(self):
+        def change(rows):
+            del rows[0]["group"], rows[0]["integral_family"]
+        self.rewrite_items("qqbar-two_loop_born-1", change)
+        self.rejects("every graph or none")
+
     def test_ledger_key_not_published(self):
         self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
             {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))

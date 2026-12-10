@@ -196,6 +196,52 @@ for (const width of [1280, 760, 390, 320]) {
       `${width}px: family rows without their "k of N complete"`);
     check(state.headlines.every(text => /^[\d,]+ of [\d,]+ graphs complete, [\d,]+ partial, [\d,]+ in progress, [\d,]+ not started$/.test(text)),
       `${width}px: unexpected headline format ${state.headlines[0]}`);
+    // Find a graph: every graph with the typed name, in every cell, each naming its cell; "Show in its family" opens the row.
+    const search = await evaluate(`(() => {
+      const input = document.getElementById("graph-search-input");
+      if (!input) return {missing: true};
+      const all = snapshot.remaining.cells.flatMap(cell => cell.families.flatMap(family => (family.graphs || []).map(graph => ({cell: cell.cell, family: family.id, graph}))));
+      const names = new Map();
+      for (const entry of all) if (entry.graph.name) names.set(entry.graph.name, (names.get(entry.graph.name) || []).concat([entry]));
+      const repeated = Array.from(names.entries()).find(([, list]) => new Set(list.map(entry => entry.cell)).size > 1);
+      const probe = snapshot.remaining.cells.some(cell => cell.cell === "gg-two_loop_born-0") && names.has("D0496") ? "D0496" : (repeated || [all[0].graph.name])[0];
+      const run = value => { input.value = value; input.dispatchEvent(new Event("input")); return Array.from(document.querySelectorAll(".graph-result")); };
+      const results = run(probe);
+      const expected = names.get(probe) || [];
+      const cells = results.map(item => item.querySelector(".graph-result-cell").textContent);
+      const overflow = document.documentElement.scrollWidth - window.innerWidth;
+      const resultWide = results.some(item => item.getBoundingClientRect().right > window.innerWidth + 1);
+      const target = expected.find(entry => entry.graph.status !== "complete") || expected[0];
+      const index = expected.indexOf(target);
+      results[index]?.querySelector("button").click();
+      const row = document.getElementById("graph-" + target.cell + "-" + target.graph.id);
+      const rect = row && row.getBoundingClientRect();
+      const familyOpen = Boolean(row && row.closest("details.family")?.open && row.closest("details.family").dataset.family === target.family);
+      const columns = row ? row.cells.length : 0;
+      const heads = row ? Array.from(row.closest("table").tHead.rows[0].cells, cell => cell.textContent) : [];
+      const waitsShown = row ? row.cells[4].textContent : "";
+      const byId = run(target.graph.id.slice(0, 10)).length;
+      const nothing = run("no-such-graph-zz").length;
+      const status = document.querySelector(".graph-search-status").textContent;
+      run("");
+      document.querySelector("details.family[open]")?.removeAttribute("open");
+      return {probe, found: results.length, expected: Math.min(expected.length, 12), distinctCells: new Set(cells).size,
+              expectedCells: new Set(expected.map(entry => entry.cell)).size, overflow, resultWide, familyOpen,
+              rowVisible: Boolean(rect && rect.top >= 0 && rect.bottom <= window.innerHeight), found_class: row?.classList.contains("graph-found"),
+              columns, heads, waits: target.graph.waits_on || null, waitsShown, byId, nothing, status};
+    })()`);
+    report[width].search = search;
+    check(!search.missing, `${width}px: no graph search box`);
+    if (!search.missing) {
+      check(search.found === search.expected && search.distinctCells === search.expectedCells,
+        `${width}px: search ${search.probe} gave ${search.found} results in ${search.distinctCells} cells, expected ${search.expected} in ${search.expectedCells}`);
+      check(search.overflow <= 0 && !search.resultWide, `${width}px: search results overflow`);
+      check(search.familyOpen && search.found_class && search.rowVisible, `${width}px: "Show in its family" did not open and show the row`);
+      check(search.columns === 6 && search.heads.join("|") === "Graph|Status|Treatment group|Integral family|Waits on|Stable id",
+        `${width}px: graph table columns ${search.heads.join("|")}`);
+      check(!search.waits || search.waitsShown.startsWith(search.waits), `${width}px: waits-on text not shown in the graph row`);
+      check(search.byId >= 1 && search.nothing === 0 && search.status.startsWith("No graph"), `${width}px: search by stable id or empty result wrong`);
+    }
   }
   if (shots !== "-") {
     const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});

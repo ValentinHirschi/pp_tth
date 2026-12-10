@@ -110,9 +110,11 @@ def graph_inventory(cell, cell_index, renders):
         families.append(family)
         for state, amount in progress.items():
             for _ in range(amount):
-                item = {"graph_id": f"{cell}:{number}", "name": f"D{number:04d}", "family": family_id, "status": state}
+                item = {"graph_id": f"{cell}:{number}", "name": f"D{number:04d}", "family": family_id, "status": state,
+                        "group": "fixture-complete" if state == "complete" else "two-loop-families",
+                        "integral_family": None if state == "complete" else f"M{cell_index:010x}"}
                 if state == "in_progress":
-                    item["note"] = "production running"
+                    item.update(note="production running", waits_on="Fixture: value being computed", since=UTC[:10])
                 items.append(item)
                 number += 1
     total = sum(family["count"] for family in families)
