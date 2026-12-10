@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "7e4220dab7aab046c0851799848ef45a02e08460",
+  "revision": "549fc4cc3458436f2cb8806effeb2beb3c95d995",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -4403,6 +4403,24 @@
       "title": "T1-family per-graph values · provenance and input hashes",
       "path": "benchmarks/t1-family-born-values/provenance.json",
       "revision": "7e4220dab7aab046c0851799848ef45a02e08460"
+    },
+    {
+      "id": "wp5q-readme",
+      "title": "q q̄ nₗ⁰ bubble insertions on beam-collinear boxes (20 graphs) · README",
+      "path": "benchmarks/qqbar-bubble-wp5-nl0/README.md",
+      "revision": "549fc4cc3458436f2cb8806effeb2beb3c95d995"
+    },
+    {
+      "id": "wp5q-verify",
+      "title": "q q̄ nₗ⁰ bubble insertions (20) · standard-library offline verifier",
+      "path": "benchmarks/qqbar-bubble-wp5-nl0/verify.py",
+      "revision": "549fc4cc3458436f2cb8806effeb2beb3c95d995"
+    },
+    {
+      "id": "wp5q-review",
+      "title": "q q̄ nₗ⁰ bubble insertions (20) · review findings and their handling",
+      "path": "benchmarks/qqbar-bubble-wp5-nl0/fixtures/review.json",
+      "revision": "549fc4cc3458436f2cb8806effeb2beb3c95d995"
     }
   ],
   "milestones": [
@@ -5721,7 +5739,7 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles). Release of 10 Dec 2026: 38 graphs that are products of one-loop subgraphs, per graph, with an independent review, and the poles of D462 and D463; 32 further product graphs wait for a correction and a second review. Release of 10 Dec 2026: the 32 corrected one-loop-product graphs whose top-line factor is UV divergent, per graph, with an independent review. Release of 10 Dec 2026: 26 bubble insertions on massless one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: 20 bubble insertions on massive one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: per-graph values of T1-family graphs from the grouped reduction, 16 graphs, 6 of them recomputed independently from the exact numerators (complete) and 10 partial; fitted numerators (the uncertainty includes a fit-noise estimate, not a bound), bare Feynman-gauge graphs, with an independent review.",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles). Release of 10 Dec 2026: 38 graphs that are products of one-loop subgraphs, per graph, with an independent review, and the poles of D462 and D463; 32 further product graphs wait for a correction and a second review. Release of 10 Dec 2026: the 32 corrected one-loop-product graphs whose top-line factor is UV divergent, per graph, with an independent review. Release of 10 Dec 2026: 26 bubble insertions on massless one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: 20 bubble insertions on massive one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: per-graph values of T1-family graphs from the grouped reduction, 16 graphs, 6 of them recomputed independently from the exact numerators (complete) and 10 partial; fitted numerators (the uncertainty includes a fit-noise estimate, not a bound), bare Feynman-gauge graphs, with an independent review. Release of 10 Dec 2026: 20 gluon- and ghost-bubble insertions on beam-collinear boxes, per graph, with an independent review (a gauge-dependent subset; four incoming-quark self-energy insertions are single-route at 1 TeV).",
       "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs. Released subset behind the partial status: (1) the UV-renormalized double-heavy nₕ² Born interference of all 6 directed graphs at 500 GeV and 1 TeV (hh-release and hh-results at 2182f8b; graph IDs in dh-census-ids at 3f386be); (2) the bare Feynman-gauge Born interference of the 23 single-heavy top-bubble chain graphs, class (b) 12 graphs through ε¹ and class (a) 11 graphs through ε⁰, a gauge-dependent subset added to nothing (qhb-readme and qhb-results at 0f5fafb); (3) the pure-gauge and unit single-heavy UV additions through ε⁰ at two fixed events (qq-gauge-uv at 38beb99, uv at 52c31c7). No value exists for the 477 pure-gauge graphs or for 133 of the 156 single-heavy graphs (77 closed-Higgs, 56 coupled), so no cell total is formed. The release README's \"stays open\" means that the full coefficient is unavailable; it predates this label.",
       "measurements": [
         {
@@ -5775,7 +5793,8 @@
         "qqnl0uv32-readme",
         "mhbi54-readme",
         "mhb108-readme",
-        "t1v-readme"
+        "t1v-readme",
+        "wp5q-readme"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."

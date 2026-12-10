@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "7e4220dab7aab046c0851799848ef45a02e08460",
-  "utc": "2026-12-10T22:52:31Z"
+  "origin_main": "549fc4cc3458436f2cb8806effeb2beb3c95d995",
+  "utc": "2026-12-10T23:10:07Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -1427,10 +1427,10 @@
    "count": 135,
    "status": "partial",
    "progress": {
-    "complete": 1,
+    "complete": 21,
     "partial": 3,
     "in_progress": 0,
-    "not_started": 131
+    "not_started": 111
    },
    "public": [
     {
@@ -1439,6 +1439,13 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graphs in the opposite-beam polarisation reference, not gauge invariant, no gauge-invariant subtotal; no public value of the same graphs to compare with; complete: D457 (recomputed independently from the exact numerators, all 80 entries per graph within the stated uncertainty); partial: D150, D158 and D446 (no independent recomputation yet)"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 20 gluon- and ghost-bubble insertions on beam-collinear boxes, per graph, with an independent review and a standard-library verifier (14 checks pass, 24 negative controls fail)",
+     "commit": "549fc4cc3458436f2cb8806effeb2beb3c95d995",
+     "path": "benchmarks/qqbar-bubble-wp5-nl0/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, mu^2 = 1, raw and exp; batch A, 16 graphs (D057, D058, D059, D060, D061, D062, D063, D064, D146, D147, D148, D149, D153, D154, D155, D156), by the exact rho relation from the released n_l^1 partners, label: GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity; batch B, 4 incoming-quark self-energy insertions (D434, D435, D448, D449), eps^-4 to eps^0 only, label: GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum is a physical quantity. archived500 (500 GeV): confirmed by an independent second route (own trace algebra + sector decomposition/QMC, independent review) within the published allowances. authors1tev (1 TeV): SINGLE-ROUTE (producer route A only; supported by C conjugation, the analytic leading pole and an integer-power library control)."
     }
    ],
    "independent_check": [
@@ -1447,12 +1454,20 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "commit": "7e4220dab7aab046c0851799848ef45a02e08460",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): batch A, own derivation of the rho relation and host identity, all 4608 components recomputed bit-identically from the public partner values; batch B at 500 GeV, own trace algebra with sector decomposition/QMC agrees within the published allowances (max relative difference 5.9e-9; D435 n96 support test kept failed at 1.02 x the allowance, at the noise floor); batch B at 1 TeV is single-route",
+     "path": "benchmarks/qqbar-bubble-wp5-nl0/README.md",
+     "commit": "549fc4cc3458436f2cb8806effeb2beb3c95d995",
+     "kind": "independent"
     }
    ],
    "exact_zero_members": [],
-   "caveats": [],
+   "caveats": [
+    "D434, D435, D448 and D449 (benchmarks/qqbar-bubble-wp5-nl0) are complete on the independent second route at the archived 500 GeV event; their 1 TeV values are SINGLE-ROUTE (producer route A only), released with the reviewer's label."
+   ],
    "in_flight": [],
-   "remains": "D457 is complete (T1-family release benchmarks/t1-family-born-values, recomputed independently from the exact numerators); D150, D158 and D446 are public but partial (no independent recomputation yet). Numerator projection, reduction and finite Born interference of the other 131 graphs.",
+   "remains": "20 gluon- and ghost-bubble insertions on beam-collinear boxes are complete (benchmarks/qqbar-bubble-wp5-nl0, a gauge-dependent subset; D434, D435, D448 and D449 are single-route at 1 TeV). D457 is complete (T1-family release benchmarks/t1-family-born-values, recomputed independently from the exact numerators); D150, D158 and D446 are public but partial (no independent recomputation yet). Numerator projection, reduction and finite Born interference of the other 111 graphs.",
    "needs": [
     "for the 8 factorised members only a one-loop box with off-shell top legs times a one-loop top self-energy or Higgs-vertex correction, through eps^1",
     "T1 penta-box family and crossings (the same massless k, l denominators as the light-bubble graphs; the work on gg nₗ⁰ graph D0544 already projects onto directions in the T1 basis, for example the feed from a seven-line sector with nₗ⁰ weights)",
@@ -1851,15 +1866,15 @@
    }
   ],
   "status_totals": {
-   "complete": 164,
+   "complete": 184,
    "partial": 23,
    "in_progress": 0,
-   "not_started": 452
+   "not_started": 432
   }
  },
  "caveats": [
   "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
-  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs, 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets) and 6 T1-family graphs (D012, D013, D014, D015, D021, D457; recomputed independently from the exact numerators); the 11 class (a) chains, the one-loop products D462 and D463 and 10 T1-family graphs (no independent recomputation yet) are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 70 one-loop-product graphs, 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets), 20 bubble insertions on beam-collinear boxes (a gauge-dependent subset) and 6 T1-family graphs (D012, D013, D014, D015, D021, D457; recomputed independently from the exact numerators); the 11 class (a) chains, the one-loop products D462 and D463 and 10 T1-family graphs (no independent recomputation yet) are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
   "The pure-gauge and single-heavy UV additions and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
   "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",
