@@ -223,6 +223,8 @@ function renderCoverage() {
           link.setAttribute("aria-label", [name, observableName, flavourName, "remaining-work breakdown"].join(", "));
           cell.append(link);
         }
+        const census = observable === "two_loop_born" && remainingCensus.get(record.id);
+        if (census) cell.append(cellTracker(census, [name, observableName, flavourName].join(", ")));
         if (!initial || (channel === "gg" && observable === "double_virtual" && flavour === "n_l^2")) initial = [record, button];
       }
     }
@@ -230,6 +232,42 @@ function renderCoverage() {
     matrices.append(matrix);
   }
   if (initial) selectCoefficient(initial[0], initial[1], false);
+  if (remainingCensus.size) {
+    const legend = byId("tracker-legend");
+    legend.append(element("span", "tracker-legend-label", "Graph counts in Born × two-loop cells with a census:"));
+    for (const state of workStates) {
+      const item = element("span", "tracker-legend-item");
+      item.append(element("span", "work-swatch work-" + state), element("span", "", workStateNames[state]));
+      legend.append(item);
+    }
+    legend.hidden = false;
+  }
+}
+
+// The graph count tracker inside a coverage cell. Its numbers are the graph-by-graph section's own tally
+// (snapshot.remaining.cells), so the card and the section cannot disagree.
+function cellTracker(cell, label) {
+  const link = element("a", "cell-tracker");
+  link.href = "#remaining-" + cell.cell;
+  link.dataset.cell = cell.cell;
+  link.dataset.total = String(cell.total.count);
+  link.setAttribute("aria-label", label + ": " + workHeadline(cell.tally, "graphs") + ". Open the graph-by-graph breakdown");
+  const counts = element("span", "cell-tracker-counts");
+  for (const state of workStates) {
+    const item = element("span", "cell-tracker-count" + (cell.tally[state] ? "" : " work-zero"));
+    item.dataset.state = state;
+    item.dataset.count = String(cell.tally[state]);
+    item.title = workStateNames[state] + ": " + count(cell.tally[state]);
+    item.append(element("span", "work-swatch work-" + state), element("span", "numeric", count(cell.tally[state])));
+    counts.append(item);
+  }
+  const bar = progressBar(cell.tally, "");
+  bar.classList.add("cell-tracker-bar");
+  bar.removeAttribute("role");
+  bar.removeAttribute("aria-label");
+  bar.setAttribute("aria-hidden", "true");
+  link.append(counts, element("span", "cell-tracker-total", "of " + count(cell.total.count) + " graphs"), bar);
+  return link;
 }
 
 const workStates = ["complete", "partial", "in_progress", "not_started"];
@@ -237,6 +275,7 @@ const workStateNames = {complete: "Complete", partial: "Partial", in_progress: "
 const ingredientKinds = {reduction: "Reduction", boundary: "Boundary", transport: "Transport", numerator: "Numerator",
   renormalisation: "Renormalisation", assembly: "Assembly"};
 const remainingTargets = new Map();
+const remainingCensus = new Map();
 
 const count = value => Number(value).toLocaleString("en-GB");
 
@@ -647,6 +686,7 @@ function prepareRemaining() {
   if (!remaining) return;
   for (const cell of remaining.cells) {
     remainingTargets.set(cell.cell, {anchor: "remaining-" + cell.cell, headline: workHeadline(cell.tally, cell.unit)});
+    remainingCensus.set(cell.cell, cell);
   }
   for (const wait of remaining.double_virtual || []) {
     remainingTargets.set(wait.cell, {anchor: "remaining-" + wait.cell, headline: "waits on " + cellName(wait.born.cell, true)});

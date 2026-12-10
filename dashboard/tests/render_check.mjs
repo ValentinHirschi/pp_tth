@@ -52,7 +52,8 @@ await page("Runtime.enable");
 await page("Log.enable");
 await page("Page.enable");
 // The declared no-drawing list comes from the page's own data.json, so the check needs no copy of it.
-const missingSetup = "fetch('data.json').then(r => r.json()).then(d => { window.__missing = d.remaining?.missing_drawings?.graphs || []; })";
+const missingSetup = "fetch('data.json').then(r => r.json()).then(d => { window.__missing = d.remaining?.missing_drawings?.graphs || []; " +
+  "window.__census = Object.fromEntries((d.remaining?.cells || []).map(c => [c.cell, {total: c.total.count, ...c.tally}])); })";
 
 const evaluate = async expression => {
   const result = await page("Runtime.evaluate", {expression, awaitPromise: true, returnByValue: true});
@@ -124,7 +125,27 @@ for (const width of [1280, 760, 390, 320]) {
       gridLinks: Array.from(document.querySelectorAll(".cell-breakdown"), node => node.getAttribute("href")),
       brokenLinks: Array.from(document.querySelectorAll("#remaining a[href^='#'], .cell-breakdown, .breakdown-link a"))
         .map(node => node.getAttribute("href").slice(1)).filter(id => id && !document.getElementById(id)),
-      wideElements: Array.from(document.querySelectorAll("#remaining *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
+      // Owner request (board 262): the two coverage cards stacked, and each census cell's four graph counts in the card.
+      cards: Array.from(document.querySelectorAll(".matrix"), node => { const r = node.getBoundingClientRect(); return {top: r.top, bottom: r.bottom, width: r.width}; }),
+      matricesWidth: document.getElementById("matrices").getBoundingClientRect().width,
+      trackers: Array.from(document.querySelectorAll(".matrix .cell-tracker"), node => {
+        const td = node.closest("td").getBoundingClientRect();
+        const items = Array.from(node.querySelectorAll(".cell-tracker-count"));
+        const row = document.querySelector(\`.overview-table tbody tr[data-cell="\${node.dataset.cell}"]\`);
+        return {cell: node.dataset.cell, total: Number(node.dataset.total), href: node.getAttribute("href"),
+                counts: Object.fromEntries(items.map(item => [item.dataset.state, Number(item.dataset.count)])),
+                shown: items.map(item => item.querySelector(".numeric").textContent.replace(/,/g, "")),
+                section: row ? Object.fromEntries(Array.from(row.querySelectorAll("td[data-count]"), cell => [cell.dataset.state, Number(cell.dataset.count)])) : null,
+                sectionTotal: row ? Number(row.dataset.total) : null,
+                data: window.__census?.[node.dataset.cell] || null,
+                status: node.closest("td").querySelector(".status-button").className.replace(/.*status-/, ""),
+                breakdown: Boolean(node.closest("td").querySelector(".cell-breakdown")),
+                outside: items.concat([node]).some(item => { const r = item.getBoundingClientRect(); return r.left < td.left - 0.5 || r.right > td.right + 0.5; }),
+                fontPx: Math.min(...items.map(item => parseFloat(getComputedStyle(item).fontSize)))};
+      }),
+      censusCells: Object.keys(window.__census || {}),
+      trackerLegend: !document.getElementById("tracker-legend").hidden,
+      wideElements: Array.from(document.querySelectorAll("#remaining *, #coverage *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
       navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth)
     };
@@ -134,8 +155,11 @@ for (const width of [1280, 760, 390, 320]) {
   check(!state.navOverflow, `${width}px: navigation links overflow`);
   check(!state.wideElements.length, `${width}px: elements wider than the viewport: ${state.wideElements.join(", ")}`);
   check(!state.brokenLinks.length, `${width}px: in-page links without a target: ${state.brokenLinks.join(", ")}`);
+    check(state.cards.length === 2 && state.cards[1].top >= state.cards[0].bottom &&
+      state.cards.every(card => Math.abs(card.width - state.matricesWidth) <= 1), `${width}px: the two coverage cards are not stacked at full width`);
   if (expect === "none") {
     check(state.hidden && !state.cells && !state.gridLinks.length, `${width}px: remaining section should be hidden`);
+    check(!state.trackers.length && !state.trackerLegend, `${width}px: graph counts shown in the coverage cards without a census`);
   } else {
     check(!state.hidden && state.cells > 0, `${width}px: remaining section missing`);
     check(state.openFamilies === 0, `${width}px: families open on load`);
@@ -153,6 +177,16 @@ for (const width of [1280, 760, 390, 320]) {
       `${width}px: pointer, nav link or placement below the coverage flags missing`);
     check(state.squareLine.startsWith("One-loop square"), `${width}px: one-loop-square line missing`);
     check(state.historyRows > 0, `${width}px: history table missing`);
+    check(state.trackers.length === state.censusCells.length && state.censusCells.every(cell => state.trackers.some(t => t.cell === cell)),
+      `${width}px: ${state.trackers.length} trackers for ${state.censusCells.length} census cells (a cell without a census must show no numbers)`);
+    for (const t of state.trackers) {
+      const same = t.section && t.data && ["complete", "partial", "in_progress", "not_started"].every(k => t.counts[k] === t.section[k] && t.counts[k] === t.data[k] && String(t.counts[k]) === t.shown[["complete", "partial", "in_progress", "not_started"].indexOf(k)]);
+      check(same && t.total === t.sectionTotal && t.total === t.data.total, `${width}px: tracker ${t.cell} disagrees with the section`);
+      check(t.href === "#remaining-" + t.cell && t.breakdown, `${width}px: tracker ${t.cell} link or Breakdown link missing`);
+      check(!t.outside, `${width}px: tracker ${t.cell} overflows its cell`);
+      check(t.fontPx >= 10, `${width}px: tracker ${t.cell} text below 10px`);
+    }
+    check(state.trackerLegend, `${width}px: tracker legend missing`);
     check(state.headlines.every(text => /^[\d,]+ of [\d,]+ graphs complete, [\d,]+ partial, [\d,]+ in progress, [\d,]+ not started$/.test(text)),
       `${width}px: unexpected headline format ${state.headlines[0]}`);
   }
