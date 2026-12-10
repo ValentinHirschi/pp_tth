@@ -33,6 +33,8 @@ fn d002_exact_table_passes_independent_checks() {
     let mut rng = Rng(7);
     let c = c1_graph(&ring, &jobs[0], &rings, &rec.graphs[0], 4, &mut rng).unwrap();
     assert!(c.passed(), "{c:?}");
+    // The first sample always holds out D_s = 9, unused by the construction.
+    assert_eq!(c.spin_dimensions.first(), Some(&9), "{c:?}");
     let key = ("qqbar-two_loop_born-0".to_string(), Chart::Direct);
     let family = image(&ring, &rec.families[&key]).unwrap();
     let c = c1_family(&ring, &refs, &rings, (Some(&key.0), Chart::Direct), &family, 3, &mut rng).unwrap();

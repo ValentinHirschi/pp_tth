@@ -1,7 +1,8 @@
 //! Checks of the exact tables that do not reuse their construction.
 //!
 //! C1 evaluates the native network directly at random integer loop momenta
-//! in random spin dimension 6…9 (9 is never used by the construction) and
+//! in random spin dimension 6…9 (9 is never used by the construction; the
+//! first sample of every graph is forced to D_s = 9) and
 //! compares with the reconstructed rational table, mod a prime that was not
 //! used to build it. C2 compares with the binary64 helicity-amplitude path
 //! (`TwoLoopNumerator::direct_at_transverse_grams` and the hand-coded Born).
@@ -79,8 +80,14 @@ pub fn c1_graph<R: Ring>(
     let img = image(r, words)?;
     let mh2 = &rings.data(job.channel).mh2;
     let mut out = ExactCheck::default();
-    for _ in 0..samples {
-        let dim = rng.below(SPIN_DIMENSIONS.len());
+    for s in 0..samples {
+        // The first sample always holds out D_s = 9, which the construction
+        // never uses; the rest are drawn uniformly from 6…9.
+        let dim = if s == 0 {
+            SPIN_DIMENSIONS.len() - 1
+        } else {
+            rng.below(SPIN_DIMENSIONS.len())
+        };
         let d = SPIN_DIMENSIONS[dim];
         let kt = random_vector(r, rng, d, 50, 1)?;
         let lt = random_vector(r, rng, d, 50, 1)?;
