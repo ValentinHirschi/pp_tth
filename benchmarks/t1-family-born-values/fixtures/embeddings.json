@@ -1,0 +1,1573 @@
+{
+ "schema": "pp-tth/t1-family-born-values/embeddings/v1",
+ "definition": "bank-chart embeddings of a native graph in the 11-line T1 propagator set, as written by the producer's embedding run of the deedc58 exact-numerator tool (one row per embedding variant): native_in_t1 is the map of the native graph's momenta into the T1 routing, edges lists (native edge, T1 line, sign) as written by the tool, T1_denominator_powers the resulting T1 propagator powers. The chosen variant is the one whose exact nonzero words lie inside the support of the stage-2 (fitted) request; graphs not listed here have one embedding.",
+ "statement": "all table-covered embeddings give identical values (exact identity of the contracted coefficients; independent review, criterion C6). Two variants reproduce the fitted support in each graph (D002, D006: 1 and 2; D0120, D0122, D0837, D0838: 2 and 3). D0837 and D0838 variants 0 and 1 cannot be evaluated: their word [1,0,0,1,1,1,-3,1,0,0,0] has no table; this is why variant 2 is used. D009, D010 and D011 also have 4 bank-chart embeddings (batch-3 review, own enumeration, finding G6); the producer evaluated the library default one, and all 4 give identical values.",
+ "graphs": {
+  "D002": {
+   "stable_id": "48bce2fc3fd5a56fab5cbdb45abc0ec2",
+   "cell": "qqbar-two_loop_born-0",
+   "released_here": true,
+   "chosen_variant": 1,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       0,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       8,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       10,
+       5,
+       1
+      ],
+      [
+       11,
+       4,
+       -1
+      ],
+      [
+       12,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 46
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       6,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       10,
+       5,
+       -1
+      ],
+      [
+       11,
+       1,
+       1
+      ],
+      [
+       12,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       4,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       10,
+       5,
+       -1
+      ],
+      [
+       11,
+       8,
+       1
+      ],
+      [
+       12,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       1,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       10,
+       5,
+       1
+      ],
+      [
+       11,
+       6,
+       -1
+      ],
+      [
+       12,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 46
+    }
+   ],
+   "producer_embedding_file_sha256": "132f35bf37dda48d063e995d6ca299858d2e409fd7ab2de6a786b2539cfd480e"
+  },
+  "D006": {
+   "stable_id": "282da8c7db645b7fa945e62b71b299be",
+   "cell": "qqbar-two_loop_born-0",
+   "released_here": true,
+   "chosen_variant": 1,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       0,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       8,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       10,
+       5,
+       1
+      ],
+      [
+       11,
+       4,
+       -1
+      ],
+      [
+       12,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 48
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       6,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       10,
+       5,
+       -1
+      ],
+      [
+       11,
+       1,
+       1
+      ],
+      [
+       12,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       4,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       10,
+       5,
+       -1
+      ],
+      [
+       11,
+       8,
+       1
+      ],
+      [
+       12,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       1,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       10,
+       5,
+       1
+      ],
+      [
+       11,
+       6,
+       -1
+      ],
+      [
+       12,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 132,
+     "nonzero_words_outside_the_fitted_support": 48
+    }
+   ],
+   "producer_embedding_file_sha256": "132f35bf37dda48d063e995d6ca299858d2e409fd7ab2de6a786b2539cfd480e"
+  },
+  "D0120": {
+   "stable_id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
+   "cell": "gg-two_loop_born-1",
+   "released_here": true,
+   "chosen_variant": 2,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       9,
+       1,
+       -1
+      ],
+      [
+       10,
+       8,
+       1
+      ],
+      [
+       11,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 11
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       9,
+       4,
+       1
+      ],
+      [
+       10,
+       6,
+       -1
+      ],
+      [
+       11,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 11
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       9,
+       6,
+       1
+      ],
+      [
+       10,
+       4,
+       -1
+      ],
+      [
+       11,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       9,
+       8,
+       -1
+      ],
+      [
+       10,
+       1,
+       1
+      ],
+      [
+       11,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 0
+    }
+   ],
+   "producer_embedding_file_sha256": "132f35bf37dda48d063e995d6ca299858d2e409fd7ab2de6a786b2539cfd480e"
+  },
+  "D0122": {
+   "stable_id": "0df4687627c32b41463c42afadc84644",
+   "cell": "gg-two_loop_born-1",
+   "released_here": true,
+   "chosen_variant": 2,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       9,
+       1,
+       -1
+      ],
+      [
+       10,
+       8,
+       1
+      ],
+      [
+       11,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 7
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       9,
+       4,
+       1
+      ],
+      [
+       10,
+       6,
+       -1
+      ],
+      [
+       11,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 7
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       9,
+       6,
+       1
+      ],
+      [
+       10,
+       4,
+       -1
+      ],
+      [
+       11,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       9,
+       8,
+       -1
+      ],
+      [
+       10,
+       1,
+       1
+      ],
+      [
+       11,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 184,
+     "nonzero_words_outside_the_fitted_support": 0
+    }
+   ],
+   "producer_embedding_file_sha256": "132f35bf37dda48d063e995d6ca299858d2e409fd7ab2de6a786b2539cfd480e"
+  },
+  "D0837": {
+   "stable_id": "2a182f351a209ad4a4babdb7d0a2b70b",
+   "cell": "gg-two_loop_born-1",
+   "released_here": true,
+   "chosen_variant": 2,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       9,
+       1,
+       -1
+      ],
+      [
+       10,
+       8,
+       1
+      ],
+      [
+       11,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 129
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       9,
+       4,
+       1
+      ],
+      [
+       10,
+       6,
+       -1
+      ],
+      [
+       11,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 129
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       9,
+       6,
+       1
+      ],
+      [
+       10,
+       4,
+       -1
+      ],
+      [
+       11,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       9,
+       8,
+       -1
+      ],
+      [
+       10,
+       1,
+       1
+      ],
+      [
+       11,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 0
+    }
+   ],
+   "producer_embedding_file_sha256": "2b5bebe5e7cd6893a19ceec0af935f7116e2adc623dfb9b969d17b96f414a502"
+  },
+  "D0838": {
+   "stable_id": "6db4b081cc2b0f5e62a2823d1c727185",
+   "cell": "gg-two_loop_born-1",
+   "released_here": true,
+   "chosen_variant": 2,
+   "variants": [
+    {
+     "variant": 0,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       6,
+       1
+      ],
+      [
+       9,
+       1,
+       -1
+      ],
+      [
+       10,
+       8,
+       1
+      ],
+      [
+       11,
+       4,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 130
+    },
+    {
+     "variant": 1,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       8,
+       -1
+      ],
+      [
+       9,
+       4,
+       1
+      ],
+      [
+       10,
+       6,
+       -1
+      ],
+      [
+       11,
+       1,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 130
+    },
+    {
+     "variant": 2,
+     "native_in_t1": [
+      [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       -1
+      ],
+      [
+       8,
+       1,
+       -1
+      ],
+      [
+       9,
+       6,
+       1
+      ],
+      [
+       10,
+       4,
+       -1
+      ],
+      [
+       11,
+       8,
+       -1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 0
+    },
+    {
+     "variant": 3,
+     "native_in_t1": [
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       -1,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "edges": [
+      [
+       7,
+       5,
+       1
+      ],
+      [
+       8,
+       4,
+       1
+      ],
+      [
+       9,
+       8,
+       -1
+      ],
+      [
+       10,
+       1,
+       1
+      ],
+      [
+       11,
+       6,
+       1
+      ]
+     ],
+     "T1_denominator_powers": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "exact_words": 166,
+     "nonzero_words_outside_the_fitted_support": 0
+    }
+   ],
+   "producer_embedding_file_sha256": "789d19de0ee06c64d9a83162ba8f5a39017c5c69caec22808ae11f29006e00d9"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "schema": "pp-tth/t1-family-born-values/conventions/v1",
+ "schema": "pp-tth/t1-family-born-values/conventions/v2",
  "event": {
   "name": "archived 500 GeV gg/qqbar -> t tbar H event of the e951f88 release bank",
   "sqrt_s_GeV": 500,
@@ -38,9 +38,11 @@
   "mu^2=1GeV^2": "series multiplied by (mu^2/m_t^2)^{2 eps} = exp(2 eps ln(1 GeV^2/m_t^2)) (one factor (mu^2/m_t^2)^eps per loop)"
  },
  "uncertainty_rule": {
-  "master_bound": "scale x sum_r sum_o |C_r[o]| abs_error_r[n-o] / |root_r| (raw, mu = m_t); exp and mu^2 = 1 GeV^2 by the same exp(c eps) series with c replaced by |c|",
-  "fit_noise_ESTIMATE": "1e-10 x word-level L1 (3 significant digits); exp and mu^2 = 1 GeV^2: n'_N = sum_{k=0..4} |c_k| n_{N-k}, c_k = a^k/k!, a = 2 gamma_E, 2 ln(1/173.3^2) or their sum, in binary64 (gamma_E = 0.57721566490153286)",
-  "uncertainty": "float(master_bound) + fit_noise, printed with 4 significant digits (%.3e); an ESTIMATE, not a bound"
+  "master_bound": "scale x sum_r sum_o |C_r[o]| abs_error_r[n-o] / |root_r| (raw, mu = m_t); mu^2 = 1 GeV^2: the raw bound series times exp(|L| eps), L = 2 ln(1 GeV^2/m_t^2); exp measure: then times exp(2 gamma_E eps)",
+  "rounding_bound": "1e-55 x word-level L1 per order (raw, mu = m_t), the bound on the arithmetic rounding of the 60-digit evaluation; exp and mu^2 = 1 GeV^2: n'_N = sum_{k=0..4} |c_k| n_{N-k}, c_k = a^k/k!, a = 2 gamma_E, 2 ln(1/173.3^2) or their sum, in binary64 (gamma_E = 0.57721566490153286)",
+  "word_level_L1": "scale x sum_r sum_o W_r[o] |g_r[n-o]| / |root_r|, W = word_level_abs_sum (4 significant digits)",
+  "uncertainty": "float(master_bound) + rounding_bound, printed with 4 significant digits (%.3e); rigorous given the bank error model; exactly zero graphs: 0",
+  "zero_compatible": "an order is compatible with zero when |value| <= float(master_bound) + rounding_bound (raw, mu = m_t)"
  },
  "scheme": "'t Hooft-Veltman: external states four-dimensional; numerators of the native generator at eps^0, eps^1, eps^2",
  "gauge": "Feynman gauge (individual graphs; not gauge invariant)",
@@ -48,7 +50,7 @@
  "helicities_and_colour": "summed over all 16 helicities and all colours with the native Born vector and colour Gram: gg G = [[16/3,-2/3,4],[-2/3,16/3,4],[4,4,24]], B = (amp0, amp1, 0); qqbar G = [[2,0],[0,9]], B = (amp, 0); no averaging over initial states",
  "couplings": "unit couplings (g_s = y_t = 1); per light flavour where a light loop is present (cell suffix = n_l power)",
  "masters": "T1 canonical masters of arXiv:2312.08131v2 (authors' rows) from the release bank benchmarks/oracle/native_planar/bank-archived.json.gz (weights 0..4 = eps^0..eps^4, raw measure, m_t^2 = mu^2 = 1); rows 64/65 enter only through the rotation of 'rows_64_65_rotation'",
- "rows_64_65_rotation": "paper rows 64, 65 (sector 182) mix square roots. The reduction tables reduce onto stand-ins g'_64 = 2 X + 3 Y, g'_65 = 3 X + 2 Y (sqrtC1, sqrtN1, sqrtN2 replaced by 1, 2, 3); the canonical rows are g_64 = sqrtN1 X + sqrtC1 sqrtN2 Y, g_65 = sqrtN2 X + sqrtC1 sqrtN1 Y with X = eps^3/2 (1/z3 - 1/z2), Y = eps^3/2 (1/z2 + 1/z3)/qsq (published anc T1 basis). Hence g' = Q g with Q = M T^-1, M = [[2, 3], [3, 2]], T = [[sqrtN1, sqrtC1 sqrtN2], [sqrtN2, sqrtC1 sqrtN1]] at principal roots; coefficients on rows 64/65 carry no root division. Used only by graphs whose release-table row names the independent rotation check.",
+ "rows_64_65_rotation": "paper rows 64, 65 (sector 182) mix square roots. The reduction tables reduce onto stand-ins g'_64 = 2 X + 3 Y, g'_65 = 3 X + 2 Y (sqrtC1, sqrtN1, sqrtN2 replaced by 1, 2, 3); the canonical rows are g_64 = sqrtN1 X + sqrtC1 sqrtN2 Y, g_65 = sqrtN2 X + sqrtC1 sqrtN1 Y with X = eps^3/2 (1/z3 - 1/z2), Y = eps^3/2 (1/z2 + 1/z3)/qsq (published anc T1 basis). Hence g' = Q g with Q = M T^-1, M = [[2, 3], [3, 2]], T = [[sqrtN1, sqrtC1 sqrtN2], [sqrtN2, sqrtC1 sqrtN1]] at principal roots; coefficients on rows 64/65 carry no root division. Used by D0944 and by D0110, D0111, D0522, D0391, D0392, D016, D017, D106, D144, D429.",
  "roots": {
   "rule": "principal square roots (a negative real radicand gives +i sqrt(-x)); sqrtN1 nested over sqrtR4; sqrtN2 an expression in sqrtC1 and sqrtN1",
   "source": "arXiv:2312.08131v2 ancillary anc/roots.m, transcribed to Python syntax",
@@ -125,5 +127,5 @@
    }
   ]
  },
- "numerator_rule": "fitted request coefficients are in units with m_t = 1; the exact numerators released at deedc58 equal 173.3 x these coefficients and must be divided by binary64(173.3) before any use here"
+ "numerator_rule": "exact Born-projected numerators of deedc58 (bank chart forced, archived point) divided by binary64(173.3) = 3048725841497293/2^44 (exact rational division); exactly zero words dropped"
 }
