@@ -2,7 +2,7 @@
 
     python3 -B -I benchmarks/t1-family-born-values/verify.py [--output RECEIPT.json] [--graphs D0061,D098,...]
 
-From the shipped exact numerators, the exact reduction rows (fixtures/reduction-rows.json.gz and its batch-2 supplement),
+From the shipped exact numerators, the exact reduction rows (fixtures/reduction-rows.json.gz and its two supplements),
 the public T1 master bank and the T1 roots evaluated at the archived event, it rebuilds every master coefficient in
 exact Gaussian-rational arithmetic, applies the rows-64/65 rotation, proves the six exactly-zero graphs and the exact
 zero of eps^-4 where all C_r[o <= -4] vanish, recomputes every value (eps^-4..eps^0, raw and exp, mu = m_t and
@@ -31,12 +31,13 @@ ORD = [-4, -3, -2, -1, 0]
 SORD = [str(o) for o in ORD]
 SCALES = ("mu=m_t", "mu^2=1GeV^2")
 MIXED = ("64", "65")
-EXPECTED_RELEASED = 103
+EXPECTED_RELEASED = 108
 ZERO = {"D0130", "D0131", "D0609", "D0612", "D0837", "D0838"}
-POLES = {"D0506", "D0514", "D0554", "D0570", "D396", "D410", "D446", "D457", "D429"}
+POLES = {"D0506", "D0514", "D0554", "D0570", "D396", "D410", "D446", "D457", "D429", "D0542"}
 EPS4_EXACT_ZERO_REQUIRED = {"D012", "D013", "D014", "D015"}
 PP10 = {"D0110", "D0111", "D0522", "D0391", "D0392", "D016", "D017", "D106", "D144", "D429"}
-ROTATED = PP10 | {"D0944"}
+FF5 = {"D0054", "D0058", "D0542", "D0934", "D0938"}
+ROTATED = PP10 | FF5 | {"D0944"}
 EMB = {"D002", "D006", "D0120", "D0122", "D0837", "D0838"}
 B3_NEW = {"D0948", "D002", "D006", "D009", "D010", "D011", "D019"}
 G6 = {"D009", "D010", "D011"}
@@ -44,11 +45,13 @@ GROUP_A = {"D0112", "D0526", "D0113", "D0393", "D0394", "D018", "D110", "D117", 
 GROUP_C = {"D0061", "D0062", "D0066", "D0070", "D0114", "D0115", "D020", "D021", "D0395", "D0396", "D0530", "D0554",
            "D0570", "D0941", "D0942", "D0944", "D0946", "D0950", "D0952", "D111", "D112", "D114", "D123", "D124", "D150",
            "D158", "D446", "D457"}
-NOT_TABLES = {"D0054", "D0058", "D0542", "D0934", "D0938"}
 ELSEWHERE = {"D111", "D112"}
 PREVIOUSLY_PUBLIC = 32
 ROT1 = "t1-rows-64-65-rotation-independent.json"
 ROT2 = "t1-rows-64-65-rotation-independent-batch2.json"
+ROT3 = "t1-rows-64-65-rotation-independent-batch3.json"
+TCHK = "t1-uncovered-words-23-independent.json"
+RL = ("rl-bank-S127", "rl-bank-S223", "rl-bank-S255")
 REC = "t1-family-grouped-values-stage2-batch2.json"
 REV = "t1-family-grouped-values-stage2-batch2-independent.json"
 REC3 = "t1-family-grouped-values-stage2-batch3.json"
@@ -69,6 +72,13 @@ LBL_POLE = "real eps^-4 pole"
 LBL_ZERO = "exactly zero at this chart and point (all contracted coefficients vanish in exact arithmetic)"
 LBL_ROT_PP = ("rows-64/65 rotation independently reproduced with own assembly (33e0ea85); post-hoc parser fix in the check, "
               "disclosed; numerators, tables and master bank are shared inputs")
+LBL_GFF = ("V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and "
+           "tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE "
+           "anchor (121c6269)")
+LBL_ROT_FF = ("rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before "
+              "the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs")
+LBL_TAB_FF = "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta"
+LBL_NUM_FF = "numerators read as data by the assembly check; independent numerator regeneration in progress"
 LBL_ROT_D0944 = "rows-64/65 rotated stand-ins; rotation independently checked (0e98f2e2)"
 LBL_EMB_A = "embedding variant 2 (the producer's choice); all 4 embeddings give identical values (reviewer's own assembly)"
 LBL_EMB_B = ("embedding: stage-2 membership embedding (the producer's variant 2); the library default embedding has 1 word "
@@ -239,15 +249,16 @@ def parse(ctx):
     ctx["paper"] = json.loads(ctx["public"]["reduction/sector247_common_native84/paper-tables.json"])["rows"]
     ctx["red_orig"] = json.loads(gzip.decompress(f["fixtures/reduction-rows.json.gz"]))
     ctx["red_sup"] = json.loads(gzip.decompress(f["fixtures/reduction-rows-batch2.json.gz"]))
+    ctx["red_ff5"] = json.loads(gzip.decompress(f["fixtures/reduction-rows-ff5.json.gz"]))
     merge_red(ctx)
 
 
 def merge_red(ctx):
-    o, s = ctx["red_orig"], ctx["red_sup"]
-    words = dict(o["words"])
-    words.update(s["words"])
-    basis = dict(o["basis_rows"])
-    basis.update(s["basis_rows"])
+    o = ctx["red_orig"]
+    words, basis = dict(o["words"]), dict(o["basis_rows"])
+    for s in (ctx["red_sup"], ctx["red_ff5"]):
+        words.update(s["words"])
+        basis.update(s["basis_rows"])
     ctx["red"] = {"words": words, "basis_rows": basis, "nonzero_sectors": o["nonzero_sectors"]}
 
 
@@ -496,7 +507,8 @@ def check_pins(ctx):
                                                 p["private_sources_pinned"]["producer_record_batch3"])}
     reqs = p["private_sources_pinned"]["exact_request_files_sha256"]
     bads = [n for n, g in ctx["graphs"].items() if (g["source_record"]["name"], g["source_record"]["sha256"]) not in srcs
-            or (g["source_record"]["name"] == REC3) != (n in B3_NEW or n == "D0944")]
+            or (g["source_record"]["name"] == REC3) != (n in B3_NEW or n in FF5 or n == "D0944")
+            or (n in FF5) != (g["source_record"].get("values_file_sha256") == p["private_sources_pinned"]["values_file_ff5"]["sha256"])]
     badr = [n for n, g in ctx["graphs"].items()
             if reqs.get(f"{n} ({g['graph']['stable_id']})") != g["numerators"]["request_file_sha256"]]
     ok = not bad and not extra and not badp and not bads and not badr and len(reqs) == len(ctx["graphs"])
@@ -506,31 +518,46 @@ def check_pins(ctx):
 
 
 def check_reduction_rows(ctx):
-    """The batch-2 supplement names the unchanged original file by hash, the two are disjoint, and together they cover
-    every nonzero-sector word of every released graph; unused words are exactly the listed ones."""
-    o, s = ctx["red_orig"], ctx["red_sup"]
+    """The batch-2 supplement names the unchanged original file by hash, the ff5 supplement names both; the three are
+    disjoint and together cover every nonzero-sector word of every released graph; unused words are exactly the listed
+    ones; the 23 rules-lane words are in the ff5 supplement, each from one of the three checked tables."""
+    o, s, f5 = ctx["red_orig"], ctx["red_sup"], ctx["red_ff5"]
     sup = s["supplements"]
+    tchk = {c["name"]: c for c in ctx["table"]["decisions"]["tables_checks"]}.get(TCHK, {"clears": {}})
+    rlw = [k for k, v in f5["words"].items() if v["table"] in RL]
     nonzero = set(o["nonzero_sectors"])
     need = set()
     for g in ctx["graphs"].values():
         for w, _c, _m in g["numerators"]["words"]:
             if word_sector(w) in nonzero:
                 need.add("|".join(map(str, w)))
-    have = set(o["words"]) | set(s["words"])
+    have = set(o["words"]) | set(s["words"]) | set(f5["words"])
     rows_needed = {str(c["T1_row"]) for k in need & have for c in ctx["red"]["words"][k]["terms"]}
     res = {
         "supplement_names_the_original_by_hash": sup["file"] == "fixtures/reduction-rows.json.gz"
         and sup["sha256"] == sha(ctx["files"]["fixtures/reduction-rows.json.gz"]),
-        "words_disjoint": not (set(o["words"]) & set(s["words"])),
-        "basis_rows_disjoint": not (set(o["basis_rows"]) & set(s["basis_rows"])),
+        "ff5_supplement_names_both_by_hash": f5["supplements"] == [
+            {"file": "fixtures/reduction-rows.json.gz", "sha256": sha(ctx["files"]["fixtures/reduction-rows.json.gz"])},
+            {"file": "fixtures/reduction-rows-batch2.json.gz", "sha256": sha(ctx["files"]["fixtures/reduction-rows-batch2.json.gz"])}],
+        "words_disjoint": not (set(o["words"]) & set(s["words"])) and not ((set(o["words"]) | set(s["words"])) & set(f5["words"])),
+        "basis_rows_disjoint": not (set(o["basis_rows"]) & set(s["basis_rows"]))
+        and not ((set(o["basis_rows"]) | set(s["basis_rows"])) & set(f5["basis_rows"])),
+        "rules_lane_words_are_the_23_and_their_tables_cleared": len(rlw) == 23
+        and {t: sum(1 for k in rlw if f5["words"][k]["table"] == t) for t in RL} == {"rl-bank-S127": 9, "rl-bank-S223": 9, "rl-bank-S255": 5}
+        and all(f5["rules_lane_tables"][t]["table_sha256"] == tchk["clears"].get(t, {}).get("table_sha256")
+                and tchk["clears"][t]["verdict"] == "CLEARED" and tchk["clears"][t]["mismatches"] == 0 for t in RL),
+        "ff5_words_used_only_by_the_five": all(
+            not ({"|".join(map(str, w)) for w, _c, _m in g["numerators"]["words"]} & set(f5["words"]))
+            for n, g in ctx["graphs"].items() if n not in FF5),
         "every_needed_word_covered": need <= have,
         "every_term_row_has_a_basis_row": rows_needed <= set(ctx["red"]["basis_rows"]),
         "unused_words_exactly_the_listed_ones": sorted(have - need) == sorted(s["unused_words_of_the_supplemented_file"]["words"])
         and s["unused_words_of_the_supplemented_file"]["count"] == len(have - need),
-        "no_supplement_word_unused": not (set(s["words"]) - need),
+        "no_supplement_word_unused": not (set(s["words"]) - need) and not (set(f5["words"]) - need),
     }
     return all(res.values()), {**res, "words_needed": len(need), "original_words": len(o["words"]),
                                "supplement_words": len(s["words"]), "supplement_basis_rows": len(s["basis_rows"]),
+                               "ff5_supplement_words": len(f5["words"]), "ff5_supplement_basis_rows": len(f5["basis_rows"]),
                                "unused_original_words": len(have - need)}
 
 
@@ -812,14 +839,14 @@ def check_rows_64_65_rotation(ctx):
     res, detail = {}, {}
     users = {k for k, g in ctx["graphs"].items() if "rows_64_65_rotation" in g}
     rowusers = {k for k, g in ctx["graphs"].items() if set(MIXED) & set(g["root_of_row"])}
-    res["rotated_graphs_are_the_eleven"] = users == rowusers == ROTATED
+    res["rotated_graphs_are_the_sixteen"] = users == rowusers == ROTATED
     res["checks_pinned_in_release_table_and_provenance"] = all(
-        checks[n]["sha256"] == pv["rows_64_65_rotation_checks"][n]["sha256"] for n in (ROT1, ROT2))
+        checks[n]["sha256"] == pv["rows_64_65_rotation_checks"][n]["sha256"] for n in (ROT1, ROT2, ROT3))
     for gname in sorted(users):
         g = ctx["graphs"][gname]
         rot = g["rows_64_65_rotation"]
         ic = rot["independent_checks"]
-        rec = ROT1 if gname == "D0944" else ROT2
+        rec = ROT1 if gname == "D0944" else ROT3 if gname in FF5 else ROT2
         res[f"{gname}_one_check_named"] = len(ic) == 1 and ic[0]["record"] == rec and ic[0]["sha256"] == checks[rec]["sha256"] \
             and gname in checks[rec]["clears"] and gname in pv["rows_64_65_rotation_checks"][rec]["clears"]
         for key, q in (("shipped", rot["Q_standin_from_canonical"]), ("reviewer", ic[0]["Q_reviewer"])):
@@ -838,7 +865,8 @@ def check_rows_64_65_rotation(ctx):
                                              and float(v["max_deviation_over_tolerance"]) < 1
                                              and all(v["controls_fail_as_required"].values())
                                              and float(v["Q_vs_producer_rotation_bank_max_rel"]) < 1e-25
-                                             and "post_hoc_parser_fix" in v and "shared_inputs" in v)
+                                             and ("post_hoc_parser_fix" in v if gname in PP10 else "seen_before_preregistration" in v)
+                                             and "shared_inputs" in v)
             rv = D(v["eps0_raw_mu_mt_reviewer"])
         x = D(g["values_GeV-2"]["mu=m_t"]["raw"]["0"])
         res[f"{gname}_reviewer_eps0_equals_value"] = abs(rv - x) <= Dec("1e-12") * abs(x)
@@ -858,6 +886,8 @@ def check_rows_64_65_rotation(ctx):
 def reach_label(gname):
     if gname in PP10:
         return LBL_GPP
+    if gname in FF5:
+        return LBL_GFF
     return LBL_GA if gname in GROUP_A else LBL_GC if gname in GROUP_C else LBL_GB
 
 
@@ -877,6 +907,8 @@ def expected_labels(gname):
         lab.append(LBL_ROT_PP)
     if gname == "D0944":
         lab.append(LBL_ROT_D0944)
+    if gname in FF5:
+        lab += [LBL_ROT_FF, LBL_TAB_FF, LBL_NUM_FF]
     return lab
 
 
@@ -917,22 +949,31 @@ def check_release_table(ctx):
                                    for k, e in rel.items()),
         "cells_add_up": cells == t["released_by_cell"] and all(cells.get(c, 0) <= n for c, n in t["graphs_in_T1_by_cell"].items())
         and sum(t["graphs_in_T1_by_cell"].values()) == 110 == len(rel) + len(nr),
-        "not_released_are_the_missing_table_graphs": {k for k, e in nr.items() if e["status"] == "not released"} == NOT_TABLES
-        and all("no completed table" in nr[k]["reason"] for k in NOT_TABLES) and t["not_released"] == len(NOT_TABLES),
+        "no_graph_not_released": not {k for k, e in nr.items() if e["status"] != "released elsewhere"} and t["not_released"] == 0,
+        "the_five_held_graphs_released_with_both_checks": all(
+            k in rel and "previously" in rel[k] and "independent check of the three rules-lane tables" in rel[k]["decision"]
+            and "rows-64/65 rotation and assembly check of batch 3" in rel[k]["decision"]
+            and ctx["graphs"][k]["tables_check"]["record"] == TCHK and ctx["graphs"][k]["tables_check"]["verdict"] == "tables cleared"
+            and ctx["graphs"][k]["tables_check"]["sha256"] == ctx["prov"]["private_sources_pinned"]["tables_check"]["sha256"]
+            and ctx["graphs"][k]["tables_check"]["other_words_in_tables_without_independent_check"] == 0 for k in FF5)
+        and [c["name"] for c in dec["tables_checks"]] == [TCHK] and dec["tables_checks"][0]["reviewer"] == REVIEWER
+        and len(dec["tables_checks"][0]["caveats"]) == 2,
         "D111_D112_released_elsewhere": {k for k, e in nr.items() if e["status"] == "released elsewhere"} == ELSEWHERE == set(t["released_elsewhere"]),
         "decisions_by_review_or_coordinator": all(
             (e["decision"].startswith("release with label (independent review of batch 2") and k not in ROTATED | B3_NEW)
             or (e["decision"].startswith("release with label (independent review of batch 3") and k in B3_NEW)
             or (k in PP10 and "rotation check of batch 2" in e["decision"])
+            or (k in FF5 and e["decision"].startswith("released by the release coordinator after the independent check"))
             or (k == "D0944" and "released after independent rotation check" in e["decision"]) for k, e in rel.items()),
         "reviews_release_with_label": [r["release_with_label"] for r in dec["reviews"]] == [85, 10]
         and all(r["reviewer"] == REVIEWER for r in dec["reviews"]) and [r["name"] for r in dec["reviews"]] == [REV, REV3]
         and sum(1 for k in rel if k not in ROTATED | B3_NEW) == 85 and set(dec["reviews"][1]["released_here"]) == B3_NEW | {"D0944"},
         "V3_reach_groups": set(dec["V3"]["reach_groups"]["A_chart_dependent_masters_fully_cross_checked"]) == GROUP_A
         and set(dec["V3"]["reach_groups"]["C_chart_dependent_rows_not_exercised"]) == GROUP_C
-        and set(dec["V3"]["reach_groups"]["B_no_chart_dependent_master_rows"]) == set(rel) - GROUP_A - GROUP_C - PP10
+        and set(dec["V3"]["reach_groups"]["B_no_chart_dependent_master_rows"]) == set(rel) - GROUP_A - GROUP_C - PP10 - FF5
         and len(dec["V3"]["reach_groups"]["B_no_chart_dependent_master_rows"]) == 56
         and set(dec["V3"]["reach_groups"]["not_classified_rows_64_65_check_graphs"]) == PP10
+        and set(dec["V3"]["reach_groups"]["not_classified_rows_64_65_and_tables_check_graphs"]) == FF5
         and "D019 and D0948" in dec["V3"]["caveat_G1"],
         "previously_public": {k for k, e in rel.items() if e["previously_public"]} == set(ctx["sup"]["graphs"])
         and len(ctx["sup"]["graphs"]) == PREVIOUSLY_PUBLIC,
@@ -990,6 +1031,11 @@ def check_embeddings(ctx):
                 and g["graph"]["T1_denominator_powers"] == vs[ch]["T1_denominator_powers"] \
                 and len(g["numerators"]["words"]) == vs[ch]["exact_words"] and g["graph"]["stable_id"] == e["stable_id"]
         res[gname] = ok
+    f5 = ctx["emb"].get("single_embedding_graphs_added_ff5", {})
+    res["ff5_entries"] = set(f5) == FF5 and all(
+        e["variants"] == 1 and ctx["graphs"][k]["graph"]["stable_id"] == e["stable_id"]
+        and ctx["graphs"][k]["graph"]["T1_denominator_powers"] == e["T1_denominator_powers"]
+        and len(ctx["graphs"][k]["numerators"]["words"]) == e["exact_words"] for k, e in f5.items() if k in ctx["graphs"])
     res["others_single_embedding"] = all(g["graph"]["embedding"] == {"variants": 1} for k, g in ctx["graphs"].items() if k not in EMB | G6)
     res["D009_D011_reviewer_enumeration"] = all(ctx["graphs"][k]["graph"]["embedding"].get("reviewer_enumerated_bank_chart_embeddings") == 4
                                                 for k in G6 if k in ctx["graphs"])
@@ -1012,7 +1058,8 @@ def check_hygiene(ctx):
 
 def check_readme(ctx):
     t = ctx["files"]["README.md"].decode()
-    need = ["103 graphs", ROT1, ROT2, REC3, REV3, LBL_GA, LBL_GB, "G1", "G2", "G3", "G5", "only D019 and D0948", "Q = M T^-1", "D0837", "D012", "Claude Opus 5.5, independent account", "D0944",
+    need = ["108 graphs", ROT3, TCHK, LBL_GFF, LBL_ROT_FF, LBL_TAB_FF, LBL_NUM_FF, "shares the family compiler",
+            "no stored per-table hashes", "reduction-rows-ff5.json.gz", ROT1, ROT2, REC3, REV3, LBL_GA, LBL_GB, "G1", "G2", "G3", "G5", "only D019 and D0948", "Q = M T^-1", "D0837", "D012", "Claude Opus 5.5, independent account", "D0944",
             "python3 -B -I benchmarks/t1-family-born-values/verify.py", "binary64(173.3)", "2 Im S / [(16 pi^2)^2 m_t]",
             LBL_V3, LBL_POLE, LBL_ROT_PP, "supersession, not an erratum", "byte-exact copies", "edited after the record",
             "D0948", "D0054", "D111", "parser", "values.before-extra-tables.py.txt"]
@@ -1148,11 +1195,15 @@ def controls(ctx):
         g["values_GeV-2"]["mu=m_t"]["raw"]["-4"] = "7.4896004897399246e-20"
     run("n18 D012 eps^-4 set back to the fitted 7.49e-20", eps4_value, check_exact_zeros, only={"D012"})
 
-    def release_ff(c):
+    def release_sixth(c):
         for e in c["table"]["not_released_graphs"]:
-            if e["graph"] == "D0054":
+            if e["graph"] == "D111":
                 e["status"] = "released"
-    run("n19 D0054 (tables under check) marked released", release_ff, check_release_table)
+                e["fixture"] = "fixtures/graphs/D111.json.gz"
+        c["table"]["graphs"].append(dict(next(e for e in c["table"]["not_released_graphs"] if e["graph"] == "D111"),
+                                         labels=[], decision="released"))
+        c["table"]["released"] += 1
+    run("n19 a 6th unreleased graph (D111, released elsewhere, not here) marked released", release_sixth, check_release_table)
 
     def drop_v3_label(c):
         g = own(c, "D0089")
@@ -1196,6 +1247,25 @@ def controls(ctx):
         g["label"]["labels"] = [LBL_GA if x == LBL_GC else x for x in g["label"]["labels"]]
         g["label"]["text"] = "; ".join(g["label"]["labels"])
     run("n27 D0061 claimed fully V3-cross-checked (group C relabelled A)", reach_swap, check_labels)
+
+    def ff_drop_num_label(c):
+        g = own(c, "D0542")
+        g["label"]["labels"] = [x for x in g["label"]["labels"] if x != LBL_NUM_FF]
+        g["label"]["text"] = "; ".join(g["label"]["labels"])
+    run("n28 D0542 released without the numerators-read-as-data label", ff_drop_num_label, check_labels)
+
+    def ff_tamper_rl(c):
+        c["red_ff5"] = copy.deepcopy(ctx["red_ff5"])
+        k = next(k for k in sorted(c["red_ff5"]["words"]) if c["red_ff5"]["words"][k]["table"] == "rl-bank-S255")
+        f = c["red_ff5"]["words"][k]["terms"][0]["function"]
+        f["numerator"][0] = str(Fr(f["numerator"][0]) + 1)
+        merge_red(c)
+    run("n29 a rules-lane (S255) reduction row altered (D0054)", ff_tamper_rl, check_coefficients_from_words, only={"D0054"})
+
+    def ff_rot_record(c):
+        g = own(c, "D0934")
+        g["rows_64_65_rotation"]["independent_checks"][0]["record"] = ROT2
+    run("n30 D0934 rotation check swapped to the batch-2 record (which does not clear it)", ff_rot_record, check_rows_64_65_rotation)
     return out
 
 

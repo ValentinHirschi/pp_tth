@@ -1,14 +1,14 @@
 {
  "schema": "pp-tth/t1-family-born-values/release-table/v2",
- "released": 103,
- "not_released": 5,
+ "released": 108,
+ "not_released": 0,
  "released_elsewhere": [
   "D111",
   "D112"
  ],
  "released_by_cell": {
-  "gg-two_loop_born-0": 36,
-  "gg-two_loop_born-1": 30,
+  "gg-two_loop_born-0": 39,
+  "gg-two_loop_born-1": 32,
   "qqbar-two_loop_born-0": 33,
   "qqbar-two_loop_born-1": 4
  },
@@ -42,7 +42,19 @@
      "D0948",
      "D111",
      "D112"
-    ]
+    ],
+    "values_file_for_the_five": {
+     "name": "values-bank-exact-ff.json",
+     "sha256": "12174dc95abfb05739bd45bed722f1fda638f997e1d66b51096549263cf75c3c",
+     "graphs": [
+      "D0054",
+      "D0058",
+      "D0542",
+      "D0934",
+      "D0938"
+     ],
+     "values_module_sha256": "51ee1726455b840680f5012b5d850779b479f38c9151aadb62135cea6ef3475a"
+    }
    }
   ],
   "reviews": [
@@ -193,6 +205,13 @@
      "D106",
      "D144",
      "D429"
+    ],
+    "not_classified_rows_64_65_and_tables_check_graphs": [
+     "D0054",
+     "D0058",
+     "D0542",
+     "D0934",
+     "D0938"
     ]
    },
    "caveat_G1": "only D019 and D0948 test chart-dependent master values (11 rows: 9, 10, 14, 15, 22, 30, 31, 32, 33, 56, 67), exactly the protocol's minimum of two graphs; D002, D006, D009, D010, D011 use only rows 4 and 29, whose values do not depend on the chart, so V3 tests their numerators and tables",
@@ -231,6 +250,22 @@
     ],
     "summary": "10/10 graphs clear; both controls fail as required for every graph; Q matches the producer's rotation-bank.json to 4.8656e-31 relative (informative).",
     "use": "the 10 graphs the producer withheld only for the rotation; released by the release coordinator"
+   },
+   {
+    "name": "t1-rows-64-65-rotation-independent-batch3.json",
+    "sha256": "d9a677f75b9ae4c93b545950c486440a8333c926d9658b7c18cda4a7a4a78be2",
+    "content_sha256": "c3da2cde2ddc5317cdffe5d764e25516bbef08ef707914d6acca4f89f09e1f90",
+    "schema": "t1-rows-64-65-rotation-independent/v1",
+    "written_utc": "2026-12-11T02:17:32Z",
+    "clears": [
+     "D0054",
+     "D0058",
+     "D0542",
+     "D0934",
+     "D0938"
+    ],
+    "summary": "5/5 graphs clear (assembly and rotation; tables not checked); both controls fail as required for every graph; Q matches the producer's rotation-bank.json to 4.8656e-31 relative (informative).",
+    "use": "the five graphs held for new tables; released by the release coordinator"
    }
   ],
   "labels_for_all": [
@@ -247,7 +282,8 @@
    "D410",
    "D446",
    "D457",
-   "D429"
+   "D429",
+   "D0542"
   ],
   "exactly_zero_graphs": {
    "graphs": [
@@ -262,7 +298,43 @@
   },
   "eps^-4_D012_D015": "exactly 0: all C_r[o <= -4] vanish (replaces 7.49e-20 +- 7.490e-20 and similar)",
   "D0837": "released (exactly zero in the stage-2 embedding); it was withheld in f0f9d29",
-  "batch_3": "the producer's batch 3 is used for the 7 graphs it froze after V3 (D0948, D002, D006, D009, D010, D011, D019) and for D0944, per its independent review; its values equal the batch-2 values file"
+  "batch_3": "the producer's batch 3 is used for the 7 graphs it froze after V3 (D0948, D002, D006, D009, D010, D011, D019) and for D0944, per its independent review; its values equal the batch-2 values file",
+  "G2_five_held_graphs": "D0054, D0058, D0542, D0934 and D0938 were never frozen by the producer's gate; batch 3 withheld them only for rows 64/65 (its review also for the new tables). The tables check and the batch-3 rows-64/65 rotation and assembly check have since cleared both. The release coordinator released them on that basis.",
+  "tables_checks": [
+   {
+    "name": "t1-uncovered-words-23-independent.json",
+    "sha256": "f9a3711d6e768c8dd571ede93d297837a0196b57ec66e8713c0fdd170fb46a41",
+    "content_sha256": "5eeae336e024ea160fc793c4a3e29601210bd7d722ef815c0ad10f3298618dbc",
+    "schema": "t1-uncovered-words-23-independent-v1",
+    "reviewer": "Claude Opus 5.5, independent account",
+    "clears": {
+     "rl-bank-S127": {
+      "table_sha256": "a2bb936693fdbdc4cadbacec4ea97e148fc60c29b2c83df8714ae4c26ca021d5",
+      "verdict": "CLEARED",
+      "cells_compared": 1520,
+      "mismatches": 0
+     },
+     "rl-bank-S223": {
+      "table_sha256": "b3859300ccce7a6c28cffc4e66c625f185beb862a06d084eab3337122aa3e31a",
+      "verdict": "CLEARED",
+      "cells_compared": 1520,
+      "mismatches": 0
+     },
+     "rl-bank-S255": {
+      "table_sha256": "3bd8bced54889a1fad976665a59320131b40b4f2bb2ddb693f78a259d984681d",
+      "verdict": "CLEARED",
+      "cells_compared": 2280,
+      "mismatches": 0
+     }
+    },
+    "identity": "the three tables are byte-identical to those used by the producer's batch 3",
+    "other_words": "every other word of the five graphs comes from one of the 48 tables covered by the same reviewer's earlier independent IBP closure",
+    "caveats": [
+     "partial independence of the Laporta check: it shares the family compiler and the IBP equation generator with the rules lane; the elimination is independent",
+     "the 48 earlier tables have no stored per-table hashes in that closure record (their mtimes predate it; their current hashes are listed)"
+    ]
+   }
+  ]
  },
  "graphs": [
   {
@@ -2543,49 +2615,142 @@
    ],
    "raw_eps0_mu_mt": "-5.9540120635663957e-8",
    "uncertainty_raw_eps0_mu_mt": "3.156e-28"
-  }
- ],
- "not_released_graphs": [
+  },
   {
    "graph": "D0054",
    "stable_id": "234c241002ee18915ef2d329a581bef6",
    "cell": "gg-two_loop_born-0",
-   "status": "not released",
-   "reason": "not evaluated with the tables of this release: 23 request words above tau in these 5 graphs had no completed table (rank-5 words in sectors 255, 127 and 223); new tables from another lane are under independent check, and the graphs also reach rows 64/65",
-   "stays_open_until": "the new tables pass their independent check and the values are reviewed"
+   "status": "released",
+   "fixture": "fixtures/graphs/D0054.json.gz",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "V3 passed (run level)",
+    "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)",
+    "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs",
+    "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta",
+    "numerators read as data by the assembly check; independent numerator regeneration in progress"
+   ],
+   "decision": "released by the release coordinator after the independent check of the three rules-lane tables (t1-uncovered-words-23-independent) and the independent rows-64/65 rotation and assembly check of batch 3 (t1-rows-64-65-rotation-independent-batch3)",
+   "numerator_source": "exact",
+   "previously_public": false,
+   "exactly_zero_graph": false,
+   "eps^-4": "zero within the rounding bound (no eps^-4 pole)",
+   "orders_compatible_with_zero_mu=m_t": [
+    "-3",
+    "-2"
+   ],
+   "raw_eps0_mu_mt": "3.5345651887151618e-8",
+   "uncertainty_raw_eps0_mu_mt": "4.597e-29",
+   "previously": "held in the batch-2 release until the new tables passed their independent check and the values were reviewed"
   },
   {
    "graph": "D0058",
    "stable_id": "2c8ea300252d26a1a648d833651a41da",
    "cell": "gg-two_loop_born-0",
-   "status": "not released",
-   "reason": "not evaluated with the tables of this release: 23 request words above tau in these 5 graphs had no completed table (rank-5 words in sectors 255, 127 and 223); new tables from another lane are under independent check, and the graphs also reach rows 64/65",
-   "stays_open_until": "the new tables pass their independent check and the values are reviewed"
+   "status": "released",
+   "fixture": "fixtures/graphs/D0058.json.gz",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "V3 passed (run level)",
+    "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)",
+    "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs",
+    "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta",
+    "numerators read as data by the assembly check; independent numerator regeneration in progress"
+   ],
+   "decision": "released by the release coordinator after the independent check of the three rules-lane tables (t1-uncovered-words-23-independent) and the independent rows-64/65 rotation and assembly check of batch 3 (t1-rows-64-65-rotation-independent-batch3)",
+   "numerator_source": "exact",
+   "previously_public": false,
+   "exactly_zero_graph": false,
+   "eps^-4": "zero within the rounding bound (no eps^-4 pole)",
+   "orders_compatible_with_zero_mu=m_t": [
+    "-3",
+    "-2"
+   ],
+   "raw_eps0_mu_mt": "3.4327732395675358e-8",
+   "uncertainty_raw_eps0_mu_mt": "5.249e-29",
+   "previously": "held in the batch-2 release until the new tables passed their independent check and the values were reviewed"
   },
   {
    "graph": "D0542",
    "stable_id": "6f2664c462dcdb53acd54a51474670f0",
    "cell": "gg-two_loop_born-0",
-   "status": "not released",
-   "reason": "not evaluated with the tables of this release: 23 request words above tau in these 5 graphs had no completed table (rank-5 words in sectors 255, 127 and 223); new tables from another lane are under independent check, and the graphs also reach rows 64/65",
-   "stays_open_until": "the new tables pass their independent check and the values are reviewed"
+   "status": "released",
+   "fixture": "fixtures/graphs/D0542.json.gz",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "V3 passed (run level)",
+    "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)",
+    "real eps^-4 pole",
+    "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs",
+    "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta",
+    "numerators read as data by the assembly check; independent numerator regeneration in progress"
+   ],
+   "decision": "released by the release coordinator after the independent check of the three rules-lane tables (t1-uncovered-words-23-independent) and the independent rows-64/65 rotation and assembly check of batch 3 (t1-rows-64-65-rotation-independent-batch3)",
+   "numerator_source": "exact",
+   "previously_public": false,
+   "exactly_zero_graph": false,
+   "eps^-4": "nonzero eps^-4 pole",
+   "orders_compatible_with_zero_mu=m_t": [],
+   "raw_eps0_mu_mt": "4.5666425951052147e-6",
+   "uncertainty_raw_eps0_mu_mt": "9.901e-26",
+   "previously": "held in the batch-2 release until the new tables passed their independent check and the values were reviewed"
   },
   {
    "graph": "D0934",
    "stable_id": "f8fce767abf4d63bd9fe92c28543fa48",
    "cell": "gg-two_loop_born-1",
-   "status": "not released",
-   "reason": "not evaluated with the tables of this release: 23 request words above tau in these 5 graphs had no completed table (rank-5 words in sectors 255, 127 and 223); new tables from another lane are under independent check, and the graphs also reach rows 64/65",
-   "stays_open_until": "the new tables pass their independent check and the values are reviewed"
+   "status": "released",
+   "fixture": "fixtures/graphs/D0934.json.gz",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "V3 passed (run level)",
+    "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)",
+    "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs",
+    "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta",
+    "numerators read as data by the assembly check; independent numerator regeneration in progress"
+   ],
+   "decision": "released by the release coordinator after the independent check of the three rules-lane tables (t1-uncovered-words-23-independent) and the independent rows-64/65 rotation and assembly check of batch 3 (t1-rows-64-65-rotation-independent-batch3)",
+   "numerator_source": "exact",
+   "previously_public": false,
+   "exactly_zero_graph": false,
+   "eps^-4": "zero within the rounding bound (no eps^-4 pole)",
+   "orders_compatible_with_zero_mu=m_t": [
+    "-3",
+    "-2"
+   ],
+   "raw_eps0_mu_mt": "-1.9363532216479151e-7",
+   "uncertainty_raw_eps0_mu_mt": "2.212e-27",
+   "previously": "held in the batch-2 release until the new tables passed their independent check and the values were reviewed"
   },
   {
    "graph": "D0938",
    "stable_id": "c7fcfef6d831c71dd760f7f6d1aba5ee",
    "cell": "gg-two_loop_born-1",
-   "status": "not released",
-   "reason": "not evaluated with the tables of this release: 23 request words above tau in these 5 graphs had no completed table (rank-5 words in sectors 255, 127 and 223); new tables from another lane are under independent check, and the graphs also reach rows 64/65",
-   "stays_open_until": "the new tables pass their independent check and the values are reviewed"
-  },
+   "status": "released",
+   "fixture": "fixtures/graphs/D0938.json.gz",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "V3 passed (run level)",
+    "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)",
+    "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs",
+    "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta",
+    "numerators read as data by the assembly check; independent numerator regeneration in progress"
+   ],
+   "decision": "released by the release coordinator after the independent check of the three rules-lane tables (t1-uncovered-words-23-independent) and the independent rows-64/65 rotation and assembly check of batch 3 (t1-rows-64-65-rotation-independent-batch3)",
+   "numerator_source": "exact",
+   "previously_public": false,
+   "exactly_zero_graph": false,
+   "eps^-4": "zero within the rounding bound (no eps^-4 pole)",
+   "orders_compatible_with_zero_mu=m_t": [
+    "-3",
+    "-2"
+   ],
+   "raw_eps0_mu_mt": "-1.4138662406585837e-8",
+   "uncertainty_raw_eps0_mu_mt": "2.999e-28",
+   "previously": "held in the batch-2 release until the new tables passed their independent check and the values were reviewed"
+  }
+ ],
+ "not_released_graphs": [
   {
    "graph": "D111",
    "stable_id": "e4b350e0fcd8d98cd4a6c4ad242b98c3",

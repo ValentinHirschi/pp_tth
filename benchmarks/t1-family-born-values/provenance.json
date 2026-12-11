@@ -1,13 +1,14 @@
 {
  "schema": "pp-tth/t1-family-born-values/provenance/v2",
  "repository": "pp_tth",
- "origin_main_base": "829815130abba9bde0258dfd58c8d15ae087b7a9",
- "supersedes_package_at": "f0f9d29",
+ "origin_main_base": "f873d2c7b613c5dd299d4cb0ea888050f391fd68",
+ "supersedes_package_at": "6157e2b",
  "roles": {
   "producer": "stage-2 grouped T1 reduction (producer records below)",
   "independent_reviewer": "Claude Opus 5.5, independent account",
-  "rotation_reviewers": "Claude Opus 5.5, independent account (two separate checks: D0944; the 10 graphs of batch 2)",
-  "release_steward": "Claude Opus 5.5 (prepared this package; neither producer nor reviewer)"
+  "rotation_reviewers": "Claude Opus 5.5, independent account (three separate checks: D0944; the 10 graphs of batch 2; the 5 graphs held for new tables)",
+  "release_steward": "Claude Opus 5.5 (prepared this package; neither producer nor reviewer)",
+  "tables_reviewer": "Claude Opus 5.5, independent account (independent Laporta check of the three rules-lane tables)"
  },
  "public_inputs_sha256": {
   "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
@@ -95,7 +96,7 @@
     "D111",
     "D112"
    ],
-   "used_here_for": "D0948, D002, D006, D009, D010, D011, D019 (new) and D0944 (values unchanged); D111, D112 are released in benchmarks/qqbar-nl1-light-triangle",
+   "used_here_for": "D0948, D002, D006, D009, D010, D011, D019 (new) and D0944 (values unchanged); D111, D112 are released in benchmarks/qqbar-nl1-light-triangle; D0054, D0058, D0542, D0934, D0938 (listed in it as withheld only for rows 64/65, evaluated with the three rules-lane tables; values from the values file it cites, values_file_ff5 below)",
    "values_equal_the_batch2_values_file": true
   },
   "independent_review_batch3": {
@@ -112,7 +113,8 @@
     "G2: the 10 rows-64/65 graphs of batch 2 were never frozen by the producer's gate, only withheld for rows 64/65, since cleared",
     "G3: three direct-chart tables used by V3 have no V4 receipt (bookkeeping gap only)",
     "G5: the direct V3 values were produced from the byte-exact copy of the batch-2 values code (8cfa82dd), not from the later working file",
-    "G6: D009, D010, D011 have 4 bank-chart embeddings each (reviewer's enumeration), all giving identical values"
+    "G6: D009, D010, D011 have 4 bank-chart embeddings each (reviewer's enumeration), all giving identical values",
+    "the review lists D0054, D0058, D0542, D0934, D0938 as withheld for rows 64/65 and the new tables only; both have since been checked (tables_check and the batch-3 rotation check below)"
    ]
   },
   "earlier_review_records": {
@@ -186,6 +188,27 @@
     "preregistration_written_utc": "2026-12-11T01:03:00Z",
     "disclosed_change_after_seeing_data": "parser of exact Gaussian-rational coefficients fixed after the first assembly disagreed; all assemblies rerun; pre-registration, tolerances and comparison unchanged",
     "decides_release": "no (the release coordinator released the 10 graphs on the basis of this check)"
+   },
+   "t1-rows-64-65-rotation-independent-batch3.json": {
+    "name": "t1-rows-64-65-rotation-independent-batch3.json",
+    "sha256": "d9a677f75b9ae4c93b545950c486440a8333c926d9658b7c18cda4a7a4a78be2",
+    "content_sha256": "c3da2cde2ddc5317cdffe5d764e25516bbef08ef707914d6acca4f89f09e1f90",
+    "schema": "t1-rows-64-65-rotation-independent/v1",
+    "written_utc": "2026-12-11T02:17:32Z",
+    "clears": [
+     "D0054",
+     "D0058",
+     "D0542",
+     "D0934",
+     "D0938"
+    ],
+    "summary": "5/5 graphs clear (assembly and rotation; tables not checked); both controls fail as required for every graph; Q matches the producer's rotation-bank.json to 4.8656e-31 relative (informative).",
+    "reviewer_model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "preregistration_sha256": "7ec2c576ab2f35b044e97db06ee92fd537de4d9dc421c8f9682bcdbdf129d83e",
+    "preregistration_written_utc": "2026-12-11T02:15:32Z",
+    "disclosed_before_preregistration": "the producer's eps^0 raw (mu = m_t) values of the five graphs were printed while locating inputs, before the pre-registration was written; method, tolerances and code are those of the batch-2 check (its parser fix included)",
+    "not_checked_by_it": "the reduction tables (see tables_check); the numerators (read as data; independent regeneration in progress)",
+    "decides_release": "no (the release coordinator released the 5 graphs on the basis of this check and the tables check)"
    }
   },
   "producer_code_and_data_of_the_batch2_record": {
@@ -339,7 +362,12 @@
    "D0946 (89618747aefe91b90790a30f68b06d56)": "e5a5891457460b5902bb7b3e52f6d0e152018beb25098ca4108a8b836ad4b659",
    "D0948 (dc340366a145b147e5e95215e2055a0e)": "488bd036bdbe8c310c66e86696e340728291d46970a63e1daf2eb00fe43d3710",
    "D0950 (a9c9f79ba9ce5feb6621ba053e65ef0c)": "a05f32d68be0fd20f9a92d0288d38c5f132f49fd35ba07d0d870515ce5755d48",
-   "D0952 (d6e71b6571a549ab9f816272b34ce922)": "c4b925ea2ecf14fcb9b1c0b945c2c3437d5ee0f6a518e84284dd63abc4db5028"
+   "D0952 (d6e71b6571a549ab9f816272b34ce922)": "c4b925ea2ecf14fcb9b1c0b945c2c3437d5ee0f6a518e84284dd63abc4db5028",
+   "D0054 (234c241002ee18915ef2d329a581bef6)": "2a5705d9ba23acb395168dc1d300f77502f611ac329f47f6ee02913ecb9372da",
+   "D0058 (2c8ea300252d26a1a648d833651a41da)": "06fd12a7fde524b549663e8156b5b9d092acdaa0821b036f87b64cbe83c5f899",
+   "D0542 (6f2664c462dcdb53acd54a51474670f0)": "419ad0f74d107bbf2b1b12150a6152664f720aed896a6beb183cb0262181495a",
+   "D0934 (f8fce767abf4d63bd9fe92c28543fa48)": "49c2ffac4185694aef38a7586739e82eef7d141ea92174b9cd88a470f633b89a",
+   "D0938 (c7fcfef6d831c71dd760f7f6d1aba5ee)": "b2766a60a6520feafad31ad5d31e55909eb5f1a8f6b1fc2f79bb522621a898c4"
   },
   "exact_numerator_tool": {
    "repository_commit": "deedc5899d0718cfe14d0e3bbd6a662266da589a",
@@ -379,9 +407,14 @@
    "job-bank-S247-A": "d4007591069100bdf19993b3305c3c82d02a0b1c1d12926bbaa59ba4b0a947cc",
    "job-bank-S254-A": "b5f11fd4d31962a9a7d9de780284dc0a0ea4a8deb88753b383347734f13657d7",
    "s2-bank-TOP4": "2f60517d4b4f60451c0dd00b6d680325d6d266a26483152a7fde9e25b79daa60",
-   "s2-bank-S253-B": "195321425c55ea6197fff085d696fd3a0d4184319a2d2ea9c4aeb83796246df7"
+   "s2-bank-S253-B": "195321425c55ea6197fff085d696fd3a0d4184319a2d2ea9c4aeb83796246df7",
+   "rl-bank-S127": "a2bb936693fdbdc4cadbacec4ea97e148fc60c29b2c83df8714ae4c26ca021d5",
+   "rl-bank-S223": "b3859300ccce7a6c28cffc4e66c625f185beb862a06d084eab3337122aa3e31a",
+   "rl-bank-S255": "3bd8bced54889a1fad976665a59320131b40b4f2bb2ddb693f78a259d984681d",
+   "s2-bank-S247-BT": "c262e14af8fe65faffd86ab8c3d5739172295c5217e1fd1a6321bd0a27edf1e1",
+   "s2-bank-S254-BT": "8859f43bef3a367d70622f8d6253a4443f265b8e1eb74daba38af5284de60b74"
   },
-  "reduction_tables_note": "every table supplying a word of a released graph passed the fresh-prime check-mode rerun (V4, per table) listed in the batch-2 record; shared words are identical across tables (V5)",
+  "reduction_tables_note": "every table supplying a word of a released graph passed the fresh-prime check-mode rerun (V4, per table) listed in the batch-2 record; shared words are identical across tables (V5); the three rules-lane tables (rl-bank-S127, rl-bank-S223, rl-bank-S255) supply 23 words of the five graphs and are covered by tables_check instead",
   "exact_numerators_release_receipt": {
    "name": "t1-family-exact-numerators-release.json",
    "sha256": "7e5d8615a30e4284b81dd383b7811657947a1c98b167699b12b3db63ee765930",
@@ -401,12 +434,67 @@
    "zero-sector census": "e36b6c3740aacf1e43e22d0b0a1d0d51da28f7db8c4d1b244083c8ceb0f1f29d",
    "graph membership and embeddings": "bc88bd2f6a1f919b754a8b8f4ef4c63dda4895d41727bd919f6149df1eff4555",
    "rows-64/65 rotation bank (compared by the rotation review)": "7565c98e7270ee0b8c31ef0985315eee1df4db5b9d45ad510eb690acb0b89a51"
+  },
+  "values_file_ff5": {
+   "name": "values-bank-exact-ff.json",
+   "sha256": "12174dc95abfb05739bd45bed722f1fda638f997e1d66b51096549263cf75c3c",
+   "cited_by": "the producer's batch-3 record (files_sha256) and the tables check (identity)",
+   "produced_by": {
+    "values_module_sha256": "51ee1726455b840680f5012b5d850779b479f38c9151aadb62135cea6ef3475a",
+    "note": "the values module cited by the batch-3 record; the three rules-lane tables are added through its extra-tables setting (the producer's run receipt lists no environment override although the output names the three tables; the release steward reproduced the file's per-graph values exactly with that module and those tables)"
+   },
+   "graphs": [
+    "D0054",
+    "D0058",
+    "D0542",
+    "D0934",
+    "D0938"
+   ],
+   "uncertainty_rule": "the record's rule (master bound + 1e-55 x word-level L1 rounding bound), applied by the release steward"
+  },
+  "tables_check": {
+   "name": "t1-uncovered-words-23-independent.json",
+   "sha256": "f9a3711d6e768c8dd571ede93d297837a0196b57ec66e8713c0fdd170fb46a41",
+   "content_sha256": "5eeae336e024ea160fc793c4a3e29601210bd7d722ef815c0ad10f3298618dbc",
+   "schema": "t1-uncovered-words-23-independent-v1",
+   "reviewer": "Claude Opus 5.5, independent account",
+   "tables": {
+    "rl-bank-S127": {
+     "table_sha256": "a2bb936693fdbdc4cadbacec4ea97e148fc60c29b2c83df8714ae4c26ca021d5",
+     "verdict": "CLEARED",
+     "cells_compared": 1520,
+     "mismatches": 0
+    },
+    "rl-bank-S223": {
+     "table_sha256": "b3859300ccce7a6c28cffc4e66c625f185beb862a06d084eab3337122aa3e31a",
+     "verdict": "CLEARED",
+     "cells_compared": 1520,
+     "mismatches": 0
+    },
+    "rl-bank-S255": {
+     "table_sha256": "3bd8bced54889a1fad976665a59320131b40b4f2bb2ddb693f78a259d984681d",
+     "verdict": "CLEARED",
+     "cells_compared": 2280,
+     "mismatches": 0
+    }
+   },
+   "per_graph": {
+    "D0054": "tables cleared",
+    "D0058": "tables cleared",
+    "D0542": "tables cleared",
+    "D0934": "tables cleared",
+    "D0938": "tables cleared"
+   },
+   "caveats": [
+    "partial independence: the Laporta check shares the family compiler and the IBP equation generator with the rules lane; the elimination is independent",
+    "the 48 earlier tables supplying the other words were covered by the same reviewer's earlier independent IBP closure, which stored no per-table hashes; their current hashes are pinned below"
+   ]
   }
  },
  "package_files_sha256": {
-  "README.md": "eb6a481faf51c96878d117013325443ccc10629c5eb596d28d813adcb0df9836",
-  "fixtures/conventions.json": "d0f2685ca0f11e8eed5d2108fdaf794ebee9c1dffb082c5a918e1e6d7a812770",
-  "fixtures/embeddings.json": "55cd3c42165df62c1bbfd50256186a5dac913db20c486f5caccedbbc47f50c0a",
+  "README.md": "bfafbb3dac1008fde5caf4d6a1995f5b7fb0bec1b433214e8be7dcb8199513fa",
+  "fixtures/conventions.json": "061c505453fc0b3fbe954bd19fe0be4d227f316dcb194710f2717db7ffe9f679",
+  "fixtures/embeddings.json": "beeef534e35a9318ef86c8d3740b61f71eaedabd5af3cdbb31ece91964f102a7",
   "fixtures/graphs/D0003.json.gz": "f0efaed6b52185c7d8d76f3bb15beddbc10e65b4d9b5ae7f4fd0c2abd569a694",
   "fixtures/graphs/D0008.json.gz": "43fd4e77861ec23653aeb72eca4e1e0d1ac138e0cb7d2fef33ed38bb5048e648",
   "fixtures/graphs/D0017.json.gz": "7bff7d4c69eef0b921d25cac48961e3691f27bb7e2e0c6f818b211a3b5554239",
@@ -416,6 +504,8 @@
   "fixtures/graphs/D0029.json.gz": "4376cea2733a04b9526384b2bc14f00aaa3dcb84c07ab6d22cb252393264adbe",
   "fixtures/graphs/D0031.json.gz": "2a9b92d14b16fc2b096cfb8bd66a1c2a7c9e1b447470f62dabb0b86aec990604",
   "fixtures/graphs/D0032.json.gz": "8352fa958296ad714d2662e3d7a4f57bdbb15df654d9253c03abee982e642cdf",
+  "fixtures/graphs/D0054.json.gz": "054154e3540ffd5999af9210440ca27175b3e63456e72371e0bf744b79c7c55e",
+  "fixtures/graphs/D0058.json.gz": "207c633c02d4dc511184c8324ec09b3811e4032edb81210277eaf26f26a9b6ee",
   "fixtures/graphs/D006.json.gz": "bbaaaca8300f0239a89730a46737f366e3a80de1403ecc3afee7be75cf9f7371",
   "fixtures/graphs/D0061.json.gz": "68f25070f814300b528268b9ac3406505b8100e0ec05f72a93efa0e0bbd01543",
   "fixtures/graphs/D0062.json.gz": "ceed260f0d526c5ce7fbaadb23082f475f775b9c263f327be6d04a7d89d7ec02",
@@ -472,6 +562,7 @@
   "fixtures/graphs/D0522.json.gz": "c8ac7a94067215059b382641d30fc1b4d24ae67bfc497bd1ab0ad24e97cd1c78",
   "fixtures/graphs/D0526.json.gz": "5df98df16e384fdaa62211aa565ee31a7d92984042e8699d72de2701fa0de94c",
   "fixtures/graphs/D0530.json.gz": "418055917e3e38afa48ad6c14e620875b95071e3df46acf08285403fbdf2cce0",
+  "fixtures/graphs/D0542.json.gz": "8724982240b86c23e39fac0591a5d12acbeb180bcdda42fec2204c998f18f80e",
   "fixtures/graphs/D0554.json.gz": "bb3ac645141c2d65217f01c7e76a5ec66238efbff05c72838fb765b8d2d208f2",
   "fixtures/graphs/D0570.json.gz": "ce0918cb3184c713e6a2a572b435f3aa51f1b88d78975db1f5c8c4f7135bfd55",
   "fixtures/graphs/D0609.json.gz": "fe0275a3aed05c5fc98cc3e31c758fe74b57aee3c7af526cd237cc4fc17b301b",
@@ -484,6 +575,8 @@
   "fixtures/graphs/D0923.json.gz": "576ad4b396cac0c5703f7ef669b7bbc42bc57063818519ce1b794b752b365697",
   "fixtures/graphs/D0928.json.gz": "ee72777a4f4687a2750a34c7b304e2a61aa5b06f5e0bcc6ee1b174662c13ccb8",
   "fixtures/graphs/D093.json.gz": "33efc8ac0b01afbbac43b44c070f618e8f6feb9bc37433afed00537ba21920aa",
+  "fixtures/graphs/D0934.json.gz": "5d3c1671d9cc79a70036ad93a8979757859ae2c51a361ed25cc26eeffd1e9faf",
+  "fixtures/graphs/D0938.json.gz": "6440f312ff322e68aa66d235f5a5d08e14d1aec30a235a19792dc0023458e688",
   "fixtures/graphs/D0941.json.gz": "c6af99d88d354fb92218b0efe885a5e42c3abc0fca733b967b87f0c78cda79b8",
   "fixtures/graphs/D0942.json.gz": "81e8c175a1f4dbb6dbe36d27e68cd60f65b4318817df85030bfffef670eba50f",
   "fixtures/graphs/D0944.json.gz": "fe982a95a03772bc2401159870481249534c69e3e6261d9dc33977a88bf386c6",
@@ -511,14 +604,17 @@
   "fixtures/graphs/D446.json.gz": "aca0587efd75973d21c9c54af999ccb0991aadd4eca9584be904ff3cafeaff1a",
   "fixtures/graphs/D457.json.gz": "a6570dde99649057fbeaf7cc341ac222ccddc12573f31986c23b7f91f16dbb89",
   "fixtures/reduction-rows-batch2.json.gz": "f1f7096adee02ac25cc48db4f03246ea3c40ef90ca786b174d49e378f41d8335",
+  "fixtures/reduction-rows-ff5.json.gz": "752a631f9f9d12b99a83620b4186153ac220ea0f714d95c7ef0066f48338a845",
   "fixtures/reduction-rows.json.gz": "c947d7c6188f844c60ce588a5cdc15eab097ff901e09c9f614ce81385fbb07f6",
-  "fixtures/release-table.json": "a8b812a5630ad5013e3eb82f550e395adb44a128a47c9418559319ef01ef0994",
+  "fixtures/release-table.json": "67c33c8a2aabd6ca9fbd14042b2d35aa2c0271aff2147e234f0300bb57dc6052",
   "fixtures/supersession.json": "237f24939cdf1ce5fe153852f701563d25b89ce25de3d10379965d9798591ac9",
-  "verify.py": "8b040818c283e245a44726fe7630bd1e89ff484cae7765f4e76b0ffca99d3d9a"
+  "verify.py": "d252f4c697547c00f7ccc1c7ef57289f62c6b3d6ec9004475820c4fd7b8b7f49"
  },
  "steward_tools_sha256 (not shipped)": {
   "export_b2.py": "aa56cc2d1143e963f9e7b9481ee95ed9bf1ac7798212fabd26c04462e6efddf7",
   "build_t1b2.py": "8cd7a628064dae132ca57ea891912d4f5d07be3503daa1f5276fc2683b2c3aa9",
-  "build_t1b2_prov.py": "d27a22ebe0b3779000e9a0fa355fe32e323d787f7c4717a485bafc9eca8f3f86"
+  "build_t1b2_prov.py": "d27a22ebe0b3779000e9a0fa355fe32e323d787f7c4717a485bafc9eca8f3f86",
+  "build_t1ff5.py": "37b4f4b1d3a037364bb2795fc47b82d3363297d1780ff9c73fe21d614c62ec4f",
+  "build_t1ff5_prov.py": "2176c2fdec335539cad39c530726255c34281bff05fe6c40cc33bef4a0f0aaa5"
  }
 }

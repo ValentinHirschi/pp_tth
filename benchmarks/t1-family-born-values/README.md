@@ -1,6 +1,6 @@
 # T1-family two-loop Born-interference values, per graph
 
-This package publishes per-graph values of the bare two-loop × Born interference for **103 graphs** of the planar integral family T1 ([arXiv:2312.08131v2](https://arxiv.org/abs/2312.08131v2)) at the archived 500 GeV event. The values are given at ε⁻⁴…ε⁰, in the raw and exp measures, at μ = m_t and at μ² = 1 GeV². All values use the **exact** Born-projected numerators released at deedc58, divided by binary64(173.3).
+This package publishes per-graph values of the bare two-loop × Born interference for **108 graphs** of the planar integral family T1 ([arXiv:2312.08131v2](https://arxiv.org/abs/2312.08131v2)) at the archived 500 GeV event. The values are given at ε⁻⁴…ε⁰, in the raw and exp measures, at μ = m_t and at μ² = 1 GeV². All values use the **exact** Born-projected numerators released at deedc58, divided by binary64(173.3).
 
 Each graph ships:
 
@@ -14,7 +14,7 @@ The exact reduction rows of every word used ship as well. A standard-library ver
 The uncertainty is the master bound plus an arithmetic rounding bound. It is rigorous given the bank's error model, and there is no fit-noise term. No value here has been checked against an independent public value of the same graph. No value is gauge invariant.
 
 ```bash
-python3 -B -I benchmarks/t1-family-born-values/verify.py            # 19 checks and 28 negative controls, a few minutes
+python3 -B -I benchmarks/t1-family-born-values/verify.py            # 19 checks and 31 negative controls, a few minutes
 python3 -B -I benchmarks/t1-family-born-values/verify.py --output /path/outside/receipt.json
 python3 -B -I benchmarks/t1-family-born-values/verify.py --graphs D0952,D0944,D0130   # quick partial run, exit code 2
 ```
@@ -23,7 +23,18 @@ Run it from a checkout or from a clean `git archive`. It needs Python 3.8+ and n
 
 ## What changed in this update
 
-This update supersedes the fitted-numerator package of commit f0f9d29 (32 graphs).
+This update adds the five graphs that 6157e2b held for new reduction tables: **D0054, D0058, D0542** (gg n_l⁰) and **D0934, D0938** (gg n_l¹). The package now holds **108 graphs**, and no graph of the T1 family is withheld any more. Every released graph has an exact value and the 103 earlier fixtures are unchanged byte for byte.
+
+- **Basis.** The producer's batch 3 lists the five only as withheld for rows 64/65. They are evaluated with three new tables from the parametric-IBP rules lane, which supply 23 rank-5 words in sectors 255, 127 and 223. Two independent checks have since cleared both points, and the release coordinator released the five on that basis:
+  - **tables:** `t1-uncovered-words-23-independent.json` (SHA-256 f9a3711d…) checked rl-bank-S127, rl-bank-S223 and rl-bank-S255 against the reviewer's own Laporta reduction (see [The five graphs held for new tables](#the-five-graphs-held-for-new-tables));
+  - **values:** the batch-3 rotation and assembly check `t1-rows-64-65-rotation-independent-batch3.json` (SHA-256 d9a677f7…) cleared all five, reading the numerators as data.
+- **Values.** They come from the values file that the batch-3 record cites, `values-bank-exact-ff.json` (SHA-256 12174dc9…), with the record's uncertainty rule. The release steward's export, using the values code that the record cites and the three tables, reproduces that file's values exactly.
+- **Reduction rows.** The original rows file and the batch-2 supplement are unchanged. A second supplement, [`fixtures/reduction-rows-ff5.json.gz`](fixtures/reduction-rows-ff5.json.gz), adds 244 words, with no new basis rows. 23 of these words come from the rules-lane tables and the rest from earlier tables.
+- **New label:** D0542 carries "real eps^-4 pole".
+
+## Earlier update (6157e2b): exact numerators, batches 2 and 3
+
+That update superseded the fitted-numerator package of commit f0f9d29 (32 graphs).
 
 - **Exact values replace the fitted ones for the 32 public graphs.** This is a **supersession, not an erratum**: each of the 640 fitted values (20 per graph) lies within its stated uncertainty of the exact value.
   - The largest ratio |fitted − exact| / fitted uncertainty is 0.99999, at ε⁻⁴ of D012–D015. There the exact value is 0, and the fitted noise value was inside only because the review addendum had raised that uncertainty to |value|.
@@ -45,11 +56,11 @@ This update supersedes the fitted-numerator package of commit f0f9d29 (32 graphs
 
 | Cell (channel, n_l power) | T1 graphs (bank chart) | Released here | Graphs |
 | --- | ---: | ---: | --- |
-| gg, n_l⁰ | 39 | 36 | D0003, D0008, D0017, D0022, D0028, D0029, D0031, D0032, D0061, D0062, D0066, D0070, D0088, D0089, D0090, D0091, D0110, D0111, D0112, D0113, D0114, D0115, D0130, D0131, D0506, D0514, D0522, D0526, D0530, D0554, D0570, D0609, D0612, D0944, D0948, D0952 |
-| gg, n_l¹ | 32 | 30 | D0120, D0121, D0122, D0123, D0124, D0125, D0126, D0127, D0367, D0371, D0385, D0386, D0388, D0389, D0391, D0392, D0393, D0394, D0395, D0396, D0837, D0838, D0909, D0914, D0923, D0928, D0941, D0942, D0946, D0950 |
+| gg, n_l⁰ | 39 | 39 | D0003, D0008, D0017, D0022, D0028, D0029, D0031, D0032, D0054, D0058, D0061, D0062, D0066, D0070, D0088, D0089, D0090, D0091, D0110, D0111, D0112, D0113, D0114, D0115, D0130, D0131, D0506, D0514, D0522, D0526, D0530, D0542, D0554, D0570, D0609, D0612, D0944, D0948, D0952 |
+| gg, n_l¹ | 32 | 32 | D0120, D0121, D0122, D0123, D0124, D0125, D0126, D0127, D0367, D0371, D0385, D0386, D0388, D0389, D0391, D0392, D0393, D0394, D0395, D0396, D0837, D0838, D0909, D0914, D0923, D0928, D0934, D0938, D0941, D0942, D0946, D0950 |
 | qq̄, n_l⁰ | 33 | 33 | D002, D006, D008, D009, D010, D011, D012, D013, D014, D015, D016, D017, D018, D019, D020, D021, D090, D093, D098, D102, D106, D110, D114, D144, D150, D158, D215, D226, D396, D410, D429, D446, D457 |
 | qq̄, n_l¹ | 6 | 4 | D117, D118, D123, D124 |
-| **Total** | **110** | **103** | |
+| **Total** | **110** | **108** | |
 
 Display names repeat across cells; the stable id in each graph file and in the release table is the key. D0391 and D0392 belong to gg n_l¹ (cell `gg-two_loop_born-1`). D117, D118, D123 and D124 are also released with exact numerators in [`benchmarks/qqbar-nl1-light-triangle`](../qqbar-nl1-light-triangle/README.md), and the values there are identical.
 
@@ -61,7 +72,7 @@ Display names repeat across cells; the stable id in each graph file and in the r
 - the orders compatible with zero;
 - its ε⁰ value and uncertainty.
 
-It also lists the 7 graphs not released here, with reasons (5 open, 2 released in another package).
+It also lists the 2 graphs not released here because they are released in another package (D111, D112).
 
 ## Labels
 
@@ -73,18 +84,23 @@ Every released graph carries:
   - "V3 reach: chart-dependent masters fully cross-checked by V3" (group A, 11 graphs);
   - "V3 reach: no chart-dependent master rows; V3 cross-checks numerators and tables only" (group B, 56 graphs);
   - "V3 reach: chart-dependent master rows not exercised by V3; these masters rest on the published-DE anchor (121c6269) and the transport benchmarks" (group C, 26 graphs here; D111 and D112 of the group are released in the n_l¹ package);
-  - for the 10 rows-64/65 graphs of batch 2: "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65, since cleared); chart-dependent rows 64/65 rest on the rotation check (33e0ea85) and the published-DE anchor (121c6269)".
+  - for the 10 rows-64/65 graphs of batch 2: "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65, since cleared); chart-dependent rows 64/65 rest on the rotation check (33e0ea85) and the published-DE anchor (121c6269)";
+  - for the five graphs held for new tables: "V3 reach: not classified by the V3 review (never frozen by the producer's gate, only withheld for rows 64/65 and tables, since cleared); chart-dependent rows 64/65 rest on the rotation check (d9a677f7) and the published-DE anchor (121c6269)".
 
 Further labels:
 
 - **Batch-3 graphs** carry the batch-3 review's label: "V3 chart independence directly exercised (chart-sensitive master rows)" on D0948 and D019; "4 bank-chart embeddings, all give identical values (own numerators); master rows used (4, 29) have chart-independent values" on D002, D006, D009, D010 and D011.
 
-- **"real eps^-4 pole"**: D0506, D0514, D0554, D0570, D396, D410, D446, D457 and D429. For these, |value| > uncertainty at ε⁻⁴. Every other graph's ε⁻⁴ is zero within the rounding bound, or exactly zero.
+- **"real eps^-4 pole"**: D0506, D0514, D0554, D0570, D396, D410, D446, D457, D429 and D0542. For these, |value| > uncertainty at ε⁻⁴. Every other graph's ε⁻⁴ is zero within the rounding bound, or exactly zero.
 - **"exactly zero at this chart and point (all contracted coefficients vanish in exact arithmetic)"**: D0130, D0131, D0609, D0612, D0837 and D0838.
 - **Embedding labels** on D0120 and D0122 (variant 2; all four embeddings give identical values) and on D0837 and D0838 (variant 2, the stage-2 membership embedding; the library default embedding has one word without a table). See [Embeddings](#embeddings).
 - **Rows-64/65 rotation:**
   - D0944 carries "rows-64/65 rotated stand-ins; rotation independently checked (0e98f2e2)".
   - D0110, D0111, D0522, D0391, D0392, D016, D017, D106, D144 and D429 carry "rows-64/65 rotation independently reproduced with own assembly (33e0ea85); post-hoc parser fix in the check, disclosed; numerators, tables and master bank are shared inputs".
+  - D0054, D0058, D0542, D0934 and D0938 carry "rows-64/65 rotation independently reproduced with own assembly (d9a677f7); producer's eps^0 values seen before the check's pre-registration, disclosed; numerators, tables and master bank are shared inputs".
+- **The five graphs held for new tables** also carry:
+  - "tables S127, S223, S255 from the parametric-IBP rules lane, independently checked against own Laporta";
+  - "numerators read as data by the assembly check; independent numerator regeneration in progress".
 
 Each graph file also keeps the deciding independent review's labels verbatim (account names replaced by roles) under `review.labels_verbatim`.
 
@@ -133,7 +149,7 @@ Caveats from the batch-3 review:
 
 ## Rows 64/65
 
-Eleven released graphs reach T1 rows 64 and 65 (sector 182), whose canonical masters mix square roots. They are D0944, and D0110, D0111, D0522, D0391, D0392, D016, D017, D106, D144 and D429. The reduction tables reduce onto stand-ins with sqrtC1, sqrtN1 and sqrtN2 replaced by 1, 2 and 3:
+Sixteen released graphs reach T1 rows 64 and 65 (sector 182), whose canonical masters mix square roots. They are D0944; D0110, D0111, D0522, D0391, D0392, D016, D017, D106, D144 and D429; and D0054, D0058, D0542, D0934 and D0938. The reduction tables reduce onto stand-ins with sqrtC1, sqrtN1 and sqrtN2 replaced by 1, 2 and 3:
 
 - stand-ins g′ = M (X, Y), M = [[2, 3], [3, 2]];
 - canonical g = T (X, Y), T = [[sqrtN1, sqrtC1 sqrtN2], [sqrtN2, sqrtC1 sqrtN1]], with X = ε³/2 (1/z3 − 1/z2) and Y = ε³/2 (1/z2 + 1/z3)/q² from the published T1 basis, at principal roots.
@@ -168,7 +184,18 @@ Two caveats are part of the label:
 - **Post-hoc parser fix, disclosed.** The check's first full assembly disagreed with the producer, for example D0110 S at ε⁰ (−17.0, 89.4) against (0.117, −0.310). The reviewer's parser of exact Gaussian-rational coefficients mis-split pure-imaginary strings. The parser was fixed, with the pre-fix copy kept and self-tests added, and all assemblies were rerun. The pre-registration, tolerances and comparison did not change. The producer's D0110 values had been seen during format inspection before the first run.
 - **Shared inputs.** The check read the producer's exact numerators as data, so an error common to them would not be caught. The 48 reduction tables and the public master bank are shared too. The independence is in the assembly, the zero-sector handling and the rotation.
 
-Each of the 11 graph files names its check record, verdicts, reviewer Q and the reviewer's ε⁰ value, which the verifier compares with the released value.
+**The five graphs held for new tables** are released by the release coordinator after the third check `t1-rows-64-65-rotation-independent-batch3.json` (SHA-256 d9a677f7…), also by Claude Opus 5.5, independent account. It uses the method, tolerances and code of the batch-2 check, with the parser fix already in, and changes only the inputs:
+
+- All 5 graphs clear, with all 20 entries per graph agreeing. The largest deviation is 0.086 of the tolerance (D0934).
+- Both negative controls fail for every graph.
+- Its Q matches the producer's rotation bank to 4.9 × 10⁻³¹.
+
+The label carries two caveats:
+
+- **Seen before pre-registration, disclosed.** The producer's ε⁰ raw (μ = m_t) values of the five graphs were printed while the reviewer was locating inputs, shortly before the pre-registration was written.
+- **Shared inputs.** As in the batch-2 check, the numerators are read as data from the producer's raw exact outputs, and independent regeneration of them is in progress. The reduction tables (51, including the three rules-lane tables) and the master bank are shared. This check does not check the tables; the tables check below does.
+
+Each of the 16 graph files names its check record, verdicts, reviewer Q and the reviewer's ε⁰ value, which the verifier compares with the released value.
 
 **Limitation (from the D0944 rotation review).** The rows-64/65 master values are defined at the chart by the transport endpoint rotation with principal roots. No master value for rows 64/65 independent of the repository transport has been computed. The checks clear the rotation step only.
 
@@ -215,16 +242,40 @@ The chosen variant is the one whose exact words lie inside that support: variant
   - For the 85 graphs batch 2 froze, the values are its `frozen_graphs` entries.
   - For the 7 batch-3 graphs and D0944, they are the batch-3 record's `frozen_graphs` entries; these equal the batch-2 values file.
   - For the 10 rotation-check graphs, the values come from the values file that the batch-2 record pins by hash. The record's own uncertainty rule is applied, and the verifier reproduces it.
-- `rows_64_65_rotation` (11 graphs): the rotation definition, the producer's Q, the words through the stand-in rows, and the independent check.
+  - For the five graphs held for new tables, the values come from the values file that the batch-3 record cites (`values-bank-exact-ff.json`, 12174dc9…), with the same rule.
+- `rows_64_65_rotation` (16 graphs): the rotation definition, the producer's Q, the words through the stand-in rows, and the independent check.
+- `tables_check` (the five graphs held for new tables): the tables check record, its verdict and the graph's 23 rules-lane words by table.
 
 The verifier forms C_r[o] = Σ_w Σ_j P_w[j] [ε^{o−j}] K_{w,r}(ε), with K_{w,r} = R_{w,r}(ε) den_r(ε) ε^{−a_r} from the reduction rows. Symmetry rows 1000+ are folded onto their canonical row, and the stand-in rows 64/65 are rotated. The result must equal the shipped vector and word-level sums.
 
 **Reduction rows.**
 
 - [`fixtures/reduction-rows.json.gz`](fixtures/reduction-rows.json.gz) is unchanged from f0f9d29: 2148 words and 81 basis rows.
-- [`fixtures/reduction-rows-batch2.json.gz`](fixtures/reduction-rows-batch2.json.gz) adds 601 words and 33 basis rows. It names the original file by SHA-256 and lists the 15 original words that the exact numerators no longer use (fitted-noise words).
+- [`fixtures/reduction-rows-batch2.json.gz`](fixtures/reduction-rows-batch2.json.gz) adds 601 words and 33 basis rows. It names the original file by SHA-256 and lists the 15 original words that the exact numerators no longer use (fitted-noise words). It is unchanged since 6157e2b.
+- [`fixtures/reduction-rows-ff5.json.gz`](fixtures/reduction-rows-ff5.json.gz) adds the 244 words of the five graphs held for new tables, with no new basis rows. It names both files above by SHA-256 and the three rules-lane tables by their table SHA-256. The three files are disjoint.
 
-Each word carries the completed reduction table it came from and its exact terms: a T1 row and a rational function of ε. The tables are exact over ℚ(ε) at the bank chart and come from the producer's grouped T1 reduction. Every table that supplies a released word passed a fresh-prime check-mode rerun (V4, per table), and words shared between tables are identical (V5). The independent review found the public tables identical to the producer's (2148/2148 words). This package does not recheck the tables.
+Each word carries the completed reduction table it came from and its exact terms: a T1 row and a rational function of ε. The tables are exact over ℚ(ε) at the bank chart and come from the producer's grouped T1 reduction. Every table that supplies a released word passed a fresh-prime check-mode rerun (V4, per table), and words shared between tables are identical (V5). The exception is the three rules-lane tables of the five graphs, which are covered by their own independent check (see the next section). The independent review found the public tables identical to the producer's (2148/2148 words). This package does not recheck the tables.
+
+## The five graphs held for new tables
+
+D0054, D0058, D0542, D0934 and D0938 need 23 rank-5 words in sectors 255, 127 and 223, and no table of the producer's grouped reduction completes them. The tables rl-bank-S127, rl-bank-S223 and rl-bank-S255 come from a separate parametric-IBP rules lane. The independent check `t1-uncovered-words-23-independent.json` (SHA-256 f9a3711d…, by Claude Opus 5.5, independent account) cleared all three:
+
+| Table | Words used by the five | Independent Laporta comparison | Further |
+| --- | ---: | --- | --- |
+| rl-bank-S127 | 9 | 1520 cells, 0 mismatches (two primes) | the lane's own Laporta table rederived, 380/380 identical |
+| rl-bank-S223 | 9 | 1520 cells, 0 mismatches (two primes) | the lane's own Laporta table rederived, 380/380 identical |
+| rl-bank-S255 | 5 | 2280 cells, 0 mismatches (two primes) | |
+
+Each of the five graphs uses all 23 words: 9 from S127, 9 from S223 and 5 from S255. The three tables are byte-identical to those of the producer's batch 3. Every other word of the five comes from one of the 48 earlier tables, which the same reviewer's earlier independent IBP closure covered. The check also confirmed the producer's word counts.
+
+Two caveats from the check are part of this release:
+
+- **Partial independence.** The Laporta check **shares the family compiler** and the IBP equation generator with the rules lane. The elimination is independent (Laporta pivots with a reference elimination, not the lane's sector rules).
+- **The 48 earlier tables have no stored per-table hashes** in the earlier closure record. Their modification times predate that closure, and their current hashes are listed in the check and pinned in [`provenance.json`](provenance.json).
+
+The check covers neither the rows-64/65 rotation nor the graph assembly; the batch-3 rotation and assembly check does (see [Rows 64/65](#rows-6465)). Neither check regenerates the numerators. Both read the producer's exact numerators as data, and independent regeneration is in progress; the label says so.
+
+**Values file.** The producer's run receipt for `values-bank-exact-ff.json` lists no environment override. Yet the file names the three rules-lane tables, which the cited values code adds only through its extra-tables setting. The release steward reran the cited values code (51ee1726…) with the three tables added through that setting, and every value of the five graphs agreed with the file exactly.
 
 ## Conventions
 
@@ -298,11 +349,11 @@ The producer keeps **byte-exact copies** of the record versions of the three fil
 - 8cfa82dd… (values);
 - 2a2bc39e… (converter).
 
-The release steward's export, which reproduces every released value of the producer exactly (103/103 graphs, all 20 entries), ran with the record version of the values code. As stated under G5, the producer's direct-chart V3 values of batch 3 were also produced from `values.before-extra-tables.py.txt`. [`provenance.json`](provenance.json) lists, for every file of the record, its record hash, whether the working copy still matches, and the hash of the byte-exact copy.
+The release steward's export, which reproduces every released value of the producer exactly (103/103 graphs of that update, all 20 entries), ran with the record version of the values code. As stated under G5, the producer's direct-chart V3 values of batch 3 were also produced from `values.before-extra-tables.py.txt`. [`provenance.json`](provenance.json) lists, for every file of the record, its record hash, whether the working copy still matches, and the hash of the byte-exact copy.
 
 ## Not released, and why
 
-- **No completed table**: D0054, D0058, D0542 (gg n_l⁰) and D0934, D0938 (gg n_l¹). Their 23 request words above τ (rank 5 in sectors 255, 127 and 223) need new reduction tables. New tables exist and are under independent check; a rows-64/65 rotation check of these five graphs also exists. They stay out of this update until the tables pass and the values are reviewed.
+- Every T1 graph of the four cells is now released here or in the n_l¹ package. D0054, D0058, D0542, D0934 and D0938, held in 6157e2b for new tables, are released in this update (see [The five graphs held for new tables](#the-five-graphs-held-for-new-tables)).
 - **D111 and D112** (qq̄ n_l¹) are released with exact numerators in [`benchmarks/qqbar-nl1-light-triangle`](../qqbar-nl1-light-triangle/README.md). Batch 3 froze them with the same values, and the batch-3 review confirms them.
 - **Not established for any graph:**
   - a public value of the same graph (V2);
@@ -314,11 +365,12 @@ The release steward's export, which reproduces every released value of the produ
 
 | File | Content |
 | --- | --- |
-| `fixtures/graphs/*.json.gz` | 103 per-graph fixtures with exact numerators, coefficients, masters, roots, values and labels (gzip, deterministic) |
+| `fixtures/graphs/*.json.gz` | 108 per-graph fixtures with exact numerators, coefficients, masters, roots, values and labels (gzip, deterministic) |
 | `fixtures/reduction-rows.json.gz` | exact reduction rows of 2148 words, 81 basis rows, nonzero sectors (unchanged since f0f9d29) |
 | `fixtures/reduction-rows-batch2.json.gz` | the 601 further words and 33 basis rows the exact numerators need |
+| `fixtures/reduction-rows-ff5.json.gz` | the 244 words of the five graphs held for new tables (23 from the rules-lane tables) |
 | `fixtures/supersession.json` | fitted (f0f9d29) against exact values of the 32 previously public graphs |
-| `fixtures/embeddings.json` | the four embeddings of D002, D006, D0120, D0122, D0837, D0838 and the chosen variants |
+| `fixtures/embeddings.json` | the four embeddings of D002, D006, D0120, D0122, D0837, D0838 and the chosen variants; the single embedding of each of the five graphs held for new tables |
 | `fixtures/conventions.json` | event, normalisation, measures, scales, uncertainty rule, root formulas |
 | `fixtures/release-table.json` | released and not-released graphs with labels, decisions and reasons |
 | `verify.py` | offline verifier (standard library) |
@@ -331,7 +383,8 @@ The release steward's export, which reproduces every released value of the produ
 - every package file and the three public repository inputs;
 - the producer's batch-2 and batch-3 records, and the earlier fitted records they supersede;
 - the batch-2 and batch-3 independent reviews, the earlier review and its addendum;
-- both rows-64/65 rotation checks;
+- the three rows-64/65 rotation checks and the tables check of the three rules-lane tables;
+- the values file of the five graphs held for new tables, and the values code that the batch-3 record cites;
 - the producer's batch-2 code and data files (record hash, and the byte-exact copy where the working file changed);
 - every exact request file;
 - the exact-numerator tool (deedc58 plus two example programs, with the regeneration command);
