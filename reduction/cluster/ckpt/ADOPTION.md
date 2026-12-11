@@ -2,8 +2,8 @@
 
 ## Measured on UBELIX (T1 S247, gratis cpu-invest job_cpu_preemptable, 2026-12-11)
 
-Input: `sector220_table_v9 table` on CC's job-bank-S247-A manifest (86 targets, 70 literal masters, 6020 cells,
-2714 distinct functions, 89 prime rounds, 1075 modular samples), MAX_PRIMES 160.
+Input: `sector220_table_v9 table` on the T1 table lane's job-bank-S247-A manifest (86 targets, 70 literal masters,
+6020 cells, 2714 distinct functions, 89 prime rounds, 1075 modular samples), MAX_PRIMES 160.
 
 | job | what | attempts | wall | TotalCPU | MaxRSS (sacct) | cgroup peak |
 |---|---|---|---|---|---|---|
@@ -15,9 +15,9 @@ Input: `sector220_table_v9 table` on CC's job-bank-S247-A manifest (86 targets, 
 
 * **Byte-identity.** The canonical tables of U, I, J and T are identical: sha256
   `0a3cb71c1cf0217dfa971025167b42a2cdc7c45958d01d7aa805f4c495da3266`.
-  * The S247 table content (targets, masters, rows, training) equals CC's v8 table
+  * The S247 table content (targets, masters, rows, training) equals that lane's v8 table
     (sha256 `d4007591…`).
-  * Only the verification audit primes differ, because CC used a different MAX_PRIMES.
+  * Only the verification audit primes differ, because that lane used a different MAX_PRIMES.
 * **The selection is effectively serial.** S had 16 cpus but used 4:34 CPU over 4:28 wall (RustRed's parallel
   elimination is opt-in, `RUSTRED_SB_PARALLEL_ELIM`). Extra cores in a selection job are billed and idle.
 * **Sampling from the snapshot needs about 2 % of the selection memory**: 0.12–0.18 GB against 8.4 GB. It is
@@ -107,7 +107,7 @@ mem/8 (for example 75 cores) to the worker count (8).
 
 ## Adoption notes per lane (new submissions only; running jobs are not touched)
 
-* **CC (TOP5 / T1 tables, `sector220_table`).**
+* **T1 / TOP5 table lane (`sector220_table`).**
   * Move to `sector220_table_v9` through `ckpt-run.sh`.
   * TOP5: submit `select` alone (2 cpus, mem = TOP5R5's measured peak × 1.15, job_cpu, time from the current
     TOP5R5 selection wall × 1.5, 4 d maximum). Then submit `table` jobs from the same CKPT_DIR (8 cpus,
@@ -117,7 +117,7 @@ mem/8 (for example 75 cores) to the worker count (8).
     longer than the limit is lost, so do not give the select job a short limit.
   * T1 tables (S249–S254 class, minutes to hours): a single harnessed job is fine.
   * Gratis preemptable is now safe for sampling.
-* **NN (scaling_pilot ff; wave 2 and the masters pilot).**
+* **Masters lane (`scaling_pilot` ff; wave 2 and the masters pilot).**
   * Use `scaling_pilot_v3` through the harness: `select` (2 cpus, mem = wave-1 measured selection peak × 1.15,
     with selection RSS at 22–44 GB at 08:10Z), then `ff` from the snapshot. The ff resumes from RustRed's probe
     log in `DIR/ff-probes`.
@@ -126,18 +126,19 @@ mem/8 (for example 75 cores) to the worker count (8).
     which is less dramatic than for sector220. Measure on the first family before shrinking further.
   * Use `--time` of 12–24 h with `--requeue`, instead of one 8–16 h job at 192–320 GB.
   * Wave-1 jobs 24858372–24858387 are untouched.
-* **GG (native127 arrays, line-DE).** The chunk runner is already resume-safe per chunk; tasks are 1 cpu / 1 GB.
+* **Native-array line-DE lane (native127 arrays).** The chunk runner is already resume-safe per chunk; tasks are
+  1 cpu / 1 GB.
   * Add `--signal=B:USR1@900 --requeue` and use `ckpt-run.sh` as the task wrapper if a task should requeue
     itself. Any command that exits 75 after flushing works as `SOLVER`.
-  * Fit `--time` to the chunk wall × 1.5 and `--mem` to peak × 1.3 (GG127: 0.41 GB → 0.6 GB).
+  * Fit `--time` to the chunk wall × 1.5 and `--mem` to peak × 1.3 (native127 arrays: 0.41 GB → 0.6 GB).
   * Gratis preemptable is viable.
-* **OO (b46, `sector220_rank5_table` rules/dumps).**
+* **b46 lane (`sector220_rank5_table` rules/dumps).**
   * The rank-5 driver is not converted; the same pattern (snapshot via `checkpoint.rs`, `select`, canonical
     output) applies and would be a `sector220_rank5_table` v-next (not in this PR).
   * Measured: Laporta selection 422–455 s, rules reconstructions 0.45–0.50 GB, 1–2 min. These are short jobs:
     harness requeue is enough; use mem = peak × 1.3.
-* **AA (nonplanar 239–251, native126/127).** Cluster jobs ran 1:51–2:05 h at 6.5–10.5 GB cgroup peak against
-  48 GB requested, 8 cpus, job_cpu_preemptable.
+* **Non-planar DE lane (nonplanar 239–251, native126/127).** Cluster jobs ran 1:51–2:05 h at 6.5–10.5 GB cgroup
+  peak against 48 GB requested, 8 cpus, job_cpu_preemptable.
   * Fit `--mem=14G` (billing goes from 8 to max(8, 1.75) = 8, unchanged, but the job is easier to place and uses
     less of the per-user cap).
   * Keep preemptable plus `--requeue` with the harness when the drivers are v9/v3. The native126/127 pilots
