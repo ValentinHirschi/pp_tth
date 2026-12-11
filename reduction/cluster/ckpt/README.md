@@ -66,3 +66,6 @@ Behaviour:
 
 Logs: `attempts-<TAG>.log`, `state-<TAG>`, `mem-<TAG>.tsv` (RSS and cgroup peak every 60 s),
 `progress-<TAG>.log`.
+
+Measurements on UBELIX, the in-selection checkpoint assessment, DMTCP, fitted limits and per-lane adoption notes:
+[ADOPTION.md](ADOPTION.md).
