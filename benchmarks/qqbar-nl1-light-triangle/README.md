@@ -111,19 +111,15 @@ The verifier computes Q from the published roots and checks it against the produ
 - The rows-64/65 master values are defined at the chart by the transport endpoint rotation with principal roots. No master value for rows 64/65 independent of the repository transport was computed.
 - The reduction onto the stand-ins is the T1 campaign's table, on the same footing as every row. The defining words of rows 64/65 are not table targets, so no table-level closure test was possible.
 
-### Caveat (2026-12-11): published-DE anchor of rows/columns 64/65
+### Note (2026-12-11): the T1 basis against the published DE
 
 Documentation only; no value in this package changes. It concerns D111 and D112, whose words reach rows 64/65.
 
-- **Outside rows/columns 64/65 the reduction agrees with the published DE.** The T1 differential equation implied by the reduction was anchored against the published DE of arXiv:2312.08131, modulo a prime at two ε values. All 11,881 entries outside rows/columns 64/65 match, and 109 of the 111 literal basis rows match.
-- **Inside the 64/65 block, 70 entries differ.** The cause is under investigation.
-- **The master values in those rows come from the native transport.** That transport reproduces the authors' 30-digit benchmarks for all 111 T1 masters, orders ε⁰–ε⁴, at three published points. This comparison was independently reviewed.
-- **The reduction tables used close.** The independent IBP closure of the reduction tables shows 0 nonzero residuals over 48,006 instances.
-
-**Source records** (private; SHA-256 prefixes):
-- `t1-basis-published-de-anchor.json` (7df627b0);
-- `external-validation-stage1-independent.json` (971e0690);
-- `t1-bank-tables-independent-ibp-closure.json` (a0f32807), with its erratum (fbe5c961). The erratum corrects only the record's list of released graphs per table; the closure result is unchanged.
+- **The reduction-implied DE matches the published DE in full.** The T1 differential equation implied by the reduction equals the published DE of arXiv:2312.08131 in all 12,321 entries (111 × 111), rows/columns 64/65 included, at two ε values and two primes. This is shown by the pre-registered, independent follow-up anchor `t1-basis-published-de-anchor-rows-64-65.json` (SHA-256 121c6269…).
+  - The first anchor, `t1-basis-published-de-anchor.json` (SHA-256 7df627b0…), had matched everything outside rows/columns 64/65 and reported 70 differing entries inside them.
+  - Those 70 came from mixing the published canonical equation with the auxiliary one. The reduction tables were never at fault.
+- **The master values in rows 64/65 are the transport's endpoint rotation with principal roots.** That rotation step was independently reproduced (`t1-rows-64-65-rotation-independent.json`, SHA-256 0e98f2e2…). The stand-in rotation described above is unchanged.
+- **The transport reproduces the authors' 30-digit benchmarks** for all 111 T1 masters, orders ε⁰–ε⁴, at three published points. This comparison was independently reviewed (`external-validation-stage1-independent.json`, SHA-256 971e0690…).
 
 ## Numerators
 
