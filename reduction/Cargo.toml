@@ -15,6 +15,20 @@ libm = "0.2"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 blake3 = "1"
 rug = { version = "1", default-features = false, features = ["rational"] }
+libc = "0.2"
+
+# Checkpoint/resume solvers (reduction/src/checkpoint.rs); v8 and scaling_pilot v2 stay byte-identical.
+[[example]]
+name = "sector220_table_v9"
+path = "sector220_rank6/solver/sector220_table_v9.rs"
+
+[[example]]
+name = "scaling_pilot_v2"
+path = "scaling_pilot/scaling_pilot_v2.rs"
+
+[[example]]
+name = "scaling_pilot_v3"
+path = "scaling_pilot/scaling_pilot_v3.rs"
 
 [patch.crates-io]
 symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }

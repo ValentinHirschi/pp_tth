@@ -7,3 +7,4 @@ pub mod routed;
 pub mod point_table;
 pub mod two_loop_nf;
 pub mod d0409;
+pub mod checkpoint;
