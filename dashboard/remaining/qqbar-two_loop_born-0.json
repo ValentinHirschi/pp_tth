@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "186423239ea41238d93ab6d978b9d688af6c07d1",
-  "utc": "2026-12-11T01:09:08Z"
+  "origin_main": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+  "utc": "2026-12-11T01:27:10Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -1238,10 +1238,10 @@
    "count": 145,
    "status": "partial",
    "progress": {
-    "complete": 36,
+    "complete": 40,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 109
+    "not_started": 105
    },
    "public": [
     {
@@ -1264,6 +1264,13 @@
      "path": "benchmarks/qqbar-nl0-one-loop-products-stage2/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1, raw and exp; a central route and an uncertainty per value (u = max of the route difference and the central route's own grid check); single Feynman-gauge graphs are gauge dependent, with no sum over graphs; labels from the review's release table: D206: central = route A; uncertainty = |A - B| per order (conservative: reviewer value agrees with A to 1.1e-9 G at 1 TeV and 3.6e-8 G at 500 GeV; route B is off by up to 2.5e-6 G at 1 TeV); D209: two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check); D212: two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check); D318: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D322: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D352: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D367: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D631: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D645: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D652: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D663: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D690: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were); D709: route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+    },
+    {
+     "what": "GAUGE-DEPENDENT BUILDING BLOCKS: bare Born interference of the ghost-loop bubble insertions D071 and D072 and the gluon-loop bubble insertions D166 and D167 on massive boxes, per graph, from the exact relation applied to public q q̄ nₗ¹ values, with an offline verifier that recomputes them in rational arithmetic (bitwise equal)",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts, eps^-3 to eps^1, CF and -C_A/2 colour parts, metric, longitudinal and total parts; gauge-dependent building blocks, no sum of graphs; uncertainty: the public uncertainty propagated linearly; label: exact relation applied to the public values of q q̄ nₗ¹ graph D131 and q q̄ nₗ¹ graph D132 (D167 from the relation, not from the direct evaluation)"
     }
    ],
    "independent_check": [
@@ -1278,6 +1285,12 @@
      "path": "benchmarks/qqbar-nl0-one-loop-products-stage2/review/RECORD.md",
      "commit": "5f6c2b9e46b66438b25e2ebc50e53461e3747afd",
      "kind": "independent"
+    },
+    {
+     "what": "Exact relation applied to the independently anchored public values of q q̄ nₗ¹ graph D131 and q q̄ nₗ¹ graph D132; the verifier recomputes all four graphs from the public release with rational arithmetic and finds them bitwise equal, and the independent review (Claude Opus 5.5, independent account) reproduced all 192 entries with worst difference 0; documented in the release README",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "kind": "independent"
     }
    ],
    "exact_zero_members": [],
@@ -1285,7 +1298,7 @@
     "D209, D212, D318, D322, D352, D367, D631, D645, D652, D663, D690 and D709 (benchmarks/qqbar-nl0-one-loop-products-stage2) are complete with the review's label: no per-graph recomputation by the reviewer; they rest on two producer routes and on the review's recomputation of siblings that share their blocks."
    ],
    "in_flight": [],
-   "remains": "36 of the 145 graphs are complete: 15 one-loop products (benchmarks/qqbar-nl0-one-loop-products-stage2; 12 of them with the review's label), 20 bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and D021 from the T1-family release (benchmarks/t1-family-born-values), recomputed independently from the exact numerators. Numerator projection, reduction and finite Born interference of the other 109.",
+   "remains": "40 of the 145 graphs are complete: the bubble insertions D071, D072, D166 and D167 (benchmarks/bubble-insertions-massive-boxes-stage1, by the exact relation from public q q̄ nₗ¹ values), 15 one-loop products (benchmarks/qqbar-nl0-one-loop-products-stage2; 12 of them with the review's label), 20 bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and D021 from the T1-family release (benchmarks/t1-family-born-values), recomputed independently from the exact numerators. Numerator projection, reduction and finite Born interference of the other 105.",
    "needs": [
     "for the 12 factorised members only one-loop massive vertex and self-energy integrals with off-shell top legs, through eps^1",
     "massive two-loop three- to five-point sectors with one massive line (4-7 lines)",
@@ -1954,15 +1967,15 @@
    }
   ],
   "status_totals": {
-   "complete": 212,
+   "complete": 216,
    "partial": 21,
    "in_progress": 0,
-   "not_started": 406
+   "not_started": 402
   }
  },
  "caveats": [
   "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
-  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 98 one-loop-product graphs (20 of them with the review's label), 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets), 20 bubble insertions on beam-collinear boxes (a gauge-dependent subset) and 6 T1-family graphs (D012, D013, D014, D015, D021, D457; recomputed independently from the exact numerators); the 11 class (a) chains and 10 T1-family graphs (no independent recomputation yet) are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 98 one-loop-product graphs (20 of them with the review's label), 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets), 20 bubble insertions on beam-collinear boxes and 4 on massive boxes from public q q̄ nₗ¹ values by an exact relation (gauge-dependent subsets) and 6 T1-family graphs (D012, D013, D014, D015, D021, D457; recomputed independently from the exact numerators); the 11 class (a) chains and 10 T1-family graphs (no independent recomputation yet) are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
   "The pure-gauge and single-heavy UV additions and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
   "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",
@@ -2018,6 +2031,18 @@
    "cell": "qqbar-two_loop_born-0",
    "graph_id": "50d346eacea9191956c82b7d5bc4d198",
    "why": "a sibling one-loop product named in the review's verbatim release labels"
+  },
+  {
+   "name": "D131",
+   "cell": "qqbar-two_loop_born-1",
+   "graph_id": "161c8e6c6008e05bc85b554c3924e05a",
+   "why": "the public hosts from which the massive-box bubble insertions D071, D072, D166 and D167 follow by the exact relation"
+  },
+  {
+   "name": "D132",
+   "cell": "qqbar-two_loop_born-1",
+   "graph_id": "b50f3a92d5ec52c3d8c8490254d4aa32",
+   "why": "the public hosts from which the massive-box bubble insertions D071, D072, D166 and D167 follow by the exact relation"
   }
  ]
 }

@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "186423239ea41238d93ab6d978b9d688af6c07d1",
-  "utc": "2026-12-11T01:09:08Z"
+  "origin_main": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+  "utc": "2026-12-11T01:27:10Z"
  },
  "unit": "graphs",
  "total": {
@@ -941,10 +941,10 @@
    "count": 48,
    "status": "partial",
    "progress": {
-    "complete": 30,
+    "complete": 42,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 18
+    "not_started": 6
    },
    "public": [
     {
@@ -960,14 +960,17 @@
      "path": "benchmarks/gg-light-bubble-three-point26/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event, bare, HV Feynman gauge, per graph only (values depend on the polarisation reference); eps^-3 to eps^1"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "Bubble insertions on the massive four-point boxes, first stage (14 light-quark graphs of this family and their gluon and ghost partners in gg nₗ⁰): reviewed privately, passed with fixes; a public release is being prepared"
+     "what": "GAUGE-DEPENDENT BUILDING BLOCKS: bare Born interference of 12 light-quark bubble insertions on massive four-point boxes (D1040, D1043, D1050, D1052, D1058, D1061, D1062, D1068, D1075, D1081, D1088 and D1093), per graph and per light flavour, with an independent review and an offline verifier (13 sections pass; 14 in-memory and 9 source corruptions are rejected)",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu^2 = 1 and mu = m_t, raw and exp), metric, longitudinal and total parts; gauge-dependent building blocks: no sum of graphs, not even a gluon + ghost pair; label: route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations); D1061: longitudinal and total parts reviewed at both events; D1050: longitudinal and total parts reviewed at 500 GeV only; D1040, D1043, D1052, D1058, D1062, D1068, D1075, D1081, D1088 and D1093: longitudinal and total parts not directly checked by the review (route A against route B only)"
     }
    ],
-   "remains": "18 graphs have no public Born projection; 30 are complete (12 of the n_l top self-energy class of the 70, and 18 with the public release benchmarks/gg-light-bubble-three-point26).",
+   "in_flight": [],
+   "remains": "6 graphs have no public Born projection: the light-quark graphs on the five-point soft families of the massive-box bubble insertions, whose second stage has not started production. 42 are complete (12 of the n_l top self-energy class of the 70, 18 with the public release benchmarks/gg-light-bubble-three-point26, and 12 bubble insertions on massive boxes with benchmarks/bubble-insertions-massive-boxes-stage1).",
    "needs": [
     "One-loop tensor reduction with an eps-shifted gluon index for 30 integral families (5-7 lines incl. the bubble; up to four top propagators); method controls exist for D1032 (benchmarks/two-loop-bubble-insertion.md, reduction/TWO_LOOP_NF.md) but no physical values",
     "Masters of the eps-shifted one-loop families at the archived event (up to the pentagon with four massive lines)",
@@ -1085,11 +1088,18 @@
      "path": "dashboard/data.json",
      "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account; PASS-WITH-FIXES, release gate): its own code evaluated all 14 light-quark graphs of the 42-graph set at both events, metric parts everywhere and longitudinal and total parts for four host families, and all 10080 compared entries pass; producer routes A and B and the review all use x-space contour deformations, so the agreement is partly correlated (a sector-wise contour cross-check and the review's grid convergence do not share the method); documented in the release README",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "kind": "independent"
     }
    ],
    "caveats": [
     "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
-    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope)."
+    "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope).",
+    "D1040, D1043, D1050, D1052, D1058, D1062, D1068, D1075, D1081, D1088 and D1093 (benchmarks/bubble-insertions-massive-boxes-stage1): the longitudinal and total parts are not directly checked by the review (route A against route B only; for D1050 at 1 TeV only); label: route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)."
    ]
   },
   {
@@ -1099,10 +1109,10 @@
    "count": 86,
    "status": "partial",
    "progress": {
-    "complete": 16,
-    "partial": 0,
-    "in_progress": 2,
-    "not_started": 68
+    "complete": 18,
+    "partial": 2,
+    "in_progress": 0,
+    "not_started": 66
    },
    "public": [
     {
@@ -1125,14 +1135,21 @@
      "path": "benchmarks/qqbar-topside-three-gluon-six/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, bare, per graph only (gauge dependent); metric and longitudinal parts of the dressed gluon, eps^-3 to eps^1; no class sum and no ten-graph sum; gluon polarisation reference (q1, q2) = (p2, p1), opposite beam (values shift by 8.0% with (p3, p4) and 38% with (pH, pH))"
+    },
+    {
+     "what": "GAUGE-DEPENDENT BUILDING BLOCKS: bare Born interference of the light-quark bubble insertions D0843 and D0844 on massive four-point boxes (all parts) and of the metric part of the s-channel boxes D0431 and D0432, per graph and per light flavour, with an independent review and an offline verifier (13 sections pass; 14 in-memory and 9 source corruptions are rejected)",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu^2 = 1 and mu = m_t, raw and exp), metric, longitudinal and total parts; gauge-dependent building blocks: no sum of graphs, not even a gluon + ghost pair; D0843 and D0844, label: route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations); D0843 and D0844: longitudinal and total parts reviewed at both events; D0431 and D0432, metric part only, eps^-3 to eps^1, label: route A plus an independent blind reviewer evaluation, no second producer route (metric part only)"
     }
    ],
    "in_flight": [
     {
-     "what": "s-channel boxes D0431 and D0432: computed; withheld from the light-bubble three-point release until their metric part has an independent evaluation"
+     "what": "s-channel boxes D0431 and D0432: metric part released; the longitudinal and total parts are computed and not yet reviewed"
     }
    ],
-   "remains": "70 graphs have no public Born projection; 16 are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six). The s-channel boxes D0431 and D0432 are computed but withheld from the light-bubble release until their metric part has an independent evaluation; they count as in progress until a reviewed public release.",
+   "remains": "66 graphs have no public Born projection; 18 are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, and D0843 and D0844 with benchmarks/bubble-insertions-massive-boxes-stage1). The s-channel boxes D0431 and D0432 are partial: their metric part is public in the same release with an independent blind evaluation; their longitudinal and total parts still need a reviewed public release.",
    "needs": [
     "Same eps-shifted one-loop reduction as the abelian class for 70 integral families (5-7 lines, 1-3 top propagators)",
     "Masters at the archived event, numerators and Born projection for 76 graphs"
@@ -1287,12 +1304,19 @@
      "path": "dashboard/data.json",
      "commit": "a78e039f9d47078e2385561045c01869cffabf8a",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account; PASS-WITH-FIXES, release gate): its own code evaluated all 14 light-quark graphs of the 42-graph set at both events, metric parts everywhere and longitudinal and total parts for four host families, and all 10080 compared entries pass; producer routes A and B and the review all use x-space contour deformations, so the agreement is partly correlated (a sector-wise contour cross-check and the review's grid convergence do not share the method); documented in the release README; D0431 and D0432: an independent blind evaluation of the metric part by the reviewer (no second producer route)",
+     "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
+     "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+     "kind": "independent"
     }
    ],
    "caveats": [
     "Values use the fixed external polarization reference of the 101 release; per-graph values are reference dependent and D0310-D0313 vanish only for that reference (they are not exact zeros).",
     "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope).",
-    "Quoted precision, relative to the largest value of each graph: triangles 2×10⁻⁸; boxes 10⁻⁸ for the metric part, 7×10⁻⁹ (500 GeV) and 7×10⁻⁸ (1 TeV) for the longitudinal part. The producer's planned second route for the boxes was never built; the independent review is the second route. One of the review's own pre-registered criteria failed on 52 box values at 1 TeV and was settled after unblinding; the release lists this first."
+    "Quoted precision, relative to the largest value of each graph: triangles 2×10⁻⁸; boxes 10⁻⁸ for the metric part, 7×10⁻⁹ (500 GeV) and 7×10⁻⁸ (1 TeV) for the longitudinal part. The producer's planned second route for the boxes was never built; the independent review is the second route. One of the review's own pre-registered criteria failed on 52 box values at 1 TeV and was settled after unblinding; the release lists this first.",
+    "D0431 and D0432 are partial: only their metric part is public (route A plus an independent blind reviewer evaluation, no second producer route); their longitudinal and total parts are open."
    ]
   },
   {
@@ -1697,10 +1721,10 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 260,
-   "partial": 11,
-   "in_progress": 2,
-   "not_started": 170
+   "complete": 274,
+   "partial": 13,
+   "in_progress": 0,
+   "not_started": 156
   },
   "reconciliation": [
    {
@@ -1787,7 +1811,7 @@
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
   "A graph is partial when a signed Born projection of part of it is public, or when its value is public without a documented independent check (the T1-family boxes D0941, D0946 and D0950). Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The 2 graphs in progress (the s-channel boxes D0431 and D0432, withheld from the light-bubble release) are computed but not yet public. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 is withheld from that release."
+  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The s-channel boxes D0431 and D0432, withheld from the light-bubble release, are partial since the massive-box release of 11 Dec 2026 (benchmarks/bubble-insertions-massive-boxes-stage1): their metric part is public with an independent blind evaluation, and their longitudinal and total parts are open. That release also made 14 light-quark bubble insertions on massive boxes complete. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 is withheld from that release."
  ],
  "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
  "graph_references": [
