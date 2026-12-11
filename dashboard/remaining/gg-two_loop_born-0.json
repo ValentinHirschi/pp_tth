@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "268b73f9040bffbdfe8642dc0151985a5568f9b9",
-  "utc": "2026-12-11T04:24:57Z"
+  "origin_main": "7801843ac5391a3e8a70e373b1371121189d82da",
+  "utc": "2026-12-11T05:31:47Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -1039,10 +1039,10 @@
    "count": 430,
    "status": "partial",
    "progress": {
-    "complete": 66,
+    "complete": 114,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 364
+    "not_started": 316
    },
    "public": [
     {
@@ -1058,10 +1058,17 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach A (chart-dependent masters fully cross-checked by V3): D0112, D0113 and D0526; V3 reach C (chart-dependent master rows not exercised by V3; these masters rest on the published-DE anchor and the transport benchmarks): D0114, D0115 and D0530"
+    },
+    {
+     "what": "Values of 48 cross-line bubble insertions (gluon-loop and ghost-loop on a massless gluon line of a one-loop host with a three-gluon vertex in the loop), per graph, with the Rust kernel source, an independent review and a standard-library verifier",
+     "commit": "7801843ac5391a3e8a70e373b1371121189d82da",
+     "path": "benchmarks/gg-crossline-bubbles-wp4/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; bare single Feynman-gauge graphs with ghosts (not gauge invariant); per-graph uncertainty u relative to the largest coefficient of each series; 7 released without a label (D0343, D0351, D0379, D0384, D0840, D0871 and D0882) and 41 with labels: all 41 carry 'μ=m_t and exp charts match exact transport of the raw chart to ≤ 1.3e-11 of the largest coefficient (≤ 1.5% of the quoted u); pre-registered 1e-12 missed'; single-route metric part, not independently recomputed: D0345, D0353, D0359, D0373, D0387, D0823, D0837, D0846, D0865 and D0888; A-direct spread above u: D0387; conservative uncertainty 1.3e-3 of the largest coefficient (independent value agrees to about 5e-10): D0358 and D0842"
     }
    ],
    "in_flight": [],
-   "remains": "66 of the 430 graphs are complete: 60 bubble insertions on massive one-loop three-point hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and the T1-family graphs D0112, D0113, D0114, D0115, D0526 and D0530 (benchmarks/t1-family-born-values, exact-numerator release of 11 Dec 2026). The other 364: everything; no public graph-level value.",
+   "remains": "114 of the 430 graphs are complete: 48 gluon-loop and ghost-loop insertions on a massless gluon line of one-loop hosts with a three-gluon vertex in the loop (benchmarks/gg-crossline-bubbles-wp4, cross-line release of 11 Dec 2026: 7 without a label and 41 with one), 60 bubble insertions on massive one-loop three-point hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and the T1-family graphs D0112, D0113, D0114, D0115, D0526 and D0530 (benchmarks/t1-family-born-values, exact-numerator release of 11 Dec 2026). The other 316: everything; no public graph-level value.",
    "needs": [
     "two-loop heavy-quark vertex families with off-shell external legs (two to three scales)",
     "IBP reduction, masters, boundaries and transport to the archived event"
@@ -1099,10 +1106,18 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context, independent account; pre-registered; record gg-wp4-crossline-production-independent, sha256 d6d6705f): verdict PASS-WITH-LABELS. Its own route C (closed form in the collinear top Feynman parameter, one-dimensional tanh-sinh integration with contour deformation, no Ward reduction, no shared code) recomputed 36 of the 72 graphs (12 of 24 hosts, all four cross families) at both events, in all charts, parts and orders: all within the quoted u (max d/u 0.89) with the correct sign; release table 10 release, 62 release with label, 0 withhold; documented in the release README and the record extract",
+     "path": "benchmarks/gg-crossline-bubbles-wp4/fixtures/records/independent-review.extract.json",
+     "commit": "7801843ac5391a3e8a70e373b1371121189d82da",
+     "kind": "independent"
     }
    ],
    "caveats": [
-    "D0112, D0113, D0115, D0526 and D0530 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum."
+    "D0112, D0113, D0115, D0526 and D0530 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum.",
+    "Cross-line release (11 Dec 2026): 24 of these 48 graphs were recomputed by the independent route C; the other 24 (D0345, D0351, D0353, D0355, D0359, D0361, D0364, D0373, D0379, D0383, D0387, D0389, D0823, D0829, D0837, D0839, D0846, D0848, D0851, D0865, D0871, D0881, D0888 and D0890) rest on the producer's routes, with the reviewer's route C covering every cross family on sampled hosts (hosts sampled per cross family: X1ac46373a4 4 of 4; X4669eae71a 3 of 4; X943a7fd494 2 of 8; Xa4b01b253d 3 of 8). Of those not recomputed, D0345, D0353, D0359, D0373, D0387, D0823, D0837, D0846, D0865 and D0888 also have a single-route metric part in production (label S).",
+    "Cross-line release findings: the quoted u counts A-reduced variations only; for 21 of the 72 graphs the producer's own A-direct spread exceeds u, by up to 5.8× (D0384); the review record says 5.3×, which is the ratio of the three graphs with the conservative 1.3e-3 uncertainty. Route C sampled 20 of those 21 (the record says 18); the only unsampled one, D0387, carries the A-direct label. The longitudinal part is identically zero for the 24 graphs of cross family X943a7fd494; the zero rests on route C on two sampled hosts. The review record's event check reads failed: a 79 GeV momentum-component difference at the 500 GeV point between the producer's fixture and the reviewer's event description (masses equal); route C agrees with the released 500 GeV values to ≤ 1.3e-9 on 36 graphs, so the README treats it as a component convention; it is disclosed there and not reconciled."
    ]
   },
   {
@@ -1562,10 +1577,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 915,
+   "complete": 963,
    "partial": 1,
    "in_progress": 0,
-   "not_started": 2397
+   "not_started": 2349
   }
  },
  "unreconciled": [
@@ -1586,7 +1601,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 915 complete graphs, 723 carry computed public values (39 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 219 of them products of two one-loop subgraphs; 144 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 116 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 963 complete graphs, 771 carry computed public values (39 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 219 of them products of two one-loop subgraphs; 192 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, 116 on massive hosts and 48 cross-line insertions on one-loop hosts with a three-gluon vertex); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is partial through public sector projections; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell. The six T1-family graphs that were partial became complete with the exact-numerator release of 11 Dec 2026. 30 products of two one-loop subgraphs from the third-stage release of the same day were partial for some hours, until an independent check covered their remaining one-loop factor.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",
