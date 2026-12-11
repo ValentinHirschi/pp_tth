@@ -1,0 +1,1857 @@
+{
+ "schema": "pp-tth/independent-review/v1",
+ "title": "Independent review of the producer's T1 direct-chart sector-253 values (7 graphs)",
+ "reviewer": "Claude Opus 5.5, fresh context, independent account",
+ "written_utc": "2026-12-11T08:10:59Z",
+ "task": "coordinator 07:20Z: independent review of t1-direct-chart-s253-values (D0064, D0060, D0556, D0940, D0944, D443, D151)",
+ "subject": {
+  "path": "milestones/t1-direct-chart-s253-values.json",
+  "sha256": "abbc2220b402bf3bcefe633b6a965a084112a53ab763c5f0f1cf0aa0b7cc15cb"
+ },
+ "preregistration": {
+  "path": "<private directory>",
+  "sha256": "2f60e060c8486c1eeaac7b85083c202fae221e314550ac0518c06090ac4db372",
+  "written_utc": "2026-12-11T07:28:26Z"
+ },
+ "failures_first": [
+  {
+   "item": "NO FAILURE of the producer's values under the pre-registered rules: T (tables), A (values, all 7 graphs), N (numerators, all 7 graphs, D=4 and D=6), M (9 master rows) all pass."
+  },
+  {
+   "item": "MY OWN FAILURE (superseded, disclosed): my first D=6 numerator run (N3 v1) failed for every qq graph, the producer's (D443, D151) AND the released D446/D150 alike (ratio spread 0.45 to 6.7). Cause: my D=6 qq Born let the tree-level s-channel gluon carry the two extra-dimensional components (v-bar Gamma^a u for a = 4, 5 is nonzero state by state). The Born of the convention is four-dimensional. Fixed in v2 (Born gluon index restricted to 4 dims; the gg Born currents were 4-dim already, so gg results are unchanged). v2: all qq graphs pass. The v1 outputs are kept (out/numcheck6-qqa, -qqb, -supp-qq, -diag-loop4; pre-fix script copy scratch/numcheck6-v1-before-born4-fix.py). The fix was made after seeing the failure; it is a bug fix of my evaluator, made identically for the producer's and the released graphs."
+  },
+  {
+   "item": "Finding (label, not a value disagreement): the producer's printed values carry 25 significant digits, which at some orders is coarser than the producer's own quoted uncertainty u. |mine - the producer| exceeds u (up to 3.66 u) in 8 entries: D443 eps^-4 (all 4 series) and eps^-3 (mu^2 = 1 GeV^2 raw and exp), D0556 eps^-3 (mu^2 = 1 GeV^2 raw and exp). In every case the difference is the rounding of the producer's 25-digit print (relative <= 2.6e-25 of the series maximum). Recommend printing >= 32 digits or adding half a unit of the last printed digit to u.",
+   "entries": [
+    {
+     "graph": "D443",
+     "scale": "mu=m_t",
+     "measure": "raw",
+     "order": "-4",
+     "mine": "-2.40985926055588214072663905692E-9",
+     "hh": "-2.409859260555882140726639e-9",
+     "hh_u": "1.839461857596392414866719e-35",
+     "d": 5.692e-35,
+     "d_over_u": 3.094383271114783,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D443",
+     "scale": "mu=m_t",
+     "measure": "exp",
+     "order": "-4",
+     "mine": "-2.40985926055588214072663905692E-9",
+     "hh": "-2.409859260555882140726639e-9",
+     "hh_u": "1.839461857596392414866719e-35",
+     "d": 5.692e-35,
+     "d_over_u": 3.094383271114783,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D443",
+     "scale": "mu^2=1GeV^2",
+     "measure": "raw",
+     "order": "-4",
+     "mine": "-2.40985926055588214072663905692E-9",
+     "hh": "-2.409859260555882140726639e-9",
+     "hh_u": "1.839461857596392414866719e-35",
+     "d": 5.692e-35,
+     "d_over_u": 3.094383271114783,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D443",
+     "scale": "mu^2=1GeV^2",
+     "measure": "raw",
+     "order": "-3",
+     "mine": "5.83046958378854252026539460201E-8",
+     "hh": "5.830469583788542520265395e-8",
+     "hh_u": "1.588220246868623962351410e-33",
+     "d": 3.9799e-33,
+     "d_over_u": 2.5058867042193134,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D443",
+     "scale": "mu^2=1GeV^2",
+     "measure": "exp",
+     "order": "-4",
+     "mine": "-2.40985926055588214072663905692E-9",
+     "hh": "-2.409859260555882140726639e-9",
+     "hh_u": "1.839461857596392414866719e-35",
+     "d": 5.692e-35,
+     "d_over_u": 3.094383271114783,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D443",
+     "scale": "mu^2=1GeV^2",
+     "measure": "exp",
+     "order": "-3",
+     "mine": "5.55226788070836655390673324225E-8",
+     "hh": "5.552267880708366553906733e-8",
+     "hh_u": "1.609455570852494170395556e-33",
+     "d": 2.4225e-33,
+     "d_over_u": 1.5051673645870531,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D0556",
+     "scale": "mu^2=1GeV^2",
+     "measure": "raw",
+     "order": "-3",
+     "mine": "-0.0000117294639055941747784888339113",
+     "hh": "-1.172946390559417477848883e-5",
+     "hh_u": "1.330267024827132345844591e-30",
+     "d": 3.9113e-30,
+     "d_over_u": 2.9402367547284514,
+     "hh_printed_significant_digits": 25
+    },
+    {
+     "graph": "D0556",
+     "scale": "mu^2=1GeV^2",
+     "measure": "exp",
+     "order": "-3",
+     "mine": "-0.0000111773797305047920697898449072",
+     "hh": "-1.117737973050479206978984e-5",
+     "hh_u": "1.342470113236139237919515e-30",
+     "d": 4.9072e-30,
+     "d_over_u": 3.6553513941332922,
+     "hh_printed_significant_digits": 25
+    }
+   ]
+  },
+  {
+   "item": "the producer's K2 (pipeline check on 7 V3 graphs) passes only under post-hoc Amendments 1 and 2; literal 1e-20 reading fails. Judgement: the literal rule could not pass by construction (the reference prints 17 significant digits; observed max relative difference 2-3.5e-17 on non-zero entries); the failure is a pre-registration design error, not a value problem. Amendment 2 (1e-15) is post hoc but its margin is not used (1e-16 would also pass). Amendment 1 (zero rule) is needed for D010/D011 eps^-3 entries (relative difference 1.0 on entries near zero); I did not recompute those V3 entries. K2 is not load-bearing for these 7 values: my own tables and assembly reproduce all 7 graphs to <= 2.6e-25 of the series maximum. Keep 'K2 passed only under post-hoc amendments' as a pipeline label; it does not need to be a value label."
+  },
+  {
+   "item": "the producer's pilot record 388c33cf errors (undisclosed 1e-15 tolerance in its K2 code; '8 entries per graph' where it is 4 per graph): the producer's disclosure is adequate and matches the K2 data printed in the subject record (D010, D011: 4 failing entries each under 1e-15). Nothing in my review depends on the pilot record. Recommend a separate erratum file for 388c33cf rather than leaving the correction only in a later record."
+  },
+  {
+   "item": "Not independently checked: 22 of the 31 master rows used (16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104) rest only on the producer's internal two-route cross-check (s0-via-s1 vs s4, max difference / combined error 2.6e-3). The numerator eps^1 and eps^2 coefficients are tested only in the combination c0 - c1 + c2 (D = 6); for graphs with c2 = 0 (all except D443) this fixes c1 given the producer's exact zero for c2; for D443 c1 and c2 are not separated (a D = 8 point would do it)."
+  }
+ ],
+ "verdict": {
+  "T": true,
+  "A_all_7": true,
+  "N_all_7": true,
+  "M_subset": true,
+  "release_table_rule": "pre-registered: release = all pass and nothing unchecked; release-with-label = passes with some ingredient unchecked; withhold = any failure affecting the graph"
+ },
+ "release_table": {
+  "D0064": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)"
+   ]
+  },
+  "D0060": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)"
+   ]
+  },
+  "D0556": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)",
+    "printed 25 digits coarser than quoted u at eps^-4/eps^-3 (rounding, see failures_first)",
+    "A, N run as extension beyond the pre-registered sample (same rules)"
+   ]
+  },
+  "D0940": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)",
+    "A, N run as extension beyond the pre-registered sample (same rules)",
+    "D0940/D0944 are native D3766/D3770 (gg n_l^1 light-quark box); D0944 here is not the released bank-chart D0944"
+   ]
+  },
+  "D0944": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)",
+    "A, N run as extension beyond the pre-registered sample (same rules)",
+    "D0940/D0944 are native D3766/D3770 (gg n_l^1 light-quark box); D0944 here is not the released bank-chart D0944"
+   ]
+  },
+  "D443": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)",
+    "printed 25 digits coarser than quoted u at eps^-4/eps^-3 (rounding, see failures_first)",
+    "numerator eps^1, eps^2 coefficients checked only as c0 - c1 + c2 (D = 6)"
+   ]
+  },
+  "D151": {
+   "decision": "release-with-label",
+   "T": true,
+   "A": true,
+   "N": true,
+   "M_subset": true,
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "master rows 16, 17, 20, 23, 24, 34, 35, 36, 43, 44, 51, 52, 57, 59, 70, 71, 76, 77, 87, 102, 103, 104 not independently checked (producer two-route cross-check only)"
+   ]
+  }
+ },
+ "checks": {
+  "T0_chart": {
+   "PASS": true,
+   "detail": "the 10 Gram values of the table source equal p_i.p_j/m_t^2 of the archived event exactly (direct chart, t = top, tb = antitop); the direct chart equals masters-direct.json chart; the bank chart (perm [0,1,3,2]) equals the public chart",
+   "file": "out/t0-chart.json"
+  },
+  "T1_tables_cellwise": {
+   "words_union": 1136,
+   "words_held_by_hh_tables": 972,
+   "hh_tables_holding": {
+    "job-direct-S253-A": 953,
+    "pd-direct-S253": 15,
+    "prod-direct-S253": 4
+   },
+   "words_in_two_hh_tables": 0,
+   "cells_compared_nonzero_union": 7788,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "words_not_in_any_hh_table": 164,
+   "of_which_nonzero_in_mine": [],
+   "words_exactly_zero_in_mine": 164,
+   "zero_in_mine_but_held_by_hh": [],
+   "PASS": true
+  },
+  "T2_my_table_self_checks": {
+   "PASS": true,
+   "heldout_primes": 0,
+   "heldout_values": 218112,
+   "negative_control_eps_plus_1_mismatches": 15454,
+   "ibp_closure_nonzero_residual_entries": 0,
+   "ibp_relation_instances": 7392,
+   "ibp_negative_control_nonzero": 58982,
+   "fresh_process_check_cells": 218112,
+   "fresh_process_check_mismatches": 0,
+   "rules": 3903,
+   "targets": 1136,
+   "binary": "t1_rules_lane v4 (sha 9927dcea...), RustRed solveSector rules, my modular replay and exact eps reconstruction"
+  },
+  "A_values": {
+   "D0060": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 2.53959349255878e-25,
+    "max_d_over_hh_u": 0.0004939704090172249,
+    "set": "pre-registered A sample"
+   },
+   "D0064": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 2.5333454974610175e-25,
+    "max_d_over_hh_u": 0.00039245546663876744,
+    "set": "pre-registered A sample"
+   },
+   "D443": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 4.7843696551078215e-26,
+    "max_d_over_hh_u": 3.094383271114783,
+    "set": "pre-registered A sample"
+   },
+   "D151": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 7.674275141591568e-26,
+    "max_d_over_hh_u": 0.07868338890954645,
+    "set": "pre-registered A sample"
+   },
+   "D0556": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 1.3668791041752874e-25,
+    "max_d_over_hh_u": 3.6553513941332922,
+    "set": "extension beyond the pre-registered sample (same rule)"
+   },
+   "D0940": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 8.246058253104374e-26,
+    "max_d_over_hh_u": 0.00015351209856675726,
+    "set": "extension beyond the pre-registered sample (same rule)"
+   },
+   "D0944": {
+    "PASS": true,
+    "entries": 20,
+    "max_d_over_series_max": 7.991827739751158e-26,
+    "max_d_over_hh_u": 0.00013468706557261313,
+    "set": "extension beyond the pre-registered sample (same rule)"
+   }
+  },
+  "M_masters": {
+   "PASS": true,
+   "rule": "per weight |mine-bank| <= 10*(bank abs_error + my error estimate); my error = |rho=0.1,N=160 vs rho=0.07,N=128| + 1e-40",
+   "rows": {
+    "1": {
+     "PASS": true,
+     "max_abs_diff": 6.83e-29,
+     "evaluated_literal_row": 1148
+    },
+    "4": {
+     "PASS": true,
+     "max_abs_diff": 3.32e-29,
+     "evaluated_literal_row": 4
+    },
+    "11": {
+     "PASS": true,
+     "max_abs_diff": 1.92e-30,
+     "evaluated_literal_row": 1164
+    },
+    "29": {
+     "PASS": true,
+     "max_abs_diff": 4.92e-29,
+     "evaluated_literal_row": 29
+    },
+    "2": {
+     "PASS": true,
+     "max_abs_diff": 4.08e-29,
+     "evaluated_literal_row": 2
+    },
+    "3": {
+     "PASS": true,
+     "max_abs_diff": 2.7e-29,
+     "evaluated_literal_row": 3
+    },
+    "7": {
+     "PASS": true,
+     "max_abs_diff": 7.21e-31,
+     "evaluated_literal_row": 7
+    },
+    "8": {
+     "PASS": true,
+     "max_abs_diff": 1.75e-30,
+     "evaluated_literal_row": 8
+    },
+    "27": {
+     "PASS": true,
+     "max_abs_diff": 1.07e-29,
+     "evaluated_literal_row": 27
+    }
+   },
+   "method": "closed-form one-loop building blocks (massless bubbles, massive tadpole, one-mass one-loop via Euler 2F1 with +i0), nested for the two-loop rows; Taylor coefficients by Cauchy contour (rho = 0.1, N = 160 vs rho = 0.07, N = 128); mpmath 60 digits. Normalisation convention fixed on row 11 and applied unchanged to the other 8 rows.",
+   "answer_to_question": "Before this review the direct-chart masters had no check outside the producer's own two routes (s0-via-s1 primary, s4 cross-check). Rows 1, 2, 3, 4, 7, 8, 11, 27, 29 (all weights 0..4) now agree with an independent analytic evaluation to <= 7e-29; the other 22 used rows remain producer-checked only.",
+   "untested_rows_used": [
+    16,
+    17,
+    20,
+    23,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    51,
+    52,
+    57,
+    59,
+    70,
+    71,
+    76,
+    77,
+    87,
+    102,
+    103,
+    104
+   ]
+  },
+  "N_numerators": {
+   "PASS_all_7": true,
+   "per_graph": {
+    "D0064": {
+     "N1": {
+      "PASS": true,
+      "points": 12,
+      "max_rel_spread": 4.576228285658117e-12,
+      "kappa_D4": [
+       -2.2647901942656823e-20,
+       0.002541478864359169
+      ],
+      "max_rel_diff_between_runs": 1.2762013728123599e-12
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D0061",
+      "partner_kappa_D4": [
+       1.0666278637731774e-19,
+       0.002541478864355728
+      ],
+      "max_rel_diff": 1.3922200741745642e-12
+     },
+     "N3": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 8.945901186062613e-11,
+      "max_rel_diff_between_runs": 5.018829796280245e-11,
+      "kappa6_over_kappa4": [
+       0.5000000000100454,
+       0.49999999998446476
+      ],
+      "expected": 0.5,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0
+     ],
+     "runs_D4": [
+      {
+       "file": "out/numcheck-gg1.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -2.2647901942656823e-20,
+        0.002541478864359169
+       ],
+       "max_rel_spread": 4.576228285658117e-12,
+       "control_wrong_ghost_vertex_momentum_spread": 0.6085031505842827
+      }
+     ],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-gga.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         -3.373100132817735e-19,
+         0.0025414788643559256
+        ],
+        "max_rel_spread": 2.0509156707559187e-12,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         1.4198292920645669e-18,
+         0.001270739432203493
+        ],
+        "max_rel_spread": 8.945901186062613e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.5000000000100454,
+        -6.250236116409348e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-gg.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         -1.4570429455227743e-18,
+         0.0025414788643583985
+        ],
+        "max_rel_spread": 2.131961290948364e-12,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         1.0580564786274331e-18,
+         0.0012707394321397167
+        ],
+        "max_rel_spread": 2.7934323629417107e-12,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.49999999998446476,
+        -7.029678571878306e-16
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-ggb.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         2.6638535657198014e-18,
+         0.0025414788643556307
+        ],
+        "max_rel_spread": 3.078959311409931e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -7.0615787848908075e-19,
+         0.0012707394321353482
+        ],
+        "max_rel_spread": 3.3050451269664344e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.49999999998329037,
+        8.019286289918478e-16
+       ]
+      }
+     ],
+     "partner_runs_D4": [
+      {
+       "file": "out/numcheck-gg1.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        1.0666278637731774e-19,
+        0.002541478864355728
+       ],
+       "max_rel_spread": 2.5693447369896245e-11,
+       "control_wrong_ghost_vertex_momentum_spread": 0.6837400729516425
+      }
+     ],
+     "PASS": true
+    },
+    "D0060": {
+     "N1": {
+      "PASS": true,
+      "points": 12,
+      "max_rel_spread": 6.461462476181656e-10,
+      "kappa_D4": [
+       -1.7520353830734256e-19,
+       0.002541478864354597
+      ],
+      "max_rel_diff_between_runs": 1.4819257107264818e-12
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D0062",
+      "partner_kappa_D4": [
+       -3.699462033070517e-18,
+       0.002541478864484939
+      ],
+      "max_rel_diff": 5.1286086507491385e-11
+     },
+     "N3": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 3.884736979600774e-11,
+      "max_rel_diff_between_runs": 2.4877878126819803e-12,
+      "kappa6_over_kappa4": [
+       0.5000000000004459,
+       0.49999999999857786
+      ],
+      "expected": 0.5,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0
+     ],
+     "runs_D4": [
+      {
+       "file": "out/numcheck-gg1.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -1.7520353830734256e-19,
+        0.002541478864354597
+       ],
+       "max_rel_spread": 6.461462476181656e-10,
+       "control_wrong_ghost_vertex_momentum_spread": 1.0854743530565716
+      }
+     ],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-gga.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         3.5040707661476717e-19,
+         0.0025414788643551905
+        ],
+        "max_rel_spread": 2.7487567784192624e-10,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.5923250960894112e-19,
+         0.0012707394321787285
+        ],
+        "max_rel_spread": 8.048894900773549e-12,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.5000000000004459,
+        1.315911190948787e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-gg.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         -7.532960169735645e-19,
+         0.002541478864358363
+        ],
+        "max_rel_spread": 3.777422868434929e-12,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         5.298623346208168e-19,
+         0.0012707394321755671
+        ],
+        "max_rel_spread": 3.884736979600774e-11,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.49999999999857786,
+        -3.566861624621029e-16
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-gga.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0
+       ],
+       "D4": {
+        "kappa": [
+         2.210244202901912e-18,
+         0.0025414788643573125
+        ],
+        "max_rel_spread": 2.0375923222398097e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.5007082374877654e-19,
+         0.0012707394321844194
+        ],
+        "max_rel_spread": 1.1377676669823915e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.5000000000022676,
+        4.938828895286355e-16
+       ]
+      }
+     ],
+     "partner_runs_D4": [
+      {
+       "file": "out/numcheck-gg1.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -3.699462033070517e-18,
+        0.002541478864484939
+       ],
+       "max_rel_spread": 5.628408851703169e-11,
+       "control_wrong_ghost_vertex_momentum_spread": 7.519011414532494
+      }
+     ],
+     "PASS": true
+    },
+    "D0556": {
+     "N1": {
+      "PASS": true,
+      "points": 12,
+      "max_rel_spread": 2.2160984158861782e-10,
+      "kappa_D4": [
+       -7.497212622779882e-20,
+       -0.0025414788643361524
+      ],
+      "max_rel_diff_between_runs": 8.150369310496892e-12
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D0554",
+      "partner_kappa_D4": [
+       -5.379346166096397e-19,
+       -0.002541478864329453
+      ],
+      "max_rel_diff": 7.735145886755056e-12
+     },
+     "N3": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 3.5968450532949157e-11,
+      "max_rel_diff_between_runs": 4.9439341928430854e-12,
+      "kappa6_over_kappa4": [
+       0.5000000000030714,
+       0.49999999999948047
+      ],
+      "expected": 0.5,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0,
+      1
+     ],
+     "runs_D4": [
+      {
+       "file": "out/numcheck-gg2.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -7.497212622779882e-20,
+        -0.0025414788643361524
+       ],
+       "max_rel_spread": 1.7092793846985708e-10,
+       "control_wrong_ghost_vertex_momentum_spread": 1.7092793846985708e-10
+      }
+     ],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-ggb.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         2.807466854504383e-20,
+         -0.0025414788643511785
+        ],
+        "max_rel_spread": 2.2160984158861782e-10,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.3396594840476154e-19,
+         -0.0012707394321833953
+        ],
+        "max_rel_spread": 7.848499628638845e-12,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.5000000000030714,
+        -5.823510270078671e-17
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-gg.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         -2.1808228563124373e-18,
+         -0.0025414788643568663
+        ],
+        "max_rel_spread": 3.275513195727331e-11,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         6.838132724139457e-19,
+         -0.0012707394321771128
+        ],
+        "max_rel_spread": 3.5968450532949157e-11,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.49999999999948047,
+        6.981072026416429e-16
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-ggb.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         1.6444549628391848e-18,
+         -0.002541478864355811
+        ],
+        "max_rel_spread": 8.243294995422033e-12,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         2.84875894504971e-19,
+         -0.001270739432179828
+        ],
+        "max_rel_spread": 1.5846213230740287e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.5000000000007565,
+        -2.1143264044104805e-16
+       ]
+      }
+     ],
+     "partner_runs_D4": [
+      {
+       "file": "out/numcheck-gg2.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -5.379346166096397e-19,
+        -0.002541478864329453
+       ],
+       "max_rel_spread": 2.1580293108972825e-11,
+       "control_wrong_ghost_vertex_momentum_spread": 2.1580293108972825e-11
+      }
+     ],
+     "PASS": true
+    },
+    "D0940": {
+     "N1": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 4.1680104920704076e-11,
+      "kappa_D4": [
+       2.476883984038589e-19,
+       0.0025414788643610443
+      ],
+      "max_rel_diff_between_runs": 3.848987893511278e-11
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D0941",
+      "partner_kappa_D4": [
+       -5.304174859636883e-20,
+       0.002541478864358173
+      ],
+      "max_rel_diff": 1.1297629560553039e-12
+     },
+     "N3": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 1.3647083491187207e-11,
+      "max_rel_diff_between_runs": 4.427791479825547e-12,
+      "kappa6_over_kappa4": [
+       0.24999999999841124,
+       0.24999999998989575
+      ],
+      "expected": 0.25,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0,
+      1
+     ],
+     "runs_D4": [],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-nl1.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         2.476883984038589e-19,
+         0.0025414788643610443
+        ],
+        "max_rel_spread": 1.1150866414582576e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -2.194475232201866e-19,
+         0.0006353697160862233
+        ],
+        "max_rel_spread": 1.3647083491187207e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.24999999999841124,
+        1.1071098279288551e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-gg.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         2.23624622076475e-17,
+         0.0025414788644588654
+        ],
+        "max_rel_spread": 4.1680104920704076e-11,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         -3.7399030250368205e-21,
+         0.0006353697160890366
+        ],
+        "max_rel_spread": 1.1644020055518698e-12,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.24999999998989575,
+        2.201220530670088e-15
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-nl1.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         -5.304174859636883e-20,
+         0.002541478864358173
+        ],
+        "max_rel_spread": 1.2286838213914253e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -4.637119517377821e-19,
+         0.0006353697161002115
+        ],
+        "max_rel_spread": 4.541032446637298e-09,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.25000000000419764,
+        1.772399215691391e-16
+       ]
+      }
+     ],
+     "partner_runs_D4": [],
+     "PASS": true
+    },
+    "D0944": {
+     "N1": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 1.3490519910575442e-10,
+      "kappa_D4": [
+       -2.420325118275731e-19,
+       0.002541478864356393
+      ],
+      "max_rel_diff_between_runs": 1.1521895863343657e-12
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D0942",
+      "partner_kappa_D4": [
+       -2.5402961743969496e-18,
+       0.002541478864412948
+      ],
+      "max_rel_diff": 2.2252866234751086e-11
+     },
+     "N3": {
+      "PASS": true,
+      "points": 6,
+      "max_rel_spread": 1.503346336306906e-10,
+      "max_rel_diff_between_runs": 1.749788095606014e-10,
+      "kappa6_over_kappa4": [
+       0.2499999999997837,
+       0.24999999995632705
+      ],
+      "expected": 0.25,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0,
+      1
+     ],
+     "runs_D4": [],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-nl1.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         -2.420325118275731e-19,
+         0.002541478864356393
+        ],
+        "max_rel_spread": 1.4497292269828546e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -6.861012859973251e-18,
+         0.0006353697160885486
+        ],
+        "max_rel_spread": 2.4919846468882255e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.2499999999997837,
+        2.6758061329534517e-15
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-gg.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         -1.6404131714733075e-18,
+         0.002541478864353465
+        ],
+        "max_rel_spread": 1.3490519910575442e-10,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         7.785116914858633e-20,
+         0.0006353697159773723
+        ],
+        "max_rel_spread": 1.503346336306906e-10,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.24999999995632705,
+        -1.9199626988415025e-16
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-nl1.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         -2.5402961743969496e-18,
+         0.002541478864412948
+        ],
+        "max_rel_spread": 2.3801738362633537e-11,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.4214928267726197e-19,
+         0.000635369716096007
+        ],
+        "max_rel_spread": 2.346944862007359e-11,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.2499999999971552,
+        -1.939519418465078e-16
+       ]
+      }
+     ],
+     "partner_runs_D4": [],
+     "PASS": true
+    },
+    "D443": {
+     "N1": {
+      "PASS": true,
+      "points": 14,
+      "max_rel_spread": 6.494804696408415e-13,
+      "kappa_D4": [
+       -4.710633226159523e-20,
+       0.0025414788643561576
+      ],
+      "max_rel_diff_between_runs": 3.3961728584273215e-13
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D446",
+      "partner_kappa_D4": [
+       -2.174453516877027e-19,
+       0.0025414788643561663
+      ],
+      "max_rel_diff": 7.882621126251679e-15
+     },
+     "N3": {
+      "PASS": true,
+      "points": 5,
+      "max_rel_spread": 1.2689906146819261e-13,
+      "max_rel_diff_between_runs": 0.0,
+      "kappa6_over_kappa4": [
+       0.2500000000000994
+      ],
+      "expected": 0.25,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0,
+      1,
+      2
+     ],
+     "runs_D4": [
+      {
+       "file": "out/numcheck-qq.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -4.710633226159523e-20,
+        0.0025414788643561576
+       ],
+       "max_rel_spread": 6.494804696408415e-13,
+       "control_wrong_ghost_vertex_momentum_spread": 6.494804696408415e-13
+      }
+     ],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-diag-loop4.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": true,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         1.0718021805346378e-18,
+         0.00254147886435445
+        ],
+        "max_rel_spread": 3.077712878632197e-12,
+        "points": 3
+       },
+       "D6": {
+        "kappa": [
+         3.712350576571863e-20,
+         0.000339311369110394
+        ],
+        "max_rel_spread": 0.1326312393790987,
+        "points": 3
+       },
+       "kappa6_over_kappa4": [
+        0.13350941999534632,
+        4.169705410244514e-17
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqa.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         9.650068637589798e-19,
+         0.0025414788643561997
+        ],
+        "max_rel_spread": 2.0250469033140841e-13,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -7.825705594231071e-20,
+         0.000564333431754823
+        ],
+        "max_rel_spread": 0.49373044458421633,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.22204923270049634,
+        1.1510467141532142e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqc.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         -5.712108066720384e-19,
+         0.0025414788643552946
+        ],
+        "max_rel_spread": 3.366198056574348e-13,
+        "points": 5
+       },
+       "D6": {
+        "kappa": [
+         -1.5604508505403848e-19,
+         0.0006353697160890764
+        ],
+        "max_rel_spread": 1.2689906146819261e-13,
+        "points": 5
+       },
+       "kappa6_over_kappa4": [
+        0.2500000000000994,
+        5.210503054618691e-18
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqe-loop4.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": true,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         -6.371496450404454e-19,
+         0.0025414788643560067
+        ],
+        "max_rel_spread": 5.016016723652541e-13,
+        "points": 3
+       },
+       "D6": {
+        "kappa": [
+         1.3262978515475117e-18,
+         0.0006353697160889181
+        ],
+        "max_rel_spread": 2.7378711800239113e-13,
+        "points": 3
+       },
+       "kappa6_over_kappa4": [
+        0.2499999999999671,
+        -5.8453575343190555e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-qq.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-pilot",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         -8.442438061849355e-20,
+         0.0025414788643554867
+        ],
+        "max_rel_spread": 4.853896371331937e-13,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         5.588505130920603e-20,
+         0.0005055299477805585
+        ],
+        "max_rel_spread": 0.4544685292300191,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.1989117261098135,
+        -2.8596755850737106e-17
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-diag-loop4.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": true,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         3.8099730949360207e-19,
+         0.002541478864356124
+        ],
+        "max_rel_spread": 7.149836883736239e-14,
+        "points": 3
+       },
+       "D6": {
+        "kappa": [
+         1.4437254944645693e-19,
+         -0.0003150777909513418
+        ],
+        "max_rel_spread": 2.2898752545398153,
+        "points": 3
+       },
+       "kappa6_over_kappa4": [
+        -0.12397419288834645,
+        -7.539168870172788e-17
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqa.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         -6.512986285892923e-20,
+         0.002541478864356081
+        ],
+        "max_rel_spread": 1.6475720013464563e-13,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         1.3694836770281699e-21,
+         8.590294483027462e-05
+        ],
+        "max_rel_spread": 5.388401563132618,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.033800377423968596,
+        -1.4050471453108184e-18
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqc.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1,
+        2
+       ],
+       "D4": {
+        "kappa": [
+         -1.090257620140647e-19,
+         0.0025414788643561377
+        ],
+        "max_rel_spread": 3.926379281755885e-10,
+        "points": 5
+       },
+       "D6": {
+        "kappa": [
+         6.352437537342297e-20,
+         0.0006353697160889724
+        ],
+        "max_rel_spread": 5.78204154918843e-13,
+        "points": 5
+       },
+       "kappa6_over_kappa4": [
+        0.2499999999999756,
+        -3.571968161928234e-17
+       ]
+      }
+     ],
+     "partner_runs_D4": [
+      {
+       "file": "out/numcheck-qq.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -2.174453516877027e-19,
+        0.0025414788643561663
+       ],
+       "max_rel_spread": 4.0945036167971314e-13,
+       "control_wrong_ghost_vertex_momentum_spread": 4.0945036167971314e-13
+      }
+     ],
+     "PASS": true
+    },
+    "D151": {
+     "N1": {
+      "PASS": true,
+      "points": 11,
+      "max_rel_spread": 5.013137183188959e-12,
+      "kappa_D4": [
+       -1.1641912031188954e-20,
+       -0.0025414788643562058
+      ],
+      "max_rel_diff_between_runs": 2.2837314847255043e-13
+     },
+     "N2": {
+      "PASS": true,
+      "released_partner": "D150",
+      "partner_kappa_D4": [
+       -2.310548922654826e-19,
+       -0.0025414788643602186
+      ],
+      "max_rel_diff": 1.578959187982108e-12
+     },
+     "N3": {
+      "PASS": true,
+      "points": 5,
+      "max_rel_spread": 8.97726847058039e-13,
+      "max_rel_diff_between_runs": 0.0,
+      "kappa6_over_kappa4": [
+       0.24999999999988362
+      ],
+      "expected": 0.25,
+      "note": "expected 2^-n, n = spinor traces (my 8-dim representation has Tr 1 = 8; HV normalisation Tr 1 = 4)"
+     },
+     "eps_orders_nonzero_in_producer_numerator": [
+      0,
+      1
+     ],
+     "runs_D4": [
+      {
+       "file": "out/numcheck-qq.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -1.1641912031188954e-20,
+        -0.0025414788643562058
+       ],
+       "max_rel_spread": 3.322897794808289e-13,
+       "control_wrong_ghost_vertex_momentum_spread": 3.322897794808289e-13
+      }
+     ],
+     "runs_D46": [
+      {
+       "file": "out/numcheck6-qqb.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         8.889759496966385e-19,
+         -0.002541478864356174
+        ],
+        "max_rel_spread": 2.156071918455228e-13,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.3991280842613347e-19,
+         -0.0004141758444642527
+        ],
+        "max_rel_spread": 2.9035056948492293,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.16296647210921217,
+        -1.1205526307230385e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-qqd.json",
+       "superseded_v1_qq_born": false,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         8.846581312128099e-19,
+         -0.0025414788643556255
+        ],
+        "max_rel_spread": 5.013137183188959e-12,
+        "points": 5
+       },
+       "D6": {
+        "kappa": [
+         -8.849401362605078e-19,
+         -0.0006353697160886106
+        ],
+        "max_rel_spread": 8.97726847058039e-13,
+        "points": 5
+       },
+       "kappa6_over_kappa4": [
+        0.24999999999988362,
+        -4.352208804789933e-16
+       ]
+      },
+      {
+       "file": "out/numcheck6-supp-qq.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "hh-prod",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         1.0048125835320792e-18,
+         -0.0025414788643559156
+        ],
+        "max_rel_spread": 3.3307042222493815e-14,
+        "points": 2
+       },
+       "D6": {
+        "kappa": [
+         -6.205048385756751e-20,
+         -0.00021095184127253175
+        ],
+        "max_rel_spread": 5.957882186446984,
+        "points": 2
+       },
+       "kappa6_over_kappa4": [
+        0.08300357883400815,
+        -5.723184496560352e-17
+       ]
+      }
+     ],
+     "partner_runs_D46": [
+      {
+       "file": "out/numcheck6-qqb.json",
+       "superseded_v1_qq_born": true,
+       "loop_momenta_4dim_at_D6": false,
+       "source": "public",
+       "eps_orders_nonzero_in_numerator": [
+        0,
+        1
+       ],
+       "D4": {
+        "kappa": [
+         1.4363924006697773e-18,
+         -0.0025414788643560284
+        ],
+        "max_rel_spread": 9.836912163013826e-14,
+        "points": 4
+       },
+       "D6": {
+        "kappa": [
+         -1.307385265626868e-20,
+         -0.0001416081939571659
+        ],
+        "max_rel_spread": 6.690773624356874,
+        "points": 4
+       },
+       "kappa6_over_kappa4": [
+        0.05571881629361779,
+        -3.6635337897381554e-17
+       ]
+      }
+     ],
+     "partner_runs_D4": [
+      {
+       "file": "out/numcheck-qq.json",
+       "points": 6,
+       "maps_found": 1,
+       "kappa": [
+        -2.310548922654826e-19,
+        -0.0025414788643602186
+       ],
+       "max_rel_spread": 2.7551294601371314e-12,
+       "control_wrong_ghost_vertex_momentum_spread": 2.7551294601371314e-12
+      }
+     ],
+     "PASS": true
+    }
+   },
+   "method": "my own Feynman-rule evaluation of the Born-projected numerator from the native route (Feynman gauge; own Dirac algebra in 4 dims and in a 6-dim Clifford algebra (8x8, Gamma^4,5 = gamma5 x i sigma_1,2); own colour tensors; my own Born; HELAS-type opposite-beam polarisations; ghost vertex f^{a_out b c_in} p_out^mu), contracted over all colours and helicities, at random loop momenta; graph -> T1 map found by my own brute-force search over integer maps (unique for every graph; it equals the producer's native_in_t1). Compared pointwise with sum_w P_w(eps) prod_i D_i^(powers_i - w_i), P_w/binary64(173.3) for the producer files; released bank-chart graphs read from public benchmarks/t1-family-born-values numerators.",
+   "controls": "the wrong ghost-vertex momentum (incoming instead of outgoing ghost) breaks constancy (spread 0.6 to 7.5) where ghost loops exist; my v1 D=6 qq Born bug (see failures_first) was caught by the test",
+   "kappa_universality": "|kappa| = 0.002541478864336 .. 0.002541478864361 for all 7 graphs (Higgs next to the top); released partners with the Higgs on the other leg have |kappa| smaller by the ratio of the tree-level top propagators ((p1+p2-t)^2-1)/((p1+p2-tb)^2-1) = 1.0965, as expected since I strip loop-independent denominators; phases differ by the i factors of the vertex mix and loop signs only",
+   "scope": "D = 4 with 4-dim loop momenta tests the eps^0 coefficients modulo terms that vanish for 4-dim loop momenta; D = 6 with 6-dim loop momenta tests mu^2-type terms and the combination c0 - c1 + c2"
+  },
+  "D0060_D0064_eps^-1": {
+   "conclusion": "PHYSICS, not a copy or indexing error.",
+   "evidence": [
+    "Native structures: same vertex set (V_141, 2 V_137, 4 V_35), same top line and gluon routing; the ghost box (edges 9-12) is traversed in opposite orientation (D0060: 4->3->5->6->4 with external gluons at vertices 3, 4; D0064: 4->3->6->5->4 with external gluons at 4, 3). These are the two ghost orientations of the same box.",
+    "Distinct inputs: the producer's numerators differ (D0060 422 words, prod file; D0064 216 words, pilot file); both verified against my own Feynman-rule evaluation (N1, N2, N3 pass).",
+    "Exact numerator structure (rational arithmetic, random rational scalar products, l -> lambda l in the ghost-box loop): both numerators are degree 4 in lambda; the lambda^4 (leading-power, UV-relevant) coefficients are IDENTICAL, as are lambda^0 and lambda^1, while lambda^2 and lambda^3 differ; both numerators have c1 = c2 = 0 (no eps dependence). File out/nlead-exact.json.",
+    "Power counting: overall superficial degree 8 + 4 - 13 = -1 (no overall UV divergence); the ghost-box subloop is logarithmically divergent and its pole depends only on the lambda^4 coefficient; no IR poles (S at eps^-4..eps^-2 vanishes to 1e-30 in both). Reversing the ghost flow changes p_out -> p_in = p_out - (external), which leaves the l^4 term invariant, and flips all four f^{abc} (sign (-1)^4 = +1).",
+    "My independent assembly from my own tables: the master coefficients C_r differ row by row between the two graphs (154 differing (row, order) cells), yet S_-1 agrees: D0060 ['0.00263671021134783488025982508471', '0.00349292062656032528341379757538'], D0064 ['0.00263671021134783488025982508187', '0.00349292062656032528341379757756'] (difference ~3e-30, at the master error level), while S_0 differs (['-0.0335416301750461279770496870054', '-0.000434792093278854654522689013785'] vs ['-0.0308344333668516474960022183615', '0.000157805576978530789262860495611']). Hence the shared eps^-1 is an analytic identity reached through different reductions, not a shared input."
+   ]
+  },
+  "producer_disclosures_judged": "see failures_first items 4 and 5"
+ },
+ "deviations_from_preregistration": [
+  "A was extended from the pre-registered 4 graphs to all 7 (same rule); N from 3-4 graphs to all 7. Extensions only add checks.",
+  "N3 (D = 6) v1 had a bug in my qq Born (failures_first item 2); the v2 fix was made after seeing the failure. gg results were unaffected (Born currents already 4-dim).",
+  "N3 normalisation: the pre-registration says traces normalised to 4; I kept Tr 1 = 8 and required kappa6/kappa4 = 2^-n (n spinor traces), which is equivalent.",
+  "N2: the released partner was chosen with the same particle content and the same Higgs position (the Higgs position changes a loop-independent tree propagator that my evaluator strips); partners with the other Higgs position differ by exactly that propagator ratio and are reported, not used for N2.",
+  "N1 points for D0940/D0944 are pooled over two runs with different seeds (4 + 2); kappa agrees between runs to the listed precision.",
+  "Shown at 07:20Z before pre-registration: the values record and the D0060/D0064 observation (disclosed in the pre-registration)."
+ ],
+ "independence": "No the producer code imported or run. the producer tables read only for the cell-by-cell comparison; the producer numerators and the masters file read as data and checked (N, M). Shared (common mode): table source string and basis-row definitions (Gram values checked, T0), the native route catalogue (public), the masters file for the 22 untested rows. My code: code/ (run.py, make_manifest.py, run_tables.sh, t0_chart.py, assemble.py, compare.py, compare_ext.py, masters_check.py, numcheck.py, numcheck6.py, nlead.py, nlead_exact.py, write_record.py) plus kinS.py from my own sign-audit review (Born, spinors, polarisations, colour).",
+ "costs": {
+  "cpu_hours_from_rusage": 1.294,
+  "budget_cpu_hours": 8,
+  "max_single_process_rss_GiB": 0.38,
+  "receipted_runs": 27,
+  "runs": [
+   {
+    "receipt": "logs/receipts/assemble-mine-ext.json",
+    "cpu_s": 4.5,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/assemble-mine.json",
+    "cpu_s": 3.9,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/compare-TA.json",
+    "cpu_s": 2.9,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/compare-ext.json",
+    "cpu_s": 0.1,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/masters-check.json",
+    "cpu_s": 1.4,
+    "exit": 1
+   },
+   {
+    "receipt": "logs/receipts/masters-check.json.2",
+    "cpu_s": 13.8,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/nlead-exact.json",
+    "cpu_s": 1.2,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/nlead.json",
+    "cpu_s": 114.5,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck-gg1.json",
+    "cpu_s": 274.6,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck-gg2.json",
+    "cpu_s": 205.5,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck-qq.json",
+    "cpu_s": 638.2,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck-trial.json",
+    "cpu_s": 1.1,
+    "exit": 1
+   },
+   {
+    "receipt": "logs/receipts/numcheck-trial2.json",
+    "cpu_s": 44.9,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-diag-loop4.json",
+    "cpu_s": 136.3,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-gga.json",
+    "cpu_s": 199.8,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-ggb.json",
+    "cpu_s": 204.2,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-nl1.json",
+    "cpu_s": 267.6,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-qqa.json",
+    "cpu_s": 130.4,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-qqb.json",
+    "cpu_s": 751.3,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-qqc.json",
+    "cpu_s": 80.6,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-qqd.json",
+    "cpu_s": 892.3,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-qqe-loop4.json",
+    "cpu_s": 40.3,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-supp-gg.json",
+    "cpu_s": 199.8,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-supp-qq.json",
+    "cpu_s": 240.1,
+    "exit": 0
+   },
+   {
+    "receipt": "logs/receipts/numcheck6-trial.json",
+    "cpu_s": 73.1,
+    "exit": 0
+   },
+   {
+    "receipt": "tables/rl-direct-S253u/check-receipt.json",
+    "cpu_s": 22.4,
+    "exit": 0
+   },
+   {
+    "receipt": "tables/rl-direct-S253u/table-receipt.json",
+    "cpu_s": 112.2,
+    "exit": 0
+   }
+  ],
+  "not_receipted": "interactive inspection commands and the small t0_chart.py / make_manifest.py runs (seconds)"
+ },
+ "hygiene": "taskset cores 236-271 (<= 16 per run), RAYON/OMP = 16, systemd-run scopes with MemoryMax <= 16G; Symbolica only via <private path> (no licence printed, lock never taken); no build (existing binary under <private path>); python -B throughout; nothing deleted; no git writes; the producer directory read only, the producer processes untouched; no contact with the producer; only my own processes started.",
+ "evidence": {
+  "code/assemble.py": "f8ce465cee7816096ae22992bb23fc7d6d129e331bc031095168c3237e19f818",
+  "code/compare.py": "f6b47ce6ad142af07c66ea42b92767e790d59c50d678af3f673b136649ef7548",
+  "code/compare_ext.py": "b7b76a18d8acd22adc8fff5fd6499d536a1741c842f23c2caab4b1111db095c7",
+  "code/make_manifest.py": "9ae78d36dbfd64e001c9b2ea2384768ed711cb9575077c677eed73c66ebcdd09",
+  "code/masters_check.py": "471c2c746aaae8190c2c6559ab35454c57e5804da066a4093b3ff56ad81fe636",
+  "code/nlead.py": "0950fe1ea77dafb9d9405a067d8945b3a985d8a72c359336286f3386ed3ad215",
+  "code/nlead_exact.py": "b5c929af38719cd187ac19447b5bf67142f9365fc55e3c82ca677965769398c3",
+  "code/numcheck.py": "0cae8c4db3a2a4d132814e0cbef7c431a36a16f3d3ddf5fbfafb072dca6af080",
+  "code/numcheck6.py": "5c8afb3ad6398c6b6bd50331d17b9240d60d2ad60f98849502cc36b88d936762",
+  "code/py": "5edc3772bbed0a0ef15f4067b762bad7a7f5afb8bb725ca0e3523aa0e413838f",
+  "code/run.py": "1b9798bfa19deb018bc2f871fee4741b1294e382ade03eda56b341283fd246e0",
+  "code/run_tables.sh": "43fb1a3be91fbe0782ec37d959aea9d767d48f2ab439cb1381154522267debfb",
+  "code/summarize_n.py": "41776a24ff339f63cdbc582d6d8172ed6b18f6a91d7107f33c930dac1a378ce8",
+  "code/t0_chart.py": "305011b82149142d0094cd60d7b58e77794a2643d804dc6d0a211f2fa9f73c77",
+  "inputs/SHA256SUMS": "208c305d1e7d9333255ed0e971d6a3bd67434101b58fcbed4b85e989b552b07c",
+  "out/assemble-mine-ext.json": "f574f8c7e576c116825d8260be0c49f740c1cae5cc1552c9d315005aa339d6ce",
+  "out/assemble-mine.json": "566b2356319bfd1c3c473c9e736122a87f418c44e04884cac21c26d4fce4e668",
+  "out/compare-A-ext.json": "27b1ef3a66c80b6e6bf94faf52e4123f2b44fe994ef6f85ea088144ca276150a",
+  "out/compare-TA.json": "a5f1df26c73334862e22274867c4ffcae3bf9f60baed9363316f91100297511c",
+  "out/masters-check.json": "412fd5227b6950679da46bac48b2320ef8ef6646d482ad88642f81acef5e4b74",
+  "out/nlead-exact.json": "065f229ed1d19f1efee19616d3a2eee1e72541024d096c522a08ece503fc4208",
+  "out/nlead.json": "0a6336b6da7791abc5e97d2039e3c898a8ed30bc192154136e97e7ed93fcc23d",
+  "out/numcheck-gg1.json": "ae6de56f129ada1b3b19c05f9e5d672886d4243f10278dab49580f144a2d4d51",
+  "out/numcheck-gg2.json": "6b4121670e6efb60159778427e213573a38c4989a65f522f4ccca4421b2e5f6f",
+  "out/numcheck-qq.json": "4b4b6aa016de29e480c4ffd9681a5963eb7f2669399e4f7021b2718cc94c00b6",
+  "out/numcheck6-diag-loop4.json": "982447ddcb8e0e5f268c55ebdb3506d3ba0450e356fc7eb344966e5fa1e658a8",
+  "out/numcheck6-gga.json": "d2e25141d55ab369aa527a82f26587fbcef67fb232b07e31a5e590aa7cd62a54",
+  "out/numcheck6-ggb.json": "87d264ad8daf990a1dd3f2c65ff797f7e64801f6fa82f411244804e3591a9db6",
+  "out/numcheck6-nl1.json": "fd53727570082e156ebb378fe2d4e7f11ca6f5db5139f4f1b0ddb06a63dde0df",
+  "out/numcheck6-qqa.json": "da927ea8dc2646e61b5a2a5b65f927a1c28413c785097455e727ad96bb6b39e2",
+  "out/numcheck6-qqb.json": "ff2fcbaf219e70c4459aa38f48f96dfcb607679d21c49b41dbc06c4573cbd472",
+  "out/numcheck6-qqc.json": "ab4a4647dd8e96377168232ca37619f5c73d4aeac48032d9cd68a053904eba4e",
+  "out/numcheck6-qqd.json": "ac47fbad8df8c711b30b9b98cbb5a721d7dfdc53f5327d836a4667a6c7783e28",
+  "out/numcheck6-qqe-loop4.json": "6a4b0d898228e7ccde68ef155d08de9af8c743065eceded751f79c523c6aff68",
+  "out/numcheck6-supp-gg.json": "4a8b8e4697c7fd10181dafcdfd0d2b785c08063011268657cf277fe3553d030d",
+  "out/numcheck6-supp-qq.json": "9f3a034207e54d0e6bc5c8bad0bd2faad76c9eb650b364c4b8fcd5dc13f215b6",
+  "out/t0-chart.json": "5d652295f9daff8c0242c15f77225c09ef6427b0b5fab8f1139662c08fbb87a4",
+  "prereg/PREREGISTRATION.md": "2f60e060c8486c1eeaac7b85083c202fae221e314550ac0518c06090ac4db372",
+  "prereg/PREREGISTRATION.sha256": "13db7e0799810f6bed3b3daf35c2d45a58c0727ad938f8959223eb3387cd4331",
+  "scratch/numcheck6-v1-before-born4-fix.py": "2cbc8583f1398ffbc22884cf4bc92437dcfffc7c34c25120983abf74e1e7f728",
+  "tables/rl-direct-S253u/check.json": "20d0181ca673cc3f3ab3dc194056ad4cdfdd80c2b8e54fc802e83405cbf6d3c4",
+  "tables/rl-direct-S253u/manifest.json": "310572bae5b816ebbc95183fdac4019f17661d956e4d02a8e7f31a25234bda3d",
+  "tables/rl-direct-S253u/table-report.json": "b08b967a33999676acb57beb92f0c70b893c443d75c7ddc375091854420021aa",
+  "tables/rl-direct-S253u/table.json": "c9361251ca69ae3f26c210b3feca8f88620e2e1a5e7c5b62cdcd4d47e36bf8b7",
+  "code/write_record.py": "8af0bb33fec780f48e294b4f18070b3594d4ecc784163d8c7b0b7c7be21566ce"
+ },
+ "signature": {
+  "sha256_of_canonical_json_without_this_field": "987c2611dbefbdf92e86a506adfe4a11096eec3dd6415b6a921e9637421020d4",
+  "canonical": "json.dumps(sort_keys=True, separators=(\",\", \":\"))"
+ }
+}

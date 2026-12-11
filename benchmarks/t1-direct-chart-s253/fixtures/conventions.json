@@ -1,0 +1,122 @@
+{
+ "schema": "pp-tth/t1-direct-chart-s253/conventions/v1",
+ "event": {
+  "name": "archived 500 GeV gg/qqbar -> t tbar H event of the e951f88 release bank (the same point as benchmarks/t1-family-born-values)",
+  "m_t_GeV": "binary64(173.3) = 3048725841497293/17592186044416",
+  "native_source": "benchmarks/oracle/native_planar/events.json key 'archived' / 'native' (h, s, t13, t14, t23, t24 in units of m_t^2)",
+  "direct_chart_v12_v23_v34_v45_v15_mTsq_qsq": [
+   "7882212199191197/4503599627370496",
+   "8868482874175525/4503599627370496",
+   "-5230258092897425/2251799813685248",
+   "2343056035488559/281474976710656",
+   "-6923426294429077/2251799813685248",
+   "1",
+   "2343056035488559/4503599627370496"
+  ],
+  "chart_from_native": "direct chart: momenta (p1, p2, pt, ptbar) with g[0][1] = s/2, g[0][2] = (1-t13)/2, g[0][3] = (1-t14)/2, g[1][2] = (1-t23)/2, g[1][3] = (1-t24)/2, g[2][3] = (h-s)/2 - 1 + sum of those four, g[2][2] = g[3][3] = 1, identity permutation (the bank chart of benchmarks/t1-family-born-values uses [0, 1, 3, 2]); paper legs P1 = -pt, P2 = -pH, P3 = -ptbar, P4 = p1, P5 = p2 in the permuted labels; v_ij = 2 Pi.Pj, qsq = P2^2, mTsq = 1"
+ },
+ "quantity": "bare Born interference of one two-loop graph: value = 2 Im S / [(16 pi^2)^2 m_t] in GeV^-2, S the dimensionless complex Born-projected Laurent series; orders eps^-4..eps^0",
+ "measures": {
+  "raw": "d^Dk/(i pi^{D/2}) per loop, D = 4 - 2 eps, no exp(eps gamma_E)",
+  "exp": "the whole Laurent series multiplied by exp(2 gamma_E eps)"
+ },
+ "scales": {
+  "mu=m_t": "mu^2 = m_t^2 (integrals at m_t^2 = mu^2 = 1)",
+  "mu^2=1GeV^2": "series multiplied by (mu^2/m_t^2)^{2 eps} = exp(2 eps ln(1 GeV^2/m_t^2)) (one factor (mu^2/m_t^2)^eps per loop)"
+ },
+ "scheme": "'t Hooft-Veltman: external states four-dimensional; numerators of the native generator at eps^0, eps^1, eps^2",
+ "gauge": "Feynman gauge (individual graphs; not gauge invariant)",
+ "polarisation_reference": "HEPKit/HELAS helicity vectors of the native generator: eps^0 = 0, transverse in the lab frame, opposite beam as reference vector; values depend on this choice graph by graph",
+ "helicities_and_colour": "summed over all 16 helicities and all colours with the native Born vector and colour Gram: gg G = [[16/3,-2/3,4],[-2/3,16/3,4],[4,4,24]], B = (amp0, amp1, 0); qqbar G = [[2,0],[0,9]], B = (amp, 0); no averaging over initial states",
+ "couplings": "unit couplings (g_s = y_t = 1); per light flavour where a light loop is present (cell suffix = n_l power)",
+ "masters": "T1 canonical masters of arXiv:2312.08131v2 (authors' rows) at the DIRECT chart: the producer's transport (primary route s0 via s1, abs_error = max(native error, |s0-via-s1 - s4|)); weights 0..4 = eps^0..eps^4, raw measure, m_t^2 = mu^2 = 1. Only the 31 rows these graphs use ship (fixtures/masters-direct-rows.json). There is no public master bank at this chart.",
+ "assembly_rule": "S(eps) = sum_w P_w(eps) I_w(eps), P_w = exact Born-projected numerator coefficients (eps^0..eps^2) / binary64(173.3); I_w = sum_r K_{w,r}(eps) g_r(eps) / root_r with K = R(eps) den_r(eps) eps^-a_r (R the reduction-table cell, den_r and a_r from the basis row, symmetry rows added to their identified row); a word in a sector outside nonzero_sectors is zero; first table holding a word wins (tables in the producer's order); rows 64/65 are not used",
+ "numerator_rule": "exact Born-projected numerators of the native generator at the direct chart (archived point) divided by binary64(173.3) (exact rational division); exactly zero words dropped",
+ "uncertainty_rule": {
+  "master_bound": "scale x sum_r sum_o |C_r[o]| abs_error_r[n-o] / |root_r| (raw, mu = m_t)",
+  "rounding_bound": "scale x 2^-200 x L1_n, L1_n = sum_r sum_o |C_r[o] g_r[n-o] / root_r| (the producer's 256-bit contraction of exact coefficients)",
+  "propagation": "mu^2 = 1 GeV^2: the raw bound series convolved with exp(|L| eps), L = 2 ln(1 GeV^2/m_t^2); exp measure: then convolved with exp(2 gamma_E eps)",
+  "producer_u": "master_bound + rounding_bound, printed to 25 significant digits"
+ },
+ "release_rule_print_precision": {
+  "rule": "the producer prints values and u to 25 significant digits. Where half a unit in the last printed place of the VALUE exceeds the producer's u, the released u is u + that half unit (exact decimal sum). Values are never changed; every other u is released unchanged.",
+  "why": "the reviewer found |reviewer - producer| > u in 8 entries, all from the rounding of the 25-digit print (failures_first item 3, recommendation: add half a unit of the last printed digit to u). The rule is applied by its criterion, which selects 12 entries: the reviewer's 8 plus D0556 eps^-4 in all 4 series, where the print is equally coarser than u but the reviewer's measured difference happened to stay below u.",
+  "precedent": "the F1 rule of benchmarks/t1-family-born-values (a documented release rule on the quoted uncertainty, values unchanged)"
+ },
+ "roots": {
+  "rule": "principal square roots (a negative real radicand gives +i sqrt(-x)); sqrtN1 nested over sqrtR4; sqrtN2 an expression in sqrtC1 and sqrtN1",
+  "source": "arXiv:2312.08131v2 ancillary anc/roots.m, transcribed to Python syntax",
+  "formulas": [
+   {
+    "name": "sqrtG1",
+    "kind": "principal_sqrt",
+    "python": "-4*mTsq*qsq + v12**2"
+   },
+   {
+    "name": "sqrtG2",
+    "kind": "principal_sqrt",
+    "python": "-4*mTsq*qsq + v23**2"
+   },
+   {
+    "name": "sqrtG3",
+    "kind": "principal_sqrt",
+    "python": "-4*mTsq*v45 + (qsq + v23 - v45)**2"
+   },
+   {
+    "name": "sqrtG4",
+    "kind": "principal_sqrt",
+    "python": "-4*mTsq*v45 + (qsq + v12 - v45)**2"
+   },
+   {
+    "name": "sqrtG5",
+    "kind": "principal_sqrt",
+    "python": "-4*qsq*(mTsq + v34) + (qsq - v15 + v34)**2"
+   },
+   {
+    "name": "sqrtD5",
+    "kind": "principal_sqrt",
+    "python": "qsq**4 + 2*qsq**3*(v12 - v15 + v23 - v34 - v45) + qsq**2*(4*mTsq*v45 + v12**2 - 2*v12*(2*v15 - 2*v23 + v34 + v45) + v15**2 + 2*v15*(-v23 + v34 + 2*v45) + v23**2 - 4*v23*v34 - 2*v23*v45 + v34**2 + 4*v34*v45 + v45**2) + 2*qsq*(v12**2*(-v15 + v23) + v12*(v15**2 - 2*v15*v23 + v15*v34 + v23**2 - 2*v23*v34 + v45*(2*mTsq + 2*v15 - v23 + v34)) - v15**2*v45 + v15*(v23*(v34 + v45) - v45**2) - (v23 - v45)*(-2*mTsq*v45 + v23*v34 - v34*(v34 + v45))) + v45**2*(v15 - v34)**2 + v45*(-4*mTsq*(v12 + v15 - v34)*(v15 - v23 - v34) + 2*v12*(-v15**2 + v15*(v23 + v34) + v23*v34) + 2*v23*v34*(v15 - v34)) + (v12*(v15 - v23) + v23*v34)**2"
+   },
+   {
+    "name": "sqrtC1",
+    "kind": "principal_sqrt",
+    "python": "qsq*(-4*mTsq + qsq)"
+   },
+   {
+    "name": "sqrtC2",
+    "kind": "principal_sqrt",
+    "python": "(-qsq*v45 + (qsq + v12)*(qsq + v23))*(-v45*(-4*mTsq + qsq) + (qsq + v12)*(qsq + v23))"
+   },
+   {
+    "name": "sqrtR1",
+    "kind": "principal_sqrt",
+    "python": "-4*qsq*v45 + (2*qsq + v12 + v23)**2"
+   },
+   {
+    "name": "sqrtR2",
+    "kind": "principal_sqrt",
+    "python": "qsq*v45**2*(-4*mTsq + qsq) - v45*(2*qsq + 2*v23)*(-2*mTsq*(v12 + v15 - v34) + qsq**2 + qsq*(-2*mTsq + v12 - v34)) + (qsq + v23)**2*(qsq + v12 - v34)**2"
+   },
+   {
+    "name": "sqrtR3",
+    "kind": "principal_sqrt",
+    "python": "qsq*v45**2*(-4*mTsq + qsq) - v45*(2*qsq + 2*v12)*(-2*mTsq*v34 + (-2*mTsq + qsq)*(qsq - v15 + v23)) + (qsq + v12)**2*(qsq - v15 + v23)**2"
+   },
+   {
+    "name": "sqrtR4",
+    "kind": "principal_sqrt",
+    "python": "4*mTsq**2*(v12 + v23)**4 + 8*mTsq*qsq*(4*mTsq*(v12 + v23)**3 - v12*v23*(v12 + v23)**2 + v45**2*(v12**2 - 6*v12*v23 + v23**2) - v45*(v12 + v23)*(v12**2 - 6*v12*v23 + v23**2)) + 4*qsq**6 + 8*qsq**5*(-4*mTsq + v12 + v23 - 2*v45) + 4*qsq**4*(16*mTsq**2 - 16*mTsq*(v12 + v23 - v45) + v12**2 + 4*v12*v23 + v23**2 + 6*v45**2 - v45*(6*v12 + 6*v23)) + 8*qsq**3*(16*mTsq**2*(v12 + v23) + mTsq*(-5*v12**2 - 14*v12*v23 - 5*v23**2 - 4*v45**2 + v45*(12*v12 + 12*v23)) + (v12 - v45)*(v23 - v45)*(v12 + v23 - 2*v45)) + 4*qsq**2*(24*mTsq**2*(v12 + v23)**2 - 8*mTsq*v45**2*(v12 + v23) + 4*mTsq*v45*(v12**2 + 10*v12*v23 + v23**2) - 2*mTsq*(v12 + v23)*(v12**2 + 6*v12*v23 + v23**2) + (v12 - v45)**2*(v23 - v45)**2)"
+   },
+   {
+    "name": "sqrtN1",
+    "kind": "principal_sqrt",
+    "python": "qsq*(-2*mTsq*(v12 + v23)**2 + 2*qsq**3 + 2*qsq**2*(-4*mTsq + v12 + v23 - 2*v45) + qsq*(-8*mTsq*(v12 + v23) + v12**2 + v23**2 + 2*v45**2 - v45*(2*v12 + 2*v23)) + sqrtR4)"
+   },
+   {
+    "name": "sqrtN2",
+    "kind": "expression",
+    "python": "qsq*sqrtC1*(v12 - v23)*(2*qsq + v12 + v23 - 2*v45)/sqrtN1"
+   }
+  ]
+ }
+}
