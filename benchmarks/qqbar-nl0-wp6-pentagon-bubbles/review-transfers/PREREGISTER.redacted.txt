@@ -1,0 +1,86 @@
+# Redacted copy of the reviewer's file PREREGISTER.txt (sha256 of the original: 3f3bac3f4b3870aeaf2ba992eb581f8adfb14f30654c115c7ab5b2279f1f3057). Redaction rule: a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed | a path under a private file-system root -> '<private path>' | the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>' | a quota-receipt file name (it carries account labels) -> '<quota receipt>' | the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer' | the account name after the model name, and any other account name -> removed | the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account' | the at-sign -> ' at '
+
+PRE-REGISTRATION: independent review of W/milestones/wp6-qqbar-nl0-transfers-8.json (sha256 70a22857..., producer the producer)
+Graphs: D053 D054 D055 D056 (ghost loop) and D139 D140 D141 D142 (gluon loop) on released hosts D107-D110 (c4f8872).
+Reviewer: Claude Opus 5.5, fresh context, independent account (also reviewed the D107-D110 host release, c5c801ae).
+Written before any of my numbers is compared with the producer's transfer values. the producer code is neither imported nor run.
+Code: new src/ in this directory. It may import my own earlier review code (<private directory>).
+
+INPUTS (sha256 checked before use):
+  released host values  <private directory>  340b2820...
+  public rho            <private directory> 1fa00854...
+  routes                <private directory> (X and hosts)
+                        <private directory> (hosts, as reviewed)
+
+H (host identity, per X).
+  Own parser. Remove the bubble: the two bubble edges plus the two bubble vertices. Merge the two dressed gluon
+  edges into one dressed line. Then the reduced X graph must equal the reduced Q graph (Q = the claimed host D10x)
+  under a relabelling of vertices and loop momenta. Concretely, all of these must be identical:
+  (a) the leg -> vertex assignment (p1, p2, t, tbar, H);
+  (b) the fermion strings, light qbar->q and top tbar->t, vertex by vertex: boson type and attached line
+      (dressed, plain gluon or Higgs);
+  (c) every outer-loop propagator's momentum as a function of the external momenta, up to one common
+      loop-momentum shift and sign, plus its mass and power;
+  (d) the tree (non-loop) parts;
+  (e) the dressed-line momentum up to sign (the kernel is even in l; I verify this from my derived kernel).
+  Weights: ExternalFermionOrderingSign must be equal. The weight ratio X/Q must be +1 for ghost loops
+  (loop sign -1, AutG 1, same as the quark loop) and -1/2 for gluon loops (no loop sign, AutG 2).
+  Rotation or reversal of a cyclic listing is legitimate only if (a)-(e) hold. A reversed cycle must leave the
+  fermion-flow order of each string unchanged; if it does not, there is an orientation sign to resolve.
+  PASS H: all of (a)-(e) and the weight rule hold for all 8, checked on both inventories' host copies (the same
+  stable id must have identical edges in both). Any mismatch: withhold that graph unless the mismatch is
+  shown to be a pure relabelling.
+
+K (kernel and colour, own derivation).
+  Feynman-gauge one-loop self-energies from explicit Feynman rules (3-gluon vertex, ghost vertex, quark vertex;
+  loop signs and symmetry factor 1/2), tensor-reduced in D dimensions (sympy, exact rationals in D).
+  Then rho_g = C_A alpha_X / (T_F alpha_Q) and rho_L = C_A beta_X / (T_F beta_Q), where Pi = B(l^2)[alpha g l^2 + beta l l].
+  Internal checks:
+    - the quark loop is transverse;
+    - gluon + ghost is transverse;
+    - (gluon + ghost) / quark = 6 r(eps) with r = -(3D-2)/(4(D-2)).
+  PASS K: my rho equals the public rho exactly, as a rational function of eps, for all 4 entries.
+  Colour: explicit SU(3) contraction (Gell-Mann, f from traces) of Born^* x X graph colour on X's own strings.
+  PASS colour: C_X = (C_A/T_F) C_Q exactly (to 1e-12), with C_Q the released host colour; my D107-D110 values
+  were 7/6, -1/3, -1/3, 7/6.
+
+R (recompute). My Laurent product, with my rho series (orders 0..3) and my colour:
+  V_X^P[n] = C_Q sum_j rho_P[j] V_Q^P[n-j], P in {metric, longW}; total = metric + longW.
+  Compare with the producer's values_with_colour at every shipped order (-3..0), part and component.
+  PASS R: |mine - the producer| <= 1e-12 * max_n |V_X^total[n]| + 1e-30 for every entry.
+  the producer's allowances are recomputed by their stated rule and must agree to 1e-9 relative.
+
+D (direct relation check on pentagon hosts). My penta-bubble route (run2 machinery) is applied to X's OWN route:
+  X's edges parsed by an X-aware graph builder, X's own strings and propagators, a fresh seed and pilot kappa.
+  Result times my derived kernel series kappa_P(eps) times my explicit colour C_X.
+  Compared with rho x C_Q x released host. Planned set, in order of priority:
+    D139 (gluon, host D107) and D054 (ghost, host D108), metric + long;
+    then D141 (gluon, host D109) and D056 (ghost, host D110) if the budget allows.
+  PASS D (per graph, part, order eps^-3..eps^0, Re and Im):
+    |direct - transfer| <= a_transfer + 3 sigma_direct.
+    tension if <= 3x that bound; FAIL if beyond.
+  Stated limit: the bubble is integrated analytically in both routes (kernel x outer integral), so D tests the
+  host parse and orientation from X's own route data, the kernel, the colour and the integration. It does NOT test
+  a fully unintegrated two-loop evaluation, which is beyond this budget.
+
+A (allowances). Recompute a_X = |C_Q| sum_j |rho_P[j]| a_Q^P[n-j], total = metric + longW, linear.
+  Honest if:
+    (i) the rule propagates the released allowances conservatively. Triangle inequality on the exact linear map:
+        |delta V_X| <= that sum whenever |delta V_Q| <= a_Q. Proved, not assumed.
+    (ii) the rho series is exact. The only extra error is truncation, and the needed orders must exist.
+    (iii) the 8 F1 entries (longW eps^-3, released as 2|value|) propagate consistently.
+        The exact value there is 0 (no eps^-3 pole in the long part), so the transferred longW eps^-3 must be
+        consistent with 0 within its allowance.
+  Also compare D's |direct - transfer| with a_X as an empirical anchor.
+
+RELEASE TABLE (per graph):
+  release            : H, K, colour and R pass; D PASS on this graph or on a graph sharing its host;
+                       allowance honest. No label beyond the package label is needed.
+  release-with-label : H, K, colour and R pass, but D was not run on its host, D shows only tension, or the
+                       allowance needs a stated caveat (e.g. F1 entries, or an allowance inherited from a host whose
+                       own allowance has a caveat).
+  withhold           : H fails (not shown to be a pure relabelling), or K/colour/R fail, or D FAIL.
+  The host allowance caveat F3 (most of each allowance comes from sectors with a single convergence step)
+  is inherited by all 8. On that ground alone a graph gets release-with-label, not withhold.
+BUDGET: <= 6 CPU-h by rusage (GNU time ledger); taskset -c 117-124; RAYON/OMP/BLAS threads 8; python -B.
+written 2026-12-11T07:05:41Z

@@ -1,0 +1,980 @@
+{
+ "schema": "qqbar-nl0-wp6-pentagon-bubbles/record-extract/1",
+ "source_record": {
+  "role": "producer_D420_D421",
+  "name": "wp6-qqbar-nl0-D420-D421.json",
+  "sha256": "5c489f5ba32745107630b5d2f40b5d7255ad3ddbaeeb16a52809977e6f87cf02"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name (it carries account labels) -> '<quota receipt>'",
+  "the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "wp6-qqbar-nl0-D420-D421/1",
+  "created_utc": "2026-12-11T07:22:48Z",
+  "worker_directory": "<private directory>/wp6",
+  "paths_relative_to": "repository root (pp_tth)",
+  "task": "coordinator v5 Part B (06:48Z): D420 and D421 with the preregistered control set completed",
+  "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity. archived 500 GeV only. Allowance an estimate, not a bound",
+  "failed_or_unmet_first": [
+   {
+    "item": "T0 (<= 1 CPU-h per graph-part at <= 1e-6 relative)",
+    "status": "unmet (a cost goal, not a release gate)",
+    "detail": "coarse settings (epsrel 1e-4): allowance up to 5.0e-04 relative per order; 1e-6 was not reached in the pilot within 1 CPU-h"
+   },
+   {
+    "item": "coarse precision",
+    "status": "disclosed",
+    "detail": "allowance = 3 sigma_QMC + |V(defmax 1) - V(defmax 0.5)| per order, Re and Im (as preregistered); an estimate, not a bound. The kernel route (C5) agrees within it"
+   },
+   {
+    "item": "C1 is not a new reference",
+    "status": "disclosed before running",
+    "detail": "at nu = 1, D420 and D421 are the same one-loop diagrams as D107 and D108 (released); C1 re-tests the export and the package topology against the NinjaRS values used there. D420 and D421 do not share a pentagon with each other"
+   },
+   {
+    "item": "C4 is a code-path check",
+    "status": "disclosed",
+    "detail": "each graph is C self-conjugate (C maps its dressed quark line onto itself); C4 compares the same route at E and E^C, so it tests the C mapping of builder, export and package, not the value independently"
+   },
+   {
+    "item": "pilot history",
+    "status": "disclosed",
+    "detail": "the first pySecDec runs had a numerator export bug, caught by C2/C5 and fixed (pilot record 8a4c1df8); every value here is from the corrected exports"
+   },
+   {
+    "item": "one event",
+    "status": "scope",
+    "detail": "archived 500 GeV (and its C-image for C4)"
+   }
+  ],
+  "status": {
+   "graphs": {
+    "D420": "pass",
+    "D421": "pass"
+   },
+   "all_controls_C1_to_C5_pass": true,
+   "negative_controls_all_fail_as_required": true,
+   "recommendation": "release with the label above, after independent review"
+  },
+  "preregistration": {
+   "pilot": {
+    "file": "<private directory>/wp6/PREREGISTRATION-wp6-pilot.md",
+    "sha256": "91a3ce684849ed28a7fa1f09f5d26c3cf1f970f6fe14dd6f6ff6a9884eae9c71"
+   },
+   "v5": {
+    "file": "<private directory>/wp6/PREREGISTRATION-v5.md",
+    "sha256": "918dca885d91b1e3c9989bbe6654272f6a2bc89e1746b7f79b3ec493923ab1ef"
+   }
+  },
+  "route": {
+   "name": "R-PSD",
+   "tool": "pySecDec 1.6.6 (geometric decomposition, contour deformation, QMC korobov3, 4 threads)",
+   "settings": {
+    "epsrel": 0.0001,
+    "maxeval": 1000000.0,
+    "minn": 1000.0,
+    "defmax": [
+     1.0,
+     0.5
+    ]
+   },
+   "integrand": "D107 (D420) / D108 (D421) one-loop diagram with the light-quark line at power 1+eps, numerator from the corrected export (fix_export.py, max deviation from the source numerator 2.5e-10)",
+   "conversion": "I_kernel = -e^{i pi eps} I_psd (derived, not fitted); value = pref x b_q(eps) x I_kernel, b_q = -(1-eps) G(eps)/(16 pi^2), colour C_F stripped",
+   "packages": {
+    "D420": "P420q",
+    "D421": "P421q",
+    "C1_D420": "P107i",
+    "C1_D421": "P108i"
+   }
+  },
+  "observable": "2 sum B^* M_graph (as the cross-line release): raw measure, mu^2 = 1 GeV^2, g_s = |y_t| = 1, bare, HV, Feynman gauge; colour stripped unless with_colour",
+  "format": "values[order] = [Re, Im, aRe, aIm], orders eps^-3..eps^0 (eps^-4 is zero: C3); metric part only (a massless quark self-energy has no longitudinal part)",
+  "graphs": {
+   "D420": {
+    "name": "D420",
+    "stable_id": "53fa2f91e5933460c4cbdaa350365763",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "light-quark self-energy",
+    "mode": "H1 (dressed light quark, metric only)",
+    "fixed_family": "H7c3402b1f1",
+    "cross_family": "X7c3402b1f1",
+    "one_loop_diagram_at_nu1": "D107",
+    "colour_release": "28/9",
+    "values_colour_stripped": {
+     "-3": [
+      2.076910819952667e-08,
+      3.962428362422282e-14,
+      6.459720233681201e-13,
+      1.0727795565196639e-12
+     ],
+     "-2": [
+      -5.120522890845788e-07,
+      1.5363803713750814e-07,
+      1.8652865458753955e-10,
+      1.7057680450924494e-10
+     ],
+     "-1": [
+      6.197298022741234e-06,
+      -3.4795131953198875e-06,
+      1.3721582276135741e-09,
+      1.411548349579916e-09
+     ],
+     "0": [
+      -4.909161660315692e-05,
+      3.9711967611979155e-05,
+      2.223185529976017e-08,
+      2.4502116875849697e-08
+     ]
+    },
+    "values_with_colour": {
+     "-3": [
+      6.461500328741632e-08,
+      1.2327554905313766e-13,
+      2.0096907393674847e-12,
+      3.3375363980611766e-12
+     ],
+     "-2": [
+      -1.5930515660409118e-06,
+      4.779850044278031e-07,
+      5.803113698279009e-10,
+      5.306833918065398e-10
+     ],
+     "-1": [
+      1.9280482737417174e-05,
+      -1.0825152163217428e-05,
+      4.26893670813112e-09,
+      4.391483754248628e-09
+     ],
+     "0": [
+      -0.0001527294738764882,
+      0.00012354834368171293,
+      6.91657720436983e-08,
+      7.622880805819906e-08
+     ]
+    },
+    "rel_allowance_per_order": {
+     "-3": 5.165265384597075e-05,
+     "-2": 0.00036427657597431324,
+     "-1": 0.00022776835072319947,
+     "0": 0.0004991100023027974
+    },
+    "checks": {
+     "C1 nu=1 vs NinjaRS": true,
+     "C2 analytic eps^-3": true,
+     "C3 zero eps^-4": true,
+     "C4 C-image": true,
+     "C5 kernel route": true
+    },
+    "status": "pass",
+    "C1": {
+     "-2": {
+      "P": [
+       -9.839042851140837e-06,
+       7.079154421934613e-11
+      ],
+      "R": [
+       -9.839150827437931e-06,
+       -4.5799976639142975e-20
+      ],
+      "diff": [
+       1.0797629709461819e-10,
+       7.079154426514611e-11
+      ],
+      "allow": [
+       1.0240901852435915e-09,
+       1.112088305788492e-09
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       0.00012494831213306435,
+       -4.853255678417417e-05
+      ],
+      "R": [
+       0.0001249537792885718,
+       -4.8527359691864006e-05
+      ],
+      "diff": [
+       -5.46715550744448e-09,
+       -5.197092310161872e-09
+      ],
+      "allow": [
+       3.7292727292262754e-08,
+       3.8957633781879864e-08
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       -0.0007432464734755412,
+       0.0005525826164477116
+      ],
+      "R": [
+       -0.0007432629272981456,
+       0.000552549450481665
+      ],
+      "diff": [
+       1.6453822604314133e-08,
+       3.3165966046547375e-08
+      ],
+      "allow": [
+       1.9583532221165623e-07,
+       1.9698356746357513e-07
+      ],
+      "ok": true
+     }
+    },
+    "C1_note": "at nu = 1, D420 is the same one-loop diagram as D107: the NinjaRS reference is not new",
+    "C2": {
+     "P": [
+      2.076910819952667e-08,
+      3.962428362422282e-14
+     ],
+     "R": [
+      2.076905015814957e-08,
+      2.1508751461056396e-26
+     ],
+     "diff": [
+      5.804137710150607e-14,
+      3.962428362420131e-14
+     ],
+     "allow": [
+      6.459927924182782e-13,
+      1.072800325569822e-12
+     ],
+     "ok": true
+    },
+    "C3": {
+     "present": false,
+     "ok": true
+    },
+    "C4": {
+     "-3": {
+      "P": [
+       2.0769093755205138e-08,
+       5.200798818224945e-14
+      ],
+      "R": [
+       2.076910819952667e-08,
+       3.962428362422282e-14
+      ],
+      "diff": [
+       -1.444432153295098e-14,
+       1.2383704558026632e-14
+      ],
+      "allow": [
+       1.894600504194177e-12,
+       2.3815329579599465e-12
+      ],
+      "ok": true
+     },
+     "-2": {
+      "P": [
+       -5.119761800755492e-07,
+       1.5367608846844737e-07
+      ],
+      "R": [
+       -5.120522890845788e-07,
+       1.5363803713750814e-07
+      ],
+      "diff": [
+       7.610900902953516e-11,
+       3.8051330939229897e-11
+      ],
+      "allow": [
+       3.573998903763992e-10,
+       2.9888601692341466e-10
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       6.1976366807384745e-06,
+       -3.479449724962577e-06
+      ],
+      "R": [
+       6.197298022741234e-06,
+       -3.4795131953198875e-06
+      ],
+      "diff": [
+       3.386579972404369e-10,
+       6.347035731031671e-11
+      ],
+      "allow": [
+       3.605413383756336e-09,
+       3.0260828930830397e-09
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       -4.909871953042107e-05,
+       3.971519871395672e-05
+      ],
+      "R": [
+       -4.909161660315692e-05,
+       3.9711967611979155e-05
+      ],
+      "diff": [
+       -7.102927264145988e-09,
+       3.2311019775677985e-09
+      ],
+      "allow": [
+       4.182183901439738e-08,
+       4.366693821840181e-08
+      ],
+      "ok": true
+     }
+    },
+    "C5": {
+     "-3": {
+      "P": [
+       2.076910819952667e-08,
+       3.962428362422282e-14
+      ],
+      "R": [
+       2.0769052142398877e-08,
+       2.664086003302773e-14
+      ],
+      "diff": [
+       5.605712779432801e-14,
+       1.2983423591195089e-14
+      ],
+      "allow": [
+       5.8718658105521105e-12,
+       1.0210712366903829e-11
+      ],
+      "ok": true
+     },
+     "-2": {
+      "P": [
+       -5.120522890845788e-07,
+       1.5363803713750814e-07
+      ],
+      "R": [
+       -5.12007516175476e-07,
+       1.5365157503371472e-07
+      ],
+      "diff": [
+       -4.4772909102772057e-11,
+       -1.3537896206575446e-11
+      ],
+      "allow": [
+       3.009528635643006e-10,
+       2.6027493149245144e-10
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       6.197298022741234e-06,
+       -3.4795131953198875e-06
+      ],
+      "R": [
+       6.1973905636043766e-06,
+       -3.479389375894982e-06
+      ],
+      "diff": [
+       -9.254086314250658e-11,
+       -1.238194249055152e-10
+      ],
+      "allow": [
+       1.5687731411967977e-09,
+       2.0628488903159693e-09
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       -4.909161660315692e-05,
+       3.9711967611979155e-05
+      ],
+      "R": [
+       -4.909649577384827e-05,
+       3.971642989021246e-05
+      ],
+      "diff": [
+       4.879170691348485e-09,
+       -4.4622782333070526e-09
+      ],
+      "allow": [
+       2.369117720452443e-08,
+       2.5980511743738814e-08
+      ],
+      "ok": true
+     }
+    },
+    "kernel_route_rel_allowance": {
+     "-3": 0.00043997832677831154,
+     "-2": 0.00022348150244252545,
+     "-1": 0.00010509270539781175,
+     "0": 3.0112024179872255e-05
+    },
+    "cpu_integration_s": 475.7057679999999
+   },
+   "D421": {
+    "name": "D421",
+    "stable_id": "0321c212a8479fc42aab5a11fe605b67",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "light-quark self-energy",
+    "mode": "H1 (dressed light quark, metric only)",
+    "fixed_family": "He08995099f",
+    "cross_family": "X7c3402b1f1",
+    "one_loop_diagram_at_nu1": "D108",
+    "colour_release": "-8/9",
+    "values_colour_stripped": {
+     "-3": [
+      -2.0769102602112495e-08,
+      -1.5048807950212722e-14,
+      3.3640808676862823e-13,
+      3.470308691180808e-13
+     ],
+     "-2": [
+      5.080285929460996e-07,
+      -1.4869410262144514e-07,
+      8.680949046086069e-11,
+      8.927485475490321e-11
+     ],
+     "-1": [
+      -6.139323187817303e-06,
+      3.305483596960613e-06,
+      1.86500000485315e-09,
+      1.6603689508539734e-09
+     ],
+     "0": [
+      4.885054263423945e-05,
+      -3.7250729902363286e-05,
+      2.2307622399965433e-08,
+      1.5661140097114818e-08
+     ]
+    },
+    "values_with_colour": {
+     "-3": [
+      1.8461424535211107e-08,
+      1.3376718177966864e-14,
+      2.9902941046100287e-13,
+      3.0847188366051626e-13
+     ],
+     "-2": [
+      -4.5158097150764405e-07,
+      1.3217253566350678e-07,
+      7.716399152076505e-11,
+      7.935542644880285e-11
+     ],
+     "-1": [
+      5.4571761669487135e-06,
+      -2.938207641742767e-06,
+      1.657777782091689e-09,
+      1.4758835118701985e-09
+     ],
+     "0": [
+      -4.34227045637684e-05,
+      3.3111759913211806e-05,
+      1.982899768885816e-08,
+      1.3921013419657615e-08
+     ]
+    },
+    "rel_allowance_per_order": {
+     "-3": 1.6708996809654316e-05,
+     "-2": 0.00017572801215221174,
+     "-1": 0.0003037794147332075,
+     "0": 0.00045665045252393923
+    },
+    "checks": {
+     "C1 nu=1 vs NinjaRS": true,
+     "C2 analytic eps^-3": true,
+     "C3 zero eps^-4": true,
+     "C4 C-image": true,
+     "C5 kernel route": true
+    },
+    "status": "pass",
+    "C1": {
+     "-2": {
+      "P": [
+       9.839097921324576e-06,
+       -7.780004652920284e-12
+      ],
+      "R": [
+       9.839150828704303e-06,
+       1.893661065839512e-20
+      ],
+      "diff": [
+       -5.2907379727160564e-11,
+       -7.780004671856894e-12
+      ],
+      "allow": [
+       2.1408344255114882e-10,
+       1.7093013764737168e-10
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       -0.00012481786723307221,
+       4.695913869733781e-05
+      ],
+      "R": [
+       -0.00012481413149994437,
+       4.696448311291165e-05
+      ],
+      "diff": [
+       -3.735733127843092e-09,
+       -5.344415573837341e-09
+      ],
+      "allow": [
+       2.085183072143839e-08,
+       2.1478514271123766e-08
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       0.0007484222035141809,
+       -0.0005277200831823668
+      ],
+      "R": [
+       0.0007484132945622946,
+       -0.0005277181114086474
+      ],
+      "diff": [
+       8.908951886323416e-09,
+       -1.9717737193437196e-09
+      ],
+      "allow": [
+       2.0632496793083227e-07,
+       1.7638753007375978e-07
+      ],
+      "ok": true
+     }
+    },
+    "C1_note": "at nu = 1, D421 is the same one-loop diagram as D108: the NinjaRS reference is not new",
+    "C2": {
+     "P": [
+      -2.0769102602112495e-08,
+      -1.5048807950212722e-14
+     ],
+     "R": [
+      -2.0769050158149616e-08,
+      5.461879966327624e-27
+     ],
+     "diff": [
+      -5.2443962879550685e-14,
+      -1.5048807950218184e-14
+     ],
+     "allow": [
+      3.3642885581878637e-13,
+      3.4705163816823896e-13
+     ],
+     "ok": true
+    },
+    "C3": {
+     "present": false,
+     "ok": true
+    },
+    "C4": {
+     "-3": {
+      "P": [
+       -2.0769048008985747e-08,
+       2.8183685009127767e-15
+      ],
+      "R": [
+       -2.0769102602112495e-08,
+       -1.5048807950212722e-14
+      ],
+      "diff": [
+       5.459312674870208e-14,
+       1.78671764511255e-14
+      ],
+      "allow": [
+       3.862927756386425e-13,
+       3.8647213128150676e-13
+      ],
+      "ok": true
+     },
+     "-2": {
+      "P": [
+       5.080338599286161e-07,
+       -1.4871565415020545e-07
+      ],
+      "R": [
+       5.080285929460996e-07,
+       -1.4869410262144514e-07
+      ],
+      "diff": [
+       5.266982516546583e-12,
+       -2.1551528760301712e-11
+      ],
+      "allow": [
+       1.733117696057373e-10,
+       1.5574355899865616e-10
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       -6.139222811696881e-06,
+       3.305604536696698e-06
+      ],
+      "R": [
+       -6.139323187817303e-06,
+       3.305483596960613e-06
+      ],
+      "diff": [
+       1.0037612042171622e-10,
+       1.2093973608480845e-10
+      ],
+      "allow": [
+       3.6619307393720785e-09,
+       3.456360615021186e-09
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       4.884858797241646e-05,
+       -3.7250561549621694e-05
+      ],
+      "R": [
+       4.885054263423945e-05,
+       -3.7250729902363286e-05
+      ],
+      "diff": [
+       -1.954661822991513e-09,
+       1.6835274159172995e-10
+      ],
+      "allow": [
+       3.4779649397230575e-08,
+       2.7783927359924233e-08
+      ],
+      "ok": true
+     }
+    },
+    "C5": {
+     "-3": {
+      "P": [
+       -2.0769102602112495e-08,
+       -1.5048807950212722e-14
+      ],
+      "R": [
+       -2.076918716074087e-08,
+       -1.3224182044516357e-13
+      ],
+      "diff": [
+       8.455862837356425e-14,
+       1.1719301249495086e-13
+      ],
+      "allow": [
+       1.601768862900041e-11,
+       5.281306314493323e-11
+      ],
+      "ok": true
+     },
+     "-2": {
+      "P": [
+       5.080285929460996e-07,
+       -1.4869410262144514e-07
+      ],
+      "R": [
+       5.080301626821936e-07,
+       -1.4871410253093477e-07
+      ],
+      "diff": [
+       -1.5697360940516024e-12,
+       1.9999909489628885e-11
+      ],
+      "allow": [
+       1.0597858746106333e-09,
+       3.4033103908569626e-10
+      ],
+      "ok": true
+     },
+     "-1": {
+      "P": [
+       -6.139323187817303e-06,
+       3.305483596960613e-06
+      ],
+      "R": [
+       -6.139496548293037e-06,
+       3.3053560222833415e-06
+      ],
+      "diff": [
+       1.733604757338776e-10,
+       1.2757467727153314e-10
+      ],
+      "allow": [
+       4.572134146704002e-09,
+       7.067401665818625e-09
+      ],
+      "ok": true
+     },
+     "0": {
+      "P": [
+       4.885054263423945e-05,
+       -3.7250729902363286e-05
+      ],
+      "R": [
+       4.884775201899252e-05,
+       -3.725090038339585e-05
+      ],
+      "diff": [
+       2.790615246933551e-09,
+       1.7048103256373697e-10
+      ],
+      "allow": [
+       3.898952302951532e-08,
+       2.8660326048011136e-08
+      ],
+      "ok": true
+     }
+    },
+    "kernel_route_rel_allowance": {
+     "-3": 0.002526147598832828,
+     "-2": 0.001915194127476312,
+     "-1": 0.0008806964337276104,
+     "0": 0.0003415080518559746
+    },
+    "cpu_integration_s": 1445.788822
+   }
+  },
+  "C2_triangle_weight_check": {
+   "all_power_1": {
+    "a_times_m2": [
+     0.5000000000000171,
+     -1.1409846315557138e-15
+    ],
+    "m3": [
+     1.9630650297108453e-20,
+     -1.7789897707307114e-21
+    ]
+   },
+   "soft_line_1+eps": {
+    "a_times_m2": [
+     0.12499999999998408,
+     3.3298319951224787e-13
+    ],
+    "m3": [
+     1.693946780500393e-18,
+     5.9707881847547665e-19
+    ]
+   },
+   "eikonal_1+eps": {
+    "a_times_m2": [
+     0.1666666666665741,
+     -4.6543396162615e-14
+    ],
+    "m3": [
+     1.735089641261297e-18,
+     -9.267952164540802e-20
+    ]
+   },
+   "expected": {
+    "all_power_1": 0.5,
+    "soft_line_1+eps": 0.125,
+    "eikonal_1+eps": 0.16666666666666666
+   },
+   "ok_1e-6": {
+    "all_power_1": true,
+    "soft_line_1+eps": true,
+    "eikonal_1+eps": true
+   }
+  },
+  "negative_controls": {
+   "NC5_phase_dropped_vs_handoff": {
+    "failed_as_required": true
+   },
+   "NC2_library_sign_omitted": {
+    "D420": {
+     "failed_as_required": true
+    },
+    "D421": {
+     "failed_as_required": true
+    }
+   },
+   "NC4_eps_shift": {
+    "D420": {
+     "failed_as_required": true
+    },
+    "D421": {
+     "failed_as_required": true
+    }
+   },
+   "NC1_weight_half": {
+    "D420": {
+     "failed_as_required": true
+    },
+    "D421": {
+     "failed_as_required": true
+    }
+   },
+   "NC5_phase_dropped_vs_kernel": {
+    "D420": {
+     "failed_as_required": true
+    },
+    "D421": {
+     "failed_as_required": true
+    }
+   },
+   "NC3_C_check_wrong_partner": {
+    "failed_as_required": true
+   }
+  },
+  "D108_route_checks_recomputed": {
+   "P1": {
+    "-2": {
+     "P": [
+      9.839097921324576e-06,
+      -7.780004652920284e-12
+     ],
+     "R": [
+      9.839150828704303e-06,
+      1.893661065839512e-20
+     ],
+     "diff": [
+      -5.2907379727160564e-11,
+      -7.780004671856894e-12
+     ],
+     "allow": [
+      2.1408344255114882e-10,
+      1.7093013764737168e-10
+     ],
+     "ok": true
+    },
+    "-1": {
+     "P": [
+      -0.00012481786723307221,
+      4.695913869733781e-05
+     ],
+     "R": [
+      -0.00012481413149994437,
+      4.696448311291165e-05
+     ],
+     "diff": [
+      -3.735733127843092e-09,
+      -5.344415573837341e-09
+     ],
+     "allow": [
+      2.085183072143839e-08,
+      2.1478514271123766e-08
+     ],
+     "ok": true
+    },
+    "0": {
+     "P": [
+      0.0007484222035141809,
+      -0.0005277200831823668
+     ],
+     "R": [
+      0.0007484132945622946,
+      -0.0005277181114086474
+     ],
+     "diff": [
+      8.908951886323416e-09,
+      -1.9717737193437196e-09
+     ],
+     "allow": [
+      2.0632496793083227e-07,
+      1.7638753007375978e-07
+     ],
+     "ok": true
+    }
+   },
+   "note": "P1 with the defmax-0.5 term now included"
+  },
+  "measured_costs": {
+   "unit": "CPU-s from rusage (/run/current-system/sw/bin/time)",
+   "v5_jobs": {
+    "compare-v5": 0.8,
+    "psd-gen-P107i": 916.2,
+    "psd-make-P107i": 322.6,
+    "transfer-v5": 0.7,
+    "transfer-v5b": 0.8,
+    "v5-P107i-E-d05": 96.1,
+    "v5-P107i-E-d1": 87.3,
+    "v5-P108i-E-d05": 275.2,
+    "v5-P420q-E-d05": 243.7,
+    "v5-P420q-EC-d05": 275.4,
+    "v5-P420q-EC-d1": 270.8,
+    "v5-P421q-E-d05": 722.4,
+    "v5-P421q-EC-d05": 905.9,
+    "v5-P421q-EC-d1": 883.9
+   },
+   "v5_total_cpu_s": 5001.8,
+   "v5_total_cpu_h": 1.389,
+   "reused_from_pilot": {
+    "psd-gen-P420q": 1149.1,
+    "psd-make-P420q": 1088.7,
+    "psd-gen-P421q": 1067.1,
+    "psd-make-P421q": 1064.8,
+    "psd-gen-P108i": 880.4,
+    "psd-make-P108i": 393.2,
+    "fx-P420q-D107-archived500-quark": 232.2,
+    "fx-P421q-D108-archived500-quark": 723.6,
+    "fx-P108i-D108-archived500-int": 285.6,
+    "prodq-D420": 1996.7,
+    "prodq-D421": 1995.0
+   },
+   "cap_cpu_h": 6
+  },
+  "files": {
+   "<private directory>/wp6/runs/v5/psd/P107i_D107-archived500-int-d05.json": "0bdff6114222334488cd4498df107bcf4dc276c5c4e6dc2e6ed8c59d7f9dd919",
+   "<private directory>/wp6/runs/v5/psd/P107i_D107-archived500-int.json": "4acaeaba1b4e4ff09d2503ca5c1943d055782c7ab6e8da66b6656507c14fa6fc",
+   "<private directory>/wp6/runs/v5/psd/P108g_D108-archived500-gluon.json": "85af3e924ad4714dd1100838b603e02bc52f2454763bbf953006465c94806ba1",
+   "<private directory>/wp6/runs/v5/psd/P108i_D108-archived500-int-d05.json": "e306a9404eed74969cb6fe7f581534995faf3b7a27c2cecef8a82d56824e9c96",
+   "<private directory>/wp6/runs/v5/psd/P108i_D108-archived500-int.json": "1292a33147f3bc579a1a55088af598fac5b5fd9362dff942b18e6f9d58b9c816",
+   "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500-quark-d05.json": "0b2fc426158fdb76c5454ab65b52f27a6a646994515b35ffa1063147c257c888",
+   "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500-quark.json": "da9f0730c4cc07d97910103c58a83a7774d55170831ccf0728f97973e0c50f7d",
+   "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500C-quark-d05.json": "b87eda20431b6d9965a3a68271c9d6baab4a169c7bdae89852c154da507ee71d",
+   "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500C-quark.json": "24a038461c49975f284fe688e96f3a49ad2e6b32e521f0b305d9c0f89decfcaf",
+   "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500-quark-d05.json": "9dac2ee3ecdf7048e637a3835661dacf16f5147c18ef0bf5f022a6baa9ee9af9",
+   "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500-quark.json": "427683849f55406ff69c6bec5e0550811d2516a6f6664afa55e21c5afc1b3a1c",
+   "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500C-quark-d05.json": "b03bdef970fba827d528e1eb718379f296303e356f23224daaf84a970b4cb96d",
+   "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500C-quark.json": "a636e4fb6a8679a2f14aaedf063fce1fba18df2d92b29002d270335d345571b7",
+   "<private directory>/wp6/PREREGISTRATION-v5.md": "918dca885d91b1e3c9989bbe6654272f6a2bc89e1746b7f79b3ec493923ab1ef",
+   "<private directory>/wp6/PREREGISTRATION-wp6-pilot.md": "91a3ce684849ed28a7fa1f09f5d26c3cf1f970f6fe14dd6f6ff6a9884eae9c71",
+   "<private directory>/wp6/runs/v5/compare-v5.json": "abc8ba3cd839651e326f50c6b941d94f3084cbf61e235d78e28582fbe724acc4",
+   "<private directory>/wp6/src/compare_wp6.py": "97d60f3d463583516507221db433b8070495ea726fa1888f3e9d2c4bcceec731",
+   "<private directory>/wp6/src/psd_int.py": "7dd27902ad9ce200084b46a2e963fdbad5090b0d0a061bb16f17ec021db616d2",
+   "<private directory>/wp6/src/psd_gen.py": "53018e1f4ecab328824fe059e1961288a2060fcf17eb3ce488c30baf535e8d77",
+   "<private directory>/wp6/src/export.py": "be5f254c48e5d0b2cb70d339d2f841a0d0b815d653a74e296a8048e19f47490b",
+   "<private directory>/wp6/src/fix_export.py": "8bb4b27f5ade8eab990ec2360f1dccc834516eb90817f17244ff1b16d34fcd1d",
+   "<private directory>/wp6/src/poles_q.py": "c0dc8f4d37f42aa860bc9764981346287774ddb609283c3422c02d406868e2b9",
+   "<private directory>/wp6/src/prod_q.py": "4e00b1767ca213a8d145c889fa95f1ff731b8941307bd7eec7cff44889e5e162",
+   "<private directory>/wp6/src/make_v5_d420_d421_record.py": "d9b01a7e35fa22c6add077bf7bd1bcab7f4029fad8792c78b03df01f7cf86601",
+   "<private directory>/wp6/runs/poles-q-archived500.json": "4fa660e992516bdddc8a003c975416a3e115fce169ef193e4bd1d0d56c8155e4",
+   "<private directory>/wp6/runs/poles-q-archived500C.json": "caec894cbbeb61ccef02b88eba2eb05990916e55f54cf4e3c093385f14df08a1",
+   "<private directory>/wp6/runs/poles-q-triangle.json": "199e193b6b763164283a423a176364757b5eed15dccdd1d2176e59d4a22776f6",
+   "<private directory>/wp6/runs/PBP/D420_archived500_metric_prod.json": "b357c258d081d8f5ae86bfbc6a739ec1224c4187bf0977aaf476f6c6c3c7d815",
+   "<private directory>/wp6/runs/PBP/D421_archived500_metric_prod.json": "b97f52710af3aa81c2f26f1ab5f688324c1e2b9c43af1db4f4d397423e0fa9df",
+   "<private directory>/wp6/logs/v5/job_v5.sh": "43dec64edf2baec195e75b85bdf18e1349ee1a8725d8d8ebb868839d02d2ea0b",
+   "<private directory>/wp6/logs/v5/psd_build_v5.sh": "fa8f75fd669100730648246bdea3c1131353699941521bcf514ccbe15a265f20",
+   "<private directory>/wp6/logs/v5/queue_v5.sh": "32ac74cb9ce03a077a3023df1894b4b5a9c67529afa13572691770c52b7c4ec4",
+   "<private directory>/wp6/logs/v5/watchdog_v5.sh": "94d42805f88a658a719a90e9b72176860f47b3fbfa6ac33e0f2d4cbd8d3320df",
+   "<private directory>/wp6/runs/export-fixed/CHECK-vs-ctrl-numerator.json": "cead62a36fd5415b1ee1a0c58ace3d27715674179ad613801382d39dd0715320",
+   "<private directory>/wp6/runs/export-fixed/D107-archived500-int.json": "4dfe3d0477876437d645b447f33fea66b7aa0bf15fa6dfc75ef3aef5f99294a1",
+   "<private directory>/wp6/runs/export-fixed/D107-archived500-quark.json": "8536b8d4881a2cca6a62b90ac8ec974e339a4b8cb0529c1a4e5ca0e73e7ddbe0",
+   "<private directory>/wp6/runs/export-fixed/D107-archived500C-int.json": "7ad91396de6ea14790425969201a4b268d4be13791639b55e64fa5d849a2eedf",
+   "<private directory>/wp6/runs/export-fixed/D107-archived500C-quark.json": "88334f8ba9d4d4fa848bf922896f72d3324c0ada31be7dc2856c8b9430fb8a7f",
+   "<private directory>/wp6/runs/export-fixed/D108-archived500-gluon.json": "5c4781ed0334ec693c4f483118a5e0a714db942a3ef2293e57214938362556e1",
+   "<private directory>/wp6/runs/export-fixed/D108-archived500-int.json": "2f359c01dd1cb9b7e4c850c2a6e11d43bdbfd5a18115812460fb00a23edd9dd3",
+   "<private directory>/wp6/runs/export-fixed/D108-archived500-quark.json": "1ebde8c997b0f5184e160930dafd74d42f67091ebbc3350d6f9f767e13fe44e8",
+   "<private directory>/wp6/runs/export-fixed/D108-archived500C-int.json": "6a652a3036deda6b2d914f05ec4f0c018bca2acfae742ccfd8da9998042e3068",
+   "<private directory>/wp6/runs/export-fixed/D108-archived500C-quark.json": "797d3bf4ae45e7e4c9c71639e64d2023435cbdef383116442c578faac462a6c1"
+  },
+  "process_log": "<private directory>/wp6/logs/v5/process-log-v5.txt",
+  "no_deletion_commit_push_post": true,
+  "content_signature": {
+   "algorithm": "sha256",
+   "over": "json.dumps(record without content_signature, indent=1, sort_keys=False)",
+   "value": "10a4586c08c957c3eb448754a6475881f420e7aaef6ee6075e5d0a50f8c8434d"
+  }
+ }
+}

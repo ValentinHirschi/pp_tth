@@ -1,0 +1,373 @@
+{
+ "schema": "qqbar-nl0-wp6-pentagon-bubbles/results/1",
+ "package": "q qbar n_l^0 WP6 pentagon-host bubbles: D053-D056, D139-D142 (relation transfers), D420, D421 (GAUGE-DEPENDENT SUBSET)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 82,
+   "measured": {
+    "files": 82,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 155,
+   "measured": {
+    "byte_exact_files": {
+     "producer_transfers": 13,
+     "review_transfers": 9,
+     "producer_D420_D421": 37,
+     "review_D420_D421": 10
+    },
+    "kept_privately": {
+     "producer_transfers": 3,
+     "review_transfers": 8,
+     "producer_D420_D421": 6,
+     "review_D420_D421": 7
+    },
+    "shipped_redacted": [
+     "review-D420-D421/PREREGISTER-followup.redacted.txt",
+     "review-D420-D421/PREREGISTER.redacted.txt",
+     "review-D420-D421/out/compare4-final.redacted.json",
+     "review-transfers/PREREGISTER.redacted.txt"
+    ],
+    "followup_sha256": "1bbaa52fb9f4b1d3210b58edfa7dcc2f69d5e0358e185ca40fbe8da661a7346c",
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 64,
+   "measured": {
+    "graphs": [
+     "D053",
+     "D054",
+     "D055",
+     "D056",
+     "D139",
+     "D140",
+     "D141",
+     "D142",
+     "D420",
+     "D421"
+    ],
+    "cell": "qqbar-two_loop_born-0",
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 448,
+   "measured": {
+    "failures": []
+   }
+  },
+  "sums_and_colour": {
+   "pass": true,
+   "compared": 182,
+   "measured": {
+    "colour": {
+     "D053": "7",
+     "D054": "-2",
+     "D055": "-2",
+     "D056": "7",
+     "D139": "7",
+     "D140": "-2",
+     "D141": "-2",
+     "D142": "7",
+     "D420": "28/9",
+     "D421": "-8/9"
+    },
+    "census_colour": {
+     "D420": "14/9",
+     "D421": "-4/9"
+    },
+    "rule": "transfers C_X = 6 C_Q (C_A/T_F inside rho); D420/D421 colour = C_F C_Q/T_F = 2 x census",
+    "failures": []
+   }
+  },
+  "release_rule": {
+   "pass": true,
+   "compared": 448,
+   "measured": {
+    "rule": "every value and allowance as the producer's record; nothing changed",
+    "failures": []
+   }
+  },
+  "transfer_relation": {
+   "pass": true,
+   "compared": 384,
+   "measured": {
+    "relation": "V_X^P[n] = C_Q sum_j rho_P[j] V_Q^P[n-j], a_X^P[n] = |C_Q| sum_j |rho_P[j]| a_Q^P[n-j]; total = metric + longW",
+    "host_values": "producer/runs/v5/release-values-c4f8872.json (sha256 340b28206425aafc41b2e8b200f119076d210f1a94fbe5c93c36e71a72777de2)",
+    "released_host_package_file": "identical",
+    "worst_rel_diff": 0.0,
+    "failing_graphs": []
+   }
+  },
+  "analytic_zero": {
+   "pass": true,
+   "compared": 24,
+   "measured": {
+    "what": "longitudinal eps^-3 of every transfer: analytically zero; shipped value is propagated host noise",
+    "abs_value_max": 6.369290716658313e-22,
+    "reviewer_direct": "exactly 0 (Re, Im) for all eight",
+    "failures": []
+   }
+  },
+  "precision_label": {
+   "pass": true,
+   "compared": 10,
+   "measured": {
+    "definition": "max(aRe, aIm) / max(|Re|, |Im|) per order, colour stripped",
+    "max_rel_allowance": {
+     "D420": 0.0004991,
+     "D421": 0.0004567
+    },
+    "cap": {
+     "D420": 0.0005,
+     "D421": 0.00046
+    },
+    "failures": []
+   }
+  },
+  "independent_transfers": {
+   "pass": true,
+   "compared": 192,
+   "measured": {
+    "runs_used": {
+     "D053": "d3/D053",
+     "D054": "d1/D054",
+     "D055": "d2/D055",
+     "D056": "d1/D056",
+     "D139": "d1/D139",
+     "D140": "d2/D140",
+     "D141": "d1/D141",
+     "D142": "d2/D142"
+    },
+    "max_abs_diff_over_allowance_excluding_analytic_zeros": 0.4855,
+    "disclosed_biased_run": {
+     "run": "d2/D053 (N = 300007; not used)",
+     "verdict": "TENSION",
+     "entries_outside_a_plus_3sigma": [
+      [
+       "metric",
+       0,
+       "Re"
+      ],
+      [
+       "total",
+       0,
+       "Re"
+      ]
+     ]
+    },
+    "failing_entries": []
+   }
+  },
+  "independent_D420_D421": {
+   "pass": true,
+   "compared": 16,
+   "measured": {
+    "max_abs_diff_over_allowance": {
+     "D420": 0.2413,
+     "D421": 0.1559
+    },
+    "reviewer_rel_sigma_max": {
+     "D420": 2.54e-07,
+     "D421": 1.07e-07
+    },
+    "failing_entries": []
+   }
+  },
+  "review_files": {
+   "pass": true,
+   "compared": 236,
+   "measured": {
+    "files": [
+     "review-D420-D421/out/compare4-final.redacted.json",
+     "review-transfers/out/compare-d1-d2.json.gz",
+     "review-transfers/out/compare-d3.json"
+    ],
+    "failures": []
+   }
+  },
+  "leading_pole": {
+   "pass": true,
+   "compared": 6,
+   "measured": {
+    "reviewer_eps-3_vs_analytic_max_rel": 1.71e-10,
+    "rule": "producer within its allowance; reviewer |d| <= 3 sigma + 1e-8 relative (post-hoc replacement calibration)",
+    "failures": []
+   }
+  },
+  "calibration_disclosed": {
+   "pass": true,
+   "compared": 8,
+   "measured": {
+    "preregistered_calibration": "failed (as disclosed)",
+    "entries_failing": [
+     [
+      "-1",
+      "Im"
+     ],
+     [
+      "-1",
+      "Re"
+     ],
+     [
+      "-2",
+      "Re"
+     ],
+     [
+      "0",
+      "Im"
+     ],
+     [
+      "0",
+      "Re"
+     ]
+    ],
+    "R_over_16pi2_analytic_D420_eps-3": 3.0,
+    "R_is_the_producer_C1_reference": true
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 82,
+   "measured": {
+    "files": 82,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 63,
+   "measured": {
+    "names_or_ids_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D141",
+    "eps^0",
+    "metric_with_colour",
+    "Re"
+   ],
+   "change": "x (1 + 1e-6)",
+   "check_that_must_fail": "release_rule, transfer_relation and sums_and_colour, for that graph only",
+   "release_rule_graphs": [
+    "D141"
+   ],
+   "transfer_relation_graphs": [
+    "D141"
+   ],
+   "sums_and_colour_graphs": [
+    "D141"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_graph": {
+   "target": "D142",
+   "change": "every value times -1, allowances unchanged",
+   "check_that_must_fail": "independent_transfers and transfer_relation, for that graph only (sums cannot see it)",
+   "independent_transfers_graphs": [
+    "D142"
+   ],
+   "transfer_relation_graphs": [
+    "D142"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "substitute_reviewer_values": {
+   "target": "D420",
+   "change": "the reviewer's (more precise) values in place of the producer's, producer's allowances kept, colour applied",
+   "check_that_must_fail": "release_rule, for that graph only (colour x total still passes: only the release rule keeps the producer's values)",
+   "release_rule_graphs": [
+    "D420"
+   ],
+   "sums_and_colour_graphs": [],
+   "failed_for_stated_reason": true
+  },
+  "wrong_colour": {
+   "target": "D421",
+   "change": "colour -4/9 (the census value) instead of -8/9",
+   "check_that_must_fail": "sums_and_colour (colour and colour x total), for that graph only",
+   "sums_and_colour_graphs": [
+    "D421"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "widen_precision_allowance": {
+   "target": [
+    "D420",
+    "eps^0",
+    "total",
+    "aIm"
+   ],
+   "change": "x 1.01 (relative allowance 5.04e-4 > 5.0e-4)",
+   "check_that_must_fail": "precision_label and release_rule, for that graph only",
+   "precision_label_graphs": [
+    "D420"
+   ],
+   "release_rule_graphs": [
+    "D420"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "F1_allowance_dropped": {
+   "target": [
+    "D139",
+    "eps^-3",
+    "longW_with_colour",
+    "aRe, aIm"
+   ],
+   "change": "1e-40 instead of 2|value|",
+   "check_that_must_fail": "analytic_zero and release_rule, for that graph only",
+   "analytic_zero_graphs": [
+    "D139"
+   ],
+   "release_rule_graphs": [
+    "D139"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_producer_byte": {
+   "target": "producer/runs/v5/transfer-v5b.json",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "producer/runs/v5/transfer-v5b.json",
+    "producer_transfers:producer/runs/v5/transfer-v5b.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_reviewer_value": {
+   "target": [
+    "D421",
+    "eps^0",
+    "Re"
+   ],
+   "change": "x (1 + 1e-9) in the record extract's reviewer values",
+   "check_that_must_fail": "review_files, for that graph only",
+   "failures": [
+    "D421"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 16,
+  "checks_passed": 16,
+  "values_compared": 2400,
+  "controls": 8,
+  "controls_failed_for_stated_reason": 8
+ }
+}

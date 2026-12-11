@@ -1,0 +1,1257 @@
+{
+ "schema": "qqbar-nl0-wp6-pentagon-bubbles/record-extract/1",
+ "source_record": {
+  "role": "review_transfers",
+  "name": "wp6-qqbar-nl0-transfers-8-independent.json",
+  "sha256": "28e0f9e4e74bfaf069c87ce704915574ac6d00f139c02d757edfd36bb8d80917"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name (it carries account labels) -> '<quota receipt>'",
+  "the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "failed_or_unmet_first": [
+   {
+    "item": "own direct run d2-D053 (N=300007, seed 9069): TENSION by the pre-registered rule",
+    "status": "attributed to the reviewer route, not to the producer; resolved by follow-up (post hoc, disclosed in PREREGISTER-followup.txt)",
+    "detail": "metric eps^0 Re |direct - transfer| = 1.06 x (a + 3 sigma). Its implied host integral is -8.99646e-5, while three other runs of the same outer integral give -8.99606e-5: my d1-D139 (N=1e6), my earlier b4-D107, and the producer's released D107. That is ~60 of that run's own sigma. All 16 random shifts cluster tightly (spread 2.8e-10) about the wrong value, so it is a bias, not noise: this run's pilot chose Cheng-Wu weights kappa = (2.03, 0.35, 1.61, 0.59, 0.42). Follow-up d3-D053 (N=1000003, seed 31337, fresh kappa pilot) agrees with the producer's transfer to |d|/a = 0.00 on total at every order. Lesson for my route: the random-shift sigma does not detect a kappa- or contour-dependent bias; only redundancy does. The earlier penta-bubble review leaned on the same kind of redundancy (b2 vs b4 runs)."
+   },
+   {
+    "item": "the producer A2 as first coded failed; amendment written after seeing the result",
+    "status": "process finding; amendment judged legitimate; host identity independently established",
+    "detail": "the census host_cycle is a cyclic listing whose start vertex and direction come from the census walker. Comparing it up to rotation and reversal is the correct equivalence for an undirected cycle. the producer also kept the host_props comparison (momenta, masses, powers), and that is what pins the host. Independently, my parser walks X's own edges by fermion flow. Light and top strings, the vertex sequence and boson attachments, the outer-loop momenta, masses and powers, the plain-gluon momentum and the Ward signs at the dressed vertices are identical to the host's with dressed-momentum sign +1. So at the level that enters the integrand there is no reversal, and no orientation sign or factor. The weight ratio X/Q is exactly +1 (ghost) and -1/2 (gluon), as the loop sign and symmetry factor require."
+   },
+   {
+    "item": "the producer relation check A3 does not cover pentagon hosts",
+    "status": "covered by this review (D)",
+    "detail": "all 8 transfer graphs were evaluated directly from their own route data with my penta-bubble route, my own derived kernel and colour. All PASS (D053 via the follow-up). Limit: both routes integrate the bubble analytically (kernel x outer integral). A fully unintegrated two-loop evaluation was not done."
+   },
+   {
+    "item": "inherited host-allowance caveats",
+    "status": "label",
+    "detail": "the allowances are the released host allowances propagated exactly by a linear map, so they are conservative relative to the host allowances by the triangle inequality (rho and C_Q are real, Re and Im separate). They inherit host-release F3: most of each host allowance comes from sectors with a single convergence step. The empirical anchor here is max |direct - transfer|/a = 0.49 over all non-F1 entries of all 8 graphs."
+   }
+  ],
+  "schema": "wp6-qqbar-nl0-transfers-8-independent/1",
+  "reviewer": "Claude Opus 5.5 (claude-opus-5-5), fresh context, independent account; also reviewed the D107-D110 host release (qqbar-nl1-penta-bubbles-independent.json, c5c801ae...)",
+  "subject": {
+   "file": "<private directory>/milestones/wp6-qqbar-nl0-transfers-8.json",
+   "sha256": "70a228570eb7f376f04bbf9ff4276903977ae1017ae74b1337eefdb88c8b80f6",
+   "producer": "the producer"
+  },
+  "verdict": "PASS-WITH-FINDINGS",
+  "release_table_counts": {
+   "release": 0,
+   "release_with_label": 8,
+   "withhold": 0
+  },
+  "release_table": {
+   "D053": {
+    "decision": "release-with-label",
+    "host": "D107",
+    "bubble": "ghost",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d3/D053",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D054": {
+    "decision": "release-with-label",
+    "host": "D108",
+    "bubble": "ghost",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d1/D054",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D055": {
+    "decision": "release-with-label",
+    "host": "D109",
+    "bubble": "ghost",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d2/D055",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D056": {
+    "decision": "release-with-label",
+    "host": "D110",
+    "bubble": "ghost",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d1/D056",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D139": {
+    "decision": "release-with-label",
+    "host": "D107",
+    "bubble": "gluon",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d1/D139",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D140": {
+    "decision": "release-with-label",
+    "host": "D108",
+    "bubble": "gluon",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d2/D140",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D141": {
+    "decision": "release-with-label",
+    "host": "D109",
+    "bubble": "gluon",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d1/D141",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   },
+   "D142": {
+    "decision": "release-with-label",
+    "host": "D110",
+    "bubble": "gluon",
+    "H": true,
+    "K": true,
+    "colour": true,
+    "R": true,
+    "D": "PASS",
+    "D_run": "d2/D142",
+    "label": "package label kept (GAUGE-DEPENDENT SUBSET, single Feynman-gauge graphs, archived 500 GeV only, exact-relation transfer from released n_l^1 hosts). Add: allowance = host allowance propagated exactly by the linear map (an estimate, not a bound; inherits host-release finding F3); longW eps^-3 is analytically zero, the shipped value is propagated host noise of a zero with allowance 2|value|; independently confirmed by a direct evaluation from the graph's own route (this review)."
+   }
+  },
+  "preregistration": {
+   "file": "<private directory>/PREREGISTER.txt",
+   "sha256": "3f3bac3f4b3870aeaf2ba992eb581f8adfb14f30654c115c7ab5b2279f1f3057",
+   "followup": "<private directory>/PREREGISTER-followup.txt",
+   "followup_sha256": "c0ef5db573c9771511f1433b60ceb55136f61841d8afd20e97d4c1576ea3b56a"
+  },
+  "independence": "the producer code (transfer_v5.py, transfer_nl0.py, kernel, census walker) neither imported nor run. Own code: src/xgraph.py and src/hosts.py (route parser), src/kernel.py (self-energy derivation), src/recompute.py, src/run3.py (drives my earlier penta-bubble route on X's own edges), src/compare.py. Inputs used from the producer: the transfer record (compared against), the released host values (c4f8872 copy) and the public rho (compared against my derivation).",
+  "H_host_identity": {
+   "pass_": true,
+   "host_copies_identical_across_inventories": {
+    "5fc4953de640d93c3a63d5e6da35d5b3": {
+     "ok": true,
+     "names": {
+      "nl1active": "D423",
+      "native-one": "D108"
+     }
+    },
+    "78dbb31fe6c47400a8590f0c3b1b6547": {
+     "ok": true,
+     "names": {
+      "nl1active": "D425",
+      "native-one": "D110"
+     }
+    },
+    "e5b7ba44f2f025620a19cae1719f3aed": {
+     "ok": true,
+     "names": {
+      "nl1active": "D424",
+      "native-one": "D109"
+     }
+    },
+    "e5f45ebef02eda123878b2865f85a8e5": {
+     "ok": true,
+     "names": {
+      "nl1active": "D422",
+      "native-one": "D107"
+     }
+    }
+   },
+   "wrong_host_control": "each X matches no other host (assert passed)",
+   "per_graph": {
+    "D053": {
+     "X": {
+      "name": "D053",
+      "id": "9bffbbda8d802ee41aecd343ad72d567",
+      "kind": "ghost",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       1,
+       2,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D107",
+      "id": "e5f45ebef02eda123878b2865f85a8e5",
+      "claimed": "D107",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       1,
+       2,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": 1.0,
+     "expected": 1.0,
+     "ok": true
+    },
+    "D054": {
+     "X": {
+      "name": "D054",
+      "id": "aff01bb529b2333ea225eac7e63eb05d",
+      "kind": "ghost",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       1,
+       2,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D108",
+      "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+      "claimed": "D108",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       1,
+       2,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": 1.0,
+     "expected": 1.0,
+     "ok": true
+    },
+    "D055": {
+     "X": {
+      "name": "D055",
+      "id": "1a7b95d36dc8726a1a4403ebf9d0efcd",
+      "kind": "ghost",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D109",
+      "id": "e5b7ba44f2f025620a19cae1719f3aed",
+      "claimed": "D109",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": 1.0,
+     "expected": 1.0,
+     "ok": true
+    },
+    "D056": {
+     "X": {
+      "name": "D056",
+      "id": "2800a2ee8def4de81c30ec65e5d1f227",
+      "kind": "ghost",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       2,
+       1,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D110",
+      "id": "78dbb31fe6c47400a8590f0c3b1b6547",
+      "claimed": "D110",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       2,
+       1,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": 1.0,
+     "expected": 1.0,
+     "ok": true
+    },
+    "D139": {
+     "X": {
+      "name": "D139",
+      "id": "8f56bb4409a0005e53f05a0697b3e371",
+      "kind": "gluon",
+      "weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+      "ext": [
+       4,
+       3,
+       2,
+       1,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D107",
+      "id": "e5f45ebef02eda123878b2865f85a8e5",
+      "claimed": "D107",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       1,
+       2,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": -0.5,
+     "expected": -0.5,
+     "ok": true
+    },
+    "D140": {
+     "X": {
+      "name": "D140",
+      "id": "ce1abf92fd30204872570269fca5ba9f",
+      "kind": "gluon",
+      "weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+      "ext": [
+       3,
+       4,
+       2,
+       1,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D108",
+      "id": "5fc4953de640d93c3a63d5e6da35d5b3",
+      "claimed": "D108",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       1,
+       2,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": -0.5,
+     "expected": -0.5,
+     "ok": true
+    },
+    "D141": {
+     "X": {
+      "name": "D141",
+      "id": "20e83e90f650e2f6f95838a9016da091",
+      "kind": "gluon",
+      "weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+      "ext": [
+       4,
+       3,
+       1,
+       2,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D109",
+      "id": "e5b7ba44f2f025620a19cae1719f3aed",
+      "claimed": "D109",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       6,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": -0.5,
+     "expected": -0.5,
+     "ok": true
+    },
+    "D142": {
+     "X": {
+      "name": "D142",
+      "id": "50c4d3f87ef7dd842161615acf117b1b",
+      "kind": "gluon",
+      "weight": "ExternalFermionOrderingSign(-1)/AutG(2)",
+      "ext": [
+       3,
+       4,
+       1,
+       2,
+       0
+      ]
+     },
+     "Q": {
+      "name": "D110",
+      "id": "78dbb31fe6c47400a8590f0c3b1b6547",
+      "claimed": "D110",
+      "kind": "quark",
+      "weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(-1)/AutG(1)",
+      "ext": [
+       5,
+       6,
+       2,
+       1,
+       0
+      ]
+     },
+     "l_sign_mapping": [
+      1
+     ],
+     "weight_ratio": -0.5,
+     "expected": -0.5,
+     "ok": true
+    }
+   },
+   "census_listing": "D139 census cycle (q,g,t,t,g*) with legs (p2,p1,-pt,-pH,-ptb) vs D107 (g*,t,t,g,q) with (p2,-ptb,-pH,-pt,p1); host_props identical; a dihedral relisting"
+  },
+  "K_kernel": {
+   "pass_": true,
+   "per_rho": {
+    "gluon loop/rho_g": {
+     "public": "-3*(12*eps - 19)/(8*(eps - 1))",
+     "mine": "-3*(12*eps - 19)/(8*(eps - 1))",
+     "equal": true
+    },
+    "gluon loop/rho_L": {
+     "public": "-3*(7*eps - 11)/(4*(eps - 1))",
+     "mine": "-3*(7*eps - 11)/(4*(eps - 1))",
+     "equal": true
+    },
+    "ghost loop/rho_g": {
+     "public": "3/(8*(eps - 1))",
+     "mine": "3/(8*(eps - 1))",
+     "equal": true
+    },
+    "ghost loop/rho_L": {
+     "public": "3/4",
+     "mine": "3/4",
+     "equal": true
+    },
+    "internal_checks": {
+     "quark_transverse": true,
+     "gl_plus_gh_transverse": true,
+     "gluon_alone_transverse": false,
+     "brst_6r": true
+    }
+   },
+   "method": "P&S Feynman rules (3-gluon vertex, ghost vertex -g f p_out, quark vertex); closed-loop -1 for quark and ghost; 1/2 for the gluon loop; reduction mod scaleless integrals in D dims (sympy exact). rho = C_A alpha_X/(T_F alpha_Q), with Pi = B[alpha g l^2 + beta l l]. The gluon loop alone is not transverse (beta != -alpha), so the separate metric and longW rho are required; the producer applies them separately.",
+   "rho_series": {
+    "ghost/metric": [
+     "-3/8",
+     "-3/8",
+     "-3/8",
+     "-3/8",
+     "-3/8"
+    ],
+    "ghost/longW": [
+     "3/4",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "gluon/metric": [
+     "-57/8",
+     "-21/8",
+     "-21/8",
+     "-21/8",
+     "-21/8"
+    ],
+    "gluon/longW": [
+     "-33/4",
+     "-3",
+     "-3",
+     "-3",
+     "-3"
+    ]
+   }
+  },
+  "colour": {
+   "pass_": true,
+   "per_graph": {
+    "D053": {
+     "C_X": 7.0,
+     "C_Q": 1.1666666666666672,
+     "C_Q_released": 1.1666666666666667
+    },
+    "D054": {
+     "C_X": -2.0000000000000018,
+     "C_Q": -0.33333333333333326,
+     "C_Q_released": -0.3333333333333333
+    },
+    "D055": {
+     "C_X": -2.0000000000000018,
+     "C_Q": -0.33333333333333326,
+     "C_Q_released": -0.3333333333333333
+    },
+    "D056": {
+     "C_X": 7.0,
+     "C_Q": 1.1666666666666672,
+     "C_Q_released": 1.1666666666666667
+    },
+    "D139": {
+     "C_X": 7.0,
+     "C_Q": 1.1666666666666672,
+     "C_Q_released": 1.1666666666666667
+    },
+    "D140": {
+     "C_X": -2.0000000000000018,
+     "C_Q": -0.33333333333333326,
+     "C_Q_released": -0.3333333333333333
+    },
+    "D141": {
+     "C_X": -2.0000000000000018,
+     "C_Q": -0.33333333333333326,
+     "C_Q_released": -0.3333333333333333
+    },
+    "D142": {
+     "C_X": 7.0,
+     "C_Q": 1.1666666666666672,
+     "C_Q_released": 1.1666666666666667
+    }
+   },
+   "note": "explicit SU(3) (Gell-Mann, f from traces, f f = C_A delta checked) on X's own strings. C_X = 6 C_Q: 7 (D053, D056, D139, D142) and -2 (D054, D055, D140, D141). These include the bubble colour C_A delta; the census qq0 colour label (e.g. 7/2 for D053) uses a different split and is not used in any value."
+  },
+  "R_recompute": {
+   "pass_": true,
+   "worst_rel_to_max_total": 6.469583703049775e-16,
+   "allowance_rule_worst_rel": 6.977292154813376e-16,
+   "per_graph": {
+    "D053": {
+     "rel_to_max_total": 6.469583703049775e-16,
+     "allowance_max_rel_diff": 6.05431174436776e-16
+    },
+    "D054": {
+     "rel_to_max_total": 2.939235240944001e-16,
+     "allowance_max_rel_diff": 3.775932657356942e-16
+    },
+    "D055": {
+     "rel_to_max_total": 3.120288470966825e-16,
+     "allowance_max_rel_diff": 4.2092172716586596e-16
+    },
+    "D056": {
+     "rel_to_max_total": 5.169003925644927e-16,
+     "allowance_max_rel_diff": 6.977292154813376e-16
+    },
+    "D139": {
+     "rel_to_max_total": 3.4351984829468244e-16,
+     "allowance_max_rel_diff": 6.440889416252883e-16
+    },
+    "D140": {
+     "rel_to_max_total": 2.07376272763924e-16,
+     "allowance_max_rel_diff": 2.5368987420735967e-16
+    },
+    "D141": {
+     "rel_to_max_total": 2.1596969206141194e-16,
+     "allowance_max_rel_diff": 2.1753841427768057e-16
+    },
+    "D142": {
+     "rel_to_max_total": 3.597434005721833e-16,
+     "allowance_max_rel_diff": 6.412224625211519e-16
+    }
+   },
+   "charts": "the shipped chart only (raw, mu^2 = 1, archived500), parts metric, longW, total, orders -3..0, Re/Im and allowances",
+   "truncation": "the host eps^-4 is exactly 0 in my route (structural), so the Cauchy product at n = -3 is complete"
+  },
+  "D_direct": {
+   "rule": "|direct - transfer| <= a_transfer + 3 sigma_direct per part/order/component (pre-registered)",
+   "runs": {
+    "d1/D054": {
+     "verdict": "PASS",
+     "N_metric": 1000003,
+     "seed": 9018,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": 0,
+      "comp": "Im",
+      "value": 0.4855
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": -1.0132962503774589e-23,
+       "a": 2.0265925007549178e-23
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": -1.656084518048874e-23,
+       "a": 3.312169036097748e-23
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 9.664255341456018e-06,
+       "sigma_direct": 2.3621577484228564e-13,
+       "transfer": 9.664432186435481e-06,
+       "a": 6.117504059971028e-09,
+       "absdiff_over_a": 0.0289
+      },
+      {
+       "comp": "Im",
+       "direct": -1.1527094421682837e-05,
+       "sigma_direct": 2.558712878521298e-13,
+       "transfer": -1.1527256280205143e-05,
+       "a": 4.381408186684098e-09,
+       "absdiff_over_a": 0.0369
+      }
+     ]
+    },
+    "d1/D056": {
+     "verdict": "PASS",
+     "N_metric": 1000003,
+     "seed": 9052,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": -1,
+      "comp": "Im",
+      "value": 0.0559
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": -3.8058924642153365e-23,
+       "a": 7.611784928430673e-23
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": -5.754075136071999e-23,
+       "a": 1.1508150272143998e-22
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 3.1579614757782146e-05,
+       "sigma_direct": 7.776487500771484e-12,
+       "transfer": 3.1579635148502806e-05,
+       "a": 4.0154829211581815e-09,
+       "absdiff_over_a": 0.0051
+      },
+      {
+       "comp": "Im",
+       "direct": -3.932824380034042e-05,
+       "sigma_direct": 5.537650861799001e-12,
+       "transfer": -3.932825555276942e-05,
+       "a": 6.660878984046031e-09,
+       "absdiff_over_a": 0.0018
+      }
+     ]
+    },
+    "d1/D139": {
+     "verdict": "PASS",
+     "N_metric": 1000003,
+     "seed": 9001,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": 0,
+      "comp": "Im",
+      "value": 0.4357
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": 3.8812865304636595e-22,
+       "a": 7.762573060927319e-22
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": 6.369290716658313e-22,
+       "a": 1.2738581433316626e-21
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 0.0007496000100250034,
+       "sigma_direct": 4.6210054659276196e-11,
+       "transfer": 0.0007496000268798095,
+       "a": 2.6450291823984078e-08,
+       "absdiff_over_a": 0.0006
+      },
+      {
+       "comp": "Im",
+       "direct": -0.0009468467033459635,
+       "sigma_direct": 4.002421659610022e-11,
+       "transfer": -0.0009468467494973746,
+       "a": 1.09647703374494e-08,
+       "absdiff_over_a": 0.0042
+      }
+     ]
+    },
+    "d1/D141": {
+     "verdict": "PASS",
+     "N_metric": 1000003,
+     "seed": 9035,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": -1,
+      "comp": "Im",
+      "value": 0.0554
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": 1.1923463871363329e-22,
+       "a": 2.3846927742726657e-22
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": 1.7885195807044995e-22,
+       "a": 3.577039161408999e-22
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 0.0002110001189239144,
+       "sigma_direct": 2.834768935604376e-12,
+       "transfer": 0.00021100056734278956,
+       "a": 6.165510642860577e-08,
+       "absdiff_over_a": 0.0073
+      },
+      {
+       "comp": "Im",
+       "direct": -0.0002510074525632954,
+       "sigma_direct": 2.4358953598972906e-12,
+       "transfer": -0.00025100794517436426,
+       "a": 5.3223210626678584e-08,
+       "absdiff_over_a": 0.0093
+      }
+     ]
+    },
+    "d2/D053": {
+     "verdict": "TENSION",
+     "N_metric": 300007,
+     "seed": 9069,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 1.0616,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "metric",
+      "order": 0,
+      "comp": "Re",
+      "value": 1.121
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": -3.5284423004215087e-23,
+       "a": 7.056884600843017e-23
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": -5.790264287871194e-23,
+       "a": 1.1580528575742387e-22
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 3.010666173862334e-05,
+       "sigma_direct": 2.944499101279015e-11,
+       "transfer": 3.0104892607363754e-05,
+       "a": 1.5863506643860752e-09,
+       "absdiff_over_a": 1.1152
+      },
+      {
+       "comp": "Im",
+       "direct": -4.189672762747393e-05,
+       "sigma_direct": 3.0420036055524626e-11,
+       "transfer": -4.189613359412945e-05,
+       "a": 8.005681001210271e-10,
+       "absdiff_over_a": 0.742
+      }
+     ]
+    },
+    "d2/D055": {
+     "verdict": "PASS",
+     "N_metric": 300007,
+     "seed": 9103,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "metric",
+      "order": 0,
+      "comp": "Re",
+      "value": 0.0866
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": -1.08395126103303e-23,
+       "a": 2.16790252206606e-23
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": -1.625926891549545e-23,
+       "a": 3.25185378309909e-23
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 8.358044901871884e-06,
+       "sigma_direct": 4.201921571497794e-10,
+       "transfer": 8.358379654046936e-06,
+       "a": 3.866484166264747e-09,
+       "absdiff_over_a": 0.0866
+      },
+      {
+       "comp": "Im",
+       "direct": -1.0858466060287558e-05,
+       "sigma_direct": 5.439656874304568e-10,
+       "transfer": -1.085839280740407e-05,
+       "a": 3.291748928403199e-09,
+       "absdiff_over_a": 0.0223
+      }
+     ]
+    },
+    "d2/D140": {
+     "verdict": "PASS",
+     "N_metric": 300007,
+     "seed": 9086,
+     "nviol": [
+      1,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": 0,
+      "comp": "Im",
+      "value": 0.4357
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": 1.1146258754152048e-22,
+       "a": 2.2292517508304096e-22
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": 1.8216929698537615e-22,
+       "a": 3.643385939707523e-22
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 0.00023532374157804648,
+       "sigma_direct": 1.6207553043152698e-09,
+       "transfer": 0.00023531973916577945,
+       "a": 1.0344222050044296e-07,
+       "absdiff_over_a": 0.0387
+      },
+      {
+       "comp": "Im",
+       "direct": -0.0002614042289758523,
+       "sigma_direct": 1.576584127322317e-09,
+       "transfer": -0.0002614094076518952,
+       "a": 7.461127297317819e-08,
+       "absdiff_over_a": 0.0694
+      }
+     ]
+    },
+    "d2/D142": {
+     "verdict": "PASS",
+     "N_metric": 300007,
+     "seed": 9120,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "metric",
+      "order": 0,
+      "comp": "Re",
+      "value": 0.0671
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": 4.18648171063687e-22,
+       "a": 8.37296342127374e-22
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": 6.329482649679199e-22,
+       "a": 1.2658965299358397e-21
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 0.0007854162894510536,
+       "sigma_direct": 4.530505785352602e-09,
+       "transfer": 0.0007854121337200227,
+       "a": 6.20079251143807e-08,
+       "absdiff_over_a": 0.067
+      },
+      {
+       "comp": "Im",
+       "direct": -0.0009041495610613287,
+       "sigma_direct": 5.034563502917745e-09,
+       "transfer": -0.0009041462643326158,
+       "a": 1.156938778389505e-07,
+       "absdiff_over_a": 0.0285
+      }
+     ]
+    },
+    "d3/D053": {
+     "verdict": "PASS",
+     "N_metric": 1000003,
+     "seed": 31337,
+     "nviol": [
+      0,
+      0
+     ],
+     "worst_ratio_to_bound": 0.5,
+     "worst_absdiff_over_a_excluding_F1": {
+      "part": "longW",
+      "order": 0,
+      "comp": "Im",
+      "value": 0.4855
+     },
+     "F1_longW_em3": [
+      {
+       "comp": "Re",
+       "direct": 0.0,
+       "transfer": -3.5284423004215087e-23,
+       "a": 7.056884600843017e-23
+      },
+      {
+       "comp": "Im",
+       "direct": 0.0,
+       "transfer": -5.790264287871194e-23,
+       "a": 1.1580528575742387e-22
+      }
+     ],
+     "total_eps0": [
+      {
+       "comp": "Re",
+       "direct": 3.010488958337575e-05,
+       "sigma_direct": 1.7007404656664534e-12,
+       "transfer": 3.0104892607363754e-05,
+       "a": 1.5863506643860752e-09,
+       "absdiff_over_a": 0.0019
+      },
+      {
+       "comp": "Im",
+       "direct": -4.1896130565788995e-05,
+       "sigma_direct": 1.8475127398188878e-12,
+       "transfer": -4.189613359412945e-05,
+       "a": 8.005681001210271e-10,
+       "absdiff_over_a": 0.0038
+      }
+     ]
+    }
+   },
+   "note": "direct = C_X x kappa_P(eps) x [my route on X's own edges, colour stripped, x b'(eps)], with kappa_P = rho_P/6 from my derivation. d1: N = 1000003, R = 16, 40-candidate kappa pilot. d2: N = 300007, R = 16, 16-candidate pilot. d3: the D053 follow-up. d2-D140 metric had 1 deformation-check violation and still passes. All 4 pentagon hosts are covered at N = 1e6."
+  },
+  "A_allowances": {
+   "honest": true,
+   "reasons": [
+    "exact linear map with real coefficients: if |dV_Q| <= a_Q per component and order, then |dV_X| <= the propagated sum (triangle inequality)",
+    "the rho series is exact rational, and every order the shipped orders need exists in the host release; host eps^-4 = 0",
+    "empirical: max |direct - transfer|/a = 0.49 (non-F1 entries, all 8 graphs, accepted runs)",
+    "F1: the 8 longW eps^-3 entries (Re and Im) are propagated host noise of an exact zero (|value| ~ 1e-23 to 6e-22). Allowance = 2|value| covers zero in every case; my direct route gives exactly 0 there."
+   ],
+   "F1_entries": {
+    "D053": {
+     "value": [
+      -3.5284423004215087e-23,
+      -5.790264287871194e-23
+     ],
+     "allowance": [
+      7.056884600843017e-23,
+      1.1580528575742387e-22
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D054": {
+     "value": [
+      -1.0132962503774589e-23,
+      -1.656084518048874e-23
+     ],
+     "allowance": [
+      2.0265925007549178e-23,
+      3.312169036097748e-23
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D055": {
+     "value": [
+      -1.08395126103303e-23,
+      -1.625926891549545e-23
+     ],
+     "allowance": [
+      2.16790252206606e-23,
+      3.25185378309909e-23
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D056": {
+     "value": [
+      -3.8058924642153365e-23,
+      -5.754075136071999e-23
+     ],
+     "allowance": [
+      7.611784928430673e-23,
+      1.1508150272143998e-22
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D139": {
+     "value": [
+      3.8812865304636595e-22,
+      6.369290716658313e-22
+     ],
+     "allowance": [
+      7.762573060927319e-22,
+      1.2738581433316626e-21
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D140": {
+     "value": [
+      1.1146258754152048e-22,
+      1.8216929698537615e-22
+     ],
+     "allowance": [
+      2.2292517508304096e-22,
+      3.643385939707523e-22
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D141": {
+     "value": [
+      1.1923463871363329e-22,
+      1.7885195807044995e-22
+     ],
+     "allowance": [
+      2.3846927742726657e-22,
+      3.577039161408999e-22
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    },
+    "D142": {
+     "value": [
+      4.18648171063687e-22,
+      6.329482649679199e-22
+     ],
+     "allowance": [
+      8.37296342127374e-22,
+      1.2658965299358397e-21
+     ],
+     "covers_zero": true,
+     "ratio_allowance_to_value": [
+      2.0,
+      2.0
+     ]
+    }
+   },
+   "caveat": "the allowance is only as honest as the host allowance (an estimate, not a bound); inherits host-release F3. Total metric + longW added linearly: conservative."
+  },
+  "cpu": {
+   "unit": "CPU-s (user+sys) from rusage, GNU time ledger logs/ledger.txt",
+   "jobs": {
+    "hosts": 0.92,
+    "recompute": 1.83,
+    "smoke-D139-metric": 20.28,
+    "smoke-D054-long": 4.96,
+    "d1-D139-metric": 1625.96,
+    "d1-D139-long": 7.88,
+    "compare-d1-partial": 1.5,
+    "d1-D054-metric": 1671.76,
+    "d1-D054-long": 8.39,
+    "d1-D141-metric": 1702.62,
+    "d1-D141-long": 8.82,
+    "d1-D056-metric": 1527.64,
+    "d1-D056-long": 8.71,
+    "d2-D053-metric": 519.43,
+    "d2-D053-long": 9.52,
+    "d2-D140-metric": 462.36,
+    "d2-D140-long": 8.2,
+    "d2-D055-metric": 459.65,
+    "d2-D055-long": 8.46,
+    "d2-D142-metric": 477.67,
+    "d2-D142-long": 7.99,
+    "compare-final": 1.65,
+    "d3-D053-metric": 1507.82,
+    "d3-D053-long": 8.25,
+    "compare-d3": 1.57
+   },
+   "total_cpu_s": 10063.8,
+   "total_cpu_h": 2.796,
+   "budget_cpu_h": 6,
+   "pinning": "taskset -c 117-124; RAYON/OMP/BLAS threads 8; python -B"
+  },
+  "files": {
+   "<private directory>/PREREGISTER.txt": "3f3bac3f4b3870aeaf2ba992eb581f8adfb14f30654c115c7ab5b2279f1f3057",
+   "<private directory>/PREREGISTER-followup.txt": "c0ef5db573c9771511f1433b60ceb55136f61841d8afd20e97d4c1576ea3b56a",
+   "<private directory>/run.sh": "1480c9a6a50bbaebc0373f632563e5e423d6ab06e497e28e97e7039f30835c7c",
+   "<private directory>/py": "318c3a575764c80e3eceff05abe2c0e69cb7d41d9fcdbb98eb16082580aefd41",
+   "<private directory>/batch1.sh": "342c377960196899ade1c47c837839682c10815497f62647abd8bd8092b11d31",
+   "<private directory>/src/xgraph.py": "7d8cc2a459819bc4f0a505ec4a0993963b67aae7577572a588b95340cccb30a7",
+   "<private directory>/src/hosts.py": "14ca9b9db5933fbe7ca8d4d916abeebe8eb36ed90a029473b22b48bf200c7e30",
+   "<private directory>/src/kernel.py": "7ca278627c5b537d67d8736bacac39964ed28ec2c4737e0b39bc1cb0c6c8b26d",
+   "<private directory>/src/recompute.py": "519df904f846ead74d89d17c587692666f6d1de44247dbbdaf309e4079df9d33",
+   "<private directory>/src/run3.py": "94e99fb8b107215d6364bedbd0852183315aeade1248fe7647b1b71121b837b2",
+   "<private directory>/src/compare.py": "897b41b0f359b528a5507c8848936fd071c28ab7da5eaeacbdd48998a9884667",
+   "<private directory>/src/record.py": "f5883cd62d71e285fece9403d56c7f84e57082ae9f5946ee219a6f32305eddb5",
+   "<private directory>/out/hosts.json": "1c4422a46b8dd0e7a40a2b45741a426bc6c9ab7e80eb13668ef07f93aaa418b3",
+   "<private directory>/out/recompute.json": "986fa22b67c10fd6892b79649249254cb530952e2ef396a28e28240b40e928e0",
+   "<private directory>/out/compare-d1-d2.json": "7f759dc553a4fb2851fca7ffa76e12a8d90a0c11077b6d08e709cd68d394e706",
+   "<private directory>/out/compare-d3.json": "f532e1708db6113734b12d622637ccb56ccf3c0ffac94717a5677e76b9e95367",
+   "<private directory>/out/compare-d1.json": "209874f442de620343a04cf797288dd7d26a238450f577123cf2393b5fad2392"
+  },
+  "superseded_but_kept": [
+   "out/compare-d1.json (partial, D139 only)",
+   "out/smoke-*.json",
+   "out/d2-D053-*.json (biased run, kept as evidence)"
+  ],
+  "no_deletion_commit_push_post": true,
+  "content_sha256": "9a987999f04ffbb1e0dad19181276e0e63f2dd58b580c9a6012e5874b9d16f24"
+ }
+}

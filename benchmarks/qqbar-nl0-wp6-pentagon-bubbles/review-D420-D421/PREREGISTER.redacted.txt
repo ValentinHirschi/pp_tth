@@ -1,0 +1,53 @@
+# Redacted copy of the reviewer's file PREREGISTER.txt (sha256 of the original: be4d1a2aef3f33d6e5ed7e95449b41531574911490b08703429093f8b5471108). Redaction rule: a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed | a path under a private file-system root -> '<private path>' | the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>' | a quota-receipt file name (it carries account labels) -> '<quota receipt>' | the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer' | the account name after the model name, and any other account name -> removed | the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account' | the at-sign -> ' at '
+
+PRE-REGISTRATION: independent review of W/milestones/wp6-qqbar-nl0-D420-D421.json (sha256 5c489f5b..., producer the producer)
+Reviewer:claude-opus-5-5 (fresh context; also reviewed D107-D110 and the 8 WP6 transfers).
+Written before any value of mine for D420/D421 exists. the producer code (pySecDec packages, export.py, fix_export.py, prod_q.py) is not used.
+
+ROUTE (independent of the producer's R-PSD and of their kernel route):
+  My existing penta-bubble library (<private directory> model.py Clifford HV numerator, own Feynman-parameter
+  tensor formula, own sector decomposition with t-space contour deformation, Cheng-Wu weights, Korobov-3 rank-1 lattice
+  QMC with random shifts). It is driven by a short new driver, which writes no new numerator or integration code:
+    - build the D107 (for D420) / D108 (for D421) one-loop numerator with the plain gluon (power 1);
+    - move the power 1+eps onto the light-quark propagator (k+p1). The Feynman-parameter numerator polynomials
+      do not depend on the powers;
+    - multiply by my kernel b_q(eps) instead of b'(eps).
+  Kernel (own derivation, P&S rules): -i Sigma = g^2 C_F (D-2)/2 pslash B_M, B_M = i G(eps)(-p^2)^-eps/(16 pi^2).
+  Then S(-i Sigma)S = b_q x [i pslash/p^2] (-p^2)^-eps, with b_q = -(1-eps) G(eps)/(16 pi^2) and
+  G = Gamma(eps) Gamma(1-eps)^2/Gamma(2-2eps). The same rules reproduce the released b' of the dressed gluon.
+  Massless Sigma is proportional to pslash, so there is a metric part only.
+  Colour stripped. Colour checked separately: C_F x (released one-loop host colour / T_F).
+  Settings differ from the producer in every respect: decomposition (own iterated, not pySecDec geometric), contour, QMC lattice
+  and periodisation, and seeds. Two independent runs per graph, N = 1000003, R = 16, different seeds and
+  independent 40-candidate kappa pilots.
+  Redundancy rule (lesson from my D053 bias): if the two runs differ by more than 5 sigma_comb at any order or
+  component, a third run (new seed and pilot) decides by majority, and the outlier is reported. Otherwise mine is the
+  sigma-weighted mean, with sigma_mine = max(sigma_mean, |run1 - run2|/2).
+  Calibration before comparing values: my nu = 1 one-loop D107 (b = 1, no eps power) against the producer's C1 reference R
+  (NinjaRS), orders -2..0. Pass if |d| <= 3 sigma_mine + 1e-6 relative. A failure stops the comparison until it is
+  explained.
+
+IDENTITY (structure only, done before this file; out/structure*.json):
+  - D420 and D421 stable ids, cell qqbar-two_loop_born-0 and family gauge-cross-line-planar from remaining-inventory.
+  - The one-loop outer graph after collapsing the self-energy equals D107/D110 (D420) and D108/D109 (D421).
+  - C-image self-conjugate with the dressed line marked.
+  - Weight ExternalFermionOrderingSign(-1)/AutG(1), with no loop sign.
+
+PASS RULE (per graph, order eps^-3..eps^0, Re and Im):
+  agree   : |mine - the producer| <= a_producer + 3 sigma_mine
+  tension : <= 3 (a_producer + 3 sigma_mine)
+  FAIL    : beyond.
+  The eps^-4 order must be 0 in mine (the producer: C3).
+ALLOWANCE TEST: r = |mine - the producer| / a_producer for every entry where 3 sigma_mine < 0.3 a_producer (mine resolves the producer's allowance).
+  honest           : max r <= 1;
+  under-covering   : some r > 1 (reported per entry);
+  very conservative: max r < 0.05 (reported, not a failure).
+VERDICT per graph:
+  pass                       : all entries agree, identity and colour OK, allowance honest, and the producer's per-order
+                               relative allowance <= 1e-4 at every order;
+  pass-with-precision-label  : as pass, but the producer's relative allowance > 1e-4 at some order (coarse). The label
+                               states the producer's per-order relative allowance and my reached precision;
+  fail                       : any FAIL entry, identity or colour mismatch, or an under-covering allowance that also
+                               fails the agree rule.
+BUDGET: <= 6 CPU-h rusage (ledger), taskset 8 cores (<= 16 allowed), threads 8, python -B, < 40 GB.
+written 2026-12-11T07:39:03Z

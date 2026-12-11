@@ -1,0 +1,1379 @@
+{
+ "schema": "qqbar-nl0-wp6-pentagon-bubbles/record-extract/1",
+ "source_record": {
+  "role": "producer_transfers",
+  "name": "wp6-qqbar-nl0-transfers-8.json",
+  "sha256": "70a228570eb7f376f04bbf9ff4276903977ae1017ae74b1337eefdb88c8b80f6"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name (it carries account labels) -> '<quota receipt>'",
+  "the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "wp6-qqbar-nl0-transfers-8/1",
+  "created_utc": "2026-12-11T06:54:59Z",
+  "worker_directory": "<private directory>/wp6",
+  "paths_relative_to": "repository root (pp_tth)",
+  "task": "coordinator v5 Part A (06:48Z): production record of the 8 q qbar n_l^0 WP6 relation transfers on the released D107-D110",
+  "label": "GAUGE-DEPENDENT SUBSET: single Feynman-gauge graphs; no sum of them is a physical quantity. archived 500 GeV only. Exact-relation transfer from released n_l^1 hosts, not an independent evaluation; allowance an estimate, not a bound",
+  "failed_or_unmet_first": [
+   {
+    "item": "A2 as first coded",
+    "status": "failed as coded; passes as amended (AMENDMENT-v5-1.md, written after seeing it)",
+    "detail": "the plain-list comparison of host cycle and legs failed for D139-D142: the census lists their host cycle reversed and rotated. Propagators (momenta, masses, powers), partner key and fixed family were identical. As amended (cyclic sequence up to rotation and reversal), all 8 pass; the wrong-host control fails for all 8. First output kept: <private directory>/wp6/runs/v5/transfer-v5.json"
+   },
+   {
+    "item": "no independent evaluation of these 8 graphs",
+    "status": "disclosed",
+    "detail": "the values are an exact-relation transfer from the released D107-D110. The relation is supported by: the WP5 batch-A review, which re-derived rho independently; and A3 here, which tests the per-bubble relation against directly computed gluon- and ghost-loop graphs on other (massless) hosts. A3 does not test the pentagon hosts themselves"
+   },
+   {
+    "item": "allowances are inherited estimates",
+    "status": "disclosed",
+    "detail": "a_X = |C_Q| sum_j |rho_j| a_Q from the released D107-D110 allowances (3 x the last grid-step difference per sector, summed; an estimate, not a bound; the release review F3 found them conservative, reviewer within 0.49 a). Largest total allowance / order scale: 5.3e-04 (D054, host D108)"
+   },
+   {
+    "item": "one event",
+    "status": "scope",
+    "detail": "archived 500 GeV only: the released hosts exist only there"
+   },
+   {
+    "item": "inherited from the host release",
+    "status": "disclosed",
+    "detail": "GAUGE-DEPENDENT SUBSET; TIRust control unmet for the hosts (library limitation, NinjaRS passes); host producer controls not independent of its route (F2), independence of the host values from the release review"
+   }
+  ],
+  "status": {
+   "all_checks_pass": true,
+   "graphs": [
+    "D053",
+    "D054",
+    "D055",
+    "D056",
+    "D139",
+    "D140",
+    "D141",
+    "D142"
+   ],
+   "recommendation": "release with the label above, after independent review"
+  },
+  "preregistration": {
+   "file": "<private directory>/wp6/PREREGISTRATION-v5.md",
+   "sha256": "918dca885d91b1e3c9989bbe6654272f6a2bc89e1746b7f79b3ec493923ab1ef",
+   "written_utc": "2026-12-11T06:52Z (before any v5 computation)",
+   "amendments": [
+    {
+     "file": "<private directory>/wp6/AMENDMENT-v5-1.md",
+     "sha256": "c1ba4107d6a029e788478e7271e8dde4fba07d47538568a96ba3ab75462bbca8",
+     "written_after_seeing": "A2 result"
+    }
+   ]
+  },
+  "inputs": {
+   "released_hosts": {
+    "package": "benchmarks/qqbar-nl1-penta-bubbles",
+    "file": "fixtures/release-values.json",
+    "commit": "c4f8872",
+    "git_blob": "17b34c193face930fe5bce2273bfb2823b5d3d99",
+    "sha256": "340b28206425aafc41b2e8b200f119076d210f1a94fbe5c93c36e71a72777de2",
+    "review": "PASS-WITH-FINDINGS (reviewer the reviewer); F1 fixed by the allowance rule only",
+    "local_copy": "<private directory>/wp6/runs/v5/release-values-c4f8872.json"
+   },
+   "rho": {
+    "package": "benchmarks/qqbar-bubble-wp5-nl0",
+    "file": "fixtures/conventions.json",
+    "commit": "c4f8872",
+    "git_blob": "5afe85434920b7d049c54b3a80d56c1174d44452",
+    "sha256": "1fa0085433c10ffdbd69798bc793db7549c12019d6a11cb7d8bfee3391e1f7d5",
+    "review_record": {
+     "name": "bubble-wp5-qqbar-batches-ab-independent.json",
+     "sha256": "95e6a364d8da11d984daf03510c4b931d57fe223169820e039539f73e986f4d0",
+     "verdict_A1_relation": "PASS"
+    },
+    "arithmetic": "src/transfer_nl0.py RHO (unchanged since the pilot record 8a4c1df8), checked equal to the public expressions (A1)"
+   },
+   "relation_check_source": {
+    "package": "benchmarks/massless-host-bubble-insertions",
+    "file": "results.json",
+    "commit": "c4f8872",
+    "git_blob": "0539c6847e8347901ff1b44a3472ecba785776b6",
+    "sha256": "7573258ead98430f5bf2ae265f623570ee2a0030f1725d1cf415db107fcb3c50"
+   },
+   "pilot_inputs_for_A0": "W/milestones/qqbar-nl1-penta-bubbles.json (handoff c775ec9c, values_archived500)"
+  },
+  "relation": {
+   "statement": "V_X^metric = rho_g(eps) C_Q V_Q^metric, V_X^long = rho_L(eps) C_Q V_Q^longW, V_X^total = V_X^metric + V_X^long; Q the released n_l^1 partner on the same host (one light flavour), C_Q its released colour, X the n_l^0 graph with colour included (C_A/T_F = 6 inside rho)",
+   "rho": {
+    "gluon_loop": {
+     "rho_g": "-3(19-12eps)/(8(1-eps))",
+     "rho_L": "-3(11-7eps)/(4(1-eps))"
+    },
+    "ghost_loop": {
+     "rho_g": "-3/(8(1-eps))",
+     "rho_L": "3/4"
+    },
+    "brst": "rho_g(gluon)+rho_g(ghost) = rho_L(gluon)+rho_L(ghost) = 6 r(eps), r = -(3D-2)/(4(D-2))"
+   },
+   "allowance": "a_X^P[n] = |C_Q| sum_j |rho_P[j]| a_Q^P[n-j], Re and Im separately; total = metric + long allowances added linearly",
+   "assumptions": [
+    "same host: X and Q share the light line, the top line, the tree part and the dressed gluon momentum (A2: fixed-label marked family, partner key, host propagators with momenta, masses and powers, tree, and the cyclic edge/leg sequence)",
+    "the inserted massless bubble enters only through the dressed gluon propagator: D_X^{mu nu} = i Col_X G(eps)[cg_X g^{mu nu}/(-k^2)^{1+eps} + cL_X k^mu k^nu/(-k^2)^{2+eps}]/(16 pi^2), exact in D = 4 - 2 eps (Feynman gauge, symmetry factor 1/2 and closed-loop signs included)",
+    "the released metric and longW parts of Q are exactly its g^{mu nu} and k^mu k^nu terms; the Ward reduction of the longW part is an identity on the host integrand and does not depend on the bubble, so rho_L applies to it",
+    "same scheme and observable as the release: HV, bare, Feynman gauge, raw measure mu^2 = 1, 2 sum B^* M; Q per light flavour, X n_l^0",
+    "rho is regular at eps = 0, so X has exactly the released orders eps^-3..eps^0"
+   ]
+  },
+  "checks": {
+   "A0_released_equals_pilot_inputs": {
+    "value_differences": [],
+    "allowance_changes": [
+     [
+      "D107",
+      "-3",
+      "longW"
+     ],
+     [
+      "D108",
+      "-3",
+      "longW"
+     ],
+     [
+      "D109",
+      "-3",
+      "longW"
+     ],
+     [
+      "D110",
+      "-3",
+      "longW"
+     ]
+    ],
+    "ok": true
+   },
+   "A1_rho_equals_public": {
+    "per_rho": {
+     "gluon_metric": {
+      "public": "-3*(12*eps - 19)/(8*(eps - 1))",
+      "equal_through_eps5": true
+     },
+     "gluon_longW": {
+      "public": "-3*(7*eps - 11)/(4*(eps - 1))",
+      "equal_through_eps5": true
+     },
+     "ghost_metric": {
+      "public": "3/(8*(eps - 1))",
+      "equal_through_eps5": true
+     },
+     "ghost_longW": {
+      "public": "3/4",
+      "equal_through_eps5": true
+     }
+    },
+    "brst_sum_equal": true,
+    "ok": true
+   },
+   "A2_host_identity": {
+    "ok": true,
+    "amended": true,
+    "first_run_ok": false
+   },
+   "A3_relation_where_both_sides_independent": {
+    "compared": 4160,
+    "fails": 0,
+    "first_fails": [],
+    "both_zero_entries": 96,
+    "worst_rel_to_max": 1.5144658433996724e-14,
+    "qqbar_graphs_failing": [],
+    "ok": true,
+    "what": "massless-host package (exact closed forms; route 2 independent code confirms every value): each directly computed gluon- or ghost-loop graph X against rho applied to its directly computed n_l^1 partner on the same host, 32 graphs (16 q qbar, 16 gg), 8 charts, metric and longitudinal, eps^-3..eps^1, 2Re/2Im; |X - T| <= u_X + sum_j |rho_j| u_Q",
+    "per_graph": {
+     "D0240 0b65691e": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0071",
+      "worst_rel_to_max": 5.274945026626295e-15
+     },
+     "D0245 10091a07": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0074",
+      "worst_rel_to_max": 6.279020735290227e-15
+     },
+     "D0610 20a8b524": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0313",
+      "worst_rel_to_max": 0.0
+     },
+     "D0607 2344bd8e": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0311",
+      "worst_rel_to_max": 0.0
+     },
+     "D031 237fbfb7": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D039",
+      "worst_rel_to_max": 2.1230326616881454e-15
+     },
+     "D022 2427145f": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D014",
+      "worst_rel_to_max": 1.80290706667935e-15
+     },
+     "D0518 26006646": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0073",
+      "worst_rel_to_max": 4.039766343665726e-15
+     },
+     "D049 36fb398c": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D106",
+      "worst_rel_to_max": 1.6206617151557715e-15
+     },
+     "D0512 43414d0e": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0074",
+      "worst_rel_to_max": 7.277047189560817e-15
+     },
+     "D092 5585351e": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D017",
+      "worst_rel_to_max": 1.4943129204764413e-15
+     },
+     "D100 64f0b0a3": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D037",
+      "worst_rel_to_max": 1.9616143631383927e-15
+     },
+     "D096 65e95bbf": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D032",
+      "worst_rel_to_max": 1.1377825733965943e-15
+     },
+     "D0511 71f59c63": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0075",
+      "worst_rel_to_max": 4.132658516876431e-15
+     },
+     "D0242 7949e340": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0069",
+      "worst_rel_to_max": 6.3466389377543e-15
+     },
+     "D0246 7f0c5135": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0073",
+      "worst_rel_to_max": 1.5144658433996724e-14
+     },
+     "D032 810feb0b": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D037",
+      "worst_rel_to_max": 2.1230326616881454e-15
+     },
+     "D0244 837fa5be": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0075",
+      "worst_rel_to_max": 5.621345612011918e-15
+     },
+     "D025 93695f99": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D017",
+      "worst_rel_to_max": 7.989889742855823e-16
+     },
+     "D0510 abb71018": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0069",
+      "worst_rel_to_max": 5.062143056924956e-15
+     },
+     "D0241 b7a8d978": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0070",
+      "worst_rel_to_max": 3.961676960602592e-15
+     },
+     "D123 c26c4be8": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D098",
+      "worst_rel_to_max": 2.066919682723828e-15
+     },
+     "D0504 c7cc4e51": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0070",
+      "worst_rel_to_max": 2.8797051572919144e-15
+     },
+     "D029 c9572838": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D032",
+      "worst_rel_to_max": 1.034178877470498e-15
+     },
+     "D0285 cc7bfbcc": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0313",
+      "worst_rel_to_max": 0.0
+     },
+     "D089 dbdd8dfa": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D014",
+      "worst_rel_to_max": 7.597689100364252e-16
+     },
+     "D095 dcf902cc": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D034",
+      "worst_rel_to_max": 1.1377825733965943e-15
+     },
+     "D028 dddbe947": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D034",
+      "worst_rel_to_max": 1.034178877470498e-15
+     },
+     "D0283 e3c9eb54": {
+      "channel": "gg",
+      "bubble": "ghost loop",
+      "partner": "D0311",
+      "worst_rel_to_max": 0.0
+     },
+     "D131 eb1e2990": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D106",
+      "worst_rel_to_max": 1.1204809570934432e-15
+     },
+     "D045 f157631c": {
+      "channel": "qqbar",
+      "bubble": "ghost loop",
+      "partner": "D098",
+      "worst_rel_to_max": 7.2837133803730085e-16
+     },
+     "D0503 f6809da6": {
+      "channel": "gg",
+      "bubble": "gluon loop",
+      "partner": "D0071",
+      "worst_rel_to_max": 6.997879537689585e-15
+     },
+     "D099 f83726cc": {
+      "channel": "qqbar",
+      "bubble": "gluon loop",
+      "partner": "D039",
+      "worst_rel_to_max": 1.9616143631383927e-15
+     }
+    }
+   },
+   "consistency_with_pilot_transfer_max_rel": 1.3804245261023582e-16
+  },
+  "negative_controls": {
+   "NA1_rho_swapped": {
+    "failed_as_required": true,
+    "fails": 3232,
+    "qqbar_graphs_failing": [
+     "D022",
+     "D025",
+     "D028",
+     "D029",
+     "D031",
+     "D032",
+     "D045",
+     "D049",
+     "D089",
+     "D092",
+     "D095",
+     "D096",
+     "D099",
+     "D100",
+     "D123",
+     "D131"
+    ],
+    "value_differences": null
+   },
+   "NA2_rho_L_zero": {
+    "failed_as_required": true,
+    "fails": 1408,
+    "qqbar_graphs_failing": [
+     "D022",
+     "D025",
+     "D028",
+     "D029",
+     "D031",
+     "D032",
+     "D089",
+     "D092",
+     "D095",
+     "D096",
+     "D099",
+     "D100"
+    ],
+    "value_differences": null
+   },
+   "NA3_rho_eps0_only": {
+    "failed_as_required": true,
+    "fails": 1888,
+    "qqbar_graphs_failing": [
+     "D022",
+     "D025",
+     "D028",
+     "D029",
+     "D031",
+     "D032",
+     "D045",
+     "D049",
+     "D089",
+     "D092",
+     "D095",
+     "D096",
+     "D099",
+     "D100",
+     "D123",
+     "D131"
+    ],
+    "value_differences": null
+   },
+   "NA4_inputs_perturbed": {
+    "failed_as_required": true,
+    "fails": null,
+    "qqbar_graphs_failing": null,
+    "value_differences": [
+     [
+      "D109",
+      "0",
+      "metric",
+      "value"
+     ]
+    ]
+   },
+   "NA5_A2_wrong_host": {
+    "what": "A2 with every graph paired to another host's partner",
+    "pairs_passing": [],
+    "failed_as_required": true
+   }
+  },
+  "graphs": {
+   "D053": {
+    "name": "D053",
+    "stable_id": "9bffbbda8d802ee41aecd343ad72d567",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "ghost loop",
+    "mode": "H3",
+    "fixed_family": "H1a7c23661e",
+    "cross_family": "X7825b3482d",
+    "host": "D107",
+    "host_stable_id": "e5f45ebef02eda123878b2865f85a8e5",
+    "host_colour_released": 1.1666666666666667,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -2.331968618608134e-08,
+       -1.381684529534763e-14,
+       4.308554258867282e-12,
+       5.3369803277658726e-12
+      ],
+      "-2": [
+       5.30114492054336e-07,
+       -1.9918991865817329e-07,
+       7.031406466874155e-11,
+       7.055088616623771e-11
+      ],
+      "-1": [
+       -5.470830292717728e-06,
+       4.283057008700325e-06,
+       3.0228691665523546e-10,
+       3.536780062822745e-10
+      ],
+      "0": [
+       3.388692208402536e-05,
+       -4.5230757368540555e-05,
+       1.5782135024750095e-09,
+       8.00299286563385e-10
+      ]
+     },
+     "longW": {
+      "-3": [
+       -3.5284423004215087e-23,
+       -5.790264287871194e-23,
+       7.056884600843017e-23,
+       1.1580528575742387e-22
+      ],
+      "-2": [
+       -1.736819610210954e-08,
+       -1.034157511058206e-17,
+       3.686172504298521e-15,
+       1.6099199748628218e-15
+      ],
+      "-1": [
+       3.9331331424277274e-07,
+       -1.5379653194519248e-07,
+       5.386877774250818e-13,
+       6.414482948897522e-14
+      ],
+      "0": [
+       -3.782029476661606e-06,
+       3.3346237744111022e-06,
+       8.137161911065664e-12,
+       2.688135576420999e-13
+      ]
+     },
+     "total": {
+      "-3": [
+       -2.3319686186081375e-08,
+       -1.3816845353250272e-14,
+       4.308554258937851e-12,
+       5.336980327881678e-12
+      ],
+      "-2": [
+       5.127462959522264e-07,
+       -1.9918991866851487e-07,
+       7.031775084124585e-11,
+       7.055249608621257e-11
+      ],
+      "-1": [
+       -5.077516978474955e-06,
+       4.129260476755132e-06,
+       3.0282560443266054e-10,
+       3.537421511117635e-10
+      ],
+      "0": [
+       3.0104892607363754e-05,
+       -4.189613359412945e-05,
+       1.5863506643860752e-09,
+       8.005681001210271e-10
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 3.786389168398959e-05,
+    "host_identity": {
+     "id_X": "9bffbbda8d802ee41aecd343ad72d567",
+     "id_Q": "e5f45ebef02eda123878b2865f85a8e5",
+     "bubble_X": "ghost loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": true,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D054": {
+    "name": "D054",
+    "stable_id": "aff01bb529b2333ea225eac7e63eb05d",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "ghost loop",
+    "mode": "H3",
+    "fixed_family": "H3055d5bd61",
+    "cross_family": "X7825b3482d",
+    "host": "D108",
+    "host_stable_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+    "host_colour_released": -0.3333333333333333,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -6.662556966608734e-09,
+       -5.1091464440188583e-14,
+       3.0544282103509227e-12,
+       1.0725650227798454e-11
+      ],
+      "-2": [
+       1.5414210293156242e-07,
+       -5.4004080309024126e-08,
+       1.2010246151395947e-10,
+       1.0827948729622345e-10
+      ],
+      "-1": [
+       -1.642315306071025e-06,
+       1.1654013581781005e-06,
+       1.0643647723094967e-09,
+       7.195786075936549e-10
+      ],
+      "0": [
+       1.0745012036910225e-05,
+       -1.2480005930036887e-05,
+       6.115179156566596e-09,
+       4.3813313828114386e-09
+      ]
+     },
+     "longW": {
+      "-3": [
+       -1.0132962503774589e-23,
+       -1.656084518048874e-23,
+       2.0265925007549178e-23,
+       3.312169036097748e-23
+      ],
+      "-2": [
+       -4.962341743459867e-09,
+       -2.954735401222e-18,
+       1.0531921440852918e-15,
+       4.599771352615016e-16
+      ],
+      "-1": [
+       1.1237523264079217e-07,
+       -4.3941866270054996e-08,
+       1.5391079355002338e-13,
+       1.832709419926421e-14
+      ],
+      "0": [
+       -1.0805798504747444e-06,
+       9.527496498317434e-07,
+       2.3249034044321677e-12,
+       7.680387265911648e-14
+      ]
+     },
+     "total": {
+      "-3": [
+       -6.662556966608744e-09,
+       -5.109146445674943e-14,
+       3.0544282103711886e-12,
+       1.0725650227831575e-11
+      ],
+      "-2": [
+       1.4917976118810256e-07,
+       -5.400408031197886e-08,
+       1.2010351470610355e-10,
+       1.0827994727335871e-10
+      ],
+      "-1": [
+       -1.5299400734302328e-06,
+       1.1214594919080455e-06,
+       1.0645186831030468e-09,
+       7.195969346878542e-10
+      ],
+      "0": [
+       9.664432186435481e-06,
+       -1.1527256280205143e-05,
+       6.117504059971028e-09,
+       4.381408186684098e-09
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.0005306990589318414,
+    "host_identity": {
+     "id_X": "aff01bb529b2333ea225eac7e63eb05d",
+     "id_Q": "5fc4953de640d93c3a63d5e6da35d5b3",
+     "bubble_X": "ghost loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": true,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D055": {
+    "name": "D055",
+    "stable_id": "1a7b95d36dc8726a1a4403ebf9d0efcd",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "ghost loop",
+    "mode": "H3",
+    "fixed_family": "Hf3fd4dd555",
+    "cross_family": "X7825b3482d",
+    "host": "D109",
+    "host_stable_id": "e5b7ba44f2f025620a19cae1719f3aed",
+    "host_colour_released": -0.3333333333333333,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -6.317899851670117e-09,
+       -7.426593392136604e-14,
+       3.2687789054756367e-12,
+       8.32319320298182e-12
+      ],
+      "-2": [
+       1.4390892470183767e-07,
+       -5.2981267994548115e-08,
+       1.8115966773064648e-10,
+       7.451412599827384e-11
+      ],
+      "-1": [
+       -1.4996235702759004e-06,
+       1.1304065817594238e-06,
+       9.825824603098643e-10,
+       7.761263655145912e-10
+      ],
+      "0": [
+       9.513760222361635e-06,
+       -1.1902659774231506e-05,
+       3.864265908141833e-09,
+       3.2909147195402717e-09
+      ]
+     },
+     "longW": {
+      "-3": [
+       -1.08395126103303e-23,
+       -1.625926891549545e-23,
+       2.16790252206606e-23,
+       3.25185378309909e-23
+      ],
+      "-2": [
+       -5.422183342042227e-09,
+       -1.6899594942210165e-18,
+       1.8214129471582627e-15,
+       8.862954624598492e-16
+      ],
+      "-1": [
+       1.2180867755554503e-07,
+       -4.8601538060597404e-08,
+       1.5889315634373066e-13,
+       4.1874728585197476e-14
+      ],
+      "0": [
+       -1.155380568314698e-06,
+       1.0442669668274353e-06,
+       2.2182581229134902e-12,
+       8.342088629271561e-13
+      ]
+     },
+     "total": {
+      "-3": [
+       -6.3178998516701275e-09,
+       -7.426593393762531e-14,
+       3.268778905497316e-12,
+       8.323193203014338e-12
+      ],
+      "-2": [
+       1.3848674135979543e-07,
+       -5.298126799623807e-08,
+       1.8116148914359364e-10,
+       7.45150122937363e-11
+      ],
+      "-1": [
+       -1.3778148927203553e-06,
+       1.0818050436988263e-06,
+       9.82741353466208e-10,
+       7.761682402431764e-10
+      ],
+      "0": [
+       8.358379654046936e-06,
+       -1.085839280740407e-05,
+       3.866484166264747e-09,
+       3.291748928403199e-09
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.0003560825469150726,
+    "host_identity": {
+     "id_X": "1a7b95d36dc8726a1a4403ebf9d0efcd",
+     "id_Q": "e5b7ba44f2f025620a19cae1719f3aed",
+     "bubble_X": "ghost loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": true,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D056": {
+    "name": "D056",
+    "stable_id": "2800a2ee8def4de81c30ec65e5d1f227",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "ghost loop",
+    "mode": "H3",
+    "fixed_family": "H7825b3482d",
+    "cross_family": "X7825b3482d",
+    "host": "D110",
+    "host_stable_id": "78dbb31fe6c47400a8590f0c3b1b6547",
+    "host_colour_released": 1.1666666666666667,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -2.2112615375738218e-08,
+       -4.4460244046005246e-14,
+       7.123087911866771e-12,
+       1.4652249335814628e-11
+      ],
+      "-2": [
+       5.138320775421235e-07,
+       -1.8388395149996468e-07,
+       1.8943426145962548e-10,
+       1.1650529545073146e-10
+      ],
+      "-1": [
+       -5.476126428701259e-06,
+       3.99514990383234e-06,
+       1.1855324303460415e-09,
+       9.0333863867336e-10
+      ],
+      "0": [
+       3.562346713760425e-05,
+       -4.298318993666545e-05,
+       4.007719017727984e-09,
+       6.657959253023563e-09
+      ]
+     },
+     "longW": {
+      "-3": [
+       -3.8058924642153365e-23,
+       -5.754075136071999e-23,
+       7.611784928430673e-23,
+       1.1508150272143998e-22
+      ],
+      "-2": [
+       -1.897764169714778e-08,
+       -5.9148587122955816e-18,
+       6.374945332424712e-15,
+       3.102034107390835e-15
+      ],
+      "-1": [
+       4.263303714444075e-07,
+       -1.7010538321209098e-07,
+       5.561260469251246e-13,
+       1.4656154977025848e-13
+      ],
+      "0": [
+       -4.043831989101442e-06,
+       3.654934383896022e-06,
+       7.763903430197216e-12,
+       2.9197310224685077e-12
+      ]
+     },
+     "total": {
+      "-3": [
+       -2.2112615375738257e-08,
+       -4.4460244103546e-14,
+       7.123087911942889e-12,
+       1.465224933592971e-11
+      ],
+      "-2": [
+       4.948544358449757e-07,
+       -1.8388395150587954e-07,
+       1.894406364049579e-10,
+       1.1650839748483885e-10
+      ],
+      "-1": [
+       -5.049796057256852e-06,
+       3.825044520620249e-06,
+       1.1860885563929666e-09,
+       9.034852002231303e-10
+      ],
+      "0": [
+       3.1579635148502806e-05,
+       -3.932825555276942e-05,
+       4.0154829211581815e-09,
+       6.660878984046031e-09
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.00016936624547480048,
+    "host_identity": {
+     "id_X": "2800a2ee8def4de81c30ec65e5d1f227",
+     "id_Q": "78dbb31fe6c47400a8590f0c3b1b6547",
+     "bubble_X": "ghost loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": true,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D139": {
+    "name": "D139",
+    "stable_id": "8f56bb4409a0005e53f05a0697b3e371",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "gluon loop",
+    "mode": "H3",
+    "fixed_family": "H1a7c23661e",
+    "cross_family": "X7825b3482d",
+    "host": "D107",
+    "host_stable_id": "e5f45ebef02eda123878b2865f85a8e5",
+    "host_colour_released": 1.1666666666666667,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -4.4307403753554546e-07,
+       -2.6252006061160494e-13,
+       8.186253091847836e-11,
+       1.0140262622755158e-10
+      ],
+      "-2": [
+       1.035201158326536e-05,
+       -3.784608288703149e-06,
+       1.284264577599682e-09,
+       1.276423073225326e-09
+      ],
+      "-1": [
+       -0.00011030714946628886,
+       8.376836218920423e-05,
+       4.899682640424575e-09,
+       5.873271485368364e-09
+      ],
+      "0": [
+       0.0007095014831090945,
+       -0.0009107810741066746,
+       2.6358613547162357e-08,
+       1.0961550369317019e-08
+      ]
+     },
+     "longW": {
+      "-3": [
+       3.8812865304636595e-22,
+       6.369290716658313e-22,
+       7.762573060927319e-22,
+       1.2738581433316626e-21
+      ],
+      "-2": [
+       1.910501571232051e-07,
+       1.1375755782697416e-16,
+       4.054789782955912e-14,
+       1.7709120186712182e-14
+      ],
+      "-1": [
+       -4.256973672262062e-06,
+       1.6917618514384838e-06,
+       5.94031024197537e-12,
+       7.120328047413998e-13
+      ],
+      "0": [
+       4.0098543770715014e-05,
+       -3.6065675390699985e-05,
+       9.16782768217221e-11,
+       3.2199681323816723e-12
+      ]
+     },
+     "total": {
+      "-3": [
+       -4.430740375355451e-07,
+       -2.6252005997467586e-13,
+       8.186253091925462e-11,
+       1.0140262622882544e-10
+      ],
+      "-2": [
+       1.0543061740388564e-05,
+       -3.7846082885893915e-06,
+       1.2843051254975115e-09,
+       1.2764407823455128e-09
+      ],
+      "-1": [
+       -0.00011456412313855092,
+       8.546012404064272e-05,
+       4.90562295066655e-09,
+       5.873983518173105e-09
+      ],
+      "0": [
+       0.0007496000268798095,
+       -0.0009468467494973746,
+       2.6450291823984078e-08,
+       1.09647703374494e-08
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 2.79351350554089e-05,
+    "host_identity": {
+     "id_X": "8f56bb4409a0005e53f05a0697b3e371",
+     "id_Q": "e5f45ebef02eda123878b2865f85a8e5",
+     "bubble_X": "gluon loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": false,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D140": {
+    "name": "D140",
+    "stable_id": "ce1abf92fd30204872570269fca5ba9f",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "gluon loop",
+    "mode": "H3",
+    "fixed_family": "H3055d5bd61",
+    "cross_family": "X7825b3482d",
+    "host": "D108",
+    "host_stable_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+    "host_colour_released": -0.3333333333333333,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -1.2658858236556594e-07,
+       -9.70737824363583e-13,
+       5.803413599666753e-11,
+       2.0378735432817063e-10
+      ],
+      "-2": [
+       3.0086506392989906e-06,
+       -1.0260769127738852e-06,
+       2.2452936302410186e-09,
+       1.928602455894664e-09
+      ],
+      "-1": [
+       -3.305369605052822e-05,
+       2.2790674769092198e-05,
+       1.8781701135712925e-08,
+       1.2372639696724762e-08
+      ],
+      "0": [
+       0.00022386301237414658,
+       -0.00025110492896883804,
+       1.0341602670705135e-07,
+       7.461035298229347e-08
+      ]
+     },
+     "longW": {
+      "-3": [
+       1.1146258754152048e-22,
+       1.8216929698537615e-22,
+       2.2292517508304096e-22,
+       3.643385939707523e-22
+      ],
+      "-2": [
+       5.458575917805858e-08,
+       3.250215565682272e-17,
+       1.158511366600191e-14,
+       5.0597486203632796e-15
+      ],
+      "-1": [
+       -1.2162781920748745e-06,
+       4.83360528982424e-07,
+       1.697231497707662e-12,
+       2.0343794486543906e-13
+      ],
+      "0": [
+       1.145672679163286e-05,
+       -1.0304478683057138e-05,
+       2.6193793391611343e-11,
+       9.19990884720871e-13
+      ]
+     },
+     "total": {
+      "-3": [
+       -1.2658858236556583e-07,
+       -9.707378241814136e-13,
+       5.8034135996890455e-11,
+       2.0378735432853498e-10
+      ],
+      "-2": [
+       3.0632363984770492e-06,
+       -1.026076912741383e-06,
+       2.2453052153546846e-09,
+       1.9286075156432845e-09
+      ],
+      "-1": [
+       -3.4269974242603095e-05,
+       2.327403529807462e-05,
+       1.878339836721063e-08,
+       1.2372843134669628e-08
+      ],
+      "0": [
+       0.00023531973916577945,
+       -0.0002614094076518952,
+       1.0344222050044296e-07,
+       7.461127297317819e-08
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.00039570963198918755,
+    "host_identity": {
+     "id_X": "ce1abf92fd30204872570269fca5ba9f",
+     "id_Q": "5fc4953de640d93c3a63d5e6da35d5b3",
+     "bubble_X": "gluon loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": false,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D141": {
+    "name": "D141",
+    "stable_id": "20e83e90f650e2f6f95838a9016da091",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "gluon loop",
+    "mode": "H3",
+    "fixed_family": "Hf3fd4dd555",
+    "cross_family": "X7825b3482d",
+    "host": "D109",
+    "host_stable_id": "e5b7ba44f2f025620a19cae1719f3aed",
+    "host_colour_released": -0.3333333333333333,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -1.2004009718173223e-07,
+       -1.4110527445059547e-12,
+       6.21067992040371e-11,
+       1.5814067085665458e-10
+      ],
+      "-2": [
+       2.8100843675549575e-06,
+       -1.006643200705207e-06,
+       3.4028083400165753e-09,
+       1.3158900755314213e-09
+      ],
+      "-1": [
+       -3.0219754931664162e-05,
+       2.2113500269363624e-05,
+       1.649515073311966e-08,
+       1.3852231432797944e-08
+      ],
+      "0": [
+       0.0001987569270681819,
+       -0.00023971541469151164,
+       6.163006273097647e-08,
+       5.321386328509006e-08
+      ]
+     },
+     "longW": {
+      "-3": [
+       1.1923463871363329e-22,
+       1.7885195807044995e-22,
+       2.3846927742726657e-22,
+       3.577039161408999e-22
+      ],
+      "-2": [
+       5.964401676246454e-08,
+       1.8589619473506844e-17,
+       2.003554250545699e-14,
+       9.749250217132493e-15
+      ],
+      "-1": [
+       -1.3182067197428266e-06,
+       5.346169186733314e-07,
+       1.7551103716563863e-12,
+       4.641671964170858e-13
+      ],
+      "0": [
+       1.2243640274607667e-05,
+       -1.129253048285264e-05,
+       2.5043697629298663e-11,
+       9.34734158851942e-12
+      ]
+     },
+     "total": {
+      "-3": [
+       -1.200400971817321e-07,
+       -1.4110527443271028e-12,
+       6.210679920427557e-11,
+       1.5814067085701228e-10
+      ],
+      "-2": [
+       2.869728384317422e-06,
+       -1.0066432006866174e-06,
+       3.402828375559081e-09,
+       1.3158998247816383e-09
+      ],
+      "-1": [
+       -3.153796165140699e-05,
+       2.2648117188036954e-05,
+       1.6496905843491315e-08,
+       1.3852695599994361e-08
+      ],
+      "0": [
+       0.00021100056734278956,
+       -0.00025100794517436426,
+       6.165510642860577e-08,
+       5.3223210626678584e-08
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.00024563009902246985,
+    "host_identity": {
+     "id_X": "20e83e90f650e2f6f95838a9016da091",
+     "id_Q": "e5b7ba44f2f025620a19cae1719f3aed",
+     "bubble_X": "gluon loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": false,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   },
+   "D142": {
+    "name": "D142",
+    "stable_id": "50c4d3f87ef7dd842161615acf117b1b",
+    "cell": "qqbar-two_loop_born-0",
+    "bubble": "gluon loop",
+    "mode": "H3",
+    "fixed_family": "H7825b3482d",
+    "cross_family": "X7825b3482d",
+    "host": "D110",
+    "host_stable_id": "78dbb31fe6c47400a8590f0c3b1b6547",
+    "host_colour_released": 1.1666666666666667,
+    "values_with_colour": {
+     "metric": {
+      "-3": [
+       -4.2013969213902616e-07,
+       -8.447446368740997e-13,
+       1.3533867032546865e-10,
+       2.7839273738047793e-10
+      ],
+      "-2": [
+       1.0028160857809206e-05,
+       -3.4937945449764007e-06,
+       3.5137739127904824e-09,
+       2.0377736215341223e-09
+      ],
+      "-1": [
+       -0.0001102123870758294,
+       7.811445559081405e-05,
+       2.0251905039059288e-08,
+       1.576537058938506e-08
+      ],
+      "0": [
+       0.0007425593927588959,
+       -0.0008646224076426316,
+       6.192027217267919e-08,
+       1.1566116214336738e-07
+      ]
+     },
+     "longW": {
+      "-3": [
+       4.18648171063687e-22,
+       6.329482649679199e-22,
+       8.37296342127374e-22,
+       1.2658965299358397e-21
+      ],
+      "-2": [
+       2.0875405866862575e-07,
+       6.506367599825684e-17,
+       7.012439896114323e-14,
+       3.41223756416252e-14
+      ],
+      "-1": [
+       -4.613723519099891e-06,
+       1.8711592153566603e-06,
+       6.142886297810541e-12,
+       1.6245851843627326e-12
+      ],
+      "0": [
+       4.285274096112683e-05,
+       -3.952385668998422e-05,
+       8.765294170150404e-11,
+       3.271569558312451e-11
+      ]
+     },
+     "total": {
+      "-3": [
+       -4.2013969213902574e-07,
+       -8.447446362411514e-13,
+       1.3533867032630594e-10,
+       2.7839273738174383e-10
+      ],
+      "-2": [
+       1.0236914916477831e-05,
+       -3.493794544911337e-06,
+       3.5138440371894435e-09,
+       2.037807743909764e-09
+      ],
+      "-1": [
+       -0.0001148261105949293,
+       7.998561480617071e-05,
+       2.0258047925357098e-08,
+       1.5766995174569424e-08
+      ],
+      "0": [
+       0.0007854121337200227,
+       -0.0009041462643326158,
+       6.20079251143807e-08,
+       1.156938778389505e-07
+      ]
+     }
+    },
+    "total_allowance_rel_to_max_coefficient": 0.00012795924996089928,
+    "host_identity": {
+     "id_X": "50c4d3f87ef7dd842161615acf117b1b",
+     "id_Q": "78dbb31fe6c47400a8590f0c3b1b6547",
+     "bubble_X": "gluon loop",
+     "bubble_Q": "light-quark loop",
+     "same_fixed_marked": true,
+     "same_partner_key": true,
+     "same_host_props": true,
+     "same_tree": true,
+     "cycle_and_legs_as_listed": false,
+     "same_cycle_up_to_rotation_reversal": true,
+     "dressed_gluon_both": true,
+     "plan_partner": true,
+     "ok": true
+    }
+   }
+  },
+  "format": "values_with_colour[part][order] = [Re, Im, aRe, aIm], parts metric, longW, total; GeV^-2; raw measure, mu^2 = 1; colour included",
+  "measured_costs": {
+   "unit": "CPU-s from rusage (/run/current-system/sw/bin/time)",
+   "jobs": {
+    "transfer-v5": 0.66,
+    "transfer-v5b": 0.75
+   },
+   "total_cpu_s": 1.41
+  },
+  "files": {
+   "<private directory>/wp6/PREREGISTRATION-v5.md": "918dca885d91b1e3c9989bbe6654272f6a2bc89e1746b7f79b3ec493923ab1ef",
+   "<private directory>/wp6/AMENDMENT-v5-1.md": "c1ba4107d6a029e788478e7271e8dde4fba07d47538568a96ba3ab75462bbca8",
+   "<private directory>/wp6/src/transfer_v5.py": "b41f89ded9056b3576891fdf02d6b8ab8cf0737af915fa9e3c703d505c22ca1f",
+   "<private directory>/wp6/src/transfer_nl0.py": "3905c17e65031da90865d50322536baf36f02fcc87d1e81f2389921b3bca5cd0",
+   "<private directory>/wp6/src/make_v5_transfers_record.py": "562687a9524183b171909b84cbd0cc3831b3eb26bbf8e975cb400f691995f17d",
+   "<private directory>/wp6/runs/v5/transfer-v5.json": "8c9c276931393a4f5f9d36f0474f81bc1c4ddf7ffde4d3621d5d64732467f7c9",
+   "<private directory>/wp6/runs/v5/transfer-v5b.json": "645c90c6df9fa378f968426620dc505925671c6848d82f9d16543a8ece481fd5",
+   "<private directory>/wp6/runs/v5/release-values-c4f8872.json": "340b28206425aafc41b2e8b200f119076d210f1a94fbe5c93c36e71a72777de2",
+   "<private directory>/wp6/runs/v5/wp5-conventions-c4f8872.json": "1fa0085433c10ffdbd69798bc793db7549c12019d6a11cb7d8bfee3391e1f7d5",
+   "<private directory>/wp6/runs/v5/massless-host-results-c4f8872.json": "7573258ead98430f5bf2ae265f623570ee2a0030f1725d1cf415db107fcb3c50",
+   "<private directory>/wp6/logs/v5/inputs-c4f8872.txt": "85de120311035e740194a474c8fafbd2cd4ad8f5d39d1839f84bbb2c7f51f307",
+   "<private directory>/wp6/logs/v5/transfer-v5.log": "bc9fb4504355a5a25d5eb5c93fe4aaac5c2de87d3afae5061d281611c4b79133",
+   "<private directory>/wp6/logs/v5/transfer-v5b.log": "23fc0fe2368e5142f3ad9cba55b095b9c26c8b67bfed386d1949a2c668ab8f84",
+   "<private directory>/out/graph-plan.tsv": "99a75c30f8673c3285398343f1b452d6bd3af1170e6c194a842e1a37a371be11",
+   "<private directory>/out/hosts.jsonl": "8b670a2e230bb14c6f9d907e976bb2b591293c401fc29cb5abad537911019262",
+   "<private directory>/out/wp/WP6.ids": "2c1a0e207659eaf981529c13acfbe93b4c706ebbc2d64ff59d4e63405cfdc20c"
+  },
+  "process_log": "<private directory>/wp6/logs/v5/process-log-v5.txt",
+  "no_deletion_commit_push_post": true,
+  "content_signature": {
+   "algorithm": "sha256",
+   "over": "json.dumps(record without content_signature, indent=1, sort_keys=False)",
+   "value": "0f249085b8c55191cfa34cbdbc4a87c1a9b010bf1e60586b31f8dd99eabca97a"
+  }
+ }
+}

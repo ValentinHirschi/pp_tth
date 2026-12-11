@@ -1,0 +1,309 @@
+{
+ "schema": "qqbar-nl0-wp6-pentagon-bubbles/provenance/1",
+ "records_sha256": {
+  "producer_transfers": "70a228570eb7f376f04bbf9ff4276903977ae1017ae74b1337eefdb88c8b80f6",
+  "review_transfers": "28e0f9e4e74bfaf069c87ce704915574ac6d00f139c02d757edfd36bb8d80917",
+  "producer_D420_D421": "5c489f5ba32745107630b5d2f40b5d7255ad3ddbaeeb16a52809977e6f87cf02",
+  "review_D420_D421": "42cd11f940a4f81a5ee9901e5e9c048fdf5aa0ec88911c3044984286b937147b"
+ },
+ "record_names": {
+  "producer_transfers": "wp6-qqbar-nl0-transfers-8.json",
+  "review_transfers": "wp6-qqbar-nl0-transfers-8-independent.json",
+  "producer_D420_D421": "wp6-qqbar-nl0-D420-D421.json",
+  "review_D420_D421": "wp6-qqbar-nl0-D420-D421-independent.json"
+ },
+ "pinned_followup": {
+  "what": "the D420/D421 reviewer's post-hoc calibration follow-up (cited by its record)",
+  "sha256": "1bbaa52fb9f4b1d3210b58edfa7dcc2f69d5e0358e185ca40fbe8da661a7346c",
+  "shipped_redacted": "review-D420-D421/PREREGISTER-followup.redacted.txt"
+ },
+ "cited_files": {
+  "producer_transfers": {
+   "count": 16,
+   "all_current_equal_cited": true,
+   "shipped_byte_exact": {
+    "<private directory>/wp6/PREREGISTRATION-v5.md": "producer/PREREGISTRATION-v5.md",
+    "<private directory>/wp6/AMENDMENT-v5-1.md": "producer/AMENDMENT-v5-1.md",
+    "<private directory>/wp6/src/transfer_v5.py": "producer/src/transfer_v5.py",
+    "<private directory>/wp6/runs/v5/transfer-v5.json": "producer/runs/v5/transfer-v5.json",
+    "<private directory>/wp6/runs/v5/transfer-v5b.json": "producer/runs/v5/transfer-v5b.json",
+    "<private directory>/wp6/runs/v5/release-values-c4f8872.json": "producer/runs/v5/release-values-c4f8872.json",
+    "<private directory>/wp6/runs/v5/wp5-conventions-c4f8872.json": "producer/runs/v5/wp5-conventions-c4f8872.json",
+    "<private directory>/wp6/runs/v5/massless-host-results-c4f8872.json": "producer/runs/v5/massless-host-results-c4f8872.json.gz",
+    "<private directory>/wp6/logs/v5/inputs-c4f8872.txt": "producer/logs/v5/inputs-c4f8872.txt",
+    "<private directory>/wp6/logs/v5/transfer-v5.log": "producer/logs/v5/transfer-v5.log",
+    "<private directory>/wp6/logs/v5/transfer-v5b.log": "producer/logs/v5/transfer-v5b.log",
+    "<private directory>/out/hosts.jsonl": "producer/census/out/hosts.jsonl.gz",
+    "<private directory>/out/wp/WP6.ids": "producer/census/out/wp/WP6.ids"
+   },
+   "kept_privately": {
+    "<private directory>/wp6/src/transfer_nl0.py": {
+     "cited_sha256": "3905c17e65031da90865d50322536baf36f02fcc87d1e81f2389921b3bca5cd0",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/src/make_v5_transfers_record.py": {
+     "cited_sha256": "562687a9524183b171909b84cbd0cc3831b3eb26bbf8e975cb400f691995f17d",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/out/graph-plan.tsv": {
+     "cited_sha256": "99a75c30f8673c3285398343f1b452d6bd3af1170e6c194a842e1a37a371be11",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    }
+   },
+   "shipped_redacted": {}
+  },
+  "review_transfers": {
+   "count": 17,
+   "all_current_equal_cited": true,
+   "shipped_byte_exact": {
+    "<private directory>/PREREGISTER-followup.txt": "review-transfers/PREREGISTER-followup.txt",
+    "<private directory>/run.sh": "review-transfers/run.sh",
+    "<private directory>/py": "review-transfers/py",
+    "<private directory>/batch1.sh": "review-transfers/batch1.sh",
+    "<private directory>/src/run3.py": "review-transfers/src/run3.py",
+    "<private directory>/out/hosts.json": "review-transfers/out/hosts.json",
+    "<private directory>/out/compare-d1-d2.json": "review-transfers/out/compare-d1-d2.json.gz",
+    "<private directory>/out/compare-d3.json": "review-transfers/out/compare-d3.json",
+    "<private directory>/out/compare-d1.json": "review-transfers/out/compare-d1.json"
+   },
+   "kept_privately": {
+    "<private directory>/PREREGISTER.txt": {
+     "cited_sha256": "3f3bac3f4b3870aeaf2ba992eb581f8adfb14f30654c115c7ab5b2279f1f3057",
+     "why": "contains account labels or private directory names; ships redacted as review-transfers/PREREGISTER.redacted.txt"
+    },
+    "<private directory>/src/xgraph.py": {
+     "cited_sha256": "7d8cc2a459819bc4f0a505ec4a0993963b67aae7577572a588b95340cccb30a7",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/hosts.py": {
+     "cited_sha256": "14ca9b9db5933fbe7ca8d4d916abeebe8eb36ed90a029473b22b48bf200c7e30",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/kernel.py": {
+     "cited_sha256": "7ca278627c5b537d67d8736bacac39964ed28ec2c4737e0b39bc1cb0c6c8b26d",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/recompute.py": {
+     "cited_sha256": "519df904f846ead74d89d17c587692666f6d1de44247dbbdaf309e4079df9d33",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/compare.py": {
+     "cited_sha256": "897b41b0f359b528a5507c8848936fd071c28ab7da5eaeacbdd48998a9884667",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/record.py": {
+     "cited_sha256": "f5883cd62d71e285fece9403d56c7f84e57082ae9f5946ee219a6f32305eddb5",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/out/recompute.json": {
+     "cited_sha256": "986fa22b67c10fd6892b79649249254cb530952e2ef396a28e28240b40e928e0",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    }
+   },
+   "shipped_redacted": {
+    "<private directory>/PREREGISTER.txt": "review-transfers/PREREGISTER.redacted.txt"
+   }
+  },
+  "producer_D420_D421": {
+   "count": 43,
+   "all_current_equal_cited": true,
+   "shipped_byte_exact": {
+    "<private directory>/wp6/runs/v5/psd/P107i_D107-archived500-int-d05.json": "producer/runs/v5/psd/P107i_D107-archived500-int-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P107i_D107-archived500-int.json": "producer/runs/v5/psd/P107i_D107-archived500-int.json",
+    "<private directory>/wp6/runs/v5/psd/P108g_D108-archived500-gluon.json": "producer/runs/v5/psd/P108g_D108-archived500-gluon.json",
+    "<private directory>/wp6/runs/v5/psd/P108i_D108-archived500-int-d05.json": "producer/runs/v5/psd/P108i_D108-archived500-int-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P108i_D108-archived500-int.json": "producer/runs/v5/psd/P108i_D108-archived500-int.json",
+    "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500-quark-d05.json": "producer/runs/v5/psd/P420q_D107-archived500-quark-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500-quark.json": "producer/runs/v5/psd/P420q_D107-archived500-quark.json",
+    "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500C-quark-d05.json": "producer/runs/v5/psd/P420q_D107-archived500C-quark-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P420q_D107-archived500C-quark.json": "producer/runs/v5/psd/P420q_D107-archived500C-quark.json",
+    "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500-quark-d05.json": "producer/runs/v5/psd/P421q_D108-archived500-quark-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500-quark.json": "producer/runs/v5/psd/P421q_D108-archived500-quark.json",
+    "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500C-quark-d05.json": "producer/runs/v5/psd/P421q_D108-archived500C-quark-d05.json",
+    "<private directory>/wp6/runs/v5/psd/P421q_D108-archived500C-quark.json": "producer/runs/v5/psd/P421q_D108-archived500C-quark.json",
+    "<private directory>/wp6/PREREGISTRATION-v5.md": "producer/PREREGISTRATION-v5.md",
+    "<private directory>/wp6/runs/v5/compare-v5.json": "producer/runs/v5/compare-v5.json",
+    "<private directory>/wp6/src/compare_wp6.py": "producer/src/compare_wp6.py",
+    "<private directory>/wp6/src/psd_int.py": "producer/src/psd_int.py",
+    "<private directory>/wp6/src/export.py": "producer/src/export.py",
+    "<private directory>/wp6/src/fix_export.py": "producer/src/fix_export.py",
+    "<private directory>/wp6/src/poles_q.py": "producer/src/poles_q.py",
+    "<private directory>/wp6/runs/poles-q-archived500.json": "producer/runs/poles-q-archived500.json",
+    "<private directory>/wp6/runs/poles-q-archived500C.json": "producer/runs/poles-q-archived500C.json",
+    "<private directory>/wp6/runs/poles-q-triangle.json": "producer/runs/poles-q-triangle.json",
+    "<private directory>/wp6/runs/PBP/D420_archived500_metric_prod.json": "producer/runs/PBP/D420_archived500_metric_prod.json.gz",
+    "<private directory>/wp6/runs/PBP/D421_archived500_metric_prod.json": "producer/runs/PBP/D421_archived500_metric_prod.json.gz",
+    "<private directory>/wp6/logs/v5/job_v5.sh": "producer/logs/v5/job_v5.sh",
+    "<private directory>/wp6/logs/v5/watchdog_v5.sh": "producer/logs/v5/watchdog_v5.sh",
+    "<private directory>/wp6/runs/export-fixed/CHECK-vs-ctrl-numerator.json": "producer/runs/export-fixed/CHECK-vs-ctrl-numerator.json",
+    "<private directory>/wp6/runs/export-fixed/D107-archived500-int.json": "producer/runs/export-fixed/D107-archived500-int.json",
+    "<private directory>/wp6/runs/export-fixed/D107-archived500-quark.json": "producer/runs/export-fixed/D107-archived500-quark.json",
+    "<private directory>/wp6/runs/export-fixed/D107-archived500C-int.json": "producer/runs/export-fixed/D107-archived500C-int.json",
+    "<private directory>/wp6/runs/export-fixed/D107-archived500C-quark.json": "producer/runs/export-fixed/D107-archived500C-quark.json",
+    "<private directory>/wp6/runs/export-fixed/D108-archived500-gluon.json": "producer/runs/export-fixed/D108-archived500-gluon.json",
+    "<private directory>/wp6/runs/export-fixed/D108-archived500-int.json": "producer/runs/export-fixed/D108-archived500-int.json",
+    "<private directory>/wp6/runs/export-fixed/D108-archived500-quark.json": "producer/runs/export-fixed/D108-archived500-quark.json",
+    "<private directory>/wp6/runs/export-fixed/D108-archived500C-int.json": "producer/runs/export-fixed/D108-archived500C-int.json",
+    "<private directory>/wp6/runs/export-fixed/D108-archived500C-quark.json": "producer/runs/export-fixed/D108-archived500C-quark.json"
+   },
+   "kept_privately": {
+    "<private directory>/wp6/PREREGISTRATION-wp6-pilot.md": {
+     "cited_sha256": "91a3ce684849ed28a7fa1f09f5d26c3cf1f970f6fe14dd6f6ff6a9884eae9c71",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/src/psd_gen.py": {
+     "cited_sha256": "53018e1f4ecab328824fe059e1961288a2060fcf17eb3ce488c30baf535e8d77",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/src/prod_q.py": {
+     "cited_sha256": "4e00b1767ca213a8d145c889fa95f1ff731b8941307bd7eec7cff44889e5e162",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/src/make_v5_d420_d421_record.py": {
+     "cited_sha256": "d9b01a7e35fa22c6add077bf7bd1bcab7f4029fad8792c78b03df01f7cf86601",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/logs/v5/psd_build_v5.sh": {
+     "cited_sha256": "fa8f75fd669100730648246bdea3c1131353699941521bcf514ccbe15a265f20",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/wp6/logs/v5/queue_v5.sh": {
+     "cited_sha256": "32ac74cb9ce03a077a3023df1894b4b5a9c67529afa13572691770c52b7c4ec4",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    }
+   },
+   "shipped_redacted": {}
+  },
+  "review_D420_D421": {
+   "count": 17,
+   "all_current_equal_cited": true,
+   "shipped_byte_exact": {
+    "<private directory>/run.sh": "review-D420-D421/run.sh",
+    "<private directory>/py": "review-D420-D421/py",
+    "<private directory>/batch1.sh": "review-D420-D421/batch1.sh",
+    "<private directory>/out/structure.json": "review-D420-D421/out/structure.json",
+    "<private directory>/out/structure-marked.json": "review-D420-D421/out/structure-marked.json",
+    "<private directory>/out/cal-D107-nu1.json": "review-D420-D421/out/cal-D107-nu1.json",
+    "<private directory>/out/v-D107-dq-A.json": "review-D420-D421/out/v-D107-dq-A.json",
+    "<private directory>/out/v-D107-dq-B.json": "review-D420-D421/out/v-D107-dq-B.json",
+    "<private directory>/out/v-D108-dq-A.json": "review-D420-D421/out/v-D108-dq-A.json",
+    "<private directory>/out/v-D108-dq-B.json": "review-D420-D421/out/v-D108-dq-B.json"
+   },
+   "kept_privately": {
+    "<private directory>/PREREGISTER.txt": {
+     "cited_sha256": "be4d1a2aef3f33d6e5ed7e95449b41531574911490b08703429093f8b5471108",
+     "why": "contains account labels or private directory names; ships redacted as review-D420-D421/PREREGISTER.redacted.txt"
+    },
+    "<private directory>/PREREGISTER-followup.txt": {
+     "cited_sha256": "1bbaa52fb9f4b1d3210b58edfa7dcc2f69d5e0358e185ca40fbe8da661a7346c",
+     "why": "contains account labels or private directory names; ships redacted as review-D420-D421/PREREGISTER-followup.redacted.txt"
+    },
+    "<private directory>/src/structure.py": {
+     "cited_sha256": "3d6980d075bbf66d4e05063d389983897358c124988bdc9e224263d9b139c6db",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/run4.py": {
+     "cited_sha256": "764ab42ce842e24549a159ee89c1e545853718ba4a2806653998b553018cb387",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/compare4.py": {
+     "cited_sha256": "71d0a9e88ea646021a7e22fe00410e727665e73207684d33aa6b759b9c7ca627",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/src/record.py": {
+     "cited_sha256": "95a0cefd07928d8369a5532efcb2e845219d37b475375a544330dfa7ab93efed",
+     "why": "contains private paths or account labels; kept privately by the release steward"
+    },
+    "<private directory>/out/compare4-final.json": {
+     "cited_sha256": "c474149b915f1eb5dbcef91408e013229aaf6ca8a7c23c2ebdcbadcba22345c6",
+     "why": "contains an account label; ships as review-D420-D421/out/compare4-final.redacted.json: the parsed file with every string (keys included) through the redaction rule, re-serialised"
+    }
+   },
+   "shipped_redacted": {
+    "<private directory>/PREREGISTER.txt": "review-D420-D421/PREREGISTER.redacted.txt",
+    "<private directory>/PREREGISTER-followup.txt": "review-D420-D421/PREREGISTER-followup.redacted.txt",
+    "<private directory>/out/compare4-final.json": "review-D420-D421/out/compare4-final.redacted.json"
+   }
+  }
+ },
+ "files_sha256": {
+  "fixtures/records/producer_D420_D421.json": "08e4951f8265d6ec1020fbbe67e95ec80ba3992b94bc5f1991e4942d4973e1fa",
+  "fixtures/records/producer_transfers.json": "a4fe75c6ee5f0afda3dd835e2808fa112cb4792c989b8293d82eb26cf38c3f1d",
+  "fixtures/records/review_D420_D421.json": "fb712d7e48e4c094df5b53a8c57d5d8a0bb717fb3f233c1ddc8abc98cdf7614c",
+  "fixtures/records/review_transfers.json": "c13ce4daaaecfbdb5cf1b51abd246a067d9957024c4e28a81001c60c0a0d7fd1",
+  "fixtures/release-table.json": "d05bcec627016e7e6a7eb4dd786b3c3de54dbe2555fc370d58d80b368dca3a90",
+  "fixtures/release-values.json": "76f42cf6d844ec6eb2f71a41eff398101b2f9f73c713a2d675f581777401599c",
+  "producer/AMENDMENT-v5-1.md": "c1ba4107d6a029e788478e7271e8dde4fba07d47538568a96ba3ab75462bbca8",
+  "producer/PREREGISTRATION-v5.md": "918dca885d91b1e3c9989bbe6654272f6a2bc89e1746b7f79b3ec493923ab1ef",
+  "producer/census/out/hosts.jsonl.gz": "8b670a2e230bb14c6f9d907e976bb2b591293c401fc29cb5abad537911019262",
+  "producer/census/out/wp/WP6.ids": "2c1a0e207659eaf981529c13acfbe93b4c706ebbc2d64ff59d4e63405cfdc20c",
+  "producer/logs/v5/inputs-c4f8872.txt": "85de120311035e740194a474c8fafbd2cd4ad8f5d39d1839f84bbb2c7f51f307",
+  "producer/logs/v5/job_v5.sh": "43dec64edf2baec195e75b85bdf18e1349ee1a8725d8d8ebb868839d02d2ea0b",
+  "producer/logs/v5/transfer-v5.log": "bc9fb4504355a5a25d5eb5c93fe4aaac5c2de87d3afae5061d281611c4b79133",
+  "producer/logs/v5/transfer-v5b.log": "23fc0fe2368e5142f3ad9cba55b095b9c26c8b67bfed386d1949a2c668ab8f84",
+  "producer/logs/v5/watchdog_v5.sh": "94d42805f88a658a719a90e9b72176860f47b3fbfa6ac33e0f2d4cbd8d3320df",
+  "producer/runs/PBP/D420_archived500_metric_prod.json.gz": "b357c258d081d8f5ae86bfbc6a739ec1224c4187bf0977aaf476f6c6c3c7d815",
+  "producer/runs/PBP/D421_archived500_metric_prod.json.gz": "b97f52710af3aa81c2f26f1ab5f688324c1e2b9c43af1db4f4d397423e0fa9df",
+  "producer/runs/export-fixed/CHECK-vs-ctrl-numerator.json": "cead62a36fd5415b1ee1a0c58ace3d27715674179ad613801382d39dd0715320",
+  "producer/runs/export-fixed/D107-archived500-int.json": "4dfe3d0477876437d645b447f33fea66b7aa0bf15fa6dfc75ef3aef5f99294a1",
+  "producer/runs/export-fixed/D107-archived500-quark.json": "8536b8d4881a2cca6a62b90ac8ec974e339a4b8cb0529c1a4e5ca0e73e7ddbe0",
+  "producer/runs/export-fixed/D107-archived500C-int.json": "7ad91396de6ea14790425969201a4b268d4be13791639b55e64fa5d849a2eedf",
+  "producer/runs/export-fixed/D107-archived500C-quark.json": "88334f8ba9d4d4fa848bf922896f72d3324c0ada31be7dc2856c8b9430fb8a7f",
+  "producer/runs/export-fixed/D108-archived500-gluon.json": "5c4781ed0334ec693c4f483118a5e0a714db942a3ef2293e57214938362556e1",
+  "producer/runs/export-fixed/D108-archived500-int.json": "2f359c01dd1cb9b7e4c850c2a6e11d43bdbfd5a18115812460fb00a23edd9dd3",
+  "producer/runs/export-fixed/D108-archived500-quark.json": "1ebde8c997b0f5184e160930dafd74d42f67091ebbc3350d6f9f767e13fe44e8",
+  "producer/runs/export-fixed/D108-archived500C-int.json": "6a652a3036deda6b2d914f05ec4f0c018bca2acfae742ccfd8da9998042e3068",
+  "producer/runs/export-fixed/D108-archived500C-quark.json": "797d3bf4ae45e7e4c9c71639e64d2023435cbdef383116442c578faac462a6c1",
+  "producer/runs/poles-q-archived500.json": "4fa660e992516bdddc8a003c975416a3e115fce169ef193e4bd1d0d56c8155e4",
+  "producer/runs/poles-q-archived500C.json": "caec894cbbeb61ccef02b88eba2eb05990916e55f54cf4e3c093385f14df08a1",
+  "producer/runs/poles-q-triangle.json": "199e193b6b763164283a423a176364757b5eed15dccdd1d2176e59d4a22776f6",
+  "producer/runs/v5/compare-v5.json": "abc8ba3cd839651e326f50c6b941d94f3084cbf61e235d78e28582fbe724acc4",
+  "producer/runs/v5/massless-host-results-c4f8872.json.gz": "7573258ead98430f5bf2ae265f623570ee2a0030f1725d1cf415db107fcb3c50",
+  "producer/runs/v5/psd/P107i_D107-archived500-int-d05.json": "0bdff6114222334488cd4498df107bcf4dc276c5c4e6dc2e6ed8c59d7f9dd919",
+  "producer/runs/v5/psd/P107i_D107-archived500-int.json": "4acaeaba1b4e4ff09d2503ca5c1943d055782c7ab6e8da66b6656507c14fa6fc",
+  "producer/runs/v5/psd/P108g_D108-archived500-gluon.json": "85af3e924ad4714dd1100838b603e02bc52f2454763bbf953006465c94806ba1",
+  "producer/runs/v5/psd/P108i_D108-archived500-int-d05.json": "e306a9404eed74969cb6fe7f581534995faf3b7a27c2cecef8a82d56824e9c96",
+  "producer/runs/v5/psd/P108i_D108-archived500-int.json": "1292a33147f3bc579a1a55088af598fac5b5fd9362dff942b18e6f9d58b9c816",
+  "producer/runs/v5/psd/P420q_D107-archived500-quark-d05.json": "0b2fc426158fdb76c5454ab65b52f27a6a646994515b35ffa1063147c257c888",
+  "producer/runs/v5/psd/P420q_D107-archived500-quark.json": "da9f0730c4cc07d97910103c58a83a7774d55170831ccf0728f97973e0c50f7d",
+  "producer/runs/v5/psd/P420q_D107-archived500C-quark-d05.json": "b87eda20431b6d9965a3a68271c9d6baab4a169c7bdae89852c154da507ee71d",
+  "producer/runs/v5/psd/P420q_D107-archived500C-quark.json": "24a038461c49975f284fe688e96f3a49ad2e6b32e521f0b305d9c0f89decfcaf",
+  "producer/runs/v5/psd/P421q_D108-archived500-quark-d05.json": "9dac2ee3ecdf7048e637a3835661dacf16f5147c18ef0bf5f022a6baa9ee9af9",
+  "producer/runs/v5/psd/P421q_D108-archived500-quark.json": "427683849f55406ff69c6bec5e0550811d2516a6f6664afa55e21c5afc1b3a1c",
+  "producer/runs/v5/psd/P421q_D108-archived500C-quark-d05.json": "b03bdef970fba827d528e1eb718379f296303e356f23224daaf84a970b4cb96d",
+  "producer/runs/v5/psd/P421q_D108-archived500C-quark.json": "a636e4fb6a8679a2f14aaedf063fce1fba18df2d92b29002d270335d345571b7",
+  "producer/runs/v5/release-values-c4f8872.json": "340b28206425aafc41b2e8b200f119076d210f1a94fbe5c93c36e71a72777de2",
+  "producer/runs/v5/transfer-v5.json": "8c9c276931393a4f5f9d36f0474f81bc1c4ddf7ffde4d3621d5d64732467f7c9",
+  "producer/runs/v5/transfer-v5b.json": "645c90c6df9fa378f968426620dc505925671c6848d82f9d16543a8ece481fd5",
+  "producer/runs/v5/wp5-conventions-c4f8872.json": "1fa0085433c10ffdbd69798bc793db7549c12019d6a11cb7d8bfee3391e1f7d5",
+  "producer/src/compare_wp6.py": "97d60f3d463583516507221db433b8070495ea726fa1888f3e9d2c4bcceec731",
+  "producer/src/export.py": "be5f254c48e5d0b2cb70d339d2f841a0d0b815d653a74e296a8048e19f47490b",
+  "producer/src/fix_export.py": "8bb4b27f5ade8eab990ec2360f1dccc834516eb90817f17244ff1b16d34fcd1d",
+  "producer/src/poles_q.py": "c0dc8f4d37f42aa860bc9764981346287774ddb609283c3422c02d406868e2b9",
+  "producer/src/psd_int.py": "7dd27902ad9ce200084b46a2e963fdbad5090b0d0a061bb16f17ec021db616d2",
+  "producer/src/transfer_v5.py": "b41f89ded9056b3576891fdf02d6b8ab8cf0737af915fa9e3c703d505c22ca1f",
+  "review-D420-D421/PREREGISTER-followup.redacted.txt": "58d4facadcda0cf2d9e81a2c51047fdb36974d90a5a82ab3359c750dbdc48dfe",
+  "review-D420-D421/PREREGISTER.redacted.txt": "13bdfbe2361bb5691e0e28b08ac69b9335a5a110fa941f6a531d66b0ddf10f6d",
+  "review-D420-D421/batch1.sh": "ba91596c4e555cc738fea9756ad13e3aae6f8d3692b9a7167db7114fcd9e61a3",
+  "review-D420-D421/out/cal-D107-nu1.json": "303343a1309b9c28c2b61f525a59936e948f8a301815038c9db273ca49916b86",
+  "review-D420-D421/out/compare4-final.redacted.json": "93f4960b69bbb420ced2540dcb10f5f9c64df3ebb05f525293d69fc20dcdb2af",
+  "review-D420-D421/out/structure-marked.json": "1b9fcc7d67441be8c0d6106f68c2556cb4741156d17cff058aae5fd06533d649",
+  "review-D420-D421/out/structure.json": "dd0284bf6ad1555f4fe8f1dcb068a8128af1e22a707cc9d4d91632887f94fb11",
+  "review-D420-D421/out/v-D107-dq-A.json": "1a7c7b76a00dc99ceb978ce5d0a80c1301330cca816cfd52fba7601d4b6320b9",
+  "review-D420-D421/out/v-D107-dq-B.json": "20ef8e98c5bbd7b9872e25ff7e59b35fcb78f103118af997b6d292fcd6658db7",
+  "review-D420-D421/out/v-D108-dq-A.json": "bd505318ec1e58f11e811ed8ddc2d4c22618f75caec7cd429b87c5aa1cc8be34",
+  "review-D420-D421/out/v-D108-dq-B.json": "36156943e76d6e2127956705fb519a4e6b8ea544a8d7c95b59c748c8f85b2a41",
+  "review-D420-D421/py": "318c3a575764c80e3eceff05abe2c0e69cb7d41d9fcdbb98eb16082580aefd41",
+  "review-D420-D421/run.sh": "1480c9a6a50bbaebc0373f632563e5e423d6ab06e497e28e97e7039f30835c7c",
+  "review-transfers/PREREGISTER-followup.txt": "c0ef5db573c9771511f1433b60ceb55136f61841d8afd20e97d4c1576ea3b56a",
+  "review-transfers/PREREGISTER.redacted.txt": "0b2255abeda3faf82f1babbdd29d24614c1705b9699af2f7ebbcc8300ffd1101",
+  "review-transfers/batch1.sh": "342c377960196899ade1c47c837839682c10815497f62647abd8bd8092b11d31",
+  "review-transfers/out/compare-d1-d2.json.gz": "7f759dc553a4fb2851fca7ffa76e12a8d90a0c11077b6d08e709cd68d394e706",
+  "review-transfers/out/compare-d1.json": "209874f442de620343a04cf797288dd7d26a238450f577123cf2393b5fad2392",
+  "review-transfers/out/compare-d3.json": "f532e1708db6113734b12d622637ccb56ccf3c0ffac94717a5677e76b9e95367",
+  "review-transfers/out/hosts.json": "1c4422a46b8dd0e7a40a2b45741a426bc6c9ab7e80eb13668ef07f93aaa418b3",
+  "review-transfers/py": "318c3a575764c80e3eceff05abe2c0e69cb7d41d9fcdbb98eb16082580aefd41",
+  "review-transfers/run.sh": "1480c9a6a50bbaebc0373f632563e5e423d6ab06e497e28e97e7039f30835c7c",
+  "review-transfers/src/run3.py": "94e99fb8b107215d6364bedbd0852183315aeade1248fe7647b1b71121b837b2"
+ }
+}

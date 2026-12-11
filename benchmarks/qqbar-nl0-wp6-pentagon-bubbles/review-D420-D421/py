@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec uv run --offline --no-project --with numpy --with sympy --with mpmath python -B -I "$@"

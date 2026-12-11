@@ -1,0 +1,16 @@
+# Redacted copy of the reviewer's file PREREGISTER-followup.txt (sha256 of the original: 1bbaa52fb9f4b1d3210b58edfa7dcc2f69d5e0358e185ca40fbe8da661a7346c). Redaction rule: a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed | a path under a private file-system root -> '<private path>' | the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>' | a quota-receipt file name (it carries account labels) -> '<quota receipt>' | the producer's or the reviewer's two-letter account label joined to a name by an underscore -> 'producer' / 'reviewer' | the account name after the model name, and any other account name -> removed | the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account' | the at-sign -> ' at '
+
+POST-HOC 2026-12-11T07:48:37Z, written before any comparison of the D420/D421 production values with the pass rule
+(one production run, v-D107-dq-A, had finished and its printout was seen).
+1. The pre-registered calibration FAILED. My nu = 1 D107 (b = 1, all powers integer) gives eps^-2 = -6.31285e-6, against
+   the producer's C1 NinjaRS reference R = -9.83915e-6. The ratio is not an eps-normalisation: it differs order by order.
+2. Diagnosis: a defect in my library's all-integer-power path. It was never validated and no production run of mine uses it
+   (penta-bubble production, WP6 direct runs and this dq mode all carry one 1+eps power). Evidence:
+   (a) R = 3.0000 x (16 pi^2 x analytic D420 eps^-3), to 1e-6 relative. That is a uniform rational factor of the two
+       soft-collinear regions, both of which contain the dressed light line. My nu = 1 value gives 1.925, which is
+       not rational.
+   (b) My dq-mode eps^-3 (run A) equals the producer's analytic pole (C2 R = 2.07690501581e-8) to 1.6e-10 relative.
+   (c) The same library's one-eps-power mode was validated against D113 and released D107-D110 (c5c801ae) and
+       D139/D053/... (28e0f9e4).
+3. Replacement calibration (post hoc, disclosed): dq-mode eps^-3 vs the analytic pole, |d| <= 3 sigma + 1e-8 relative,
+   for D420 and D421. The pass rule, allowance test and verdict rules are otherwise unchanged.
