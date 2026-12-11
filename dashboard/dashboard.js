@@ -1151,11 +1151,31 @@ function integralFamilyLinks(graphs) {
   return counts.size ? list : null;
 }
 
+function strategyBlock(strategy) {
+  const box = element("div", "master-audit pipeline-strategy");
+  box.id = "pipeline-strategy";
+  box.append(element("h4", "strategy-title", strategy.title), element("p", "", strategy.summary));
+  const list = element("ol", "work-items strategy-items");
+  for (const item of strategy.items) {
+    const entry = element("li");
+    entry.dataset.strategy = item.id;
+    const basis = element("span", "ifamily-state " + (item.basis === "public" ? "ifamily-public" : "ifamily-not-started"), item.basis);
+    entry.append(element("strong", "", item.title + " "), basis, " ", element("span", "", item.text));
+    if (item.public?.length) entry.append(workList(item.public, publicItem));
+    list.append(entry);
+  }
+  box.append(list);
+  return box;
+}
+
 function familiesBlock(view) {
   const block = byId("remaining-families");
   const totals = view.totals;
   block.append(element("p", "block-intro",
-    "Graphs are only the unit used to track progress here; no reduction is run per graph. A reduction is set up for an integral family and serves every graph that the family contains."));
+    "Graphs are only the unit used to track progress here. Reductions are organised by integral family and crossing chart and are coupled " +
+    "to the exact Born-projected numerators of the graphs (the combined reduction), instead of blind generic proxy tables for each family; " +
+    "one reduction of a family and chart serves every graph it contains."));
+  if (view.pipeline?.strategy) block.append(strategyBlock(view.pipeline.strategy));
   block.append(asOfLine(view.as_of, "Family scoping"));
   const facts = element("ul", "scoping-facts");
   const fact = (value, text, label) => {

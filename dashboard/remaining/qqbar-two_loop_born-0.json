@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "320dcc46141692d72e9de3b2ec19ea81c243b571",
-  "utc": "2026-12-11T16:18:53Z"
+  "origin_main": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+  "utc": "2026-12-11T17:25:41Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -129,10 +129,10 @@
    "title": "Top bubble in one-loop x one-loop chains",
    "description": "One-particle reducible: a closed top bubble on the s-channel gluon next to a gluon or ghost bubble, a one-loop incoming q qbar g vertex, or the one-loop open top current (11). The massive analogue of the 23 light-bubble bridge graphs. Colours C_A T_F, C_F T_F, (C_F - C_A/2) T_F.",
    "count": 23,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 12,
-    "partial": 11,
+    "complete": 23,
+    "partial": 0,
     "in_progress": 0,
     "not_started": 0
    },
@@ -150,28 +150,39 @@
      "path": "benchmarks/qqbar-heavy-bubble-chains/README.md",
      "board_post": null,
      "scope": "as above"
+    },
+    {
+     "what": "Class (a) independent check and allowance floor: a blind evaluation of the 11 class (a) chains from Feynman rules compared with the released values, and the per-entry allowance to use (allowance_supported); central values unchanged",
+     "commit": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+     "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/README.md",
+     "board_post": null,
+     "scope": "class (a) only, archived 500 GeV and 1 TeV events, mu = m_t and mu^2 = 1 GeV^2, raw and exp, eps^-4 to eps^0 (eps^1 stays withheld); released with a label: allowance_supported = max(shipped allowance, 3e-13 of the graph scale) on D356, D372, D613, D621, D636 and D649"
     }
    ],
    "independent_check": [
     {
-     "what": "README calibration table, row 'review (independent)': class (b) recomputed by the reviewer's own Feynman rules to 2.2e-15 per graph; class (a) by an independent ratio route (3e-14 at 500 GeV); C1: Pi_t against the public massive vacuum polarisation P_h_s to 6.0e-16. Under item 9 this makes class (b) complete; class (a) stays partial because the README lists an independent check of its finite part under 'Not established'",
+     "what": "README calibration table, row 'review (independent)': class (b) recomputed by the reviewer's own Feynman rules to 2.2e-15 per graph; class (a) by an independent ratio route (3e-14 at 500 GeV); C1: Pi_t against the public massive vacuum polarisation P_h_s to 6.0e-16. Under item 9 this makes class (b) complete; class (a) stayed partial because the README lists an independent check of its finite part under 'Not established', until the independent check of 11 Dec 2026 below",
      "kind": "independent",
      "commit": "0f5fafb18cbaadfc9b13d7cd53269fc5e1a22c63",
      "path": "benchmarks/qqbar-heavy-bubble-chains/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context): the 11 class (a) chains re-evaluated blind with an evaluator written from Feynman rules (D-dimensional Dirac traces, sector decomposition, contour deformation, analytic massive bubble); 880 of 880 entries agree with allowance_supported (862 with the shipped allowances, 18 off by binary64 round-off only, at most 1.9e-13 of the graph scale); 122 entries are untestable against the shipped allowance (the reviewer's own uncertainty is larger)",
+     "kind": "independent",
+     "commit": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+     "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/README.md"
     }
    ],
    "exact_zero_members": [],
    "caveats": [
     "Gauge-dependent Feynman-gauge subset; use the gluon- and ghost-bubble chains only together.",
     "Class (a) allowances are empirical (internal convergence), corrected by a factor 2 before release; class (a) eps^1 is withheld (not needed for the finite bare value).",
-    "Class (a) (D335, D356, D372, D613, D621, D636, D649, D683, D700, D716, D722) is partial: its finite part has no check independent of the public one-loop current kernels.",
-    "Decision of 2026-12-10 on the audit's open point: the 11 class (a) chains stay partial, because the release's own README lists an independent check of the class (a) finite part under 'Not established'; the 12 class (b) chains are complete (independent review by its own Feynman rules, 2.2e-15)."
+    "Class (a) (D335, D356, D372, D613, D621, D636, D649, D683, D700, D716 and D722) is complete since 11 Dec 2026, with labels: a blind evaluation from Feynman rules agrees at all 880 entries with allowance_supported, which raises the allowance to 3e-13 of the graph scale on D356, D372, D613, D621, D636 and D649 (central values unchanged); 122 entries are untestable against the shipped allowance, the reviewer's contour-variation target for D613 and D621 is unmet (no decision depends on it), and eps^1 stays withheld.",
+    "Decision of 2026-12-10 on the audit's open point: the 11 class (a) chains stay partial, because the release's own README lists an independent check of the class (a) finite part under 'Not established'; the 12 class (b) chains are complete (independent review by its own Feynman rules, 2.2e-15). The independent check of 11 Dec 2026 (benchmarks/qqbar-heavy-bubble-chains-classA-independent) supplies the missing check, so the 11 class (a) chains are complete since then."
    ],
    "in_flight": [],
-   "remains": "An independent check of the class (a) finite part (11 graphs) that does not rest on the public N44 one-loop current kernels.",
-   "needs": [
-    "an independent evaluation of the one-loop open-top current T1 at the archived event (for example an external one-loop code with the same Born projection), applied to the 11 class (a) graphs"
-   ],
+   "remains": "Nothing for the finite bare Feynman-gauge values: the 12 class (b) chains are complete since the release, and the 11 class (a) chains since the independent check of 11 Dec 2026 (benchmarks/qqbar-heavy-bubble-chains-classA-independent, with labels).",
+   "needs": [],
    "representative_graphs": [
     {
      "id": "84760f20f1ca04d6d8216c8a6b457115",
@@ -2085,15 +2096,15 @@
    }
   ],
   "status_totals": {
-   "complete": 271,
-   "partial": 11,
+   "complete": 282,
+   "partial": 0,
    "in_progress": 0,
    "not_started": 357
   }
  },
  "caveats": [
   "The graph list comes from a private run of the public generator with its closed-loop filter removed (short patch and example in the evidence); it is not yet on origin/main. Every count is pinned to the public generator source and the reproduced public trace counts.",
-  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 12 class (b) top-bubble chains, 98 one-loop-product graphs (20 of them with the review's label), 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets), 20 bubble insertions on beam-collinear boxes and 4 on massive boxes from public q q̄ nₗ¹ values by an exact relation (gauge-dependent subsets), 10 bubble graphs on pentagon hosts (8 by an exact relation from public q q̄ nₗ¹ values, 2 evaluated directly; a gauge-dependent subset), 39 T1-family graphs (exact numerators, independent review; 6 of them from the direct chart, archived 500 GeV only) and 12 graphs of family M292c53ee32 (b46) (exact numerators, independent review, archived 500 GeV only, with labels); the 11 class (a) chains are public but partial, and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
+  "Public finite values with a documented independent check exist for the six double-heavy graphs, the 23 top-bubble chains (the 11 of class (a) with labels: an allowance floor on six of them), 98 one-loop-product graphs (20 of them with the review's label), 46 bubble insertions (26 on massless and 20 on massive hosts; the last two sets are gauge-dependent subsets), 20 bubble insertions on beam-collinear boxes and 4 on massive boxes from public q q̄ nₗ¹ values by an exact relation (gauge-dependent subsets), 10 bubble graphs on pentagon hosts (8 by an exact relation from public q q̄ nₗ¹ values, 2 evaluated directly; a gauge-dependent subset), 39 T1-family graphs (exact numerators, independent review; 6 of them from the direct chart, archived 500 GeV only) and 12 graphs of family M292c53ee32 (b46) (exact numerators, independent review, archived 500 GeV only, with labels); and 24 graphs have a public record that they are exactly zero. Apart from the graphs shown in progress, no private work is producing a graph of this cell (checked 10 Dec 2026).",
   "The pure-gauge and single-heavy UV additions and the external fermionic and generalized leading-colour results are restricted combinations or counterterms, not per-graph values.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born, cross-checked numerically at N = 3 for representative graphs including the colour zeros; the sign of each f^{abc} is a convention.",
   "Planarity is outer-face planarity with all external legs joined at infinity: 63 graphs (57 pure gauge, 6 closed Higgs) are non-planar.",

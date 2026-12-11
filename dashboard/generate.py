@@ -833,14 +833,59 @@ def work_key(family):
 # Family pipeline (coordinator brief, 10 Dec 2026): one row per maximal family in the order of attack, one state per
 # stage. A state comes only from a public commit on origin/main; without a record a stage is "not started". Work in
 # flight is listed with the family and never sets a state.
+# Stage ids and the state vocabulary are unchanged since 10 Dec 2026; titles and meanings follow the combined reduction
+# strategy of 11 Dec 2026 (reduction coupled to the exact numerators, per crossing chart).
 PIPELINE_STAGES = (
-    ("numerators", "Numerators", "Born-projected numerators of the whole family, exact"),
-    ("reduction", "Reduction", "IBP reduction of the family's integrals to master integrals"),
-    ("differential_equations", "Differential equations", "differential equations of the master integrals and their transport"),
-    ("boundary", "Boundary values", "master-integral values at a starting point, carried to the physical points"),
+    ("numerators", "Numerators", "exact Born-projected numerators (and exact demand word lists) of the family, per crossing chart"),
+    ("reduction", "Combined reduction", "numerator-coupled IBP reduction (demand-driven word tables or direct Born-projected master-coefficient "
+     "reduction, select-once/restore-only) to master integrals"),
+    ("differential_equations", "Differential equations", "differential equations of the master integrals and transport across crossing charts"),
+    ("boundary", "Boundary values", "master-integral boundary values at a starting point, carried to the physical points"),
 )
 PIPELINE_STATES = ("not started", "partial", "public")
 PIPELINE_FILE = "family-pipeline.json"
+# The optional strategy block says how the reductions are organised. An item is either public (pinned like any public
+# entry) or not yet public (work in flight: it sets no stage state and counts no graph). Plain prose without account
+# labels, scheduler words or e-mail-like strings.
+STRATEGY_BASES = ("public", "not yet public")
+STRATEGY_FORBIDDEN = re.compile("@|" + WAIT_FORBIDDEN.pattern[WAIT_FORBIDDEN.pattern.index(r"\b(?:"):], re.I)
+STRATEGY_LABELS = re.compile(r"\b([ACDEFGHIJLMNOPQ])\1\b")  # two-letter account labels (doubled capitals)
+
+
+def plain_strategy_text(text):
+    return not STRATEGY_FORBIDDEN.search(text) and not STRATEGY_LABELS.search(text)
+
+
+def strategy_view(spec, head, pins, where):
+    """Validate the optional strategy block of the family pipeline."""
+    if not isinstance(spec, dict):
+        raise ValueError(f"{where}: expected an object with a title, a summary and items")
+    title, summary = text_value(spec, "title", where), text_value(spec, "summary", where)
+    items, seen = [], set()
+    for index, item in enumerate(object_list(spec.get("items"), f"{where} items")):
+        here = f"{where} item {index}"
+        ident = item.get("id")
+        if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ident) or ident in seen:
+            raise ValueError(f"{here}: needs a unique kebab-case id")
+        seen.add(ident)
+        basis = item.get("basis")
+        if basis not in STRATEGY_BASES:
+            raise ValueError(f"{here}: basis must be one of {', '.join(STRATEGY_BASES)}")
+        row = {"id": ident, "title": text_value(item, "title", here), "text": text_value(item, "text", here), "basis": basis}
+        if basis == "public":
+            row["public"] = public_list(item.get("public"), head, pins, here)
+            if not row["public"]:
+                raise ValueError(f"{here}: a public item cites at least one public commit and path")
+        elif item.get("public"):
+            raise ValueError(f"{here}: an item that is not yet public cites no public record")
+        if not all(plain_strategy_text(text) for text in (row["title"], row["text"])):
+            raise ValueError(f"{here}: plain prose, no account labels, scheduler words or e-mail-like strings")
+        items.append(row)
+    if not items:
+        raise ValueError(f"{where}: at least one item")
+    if not all(plain_strategy_text(text) for text in (title, summary)):
+        raise ValueError(f"{where}: plain prose, no account labels, scheduler words or e-mail-like strings")
+    return {"title": title, "summary": summary, "items": items}
 GAUGE_DEPENDENT = re.compile(r"gauge[- ]dependent|gauge- and reference-dependent|not gauge invariant", re.I)
 
 
@@ -886,10 +931,14 @@ def pipeline_view(spec, maximal, head, pins):
                      "graphs": family["count"], "stages": stages,
                      "graph_values": {"state": values, "complete": progress["complete"], "partial": progress["partial"]}})
         family["pipeline"] = {"stages": stages, "graph_values": rows[-1]["graph_values"]}
-    return {"schema": "pp-tth-family-pipeline-v1", "label": label,
+    view = {"schema": "pp-tth-family-pipeline-v1", "label": label,
             "stages": [{"id": stage, "title": title, "meaning": meaning} for stage, title, meaning in PIPELINE_STAGES],
             "states": list(PIPELINE_STATES), "order": "order of attack (greedy order of the family study; " +
-            ordered[0]["unlocks"]["label"] + ")", "rows": rows}
+            ordered[0]["unlocks"]["label"] + ")"}
+    if spec.get("strategy") is not None:
+        view["strategy"] = strategy_view(spec["strategy"], head, pins, f"{where} strategy")
+    view["rows"] = rows
+    return view
 
 
 def family_view(document, cells, pins):

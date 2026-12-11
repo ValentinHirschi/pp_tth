@@ -344,6 +344,31 @@ for (const width of [1280, 760, 390, 320]) {
       check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or master-count label wrong`);
       check(!integral.wide && integral.after <= 0, `${width}px: integral families overflow`);
     }
+    // Combined-reduction strategy block: every item once, in order, with its basis chip; public items carry pinned links,
+    // items that are not yet public carry none; the block stays inside the viewport.
+    const strategy = await evaluate(`(() => {
+      const spec = snapshot.remaining.families?.pipeline?.strategy;
+      if (!spec) return {skip: true};
+      const box = document.getElementById("pipeline-strategy");
+      if (!box) return {present: false};
+      const items = Array.from(box.querySelectorAll(".strategy-items > li"));
+      const ok = items.length === spec.items.length && items.every((item, index) => {
+        const want = spec.items[index];
+        const chip = item.querySelector(".ifamily-state");
+        const links = item.querySelectorAll("a[href*='github.com']").length;
+        return item.dataset.strategy === want.id && chip?.textContent === want.basis && item.textContent.includes(want.text) &&
+          (want.basis === "public" ? links >= want.public.length : links === 0);
+      });
+      const heading = document.querySelector("#remaining-families-block .block-heading")?.textContent || "";
+      return {present: true, ok, title: box.querySelector(".strategy-title")?.textContent === spec.title, heading,
+              wide: box.getBoundingClientRect().right > window.innerWidth + 1};
+    })()`);
+    report[width].strategy = strategy;
+    if (!strategy.skip) {
+      check(strategy.present && strategy.ok && strategy.title, `${width}px: combined-reduction strategy block missing or wrong`);
+      check(strategy.heading === "Reductions by integral family and crossing chart", `${width}px: family block heading is ${strategy.heading}`);
+      check(!strategy.wide, `${width}px: strategy block overflows`);
+    }
   }
   if (shots !== "-") {
     const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});

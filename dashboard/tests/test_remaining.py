@@ -390,6 +390,60 @@ class RemainingSchema(unittest.TestCase):
         self.detail_families(change)
         self.rejects("number the families 1 to")
 
+    def test_family_pipeline_stage_ids_and_titles(self):
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": []}))
+        stages = self.build()["families"]["pipeline_file"]["stages"]
+        self.assertEqual([stage["id"] for stage in stages], ["numerators", "reduction", "differential_equations", "boundary"])
+        self.assertEqual(stages[1]["title"], "Combined reduction")
+        self.assertIn("numerator-coupled", stages[1]["meaning"])
+
+    def strategy(self, *items):
+        return {"title": "Combined reduction", "summary": "Fixture strategy summary.", "items": list(items)}
+
+    PUBLIC_ITEM = {"id": "select-once", "title": "Select once", "text": "Fixture public item.", "basis": "public",
+                   "public": [{"what": "Fixture public note", "commit": fixtures.OLDER, "path": fixtures.NOTE, "board_post": None}]}
+    FLIGHT_ITEM = {"id": "coupled", "title": "Coupled", "text": "Fixture item in flight.", "basis": "not yet public"}
+
+    def test_family_pipeline_strategy_is_published(self):
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [],
+                                                          "strategy": self.strategy(self.PUBLIC_ITEM, self.FLIGHT_ITEM)}))
+        view = self.build()["families"]
+        strategy = view["pipeline_file"]["strategy"]
+        self.assertEqual(view["pipeline"]["strategy"], strategy)
+        self.assertEqual([item["basis"] for item in strategy["items"]], ["public", "not yet public"])
+        self.assertEqual(strategy["items"][0]["public"][0]["commit"], fixtures.OLDER)
+        self.assertNotIn("public", strategy["items"][1])
+        self.assertEqual({stage["state"] for family in view["maximal_families"] for stage in family["pipeline"]["stages"].values()},
+                         {"not started"})
+
+    def test_family_pipeline_strategy_public_item_needs_commit(self):
+        item = dict(self.PUBLIC_ITEM, public=[])
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+        self.rejects("cites at least one public commit")
+
+    def test_family_pipeline_strategy_flight_item_cites_nothing(self):
+        item = dict(self.FLIGHT_ITEM, public=self.PUBLIC_ITEM["public"])
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+        self.rejects("not yet public cites no public record")
+
+    def test_family_pipeline_strategy_basis_vocabulary(self):
+        item = dict(self.FLIGHT_ITEM, basis="private")
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+        self.rejects("basis must be one of")
+
+    def test_family_pipeline_strategy_is_plain(self):
+        # Rejected inputs are assembled so that this file itself carries no label or address literal.
+        for text in ("Measured in job 4242 on the cluster.", "Ask " + "M" * 2 + " for the table.", "Write to someone" + chr(64) + "example.org."):
+            with self.subTest(text=text):
+                item = dict(self.FLIGHT_ITEM, text=text)
+                self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+                self.rejects("plain prose, no account labels")
+
+    def test_family_pipeline_strategy_allows_cell_names(self):
+        item = dict(self.FLIGHT_ITEM, text="gg nₗ¹ has 362 of 443 graphs complete; q q̄ nₗ¹ 87 of 87.")
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+        self.assertEqual(self.build()["families"]["pipeline"]["strategy"]["items"][0]["text"], item["text"])
+
     def test_ledger_key_not_published(self):
         self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
             {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))

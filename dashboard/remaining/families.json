@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "fde613208caf9880a1e2539ea2aae6601313f47a",
-  "utc": "2026-12-11T16:52:42Z"
+  "origin_main": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+  "utc": "2026-12-11T17:25:41Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -49,8 +49,8 @@
   "qqbar-two_loop_born-0": {
    "graphs": 639,
    "progress": {
-    "complete": 271,
-    "partial": 11,
+    "complete": 282,
+    "partial": 0,
     "in_progress": 0,
     "not_started": 357
    }
@@ -59,7 +59,7 @@
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 2607,
+   "open_now": 2596,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -180,8 +180,8 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 398,
-    "partial": 12,
+    "complete": 409,
+    "partial": 1,
     "in_progress": 0,
     "not_started": 16
    },
@@ -198,8 +198,8 @@
     "qqbar-two_loop_born-0": {
      "graphs": 129,
      "progress": {
-      "complete": 110,
-      "partial": 11,
+      "complete": 121,
+      "partial": 0,
       "in_progress": 0,
       "not_started": 8
      }
@@ -433,7 +433,7 @@
    "title": "Planar, 8 lines, 2 with a top quark; like gg nₗ⁰ graph D0117",
    "reduction": {
     "state": "not started",
-    "detail": "No grouped reduction of the whole family yet. 119 of its graphs were released per graph on 11 Dec 2026 (charts m292_id and m292_beam_heavy): 23 gg nₗ⁰ graphs on rows of the public T1 master bank, and 96 more (56 gg nₗ⁰, 28 gg nₗ¹ and 12 q q̄ nₗ⁰) that also need rows reached only through the public T2 or ZT2 bank. All were reduced with exact reduction cells in the family's own basis at the archived event and checked independently modulo fresh primes."
+    "detail": "No grouped reduction of the whole family yet. 119 of its graphs were released per graph on 11 Dec 2026 (charts m292_id and m292_beam_heavy): 23 gg nₗ⁰ graphs on rows of the public T1 master bank, and 96 more (56 gg nₗ⁰, 28 gg nₗ¹ and 12 q q̄ nₗ⁰) that also need rows reached only through the public T2 or ZT2 bank. All were reduced with exact reduction cells in the family's own basis at the archived event and checked independently modulo fresh primes. Their master values are rows of the public bank of the published T1, T2 and ZT2 families at the archived event; the family has no differential equations or boundary values of its own, so those pipeline stages stay not started."
    },
    "masters": {
     "counts": {
@@ -448,7 +448,11 @@
    },
    "in_flight": [
     {
-     "what": "Grouped reduction, first stage (which graphs, which integrals, a local pilot and the plan) running; all 39 masters are shared with the published T1, T~2 and ZT~2 families",
+     "what": "94 more graphs whose masters are all rows of the public T1 bank (60 gg nₗ⁰, 34 q q̄ nₗ⁰): computed, independent review is assigned; all 39 masters of the family are shared with the published T1, T~2 and ZT~2 families",
+     "since": "2026-12-11"
+    },
+    {
+     "what": "96 graphs that also need rows reached only through the public T2 or ZT2 bank, among them the last 28 gg nₗ¹ graphs of the family: production running",
      "since": "2026-12-11"
     }
    ],
@@ -535,7 +539,16 @@
     "state": "plan",
     "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
    },
-   "in_flight": [],
+   "in_flight": [
+    {
+     "what": "Line differential-equation transport across all 4 crossing charts verified in 12 of 12 sessions against 82 of 82 published master benchmarks; the remaining 15 Euclidean boundary integrals are running, to complete the boundary values of all 50 masters of the working basis",
+     "since": "2026-12-11"
+    },
+    {
+     "what": "Exact Born-projected numerators and exact demand-driven word unions for all 56 graphs: running, after the combined-reduction pilot on the identity chart",
+     "since": "2026-12-11"
+    }
+   ],
    "completed": [],
    "unlocks": {
     "order_step": 2,
@@ -6855,6 +6868,10 @@
     {
      "what": "Independent regeneration of the numerators that the assembly checks read as data (the five graphs held for new tables and the graphs released on the rows 64 and 65 rotation check): in progress",
      "since": "2026-12-11"
+    },
+    {
+     "what": "All exact-need reduction tables for the last five sector 255 gg graphs (three gg nₗ⁰, two gg nₗ¹) verified at fresh primes (3,420 of 3,420 checks, 0 mismatches); the 40-digit assembly is running, to complete all 131 graphs",
+     "since": "2026-12-11"
     }
    ],
    "completed": [
@@ -6962,8 +6979,8 @@
    },
    "in_flight": [
     {
-     "what": "Master integrals of the open outer sectors: boundary values at one Euclidean point reviewed privately for a six-line and a seven-line sector; a line differential-equation pilot and the reduction of two more seven-line sectors are running; no graph value yet",
-     "since": "2026-12-10"
+     "what": "Exact numerators of all 6 open gg nₗ¹ graphs and all 2,712 words of up to six lines reduced and verified at fresh primes; the remaining five-line and six-line master integrals: production running",
+     "since": "2026-12-11"
     }
    ],
    "completed": [],
@@ -6995,7 +7012,7 @@
  "caveats": [
   "'New' means no master integrals on record in this project, not unpublished: no systematic comparison with the literature (for example the quark-initiated n_f families of arXiv:2402.03301) has been made.",
   "Graph counts per maximal family are an assignment (each graph to the containing family with most graphs); the intrinsic statement is 226 graphs inside the published or non-planar families and 2,579 needing at least one of the 97 new families.",
-  "Statuses are per graph and describe the public state at the date above; private results count as in progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon and 8 cross-line-box q q̄ nₗ¹ graphs, 95 factorised, 50 exact-colour-zero and 116 bubble-insertion gg nₗ⁰ graphs, and 24 exact-zero, 70 one-loop-product and 46 bubble-insertion q q̄ nₗ⁰ graphs complete; the T1-family release of the same day made 4 gg nₗ⁰, 1 gg nₗ¹ and 6 q q̄ nₗ⁰ graphs complete (19 more are public but partial, without an independent recomputation yet), and the q q̄ bubble release of the same day made 20 more q q̄ nₗ⁰ graphs complete (gluon- and ghost-bubble insertions on beam-collinear boxes). On 11 Dec 2026 gg nₗ⁰ graph D0944 (T1 family) and 14 q q̄ nₗ¹ graphs (six light triangles and the eight top-line dressed-gluon graphs) became complete, and the second stage of the q q̄ nₗ⁰ one-loop products, also on 11 Dec 2026, made 28 more q q̄ nₗ⁰ graphs complete, and the release of bubble insertions on massive boxes of the same day made 46 more graphs complete (14 gg nₗ¹, 28 gg nₗ⁰ and 4 q q̄ nₗ⁰; two more gg nₗ¹ graphs became partial); the exact-numerator T1 release of the same day made 67 more graphs complete (31 gg nₗ⁰, 9 gg nₗ¹ and 27 q q̄ nₗ⁰; 19 of them were public but partial), and the third stage of the gg nₗ⁰ one-loop products (sets A and A2) made 108 more gg nₗ⁰ graphs complete; 30 of those 108 were then held as partial because a one-loop factor of each had no independent value yet, and returned to complete after an independent check covered that factor; the release of the five T1-family graphs held for new tables made 3 gg nₗ⁰ and 2 gg nₗ¹ graphs complete, and the release of the third stage's A3 set after its sign fix made 16 more gg nₗ⁰ graphs complete, and the cross-line bubble-insertion release (11 Dec 2026) made 48 gg nₗ⁰ and 24 gg nₗ¹ graphs complete, and the release of the third stage's B1 set made 38 more gg nₗ⁰ graphs complete, and the penta-bubble release made the last 4 q q̄ nₗ¹ graphs complete, and the pentagon-host bubble release made 10 q q̄ nₗ⁰ graphs complete, and the direct-chart T1 release made 3 gg nₗ⁰, 2 gg nₗ¹ and 2 q q̄ nₗ⁰ graphs complete, the first release of family M292c53ee32 made 23 gg nₗ⁰ graphs complete, the four-gluon-vertex one-loop products release made 4 gg nₗ⁰ graphs complete, and the release of the third stage's B2 set made 27 gg nₗ⁰ graphs complete and one partial, the box-insertion release made 12 gg nₗ⁰ and 6 gg nₗ¹ graphs complete, and the direct-chart T1 release of sectors 251 and 255 made 3 gg nₗ⁰, 2 gg nₗ¹ and 4 q q̄ nₗ⁰ graphs complete, the box-insertion release for hosts with two three-gluon vertices made 8 gg nₗ⁰ and 4 gg nₗ¹ graphs complete, the release of the longitudinal and total parts of two partial gg nₗ¹ s-channel boxes made both complete, and batch C of family M292c53ee32 made 56 gg nₗ⁰, 28 gg nₗ¹ (two of them partial before) and 12 q q̄ nₗ⁰ graphs complete, and the box-insertion release for hosts that need third-order endpoint subtraction made 18 gg nₗ⁰ and 9 gg nₗ¹ graphs complete, so 2,607 are open now.",
+  "Statuses are per graph and describe the public state at the date above; private results count as in progress. The family grouping was computed when 3,803 graphs were open; 12 class (b) chains became complete since (all in one-loop-products), and public releases on 10 Dec 2026 made 72 massless, 26 light-bubble and 6 three-gluon gg nₗ¹ graphs, 6 three-gluon and 8 cross-line-box q q̄ nₗ¹ graphs, 95 factorised, 50 exact-colour-zero and 116 bubble-insertion gg nₗ⁰ graphs, and 24 exact-zero, 70 one-loop-product and 46 bubble-insertion q q̄ nₗ⁰ graphs complete; the T1-family release of the same day made 4 gg nₗ⁰, 1 gg nₗ¹ and 6 q q̄ nₗ⁰ graphs complete (19 more are public but partial, without an independent recomputation yet), and the q q̄ bubble release of the same day made 20 more q q̄ nₗ⁰ graphs complete (gluon- and ghost-bubble insertions on beam-collinear boxes). On 11 Dec 2026 gg nₗ⁰ graph D0944 (T1 family) and 14 q q̄ nₗ¹ graphs (six light triangles and the eight top-line dressed-gluon graphs) became complete, and the second stage of the q q̄ nₗ⁰ one-loop products, also on 11 Dec 2026, made 28 more q q̄ nₗ⁰ graphs complete, and the release of bubble insertions on massive boxes of the same day made 46 more graphs complete (14 gg nₗ¹, 28 gg nₗ⁰ and 4 q q̄ nₗ⁰; two more gg nₗ¹ graphs became partial); the exact-numerator T1 release of the same day made 67 more graphs complete (31 gg nₗ⁰, 9 gg nₗ¹ and 27 q q̄ nₗ⁰; 19 of them were public but partial), and the third stage of the gg nₗ⁰ one-loop products (sets A and A2) made 108 more gg nₗ⁰ graphs complete; 30 of those 108 were then held as partial because a one-loop factor of each had no independent value yet, and returned to complete after an independent check covered that factor; the release of the five T1-family graphs held for new tables made 3 gg nₗ⁰ and 2 gg nₗ¹ graphs complete, and the release of the third stage's A3 set after its sign fix made 16 more gg nₗ⁰ graphs complete, and the cross-line bubble-insertion release (11 Dec 2026) made 48 gg nₗ⁰ and 24 gg nₗ¹ graphs complete, and the release of the third stage's B1 set made 38 more gg nₗ⁰ graphs complete, and the penta-bubble release made the last 4 q q̄ nₗ¹ graphs complete, and the pentagon-host bubble release made 10 q q̄ nₗ⁰ graphs complete, and the direct-chart T1 release made 3 gg nₗ⁰, 2 gg nₗ¹ and 2 q q̄ nₗ⁰ graphs complete, the first release of family M292c53ee32 made 23 gg nₗ⁰ graphs complete, the four-gluon-vertex one-loop products release made 4 gg nₗ⁰ graphs complete, and the release of the third stage's B2 set made 27 gg nₗ⁰ graphs complete and one partial, the box-insertion release made 12 gg nₗ⁰ and 6 gg nₗ¹ graphs complete, and the direct-chart T1 release of sectors 251 and 255 made 3 gg nₗ⁰, 2 gg nₗ¹ and 4 q q̄ nₗ⁰ graphs complete, the box-insertion release for hosts with two three-gluon vertices made 8 gg nₗ⁰ and 4 gg nₗ¹ graphs complete, the release of the longitudinal and total parts of two partial gg nₗ¹ s-channel boxes made both complete, and batch C of family M292c53ee32 made 56 gg nₗ⁰, 28 gg nₗ¹ (two of them partial before) and 12 q q̄ nₗ⁰ graphs complete, and the box-insertion release for hosts that need third-order endpoint subtraction made 18 gg nₗ⁰ and 9 gg nₗ¹ graphs complete, and the independent check of the 11 class (a) q q̄ nₗ⁰ top-bubble chains made them complete (partial before), so 2,596 are open now.",
   "The quark-channel graph list is private (generator change not public); it has been reproduced graph by graph by an independent private audit."
  ],
  "sources": [
@@ -7152,7 +7169,107 @@
     "path": "benchmarks/t1-family-born-values/fixtures/reduction-rows-ff5.json.gz",
     "board_post": null,
     "scope": "archived 500 GeV event (bank chart); the 21 graphs reached only in the direct chart have no tables here"
+   },
+   {
+    "family": "M292c53ee32",
+    "stage": "numerators",
+    "state": "partial",
+    "what": "Exact Born-projected numerators of 23 gg nₗ⁰ graphs of the family, per graph, verified modulo fresh primes by an independent review",
+    "commit": "c31e36a8a01c3918d60bee938468aa02b9661bf9",
+    "path": "benchmarks/gg-nl0-m292-b46-batchB/README.md",
+    "board_post": null,
+    "scope": "23 of the 356 graphs; two charts of the family; exact in epsilon"
+   },
+   {
+    "family": "M292c53ee32",
+    "stage": "numerators",
+    "state": "partial",
+    "what": "Exact Born-projected numerators of 96 more graphs of the family (56 gg nₗ⁰, 28 gg nₗ¹ and 12 q q̄ nₗ⁰), per graph, verified modulo fresh primes by an independent review",
+    "commit": "300789db6254e4f1347d3691a0cfc2545b03f89c",
+    "path": "benchmarks/m292c53ee32-b46-batchC/README.md",
+    "board_post": null,
+    "scope": "96 of the 356 graphs; two charts of the family; exact in epsilon"
+   },
+   {
+    "family": "M292c53ee32",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Exact reduction cells of every word requested by 23 gg nₗ⁰ graphs, in the family's own basis rotated onto rows of the public master bank, checked against an independent Laporta reduction modulo fresh primes",
+    "commit": "c31e36a8a01c3918d60bee938468aa02b9661bf9",
+    "path": "benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_id.json.gz; benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_beam_heavy.json.gz",
+    "board_post": null,
+    "scope": "the requested words of 23 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
+   },
+   {
+    "family": "M292c53ee32",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Exact reduction cells of every word requested by 96 more graphs, onto rows of the public master bank of the published families, checked against an independent Laporta reduction modulo fresh primes",
+    "commit": "300789db6254e4f1347d3691a0cfc2545b03f89c",
+    "path": "benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_id.json.gz; benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_beam_heavy.json.gz",
+    "board_post": null,
+    "scope": "the requested words of 96 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
+   },
+   {
+    "family": "M50201ed2d8",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Exact reduction rows on the direct chart for the words of seven graphs that the bank chart does not reach (sector 253), with an independent review",
+    "commit": "adbebc3425bb1ca7a846c23ca06af397c424408e",
+    "path": "benchmarks/t1-direct-chart-s253/fixtures/reduction-rows.json.gz",
+    "board_post": null,
+    "scope": "seven graphs; archived 500 GeV event"
+   },
+   {
+    "family": "M50201ed2d8",
+    "stage": "reduction",
+    "state": "partial",
+    "what": "Exact reduction rows on the direct chart for nine more graphs (sectors 251 and 255, two of them through the rotation of rows 64 and 65), verified by modular closure at fresh primes in an independent review",
+    "commit": "bfb85bfb884f8c7caf3cc7ff925ef17673418126",
+    "path": "benchmarks/t1-direct-chart-s251-s255/fixtures/reduction-rows.json.gz",
+    "board_post": null,
+    "scope": "nine graphs; archived 500 GeV event"
    }
-  ]
+  ],
+  "strategy": {
+   "title": "Combined reduction",
+   "summary": "Reductions are organised by integral family and crossing chart and coupled to the exact Born-projected numerators of the graphs, instead of blind generic proxy tables for each family. Statements marked not yet public come from the work in flight: they set no pipeline state and count no graph.",
+   "items": [
+    {
+     "id": "select-once-restore-only",
+     "title": "Select once, restore only",
+     "basis": "public",
+     "text": "Selection runs once per sector and crossing chart and writes a compact snapshot; finite-field sampling restores from the snapshot instead of selecting again. In the adoption test the 3.43 MB snapshot was restored in 0.06 s, and sampling needed about 2% of the selection peak memory (0.12–0.18 GB against 8.4 GB).",
+     "public": [
+      {
+       "what": "Checkpoint and restore of the reduction: adoption test and measurements",
+       "commit": "155d7cbf07be8656ee164928e25ecacdf2d3d7a9",
+       "path": "reduction/cluster/ckpt/ADOPTION.md",
+       "board_post": null,
+       "scope": "one sector of the reduction pilot"
+      },
+      {
+       "what": "Checkpoint hardening: verified log prefixes, signal handling",
+       "commit": "1670169302ffb977e25e5089d8280a49446db373",
+       "path": "reduction/cluster/ckpt/README.md",
+       "board_post": null,
+       "scope": "tooling"
+      }
+     ]
+    },
+    {
+     "id": "numerator-coupled-reduction",
+     "title": "Numerator-coupled reduction",
+     "basis": "not yet public",
+     "text": "Measured on family Mcd5435b3bd: contracting the Born-projected numerators modulo a prime inside the finite-field reduction reconstructs the exact master coefficients per graph or per cell sum (gg nₗ⁰ graphs D0215: 16 of 16, D1915: 7 of 7, D1921: 7 of 7, and the sum D0215 + D1915: 16 of 16; 0 held-out mismatches). Cheap numerators (4–10 s per prime on one thread) are streamed modulo the prime inside the reduction; expensive ones (95–297 s per prime on 8 threads) are lifted once to exact numbers (22–24 primes) and contracted with select-once, restore-only tables of only the exact numerator words, or fed modulo the prime into the combined reduction. Blind generic proxy tables miss about 90% of the exact numerator words. Each wave-1 family is reduced per crossing chart (4 charts per family, measured across 992 open graphs)."
+    },
+    {
+     "id": "priorities-and-hold",
+     "title": "Priorities and hold",
+     "basis": "not yet public",
+     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held while the wave-1 measurements finish. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87) and gg nₗ¹ has 362 of 443 graphs complete on this page, with work in flight covering all 81 others."
+    }
+   ]
+  }
  }
 }

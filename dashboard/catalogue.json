@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "fde613208caf9880a1e2539ea2aae6601313f47a",
+  "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -5111,6 +5111,54 @@
       "title": "gg WP5 third-order · standard-library verifier",
       "path": "benchmarks/gg-wp5-third-order-9hosts/verify.py",
       "revision": "fde613208caf9880a1e2539ea2aae6601313f47a"
+    },
+    {
+      "id": "qhb-a-indep-readme",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · independent check and allowance floor · README: read first, the 11 graphs keyed by (stable_id, cell), the check, disclosures (122 untestable, W3 D613/D621), files, redaction",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/README.md",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-floor",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · allowance floor: allowance_supported = max(shipped, 3e-13 × S) for D356, D372, D613, D621, D636, D649 (410 entries raised); central values unchanged",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/fixtures/allowance-floor.json.gz",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-review",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · independent review record (redacted): blind protocol, thresholds, 880-entry comparison summary, W1–W5, controls, verdict",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/fixtures/review-record.json",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-prereg",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · review pre-registration (redacted)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/fixtures/review-prereg.json",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-blind",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · reviewer's frozen blind values (eps^1 null)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/fixtures/blind-values.json.gz",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-compare",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · reviewer's comparison fixture: 880 per-graph and 80 selection rows (verbatim)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/fixtures/review-comparison.json.gz",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-results",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · verifier output: 14 checks (880/880 agreement with allowance_supported) and 18 negative controls",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/results.json",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
+    },
+    {
+      "id": "qhb-a-indep-verify",
+      "title": "q q̄ n_l⁰ class (a) top-bubble chains 11 · standard-library verifier (reproduces the review's comparison row by row; floor; agreement)",
+      "path": "benchmarks/qqbar-heavy-bubble-chains-classA-independent/verify.py",
+      "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd"
     }
   ],
   "milestones": [
@@ -6468,7 +6516,7 @@
       "flavour": "n_l^0",
       "observable": "two_loop_born",
       "status": "partial",
-      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles). Release of 10 Dec 2026: 38 graphs that are products of one-loop subgraphs, per graph, with an independent review, and the poles of D462 and D463; 32 further product graphs wait for a correction and a second review. Release of 10 Dec 2026: the 32 corrected one-loop-product graphs whose top-line factor is UV divergent, per graph, with an independent review. Release of 10 Dec 2026: 26 bubble insertions on massless one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: 20 bubble insertions on massive one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: per-graph values of T1-family graphs from the grouped reduction, 16 graphs, 6 of them recomputed independently from the exact numerators (complete) and 10 partial; fitted numerators (the uncertainty includes a fit-noise estimate, not a bound), bare Feynman-gauge graphs, with an independent review. Release of 10 Dec 2026: 20 gluon- and ghost-bubble insertions on beam-collinear boxes, per graph, with an independent review (a gauge-dependent subset; four incoming-quark self-energy insertions are single-route at 1 TeV). Release of 11 Dec 2026: the second stage of the one-loop products, 28 graphs from the true leading pole through eps^0 at 500 GeV and 1 TeV, with an independent review (9 recomputed by the reviewer; 20 carry the review's label). Release of 11 Dec 2026: bubble insertions on massive boxes, D071, D072, D166 and D167 by the exact relation from public n_l^1 values; gauge-dependent building blocks, partly correlated methods (all x-space contour deformations). Release of 11 Dec 2026: T1-family values with exact numerators for 33 graphs of this cell (27 of them newly complete), with independent reviews; the earlier fitted values are superseded. Release of 11 Dec 2026: 10 bubble graphs on the pentagon hosts of the released q q̄ n_l¹ penta-bubbles (8 by an exact relation, 2 evaluated directly), bare and per graph at the archived event, with independent reviews. Release of 11 Dec 2026: 2 T1-family graphs from the direct chart (sector 253), bare and per graph at the archived event, with an independent review (gauge-dependent subset). Release of 11 Dec 2026: 4 T1-family graphs from the direct chart (sectors 251 and 255), bare and per graph at the archived event, with an independent review (gauge-dependent subset). Release of 11 Dec 2026: 12 graphs of family M292c53ee32 (b46) batch C, bare and per graph at the archived event, with an independent review (gauge-dependent subset).",
+      "summary": "The pure-gauge and unit single-heavy UV additions are complete through ε⁰ at two fixed events. The double-heavy nₕ² Born interference is complete for all 6 directed graphs. Most bare two-loop pure-gauge and single-heavy interferences are still missing, so their full UV-renormalized values and the zero-light Born–two-loop total remain unavailable. Later (2026-12-10, 0f5fafb): the first bare two-loop values in this cell, for the 23 single-heavy top-bubble chain graphs (Feynman gauge, a gauge-dependent subset added to nothing; class (a) 11 graphs through ε⁰ with empirical allowances, class (b) 12 graphs through ε¹; qhb records). Of the 639 one-flavour graphs (477 pure gauge, 156 single heavy, 6 double heavy; parent census private and under audit) 18 now have bare values through ε¹ (6 double heavy, 12 class (b)) and 11 through ε⁰ only (class (a)). Status partial since 2026-12-10: these are released subsets of the coefficient, which dashboard/DATA.md calls partial (as for gg nₗ⁰); the full coefficient is still unavailable. Public record of 10 Dec 2026: 24 graphs without a closed quark loop contribute exactly zero to the Born × two-loop interference (twenty by a vanishing Born-projected colour factor, four scaleless tadpoles). Release of 10 Dec 2026: 38 graphs that are products of one-loop subgraphs, per graph, with an independent review, and the poles of D462 and D463; 32 further product graphs wait for a correction and a second review. Release of 10 Dec 2026: the 32 corrected one-loop-product graphs whose top-line factor is UV divergent, per graph, with an independent review. Release of 10 Dec 2026: 26 bubble insertions on massless one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: 20 bubble insertions on massive one-loop hosts, per graph, with an independent review (a gauge-dependent subset). Release of 10 Dec 2026: per-graph values of T1-family graphs from the grouped reduction, 16 graphs, 6 of them recomputed independently from the exact numerators (complete) and 10 partial; fitted numerators (the uncertainty includes a fit-noise estimate, not a bound), bare Feynman-gauge graphs, with an independent review. Release of 10 Dec 2026: 20 gluon- and ghost-bubble insertions on beam-collinear boxes, per graph, with an independent review (a gauge-dependent subset; four incoming-quark self-energy insertions are single-route at 1 TeV). Release of 11 Dec 2026: the second stage of the one-loop products, 28 graphs from the true leading pole through eps^0 at 500 GeV and 1 TeV, with an independent review (9 recomputed by the reviewer; 20 carry the review's label). Release of 11 Dec 2026: bubble insertions on massive boxes, D071, D072, D166 and D167 by the exact relation from public n_l^1 values; gauge-dependent building blocks, partly correlated methods (all x-space contour deformations). Release of 11 Dec 2026: T1-family values with exact numerators for 33 graphs of this cell (27 of them newly complete), with independent reviews; the earlier fitted values are superseded. Release of 11 Dec 2026: 10 bubble graphs on the pentagon hosts of the released q q̄ n_l¹ penta-bubbles (8 by an exact relation, 2 evaluated directly), bare and per graph at the archived event, with independent reviews. Release of 11 Dec 2026: 2 T1-family graphs from the direct chart (sector 253), bare and per graph at the archived event, with an independent review (gauge-dependent subset). Release of 11 Dec 2026: 4 T1-family graphs from the direct chart (sectors 251 and 255), bare and per graph at the archived event, with an independent review (gauge-dependent subset). Release of 11 Dec 2026: 12 graphs of family M292c53ee32 (b46) batch C, bare and per graph at the archived event, with an independent review (gauge-dependent subset). Independent check of 11 Dec 2026: the 11 class (a) single-heavy top-bubble chains re-evaluated blind from Feynman rules (880 of 880 entries agree with the allowance floor), so they are complete with labels and no q q̄ graph is partial any more.",
       "scope": "nₗ⁰ with nₕ = 1 includes pure gauge, single-heavy and double-heavy terms. Published fermionic and generalized leading-colour results cover restricted combinations. The separate double-heavy nₕ² Born interference is complete at 500 GeV and 1 TeV across all 6 directed graphs. Released subset behind the partial status: (1) the UV-renormalized double-heavy nₕ² Born interference of all 6 directed graphs at 500 GeV and 1 TeV (hh-release and hh-results at 2182f8b; graph IDs in dh-census-ids at 3f386be); (2) the bare Feynman-gauge Born interference of the 23 single-heavy top-bubble chain graphs, class (b) 12 graphs through ε¹ and class (a) 11 graphs through ε⁰, a gauge-dependent subset added to nothing (qhb-readme and qhb-results at 0f5fafb); (3) the pure-gauge and unit single-heavy UV additions through ε⁰ at two fixed events (qq-gauge-uv at 38beb99, uv at 52c31c7). No value exists for the 477 pure-gauge graphs or for 133 of the 156 single-heavy graphs (77 closed-Higgs, 56 coupled), so no cell total is formed. The release README's \"stays open\" means that the full coefficient is unavailable; it predates this label.",
       "measurements": [
         {
@@ -6530,7 +6578,8 @@
         "qq0wp6-readme",
         "t1dc253-readme",
         "t1dc251255-readme",
-        "m292c53ee32-b46-batchC-readme"
+        "m292c53ee32-b46-batchC-readme",
+        "qhb-a-indep-readme"
       ],
       "event": "Archived 500 GeV, mₜ = 173.3 GeV and μ = 1 GeV. Published 1 TeV, mₜ ≈ 175 GeV and μ = 175 GeV.",
       "convention": "Complex unaveraged HV 2⟨B|X⟩ = 4 Σₕ Bₕ* Xₕ,octet in GeV⁻², summed over SU(3) colours and all 16 helicities. The physical interference uses the real part. Unit strong and Yukawa couplings, decoupled top and on-shell top renormalization."
@@ -73251,6 +73300,90 @@
             "total_measured_compute_wall_s"
           ]
         }
+      ]
+    },
+    {
+      "id": "qhb-a-independent",
+      "kind": "independent",
+      "label": "q q̄ n_l⁰ single-heavy top-bubble chains · class (a) 11 · fresh-context independent evaluation (blind, pure-Rust from Feynman rules); 880/880 entries agree with the binary64 allowance floor (release 627e92b)",
+      "summary": "A fresh-context reviewer re-evaluated the 11 class (a) graphs (D335, D356, D372, D613, D621, D636, D649, D683, D700, D716, D722; spine Vq0|Bt|T1) with an evaluator written from Feynman rules (D-dim Dirac traces, sector decomposition, contour deformation, analytic massive bubble), froze the blind table, then compared with the released values at both events, both scales, raw and exp, eps^-4..eps^0. Against the shipped allowances 862 of 880 entries pass, 18 fail at binary64 round-off (|delta| <= 1.9e-13 of the graph scale), 0 gross; with allowance_supported = max(shipped, 3e-13 x S) on D356, D372, D613, D621, D636, D649 all 880 pass and the selection a_top_current_11 passes 80/80 with its unchanged allowance. Central values unchanged. Reviewer controls N1-N6 fail grossly.",
+      "scope": "Class (a) only, eps^-4..eps^0 (eps^1 stays withheld, not checked). 122 entries untestable against the shipped allowances (reviewer u ~1e-11 relative > allowance ~1e-13). W3 convergence target unmet for D613/D621 (3.2e-08 relative; at eps^0 the reviewer's u stays below the shipped allowance). Feynman-gauge, bare subset; the cell stays open. Base release benchmarks/qqbar-heavy-bubble-chains unchanged.",
+      "event": "Archived 500 GeV q q̄ → tt̄H event and the authors' 1 TeV event, each at μ = mₜ and μ² = 1 GeV² (as in qhb-*).",
+      "convention": "As qhb-results: bare 2 Σ_{h,c} B* M_G as [2Re, 2Im] in GeV⁻², HV, Feynman gauge, raw and exp measures.",
+      "measurements": [
+        {
+          "label": "Class (a) entries agreeing with allowance_supported",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "qhb-a-indep-results",
+            "checks",
+            "agreement",
+            "measured",
+            "summary",
+            "pass"
+          ]
+        },
+        {
+          "label": "Class (a) entries agreeing with the shipped allowances",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "qhb-a-indep-results",
+            "checks",
+            "review_reproduced",
+            "measured",
+            "summary",
+            "pass"
+          ]
+        },
+        {
+          "label": "Entries untestable against the shipped allowances",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "qhb-a-indep-results",
+            "checks",
+            "disclosures",
+            "measured",
+            "untestable_vs_shipped_allowance"
+          ]
+        },
+        {
+          "label": "Entries raised by the allowance floor",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "qhb-a-indep-results",
+            "checks",
+            "allowance_floor",
+            "measured",
+            "raised_total"
+          ]
+        },
+        {
+          "label": "Selection a_top_current_11 entries agreeing",
+          "kind": "count",
+          "unit": "entries",
+          "ref": [
+            "qhb-a-indep-results",
+            "checks",
+            "agreement",
+            "measured",
+            "selection_a_top_current_11",
+            "pass"
+          ]
+        }
+      ],
+      "source_ids": [
+        "qhb-a-indep-readme",
+        "qhb-a-indep-floor",
+        "qhb-a-indep-review",
+        "qhb-a-indep-prereg",
+        "qhb-a-indep-blind",
+        "qhb-a-indep-compare",
+        "qhb-a-indep-results",
+        "qhb-a-indep-verify"
       ]
     }
   ],

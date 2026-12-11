@@ -1,27 +1,27 @@
 {
-  "revision": "fde613208caf9880a1e2539ea2aae6601313f47a",
+  "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
     {
       "id": "numerators",
       "title": "Numerators",
-      "meaning": "Born-projected numerators of the whole family, exact"
+      "meaning": "exact Born-projected numerators (and exact demand word lists) of the family, per crossing chart"
     },
     {
       "id": "reduction",
-      "title": "Reduction",
-      "meaning": "IBP reduction of the family's integrals to master integrals"
+      "title": "Combined reduction",
+      "meaning": "numerator-coupled IBP reduction (demand-driven word tables or direct Born-projected master-coefficient reduction, select-once/restore-only) to master integrals"
     },
     {
       "id": "differential_equations",
       "title": "Differential equations",
-      "meaning": "differential equations of the master integrals and their transport"
+      "meaning": "differential equations of the master integrals and transport across crossing charts"
     },
     {
       "id": "boundary",
       "title": "Boundary values",
-      "meaning": "master-integral values at a starting point, carried to the physical points"
+      "meaning": "master-integral boundary values at a starting point, carried to the physical points"
     }
   ],
   "states": [
@@ -30,6 +30,58 @@
     "public"
   ],
   "order": "order of attack (greedy order of the family study; unaudited producer count)",
+  "strategy": {
+    "title": "Combined reduction",
+    "summary": "Reductions are organised by integral family and crossing chart and coupled to the exact Born-projected numerators of the graphs, instead of blind generic proxy tables for each family. Statements marked not yet public come from the work in flight: they set no pipeline state and count no graph.",
+    "items": [
+      {
+        "id": "select-once-restore-only",
+        "title": "Select once, restore only",
+        "text": "Selection runs once per sector and crossing chart and writes a compact snapshot; finite-field sampling restores from the snapshot instead of selecting again. In the adoption test the 3.43 MB snapshot was restored in 0.06 s, and sampling needed about 2% of the selection peak memory (0.12–0.18 GB against 8.4 GB).",
+        "basis": "public",
+        "public": [
+          {
+            "what": "Checkpoint and restore of the reduction: adoption test and measurements",
+            "commit": "155d7cbf07be8656ee164928e25ecacdf2d3d7a9",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/155d7cbf07be8656ee164928e25ecacdf2d3d7a9/reduction/cluster/ckpt/ADOPTION.md",
+            "paths": [
+              {
+                "path": "reduction/cluster/ckpt/ADOPTION.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/155d7cbf07be8656ee164928e25ecacdf2d3d7a9/reduction/cluster/ckpt/ADOPTION.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "one sector of the reduction pilot"
+          },
+          {
+            "what": "Checkpoint hardening: verified log prefixes, signal handling",
+            "commit": "1670169302ffb977e25e5089d8280a49446db373",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/1670169302ffb977e25e5089d8280a49446db373/reduction/cluster/ckpt/README.md",
+            "paths": [
+              {
+                "path": "reduction/cluster/ckpt/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/1670169302ffb977e25e5089d8280a49446db373/reduction/cluster/ckpt/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "tooling"
+          }
+        ]
+      },
+      {
+        "id": "numerator-coupled-reduction",
+        "title": "Numerator-coupled reduction",
+        "text": "Measured on family Mcd5435b3bd: contracting the Born-projected numerators modulo a prime inside the finite-field reduction reconstructs the exact master coefficients per graph or per cell sum (gg nₗ⁰ graphs D0215: 16 of 16, D1915: 7 of 7, D1921: 7 of 7, and the sum D0215 + D1915: 16 of 16; 0 held-out mismatches). Cheap numerators (4–10 s per prime on one thread) are streamed modulo the prime inside the reduction; expensive ones (95–297 s per prime on 8 threads) are lifted once to exact numbers (22–24 primes) and contracted with select-once, restore-only tables of only the exact numerator words, or fed modulo the prime into the combined reduction. Blind generic proxy tables miss about 90% of the exact numerator words. Each wave-1 family is reduced per crossing chart (4 charts per family, measured across 992 open graphs).",
+        "basis": "not yet public"
+      },
+      {
+        "id": "priorities-and-hold",
+        "title": "Priorities and hold",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held while the wave-1 measurements finish. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87) and gg nₗ¹ has 362 of 443 graphs complete on this page, with work in flight covering all 81 others.",
+        "basis": "not yet public"
+      }
+    ]
+  },
   "rows": [
     {
       "family": "M292c53ee32",
@@ -41,12 +93,74 @@
       "graphs": 356,
       "stages": {
         "numerators": {
-          "state": "not started",
-          "records": []
+          "state": "partial",
+          "records": [
+            {
+              "what": "Exact Born-projected numerators of 23 gg nₗ⁰ graphs of the family, per graph, verified modulo fresh primes by an independent review",
+              "commit": "c31e36a8a01c3918d60bee938468aa02b9661bf9",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/c31e36a8a01c3918d60bee938468aa02b9661bf9/benchmarks/gg-nl0-m292-b46-batchB/README.md",
+              "paths": [
+                {
+                  "path": "benchmarks/gg-nl0-m292-b46-batchB/README.md",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/c31e36a8a01c3918d60bee938468aa02b9661bf9/benchmarks/gg-nl0-m292-b46-batchB/README.md"
+                }
+              ],
+              "board_post": null,
+              "scope": "23 of the 356 graphs; two charts of the family; exact in epsilon"
+            },
+            {
+              "what": "Exact Born-projected numerators of 96 more graphs of the family (56 gg nₗ⁰, 28 gg nₗ¹ and 12 q q̄ nₗ⁰), per graph, verified modulo fresh primes by an independent review",
+              "commit": "300789db6254e4f1347d3691a0cfc2545b03f89c",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/300789db6254e4f1347d3691a0cfc2545b03f89c/benchmarks/m292c53ee32-b46-batchC/README.md",
+              "paths": [
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchC/README.md",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/300789db6254e4f1347d3691a0cfc2545b03f89c/benchmarks/m292c53ee32-b46-batchC/README.md"
+                }
+              ],
+              "board_post": null,
+              "scope": "96 of the 356 graphs; two charts of the family; exact in epsilon"
+            }
+          ]
         },
         "reduction": {
-          "state": "not started",
-          "records": []
+          "state": "partial",
+          "records": [
+            {
+              "what": "Exact reduction cells of every word requested by 23 gg nₗ⁰ graphs, in the family's own basis rotated onto rows of the public master bank, checked against an independent Laporta reduction modulo fresh primes",
+              "commit": "c31e36a8a01c3918d60bee938468aa02b9661bf9",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/c31e36a8a01c3918d60bee938468aa02b9661bf9/benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_id.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_id.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/c31e36a8a01c3918d60bee938468aa02b9661bf9/benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_id.json.gz"
+                },
+                {
+                  "path": "benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_beam_heavy.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/c31e36a8a01c3918d60bee938468aa02b9661bf9/benchmarks/gg-nl0-m292-b46-batchB/fixtures/reduction-m292_beam_heavy.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "the requested words of 23 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
+            },
+            {
+              "what": "Exact reduction cells of every word requested by 96 more graphs, onto rows of the public master bank of the published families, checked against an independent Laporta reduction modulo fresh primes",
+              "commit": "300789db6254e4f1347d3691a0cfc2545b03f89c",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/300789db6254e4f1347d3691a0cfc2545b03f89c/benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_id.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_id.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/300789db6254e4f1347d3691a0cfc2545b03f89c/benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_id.json.gz"
+                },
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_beam_heavy.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/300789db6254e4f1347d3691a0cfc2545b03f89c/benchmarks/m292c53ee32-b46-batchC/fixtures/reduction-m292_beam_heavy.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "the requested words of 96 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
+            }
+          ]
         },
         "differential_equations": {
           "state": "not started",
@@ -3224,6 +3338,32 @@
               ],
               "board_post": null,
               "scope": "archived 500 GeV event (bank chart); the 21 graphs reached only in the direct chart have no tables here"
+            },
+            {
+              "what": "Exact reduction rows on the direct chart for the words of seven graphs that the bank chart does not reach (sector 253), with an independent review",
+              "commit": "adbebc3425bb1ca7a846c23ca06af397c424408e",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/adbebc3425bb1ca7a846c23ca06af397c424408e/benchmarks/t1-direct-chart-s253/fixtures/reduction-rows.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/t1-direct-chart-s253/fixtures/reduction-rows.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/adbebc3425bb1ca7a846c23ca06af397c424408e/benchmarks/t1-direct-chart-s253/fixtures/reduction-rows.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "seven graphs; archived 500 GeV event"
+            },
+            {
+              "what": "Exact reduction rows on the direct chart for nine more graphs (sectors 251 and 255, two of them through the rotation of rows 64 and 65), verified by modular closure at fresh primes in an independent review",
+              "commit": "bfb85bfb884f8c7caf3cc7ff925ef17673418126",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/bfb85bfb884f8c7caf3cc7ff925ef17673418126/benchmarks/t1-direct-chart-s251-s255/fixtures/reduction-rows.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/t1-direct-chart-s251-s255/fixtures/reduction-rows.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/bfb85bfb884f8c7caf3cc7ff925ef17673418126/benchmarks/t1-direct-chart-s251-s255/fixtures/reduction-rows.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "nine graphs; archived 500 GeV event"
             }
           ]
         },
@@ -3370,7 +3510,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "fde613208caf9880a1e2539ea2aae6601313f47a",
-    "utc": "2026-12-11T16:52:42Z"
+    "origin_main": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+    "utc": "2026-12-11T17:25:41Z"
   }
 }
