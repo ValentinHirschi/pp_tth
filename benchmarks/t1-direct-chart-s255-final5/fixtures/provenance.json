@@ -1,0 +1,132 @@
+{
+ "schema": "pp-tth/t1-direct-chart-s255-final5/provenance/v1",
+ "records": {
+  "producer_values": {
+   "sha256": "fff811af5134fa041286e340fc987782ea222528dc611c76ba884a9a9ba9c48b",
+   "content_sha256": "820cb2a309b1974e83fe23486edf107dbdecda1e35198ebcc27583bbbae556a4",
+   "shipped_as": "records/producer-values.redacted.json.gz"
+  },
+  "producer_prereg": {
+   "sha256": "39cdc8a698bf14e4b08d30cb9eaf7a2eebf9a818499cadaca81f7fdb43e95728",
+   "shipped_as": "records/producer-prereg.redacted.json.gz"
+  },
+  "review_authoritative_corrected": {
+   "sha256": "5acef9fd3e4e571639039abb3976deb527d11319c6cc9b1b2f28562a5b3dd8a1",
+   "content_sha256": "860d336cd25922d8a50c0f3636aa32d1d394e7477ac7112629673f71979213f2",
+   "verdict": "PASS-WITH-FINDINGS",
+   "shipped_as": "records/review-record-corrected.redacted.json",
+   "authoritative": true
+  },
+  "review_superseded": {
+   "sha256": "03c46f5bb0ace697524b39d8e875659cf2fc98a72fc3b1e982ba82e515ea35c7",
+   "verdict_in_that_file": "FAIL",
+   "authoritative": false,
+   "reason": "reviewer record-script normalisation bug: the composite N1 flag also required the anc-basis det T to match the producer's det of the spec-form T (a different object); the pre-registered N1 quantities pass (max |dQ| 4.9e-60 <= 1e-55). No threshold changed. Not shipped; pinned only so that it cannot be mistaken for the verdict."
+  },
+  "review_prereg": {
+   "sha256": "c807dc82b0d415bce3fe94dd714ef66bf3d4fadccec4d7cc6fc5a8851d780ced"
+  },
+  "quota_receipts_sha256": {
+   "release steward (this release)": "e6373667ed969ed0d64010b7c25ac87b98897e2c8fef23eb4e7416a223164783",
+   "producer": "52a6b8061d75f539cabca56f77f36eee4d71c360f823897ad4fa9703b8f5434d",
+   "reviewer": "5b6642b5675c586fb3817ff092cb966c65ef13a4be274650f61fab904d8cc877"
+  }
+ },
+ "producer_inputs": {
+  "masters_direct": {
+   "sha256": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3",
+   "rows": 111,
+   "rows_identical_to_shipped_fixture": true,
+   "row_strings_identical": true
+  },
+  "exact_coefficients_sha256": {
+   "D0055": "962e6edded9106b3f5415d91db74c0931569f939f5fe2683d99b0c5350c1fdfd",
+   "D0056": "d2987db8c6b57b9318ff54705785b2a9a216a9cbf65566436f6b3f8169a2eecc",
+   "D0540": "512327b41e9df211e68790958af2bec0752c9925a46ccf00c504fda6bb1feeb1",
+   "D0935": "a82cb1ec2152c4c2f8a5092e5aa47a6c6b839ff36af5cf1473b82cfa4ff0301b",
+   "D0936": "d20c63bf39e90342439754fad61e8075d86a805db5db125b113e13bc102bb561"
+  },
+  "assembler_binary_sha256": "965fba5e0309cb55b042144009326b5666ff9ef41950c1a02bed683a3269d852",
+  "assembler_source_sha256": "a8e77bab0846b994249fe1c6ad616ccf1c855b8907ac4a12f84baf590cef0f2a"
+ },
+ "producer_Q_used_60_digits": {
+  "source": "the producer's assembler output (rotation.Q_used, mode standard, identical in the primary outputs of all 5 graphs)",
+  "Q": [
+   [
+    [
+     "-5.81107952593786429246457484872024757715157228381529512571204e-1",
+     "0"
+    ],
+    [
+     "0",
+     "-7.72535917998988178809428451199606585856604235344594888072736e-1"
+    ]
+   ],
+   [
+    [
+     "-2.83320405563069197049497941209108367506805158196507251695441e-1",
+     "0"
+    ],
+    [
+     "0",
+     "-1.04276746041391565739378546554756288513621050771010140914773"
+    ]
+   ]
+  ],
+  "det_T_spec_form": [
+   "0",
+   "12.9170504053836612000927301281781457690977261053463386314827"
+  ]
+ },
+ "producer_python_Q_reference": {
+  "source": "the producer's K4_Q check: python reference q_matrix('direct') (mpmath 60 dps), printed to ~55 decimals",
+  "Q": [
+   [
+    [
+     "-0.5811079525937864292464574848720247577151572283815295126",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "-0.7725359179989881788094284511996065858566042353445948881"
+    ]
+   ],
+   [
+    [
+     "-0.2833204055630691970494979412091083675068051581965072517",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "-1.042767460413915657393785465547562885136210507710101409"
+    ]
+   ]
+  ],
+  "det_T_spec_form": [
+   "0.0",
+   "12.91705040538366120009273012817814576909772610534633863"
+  ]
+ },
+ "masters_fixture_sha256_in_benchmarks_t1_direct_chart_s251_s255": "79e710988d2c655cdf99fc08e335e6231a95ee2028fc09853d2bfb2fd1c9bbf9",
+ "shipped_content_sha256": {
+  "fixtures/coefficients/D0055.json.gz": "962e6edded9106b3f5415d91db74c0931569f939f5fe2683d99b0c5350c1fdfd",
+  "fixtures/coefficients/D0056.json.gz": "d2987db8c6b57b9318ff54705785b2a9a216a9cbf65566436f6b3f8169a2eecc",
+  "fixtures/coefficients/D0540.json.gz": "512327b41e9df211e68790958af2bec0752c9925a46ccf00c504fda6bb1feeb1",
+  "fixtures/coefficients/D0935.json.gz": "a82cb1ec2152c4c2f8a5092e5aa47a6c6b839ff36af5cf1473b82cfa4ff0301b",
+  "fixtures/coefficients/D0936.json.gz": "d20c63bf39e90342439754fad61e8075d86a805db5db125b113e13bc102bb561"
+ },
+ "original_label_list_sha256": {
+  "D0055": "c8fae6a3e318a706379e56a4a7319f9d061be97c3d98394fa5c276fe5aea22b3",
+  "D0056": "c8fae6a3e318a706379e56a4a7319f9d061be97c3d98394fa5c276fe5aea22b3",
+  "D0540": "de09f2ce10602ae69742075437da8b8140c3db9fd19e871a5d94e04fdb353aa4",
+  "D0935": "612d92660b16445a2b7abf9343759e94d18b4b9f380698ecfdcb55c56a330270",
+  "D0936": "ec3e50f2e45f674b847333d219ed661d47ae8670d735bd81195b9fe57782276b"
+ },
+ "redaction_rule": {
+  "account_labels": "two-letter account labels -> role names: the values producer -> producer, the reviewer -> reviewer, the release steward -> release steward, any other -> another account (also inside keys: release_table_for_<label> -> release_table_for_the_release_steward)",
+  "paths": "campaign-relative paths -> <campaign workspace>/..., the producer run directory -> <producer run directory>, the reviewer directory -> <reviewer directory>, other worker directories -> <another producer directory>",
+  "quota_receipts": "file names -> <quota receipt>; pinned by sha256 only",
+  "scheduler": "scheduler job ids -> <job id>; scheduler key names -> generic words",
+  "unchanged": "every value, uncertainty, label, hash and other text"
+ }
+}

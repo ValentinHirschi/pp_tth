@@ -1,0 +1,422 @@
+{
+ "schema": "pp-tth/t1-direct-chart-s255-final5/results/v1",
+ "package": "t1-direct-chart-s255-final5",
+ "verdict": "PASS",
+ "summary": {
+  "checks_passed": 15,
+  "checks": 15,
+  "items_compared": 3394,
+  "controls_failing_as_stated": 22,
+  "controls": 22
+ },
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 31,
+   "measured": {
+    "files": 21,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "coefficient_content_hashes": 5,
+    "content_mismatches": [],
+    "content_pins_differ_from_verifier": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "records": {
+   "pass": true,
+   "compared": 41,
+   "measured": {
+    "failures": []
+   }
+  },
+  "direct_chart": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "direct_chart_from_native": [
+     "7882212199191197/4503599627370496",
+     "8868482874175525/4503599627370496",
+     "-5230258092897425/2251799813685248",
+     "2343056035488559/281474976710656",
+     "-6923426294429077/2251799813685248",
+     "1",
+     "2343056035488559/4503599627370496"
+    ],
+    "equals_conventions": true,
+    "equals_master_transport_chart": true,
+    "m_t_is_binary64_173.3": true
+   }
+  },
+  "rotation": {
+   "pass": true,
+   "compared": 10,
+   "measured": {
+    "rule": "|Q - producer's 60-digit Q_used| <= 1e-58 per entry, |det T - producer's| <= 1e-56; against the producer's ~55-decimal python reference print: <= 1e-54 / 1e-52",
+    "max_abs_dQ_vs_Q_used": 4.874e-60,
+    "abs_ddet_T_vs_Q_used": 2.573e-59,
+    "max_abs_dQ_vs_python_reference": 1.477e-55,
+    "abs_ddet_T_vs_python_reference": 1.483e-54
+   }
+  },
+  "coefficients": {
+   "pass": true,
+   "compared": 2613,
+   "measured": {
+    "nonzero_entries": 2613,
+    "per_graph": {
+     "D0055": {
+      "entries": 497,
+      "nonzero": 497,
+      "min_order": -4,
+      "words_reaching_rows_64_65": 110
+     },
+     "D0056": {
+      "entries": 497,
+      "nonzero": 497,
+      "min_order": -4,
+      "words_reaching_rows_64_65": 110
+     },
+     "D0540": {
+      "entries": 547,
+      "nonzero": 547,
+      "min_order": -4,
+      "words_reaching_rows_64_65": 182
+     },
+     "D0935": {
+      "entries": 536,
+      "nonzero": 536,
+      "min_order": -4,
+      "words_reaching_rows_64_65": 149
+     },
+     "D0936": {
+      "entries": 536,
+      "nonzero": 536,
+      "min_order": -4,
+      "words_reaching_rows_64_65": 149
+     }
+    },
+    "failures": []
+   }
+  },
+  "values": {
+   "pass": true,
+   "compared": 200,
+   "measured": {
+    "rule": "|rebuild - producer 40-digit print| <= 0.5 unit in the last printed place, every value and uncertainty",
+    "worst_value_ulp": 0.4866,
+    "worst_uncertainty_ulp": 0.4903,
+    "failures": [],
+    "n_failures": 0
+   }
+  },
+  "release": {
+   "pass": true,
+   "compared": 100,
+   "measured": {
+    "released_equals_producer_prints": true,
+    "max_abs_released_minus_rebuild_over_u": 2.933e-15,
+    "failures": []
+   }
+  },
+  "relations": {
+   "pass": true,
+   "compared": 200,
+   "measured": {
+    "rule": "exp = exp(2 gamma_E eps) raw and mu^2 = 1 GeV^2 = exp(2 eps ln(1/m_t^2)) x mu = m_t (uncertainties with |ln|), on the printed strings, within the propagated half-ulp rounding of the prints",
+    "worst_diff_over_rounding_tolerance": 0.8752,
+    "failures": []
+   }
+  },
+  "poles": {
+   "pass": true,
+   "compared": 60,
+   "measured": {
+    "rule": "zero-consistent: |v|/u <= 4e-6 and |v| <= 6e-27 |eps^-1| at eps^-4..eps^-2 in all 4 blocks (D0055, D0056, D0935, D0936); genuine (D0540): |v|/u >= 4.9e22 in raw mu = m_t (the reviewer's block; the label's 5e22 rounds the measured 4.98e22) and >= 1e22 in all 4 blocks; labels match",
+    "per_graph": {
+     "D0055": {
+      "max_abs_v_over_u_eps-4..-2": 3.512e-06,
+      "min_abs_v_over_u_eps-4..-2": 2.09e-07,
+      "max_abs_v_over_abs_eps-1": 5.631e-27,
+      "min_abs_v_over_u_raw_mu=m_t": 2.09e-07
+     },
+     "D0056": {
+      "max_abs_v_over_u_eps-4..-2": 1.967e-06,
+      "min_abs_v_over_u_eps-4..-2": 5.896e-08,
+      "max_abs_v_over_abs_eps-1": 1.964e-27,
+      "min_abs_v_over_u_raw_mu=m_t": 5.896e-08
+     },
+     "D0540": {
+      "max_abs_v_over_u_eps-4..-2": 4.304e+25,
+      "min_abs_v_over_u_eps-4..-2": 3.992e+22,
+      "max_abs_v_over_abs_eps-1": 0.7398,
+      "min_abs_v_over_u_raw_mu=m_t": 4.978e+22
+     },
+     "D0935": {
+      "max_abs_v_over_u_eps-4..-2": 1.203e-06,
+      "min_abs_v_over_u_eps-4..-2": 2.12e-08,
+      "max_abs_v_over_abs_eps-1": 1.149e-27,
+      "min_abs_v_over_u_raw_mu=m_t": 5.176e-07
+     },
+     "D0936": {
+      "max_abs_v_over_u_eps-4..-2": 1.273e-06,
+      "min_abs_v_over_u_eps-4..-2": 1.997e-08,
+      "max_abs_v_over_abs_eps-1": 7.505e-28,
+      "min_abs_v_over_u_raw_mu=m_t": 2.222e-07
+     }
+    },
+    "failures": []
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 37,
+   "measured": {
+    "failures": []
+   }
+  },
+  "identity": {
+   "pass": true,
+   "compared": 38,
+   "measured": {
+    "key": "(stable_id, cell)",
+    "failures": []
+   }
+  },
+  "closure": {
+   "pass": true,
+   "compared": 6,
+   "measured": {
+    "family": "M50201ed2d8",
+    "before": {
+     "complete": 126,
+     "not_started": 3,
+     "partial": 2
+    },
+    "after": "131 / 131",
+    "failures": []
+   }
+  },
+  "catalogue": {
+   "pass": true,
+   "compared": 4,
+   "measured": {
+    "sources": 4,
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 23,
+   "measured": {
+    "rule": "no private word / root / compound (sha256 digests), no tilde path, at-sign, two-letter account label or key part, 8-digit job id, mixed-case worker suffix",
+    "files_scanned": 23,
+    "hits": {}
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 28,
+   "measured": {
+    "missing": []
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "control": "mutate_one_exact_coefficient",
+   "stated_check": "values",
+   "failed_checks": [
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "omit_Q_rotation_rows_64_65",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "drop_rows_64_65",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "transpose_Q",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "wrong_root_branch_sqrtG3",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "wrong_sheet_sqrtN1",
+   "stated_check": "rotation",
+   "failed_checks": [
+    "release",
+    "rotation",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "perturb_master_row_65_by_1e-20",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "drop_exp_gamma",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "one_loop_mu_factor",
+   "stated_check": "values",
+   "failed_checks": [
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "swap_two_stable_ids",
+   "stated_check": "identity",
+   "failed_checks": [
+    "identity"
+   ],
+   "pass": true
+  },
+  {
+   "control": "corrupt_one_coefficient_file",
+   "stated_check": "manifest",
+   "failed_checks": [
+    "manifest"
+   ],
+   "pass": true
+  },
+  {
+   "control": "change_one_released_value",
+   "stated_check": "release",
+   "failed_checks": [
+    "relations",
+    "release"
+   ],
+   "pass": true
+  },
+  {
+   "control": "shrink_one_released_uncertainty",
+   "stated_check": "release",
+   "failed_checks": [
+    "records",
+    "relations",
+    "release",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "break_the_exp_relation_in_the_prints",
+   "stated_check": "relations",
+   "failed_checks": [
+    "records",
+    "relations",
+    "values"
+   ],
+   "pass": true
+  },
+  {
+   "control": "drop_the_D0936_clash_label",
+   "stated_check": "labels",
+   "failed_checks": [
+    "labels"
+   ],
+   "pass": true
+  },
+  {
+   "control": "swap_zero_and_genuine_pole_labels",
+   "stated_check": "poles",
+   "failed_checks": [
+    "labels",
+    "poles"
+   ],
+   "pass": true
+  },
+  {
+   "control": "collapse_the_D0935_clash_cell",
+   "stated_check": "identity",
+   "failed_checks": [
+    "identity"
+   ],
+   "pass": true
+  },
+  {
+   "control": "superseded_review_as_verdict",
+   "stated_check": "records",
+   "failed_checks": [
+    "records"
+   ],
+   "pass": true
+  },
+  {
+   "control": "closure_miscount",
+   "stated_check": "closure",
+   "failed_checks": [
+    "closure"
+   ],
+   "pass": true
+  },
+  {
+   "control": "directory_in_catalogue",
+   "stated_check": "catalogue",
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  {
+   "control": "private_strings_in_a_record",
+   "stated_check": "hygiene",
+   "failed_checks": [
+    "hygiene",
+    "manifest"
+   ],
+   "pass": true
+  },
+  {
+   "control": "readme_without_the_closure_statement",
+   "stated_check": "readme",
+   "failed_checks": [
+    "manifest",
+    "readme"
+   ],
+   "pass": true
+  }
+ ]
+}

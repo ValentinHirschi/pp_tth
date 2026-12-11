@@ -1,0 +1,880 @@
+{
+ "_redaction": "redacted copy of the AUTHORITATIVE (corrected) independent review record: original sha256 5acef9fd3e4e571639039abb3976deb527d11319c6cc9b1b2f28562a5b3dd8a1 (content_sha256 860d336c...); rule in fixtures/provenance.json; nothing else changed. The first review record (03c46f5b...) is SUPERSEDED (reviewer record-script bug, see 'supersedes') and is not the verdict.",
+ "failed_or_unmet_first": [
+  "none: all 16 blocking checks pass"
+ ],
+ "verdict": "PASS-WITH-FINDINGS",
+ "findings": [
+  "FINDING (labels, not values): display-name clashes for D0935 and D0936 were not flagged by the producer: released D0935 of benchmarks/gg-nl0-m292-b46-batchB is stable id 1cd50842a6a065774a58b77dc272b95e (gg-two_loop_born-0); a different D0936 (a21cf1c14167f7916e9a9cba4067f894, gg-two_loop_born-0) is on the dashboard. release steward must key the release and the dashboard move on stable id + cell.",
+  "FINDING (scope): no independent Feynman-rule check exists for the numerators of the final 5 (only the numerator producer's fresh-prime verification); D143/D432 had one. Carried as a label; values are otherwise fully reproduced.",
+  "NOTE (reviewer deviation, disclosed): the first N1 comparison used the reviewer's own 46-digit serialization of Q and reported 2.9e-46 > 1e-55; recomputed from the unchanged assembler source at 90 digits (code/qcheck.py): 4.9e-60 <= 1e-55. The producer det_T is det of the spec form T' (agreement 2.6e-59, code/qcheck2.py), not of the anc-basis T (different normalisation by construction). Thresholds were not changed. A record-script bug then wrote a first record with verdict FAIL on N1 (see supersedes).",
+  "NOTE: H1 lists one pin whose path field is a description (assembler binary \"build cache: ...\"); the binary itself was hashed from the build cache and matches 965fba5e...; the coefficient-copy binary matches bdc09d92....",
+  "NOTE: producer disclosure 4 (scratch rm -f guard on a non-existent file) is not verifiable from the run dir; disclosures 1-3 and 5 are consistent with the evidence (no check_q in the rusage log, 0 account-name hits in logs, benchmarks/t1-direct-chart-s251-s255 unchanged b0ee72b..e3591b6; dashboard/remaining changed b0ee72b..e3591b6 but the M50201ed2d8 status set is unchanged: 126 complete + the 5 open)."
+ ],
+ "supersedes": {
+  "file": "<campaign workspace>/milestones/t1-direct-chart-s255-final5-independent.json",
+  "sha256": "03c46f5bb0ace697524b39d8e875659cf2fc98a72fc3b1e982ba82e515ea35c7",
+  "reason": "reviewer record-script bug: the first record (verdict FAIL, failed N1_Q) took N1 from the qcheck.py flag pass_1e-55, which also required the anc-basis det T to match the producer det_T, a different object (spec-form T). The pre-registered N1 quantities pass: max |dQ| 4.9e-60 <= 1e-55, det of the spec form T 2.6e-59, rotation-direct.json 2.4e-30 <= 1e-29. No threshold changed; only the composite expression was corrected. The first file is left in place (no deletion); this file is authoritative."
+ },
+ "schema": "independent-review-record-v1",
+ "written_utc": "2026-12-11T19:09:17Z",
+ "role": "independent fresh-context review (review sub-agent, Claude Opus 5.5); producer: coordinator v12 pure-Rust assembly",
+ "paths_relative_to": "pp_tth (read-only)",
+ "review_dir": "<reviewer directory>",
+ "prereg": {
+  "file": "<campaign workspace>/milestones/t1-direct-chart-s255-final5-independent-prereg.json",
+  "sha256": "c807dc82b0d415bce3fe94dd714ef66bf3d4fadccec4d7cc6fc5a8851d780ced",
+  "written_before_any_check": true
+ },
+ "quota_receipt": {
+  "file": "<quota receipt>",
+  "sha256": "5b6642b5675c586fb3817ff092cb966c65ef13a4be274650f61fab904d8cc877",
+  "status": "allowed"
+ },
+ "subject": {
+  "values_record": {
+   "file": "<campaign workspace>/milestones/t1-direct-chart-s255-final5-values.json",
+   "sha256": "fff811af5134fa041286e340fc987782ea222528dc611c76ba884a9a9ba9c48b",
+   "content_sha256": "820cb2a309b1974e83fe23486edf107dbdecda1e35198ebcc27583bbbae556a4"
+  },
+  "producer_prereg_sha256": "39cdc8a698bf14e4b08d30cb9eaf7a2eebf9a818499cadaca81f7fdb43e95728"
+ },
+ "release_table_for_the_release_steward": [
+  {
+   "graph": "D0055",
+   "stable_id": "54ead8ff7622a19d8567576e1ee341a2",
+   "cell": "gg-two_loop_born-0",
+   "class": "planar-two-loop-pentagons",
+   "integral_family": "M50201ed2d8",
+   "decision": "release-with-label",
+   "literal_preregistered_rule_says": "release-with-label",
+   "dashboard_move": "not_started -> complete",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "archived 500 GeV event only (direct chart); no other phase-space point",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary; s4 cross-route within 4.5e-6 of the combined uncertainty)",
+    "reduction tables: the pilot / prod-direct / s254 tables shared with the released D143/D432 (verified there by fresh-prime modular IBP closure); the sector-255 rank-5 rows from TOP5R5, verified by fresh-prime modular V4 (3 disjoint primes x 2 eps, 0/3420 cells mismatched) and identical to the independent TOP5 table on all 5 words; not an independent exact reconstruction",
+    "rows 64/65 via Q = M T^-1 (independent 90-digit Q, agreement 4.9e-60 with the producer print; independent exact assembly identical to the producer coefficients)",
+    "numerators: exact-direct-s255.json, exact reconstruction confirmed on a fresh verification prime by the numerator producer; NOT checked by independent Feynman rules (unlike D143/D432)",
+    "eps^-4..eps^-2 are zero within uncertainty (|v|/u <= 4e-6, |v| <= 6e-27 |eps^-1|): residual cancellation, treat as 0 +- u"
+   ]
+  },
+  {
+   "graph": "D0056",
+   "stable_id": "8cb12033448680bd7cf4a765b22086e6",
+   "cell": "gg-two_loop_born-0",
+   "class": "planar-two-loop-pentagons",
+   "integral_family": "M50201ed2d8",
+   "decision": "release-with-label",
+   "literal_preregistered_rule_says": "release-with-label",
+   "dashboard_move": "not_started -> complete",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "archived 500 GeV event only (direct chart); no other phase-space point",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary; s4 cross-route within 4.5e-6 of the combined uncertainty)",
+    "reduction tables: the pilot / prod-direct / s254 tables shared with the released D143/D432 (verified there by fresh-prime modular IBP closure); the sector-255 rank-5 rows from TOP5R5, verified by fresh-prime modular V4 (3 disjoint primes x 2 eps, 0/3420 cells mismatched) and identical to the independent TOP5 table on all 5 words; not an independent exact reconstruction",
+    "rows 64/65 via Q = M T^-1 (independent 90-digit Q, agreement 4.9e-60 with the producer print; independent exact assembly identical to the producer coefficients)",
+    "numerators: exact-direct-s255.json, exact reconstruction confirmed on a fresh verification prime by the numerator producer; NOT checked by independent Feynman rules (unlike D143/D432)",
+    "eps^-4..eps^-2 are zero within uncertainty (|v|/u <= 4e-6, |v| <= 6e-27 |eps^-1|): residual cancellation, treat as 0 +- u"
+   ]
+  },
+  {
+   "graph": "D0540",
+   "stable_id": "f75b8dfad5b482c72626f3a2fc731054",
+   "cell": "gg-two_loop_born-0",
+   "class": "planar-two-loop-pentagons",
+   "integral_family": "M50201ed2d8",
+   "decision": "release-with-label",
+   "literal_preregistered_rule_says": "release-with-label",
+   "dashboard_move": "not_started -> complete",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "archived 500 GeV event only (direct chart); no other phase-space point",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary; s4 cross-route within 4.5e-6 of the combined uncertainty)",
+    "reduction tables: the pilot / prod-direct / s254 tables shared with the released D143/D432 (verified there by fresh-prime modular IBP closure); the sector-255 rank-5 rows from TOP5R5, verified by fresh-prime modular V4 (3 disjoint primes x 2 eps, 0/3420 cells mismatched) and identical to the independent TOP5 table on all 5 words; not an independent exact reconstruction",
+    "rows 64/65 via Q = M T^-1 (independent 90-digit Q, agreement 4.9e-60 with the producer print; independent exact assembly identical to the producer coefficients)",
+    "numerators: exact-direct-s255.json, exact reconstruction confirmed on a fresh verification prime by the numerator producer; NOT checked by independent Feynman rules (unlike D143/D432)",
+    "genuine poles eps^-4..eps^-2 (|v|/u >= 5e22)"
+   ]
+  },
+  {
+   "graph": "D0935",
+   "stable_id": "e26bb2660b441d25e5fef862ae66dfea",
+   "cell": "gg-two_loop_born-1",
+   "class": "light-box-both-beams-top-line",
+   "integral_family": "M50201ed2d8",
+   "decision": "release-with-label",
+   "literal_preregistered_rule_says": "release-with-label",
+   "dashboard_move": "partial -> complete",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "archived 500 GeV event only (direct chart); no other phase-space point",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary; s4 cross-route within 4.5e-6 of the combined uncertainty)",
+    "reduction tables: the pilot / prod-direct / s254 tables shared with the released D143/D432 (verified there by fresh-prime modular IBP closure); the sector-255 rank-5 rows from TOP5R5, verified by fresh-prime modular V4 (3 disjoint primes x 2 eps, 0/3420 cells mismatched) and identical to the independent TOP5 table on all 5 words; not an independent exact reconstruction",
+    "rows 64/65 via Q = M T^-1 (independent 90-digit Q, agreement 4.9e-60 with the producer print; independent exact assembly identical to the producer coefficients)",
+    "numerators: exact-direct-s255.json, exact reconstruction confirmed on a fresh verification prime by the numerator producer; NOT checked by independent Feynman rules (unlike D143/D432)",
+    "eps^-4..eps^-2 are zero within uncertainty (|v|/u <= 4e-6, |v| <= 6e-27 |eps^-1|): residual cancellation, treat as 0 +- u",
+    "display-name clash: released D0935 (benchmarks/gg-nl0-m292-b46-batchB) is a different graph (stable id 1cd50842a6a065774a58b77dc272b95e, cell gg-two_loop_born-0, family M292c53ee32); always identify this graph by stable id e26bb2660b441d25e5fef862ae66dfea + cell gg-two_loop_born-1"
+   ]
+  },
+  {
+   "graph": "D0936",
+   "stable_id": "4dbcee7904ba33e77d7ae9513a15d880",
+   "cell": "gg-two_loop_born-1",
+   "class": "light-box-both-beams-top-line",
+   "integral_family": "M50201ed2d8",
+   "decision": "release-with-label",
+   "literal_preregistered_rule_says": "release-with-label",
+   "dashboard_move": "partial -> complete",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "archived 500 GeV event only (direct chart); no other phase-space point",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary; s4 cross-route within 4.5e-6 of the combined uncertainty)",
+    "reduction tables: the pilot / prod-direct / s254 tables shared with the released D143/D432 (verified there by fresh-prime modular IBP closure); the sector-255 rank-5 rows from TOP5R5, verified by fresh-prime modular V4 (3 disjoint primes x 2 eps, 0/3420 cells mismatched) and identical to the independent TOP5 table on all 5 words; not an independent exact reconstruction",
+    "rows 64/65 via Q = M T^-1 (independent 90-digit Q, agreement 4.9e-60 with the producer print; independent exact assembly identical to the producer coefficients)",
+    "numerators: exact-direct-s255.json, exact reconstruction confirmed on a fresh verification prime by the numerator producer; NOT checked by independent Feynman rules (unlike D143/D432)",
+    "eps^-4..eps^-2 are zero within uncertainty (|v|/u <= 4e-6, |v| <= 6e-27 |eps^-1|): residual cancellation, treat as 0 +- u",
+    "display-name clash: a different D0936 exists in cell gg-two_loop_born-0 (stable id a21cf1c14167f7916e9a9cba4067f894, family M292c53ee32, not released); always identify this graph by stable id 4dbcee7904ba33e77d7ae9513a15d880 + cell gg-two_loop_born-1"
+   ]
+  }
+ ],
+ "closure": {
+  "family": "M50201ed2d8",
+  "commit": "e3591b69b8b71e5d077704e72e19b7878ce2ef66",
+  "before": {
+   "complete": 126,
+   "not_started": 3,
+   "partial": 2
+  },
+  "after": {
+   "complete": 131,
+   "open": 0,
+   "of": 131
+  },
+  "statement": "131 / 131 (100%) complete, 0 open, once the 5 graphs above are published and moved",
+  "complete_without_released_fixture": []
+ },
+ "blocking_checks": {
+  "H1_hashes": true,
+  "H2_content_sha256": true,
+  "H3_manifest": true,
+  "E1_coverage": true,
+  "E2_cross_table": true,
+  "E3_exact_identity": true,
+  "E4_TOP5_substitution": true,
+  "E5_V4_record": true,
+  "N1_Q": true,
+  "N2_values": true,
+  "N3_transport_spread": true,
+  "N4_relations": true,
+  "N5_poles": true,
+  "N6_regression_D143_D432": true,
+  "C_negative_controls": true,
+  "K_closure": true
+ },
+ "metrics": {
+  "implementation": "python3 -B, standard library only (fractions.Fraction exact Laurent algebra over Q(eps); decimal 90 digits, own principal complex sqrt, pi, Euler gamma by Brent-McMillan); no producer binary, script or coefficient dump used in the primary rebuild",
+  "H1": {
+   "checked": 182,
+   "mismatch": [],
+   "task_prefixes": {
+    "TOP5R5": true,
+    "TOP5": true,
+    "TOP4": true,
+    "S254": true,
+    "masters-direct": true,
+    "masters_s0via1": true,
+    "masters_s4": true,
+    "staged s2-direct-TOP5R5 == fetched": true,
+    "staged s2-direct-TOP5 == fetched": true,
+    "t1dc_assemble3 pinned": true,
+    "t1dc_assemble3 coefficient copy": true
+   },
+   "coef_copy_source": true
+  },
+  "H3_manifest": {
+   "entries": 338,
+   "mismatch": [],
+   "missing": [],
+   "run_dir_files": 338,
+   "files_not_in_manifest_count": 0
+  },
+  "H4_privacy_producer": {
+   "values_record_hits": {},
+   "producer_prereg_hits": {},
+   "two_letter_labels_in_values_record": [
+    "producer"
+   ],
+   "producer_stated_hits": 0
+  },
+  "H4_disclosures": {
+   "1_host_saturation": {
+    "verifiable_now": "partially: reviewer observed load average ~360-410 on the shared host during this review",
+    "consistent": true
+   },
+   "2_K4_Q_without_rusage": {
+    "check_q_in_rusage_log": false,
+    "consistent": true
+   },
+   "3_redaction_in_place": {
+    "account_name_in_logs_now": 0,
+    "consistent": true
+   },
+   "4_scratch_rm_guard": {
+    "verifiable_now": "no (outside the run dir)",
+    "consistent": null
+   },
+   "5_origin_main_moved": {
+    "benchmarks_s251_s255_diff_b0ee72b_to_e3591b6": "none",
+    "dashboard_remaining_diff_b0ee72b_to_e3591b6": " 4 files changed, 171 insertions(+), 42 deletions(-)",
+    "benchmarks_s251_s255_diff_627e92b_to_e3591b6": "none",
+    "dashboard_remaining_diff_627e92b_to_e3591b6": " 4 files changed, 171 insertions(+), 42 deletions(-)"
+   }
+  },
+  "E1_coverage": {
+   "D0055": {
+    "nonzero": 907,
+    "zero_sector": 65,
+    "used": 842,
+    "missing": 0,
+    "reduce_to_zero": 0,
+    "TOP5R5_words": 5,
+    "rows_64_65_words": 110,
+    "rows_used": 111,
+    "min_order": -4,
+    "per_table_equals_producer": true
+   },
+   "D0056": {
+    "nonzero": 907,
+    "zero_sector": 65,
+    "used": 842,
+    "missing": 0,
+    "reduce_to_zero": 0,
+    "TOP5R5_words": 5,
+    "rows_64_65_words": 110,
+    "rows_used": 111,
+    "min_order": -4,
+    "per_table_equals_producer": true
+   },
+   "D0540": {
+    "nonzero": 2117,
+    "zero_sector": 162,
+    "used": 1955,
+    "missing": 0,
+    "reduce_to_zero": 0,
+    "TOP5R5_words": 5,
+    "rows_64_65_words": 182,
+    "rows_used": 111,
+    "min_order": -4,
+    "per_table_equals_producer": true
+   },
+   "D0935": {
+    "nonzero": 1429,
+    "zero_sector": 118,
+    "used": 1311,
+    "missing": 0,
+    "reduce_to_zero": 0,
+    "TOP5R5_words": 5,
+    "rows_64_65_words": 149,
+    "rows_used": 111,
+    "min_order": -4,
+    "per_table_equals_producer": true
+   },
+   "D0936": {
+    "nonzero": 1429,
+    "zero_sector": 118,
+    "used": 1311,
+    "missing": 0,
+    "reduce_to_zero": 0,
+    "TOP5R5_words": 5,
+    "rows_64_65_words": 149,
+    "rows_used": 111,
+    "min_order": -4,
+    "per_table_equals_producer": true
+   }
+  },
+  "E2_cross_table": {
+   "shared_words": 36,
+   "shared_words_used_by_final5": 36,
+   "pairs_compared": 36,
+   "methods": {
+    "term-level": 36
+   },
+   "discrepancy_count": 0
+  },
+  "E3_exact_identity": {
+   "D0055": {
+    "entries_compared": 497,
+    "differing": 0,
+    "rows": 111,
+    "producer_words_used": 842,
+    "producer_words_reaching_rows_64_65": 110,
+    "own_words_reaching_rows_64_65": 110,
+    "pass": true
+   },
+   "harness_control": {
+    "altered": [
+     1,
+     -4
+    ],
+    "differing_reported": 1,
+    "pass": true
+   },
+   "D0056": {
+    "entries_compared": 497,
+    "differing": 0,
+    "rows": 111,
+    "producer_words_used": 842,
+    "producer_words_reaching_rows_64_65": 110,
+    "own_words_reaching_rows_64_65": 110,
+    "pass": true
+   },
+   "D0540": {
+    "entries_compared": 547,
+    "differing": 0,
+    "rows": 111,
+    "producer_words_used": 1955,
+    "producer_words_reaching_rows_64_65": 182,
+    "own_words_reaching_rows_64_65": 182,
+    "pass": true
+   },
+   "D0935": {
+    "entries_compared": 536,
+    "differing": 0,
+    "rows": 111,
+    "producer_words_used": 1311,
+    "producer_words_reaching_rows_64_65": 149,
+    "own_words_reaching_rows_64_65": 149,
+    "pass": true
+   },
+   "D0936": {
+    "entries_compared": 536,
+    "differing": 0,
+    "rows": 111,
+    "producer_words_used": 1311,
+    "producer_words_reaching_rows_64_65": 149,
+    "own_words_reaching_rows_64_65": 149,
+    "pass": true
+   }
+  },
+  "E4_TOP5": {
+   "rows_identical_5_words": true,
+   "substitution": {
+    "D0055": {
+     "own_TOP5_substituted_identical_exact": true,
+     "own_alt_TOP5_words": 5,
+     "missing_alt": 0,
+     "producer_alt_dump_vs_own_main_differing": 0,
+     "pass": true
+    },
+    "D0056": {
+     "own_TOP5_substituted_identical_exact": true,
+     "own_alt_TOP5_words": 5,
+     "missing_alt": 0,
+     "producer_alt_dump_vs_own_main_differing": 0,
+     "pass": true
+    },
+    "D0540": {
+     "own_TOP5_substituted_identical_exact": true,
+     "own_alt_TOP5_words": 5,
+     "missing_alt": 0,
+     "producer_alt_dump_vs_own_main_differing": 0,
+     "pass": true
+    },
+    "D0935": {
+     "own_TOP5_substituted_identical_exact": true,
+     "own_alt_TOP5_words": 5,
+     "missing_alt": 0,
+     "producer_alt_dump_vs_own_main_differing": 0,
+     "pass": true
+    },
+    "D0936": {
+     "own_TOP5_substituted_identical_exact": true,
+     "own_alt_TOP5_words": 5,
+     "missing_alt": 0,
+     "producer_alt_dump_vs_own_main_differing": 0,
+     "pass": true
+    }
+   }
+  },
+  "E5_V4_internal": {
+   "cells_compared_eq_expected_3420": true,
+   "mismatches_0": true,
+   "fresh_primes_disjoint": true,
+   "neg_controls_loud": true,
+   "positive_controls_pass": true,
+   "outputs_three_way_equal": true,
+   "verdict": "V4 PASS for the TOP5R5 table of job <job id> (205f4d33...); negative controls fail loudly; the gratis TOP5 table (<job id>) agrees on the same 5 words at the fresh primes",
+   "fresh_primes_disjoint_from_TOP5R5_table_primes_own": true,
+   "v4_output_keys": [
+    "cells_compared",
+    "checkpoint",
+    "points",
+    "reversed_target_order",
+    "rustred_masters",
+    "schema",
+    "seconds",
+    "selection"
+   ]
+  },
+  "N1_Q": {
+   "max_abs_dQ_vs_producer_60digit": "4.874e-60",
+   "vs_rotation_direct_json": 2.437114863789492e-30,
+   "det_Tspec_diff": "2.573e-59",
+   "own_Q_vs_spec_form": "1.000e-89"
+  },
+  "N2_values": {
+   "compared": "5 graphs x 3 transports x 2 scales x 2 measures x 5 orders = 300 central values + 300 uncertainties, plus S (Re, Im) and S bounds",
+   "worst_central_diff_ulp40": 0.493382,
+   "worst_uncertainty_diff_ulp40": 0.498817,
+   "per_graph": {
+    "D0055": {
+     "primary": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.465216,
+      "worst_uncertainty_diff_in_ulp40": 0.474156,
+      "worst_S_diff_over_tol": 0.7245204710482575,
+      "pass": true
+     },
+     "s0via1": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.465216,
+      "worst_uncertainty_diff_in_ulp40": 0.498817,
+      "worst_S_diff_over_tol": 0.7245204710482575,
+      "pass": true
+     },
+     "s4": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.489675,
+      "worst_uncertainty_diff_in_ulp40": 0.483504,
+      "worst_S_diff_over_tol": 0.9636856419090442,
+      "pass": true
+     }
+    },
+    "D0056": {
+     "primary": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.486628,
+      "worst_uncertainty_diff_in_ulp40": 0.485586,
+      "worst_S_diff_over_tol": 0.7977759670286846,
+      "pass": true
+     },
+     "s0via1": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.486628,
+      "worst_uncertainty_diff_in_ulp40": 0.484952,
+      "worst_S_diff_over_tol": 0.7977759670286846,
+      "pass": true
+     },
+     "s4": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.492853,
+      "worst_uncertainty_diff_in_ulp40": 0.472097,
+      "worst_S_diff_over_tol": 0.9902303760383296,
+      "pass": true
+     }
+    },
+    "D0540": {
+     "primary": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.484865,
+      "worst_uncertainty_diff_in_ulp40": 0.481543,
+      "worst_S_diff_over_tol": 0.7463605206890132,
+      "pass": true
+     },
+     "s0via1": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.484865,
+      "worst_uncertainty_diff_in_ulp40": 0.474171,
+      "worst_S_diff_over_tol": 0.7463605206890132,
+      "pass": true
+     },
+     "s4": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.391531,
+      "worst_uncertainty_diff_in_ulp40": 0.479776,
+      "worst_S_diff_over_tol": 0.8783334447833534,
+      "pass": true
+     }
+    },
+    "D0935": {
+     "primary": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.482586,
+      "worst_uncertainty_diff_in_ulp40": 0.490255,
+      "worst_S_diff_over_tol": 0.9884730357601792,
+      "pass": true
+     },
+     "s0via1": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.482586,
+      "worst_uncertainty_diff_in_ulp40": 0.478845,
+      "worst_S_diff_over_tol": 0.9884730357601792,
+      "pass": true
+     },
+     "s4": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.493286,
+      "worst_uncertainty_diff_in_ulp40": 0.481806,
+      "worst_S_diff_over_tol": 0.9189340257981192,
+      "pass": true
+     }
+    },
+    "D0936": {
+     "primary": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.477302,
+      "worst_uncertainty_diff_in_ulp40": 0.478848,
+      "worst_S_diff_over_tol": 0.8092824566877658,
+      "pass": true
+     },
+     "s0via1": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.477302,
+      "worst_uncertainty_diff_in_ulp40": 0.474379,
+      "worst_S_diff_over_tol": 0.8092824566877658,
+      "pass": true
+     },
+     "s4": {
+      "values_compared": 20,
+      "uncertainties_compared": 20,
+      "worst_value_diff_in_ulp40": 0.493382,
+      "worst_uncertainty_diff_in_ulp40": 0.463293,
+      "worst_S_diff_over_tol": 0.4767219576795422,
+      "pass": true
+     }
+    }
+   }
+  },
+  "N3_worst_diff_over_combined_u": {
+   "D0055": 4.440193795817382e-06,
+   "D0056": 2.068717688823753e-06,
+   "D0540": 5.099637712696464e-07,
+   "D0935": 8.47694960644333e-07,
+   "D0936": 7.768945915730141e-07
+  },
+  "N4_relations_worst_over_tol": {
+   "D0055": 0.27495631353958633,
+   "D0056": 0.16511912559999659,
+   "D0540": 0.6305142373703996,
+   "D0935": 0.22470364139853938,
+   "D0936": 0.20211300809373184
+  },
+  "N5_poles": {
+   "D0055": {
+    "orders": {
+     "-4": {
+      "abs_v_over_u": 2.0899731997858436e-07,
+      "abs_v_over_abs_eps-1": 2.5445915280357626e-31,
+      "class": "zero-consistent"
+     },
+     "-3": {
+      "abs_v_over_u": 3.5122298989715797e-06,
+      "abs_v_over_abs_eps-1": 2.0781805644318043e-28,
+      "class": "zero-consistent"
+     },
+     "-2": {
+      "abs_v_over_u": 2.771269842523462e-06,
+      "abs_v_over_abs_eps-1": 5.39092304007732e-27,
+      "class": "zero-consistent"
+     }
+    },
+    "matches_expectation": true
+   },
+   "D0056": {
+    "orders": {
+     "-4": {
+      "abs_v_over_u": 1.9667803625686442e-06,
+      "abs_v_over_abs_eps-1": 7.940273938954765e-31,
+      "class": "zero-consistent"
+     },
+     "-3": {
+      "abs_v_over_u": 5.896218657351196e-08,
+      "abs_v_over_abs_eps-1": 2.1059873604167047e-30,
+      "class": "zero-consistent"
+     },
+     "-2": {
+      "abs_v_over_u": 1.1693798972559122e-06,
+      "abs_v_over_abs_eps-1": 1.964124425819408e-27,
+      "class": "zero-consistent"
+     }
+    },
+    "matches_expectation": true
+   },
+   "D0540": {
+    "orders": {
+     "-4": {
+      "abs_v_over_u": 4.304189030475854e+25,
+      "abs_v_over_abs_eps-1": 0.02100263346284738,
+      "class": "genuine"
+     },
+     "-3": {
+      "abs_v_over_u": 3.376555857106127e+23,
+      "abs_v_over_abs_eps-1": 0.12435733718528581,
+      "class": "genuine"
+     },
+     "-2": {
+      "abs_v_over_u": 4.977603533800262e+22,
+      "abs_v_over_abs_eps-1": 0.7397953061773891,
+      "class": "genuine"
+     }
+    },
+    "matches_expectation": true
+   },
+   "D0935": {
+    "orders": {
+     "-4": {
+      "abs_v_over_u": 5.176282274128579e-07,
+      "abs_v_over_abs_eps-1": 9.096295373851801e-32,
+      "class": "zero-consistent"
+     },
+     "-3": {
+      "abs_v_over_u": 1.2025512770211319e-06,
+      "abs_v_over_abs_eps-1": 4.944990817267583e-29,
+      "class": "zero-consistent"
+     },
+     "-2": {
+      "abs_v_over_u": 6.78499874339883e-07,
+      "abs_v_over_abs_eps-1": 1.0918918911826098e-27,
+      "class": "zero-consistent"
+     }
+    },
+    "matches_expectation": true
+   },
+   "D0936": {
+    "orders": {
+     "-4": {
+      "abs_v_over_u": 2.2218332633538978e-07,
+      "abs_v_over_abs_eps-1": 2.3207299160742346e-32,
+      "class": "zero-consistent"
+     },
+     "-3": {
+      "abs_v_over_u": 1.2734292932593225e-06,
+      "abs_v_over_abs_eps-1": 3.324637183757097e-29,
+      "class": "zero-consistent"
+     },
+     "-2": {
+      "abs_v_over_u": 6.991284972884354e-07,
+      "abs_v_over_abs_eps-1": 7.121439328208735e-28,
+      "class": "zero-consistent"
+     }
+    },
+    "matches_expectation": true
+   }
+  },
+  "N6_regression": {
+   "D143": {
+    "worst_value_diff_ulp40": 0.484165,
+    "worst_uncertainty_diff_ulp40": 0.487629,
+    "exact_entries": 545,
+    "exact_differing": 0,
+    "fixture_used_words": 746,
+    "own_used_words": 746,
+    "pass": true
+   },
+   "D432": {
+    "worst_value_diff_ulp40": 0.448149,
+    "worst_uncertainty_diff_ulp40": 0.463479,
+    "exact_entries": 530,
+    "exact_differing": 0,
+    "fixture_used_words": 577,
+    "own_used_words": 577,
+    "pass": true
+   }
+  },
+  "C_negative_controls": {
+   "D0055": {
+    "rot-identity": {
+     "max_change_over_u": 2.08867421572636e+22,
+     "max_rel_change": 141.39058181246557,
+     "detected": true
+    },
+    "mass-173": {
+     "max_change_over_u": 5.127808098688503e+17,
+     "max_rel_change": 0.0034712152093288764,
+     "detected": true
+    },
+    "flip-w0": {
+     "max_change_over_u": 4.594396292097225e+23,
+     "max_rel_change": 1.6578668095033508e+29,
+     "detected": true
+    },
+    "drop-w0": {
+     "max_change_over_u": 2.2971981460486125e+23,
+     "max_rel_change": 8.289334047516754e+28,
+     "missing": 1,
+     "detected": true
+    }
+   },
+   "D0056": {
+    "rot-identity": {
+     "max_change_over_u": 2.0998536907941856e+22,
+     "max_rel_change": 143.3087920500186,
+     "detected": true
+    },
+    "mass-173": {
+     "max_change_over_u": 5.086250441847337e+17,
+     "max_rel_change": 0.0034712152093288764,
+     "detected": true
+    },
+    "flip-w0": {
+     "max_change_over_u": 5.321075193467365e+23,
+     "max_rel_change": 4.550339206235626e+29,
+     "detected": true
+    },
+    "drop-w0": {
+     "max_change_over_u": 2.6605375967336825e+23,
+     "max_rel_change": 2.275169603117813e+29,
+     "missing": 1,
+     "detected": true
+    }
+   },
+   "D0540": {
+    "rot-identity": {
+     "max_change_over_u": 6.608315789367335e+20,
+     "max_rel_change": 6.355952832398388,
+     "detected": true
+    },
+    "mass-173": {
+     "max_change_over_u": 1.727833309253663e+20,
+     "max_rel_change": 0.0034712152093288764,
+     "detected": true
+    },
+    "flip-w0": {
+     "max_change_over_u": 1.3198648273916752e+22,
+     "max_rel_change": 3.3633770095543407,
+     "detected": true
+    },
+    "drop-w0": {
+     "max_change_over_u": 6.599324136958376e+21,
+     "max_rel_change": 1.6816885047771704,
+     "missing": 1,
+     "detected": true
+    }
+   },
+   "D0935": {
+    "rot-identity": {
+     "max_change_over_u": 6.095559264871156e+20,
+     "max_rel_change": 7.710054004109362,
+     "detected": true
+    },
+    "mass-173": {
+     "max_change_over_u": 2.7443384985771594e+17,
+     "max_rel_change": 0.0034712152093288764,
+     "detected": true
+    },
+    "flip-w0": {
+     "max_change_over_u": 1.6068921985142338e+23,
+     "max_rel_change": 2.3683013944219075e+29,
+     "detected": true
+    },
+    "drop-w0": {
+     "max_change_over_u": 8.034460992571169e+22,
+     "max_rel_change": 1.1841506972109538e+29,
+     "missing": 1,
+     "detected": true
+    }
+   },
+   "D0936": {
+    "rot-identity": {
+     "max_change_over_u": 9.669532388342997e+20,
+     "max_rel_change": 11.476552045330983,
+     "detected": true
+    },
+    "mass-173": {
+     "max_change_over_u": 2.924661323447723e+17,
+     "max_rel_change": 0.0034712152093288764,
+     "detected": true
+    },
+    "flip-w0": {
+     "max_change_over_u": 1.0670166710584681e+23,
+     "max_rel_change": 1.5262096670310025e+29,
+     "detected": true
+    },
+    "drop-w0": {
+     "max_change_over_u": 5.335083355292341e+22,
+     "max_rel_change": 7.631048335155013e+28,
+     "missing": 1,
+     "detected": true
+    }
+   }
+  },
+  "C_harness": {
+   "altered": [
+    1,
+    -4
+   ],
+   "differing_reported": 1,
+   "pass": true
+  }
+ },
+ "cpu": {
+  "cpu_h_rusage": 0.0629,
+  "cap": 1.5,
+  "processes": 12,
+  "pinning": "taskset -c 0-7",
+  "cluster_jobs": 0,
+  "CHF": 0
+ },
+ "files_sha256": {
+  "code/assemble.py": "7419661ef261ab5014cf134aeaf017c8f1962489cd6f0dcccb1046b3bde8bec8",
+  "code/audit.py": "67be44366b26920d0fda24c235ddc2de834124f71f8c6a748b730499f3c3f9e6",
+  "code/compare.py": "03b8f949833c90611639e1cc02b92f8cf537625111d07c5d04eaba490965f07b",
+  "code/dmath.py": "c8843e210586e15afefe9996c8ff6987de6195a786da61d3285a72e791b851de",
+  "code/qcheck.py": "a1e985c78b4d9b61bc39f0d4fe7f7d64dd42eddb1636920e7a02736574e74a84",
+  "code/qcheck2.py": "f9b0740a5535ec4c8124248263a685622ce63955e0435a7245f5d017818f91ae",
+  "code/rus.py": "b3ab78e083fccf3a769a6a49b8002609e77f039606160234d4b09cc0c00f8bd0",
+  "code/write_prereg.py": "27ad512914725292d0bde9915d79295ed365e93e7fc582ca246421ffbc9a2754",
+  "code/write_record.py": "ece04a192ae6bce7673e4b88fa17fb896df9f9f8a2f1adc5fef073853ada2353",
+  "out/asm-D0055.json": "5acd82f2fb8bd8bdadeb4cee9e75364c9de25f11c2aa049cc59266bb1d504b08",
+  "out/asm-D0056.json": "afc9b92917d07ec776180107325e78d1ce5b1afad2ef0a50a5af11079ac85dbe",
+  "out/asm-D0540.json": "934e936f9b32caaf7247af13fa6f49edad41418df6f204218a80b7932aa1e182",
+  "out/asm-D0935.json": "5893bc430d4287d7ffbb2cc77919724010ae135fa6c6658674eba44dfc977bb0",
+  "out/asm-D0936.json": "ddd079593e4ac37358ace73a50b90c36bc09ce11e64681509fb69dc11af59b42",
+  "out/asm-D143-D432.json": "369b05b2ec95c0df159aa18fced3b646bca47653c92db6ebaabf7c40530d2c86",
+  "out/audit.json": "de181b381379cc63c29b500dd3b6eee8ae98d124d1bd5290024727813c677708",
+  "out/compare.json": "6a8c1664d4a970563a960af90fd7ecc1c5dcf44c7b64287f76894b5da1e7e57c",
+  "out/qcheck-detT.json": "2a8fba92843bfc02cd28018fa3fe1f754799e0feb7ae6510c63c67a0ecdaf192",
+  "out/qcheck.json": "d6223674aa8eaf3508a66a431a2dca8f62e3c6e37a3fe7a07838e05c57627558",
+  "out/exact/D0055.json.gz": "cdffc0e0292a7bb5d8c492cbdb781a872621a3edb681405c339ad978885d28fc",
+  "out/exact/D0056.json.gz": "4399ea38f9f61ecf6853afddf8863848c42c5b9d9991d81a91e3cd5c1e60ce42",
+  "out/exact/D0540.json.gz": "1b1555152a336e18f8dc8ab9aada27f4bfe0fee5192715f6a7b807d850b50f19",
+  "out/exact/D0935.json.gz": "4aa520109f045d5d9ab7519a7fbe07222eabeb81cedb8a5744d93ccc3b3ced28",
+  "out/exact/D0936.json.gz": "ed060118b6280057152135a139972ce7cdd92b47757d0916bd3e946f3060856e",
+  "out/exact/D143.json.gz": "51d11d695c415eb71cede3c1fcb7a7081723519478c76f80426715332a71b2eb",
+  "out/exact/D432.json.gz": "180b077cdeb89d1e1fb04b8110ffb69c5ba65c41db2f974191bb2e9b6f1a801d",
+  "logs/asm-D0056.log": "a9068c18a97468e9f0ad23179ff4fc8f96eb50a213872fb842c719355b657dfa",
+  "logs/asm-D0540.log": "236a9028dde4f1cc3bfadfb3aa933e9d5c3cd72ba48fa1d43a7fe3dff46a5670",
+  "logs/asm-D0935.log": "47950fde978e70f5614ee47a4ee816c8e878a646eda88d5f4eab7e8cdbcba594",
+  "logs/asm-D0936.log": "26879a1aaba08b46ddbcbba088546a5419708133d8c9a12cd3fc3cf0c045ef0c",
+  "logs/asm-reg.log": "b7c81282a80a2d0c0d233f493669bf98308f5412b764dc83396a56eafbde26db",
+  "logs/audit.log": "3f5a0e49089a087c1f31b69bfaf466f5580df35b46f6a6ba564f0fd1db250786",
+  "logs/audit2.log": "6fb44cbd5cbd80862f8213e4639b670037c29edc91facda2b69cebeea3414b52",
+  "logs/compare.log": "875903c8e8ac711ec761e1c05a0454c77f1dd553fad4b341147c9d16d2fb0c45",
+  "logs/rusage.jsonl": "ec63c273e2752a679f3639e4c4b6a83e73e332e2972dfad3afbdad711eb91512"
+ },
+ "privacy_scan": {
+  "terms": "username, hostname, private filesystem roots, at-sign, scheduler accounting key, scheduler and cluster names, host family; two-letter account labels in release_table_for_the_release_steward",
+  "hits": 0,
+  "detail": {},
+  "two_letter_in_release_table": []
+ },
+ "content_sha256": {
+  "method": "sha256 of json.dumps(record without this key, indent=1) as UTF-8",
+  "value": "860d336cd25922d8a50c0f3636aa32d1d394e7477ac7112629673f71979213f2"
+ }
+}
