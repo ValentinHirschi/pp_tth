@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-1",
  "as_of": {
-  "origin_main": "186423239ea41238d93ab6d978b9d688af6c07d1",
-  "utc": "2026-12-11T01:09:08Z"
+  "origin_main": "6157e2be4427b41f5f278129c335d36c005b519b",
+  "utc": "2026-12-11T02:53:47Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
@@ -730,6 +730,13 @@
      "path": "benchmarks/qqbar-nl1-light-triangle/README.md",
      "board_post": null,
      "scope": "label: 500 GeV archived event only, eps^-4..eps^0; exact Born-projected numerators; uncertainty is the master error bound; reduction tables from the T1 grouped campaign (checked at fresh primes); not gauge invariant; D111 and D112 also: rows-64/65 rotation reproduced independently (two checks)"
+    },
+    {
+     "what": "Bare Born interference of 4 T1-family graphs of this group (D117, D118, D123 and D124) with exact Born-projected numerators, from the grouped T1 reduction tables, per graph, with an independent review and a standard-library verifier",
+     "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach A (chart-dependent masters fully cross-checked by V3): D117 and D118; V3 reach C (chart-dependent master rows not exercised by V3; these masters rest on the published-DE anchor and the transport benchmarks): D123 and D124"
     }
    ],
    "independent_check": [
@@ -738,11 +745,18 @@
      "path": "benchmarks/qqbar-nl1-light-triangle/README.md",
      "commit": "d8a558cb455657deda4ec1fb8c7d22965f40244c",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account): all values re-assembled with the reviewer's own contraction, roots and rows-64/65 rotation from the producer's exact numerators, every entry within tolerance; own exact numerators, identical in every coefficient, for D117 and D124; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
+     "kind": "independent"
     }
    ],
    "exact_zero_members": [],
    "caveats": [
-    "Complete at the archived 500 GeV event only. The reviewer did not re-derive the numerators of D112, D118, D123 and D124; the reduction tables are those of the T1 grouped campaign (checked at fresh primes); for D111 and D112, rows 64/65: the reduction-implied differential equation equals the published one in all 12,321 entries, rows and columns 64/65 included, and the transport reproduces the authors' benchmark values (README note at 1864232). Not gauge invariant."
+    "Complete at the archived 500 GeV event only. The reviewer did not re-derive the numerators of D112, D118, D123 and D124; the reduction tables are those of the T1 grouped campaign (checked at fresh primes); for D111 and D112, rows 64/65: the reduction-implied differential equation equals the published one in all 12,321 entries, rows and columns 64/65 included, and the transport reproduces the authors' benchmark values (README note at 1864232). Not gauge invariant.",
+    "D118 and D123 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum."
    ],
    "in_flight": [],
    "remains": "Nothing remains for the bare per-graph values at the archived 500 GeV event: all six graphs are complete with the public release benchmarks/qqbar-nl1-light-triangle (not gauge invariant). Values at other events are not public.",

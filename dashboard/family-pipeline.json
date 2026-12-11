@@ -1,5 +1,5 @@
 {
-  "revision": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+  "revision": "6157e2be4427b41f5f278129c335d36c005b519b",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -3198,6 +3198,19 @@
               ],
               "board_post": null,
               "scope": "archived 500 GeV event (bank chart); each table passed the producer's fresh-prime check-mode rerun, and the review compared the tables of nine graphs at a fresh prime (0 mismatches); the other words and graphs of the family have no public reduction"
+            },
+            {
+              "what": "Exact reduction rows over Q(eps) for the request words of the 103 graphs of the exact-numerator release (601 words and 33 basis rows added to the first set), shipped with the per-graph values and an independent review",
+              "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/6157e2be4427b41f5f278129c335d36c005b519b/benchmarks/t1-family-born-values/fixtures/reduction-rows-batch2.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/t1-family-born-values/fixtures/reduction-rows-batch2.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/6157e2be4427b41f5f278129c335d36c005b519b/benchmarks/t1-family-born-values/fixtures/reduction-rows-batch2.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "archived 500 GeV event (bank chart); tables with fresh-prime checks; the rank-five words of five graphs have no table yet"
             }
           ]
         },
@@ -3240,8 +3253,8 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 38,
-        "partial": 23
+        "complete": 105,
+        "partial": 4
       }
     },
     {
@@ -3344,7 +3357,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
-    "utc": "2026-12-11T01:27:10Z"
+    "origin_main": "6157e2be4427b41f5f278129c335d36c005b519b",
+    "utc": "2026-12-11T02:53:47Z"
   }
 }
