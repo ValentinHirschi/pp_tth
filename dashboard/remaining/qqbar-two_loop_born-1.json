@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-1",
  "as_of": {
-  "origin_main": "83ef844d7d13a0a6d65bbc36977ee50587b6e69f",
-  "utc": "2026-12-10T10:47:57Z"
+  "origin_main": "b8c7038e2e7c1f7655b815f2282ba04921f21fdb",
+  "utc": "2026-12-11T00:41:07Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
@@ -548,10 +548,10 @@
    "title": "Top-line corrections with a light-bubble-dressed gluon",
    "description": "q qbar on one vertex; one-loop top-line vertex or self-energy corrections (Higgs vertex, g t t vertex, top self-energy) whose internal gluon carries a light bubble. Colours C_F T_F and (C_F - C_A/2) T_F.",
    "count": 8,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 0,
-    "partial": 8,
+    "complete": 8,
+    "partial": 0,
     "in_progress": 0,
     "not_started": 0
    },
@@ -562,15 +562,29 @@
      "path": "benchmarks/qqbar-topline-eight-bubble/README.md",
      "board_post": null,
      "scope": "three events through eps^1 (with a later documentation fix); the earlier C_F T_F projection at 500 and 750 GeV"
+    },
+    {
+     "what": "Independent-check addendum: the longitudinal pieces of all eight graphs evaluated by a second implementation and compared with the released values, with a standard-library verifier (14 checks pass, 4 integrity controls fail as required)",
+     "commit": "b8c7038e2e7c1f7655b815f2282ba04921f21fdb",
+     "path": "benchmarks/qqbar-topline-eight-bubble/independent-check/README.md",
+     "board_post": null,
+     "scope": "the three released events (including 1 TeV), all four charts, eps^-2 to eps^1: 1056 of 1056 longitudinal entries pass, none fails, including the -C_A/2 completion; labels: longitudinal PASS at all 3 events including 1 TeV, all 4 charts, through eps^+1, including -C_A/2; eps^-3 UNRESOLVED (analytic zeros at noise level); metric check only post hoc"
     }
    ],
-   "independent_check": [],
+   "independent_check": [
+    {
+     "what": "Independent longitudinal check (Claude Opus 5.5, independent account; reviewed PASS-WITH-FIXES by a further independent account): its own longitudinal method, sharing only the eps-circle Laurent extraction with the release; longitudinal pieces pass at all three events through eps^1, 0 failures; eps^-3 unresolved at noise level; the metric comparison is post hoc",
+     "path": "benchmarks/qqbar-topline-eight-bubble/independent-check/README.md",
+     "commit": "b8c7038e2e7c1f7655b815f2282ba04921f21fdb",
+     "kind": "independent"
+    }
+   ],
    "exact_zero_members": [],
    "caveats": [
-    "Public on origin/main, but the release README records an independent anchor (codes R and P) only for the C_F g_mu nu fragments at 500 and 750 GeV; the longitudinal pieces, the 1 TeV event and eps^1 are internally tested only, so under the item-9 rule every graph is partial."
+    "Complete under the item-9 rule since the independent-check addendum (benchmarks/qqbar-topline-eight-bubble/independent-check, 11 Dec 2026). Its eps^-3 entries are UNRESOLVED (analytic zeros compared at noise level; none fails), its metric (g_mu nu) comparison is post hoc only, and the earlier independent anchor of the C_F g_mu nu fragments (codes R and P) covers 500 and 750 GeV. The parent release README does not link the addendum."
    ],
    "in_flight": [],
-   "remains": "A publicly documented independent check of the longitudinal pieces (which carry the -C_A T_F/2 completion of D131, D132, D151, D160) at the archived event. The gauge-invariant -C_A T_F/2 sum also needs the six non-Abelian top-vertex graphs.",
+   "remains": "Nothing remains for the bare per-graph values at the archived event: the longitudinal pieces (which carry the -C_A T_F/2 completion of D131, D132, D151 and D160) now have a public independent check. A gauge-invariant -C_A T_F/2 sum combines these with the six non-Abelian top-vertex graphs.",
    "needs": [
     "independent second evaluation of the longitudinal k_mu k_nu / (-k^2)^(2+eps) pieces of the dressed propagator for all eight graphs, published with what was compared"
    ],
@@ -702,19 +716,36 @@
    "title": "Light-quark triangle coupling the s-channel gluon to the top line",
    "description": "q qbar on one vertex; the s-channel gluon enters a closed light-quark triangle whose two other gluons attach to the top line (Higgs between them or outside). Three Furry orientation pairs. Colour C_F T_F and C_A T_F (d and f parts of Tr T^a T^b T^c). Planar, 6-7 denominators.",
    "count": 6,
-   "status": "not_started",
+   "status": "complete",
    "progress": {
-    "complete": 0,
+    "complete": 6,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 6
+    "not_started": 0
    },
-   "public": [],
-   "independent_check": [],
+   "public": [
+    {
+     "what": "Bare Born interference of the six light-triangle graphs (D111, D112, D117, D118, D123, D124), per graph, from exact Born-projected numerators and the T1 grouped reduction tables, with an independent review and a standard-library verifier (15 checks pass, 21 negative controls fail)",
+     "commit": "d8a558cb455657deda4ec1fb8c7d22965f40244c",
+     "path": "benchmarks/qqbar-nl1-light-triangle/README.md",
+     "board_post": null,
+     "scope": "label: 500 GeV archived event only, eps^-4..eps^0; exact Born-projected numerators; uncertainty is the master error bound; reduction tables from the T1 grouped campaign (checked at fresh primes); not gauge invariant; D111 and D112 also: rows-64/65 rotation reproduced independently (two checks)"
+    }
+   ],
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, independent account; PASS-WITH-FIXES): its own contraction of all six graphs, 120 of 120 comparisons within tolerance (worst 2.7e-5 of it); the numerators of D111 and D117 reproduced exactly; the rows-64/65 rotation of D111 and D112 reproduced by the review and by a separate rotation check; documented in the release README",
+     "path": "benchmarks/qqbar-nl1-light-triangle/README.md",
+     "commit": "d8a558cb455657deda4ec1fb8c7d22965f40244c",
+     "kind": "independent"
+    }
+   ],
    "exact_zero_members": [],
-   "caveats": [],
+   "caveats": [
+    "Complete at the archived 500 GeV event only. The reviewer did not re-derive the numerators of D112, D118, D123 and D124; the reduction tables are those of the T1 grouped campaign (checked at fresh primes); the rows-64/65 master values of D111 and D112 depend on the repository transport. Not gauge invariant."
+   ],
    "in_flight": [],
-   "remains": "Numerator projection, reduction and finite Born interference of all six graphs.",
+   "remains": "Nothing remains for the bare per-graph values at the archived 500 GeV event: all six graphs are complete with the public release benchmarks/qqbar-nl1-light-triangle (not gauge invariant). Values at other events are not public.",
    "needs": [
     "numerator: closed light-quark trace with three vector vertices, both orientations (Furry pairing)",
     "reduction: massless triangle subloop; the public light-triangle rule (benchmarks/two-loop-triangle-rule.json) is derived for gg eight-line graphs, and its transfer to these 6-7 line q qbar graphs is not shown; daughters in T1-type families",
@@ -839,19 +870,25 @@
    "title": "Penta-bubble: pentagon between light and top lines with a light bubble",
    "description": "One-loop pentagon (two light-line, three top-line vertices including the Higgs) with one exchanged gluon dressed by a light bubble. Seven denominators. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. D108 pinches to the published six-line T~2 (PentaBubble), D109 to its crossing.",
    "count": 4,
-   "status": "not_started",
+   "status": "in_progress",
    "progress": {
     "complete": 0,
     "partial": 0,
-    "in_progress": 0,
-    "not_started": 4
+    "in_progress": 4,
+    "not_started": 0
    },
    "public": [],
    "independent_check": [],
    "exact_zero_members": [],
-   "caveats": [],
-   "in_flight": [],
-   "remains": "Numerator projection, reduction and finite Born interference of all four graphs (only scalar masters and numerator sampling are public).",
+   "caveats": [
+    "These four graphs embed in the T1 propagator set only with an auxiliary denominator, outside the published master sectors, so the T1 grouped tables do not cover them; they were withheld from the light-triangle release and are evaluated by the dressed-gluon kernel route instead."
+   ],
+   "in_flight": [
+    {
+     "what": "Evaluation of all four graphs by the released dressed-gluon kernel route (archived 500 GeV event through eps^0, with an internal control) is running since 10 Dec 2026; an independent check follows"
+    }
+   ],
+   "remains": "Finite Born interference of all four graphs with a publicly documented independent check (only scalar masters and numerator sampling are public); an evaluation by the released dressed-gluon kernel route is running.",
    "needs": [
     "numerator: D108 full numerator sampling exists (D = 6,7,8, 7.23 s; TWO_LOOP_LIGHT_FLAVOUR.md)",
     "reduction: seven-line two-loop five-point sectors into T~2 / T1 (and crossed) masters",
@@ -925,16 +962,16 @@
    }
   ],
   "status_totals": {
-   "complete": 69,
-   "partial": 8,
-   "in_progress": 0,
-   "not_started": 10
+   "complete": 83,
+   "partial": 0,
+   "in_progress": 4,
+   "not_started": 0
   }
  },
  "caveats": [
   "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
   "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
-  "The 10 open graphs are not started (6 light-triangle, 4 penta-bubble); no graph is in progress. The six top-side three-gluon graphs became complete with the public release benchmarks/qqbar-topside-three-gluon-six and the eight cross-line boxes with benchmarks/qqbar-crossline-dressed-boxes8, both on 10 Dec 2026. Private progress checked 10 Dec 2026, 07:28 UTC.",
+  "83 of the 87 graphs are complete. Only the four penta-bubbles D107, D108, D109 and D110 are open; they are in progress (an evaluation by the released dressed-gluon kernel route has been running since 10 Dec 2026; they lie outside the published T1 master sectors). The six light-triangle graphs became complete with benchmarks/qqbar-nl1-light-triangle (500 GeV only) and the eight top-line dressed-gluon graphs with the independent-check addendum benchmarks/qqbar-topline-eight-bubble/independent-check, both on 11 Dec 2026; the six top-side three-gluon graphs (benchmarks/qqbar-topside-three-gluon-six) and the eight cross-line boxes (benchmarks/qqbar-crossline-dressed-boxes8) on 10 Dec 2026. Private progress checked 11 Dec 2026, 00:41 UTC.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
   "Context only: the complete one-loop quark-channel calculation (33 masters) became public after this count (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
   "Board post numbers are given only where the project records name them (241, 244); the others are left blank."
